@@ -315,7 +315,7 @@ S.dinamometru = (el) => {
     const yc = yp + 76, lat = 26 + m * 24;
     x.strokeStyle = C.ink; x.lineWidth = 2; x.beginPath(); x.arc(X + 6, yc - 4, 5, 0, Math.PI); x.stroke();
     cutieR(x, X + 6 - lat / 2, yc + 2, lat, 22 + m * 12, 5, BRUN, null);
-    const hc = 22 + m * 12, ycc = yc + 2 + hc / 2, lG = Math.max(8, Math.min(70, G * 4));
+    const hc = 22 + m * 12, ycc = yc + 2 + hc / 2, lG = Math.min(80, 24 + G * 2.2);
     sageata(x, X + 6, ycc, X + 6, ycc + lG, C.ok, 3);
     text(x, "G", X + 14, ycc + lG - 2, C.ok, "left", "italic 700 16px 'Times New Roman', serif");
     if (tras && extra > 0.2) sageata(x, X + 6 - lat / 2 + 6, yc + 2 + hc, X + 6 - lat / 2 + 6, yc + 2 + hc + 50, C.acc, 3);

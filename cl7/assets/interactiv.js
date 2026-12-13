@@ -370,10 +370,10 @@ F.colineare = () => `<svg viewBox="0 0 720 270" class="ilus" role="img" aria-lab
   <rect class="fl-y" x="300" y="70" width="60" height="40" rx="5"/><rect class="fl-y" x="300" y="190" width="60" height="40" rx="5"/>
   <g data-k="a1">${fv("co", "r", 360, 90, 510, 90)}<text class="tx it" x="440" y="78" text-anchor="middle">${si("F", "1")}= 50 N</text></g>
   <g data-k="a2">${fv("co", "r", 240, 90, 298, 90)}<text class="tx it" x="268" y="78" text-anchor="middle">${si("F", "2")}= 20 N</text></g>
-  <g data-k="aR">${fv("co", "b", 360, 90, 570, 90)}<text class="tx it c4" x="470" y="78" text-anchor="middle">R = 70 N</text></g>
+  <g data-k="aR">${fv("co", "b", 360, 90, 570, 90)}<text class="tx it c4" x="470" y="54" text-anchor="middle">R = 70 N</text></g>
   <g data-k="b1">${fv("co", "r", 360, 210, 510, 210)}<text class="tx it" x="440" y="198" text-anchor="middle">${si("F", "1")}= 50 N</text></g>
   <g data-k="b2">${fv("co", "r", 300, 210, 240, 210)}<text class="tx it" x="268" y="198" text-anchor="middle">${si("F", "2")}= 20 N</text></g>
-  <g data-k="bR">${fv("co", "b", 360, 210, 450, 210)}<text class="tx it c4" x="410" y="198" text-anchor="middle">R = 30 N</text></g></svg>`;
+  <g data-k="bR">${fv("co", "b", 360, 210, 450, 210)}<text class="tx it c4" x="410" y="174" text-anchor="middle">R = 30 N</text></g></svg>`;
 
 /* 2.3 Echilibrul: forțele care se compensează */
 F.echilibru = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Lampa suspendată și cartea pe masă sunt în echilibru">${def("ec")}
@@ -439,7 +439,7 @@ F.graficFel = () => {
 F.frecare = () => `<svg viewBox="0 0 720 290" class="ilus" role="img" aria-label="Corpul tras uniform cu dinamometrul; forța de frecare se opune mișcării">${def("fr")}
   <clipPath id="frz"><circle cx="110" cy="96" r="58"/></clipPath>
   ${sol(30, 700, 200)}<rect class="fl-y" x="220" y="130" width="140" height="70" rx="5"/>
-  <line class="st1" x1="360" y1="182" x2="400" y2="182"/><rect class="fl-w" x="400" y="168" width="150" height="28" rx="8"/><path class="st2" d="${hzig(182, 410, 540, 7, 7)}"/><line class="st1" x1="550" y1="182" x2="570" y2="182"/><circle class="st1" cx="582" cy="182" r="12"/>
+  <line class="st1" x1="360" y1="182" x2="480" y2="182"/><rect class="fl-w" x="480" y="168" width="150" height="28" rx="8"/><path class="st2" d="${hzig(182, 490, 620, 7, 7)}"/><line class="st1" x1="630" y1="182" x2="650" y2="182"/><circle class="st1" cx="662" cy="182" r="12"/>
   <g data-k="v"><line class="st2 dash" x1="236" y1="112" x2="336" y2="112" marker-end="url(#frk)"/><text class="tx sm" x="286" y="102" text-anchor="middle">v = const.</text></g>
   <g data-k="Ft">${fv("fr", "r", 360, 182, 460, 182)}<text class="tx it" x="440" y="160">${si("F", "t")}</text></g>
   <g data-k="Ff">${fv("fr", "b", 290, 197, 190, 197)}<text class="tx it" x="186" y="190" text-anchor="end">${si("F", "f", "c4")}</text></g>

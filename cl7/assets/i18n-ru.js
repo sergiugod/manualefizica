@@ -541,8 +541,8 @@ const D = {"Acasă":"Главная",
 /* ---- tipare cu valori (rusă) ---- */
 const t = (s) => I.t(s);
 const pl = (n, a, b, c) => { n = Math.abs(+String(n).replace(",", ".")); const d = n % 10, s = n % 100; return Number.isInteger(n) ? (d === 1 && s !== 11 ? a : d >= 2 && d <= 4 && (s < 12 || s > 14) ? b : c) : b; };
-const UN = { "N/kg": "Н/кг", "N/m": "Н/м", "m/s": "м/с", kHz: "кГц", Hz: "Гц", mJ: "мДж", ms: "мс", cm: "см", km: "км", kg: "кг", min: "мин", dB: "дБ", J: "Дж", m: "м", s: "с", g: "г" };
-const RE_UN = /(\d[\s  ]?|,\s|\(|\/\s?)(N\/kg|N\/m|m\/s|kHz|Hz|mJ|ms|cm|km|kg|min|dB|J|m|s|g)(?![\p{L}\/])/gu;
+const UN = { "kg/m³": "кг/м³", "cm³": "см³", "m³": "м³", "N/kg": "Н/кг", "N/m": "Н/м", "m/s": "м/с", kHz: "кГц", Hz: "Гц", mJ: "мДж", ms: "мс", cm: "см", km: "км", kg: "кг", min: "мин", dB: "дБ", J: "Дж", m: "м", s: "с", g: "г", N: "Н" };
+const RE_UN = /(\d[\s  ]?|,\s|\(|\/\s?)(kg\/m³|cm³|m³|N\/kg|N\/m|m\/s|kHz|Hz|mJ|ms|cm|km|kg|min|dB|J|m|s|g|N)(?![\p{L}\/³])(?!\s*=)/gu;
 const unitati = (s) => s.replace(RE_UN, (m, a, u) => a + UN[u]);
 const R = [
   [/^Clasa a ([IVX0-9]+)-a$/, (m, n) => `${{ VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12 }[n] || n} класс`],
@@ -590,12 +590,14 @@ const R = [
   [/^da \(peste (\S+) s\)$/, (m, a) => `да (больше ${a} с)`],
   [/^Ecou! (.+)$/, (m, a) => `Эхо! ${unitati(a)}`],
   /* numere cu unități de măsură: 2,5 s → 2,5 с (doar unde nu e alt text românesc) */
-  [/^(?![\s\S]*[ăâîșțşţĂÂÎȘȚŞŢ])[\s\S]*?(\d|,\s|\()[\s  ]?(N\/kg|N\/m|m\/s|kHz|Hz|mJ|ms|cm|km|kg|min|dB|J|m|s|g)(?![\p{L}\/])[\s\S]*$/u, (m) => { const r = unitati(m); return /[A-Za-z]{3,}/.test(r.replace(/\b(max|sin|cos)\b/g, "")) ? null : r; }]
+  [/^(?![\s\S]*[ăâîșțşţĂÂÎȘȚŞŢ])[\s\S]*?(\d|,\s|\()[\s  ]?(kg\/m³|cm³|m³|N\/kg|N\/m|m\/s|kHz|Hz|mJ|ms|cm|km|kg|min|dB|J|m|s|g|N)(?![\p{L}\/³])(?!\s*=)[\s\S]*$/u, (m) => { const r = unitati(m); return /[A-Za-z]{3,}/.test(r.replace(/\b(max|sin|cos)\b/g, "")) ? null : r; }]
 ];
 
 I.adauga(D, R);
 /* Clasa a VII-a, capitolul 2 */
 I.adauga({
+"Fizica 7, pagina de start a manualului":"Физика 7, главная страница учебника",
+", N":", Н",
 "Manual interactiv · clasa a VII-a":"Интерактивный учебник · 7 класс",
 "clasei a VII-a":"7 класса",
 "Deschide clasa a VII-a":"Открыть 7 класс",

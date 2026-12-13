@@ -592,6 +592,7 @@ const R = [
 I.adauga(D, R);
 /* Clasa a VII-a, capitolul 2 */
 I.adauga({
+"Fizica 7, pagina de start a manualului":"Physics 7, textbook home page",
 "Manual interactiv · clasa a VII-a":"Interactive textbook · Year 7",
 "clasei a VII-a":"Year 7",
 "Deschide clasa a VII-a":"Open Year 7",

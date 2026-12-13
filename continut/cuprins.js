@@ -1,0 +1,52 @@
+/* Cuprinsul manualului interactiv (după manualul „Fizică, clasa a VIII-a”, Cartier 2024).
+   Capitolele fără conținut („gata: false”) apar pe prima pagină ca „în pregătire”.
+   Conținutul fiecărei teme se adaugă în fișierele continut/capN.js. */
+window.MANUAL = {
+  titlu: "Fizică · clasa a VIII-a",
+  manualUrl: "https://eduresurse.gov.md/resource/fizica-manual-pentru-clasa-a-viii-a/preview",
+  sursa: "Manualul „Fizică, clasa a VIII-a” (I. Botgros, V. Bocancea, V. Donici, Editura Cartier, 2024)",
+  autor: "Sergiu Godovaniuc",
+  pin: "2026",
+  capitole: [
+    { nr: "I", id: "c1", titlu: "Oscilații și unde mecanice", gata: true,
+      teme: [
+        { id: "1-1", nr: "1.1", titlu: "Mișcarea oscilatorie. Pendulul gravitațional", p: 6 },
+        { id: "1-2", nr: "1.2", titlu: "Oscilații libere și forțate. Energia sistemului oscilant", p: 9 },
+        { id: "1-3", nr: "1.3", titlu: "Mișcarea ondulatorie", p: 12 },
+        { id: "1-4", nr: "1.4", titlu: "Unde sonore. Viteza și tăria sunetului", p: 15 }
+      ],
+      extra: [
+        { id: "c1-rezumat", titlu: "Rezumatul capitolului", p: 19 },
+        { id: "c1-evaluare", titlu: "Evaluare sumativă", p: 21 },
+        { id: "c1-lab2", titlu: "Extindere: Lucrarea de laborator nr. 2", p: 22 }
+      ] },
+    { nr: "II", id: "c2", titlu: "Fenomene termice", gata: false,
+      teme: [
+        { nr: "2.1", titlu: "Structura substanței. Mișcarea moleculelor. Echilibrul termic" },
+        { nr: "2.2", titlu: "Căldura specifică. Capacitatea termică" },
+        { nr: "2.3", titlu: "Călduri latente" },
+        { nr: "2.4", titlu: "Producerea căldurii. Combustibili. Puterea calorică" },
+        { nr: "2.5", titlu: "Transformarea reciprocă a căldurii și lucrului mecanic. Motorul termic" },
+        { nr: "2.6", titlu: "Mașinile termice și poluarea mediului" }
+      ] },
+    { nr: "III", id: "c3", titlu: "Fenomene electromagnetice. Electrocinetica", gata: false,
+      teme: [
+        { nr: "3.1", titlu: "Tensiunea electrică. Voltmetrul. Circuitul electric" },
+        { nr: "3.2", titlu: "Intensitatea curentului electric. Ampermetrul" },
+        { nr: "3.3", titlu: "Rezistența electrică. Multimetrul" },
+        { nr: "3.4", titlu: "Legea lui Ohm pentru o porțiune de circuit" },
+        { nr: "3.5", titlu: "Lucrul și puterea curentului electric. Legea lui Joule" }
+      ] },
+    { nr: "IV", id: "c4", titlu: "Efectul magnetic al curentului electric", gata: false,
+      teme: [
+        { nr: "4.1", titlu: "Câmpul magnetic al curentului electric continuu" },
+        { nr: "4.2", titlu: "Electromagneții și aplicațiile lor" },
+        { nr: "4.3", titlu: "Forța electromagnetică" },
+        { nr: "4.4", titlu: "Motoare electrice" }
+      ] }
+  ],
+  teme: {},      /* completat de continut/capN.js: id temă -> conținut */
+  pagini: {}     /* rezumate, evaluări, laboratoare de extindere */
+};
+/* Fracție scrisă în HTML: F("t","n") -> t/n pe două rânduri */
+window.F = (a, b) => `<span class="fr"><i>${a}</i><i>${b}</i></span>`;

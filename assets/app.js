@@ -1,0 +1,493 @@
+/* Manual interactiv – Fizică, clasa a VIII-a
+   Motorul site-ului: navigare, exerciții cu verificare, progres salvat local (localStorage),
+   regim profesor (PIN), export/import al progresului. */
+{
+const M = window.MANUAL;
+const KEY = "fiz8-progres-v1";
+const view = document.getElementById("view");
+let opriri = [];               // funcții care opresc animațiile paginii curente
+
+/* ---------- Progresul elevului ---------- */
+function gol() { return { v: 1, nume: "", clasa: "", itemi: {}, teste: {}, lab: {}, check: {}, vazut: {}, ultima: "" }; }
+function incarca() {
+  try { const d = JSON.parse(localStorage.getItem(KEY)); return d && d.v === 1 ? Object.assign(gol(), d) : gol(); }
+  catch (e) { return gol(); }
+}
+let P = incarca();
+function salveaza() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+const prof = () => document.body.classList.contains("prof-on");
+function marcheaza(cheie, ok) {           // un item (întrebare/problemă) verificat
+  if (prof()) return;
+  const s = P.itemi[cheie] || { ok: false, inc: 0 };
+  s.inc++; if (ok) s.ok = true; s.t = Date.now();
+  P.itemi[cheie] = s; salveaza();
+}
+window.FIZ8 = {                           // acces pentru simulări (laboratoare)
+  lab: (id) => P.lab[id] || (P.lab[id] = {}),
+  salveaza: () => { if (!prof()) salveaza(); },
+  prof
+};
+
+/* ---------- Utilitare ---------- */
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[.!]+$/, "").replace(/\s+/g, " ").trim();
+function num(s) {                         // acceptă 0,5 · 0.5 · 1 450 · 2 s
+  const t = String(s).replace(/[\s ]/g, "").replace(",", ".");
+  const m = t.match(/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?/i);
+  return m ? parseFloat(m[0]) : NaN;
+}
+const aproape = (x, v, tol = 0.02) => isFinite(x) && (v === 0 ? Math.abs(x) < 1e-9 : Math.abs(x - v) <= Math.abs(v) * tol + 1e-12);
+function fmt(x, d = 3) {                  // 0.6667 -> „0,667”, 12000 -> „12 000”
+  if (!isFinite(x)) return "—";
+  let s = (+x.toFixed(d)).toString().replace(".", ",");
+  const [a, b] = s.split(",");
+  return a.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (b ? "," + b : "");
+}
+window.fmt = fmt; window.num = num; window.aproape = aproape;
+const temaMeta = (id) => { for (const c of M.capitole) for (const t of c.teme) if (t.id === id) return { cap: c, tema: t }; return null; };
+const toateTemele = () => M.capitole.flatMap((c) => c.teme.filter((t) => t.id && M.teme[t.id]));
+
+/* Cât la sută dintr-o temă e rezolvat */
+function progresTema(id) {
+  const d = M.teme[id]; if (!d) return 0;
+  const chei = [...d.intrebari.map((q) => id + ":" + q.id), ...d.probleme.map((p) => id + ":" + p.id)];
+  let ok = chei.filter((k) => P.itemi[k] && P.itemi[k].ok).length, tot = chei.length;
+  if (d.lab) { tot++; if (P.lab[d.lab.nume] && P.lab[d.lab.nume].gata) ok++; }
+  return tot ? Math.round(100 * ok / tot) : 0;
+}
+const bara = (p) => `<div class="bar" aria-label="${p}%"><i class="${p >= 100 ? "full" : ""}" style="width:${p}%"></i></div>`;
+
+/* ---------- Navigare (hash: #tema-1-1, #c1-rezumat, #parcurs) ---------- */
+function ruta() {
+  opriri.forEach((f) => { try { f(); } catch (e) {} }); opriri = [];
+  const h = location.hash.slice(1);
+  const sec = h.startsWith("tema-") ? "tema" : h === "parcurs" ? "parcurs" : M.pagini[h] && M.pagini[h].tip === "evaluare" ? "evaluare" : h ? "x" : "";
+  document.querySelectorAll(".links a").forEach((a) => a.classList.toggle("on", a.dataset.r === sec));
+  if (h.startsWith("tema-")) paginaTema(h.slice(5));
+  else if (M.pagini[h]) { const p = M.pagini[h]; if (p.tip === "rezumat") paginaRezumat(h, p); else if (p.tip === "evaluare") paginaEvaluare(h, p); else paginaLab(h, p); }
+  else if (h === "parcurs") paginaParcurs();
+  else paginaAcasa();
+  if (h !== "parcurs" && h) { P.ultima = h; salveaza(); }
+  window.scrollTo(0, 0);
+}
+function porneste(el, nume, extra) {      // pornește o simulare din sims.js
+  const f = window.SIMS && window.SIMS[nume];
+  if (!f) { el.innerHTML = "<p class='muted'>Simularea nu s-a putut încărca.</p>"; return; }
+  try { const stop = f(el, extra); if (stop) opriri.push(stop); } catch (e) { console.error(e); el.innerHTML = "<p class='muted'>Simularea nu s-a putut porni.</p>"; }
+}
+
+/* ---------- Culori și desene pe capitole ---------- */
+const CAP = {
+  c1: { k: "#0ea5c6", g: "linear-gradient(140deg,#16b0d4,#1d5fd0)", arta: ["pendul", "energie", "unda", "sunet"], extra: ["rezumat", "evaluare", "lab"] },
+  c2: { k: "#f06d1a", g: "linear-gradient(140deg,#f59e0b,#f06d1a)", arta: ["termic"] },
+  c3: { k: "#16a34a", g: "linear-gradient(140deg,#22c55e,#0d9488)", arta: ["circuit"] },
+  c4: { k: "#1d5fd0", g: "linear-gradient(140deg,#2563eb,#0b1d4a)", arta: ["magnet"] }
+};
+const capInfo = (c) => CAP[c.id] || CAP.c1;
+function bandaSus(o) {               // banda bleumarin de sus a paginilor interioare
+  return `<header class="lhead"><div class="w">
+    <div class="crumb"><a href="#">Cuprins</a>${o.crumb ? " / " + o.crumb : ""}</div>
+    <h1>${o.h1}</h1>${o.p ? `<p>${o.p}</p>` : ""}
+    ${o.chips ? `<div class="chips">${o.chips}</div>` : ""}
+    ${o.tabs || ""}
+    ${o.tile || ""}
+  </div></header>`;
+}
+const tileProgres = (p, et = "REZOLVAT") => `<div class="ltile"><small>PROGRES</small><strong id="pct">${p}%</strong><em>${et}</em></div>`;
+
+/* ---------- Prima pagină ---------- */
+function paginaAcasa() {
+  const ult = P.ultima && P.ultima !== "parcurs" ? P.ultima : "";
+  const titluUlt = ult.startsWith("tema-") ? (temaMeta(ult.slice(5)) || {}).tema : M.pagini[ult];
+  const nrTeme = M.capitole.reduce((s, c) => s + c.teme.length, 0);
+  const teme = toateTemele(), medie = teme.length ? Math.round(teme.reduce((s, t) => s + progresTema(t.id), 0) / teme.length) : 0;
+  view.innerHTML = `
+  <section class="hero"><div class="w">
+    <div>
+      <span class="pill"><i></i>Manual interactiv · clasa a VIII-a</span>
+      <h1>Fizica <span class="gtext">clasei a VIII-a</span></h1>
+      <p class="lead">Citești tema, experimentezi cu simulări, răspunzi la întrebări și rezolvi probleme cu verificare imediată. Progresul tău rămâne în acest browser.</p>
+      <div class="uline"></div>
+      <div class="elev">
+        <input id="nume" placeholder="Numele și prenumele" value="${esc(P.nume)}" aria-label="Numele și prenumele">
+        <input id="clasa" placeholder="Clasa" value="${esc(P.clasa)}" aria-label="Clasa" style="width:120px">
+      </div>
+      <div class="acts">
+        <a class="btn primary" href="#${ult || "tema-1-1"}">${ult && titluUlt ? "Continuă: " + esc(titluUlt.titlu) : "Începe cu tema 1.1"} →</a>
+        <a class="btn ghost" href="#parcurs">Parcursul meu</a>
+      </div>
+    </div>
+    <div class="scene">
+      <canvas id="heroCanvas" width="640" height="480" aria-label="Animație: un pendul care oscilează și unda pe care o produce"></canvas>
+      <span class="fchip" style="left:2%;top:8%"><i style="background:#1d5fd0">T</i><span><small>Perioada</small>T = t / n</span></span>
+      <span class="fchip" style="right:4%;top:20%"><i style="background:#f06d1a">ν</i><span><small>Frecvența</small>ν = 1 / T</span></span>
+      <span class="fchip" style="left:8%;bottom:10%"><i style="background:#0d9488">v</i><span><small>Viteza undei</small>v = λ · ν</span></span>
+      <span class="fchip" style="right:6%;bottom:4%"><i style="background:#16a34a">E</i><span><small>Energia</small>E = E<sub>p</sub> + E<sub>c</sub></span></span>
+    </div>
+  </div></section>
+  <div class="w">
+    <div class="stats">
+      <div class="stat"><strong style="background:linear-gradient(140deg,#16b0d4,#1d5fd0)">${M.capitole.length}</strong><div><b>capitole, ${nrTeme} teme</b><small>după manualul oficial al clasei a VIII-a</small></div></div>
+      <div class="stat"><strong style="background:linear-gradient(140deg,#22c55e,#0d9488)">${teme.length}</strong><div><b>teme interactive gata</b><small>cu simulări, întrebări și probleme pe niveluri</small></div></div>
+      <div class="stat"><strong style="background:linear-gradient(140deg,#f59e0b,#f06d1a)">${medie}%</strong><div><b>progresul tău</b><small>${P.nume ? esc(P.nume) + (P.clasa ? ", clasa " + esc(P.clasa) : "") : "salvat doar în acest browser"}</small></div></div>
+    </div>
+    <section class="sec">
+      <div class="sh"><div><div class="kick">Cuprins</div><h2>Alege <span>capitolul</span></h2><p>Fiecare temă are explicații, simulări, întrebări cu verificare și probleme rezolvate pas cu pas.</p></div></div>
+      <div class="gsel">${M.capitole.map((c) => `<button class="gc" data-cap="${c.id}" style="background:${capInfo(c).g}"><span class="n">${c.teme.length} teme</span><small>CAPITOLUL</small><strong>${c.nr}</strong><em>${esc(c.titlu)}</em></button>`).join("")}</div>
+    </section>
+    ${M.capitole.map(sectiuneCapitol).join("")}
+    <section class="sec">
+      <div class="sh"><div><div class="kick">Cum lucrezi</div><h2>Trei pași la <span>fiecare temă</span></h2></div></div>
+      <div class="modes">
+        <div class="card md"><div class="h"><span class="num" style="background:var(--teal)">1</span><div><small>Învață</small><h3>Citește și experimentează</h3></div></div><p>Textul temei, definițiile și simulările în care schimbi mărimile și vezi ce se întâmplă.</p></div>
+        <div class="card md"><div class="h"><span class="num" style="background:var(--orange)">2</span><div><small>Exersează</small><h3>Întrebări și probleme</h3></div></div><p>Verificare imediată, indicii și rezolvări complete în formatul Se dă / SI / Rezolvare.</p></div>
+        <div class="card md dark"><div class="h"><span class="num" style="background:#16b0d4">3</span><div><small>Verifică-te</small><h3>Evaluare și laborator</h3></div></div><p>Evaluarea sumativă pe 25 de puncte și lucrările de laborator virtuale ale capitolului.</p></div>
+      </div>
+      <div class="take"><span class="bulb">💡</span><p><b>Progresul se păstrează în acest browser.</b> Ca să-l muți pe alt dispozitiv sau să-l trimiți profesorului, deschide „Parcursul meu” și copiază codul.</p><a class="btn alt" href="#parcurs">Parcursul meu</a></div>
+    </section>
+    <p class="small muted" style="margin-top:24px">Textul, întrebările și problemele sunt originale, redactate pe baza programei și a manualului oficial: <a href="${M.manualUrl}">${esc(M.sursa)}</a>.</p>
+  </div>`;
+  const n = document.getElementById("nume"), c = document.getElementById("clasa");
+  n.oninput = () => { P.nume = n.value; salveaza(); }; c.oninput = () => { P.clasa = c.value; salveaza(); };
+  view.querySelectorAll(".gc").forEach((b) => b.onclick = () => document.getElementById("cap-" + b.dataset.cap).scrollIntoView({ behavior: "smooth" }));
+  porneste(document.getElementById("heroCanvas"), "hero");
+  view.querySelectorAll("canvas[data-art]").forEach((cv) => { try { window.SIMS.arta(cv, cv.dataset.art, cv.dataset.k); } catch (e) {} });
+}
+function sectiuneCapitol(c) {
+  const ci = capInfo(c);
+  const carduri = c.teme.map((t, j) => {
+    const art = ci.arta[j % ci.arta.length];
+    if (c.gata && t.id) {
+      const p = progresTema(t.id), d = M.teme[t.id];
+      return `<a class="lc tema-card" href="#tema-${t.id}" style="--k:${ci.k}"><div class="art"><canvas data-art="${art}" data-k="${ci.k}" width="320" height="180" aria-hidden="true"></canvas><span class="no"><small>TEMA</small><b>${t.nr}</b></span>${p >= 100 ? '<span class="st ok">✓ gata</span>' : p ? `<span class="st">${p}%</span>` : ""}</div>
+        <div class="cb"><span class="meta">Capitolul ${c.nr} · manual p. ${t.p}</span><h3>${esc(t.titlu)}</h3><p>${d.intrebari.length} întrebări · ${d.probleme.length} probleme${d.lab ? " · laborator" : ""}</p><div class="prg">${bara(p)}<span>${p}%</span></div></div></a>`;
+    }
+    return `<div class="lc tema-card off" style="--k:${ci.k}"><div class="art"><canvas data-art="${art}" data-k="${ci.k}" width="320" height="180" aria-hidden="true"></canvas><span class="no"><small>TEMA</small><b>${t.nr}</b></span><span class="st">în pregătire</span></div>
+      <div class="cb"><span class="meta">Capitolul ${c.nr}</span><h3>${esc(t.titlu)}</h3></div></div>`;
+  }).join("");
+  const extra = (c.extra || []).map((x, j) => {
+    const r = P.teste[x.id], pg = M.pagini[x.id], lab = pg && pg.lab && P.lab[pg.lab];
+    const st = r ? `<span class="st ok">${fmt(r.best, 1)} / ${r.max} p</span>` : lab && lab.gata ? '<span class="st ok">✓ realizată</span>' : "";
+    const desc = pg && pg.tip === "rezumat" ? "Cartonașe, formule și autoevaluare" : pg && pg.tip === "evaluare" ? `${pg.timp} min · 25 de puncte` : "Pendulul ca instrument de măsură";
+    return `<a class="lc tema-card" href="#${x.id}" style="--k:var(--orange)"><div class="art"><canvas data-art="${(ci.extra || [])[j] || "rezumat"}" data-k="${ci.k}" width="320" height="180" aria-hidden="true"></canvas>${st}</div>
+      <div class="cb"><span class="meta" style="color:var(--orange)">Capitolul ${c.nr} · p. ${x.p}</span><h3>${esc(x.titlu)}</h3><p>${desc}</p></div></a>`;
+  }).join("");
+  return `<section class="sec cap" id="cap-${c.id}"><div class="fbar"><div class="badge"><b style="background:${ci.k}">Capitolul ${c.nr}</b><span style="font-size:20px;font-weight:800;color:var(--ink)">${esc(c.titlu)}</span></div>${c.gata ? "" : '<span class="tag">în pregătire</span>'}</div>
+    <div class="grid">${carduri}${extra}</div></section>`;
+}
+
+/* ---------- Pagina temei ---------- */
+function paginaTema(id) {
+  const m = temaMeta(id), d = M.teme[id];
+  if (!m || !d) { paginaAcasa(); return; }
+  const lista = toateTemele(), i = lista.findIndex((t) => t.id === id);
+  const prev = lista[i - 1], next = lista[i + 1];
+  const sect = [["s-invata", "Învață", ""], d.lab && ["s-lab", "Laborator", ""], ["s-intrebari", "Întrebări", d.intrebari.length], ["s-probleme", "Probleme", d.probleme.length]].filter(Boolean);
+  view.innerHTML = bandaSus({
+    crumb: `Capitolul ${m.cap.nr}. ${esc(m.cap.titlu)}`,
+    h1: `${m.tema.nr}. <span class="gtext">${esc(m.tema.titlu)}</span>`,
+    chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. ${m.tema.p}</a><span class="chip">${d.intrebari.length} întrebări</span><span class="chip">${d.probleme.length} probleme</span>${d.lab ? '<span class="chip">lucrare de laborator</span>' : ""}`,
+    tabs: `<nav class="tabs" role="tablist">${sect.map(([s, t, n], j) => `<button role="tab" data-tab="${s}" class="${j ? "" : "on"}">${t}${n ? `<b>${n}</b>` : ""}</button>`).join("")}</nav>`,
+    tile: tileProgres(progresTema(id))
+  }) + `
+  <div class="w band">
+  <section class="pan" id="s-invata">
+    <div class="card"><p class="lead">${d.intro}</p></div>
+    ${d.invata.map(bloc).join("")}
+  </section>
+  ${d.lab ? `<section class="pan" id="s-lab" hidden><div class="card"><span class="lbl" style="background:var(--orange)">Laborator virtual</span><h3 style="margin-top:10px">${esc(d.lab.titlu)}</h3><p class="txt"><b>Scopul lucrării:</b> ${esc(d.lab.scop)}</p></div><div class="sim-mount" data-sim="${d.lab.nume}"></div></section>` : ""}
+  <section class="pan" id="s-intrebari" hidden><div class="sh"><div><div class="kick">Exersează</div><h2>Întrebări</h2><p>Răspunde și apasă „Verifică”. Poți încerca de câte ori vrei.</p></div></div><div class="items">${d.intrebari.map((q, k) => itemHTML(q, k, id)).join("")}</div></section>
+  <section class="pan" id="s-probleme" hidden><div class="sh"><div><div class="kick">Rezolvă</div><h2>Probleme</h2><p>Scrie rezultatul numeric în unitatea indicată (poți folosi virgula: 0,5). Nivel: <span class="nivel n1">ușor</span> <span class="nivel n2">mediu</span> <span class="nivel n3">avansat</span></p></div></div><div class="items">${d.probleme.map((p, k) => problemaHTML(p, k, id)).join("")}</div></section>
+  <div class="navb">
+    ${prev ? `<a class="btn alt" href="#tema-${prev.id}">← ${prev.nr} ${esc(prev.titlu)}</a>` : "<span></span>"}
+    ${next ? `<a class="btn primary" href="#tema-${next.id}">${next.nr} ${esc(next.titlu)} →</a>` : (m.cap.extra ? `<a class="btn primary" href="#${m.cap.extra[0].id}">Rezumatul capitolului →</a>` : "")}
+  </div></div>`;
+  const tabs = [...view.querySelectorAll("[data-tab]")];
+  tabs.forEach((b) => b.onclick = () => {
+    tabs.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); document.getElementById(x.dataset.tab).hidden = x !== b; });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  view.querySelectorAll(".sim-mount").forEach((el) => porneste(el, el.dataset.sim, { gata: () => actualizeazaPct(id) }));
+  d.intrebari.forEach((q) => leagaItem(view.querySelector(`[data-item="${id}:${q.id}"]`), q, id + ":" + q.id, () => actualizeazaPct(id)));
+  d.probleme.forEach((p) => leagaProblema(view.querySelector(`[data-item="${id}:${p.id}"]`), p, id + ":" + p.id, () => actualizeazaPct(id)));
+  P.vazut[id] = Date.now(); salveaza();
+}
+function actualizeazaPct(id) {
+  const t = document.getElementById("pct"); if (t) t.textContent = progresTema(id) + "%";
+}
+const ETICH = { def: "Definiție", ret: "Reține", ist: "Din istorie", exp: "Experiment", ext: "Extindere" };
+function titluBox(b) {             // eticheta colorată + titlul, fără repetări („Reține Reține”)
+  const e = ETICH[b.t], t = b.titlu || "", n = norm(t), ne = norm(e);
+  if (!t || n === ne || n.startsWith(ne.slice(0, 6))) {
+    const rest = t.includes(":") ? t.slice(t.indexOf(":") + 1).trim() : "";
+    return `<span class="lbl">${esc(rest ? e : t || e)}</span>${rest ? " " + esc(rest) : ""}`;
+  }
+  return `<span class="lbl">${e}</span> ${esc(t)}`;
+}
+function bloc(b) {
+  switch (b.t) {
+    case "p": return `<div class="card"><p class="txt">${b.h}</p></div>`;
+    case "def": case "ret": case "ist": case "exp": case "ext":
+      return `<div class="box ${b.t}"><h4>${titluBox(b)}</h4>${b.h}</div>`;
+    case "formula": return `<div class="formula">${b.h}</div>`;
+    case "sim": return `<div class="sim-mount" data-sim="${b.nume}"></div>`;
+    case "concepte": return `<div class="card"><h3>Concepte studiate</h3><div class="concepte">${b.lista.map((c) => `<span>${esc(c)}</span>`).join("")}</div></div>`;
+    case "exemplu": return `<div class="box"><h4><span class="lbl" style="background:var(--navy)">${esc(b.titlu || "Exemplu rezolvat")}</span></h4><p style="margin:0">${b.enunt}</p>${rezHTML(b)}</div>`;
+    default: return "";
+  }
+}
+function rezHTML(r) {                     // tabelul Se dă / SI / Rezolvare
+  return `<div class="rez"><div><h5>Se dă:</h5>${r.seDa.map((x) => `<p>${x}</p>`).join("")}</div><div><h5>SI:</h5>${r.si.map((x) => `<p>${x}</p>`).join("")}</div><div><h5>Rezolvare:</h5>${r.pasi.map((x) => `<p>${x}</p>`).join("")}<p><b>Răspuns: ${esc(r.r)}</b></p></div></div>`;
+}
+
+/* ---------- Întrebări ---------- */
+function itemHTML(q, k, id) {
+  const cheie = id + ":" + q.id, st = P.itemi[cheie], nm = "n" + id + q.id;
+  let corp = "";
+  if (q.tip === "unic" || q.tip === "mult") corp = q.opt.map((o, j) => `<label class="opt"><input type="${q.tip === "unic" ? "radio" : "checkbox"}" name="${nm}" value="${j}"><span>${o}</span></label>`).join("");
+  else if (q.tip === "af") corp = `<div class="af"><label><input type="radio" name="${nm}" value="1">Adevărat</label><label><input type="radio" name="${nm}" value="0">Fals</label></div>`;
+  else if (q.tip === "comp") corp = `<input class="inp w" aria-label="Răspunsul tău" autocomplete="off">`;
+  else if (q.tip === "pot") corp = `<div class="pot">${q.st.map((s, j) => `<div><span>${s}</span><select class="inp" data-j="${j}"><option value="">alege…</option>${q.dr.map((d, z) => `<option value="${z}">${d}</option>`).join("")}</select></div>`).join("")}</div>`;
+  return `<div class="item" data-item="${cheie}"><div class="q"><span class="num">${k + 1}</span><div>${q.text}${st && st.ok ? ' <span class="tag ok">rezolvat</span>' : ""}</div></div>${corp}
+    <div class="acts"><button class="btn primary" data-a="v">Verifică</button></div><div class="fbk" aria-live="polite"></div>
+    <div class="expl prof-only">Răspuns: ${raspunsText(q)}</div></div>`;
+}
+function raspunsText(q) {
+  if (q.tip === "unic") return q.opt[q.c];
+  if (q.tip === "mult") return q.c.map((j) => q.opt[j]).join("; ");
+  if (q.tip === "af") return q.c ? "Adevărat" : "Fals";
+  if (q.tip === "comp") return esc(q.c[0]);
+  if (q.tip === "pot") return q.st.map((s, j) => s + " → " + q.dr[q.c[j]]).join("; ");
+  return "";
+}
+function evalueaza(el, q) {               // întoarce true/false sau null (nimic completat)
+  if (q.tip === "unic") { const r = el.querySelector("input:checked"); return r ? +r.value === q.c : null; }
+  if (q.tip === "mult") { const v = [...el.querySelectorAll("input:checked")].map((x) => +x.value).sort(); return v.length ? v.join() === [...q.c].sort().join() : null; }
+  if (q.tip === "af") { const r = el.querySelector("input:checked"); return r ? (r.value === "1") === q.c : null; }
+  if (q.tip === "comp") {
+    const v = el.querySelector("input").value; if (!v.trim()) return null;
+    return q.num ? q.c.some((c) => aproape(num(v), c, 0.001)) : q.c.map(norm).includes(norm(v));
+  }
+  if (q.tip === "pot") {
+    const s = [...el.querySelectorAll("select")]; if (s.some((x) => x.value === "")) return null;
+    let ok = true; s.forEach((x, j) => { const b = +x.value === q.c[j]; x.style.borderColor = b ? "var(--ok)" : "var(--bad)"; ok = ok && b; }); return ok;
+  }
+  return null;
+}
+function leagaItem(el, q, cheie, dupa) {
+  if (!el) return;
+  let gres = 0;
+  const fb = el.querySelector(".fbk");
+  el.querySelector('[data-a="v"]').onclick = () => {
+    const r = evalueaza(el, q);
+    if (r === null) { fb.className = "fbk"; fb.textContent = "Completează răspunsul mai întâi."; return; }
+    marcheaza(cheie, r);
+    el.classList.toggle("ok", r); el.classList.toggle("bad", !r);
+    if (r) { fb.className = "fbk ok"; fb.innerHTML = "Corect!" + (q.ex ? `<div class="expl">${q.ex}</div>` : ""); }
+    else {
+      gres++; fb.className = "fbk bad";
+      fb.innerHTML = gres >= 3 ? `Răspunsul corect: ${raspunsText(q)}${q.ex ? `<div class="expl">${q.ex}</div>` : ""}` : `Nu este corect. Mai încearcă${gres === 2 ? " (după încă o încercare îți arăt răspunsul)" : ""}.`;
+    }
+    dupa && dupa();
+  };
+}
+
+/* ---------- Probleme ---------- */
+const NIV = ["", "ușor", "mediu", "avansat"];
+function problemaHTML(p, k, id) {
+  const cheie = id + ":" + p.id, st = P.itemi[cheie];
+  return `<div class="item" data-item="${cheie}"><div class="q"><span class="num">${k + 1}</span><div><span class="nivel n${p.nivel}">${NIV[p.nivel]}</span>${st && st.ok ? ' <span class="tag ok">rezolvat</span>' : ""}<div style="font-weight:500;margin-top:6px">${p.text}</div></div></div>
+    ${p.cer.map((c, j) => `<div class="cer"><span class="lab">${c.l} =</span><input class="inp" inputmode="decimal" autocomplete="off" data-j="${j}" aria-label="${c.l.replace(/<[^>]+>/g, "")}"><span>${c.u}</span><span class="st"></span></div>`).join("")}
+    <div class="acts"><button class="btn primary" data-a="v">Verifică</button><button class="btn alt" data-a="i">Indiciu</button><button class="btn alt" data-a="r" ${prof() ? "" : "disabled"}>Rezolvarea completă</button></div>
+    <div class="fbk" aria-live="polite"></div><div class="hint" hidden>${p.indiciu || ""}</div><div class="rz" hidden>${rezHTML(p.rez)}</div></div>`;
+}
+function leagaProblema(el, p, cheie, dupa) {
+  if (!el) return;
+  const fb = el.querySelector(".fbk"), bR = el.querySelector('[data-a="r"]');
+  el.querySelector('[data-a="i"]').onclick = () => { const h = el.querySelector(".hint"); h.hidden = !h.hidden; };
+  bR.onclick = () => { const r = el.querySelector(".rz"); r.hidden = !r.hidden; };
+  el.querySelector('[data-a="v"]').onclick = () => {
+    const inp = [...el.querySelectorAll(".cer input")];
+    if (inp.some((x) => !x.value.trim())) { fb.className = "fbk"; fb.textContent = "Completează toate rezultatele."; return; }
+    let ok = true;
+    inp.forEach((x, j) => {
+      const c = p.cer[j], b = aproape(num(x.value), c.v, c.tol || 0.02), s = x.parentNode.querySelector(".st");
+      s.textContent = b ? "✓" : "✗"; s.className = "st " + (b ? "ok" : "bad"); ok = ok && b;
+    });
+    marcheaza(cheie, ok); bR.disabled = false;
+    el.classList.toggle("ok", ok); el.classList.toggle("bad", !ok);
+    fb.className = "fbk " + (ok ? "ok" : "bad");
+    fb.textContent = ok ? "Corect! Compară-ți rezolvarea cu cea completă." : "Unele rezultate nu sunt corecte. Verifică transformările în SI și calculele, apoi încearcă din nou.";
+    dupa && dupa();
+  };
+}
+
+/* ---------- Rezumat ---------- */
+function paginaRezumat(h, p) {
+  const ch = P.check[h] || [];
+  view.innerHTML = bandaSus({ crumb: "Capitolul I", h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. 19–20</a><span class="chip">${p.cartonase.length} cartonașe</span><span class="chip">${p.formule.length} formule</span>` }) + `
+  <div class="w band pan">
+    <div class="sh"><div><div class="kick">Repetă</div><h2>Concepte-cheie</h2><p>Gândește-te la definiție, apoi apasă pe cartonaș ca să te verifici.</p></div></div>
+    <div class="cards">${p.cartonase.map(([a, b], j) => `<button class="flip" data-j="${j}"><b>${esc(a)}</b><span class="d" hidden>${esc(b)}</span><span class="small muted c">apasă pentru definiție</span></button>`).join("")}</div>
+    <div class="sh"><div><div class="kick">Formule</div><h2>Formulele capitolului</h2></div></div>
+    <div class="scroll"><table class="tab" style="max-width:760px"><thead><tr><th>Mărimea</th><th>Formula</th><th>Unitatea SI</th></tr></thead><tbody>${p.formule.map((f) => `<tr><td>${esc(f[0])}</td><td><b>${esc(f[1])}</b></td><td>${esc(f[2])}</td></tr>`).join("")}</tbody></table></div>
+    <div class="sh"><div><div class="kick">Autoevaluare</div><h2>Ce știu să fac</h2><p>Bifează ce poți face acum. Ce rămâne nebifat recitește în tema respectivă.</p></div></div>
+    <div>${p.obiective.map((o, j) => `<label class="check"><input type="checkbox" data-j="${j}" ${ch[j] ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}</div>
+    <div class="navb"><a class="btn alt" href="#tema-1-4">← 1.4 Unde sonore</a><a class="btn primary" href="#c1-evaluare">Treci la evaluarea sumativă →</a></div>
+  </div>`;
+  view.querySelectorAll(".flip").forEach((b) => b.onclick = () => { const o = b.classList.toggle("open"); b.querySelector(".d").hidden = !o; b.querySelector(".c").hidden = o; });
+  view.querySelectorAll(".check input").forEach((x) => x.onchange = () => { (P.check[h] = P.check[h] || [])[+x.dataset.j] = x.checked; salveaza(); });
+}
+
+/* ---------- Evaluare sumativă ---------- */
+function paginaEvaluare(h, p) {
+  const max = p.itemi.reduce((s, it) => s + it.pct, 0), r = P.teste[h];
+  view.innerHTML = bandaSus({ crumb: "Capitolul I", h1: `<span class="gtext">${esc(p.titlu)}</span>`,
+    chips: `<span class="chip k">Timp recomandat: ${p.timp} min</span><span class="chip">${p.itemi.length} itemi · ${max} puncte</span>${r ? `<span class="chip">Cel mai bun rezultat: ${fmt(r.best, 1)} / ${max} p</span>` : ""}`,
+    tile: `<div class="ltile"><small>TIMP</small><strong id="ceas" style="font-size:34px;padding:6px 0">${p.timp}:00</strong><em>RĂMAS</em></div>` }) + `
+  <div class="w band"><div class="items" id="ev">${p.itemi.map((it, k) => evItemHTML(it, k)).join("")}</div>
+    <div class="acts" style="margin-top:20px"><button class="btn warm" id="preda">Predă lucrarea</button><button class="btn alt" id="reia" hidden>Reia testul</button></div>
+    <div id="scor"></div></div>`;
+  const t0 = Date.now(), ceas = document.getElementById("ceas");
+  const iv = setInterval(() => { const s = Math.max(0, p.timp * 60 - Math.floor((Date.now() - t0) / 1000)); ceas.textContent = s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "timpul a expirat"; }, 1000);
+  opriri.push(() => clearInterval(iv));
+  document.getElementById("preda").onclick = () => {
+    let tot = 0;
+    p.itemi.forEach((it) => { tot += corecteazaEv(view.querySelector(`[data-ev="${it.id}"]`), it); });
+    tot = Math.round(tot * 10) / 10;
+    clearInterval(iv);
+    if (!prof()) { const v = P.teste[h] || { best: 0 }; P.teste[h] = { best: Math.max(v.best, tot), last: tot, max, t: Date.now() }; salveaza(); }
+    document.getElementById("scor").innerHTML = `<div class="scor"><b>${fmt(tot, 1)} / ${max}</b><div style="font-weight:700">puncte acumulate (${Math.round(100 * tot / max)}%).<br><span class="small" style="color:#d3e0f8">Sub fiecare item vezi răspunsurile corecte și rezolvările.</span></div></div>`;
+    document.getElementById("preda").hidden = true; document.getElementById("reia").hidden = false;
+    view.querySelectorAll("#ev input, #ev select").forEach((x) => x.disabled = true);
+  };
+  document.getElementById("reia").onclick = () => ruta();
+}
+function evItemHTML(it, k) {
+  let corp = "";
+  if (it.tip === "multicomp") corp = it.rand.map((r, j) => `<div class="cer"><span>${String.fromCharCode(97 + j)})</span><span style="flex:1 1 16em">${r.text}</span><input class="inp w" data-j="${j}" autocomplete="off"><span class="st"></span></div>`).join("");
+  if (it.tip === "multiaf") corp = it.rand.map((r, j) => `<div class="cer"><span>${String.fromCharCode(97 + j)})</span><span style="flex:1 1 16em">${r.text}</span><select class="inp" data-j="${j}"><option value="">A / F</option><option value="1">A</option><option value="0">F</option></select><span class="st"></span></div>`).join("");
+  if (it.tip === "pot") corp = `<div class="pot">${it.st.map((s, j) => `<div><span>${s}</span><select class="inp" data-j="${j}"><option value="">alege…</option>${it.dr.map((d, z) => `<option value="${z}">${d}</option>`).join("")}</select><span class="st"></span></div>`).join("")}</div>`;
+  if (it.tip === "prob") corp = it.cer.map((c, j) => `<div class="cer"><span class="lab">${c.l} =</span><input class="inp" inputmode="decimal" data-j="${j}" autocomplete="off"><span>${c.u}</span><span class="st"></span></div>`).join("") + `<p class="small muted">Rezolvă pe caiet, în formatul Se dă / SI / Rezolvare, și scrie aici rezultatele.</p>`;
+  return `<div class="item" data-ev="${it.id}"><div class="q"><span class="num">${k + 1}</span><div>${it.text}</div><span class="pts">${it.pct} p</span></div>${corp}<div class="fbk" aria-live="polite"></div></div>`;
+}
+function corecteazaEv(el, it) {
+  let pct = 0;
+  const marc = (x, b) => { const s = x.parentNode.querySelector(".st"); if (s) { s.textContent = b ? "✓" : "✗"; s.className = "st " + (b ? "ok" : "bad"); } };
+  if (it.tip === "multicomp") el.querySelectorAll("input").forEach((x, j) => { const b = it.rand[j].c.map(norm).includes(norm(x.value)); marc(x, b); if (b) pct += it.pct / it.rand.length; });
+  if (it.tip === "multiaf") el.querySelectorAll("select").forEach((x, j) => { const b = x.value !== "" && (x.value === "1") === it.rand[j].c; marc(x, b); if (b) pct += it.pct / it.rand.length; });
+  if (it.tip === "pot") el.querySelectorAll("select").forEach((x, j) => { const b = +x.value === it.c[j] && x.value !== ""; marc(x, b); if (b) pct += it.pct / it.st.length; });
+  if (it.tip === "prob") el.querySelectorAll("input").forEach((x, j) => { const c = it.cer[j], b = aproape(num(x.value), c.v, c.tol || 0.02); marc(x, b); if (b) pct += c.p; });
+  const fb = el.querySelector(".fbk");
+  let corect = "";
+  if (it.tip === "multicomp") corect = it.rand.map((r, j) => `${String.fromCharCode(97 + j)}) ${esc(r.c[0])}`).join("; ");
+  if (it.tip === "multiaf") corect = it.rand.map((r, j) => `${String.fromCharCode(97 + j)}) ${r.c ? "A" : "F"}`).join("; ");
+  if (it.tip === "pot") corect = it.st.map((s, j) => `${s} → ${it.dr[it.c[j]]}`).join("; ");
+  fb.innerHTML = `<span class="tag ${pct >= it.pct - 1e-9 ? "ok" : ""}">${fmt(pct, 1)} / ${it.pct} p</span>` + (it.tip === "prob" ? rezHTML(it.rez) : `<div class="expl">Corect: ${corect}</div>`);
+  el.classList.toggle("ok", pct >= it.pct - 1e-9);
+  return pct;
+}
+
+/* ---------- Laborator de extindere ---------- */
+function paginaLab(h, p) {
+  view.innerHTML = bandaSus({ crumb: "Capitolul I", h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. 22</a><span class="chip">laborator virtual</span>` }) + `
+  <div class="w band pan"><div class="card"><span class="lbl" style="background:var(--orange)">Scopul lucrării</span><p class="lead" style="margin-top:10px">${esc(p.scop)}</p></div><div class="box def"><h4><span class="lbl">Considerații teoretice</span></h4>${p.teorie}</div><div class="sim-mount" data-sim="${p.lab}"></div></div>`;
+  view.querySelectorAll(".sim-mount").forEach((el) => porneste(el, el.dataset.sim, {}));
+}
+
+/* ---------- Parcursul meu ---------- */
+function paginaParcurs() {
+  const teme = toateTemele();
+  const medie = teme.length ? Math.round(teme.reduce((s, t) => s + progresTema(t.id), 0) / teme.length) : 0;
+  const ev = Object.entries(M.pagini).filter(([, p]) => p.tip === "evaluare");
+  const labs = [...teme.filter((t) => M.teme[t.id].lab).map((t) => [M.teme[t.id].lab.nume, M.teme[t.id].lab.titlu]), ...Object.values(M.pagini).filter((p) => p.tip === "lab").map((p) => [p.lab, p.titlu])];
+  view.innerHTML = bandaSus({ crumb: "Progres", h1: `Parcursul <span class="gtext">meu</span>`,
+    p: esc(P.nume || "Elev") + (P.clasa ? ", clasa " + esc(P.clasa) : "") + ". Progresul se păstrează doar în acest browser.",
+    tile: tileProgres(medie, "DIN TEME") }) + `
+  <div class="w band pan">
+    <div class="card"><h3>Teme</h3>
+    ${teme.map((t) => { const p = progresTema(t.id); return `<div class="prow"><a href="#tema-${t.id}">${t.nr}. ${esc(t.titlu)}</a>${bara(p)}<b>${p}%</b></div>`; }).join("")}</div>
+    <div class="two">
+      <div class="card"><h3>Evaluări sumative</h3>
+      ${ev.map(([k, p]) => { const r = P.teste[k]; return `<div class="prow"><a href="#${k}">${esc(p.titlu)}</a><span>${r ? `cel mai bun: <b>${fmt(r.best, 1)} / ${r.max} p</b>` : '<span class="tag">nepredată</span>'}</span><span></span></div>`; }).join("")}</div>
+      <div class="card"><h3>Lucrări de laborator</h3>
+      ${labs.map(([k, t]) => `<div class="prow"><span>${esc(t)}</span><span>${P.lab[k] && P.lab[k].gata ? '<span class="tag ok">realizată</span>' : '<span class="tag">nerealizată</span>'}</span><span></span></div>`).join("")}</div>
+    </div>
+    <div class="two">
+      <div class="card"><h3>Mută progresul pe alt dispozitiv</h3>
+        <p class="muted small" style="margin-top:0">Copiază codul și lipește-l pe alt dispozitiv sau trimite-l profesorului.</p>
+        <div class="codebox" id="cod"></div><div class="acts"><button class="btn primary" id="copiaza">Copiază codul</button><span id="cmsg" class="small muted"></span></div></div>
+      <div class="card"><h3>Încarcă un cod</h3>
+        <textarea id="imp" placeholder="Lipește aici codul care începe cu FIZ8:" aria-label="Codul de progres"></textarea>
+        <div class="acts"><button class="btn alt" id="incarca">Încarcă progresul</button><span id="imsg" class="small"></span></div></div>
+    </div>
+    <div class="card"><h3>Începe de la zero</h3><p class="muted small" style="margin-top:0">Șterge răspunsurile, rezultatele testelor și laboratoarele salvate în acest browser.</p><button class="btn alt" id="sterge">Șterge tot progresul</button></div>
+  </div>
+  <dialog id="dlg"><div class="dh">Ștergi tot progresul?</div><div class="db"><p class="muted">Răspunsurile, rezultatele testelor și laboratoarele salvate în acest browser se pierd.</p><div class="acts"><button class="btn warm" id="da">Șterge</button><button class="btn alt" id="nu">Renunță</button></div></div></dialog>`;
+  const cod = "FIZ8:" + btoa(unescape(encodeURIComponent(JSON.stringify(P))));
+  document.getElementById("cod").textContent = cod;
+  document.getElementById("copiaza").onclick = () => {
+    const m = document.getElementById("cmsg");
+    navigator.clipboard.writeText(cod).then(() => m.textContent = "Codul a fost copiat.", () => m.textContent = "Selectează codul și copiază-l manual.");
+  };
+  document.getElementById("incarca").onclick = () => {
+    const m = document.getElementById("imsg");
+    try {
+      const t = document.getElementById("imp").value.trim().replace(/^FIZ8:/, "");
+      const d = JSON.parse(decodeURIComponent(escape(atob(t))));
+      if (!d || d.v !== 1) throw 0;
+      P = Object.assign(gol(), d); salveaza(); m.textContent = "Progresul a fost încărcat."; m.className = "small fbk ok"; setTimeout(ruta, 700);
+    } catch (e) { m.textContent = "Codul nu este valid."; m.className = "small fbk bad"; }
+  };
+  const dlg = document.getElementById("dlg");
+  document.getElementById("sterge").onclick = () => dlg.showModal();
+  document.getElementById("nu").onclick = () => dlg.close();
+  document.getElementById("da").onclick = () => { P = gol(); salveaza(); dlg.close(); ruta(); };
+}
+
+/* ---------- Regim profesor ---------- */
+function regimProfesor(on) {
+  document.body.classList.toggle("prof-on", on);
+  try { on ? sessionStorage.setItem("fiz8-prof", "1") : sessionStorage.removeItem("fiz8-prof"); } catch (e) {}
+  document.querySelector("#btnProf span").textContent = on ? "Ieși din regim" : "Regim profesor";
+  ruta();
+}
+{
+  const b = document.getElementById("btnProf"), d = document.getElementById("dlgProf"), pin = document.getElementById("pin"), msg = document.getElementById("pinMsg");
+  b.onclick = () => { if (prof()) regimProfesor(false); else { pin.value = ""; msg.textContent = ""; d.showModal(); } };
+  document.getElementById("pinNu").onclick = () => d.close();
+  document.getElementById("formPin").onsubmit = (e) => {
+    e.preventDefault();
+    if (pin.value.trim() === M.pin) { d.close(); regimProfesor(true); } else msg.textContent = "PIN greșit.";
+  };
+  try { if (sessionStorage.getItem("fiz8-prof") === "1") { document.body.classList.add("prof-on"); b.querySelector("span").textContent = "Ieși din regim"; } } catch (e) {}
+}
+
+/* ---------- Zi / noapte, căutare, săgeata „sus” ---------- */
+{
+  const r = document.documentElement;
+  document.getElementById("themeBtn").onclick = () => {
+    const intunecat = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    r.dataset.theme = intunecat ? "light" : "dark";
+    try { localStorage.setItem("fiz8-tema", r.dataset.theme); } catch (e) {}
+  };
+  const inp = document.getElementById("cauta"), res = document.getElementById("hres");
+  const index = [...M.capitole.flatMap((c) => c.teme.filter((t) => t.id && M.teme[t.id]).map((t) => ({ h: "#tema-" + t.id, t: t.nr + ". " + t.titlu, s: "Capitolul " + c.nr, txt: norm(t.titlu + " " + M.teme[t.id].intro.replace(/<[^>]+>/g, "")) }))),
+    ...M.capitole.flatMap((c) => (c.extra || []).map((x) => ({ h: "#" + x.id, t: x.titlu, s: "Capitolul " + c.nr, txt: norm(x.titlu) })))];
+  inp.oninput = () => {
+    const q = norm(inp.value);
+    if (q.length < 2) { res.classList.add("hide"); return; }
+    const g = index.filter((x) => x.txt.includes(q) || norm(x.t).includes(q)).slice(0, 6);
+    res.innerHTML = g.length ? g.map((x) => `<a href="${x.h}">${esc(x.t)}<small>${x.s}</small></a>`).join("") : '<span class="small muted" style="padding:8px 10px">Nicio temă găsită.</span>';
+    res.classList.remove("hide");
+  };
+  res.onclick = () => { res.classList.add("hide"); inp.value = ""; };
+  inp.onblur = () => setTimeout(() => res.classList.add("hide"), 200);
+  const sus = document.getElementById("totop");
+  window.addEventListener("scroll", () => sus.classList.toggle("on", window.scrollY > 400), { passive: true });
+  sus.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+window.addEventListener("hashchange", ruta);
+ruta();
+}

@@ -66,6 +66,19 @@ function deseneazaPendul(x, C, px, py, lpx, th, r = 13) {
   return [bx, by];
 }
 
+/* Tragerea corpului cu cursorul (mouse, creion sau deget).
+   fn.start(x, y) întoarce true dacă tragerea începe; fn.muta(x, y); fn.lasa(). Coordonatele sunt în unitățile pânzei. */
+function tragere(P, fn) {
+  const c = P.c; c.classList.add("trage");
+  const pct = (e) => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * P.w / r.width, (e.clientY - r.top) * P.h / r.height]; };
+  let activ = false;
+  c.addEventListener("pointerdown", (e) => { const [x, y] = pct(e); if (fn.start(x, y) === false) return; activ = true; c.classList.add("tras"); c.setPointerCapture(e.pointerId); fn.muta(x, y); e.preventDefault(); });
+  c.addEventListener("pointermove", (e) => { if (activ) fn.muta(...pct(e)); });
+  const gata = () => { if (!activ) return; activ = false; c.classList.remove("tras"); fn.lasa(); };
+  c.addEventListener("pointerup", gata); c.addEventListener("pointercancel", gata);
+}
+function indemn(box, t) { const p = document.createElement("p"); p.className = "indemn"; p.textContent = t; box.querySelector("h4").after(p); }
+
 const S = {};
 
 
@@ -170,10 +183,10 @@ S.pendul = (el) => {
   const G2 = panza(rand, 460, 330, "Graficul elongației în funcție de timp, desenat în timp ce pendulul oscilează");
   box.insertAdjacentHTML("beforeend", `<p class="small muted leg"><span class="lk" style="--c:#8ea3c4"></span>linia punctată: poziția de echilibru O &nbsp; <span class="lk" style="--c:#5ad1ef"></span>amplitudinea <i>A</i> &nbsp; <span class="lk" style="--c:#ff9a4d"></span>elongația <i>x</i></p>`);
   const ctl = controale(box, `<label>Lungimea firului, <i>l</i> <input type="range" min="0.25" max="1.5" step="0.05" value="1" data-k="l"> <span data-v="l"></span></label>
-    <label>Abaterea inițială <input type="range" min="4" max="20" step="1" value="12" data-k="a"> <span data-v="a"></span></label>
+    <label>Abaterea inițială <input type="range" min="2" max="20" step="1" value="12" data-k="a"> <span data-v="a"></span></label>
     <button class="btn alt" data-k="p">Pauză</button>`);
   const R = afisaj(box, [["T", "Perioada <i>T</i>"], ["nu", "Frecvența 𝜈"], ["A", "Amplitudinea <i>A</i>"], ["x", "Elongația <i>x</i>"], ["n", "Oscilații complete <i>N</i>"]]);
-  let l = 1, Ag = 12, t = 0, merge = true, ist = [];
+  let l = 1, Ag = 12, t = 0, merge = true, ist = [], sg = 1, tras = null;
   const upd = () => {
     l = +ctl.querySelector('[data-k="l"]').value; Ag = +ctl.querySelector('[data-k="a"]').value;
     ctl.querySelector('[data-v="l"]').textContent = fmt(l, 2) + " m";
@@ -181,7 +194,18 @@ S.pendul = (el) => {
     t = 0; ist = [];
   };
   ctl.querySelectorAll("input").forEach((i) => i.oninput = upd); upd();
-  ctl.querySelector('[data-k="p"]').onclick = (e) => { merge = !merge; e.target.textContent = merge ? "Pauză" : "Continuă"; };
+  const bP = ctl.querySelector('[data-k="p"]'), slA = ctl.querySelector('[data-k="a"]');
+  bP.onclick = () => { merge = !merge; bP.textContent = merge ? "Pauză" : "Continuă"; };
+  indemn(box, "Trage bila cu cursorul într-o parte și las-o liberă: pendulul pornește din poziția aleasă.");
+  const MAXA = 20 * Math.PI / 180;
+  tragere(P, {
+    start: (x, y) => y > 18,
+    muta: (x, y) => {
+      tras = Math.max(-MAXA, Math.min(MAXA, Math.atan2(x - 180, y - 18)));
+      slA.value = Math.max(2, Math.round(Math.abs(tras) * 180 / Math.PI)); ctl.querySelector('[data-v="a"]').textContent = slA.value + "°";
+    },
+    lasa: () => { Ag = +slA.value; sg = tras < 0 ? -1 : 1; tras = null; t = 0; ist = []; merge = true; bP.textContent = "Pauză"; }
+  });
   const sc = 170;                                         // pixeli pe metru: firul de 1,5 m încape
   const it = (x, s, px, py, c, al = "left", m = 15) => text(x, s, px, py, c, al, `italic 600 ${m}px 'Times New Roman', serif`);
   /* sageată orizontală cu vârfuri la ambele capete */
@@ -190,8 +214,8 @@ S.pendul = (el) => {
     for (const [a, d] of [[x1, 1], [x2, -1]]) { x.fillStyle = c; x.beginPath(); x.moveTo(a, y); x.lineTo(a + 7 * d, y - 4); x.lineTo(a + 7 * d, y + 4); x.fill(); }
   };
   return bucla(P.c, (dt) => {
-    if (merge) t += dt;
-    const T = PI2 * Math.sqrt(l / G), A = Ag * Math.PI / 180, th = A * Math.cos(PI2 * t / T);
+    if (merge && tras === null) t += dt;
+    const T = PI2 * Math.sqrt(l / G), A = tras === null ? Ag * Math.PI / 180 : Math.abs(tras), th = tras === null ? sg * A * Math.cos(PI2 * t / T) : tras;
     const Acm = 100 * l * Math.sin(A), xcm = 100 * l * Math.sin(th);
     /* --- pendulul --- */
     const x = P.x, px = 180, py = 18, lpx = l * sc;
@@ -208,7 +232,7 @@ S.pendul = (el) => {
     const [bx, by] = deseneazaPendul(x, C, px, py, lpx, th, 12);
     if (Math.abs(bx - px) > 16) { linie(x, px, by, bx - Math.sign(bx - px) * 13, by, C.acc, 2); }
     /* --- graficul x(t), cu fereastra ultimelor 3 perioade --- */
-    if (merge) { ist.push([t, xcm]); while (ist.length > 2 && ist[0][0] < t - 3.2 * T) ist.shift(); }
+    if (merge && tras === null) { ist.push([t, xcm]); while (ist.length > 2 && ist[0][0] < t - 3.2 * T) ist.shift(); }
     const g = G2.x, W = 460, H = 330, ml = 48, mr = 16, mt = 40, mb = 40, pw = W - ml - mr, ph = H - mt - mb;
     g.clearRect(0, 0, W, H);
     const ym = Math.max(10, Math.ceil(Acm / 10) * 10), t0 = Math.max(0, t - 3 * T), span = 3 * T;
@@ -246,7 +270,7 @@ S.pendul = (el) => {
 
 /* ---------- Energia sistemului oscilant (tema 1.2) ---------- */
 S.energie = (el) => {
-  const C = culori(el), box = cutie(el, "Simulare: transformarea energiei (m = 100 g, h = 5 cm)");
+  const C = culori(el), box = cutie(el, "Simulare: transformarea energiei pendulului (m = 100 g)");
   const P = panza(box, 640, 300, "Pendul și transformarea energiei potențiale în energie cinetică");
   const ctl = controale(box, `<label><input type="radio" name="em" value="i" checked> Fără frecare (ideal)</label>
     <label><input type="radio" name="em" value="f"> Cu frecare (oscilații amortizate)</label>
@@ -257,24 +281,34 @@ S.energie = (el) => {
   bars.innerHTML = randuri.map(([k, l]) => `<div class="row"><span>${l}</span><div class="track"><i data-b="${k}"></i></div><b data-t="${k}"></b></div>`).join("");
   randuri.forEach(([k, , c]) => bars.querySelector(`[data-b="${k}"]`).style.background = C[c]);
   const nota = document.createElement("p"); nota.className = "small muted"; box.appendChild(nota);
-  const m = 0.1, g = 10, L = 1, h0 = 0.05, th0 = Math.acos(1 - h0 / L), w = PI2 / 2, gam = 0.12;
-  const E0 = m * g * h0 * 1000; // mJ
-  let mod = "i", thA, fi, Q, W;
-  const reia = () => { thA = th0; fi = 0; Q = 0; W = 0; };
+  const m = 0.1, g = 10, L = 1, w = PI2 / 2, gam = 0.12, MAXT = Math.acos(1 - 0.1 / L), MINT = Math.acos(1 - 0.01 / L);
+  let th0 = Math.acos(1 - 0.05 / L), E0 = m * g * 0.05 * 1000;   // E0 în mJ; la început h = 5 cm
+  let mod = "i", thA, fi, Q, W, tras = null, fi0 = 0;
+  const reia = () => { thA = th0; fi = fi0; Q = 0; W = 0; };
+  indemn(box, "Trage bila cu cursorul ca s-o ridici la înălțimea dorită (cel mult 10 cm), apoi las-o liberă.");
+  tragere(P, {
+    start: (x, y) => y > 20,
+    muta: (x, y) => { tras = Math.max(-MAXT, Math.min(MAXT, Math.atan2(x - 320, y - 20))); },
+    lasa: () => {
+      th0 = Math.max(MINT, Math.abs(tras)); fi0 = tras < 0 ? Math.PI : 0;
+      E0 = m * g * L * (1 - Math.cos(th0)) * 1000; tras = null; reia();
+    }
+  });
   reia();
   ctl.querySelectorAll("input").forEach((i) => i.onchange = () => { mod = i.value; reia(); });
   ctl.querySelector('[data-k="r"]').onclick = reia;
   const Emec = () => m * g * L * (1 - Math.cos(thA)) * 1000;
   return bucla(P.c, (dt) => {
-    fi += w * dt;
-    if (mod !== "i") { Q += 2 * gam * Emec() * dt; thA *= Math.exp(-gam * dt); }
-    if (mod === "o") { const e1 = Emec(); thA += (th0 - thA) * (1 - Math.exp(-0.8 * dt)); W += Emec() - e1; }
+    if (tras !== null) { thA = Math.abs(tras); fi = tras < 0 ? Math.PI : 0; Q = 0; W = 0; E0 = Math.max(1e-6, m * g * L * (1 - Math.cos(thA)) * 1000); }
+    else fi += w * dt;
+    if (tras === null && mod !== "i") { Q += 2 * gam * Emec() * dt; thA *= Math.exp(-gam * dt); }
+    if (tras === null && mod === "o") { const e1 = Emec(); thA += (th0 - thA) * (1 - Math.exp(-0.8 * dt)); W += Emec() - e1; }
     const th = thA * Math.cos(fi), h = L * (1 - Math.cos(th));
     const Ep = m * g * h * 1000, E = Emec(), Ec = Math.max(0, E - Ep);
     const x = P.x; x.clearRect(0, 0, 640, 300);
-    const px = 320, py = 20, lpx = 230, ylow = py + lpx, yh = py + lpx * Math.cos(th0);
+    const px = 320, py = 20, lpx = 230, ylow = py + lpx, thS = tras === null ? th0 : Math.abs(tras), yh = py + lpx * Math.cos(thS);
     linie(x, 120, ylow + 13, 520, ylow + 13, C.line, 1, true); text(x, "h = 0", 528, ylow + 17, C.muted);
-    linie(x, 120, yh + 13, 520, yh + 13, C.line, 1, true); text(x, "h = 5 cm", 528, yh + 17, C.muted);
+    if (ylow - yh > 14) { linie(x, 120, yh + 13, 520, yh + 13, C.line, 1, true); text(x, "h = " + fmt(L * (1 - Math.cos(thS)) * 100, 1) + " cm", 528, yh + 17, C.muted); }
     const [bx, by] = deseneazaPendul(x, C, px, py, lpx, th);
     if (mod === "o" && Math.cos(fi) > 0.97) {     // împingerea periodică
       x.save(); x.fillStyle = C.ok; x.beginPath(); x.moveTo(bx + 40, by); x.lineTo(bx + 20, by - 8); x.lineTo(bx + 20, by + 8); x.fill(); x.restore();
@@ -284,7 +318,8 @@ S.energie = (el) => {
     text(x, "v = " + fmt(v, 2) + " m/s", 20, 30, C.ink); text(x, "h = " + fmt(h * 100, 1) + " cm", 20, 52, C.ink);
     const set = (k, val) => { bars.querySelector(`[data-b="${k}"]`).style.width = Math.min(100, 100 * val / E0) + "%"; bars.querySelector(`[data-t="${k}"]`).textContent = fmt(val, 1) + " mJ"; };
     set("Ep", Ep); set("Ec", Ec); set("E", E); set("Q", Q);
-    nota.textContent = mod === "i" ? "Fără frecare, energia mecanică rămâne constantă: Ep + Ec = 50 mJ în orice moment." :
+    nota.textContent = tras !== null ? `Ai ridicat bila la h = ${fmt(h * 100, 1)} cm și i-ai comunicat energia potențială Ep = ${fmt(Ep, 1)} mJ. Acum las-o liberă.` :
+      mod === "i" ? `Fără frecare, energia mecanică rămâne constantă: Ep + Ec = ${fmt(E0, 1)} mJ în orice moment.` :
       mod === "f" ? "Forțele de rezistență transformă treptat energia mecanică în energie internă. Amplitudinea scade, iar oscilațiile se sting." :
       `Forța exterioară periodică a efectuat până acum lucrul L = ${fmt(W, 1)} mJ și compensează pierderile: amplitudinea rămâne constantă.`;
   });

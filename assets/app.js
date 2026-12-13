@@ -257,6 +257,7 @@ function leagaBlocuri(rad) {
     else if (b.t === "fig") IX.leagaFig(el, b);
     else if (b.t === "stop") IX.leagaStop(el, b);
     else if (b.t === "def") IX.leagaDef(el);
+    else if (b.t === "concepte") IX.leagaConcepte(el, el.closest(".col-t") || rad);
   });
 }
 function blocuri(lista) {          // paragrafele consecutive stau în același card
@@ -276,7 +277,7 @@ function bloc(b) {
     case "fig": return `<div data-b="${reg(b)}">${IX.fig(b)}</div>`;
     case "stop": return `<div data-b="${reg(b)}">${IX.stop(b)}</div>`;
     case "marimi": return IX.marimi(b);
-    case "concepte": return `<div class="card"><h3>Concepte studiate</h3><div class="concepte">${b.lista.map((c) => `<span>${esc(c)}</span>`).join("")}</div></div>`;
+    case "concepte": return `<div class="card cpt-card" data-b="${reg(b)}"><h3>Concepte studiate</h3><p class="small muted" style="margin:-4px 0 10px">Apasă pe un concept ca să revii la locul din teorie unde este explicat.</p><div class="concepte">${b.lista.map((c) => `<button type="button" class="cpt" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div></div>`;
     case "exemplu": return `<div class="box"><h4><span class="lbl" style="background:var(--navy)">${esc(b.titlu || "Exemplu rezolvat")}</span></h4><p style="margin:0">${b.enunt}</p>${rezHTML(b)}</div>`;
     default: return "";
   }

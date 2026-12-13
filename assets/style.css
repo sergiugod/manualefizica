@@ -440,3 +440,23 @@ table.mt td:nth-child(2){font:400 20px 'Times New Roman',serif}
 @media(max-width:1099px){.splitb{display:none}}
 
 [hidden]{display:none!important}
+
+/* Conceptele studiate: linkuri spre teorie */
+.concepte .cpt{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font:700 14px Inter,system-ui,sans-serif;color:var(--blue);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .2s,border-color .2s,transform .15s}
+.concepte .cpt::after{content:"↑";font-size:12px;opacity:.7}
+.concepte .cpt:hover,.concepte .cpt:focus-visible{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card));transform:translateY(-1px)}
+.concepte .cpt:disabled{color:var(--ink);cursor:default;transform:none}
+.concepte .cpt:disabled::after{content:none}
+.cpt-hit{animation:cpthit 2.4s ease}
+b.cpt-hit,h4.cpt-hit{background:color-mix(in srgb,#f59e0b 35%,transparent);border-radius:6px}
+@keyframes cpthit{0%,60%{box-shadow:0 0 0 4px color-mix(in srgb,#f59e0b 55%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+/* Radical */
+.sq{display:inline-flex;align-items:stretch;white-space:nowrap}
+.sq-s{font-size:1.15em;line-height:1;align-self:flex-end;margin-right:-.05em}
+.sq-in{border-top:1.5px solid currentColor;padding:.12em .15em 0;display:inline-flex;align-items:center;gap:.15em}
+/* Simulări: corpul se poate trage cu cursorul */
+.sim canvas.trage{cursor:grab;touch-action:none}
+.sim canvas.trage.tras{cursor:grabbing}
+.sim .indemn{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--mut);display:flex;gap:8px;align-items:center}
+.sim .indemn::before{content:"↔";font-size:16px;color:var(--blue)}
+.ilus .bp{fill:var(--c4)}.ilus .bc{fill:var(--c5)}

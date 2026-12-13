@@ -34,6 +34,8 @@ const Q = IX.Q = {
 IX.q = (k, s) => `<span class="mq" data-q="${k}" tabindex="0">${s || Q[k].s}</span>`;
 /* Fracție cu numărătorul și numitorul scrise drept (simbolurile se scriu cursiv cu q sau <i>). */
 IX.fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+/* Radical: √ cu bara deasupra expresiei. */
+IX.rad = (x) => `<span class="sq"><span class="sq-s">√</span><span class="sq-in">${x}</span></span>`;
 /* Valoare numerică + unitate, cu spațiu inseparabil (Anexa 2, regula 5). */
 IX.u = (v, u) => `${v}&nbsp;${u}`;
 
@@ -164,6 +166,33 @@ IX.leagaDef = (el) => {
   kw.forEach((b) => b.onclick = () => { if (el.classList.contains("ascuns")) b.classList.add("vz"); });
 };
 
+/* Conceptele de la sfârșitul temei: fiecare este un link spre locul din teorie unde apare. */
+const fara = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const tulpina = (w) => w.length > 6 ? w.slice(0, -2) : w.length > 4 ? w.slice(0, -1) : w;
+IX.cauta = (rad, termen) => {
+  const cuv = fara(termen).split(" ").filter(Boolean); if (!cuv.length) return null;
+  const re = (lista) => new RegExp("(^| )" + lista.map(tulpina).join("[a-z0-9]* "));
+  const fraza = re(cuv), unu = re([cuv[0]]);
+  const grupuri = ["b", ".fb-h, h4, figcaption", "p, li"];
+  for (const r of [fraza, unu]) for (const sel of grupuri)
+    for (const el of rad.querySelectorAll(sel)) { if (el.closest(".cpt-card")) continue; if (r.test(fara(el.textContent))) return el; }
+  return null;
+};
+IX.leagaConcepte = (el, rad) => {
+  el.querySelectorAll(".cpt").forEach((b) => {
+    const tinta = IX.cauta(rad, b.dataset.c);
+    if (!tinta) { b.disabled = true; b.title = ""; return; }
+    b.onclick = () => {
+      const bloc = tinta.closest(".card, .box, .fbox, figure, .stopq") || tinta;
+      bloc.scrollIntoView({ behavior: redus() ? "auto" : "smooth", block: "center" });
+      document.querySelectorAll(".cpt-hit").forEach((x) => x.classList.remove("cpt-hit"));
+      bloc.classList.add("cpt-hit"); if (tinta !== bloc) tinta.classList.add("cpt-hit");
+      setTimeout(() => { bloc.classList.remove("cpt-hit"); tinta.classList.remove("cpt-hit"); }, 2600);
+    };
+  });
+};
+const redus = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 /* ---------- 4. Grafice (SVG) ---------- */
 /* Grilă cu axe. o: { x0, x1, dx, y0, y1, dy, xu, yu, W, H } → { svg-start, X(), Y() } */
 function axe(o) {
@@ -181,11 +210,11 @@ function axe(o) {
   return { g, X, Y, W, H };
 }
 IX.axe = axe;
-/* Graficul unei oscilații x(t) = A cos(2πt/T) (sau sin), pentru citire. */
+/* Graficul unei oscilații x(t) = A cos(2πt/T) (sau sin), pentru citire; cu am > 0 oscilația este amortizată. */
 IX.graf = (o) => {
   const a = axe({ x0: 0, x1: o.tmax, dx: o.dt || o.T / 2, y0: -o.ymax, y1: o.ymax, dy: o.dy || o.ymax / 2, xu: o.xu || "<tspan font-style=\"italic\">t</tspan>, s", yu: o.yu || "<tspan font-style=\"italic\">x</tspan>, cm" });
   let d = "";
-  for (let i = 0; i <= 400; i++) { const t = o.tmax * i / 400, y = o.A * (o.sin ? Math.sin(2 * Math.PI * t / o.T) : Math.cos(2 * Math.PI * t / o.T)); d += (i ? "L" : "M") + a.X(t).toFixed(1) + " " + a.Y(y).toFixed(1); }
+  for (let i = 0; i <= 400; i++) { const t = o.tmax * i / 400, y = o.A * Math.exp(-(o.am || 0) * t) * (o.sin ? Math.sin(2 * Math.PI * t / o.T) : Math.cos(2 * Math.PI * t / o.T)); d += (i ? "L" : "M") + a.X(t).toFixed(1) + " " + a.Y(y).toFixed(1); }
   return `<div class="grafbox">${a.g}<path class="cv" d="${d}"/></svg></div>`;
 };
 /* Construirea graficului din tabel: elevul apasă pe grilă și așază câte un punct pe fiecare coloană din tabel. */
@@ -284,5 +313,70 @@ F.graficx = () => {
   <g data-k="per"><line class="st5" x1="${a.X(0)}" y1="${a.Y(5)}" x2="${a.X(4)}" y2="${a.Y(5)}" marker-end="url(#sg7)" marker-start="url(#sg7)"/><text class="tx it c5" x="${a.X(2)}" y="${a.Y(5) - 8}" text-anchor="middle">T</text></g>
   <g data-k="echil"><line class="st2 dash" x1="${a.X(0)}" y1="${a.Y(0)}" x2="${a.X(6)}" y2="${a.Y(0)}"/></g>
   <defs><marker id="sg6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk4"/></marker><marker id="sg7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk5"/></marker></defs></svg>`;
+};
+/* ===== Tema 1.2 ===== */
+/* Oscilații libere (pendul lăsat liber) și oscilații forțate (leagăn împins ritmic) */
+F.liberefortate = () => {
+  const px = 170, py = 40, L = 170, a = 20 * Math.PI / 180, bx = px + L * Math.sin(a), by = py + L * Math.cos(a), gx = px - L * Math.sin(a);
+  const ux = (px - bx) / L, uy = (py - by) / L;
+  return `<svg viewBox="0 0 680 300" class="ilus" role="img" aria-label="Un pendul lăsat liber și un leagăn împins ritmic">
+  <g data-k="lib"><rect class="fl-c" x="${px - 90}" y="24" width="180" height="14" rx="5"/>
+    <line class="st2 dash" x1="${px}" y1="${py}" x2="${px}" y2="${py + L + 24}"/>
+    <line class="st2 ghost" x1="${px}" y1="${py}" x2="${gx}" y2="${by}"/><circle class="fl-g" cx="${gx}" cy="${by}" r="14"/>
+    <path class="arc" d="M${gx} ${by + 22} A ${L + 22} ${L + 22} 0 0 0 ${bx} ${by + 22}"/>
+    <line class="st1" x1="${px}" y1="${py}" x2="${bx}" y2="${by}"/><circle class="fl-y" cx="${bx}" cy="${by}" r="15"/><circle class="fl-k" cx="${px}" cy="${py}" r="5"/>
+    <text class="tx" x="${px}" y="288" text-anchor="middle">pendul lăsat liber</text></g>
+  <g data-k="fint"><line class="st5" x1="${bx}" y1="${by + 16}" x2="${bx}" y2="${by + 62}" marker-end="url(#sg8)"/>
+    <line class="st5" x1="${bx + ux * 16}" y1="${by + uy * 16}" x2="${bx + ux * 62}" y2="${by + uy * 62}" marker-end="url(#sg8)"/></g>
+  <g data-k="leagan"><line class="st2" x1="420" y1="30" x2="620" y2="30"/><line class="st2" x1="440" y1="30" x2="420" y2="250"/><line class="st2" x1="600" y1="30" x2="620" y2="250"/>
+    <line class="st1" x1="505" y1="32" x2="548" y2="182"/><line class="st1" x1="535" y1="32" x2="580" y2="182"/><rect class="fl-o" x="540" y="180" width="50" height="11" rx="4"/>
+    <path class="arc" d="M470 214 Q520 236 600 200"/>
+    <text class="tx" x="520" y="288" text-anchor="middle">leagăn împins ritmic</text></g>
+  <g data-k="fext"><line class="st4" x1="462" y1="186" x2="530" y2="186" marker-end="url(#sg9)"/><text class="tx sm" x="448" y="168" text-anchor="middle">împingere</text><text class="tx sm" x="448" y="152" text-anchor="middle">periodică</text></g>
+  <defs><marker id="sg8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk5"/></marker><marker id="sg9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk4"/></marker></defs></svg>`;
+};
+/* Oscilații amortizate: graficul x(t) cu înfășurătoarea */
+F.amortizat = () => {
+  const o = { x0: 0, x1: 10, dx: 1, y0: -6, y1: 6, dy: 2, xu: "<tspan font-style=\"italic\">t</tspan>, s", yu: "<tspan font-style=\"italic\">x</tspan>, cm", W: 640, H: 300 };
+  const a = axe(o), k = 0.18, Tp = 2, Am = 5;
+  let d = "", e1 = "", e2 = "";
+  for (let i = 0; i <= 400; i++) { const t = 10 * i / 400, en = Am * Math.exp(-k * t); d += (i ? "L" : "M") + a.X(t).toFixed(1) + " " + a.Y(en * Math.cos(2 * Math.PI * t / Tp)).toFixed(1); e1 += (i ? "L" : "M") + a.X(t).toFixed(1) + " " + a.Y(en).toFixed(1); e2 += (i ? "L" : "M") + a.X(t).toFixed(1) + " " + a.Y(-en).toFixed(1); }
+  return a.g.replace('class="graf"', 'class="graf ilus"') + `<g data-k="inv"><path class="st4 dash" fill="none" d="${e1}"/><path class="st4 dash" fill="none" d="${e2}"/></g><path class="cv" d="${d}"/>
+  <g data-k="per"><line class="st5" x1="${a.X(2)}" y1="${a.Y(4.6)}" x2="${a.X(4)}" y2="${a.Y(4.6)}" marker-end="url(#sg10)" marker-start="url(#sg10)"/><text class="tx it c5" x="${a.X(3)}" y="${a.Y(4.6) - 8}" text-anchor="middle">T</text>
+    <line class="st5 dash" x1="${a.X(2)}" y1="${a.Y(4.6)}" x2="${a.X(2)}" y2="${a.Y(Am * Math.exp(-k * 2))}"/><line class="st5 dash" x1="${a.X(4)}" y1="${a.Y(4.6)}" x2="${a.X(4)}" y2="${a.Y(Am * Math.exp(-k * 4))}"/></g>
+  <defs><marker id="sg10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk5"/></marker></defs></svg>`;
+};
+/* Energia pendulului în diferite poziții, cu bare pentru Ep și Ec */
+F.energiePoz = () => {
+  const px = 340, py = 30, L = 220, P = (g) => [px + L * Math.sin(g * Math.PI / 180), py + L * Math.cos(g * Math.PI / 180)];
+  const [xa, ya] = P(-40), [xm, ym] = P(-20), [xo, yo] = P(0), [xb, yb] = P(40), hm = yo - ya;
+  const bare = (cx, fp, k) => { const H = 46, b0 = 318, hp = Math.max(2, fp * H), hc = Math.max(2, (1 - fp) * H);
+    return `<g data-k="${k}"><rect class="bp" x="${cx - 17}" y="${b0 - hp}" width="14" height="${hp}" rx="2"/><rect class="bc" x="${cx + 3}" y="${b0 - hc}" width="14" height="${hc}" rx="2"/>
+    <line class="st2" x1="${cx - 22}" y1="${b0}" x2="${cx + 22}" y2="${b0}"/><text class="tx sm" x="${cx - 10}" y="${b0 + 15}" text-anchor="middle"><tspan font-style="italic">E</tspan><tspan font-size="10" dy="3">p</tspan></text><text class="tx sm" x="${cx + 12}" y="${b0 + 15}" text-anchor="middle"><tspan font-style="italic">E</tspan><tspan font-size="10" dy="3">c</tspan></text></g>`; };
+  const fm = (yo - ym) / hm;
+  return `<svg viewBox="0 0 680 345" class="ilus" role="img" aria-label="Energia potențială și cinetică a pendulului în pozițiile extreme, intermediară și de echilibru">
+  <rect class="fl-c" x="${px - 90}" y="14" width="180" height="14" rx="5"/><circle class="fl-k" cx="${px}" cy="${py}" r="5"/>
+  <line class="st2 dash" x1="150" y1="${yo}" x2="600" y2="${yo}"/><line class="st2 dash" x1="150" y1="${ya}" x2="600" y2="${ya}"/>
+  <path class="arc" d="M${xa} ${ya + 22} A ${L + 22} ${L + 22} 0 0 0 ${xb} ${yb + 22}"/>
+  <g data-k="A"><line class="st2" x1="${px}" y1="${py}" x2="${xa}" y2="${ya}"/><circle class="fl-y" cx="${xa}" cy="${ya}" r="14"/><text class="tx" x="${xa - 22}" y="${ya + 6}" text-anchor="end">A</text></g>
+  <g data-k="M"><line class="st2 ghost" x1="${px}" y1="${py}" x2="${xm}" y2="${ym}"/><circle class="fl-g" cx="${xm}" cy="${ym}" r="14"/></g>
+  <g data-k="O"><line class="st2 ghost" x1="${px}" y1="${py}" x2="${xo}" y2="${yo}"/><circle class="fl-g" cx="${xo}" cy="${yo}" r="14"/><text class="tx" x="${xo + 22}" y="${yo + 6}">O</text></g>
+  <g data-k="B"><line class="st2 ghost" x1="${px}" y1="${py}" x2="${xb}" y2="${yb}"/><circle class="fl-g" cx="${xb}" cy="${yb}" r="14"/><text class="tx" x="${xb + 22}" y="${yb + 6}">B</text></g>
+  <g data-k="h"><line class="st4" x1="612" y1="${yo}" x2="612" y2="${ya + 3}" marker-end="url(#sg11)"/><line class="st4" x1="612" y1="${ya}" x2="612" y2="${yo - 3}" marker-end="url(#sg11)"/><text class="tx it c4" x="622" y="${(ya + yo) / 2 + 6}">h</text><text class="tx sm c4" x="634" y="${(ya + yo) / 2 + 12}">max</text></g>
+  ${bare(xa, 1, "A")}${bare(xm, fm, "M")}${bare(xo, 0, "O")}${bare(xb, 1, "B")}
+  <defs><marker id="sg11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk4"/></marker></defs></svg>`;
+};
+/* Graficele energiei potențiale, cinetice și mecanice în timp */
+F.graficE = () => {
+  const o = { x0: 0, x1: 4, dx: 0.5, y0: 0, y1: 60, dy: 10, xu: "<tspan font-style=\"italic\">t</tspan>, s", yu: "<tspan font-style=\"italic\">E</tspan>, mJ", W: 640, H: 300 };
+  const a = axe(o), Tp = 2, E = 50;
+  let dp = "", dc = "";
+  for (let i = 0; i <= 400; i++) { const t = 4 * i / 400, c = Math.cos(2 * Math.PI * t / Tp); dp += (i ? "L" : "M") + a.X(t).toFixed(1) + " " + a.Y(E * c * c).toFixed(1); dc += (i ? "L" : "M") + a.X(t).toFixed(1) + " " + a.Y(E * (1 - c * c)).toFixed(1); }
+  const leg = (x, cls, t) => `<line class="${cls}" x1="${x}" y1="${a.Y(57)}" x2="${x + 26}" y2="${a.Y(57)}"/><text class="tx sm" x="${x + 32}" y="${a.Y(57) + 5}">${t}</text>`;
+  return a.g.replace('class="graf"', 'class="graf ilus"') + `
+  <g data-k="Ep"><path class="st4" fill="none" d="${dp}"/></g><g data-k="Ec"><path class="st5" fill="none" d="${dc}"/></g>
+  <g data-k="E"><line class="st1" x1="${a.X(0)}" y1="${a.Y(E)}" x2="${a.X(4)}" y2="${a.Y(E)}"/></g>
+  <g data-k="T"><line class="st2 dash" x1="${a.X(2)}" y1="${a.Y(0)}" x2="${a.X(2)}" y2="${a.Y(E)}"/></g>
+  ${leg(150, "st4", "energia potențială")}${leg(320, "st5", "energia cinetică")}${leg(470, "st1", "energia mecanică")}</svg>`;
 };
 })();

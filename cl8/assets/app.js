@@ -186,10 +186,32 @@ document.addEventListener("click", (e) => { const b = e.target.closest(".emb-b")
 function resurseTeorie(r) {
   if (!r || !(r.video.length || r.phet.length)) return "";
   return `<div class="box res"><h4><span class="lbl" style="background:var(--navy)">Resurse pentru lecție</span> Lecții video și simulări</h4>
-    ${r.video.length ? `<div class="rs-t"><span class="rs-i v">▶</span>Lecții video · educatieonline.md</div><ul class="rs">${r.video.map(([t, u]) => embLi(u, esc(t), "vid")).join("")}</ul>` : ""}
+    ${r.video.length ? `<div class="rs-t"><span class="rs-i v">▶</span>Lecții video · educatieonline.md</div><div class="vgal">${r.video.map(([t, u, yt]) => yt ? videoCard(esc(t), u, yt) : `<ul class="rs">${embLi(u, esc(t), "vid")}</ul>`).join("")}</div>` : ""}
     ${r.phet.length ? `<div class="rs-t" style="margin-top:12px"><span class="rs-i p">⚛</span>Simulări PhET</div><ul class="rs">${r.phet.map(([t, u, d]) => embLi(u, esc(t), "sim", esc(d))).join("")}</ul>` : ""}
-    <p class="small muted" style="margin:8px 0 0">„Deschide aici” pornește resursa chiar în manual; săgeata ↗ o deschide într-o filă nouă.</p></div>`;
+    <p class="small muted" style="margin:8px 0 0">Apasă pe imagine și lecția video pornește chiar în manual. „Deschide aici” pornește simularea în pagină; săgeata ↗ deschide resursa într-o filă nouă.</p></div>`;
 }
+/* Lecția video: întâi imaginea (pagina rămâne ușoară), la apăsare playerul YouTube chiar în locul ei */
+const videoCard = (t, u, yt) => `<figure class="vcard" data-yt="${yt}">
+  <button type="button" class="vthumb" aria-label="Pornește lecția video: ${t}"><img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true">▶</span></button>
+  <figcaption><span class="vt">${t}</span><a class="emb-n" href="${u}" target="_blank" rel="noopener" title="Pagina lecției și sarcinile ei pe educatieonline.md">↗<span class="sr">(se deschide într-o filă nouă)</span></a></figcaption></figure>`;
+function pornesteVideo(fig) {
+  /* un singur video pornit odată: celelalte revin la imagine */
+  document.querySelectorAll(".vcard.on").forEach((f) => { if (f !== fig) opresteVideo(f); });
+  const yt = fig.dataset.yt, t = fig.querySelector(".vt").textContent;
+  fig.querySelector(".vthumb").outerHTML = `<div class="vbox"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&hl=ro" title="${esc(t)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+  fig.classList.add("on");
+  const cap = fig.querySelector("figcaption");
+  if (!cap.querySelector(".vx")) cap.insertAdjacentHTML("beforeend", `<button type="button" class="btn sm alt vx">✕ Închide</button>`);
+}
+function opresteVideo(fig) {
+  const yt = fig.dataset.yt, t = fig.querySelector(".vt").textContent;
+  fig.querySelector(".vbox").outerHTML = `<button type="button" class="vthumb" aria-label="Pornește lecția video: ${esc(t)}"><img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true">▶</span></button>`;
+  fig.classList.remove("on"); fig.querySelector(".vx")?.remove();
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".vthumb"); if (b) { e.preventDefault(); pornesteVideo(b.closest(".vcard")); return; }
+  const x = e.target.closest(".vx"); if (x) { e.preventDefault(); opresteVideo(x.closest(".vcard")); }
+});
 function resurseJocuri(r) {
   if (!r || !r.jocuri.length) return "";
   const pe = ETAPE.map(([k, t, d, c]) => {

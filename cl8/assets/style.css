@@ -533,3 +533,18 @@ a.emb-n:hover{background:var(--card2)}
 /* Formulele din rezumat */
 .tab td.fx{font:400 22px/1.3 'Times New Roman',serif;white-space:nowrap}
 .flip .d .mq,.flip b .mq{font-family:'Times New Roman',serif}
+
+/* Lecții video integrate: galerie cu imagini, playerul pornește în loc */
+.vgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:4px}
+.vcard{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.vcard.on{grid-column:1/-1;border-color:var(--teal);box-shadow:0 0 0 2px color-mix(in srgb,var(--teal) 25%,transparent)}
+.vthumb{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;cursor:pointer;background:#0b1730;overflow:hidden}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.vthumb:hover img,.vthumb:focus-visible img{transform:scale(1.04)}
+.vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:38px;border-radius:12px;background:#dc2626;color:#fff;display:grid;place-items:center;font-size:17px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.vthumb:hover .vplay{background:#b91c1c}
+.vbox{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcard figcaption{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:8px 8px 8px 11px;flex:1}
+.vcard .vt{font-weight:700;font-size:13.5px;line-height:1.35}
+.vcard figcaption .emb-n{flex:none}

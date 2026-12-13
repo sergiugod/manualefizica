@@ -1,5 +1,5 @@
 /* Resurse externe pentru fiecare temă din Capitolul I.
-   video  – lecții video de pe educatieonline.md (teoria)
+   video  – lecții video de pe educatieonline.md (teoria): [titlu, pagina, id YouTube]
    phet   – simulări PhET (se deschid într-o filă nouă)
    fisa   – fișa interactivă de pe educatieinteractiva.md
    jocuri – exercițiile-joc din fișă, cu etapa lecției pentru care sunt recomandate */
@@ -9,11 +9,11 @@
   window.RESURSE = {
     "1-1": {
       video: [
-        ["Mișcarea oscilatorie. Mărimi caracteristice", EO + "d1740fa510474573bed88e8381207c64"],
-        ["Mișcarea oscilatorie. Rezolvarea problemelor", EO + "20c8c16374af479fad8bb45e7d92dac4"],
-        ["Pendulul gravitațional", EO + "0956db1a71724be9ba061df690b43a37"],
-        ["Pendulul gravitațional. Rezolvarea problemelor", EO + "1ee9f4f875a64520a812962866936428"],
-        ["Lucrarea de laborator nr. 1: perioada și frecvența pendulului", EO + "ce69c12cbe5c45cdae8570da2f7d3b74"]
+        ["Mișcarea oscilatorie. Mărimi caracteristice", EO + "d1740fa510474573bed88e8381207c64", "CvqI_48EGto"],
+        ["Mișcarea oscilatorie. Rezolvarea problemelor", EO + "20c8c16374af479fad8bb45e7d92dac4", "_s4rS4Dff_k"],
+        ["Pendulul gravitațional", EO + "0956db1a71724be9ba061df690b43a37", "7REbLt_k3D4"],
+        ["Pendulul gravitațional. Rezolvarea problemelor", EO + "1ee9f4f875a64520a812962866936428", "d-OlA7Kber4"],
+        ["Lucrarea de laborator nr. 1: perioada și frecvența pendulului", EO + "ce69c12cbe5c45cdae8570da2f7d3b74", "As4Bklvy26U"]
       ],
       phet: [
         ["Laboratorul pendulului", PH + "ro/simulations/pendulum-lab", "Schimbă lungimea, masa și unghiul; măsoară perioada cu cronometrul."],
@@ -32,9 +32,9 @@
     },
     "1-2": {
       video: [
-        ["Oscilații libere și oscilații forțate", EO + "21b0cfa23e384b6895b161c377e2567b"],
-        ["Energia mecanică totală a unui sistem oscilant", EO + "942925f52a5e45cc88a2b677ab757831"],
-        ["Energia sistemului oscilant. Rezolvarea problemelor", EO + "ca4493395d4a41d1a8e23e59b57bc303"]
+        ["Oscilații libere și oscilații forțate", EO + "21b0cfa23e384b6895b161c377e2567b", "FzqZl2Fu5So"],
+        ["Energia mecanică totală a unui sistem oscilant", EO + "942925f52a5e45cc88a2b677ab757831", "9WnZ6EhM3Go"],
+        ["Energia sistemului oscilant. Rezolvarea problemelor", EO + "ca4493395d4a41d1a8e23e59b57bc303", "b1W3bFBIZg0"]
       ],
       phet: [
         ["Laboratorul pendulului (fila Energie)", PH + "ro/simulations/pendulum-lab", "Urmărește cum Ep trece în Ec și cum frecarea micșorează energia totală."],
@@ -56,8 +56,8 @@
     },
     "1-3": {
       video: [
-        ["Unde mecanice. Lungimea de undă", EO + "b283ae67245443edb37afdb165e0b3fd"],
-        ["Unde mecanice. Rezolvarea problemelor", EO + "0c1ca63c95d84bf2a92afb8b36b26d67"]
+        ["Unde mecanice. Lungimea de undă", EO + "b283ae67245443edb37afdb165e0b3fd", "k0e0axr-j_Q"],
+        ["Unde mecanice. Rezolvarea problemelor", EO + "0c1ca63c95d84bf2a92afb8b36b26d67", "SfrpIu9zhg8"]
       ],
       phet: [
         ["Unde în coarde", PH + "ro/simulations/wave-on-a-string", "Schimbă amplitudinea și frecvența; măsoară lungimea de undă cu rigla."]
@@ -72,8 +72,8 @@
     },
     "1-4": {
       video: [
-        ["Sunetul. Viteza și tăria sunetului. Aplicații", EO + "5386ca68f69349e6b81e534e939c579e"],
-        ["Sunetul. Rezolvarea problemelor", EO + "b0aaa97e77a24577a80b5b56922c420b"]
+        ["Sunetul. Viteza și tăria sunetului. Aplicații", EO + "5386ca68f69349e6b81e534e939c579e", "Qw8KKK3xdIY"],
+        ["Sunetul. Rezolvarea problemelor", EO + "b0aaa97e77a24577a80b5b56922c420b", "yKZdh8OWV0Y"]
       ],
       phet: [
         ["Unde sonore", PH + "en/simulations/sound-waves", "Vezi cum vibrează aerul în fața difuzorului și cum se schimbă sunetul cu frecvența."]
@@ -86,7 +86,7 @@
       ]
     },
     "c1": {
-      video: [["Oscilații și unde mecanice. Rezolvarea problemelor", EO + "40cc3a37c7214194bca21edc5eec70ac"]],
+      video: [["Oscilații și unde mecanice. Rezolvarea problemelor", EO + "40cc3a37c7214194bca21edc5eec70ac", "TNDO8_Btpnw"]],
       phet: [],
       fise: [["Sistematizare și generalizare. Oscilații și unde mecanice", EI + "fisa-interactiva/553"]],
       jocuri: [

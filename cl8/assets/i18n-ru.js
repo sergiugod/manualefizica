@@ -536,7 +536,8 @@ const D = {"Acasă":"Главная",
 "Oscilații și unde mecanice, fenomene termice, electrocinetica, efectul magnetic al curentului":"Механические колебания и волны, тепловые явления, электрокинетика, магнитное действие тока",
 "Disponibil":"Доступен",
 "În pregătire":"Готовится",
-"Exerciții rezolvate corect":"Правильно решённые упражнения"};
+"Exerciții rezolvate corect":"Правильно решённые упражнения",
+"SI":"СИ"};
 /* ---- tipare cu valori (rusă) ---- */
 const t = (s) => I.t(s);
 const pl = (n, a, b, c) => { n = Math.abs(+String(n).replace(",", ".")); const d = n % 10, s = n % 100; return Number.isInteger(n) ? (d === 1 && s !== 11 ? a : d >= 2 && d <= 4 && (s < 12 || s > 14) ? b : c) : b; };

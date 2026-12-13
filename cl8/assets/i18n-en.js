@@ -536,7 +536,8 @@ const D = {"Acasă":"Home",
 "Oscilații și unde mecanice, fenomene termice, electrocinetica, efectul magnetic al curentului":"Mechanical oscillations and waves, thermal phenomena, electrokinetics, the magnetic effect of current",
 "Disponibil":"Available",
 "În pregătire":"In preparation",
-"Exerciții rezolvate corect":"Exercises solved correctly"};
+"Exerciții rezolvate corect":"Exercises solved correctly",
+"SI":"SI"};
 /* ---- tipare cu valori (engleză) ---- */
 const t = (s) => I.t(s);
 const pl = (n, a, b) => (+String(n).replace(",", ".") === 1 ? a : b);

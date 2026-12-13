@@ -32,8 +32,8 @@ T["1-1"] = {
         { x: 59, y: 69.5, t: "Bila", d: "Corpul care oscilează, adică oscilatorul.", k: ["bila"] },
         { x: 50, y: 50, t: "Poziția de echilibru O", d: "Firul este vertical. Aici bila are viteza cea mai mare.", k: ["echil"] },
         { x: 33.8, y: 65.8, t: "Pozițiile extreme", d: "Pozițiile cele mai îndepărtate de poziția de echilibru. Aici bila se oprește o clipă și se întoarce.", k: ["extr"] },
-        { x: 52.5, y: 78, t: `Elongația ${q("x")}`, d: "Distanța de la poziția de echilibru până la bilă, în momentul ales. Se schimbă tot timpul.", k: ["elong"] },
-        { x: 65, y: 81.5, t: `Amplitudinea ${q("A")}`, d: "Elongația cea mai mare: distanța de la poziția de echilibru până la o poziție extremă.", k: ["amp"] }
+        { x: 45.2, y: 69.5, t: `Elongația ${q("x")}`, d: "Distanța de la poziția de echilibru până la bilă, în momentul ales. Se schimbă tot timpul.", k: ["elong"] },
+        { x: 66, y: 88, t: `Amplitudinea ${q("A")}`, d: "Elongația cea mai mare: distanța de la poziția de echilibru până la o poziție extremă.", k: ["amp"] }
       ] },
     { t: "fig", id: "elastic", cap: "Pendulul elastic: corpul oscilează în sus și în jos, de o parte și de alta a poziției de echilibru.",
       pts: [

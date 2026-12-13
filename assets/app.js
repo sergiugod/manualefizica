@@ -2,7 +2,7 @@
    Motorul site-ului: navigare, exerciții cu verificare, progres salvat local (localStorage),
    regim profesor (PIN), export/import al progresului. */
 {
-const M = window.MANUAL;
+const M = window.MANUAL, IX = window.IX;
 const KEY = "fiz8-progres-v1";
 const view = document.getElementById("view");
 let opriri = [];               // funcții care opresc animațiile paginii curente
@@ -41,7 +41,8 @@ function fmt(x, d = 3) {                  // 0.6667 -> „0,667”, 12000 -> „
   if (!isFinite(x)) return "—";
   let s = (+x.toFixed(d)).toString().replace(".", ",");
   const [a, b] = s.split(",");
-  return a.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (b ? "," + b : "");
+  const g = a.replace("-", "").length > 4 ? a.replace(/\B(?=(\d{3})+(?!\d))/g, "\u202F") : a;   // Anexa 1: 12 000, dar 1000
+  return g.replace("-", "−") + (b ? "," + b : "");
 }
 window.fmt = fmt; window.num = num; window.aproape = aproape;
 const temaMeta = (id) => { for (const c of M.capitole) for (const t of c.teme) if (t.id === id) return { cap: c, tema: t }; return null; };
@@ -180,6 +181,7 @@ function sectiuneCapitol(c) {
 function paginaTema(id) {
   const m = temaMeta(id), d = M.teme[id];
   if (!m || !d) { paginaAcasa(); return; }
+  BL = []; IX.reset();
   const lista = toateTemele(), i = lista.findIndex((t) => t.id === id);
   const prev = lista[i - 1], next = lista[i + 1];
   const sect = [["s-invata", "Învață", ""], d.lab && ["s-lab", "Laborator", ""], ["s-intrebari", "Întrebări", d.intrebari.length], ["s-probleme", "Probleme", d.probleme.length]].filter(Boolean);
@@ -187,26 +189,46 @@ function paginaTema(id) {
     crumb: `Capitolul ${m.cap.nr}. ${esc(m.cap.titlu)}`,
     h1: `${m.tema.nr}. <span class="gtext">${esc(m.tema.titlu)}</span>`,
     chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. ${m.tema.p}</a><span class="chip">${d.intrebari.length} întrebări</span><span class="chip">${d.probleme.length} probleme</span>${d.lab ? '<span class="chip">lucrare de laborator</span>' : ""}`,
-    tabs: `<nav class="tabs" role="tablist">${sect.map(([s, t, n], j) => `<button role="tab" data-tab="${s}" class="${j ? "" : "on"}">${t}${n ? `<b>${n}</b>` : ""}</button>`).join("")}</nav>`,
+    tabs: `<nav class="tabs" role="tablist">${sect.map(([s, t, n], j) => `<button role="tab" data-tab="${s}" class="${j ? "" : "on"}">${t}${n ? `<b>${n}</b>` : ""}</button>`).join("")}</nav><button type="button" class="splitb" data-split aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/></svg><span>Teorie și practică alături</span></button>`,
     tile: tileProgres(progresTema(id))
   }) + `
-  <div class="w band">
+  <div class="w band" id="corp">
+  <div class="cols"><div class="col-t">
   <section class="pan" id="s-invata">
     <div class="card"><p class="lead">${d.intro}</p></div>
     ${blocuri(d.invata)}
   </section>
+  </div><div class="col-p">
+  <div class="colh" hidden><nav class="tabs mini" role="tablist" aria-label="Practică">${sect.slice(1).map(([s, t, n]) => `<button role="tab" data-tab2="${s}">${t}${n ? `<b>${n}</b>` : ""}</button>`).join("")}</nav></div>
   ${d.lab ? `<section class="pan" id="s-lab" hidden><div class="card"><span class="lbl" style="background:var(--orange)">Laborator virtual</span><h3 style="margin-top:10px">${esc(d.lab.titlu)}</h3><p class="txt"><b>Scopul lucrării:</b> ${esc(d.lab.scop)}</p></div><div class="sim-mount" data-sim="${d.lab.nume}"></div></section>` : ""}
   <section class="pan" id="s-intrebari" hidden><div class="sh"><div><div class="kick">Exersează</div><h2>Întrebări</h2><p>Răspunde și apasă „Verifică”. Poți încerca de câte ori vrei.</p></div></div><div class="items">${d.intrebari.map((q, k) => itemHTML(q, k, id)).join("")}</div></section>
   <section class="pan" id="s-probleme" hidden><div class="sh"><div><div class="kick">Rezolvă</div><h2>Probleme</h2><p>Scrie rezultatul numeric în unitatea indicată (poți folosi virgula: 0,5). Nivel: <span class="nivel n1">ușor</span> <span class="nivel n2">mediu</span> <span class="nivel n3">avansat</span></p></div></div><div class="items">${d.probleme.map((p, k) => problemaHTML(p, k, id)).join("")}</div></section>
+  </div></div>
   <div class="navb">
     ${prev ? `<a class="btn alt" href="#tema-${prev.id}">← ${prev.nr} ${esc(prev.titlu)}</a>` : "<span></span>"}
     ${next ? `<a class="btn primary" href="#tema-${next.id}">${next.nr} ${esc(next.titlu)} →</a>` : (m.cap.extra ? `<a class="btn primary" href="#${m.cap.extra[0].id}">Rezumatul capitolului →</a>` : "")}
   </div></div>`;
-  const tabs = [...view.querySelectorAll("[data-tab]")];
-  tabs.forEach((b) => b.onclick = () => {
-    tabs.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); document.getElementById(x.dataset.tab).hidden = x !== b; });
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
+  /* Fila deschisă și modul „alături”: pe ecrane late, teoria stă în stânga, iar practica în dreapta. */
+  const corp = document.getElementById("corp"), tabs = [...view.querySelectorAll("[data-tab]")], tabs2 = [...view.querySelectorAll("[data-tab2]")];
+  const bSplit = view.querySelector("[data-split]"), lat = () => matchMedia("(min-width: 1100px)").matches;
+  let fila = "s-invata", practica = sect[1][0];
+  const arata = () => {
+    const sp = corp.classList.contains("split");
+    if (sp && fila === "s-invata") fila = practica;
+    if (fila !== "s-invata") practica = fila;
+    sect.forEach(([s]) => document.getElementById(s).hidden = !(s === fila || (sp && s === "s-invata")));
+    tabs.forEach((x) => { const on = x.dataset.tab === fila; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); x.hidden = sp && x.dataset.tab === "s-invata"; });
+    tabs2.forEach((x) => x.classList.toggle("on", x.dataset.tab2 === fila));
+    corp.querySelector(".colh").hidden = !sp;
+    bSplit.setAttribute("aria-pressed", sp); bSplit.querySelector("span").textContent = sp ? "Doar o filă" : "Teorie și practică alături";
+  };
+  const comuta = (sp) => { corp.classList.toggle("split", sp); if (!sp) fila = "s-invata"; arata(); };
+  tabs.forEach((b) => b.onclick = () => { fila = b.dataset.tab; arata(); if (!corp.classList.contains("split")) window.scrollTo({ top: 0, behavior: "smooth" }); });
+  tabs2.forEach((b) => b.onclick = () => { fila = b.dataset.tab2; arata(); corp.querySelector(".col-p").scrollTop = 0; });
+  bSplit.onclick = () => { const sp = !corp.classList.contains("split"); localStorage.setItem("fiz8-split", sp ? "1" : "0"); comuta(sp); };
+  bSplit.hidden = !lat();
+  comuta(lat() && localStorage.getItem("fiz8-split") !== "0");
+  leagaBlocuri(view);
   view.querySelectorAll(".sim-mount").forEach((el) => porneste(el, el.dataset.sim, { gata: () => actualizeazaPct(id) }));
   d.intrebari.forEach((q) => leagaItem(view.querySelector(`[data-item="${id}:${q.id}"]`), q, id + ":" + q.id, () => actualizeazaPct(id)));
   d.probleme.forEach((p) => leagaProblema(view.querySelector(`[data-item="${id}:${p.id}"]`), p, id + ":" + p.id, () => actualizeazaPct(id)));
@@ -224,6 +246,18 @@ function titluBox(b) {             // eticheta colorată + titlul, fără repet�
   }
   return `<span class="lbl">${e}</span> ${esc(t)}`;
 }
+/* Blocurile interactive se leagă după afișare: reținem datele fiecăruia. */
+let BL = [];
+const reg = (b) => (BL.push(b), BL.length - 1);
+function leagaBlocuri(rad) {
+  rad.querySelectorAll("[data-b]").forEach((el) => {
+    const b = BL[+el.dataset.b]; if (!b) return;
+    if (b.t === "fbox") IX.leagaFbox(el, b);
+    else if (b.t === "fig") IX.leagaFig(el, b);
+    else if (b.t === "stop") IX.leagaStop(el, b);
+    else if (b.t === "def") IX.leagaDef(el);
+  });
+}
 function blocuri(lista) {          // paragrafele consecutive stau în același card
   let h = "", p = [];
   const gol = () => { if (p.length) { h += `<div class="card">${p.map((x) => `<p class="txt">${x}</p>`).join("")}</div>`; p = []; } };
@@ -234,16 +268,20 @@ function bloc(b) {
   switch (b.t) {
     case "p": return `<div class="card"><p class="txt">${b.h}</p></div>`;
     case "def": case "ret": case "ist": case "exp": case "ext":
-      return `<div class="box ${b.t}"><h4>${titluBox(b)}</h4>${b.h}</div>`;
+      return `<div class="box ${b.t}"${b.t === "def" ? ` data-b="${reg(b)}"` : ""}><h4>${titluBox(b)}</h4>${b.h}</div>`;
     case "formula": return `<div class="formula">${b.h}</div>`;
     case "sim": return `<div class="sim-mount" data-sim="${b.nume}"></div>`;
+    case "fbox": return `<div data-b="${reg(b)}">${IX.fbox(b)}</div>`;
+    case "fig": return `<div data-b="${reg(b)}">${IX.fig(b)}</div>`;
+    case "stop": return `<div data-b="${reg(b)}">${IX.stop(b)}</div>`;
+    case "marimi": return IX.marimi(b);
     case "concepte": return `<div class="card"><h3>Concepte studiate</h3><div class="concepte">${b.lista.map((c) => `<span>${esc(c)}</span>`).join("")}</div></div>`;
     case "exemplu": return `<div class="box"><h4><span class="lbl" style="background:var(--navy)">${esc(b.titlu || "Exemplu rezolvat")}</span></h4><p style="margin:0">${b.enunt}</p>${rezHTML(b)}</div>`;
     default: return "";
   }
 }
 function rezHTML(r) {                     // tabelul Se dă / SI / Rezolvare
-  return `<div class="rez"><div><h5>Se dă:</h5>${r.seDa.map((x) => `<p>${x}</p>`).join("")}</div><div><h5>SI:</h5>${r.si.map((x) => `<p>${x}</p>`).join("")}</div><div><h5>Rezolvare:</h5>${r.pasi.map((x) => `<p>${x}</p>`).join("")}<p><b>Răspuns: ${esc(r.r)}</b></p></div></div>`;
+  return `<div class="rez"><div><h5>Se dă:</h5>${r.seDa.map((x) => `<p>${x}</p>`).join("")}</div><div><h5>SI:</h5>${r.si.map((x) => `<p>${x}</p>`).join("")}</div><div><h5>Rezolvare:</h5>${r.pasi.map((x) => `<p>${x}</p>`).join("")}<p><b>Răspuns: ${r.r}</b></p></div></div>`;
 }
 
 /* ---------- Întrebări ---------- */
@@ -302,7 +340,7 @@ function leagaItem(el, q, cheie, dupa) {
 const NIV = ["", "ușor", "mediu", "avansat"];
 function problemaHTML(p, k, id) {
   const cheie = id + ":" + p.id, st = P.itemi[cheie];
-  return `<div class="item" data-item="${cheie}"><div class="q"><span class="num">${k + 1}</span><div><span class="nivel n${p.nivel}">${NIV[p.nivel]}</span>${st && st.ok ? ' <span class="tag ok">rezolvat</span>' : ""}<div style="font-weight:500;margin-top:6px">${p.text}</div></div></div>
+  return `<div class="item" data-item="${cheie}"><div class="q"><span class="num">${k + 1}</span><div><span class="nivel n${p.nivel}">${NIV[p.nivel]}</span>${st && st.ok ? ' <span class="tag ok">rezolvat</span>' : ""}<div style="font-weight:500;margin-top:6px">${p.text}</div></div></div>${p.constr ? IX.constr(p.constr) : ""}
     ${p.cer.map((c, j) => `<div class="cer"><span class="lab">${c.l} =</span><input class="inp" inputmode="decimal" autocomplete="off" data-j="${j}" aria-label="${c.l.replace(/<[^>]+>/g, "")}"><span>${c.u}</span><span class="st"></span></div>`).join("")}
     <div class="acts"><button class="btn primary" data-a="v">Verifică</button><button class="btn alt" data-a="i">Indiciu</button><button class="btn alt" data-a="r" ${prof() ? "" : "disabled"}>Rezolvarea completă</button></div>
     <div class="fbk" aria-live="polite"></div><div class="hint" hidden>${p.indiciu || ""}</div><div class="rz" hidden>${rezHTML(p.rez)}</div></div>`;
@@ -310,6 +348,7 @@ function problemaHTML(p, k, id) {
 function leagaProblema(el, p, cheie, dupa) {
   if (!el) return;
   const fb = el.querySelector(".fbk"), bR = el.querySelector('[data-a="r"]');
+  const graf = p.constr ? IX.leagaConstr(el, p.constr) : null;
   el.querySelector('[data-a="i"]').onclick = () => { const h = el.querySelector(".hint"); h.hidden = !h.hidden; };
   bR.onclick = () => { const r = el.querySelector(".rz"); r.hidden = !r.hidden; };
   el.querySelector('[data-a="v"]').onclick = () => {
@@ -320,10 +359,11 @@ function leagaProblema(el, p, cheie, dupa) {
       const c = p.cer[j], b = aproape(num(x.value), c.v, c.tol || 0.02), s = x.parentNode.querySelector(".st");
       s.textContent = b ? "✓" : "✗"; s.className = "st " + (b ? "ok" : "bad"); ok = ok && b;
     });
+    const grafOk = graf ? graf() : true; ok = ok && grafOk;
     marcheaza(cheie, ok); bR.disabled = false;
     el.classList.toggle("ok", ok); el.classList.toggle("bad", !ok);
     fb.className = "fbk " + (ok ? "ok" : "bad");
-    fb.textContent = ok ? "Corect! Compară-ți rezolvarea cu cea completă." : "Unele rezultate nu sunt corecte. Verifică transformările în SI și calculele, apoi încearcă din nou.";
+    fb.textContent = ok ? "Corect! Compară-ți rezolvarea cu cea completă." : !grafOk ? "Unele puncte ale graficului nu corespund tabelului (sunt marcate cu roșu). Mută-le, apoi verifică din nou." : "Unele rezultate nu sunt corecte. Verifică transformările în SI și calculele, apoi încearcă din nou.";
     dupa && dupa();
   };
 }

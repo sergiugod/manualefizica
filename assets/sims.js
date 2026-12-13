@@ -164,40 +164,83 @@ S.hero = (c) => {
 
 /* ---------- Pendulul gravitațional (tema 1.1) ---------- */
 S.pendul = (el) => {
-  const C = culori(el), box = cutie(el, "Simulare: pendulul gravitațional");
-  const P = panza(box, 640, 340, "Pendul gravitațional care oscilează");
-  const ctl = controale(box, `<label>Lungimea firului <input type="range" min="0.25" max="2.25" step="0.05" value="1" data-k="l"> <span data-v="l"></span></label>
-    <label>Amplitudinea <input type="range" min="4" max="20" step="1" value="12" data-k="a"> <span data-v="a"></span></label>
+  const C = culori(el), box = cutie(el, "Simulare: pendulul gravitațional și graficul oscilației");
+  const rand = document.createElement("div"); rand.className = "simrow"; box.appendChild(rand);
+  const P = panza(rand, 360, 330, "Pendul gravitațional care oscilează");
+  const G2 = panza(rand, 460, 330, "Graficul elongației în funcție de timp, desenat în timp ce pendulul oscilează");
+  box.insertAdjacentHTML("beforeend", `<p class="small muted leg"><span class="lk" style="--c:#8ea3c4"></span>linia punctată: poziția de echilibru O &nbsp; <span class="lk" style="--c:#5ad1ef"></span>amplitudinea <i>A</i> &nbsp; <span class="lk" style="--c:#ff9a4d"></span>elongația <i>x</i></p>`);
+  const ctl = controale(box, `<label>Lungimea firului, <i>l</i> <input type="range" min="0.25" max="2.25" step="0.05" value="1" data-k="l"> <span data-v="l"></span></label>
+    <label>Abaterea inițială <input type="range" min="4" max="20" step="1" value="12" data-k="a"> <span data-v="a"></span></label>
     <button class="btn alt" data-k="p">Pauză</button>`);
-  const R = afisaj(box, [["T", "Perioada T"], ["nu", "Frecvența ν"], ["x", "Elongația x"], ["n", "Oscilații complete"]]);
-  let l = 1, Ag = 12, t = 0, merge = true;
+  const R = afisaj(box, [["T", "Perioada <i>T</i>"], ["nu", "Frecvența 𝜈"], ["A", "Amplitudinea <i>A</i>"], ["x", "Elongația <i>x</i>"], ["n", "Oscilații complete <i>N</i>"]]);
+  let l = 1, Ag = 12, t = 0, merge = true, ist = [];
   const upd = () => {
     l = +ctl.querySelector('[data-k="l"]').value; Ag = +ctl.querySelector('[data-k="a"]').value;
     ctl.querySelector('[data-v="l"]').textContent = fmt(l, 2) + " m";
     ctl.querySelector('[data-v="a"]').textContent = Ag + "°";
-    t = 0;
+    t = 0; ist = [];
   };
   ctl.querySelectorAll("input").forEach((i) => i.oninput = upd); upd();
   ctl.querySelector('[data-k="p"]').onclick = (e) => { merge = !merge; e.target.textContent = merge ? "Pauză" : "Continuă"; };
-  const sc = 120; // pixeli pe metru
+  const sc = 112;                                         // pixeli pe metru: firul de 2,25 m încape
+  const it = (x, s, px, py, c, al = "left", m = 15) => text(x, s, px, py, c, al, `italic 600 ${m}px 'Times New Roman', serif`);
+  /* sageată orizontală cu vârfuri la ambele capete */
+  const sageata = (x, x1, x2, y, c) => {
+    linie(x, x1, y, x2, y, c, 2);
+    for (const [a, d] of [[x1, 1], [x2, -1]]) { x.fillStyle = c; x.beginPath(); x.moveTo(a, y); x.lineTo(a + 7 * d, y - 4); x.lineTo(a + 7 * d, y + 4); x.fill(); }
+  };
   return bucla(P.c, (dt) => {
     if (merge) t += dt;
     const T = PI2 * Math.sqrt(l / G), A = Ag * Math.PI / 180, th = A * Math.cos(PI2 * t / T);
-    const x = P.x, px = 320, py = 24, lpx = l * sc;
-    x.clearRect(0, 0, 640, 340);
-    linie(x, px, py, px, py + lpx + 22, C.line, 1, true);
-    text(x, "poziția de echilibru", px + 8, py + lpx + 36, C.muted);
-    // pozițiile extreme
+    const Acm = 100 * l * Math.sin(A), xcm = 100 * l * Math.sin(th);
+    /* --- pendulul --- */
+    const x = P.x, px = 180, py = 18, lpx = l * sc;
+    x.clearRect(0, 0, 360, 330);
+    linie(x, px, py, px, py + lpx + 16, C.muted, 1, true);
     for (const s of [-1, 1]) {
       const ex = px + lpx * Math.sin(s * A), ey = py + lpx * Math.cos(A);
-      x.save(); x.globalAlpha = 0.25; disc(x, ex, ey, 13, C.acc); x.restore();
+      x.save(); x.globalAlpha = 0.22; disc(x, ex, ey, 12, C.acc); x.restore();
     }
-    const amp = lpx * Math.sin(A), yb = py + lpx * Math.cos(A) + 24;
-    linie(x, px, yb, px + amp, yb, C.sky, 2); text(x, "A", px + amp / 2, yb + 16, C.sky, "center");
-    const [bx, by] = deseneazaPendul(x, C, px, py, lpx, th);
-    linie(x, px, by, bx, by, C.ink, 1, true);
+    const amp = lpx * Math.sin(A), ya = py + lpx + 30;     // săgeata amplitudinii stă sub bilă, fără să se suprapună
+    sageata(x, px, px + amp, ya, C.sky);
+    it(x, "A", px + amp + 8, ya + 5, C.sky);
+    text(x, "O", px - 8, ya + 5, C.muted, "right");
+    const [bx, by] = deseneazaPendul(x, C, px, py, lpx, th, 12);
+    if (Math.abs(bx - px) > 16) { linie(x, px, by, bx - Math.sign(bx - px) * 13, by, C.acc, 2); }
+    /* --- graficul x(t), cu fereastra ultimelor 3 perioade --- */
+    if (merge) { ist.push([t, xcm]); while (ist.length > 2 && ist[0][0] < t - 3.2 * T) ist.shift(); }
+    const g = G2.x, W = 460, H = 330, ml = 48, mr = 16, mt = 40, mb = 40, pw = W - ml - mr, ph = H - mt - mb;
+    g.clearRect(0, 0, W, H);
+    const ym = Math.max(10, Math.ceil(Acm / 10) * 10), t0 = Math.max(0, t - 3 * T), span = 3 * T;
+    const X = (v) => ml + (v - t0) / span * pw, Y = (v) => mt + (ym - v) / (2 * ym) * ph;
+    for (let k = -2; k <= 2; k++) {                          // grila orizontală
+      const v = ym * k / 2; linie(g, ml, Y(v), ml + pw, Y(v), C.line, 1);
+      text(g, fmt(v, 0).replace("-", "−"), ml - 8, Y(v) + 4, C.muted, "right", "600 12px Inter, system-ui, sans-serif");
+    }
+    const pasT = span / 6, prim = Math.ceil(t0 / pasT - 1e-9) * pasT;
+    for (let v = prim; v <= t0 + span + 1e-9; v += pasT) {   // grila verticală, din jumătate în jumătate de perioadă
+      linie(g, X(v), mt, X(v), mt + ph, C.line, 1);
+      text(g, fmt(v, 1), X(v), mt + ph + 18, C.muted, "center", "600 12px Inter, system-ui, sans-serif");
+    }
+    linie(g, ml, Y(0), ml + pw, Y(0), C.ink, 1.5);           // axe
+    linie(g, ml, mt - 10, ml, mt + ph, C.ink, 1.5);
+    it(g, "x", ml + 8, mt - 18, C.ink); text(g, ", cm", ml + 16, mt - 18, C.ink);
+    it(g, "t", W - mr - 34, mt + ph + 34, C.ink); text(g, ", s", W - mr - 28, mt + ph + 34, C.ink);
+    for (const s of [-1, 1]) linie(g, ml, Y(s * Acm), ml + pw, Y(s * Acm), C.sky, 1, true);
+    g.fillStyle = C.bg; g.fillRect(ml + pw - 22, Y(Acm) - 20, 20, 17); it(g, "A", ml + pw - 12, Y(Acm) - 6, C.sky, "center");
+    if (ist.length > 1) {
+      g.save(); g.strokeStyle = C.acc; g.lineWidth = 2.5; g.beginPath();
+      ist.forEach(([a, b], i) => i ? g.lineTo(X(a), Y(b)) : g.moveTo(X(a), Y(b))); g.stroke(); g.restore();
+      const [ua, ub] = ist[ist.length - 1]; disc(g, X(ua), Y(ub), 5, C.acc);
+    }
+    const kmax = Math.floor(t / T);                           // perioada: între două maxime vecine, deasupra graficului
+    if (kmax >= 1 && (kmax - 1) * T >= t0 - 1e-6) {
+      const a = X((kmax - 1) * T), b = X(kmax * T), y = mt - 22;
+      sageata(g, a, b, y, C.ok); g.fillStyle = C.bg; g.fillRect((a + b) / 2 - 10, y - 17, 20, 14); it(g, "T", (a + b) / 2, y - 5, C.ok, "center");
+      linie(g, a, y + 4, a, Y(Acm), C.ok, 1, true); linie(g, b, y + 4, b, Y(Acm), C.ok, 1, true);
+    }
     R.T.textContent = fmt(T, 2) + " s"; R.nu.textContent = fmt(1 / T, 2) + " Hz";
-    R.x.textContent = fmt(100 * l * Math.sin(th), 1) + " cm"; R.n.textContent = Math.floor(t / T);
+    R.A.textContent = fmt(Acm, 1) + " cm"; R.x.textContent = fmt(xcm, 1) + " cm"; R.n.textContent = Math.floor(t / T);
   });
 };
 
@@ -369,18 +412,27 @@ const CONFIG = {
   lab1: {
     pasi: ["Alege lungimea firului.", "Apasă „Pornește”: bila pleacă din poziția extremă și cronometrul pornește în același moment.",
       "Urmărește 10 oscilații complete (contorul te ajută) și oprește cronometrul exact când bila revine a 10-a oară în poziția de plecare.",
-      "Adaugă măsurarea în tabel. Fă 3 măsurări.", "Calculează T = t/n și ν = n/t pentru fiecare măsurare, apoi valorile medii."],
-    cols: [{ k: "T", h: "T = t/n, s", v: (r) => r.t / r.n, tol: 0.01 }, { k: "nu", h: "ν = n/t, Hz", v: (r) => r.n / r.t, tol: 0.015 }],
+      "Adaugă măsurarea în tabel. Fă 3 măsurări.", "Calculează <i>T</i> = <i>t</i>/<i>N</i> și 𝜈 = <i>N</i>/<i>t</i> pentru fiecare măsurare, apoi valorile medii."],
+    cols: [{ k: "T", h: "<i>T</i> = <i>t</i>/<i>N</i>, s", v: (r) => r.t / r.n, tol: 0.01 }, { k: "nu", h: "𝜈 = <i>N</i>/<i>t</i>, Hz", v: (r) => r.n / r.t, tol: 0.015 }],
     dev: "T", devU: "s", medii: ["T", "nu"]
   },
   lab2: {
     pasi: ["Firul pendulului are exact lungimea băncii, pe care nu o cunoști.", "Apasă „Pornește” și oprește cronometrul după 10 oscilații complete.",
-      "Adaugă măsurarea în tabel. Fă 3 măsurări.", "Calculează perioada T = t/n și lungimea l = (T/T')² · l', unde T' = 2 s și l' = 1 m.", "Calculează lungimea medie, apoi verifică rezultatul cu ruleta."],
-    cols: [{ k: "T", h: "T = t/n, s", v: (r) => r.t / r.n, tol: 0.01 }, { k: "l", h: "l = (T/T')²·l', m", v: (r) => Math.pow(r.t / r.n / 2, 2), tol: 0.02 }],
+      "Adaugă măsurarea în tabel. Fă 3 măsurări.", "Calculează perioada <i>T</i> = <i>t</i>/<i>N</i> și lungimea <i>l</i> = (<i>T</i>/<i>T</i>′)² · <i>l</i>′, unde <i>T</i>′ = 2&nbsp;s și <i>l</i>′ = 1&nbsp;m.", "Calculează lungimea medie, apoi verifică rezultatul cu ruleta."],
+    cols: [{ k: "T", h: "<i>T</i> = <i>t</i>/<i>N</i>, s", v: (r) => r.t / r.n, tol: 0.01 }, { k: "l", h: "<i>l</i> = (<i>T</i>/<i>T</i>′)²·<i>l</i>′, m", v: (r) => Math.pow(r.t / r.n / 2, 2), tol: 0.02 }],
     dev: "l", devU: "m", medii: ["l"]
   }
 };
-const SIMB = { T: "T", nu: "ν", l: "l" }, UNIT = { T: "s", nu: "Hz", l: "m" };
+const SIMB = { T: "<i>T</i>", nu: "𝜈", l: "<i>l</i>" }, UNIT = { T: "s", nu: "Hz", l: "m" };
+/* Anexa 2, regula 11: eroarea se rotunjește la o cifră semnificativă (la două, dacă prima cifră este 1 sau 2),
+   iar valoarea medie se rotunjește la aceeași poziție zecimală. Întoarce [valoarea, eroarea] ca text. */
+function rezultat(a, b) {
+  if (!(b > 0)) return [fx(a, 3), "0"];
+  const zec = (v) => { const e = Math.floor(Math.log10(v)), c = Math.floor(v / Math.pow(10, e) + 1e-9); return Math.max(0, -(e - (c <= 2 ? 2 : 1) + 1)); };
+  let d = zec(b); const br = Math.round(b * Math.pow(10, d)) / Math.pow(10, d); d = zec(br);
+  return [fx(a, d), fx(br, d)];
+}
+window.FIZ8_rezultat = rezultat;
 
 function laborator(el, extra, id) {
   const cfg = CONFIG[id], st = FIZ8.lab(id), C = culori(el);
@@ -408,7 +460,7 @@ function laborator(el, extra, id) {
       const t = Math.round((tStop - t0) / 10) / 100, n = Math.round(t / T());
       if (n < 3) { info.innerHTML = `<span class="small">Ai măsurat prea puține oscilații. Apasă „Reia” și măsoară 10 oscilații complete.</span>`; return; }
       ultima = { n, t };
-      info.innerHTML = `<span>Ai măsurat <b>t = ${f2(t)} s</b> pentru <b>n = ${n}</b> oscilații complete.</span>` +
+      info.innerHTML = `<span>Ai măsurat <b><i>t</i> = ${f2(t)}&nbsp;s</b> pentru <b><i>N</i> = ${n}</b> oscilații complete.</span>` +
         (st.rows.length < 3 ? `<button class="btn warm" data-k="a">Adaugă în tabel</button>` : `<span class="small muted">Tabelul are deja 3 măsurări.</span>`);
       const bA = info.querySelector('[data-k="a"]');
       if (bA) bA.onclick = () => { st.rows.push(ultima); FIZ8.salveaza(); reia(); tabel(); };
@@ -426,7 +478,7 @@ function laborator(el, extra, id) {
     const mediiOk = rowsOk && cfg.medii.every((k) => ok("m" + k, med[k], 0.01));
     const devC = cfg.cols.find((c) => c.k === cfg.dev), devs = rows.map((r) => Math.abs(med[cfg.dev] - devC.v(r)));
     const devM = devs.length ? devs.reduce((a, b) => a + b, 0) / devs.length : 0;
-    let h = `<div class="sim"><h4 style="margin:0">Tabelul de măsurări</h4><div style="overflow-x:auto"><table class="tab"><thead><tr><th>Nr.</th><th>n</th><th>t, s</th>${cfg.cols.map((c) => `<th>${c.h}</th>`).join("")}<th>Δ${SIMB[cfg.dev]}, ${cfg.devU}</th></tr></thead><tbody>`;
+    let h = `<div class="sim"><h4 style="margin:0">Tabelul de măsurări</h4><div style="overflow-x:auto"><table class="tab"><thead><tr><th>Nr.</th><th><i>N</i></th><th><i>t</i>, s</th>${cfg.cols.map((c) => `<th>${c.h}</th>`).join("")}<th>Δ${SIMB[cfg.dev]}, ${cfg.devU}</th></tr></thead><tbody>`;
     for (let i = 0; i < 3; i++) {
       const r = rows[i];
       h += r ? `<tr><td>${i + 1}</td><td>${r.n}</td><td>${f2(r.t)}</td>${cfg.cols.map((c) => `<td>${camp(c.k + i, c.v(r), c.tol)}</td>`).join("")}<td>${mediiOk ? fx(devs[i], 3) : ""}</td></tr>`
@@ -438,10 +490,12 @@ function laborator(el, extra, id) {
       <p class="small muted">${!gata3 ? `Măsurări în tabel: ${rows.length} din 3.` : !rowsOk ? "Completează coloanele de calcul și apasă „Verifică tabelul”. Rotunjește la două zecimale." : !mediiOk ? "Calculează valorile medii (media aritmetică a celor trei rezultate)." : ""}</p>`;
     if (mediiOk) {
       h += `<div class="box ret"><h4>Rezultatul</h4>`;
-      if (id === "lab1") h += `<p><b>T = (${fx(med.T, 3)} ± ${fx(devM, 3)}) s</b> &nbsp; ν<sub>med</sub> = ${fx(med.nu, 3)} Hz</p><p class="small">ΔT<sub>med</sub> este eroarea absolută medie: media abaterilor rezultatelor de la valoarea medie.</p>`;
+      const [vm, ev] = rezultat(med[cfg.dev], devM);
+      const nota = `<p class="small">Δ${SIMB[cfg.dev]} este eroarea absolută medie: media abaterilor rezultatelor de la valoarea medie. Am rotunjit-o la o cifră semnificativă (la două, dacă prima cifră este 1 sau 2), iar valoarea medie, la aceeași poziție zecimală.</p>`;
+      if (id === "lab1") h += `<p><b><i>T</i> = (${vm} ± ${ev})&nbsp;s</b> &nbsp; 𝜈<sub>m</sub> ≈ ${fx(med.nu, 2)}&nbsp;Hz</p>${nota}`;
       else {
-        h += `<p><b>l = (${fx(med.l, 3)} ± ${fx(devM, 3)}) m</b></p>` + (st.vazut
-          ? `<p>Măsurată cu ruleta, banca are <b>${fmt(st.L, 2)} m</b>. Eroarea relativă: ε = ${fmt(100 * Math.abs(med.l - st.L) / st.L, 1)} %.</p>`
+        h += `<p><b><i>l</i> = (${vm} ± ${ev})&nbsp;m</b></p>${nota}` + (st.vazut
+          ? `<p>Măsurată cu ruleta, banca are <b>${fmt(st.L, 2)}&nbsp;m</b>. Eroarea relativă: <i>ε</i> ≈ ${fmt(100 * Math.abs(med.l - st.L) / st.L, 1)}&nbsp;%.</p>`
           : `<button class="btn" data-k="ru">Măsoară banca cu ruleta</button>`);
       }
       h += `</div>`;
@@ -480,8 +534,8 @@ function laborator(el, extra, id) {
     const px = 320, py = 22, lpx = Math.min(270, st.L * sc);
     linie(x, px, py, px, py + lpx + 20, C.line, 1, true);
     deseneazaPendul(x, C, px, py, lpx, th, 11);
-    if (id === "lab1") text(x, "l = " + fmt(st.L, 1) + " m", px + 70, py + 24, C.muted);
-    else text(x, "l = ? (lungimea băncii)", px + 70, py + 24, C.muted);
+    text(x, "l", px + 70, py + 24, C.muted, "left", "italic 600 16px 'Times New Roman', serif");
+    text(x, id === "lab1" ? " = " + fmt(st.L, 1) + " m" : " = ? (lungimea băncii)", px + 76, py + 24, C.muted);
     const tc = faza === "merge" ? (now - t0) / 1000 : faza === "oprit" ? (tStop - t0) / 1000 : 0;
     ctl.querySelector('[data-k="c"]').textContent = f2(tc) + " s";
     ctl.querySelector('[data-k="n"]').textContent = faza === "gata" ? "" : "oscilații complete: " + Math.floor(tt / Tp);

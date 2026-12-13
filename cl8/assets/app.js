@@ -159,7 +159,7 @@ function pliabile(rad) {
 }
 const FIZICALAB = "https://sergiugod.github.io/fizicalab/";
 const LAB_FL = { lab1: "lucrari/cv8-ll1.html", lab2: "lucrari/cv8-ll2.html" };
-const linkFL = (lab) => LAB_FL[lab] ? `<a class="btn alt sm" href="${FIZICALAB + LAB_FL[lab]}">Lucrarea pe FizicaLab</a>` : "";
+const linkFL = (lab) => LAB_FL[lab] ? `<a class="btn alt sm" href="${FIZICALAB + LAB_FL[lab]}" target="_blank" rel="noopener">Lucrarea pe FizicaLab ↗</a>` : "";
 /* ---------- Resurse externe (educatieonline.md, PhET, educatieinteractiva.md) ---------- */
 const RS = () => window.RESURSE || {};
 const ETAPE = [["evocare", "Evocare", "la începutul orei, frontal, cu toată clasa", "var(--blue)"], ["sens", "Realizarea sensului", "în timpul lecției, frontal sau individual", "var(--teal)"], ["reflectie", "Reflecție", "la sfârșitul orei, în grupuri", "var(--orange)"]];
@@ -809,7 +809,7 @@ function paginaLab(h, p) {
   if (p.fl) {                                   // lucrarea se face pe FizicaLab: aici doar scopul și linkul
     view.innerHTML = bandaSus({ crumb: "Capitolul I", nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. 22</a><span class="chip">pe FizicaLab</span>` }) + `
     <div class="w band pan"><div class="card"><span class="lbl" style="background:var(--orange)">Scopul lucrării</span><p class="lead" style="margin-top:10px">${esc(p.scop)}</p><p>${esc(p.teorie)}</p>
-    <p><a class="btn primary" href="${FIZICALAB + LAB_FL[p.lab]}">Deschide lucrarea pe FizicaLab</a></p></div>
+    <p><a class="btn primary" href="${FIZICALAB + LAB_FL[p.lab]}" target="_blank" rel="noopener">Deschide lucrarea pe FizicaLab ↗</a></p></div>
     <div class="navb"><a class="btn alt" href="#c1-evaluare">← Evaluarea sumativă</a><a class="btn primary" href="#parcurs">Parcursul meu →</a></div></div>`;
     leagaNav(); return;
   }

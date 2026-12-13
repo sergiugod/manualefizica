@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fizică clasa a VII-a · Manual interactiv</title>
+<meta name="claude:search" content="Manual interactiv de fizică pentru clasa a VII-a: interacțiuni și forțe, simulări, exerciții cu verificare și progres salvat în browser">
+<meta name="description" content="Manual interactiv de fizică pentru clasa a VII-a, cu simulări, întrebări, probleme cu verificare și progres salvat în browser.">
+<script src="assets/i18n.js?v=1"></script>
+<script>try{var t=localStorage.getItem("fiz8-tema");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../img/favicon-180.png">
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="w nav">
+    <a class="brand" href="#" title="Pagina de start a manualului" aria-label="Fizica 8, pagina de start a manualului">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16b0d4"/><stop offset="1" stop-color="#1d5fd0"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M6 21c3-8 6-8 9 0s6 8 9 0 6-8 9 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      <div>Fizica<span>7</span><small>manual interactiv</small></div>
+    </a>
+    <nav class="links" aria-label="Meniu">
+      <a href="../" class="acasa">Acasă</a>
+      <a href="#tema-2-1" data-r="tema">Teme</a>
+      <a href="#c2-evaluare" data-r="evaluare">Evaluări</a>
+      <a href="#parcurs" data-r="parcurs">Parcursul meu</a>
+      <a href="https://sergiugod.github.io/fizicalab/">FizicaLab</a>
+    </nav>
+    <div class="right">
+      <label class="hs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="cauta" type="search" placeholder="Caută o temă…" aria-label="Caută o temă" autocomplete="off"><div class="hres hide" id="hres"></div></label>
+      <div class="lgs notr" role="group" aria-label="Limba"><button type="button" data-limba="ro" lang="ro" title="Română">RO</button><button type="button" data-limba="ru" lang="ru" title="Русский">RU</button><button type="button" data-limba="en" lang="en" title="English">EN</button></div>
+      <button class="tg" id="themeBtn" type="button" aria-label="Schimbă modul zi / noapte"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="accb" id="btnProf" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Regim profesor</span></button>
+    </div>
+  </div>
+  <div class="vzb prof-only">Regim profesor: răspunsurile și rezolvările sunt vizibile, iar progresul nu se înregistrează.</div>
+</header>
+
+<main id="view"><p class="w">Se încarcă manualul…</p></main>
+
+<dialog id="dlgProf">
+  <form id="formPin">
+    <div class="dh">Regim profesor</div>
+    <div class="db">
+      <p class="muted small">În acest regim răspunsurile și rezolvările sunt vizibile, iar progresul elevului nu se înregistrează.</p>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" aria-label="PIN" style="width:100%">
+      <p id="pinMsg" class="small" style="color:var(--bad);margin:8px 0 0" aria-live="polite"></p>
+      <div class="acts"><button class="btn primary" type="submit">Intră</button><button class="btn alt" type="button" id="pinNu">Renunță</button></div>
+    </div>
+  </form>
+</dialog>
+
+<footer class="foot"><div class="w">
+  <p>Conținut original realizat de Sergiu Godovaniuc după programa de fizică pentru clasa a VII-a. Manualul oficial: <a href="https://eduresurse.gov.md/resource/fizica-manual-pentru-clasa-a-vii-a/preview">I. Botgros, V. Bocancea, V. Donici, V. Ciuvaga, N. Constantinov, „Fizică. Manual pentru clasa a VII-a”, Editura Cartier, 2020</a>.</p>
+  <p class="small">Progresul se păstrează doar în browserul acestui dispozitiv. Nu se trimit date nicăieri.</p>
+</div></footer>
+
+<button class="totop" id="totop" type="button" aria-label="Înapoi sus"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+/* Conținutul în limba aleasă: continut/ (română), continut/ru/, continut/en/ */
+(function () {
+  var d = I18N.dir, v = "?v=1";
+  ["continut/" + d + "cuprins.js", "assets/interactiv.js", "continut/" + d + "cap2.js", "continut/" + d + "resurse.js", "assets/sims.js", "assets/app.js"]
+    .forEach(function (s) { document.write('<script src="' + s + v + '"><\/script>'); });
+})();
+</script>
+</body>
+</html>

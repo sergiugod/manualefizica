@@ -545,18 +545,18 @@ const UN = { "N/kg": "Н/кг", "N/m": "Н/м", "m/s": "м/с", kHz: "кГц", H
 const RE_UN = /(\d[\s  ]?|,\s|\(|\/\s?)(N\/kg|N\/m|m\/s|kHz|Hz|mJ|ms|cm|km|kg|min|dB|J|m|s|g)(?![\p{L}\/])/gu;
 const unitati = (s) => s.replace(RE_UN, (m, a, u) => a + UN[u]);
 const R = [
-  [/^Clasa a ([IVX]+)-a$/, (m, n) => `${{ VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12 }[n] || n} класс`],
+  [/^Clasa a ([IVX0-9]+)-a$/, (m, n) => `${{ VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12 }[n] || n} класс`],
   [/^Fig\. (\d+)\.$/, (m, n) => `Рис. ${n}.`],
   [/^Problema (\d+)\.$/, (m, n) => `Задача ${n}.`],
   [/^capitole, (\d+) teme$/, (m, n) => `главы, ${n} ${pl(n, "тема", "темы", "тем")}`],
   [/^(\d+) teme$/, (m, n) => `${n} ${pl(n, "тема", "темы", "тем")}`],
   [/^Lucrare individuală · (.+) · (.+) · Copierea, fotografierea și rezolvarea cu IA nu sunt permise\.$/, (m, a, b) => `Индивидуальная работа · ${a} · ${b} · Копирование, фотографирование и решение с помощью ИИ запрещены.`],
   [/^(.+) \(în pregătire\)$/, (m, a) => `${t(a)} (готовится)`],
-  [/^\/ Capitolul ([IVX]+)(?:\. (.+))?$/, (m, n, a) => `/ Глава ${n}${a ? ". " + a : ""}`],
-  [/^Capitolul ([IVX]+)\. (.+)$/, (m, n, a) => `Глава ${n}. ${a}`],
-  [/^Capitolul ([IVX]+)$/, (m, n) => `Глава ${n}`],
-  [/^Capitolul ([IVX]+) · manual p\. (\S+)$/, (m, n, p) => `Глава ${n} · учебник, с. ${p}`],
-  [/^Capitolul ([IVX]+) · p\. (\S+)$/, (m, n, p) => `Глава ${n} · с. ${p}`],
+  [/^\/ Capitolul ([IVX0-9]+)(?:\. (.+))?$/, (m, n, a) => `/ Глава ${n}${a ? ". " + a : ""}`],
+  [/^Capitolul ([IVX0-9]+)\. (.+)$/, (m, n, a) => `Глава ${n}. ${a}`],
+  [/^Capitolul ([IVX0-9]+)$/, (m, n) => `Глава ${n}`],
+  [/^Capitolul ([IVX0-9]+) · manual p\. (\S+)$/, (m, n, p) => `Глава ${n} · учебник, с. ${p}`],
+  [/^Capitolul ([IVX0-9]+) · p\. (\S+)$/, (m, n, p) => `Глава ${n} · с. ${p}`],
   [/^(\d+) întrebări · (\d+) probleme( · laborator)?$/, (m, a, b, l) => `${a} ${pl(a, "вопрос", "вопроса", "вопросов")} · ${b} ${pl(b, "задача", "задачи", "задач")}${l ? " · лабораторная" : ""}`],
   [/^(\d+) întrebări$/, (m, a) => `${a} ${pl(a, "вопрос", "вопроса", "вопросов")}`],
   [/^(\d+) probleme$/, (m, a) => `${a} ${pl(a, "задача", "задачи", "задач")}`],
@@ -594,6 +594,8 @@ const R = [
 ];
 
 I.adauga(D, R);
+/* Pagina de start: clasa a VII-a */
+I.adauga({"Deschide clasa a VII-a": "Открыть 7 класс", "Interacțiuni: forța, forța de greutate, forța elastică, forța de frecare, eroarea absolută": "Взаимодействия: сила, сила тяжести, сила упругости, сила трения, абсолютная погрешность"});
 I.marimi = {
   x:   { n: "смещение", un: "метр", u: "м", d: "расстояние от положения равновесия до колеблющегося тела в данный момент" },
   A:   { n: "амплитуда колебаний", un: "метр", u: "м", d: "наибольшее смещение; расстояние от положения равновесия до крайнего положения" },

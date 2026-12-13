@@ -543,18 +543,18 @@ const t = (s) => I.t(s);
 const pl = (n, a, b) => (+String(n).replace(",", ".") === 1 ? a : b);
 const zec = (s) => s.replace(/(\d),(\d)/g, "$1.$2");
 const R = [
-  [/^Clasa a ([IVX]+)-a$/, (m, n) => `Grade ${{ VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12 }[n] || n}`],
+  [/^Clasa a ([IVX0-9]+)-a$/, (m, n) => `Grade ${{ VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12 }[n] || n}`],
   [/^Fig\. (\d+)\.$/, (m, n) => `Fig. ${n}.`],
   [/^Problema (\d+)\.$/, (m, n) => `Problem ${n}.`],
   [/^capitole, (\d+) teme$/, (m, n) => `chapters, ${n} topics`],
   [/^(\d+) teme$/, (m, n) => `${n} ${pl(n, "topic", "topics")}`],
   [/^Lucrare individuală · (.+) · (.+) · Copierea, fotografierea și rezolvarea cu IA nu sunt permise\.$/, (m, a, b) => `Individual work · ${a} · ${b} · Copying, photographing and solving with AI are not allowed.`],
   [/^(.+) \(în pregătire\)$/, (m, a) => `${t(a)} (coming soon)`],
-  [/^\/ Capitolul ([IVX]+)(?:\. (.+))?$/, (m, n, a) => `/ Chapter ${n}${a ? ". " + a : ""}`],
-  [/^Capitolul ([IVX]+)\. (.+)$/, (m, n, a) => `Chapter ${n}. ${a}`],
-  [/^Capitolul ([IVX]+)$/, (m, n) => `Chapter ${n}`],
-  [/^Capitolul ([IVX]+) · manual p\. (\S+)$/, (m, n, p) => `Chapter ${n} · textbook p. ${p}`],
-  [/^Capitolul ([IVX]+) · p\. (\S+)$/, (m, n, p) => `Chapter ${n} · p. ${p}`],
+  [/^\/ Capitolul ([IVX0-9]+)(?:\. (.+))?$/, (m, n, a) => `/ Chapter ${n}${a ? ". " + a : ""}`],
+  [/^Capitolul ([IVX0-9]+)\. (.+)$/, (m, n, a) => `Chapter ${n}. ${a}`],
+  [/^Capitolul ([IVX0-9]+)$/, (m, n) => `Chapter ${n}`],
+  [/^Capitolul ([IVX0-9]+) · manual p\. (\S+)$/, (m, n, p) => `Chapter ${n} · textbook p. ${p}`],
+  [/^Capitolul ([IVX0-9]+) · p\. (\S+)$/, (m, n, p) => `Chapter ${n} · p. ${p}`],
   [/^(\d+) întrebări · (\d+) probleme( · laborator)?$/, (m, a, b, l) => `${a} ${pl(a, "question", "questions")} · ${b} ${pl(b, "problem", "problems")}${l ? " · lab" : ""}`],
   [/^(\d+) întrebări$/, (m, a) => `${a} ${pl(a, "question", "questions")}`],
   [/^(\d+) probleme$/, (m, a) => `${a} ${pl(a, "problem", "problems")}`],
@@ -590,6 +590,8 @@ const R = [
 ];
 
 I.adauga(D, R);
+/* Pagina de start: clasa a VII-a */
+I.adauga({"Deschide clasa a VII-a": "Open Year 7", "Interacțiuni: forța, forța de greutate, forța elastică, forța de frecare, eroarea absolută": "Interactions: force, the force of gravity, the elastic force, friction, the absolute error"});
 I.marimi = {
   x:   { n: "displacement", un: "metre", d: "the distance from the equilibrium position to the oscillating body at a given moment" },
   A:   { n: "amplitude of oscillation", un: "metre", d: "the greatest displacement; the distance from the equilibrium position to the extreme position" },

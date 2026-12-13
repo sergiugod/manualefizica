@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manuale interactive de fizică</title>
 <meta name="description" content="Manuale interactive de fizică pentru gimnaziu și liceu: teorie, simulări, întrebări și probleme cu verificare, progres salvat în browser.">
-<script src="cl8/assets/i18n.js?v=26"></script>
+<script src="cl8/assets/i18n.js?v=27"></script>
 <script>
   /* linkurile vechi (#tema-1-1 etc.) duc la manualul clasei a VIII-a */
   (function(){var h=location.hash.slice(1);if(/^(tema-|c\d-|parcurs)/.test(h))location.replace("cl8/#"+h);})();
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cl8/assets/style.css?v=26">
+<link rel="stylesheet" href="cl8/assets/style.css?v=27">
 <style>
   /* Pagina de start: alegerea manualului */
   /* fotografia de fundal, ca pe prima pagină FizicaLab: text în stânga, panoul cu clasele în dreapta */
@@ -73,6 +73,7 @@
       <h1>Manuale interactive <span class="gtext">de fizică</span></h1>
       <p class="lead">Alege clasa. Fiecare manual are teorie cu formule explicate, figuri interactive, simulări, întrebări și probleme cu verificare. Progresul rămâne în browserul tău.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+        <a class="btn primary" href="cl7/">Deschide clasa a VII-a</a>
         <a class="btn primary" href="cl8/">Deschide clasa a VIII-a</a>
         <a class="btn ghost" href="https://sergiugod.github.io/fizicalab/" target="_blank" rel="noopener">Laboratorul virtual FizicaLab ↗</a>
       </div>
@@ -108,8 +109,8 @@
 /* Lista manualelor: „gata” are link; celelalte sunt în pregătire */
 var MANUALE = [
   { cl: "VI", niv: "gim", t: "Teorie, simulări și exerciții după manualul clasei. Apare în curând.", g: "linear-gradient(135deg,#22c55e,#0d9488)" },
-  { cl: "VII", niv: "gim", t: "Teorie, simulări și exerciții după manualul clasei. Apare în curând.", g: "linear-gradient(135deg,#14b8a6,#0284c7)" },
-  { cl: "VIII", niv: "gim", t: "Oscilații și unde mecanice, fenomene termice, electrocinetica, efectul magnetic al curentului", g: "linear-gradient(135deg,#16b0d4,#1d5fd0)", url: "cl8/", cheie: "fiz8-progres-v1", teme: 19 },
+  { cl: "VII", niv: "gim", t: "Interacțiuni: forța, forța de greutate, forța elastică, forța de frecare, eroarea absolută", g: "linear-gradient(135deg,#14b8a6,#0284c7)", url: "cl7/", cheie: "fiz7-progres-v1", cap: "2" },
+  { cl: "VIII", niv: "gim", t: "Oscilații și unde mecanice, fenomene termice, electrocinetica, efectul magnetic al curentului", g: "linear-gradient(135deg,#16b0d4,#1d5fd0)", url: "cl8/", cheie: "fiz8-progres-v1", teme: 19, cap: "I" },
   { cl: "IX", niv: "gim", t: "Teorie, simulări și exerciții după manualul clasei. Apare în curând.", g: "linear-gradient(135deg,#3b82f6,#1e3a8a)" },
   { cl: "X", niv: "lic", t: "Teorie, simulări și exerciții după manualul clasei. Apare în curând.", g: "linear-gradient(135deg,#0ea5e9,#0f766e)" },
   { cl: "XI", niv: "lic", t: "Teorie, simulări și exerciții după manualul clasei. Apare în curând.", g: "linear-gradient(135deg,#f59e0b,#ea580c)" },
@@ -124,7 +125,7 @@ MANUALE.forEach(function (m) {
   if (gata) el.href = m.url;
   var p = gata ? progres(m) : 0;
   el.innerHTML = '<div class="cl" style="--g:' + m.g + '">' + m.cl + '</div><h3>Clasa a ' + m.cl + '-a</h3><p>' + m.t + '</p>' +
-    (gata ? '<span class="st ok">Disponibil · Capitolul I</span>' + (p ? '<div class="small muted">Exerciții rezolvate corect: ' + p + '</div>' : '') : '<span class="st pr">În pregătire</span>');
+    (gata ? '<span class="st ok">Disponibil · Capitolul ' + m.cap + '</span>' + (p ? '<div class="small muted">Exerciții rezolvate corect: ' + p + '</div>' : '') : '<span class="st pr">În pregătire</span>');
   document.getElementById(m.niv === "gim" ? "g-gim" : "g-lic").appendChild(el);
 });
 document.getElementById("themeBtn").onclick = function () {

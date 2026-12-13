@@ -1,0 +1,66 @@
+/* Cuprinsul manualului interactiv (după manualul „Fizică, clasa a VII-a”, Cartier 2020).
+   Capitolele fără conținut („gata: false”) apar pe prima pagină ca „în pregătire”.
+   O temă cu „pg” este o lucrare de laborator: are o pagină proprie, cu linkul spre FizicaLab.
+   Conținutul fiecărei teme se adaugă în fișierele continut/capN.js. */
+window.MANUAL = {
+  titlu: "Fizică · clasa a VII-a",
+  manualUrl: "https://eduresurse.gov.md/resource/fizica-manual-pentru-clasa-a-vii-a/preview",
+  sursa: "Manualul „Fizică, clasa a VII-a” (I. Botgros, V. Bocancea, V. Donici, V. Ciuvaga, N. Constantinov, Editura Cartier, 2020)",
+  autor: "Sergiu Godovaniuc",
+  pin: "2026",
+  capitole: [
+    { nr: "1", id: "c1", titlu: "Mișcarea și repausul", gata: false,
+      teme: [
+        { nr: "1.1", titlu: "Poziția unui corp în spațiu" },
+        { nr: "1.2", titlu: "Mișcarea mecanică" },
+        { nr: "1.3", titlu: "Descrierea mișcării mecanice" },
+        { nr: "1.4", titlu: "Mișcarea rectilinie uniformă. Viteza" },
+        { nr: "1.5", titlu: "Lucrare de laborator „Determinarea vitezei medii a unui mobil”" },
+        { nr: "1.6", titlu: "Reprezentarea grafică a mișcării" }
+      ] },
+    { nr: "2", id: "c2", titlu: "Interacțiuni", gata: true,
+      teme: [
+        { id: "2-1", nr: "2.1", titlu: "Interacțiunea. Efectele interacțiunii", p: 36 },
+        { id: "2-2", nr: "2.2", titlu: "Forța, mărime vectorială", p: 38 },
+        { id: "2-3", nr: "2.3", titlu: "Echilibrul mecanic. Condiția de echilibru", p: 41 },
+        { id: "2-4", nr: "2.4", titlu: "Forța de greutate. Ponderea", p: 43 },
+        { id: "2-5", nr: "2.5", titlu: "Forța elastică", p: 46 },
+        { id: "2-6", nr: "2.6", titlu: "Forța de frecare", p: 49 },
+        { pg: "c2-lab27", nr: "2.7", titlu: "Lucrare de laborator „Gradarea dinamometrului”", p: 52 },
+        { id: "2-8", nr: "2.8", titlu: "Eroarea absolută", p: 53 },
+        { pg: "c2-lab29", nr: "2.9", titlu: "Lucrare de laborator „Determinarea constantei elastice a resortului”", p: 54 }
+      ],
+      extra: [
+        { id: "c2-rezumat", titlu: "Rezumatul capitolului", p: 59 },
+        { id: "c2-evaluare", titlu: "Evaluare sumativă", p: 60 }
+      ] },
+    { nr: "3", id: "c3", titlu: "Statica fluidelor", gata: false,
+      teme: [
+        { nr: "3.1", titlu: "Presiunea solidelor" },
+        { nr: "3.2", titlu: "Presiunea hidrostatică" },
+        { nr: "3.3", titlu: "Presiunea atmosferică" },
+        { nr: "3.4", titlu: "Presiunea în gaze. Legea lui Pascal" },
+        { nr: "3.5", titlu: "Aplicații. Vase comunicante. Sisteme hidraulice" },
+        { nr: "3.6", titlu: "Forța Arhimede. Plutirea corpurilor" },
+        { nr: "3.7", titlu: "Lucrare de laborator „Determinarea densității unui lichid necunoscut, aplicând legea lui Arhimede”" }
+      ] },
+    { nr: "4", id: "c4", titlu: "Lucrul mecanic, puterea și energia mecanică", gata: false,
+      teme: [
+        { nr: "4.1", titlu: "Lucrul mecanic" },
+        { nr: "4.2", titlu: "Puterea mecanică" },
+        { nr: "4.3", titlu: "Energia mecanică" },
+        { nr: "4.4", titlu: "Conservarea energiei mecanice" }
+      ] },
+    { nr: "5", id: "c5", titlu: "Echilibrul de rotație", gata: false,
+      teme: [
+        { nr: "5.1", titlu: "Pârghia" },
+        { nr: "5.2", titlu: "Scripetele" },
+        { nr: "5.3", titlu: "Planul înclinat" },
+        { nr: "5.4", titlu: "Lucrare de laborator „Determinarea lucrului forței active, lucrul forței rezistente, compararea valorilor obținute”" }
+      ] }
+  ],
+  teme: {},      /* conținutul temelor, completat de continut/capN.js */
+  pagini: {}     /* rezumate, evaluări, lucrări de laborator */
+};
+/* Fracție scrisă pe două rânduri, în formule */
+window.F = (a, b) => `<span class="fr"><i>${a}</i><i>${b}</i></span>`;

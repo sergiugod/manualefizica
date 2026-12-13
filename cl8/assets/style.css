@@ -550,7 +550,10 @@ a.emb-n:hover{background:var(--card2)}
 .vcard figcaption .emb-n{flex:none}
 
 /* ---------- Lecții video: titlul temei deasupra, playerul direct în pagină ---------- */
-.vgal{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+/* Fiecare lecție video ocupă toată lățimea chenarului și crește sau scade odată cu el;
+   înălțimea rămâne pe ecran (cel mult 80% din înălțimea ferestrei), raportul 16:9 se păstrează */
+.vgal{grid-template-columns:minmax(0,1fr);gap:16px}
+.vgal .vcard{width:100%;max-width:calc(80vh * 16 / 9);justify-self:center}
 .vcard figcaption{order:-1;justify-content:flex-start;gap:9px;padding:10px 12px;flex:none;border-bottom:1px solid var(--line);background:var(--card2)}
 .vcard .vnr{flex:none;width:26px;height:20px;border-radius:7px;background:#dc2626;color:#fff;display:grid;place-items:center;font-size:10px}
 .vcard .vt{font-size:14px}

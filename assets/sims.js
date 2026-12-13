@@ -440,7 +440,7 @@ function laborator(el, extra, id) {
   if (id === "lab2" && !st.L) { st.L = Math.round((0.9 + Math.random() * 0.7) * 100) / 100; FIZ8.salveaza(); }
   if (id === "lab1") st.L = st.L || 1;
   const box = cutie(el, id === "lab1" ? "Laboratorul virtual" : "Pendulul cu lungimea băncii");
-  box.insertAdjacentHTML("beforeend", `<ol class="steps">${cfg.pasi.map((p) => `<li>${p}</li>`).join("")}</ol>`);
+  box.insertAdjacentHTML("beforeend", `<ol class="steps">${cfg.pasi.map((p) => `<li><span>${p}</span></li>`).join("")}</ol>`);
   const P = panza(box, 640, 320, "Pendul folosit în lucrarea de laborator");
   const ctl = controale(box, `${id === "lab1" ? `<label>Lungimea firului <select class="inp" data-k="L"><option value="0.5">0,5 m</option><option value="1">1 m</option><option value="1.5">1,5 m</option></select></label>` : ""}
     <span class="crono" data-k="c">0,00 s</span><span data-k="n" class="muted"></span>

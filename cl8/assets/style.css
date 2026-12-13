@@ -510,3 +510,23 @@ ul.rs li a:hover{text-decoration:underline}
 ul.rs li small{display:block;color:var(--mut);margin-top:2px;font-size:12.5px;line-height:1.4}
 .rs-et{margin-bottom:14px}.rs-et h3{font-size:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Resurse integrate în pagină */
+ul.rs li.emb-li{padding:8px 8px 8px 12px}
+.emb-h{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.emb-t{font-weight:700;line-height:1.35}
+.emb-a{display:flex;align-items:center;gap:6px;flex:none}
+.emb-b{white-space:nowrap}
+a.emb-n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);color:var(--link)!important;text-decoration:none!important;font-weight:800}
+a.emb-n:hover{background:var(--card2)}
+.emb-li.on{border-color:var(--teal);box-shadow:0 0 0 2px color-mix(in srgb,var(--teal) 25%,transparent)}
+.emb-f{margin-top:10px}
+.emb-box{position:relative;width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0b1730}
+.emb-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.emb-box.vid{aspect-ratio:16/9}
+.emb-box.sim{aspect-ratio:16/10}
+.emb-box.joc{aspect-ratio:16/10;min-height:420px}
+.emb-box.fisa{height:78vh;min-height:520px}
+.emb-box:fullscreen{border-radius:0;border:0;aspect-ratio:auto;height:100vh}
+.emb-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+@media (max-width:640px){.emb-h{flex-wrap:wrap}.emb-box.joc{min-height:360px}}

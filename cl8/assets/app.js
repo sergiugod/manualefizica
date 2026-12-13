@@ -164,20 +164,39 @@ const linkFL = (lab) => LAB_FL[lab] ? `<a class="btn alt sm" href="${FIZICALAB +
 const RS = () => window.RESURSE || {};
 const ETAPE = [["evocare", "Evocare", "la începutul orei, frontal, cu toată clasa", "var(--blue)"], ["sens", "Realizarea sensului", "în timpul lecției, frontal sau individual", "var(--teal)"], ["reflectie", "Reflecție", "la sfârșitul orei, în grupuri", "var(--orange)"]];
 const extA = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t} <span class="ext" aria-hidden="true">↗</span><span class="sr">(se deschide într-o filă nouă)</span></a>`;
+/* Adresa care se poate integra în pagină: simulările PhET au o pagină proprie, fără meniul site-ului */
+const embUrl = (u) => {
+  const m = u.match(/^https:\/\/phet\.colorado\.edu\/[a-z]{2}\/simulations\/([a-z0-9-]+)/);
+  return m ? `https://phet.colorado.edu/sims/html/${m[1]}/latest/${m[1]}_all.html?locale=ro` : u;
+};
+/* Un rând de resursă: titlul, butonul care o deschide chiar în pagină și linkul spre o filă nouă */
+const embLi = (u, t, fel, d = "") => `<li class="emb-li" data-fel="${fel}"><div class="emb-h"><span class="emb-t">${t}</span><span class="emb-a"><button type="button" class="btn sm emb-b" data-emb="${embUrl(u)}" aria-expanded="false">▶ Deschide aici</button><a class="emb-n" href="${u}" target="_blank" rel="noopener" title="Deschide într-o filă nouă">↗<span class="sr">(se deschide într-o filă nouă)</span></a></span></div>${d ? `<small>${d}</small>` : ""}<div class="emb-f" hidden></div></li>`;
+function comutaEmb(b) {
+  const li = b.closest(".emb-li"), f = li.querySelector(".emb-f"), deschis = !f.hidden;
+  if (deschis) { f.hidden = true; f.innerHTML = ""; b.textContent = "▶ Deschide aici"; b.setAttribute("aria-expanded", "false"); li.classList.remove("on"); return; }
+  /* un singur cadru deschis în aceeași listă, ca pagina să rămână ușoară */
+  li.parentElement.querySelectorAll(".emb-li.on .emb-b").forEach((x) => x !== b && comutaEmb(x));
+  f.innerHTML = `<div class="emb-box ${li.dataset.fel}"><iframe src="${b.dataset.emb}" title="${esc(li.querySelector(".emb-t").textContent)}" loading="lazy" allow="fullscreen; autoplay; clipboard-write" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <div class="emb-bar"><button type="button" class="btn alt sm emb-fs">⛶ Ecran complet</button><span class="small muted">Dacă fereastra rămâne goală, folosește săgeata ↗ și se deschide într-o filă nouă.</span></div>`;
+  f.hidden = false; b.textContent = "✕ Închide"; b.setAttribute("aria-expanded", "true"); li.classList.add("on");
+  f.querySelector(".emb-fs").onclick = () => { const fr = f.querySelector(".emb-box"); (fr.requestFullscreen || fr.webkitRequestFullscreen || (() => {})).call(fr); };
+  f.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+document.addEventListener("click", (e) => { const b = e.target.closest(".emb-b"); if (b) { e.preventDefault(); comutaEmb(b); } });
 function resurseTeorie(r) {
   if (!r || !(r.video.length || r.phet.length)) return "";
   return `<div class="box res"><h4><span class="lbl" style="background:var(--navy)">Resurse pentru lecție</span> Lecții video și simulări</h4>
-    <div class="rs-g">${r.video.length ? `<div><div class="rs-t"><span class="rs-i v">▶</span>Lecții video · educatieonline.md</div><ul class="rs">${r.video.map(([t, u]) => `<li>${extA(u, esc(t))}</li>`).join("")}</ul></div>` : ""}
-    ${r.phet.length ? `<div><div class="rs-t"><span class="rs-i p">⚛</span>Simulări PhET</div><ul class="rs">${r.phet.map(([t, u, d]) => `<li>${extA(u, esc(t))}<small>${esc(d)}</small></li>`).join("")}</ul></div>` : ""}</div>
-    <p class="small muted" style="margin:8px 0 0">Linkurile se deschid într-o filă nouă, iar manualul rămâne deschis aici.</p></div>`;
+    ${r.video.length ? `<div class="rs-t"><span class="rs-i v">▶</span>Lecții video · educatieonline.md</div><ul class="rs">${r.video.map(([t, u]) => embLi(u, esc(t), "vid")).join("")}</ul>` : ""}
+    ${r.phet.length ? `<div class="rs-t" style="margin-top:12px"><span class="rs-i p">⚛</span>Simulări PhET</div><ul class="rs">${r.phet.map(([t, u, d]) => embLi(u, esc(t), "sim", esc(d))).join("")}</ul>` : ""}
+    <p class="small muted" style="margin:8px 0 0">„Deschide aici” pornește resursa chiar în manual; săgeata ↗ o deschide într-o filă nouă.</p></div>`;
 }
 function resurseJocuri(r) {
   if (!r || !r.jocuri.length) return "";
   const pe = ETAPE.map(([k, t, d, c]) => {
     const j = r.jocuri.filter((x) => x[0] === k);
-    return j.length ? `<div class="card rs-et"><h3><span class="lbl" style="background:${c}">${t}</span> <span class="small muted" style="font-weight:600">${d}</span></h3><ul class="rs">${j.map(([, , ti, u]) => `<li>${extA(u, esc(ti))}</li>`).join("")}</ul></div>` : "";
+    return j.length ? `<div class="card rs-et"><h3><span class="lbl" style="background:${c}">${t}</span> <span class="small muted" style="font-weight:600">${d}</span></h3><ul class="rs">${j.map(([, , ti, u]) => embLi(u, esc(ti), "joc")).join("")}</ul></div>` : "";
   }).join("");
-  return pe + `<div class="card rs-et"><h3><span class="lbl" style="background:#64748b">Fișa completă</span> <span class="small muted" style="font-weight:600">video și toate sarcinile, pe o singură pagină</span></h3><ul class="rs">${r.fise.map(([t, u]) => `<li>${extA(u, esc(t))}</li>`).join("")}</ul><p class="small muted" style="margin:8px 0 0">Fișele și jocurile sunt de pe educatieinteractiva.md și se pot proiecta la tablă sau deschide pe telefonul elevului.</p></div>`;
+  return pe + `<div class="card rs-et"><h3><span class="lbl" style="background:#64748b">Fișa completă</span> <span class="small muted" style="font-weight:600">video și toate sarcinile, pe o singură pagină</span></h3><ul class="rs">${r.fise.map(([t, u]) => embLi(u, esc(t), "fisa")).join("")}</ul><p class="small muted" style="margin:8px 0 0">Fișele și jocurile sunt de pe educatieinteractiva.md. „Deschide aici” le pornește în manual, „Ecran complet” le mărește pentru tablă.</p></div>`;
 }
 const tileProgres = (p, et = "REZOLVAT") => `<div class="ltile"><small>PROGRES</small><strong id="pct">${p}%</strong><em>${et}</em></div>`;
 

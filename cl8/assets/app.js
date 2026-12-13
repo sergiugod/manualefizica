@@ -88,12 +88,74 @@ const capInfo = (c) => CAP[c.id] || CAP.c1;
 function bandaSus(o) {               // banda bleumarin de sus a paginilor interioare
   return `<header class="lhead"><div class="w">
     <div class="crumb"><a href="#">Cuprins</a>${o.crumb ? " / " + o.crumb : ""}</div>
+    ${o.nav || ""}
     <h1>${o.h1}</h1>${o.p ? `<p>${o.p}</p>` : ""}
     ${o.chips ? `<div class="chips">${o.chips}</div>` : ""}
     ${o.tabs || ""}
     ${o.tile || ""}
   </div></header>`;
 }
+/* Navigarea de sus: înapoi, alegerea lecției dintr-o listă, înainte */
+function ordine() {
+  const o = [];
+  M.capitole.forEach((c) => {
+    c.teme.forEach((t) => o.push({ h: t.id && M.teme[t.id] ? "tema-" + t.id : "", nr: t.nr, t: t.titlu, cap: c }));
+    (c.extra || []).forEach((x) => o.push({ h: x.id, nr: "", t: x.titlu, cap: c }));
+  });
+  return o;
+}
+function navSus(cur) {
+  const o = ordine(), act = o.filter((x) => x.h), i = act.findIndex((x) => x.h === cur), pv = act[i - 1], nx = act[i + 1];
+  const opt = M.capitole.map((c) => `<optgroup label="Capitolul ${c.nr}. ${esc(c.titlu)}">${o.filter((x) => x.cap === c).map((x) =>
+    `<option value="${x.h}"${x.h ? "" : " disabled"}${x.h === cur ? " selected" : ""}>${x.nr ? x.nr + ". " : ""}${esc(x.t)}${x.h ? "" : " (în pregătire)"}</option>`).join("")}</optgroup>`).join("");
+  const btn = (x, cls, txt) => x ? `<a class="btn ${cls} sm" href="#${x.h}" title="${esc((x.nr ? x.nr + ". " : "") + x.t)}">${txt}</a>` : `<span class="btn ${cls} sm dis" aria-disabled="true">${txt}</span>`;
+  return `<nav class="lnav" aria-label="Navigare între lecții">${btn(pv, "alt", "← Înapoi")}<select class="lsel" data-lsel aria-label="Alege lecția">${opt}</select>${btn(nx, "primary", "Înainte →")}</nav>`;
+}
+function leagaNav() {
+  const s = view.querySelector("[data-lsel]");
+  if (s) s.onchange = () => { if (s.value) location.hash = s.value; };
+}
+/* Casete care se restrâng: rămâne vizibil doar titlul */
+const CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+function titluDin(el) {
+  const fc = el.querySelector("figcaption");
+  if (fc) return fc.textContent.trim().replace(/\.\s.*$/, "").replace(/^(Fig\. \d+)\.?/, "$1.") + " " + fc.textContent.trim().replace(/^Fig\. \d+\.\s*/, "").split(/(?<=[.:!?])\s/)[0];
+  const t = (el.querySelector("p") || el).textContent.trim().replace(/\s+/g, " ");
+  const prima = t.split(/(?<=[.!?:])\s/)[0];
+  return prima.length > 90 ? prima.slice(0, 88).replace(/\s\S*$/, "") + "…" : prima;
+}
+function faPliabil(el, cap) {
+  if (!el || el.dataset.pl) return;
+  el.dataset.pl = "1"; el.classList.add("pl");
+  let h = cap;
+  if (!h) { h = document.createElement("button"); h.type = "button"; h.className = "plt gen"; h.innerHTML = `<span>${esc(titluDin(el))}</span>`; el.prepend(h); }
+  else { h.classList.add("plt"); h.setAttribute("role", "button"); h.tabIndex = 0; }
+  h.insertAdjacentHTML("beforeend", CHEV); h.setAttribute("aria-expanded", "true");
+  const comuta = (e) => { if (e.target.closest("a,input,select,.fb-q,.qx") && !e.target.closest(".plt.gen")) return; const st = el.classList.toggle("strans"); h.setAttribute("aria-expanded", !st); };
+  h.addEventListener("click", comuta);
+  h.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === h) { e.preventDefault(); comuta(e); } });
+}
+function pliabile(rad) {
+  rad.querySelectorAll(".pan").forEach((pan) => {
+    const blocuriPan = [...pan.children].filter((x) => !x.matches(".sh, .items, .colh"));
+    blocuriPan.forEach((el, j) => {
+      if (pan.id === "s-invata" && j === 0) return;                 // introducerea rămâne mereu deschisă
+      const tinta = el.matches(".sim-mount") || (el.matches("[data-b]") && !el.matches(".box, .card")) ? el.firstElementChild : el;
+      if (!tinta) return;
+      const cap = tinta.querySelector(":scope > h4, :scope > h3, :scope > .fb-h, :scope > .sq-h");
+      faPliabil(tinta, cap);
+    });
+    pan.querySelectorAll(".items > .item").forEach((it) => faPliabil(it, it.querySelector(":scope > .q")));
+    if (!pan.querySelector(".pl")) return;
+    const bar = document.createElement("div"); bar.className = "plbar";
+    bar.innerHTML = `<button type="button" class="chipb" data-pl="1">Restrânge tot</button><button type="button" class="chipb" data-pl="0">Deschide tot</button>`;
+    bar.onclick = (e) => { const b = e.target.closest("[data-pl]"); if (!b) return; const st = b.dataset.pl === "1"; pan.querySelectorAll(".pl").forEach((x) => { x.classList.toggle("strans", st); const t = x.querySelector(".plt"); if (t) t.setAttribute("aria-expanded", !st); }); };
+    pan.prepend(bar);
+  });
+}
+const FIZICALAB = "https://sergiugod.github.io/fizicalab/";
+const LAB_FL = { lab1: "lucrari/cv8-ll1.html", lab2: "lucrari/cv8-ll2.html" };
+const linkFL = (lab) => LAB_FL[lab] ? `<a class="btn alt sm" href="${FIZICALAB + LAB_FL[lab]}" target="_blank" rel="noopener">Lucrarea pe FizicaLab ↗</a>` : "";
 const tileProgres = (p, et = "REZOLVAT") => `<div class="ltile"><small>PROGRES</small><strong id="pct">${p}%</strong><em>${et}</em></div>`;
 
 /* ---------- Prima pagină ---------- */
@@ -187,6 +249,7 @@ function paginaTema(id) {
   const sect = [["s-invata", "Învață", ""], d.lab && ["s-lab", "Laborator", ""], ["s-intrebari", "Întrebări", d.intrebari.length], ["s-probleme", "Probleme", d.probleme.length]].filter(Boolean);
   view.innerHTML = bandaSus({
     crumb: `Capitolul ${m.cap.nr}. ${esc(m.cap.titlu)}`,
+    nav: navSus("tema-" + id),
     h1: `${m.tema.nr}. <span class="gtext">${esc(m.tema.titlu)}</span>`,
     chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. ${m.tema.p}</a><span class="chip">${d.intrebari.length} întrebări</span><span class="chip">${d.probleme.length} probleme</span>${d.lab ? '<span class="chip">lucrare de laborator</span>' : ""}`,
     tabs: `<nav class="tabs" role="tablist">${sect.map(([s, t, n], j) => `<button role="tab" data-tab="${s}" class="${j ? "" : "on"}">${t}${n ? `<b>${n}</b>` : ""}</button>`).join("")}</nav><button type="button" class="splitb" data-split aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/></svg><span>Teorie și practică alături</span></button>`,
@@ -200,7 +263,7 @@ function paginaTema(id) {
   </section>
   </div><div class="col-p">
   <div class="colh" hidden><nav class="tabs mini" role="tablist" aria-label="Practică">${sect.slice(1).map(([s, t, n]) => `<button role="tab" data-tab2="${s}">${t}${n ? `<b>${n}</b>` : ""}</button>`).join("")}</nav></div>
-  ${d.lab ? `<section class="pan" id="s-lab" hidden><div class="card"><span class="lbl" style="background:var(--orange)">Laborator virtual</span><h3 style="margin-top:10px">${esc(d.lab.titlu)}</h3><p class="txt"><b>Scopul lucrării:</b> ${esc(d.lab.scop)}</p></div><div class="sim-mount" data-sim="${d.lab.nume}"></div></section>` : ""}
+  ${d.lab ? `<section class="pan" id="s-lab" hidden><div class="card"><span class="lbl" style="background:var(--orange)">Laborator virtual</span><h3 style="margin-top:10px">${esc(d.lab.titlu)}</h3><p class="txt"><b>Scopul lucrării:</b> ${esc(d.lab.scop)}</p>${linkFL(d.lab.nume) ? `<p class="small muted" style="margin:6px 0 8px">Aceeași lucrare, cu fișa de lucru completă, este și în laboratorul virtual FizicaLab.</p>${linkFL(d.lab.nume)}` : ""}</div><div class="sim-mount" data-sim="${d.lab.nume}"></div></section>` : ""}
   <section class="pan" id="s-intrebari" hidden><div class="sh"><div><div class="kick">Exersează</div><h2>Întrebări</h2><p>Răspunde și apasă „Verifică”. Poți încerca de câte ori vrei.</p></div></div><div class="items">${d.intrebari.map((q, k) => itemHTML(q, k, id)).join("")}</div></section>
   <section class="pan" id="s-probleme" hidden><div class="sh"><div><div class="kick">Rezolvă</div><h2>Probleme</h2><p>Scrie rezultatul numeric în unitatea indicată (poți folosi virgula: 0,5). Nivel: <span class="nivel n1">ușor</span> <span class="nivel n2">mediu</span> <span class="nivel n3">avansat</span></p></div></div><div class="items">${d.probleme.map((p, k) => problemaHTML(p, k, id)).join("")}</div></section>
   </div></div>
@@ -229,8 +292,9 @@ function paginaTema(id) {
   bSplit.onclick = () => { const sp = !corp.classList.contains("split"); localStorage.setItem("fiz8-split", sp ? "1" : "0"); comuta(sp); };
   bSplit.hidden = !lat();
   comuta(lat() && localStorage.getItem("fiz8-split") !== "0");
-  leagaBlocuri(view);
+  leagaBlocuri(view); leagaNav();
   view.querySelectorAll(".sim-mount").forEach((el) => porneste(el, el.dataset.sim, { gata: () => actualizeazaPct(id) }));
+  pliabile(view);
   d.intrebari.forEach((q) => leagaItem(view.querySelector(`[data-item="${id}:${q.id}"]`), q, id + ":" + q.id, () => actualizeazaPct(id)));
   d.probleme.forEach((p) => leagaProblema(view.querySelector(`[data-item="${id}:${p.id}"]`), p, id + ":" + p.id, () => actualizeazaPct(id)));
   P.vazut[id] = Date.now(); salveaza();
@@ -373,7 +437,7 @@ function leagaProblema(el, p, cheie, dupa) {
 /* ---------- Rezumat ---------- */
 function paginaRezumat(h, p) {
   const ch = P.check[h] || [];
-  view.innerHTML = bandaSus({ crumb: "Capitolul I", h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. 19–20</a><span class="chip">${p.cartonase.length} cartonașe</span><span class="chip">${p.formule.length} formule</span>` }) + `
+  view.innerHTML = bandaSus({ crumb: "Capitolul I", nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. 19–20</a><span class="chip">${p.cartonase.length} cartonașe</span><span class="chip">${p.formule.length} formule</span>` }) + `
   <div class="w band pan">
     <div class="sh"><div><div class="kick">Repetă</div><h2>Concepte-cheie</h2><p>Gândește-te la definiție, apoi apasă pe cartonaș ca să te verifici.</p></div></div>
     <div class="cards">${p.cartonase.map(([a, b], j) => `<button class="flip" data-j="${j}"><b>${esc(a)}</b><span class="d" hidden>${esc(b)}</span><span class="small muted c">apasă pentru definiție</span></button>`).join("")}</div>
@@ -383,6 +447,7 @@ function paginaRezumat(h, p) {
     <div>${p.obiective.map((o, j) => `<label class="check"><input type="checkbox" data-j="${j}" ${ch[j] ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}</div>
     <div class="navb"><a class="btn alt" href="#tema-1-4">← 1.4 Unde sonore</a><a class="btn primary" href="#c1-evaluare">Treci la evaluarea sumativă →</a></div>
   </div>`;
+  leagaNav();
   view.querySelectorAll(".flip").forEach((b) => b.onclick = () => { const o = b.classList.toggle("open"); b.querySelector(".d").hidden = !o; b.querySelector(".c").hidden = o; });
   view.querySelectorAll(".check input").forEach((x) => x.onchange = () => { (P.check[h] = P.check[h] || [])[+x.dataset.j] = x.checked; salveaza(); });
 }
@@ -390,12 +455,13 @@ function paginaRezumat(h, p) {
 /* ---------- Evaluare sumativă ---------- */
 function paginaEvaluare(h, p) {
   const max = p.itemi.reduce((s, it) => s + it.pct, 0), r = P.teste[h];
-  view.innerHTML = bandaSus({ crumb: "Capitolul I", h1: `<span class="gtext">${esc(p.titlu)}</span>`,
+  view.innerHTML = bandaSus({ crumb: "Capitolul I", nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`,
     chips: `<span class="chip k">Timp recomandat: ${p.timp} min</span><span class="chip">${p.itemi.length} itemi · ${max} puncte</span>${r ? `<span class="chip">Cel mai bun rezultat: ${fmt(r.best, 1)} / ${max} p</span>` : ""}`,
     tile: `<div class="ltile"><small>TIMP</small><strong id="ceas" style="font-size:34px;padding:6px 0">${p.timp}:00</strong><em>RĂMAS</em></div>` }) + `
   <div class="w band"><div class="items" id="ev">${p.itemi.map((it, k) => evItemHTML(it, k)).join("")}</div>
     <div class="acts" style="margin-top:20px"><button class="btn warm" id="preda">Predă lucrarea</button><button class="btn alt" id="reia" hidden>Reia testul</button></div>
     <div id="scor"></div></div>`;
+  leagaNav();
   const t0 = Date.now(), ceas = document.getElementById("ceas");
   const iv = setInterval(() => { const s = Math.max(0, p.timp * 60 - Math.floor((Date.now() - t0) / 1000)); ceas.textContent = s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "timpul a expirat"; }, 1000);
   opriri.push(() => clearInterval(iv));
@@ -438,9 +504,11 @@ function corecteazaEv(el, it) {
 
 /* ---------- Laborator de extindere ---------- */
 function paginaLab(h, p) {
-  view.innerHTML = bandaSus({ crumb: "Capitolul I", h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. 22</a><span class="chip">laborator virtual</span>` }) + `
-  <div class="w band pan"><div class="card"><span class="lbl" style="background:var(--orange)">Scopul lucrării</span><p class="lead" style="margin-top:10px">${esc(p.scop)}</p></div><div class="box def"><h4><span class="lbl">Considerații teoretice</span></h4>${p.teorie}</div><div class="sim-mount" data-sim="${p.lab}"></div></div>`;
+  view.innerHTML = bandaSus({ crumb: "Capitolul I", nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. 22</a><span class="chip">laborator virtual</span>` }) + `
+  <div class="w band pan"><div class="card"><span class="lbl" style="background:var(--orange)">Scopul lucrării</span><p class="lead" style="margin-top:10px">${esc(p.scop)}</p>${linkFL(p.lab)}</div><div class="box def"><h4><span class="lbl">Considerații teoretice</span></h4>${p.teorie}</div><div class="sim-mount" data-sim="${p.lab}"></div></div>`;
+  leagaNav();
   view.querySelectorAll(".sim-mount").forEach((el) => porneste(el, el.dataset.sim, {}));
+  pliabile(view);
 }
 
 /* ---------- Parcursul meu ---------- */

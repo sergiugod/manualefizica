@@ -184,6 +184,9 @@ IX.leagaConcepte = (el, rad) => {
     if (!tinta) { b.disabled = true; b.title = ""; return; }
     b.onclick = () => {
       const bloc = tinta.closest(".card, .box, .fbox, figure, .stopq") || tinta;
+      for (let x = tinta.closest(".pl.strans"); x; x = x.parentElement && x.parentElement.closest(".pl.strans")) {   // deschide caseta restrânsă
+        x.classList.remove("strans"); const t = x.querySelector(":scope > .plt"); if (t) t.setAttribute("aria-expanded", "true");
+      }
       bloc.scrollIntoView({ behavior: redus() ? "auto" : "smooth", block: "center" });
       document.querySelectorAll(".cpt-hit").forEach((x) => x.classList.remove("cpt-hit"));
       bloc.classList.add("cpt-hit"); if (tinta !== bloc) tinta.classList.add("cpt-hit");

@@ -70,7 +70,10 @@ function deseneazaPendul(x, C, px, py, lpx, th, r = 13) {
    fn.start(x, y) întoarce true dacă tragerea începe; fn.muta(x, y); fn.lasa(). Coordonatele sunt în unitățile pânzei. */
 function tragere(P, fn) {
   const c = P.c; c.classList.add("trage");
-  const pct = (e) => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * P.w / r.width, (e.clientY - r.top) * P.h / r.height]; };
+  const pct = (e) => {                          // ține cont că desenul poate fi micșorat și centrat (object-fit: contain)
+    const r = c.getBoundingClientRect(), s = Math.min(r.width / P.w, r.height / P.h);
+    return [(e.clientX - r.left - (r.width - P.w * s) / 2) / s, (e.clientY - r.top - (r.height - P.h * s) / 2) / s];
+  };
   let activ = false;
   c.addEventListener("pointerdown", (e) => { const [x, y] = pct(e); if (fn.start(x, y) === false) return; activ = true; c.classList.add("tras"); c.setPointerCapture(e.pointerId); fn.muta(x, y); e.preventDefault(); });
   c.addEventListener("pointermove", (e) => { if (activ) fn.muta(...pct(e)); });

@@ -481,9 +481,18 @@ b.cpt-hit,h4.cpt-hit{background:color-mix(in srgb,#f59e0b 35%,transparent);borde
 .pl > .plt:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
 .pl.strans > :not(.plt){display:none!important}
 .pl.strans > .plt{margin-bottom:0!important}
-.plt.gen{width:100%;background:none;border:0;padding:0 0 10px;font:800 15px Inter,system-ui,sans-serif;color:var(--ink);text-align:left}
-.pl.strans > .plt.gen{padding-bottom:0}
+.pl{position:relative}
+.plt.gen{position:absolute;top:8px;right:8px;width:34px;height:34px;padding:0;justify-content:center;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--mut);font:800 15px Inter,system-ui,sans-serif;text-align:left;z-index:2}
+.plt.gen > .chev{margin:0}
+.plt.gen > span{display:none}
+.pl:has(> .plt.gen){padding-right:50px}
+.pl.strans > .plt.gen{position:static;width:100%;height:auto;background:none;border:0;padding:0;color:var(--ink)}
+.pl.strans > .plt.gen > span{display:block}
+.pl.strans > .plt.gen > .chev{margin-left:auto}
+.pl.strans:has(> .plt.gen){padding-right:22px}
 .plt.gen span{flex:1}
 .fig.pl.strans,.card.pl.strans,.sim.pl.strans{padding-top:12px;padding-bottom:12px}
 .item.pl.strans > .plt{margin:0}
 @media(max-width:1250px){.links a{padding:8px 8px;font-size:13.5px}}
+
+.links a,.brand,.accb{white-space:nowrap}

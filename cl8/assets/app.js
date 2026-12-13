@@ -118,17 +118,15 @@ function leagaNav() {
 /* Casete care se restrâng: rămâne vizibil doar titlul */
 const CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 function titluDin(el) {
-  const fc = el.querySelector("figcaption");
-  if (fc) return fc.textContent.trim().replace(/\.\s.*$/, "").replace(/^(Fig\. \d+)\.?/, "$1.") + " " + fc.textContent.trim().replace(/^Fig\. \d+\.\s*/, "").split(/(?<=[.:!?])\s/)[0];
-  const t = (el.querySelector("p") || el).textContent.trim().replace(/\s+/g, " ");
-  const prima = t.split(/(?<=[.!?:])\s/)[0];
+  const fc = el.querySelector("figcaption"), t = (fc || el.querySelector("p") || el).textContent.trim().replace(/\s+/g, " ");
+  const prima = fc ? t : t.split(/(?<=[.!?:])\s/)[0];
   return prima.length > 90 ? prima.slice(0, 88).replace(/\s\S*$/, "") + "…" : prima;
 }
 function faPliabil(el, cap) {
   if (!el || el.dataset.pl) return;
   el.dataset.pl = "1"; el.classList.add("pl");
   let h = cap;
-  if (!h) { h = document.createElement("button"); h.type = "button"; h.className = "plt gen"; h.innerHTML = `<span>${esc(titluDin(el))}</span>`; el.prepend(h); }
+  if (!h) { h = document.createElement("button"); h.type = "button"; h.className = "plt gen"; h.innerHTML = `<span>${esc(titluDin(el))}</span>`; h.title = "Restrânge sau deschide"; el.prepend(h); }
   else { h.classList.add("plt"); h.setAttribute("role", "button"); h.tabIndex = 0; }
   h.insertAdjacentHTML("beforeend", CHEV); h.setAttribute("aria-expanded", "true");
   const comuta = (e) => { if (e.target.closest("a,input,select,.fb-q,.qx") && !e.target.closest(".plt.gen")) return; const st = el.classList.toggle("strans"); h.setAttribute("aria-expanded", !st); };

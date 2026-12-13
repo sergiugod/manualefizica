@@ -160,6 +160,25 @@ function pliabile(rad) {
 const FIZICALAB = "https://sergiugod.github.io/fizicalab/";
 const LAB_FL = { lab1: "lucrari/cv8-ll1.html", lab2: "lucrari/cv8-ll2.html" };
 const linkFL = (lab) => LAB_FL[lab] ? `<a class="btn alt sm" href="${FIZICALAB + LAB_FL[lab]}" target="_blank" rel="noopener">Lucrarea pe FizicaLab ↗</a>` : "";
+/* ---------- Resurse externe (educatieonline.md, PhET, educatieinteractiva.md) ---------- */
+const RS = () => window.RESURSE || {};
+const ETAPE = [["evocare", "Evocare", "la începutul orei, frontal, cu toată clasa", "var(--blue)"], ["sens", "Realizarea sensului", "în timpul lecției, frontal sau individual", "var(--teal)"], ["reflectie", "Reflecție", "la sfârșitul orei, în grupuri", "var(--orange)"]];
+const extA = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t} <span class="ext" aria-hidden="true">↗</span><span class="sr">(se deschide într-o filă nouă)</span></a>`;
+function resurseTeorie(r) {
+  if (!r || !(r.video.length || r.phet.length)) return "";
+  return `<div class="box res"><h4><span class="lbl" style="background:var(--navy)">Resurse pentru lecție</span> Lecții video și simulări</h4>
+    <div class="rs-g">${r.video.length ? `<div><div class="rs-t"><span class="rs-i v">▶</span>Lecții video · educatieonline.md</div><ul class="rs">${r.video.map(([t, u]) => `<li>${extA(u, esc(t))}</li>`).join("")}</ul></div>` : ""}
+    ${r.phet.length ? `<div><div class="rs-t"><span class="rs-i p">⚛</span>Simulări PhET</div><ul class="rs">${r.phet.map(([t, u, d]) => `<li>${extA(u, esc(t))}<small>${esc(d)}</small></li>`).join("")}</ul></div>` : ""}</div>
+    <p class="small muted" style="margin:8px 0 0">Linkurile se deschid într-o filă nouă, iar manualul rămâne deschis aici.</p></div>`;
+}
+function resurseJocuri(r) {
+  if (!r || !r.jocuri.length) return "";
+  const pe = ETAPE.map(([k, t, d, c]) => {
+    const j = r.jocuri.filter((x) => x[0] === k);
+    return j.length ? `<div class="card rs-et"><h3><span class="lbl" style="background:${c}">${t}</span> <span class="small muted" style="font-weight:600">${d}</span></h3><ul class="rs">${j.map(([, , ti, u]) => `<li>${extA(u, esc(ti))}</li>`).join("")}</ul></div>` : "";
+  }).join("");
+  return pe + `<div class="card rs-et"><h3><span class="lbl" style="background:#64748b">Fișa completă</span> <span class="small muted" style="font-weight:600">video și toate sarcinile, pe o singură pagină</span></h3><ul class="rs">${r.fise.map(([t, u]) => `<li>${extA(u, esc(t))}</li>`).join("")}</ul><p class="small muted" style="margin:8px 0 0">Fișele și jocurile sunt de pe educatieinteractiva.md și se pot proiecta la tablă sau deschide pe telefonul elevului.</p></div>`;
+}
 const tileProgres = (p, et = "REZOLVAT") => `<div class="ltile"><small>PROGRES</small><strong id="pct">${p}%</strong><em>${et}</em></div>`;
 
 /* ---------- Prima pagină ---------- */
@@ -250,7 +269,8 @@ function paginaTema(id) {
   BL = []; IX.reset();
   const lista = toateTemele(), i = lista.findIndex((t) => t.id === id);
   const prev = lista[i - 1], next = lista[i + 1];
-  const sect = [["s-invata", "Învață", ""], d.lab && ["s-lab", "Laborator", ""], ["s-intrebari", "Întrebări", d.intrebari.length], ["s-probleme", "Probleme", d.probleme.length]].filter(Boolean);
+  const rs = RS()[id];
+  const sect = [["s-invata", "Învață", ""], d.lab && ["s-lab", "Laborator", ""], ["s-intrebari", "Întrebări", d.intrebari.length], ["s-probleme", "Probleme", d.probleme.length], rs && rs.jocuri.length && ["s-online", "Jocuri online", rs.jocuri.length]].filter(Boolean);
   view.innerHTML = bandaSus({
     crumb: `Capitolul ${m.cap.nr}. ${esc(m.cap.titlu)}`,
     nav: navSus("tema-" + id),
@@ -264,12 +284,14 @@ function paginaTema(id) {
   <section class="pan" id="s-invata">
     <div class="card"><p class="lead">${d.intro}</p></div>
     ${blocuri(d.invata)}
+    ${resurseTeorie(rs)}
   </section>
   </div><div class="col-p">
   <div class="colh" hidden><nav class="tabs mini" role="tablist" aria-label="Practică">${sect.slice(1).map(([s, t, n]) => `<button role="tab" data-tab2="${s}">${t}${n ? `<b>${n}</b>` : ""}</button>`).join("")}</nav></div>
   ${d.lab ? `<section class="pan" id="s-lab" hidden><div class="card"><span class="lbl" style="background:var(--orange)">Laborator virtual</span><h3 style="margin-top:10px">${esc(d.lab.titlu)}</h3><p class="txt"><b>Scopul lucrării:</b> ${esc(d.lab.scop)}</p>${linkFL(d.lab.nume) ? `<p class="small muted" style="margin:6px 0 8px">Aceeași lucrare, cu fișa de lucru completă, este și în laboratorul virtual FizicaLab.</p>${linkFL(d.lab.nume)}` : ""}</div><div class="sim-mount" data-sim="${d.lab.nume}"></div></section>` : ""}
   <section class="pan" id="s-intrebari" hidden><div class="sh"><div><div class="kick">Exersează</div><h2>Întrebări</h2><p>Răspunde și apasă „Verifică”. Poți încerca de câte ori vrei.</p></div></div><div class="items">${d.intrebari.map((q, k) => itemHTML(q, k, id)).join("")}</div></section>
   <section class="pan" id="s-probleme" hidden><div class="sh"><div><div class="kick">Rezolvă</div><h2>Probleme</h2><p>Scrie rezultatul numeric în unitatea indicată (poți folosi virgula: 0,5). Nivel: <span class="nivel n1">ușor</span> <span class="nivel n2">mediu</span> <span class="nivel n3">avansat</span></p></div></div><div class="items">${d.probleme.map((p, k) => problemaHTML(p, k, id)).join("")}</div></section>
+  ${rs && rs.jocuri.length ? `<section class="pan" id="s-online" hidden><div class="sh"><div><div class="kick">La oră</div><h2>Jocuri și fișe online</h2><p>Exerciții-joc pentru fiecare etapă a lecției: evocare, realizarea sensului și reflecție.</p></div></div>${resurseJocuri(rs)}</section>` : ""}
   </div></div>
   <div class="navb">
     ${prev ? `<a class="btn alt" href="#tema-${prev.id}">← ${prev.nr} ${esc(prev.titlu)}</a>` : "<span></span>"}
@@ -449,6 +471,7 @@ function paginaRezumat(h, p) {
     <div class="scroll"><table class="tab" style="max-width:760px"><thead><tr><th>Mărimea</th><th>Formula</th><th>Unitatea SI</th></tr></thead><tbody>${p.formule.map((f) => `<tr><td>${esc(f[0])}</td><td><b>${esc(f[1])}</b></td><td>${esc(f[2])}</td></tr>`).join("")}</tbody></table></div>
     <div class="sh"><div><div class="kick">Autoevaluare</div><h2>Ce știu să fac</h2><p>Bifează ce poți face acum. Ce rămâne nebifat recitește în tema respectivă.</p></div></div>
     <div>${p.obiective.map((o, j) => `<label class="check"><input type="checkbox" data-j="${j}" ${ch[j] ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}</div>
+    ${RS().c1 ? `<div class="sh"><div><div class="kick">Online</div><h2>Recapitulare cu jocuri și video</h2><p>Lecția video de rezolvare a problemelor și jocurile de sistematizare pentru tot capitolul.</p></div></div>${resurseTeorie(RS().c1)}<div style="margin-top:14px">${resurseJocuri(RS().c1)}</div>` : ""}
     <div class="navb"><a class="btn alt" href="#tema-1-4">← 1.4 Unde sonore</a><a class="btn primary" href="#c1-evaluare">Treci la evaluarea sumativă →</a></div>
   </div>`;
   leagaNav();
@@ -464,7 +487,8 @@ function paginaEvaluare(h, p) {
     tile: `<div class="ltile"><small>TIMP</small><strong id="ceas" style="font-size:34px;padding:6px 0">${p.timp}:00</strong><em>RĂMAS</em></div>` }) + `
   <div class="w band"><div class="items" id="ev">${p.itemi.map((it, k) => evItemHTML(it, k)).join("")}</div>
     <div class="acts" style="margin-top:20px"><button class="btn warm" id="preda">Predă lucrarea</button><button class="btn alt" id="reia" hidden>Reia testul</button></div>
-    <div id="scor"></div></div>`;
+    <div id="scor"></div>
+    ${RS().c1 ? `<div class="sh" style="margin-top:28px"><div><div class="kick">După evaluare</div><h2>Exersează online</h2><p>Jocurile de sistematizare pentru tot capitolul, utile ca antrenament înainte de test sau pentru temele greșite.</p></div></div><div class="rs-row">${resurseJocuri(RS().c1)}</div>` : ""}</div>`;
   leagaNav();
   const t0 = Date.now(), ceas = document.getElementById("ceas");
   const iv = setInterval(() => { const s = Math.max(0, p.timp * 60 - Math.floor((Date.now() - t0) / 1000)); ceas.textContent = s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "timpul a expirat"; }, 1000);

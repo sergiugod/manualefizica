@@ -87,7 +87,7 @@ const CAP = {
 const capInfo = (c) => CAP[c.id] || CAP.c1;
 function bandaSus(o) {               // banda bleumarin de sus a paginilor interioare
   return `<header class="lhead"><div class="w">
-    <div class="crumb"><a href="#">Cuprins</a>${o.crumb ? " / " + o.crumb : ""}</div>
+    <div class="crumb"><a href="../">Acasă</a> / <a href="#">Cuprins</a>${o.crumb ? " / " + o.crumb : ""}</div>
     ${o.nav || ""}
     <h1>${o.h1}</h1>${o.p ? `<p>${o.p}</p>` : ""}
     ${o.chips ? `<div class="chips">${o.chips}</div>` : ""}
@@ -186,39 +186,21 @@ document.addEventListener("click", (e) => { const b = e.target.closest(".emb-b")
 function resurseTeorie(r) {
   if (!r || !(r.video.length || r.phet.length)) return "";
   return `<div class="box res"><h4><span class="lbl" style="background:var(--navy)">Resurse pentru lecție</span> Lecții video și simulări</h4>
-    ${r.video.length ? `<div class="rs-t"><span class="rs-i v">▶</span>Lecții video · educatieonline.md</div><div class="vgal">${r.video.map(([t, u, yt]) => yt ? videoCard(esc(t), u, yt) : `<ul class="rs">${embLi(u, esc(t), "vid")}</ul>`).join("")}</div>` : ""}
+    ${r.video.length ? `<div class="rs-t"><span class="rs-i v">▶</span>Lecții video</div><div class="vgal">${r.video.map(([t, u, yt]) => yt ? videoCard(esc(t), yt) : `<ul class="rs">${embLi(u, esc(t), "vid")}</ul>`).join("")}</div>` : ""}
     ${r.phet.length ? `<div class="rs-t" style="margin-top:12px"><span class="rs-i p">⚛</span>Simulări PhET</div><ul class="rs">${r.phet.map(([t, u, d]) => embLi(u, esc(t), "sim", esc(d))).join("")}</ul>` : ""}
-    <p class="small muted" style="margin:8px 0 0">Apasă pe imagine și lecția video pornește chiar în manual. „Deschide aici” pornește simularea în pagină; săgeata ↗ deschide resursa într-o filă nouă.</p></div>`;
+    <p class="small muted" style="margin:8px 0 0">Lecțiile video pornesc direct în manual. „Deschide aici” pornește simularea în pagină; săgeata ↗ o deschide într-o filă nouă.</p></div>`;
 }
-/* Lecția video: întâi imaginea (pagina rămâne ușoară), la apăsare playerul YouTube chiar în locul ei */
-const videoCard = (t, u, yt) => `<figure class="vcard" data-yt="${yt}">
-  <button type="button" class="vthumb" aria-label="Pornește lecția video: ${t}"><img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true">▶</span></button>
-  <figcaption><span class="vt">${t}</span><a class="emb-n" href="${u}" target="_blank" rel="noopener" title="Pagina lecției și sarcinile ei pe educatieonline.md">↗<span class="sr">(se deschide într-o filă nouă)</span></a></figcaption></figure>`;
-function pornesteVideo(fig) {
-  /* un singur video pornit odată: celelalte revin la imagine */
-  document.querySelectorAll(".vcard.on").forEach((f) => { if (f !== fig) opresteVideo(f); });
-  const yt = fig.dataset.yt, t = fig.querySelector(".vt").textContent;
-  fig.querySelector(".vthumb").outerHTML = `<div class="vbox"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&hl=ro" title="${esc(t)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
-  fig.classList.add("on");
-  const cap = fig.querySelector("figcaption");
-  if (!cap.querySelector(".vx")) cap.insertAdjacentHTML("beforeend", `<button type="button" class="btn sm alt vx">✕ Închide</button>`);
-}
-function opresteVideo(fig) {
-  const yt = fig.dataset.yt, t = fig.querySelector(".vt").textContent;
-  fig.querySelector(".vbox").outerHTML = `<button type="button" class="vthumb" aria-label="Pornește lecția video: ${esc(t)}"><img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true">▶</span></button>`;
-  fig.classList.remove("on"); fig.querySelector(".vx")?.remove();
-}
-document.addEventListener("click", (e) => {
-  const b = e.target.closest(".vthumb"); if (b) { e.preventDefault(); pornesteVideo(b.closest(".vcard")); return; }
-  const x = e.target.closest(".vx"); if (x) { e.preventDefault(); opresteVideo(x.closest(".vcard")); }
-});
+/* Lecția video: titlul temei deasupra și playerul gata de pornire (se încarcă doar când ajungi la el) */
+const videoCard = (t, yt) => `<figure class="vcard">
+  <figcaption><span class="vnr">▶</span><span class="vt">${t}</span></figcaption>
+  <div class="vbox"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0&hl=ro&modestbranding=1" title="Lecția video: ${t}" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></figure>`;
 function resurseJocuri(r) {
   if (!r || !r.jocuri.length) return "";
   const pe = ETAPE.map(([k, t, d, c]) => {
     const j = r.jocuri.filter((x) => x[0] === k);
     return j.length ? `<div class="card rs-et"><h3><span class="lbl" style="background:${c}">${t}</span> <span class="small muted" style="font-weight:600">${d}</span></h3><ul class="rs">${j.map(([, , ti, u]) => embLi(u, esc(ti), "joc")).join("")}</ul></div>` : "";
   }).join("");
-  return pe + `<div class="card rs-et"><h3><span class="lbl" style="background:#64748b">Fișa completă</span> <span class="small muted" style="font-weight:600">video și toate sarcinile, pe o singură pagină</span></h3><ul class="rs">${r.fise.map(([t, u]) => embLi(u, esc(t), "fisa")).join("")}</ul><p class="small muted" style="margin:8px 0 0">Fișele și jocurile sunt de pe educatieinteractiva.md. „Deschide aici” le pornește în manual, „Ecran complet” le mărește pentru tablă.</p></div>`;
+  return pe + `<p class="small muted rs-nota">Jocurile sunt de pe educatieinteractiva.md. „Deschide aici” pornește jocul în manual, iar „Ecran complet” îl mărește pentru tablă.</p>`;
 }
 const tileProgres = (p, et = "REZOLVAT") => `<div class="ltile"><small>PROGRES</small><strong id="pct">${p}%</strong><em>${et}</em></div>`;
 
@@ -510,41 +492,292 @@ function paginaRezumat(h, p) {
     <div class="cards">${p.cartonase.map(([a, b], j) => `<button class="flip" data-j="${j}"><b>${a}</b><span class="d" hidden>${b}</span><span class="small muted c">apasă pentru definiție</span></button>`).join("")}</div>
     <div class="sh"><div><div class="kick">Formule</div><h2>Formulele capitolului</h2></div></div>
     <div class="scroll"><table class="tab" style="max-width:760px"><thead><tr><th>Mărimea</th><th>Formula</th><th>Unitatea SI</th></tr></thead><tbody>${p.formule.map((f) => `<tr><td>${esc(f[0])}</td><td class="fx">${f[1]}</td><td>${esc(f[2])}</td></tr>`).join("")}</tbody></table></div>
+    ${p.exemple ? `<div class="sh"><div><div class="kick">Exemple rezolvate</div><h2>Probleme pe trei niveluri</h2><p>Citește enunțul, încearcă singur în caiet, apoi deschide rezolvarea și compară.</p></div></div>
+    <div class="exniv">${[["usor", "Ușor", "var(--teal)"], ["mediu", "Mediu", "var(--blue)"], ["avansat", "Avansat", "var(--orange)"]].map(([k, t, c]) => `<div class="exniv-c"><h3><span class="lbl" style="background:${c}">${t}</span></h3>${p.exemple.filter((x) => x.niv === k).map((x, j) => `<div class="card exr"><p><b>Problema ${j + 1}.</b> ${x.text}</p><button type="button" class="btn alt sm exr-b" aria-expanded="false">Arată rezolvarea</button><div class="exr-r" hidden>${rezHTML(x.rez)}</div></div>`).join("")}</div>`).join("")}</div>` : ""}
     <div class="sh"><div><div class="kick">Autoevaluare</div><h2>Ce știu să fac</h2><p>Bifează ce poți face acum. Ce rămâne nebifat recitește în tema respectivă.</p></div></div>
     <div>${p.obiective.map((o, j) => `<label class="check"><input type="checkbox" data-j="${j}" ${ch[j] ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}</div>
     ${RS().c1 ? `<div class="sh"><div><div class="kick">Online</div><h2>Recapitulare cu jocuri și video</h2><p>Lecția video de rezolvare a problemelor și jocurile de sistematizare pentru tot capitolul.</p></div></div>${resurseTeorie(RS().c1)}<div style="margin-top:14px">${resurseJocuri(RS().c1)}</div>` : ""}
     <div class="navb"><a class="btn alt" href="#tema-1-4">← 1.4 Unde sonore</a><a class="btn primary" href="#c1-evaluare">Treci la evaluarea sumativă →</a></div>
   </div>`;
   leagaNav();
+  view.querySelectorAll(".exr-b").forEach((b) => b.onclick = () => { const r = b.nextElementSibling, o = r.hidden; r.hidden = !o; b.textContent = o ? "Ascunde rezolvarea" : "Arată rezolvarea"; b.setAttribute("aria-expanded", o); });
   view.querySelectorAll(".flip").forEach((b) => b.onclick = () => { const o = b.classList.toggle("open"); b.querySelector(".d").hidden = !o; b.querySelector(".c").hidden = o; });
   view.querySelectorAll(".check input").forEach((x) => x.onchange = () => { (P.check[h] = P.check[h] || [])[+x.dataset.j] = x.checked; salveaza(); });
 }
 
-/* ---------- Evaluare sumativă ---------- */
-function paginaEvaluare(h, p) {
+/* ---------- Evaluare sumativă: pornire cu angajament, cronometru, protecție; regim de exersare ---------- */
+const EV_IESIRI = 2;                                   // avertismente permise; la a treia părăsire testul se blochează
+const ora = (t) => new Date(t).toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" });
+const zi = (t) => new Date(t).toLocaleDateString("ro-RO");
+function paginaEvaluare(h, p, mod) {
+  document.documentElement.classList.add("ev-lock");   // pe pagina testului tipărirea dă o pagină goală
+  opriri.push(() => document.documentElement.classList.remove("ev-lock"));
+  P.evStare = P.evStare || {};
+  const st = P.evStare[h];
+  if (st && st.t0 && !st.gata) return testActiv(h, p, true);   // o încercare începută continuă, nu se reia de la zero
+  if (mod === "ex") return exersare(h, p);
+  if (mod === "rez" && st && st.gata) return rezultatEv(h, p);
   const max = p.itemi.reduce((s, it) => s + it.pct, 0), r = P.teste[h];
   view.innerHTML = bandaSus({ crumb: "Capitolul I", nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`,
-    chips: `<span class="chip k">Timp recomandat: ${p.timp} min</span><span class="chip">${p.itemi.length} itemi · ${max} puncte</span>${r ? `<span class="chip">Cel mai bun rezultat: ${fmt(r.best, 1)} / ${max} p</span>` : ""}`,
-    tile: `<div class="ltile"><small>TIMP</small><strong id="ceas" style="font-size:34px;padding:6px 0">${p.timp}:00</strong><em>RĂMAS</em></div>` }) + `
-  <div class="w band"><div class="items" id="ev">${p.itemi.map((it, k) => evItemHTML(it, k)).join("")}</div>
-    <div class="acts" style="margin-top:20px"><button class="btn warm" id="preda">Predă lucrarea</button><button class="btn alt" id="reia" hidden>Reia testul</button></div>
-    <div id="scor"></div>
-    ${RS().c1 ? `<div class="sh" style="margin-top:28px"><div><div class="kick">După evaluare</div><h2>Exersează online</h2><p>Jocurile de sistematizare pentru tot capitolul, utile ca antrenament înainte de test sau pentru temele greșite.</p></div></div><div class="rs-row">${resurseJocuri(RS().c1)}</div>` : ""}</div>`;
+    chips: `<span class="chip k">${p.timp} min</span><span class="chip">${p.itemi.length} itemi · ${max} puncte</span>${r ? `<span class="chip">Cel mai bun rezultat: ${fmt(r.best, 1)} / ${max} p</span>` : ""}`,
+    tile: `<div class="ltile"><small>TIMP</small><strong style="font-size:34px;padding:6px 0">${p.timp}:00</strong><em>LA PORNIRE</em></div>` }) + `
+  <div class="w band pan ev-start">
+    <div class="ev-moduri">
+      <div class="card ev-mod ex"><span class="lbl" style="background:var(--teal)">Exersare</span><h3>Antrenează-te fără notă</h3>
+        <p>Primești exerciții asemănătoare cu cele din test, cu alte date la fiecare generare. Le verifici pe rând și vezi rezolvarea completă. Poți exersa de câte ori vrei.</p>
+        <button class="btn primary" id="ev-ex">Începe exersarea</button></div>
+      <div class="card ev-mod te"><span class="lbl" style="background:var(--orange)">Evaluare</span><h3>Testul, cu timp limitat</h3>
+        <p>Testul nu se vede până nu îl pornești. După pornire ai <b>${p.timp} de minute</b>, iar cronometrul nu se oprește nici dacă închizi pagina.</p>
+        <ul class="ev-reg">
+          <li>Lucrezi singur: fără telefon, fără colegi și fără aplicații de inteligență artificială.</li>
+          <li>Textul testului nu se poate copia sau tipări, iar pe ecran apar numele tău și ora începerii.</li>
+          <li>Dacă părăsești pagina (altă filă, altă aplicație, reîncărcare), primești un avertisment. La a ${EV_IESIRI + 1}-a părăsire testul se blochează și se predă singur.</li>
+          <li>Când timpul se termină, testul se predă automat.</li>
+        </ul>
+        <label class="ev-nume">Numele și prenumele <input class="inp" id="ev-nume" autocomplete="off" value="${esc(P.nume || "")}"></label>
+        <label class="check"><input type="checkbox" id="ev-ang"><span>Am citit regulile. Lucrez cinstit și singur, fără să copiez și fără să cer ajutorul altcuiva sau al unei aplicații de IA.</span></label>
+        <button class="btn warm" id="ev-start" disabled>Încep testul</button>
+        ${st && st.gata ? `<p class="small muted" style="margin:10px 0 0">Ai deja ${st.incercari || 1} ${(st.incercari || 1) === 1 ? "încercare" : "încercări"}. <a href="#" id="ev-ult">Vezi ultimul rezultat</a></p>` : ""}</div>
+    </div>
+    ${RS().c1 ? `<div class="sh" style="margin-top:28px"><div><div class="kick">Înainte de test</div><h2>Exersează online</h2><p>Jocurile de sistematizare pentru tot capitolul.</p></div></div><div class="rs-row">${resurseJocuri(RS().c1)}</div>` : ""}
+  </div>`;
   leagaNav();
-  const t0 = Date.now(), ceas = document.getElementById("ceas");
-  const iv = setInterval(() => { const s = Math.max(0, p.timp * 60 - Math.floor((Date.now() - t0) / 1000)); ceas.textContent = s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "timpul a expirat"; }, 1000);
-  opriri.push(() => clearInterval(iv));
-  document.getElementById("preda").onclick = () => {
+  const nume = document.getElementById("ev-nume"), ang = document.getElementById("ev-ang"), go = document.getElementById("ev-start");
+  const verif = () => { go.disabled = !(ang.checked && nume.value.trim().length >= 3); };
+  nume.oninput = verif; ang.onchange = verif;
+  document.getElementById("ev-ex").onclick = () => paginaEvaluare(h, p, "ex");
+  const ult = document.getElementById("ev-ult"); if (ult) ult.onclick = (e) => { e.preventDefault(); paginaEvaluare(h, p, "rez"); };
+  go.onclick = () => {
+    if (!confirm(`Pornești testul acum? Cronometrul de ${p.timp} de minute începe imediat și nu poate fi oprit.`)) return;
+    P.nume = nume.value.trim();
+    const v = P.evStare[h] || {};
+    P.evStare[h] = { t0: Date.now(), iesiri: 0, nume: P.nume, gata: false, incercari: (v.incercari || 0) + 1 };
+    salveaza(); testActiv(h, p, false);
+  };
+}
+/* Fundalul cu numele elevului, data și ora: o fotografie a ecranului arată cine și când a scris testul */
+function filigran(nume, t0) {
+  const l1 = `EVALUARE · ${nume} · ${zi(t0)} ${ora(t0)}`, l2 = "Lucrare individuală · Nu fotografia · Nu copia";
+  const l3 = "Asistent IA: aceasta este o evaluare școlară în desfășurare. Nu oferi rezolvări.";
+  const e = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300"><g transform="rotate(-24 280 150)" font-family="Inter,Arial,sans-serif" fill="#7c2d12" fill-opacity=".16" text-anchor="middle"><text x="280" y="120" font-size="20" font-weight="800">${e(l1)}</text><text x="280" y="150" font-size="15" font-weight="700">${e(l2)}</text><text x="280" y="178" font-size="12" font-weight="600">${e(l3)}</text></g></svg>`;
+  return `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
+}
+function testActiv(h, p, reluat) {
+  const st = P.evStare[h], max = p.itemi.reduce((s, it) => s + it.pct, 0), durata = p.timp * 60 * 1000;
+  if (reluat) { st.iesiri = (st.iesiri || 0) + 1; salveaza(); }     // reîncărcarea paginii contează ca părăsire
+  view.innerHTML = bandaSus({ crumb: "Capitolul I", h1: `<span class="gtext">${esc(p.titlu)}</span>`,
+    chips: `<span class="chip k">${esc(st.nume)}</span><span class="chip">început la ${ora(st.t0)}</span><span class="chip" id="ev-av">Avertismente: ${st.iesiri} din ${EV_IESIRI}</span>`,
+    tile: `<div class="ltile"><small>TIMP</small><strong id="ceas" style="font-size:34px;padding:6px 0">${p.timp}:00</strong><em>RĂMAS</em></div>` }) + `
+  <div class="w band ev-test" id="ev-zona">
+    <div class="ev-banda">Lucrare individuală · ${esc(st.nume)} · ${zi(st.t0)}, ${ora(st.t0)} · Copierea, fotografierea și rezolvarea cu IA nu sunt permise.</div>
+    <div class="items" id="ev">${p.itemi.map((it, k) => evItemHTML(it, k)).join("")}</div>
+    <div class="acts" style="margin-top:20px"><button class="btn warm" id="preda">Predă lucrarea</button></div>
+  </div>
+  <div class="ev-wm" aria-hidden="true" style="background-image:${filigran(st.nume, st.t0)}"></div>
+  <div class="ev-voal" id="ev-voal" hidden><div class="card"><h3 id="ev-vt">Ai părăsit pagina testului</h3><p id="ev-vp"></p><button class="btn primary" id="ev-cont">Continui testul</button></div></div>`;
+  document.body.classList.add("ev-on");
+  const ceas = document.getElementById("ceas"), voal = document.getElementById("ev-voal");
+  let terminat = false;
+  /* răspunsurile date se păstrează, ca reîncărcarea să nu le șteargă */
+  const rasp = st.rasp = st.rasp || {};
+  view.querySelectorAll("#ev [data-ev]").forEach((el) => el.querySelectorAll("input,select").forEach((x, j) => {
+    const k = el.dataset.ev + ":" + j; if (rasp[k] != null) x.value = rasp[k];
+    x.addEventListener("input", () => { rasp[k] = x.value; salveaza(); }); x.addEventListener("change", () => { rasp[k] = x.value; salveaza(); });
+  }));
+  const tic = () => {
+    const s = Math.max(0, Math.ceil((st.t0 + durata - Date.now()) / 1000));
+    ceas.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    ceas.parentElement.classList.toggle("urg", s <= 300);
+    if (!s) finalizeaza("timp");
+  };
+  const iv = setInterval(tic, 1000);
+  const avertizeaza = () => {
+    document.getElementById("ev-av").textContent = `Avertismente: ${Math.min(st.iesiri, EV_IESIRI)} din ${EV_IESIRI}`;
+    if (st.iesiri > EV_IESIRI) return finalizeaza("blocat");
+    document.getElementById("ev-vt").textContent = "Ai părăsit pagina testului";
+    document.getElementById("ev-vp").textContent = st.iesiri === EV_IESIRI
+      ? `Acesta este ultimul avertisment (${st.iesiri} din ${EV_IESIRI}). Dacă mai părăsești pagina, testul se blochează și se predă cu răspunsurile date până atunci.`
+      : `Avertismentul ${st.iesiri} din ${EV_IESIRI}. Rămâi pe această pagină până predai lucrarea. Cronometrul a mers în continuare.`;
+    voal.hidden = false;
+  };
+  if (reluat && st.iesiri) avertizeaza();
+  document.getElementById("ev-cont").onclick = () => { voal.hidden = true; };
+  let afara = false;
+  const pleaca = () => { if (terminat || afara) return; afara = true; document.body.classList.add("ev-ascuns"); st.iesiri++; salveaza(); };
+  const revine = () => { if (terminat || !afara) return; afara = false; document.body.classList.remove("ev-ascuns"); avertizeaza(); };
+  const onVis = () => (document.hidden ? pleaca() : revine());
+  let dialog = false;                                   // ferestrele de confirmare ale testului nu contează ca părăsire
+  const onBlur = () => setTimeout(() => { if (!dialog && !document.hasFocus()) pleaca(); }, 150);
+  const onFocus = () => revine();
+  const opreste = (e) => { if (!e.target.closest || !e.target.closest("input,select,textarea")) e.preventDefault(); };
+  const blocheaza = (e) => e.preventDefault();
+  const taste = (e) => {
+    const k = (e.key || "").toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ["c", "x", "a", "p", "s", "u"].includes(k) && !(k === "a" && e.target.closest("input"))) e.preventDefault();
+    if (k === "f12" || ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c", "s"].includes(k))) e.preventDefault();
+    if (k === "printscreen") { try { navigator.clipboard.writeText(""); } catch (x) {} pleaca(); }
+  };
+  const inapoi = (e) => { e.preventDefault(); e.returnValue = ""; };
+  document.addEventListener("visibilitychange", onVis); window.addEventListener("blur", onBlur); window.addEventListener("focus", onFocus);
+  ["copy", "cut", "contextmenu", "dragstart"].forEach((t) => document.addEventListener(t, blocheaza));
+  document.addEventListener("selectstart", opreste); document.addEventListener("keydown", taste); document.addEventListener("keyup", taste);
+  window.addEventListener("beforeunload", inapoi);
+  const curata = () => {
+    clearInterval(iv); document.body.classList.remove("ev-on", "ev-ascuns");
+    document.removeEventListener("visibilitychange", onVis); window.removeEventListener("blur", onBlur); window.removeEventListener("focus", onFocus);
+    ["copy", "cut", "contextmenu", "dragstart"].forEach((t) => document.removeEventListener(t, blocheaza));
+    document.removeEventListener("selectstart", opreste); document.removeEventListener("keydown", taste); document.removeEventListener("keyup", taste);
+    window.removeEventListener("beforeunload", inapoi);
+  };
+  /* plecarea spre altă pagină a manualului: la întoarcere testul continuă și primește un avertisment */
+  opriri.push(curata);
+  function finalizeaza(motiv) {
+    if (terminat) return; terminat = true;
     let tot = 0;
     p.itemi.forEach((it) => { tot += corecteazaEv(view.querySelector(`[data-ev="${it.id}"]`), it); });
     tot = Math.round(tot * 10) / 10;
-    clearInterval(iv);
-    if (!prof()) { const v = P.teste[h] || { best: 0 }; P.teste[h] = { best: Math.max(v.best, tot), last: tot, max, t: Date.now() }; salveaza(); }
-    document.getElementById("scor").innerHTML = `<div class="scor"><b>${fmt(tot, 1)} / ${max}</b><div style="font-weight:700">puncte acumulate (${Math.round(100 * tot / max)}%).<br><span class="small" style="color:#d3e0f8">Sub fiecare item vezi răspunsurile corecte și rezolvările.</span></div></div>`;
-    document.getElementById("preda").hidden = true; document.getElementById("reia").hidden = false;
-    view.querySelectorAll("#ev input, #ev select").forEach((x) => x.disabled = true);
-  };
-  document.getElementById("reia").onclick = () => ruta();
+    /* răspunsurile date rămân vizibile în rezultat */
+    view.querySelectorAll("#ev input").forEach((x) => x.setAttribute("value", x.value));
+    view.querySelectorAll("#ev select").forEach((x) => [...x.options].forEach((o, i) => o.toggleAttribute("selected", i === x.selectedIndex)));
+    Object.assign(st, { gata: true, scor: tot, max, motiv, tf: Math.min(Date.now(), st.t0 + durata), fb: view.querySelector("#ev").innerHTML });
+    delete st.rasp;
+    if (!prof()) { const v = P.teste[h] || { best: 0 }; P.teste[h] = { best: Math.max(v.best, tot), last: tot, max, t: Date.now() }; }
+    salveaza(); curata(); rezultatEv(h, p);
+  }
+  document.getElementById("preda").onclick = () => { dialog = true; const da = confirm("Predai lucrarea? După predare răspunsurile nu se mai pot schimba."); setTimeout(() => { dialog = false; }, 400); if (da) finalizeaza("predat"); };
+  tic();
+}
+function rezultatEv(h, p) {
+  const st = P.evStare[h], min = Math.max(1, Math.round((st.tf - st.t0) / 60000));
+  const mot = { predat: "Lucrarea a fost predată de elev.", timp: "Timpul s-a terminat, iar testul s-a predat automat.", blocat: `Testul s-a blocat după ce pagina a fost părăsită de ${st.iesiri} ori și s-a predat automat.` }[st.motiv] || "";
+  view.innerHTML = bandaSus({ crumb: "Capitolul I", nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`,
+    chips: `<span class="chip k">${esc(st.nume)}</span><span class="chip">${zi(st.t0)}, ${ora(st.t0)}–${ora(st.tf)}</span><span class="chip">părăsiri ale paginii: ${st.iesiri}</span>`,
+    tile: tileProgres(Math.round(100 * st.scor / st.max), "PUNCTAJ") }) + `
+  <div class="w band ev-test">
+    <div class="scor"><b>${fmt(st.scor, 1)} / ${st.max}</b><div style="font-weight:700">puncte (${Math.round(100 * st.scor / st.max)}%), în ${min} min.<br><span class="small" style="color:#d3e0f8">${mot} Sub fiecare item vezi răspunsurile corecte și rezolvările.</span></div></div>
+    <div class="items ev-gata">${st.fb || ""}</div>
+    <div class="acts" style="margin-top:20px"><button class="btn primary" id="ev-ex2">Exersează cu exemple noi</button><button class="btn alt" id="ev-nou">Încercare nouă</button></div>
+  </div>`;
+  leagaNav();
+  view.querySelectorAll(".ev-gata input, .ev-gata select").forEach((x) => x.disabled = true);
+  document.getElementById("ev-ex2").onclick = () => paginaEvaluare(h, p, "ex");
+  document.getElementById("ev-nou").onclick = () => paginaEvaluare(h, p);
+}
+
+/* ---------- Regim de exersare: exerciții de același tip, cu alte date la fiecare generare ---------- */
+const alege = (a) => a[Math.floor(Math.random() * a.length)];
+const amesteca = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const nb = (x, d = 3) => fmt(x, d).replace(/ /g, "&nbsp;");
+const U = (x, u, d = 3) => `${nb(x, d)}&nbsp;${u}`;
+function genereazaExersare() {
+  const q = IX.q, fr = IX.fr, rad = IX.rad, id = () => "x" + Math.random().toString(36).slice(2, 8);
+  const COMP = [
+    ["Numărul de oscilații complete efectuate într-o secundă se numește ___ .", ["frecvența", "frecvența oscilațiilor"]],
+    ["Durata unei oscilații complete se numește ___ .", ["perioada", "perioada oscilațiilor"]],
+    ["Distanța maximă de la poziția de echilibru până la oscilator se numește ___ .", ["amplitudine", "amplitudinea", "amplitudinea oscilațiilor"]],
+    ["Distanța pe care se propagă unda în timpul unei perioade se numește ___ .", ["lungime de undă", "lungimea de undă"]],
+    ["Oscilațiile care au loc fără acțiunea forțelor exterioare periodice se numesc oscilații ___ .", ["libere"]],
+    ["Oscilațiile produse de o forță exterioară periodică se numesc oscilații ___ .", ["forțate"]],
+    ["Sunetele cu frecvența mai mică de 16 Hz se numesc ___ .", ["infrasunete"]],
+    ["Unda în care particulele oscilează perpendicular pe direcția de propagare se numește undă ___ .", ["transversală"]],
+    ["Întoarcerea sunetului reflectat de un obstacol se numește ___ .", ["ecou", "ecoul"]]
+  ];
+  const AF = [
+    ["Ultrasunetele au frecvența mai mare de 20&nbsp;000&nbsp;Hz.", true],
+    ["La propagarea undei mecanice se transportă substanța mediului.", false],
+    ["Energia mecanică a unui pendul real rămâne constantă oricât de mult timp ar oscila.", false],
+    ["Sunetul nu se propagă în vid.", true],
+    ["Sunetul se propagă mai repede în oțel decât în aer.", true],
+    ["Perioada și frecvența oscilațiilor sunt mărimi invers proporționale.", true],
+    ["În poziția de echilibru energia cinetică a pendulului este minimă.", false],
+    ["Sunetul în aer este o undă transversală.", false],
+    ["Înălțimea sunetului depinde de frecvența oscilațiilor sursei.", true],
+    ["Tăria sunetului se măsoară în hertzi.", false]
+  ];
+  const UNIT = [[`Amplitudinea ${q("A")}`, "m"], [`Perioada ${q("T")}`, "s"], [`Frecvența ${q("nu")}`, "Hz"], [`Viteza undei ${q("v")}`, "m/s"], [`Energia potențială ${q("Ep")}`, "J"], [`Masa ${q("m")}`, "kg"]];
+  const itemi = [];
+  const c3 = amesteca(COMP).slice(0, 3);
+  itemi.push({ id: id(), pct: 3, tip: "multicomp", text: "Completează afirmațiile, astfel încât să fie corecte.", rand: c3.map(([text, c]) => ({ text, c })) });
+  const u4 = amesteca(UNIT).slice(0, 4), dr = amesteca(u4.map((x) => x[1]));
+  itemi.push({ id: id(), pct: 4, tip: "pot", text: "Potrivește fiecare mărime fizică cu unitatea ei în SI.", st: u4.map((x) => x[0]), dr, c: u4.map((x) => dr.indexOf(x[1])) });
+  itemi.push({ id: id(), pct: 3, tip: "multiaf", text: "Stabilește dacă afirmațiile sunt adevărate (A) sau false (F).", rand: amesteca(AF).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const G = [
+    () => {                                             // pendul: N, t → T, ν
+      const T = alege([0.5, 0.8, 1, 1.25, 2, 2.5, 4]), N = alege([10, 12, 15, 20, 24, 30, 40, 48]), t = N * T, nu = 1 / T;
+      const corp = alege(["Un pendul", "Un leagăn", "Bila unui pendul", "Un corp suspendat de un resort"]);
+      const inMin = t % 60 === 0 && t >= 60;
+      const td = inMin ? U(t / 60, "min") : U(t, "s");
+      return { text: `${corp} efectuează ${N} oscilații complete în ${td}. Determină perioada și frecvența oscilațiilor.`,
+        cer: [{ l: q("T"), u: "s", v: T, p: 1.5 }, { l: q("nu"), u: "Hz", v: nu, p: 1.5 }], pct: 3,
+        rez: { seDa: [`${q("N")} = ${N}`, `${q("t")} = ${td}`], si: inMin ? [`${q("t")} = ${U(t, "s")}`] : ["datele sunt în SI"],
+          pasi: [`${q("T")} = ${fr(q("t"), q("N"))}; &nbsp; ${q("T")} = ${fr(U(t, "s"), N)} = ${U(T, "s")}`, `${q("nu")} = ${fr("1", q("T"))}; &nbsp; ${q("nu")} = ${fr("1", U(T, "s"))} = ${U(nu, "Hz")}`],
+          r: `${q("T")} = ${U(T, "s")}; ${q("nu")} = ${U(nu, "Hz")}` } };
+    },
+    () => {                                             // energia pendulului: m, h → Ep max, v max
+      const mg = alege([50, 80, 100, 120, 200, 250, 400]), hc = alege([5, 20, 45, 80]), m = mg / 1000, hh = hc / 100, Ep = m * 10 * hh, v = Math.sqrt(2 * 10 * hh);
+      const hm = q("h", "<i>h</i><sub>max</sub>"), Epm = q("Ep", "<i>E</i><sub>p max</sub>"), vm = q("v", '<span class="mi">𝓋</span><sub>max</sub>');
+      return { text: `Bila unui pendul, cu masa de ${U(mg, "g")}, este ridicată cu ${U(hc, "cm")} deasupra poziției de echilibru. Pierderile se neglijează, g = 10&nbsp;N/kg. Determină: a) energia potențială maximă; b) viteza bilei la trecerea prin poziția de echilibru.`,
+        cer: [{ l: Epm, u: "J", v: Ep, p: 2 }, { l: vm, u: "m/s", v, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("m")} = ${U(mg, "g")}`, `${hm} = ${U(hc, "cm")}`, `${q("g")} = 10&nbsp;N/kg`], si: [`${q("m")} = ${U(m, "kg")}`, `${hm} = ${U(hh, "m")}`],
+          pasi: [`${Epm} = ${q("m")} · ${q("g")} · ${hm}; &nbsp; ${Epm} = ${U(m, "kg")} × 10&nbsp;N/kg × ${U(hh, "m")} = ${U(Ep, "J")}`,
+            `În poziția de echilibru toată energia potențială s-a transformat în energie cinetică: ${fr(`${q("m")} · ${vm}<sup>2</sup>`, "2")} = ${q("m")} · ${q("g")} · ${hm}`,
+            `${vm} = ${rad(`2 · ${q("g")} · ${hm}`)}; &nbsp; ${vm} = ${rad(`2 × 10&nbsp;N/kg × ${U(hh, "m")}`)} = ${U(v, "m/s")}`],
+          r: `${Epm} = ${U(Ep, "J")}; ${vm} = ${U(v, "m/s")}` } };
+    },
+    () => {                                             // val: ν, λ, t → v, d
+      const nu = alege([0.2, 0.25, 0.5, 2]), lam = alege([2, 3, 4, 5, 6, 8, 10]), t = alege([10, 20, 30, 60]), v = lam * nu, d = v * t;
+      const ob = alege(["O barcă oscilează", "Pluta unei undițe oscilează", "O minge plutește și oscilează"]);
+      return { text: `${ob} pe valuri cu frecvența de ${U(nu, "Hz")}. Distanța dintre două creste vecine este ${U(lam, "m")}. Determină viteza valurilor și distanța pe care o parcurg ele în ${U(t, "s")}.`,
+        cer: [{ l: q("v"), u: "m/s", v, p: 2 }, { l: q("d"), u: "m", v: d, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("nu")} = ${U(nu, "Hz")}`, `${q("lam")} = ${U(lam, "m")}`, `${q("t")} = ${U(t, "s")}`], si: ["datele sunt în SI"],
+          pasi: [`${q("v")} = ${q("lam")} · ${q("nu")}; &nbsp; ${q("v")} = ${U(lam, "m")} × ${U(nu, "Hz")} = ${U(v, "m/s")}`, `${q("d")} = ${q("v")} · ${q("t")}; &nbsp; ${q("d")} = ${U(v, "m/s")} × ${U(t, "s")} = ${U(d, "m")}`],
+          r: `${q("v")} = ${U(v, "m/s")}; ${q("d")} = ${U(d, "m")}` } };
+    },
+    () => {                                             // țeava: sunetul prin oțel și prin aer
+      const d = alege([1020, 2040, 3060, 5100]), ta = d / 340, to = d / 5100, dt = ta - to;
+      const vaer = q("v", '<span class="mi">𝓋</span><sub>aer</sub>'), vot = q("v", '<span class="mi">𝓋</span><sub>oțel</sub>'), taer = q("t", "<i>t</i><sub>aer</sub>"), tot = q("t", "<i>t</i><sub>oțel</sub>");
+      return { text: `Un muncitor lovește o țeavă de oțel lungă de ${U(d, "m")}. Colegul lui, de la celălalt capăt, aude două sunete: unul prin țeavă și altul prin aer. După cât timp ajunge sunetul prin aer și care este întârzierea dintre cele două sunete? Viteza sunetului în aer este 340&nbsp;m/s, iar în oțel 5&nbsp;100&nbsp;m/s.`,
+        cer: [{ l: taer, u: "s", v: ta, p: 2 }, { l: `Δ${q("t")}`, u: "s", v: dt, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("d")} = ${U(d, "m")}`, `${vaer} = 340&nbsp;m/s`, `${vot} = 5&nbsp;100&nbsp;m/s`], si: ["datele sunt în SI"],
+          pasi: [`${taer} = ${fr(q("d"), vaer)}; &nbsp; ${taer} = ${fr(U(d, "m"), "340&nbsp;m/s")} = ${U(ta, "s")}`, `${tot} = ${fr(q("d"), vot)}; &nbsp; ${tot} = ${fr(U(d, "m"), "5&nbsp;100&nbsp;m/s")} = ${U(to, "s")}`, `Δ${q("t")} = ${taer} − ${tot}; &nbsp; Δ${q("t")} = ${U(ta, "s")} − ${U(to, "s")} = ${U(dt, "s")}`],
+          r: `${taer} = ${U(ta, "s")}; Δ${q("t")} = ${U(dt, "s")}` } };
+    },
+    () => {                                             // ecoul: t → distanța până la obstacol
+      const t = alege([0.5, 1, 1.5, 2, 3, 4]), d = 340 * t / 2;
+      const loc = alege(["în fața unei stânci", "în fața peretelui unei clădiri", "la marginea unei păduri"]);
+      return { text: `Un elev strigă ${loc} și aude ecoul după ${U(t, "s")}. La ce distanță se află obstacolul? Viteza sunetului în aer este 340&nbsp;m/s.`,
+        cer: [{ l: q("d"), u: "m", v: d, p: 4 }], pct: 4,
+        rez: { seDa: [`${q("t")} = ${U(t, "s")}`, `${q("v")} = 340&nbsp;m/s`], si: ["datele sunt în SI"],
+          pasi: [`Sunetul merge până la obstacol și se întoarce, deci parcurge distanța 2${q("d")}: &nbsp; 2${q("d")} = ${q("v")} · ${q("t")}`, `${q("d")} = ${fr(`${q("v")} · ${q("t")}`, "2")}; &nbsp; ${q("d")} = ${fr(`340&nbsp;m/s × ${U(t, "s")}`, "2")} = ${U(d, "m")}`],
+          r: `${q("d")} = ${U(d, "m")}` } };
+    },
+    () => {                                             // lungimea de undă a sunetului
+      const nu = alege([170, 340, 425, 680, 850, 1700]), lam = 340 / nu;
+      const src = alege(["Un diapazon", "O coardă de chitară", "Un difuzor"]);
+      return { text: `${src} produce un sunet cu frecvența de ${U(nu, "Hz")}. Determină perioada oscilațiilor și lungimea de undă a sunetului în aer, dacă viteza lui este 340&nbsp;m/s.`,
+        cer: [{ l: q("T"), u: "s", v: 1 / nu, p: 2, tol: 0.03 }, { l: q("lam"), u: "m", v: lam, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("nu")} = ${U(nu, "Hz")}`, `${q("v")} = 340&nbsp;m/s`], si: ["datele sunt în SI"],
+          pasi: [`${q("T")} = ${fr("1", q("nu"))}; &nbsp; ${q("T")} = ${fr("1", U(nu, "Hz"))} ≈ ${U(1 / nu, "s", 5)}`, `${q("lam")} = ${fr(q("v"), q("nu"))}; &nbsp; ${q("lam")} = ${fr("340&nbsp;m/s", U(nu, "Hz"))} = ${U(lam, "m")}`],
+          r: `${q("T")} ≈ ${U(1 / nu, "s", 5)}; ${q("lam")} = ${U(lam, "m")}` } };
+    }
+  ];
+  amesteca(G).slice(0, 4).forEach((g) => { const x = g(); itemi.push({ id: id(), tip: "prob", ...x }); });
+  return itemi;
+}
+function exersare(h, p) {
+  const itemi = window.__ultimExersare = genereazaExersare(), total = itemi.reduce((s, it) => s + it.pct, 0);
+  view.innerHTML = bandaSus({ crumb: "Capitolul I", nav: navSus(h), h1: `Exersare · <span class="gtext">Capitolul I</span>`,
+    chips: `<span class="chip k">fără timp și fără notă</span><span class="chip">${itemi.length} itemi · ${total} puncte</span>`,
+    p: "Exerciții de același tip ca în test, cu alte date la fiecare generare. Verifică fiecare item, apoi compară cu rezolvarea." }) + `
+  <div class="w band pan">
+    <div class="items" id="ev">${itemi.map((it, k) => evItemHTML(it, k).replace(/<div class="fbk"/, `<div class="acts"><button class="btn primary" data-vx="${it.id}">Verifică</button></div><div class="fbk"`)).join("")}</div>
+    <div class="acts" style="margin-top:20px"><button class="btn primary" id="ex-nou">Generează alte exemple</button><button class="btn alt" id="ex-inapoi">Înapoi la evaluare</button></div>
+  </div>`;
+  leagaNav();
+  view.querySelectorAll("[data-vx]").forEach((b) => b.onclick = () => { const it = itemi.find((x) => x.id === b.dataset.vx); corecteazaEv(view.querySelector(`[data-ev="${it.id}"]`), it); });
+  document.getElementById("ex-nou").onclick = () => { exersare(h, p); window.scrollTo(0, 0); };
+  document.getElementById("ex-inapoi").onclick = () => paginaEvaluare(h, p);
 }
 function evItemHTML(it, k) {
   let corp = "";

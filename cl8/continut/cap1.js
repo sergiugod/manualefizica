@@ -611,13 +611,48 @@ P["c1-rezumat"] = {
 
 /* ===================== Evaluare sumativă ===================== */
 const vot = q("v", '<span class="mi">𝓋</span><sub>oțel</sub>'), tot = q("t", "<i>t</i><sub>oțel</sub>");
+/* Exemple rezolvate pentru rezumat, pe trei niveluri */
+P["c1-rezumat"].exemple = [
+  { niv: "usor", text: `Un leagăn efectuează 12 oscilații complete în 30&nbsp;s. Determină perioada și frecvența oscilațiilor.`,
+    rez: { seDa: [`${q("N")} = 12`, `${q("t")} = 30&nbsp;s`], si: ["datele sunt în SI"],
+      pasi: [`${q("T")} = ${fr(q("t"), q("N"))}; &nbsp; ${q("T")} = ${fr("30&nbsp;s", "12")} = 2,5&nbsp;s`, `${q("nu")} = ${fr("1", q("T"))}; &nbsp; ${q("nu")} = ${fr("1", "2,5&nbsp;s")} = 0,4&nbsp;Hz`],
+      r: `${q("T")} = 2,5&nbsp;s; ${q("nu")} = 0,4&nbsp;Hz` } },
+  { niv: "usor", text: `Un diapazon produce un sunet cu frecvența de 680&nbsp;Hz. Care este lungimea de undă a sunetului în aer, dacă viteza lui este 340&nbsp;m/s?`,
+    rez: { seDa: [`${q("nu")} = 680&nbsp;Hz`, `${q("v")} = 340&nbsp;m/s`], si: ["datele sunt în SI"],
+      pasi: [`${q("v")} = ${q("lam")} · ${q("nu")}, de unde ${q("lam")} = ${fr(q("v"), q("nu"))}`, `${q("lam")} = ${fr("340&nbsp;m/s", "680&nbsp;Hz")} = 0,5&nbsp;m`],
+      r: `${q("lam")} = 0,5&nbsp;m` } },
+  { niv: "mediu", text: `Bila unui pendul, cu masa de 200&nbsp;g, este ridicată cu 45&nbsp;cm deasupra poziției de echilibru și lăsată liber. Pierderile se neglijează, g = 10&nbsp;N/kg. Determină energia potențială maximă și viteza bilei la trecerea prin poziția de echilibru.`,
+    rez: { seDa: [`${q("m")} = 200&nbsp;g`, `${hm} = 45&nbsp;cm`, `${q("g")} = 10&nbsp;N/kg`], si: [`${q("m")} = 0,2&nbsp;kg`, `${hm} = 0,45&nbsp;m`],
+      pasi: [`${Epm} = ${q("m")} · ${q("g")} · ${hm}; &nbsp; ${Epm} = 0,2&nbsp;kg × 10&nbsp;N/kg × 0,45&nbsp;m = 0,9&nbsp;J`,
+        `În poziția de echilibru energia potențială s-a transformat toată în energie cinetică: ${fr(`${q("m")} · ${vm}<sup>2</sup>`, "2")} = ${q("m")} · ${q("g")} · ${hm}`,
+        `${vm} = ${rad(`2 · ${q("g")} · ${hm}`)}; &nbsp; ${vm} = ${rad("2 × 10&nbsp;N/kg × 0,45&nbsp;m")} = ${rad("9&nbsp;m²/s²")} = 3&nbsp;m/s`],
+      r: `${Epm} = 0,9&nbsp;J; ${vm} = 3&nbsp;m/s` } },
+  { niv: "mediu", text: `Pluta unei undițe face 6 oscilații în 12&nbsp;s pe valuri, iar distanța dintre două creste vecine este 3&nbsp;m. Determină perioada oscilațiilor, viteza valurilor și distanța parcursă de valuri într-un minut.`,
+    rez: { seDa: [`${q("N")} = 6`, `${q("t")} = 12&nbsp;s`, `${q("lam")} = 3&nbsp;m`, `${q("t")}<sub>1</sub> = 1&nbsp;min`], si: [`${q("t")}<sub>1</sub> = 60&nbsp;s`],
+      pasi: [`${q("T")} = ${fr(q("t"), q("N"))}; &nbsp; ${q("T")} = ${fr("12&nbsp;s", "6")} = 2&nbsp;s`, `${q("v")} = ${fr(q("lam"), q("T"))}; &nbsp; ${q("v")} = ${fr("3&nbsp;m", "2&nbsp;s")} = 1,5&nbsp;m/s`, `${q("d")} = ${q("v")} · ${q("t")}<sub>1</sub>; &nbsp; ${q("d")} = 1,5&nbsp;m/s × 60&nbsp;s = 90&nbsp;m`],
+      r: `${q("T")} = 2&nbsp;s; ${q("v")} = 1,5&nbsp;m/s; ${q("d")} = 90&nbsp;m` } },
+  { niv: "avansat", text: `Un turist strigă spre o stâncă și aude ecoul după 1,5&nbsp;s. Apoi se apropie de stâncă cu 85&nbsp;m și strigă din nou. Determină distanța inițială până la stâncă și după cât timp aude al doilea ecou. Viteza sunetului în aer este 340&nbsp;m/s.`,
+    rez: { seDa: [`${q("t")}<sub>1</sub> = 1,5&nbsp;s`, `Δ${q("d")} = 85&nbsp;m`, `${q("v")} = 340&nbsp;m/s`], si: ["datele sunt în SI"],
+      pasi: [`Sunetul merge până la stâncă și înapoi: 2${q("d")}<sub>1</sub> = ${q("v")} · ${q("t")}<sub>1</sub>, deci ${q("d")}<sub>1</sub> = ${fr(`${q("v")} · ${q("t")}<sub>1</sub>`, "2")} = ${fr("340&nbsp;m/s × 1,5&nbsp;s", "2")} = 255&nbsp;m`,
+        `Noua distanță: ${q("d")}<sub>2</sub> = ${q("d")}<sub>1</sub> − Δ${q("d")} = 255&nbsp;m − 85&nbsp;m = 170&nbsp;m`,
+        `${q("t")}<sub>2</sub> = ${fr(`2${q("d")}<sub>2</sub>`, q("v"))}; &nbsp; ${q("t")}<sub>2</sub> = ${fr("2 × 170&nbsp;m", "340&nbsp;m/s")} = 1&nbsp;s`],
+      r: `${q("d")}<sub>1</sub> = 255&nbsp;m; ${q("t")}<sub>2</sub> = 1&nbsp;s` } },
+  { niv: "avansat", text: `Un elev lovește capătul unei șine de oțel. Colegul lui, de la celălalt capăt, aude două sunete la 2,8&nbsp;s unul după altul. Cât de lungă este șina? Viteza sunetului în aer este 340&nbsp;m/s, iar în oțel 5&nbsp;100&nbsp;m/s.`,
+    rez: { seDa: [`Δ${q("t")} = 2,8&nbsp;s`, `${vaer} = 340&nbsp;m/s`, `${vsina} = 5&nbsp;100&nbsp;m/s`], si: ["datele sunt în SI"],
+      pasi: [`Sunetul prin aer ajunge mai târziu: Δ${q("t")} = ${taer} − ${tsina} = ${fr(q("d"), vaer)} − ${fr(q("d"), vsina)}`,
+        `Δ${q("t")} = ${q("d")} · ${fr(`${vsina} − ${vaer}`, `${vaer} · ${vsina}`)}, de unde ${q("d")} = ${fr(`Δ${q("t")} · ${vaer} · ${vsina}`, `${vsina} − ${vaer}`)}`,
+        `${q("d")} = ${fr("2,8&nbsp;s × 340&nbsp;m/s × 5&nbsp;100&nbsp;m/s", "5&nbsp;100&nbsp;m/s − 340&nbsp;m/s")} = ${fr("4&nbsp;855&nbsp;200&nbsp;m²/s", "4&nbsp;760&nbsp;m/s")} = 1&nbsp;020&nbsp;m`,
+        `Verificare: ${taer} = 1&nbsp;020&nbsp;m : 340&nbsp;m/s = 3&nbsp;s; ${tsina} = 1&nbsp;020&nbsp;m : 5&nbsp;100&nbsp;m/s = 0,2&nbsp;s; 3&nbsp;s − 0,2&nbsp;s = 2,8&nbsp;s.`],
+      r: `${q("d")} = 1&nbsp;020&nbsp;m` } }
+];
+
 P["c1-evaluare"] = {
   tip: "evaluare", cap: "c1", titlu: "Evaluare sumativă · Capitolul I", timp: 45,
   itemi: [
     { id: "e1", pct: 3, tip: "multicomp", text: "Completează afirmațiile, astfel încât să fie corecte.",
       rand: [
-        { text: "Numărul de oscilații complete efectuate într-o secundă se numește ___ .", c: ["frecventa", "frecventa oscilatiilor"] },
-        { text: "Distanța pe care se propagă unda în timpul unei perioade se numește ___ .", c: ["lungime de unda", "lungimea de unda"] },
+        { text: "Numărul de oscilații complete efectuate într-o secundă se numește ___ .", c: ["frecvența", "frecvența oscilațiilor"] },
+        { text: "Distanța pe care se propagă unda în timpul unei perioade se numește ___ .", c: ["lungime de undă", "lungimea de undă"] },
         { text: "Oscilațiile care au loc fără acțiunea forțelor exterioare periodice se numesc oscilații ___ .", c: ["libere"] }
       ] },
     { id: "e2", pct: 4, tip: "pot", text: "Potrivește fiecare mărime fizică cu unitatea ei în SI.",

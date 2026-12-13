@@ -438,3 +438,5 @@ table.mt td:nth-child(2){font:400 20px 'Times New Roman',serif}
 .tabs.mini{margin-top:0;background:var(--navy);border-color:var(--navy)}
 .band.split .sim .ctrl{gap:10px 14px}
 @media(max-width:1099px){.splitb{display:none}}
+
+[hidden]{display:none!important}

@@ -125,6 +125,12 @@ function titluDin(el) {
 function faPliabil(el, cap) {
   if (!el || el.dataset.pl) return;
   el.dataset.pl = "1"; el.classList.add("pl");
+  // textul scris direct în casetă (fără paragraf) se pune într-un înveliș, ca să poată fi ascuns
+  const INL = /^(B|I|EM|STRONG|SPAN|A|SUB|SUP|BR|SMALL|CODE|VAR|ABBR)$/;
+  let run = [];
+  const inchide = () => { if (run.some((n) => n.nodeType === 1 || n.textContent.trim())) { const w = document.createElement("span"); w.className = "plw"; run[0].before(w); run.forEach((n) => w.append(n)); } run = []; };
+  [...el.childNodes].forEach((n) => { if ((n.nodeType === 3 || (n.nodeType === 1 && INL.test(n.tagName))) && n !== cap) run.push(n); else inchide(); });
+  inchide();
   let h = cap;
   if (!h) { h = document.createElement("button"); h.type = "button"; h.className = "plt gen"; h.innerHTML = `<span>${esc(titluDin(el))}</span>`; h.title = "Restrânge sau deschide"; el.prepend(h); }
   else { h.classList.add("plt"); h.setAttribute("role", "button"); h.tabIndex = 0; }

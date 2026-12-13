@@ -452,7 +452,7 @@ T["1-4"] = {
         { x: 11, y: 42.3, t: "Sursa sonoră", d: "Brațele diapazonului vibrează: se depărtează și se apropie de multe ori pe secundă.", k: ["sursa"] },
         { x: 36.8, y: 50, t: "Comprimarea", d: "Când brațul împinge aerul, particulele de aer se înghesuie: aerul este comprimat.", k: ["comp"] },
         { x: 45.6, y: 50, t: "Rarefierea", d: "Când brațul se retrage, particulele de aer se răresc: aerul este rarefiat.", k: ["rar"] },
-        { x: 63.2, y: 15.4, t: `Lungimea de undă ${q("lam")}`, d: "Distanța dintre două comprimări vecine. Unda sonoră în aer este o undă longitudinală.", k: ["lam"] },
+        { x: 76, y: 19, t: `Lungimea de undă ${q("lam")}`, d: "Distanța dintre două comprimări vecine. Unda sonoră în aer este o undă longitudinală.", k: ["lam"] },
         { x: 92.6, y: 50, t: "Urechea", d: "Comprimările și rarefierile ajung la ureche și pun în vibrație timpanul. Așa auzim.", k: ["ureche"] }
       ] },
     { t: "p", h: "Când brațele diapazonului vibrează, ele împing și trag aerul din jur. Zonele de aer comprimat și rarefiat se propagă în toate direcțiile. Particulele de aer oscilează de-a lungul direcției de propagare, deci sunetul în aer este o <b>undă longitudinală</b>." },
@@ -488,9 +488,9 @@ T["1-4"] = {
     { t: "sim", nume: "sunet" },
     { t: "fig", id: "domeniu", cap: "Scara frecvențelor și domeniul auzului la om și la câteva animale.",
       pts: [
-        { x: 15, y: 14, t: "Infrasunete", d: "Frecvențe mai mici de 16&nbsp;Hz. Omul nu le aude. Le produc cutremurele, furtunile și unele animale, ca elefanții.", k: ["infra"] },
-        { x: 50, y: 14, t: "Sunete audibile", d: "De la 16&nbsp;Hz la 20&nbsp;000&nbsp;Hz: frecvențele pe care le aude omul.", k: ["aud", "om"] },
-        { x: 88, y: 14, t: "Ultrasunete", d: "Frecvențe mai mari de 20&nbsp;000&nbsp;Hz. Omul nu le aude, dar le folosește în medicină și în industrie.", k: ["ultra"] },
+        { x: 6, y: 30, t: "Infrasunete", d: "Frecvențe mai mici de 16&nbsp;Hz. Omul nu le aude. Le produc cutremurele, furtunile și unele animale, ca elefanții.", k: ["infra"] },
+        { x: 30, y: 30, t: "Sunete audibile", d: "De la 16&nbsp;Hz la 20&nbsp;000&nbsp;Hz: frecvențele pe care le aude omul.", k: ["aud", "om"] },
+        { x: 74, y: 30, t: "Ultrasunete", d: "Frecvențe mai mari de 20&nbsp;000&nbsp;Hz. Omul nu le aude, dar le folosește în medicină și în industrie.", k: ["ultra"] },
         { x: 92, y: 79, t: "Animalele aud altfel", d: "Câinii, liliecii și delfinii aud și ultrasunete. Liliecii și delfinii le folosesc ca să se orienteze.", k: ["caine", "liliac", "delfin"] }
       ] },
     { t: "def", titlu: "Domeniul auzului", h: "<p>Urechea omului percepe sunete cu frecvențe de la <b>16&nbsp;Hz</b> până la <b>20&nbsp;000&nbsp;Hz</b>.</p><p>Undele cu frecvența mai mică de 16&nbsp;Hz se numesc <b>infrasunete</b>, iar cele cu frecvența mai mare de 20&nbsp;000&nbsp;Hz se numesc <b>ultrasunete</b>.</p>" },
@@ -506,8 +506,8 @@ T["1-4"] = {
     { t: "fig", id: "ecou", cap: "Sunetul parcurge distanța până la stâncă de două ori: dus și întors.",
       pts: [
         { x: 10.3, y: 34, t: "Sursa", d: "Omul strigă și pornește cronometrul.", k: ["om"] },
-        { x: 50, y: 26, t: "Sunetul", d: "Sunetul merge spre stâncă și parcurge distanța d.", k: ["dus"] },
-        { x: 50, y: 70, t: "Ecoul", d: "Sunetul reflectat se întoarce și mai parcurge o dată distanța d.", k: ["intors"] },
+        { x: 38, y: 34, t: "Sunetul", d: "Sunetul merge spre stâncă și parcurge distanța d.", k: ["dus"] },
+        { x: 38, y: 51, t: "Ecoul", d: "Sunetul reflectat se întoarce și mai parcurge o dată distanța d.", k: ["intors"] },
         { x: 92, y: 50, t: "Obstacolul", d: "Peretele de stâncă reflectă sunetul.", k: ["perete"] },
         { x: 30, y: 94, t: "Distanța d", d: "În timpul t sunetul parcurge 2d, deci d = 𝓋·t/2.", k: ["d"] }
       ] },

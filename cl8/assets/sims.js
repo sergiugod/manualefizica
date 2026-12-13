@@ -498,7 +498,7 @@ S.ecou = (el) => {
     const te = 2 * d / v;
     R.t.textContent = gata === null ? "apasă „Strigă”" : fmt(gata, 2) + " s";
     R.c.textContent = gata === null ? "—" : `${v} m/s × ${fmt(gata, 2)} s / 2 ≈ ${fmt(v * gata / 2, 0)} m`;
-    R.e.textContent = te < 0.1 ? "nu: ecoul se contopește cu sunetul (sub 0,1 s)" : "da: între ele trec cel puțin 0,1 s";
+    R.e.textContent = te < 0.1 ? "nu (sub 0,1 s)" : "da (peste 0,1 s)";
   };
   ctl.querySelector('[data-k="d"]').oninput = upd; upd();
   ctl.querySelector('[data-k="s"]').onclick = () => { t0 = t; gata = null; arata(); };

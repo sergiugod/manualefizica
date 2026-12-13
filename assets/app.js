@@ -220,6 +220,7 @@ function paginaTema(id) {
     tabs.forEach((x) => { const on = x.dataset.tab === fila; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); x.hidden = sp && x.dataset.tab === "s-invata"; });
     tabs2.forEach((x) => x.classList.toggle("on", x.dataset.tab2 === fila));
     corp.querySelector(".colh").hidden = !sp;
+    view.querySelector("nav.tabs").hidden = sp;                 // în modul alăturat, filele stau doar deasupra coloanei de practică
     bSplit.setAttribute("aria-pressed", sp); bSplit.querySelector("span").textContent = sp ? "Doar o filă" : "Teorie și practică alături";
   };
   const comuta = (sp) => { corp.classList.toggle("split", sp); if (!sp) fila = "s-invata"; arata(); };

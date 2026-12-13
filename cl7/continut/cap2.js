@@ -137,9 +137,9 @@ T["2-2"] = {
     { t: "def", titlu: "Rezultanta forțelor", h: `<p><b>Rezultanta</b> ${q("R")} este forța care produce asupra corpului același efect ca toate forțele care acționează simultan asupra lui.</p><p>Aflarea rezultantei se numește <b>compunerea forțelor</b>.</p>` },
     { t: "fig", id: "colineare", cap: "Compunerea a două forțe coliniare, pas cu pas. Folosește săgețile.", pasi: [
         { t: `Asupra corpului acționează în același sens ${F1} = 50&nbsp;N și ${F2} = 20&nbsp;N.`, on: ["a1", "a2"], ascunde: ["aR", "b1", "b2", "bR"] },
-        { t: `Forțele de același sens se adună: ${q("R")} = ${F1} + ${F2} = 70&nbsp;N, în același sens.`, on: ["aR"], ascunde: ["b1", "b2", "bR"] },
-        { t: `Acum forțele au sensuri opuse: ${F1} = 50&nbsp;N spre dreapta, ${F2} = 20&nbsp;N spre stânga.`, on: ["b1", "b2"], ascunde: ["bR"] },
-        { t: `Din forța mai mare se scade forța mai mică: ${q("R")} = ${F1} − ${F2} = 30&nbsp;N. Rezultanta are sensul forței mai mari.`, on: ["bR"] }
+        { t: `Forțele de același sens se adună: ${q("R")} = ${F1} + ${F2} = 70&nbsp;N, în același sens.`, on: ["aR"], ascunde: ["a1", "a2", "b1", "b2", "bR"] },
+        { t: `Acum forțele au sensuri opuse: ${F1} = 50&nbsp;N spre dreapta, ${F2} = 20&nbsp;N spre stânga.`, on: ["b1", "b2"], ascunde: ["a1", "a2", "bR"] },
+        { t: `Din forța mai mare se scade forța mai mică: ${q("R")} = ${F1} − ${F2} = 30&nbsp;N. Rezultanta are sensul forței mai mari.`, on: ["bR"], ascunde: ["a1", "a2", "b1", "b2"] }
       ] },
     { t: "fbox", titlu: "rezultantei forțelor de același sens", f: `${q("R")} = ${F1} + ${F2}`, q: ["R", "F"],
       forme: { F: `${F1} = ${q("R")} − ${F2}` }, nota: "Rezultanta are același sens ca forțele componente." },

@@ -126,8 +126,8 @@ S.arta = (c, tip, k) => {
   if (tip === "interactiune") {
     x.fillStyle = "#ff6b6b"; x.fillRect(70, 70, 44, 40); x.fillStyle = "#5aa8ff"; x.fillRect(114, 70, 44, 40);
     text(x, "N", 92, 96, "#fff", "center", "900 15px Inter, sans-serif"); text(x, "S", 136, 96, "#fff", "center", "900 15px Inter, sans-serif");
-    x.fillStyle = "#cfd8e3"; x.fillRect(200, 86, 70, 8); x.beginPath(); x.moveTo(270, 82); x.lineTo(284, 90); x.lineTo(270, 98); x.fill();
-    sageata(x, 196, 90, 172, 90, or, 4); sageata(x, 162, 120, 186, 120, cy, 4);
+    x.fillStyle = "#cfd8e3"; x.fillRect(210, 86, 70, 8); x.beginPath(); x.moveTo(280, 82); x.lineTo(294, 90); x.lineTo(280, 98); x.fill();
+    sageata(x, 240, 90, 206, 90, or, 4); sageata(x, 158, 90, 188, 90, cy, 4);
   } else if (tip === "vector") {
     for (let i = 0; i < 6; i++) linie(x, 60 + i * 40, 128, 60 + i * 40, 136, sl, 2);
     linie(x, 60, 132, 260, 132, sl, 2);
@@ -137,16 +137,17 @@ S.arta = (c, tip, k) => {
   } else if (tip === "echilibru") {
     baza(20); linie(x, 160, 24, 160, 86, alb, 2);
     x.fillStyle = or; x.beginPath(); x.moveTo(130, 110); x.lineTo(190, 110); x.lineTo(172, 86); x.lineTo(148, 86); x.fill();
-    sageata(x, 160, 86, 160, 40, cy, 4); sageata(x, 160, 110, 160, 160, ve, 4);
+    sageata(x, 160, 86, 160, 40, cy, 4); sageata(x, 160, 98, 160, 144, ve, 4);
   } else if (tip === "greutate") {
     const gr = x.createRadialGradient(150, 230, 20, 160, 250, 170); gr.addColorStop(0, "#3aa0ff"); gr.addColorStop(1, "#0b3d73");
     x.fillStyle = gr; x.beginPath(); x.arc(160, 260, 150, 0, PI2); x.fill();
     disc(x, 160, 60, 14, "#ff5a5a"); linie(x, 160, 46, 164, 38, ve, 3);
-    sageata(x, 160, 74, 160, 104, ve, 4); sageata(x, 72, 110, 88, 130, ve, 3); sageata(x, 248, 110, 232, 130, ve, 3);
+    sageata(x, 160, 60, 160, 98, ve, 4);
+    disc(x, 63, 126, 8, "#ff5a5a"); disc(x, 257, 126, 8, "#ff5a5a"); sageata(x, 63, 126, 79, 148, ve, 3); sageata(x, 257, 126, 241, 148, ve, 3);
   } else if (tip === "resort" || tip === "dinamometru") {
     baza(18); resortZ(x, 120, 22, 120, 112, cy, 12, 12, 3);
     cutieR(x, 100, 112, 40, 34, 5, or, null);
-    sageata(x, 120, 112, 120, 74, ve, 4); sageata(x, 120, 146, 120, 172, ro, 4);
+    sageata(x, 120, 112, 120, 74, ve, 4); sageata(x, 120, 129, 120, 167, ro, 4);
     if (tip === "dinamometru") {
       cutieR(x, 196, 20, 46, 150, 8, "rgba(255,255,255,.1)", sl);
       for (let i = 0; i <= 6; i++) { linie(x, 204, 36 + i * 20, 216, 36 + i * 20, alb, 2); }
@@ -156,7 +157,7 @@ S.arta = (c, tip, k) => {
     linie(x, 20, 132, 300, 132, sl, 3);
     for (let i = 24; i < 300; i += 12) linie(x, i, 132, i - 8, 142, sl, 1);
     cutieR(x, 80, 82, 90, 50, 6, BRUN, null);
-    sageata(x, 170, 100, 250, 100, cy, 4); sageata(x, 125, 138, 45, 138, ro, 4);
+    sageata(x, 170, 107, 250, 107, cy, 4); sageata(x, 125, 129, 45, 129, ro, 4);
   } else if (tip === "eroare") {
     linie(x, 30, 110, 290, 110, sl, 2);
     for (let i = 0; i <= 13; i++) linie(x, 30 + i * 20, 104, 30 + i * 20, 116, sl, 1);
@@ -171,7 +172,7 @@ S.arta = (c, tip, k) => {
   } else if (tip === "cursa") {
     linie(x, 20, 130, 300, 130, sl, 3);
     cutieR(x, 90, 92, 90, 30, 8, cy, null); disc(x, 110, 126, 9, alb); disc(x, 160, 126, 9, alb);
-    sageata(x, 190, 80, 270, 80, or, 4);
+    sageata(x, 180, 107, 260, 107, or, 4);
   } else if (tip === "fluide") {
     cutieR(x, 100, 40, 120, 110, 6, null, sl); x.fillStyle = "rgba(90,168,255,.45)"; x.fillRect(102, 70, 116, 78);
     for (let i = 0; i < 3; i++) sageata(x, 130 + i * 30, 130, 130 + i * 30, 104 - i * 6, cy, 3);
@@ -181,7 +182,7 @@ S.arta = (c, tip, k) => {
   } else if (tip === "parghie") {
     x.fillStyle = sl; x.beginPath(); x.moveTo(160, 120); x.lineTo(146, 148); x.lineTo(174, 148); x.fill();
     x.save(); x.translate(160, 118); x.rotate(-0.12); x.fillStyle = or; x.fillRect(-120, -5, 240, 8); x.restore();
-    cutieR(x, 50, 106, 34, 26, 4, cy, null); sageata(x, 262, 80, 262, 110, ve, 4);
+    cutieR(x, 50, 106, 34, 26, 4, cy, null); sageata(x, 262, 72, 262, 100, ve, 4);
   } else if (tip === "rezumat") {
     [[40, 40, cy], [120, 54, or], [200, 40, ve]].forEach(([px, py, col]) => { x.fillStyle = "rgba(255,255,255,.08)"; x.strokeStyle = col; x.lineWidth = 2; x.beginPath(); x.roundRect ? x.roundRect(px, py, 76, 92, 10) : x.rect(px, py, 76, 92); x.fill(); x.stroke(); x.fillStyle = col; x.fillRect(px + 12, py + 18, 40, 6); x.fillStyle = sl; x.fillRect(px + 12, py + 34, 52, 4); x.fillRect(px + 12, py + 46, 46, 4); });
   } else if (tip === "evaluare") {
@@ -206,8 +207,8 @@ S.hero = (c) => {
     x.fillStyle = slab; x.fillRect(px - 60, py - 10, 120, 10);
     resortZ(x, px, py, px, py + dl, alb, 14, 14, 2.5);
     cutieR(x, px - 28, py + dl, 56, 46, 8, acc, null);
-    sageata(x, px + 46, py + dl + 4, px + 46, py + dl - 50, ve, 4);
-    sageata(x, px - 46, py + dl + 40, px - 46, py + dl + 90, "#ff8f80", 4);
+    sageata(x, px, py + dl, px, py + dl - 50 * dl / 150, ve, 4);
+    sageata(x, px, py + dl + 23, px, py + dl + 73, "#ff8f80", 4);
     // corpul tras uniform cu dinamometrul
     const yb = 410, s = (t * 40) % 260, bx = 300 + s;
     x.strokeStyle = slab; x.lineWidth = 2; x.beginPath(); x.moveTo(290, yb); x.lineTo(640, yb); x.stroke();
@@ -215,8 +216,8 @@ S.hero = (c) => {
     linie(x, bx, yb - 25, bx + 18, yb - 25, alb, 2);
     resortZ(x, bx + 18, yb - 25, bx + 70, yb - 25, cy, 8, 6, 2);
     cutieR(x, bx + 70, yb - 34, 40, 18, 4, null, slab);
-    sageata(x, bx, yb - 70, bx + 70, yb - 70, cy, 4);
-    sageata(x, bx - 30, yb + 12, bx - 100, yb + 12, "#ff8f80", 4);
+    sageata(x, bx, yb - 25, bx + 70, yb - 25, "#ffd166", 4);
+    sageata(x, bx - 30, yb - 3, bx - 100, yb - 3, "#ff8f80", 4);
     x.fillStyle = "rgba(255,255,255,.8)"; x.font = "600 15px Inter, sans-serif";
     x.fillText("forța elastică", px + 60, py + dl - 26); x.fillText("forța de frecare", 340, 466);
   };
@@ -257,7 +258,8 @@ S.deformare = (el) => {
     disc(x, xe + 8, Y, 10, C.acc);
     linie(x, X0 + L0 + 8, Y + 40, X0 + L0 + 8, Y + 58, C.line, 1, true);
     if (Math.abs(ext) > 1) text(x, "Δl = " + fx(Math.abs(ext) / 20, 1) + " cm", X0, 36, C.ink);
-    if (tR && Math.abs(ext) > 4) sageata(x, xe + 20, Y - 34, xe + 20 + Math.sign(ext) * 50, Y - 34, C.ok, 4);
+    if (tR && ext > 4) sageata(x, xe + 18, Y, xe + 68, Y, C.ok, 4);
+    if (tR && ext < -4) sageata(x, xe + 68, Y, xe + 18, Y, C.ok, 4);
     text(x, "resort", X0 + L0 / 2, 200, C.muted, "center");
     // masa și plastilina
     linie(x, 360, MASA, 600, MASA, C.muted, 2);
@@ -313,9 +315,10 @@ S.dinamometru = (el) => {
     const yc = yp + 76, lat = 26 + m * 24;
     x.strokeStyle = C.ink; x.lineWidth = 2; x.beginPath(); x.arc(X + 6, yc - 4, 5, 0, Math.PI); x.stroke();
     cutieR(x, X + 6 - lat / 2, yc + 2, lat, 22 + m * 12, 5, BRUN, null);
-    sageata(x, X + 6 + lat / 2 + 16, yc + 12, X + 6 + lat / 2 + 16, yc + 12 + Math.max(8, Math.min(70, G * 4)), C.ok, 3);
-    text(x, "G", X + 6 + lat / 2 + 24, yc + 34, C.ok, "left", "italic 700 16px 'Times New Roman', serif");
-    if (tras && extra > 0.2) sageata(x, X - 60, yc + 10, X - 60, yc + 60, C.acc, 3);
+    const hc = 22 + m * 12, ycc = yc + 2 + hc / 2, lG = Math.max(8, Math.min(70, G * 4));
+    sageata(x, X + 6, ycc, X + 6, ycc + lG, C.ok, 3);
+    text(x, "G", X + 14, ycc + lG - 2, C.ok, "left", "italic 700 16px 'Times New Roman', serif");
+    if (tras && extra > 0.2) sageata(x, X + 6 - lat / 2 + 6, yc + 2 + hc, X + 6 - lat / 2 + 6, yc + 2 + hc + 50, C.acc, 3);
     // planeta
     const k = String(gv); disc(x, 500, 150, 60, CUL[k]);
     text(x, NUME[k], 500, 236, C.ink, "center", "700 15px Inter, sans-serif");
@@ -343,14 +346,14 @@ S.forte = (el) => {
   ctl.querySelector('[data-k="r"]').onclick = () => { F1 = 50; F2 = 30; reia(); };
   const varf = () => {
     const c = CX + s;
-    return mod === "o" ? { a: [c + BW / 2 + F1 * PX, 125], b: [c - BW / 2 - F2 * PX, 125] } : { a: [c + BW / 2 + F1 * PX, 112], b: [c + BW / 2 + F2 * PX, 162] };
+    return { a: [c + BW / 2 + F1 * PX, 146], b: [c - BW / 2 - F2 * PX, 146] };
   };
   tragere(P, {
     start: (px, py) => { const t = varf(); if (Math.hypot(px - t.a[0], py - t.a[1]) < 26) tras = 1; else if (Math.hypot(px - t.b[0], py - t.b[1]) < 26) tras = 2; else return false; return true; },
     muta: (px) => {
       const c = CX + s, val = (d) => Math.max(0, Math.min(100, Math.round(d / PX / 10) * 10));
       if (tras === 1) F1 = val(px - c - BW / 2);
-      if (tras === 2) F2 = val(mod === "o" ? c - BW / 2 - px : px - c - BW / 2);
+      if (tras === 2) F2 = val(c - BW / 2 - px);
     },
     lasa: () => { tras = 0; }
   });
@@ -365,10 +368,11 @@ S.forte = (el) => {
     disc(x, c - 24, yP - 4, 7, C.muted); disc(x, c + 24, yP - 4, 7, C.muted);
     const t = varf();
     sageata(x, c + BW / 2, t.a[1], t.a[0], t.a[1], C.sky, 4);
-    text(x, "F1 = " + F1 + " N", t.a[0] + (mod === "o" ? -6 : 8), t.a[1] - 12, C.sky, mod === "o" ? "right" : "left");
-    sageata(x, mod === "o" ? c - BW / 2 : c + BW / 2, t.b[1], t.b[0], t.b[1], C.acc, 4);
-    text(x, "F2 = " + F2 + " N", t.b[0] + (mod === "o" ? 6 : 8), t.b[1] - 12, C.acc, "left");
+    text(x, "F1 = " + F1 + " N", t.a[0] - 6, t.a[1] - 12, C.sky, "right");
+    if (mod === "o") sageata(x, c - BW / 2, t.b[1], t.b[0], t.b[1], C.acc, 4); else sageata(x, t.b[0], t.b[1], c - BW / 2 - 2, t.b[1], C.acc, 4);
+    text(x, "F2 = " + F2 + " N", t.b[0] + 6, t.b[1] - 12, C.acc, "left");
     disc(x, t.a[0], t.a[1], 7, "rgba(255,255,255,.35)"); disc(x, t.b[0], t.b[1], 7, "rgba(255,255,255,.35)");
+    linie(x, c, yP - 44, c, 232, C.line, 1, true); disc(x, c, yP - 44, 4, C.ink);
     if (R !== 0) { sageata(x, c, 240, c + R * PX, 240, C.ok, 5); text(x, "R = " + Math.abs(R) + " N", c + R * PX / 2, 268, C.ok, "center"); }
     else text(x, "R = 0", c, 250, C.ok, "center");
     r.a.textContent = F1 + " N"; r.b.textContent = F2 + " N";
@@ -417,7 +421,8 @@ S.resort = (el) => {
     linie(x, X, ye, X, ye + 10, C.ink, 2);
     for (let i = 0; i < n; i++) cutieR(x, X - 20, ye + 10 + i * 13, 40, 12, 3, BRUN, BRUN2);
     if (dl > 0.15) { linie(x, X + 50, yl0, X + 50, ye, C.acc, 2); text(x, "Δl", X + 56, (yl0 + ye) / 2 + 5, C.acc, "left", "italic 700 15px 'Times New Roman', serif"); }
-    if (Fel > 0.05) sageata(x, X - 34, ye, X - 34, ye - Math.min(80, Fel * 24), C.ok, 3);
+    if (Fel > 0.05) { const lF = Math.min(80, Fel * 24); sageata(x, X, ye + 10, X, ye + 10 - lF, C.ink, 3); text(x, "Fel", X - 12, ye + 6 - lF, C.ink, "right", "italic 700 15px 'Times New Roman', serif"); }
+    if (n > 0) { const lG = Math.min(80, n * 0.5 * 24), yg = ye + 10 + (n * 13 - 1) / 2; sageata(x, X, yg, X, yg + lG, C.bad, 3); text(x, "G", X + 10, yg + lG - 2, C.bad, "left", "italic 700 15px 'Times New Roman', serif"); }
     // graficul
     linie(x, gx(0), gy(0), gx(8.4), gy(0), C.ink, 1.5); linie(x, gx(0), gy(0), gx(0), gy(4.3), C.ink, 1.5);
     for (let i = 1; i <= 8; i++) { linie(x, gx(i), gy(0), gx(i), gy(0) + 4, C.muted, 1); text(x, String(i), gx(i), gy(0) + 16, C.muted, "center", "600 11px Inter, sans-serif"); }
@@ -448,8 +453,8 @@ S.frecare = (el) => {
   const r = afisaj(box, [["G", "Greutatea G"], ["T", "Dinamometrul arată"], ["F", "Forța de frecare"], ["p", "Frecarea, din G"]]);
   const nota = document.createElement("p"); nota.className = "small muted"; box.appendChild(nota);
   const Y = 180, BW = 90, BH = 56, LF = 110, KD = 0.15;   // KD: newtoni pe pixel de întindere a resortului dinamometrului
-  let mu = 0.3, m = 1, bx = 40, hx = 40 + BW + LF, merge = false, tras = false;
-  const reia = () => { bx = 40; hx = 40 + BW + LF; merge = false; };
+  let mu = 0.3, m = 1, bx = 130, hx = 130 + BW + LF, merge = false, tras = false;
+  const reia = () => { bx = 130; hx = 130 + BW + LF; merge = false; };
   ctl.querySelector('[data-k="s"]').onchange = (e) => { mu = +e.target.value; reia(); };
   ctl.querySelector('[data-k="m"]').onchange = (e) => { m = +e.target.value; reia(); };
   ctl.querySelector('[data-k="r"]').onclick = reia;
@@ -485,10 +490,10 @@ S.frecare = (el) => {
     linie(x, hx - 40, yd, hx, yd, C.ink, 3);
     cutieR(x, hx - 4, yd - 16, 14, 32, 5, C.acc, null);
     // forțele
-    const L = (f) => Math.min(150, f * 12);
-    if (F > 0.05) sageata(x, bx + BW / 2, yb - BH - 34, bx + BW / 2 + L(F), yb - BH - 34, C.sky, 4);
-    if (F > 0.05) sageata(x, bx + BW / 2, Y + 12, bx + BW / 2 - L(F), Y + 12, C.bad, 4);
-    if (F > 0.05) { text(x, "Ft", bx + BW / 2 + L(F) + 6, yb - BH - 28, C.sky); text(x, "Ff", bx + BW / 2 - L(F) - 6, Y + 32, C.bad, "right"); }
+    const L = (f) => Math.min(120, f * 8);
+    if (F > 0.05) sageata(x, xs, yd, xs + L(F), yd, C.ok, 4);
+    if (F > 0.05) sageata(x, bx + BW / 2, yb - 3, bx + BW / 2 - L(F), yb - 3, C.bad, 4);
+    if (F > 0.05) { text(x, "Ft", xs + L(F) - 4, yd - 18, C.ok, "right"); text(x, "Ff", bx + BW / 2 - L(F) - 6, yb - 8, C.bad, "right"); }
     if (capat) text(x, "Apasă „Reia” ca să tragi din nou.", 320, 30, C.ink, "center");
     r.G.textContent = fmt(G, 0) + " N";
     r.T.textContent = fmt(F, 2) + " N";

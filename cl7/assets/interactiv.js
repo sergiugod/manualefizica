@@ -281,17 +281,17 @@ F.interactiuni = () => `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-
   <line class="st2 dash ghost" x1="240" y1="20" x2="240" y2="240"/><line class="st2 dash ghost" x1="480" y1="20" x2="480" y2="240"/>
   <g data-k="contact"><text class="tx" x="120" y="34" text-anchor="middle">Mâna și căruciorul</text>${sol(20, 220, 190)}
     <rect class="fl-w" x="34" y="146" width="76" height="20" rx="9"/><rect class="fl-y" x="110" y="132" width="90" height="44" rx="6"/>
-    <circle class="fl-k" cx="128" cy="181" r="8"/><circle class="fl-k" cx="182" cy="181" r="8"/>${fv("in", "r", 130, 112, 196, 112)}<text class="tx it c5" x="164" y="102" text-anchor="middle">F</text>
+    <circle class="fl-k" cx="128" cy="181" r="8"/><circle class="fl-k" cx="182" cy="181" r="8"/>${fv("in", "r", 110, 154, 178, 154)}<text class="tx it c5" x="176" y="124" text-anchor="middle">F</text>
     <text class="tx sm" x="120" y="226" text-anchor="middle">prin contact</text></g>
   <g data-k="magnet"><text class="tx" x="360" y="34" text-anchor="middle">Magnetul și cuiul</text>
     <path class="st5" style="stroke-width:20" d="M326 112 H292 A28 28 0 0 0 292 168 H326"/><rect class="mk4" x="320" y="102" width="18" height="20"/><rect class="mk4" x="320" y="158" width="18" height="20"/>
     <path class="arc" d="M340 112 Q380 112 400 138"/><path class="arc" d="M340 168 Q380 168 400 142"/>
     <line class="st1" x1="402" y1="140" x2="456" y2="140"/><line class="st1" x1="456" y1="131" x2="456" y2="149"/>
-    ${fv("in", "r", 440, 186, 392, 186)}<text class="tx it c5" x="452" y="192">F</text>
+    ${fv("in", "r", 429, 140, 374, 140)}<text class="tx it c5" x="398" y="168" text-anchor="middle">F</text>
     <text class="tx sm" x="360" y="226" text-anchor="middle">la distanță</text></g>
   <g data-k="grav"><text class="tx" x="600" y="34" text-anchor="middle">Pământul și mărul</text>${sol(500, 700, 190)}
     <line class="st2 dash" x1="600" y1="96" x2="600" y2="182"/><circle class="fl-y" cx="600" cy="78" r="15"/><line class="st1" x1="600" y1="63" x2="604" y2="54"/>
-    ${fv("in", "r", 616, 82, 616, 140)}<text class="tx it c5" x="628" y="126">F</text>
+    ${fv("in", "r", 600, 78, 600, 136)}<text class="tx it c5" x="612" y="128">F</text>
     <text class="tx sm" x="600" y="226" text-anchor="middle">la distanță</text></g></svg>`;
 
 /* 2.1 Efectele interacțiunii */
@@ -300,24 +300,24 @@ F.efecte = () => `<svg viewBox="0 0 720 270" class="ilus" role="img" aria-label=
   <g data-k="dinamic"><text class="tx" x="180" y="34" text-anchor="middle">Efect dinamic</text>${sol(20, 340, 200)}
     <circle class="fl-g" cx="50" cy="184" r="14"/><circle class="fl-g" cx="98" cy="184" r="14"/><circle class="fl-g" cx="146" cy="184" r="14"/><circle class="fl-y" cx="194" cy="184" r="14"/>
     <path class="st4 dash" d="M210 176 Q250 120 300 76" marker-end="url(#efd)"/><circle class="fl-g" cx="240" cy="140" r="14"/><circle class="fl-g" cx="278" cy="98" r="14"/>
-    ${fv("ef", "r", 222, 196, 252, 166)}<text class="tx it c5" x="262" y="182">F</text>
+    ${fv("ef", "r", 194, 184, 226, 152)}<text class="tx it c5" x="212" y="146" text-anchor="end">F</text>
     <text class="tx sm" x="180" y="236" text-anchor="middle">mingea lovită își schimbă viteza</text></g>
   <g data-k="static"><text class="tx" x="540" y="34" text-anchor="middle">Efect static</text>
     <polygon class="fl-k" points="410,172 398,198 422,198"/><polygon class="fl-k" points="670,172 658,198 682,198"/>
     <line class="st2 dash" x1="400" y1="166" x2="680" y2="166"/><path class="st1" style="stroke-width:7" d="M400 166 Q540 216 680 166"/>
-    <rect class="fl-y" x="518" y="150" width="44" height="34" rx="4"/>${fv("ef", "r", 540, 196, 540, 236)}<text class="tx it c5" x="552" y="230">F</text>
+    <rect class="fl-y" x="518" y="150" width="44" height="34" rx="4"/>${fv("ef", "r", 540, 191, 540, 236)}<text class="tx it c5" x="552" y="230">F</text>
     <text class="tx sm" x="540" y="104" text-anchor="middle">rigla sub greutate se îndoaie</text></g></svg>`;
 
 /* 2.1 Deformare elastică și plastică, pas cu pas */
 F.deformari = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Resortul revine la forma inițială, plastilina rămâne turtită">${def("de")}
   ${tavan(30, 330, 30)}<line class="st2 dash ghost" x1="360" y1="20" x2="360" y2="290"/>
   <g data-k="el1"><path class="st1" d="${zig(80, 30, 120, 7, 12)}"/><circle class="st1" cx="80" cy="128" r="7"/><text class="tx sm" x="80" y="262" text-anchor="middle">în repaus</text></g>
-  <g data-k="el2"><path class="st1" d="${zig(180, 30, 190, 7, 9)}"/><circle class="st1" cx="180" cy="198" r="7"/>${fv("de", "r", 180, 208, 180, 244)}<text class="tx it c5" x="194" y="240">F</text><text class="tx sm" x="180" y="262" text-anchor="middle">întins</text></g>
+  <g data-k="el2"><path class="st1" d="${zig(180, 30, 190, 7, 9)}"/><circle class="st1" cx="180" cy="198" r="7"/>${fv("de", "r", 180, 205, 180, 244)}<text class="tx it c5" x="194" y="240">F</text><text class="tx sm" x="180" y="262" text-anchor="middle">întins</text></g>
   <g data-k="el3"><path class="st1" d="${zig(280, 30, 120, 7, 12)}"/><circle class="st1" cx="280" cy="128" r="7"/><text class="tx sm" x="280" y="262" text-anchor="middle">eliberat</text></g>
   <text class="tx" x="180" y="292" text-anchor="middle">Deformare elastică</text>
   ${sol(390, 700, 214)}
   <g data-k="pl1"><circle class="fl-o" cx="440" cy="180" r="34"/><text class="tx sm" x="440" y="262" text-anchor="middle">bilă</text></g>
-  <g data-k="pl2"><ellipse class="fl-o" cx="545" cy="192" rx="46" ry="22"/>${fv("de", "r", 545, 112, 545, 160)}<text class="tx it c5" x="559" y="140">F</text><text class="tx sm" x="545" y="262" text-anchor="middle">apăsată</text></g>
+  <g data-k="pl2"><ellipse class="fl-o" cx="545" cy="192" rx="46" ry="22"/>${fv("de", "r", 545, 118, 545, 168)}<text class="tx it c5" x="559" y="146">F</text><text class="tx sm" x="545" y="262" text-anchor="middle">apăsată</text></g>
   <g data-k="pl3"><ellipse class="fl-o" cx="650" cy="192" rx="46" ry="22"/><text class="tx sm" x="650" y="262" text-anchor="middle">eliberată</text></g>
   <text class="tx" x="545" y="292" text-anchor="middle">Deformare plastică</text></svg>`;
 
@@ -344,46 +344,47 @@ F.vector = () => `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-label=
   ${sol(40, 680, 200)}<rect class="fl-w" x="110" y="112" width="130" height="88" rx="6"/>
   <g data-k="scara"><line class="st1" x1="60" y1="52" x2="150" y2="52"/><line class="st1" x1="60" y1="44" x2="60" y2="60"/><line class="st1" x1="150" y1="44" x2="150" y2="60"/><text class="tx sm" x="105" y="38" text-anchor="middle">10 N</text></g>
   <g data-k="suport"><line class="st2 dash" x1="40" y1="156" x2="700" y2="156"/><text class="tx sm" x="696" y="146" text-anchor="end">dreapta-suport</text></g>
-  <g data-k="modul"><line class="st5 fv" x1="240" y1="156" x2="592" y2="156"/>
+  <g data-k="modul"><line class="st5 fv" x1="240" y1="156" x2="584" y2="156"/>
     <line class="st5" x1="330" y1="164" x2="330" y2="176"/><line class="st5" x1="420" y1="164" x2="420" y2="176"/><line class="st5" x1="510" y1="164" x2="510" y2="176"/><line class="st5" x1="600" y1="164" x2="600" y2="176"/>
     <text class="tx it c5" x="410" y="134" text-anchor="middle">F = 40 N</text></g>
-  <g data-k="sens"><polygon class="mk5" points="606,156 584,145 584,167"/></g>
+  <g data-k="sens"><polygon class="mk5" points="600,156 578,145 578,167"/></g>
   <g data-k="punct"><circle class="fl-k" cx="240" cy="156" r="7"/></g></svg>`;
 
 /* 2.2 Efectul depinde de punctul de aplicație */
 F.punct = () => `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-label="Forța aplicată jos face corpul să alunece, aplicată sus îl răstoarnă">${def("pu")}
   ${sol(20, 340, 190)}${sol(380, 700, 190)}<line class="st2 dash ghost" x1="360" y1="20" x2="360" y2="240"/>
   <g data-k="jos"><rect class="fl-w ghost" x="200" y="70" width="70" height="120" rx="4"/><rect class="fl-w" x="120" y="70" width="70" height="120" rx="4"/>
-    ${fv("pu", "r", 40, 176, 116, 176)}<text class="tx it c5" x="60" y="166">F</text>
+    ${fv("pu", "r", 40, 176, 118, 176)}<text class="tx it c5" x="60" y="166">F</text>
     <line class="st4 dash" x1="130" y1="54" x2="250" y2="54" marker-end="url(#pud)"/>
     <text class="tx sm" x="180" y="226" text-anchor="middle">forța aplicată jos: corpul alunecă</text></g>
   <g data-k="sus"><rect class="fl-w ghost" x="480" y="70" width="70" height="120" rx="4" transform="rotate(28 550 190)"/><rect class="fl-w" x="480" y="70" width="70" height="120" rx="4"/>
-    ${fv("pu", "r", 400, 84, 476, 84)}<text class="tx it c5" x="420" y="74">F</text>
+    ${fv("pu", "r", 400, 84, 478, 84)}<text class="tx it c5" x="420" y="74">F</text>
     <path class="st4 dash" d="M560 66 Q616 80 632 128" marker-end="url(#pud)"/>
     <text class="tx sm" x="540" y="226" text-anchor="middle">forța aplicată sus: corpul se răstoarnă</text></g></svg>`;
 
 /* 2.2 Compunerea forțelor coliniare, pas cu pas */
-F.colineare = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Rezultanta a două forțe coliniare, de același sens și de sensuri opuse">${def("co")}
-  <text class="tx sm" x="700" y="24" text-anchor="end">o diviziune = 10 N</text>
+F.colineare = () => `<svg viewBox="0 0 720 270" class="ilus" role="img" aria-label="Rezultanta a două forțe coliniare, de același sens și de sensuri opuse">${def("co")}
+  <text class="tx sm" x="700" y="24" text-anchor="end">o diviziune = 10 N</text><line class="st1" x1="670" y1="38" x2="700" y2="38"/><line class="st1" x1="670" y1="32" x2="670" y2="44"/><line class="st1" x1="700" y1="32" x2="700" y2="44"/>
   <text class="tx" x="20" y="96">Același sens</text><text class="tx" x="20" y="216">Sensuri opuse</text>
+  <line class="st2 dash ghost" x1="200" y1="90" x2="600" y2="90"/><line class="st2 dash ghost" x1="200" y1="210" x2="600" y2="210"/>
   <rect class="fl-y" x="300" y="70" width="60" height="40" rx="5"/><rect class="fl-y" x="300" y="190" width="60" height="40" rx="5"/>
-  <g data-k="a1">${fv("co", "r", 360, 82, 510, 82)}<text class="tx it" x="520" y="88">${si("F", "1")}= 50 N</text></g>
-  <g data-k="a2">${fv("co", "r", 360, 100, 420, 100)}<text class="tx it" x="430" y="112">${si("F", "2")}= 20 N</text></g>
-  <g data-k="aR">${fv("co", "b", 330, 140, 540, 140)}<text class="tx it c4" x="550" y="146">R = 70 N</text></g>
-  <g data-k="b1">${fv("co", "r", 360, 210, 510, 210)}<text class="tx it" x="520" y="216">${si("F", "1")}= 50 N</text></g>
-  <g data-k="b2">${fv("co", "r", 300, 210, 240, 210)}<text class="tx it" x="230" y="200" text-anchor="end">${si("F", "2")}= 20 N</text></g>
-  <g data-k="bR">${fv("co", "b", 330, 262, 420, 262)}<text class="tx it c4" x="430" y="268">R = 30 N</text></g></svg>`;
+  <g data-k="a1">${fv("co", "r", 360, 90, 510, 90)}<text class="tx it" x="440" y="78" text-anchor="middle">${si("F", "1")}= 50 N</text></g>
+  <g data-k="a2">${fv("co", "r", 240, 90, 298, 90)}<text class="tx it" x="268" y="78" text-anchor="middle">${si("F", "2")}= 20 N</text></g>
+  <g data-k="aR">${fv("co", "b", 360, 90, 570, 90)}<text class="tx it c4" x="470" y="78" text-anchor="middle">R = 70 N</text></g>
+  <g data-k="b1">${fv("co", "r", 360, 210, 510, 210)}<text class="tx it" x="440" y="198" text-anchor="middle">${si("F", "1")}= 50 N</text></g>
+  <g data-k="b2">${fv("co", "r", 300, 210, 240, 210)}<text class="tx it" x="268" y="198" text-anchor="middle">${si("F", "2")}= 20 N</text></g>
+  <g data-k="bR">${fv("co", "b", 360, 210, 450, 210)}<text class="tx it c4" x="410" y="198" text-anchor="middle">R = 30 N</text></g></svg>`;
 
 /* 2.3 Echilibrul: forțele care se compensează */
 F.echilibru = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Lampa suspendată și cartea pe masă sunt în echilibru">${def("ec")}
   ${tavan(70, 270, 30)}<line class="st2 dash ghost" x1="360" y1="20" x2="360" y2="290"/>
   <g data-k="lampa"><line class="st1" x1="170" y1="30" x2="170" y2="120"/><path class="fl-y" d="M138 152 L202 152 L188 120 L152 120 Z"/><circle class="fl-c" cx="170" cy="160" r="8"/></g>
-  <g data-k="T">${fv("ec", "b", 156, 120, 156, 56)}<text class="tx it c4" x="146" y="70" text-anchor="end">T</text></g>
-  <g data-k="G1">${fv("ec", "r", 184, 152, 184, 216)}<text class="tx it c5" x="196" y="212">G</text></g>
+  <g data-k="T">${fv("ec", "b", 170, 120, 170, 56)}<text class="tx it c4" x="160" y="70" text-anchor="end">T</text></g>
+  <g data-k="G1">${fv("ec", "r", 170, 140, 170, 204)}<text class="tx it c5" x="182" y="202">G</text></g>
   <text class="tx" x="170" y="256" text-anchor="middle">T = G</text><text class="tx sm" x="170" y="282" text-anchor="middle">lampa în repaus</text>
   <g data-k="carte"><rect class="fl-k" x="420" y="180" width="240" height="12" rx="3"/><line class="st1" x1="440" y1="192" x2="440" y2="236"/><line class="st1" x1="640" y1="192" x2="640" y2="236"/><rect class="fl-y" x="500" y="148" width="80" height="32" rx="3"/></g>
-  <g data-k="N">${fv("ec", "b", 556, 180, 556, 112)}<text class="tx it c4" x="568" y="124">N</text></g>
-  <g data-k="G2">${fv("ec", "r", 524, 164, 524, 232)}<text class="tx it c5" x="512" y="228" text-anchor="end">G</text></g>
+  <g data-k="N">${fv("ec", "b", 540, 180, 540, 112)}<text class="tx it c4" x="552" y="124">N</text></g>
+  <g data-k="G2">${fv("ec", "r", 540, 164, 540, 232)}<text class="tx it c5" x="528" y="228" text-anchor="end">G</text></g>
   <text class="tx" x="540" y="256" text-anchor="middle">N = G</text><text class="tx sm" x="540" y="282" text-anchor="middle">cartea în repaus</text></svg>`;
 
 /* 2.4 Forța de greutate, orientată spre centrul Pământului */
@@ -403,10 +404,10 @@ F.greutate = () => {
 /* 2.4 Greutatea și ponderea */
 F.greutatePondere = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Forța de greutate acționează asupra corpului, ponderea asupra mesei">${def("gp")}
   <g data-k="masa"><rect class="fl-k" x="160" y="190" width="400" height="12" rx="3"/><line class="st1" x1="190" y1="202" x2="190" y2="290"/><line class="st1" x1="530" y1="202" x2="530" y2="290"/></g>
-  <rect class="fl-y" x="290" y="130" width="140" height="60" rx="5"/><circle class="fl-k" cx="330" cy="160" r="4"/>
-  <g data-k="G">${fv("gp", "r", 330, 160, 330, 250)}<text class="tx it c5" x="318" y="246" text-anchor="end">G</text><text class="tx sm" x="318" y="268" text-anchor="end">asupra corpului</text></g>
-  <g data-k="P">${fv("gp", "k", 400, 192, 400, 262)}<text class="tx it" x="412" y="250">P</text><text class="tx sm" x="412" y="272">asupra mesei</text></g>
-  <g data-k="N">${fv("gp", "b", 366, 190, 366, 100)}<text class="tx it c4" x="378" y="112">N</text><text class="tx sm" x="400" y="112">asupra corpului</text></g></svg>`;
+  <rect class="fl-y" x="290" y="130" width="140" height="60" rx="5"/><circle class="fl-k" cx="360" cy="160" r="4"/>
+  <g data-k="G">${fv("gp", "r", 360, 160, 360, 250)}<text class="tx it c5" x="348" y="240" text-anchor="end">G</text><text class="tx sm" x="348" y="262" text-anchor="end">asupra corpului</text></g>
+  <g data-k="P">${fv("gp", "k", 400, 190, 400, 280)}<text class="tx it" x="412" y="250">P</text><text class="tx sm" x="412" y="272">asupra mesei</text></g>
+  <g data-k="N">${fv("gp", "b", 320, 190, 320, 100)}<text class="tx it c4" x="308" y="112" text-anchor="end">N</text><text class="tx sm" x="308" y="92" text-anchor="end">asupra corpului</text></g></svg>`;
 
 /* 2.5 Resortul nedeformat și alungit */
 F.resort = () => `<svg viewBox="0 0 620 390" class="ilus" role="img" aria-label="Resortul nedeformat și resortul alungit de corpul suspendat">${def("re")}
@@ -418,8 +419,8 @@ F.resort = () => `<svg viewBox="0 0 620 390" class="ilus" role="img" aria-label=
     <line class="st4" x1="444" y1="32" x2="444" y2="248" marker-start="url(#red)" marker-end="url(#red)"/><text class="tx it c4" x="454" y="116">l</text></g>
   <rect class="fl-y" x="355" y="256" width="50" height="40" rx="5"/><line class="st1" x1="380" y1="250" x2="380" y2="256"/><text class="tx sm" x="380" y="376" text-anchor="middle">alungit</text>
   <g data-k="dl"><line class="st5" x1="482" y1="152" x2="482" y2="248" marker-start="url(#red)" marker-end="url(#red)"/><text class="tx it c5" x="494" y="206">Δl</text></g>
-  <g data-k="Fel">${fv("re", "b", 362, 256, 362, 192)}<text class="tx it" x="352" y="206" text-anchor="end">${si("F", "el", "c4")}</text></g>
-  <g data-k="Fdef">${fv("re", "r", 418, 252, 418, 330)}<text class="tx it" x="430" y="326">${si("F", "def")}</text></g></svg>`;
+  <g data-k="Fel">${fv("re", "b", 372, 256, 372, 192)}<text class="tx it" x="362" y="206" text-anchor="end">${si("F", "el", "c4")}</text></g>
+  <g data-k="Fdef">${fv("re", "r", 388, 250, 388, 314)}<text class="tx it" x="400" y="320">${si("F", "def")}</text></g></svg>`;
 
 /* 2.5 Graficul forței elastice pentru două resorturi */
 F.graficFel = () => {
@@ -440,8 +441,8 @@ F.frecare = () => `<svg viewBox="0 0 720 290" class="ilus" role="img" aria-label
   ${sol(30, 700, 200)}<rect class="fl-y" x="220" y="130" width="140" height="70" rx="5"/>
   <line class="st1" x1="360" y1="182" x2="400" y2="182"/><rect class="fl-w" x="400" y="168" width="150" height="28" rx="8"/><path class="st2" d="${hzig(182, 410, 540, 7, 7)}"/><line class="st1" x1="550" y1="182" x2="570" y2="182"/><circle class="st1" cx="582" cy="182" r="12"/>
   <g data-k="v"><line class="st2 dash" x1="236" y1="112" x2="336" y2="112" marker-end="url(#frk)"/><text class="tx sm" x="286" y="102" text-anchor="middle">v = const.</text></g>
-  <g data-k="Ft">${fv("fr", "r", 360, 148, 470, 148)}<text class="tx it" x="480" y="154">${si("F", "t")}</text></g>
-  <g data-k="Ff">${fv("fr", "b", 300, 192, 196, 192)}<text class="tx it" x="190" y="186" text-anchor="end">${si("F", "f", "c4")}</text></g>
+  <g data-k="Ft">${fv("fr", "r", 360, 182, 460, 182)}<text class="tx it" x="440" y="160">${si("F", "t")}</text></g>
+  <g data-k="Ff">${fv("fr", "b", 290, 197, 190, 197)}<text class="tx it" x="186" y="190" text-anchor="end">${si("F", "f", "c4")}</text></g>
   <g data-k="asp"><line class="st2 dash ghost" x1="160" y1="132" x2="226" y2="196"/><circle class="fl-c" cx="110" cy="96" r="58"/>
     <g clip-path="url(#frz)"><path class="fl-y" d="M40 40 H180 V92 L168 104 L156 90 L144 106 L132 92 L120 106 L108 90 L96 104 L84 92 L72 106 L60 90 L48 104 L40 96 Z"/>
     <path class="fl-k" d="M40 160 H180 V104 L170 112 L158 100 L146 114 L134 100 L122 114 L110 100 L98 114 L86 100 L74 114 L62 100 L50 112 L40 104 Z"/></g>
@@ -450,12 +451,12 @@ F.frecare = () => `<svg viewBox="0 0 720 290" class="ilus" role="img" aria-label
 /* 2.6 Frecarea de alunecare și frecarea de rostogolire */
 F.rostogolire = () => `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-label="Frecarea de rostogolire este mult mai mică decât frecarea de alunecare">${def("ro")}
   ${sol(20, 700, 190)}<line class="st2 dash ghost" x1="360" y1="20" x2="360" y2="240"/>
-  <g data-k="alun"><rect class="fl-y" x="100" y="110" width="120" height="80" rx="5"/>${fv("ro", "b", 170, 182, 74, 182)}<text class="tx it" x="70" y="166" text-anchor="end">${si("F", "f", "c4")}</text>
-    ${fv("ro", "r", 220, 130, 320, 130)}<text class="tx it" x="280" y="118">${si("F", "t")}</text>
+  <g data-k="alun"><rect class="fl-y" x="100" y="110" width="120" height="80" rx="5"/>${fv("ro", "b", 180, 187, 84, 187)}<text class="tx it" x="80" y="180" text-anchor="end">${si("F", "f", "c4")}</text>
+    ${fv("ro", "r", 220, 150, 316, 150)}<text class="tx it" x="268" y="138">${si("F", "t")}</text>
     <text class="tx sm" x="180" y="232" text-anchor="middle">alunecare: frecare mare</text></g>
   <g data-k="rost"><rect class="fl-y" x="460" y="100" width="120" height="66" rx="5"/><circle class="fl-w" cx="482" cy="178" r="11"/><circle class="fl-w" cx="520" cy="178" r="11"/><circle class="fl-w" cx="558" cy="178" r="11"/>
-    ${fv("ro", "b", 520, 164, 494, 164)}<text class="tx it" x="452" y="158" text-anchor="end">${si("F", "f", "c4")}</text>
-    ${fv("ro", "r", 580, 120, 620, 120)}<text class="tx it" x="628" y="126">${si("F", "t")}</text>
+    ${fv("ro", "b", 530, 164, 500, 164)}<text class="tx it" x="452" y="158" text-anchor="end">${si("F", "f", "c4")}</text>
+    ${fv("ro", "r", 580, 133, 610, 133)}<text class="tx it" x="618" y="139">${si("F", "t")}</text>
     <text class="tx sm" x="540" y="232" text-anchor="middle">rostogolire: frecare mică</text></g></svg>`;
 
 /* 2.8 Valoarea medie și eroarea absolută medie */

@@ -137,9 +137,9 @@ T["2-2"] = {
     { t: "def", titlu: "The resultant force", h: `<p>The <b>resultant</b> ${q("R")} is the force that has the same effect on the body as all the forces acting on it at the same time.</p><p>Finding the resultant is called <b>adding forces</b>.</p>` },
     { t: "fig", id: "colineare", cap: "Adding two collinear forces, step by step. Use the arrows.", pasi: [
         { t: `Acting on the body in the same sense are ${F1} = 50&nbsp;N and ${F2} = 20&nbsp;N.`, on: ["a1", "a2"], ascunde: ["aR", "b1", "b2", "bR"] },
-        { t: `Forces in the same sense are added: ${q("R")} = ${F1} + ${F2} = 70&nbsp;N, in the same sense.`, on: ["aR"], ascunde: ["b1", "b2", "bR"] },
-        { t: `Now the forces have opposite senses: ${F1} = 50&nbsp;N to the right, ${F2} = 20&nbsp;N to the left.`, on: ["b1", "b2"], ascunde: ["bR"] },
-        { t: `The smaller force is subtracted from the larger one: ${q("R")} = ${F1} − ${F2} = 30&nbsp;N. The resultant has the sense of the larger force.`, on: ["bR"] }
+        { t: `Forces in the same sense are added: ${q("R")} = ${F1} + ${F2} = 70&nbsp;N, in the same sense.`, on: ["aR"], ascunde: ["a1", "a2", "b1", "b2", "bR"] },
+        { t: `Now the forces have opposite senses: ${F1} = 50&nbsp;N to the right, ${F2} = 20&nbsp;N to the left.`, on: ["b1", "b2"], ascunde: ["a1", "a2", "bR"] },
+        { t: `The smaller force is subtracted from the larger one: ${q("R")} = ${F1} − ${F2} = 30&nbsp;N. The resultant has the sense of the larger force.`, on: ["bR"], ascunde: ["a1", "a2", "b1", "b2"] }
       ] },
     { t: "fbox", titlu: "resultant of forces in the same sense", f: `${q("R")} = ${F1} + ${F2}`, q: ["R", "F"],
       forme: { F: `${F1} = ${q("R")} − ${F2}` }, nota: "The resultant has the same sense as the component forces." },

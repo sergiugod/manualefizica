@@ -381,4 +381,137 @@ F.graficE = () => {
   <g data-k="E"><line class="st1" x1="${a.X(0)}" y1="${a.Y(E)}" x2="${a.X(2)}" y2="${a.Y(E)}"/></g>
   ${leg(150, "st4", "energia potențială")}${leg(320, "st5", "energia cinetică")}${leg(470, "st1", "energia mecanică")}</svg>`;
 };
+/* ===== Tema 1.3: Unde mecanice ===== */
+/* Cercuri pe apă: vedere de sus și din lateral */
+F.cercuri = () => {
+  let w = "";
+  for (let x = 330; x <= 660; x += 2) w += (x === 330 ? "M" : "L") + x + " " + (150 - 22 * Math.cos(2 * Math.PI * (x - 357.5) / 110)).toFixed(1);
+  const cerc = [25, 55, 85, 115].map((r, i) => `<circle class="st4" fill="none" cx="150" cy="150" r="${r}" opacity="${1 - i * 0.2}"/>`).join("");
+  return `<svg viewBox="0 0 680 300" class="ilus" role="img" aria-label="Unda pe suprafața apei: cercuri în jurul pietrei și o plută care urcă și coboară pe loc">
+  <text class="tx sm" x="150" y="22" text-anchor="middle">vedere de sus</text><text class="tx sm" x="495" y="22" text-anchor="middle">vedere din lateral</text>
+  <rect class="fl-c" x="20" y="30" width="260" height="250" rx="14"/>
+  <g data-k="cerc">${cerc}</g>
+  <g data-k="sursa"><circle class="fl-k" cx="150" cy="150" r="9"/></g>
+  <line class="st2 dash" x1="300" y1="30" x2="300" y2="280"/>
+  <path class="fl-c" d="${w} L660 280 L330 280 Z"/>
+  <path class="st4" fill="none" d="${w}"/>
+  <g data-k="pluta"><ellipse class="fl-o" cx="467.5" cy="124" rx="16" ry="8"/>
+    <line class="st5" x1="500" y1="118" x2="500" y2="98" marker-end="url(#sg12)"/><line class="st5" x1="500" y1="130" x2="500" y2="150" marker-end="url(#sg12)"/></g>
+  <g data-k="prop"><line class="st4" x1="400" y1="70" x2="620" y2="70" marker-end="url(#sg13)"/><text class="tx sm c4" x="510" y="58" text-anchor="middle">direcția de propagare</text></g>
+  <defs><marker id="sg12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk5"/></marker>
+  <marker id="sg13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk4"/></marker></defs></svg>`;
+};
+/* Profilul undei: creastă, gol, lungimea de undă, amplitudinea */
+F.profil = () => {
+  const y = (x) => 160 - 60 * Math.sin(2 * Math.PI * (x - 60) / 200);
+  let d = "";
+  for (let x = 60; x <= 640; x += 2) d += (x === 60 ? "M" : "L") + x + " " + y(x).toFixed(1);
+  const pct = (xs, cls) => xs.map((x) => `<circle class="${cls}" cx="${x}" cy="${y(x).toFixed(1)}" r="7"/>`).join("");
+  return `<svg viewBox="0 0 680 300" class="ilus" role="img" aria-label="Profilul unei unde: creste, goluri, lungimea de undă și amplitudinea">
+  <line class="st2 dash" x1="40" y1="160" x2="660" y2="160"/>
+  <path class="st4" fill="none" d="${d}"/>
+  <g data-k="creasta">${pct([110, 310, 510], "fl-y")}<text class="tx sm" x="110" y="86" text-anchor="middle">creastă</text></g>
+  <g data-k="gol">${pct([210, 410, 610], "fl-o")}<text class="tx sm" x="210" y="248" text-anchor="middle">gol</text></g>
+  <g data-k="lam"><line class="st2 dash" x1="310" y1="100" x2="310" y2="48"/><line class="st2 dash" x1="510" y1="100" x2="510" y2="48"/>
+    <line class="st5" x1="410" y1="58" x2="314" y2="58" marker-end="url(#sg14)"/><line class="st5" x1="410" y1="58" x2="506" y2="58" marker-end="url(#sg14)"/>
+    <text class="tx it c5" x="410" y="44" text-anchor="middle">λ</text></g>
+  <g data-k="amp"><line class="st5" x1="70" y1="160" x2="70" y2="104" marker-end="url(#sg14)"/><text class="tx it c5" x="58" y="138" text-anchor="end">A</text>
+    <line class="st2 dash" x1="64" y1="100" x2="110" y2="100"/></g>
+  <g data-k="dir"><line class="st4" x1="480" y1="282" x2="640" y2="282" marker-end="url(#sg15)"/><text class="tx sm c4" x="472" y="287" text-anchor="end">direcția de propagare</text></g>
+  <defs><marker id="sg14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk5"/></marker>
+  <marker id="sg15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk4"/></marker></defs></svg>`;
+};
+/* Unda transversală (coardă) și longitudinală (resort) */
+F.tipuri = () => {
+  let c = "";
+  for (let x = 70; x <= 640; x += 2) c += (x === 70 ? "M" : "L") + x + " " + (95 - 35 * Math.sin(2 * Math.PI * (x - 70) / 160)).toFixed(1);
+  const yp = 95 - 35 * Math.sin(2 * Math.PI * 230 / 160);
+  let s = "", xh = 0;
+  for (let i = 0; i <= 40; i++) {
+    const x = 60 + 14 * i + 7 * Math.sin(2 * Math.PI * 14 * i / 160);
+    if (i === 17) xh = x;
+    s += `<line class="${i === 17 ? "st5" : "st1"}" x1="${x.toFixed(1)}" y1="212" x2="${x.toFixed(1)}" y2="262"/>`;
+  }
+  return `<svg viewBox="0 0 680 340" class="ilus" role="img" aria-label="Unda transversală pe o coardă și unda longitudinală într-un resort">
+  <g data-k="trans"><rect class="fl-k" x="40" y="80" width="26" height="30" rx="4"/><path class="st4" fill="none" d="${c}"/>
+    <text class="tx sm" x="40" y="160">undă transversală (coardă)</text></g>
+  <g data-k="osc1"><circle class="fl-o" cx="300" cy="${yp.toFixed(1)}" r="9"/>
+    <line class="st5" x1="322" y1="${(yp - 6).toFixed(1)}" x2="322" y2="${(yp - 34).toFixed(1)}" marker-end="url(#sg16)"/><line class="st5" x1="322" y1="${(yp + 6).toFixed(1)}" x2="322" y2="${(yp + 34).toFixed(1)}" marker-end="url(#sg16)"/></g>
+  <g data-k="long"><rect class="fl-k" x="30" y="205" width="22" height="64" rx="4"/><line class="st2" x1="52" y1="237" x2="640" y2="237"/>${s}
+    <text class="tx sm" x="40" y="320">undă longitudinală (resort)</text></g>
+  <g data-k="osc2"><line class="st5" x1="${(xh - 4).toFixed(1)}" y1="288" x2="${(xh - 26).toFixed(1)}" y2="288" marker-end="url(#sg16)"/><line class="st5" x1="${(xh + 4).toFixed(1)}" y1="288" x2="${(xh + 26).toFixed(1)}" y2="288" marker-end="url(#sg16)"/></g>
+  <g data-k="prop"><line class="st4" x1="480" y1="28" x2="640" y2="28" marker-end="url(#sg17)"/><line class="st4" x1="480" y1="190" x2="640" y2="190" marker-end="url(#sg17)"/>
+    <text class="tx sm c4" x="472" y="33" text-anchor="end">direcția de propagare</text></g>
+  <defs><marker id="sg16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk5"/></marker>
+  <marker id="sg17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk4"/></marker></defs></svg>`;
+};
+/* ===== Tema 1.4: Unde sonore ===== */
+const sag = (id, cls) => `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="${cls}"/></marker>`;
+/* Diapazonul și zonele de aer comprimat și rarefiat */
+F.diapazon = () => {
+  let l = "";
+  for (let x = 120; x <= 600; x += 8) { const u = -10 * Math.sin(2 * Math.PI * (x - 250) / 120); l += `<line class="st2" x1="${(x + u).toFixed(1)}" y1="72" x2="${(x + u).toFixed(1)}" y2="188"/>`; }
+  return `<svg viewBox="0 0 680 260" class="ilus" role="img" aria-label="Diapazonul vibrează și produce în aer zone comprimate și zone rarefiate, care ajung la ureche">
+  <g data-k="sursa"><rect class="fl-k" x="58" y="64" width="10" height="92" rx="4"/><rect class="fl-k" x="82" y="64" width="10" height="92" rx="4"/>
+    <path class="st1" fill="none" d="M63 156 Q75 176 87 156"/><line class="st1" x1="75" y1="170" x2="75" y2="214"/><rect class="fl-c" x="45" y="214" width="60" height="14" rx="4"/>
+    <line class="st5" x1="50" y1="80" x2="38" y2="80" marker-end="url(#sg18)"/><line class="st5" x1="100" y1="80" x2="112" y2="80" marker-end="url(#sg18)"/>
+    <text class="tx sm" x="75" y="250" text-anchor="middle">diapazon</text></g>
+  ${l}
+  <g data-k="comp"><rect class="fl-g" x="234" y="68" width="32" height="124" rx="6"/><rect class="fl-g" x="354" y="68" width="32" height="124" rx="6"/><rect class="fl-g" x="474" y="68" width="32" height="124" rx="6"/>
+    <text class="tx sm" x="250" y="212" text-anchor="middle">comprimare</text></g>
+  <g data-k="rar"><rect class="st4 dash" fill="none" x="290" y="68" width="40" height="124" rx="6"/><rect class="st4 dash" fill="none" x="410" y="68" width="40" height="124" rx="6"/>
+    <text class="tx sm c4" x="310" y="232" text-anchor="middle">rarefiere</text></g>
+  <g data-k="lam"><line class="st2 dash" x1="370" y1="64" x2="370" y2="42"/><line class="st2 dash" x1="490" y1="64" x2="490" y2="42"/>
+    <line class="st5" x1="430" y1="50" x2="374" y2="50" marker-end="url(#sg18)"/><line class="st5" x1="430" y1="50" x2="486" y2="50" marker-end="url(#sg18)"/>
+    <text class="tx it c5" x="430" y="36" text-anchor="middle">λ</text></g>
+  <g data-k="ureche"><path class="st1 fl-y" d="M622 96 C652 88 664 120 650 140 C642 152 646 166 634 172 C624 176 616 168 620 160"/><path class="st1" fill="none" d="M632 120 C644 118 644 134 634 138"/>
+    <text class="tx sm" x="636" y="200" text-anchor="middle">ureche</text></g>
+  <defs>${sag("sg18", "mk5")}</defs></svg>`;
+};
+/* Soneria sub clopotul de sticlă: cu aer și fără aer */
+F.clopot = () => {
+  const borcan = (cx, k) => `<path class="st2" fill="none" d="M${cx - 90} 222 L${cx - 90} 112 Q${cx - 90} 46 ${cx} 46 Q${cx + 90} 46 ${cx + 90} 112 L${cx + 90} 222"/><rect class="fl-c" x="${cx - 110}" y="222" width="220" height="14" rx="4"/>
+    <g data-k="sonerie"><line class="st1" x1="${cx}" y1="222" x2="${cx}" y2="170"/><path class="fl-y st1" d="M${cx - 26} 166 Q${cx - 26} 128 ${cx} 128 Q${cx + 26} 128 ${cx + 26} 166 Z"/><circle class="fl-k" cx="${cx}" cy="170" r="5"/></g>`;
+  const arc = (cx, r, o) => `<path class="st4" fill="none" opacity="${o}" d="M${cx + r * 0.7} ${146 - r * 0.7} A${r} ${r} 0 0 1 ${cx + r * 0.7} ${146 + r * 0.7}"/>`;
+  return `<svg viewBox="0 0 680 290" class="ilus" role="img" aria-label="Soneria sub un clopot de sticlă se aude cu aer și nu se mai aude după ce aerul este scos">
+  <g data-k="aer">${borcan(160)}${arc(160, 50, 1)}${arc(160, 72, 0.7)}${arc(160, 110, 0.6)}${arc(160, 135, 0.4)}
+    <text class="tx sm" x="160" y="268" text-anchor="middle">cu aer: soneria se aude</text></g>
+  <g data-k="vid">${borcan(470)}<text class="tx sm" x="470" y="100" text-anchor="middle">vid</text>
+    <text class="tx sm" x="470" y="268" text-anchor="middle">fără aer: nu se mai aude</text></g>
+  <g data-k="pompa"><path class="st2" fill="none" d="M560 229 L620 229 L620 180"/><rect class="fl-k" x="600" y="140" width="40" height="40" rx="6"/><text class="tx sm" x="620" y="128" text-anchor="middle">pompă</text></g>
+  </svg>`;
+};
+/* Domeniul frecvențelor: infrasunete, sunete audibile, ultrasunete */
+F.domeniu = () => {
+  const X = (f) => 60 + Math.log10(f) / 6 * 580, Y0 = 70;
+  const et = [[1, "1"], [10, "10"], [100, "100"], [1e3, "1 000"], [1e4, "10 000"], [1e5, "100 000"], [1e6, "1 000 000"]]
+    .map(([f, s]) => `<line class="st2" x1="${X(f)}" y1="${Y0 + 34}" x2="${X(f)}" y2="${Y0 + 40}"/><text class="tx sm" x="${X(f)}" y="${Y0 + 56}" text-anchor="middle">${s}</text>`).join("");
+  const bara = (k, n, a, b, y, cls) => `<g data-k="${k}"><rect class="${cls}" x="${X(a).toFixed(1)}" y="${y}" width="${(X(b) - X(a)).toFixed(1)}" height="14" rx="7"/><text class="tx sm" x="${(X(a) - 8).toFixed(1)}" y="${y + 12}" text-anchor="end">${n}</text></g>`;
+  return `<svg viewBox="0 0 680 290" class="ilus" role="img" aria-label="Scara frecvențelor: infrasunete, sunete audibile și ultrasunete, cu domeniul auzului la om și la câteva animale">
+  <g data-k="infra"><rect class="fl-c" x="${X(1)}" y="${Y0}" width="${X(16) - X(1)}" height="34"/><text class="tx sm" x="${(X(1) + X(16)) / 2}" y="${Y0 - 10}" text-anchor="middle">infrasunete</text></g>
+  <g data-k="aud"><rect class="fl-g" x="${X(16)}" y="${Y0}" width="${X(2e4) - X(16)}" height="34"/><text class="tx sm" x="${(X(16) + X(2e4)) / 2}" y="${Y0 - 10}" text-anchor="middle">sunete audibile</text></g>
+  <g data-k="ultra"><rect class="bp" opacity="0.35" x="${X(2e4)}" y="${Y0}" width="${X(1e6) - X(2e4)}" height="34"/><text class="tx sm" x="${(X(2e4) + X(1e6)) / 2}" y="${Y0 - 10}" text-anchor="middle">ultrasunete</text></g>
+  <line class="st1" x1="${X(1)}" y1="${Y0 + 34}" x2="${X(1e6)}" y2="${Y0 + 34}"/>${et}
+  <text class="tx sm" x="640" y="${Y0 + 74}" text-anchor="end">frecvența, Hz</text>
+  ${bara("om", "omul", 16, 2e4, 166, "bp")}${bara("caine", "câinele", 67, 4.5e4, 192, "bc")}${bara("liliac", "liliacul", 2e3, 1.1e5, 218, "bc")}${bara("delfin", "delfinul", 150, 1.5e5, 244, "bc")}
+  <text class="tx sm" x="640" y="282" text-anchor="end">domeniul auzului, valori aproximative</text></svg>`;
+};
+/* Înălțimea și tăria sunetului */
+F.caracteristici = () => {
+  const und = (x0, y0, c, A) => { let d = ""; for (let i = 0; i <= 260; i += 2) d += (i ? "L" : "M") + (x0 + i) + " " + (y0 - A * Math.sin(2 * Math.PI * c * i / 260)).toFixed(1); return `<line class="st2 dash" x1="${x0}" y1="${y0}" x2="${x0 + 260}" y2="${y0}"/><path class="st4" fill="none" d="${d}"/>`; };
+  const p = (k, x, y, t, c, A) => `<g data-k="${k}"><rect class="fl-c" x="${x}" y="${y}" width="300" height="122" rx="12"/>${und(x + 20, y + 70, c, A)}<text class="tx sm" x="${x + 16}" y="${y + 22}">${t}</text></g>`;
+  return `<svg viewBox="0 0 680 290" class="ilus" role="img" aria-label="Sunet înalt și grav, după frecvență; sunet tare și slab, după amplitudine">
+  ${p("inalt", 20, 10, "sunet înalt: frecvență mare", 8, 30)}${p("grav", 360, 10, "sunet grav: frecvență mică", 2, 30)}
+  ${p("tare", 20, 156, "sunet tare: amplitudine mare", 3, 40)}${p("slab", 360, 156, "sunet slab: amplitudine mică", 3, 12)}</svg>`;
+};
+/* Ecoul */
+F.ecou = () => `<svg viewBox="0 0 680 250" class="ilus" role="img" aria-label="Sunetul merge de la om până la stâncă și se întoarce ca ecou">
+  <line class="st1" x1="20" y1="216" x2="600" y2="216"/>
+  <g data-k="om"><circle class="fl-y st1" cx="70" cy="102" r="14"/><line class="st1" x1="70" y1="116" x2="70" y2="170"/><line class="st1" x1="70" y1="132" x2="48" y2="150"/><line class="st1" x1="70" y1="132" x2="92" y2="122"/>
+    <line class="st1" x1="70" y1="170" x2="54" y2="214"/><line class="st1" x1="70" y1="170" x2="86" y2="214"/></g>
+  <g data-k="perete"><path class="fl-k" d="M600 30 L640 30 L660 216 L600 216 Z"/><text class="tx sm" x="620" y="22" text-anchor="middle">stâncă</text></g>
+  <g data-k="dus"><line class="st4" x1="110" y1="92" x2="592" y2="92" marker-end="url(#sg19)"/><text class="tx sm c4" x="340" y="80" text-anchor="middle">sunetul</text></g>
+  <g data-k="intors"><line class="st5" x1="592" y1="140" x2="110" y2="140" marker-end="url(#sg20)"/><text class="tx sm c5" x="340" y="162" text-anchor="middle">ecoul</text></g>
+  <g data-k="d"><line class="st2" x1="70" y1="234" x2="596" y2="234" marker-end="url(#sg21)" marker-start="url(#sg21)"/><rect class="fl-w" x="322" y="222" width="36" height="24" rx="4"/><text class="tx it" x="340" y="242" text-anchor="middle">d</text></g>
+  <defs>${sag("sg19", "mk4")}${sag("sg20", "mk5")}<marker id="sg21" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk4"/></marker></defs></svg>`;
 })();

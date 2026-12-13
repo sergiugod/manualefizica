@@ -485,9 +485,9 @@ function paginaRezumat(h, p) {
   view.innerHTML = bandaSus({ crumb: "Capitolul I", nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. 19–20</a><span class="chip">${p.cartonase.length} cartonașe</span><span class="chip">${p.formule.length} formule</span>` }) + `
   <div class="w band pan">
     <div class="sh"><div><div class="kick">Repetă</div><h2>Concepte-cheie</h2><p>Gândește-te la definiție, apoi apasă pe cartonaș ca să te verifici.</p></div></div>
-    <div class="cards">${p.cartonase.map(([a, b], j) => `<button class="flip" data-j="${j}"><b>${esc(a)}</b><span class="d" hidden>${esc(b)}</span><span class="small muted c">apasă pentru definiție</span></button>`).join("")}</div>
+    <div class="cards">${p.cartonase.map(([a, b], j) => `<button class="flip" data-j="${j}"><b>${a}</b><span class="d" hidden>${b}</span><span class="small muted c">apasă pentru definiție</span></button>`).join("")}</div>
     <div class="sh"><div><div class="kick">Formule</div><h2>Formulele capitolului</h2></div></div>
-    <div class="scroll"><table class="tab" style="max-width:760px"><thead><tr><th>Mărimea</th><th>Formula</th><th>Unitatea SI</th></tr></thead><tbody>${p.formule.map((f) => `<tr><td>${esc(f[0])}</td><td><b>${esc(f[1])}</b></td><td>${esc(f[2])}</td></tr>`).join("")}</tbody></table></div>
+    <div class="scroll"><table class="tab" style="max-width:760px"><thead><tr><th>Mărimea</th><th>Formula</th><th>Unitatea SI</th></tr></thead><tbody>${p.formule.map((f) => `<tr><td>${esc(f[0])}</td><td class="fx">${f[1]}</td><td>${esc(f[2])}</td></tr>`).join("")}</tbody></table></div>
     <div class="sh"><div><div class="kick">Autoevaluare</div><h2>Ce știu să fac</h2><p>Bifează ce poți face acum. Ce rămâne nebifat recitește în tema respectivă.</p></div></div>
     <div>${p.obiective.map((o, j) => `<label class="check"><input type="checkbox" data-j="${j}" ${ch[j] ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}</div>
     ${RS().c1 ? `<div class="sh"><div><div class="kick">Online</div><h2>Recapitulare cu jocuri și video</h2><p>Lecția video de rezolvare a problemelor și jocurile de sistematizare pentru tot capitolul.</p></div></div>${resurseTeorie(RS().c1)}<div style="margin-top:14px">${resurseJocuri(RS().c1)}</div>` : ""}
@@ -551,6 +551,13 @@ function corecteazaEv(el, it) {
 
 /* ---------- Laborator de extindere ---------- */
 function paginaLab(h, p) {
+  if (p.fl) {                                   // lucrarea se face pe FizicaLab: aici doar scopul și linkul
+    view.innerHTML = bandaSus({ crumb: "Capitolul I", nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. 22</a><span class="chip">pe FizicaLab</span>` }) + `
+    <div class="w band pan"><div class="card"><span class="lbl" style="background:var(--orange)">Scopul lucrării</span><p class="lead" style="margin-top:10px">${esc(p.scop)}</p><p>${esc(p.teorie)}</p>
+    <p><a class="btn primary" href="${FIZICALAB + LAB_FL[p.lab]}" target="_blank" rel="noopener">Deschide lucrarea pe FizicaLab ↗</a></p></div>
+    <div class="navb"><a class="btn alt" href="#c1-evaluare">← Evaluarea sumativă</a><a class="btn primary" href="#parcurs">Parcursul meu →</a></div></div>`;
+    leagaNav(); return;
+  }
   view.innerHTML = bandaSus({ crumb: "Capitolul I", nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. 22</a><span class="chip">laborator virtual</span>` }) + `
   <div class="w band pan"><div class="card"><span class="lbl" style="background:var(--orange)">Scopul lucrării</span><p class="lead" style="margin-top:10px">${esc(p.scop)}</p>${linkFL(p.lab)}</div><div class="box def"><h4><span class="lbl">Considerații teoretice</span></h4>${p.teorie}</div><div class="sim-mount" data-sim="${p.lab}"></div></div>`;
   leagaNav();
@@ -563,7 +570,7 @@ function paginaParcurs() {
   const teme = toateTemele();
   const medie = teme.length ? Math.round(teme.reduce((s, t) => s + progresTema(t.id), 0) / teme.length) : 0;
   const ev = Object.entries(M.pagini).filter(([, p]) => p.tip === "evaluare");
-  const labs = [...teme.filter((t) => M.teme[t.id].lab).map((t) => [M.teme[t.id].lab.nume, M.teme[t.id].lab.titlu]), ...Object.values(M.pagini).filter((p) => p.tip === "lab").map((p) => [p.lab, p.titlu])];
+  const labs = [...teme.filter((t) => M.teme[t.id].lab).map((t) => [M.teme[t.id].lab.nume, M.teme[t.id].lab.titlu]), ...Object.values(M.pagini).filter((p) => p.tip === "lab" && !p.fl).map((p) => [p.lab, p.titlu])];
   view.innerHTML = bandaSus({ crumb: "Progres", h1: `Parcursul <span class="gtext">meu</span>`,
     p: esc(P.nume || "Elev") + (P.clasa ? ", clasa " + esc(P.clasa) : "") + ". Progresul se păstrează doar în acest browser.",
     tile: tileProgres(medie, "DIN TEME") }) + `

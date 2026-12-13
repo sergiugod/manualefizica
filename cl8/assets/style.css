@@ -530,3 +530,6 @@ a.emb-n:hover{background:var(--card2)}
 .emb-box:fullscreen{border-radius:0;border:0;aspect-ratio:auto;height:100vh}
 .emb-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
 @media (max-width:640px){.emb-h{flex-wrap:wrap}.emb-box.joc{min-height:360px}}
+/* Formulele din rezumat */
+.tab td.fx{font:400 22px/1.3 'Times New Roman',serif;white-space:nowrap}
+.flip .d .mq,.flip b .mq{font-family:'Times New Roman',serif}

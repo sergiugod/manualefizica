@@ -332,41 +332,68 @@ S.energie = (el) => {
 S.unda = (el) => {
   const C = culori(el), box = cutie(el, "Simulare: unda pe o coardă");
   const P = panza(box, 640, 260, "Undă care se propagă de-a lungul unei corzi");
+  indemn(box, "Trage capătul albastru al corzii în sus și în jos cu cursorul: tu devii sursa undei. Butonul „Sursa automată” pornește din nou oscilațiile regulate.");
   const ctl = controale(box, `<label>Frecvența sursei ν <input type="range" min="0.25" max="1.5" step="0.05" value="0.5" data-k="f"> <span data-v="f"></span></label>
     <label>Viteza undei v <input type="range" min="0.5" max="3" step="0.1" value="1.5" data-k="v"> <span data-v="v"></span></label>
-    <button class="btn alt" data-k="p">Pauză</button><button class="btn alt" data-k="r">Reia</button>`);
+    <button class="btn alt" data-k="p">Pauză</button><button class="btn alt" data-k="r">Reia</button><button class="btn alt" data-k="a">Sursa automată</button>`);
   const R = afisaj(box, [["T", "Perioada T = 1/ν"], ["l", "Lungimea de undă λ = v/ν"], ["d", "Distanța parcursă de undă"]]);
-  let f, v, t = 0, merge = true;
+  const X0 = 30, sc = 96, Lm = 6, A = 42, Y0 = 150, roșie = 20, pas = 0.15;
+  // ist: valorile sursei în timp {t, y}; unda în punctul xm repetă ce a făcut sursa cu xm/v secunde mai devreme
+  let f, v, t = 0, merge = true, mod = "auto", tA = 0, ys = 0, tinta = 0, ist = [];
+  const reset = () => { t = 0; tA = 0; ys = 0; ist = []; mod = "auto"; };
   const upd = () => {
     f = +ctl.querySelector('[data-k="f"]').value; v = +ctl.querySelector('[data-k="v"]').value;
-    ctl.querySelector('[data-v="f"]').textContent = fmt(f, 2) + " Hz"; ctl.querySelector('[data-v="v"]').textContent = fmt(v, 1) + " m/s"; t = 0;
+    ctl.querySelector('[data-v="f"]').textContent = fmt(f, 2) + " Hz"; ctl.querySelector('[data-v="v"]').textContent = fmt(v, 1) + " m/s"; reset();
   };
   ctl.querySelectorAll("input").forEach((i) => i.oninput = upd); upd();
   ctl.querySelector('[data-k="p"]').onclick = (e) => { merge = !merge; e.target.textContent = merge ? "Pauză" : "Continuă"; };
-  ctl.querySelector('[data-k="r"]').onclick = () => { t = 0; };
-  const X0 = 30, sc = 96, Lm = 6, A = 42, Y0 = 150, roșie = 20, pas = 0.15;
-  const y = (xm) => (t > xm / v ? A * Math.sin(PI2 * f * (t - xm / v)) : 0);
+  ctl.querySelector('[data-k="r"]').onclick = reset;
+  ctl.querySelector('[data-k="a"]').onclick = () => { mod = "auto"; tA = t; };
+  const sursa = (tt) => {                                  // valoarea sursei la momentul tt (interpolare în istoric)
+    if (!ist.length || tt < ist[0].t) return 0;
+    let a = 0, b = ist.length - 1;
+    if (tt >= ist[b].t) return ist[b].y;
+    while (b - a > 1) { const m = (a + b) >> 1; if (ist[m].t <= tt) a = m; else b = m; }
+    const p = ist[a], q = ist[b]; return p.y + (q.y - p.y) * (tt - p.t) / (q.t - p.t || 1);
+  };
+  const y = (xm) => sursa(t - xm / v);
+  tragere(P, {
+    start: (px, py) => { if (px > X0 + 40 || Math.abs(py - (Y0 - ys)) > 70) return false; mod = "mana"; },
+    muta: (px, py) => { tinta = Math.max(-1.3 * A, Math.min(1.3 * A, Y0 - py)); },
+    lasa: () => { mod = "liber"; }
+  });
   return bucla(P.c, (dt) => {
-    if (merge) t += dt;
+    if (merge) {
+      t += dt;
+      if (mod === "auto") ys = A * Math.sin(PI2 * f * (t - tA));
+      else if (mod === "mana") ys += (tinta - ys) * Math.min(1, dt * 18);
+      else ys *= Math.max(0, 1 - dt * 6);                  // lăsată liber, sursa revine în poziția de echilibru
+      ist.push({ t, y: ys });
+      while (ist.length > 2 && ist[1].t < t - Lm / v - 1) ist.shift();
+    }
     const x = P.x; x.clearRect(0, 0, 640, 260);
     linie(x, X0, Y0, X0 + Lm * sc, Y0, C.line, 1, true);
-    // coarda
     x.strokeStyle = C.ink; x.lineWidth = 2; x.beginPath();
     for (let xm = 0; xm <= Lm + 1e-9; xm += 0.02) { const px = X0 + xm * sc, py = Y0 - y(xm); xm ? x.lineTo(px, py) : x.moveTo(px, py); }
     x.stroke();
     for (let i = 0; i * pas <= Lm + 1e-9; i++) { const xm = i * pas; disc(x, X0 + xm * sc, Y0 - y(xm), i === roșie ? 7 : 3, i === roșie ? C.acc : C.ink); }
     const xr = X0 + roșie * pas * sc; linie(x, xr, Y0 - A - 6, xr, Y0 + A + 6, C.acc, 1, true);
-    // sursa
-    x.fillStyle = C.sky; x.fillRect(X0 - 14, Y0 - y(0) - 10, 10, 20); text(x, "sursa", X0 - 8, Y0 + A + 34, C.muted);
-    // lungimea de undă între două maxime vecine
-    const lam = v / f, atins = Math.min(Lm, v * t), creste = [];
-    for (let k = 0; k < 40; k++) { const xm = v * (t - (0.25 + k) / f); if (xm < 0) break; if (xm <= atins) creste.push(xm); }
-    if (creste.length >= 2 && lam < Lm) {
-      const a = X0 + creste[1] * sc, b = X0 + creste[0] * sc, yb = Y0 - A - 22;
-      linie(x, a, yb, b, yb, C.sky, 2); linie(x, a, yb - 6, a, yb + 6, C.sky, 2); linie(x, b, yb - 6, b, yb + 6, C.sky, 2);
-      text(x, "λ", (a + b) / 2, yb - 8, C.sky, "center", "700 16px Inter, sans-serif");
-    }
-    R.T.textContent = fmt(1 / f, 2) + " s"; R.l.textContent = fmt(lam, 2) + " m"; R.d.textContent = fmt(atins, 1) + " m";
+    // sursa: mânerul albastru care se poate trage
+    x.fillStyle = C.sky; x.fillRect(X0 - 16, Y0 - ys - 12, 14, 24); text(x, "sursa", X0 - 8, Y0 + A + 46, C.muted);
+    const atins = Math.min(Lm, v * t), lam = v / f;
+    if (mod === "auto") {
+      const creste = [];
+      for (let k = 0; k < 40; k++) { const xm = v * (t - tA - (0.25 + k) / f); if (xm < 0) break; if (xm <= atins) creste.push(xm); }
+      if (creste.length >= 2 && lam < Lm) {
+        const a = X0 + creste[1] * sc, b = X0 + creste[0] * sc, yb = Y0 - A - 22;
+        if (a > X0) {
+          linie(x, a, yb, b, yb, C.sky, 2); linie(x, a, yb - 6, a, yb + 6, C.sky, 2); linie(x, b, yb - 6, b, yb + 6, C.sky, 2);
+          text(x, "λ", (a + b) / 2, yb - 8, C.sky, "center", "700 16px Inter, sans-serif");
+        }
+      }
+      R.T.textContent = fmt(1 / f, 2) + " s"; R.l.textContent = fmt(lam, 2) + " m";
+    } else { R.T.textContent = "sursa e mișcată de tine"; R.l.textContent = "—"; }
+    R.d.textContent = fmt(atins, 1) + " m";
   });
 };
 
@@ -403,6 +430,7 @@ S.cursa = (el) => {
 S.sunet = (el) => {
   const C = culori(el), box = cutie(el, "Simulare: frecvența și tăria sunetului");
   const P = panza(box, 640, 200, "Reprezentarea schematică a unei unde sonore");
+  indemn(box, "Trage cu cursorul pe desen: spre dreapta crește frecvența, iar cu cât te depărtezi de linia din mijloc, cu atât sunetul e mai tare.");
   const ctl = controale(box, `<label>Frecvența <input type="range" min="0" max="5" step="0.01" value="2.64" data-k="f" style="width:240px"> <span data-v="f"></span></label>
     <label>Amplitudinea (tăria) <input type="range" min="1" max="10" step="1" value="5" data-k="a"></label>
     <button class="btn" data-k="p">Ascultă (1 s)</button>`);
@@ -423,6 +451,15 @@ S.sunet = (el) => {
       "Acest sunet este audibil, dar generatorul redă doar sunete între 50 Hz și 4 000 Hz, ca să nu fie neplăcut pentru urechi.";
   };
   ctl.querySelectorAll("input").forEach((i) => i.oninput = upd); upd();
+  tragere(P, {
+    start: () => {},
+    muta: (px, py) => {
+      ctl.querySelector('[data-k="f"]').value = Math.max(0, Math.min(5, (px - 20) / 600 * 5)).toFixed(2);
+      ctl.querySelector('[data-k="a"]').value = Math.max(1, Math.min(10, Math.round(Math.abs(py - 100) / 8)));
+      upd();
+    },
+    lasa: () => {}
+  });
   ctl.querySelector('[data-k="p"]').onclick = () => {
     try {
       ac = ac || new (window.AudioContext || window.webkitAudioContext)();
@@ -443,6 +480,55 @@ S.sunet = (el) => {
     text(x, "desen schematic: mai multe oscilații = frecvență mai mare", 20, 192, C.muted, "left", "500 12px Inter, sans-serif");
   });
   return () => { stop(); if (ac) ac.close().catch(() => {}); };
+};
+
+/* ---------- Ecoul: peretele se trage cu cursorul (tema 1.4) ---------- */
+S.ecou = (el) => {
+  const C = culori(el), box = cutie(el, "Simulare: ecoul");
+  const P = panza(box, 640, 220, "Sunetul pleacă de la om, se reflectă de perete și se întoarce");
+  indemn(box, "Trage peretele cu cursorul ca să schimbi distanța, apoi apasă „Strigă” și urmărește sunetul dus și întors.");
+  const ctl = controale(box, `<label>Distanța până la perete <input type="range" min="10" max="400" step="1" value="170" data-k="d"> <span data-v="d"></span></label>
+    <button class="btn" data-k="s">Strigă</button>`);
+  const R = afisaj(box, [["t", "Timpul până se aude ecoul"], ["c", "Calcul: d = v·t/2"], ["e", "Se aude separat?"]]);
+  const v = 340, XO = 60, XA = 140, XB = 600, D0 = 10, D1 = 400;
+  let d, t = 0, t0 = null, gata = null;
+  const px = (m) => XO + (XA - XO) + (m - D0) / (D1 - D0) * (XB - XA);   // poziția peretelui pe desen
+  const upd = () => { d = +ctl.querySelector('[data-k="d"]').value; ctl.querySelector('[data-v="d"]').textContent = d + " m"; t0 = null; gata = null; arata(); };
+  const arata = () => {
+    const te = 2 * d / v;
+    R.t.textContent = gata === null ? "apasă „Strigă”" : fmt(gata, 2) + " s";
+    R.c.textContent = gata === null ? "—" : `${v} m/s × ${fmt(gata, 2)} s / 2 ≈ ${fmt(v * gata / 2, 0)} m`;
+    R.e.textContent = te < 0.1 ? "nu: ecoul se contopește cu sunetul (sub 0,1 s)" : "da: între ele trec cel puțin 0,1 s";
+  };
+  ctl.querySelector('[data-k="d"]').oninput = upd; upd();
+  ctl.querySelector('[data-k="s"]').onclick = () => { t0 = t; gata = null; arata(); };
+  tragere(P, {
+    start: (x) => { if (Math.abs(x - px(d)) > 40) return false; },
+    muta: (x) => { const m = Math.round(D0 + (Math.max(XA, Math.min(XB, x)) - XA) / (XB - XA) * (D1 - D0)); ctl.querySelector('[data-k="d"]').value = m; upd(); },
+    lasa: () => {}
+  });
+  return bucla(P.c, (dt) => {
+    t += dt;
+    const x = P.x, W = px(d); x.clearRect(0, 0, 640, 220);
+    linie(x, 20, 180, 630, 180, C.line, 2);
+    // omul
+    disc(x, XO, 96, 11, C.acc); linie(x, XO, 107, XO, 145, C.ink, 3); linie(x, XO, 145, XO - 12, 178, C.ink, 3); linie(x, XO, 145, XO + 12, 178, C.ink, 3); linie(x, XO, 118, XO + 18, 108, C.ink, 3);
+    // peretele
+    x.fillStyle = C.ink; x.fillRect(W, 40, 22, 140); text(x, "perete", W + 11, 32, C.muted, "center");
+    // distanța
+    linie(x, XO, 200, W, 200, C.sky, 1.5); linie(x, XO, 194, XO, 206, C.sky, 1.5); linie(x, W, 194, W, 206, C.sky, 1.5);
+    text(x, "d = " + d + " m", (XO + W) / 2, 214, C.sky, "center", "700 13px Inter, sans-serif");
+    if (t0 !== null) {
+      const s = v * (t - t0), dus = s <= d, m = dus ? s : 2 * d - s;
+      if (s >= 2 * d) { if (gata === null) { gata = 2 * d / v; arata(); } }
+      else {
+        const X = XO + 20 + (W - XO - 20) * m / d, col = dus ? C.sky : C.acc;
+        for (let k = 0; k < 3; k++) { x.strokeStyle = col; x.lineWidth = 3 - k * 0.8; x.beginPath(); const r = 14 + k * 9, a0 = dus ? -0.6 : Math.PI - 0.6; x.arc(X - (dus ? r : -r), 110, r, a0, a0 + 1.2); x.stroke(); }
+        text(x, dus ? "sunetul" : "ecoul", X, 70, col, "center", "700 13px Inter, sans-serif");
+      }
+    }
+    if (gata !== null) text(x, "Ecou! " + fmt(gata, 2) + " s", XO + 30, 60, C.acc, "left", "700 15px Inter, sans-serif");
+  });
 };
 
 /* ---------- Laboratoare: pendul + cronometru + tabel ---------- */

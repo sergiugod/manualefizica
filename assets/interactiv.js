@@ -332,7 +332,7 @@ F.liberefortate = () => {
     <line class="st1" x1="505" y1="32" x2="548" y2="182"/><line class="st1" x1="535" y1="32" x2="580" y2="182"/><rect class="fl-o" x="540" y="180" width="50" height="11" rx="4"/>
     <path class="arc" d="M470 214 Q520 236 600 200"/>
     <text class="tx" x="520" y="288" text-anchor="middle">leagăn împins ritmic</text></g>
-  <g data-k="fext"><line class="st4" x1="462" y1="186" x2="530" y2="186" marker-end="url(#sg9)"/><text class="tx sm" x="448" y="168" text-anchor="middle">împingere</text><text class="tx sm" x="448" y="152" text-anchor="middle">periodică</text></g>
+  <g data-k="fext"><line class="st4" x1="462" y1="186" x2="530" y2="186" marker-end="url(#sg9)"/><text class="tx sm" x="448" y="152" text-anchor="middle">împingere</text><text class="tx sm" x="448" y="168" text-anchor="middle">periodică</text></g>
   <defs><marker id="sg8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk5"/></marker><marker id="sg9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk4"/></marker></defs></svg>`;
 };
 /* Oscilații amortizate: graficul x(t) cu înfășurătoarea */
@@ -368,15 +368,14 @@ F.energiePoz = () => {
 };
 /* Graficele energiei potențiale, cinetice și mecanice în timp */
 F.graficE = () => {
-  const o = { x0: 0, x1: 4, dx: 0.5, y0: 0, y1: 60, dy: 10, xu: "<tspan font-style=\"italic\">t</tspan>, s", yu: "<tspan font-style=\"italic\">E</tspan>, mJ", W: 640, H: 300 };
+  const o = { x0: 0, x1: 2, dx: 0.25, y0: 0, y1: 60, dy: 10, xu: "<tspan font-style=\"italic\">t</tspan>, s", yu: "<tspan font-style=\"italic\">E</tspan>, mJ", W: 640, H: 300 };
   const a = axe(o), Tp = 2, E = 50;
   let dp = "", dc = "";
-  for (let i = 0; i <= 400; i++) { const t = 4 * i / 400, c = Math.cos(2 * Math.PI * t / Tp); dp += (i ? "L" : "M") + a.X(t).toFixed(1) + " " + a.Y(E * c * c).toFixed(1); dc += (i ? "L" : "M") + a.X(t).toFixed(1) + " " + a.Y(E * (1 - c * c)).toFixed(1); }
+  for (let i = 0; i <= 400; i++) { const t = 2 * i / 400, c = Math.cos(2 * Math.PI * t / Tp); dp += (i ? "L" : "M") + a.X(t).toFixed(1) + " " + a.Y(E * c * c).toFixed(1); dc += (i ? "L" : "M") + a.X(t).toFixed(1) + " " + a.Y(E * (1 - c * c)).toFixed(1); }
   const leg = (x, cls, t) => `<line class="${cls}" x1="${x}" y1="${a.Y(57)}" x2="${x + 26}" y2="${a.Y(57)}"/><text class="tx sm" x="${x + 32}" y="${a.Y(57) + 5}">${t}</text>`;
   return a.g.replace('class="graf"', 'class="graf ilus"') + `
   <g data-k="Ep"><path class="st4" fill="none" d="${dp}"/></g><g data-k="Ec"><path class="st5" fill="none" d="${dc}"/></g>
-  <g data-k="E"><line class="st1" x1="${a.X(0)}" y1="${a.Y(E)}" x2="${a.X(4)}" y2="${a.Y(E)}"/></g>
-  <g data-k="T"><line class="st2 dash" x1="${a.X(2)}" y1="${a.Y(0)}" x2="${a.X(2)}" y2="${a.Y(E)}"/></g>
+  <g data-k="E"><line class="st1" x1="${a.X(0)}" y1="${a.Y(E)}" x2="${a.X(2)}" y2="${a.Y(E)}"/></g>
   ${leg(150, "st4", "energia potențială")}${leg(320, "st5", "energia cinetică")}${leg(470, "st1", "energia mecanică")}</svg>`;
 };
 })();

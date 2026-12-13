@@ -173,7 +173,7 @@ T["1-2"] = {
       pts: [
         { x: 19.5, y: 17.3, t: "Amplitudinea scade", d: "Liniile punctate unesc maximele. Fiecare oscilație este puțin mai mică decât cea dinainte.", k: ["inv"] },
         { x: 46.9, y: 18, t: "Perioada rămâne aceeași", d: `Deși amplitudinea scade, durata unei oscilații complete rămâne aceeași: aici ${q("T")} = 2&nbsp;s.`, k: ["per"] },
-        { x: 87.8, y: 36.8, t: "Oscilațiile se sting", d: "După un timp amplitudinea devine atât de mică încât pendulul pare oprit în poziția de echilibru.", k: ["inv"] }
+        { x: 83.4, y: 63, t: "Oscilațiile se sting", d: "După un timp amplitudinea devine atât de mică încât pendulul pare oprit în poziția de echilibru.", k: ["inv"] }
       ] },
     { t: "ret", titlu: "Reține", h: "Oscilațiile libere ale unui oscilator real se sting treptat: sunt amortizate. Oscilațiile forțate durează cât timp acționează forța exterioară periodică." },
     { t: "p", h: `Ca să abatem bila din poziția de echilibru, o ridicăm puțin. Astfel îi comunicăm <b>energie potențială</b>. Ea depinde de masa bilei și de înălțimea la care se află față de poziția de echilibru.` },
@@ -187,10 +187,10 @@ T["1-2"] = {
     { t: "fig", id: "energiePoz", cap: "Energia pendulului în diferite poziții. Barele arată cât din energie este potențială și cât este cinetică.",
       indemn: "Apasă pe numere și urmărește cum se schimbă barele.",
       pts: [
-        { x: 22.1, y: 59.4, t: "Poziția extremă A", d: `Bila se oprește o clipă: ${q("v")} = 0, deci ${q("Ec")} = 0. Înălțimea este maximă, deci toată energia este potențială.`, k: ["A"] },
+        { x: 25, y: 48, t: "Poziția extremă A", d: `Bila se oprește o clipă: ${q("v")} = 0, deci ${q("Ec")} = 0. Înălțimea este maximă, deci toată energia este potențială.`, k: ["A"] },
         { x: 35.3, y: 61.4, t: "O poziție intermediară", d: "Bila coboară. O parte din energia potențială s-a transformat deja în energie cinetică.", k: ["M"] },
         { x: 58.1, y: 72.5, t: "Poziția de echilibru O", d: `Înălțimea este zero, deci ${q("Ep")} = 0. Viteza este maximă, deci toată energia este cinetică.`, k: ["O"] },
-        { x: 77.9, y: 59.4, t: "Poziția extremă B", d: "Bila a urcat în partea opusă până la aceeași înălțime. Energia cinetică s-a transformat din nou în energie potențială.", k: ["B"] },
+        { x: 75, y: 48, t: "Poziția extremă B", d: "Bila a urcat în partea opusă până la aceeași înălțime. Energia cinetică s-a transformat din nou în energie potențială.", k: ["B"] },
         { x: 89.7, y: 82.6, t: `Înălțimea maximă ${hm}`, d: "Diferența de nivel dintre poziția extremă și poziția de echilibru.", k: ["h"] }
       ] },
     { t: "sim", nume: "energie" },
@@ -209,10 +209,10 @@ T["1-2"] = {
     { t: "p", h: `Putem reprezenta și energiile pe un <b>grafic</b> în funcție de timp. Curbele energiei potențiale și cinetice urcă și coboară, una când cealaltă scade, iar linia energiei mecanice rămâne orizontală.` },
     { t: "fig", id: "graficE", cap: `Energiile unui pendul cu perioada ${q("T")} = 2&nbsp;s, fără pierderi.`,
       pts: [
-        { x: 34, y: 34.6, t: `Energia potențială ${q("Ep")}`, d: "Este maximă în momentele în care bila se află într-o poziție extremă: la 0&nbsp;s, 1&nbsp;s, 2&nbsp;s…", k: ["Ep"] },
-        { x: 16.4, y: 34.6, t: `Energia cinetică ${q("Ec")}`, d: "Este maximă când bila trece prin poziția de echilibru: la 0,5&nbsp;s, 1,5&nbsp;s, 2,5&nbsp;s…", k: ["Ec"] },
-        { x: 87.8, y: 21.4, t: `Energia mecanică ${q("E")}`, d: "Suma celor două energii rămâne aceeași în orice moment: aici 50&nbsp;mJ.", k: ["E"] },
-        { x: 58.1, y: 53.4, t: "Punctele de intersecție", d: "În aceste momente energia potențială și cea cinetică sunt egale, fiecare cu jumătate din energia mecanică.", k: ["Ep", "Ec"] }
+        { x: 15.3, y: 34.6, t: `Energia potențială ${q("Ep")}`, d: "Este maximă în momentele în care bila se află într-o poziție extremă: la 0&nbsp;s, 1&nbsp;s și 2&nbsp;s", k: ["Ep"] },
+        { x: 24.1, y: 34.6, t: `Energia cinetică ${q("Ec")}`, d: "Este maximă când bila trece prin poziția de echilibru: la 0,5&nbsp;s și 1,5&nbsp;s", k: ["Ec"] },
+        { x: 85.6, y: 21.4, t: `Energia mecanică ${q("E")}`, d: "Suma celor două energii rămâne aceeași în orice moment: aici 50&nbsp;mJ.", k: ["E"] },
+        { x: 41.7, y: 53.4, t: "Punctele de intersecție", d: "În aceste momente energia potențială și cea cinetică sunt egale, fiecare cu jumătate din energia mecanică.", k: ["Ep", "Ec"] }
       ] },
     { t: "stop", q: `Perioada unui pendul este ${q("T")} = 2&nbsp;s. De câte ori într-o perioadă energia lui cinetică devine maximă?`,
       opt: ["O dată", "De două ori", "De patru ori"], c: 1,

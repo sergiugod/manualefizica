@@ -119,10 +119,10 @@ function paginaAcasa() {
     </div>
     <div class="scene">
       <canvas id="heroCanvas" width="640" height="480" aria-label="Animație: un pendul care oscilează și unda pe care o produce"></canvas>
-      <span class="fchip" style="left:2%;top:8%"><i style="background:#1d5fd0">T</i><span><small>Perioada</small>T = t / n</span></span>
-      <span class="fchip" style="right:4%;top:20%"><i style="background:#f06d1a">ν</i><span><small>Frecvența</small>ν = 1 / T</span></span>
-      <span class="fchip" style="left:8%;bottom:10%"><i style="background:#0d9488">v</i><span><small>Viteza undei</small>v = λ · ν</span></span>
-      <span class="fchip" style="right:6%;bottom:4%"><i style="background:#16a34a">E</i><span><small>Energia</small>E = E<sub>p</sub> + E<sub>c</sub></span></span>
+      <span class="fchip" style="left:0;top:2%"><i style="background:#1d5fd0">T</i><span><small>Perioada</small>T = t / n</span></span>
+      <span class="fchip" style="right:2%;top:4%"><i style="background:#f06d1a">ν</i><span><small>Frecvența</small>ν = 1 / T</span></span>
+      <span class="fchip" style="right:2%;top:36%"><i style="background:#0d9488">v</i><span><small>Viteza undei</small>v = λ · ν</span></span>
+      <span class="fchip" style="left:0;bottom:2%"><i style="background:#16a34a">E</i><span><small>Energia</small>E = E<sub>p</sub> + E<sub>c</sub></span></span>
     </div>
   </div></section>
   <div class="w">
@@ -193,7 +193,7 @@ function paginaTema(id) {
   <div class="w band">
   <section class="pan" id="s-invata">
     <div class="card"><p class="lead">${d.intro}</p></div>
-    ${d.invata.map(bloc).join("")}
+    ${blocuri(d.invata)}
   </section>
   ${d.lab ? `<section class="pan" id="s-lab" hidden><div class="card"><span class="lbl" style="background:var(--orange)">Laborator virtual</span><h3 style="margin-top:10px">${esc(d.lab.titlu)}</h3><p class="txt"><b>Scopul lucrării:</b> ${esc(d.lab.scop)}</p></div><div class="sim-mount" data-sim="${d.lab.nume}"></div></section>` : ""}
   <section class="pan" id="s-intrebari" hidden><div class="sh"><div><div class="kick">Exersează</div><h2>Întrebări</h2><p>Răspunde și apasă „Verifică”. Poți încerca de câte ori vrei.</p></div></div><div class="items">${d.intrebari.map((q, k) => itemHTML(q, k, id)).join("")}</div></section>
@@ -223,6 +223,12 @@ function titluBox(b) {             // eticheta colorată + titlul, fără repet�
     return `<span class="lbl">${esc(rest ? e : t || e)}</span>${rest ? " " + esc(rest) : ""}`;
   }
   return `<span class="lbl">${e}</span> ${esc(t)}`;
+}
+function blocuri(lista) {          // paragrafele consecutive stau în același card
+  let h = "", p = [];
+  const gol = () => { if (p.length) { h += `<div class="card">${p.map((x) => `<p class="txt">${x}</p>`).join("")}</div>`; p = []; } };
+  for (const b of lista) { if (b.t === "p") p.push(b.h); else { gol(); h += bloc(b); } }
+  gol(); return h;
 }
 function bloc(b) {
   switch (b.t) {

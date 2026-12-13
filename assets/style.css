@@ -307,3 +307,5 @@ dialog .db p{margin:0 0 10px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 .card .prow{background:var(--card2);border-color:var(--line2)}
 .card .codebox{margin-bottom:4px}
+.card .txt{max-width:82ch;margin:0 0 .7em}.card .txt:last-child{margin-bottom:0}
+.card .lead{max-width:82ch}

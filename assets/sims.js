@@ -31,7 +31,7 @@ function bucla(canvas, fn) {
   if (io) io.observe(canvas);
   const pas = (now) => {
     if (!activ) return;
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;   // primul cadru poate veni „din trecut”
     if (viz) fn(dt, now);
     id = requestAnimationFrame(pas);
   };

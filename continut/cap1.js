@@ -27,13 +27,13 @@ T["1-1"] = {
     { t: "p", h: `Cel mai simplu oscilator este <b>pendulul gravitațional</b>: un corp mic (o bilă) suspendat de un fir lung, ușor și <span class="gl" data-d="Firul nu se alungește când este întins, deci lungimea pendulului rămâne aceeași.">inextensibil</span>. Dacă în locul firului folosim un resort, obținem un <b>pendul elastic</b>.` },
     { t: "fig", id: "pendul", cap: "Pendulul gravitațional. Apasă pe numere ca să descoperi părțile lui și mărimile care descriu oscilația.",
       pts: [
-        { x: 45, y: 11, t: "Punctul de suspensie", d: "Punctul fix de care este legat firul.", k: ["susp"] },
-        { x: 56, y: 40, t: "Firul", d: `Lung, ușor și inextensibil. Distanța de la punctul de suspensie până la centrul bilei este lungimea pendulului ${q("l")}.`, k: ["fir"] },
-        { x: 64, y: 73, t: "Bila", d: "Corpul care oscilează, adică oscilatorul.", k: ["bila"] },
-        { x: 44, y: 92, t: "Poziția de echilibru O", d: "Firul este vertical. Aici bila are viteza cea mai mare.", k: ["echil"] },
-        { x: 30, y: 60, t: "Pozițiile extreme", d: "Pozițiile cele mai îndepărtate de poziția de echilibru. Aici bila se oprește o clipă și se întoarce.", k: ["extr"] },
-        { x: 45, y: 73, t: `Elongația ${q("x")}`, d: "Distanța de la poziția de echilibru până la bilă, în momentul ales. Se schimbă tot timpul.", k: ["elong"] },
-        { x: 72, y: 82, t: `Amplitudinea ${q("A")}`, d: "Elongația cea mai mare: distanța de la poziția de echilibru până la o poziție extremă.", k: ["amp"] }
+        { x: 37, y: 8, t: "Punctul de suspensie", d: "Punctul fix de care este legat firul.", k: ["susp"] },
+        { x: 54.5, y: 39, t: "Firul", d: `Lung, ușor și inextensibil. Distanța de la punctul de suspensie până la centrul bilei este lungimea pendulului ${q("l")}.`, k: ["fir"] },
+        { x: 59, y: 69.5, t: "Bila", d: "Corpul care oscilează, adică oscilatorul.", k: ["bila"] },
+        { x: 50, y: 50, t: "Poziția de echilibru O", d: "Firul este vertical. Aici bila are viteza cea mai mare.", k: ["echil"] },
+        { x: 33.8, y: 65.8, t: "Pozițiile extreme", d: "Pozițiile cele mai îndepărtate de poziția de echilibru. Aici bila se oprește o clipă și se întoarce.", k: ["extr"] },
+        { x: 52.5, y: 78, t: `Elongația ${q("x")}`, d: "Distanța de la poziția de echilibru până la bilă, în momentul ales. Se schimbă tot timpul.", k: ["elong"] },
+        { x: 65, y: 81.5, t: `Amplitudinea ${q("A")}`, d: "Elongația cea mai mare: distanța de la poziția de echilibru până la o poziție extremă.", k: ["amp"] }
       ] },
     { t: "fig", id: "elastic", cap: "Pendulul elastic: corpul oscilează în sus și în jos, de o parte și de alta a poziției de echilibru.",
       pts: [
@@ -69,9 +69,9 @@ T["1-1"] = {
     { t: "p", h: `Oscilațiile se pot reprezenta printr-un <b>grafic</b>: pe axa orizontală punem timpul ${q("t")}, iar pe cea verticală elongația ${q("x")}. Curba se repetă după fiecare perioadă, iar punctele ei cele mai înalte și cele mai joase arată amplitudinea.` },
     { t: "fig", id: "graficx", cap: "Graficul elongației în funcție de timp. Apasă pe numere ca să vezi ce se poate citi de pe el.",
       pts: [
-        { x: 74, y: 34, t: `Amplitudinea ${q("A")}`, d: `Valoarea cea mai mare a elongației. Aici ${q("A")} = 4&nbsp;cm = 0,04&nbsp;m.`, k: ["amp"] },
+        { x: 61.4, y: 37.5, t: `Amplitudinea ${q("A")}`, d: `Valoarea cea mai mare a elongației. Aici ${q("A")} = 4&nbsp;cm = 0,04&nbsp;m.`, k: ["amp"] },
         { x: 44, y: 8, t: `Perioada ${q("T")}`, d: `Timpul dintre două maxime vecine. Aici ${q("T")} = 4&nbsp;s, deci ${q("nu")} = 1/(4&nbsp;s) = 0,25&nbsp;Hz.`, k: ["per"] },
-        { x: 92, y: 41, t: "Poziția de echilibru", d: `Linia ${q("x")} = 0. Graficul o traversează de două ori în fiecare perioadă, ca și pendulul.`, k: ["echil"] }
+        { x: 42.4, y: 47.2, t: "Poziția de echilibru", d: `Linia ${q("x")} = 0. Graficul o traversează de două ori în fiecare perioadă, ca și pendulul.`, k: ["echil"] }
       ] },
     { t: "exemplu", titlu: "Exemplu rezolvat", enunt: "Un pendul efectuează 20 de oscilații complete în 40&nbsp;s. Determină perioada și frecvența oscilațiilor.",
       seDa: [`${q("N")} = 20`, `${q("t")} = 40&nbsp;s`], si: ["datele sunt în SI"],

@@ -104,7 +104,7 @@ IX.leagaFbox = (el, b) => {
 IX.fig = (b) => {
   nrFig++;
   const svg = (IX.FIG[b.id] || (() => ""))();
-  const pts = (b.pts || []).map((p, j) => `<button type="button" class="hsp" style="left:${p.x}%;top:${p.y}%" data-j="${j}" aria-label="${esc(p.t)}">${j + 1}</button>`).join("");
+  const pts = (b.pts || []).map((p, j) => `<button type="button" class="hsp" style="left:${p.x}%;top:${p.y}%" data-j="${j}" aria-label="${esc(p.t.replace(/<[^>]+>/g, ""))}">${j + 1}</button>`).join("");
   const pasi = b.pasi ? `<div class="fig-pasi"><button type="button" class="btn alt" data-p="-1" aria-label="Pasul anterior">‹</button><div class="fig-pt" aria-live="polite"></div><button type="button" class="btn primary" data-p="1" aria-label="Pasul următor">›</button></div>` : "";
   return `<figure class="fig" data-fig="${b.id}"><div class="fig-in">${svg}${pts}</div>
     <figcaption><b>Fig. ${nrFig}.</b> ${b.cap}</figcaption>${b.pts ? `<div class="fig-info">${b.indemn || "Apasă pe numere ca să afli ce arată fiecare parte a desenului."}</div>` : ""}${pasi}</figure>`;
@@ -171,7 +171,7 @@ function axe(o) {
   const X = (v) => ml + (v - o.x0) / (o.x1 - o.x0) * (W - ml - mr);
   const Y = (v) => mt + (o.y1 - v) / (o.y1 - o.y0) * (H - mt - mb);
   const nr = (v) => (Math.round(v * 1000) / 1000).toString().replace(".", ",").replace("-", "−");
-  let g = `<svg viewBox="0 0 ${W} ${H}" class="graf" role="img" aria-label="Grafic ${esc(o.yu)} în funcție de ${esc(o.xu)}">`;
+  let g = `<svg viewBox="0 0 ${W} ${H}" class="graf" role="img" aria-label="Grafic ${esc(o.yu.replace(/<[^>]+>/g, ""))} în funcție de ${esc(o.xu.replace(/<[^>]+>/g, ""))}">`;
   for (let v = o.x0; v <= o.x1 + 1e-9; v += o.dx) g += `<line class="gr" x1="${X(v)}" y1="${Y(o.y1)}" x2="${X(v)}" y2="${Y(o.y0)}"/><text class="gt" x="${X(v)}" y="${Y(o.y0) + 18}" text-anchor="middle">${nr(v)}</text>`;
   for (let v = o.y0; v <= o.y1 + 1e-9; v += o.dy) g += `<line class="gr" x1="${X(o.x0)}" y1="${Y(v)}" x2="${X(o.x1)}" y2="${Y(v)}"/><text class="gt" x="${X(o.x0) - 8}" y="${Y(v) + 4}" text-anchor="end">${nr(v)}</text>`;
   const y0 = o.y0 < 0 && o.y1 > 0 ? 0 : o.y0;
@@ -231,18 +231,19 @@ F.oscilatori = () => `<svg viewBox="0 0 720 250" class="ilus" role="img" aria-la
     <path class="osc-c st3" d="M520 125 Q605 95 690 125"/><path class="st3 ghost" d="M520 125 Q605 155 690 125"/><text class="tx" x="600" y="244" text-anchor="middle">coarda chitarei</text></g></svg>`;
 /* Schema pendulului gravitațional */
 F.pendul = () => {
-  const px = 330, py = 40, L = 230, a = 24 * Math.PI / 180, ex = (s) => px + L * Math.sin(s * a), ey = py + L * Math.cos(a), xb = px + L * Math.sin(0.55 * a), yb = py + L * Math.cos(0.55 * a);
-  return `<svg viewBox="0 0 660 360" class="ilus" role="img" aria-label="Schema pendulului gravitațional">
-  <rect class="fl-c" x="230" y="22" width="200" height="16" rx="5"/><line class="hatch" x1="240" y1="22" x2="420" y2="22"/>
-  <g data-k="echil"><line class="st2 dash" x1="${px}" y1="${py}" x2="${px}" y2="${py + L + 40}"/><text class="tx sm" x="${px + 8}" y="${py + L + 58}">poziția de echilibru (O)</text></g>
-  <g data-k="extr"><line class="st2 ghost" x1="${px}" y1="${py}" x2="${ex(-1)}" y2="${ey}"/><circle class="fl-g" cx="${ex(-1)}" cy="${ey}" r="16"/><line class="st2 ghost" x1="${px}" y1="${py}" x2="${ex(1)}" y2="${ey}"/><circle class="fl-g" cx="${ex(1)}" cy="${ey}" r="16"/></g>
+  /* desenul e lăsat liber în jurul pendulului: etichetele nu se suprapun nici între ele, nici cu punctele numerotate */
+  const px = 290, py = 40, L = 230, a = 24 * Math.PI / 180, ex = (s) => px + L * Math.sin(s * a), ey = py + L * Math.cos(a), xb = px + L * Math.sin(0.55 * a), yb = py + L * Math.cos(0.55 * a), ya = py + L + 38;
+  return `<svg viewBox="0 0 580 380" class="ilus" role="img" aria-label="Schema pendulului gravitațional">
+  <rect class="fl-c" x="${px - 100}" y="22" width="200" height="16" rx="5"/><line class="hatch" x1="${px - 90}" y1="22" x2="${px + 90}" y2="22"/>
+  <g data-k="echil"><line class="st2 dash" x1="${px}" y1="${py}" x2="${px}" y2="${ya + 8}"/><text class="tx sm" x="${px}" y="370" text-anchor="middle">poziția de echilibru (O)</text></g>
+  <g data-k="extr"><line class="st2 ghost" x1="${px}" y1="${py}" x2="${ex(-1)}" y2="${ey}"/><circle class="fl-g" cx="${ex(-1)}" cy="${ey}" r="16"/><line class="st2 ghost" x1="${px}" y1="${py}" x2="${ex(1)}" y2="${ey}"/><circle class="fl-g" cx="${ex(1)}" cy="${ey}" r="16"/>
+    <text class="tx sm" x="${ex(-1) - 24}" y="${ey + 5}" text-anchor="end">poziție extremă</text><text class="tx sm" x="${ex(1) + 24}" y="${ey + 5}">poziție extremă</text></g>
   <path class="arc" d="M${ex(-1)} ${ey + 22} A ${L + 22} ${L + 22} 0 0 0 ${ex(1)} ${ey + 22}"/>
   <g data-k="fir"><line class="st1" x1="${px}" y1="${py}" x2="${xb}" y2="${yb}"/></g>
   <g data-k="bila"><circle class="fl-y" cx="${xb}" cy="${yb}" r="17"/></g>
   <g data-k="susp"><circle class="fl-k" cx="${px}" cy="${py}" r="6"/></g>
-  <g data-k="amp"><line class="st4" x1="${px}" y1="${py + L + 26}" x2="${ex(1)}" y2="${py + L + 26}" marker-end="url(#sg2)" marker-start="url(#sg2)"/><text class="tx it c4" x="${(px + ex(1)) / 2}" y="${py + L + 20}" text-anchor="middle">A</text></g>
-  <g data-k="elong"><line class="st5" x1="${px}" y1="${yb}" x2="${xb - 18}" y2="${yb}" marker-end="url(#sg3)"/><text class="tx it c5" x="${(px + xb) / 2 - 6}" y="${yb - 10}" text-anchor="middle">x</text></g>
-  <text class="tx sm" x="${ex(-1)}" y="${ey + 44}" text-anchor="middle">poziție extremă</text><text class="tx sm" x="${ex(1) + 40}" y="${ey - 22}" text-anchor="middle">poziție extremă</text>
+  <g data-k="amp"><line class="st4" x1="${px}" y1="${ya}" x2="${ex(1)}" y2="${ya}" marker-end="url(#sg2)" marker-start="url(#sg2)"/><text class="tx it c4" x="${(px + ex(1)) / 2 - 18}" y="${ya + 22}" text-anchor="middle">A</text></g>
+  <g data-k="elong"><line class="st5" x1="${px}" y1="${yb}" x2="${xb - 18}" y2="${yb}" marker-end="url(#sg3)"/><text class="tx it c5" x="${(px + xb) / 2 - 4}" y="${yb - 10}" text-anchor="middle">x</text></g>
   <defs><marker id="sg2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk4"/></marker><marker id="sg3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk5"/></marker></defs></svg>`;
 };
 /* Pendulul elastic */
@@ -268,7 +269,7 @@ F.oscilatie = () => {
   <rect class="fl-c" x="250" y="14" width="160" height="14" rx="5"/>
   <line class="st2 dash" x1="${px}" y1="${py}" x2="${px}" y2="${py + L + 20}"/>
   <g data-k="b1"><line class="st2" x1="${px}" y1="${py}" x2="${x1}" y2="${y1}"/><circle class="fl-y" cx="${x1}" cy="${y1}" r="15"/><text class="tx" x="${x1 - 26}" y="${y1 + 6}" text-anchor="end">1</text></g>
-  <g data-k="b0"><line class="st2" x1="${px}" y1="${py}" x2="${x0}" y2="${y0}"/><circle class="fl-y" cx="${x0}" cy="${y0}" r="15"/><text class="tx" x="${x0}" y="${y0 + 74}" text-anchor="middle">O</text></g>
+  <g data-k="b0"><line class="st2" x1="${px}" y1="${py}" x2="${x0}" y2="${y0}"/><circle class="fl-y" cx="${x0}" cy="${y0}" r="15"/><text class="tx" x="${x0 + 22}" y="${y0 + 34}">O</text></g>
   <g data-k="b2"><line class="st2" x1="${px}" y1="${py}" x2="${x2}" y2="${y2}"/><circle class="fl-y" cx="${x2}" cy="${y2}" r="15"/><text class="tx" x="${x2 + 26}" y="${y2 + 6}">2</text></g>
   ${arc(-1, 0, "d1", "")}${arc(0, 1, "d2", "")}${arcB(1, 0, "d3")}${arcB(0, -1, "d4")}
   <defs><marker id="sg5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="mk5"/></marker></defs></svg>`;

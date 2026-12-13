@@ -169,7 +169,7 @@ S.pendul = (el) => {
   const P = panza(rand, 360, 330, "Pendul gravitațional care oscilează");
   const G2 = panza(rand, 460, 330, "Graficul elongației în funcție de timp, desenat în timp ce pendulul oscilează");
   box.insertAdjacentHTML("beforeend", `<p class="small muted leg"><span class="lk" style="--c:#8ea3c4"></span>linia punctată: poziția de echilibru O &nbsp; <span class="lk" style="--c:#5ad1ef"></span>amplitudinea <i>A</i> &nbsp; <span class="lk" style="--c:#ff9a4d"></span>elongația <i>x</i></p>`);
-  const ctl = controale(box, `<label>Lungimea firului, <i>l</i> <input type="range" min="0.25" max="2.25" step="0.05" value="1" data-k="l"> <span data-v="l"></span></label>
+  const ctl = controale(box, `<label>Lungimea firului, <i>l</i> <input type="range" min="0.25" max="1.5" step="0.05" value="1" data-k="l"> <span data-v="l"></span></label>
     <label>Abaterea inițială <input type="range" min="4" max="20" step="1" value="12" data-k="a"> <span data-v="a"></span></label>
     <button class="btn alt" data-k="p">Pauză</button>`);
   const R = afisaj(box, [["T", "Perioada <i>T</i>"], ["nu", "Frecvența 𝜈"], ["A", "Amplitudinea <i>A</i>"], ["x", "Elongația <i>x</i>"], ["n", "Oscilații complete <i>N</i>"]]);
@@ -182,7 +182,7 @@ S.pendul = (el) => {
   };
   ctl.querySelectorAll("input").forEach((i) => i.oninput = upd); upd();
   ctl.querySelector('[data-k="p"]').onclick = (e) => { merge = !merge; e.target.textContent = merge ? "Pauză" : "Continuă"; };
-  const sc = 112;                                         // pixeli pe metru: firul de 2,25 m încape
+  const sc = 170;                                         // pixeli pe metru: firul de 1,5 m încape
   const it = (x, s, px, py, c, al = "left", m = 15) => text(x, s, px, py, c, al, `italic 600 ${m}px 'Times New Roman', serif`);
   /* sageată orizontală cu vârfuri la ambele capete */
   const sageata = (x, x1, x2, y, c) => {

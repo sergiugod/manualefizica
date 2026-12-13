@@ -659,7 +659,7 @@ function rezultatEv(h, p) {
     <div class="items ev-gata">${st.fb || ""}</div>
     <div class="acts" style="margin-top:20px"><button class="btn primary" id="ev-ex2">Exersează cu exemple noi</button><button class="btn alt" id="ev-nou">Încercare nouă</button></div>
   </div>`;
-  leagaNav();
+  leagaNav(); window.scrollTo(0, 0);
   view.querySelectorAll(".ev-gata input, .ev-gata select").forEach((x) => x.disabled = true);
   document.getElementById("ev-ex2").onclick = () => paginaEvaluare(h, p, "ex");
   document.getElementById("ev-nou").onclick = () => paginaEvaluare(h, p);

@@ -6,7 +6,8 @@ const DPR = Math.min(window.devicePixelRatio || 1, 2);
 const PI2 = Math.PI * 2;
 const G = Math.PI * Math.PI;
 const fmt = (x, d) => window.fmt(x, d);
-const fx = (x, d) => x.toFixed(d).replace(".", ",");   // număr fix de zecimale
+const ZEC = window.I18N && window.I18N.limba === "en" ? "." : ",";        // virgula zecimală (punct în engleză)
+const fx = (x, d) => x.toFixed(d).replace(".", ZEC);   // număr fix de zecimale
 const f2 = (x) => fx(x, 2);   // cronometrul   // mereu două zecimale (cronometru)
 const redus = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -498,7 +499,7 @@ S.ecou = (el) => {
     const te = 2 * d / v;
     R.t.textContent = gata === null ? "apasă „Strigă”" : fmt(gata, 2) + " s";
     R.c.textContent = gata === null ? "—" : `${v} m/s × ${fmt(gata, 2)} s / 2 ≈ ${fmt(v * gata / 2, 0)} m`;
-    R.e.textContent = te < 0.1 ? "nu (sub 0,1 s)" : "da (peste 0,1 s)";
+    R.e.textContent = te < 0.1 ? `nu (sub ${fx(0.1, 1)} s)` : `da (peste ${fx(0.1, 1)} s)`;
   };
   ctl.querySelector('[data-k="d"]').oninput = upd; upd();
   ctl.querySelector('[data-k="s"]').onclick = () => { t0 = t; gata = null; arata(); };
@@ -566,8 +567,8 @@ function laborator(el, extra, id) {
   const box = cutie(el, id === "lab1" ? "Laboratorul virtual" : "Pendulul cu lungimea băncii");
   box.insertAdjacentHTML("beforeend", `<ol class="steps">${cfg.pasi.map((p) => `<li><span>${p}</span></li>`).join("")}</ol>`);
   const P = panza(box, 640, 320, "Pendul folosit în lucrarea de laborator");
-  const ctl = controale(box, `${id === "lab1" ? `<label>Lungimea firului <select class="inp" data-k="L"><option value="0.5">0,5 m</option><option value="1">1 m</option><option value="1.5">1,5 m</option></select></label>` : ""}
-    <span class="crono" data-k="c">0,00 s</span><span data-k="n" class="muted"></span>
+  const ctl = controale(box, `${id === "lab1" ? `<label>Lungimea firului <select class="inp" data-k="L"><option value="0.5">${fx(0.5, 1)} m</option><option value="1">1 m</option><option value="1.5">${fx(1.5, 1)} m</option></select></label>` : ""}
+    <span class="crono" data-k="c">${fx(0, 2)} s</span><span data-k="n" class="muted"></span>
     <button class="btn" data-k="s">Pornește</button><button class="btn alt" data-k="r">Reia</button>`);
   const info = document.createElement("div"); info.className = "acts"; box.appendChild(info);
   const zona = document.createElement("div"); el.appendChild(zona);

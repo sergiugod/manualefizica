@@ -598,3 +598,11 @@ body.ev-ascuns #ev-zona{filter:blur(14px)}
   html.ev-lock body{display:none!important}
   html.ev-lock{background:#fff!important}
 }
+/* Alegerea limbii: RO / RU / EN */
+.lgs{display:inline-flex;height:40px;padding:3px;gap:2px;border-radius:11px;border:1.5px solid var(--line);background:var(--field)}
+.lgs button{min-width:34px;border:0;border-radius:8px;background:transparent;color:var(--mut);font:800 12.5px Inter,system-ui,sans-serif;letter-spacing:.4px;cursor:pointer;padding:0 6px}
+.lgs button:hover{color:var(--ink)}
+.lgs button[aria-pressed=true]{background:linear-gradient(135deg,#16b0d4,#1d5fd0);color:#fff}
+.lgs button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+body.ev-on .lgs{display:none}
+@media(max-width:520px){.lgs button{min-width:28px;padding:0 4px;font-size:11.5px}}

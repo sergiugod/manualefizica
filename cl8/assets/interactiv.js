@@ -10,6 +10,7 @@ const IX = window.IX = {};
    s: simbolul (cursiv; indicii descriptivi drepți), n: denumirea, un: unitatea în SI (denumirea),
    u: simbolul unității (drept), d: o explicație scurtă pentru elev. */
 const it = (s) => `<i>${s}</i>`;
+const ZEC = window.I18N && window.I18N.limba === "en" ? "." : ",";      // virgula zecimală (punct în engleză)
 const Q = IX.Q = {
   x:   { s: it("x"), n: "elongația", un: "metru", u: "m", d: "distanța de la poziția de echilibru până la oscilator, într-un moment dat" },
   A:   { s: it("A"), n: "amplitudinea oscilațiilor", un: "metru", u: "m", d: "elongația maximă; distanța de la poziția de echilibru până la poziția extremă" },
@@ -30,6 +31,8 @@ const Q = IX.Q = {
   lam: { s: it("λ"), n: "lungimea de undă", un: "metru", u: "m", d: "distanța pe care se propagă unda într-o perioadă" },
   Lp:  { s: `${it("L")}<sub>p</sub>`, n: "nivelul sonor", un: "decibel (unitate din afara SI)", u: "dB", d: "arată tăria sunetului percepută de om" }
 };
+/* În rusă și engleză denumirile, unitățile și explicațiile vin din dicționar (I18N.marimi) */
+if (window.I18N && window.I18N.marimi) for (const k in window.I18N.marimi) if (Q[k]) Object.assign(Q[k], window.I18N.marimi[k]);
 /* Simbol interactiv: la trecerea cursorului (sau la atingere) apare fișa mărimii. */
 IX.q = (k, s) => `<span class="mq" data-q="${k}" tabindex="0">${s || Q[k].s}</span>`;
 /* Fracție cu numărătorul și numitorul scrise drept (simbolurile se scriu cursiv cu q sau <i>). */
@@ -109,7 +112,7 @@ IX.fig = (b) => {
   const pts = (b.pts || []).map((p, j) => `<button type="button" class="hsp" style="left:${p.x}%;top:${p.y}%" data-j="${j}" aria-label="${esc(p.t.replace(/<[^>]+>/g, ""))}">${j + 1}</button>`).join("");
   const pasi = b.pasi ? `<div class="fig-pasi"><button type="button" class="btn alt" data-p="-1" aria-label="Pasul anterior">‹</button><div class="fig-pt" aria-live="polite"></div><button type="button" class="btn primary" data-p="1" aria-label="Pasul următor">›</button></div>` : "";
   return `<figure class="fig" data-fig="${b.id}"><div class="fig-in">${svg}${pts}</div>
-    <figcaption><b>Fig. ${nrFig}.</b> ${b.cap}</figcaption>${b.pts ? `<div class="fig-info">${b.indemn || "Apasă pe numere ca să afli ce arată fiecare parte a desenului."}</div>` : ""}${pasi}</figure>`;
+    <figcaption><b>${window.I18N ? window.I18N.t(`Fig. ${nrFig}.`) : `Fig. ${nrFig}.`}</b> ${b.cap}</figcaption>${b.pts ? `<div class="fig-info">${b.indemn || "Apasă pe numere ca să afli ce arată fiecare parte a desenului."}</div>` : ""}${pasi}</figure>`;
 };
 IX.leagaFig = (el, b) => {
   const info = el.querySelector(".fig-info");
@@ -167,11 +170,11 @@ IX.leagaDef = (el) => {
 };
 
 /* Conceptele de la sfârșitul temei: fiecare este un link spre locul din teorie unde apare. */
-const fara = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const fara = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();   /* păstrează și literele chirilice */
 const tulpina = (w) => w.length > 6 ? w.slice(0, -2) : w.length > 4 ? w.slice(0, -1) : w;
 IX.cauta = (rad, termen) => {
   const cuv = fara(termen).split(" ").filter(Boolean); if (!cuv.length) return null;
-  const re = (lista) => new RegExp("(^| )" + lista.map(tulpina).join("[a-z0-9]* "));
+  const re = (lista) => new RegExp("(^| )" + lista.map(tulpina).join("[\\p{L}\\p{N}]* "), "u");
   const fraza = re(cuv), unu = re([cuv[0]]);
   const grupuri = ["b", ".fb-h, h4, figcaption", "p, li"];
   for (const r of [fraza, unu]) for (const sel of grupuri)
@@ -202,7 +205,7 @@ function axe(o) {
   const W = o.W || 560, H = o.H || 300, ml = 56, mr = 22, mt = 26, mb = 44;
   const X = (v) => ml + (v - o.x0) / (o.x1 - o.x0) * (W - ml - mr);
   const Y = (v) => mt + (o.y1 - v) / (o.y1 - o.y0) * (H - mt - mb);
-  const nr = (v) => (Math.round(v * 1000) / 1000).toString().replace(".", ",").replace("-", "−");
+  const nr = (v) => (Math.round(v * 1000) / 1000).toString().replace(".", ZEC).replace("-", "−");
   let g = `<svg viewBox="0 0 ${W} ${H}" class="graf" role="img" aria-label="Grafic ${esc(o.yu.replace(/<[^>]+>/g, ""))} în funcție de ${esc(o.xu.replace(/<[^>]+>/g, ""))}">`;
   for (let v = o.x0; v <= o.x1 + 1e-9; v += o.dx) g += `<line class="gr" x1="${X(v)}" y1="${Y(o.y1)}" x2="${X(v)}" y2="${Y(o.y0)}"/><text class="gt" x="${X(v)}" y="${Y(o.y0) + 18}" text-anchor="middle">${nr(v)}</text>`;
   for (let v = o.y0; v <= o.y1 + 1e-9; v += o.dy) g += `<line class="gr" x1="${X(o.x0)}" y1="${Y(v)}" x2="${X(o.x1)}" y2="${Y(v)}"/><text class="gt" x="${X(o.x0) - 8}" y="${Y(v) + 4}" text-anchor="end">${nr(v)}</text>`;
@@ -222,7 +225,7 @@ IX.graf = (o) => {
 };
 /* Construirea graficului din tabel: elevul apasă pe grilă și așază câte un punct pe fiecare coloană din tabel. */
 IX.constr = (o) => {
-  const tab = `<table class="tab mt"><tbody><tr><th>${o.xh}</th>${o.puncte.map((p) => `<td>${String(p[0]).replace(".", ",")}</td>`).join("")}</tr><tr><th>${o.yh}</th>${o.puncte.map((p) => `<td>${String(p[1]).replace(".", ",").replace("-", "−")}</td>`).join("")}</tr></tbody></table>`;
+  const tab = `<table class="tab mt"><tbody><tr><th>${o.xh}</th>${o.puncte.map((p) => `<td>${String(p[0]).replace(".", ZEC)}</td>`).join("")}</tr><tr><th>${o.yh}</th>${o.puncte.map((p) => `<td>${String(p[1]).replace(".", ZEC).replace("-", "−")}</td>`).join("")}</tr></tbody></table>`;
   return `<div class="constr"><div style="overflow-x:auto">${tab}</div><p class="small muted" style="margin:8px 0">Apasă pe grilă ca să așezi punctele din tabel. Un punct greșit se mută dacă apeși din nou pe aceeași coloană.</p><div class="grafbox cg" data-constr></div><div class="acts"><button type="button" class="btn alt" data-cg="u">Unește punctele</button><button type="button" class="btn alt" data-cg="g">Șterge punctele</button></div></div>`;
 };
 IX.leagaConstr = (el, o) => {

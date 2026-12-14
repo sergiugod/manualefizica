@@ -161,7 +161,8 @@ IX.leagaDef = (el) => {
   const kw = el.querySelectorAll("b"); if (!kw.length) return;
   const bt = document.createElement("button"); bt.type = "button"; bt.className = "chipb tst"; bt.textContent = "Verifică-te: ascunde termenii";
   el.querySelector("h4").appendChild(bt);
-  bt.onclick = () => {
+  bt.onclick = (e) => {
+    e.stopPropagation();                               // butonul stă în titlul casetei: nu o închide
     const on = !el.classList.contains("ascuns");
     el.classList.toggle("ascuns", on); kw.forEach((b) => b.classList.remove("vz"));
     bt.textContent = on ? "Arată toți termenii" : "Verifică-te: ascunde termenii";

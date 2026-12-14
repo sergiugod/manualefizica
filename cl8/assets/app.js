@@ -140,7 +140,7 @@ function faPliabil(el, cap) {
   if (!h) { h = document.createElement("button"); h.type = "button"; h.className = "plt gen"; h.innerHTML = `<span>${esc(titluDin(el))}</span>`; h.title = "Restrânge sau deschide"; el.prepend(h); }
   else { h.classList.add("plt"); h.setAttribute("role", "button"); h.tabIndex = 0; }
   h.insertAdjacentHTML("beforeend", CHEV); h.setAttribute("aria-expanded", "true");
-  const comuta = (e) => { if (e.target.closest("a,input,select,.fb-q,.qx") && !e.target.closest(".plt.gen")) return; const st = el.classList.toggle("strans"); h.setAttribute("aria-expanded", !st); };
+  const comuta = (e) => { if (e.target.closest("a,input,select,.fb-q,.qx,.tst") && !e.target.closest(".plt.gen")) return; const st = el.classList.toggle("strans"); h.setAttribute("aria-expanded", !st); };
   h.addEventListener("click", comuta);
   h.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === h) { e.preventDefault(); comuta(e); } });
 }

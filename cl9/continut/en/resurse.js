@@ -1,430 +1,489 @@
-/* Online resources for each topic of Chapter 2 "Interactions" (English version).
-   Videos, worksheets and games come from educatieonline.md and educatieinteractiva.md and are in Romanian. */
+/* Online resources for each topic of Chapter II (English version).
+   The videos, worksheets and games come from educatieonline.md and educatieinteractiva.md and are in Romanian. */
 window.RESURSE = {
  "2-1": {
   "video": [
    [
-    "Interaction. Effects of interaction. Force as a measure of interaction",
-    "https://educatieonline.md/details?4ae742ddbc55421da4040d5bcebb34a4",
-    "_mKttoq0A50"
+    "The law of universal gravitation",
+    "https://educatieonline.md/details?ee343368759a4944ac947d1d4b963df6",
+    "KN7UBVPJF34"
    ],
    [
-    "Measuring forces. Experimental activities",
-    "https://educatieonline.md/details?f7eded79590841529bdd8d84ac5c2aec",
-    "b_-q96X0lmA"
+    "The law of universal gravitation. Solving problems",
+    "https://educatieonline.md/details?339e0c8794544516868ccd926a536a96",
+    "_kyTNzjg5u4"
    ]
   ],
   "phet": [
    [
-    "Forces and Motion: Basics",
-    "https://phet.colorado.edu/en/simulations/forces-and-motion-basics",
-    "Push and pull objects; see how force changes their speed."
+    "Gravity Force Lab: Basics",
+    "https://phet.colorado.edu/en/simulations/gravity-force-lab-basics",
+    "Change the masses and the distance and compare the attractive forces."
    ]
   ],
   "fise": [
    [
-    "Interaction. Effects of interaction. Force",
-    "https://educatieinteractiva.md/fisa-interactiva/217"
+    "The law of universal gravitation",
+    "https://educatieinteractiva.md/fisa-interactiva/648"
    ],
    [
-    "Measuring forces. Experimental activities",
-    "https://educatieinteractiva.md/fisa-interactiva/218"
+    "Solving problems. The law of universal gravitation",
+    "https://educatieinteractiva.md/fisa-interactiva/651"
    ]
   ],
   "jocuri": [
    [
     "evocare",
-    "text-lacunar",
-    "Complete the sentences about interaction",
-    "https://educatieinteractiva.md/text-lacunar/9572"
+    "adevarat-fals",
+    "True or false: the law of universal gravitation",
+    "https://educatieinteractiva.md/adevarat-fals/7106"
    ],
    [
     "evocare",
     "text-lacunar",
-    "Fill in the gaps: measuring forces",
-    "https://educatieinteractiva.md/text-lacunar/9679"
+    "Fill in the gaps",
+    "https://educatieinteractiva.md/text-lacunar/13036"
    ],
    [
     "sens",
-    "millionar",
-    "\"Millionaire\" game: choose the right option",
-    "https://educatieinteractiva.md/millionar/8523"
+    "aranjeaza-cuvinte",
+    "Arrange the words into true sentences",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3448"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "The race: answer correctly and win",
+    "https://educatieinteractiva.md/cursa-cai/10488"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Choose the correct answer",
+    "https://educatieinteractiva.md/alegere-multipla/11705"
    ],
    [
     "sens",
-    "potrivire-text-imagine",
-    "Name the parts of the dynamometer",
-    "https://educatieinteractiva.md/potrivire-text-imagine/8401"
-   ],
-   [
-    "reflectie",
-    "adevarat-fals",
-    "True or false: interaction and force",
-    "https://educatieinteractiva.md/adevarat-fals/4058"
-   ],
-   [
-    "reflectie",
-    "potriveste-perechi",
-    "Match each picture with its description",
-    "https://educatieinteractiva.md/potriveste-perechi/9744"
+    "ordine-simpla",
+    "Put the steps of solving a problem in order",
+    "https://educatieinteractiva.md/ordine-simpla/8596"
    ]
   ]
  },
  "2-2": {
   "video": [
    [
-    "Force as a vector quantity. Adding collinear forces",
-    "https://educatieonline.md/details?24f1f5bddbb54496b7203f5084a0d6eb",
-    "cEjqp7dQ7gM"
-   ],
-   [
-    "Adding collinear forces. Solving problems",
-    "https://educatieonline.md/details?265de4c93c7d4db592e4de3c3bff8a3f",
-    "BdLaL_ovoCU"
+    "The Solar System",
+    "https://educatieonline.md/details?74c419f3fa914c51a83b9e656fbc5b70",
+    "fxNaKN8ff-A"
    ]
   ],
   "phet": [
    [
-    "Forces and Motion: Basics (Net Force tab)",
-    "https://phet.colorado.edu/en/simulations/forces-and-motion-basics",
-    "Set teams pulling the rope and watch the resultant force."
+    "My Solar System",
+    "https://phet.colorado.edu/en/simulations/my-solar-system",
+    "Build a system of celestial bodies and watch their orbits."
    ]
   ],
   "fise": [
    [
-    "Force as a vector quantity. Adding collinear forces",
-    "https://educatieinteractiva.md/fisa-interactiva/219"
+    "The origin and make-up of the Solar System",
+    "https://educatieinteractiva.md/fisa-interactiva/653"
    ]
   ],
   "jocuri": [
    [
     "evocare",
-    "completeaza-tabel",
-    "Scalar and vector quantities",
-    "https://educatieinteractiva.md/completeaza-tabel/8433"
+    "text-lacunar",
+    "Complete the sentences with the given words",
+    "https://educatieinteractiva.md/text-lacunar/12217"
    ],
    [
     "sens",
-    "text-lacunar",
-    "Complete the sentences about force",
-    "https://educatieinteractiva.md/text-lacunar/9582"
+    "video-interactiv",
+    "Interactive video: answer the questions",
+    "https://educatieinteractiva.md/video-interactiv/9681"
    ],
    [
     "reflectie",
-    "alegere-multipla",
-    "Choose the right answer",
-    "https://educatieinteractiva.md/alegere-multipla/9667"
-   ],
-   [
-    "reflectie",
-    "adevarat-fals",
-    "True or false: adding forces",
-    "https://educatieinteractiva.md/adevarat-fals/8752"
+    "completeaza-tabel",
+    "Complete the tables about the planets",
+    "https://educatieinteractiva.md/completeaza-tabel/9776"
    ]
   ]
  },
  "2-3": {
   "video": [
    [
-    "Mechanical balance. The condition of balance",
-    "https://educatieonline.md/details?b4b7695f606143ada0578642bfb153dd",
-    "G-Pp3CprIbo"
+    "The gravitational field and its field lines. Gravitational field strength",
+    "https://educatieonline.md/details?d44215b0812c4725ba92cc0ee3ca8f37",
+    "MztKmv8Fb1Q"
    ],
    [
-    "Mechanical balance. Solving problems",
-    "https://educatieonline.md/details?c532e32257c64d5892fcbf77ae3adae7",
-    "_VcpXeWUFu4"
+    "Gravitational field strength. Solving problems",
+    "https://educatieonline.md/details?6b58681473ee4655b72a6271d1d5a721",
+    "4HQPKT0aQT4"
+   ],
+   [
+    "The law of universal gravitation. Gravitational field strength. Solving problems",
+    "https://educatieonline.md/details?b5bc680a30554e359b1ed29f46f9a056",
+    "PzkDpu-Hwyo"
    ]
   ],
   "phet": [
    [
-    "Forces and Motion: Basics",
-    "https://phet.colorado.edu/en/simulations/forces-and-motion-basics",
-    "Find the forces for which the cart stays at rest."
+    "Pendulum Lab",
+    "https://phet.colorado.edu/en/simulations/pendulum-lab",
+    "Measure the pendulum's period for different lengths and on different planets."
    ]
   ],
   "fise": [
    [
-    "Mechanical balance. The condition of balance",
-    "https://educatieinteractiva.md/fisa-interactiva/221"
-   ]
-  ],
-  "jocuri": [
-   [
-    "evocare",
-    "alegere-multipla",
-    "Choose the right answer",
-    "https://educatieinteractiva.md/alegere-multipla/9950"
-   ],
-   [
-    "evocare",
-    "text-lacunar",
-    "Fill in the gaps",
-    "https://educatieinteractiva.md/text-lacunar/13063"
-   ],
-   [
-    "sens",
-    "adevarat-fals",
-    "True or false: balance",
-    "https://educatieinteractiva.md/adevarat-fals/4478"
-   ],
-   [
-    "reflectie",
-    "potriveste-perechi",
-    "Find the matching pair",
-    "https://educatieinteractiva.md/potriveste-perechi/9871"
-   ]
-  ]
- },
- "2-4": {
-  "video": [
-   [
-    "The force of gravity. Weight",
-    "https://educatieonline.md/details?31ec149f14944a49b25b1d27ab71d7d6",
-    "JXuGuoP93fU"
-   ],
-   [
-    "The force of gravity. Weight. Solving problems",
-    "https://educatieonline.md/details?b65dfc1b57c040c3a47deb599b8fe817",
-    "H6O0oQff5b0"
-   ],
-   [
-    "Laboratory work \"Graduating a dynamometer\"",
-    "https://educatieonline.md/details?5bd3a4f4a8bb4f5d9fff69af257d7e5b",
-    "rNzZV1J04sY"
-   ]
-  ],
-  "phet": [
-   [
-    "Masses and Springs: Basics",
-    "https://phet.colorado.edu/en/simulations/masses-and-springs-basics",
-    "Hang bodies of different masses and compare how much the spring stretches."
-   ]
-  ],
-  "fise": [
-   [
-    "The force of gravity. Weight",
-    "https://educatieinteractiva.md/fisa-interactiva/222"
-   ],
-   [
-    "The force of gravity. Weight. Solving problems",
-    "https://educatieinteractiva.md/fisa-interactiva/223"
-   ]
-  ],
-  "jocuri": [
-   [
-    "evocare",
-    "text-liber",
-    "Fill in the gaps",
-    "https://educatieinteractiva.md/text-liber/7814"
-   ],
-   [
-    "evocare",
-    "text-lacunar",
-    "Complete the sentences about gravity",
-    "https://educatieinteractiva.md/text-lacunar/13064"
-   ],
-   [
-    "sens",
-    "completeaza-tabel",
-    "Characteristics of forces: gravity and weight",
-    "https://educatieinteractiva.md/completeaza-tabel/8498"
-   ],
-   [
-    "reflectie",
-    "millionar",
-    "\"Millionaire\" game: choose the right answer",
-    "https://educatieinteractiva.md/millionar/8687"
-   ]
-  ]
- },
- "2-5": {
-  "video": [
-   [
-    "The elastic force",
-    "https://educatieonline.md/details?6d442bcfa1d44ecba6dc358658043cff",
-    "0hPRPjpCfyk"
-   ],
-   [
-    "The elastic force. Solving problems",
-    "https://educatieonline.md/details?c60230e54bc543c195c66779144120d0",
-    "rdPuqJk9ZQo"
-   ],
-   [
-    "Laboratory work \"Finding the spring constant\"",
-    "https://educatieonline.md/details?c19271072a6647aeb00b6d3bfd636751",
-    "gwFnXxquKnw"
-   ]
-  ],
-  "phet": [
-   [
-    "Hooke's Law",
-    "https://phet.colorado.edu/en/simulations/hookes-law",
-    "Stretch and compress the spring; see how the force grows with the deformation."
-   ],
-   [
-    "Masses and Springs: Basics",
-    "https://phet.colorado.edu/en/simulations/masses-and-springs-basics",
-    "Compare springs of different stiffness with the same mass."
-   ]
-  ],
-  "fise": [
-   [
-    "The elastic force",
-    "https://educatieinteractiva.md/fisa-interactiva/224"
-   ],
-   [
-    "The elastic force. Solving problems",
-    "https://educatieinteractiva.md/fisa-interactiva/226"
-   ]
-  ],
-  "jocuri": [
-   [
-    "evocare",
-    "text-lacunar",
-    "Fill in the gaps with the terms you have learnt",
-    "https://educatieinteractiva.md/text-lacunar/13067"
-   ],
-   [
-    "sens",
-    "memoreaza-perechi",
-    "Memorise and choose the right pair",
-    "https://educatieinteractiva.md/memoreaza-perechi/7669"
-   ],
-   [
-    "sens",
-    "video-interactiv",
-    "Interactive video: answer the questions",
-    "https://educatieinteractiva.md/video-interactiv/10144"
-   ],
-   [
-    "reflectie",
-    "text-liber",
-    "Complete with the new terms",
-    "https://educatieinteractiva.md/text-liber/7816"
-   ]
-  ]
- },
- "2-6": {
-  "video": [
-   [
-    "The friction force",
-    "https://educatieonline.md/details?f36f4de9847b4e28bc1d9b8610bbe634",
-    "JY-lZEO_zrM"
-   ],
-   [
-    "The friction force. Solving problems",
-    "https://educatieonline.md/details?1ddd4bfa75f14871a946117067bc1369",
-    "hfXs_t3hvpI"
-   ]
-  ],
-  "phet": [
-   [
-    "Forces and Motion: Basics (Friction tab)",
-    "https://phet.colorado.edu/en/simulations/forces-and-motion-basics",
-    "Change friction and mass; see how hard you have to push."
-   ],
-   [
-    "Friction",
-    "https://phet.colorado.edu/en/simulations/friction",
-    "Rub two surfaces together and watch what happens to the particles."
-   ]
-  ],
-  "fise": [
-   [
-    "The friction force",
-    "https://educatieinteractiva.md/fisa-interactiva/227"
-   ]
-  ],
-  "jocuri": [
-   [
-    "evocare",
-    "aranjeaza-cuvinte",
-    "Arrange the words into true sentences",
-    "https://educatieinteractiva.md/aranjeaza-cuvinte/2689"
-   ],
-   [
-    "sens",
-    "adevarat-fals",
-    "True or false: the friction force",
-    "https://educatieinteractiva.md/adevarat-fals/4525"
-   ],
-   [
-    "sens",
-    "video-interactiv",
-    "Interactive video: answer the questions",
-    "https://educatieinteractiva.md/video-interactiv/10147"
-   ],
-   [
-    "reflectie",
-    "millionar",
-    "\"Millionaire\" game: choose the right answer",
-    "https://educatieinteractiva.md/millionar/8724"
-   ]
-  ]
- },
- "2-8": {
-  "video": [
-   [
-    "Absolute error. Writing the result of a measurement",
-    "https://educatieonline.md/details?5ebd87679ede487f9fb73830a05169ec",
-    "6KeBAuPTNj8"
-   ]
-  ],
-  "phet": [],
-  "fise": [
-   [
-    "Absolute error. Writing the result of a measurement",
-    "https://educatieinteractiva.md/fisa-interactiva/228"
+    "The gravitational field, its field lines and its strength (qualitative)",
+    "https://educatieinteractiva.md/fisa-interactiva/652"
    ]
   ],
   "jocuri": [
    [
     "evocare",
     "cursa-cai",
-    "The race: choose the right answer",
-    "https://educatieinteractiva.md/cursa-cai/8839"
+    "The race: choose the correct answer",
+    "https://educatieinteractiva.md/cursa-cai/10218"
+   ],
+   [
+    "sens",
+    "potrivire-text-imagine",
+    "Name the points marked on the picture",
+    "https://educatieinteractiva.md/potrivire-text-imagine/9235"
+   ],
+   [
+    "sens",
+    "adevarat-fals",
+    "True or false: the gravitational field",
+    "https://educatieinteractiva.md/adevarat-fals/8616"
+   ],
+   [
+    "reflectie",
+    "text-liber",
+    "Fill in the gaps correctly",
+    "https://educatieinteractiva.md/text-liber/8389"
+   ]
+  ]
+ },
+ "2-4": {
+  "video": [
+   [
+    "Coulomb's Law",
+    "https://educatieonline.md/details?20e8aa13a9a0456dbf7d76747029689e",
+    "guFFPnfSluM"
+   ],
+   [
+    "Coulomb's law. Solving problems (I)",
+    "https://educatieonline.md/details?ffef6f9cd4b3461db1c2fd8f7ddfd49f",
+    "UOX2lzNo0FI"
+   ],
+   [
+    "Coulomb's law. Solving problems (II)",
+    "https://educatieonline.md/details?c83e771559f948d9913c4c05d0171262",
+    "kSHO6DjWbx8"
+   ]
+  ],
+  "phet": [
+   [
+    "Coulomb's Law",
+    "https://phet.colorado.edu/en/simulations/coulombs-law",
+    "Change the charges and the distance and watch the force between them."
+   ]
+  ],
+  "fise": [
+   [
+    "Coulomb's Law",
+    "https://educatieinteractiva.md/fisa-interactiva/654"
+   ],
+   [
+    "Solving problems. Coulomb's law",
+    "https://educatieinteractiva.md/fisa-interactiva/655"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "potriveste-perechi",
+    "Find the matching pair",
+    "https://educatieinteractiva.md/potriveste-perechi/12614"
+   ],
+   [
+    "sens",
+    "alegere-multipla",
+    "Choose the correct answer",
+    "https://educatieinteractiva.md/alegere-multipla/11921"
+   ],
+   [
+    "reflectie",
+    "millionar",
+    "“Millionaire” game: Coulomb's law",
+    "https://educatieinteractiva.md/millionar/10372"
    ],
    [
     "sens",
     "ordine-simpla",
-    "Put the steps in order: direct measurements",
-    "https://educatieinteractiva.md/ordine-simpla/7752"
+    "Put the steps of solving a problem in order",
+    "https://educatieinteractiva.md/ordine-simpla/8598"
+   ]
+  ]
+ },
+ "2-5": {
+  "video": [
+   [
+    "The electric field, its field lines and electric field strength",
+    "https://educatieonline.md/details?f01ac2a009d44ab08ecfef087363ac77",
+    "XmCcmkRbrWo"
+   ],
+   [
+    "The electric field. Solving problems (I)",
+    "https://educatieonline.md/details?5bf0b988cb2745dbbb44f3995b33094c",
+    "6T9iIvTyhgw"
+   ],
+   [
+    "The electric field. Solving problems (II)",
+    "https://educatieonline.md/details?f6a533637f884376b2611795c155d1ef",
+    "8Y0pGL90-cc"
+   ]
+  ],
+  "phet": [
+   [
+    "Charges and Fields",
+    "https://phet.colorado.edu/en/simulations/charges-and-fields",
+    "Place charges and explore the electric field vector."
+   ]
+  ],
+  "fise": [
+   [
+    "The electric field, its field lines and its strength (qualitative)",
+    "https://educatieinteractiva.md/fisa-interactiva/656"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps: the electric field",
+    "https://educatieinteractiva.md/text-lacunar/12261"
+   ],
+   [
+    "sens",
+    "memoreaza-perechi",
+    "Memory game: find the pairs",
+    "https://educatieinteractiva.md/memoreaza-perechi/8254"
    ],
    [
     "reflectie",
+    "adevarat-fals",
+    "True or false: the electric field",
+    "https://educatieinteractiva.md/adevarat-fals/7468"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "The race: answer correctly and win",
+    "https://educatieinteractiva.md/cursa-cai/10283"
+   ]
+  ]
+ },
+ "2-6": {
+  "video": [
+   [
+    "The magnetic field. The interaction of parallel current-carrying wires",
+    "https://educatieonline.md/details?2cdbd1194d62476cb11566d41cece87f",
+    "TT76Utocnzg"
+   ],
+   [
+    "The interaction of parallel current-carrying wires. Solving problems (I)",
+    "https://educatieonline.md/details?36106e5bcfb446bfb55109609fef7cab",
+    "0co4HLrVECE"
+   ],
+   [
+    "The interaction of parallel current-carrying wires. Solving problems (II)",
+    "https://educatieonline.md/details?9bc5a9e6a9e34e44889573c1455b6918",
+    "5zstAioKvFg"
+   ]
+  ],
+  "phet": [
+   [
+    "Magnets and Electromagnets",
+    "https://phet.colorado.edu/en/simulations/magnets-and-electromagnets",
+    "Explore the field of a magnet and of a current-carrying coil with a compass."
+   ]
+  ],
+  "fise": [
+   [
+    "The interaction of parallel current-carrying wires",
+    "https://educatieinteractiva.md/fisa-interactiva/658"
+   ],
+   [
+    "Solving problems. The interaction of parallel current-carrying wires",
+    "https://educatieinteractiva.md/fisa-interactiva/659"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "potriveste-perechi",
+    "Find the matching pair",
+    "https://educatieinteractiva.md/potriveste-perechi/12711"
+   ],
+   [
+    "sens",
+    "aranjeaza-cuvinte",
+    "Put the words into true sentences",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3498"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Memory game: find the pairs",
+    "https://educatieinteractiva.md/memoreaza-perechi/8262"
+   ],
+   [
+    "sens",
     "ordine-simpla",
-    "Put the steps in order: indirect measurements",
-    "https://educatieinteractiva.md/ordine-simpla/7753"
+    "Put the solution steps in order: parallel wires",
+    "https://educatieinteractiva.md/ordine-simpla/8599"
+   ]
+  ]
+ },
+ "2-7": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": []
+ },
+ "2-8": {
+  "video": [
+   [
+    "The Earth's magnetic field. Auroras",
+    "https://educatieonline.md/details?99b1d2df9d1940818cae60a0f15ef887",
+    "ObwBq87CQxE"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "The Earth's magnetic field. Auroras",
+    "https://educatieinteractiva.md/fisa-interactiva/657"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Complete the sentences correctly",
+    "https://educatieinteractiva.md/text-lacunar/12310"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Interactive video: auroras",
+    "https://educatieinteractiva.md/video-interactiv/9748"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Find the matching pair",
+    "https://educatieinteractiva.md/potriveste-perechi/12708"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: the Earth's magnetic field",
+    "https://educatieinteractiva.md/adevarat-fals/7527"
+   ]
+  ]
+ },
+ "2-9": {
+  "video": [
+   [
+    "The electromagnetic field. Electromagnetic waves. The speed of electromagnetic waves",
+    "https://educatieonline.md/details?1d08a86c51d844f999c1e5ccb68e8258",
+    "GrOuks7-Qos"
+   ]
+  ],
+  "phet": [
+   [
+    "Faraday's Electromagnetic Lab",
+    "https://phet.colorado.edu/en/simulations/faradays-electromagnetic-lab",
+    "Move the magnet near the coil and watch the induced current."
+   ]
+  ],
+  "fise": [
+   [
+    "The electromagnetic field. Electromagnetic waves",
+    "https://educatieinteractiva.md/fisa-interactiva/661"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "alegere-multipla",
+    "Choose the correct answer",
+    "https://educatieinteractiva.md/alegere-multipla/12024"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put Maxwell's principles in order",
+    "https://educatieinteractiva.md/ordine-simpla/8396"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: the electromagnetic field",
+    "https://educatieinteractiva.md/adevarat-fals/7570"
+   ],
+   [
+    "reflectie",
+    "potriveste-perechi",
+    "Find the matching pair",
+    "https://educatieinteractiva.md/potriveste-perechi/12966"
    ]
   ]
  },
  "c2": {
   "video": [
    [
-    "Kinds of forces. Solving problems (I)",
-    "https://educatieonline.md/details?a8b0ebd284c844338b535c8ed5739377",
-    "VmLNY0y2l_M"
+    "Interactions through fields. Solving problems (I)",
+    "https://educatieonline.md/details?cbd1d45bcb9a4316b1220ecd8ccc016b",
+    "f4LUnrnOp8s"
    ],
    [
-    "Kinds of forces. Solving problems (II)",
-    "https://educatieonline.md/details?014ccaa9aea04242a1f85e4d5db2212c",
-    "pJAGed9frYg"
+    "Interactions through fields. Solving problems (II)",
+    "https://educatieonline.md/details?ca609e7e1efa4feca5af893840989471",
+    "kI1-TC32-oM"
    ]
   ],
   "phet": [],
   "fise": [
    [
-    "Review and summary. Interactions",
-    "https://educatieinteractiva.md/fisa-interactiva/231"
+    "Review and summary. Interactions through fields",
+    "https://educatieinteractiva.md/fisa-interactiva/660"
+   ],
+   [
+    "Review and summary. Interactions through fields",
+    "https://educatieinteractiva.md/fisa-interactiva/666"
    ]
   ],
   "jocuri": [
    [
-    "reflectie",
+    "sens",
     "completeaza-tabel",
-    "Complete the table: characteristics of forces",
-    "https://educatieinteractiva.md/completeaza-tabel/9529"
+    "Complete the tables: interactions through fields",
+    "https://educatieinteractiva.md/completeaza-tabel/9831"
+   ],
+   [
+    "sens",
+    "millionar",
+    "“Millionaire” game: the whole chapter",
+    "https://educatieinteractiva.md/millionar/10540"
    ]
   ]
  }

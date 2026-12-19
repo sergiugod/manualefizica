@@ -1,63 +1,55 @@
 /* Table of contents of the interactive textbook (English version).
-   Based on the textbook "Fizică, clasa a VII-a" (Cartier 2020). Chapters marked "gata: false" appear as "in preparation". */
+   Based on the textbook "Fizică, clasa a IX-a" (Cartier, 3rd edition, 2016). Chapters marked "gata: false" appear as "in preparation". */
 window.MANUAL = {
-  titlu: "Physics · Grade 7",
-  manualUrl: "https://eduresurse.gov.md/resource/fizica-manual-pentru-clasa-a-vii-a/preview",
-  sursa: "The textbook „Fizică, clasa a VII-a” (I. Botgros, V. Bocancea, V. Donici, V. Ciuvaga, N. Constantinov, Cartier Publishing, 2020), in Romanian",
+  titlu: "Physics · Grade 9",
+  manualUrl: "",
+  sursa: "The textbook „Fizică, clasa a IX-a” (I. Botgros, V. Bocancea, V. Donici, N. Constantinov, Cartier Publishing, 3rd edition, 2016), in Romanian",
   autor: "Sergiu Godovaniuc",
   pin: "2026",
   capitole: [
-    { nr: "1", id: "c1", titlu: "Motion and rest", gata: false,
+    { nr: "I", id: "c1", titlu: "Geometrical optics", gata: false,
       teme: [
-        { nr: "1.1", titlu: "The position of a body in space" },
-        { nr: "1.2", titlu: "Mechanical motion" },
-        { nr: "1.3", titlu: "Describing mechanical motion" },
-        { nr: "1.4", titlu: "Uniform motion in a straight line. Speed" },
-        { nr: "1.5", titlu: "Laboratory work \"Finding the average speed of a moving body\"" },
-        { nr: "1.6", titlu: "Graphs of motion" }
+        { nr: "1.1", titlu: "The laws of reflection of light" },
+        { nr: "1.2", titlu: "The laws of refraction of light. Total internal reflection" },
+        { nr: "1.3", titlu: "Lenses" },
+        { nr: "1.4", titlu: "The thin lens formula. Linear magnification" },
+        { nr: "1.5", titlu: "Spherical mirrors" },
+        { nr: "1.6", titlu: "Optical instruments" },
+        { nr: "1.7", titlu: "The eye, a natural optical system" },
+        { nr: "1.8", titlu: "Dispersion of light" }
       ] },
-    { nr: "2", id: "c2", titlu: "Interactions", gata: true,
+    { nr: "II", id: "c2", titlu: "Interactions through fields", gata: true,
       teme: [
-        { id: "2-1", nr: "2.1", titlu: "Interaction. Effects of interaction", p: 36 },
-        { id: "2-2", nr: "2.2", titlu: "Force, a vector quantity", p: 38 },
-        { id: "2-3", nr: "2.3", titlu: "Mechanical balance. The condition of balance", p: 41 },
-        { id: "2-4", nr: "2.4", titlu: "The force of gravity. Weight", p: 43 },
-        { id: "2-5", nr: "2.5", titlu: "The elastic force", p: 46 },
-        { id: "2-6", nr: "2.6", titlu: "The friction force", p: 49 },
-        { pg: "c2-lab27", nr: "2.7", titlu: "Laboratory work \"Graduating a dynamometer\"", p: 52 },
-        { id: "2-8", nr: "2.8", titlu: "Absolute error", p: 53 },
-        { pg: "c2-lab29", nr: "2.9", titlu: "Laboratory work \"Finding the spring constant\"", p: 54 }
+        { id: "2-1", nr: "2.1", titlu: "The law of universal gravitation", p: 40 },
+        { id: "2-2", nr: "2.2", titlu: "The Solar System", p: 44 },
+        { id: "2-3", nr: "2.3", titlu: "The gravitational field", p: 48 },
+        { id: "2-4", nr: "2.4", titlu: "Electrostatic interaction. Coulomb's law", p: 52 },
+        { id: "2-5", nr: "2.5", titlu: "The electrostatic field", p: 56 },
+        { id: "2-6", nr: "2.6", titlu: "The magnetic field. The interaction of parallel current-carrying wires", p: 60 },
+        { id: "2-7", nr: "2.7", titlu: "How electric and magnetic fields act on moving electric charges", p: 64 },
+        { id: "2-8", nr: "2.8", titlu: "The Earth's magnetic field", p: 67 },
+        { id: "2-9", nr: "2.9", titlu: "The electromagnetic field", p: 70 }
       ],
       extra: [
-        { id: "c2-rezumat", titlu: "Chapter summary", p: 59 },
-        { id: "c2-evaluare", titlu: "Summative assessment", p: 60 }
+        { id: "c2-rezumat", titlu: "Chapter summary", p: 73 },
+        { id: "c2-evaluare", titlu: "Summative assessment", p: 74 }
       ] },
-    { nr: "3", id: "c3", titlu: "Fluid statics", gata: false,
+    { nr: "III", id: "c3", titlu: "Electromagnetic waves. Nuclear interactions", gata: false,
       teme: [
-        { nr: "3.1", titlu: "Pressure of solids" },
-        { nr: "3.2", titlu: "Hydrostatic pressure" },
-        { nr: "3.3", titlu: "Atmospheric pressure" },
-        { nr: "3.4", titlu: "Pressure in gases. Pascal's law" },
-        { nr: "3.5", titlu: "Applications. Communicating vessels. Hydraulic systems" },
-        { nr: "3.6", titlu: "The buoyant force. Floating bodies" },
-        { nr: "3.7", titlu: "Laboratory work \"Finding the density of an unknown liquid using Archimedes' principle\"" }
-      ] },
-    { nr: "4", id: "c4", titlu: "Mechanical work, power and mechanical energy", gata: false,
-      teme: [
-        { nr: "4.1", titlu: "Mechanical work" },
-        { nr: "4.2", titlu: "Mechanical power" },
-        { nr: "4.3", titlu: "Mechanical energy" },
-        { nr: "4.4", titlu: "Conservation of mechanical energy" }
-      ] },
-    { nr: "5", id: "c5", titlu: "Rotational balance", gata: false,
-      teme: [
-        { nr: "5.1", titlu: "The lever" },
-        { nr: "5.2", titlu: "The pulley" },
-        { nr: "5.3", titlu: "The inclined plane" },
-        { nr: "5.4", titlu: "Laboratory work \"Finding the work of the driving force and of the resistive force, and comparing them\"" }
+        { nr: "3.1", titlu: "Electromagnetic waves. Their speed. Light waves" },
+        { nr: "3.2", titlu: "Measuring the speed of light" },
+        { nr: "3.3", titlu: "Types and properties of electromagnetic waves" },
+        { nr: "3.4", titlu: "Radio waves" },
+        { nr: "3.5", titlu: "The planetary model of the atom" },
+        { nr: "3.6", titlu: "The atomic nucleus. Its constituents. Nuclear forces" },
+        { nr: "3.7", titlu: "Radioactivity. Nuclear radiation" },
+        { nr: "3.8", titlu: "Fission of uranium nuclei. Nuclear power" },
+        { nr: "3.9", titlu: "Thermonuclear reactions. Fusion power" },
+        { nr: "3.10", titlu: "The effect of nuclear radiation on living organisms. Radiation protection" }
       ] }
   ],
-  teme: {},      
-  pagini: {}     
+  teme: {},      /* conținutul temelor, completat de continut/capN.js */
+  pagini: {}     /* rezumate, evaluări */
 };
+/* Fracție scrisă pe două rânduri, în formule */
 window.F = (a, b) => `<span class="fr"><i>${a}</i><i>${b}</i></span>`;

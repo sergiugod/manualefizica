@@ -596,6 +596,7 @@ const R = [
 I.adauga(D, R);
 /* Pagina de start: clasa a VII-a */
 I.adauga({"Deschide clasa a VII-a": "Открыть 7 класс", "Interacțiuni: forța, forța de greutate, forța elastică, forța de frecare, eroarea absolută": "Взаимодействия: сила, сила тяжести, сила упругости, сила трения, абсолютная погрешность"});
+I.adauga({"Deschide clasa a IX-a": "Открыть 9 класс", "Interacțiuni prin câmpuri: atracția universală, câmpul gravitațional, electric și magnetic, forța lorentziană": "Взаимодействия посредством полей: всемирное тяготение, гравитационное, электрическое и магнитное поля, сила Лоренца"});
 I.marimi = {
   x:   { n: "смещение", un: "метр", u: "м", d: "расстояние от положения равновесия до колеблющегося тела в данный момент" },
   A:   { n: "амплитуда колебаний", un: "метр", u: "м", d: "наибольшее смещение; расстояние от положения равновесия до крайнего положения" },

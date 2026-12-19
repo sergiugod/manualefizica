@@ -1,152 +1,424 @@
-/* Онлайн-ресурсы для каждой темы главы 2 «Взаимодействия» (русская версия).
+/* Онлайн-ресурсы для каждой темы главы II (русская версия).
    Видео, рабочие листы и игры взяты с educatieonline.md и educatieinteractiva.md и даны на румынском языке. */
 window.RESURSE = {
  "2-1": {
   "video": [
    [
-    "Взаимодействие. Результаты взаимодействия. Сила — мера взаимодействия",
-    "https://educatieonline.md/details?4ae742ddbc55421da4040d5bcebb34a4",
-    "_mKttoq0A50"
+    "Закон всемирного тяготения",
+    "https://educatieonline.md/details?ee343368759a4944ac947d1d4b963df6",
+    "KN7UBVPJF34"
    ],
    [
-    "Измерение сил. Экспериментальные задания",
-    "https://educatieonline.md/details?f7eded79590841529bdd8d84ac5c2aec",
-    "b_-q96X0lmA"
+    "Закон всемирного тяготения. Решение задач",
+    "https://educatieonline.md/details?339e0c8794544516868ccd926a536a96",
+    "_kyTNzjg5u4"
    ]
   ],
   "phet": [
    [
-    "Силы и движение: основы",
-    "https://phet.colorado.edu/en/simulations/forces-and-motion-basics",
-    "Толкай и тяни тела; смотри, как сила меняет их скорость."
+    "Лаборатория гравитационных сил: основы",
+    "https://phet.colorado.edu/ru/simulations/gravity-force-lab-basics",
+    "Меняй массы и расстояние и сравнивай силы притяжения."
    ]
   ],
   "fise": [
    [
-    "Взаимодействие. Результаты взаимодействия. Сила",
-    "https://educatieinteractiva.md/fisa-interactiva/217"
+    "Закон всемирного тяготения",
+    "https://educatieinteractiva.md/fisa-interactiva/648"
    ],
    [
-    "Измерение сил. Экспериментальные задания",
-    "https://educatieinteractiva.md/fisa-interactiva/218"
+    "Решение задач. Закон всемирного тяготения",
+    "https://educatieinteractiva.md/fisa-interactiva/651"
    ]
   ],
   "jocuri": [
    [
     "evocare",
-    "text-lacunar",
-    "Продолжи предложения о взаимодействии",
-    "https://educatieinteractiva.md/text-lacunar/9572"
+    "adevarat-fals",
+    "Верно или неверно: закон всемирного тяготения",
+    "https://educatieinteractiva.md/adevarat-fals/7106"
    ],
    [
     "evocare",
     "text-lacunar",
-    "Заполни пропуски: измерение сил",
-    "https://educatieinteractiva.md/text-lacunar/9679"
+    "Заполни пропуски",
+    "https://educatieinteractiva.md/text-lacunar/13036"
    ],
    [
     "sens",
-    "millionar",
-    "Игра «Миллионер»: выбери правильный вариант",
-    "https://educatieinteractiva.md/millionar/8523"
+    "aranjeaza-cuvinte",
+    "Составь из слов верные предложения",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3448"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "Гонка: отвечай правильно и побеждай",
+    "https://educatieinteractiva.md/cursa-cai/10488"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Выбери правильный ответ",
+    "https://educatieinteractiva.md/alegere-multipla/11705"
    ],
    [
     "sens",
-    "potrivire-text-imagine",
-    "Назови части динамометра",
-    "https://educatieinteractiva.md/potrivire-text-imagine/8401"
-   ],
-   [
-    "reflectie",
-    "adevarat-fals",
-    "Верно или неверно: взаимодействие и сила",
-    "https://educatieinteractiva.md/adevarat-fals/4058"
-   ],
-   [
-    "reflectie",
-    "potriveste-perechi",
-    "Подбери к каждому рисунку описание",
-    "https://educatieinteractiva.md/potriveste-perechi/9744"
+    "ordine-simpla",
+    "Расположи по порядку шаги решения задачи",
+    "https://educatieinteractiva.md/ordine-simpla/8596"
    ]
   ]
  },
  "2-2": {
   "video": [
    [
-    "Сила — векторная величина. Сложение коллинеарных сил",
-    "https://educatieonline.md/details?24f1f5bddbb54496b7203f5084a0d6eb",
-    "cEjqp7dQ7gM"
-   ],
-   [
-    "Сложение коллинеарных сил. Решение задач",
-    "https://educatieonline.md/details?265de4c93c7d4db592e4de3c3bff8a3f",
-    "BdLaL_ovoCU"
+    "Солнечная система",
+    "https://educatieonline.md/details?74c419f3fa914c51a83b9e656fbc5b70",
+    "fxNaKN8ff-A"
    ]
   ],
   "phet": [
    [
-    "Силы и движение: основы (вкладка «Равнодействующая сила»)",
-    "https://phet.colorado.edu/en/simulations/forces-and-motion-basics",
-    "Поставь команды тянуть канат и следи за равнодействующей."
+    "Моя солнечная система",
+    "https://phet.colorado.edu/ru/simulations/my-solar-system",
+    "Построй систему небесных тел и следи за их орбитами."
    ]
   ],
   "fise": [
    [
-    "Сила — векторная величина. Сложение коллинеарных сил",
-    "https://educatieinteractiva.md/fisa-interactiva/219"
+    "Происхождение и состав Солнечной системы",
+    "https://educatieinteractiva.md/fisa-interactiva/653"
    ]
   ],
   "jocuri": [
    [
     "evocare",
-    "completeaza-tabel",
-    "Скалярные и векторные величины",
-    "https://educatieinteractiva.md/completeaza-tabel/8433"
+    "text-lacunar",
+    "Дополни предложения предложенными словами",
+    "https://educatieinteractiva.md/text-lacunar/12217"
    ],
    [
     "sens",
-    "text-lacunar",
-    "Продолжи фразы о силе",
-    "https://educatieinteractiva.md/text-lacunar/9582"
+    "video-interactiv",
+    "Интерактивное видео: ответь на вопросы",
+    "https://educatieinteractiva.md/video-interactiv/9681"
    ],
    [
     "reflectie",
-    "alegere-multipla",
-    "Выбери правильный ответ",
-    "https://educatieinteractiva.md/alegere-multipla/9667"
-   ],
-   [
-    "reflectie",
-    "adevarat-fals",
-    "Верно или неверно: сложение сил",
-    "https://educatieinteractiva.md/adevarat-fals/8752"
+    "completeaza-tabel",
+    "Заполни таблицы о планетах",
+    "https://educatieinteractiva.md/completeaza-tabel/9776"
    ]
   ]
  },
  "2-3": {
   "video": [
    [
-    "Механическое равновесие. Условие равновесия",
-    "https://educatieonline.md/details?b4b7695f606143ada0578642bfb153dd",
-    "G-Pp3CprIbo"
+    "Гравитационное поле, силовые линии гравитационного поля. Напряжённость гравитационного поля",
+    "https://educatieonline.md/details?d44215b0812c4725ba92cc0ee3ca8f37",
+    "MztKmv8Fb1Q"
    ],
    [
-    "Механическое равновесие. Решение задач",
-    "https://educatieonline.md/details?c532e32257c64d5892fcbf77ae3adae7",
-    "_VcpXeWUFu4"
+    "Напряжённость гравитационного поля. Решение задач",
+    "https://educatieonline.md/details?6b58681473ee4655b72a6271d1d5a721",
+    "4HQPKT0aQT4"
+   ],
+   [
+    "Закон всемирного тяготения. Напряжённость гравитационного поля. Решение задач",
+    "https://educatieonline.md/details?b5bc680a30554e359b1ed29f46f9a056",
+    "PzkDpu-Hwyo"
    ]
   ],
   "phet": [
    [
-    "Силы и движение: основы",
-    "https://phet.colorado.edu/en/simulations/forces-and-motion-basics",
-    "Найди силы, при которых тележка остаётся в покое."
+    "Лаборатория маятников",
+    "https://phet.colorado.edu/ru/simulations/pendulum-lab",
+    "Измерь период маятника при разной длине нити и на разных планетах."
    ]
   ],
   "fise": [
    [
-    "Механическое равновесие. Условие равновесия",
-    "https://educatieinteractiva.md/fisa-interactiva/221"
+    "Гравитационное поле, силовые линии гравитационного поля, напряжённость гравитационного поля (качественно)",
+    "https://educatieinteractiva.md/fisa-interactiva/652"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "cursa-cai",
+    "Гонка: выбери правильный ответ",
+    "https://educatieinteractiva.md/cursa-cai/10218"
+   ],
+   [
+    "sens",
+    "potrivire-text-imagine",
+    "Назови отмеченные на рисунке точки",
+    "https://educatieinteractiva.md/potrivire-text-imagine/9235"
+   ],
+   [
+    "sens",
+    "adevarat-fals",
+    "Верно или неверно: гравитационное поле",
+    "https://educatieinteractiva.md/adevarat-fals/8616"
+   ],
+   [
+    "reflectie",
+    "text-liber",
+    "Правильно заполни пропуски",
+    "https://educatieinteractiva.md/text-liber/8389"
+   ]
+  ]
+ },
+ "2-4": {
+  "video": [
+   [
+    "Закон Кулона",
+    "https://educatieonline.md/details?20e8aa13a9a0456dbf7d76747029689e",
+    "guFFPnfSluM"
+   ],
+   [
+    "Закон Кулона. Решение задач (I)",
+    "https://educatieonline.md/details?ffef6f9cd4b3461db1c2fd8f7ddfd49f",
+    "UOX2lzNo0FI"
+   ],
+   [
+    "Закон Кулона. Решение задач (II)",
+    "https://educatieonline.md/details?c83e771559f948d9913c4c05d0171262",
+    "kSHO6DjWbx8"
+   ]
+  ],
+  "phet": [
+   [
+    "Закон Кулона",
+    "https://phet.colorado.edu/ru/simulations/coulombs-law",
+    "Меняй заряды и расстояние и следи за силой взаимодействия."
+   ]
+  ],
+  "fise": [
+   [
+    "Закон Кулона",
+    "https://educatieinteractiva.md/fisa-interactiva/654"
+   ],
+   [
+    "Решение задач. Закон Кулона",
+    "https://educatieinteractiva.md/fisa-interactiva/655"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "potriveste-perechi",
+    "Найди подходящую пару",
+    "https://educatieinteractiva.md/potriveste-perechi/12614"
+   ],
+   [
+    "sens",
+    "alegere-multipla",
+    "Выбери правильный ответ",
+    "https://educatieinteractiva.md/alegere-multipla/11921"
+   ],
+   [
+    "reflectie",
+    "millionar",
+    "Игра «Миллионер»: закон Кулона",
+    "https://educatieinteractiva.md/millionar/10372"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расположи по порядку шаги решения задачи",
+    "https://educatieinteractiva.md/ordine-simpla/8598"
+   ]
+  ]
+ },
+ "2-5": {
+  "video": [
+   [
+    "Электрическое поле, силовые линии электрического поля, напряжённость электрического поля",
+    "https://educatieonline.md/details?f01ac2a009d44ab08ecfef087363ac77",
+    "XmCcmkRbrWo"
+   ],
+   [
+    "Электрическое поле. Решение задач (I)",
+    "https://educatieonline.md/details?5bf0b988cb2745dbbb44f3995b33094c",
+    "6T9iIvTyhgw"
+   ],
+   [
+    "Электрическое поле. Решение задач (II)",
+    "https://educatieonline.md/details?f6a533637f884376b2611795c155d1ef",
+    "8Y0pGL90-cc"
+   ]
+  ],
+  "phet": [
+   [
+    "Заряды и поля",
+    "https://phet.colorado.edu/ru/simulations/charges-and-fields",
+    "Расставь заряды и исследуй вектор напряжённости электрического поля."
+   ]
+  ],
+  "fise": [
+   [
+    "Электрическое поле, силовые линии электрического поля, напряжённость электрического поля (качественно)",
+    "https://educatieinteractiva.md/fisa-interactiva/656"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски: электрическое поле",
+    "https://educatieinteractiva.md/text-lacunar/12261"
+   ],
+   [
+    "sens",
+    "memoreaza-perechi",
+    "Запомни пары",
+    "https://educatieinteractiva.md/memoreaza-perechi/8254"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: электрическое поле",
+    "https://educatieinteractiva.md/adevarat-fals/7468"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "Гонка: отвечай правильно и побеждай",
+    "https://educatieinteractiva.md/cursa-cai/10283"
+   ]
+  ]
+ },
+ "2-6": {
+  "video": [
+   [
+    "Магнитное поле. Взаимодействие параллельных проводников с током",
+    "https://educatieonline.md/details?2cdbd1194d62476cb11566d41cece87f",
+    "TT76Utocnzg"
+   ],
+   [
+    "Взаимодействие параллельных проводников с током. Решение задач (I)",
+    "https://educatieonline.md/details?36106e5bcfb446bfb55109609fef7cab",
+    "0co4HLrVECE"
+   ],
+   [
+    "Взаимодействие параллельных проводников с током. Решение задач (II)",
+    "https://educatieonline.md/details?9bc5a9e6a9e34e44889573c1455b6918",
+    "5zstAioKvFg"
+   ]
+  ],
+  "phet": [
+   [
+    "Магниты и электромагниты",
+    "https://phet.colorado.edu/ru/simulations/magnets-and-electromagnets",
+    "Исследуй компасом поле магнита и катушки с током."
+   ]
+  ],
+  "fise": [
+   [
+    "Взаимодействие параллельных проводников с током",
+    "https://educatieinteractiva.md/fisa-interactiva/658"
+   ],
+   [
+    "Решение задач. Взаимодействие параллельных проводников с током",
+    "https://educatieinteractiva.md/fisa-interactiva/659"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "potriveste-perechi",
+    "Найди подходящую пару",
+    "https://educatieinteractiva.md/potriveste-perechi/12711"
+   ],
+   [
+    "sens",
+    "aranjeaza-cuvinte",
+    "Составь из слов верные предложения",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3498"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Запомни пары",
+    "https://educatieinteractiva.md/memoreaza-perechi/8262"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расположи по порядку шаги решения: параллельные проводники",
+    "https://educatieinteractiva.md/ordine-simpla/8599"
+   ]
+  ]
+ },
+ "2-7": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": []
+ },
+ "2-8": {
+  "video": [
+   [
+    "Магнитное поле Земли. Полярные сияния",
+    "https://educatieonline.md/details?99b1d2df9d1940818cae60a0f15ef887",
+    "ObwBq87CQxE"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Магнитное поле Земли. Полярные сияния",
+    "https://educatieinteractiva.md/fisa-interactiva/657"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Правильно дополни предложения",
+    "https://educatieinteractiva.md/text-lacunar/12310"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Интерактивное видео: полярные сияния",
+    "https://educatieinteractiva.md/video-interactiv/9748"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Найди подходящую пару",
+    "https://educatieinteractiva.md/potriveste-perechi/12708"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: магнитное поле Земли",
+    "https://educatieinteractiva.md/adevarat-fals/7527"
+   ]
+  ]
+ },
+ "2-9": {
+  "video": [
+   [
+    "Электромагнитное поле. Электромагнитные волны. Скорость распространения электромагнитных волн",
+    "https://educatieonline.md/details?1d08a86c51d844f999c1e5ccb68e8258",
+    "GrOuks7-Qos"
+   ]
+  ],
+  "phet": [
+   [
+    "Электромагнитная лаборатория Фарадея",
+    "https://phet.colorado.edu/ru/simulations/faradays-electromagnetic-lab",
+    "Двигай магнит около катушки и следи за индукционным током."
+   ]
+  ],
+  "fise": [
+   [
+    "Электромагнитное поле. Электромагнитные волны",
+    "https://educatieinteractiva.md/fisa-interactiva/661"
    ]
   ],
   "jocuri": [
@@ -154,277 +426,64 @@ window.RESURSE = {
     "evocare",
     "alegere-multipla",
     "Выбери правильный ответ",
-    "https://educatieinteractiva.md/alegere-multipla/9950"
-   ],
-   [
-    "evocare",
-    "text-lacunar",
-    "Заполни пропуски",
-    "https://educatieinteractiva.md/text-lacunar/13063"
+    "https://educatieinteractiva.md/alegere-multipla/12024"
    ],
    [
     "sens",
+    "ordine-simpla",
+    "Расположи по порядку положения Максвелла",
+    "https://educatieinteractiva.md/ordine-simpla/8396"
+   ],
+   [
+    "reflectie",
     "adevarat-fals",
-    "Верно или неверно: равновесие",
-    "https://educatieinteractiva.md/adevarat-fals/4478"
+    "Верно или неверно: электромагнитное поле",
+    "https://educatieinteractiva.md/adevarat-fals/7570"
    ],
    [
     "reflectie",
     "potriveste-perechi",
     "Найди подходящую пару",
-    "https://educatieinteractiva.md/potriveste-perechi/9871"
-   ]
-  ]
- },
- "2-4": {
-  "video": [
-   [
-    "Сила тяжести. Вес тела",
-    "https://educatieonline.md/details?31ec149f14944a49b25b1d27ab71d7d6",
-    "JXuGuoP93fU"
-   ],
-   [
-    "Сила тяжести. Вес тела. Решение задач",
-    "https://educatieonline.md/details?b65dfc1b57c040c3a47deb599b8fe817",
-    "H6O0oQff5b0"
-   ],
-   [
-    "Лабораторная работа «Градуировка динамометра»",
-    "https://educatieonline.md/details?5bd3a4f4a8bb4f5d9fff69af257d7e5b",
-    "rNzZV1J04sY"
-   ]
-  ],
-  "phet": [
-   [
-    "Массы и пружины: основы",
-    "https://phet.colorado.edu/en/simulations/masses-and-springs-basics",
-    "Подвешивай тела разной массы и сравнивай, насколько удлиняется пружина."
-   ]
-  ],
-  "fise": [
-   [
-    "Сила тяжести. Вес тела",
-    "https://educatieinteractiva.md/fisa-interactiva/222"
-   ],
-   [
-    "Сила тяжести. Вес тела. Решение задач",
-    "https://educatieinteractiva.md/fisa-interactiva/223"
-   ]
-  ],
-  "jocuri": [
-   [
-    "evocare",
-    "text-liber",
-    "Заполни пропуски",
-    "https://educatieinteractiva.md/text-liber/7814"
-   ],
-   [
-    "evocare",
-    "text-lacunar",
-    "Дополни предложения о силе тяжести",
-    "https://educatieinteractiva.md/text-lacunar/13064"
-   ],
-   [
-    "sens",
-    "completeaza-tabel",
-    "Характеристики сил: сила тяжести и вес",
-    "https://educatieinteractiva.md/completeaza-tabel/8498"
-   ],
-   [
-    "reflectie",
-    "millionar",
-    "Игра «Миллионер»: выбери правильный ответ",
-    "https://educatieinteractiva.md/millionar/8687"
-   ]
-  ]
- },
- "2-5": {
-  "video": [
-   [
-    "Сила упругости",
-    "https://educatieonline.md/details?6d442bcfa1d44ecba6dc358658043cff",
-    "0hPRPjpCfyk"
-   ],
-   [
-    "Сила упругости. Решение задач",
-    "https://educatieonline.md/details?c60230e54bc543c195c66779144120d0",
-    "rdPuqJk9ZQo"
-   ],
-   [
-    "Лабораторная работа «Определение коэффициента упругости пружины»",
-    "https://educatieonline.md/details?c19271072a6647aeb00b6d3bfd636751",
-    "gwFnXxquKnw"
-   ]
-  ],
-  "phet": [
-   [
-    "Закон Гука",
-    "https://phet.colorado.edu/en/simulations/hookes-law",
-    "Растягивай и сжимай пружину; смотри, как сила растёт с деформацией."
-   ],
-   [
-    "Массы и пружины: основы",
-    "https://phet.colorado.edu/en/simulations/masses-and-springs-basics",
-    "Сравни пружины разной жёсткости с одним и тем же грузом."
-   ]
-  ],
-  "fise": [
-   [
-    "Сила упругости",
-    "https://educatieinteractiva.md/fisa-interactiva/224"
-   ],
-   [
-    "Сила упругости. Решение задач",
-    "https://educatieinteractiva.md/fisa-interactiva/226"
-   ]
-  ],
-  "jocuri": [
-   [
-    "evocare",
-    "text-lacunar",
-    "Заполни пропуски изученными понятиями",
-    "https://educatieinteractiva.md/text-lacunar/13067"
-   ],
-   [
-    "sens",
-    "memoreaza-perechi",
-    "Запомни и выбери правильную пару",
-    "https://educatieinteractiva.md/memoreaza-perechi/7669"
-   ],
-   [
-    "sens",
-    "video-interactiv",
-    "Интерактивное видео: ответь на вопросы",
-    "https://educatieinteractiva.md/video-interactiv/10144"
-   ],
-   [
-    "reflectie",
-    "text-liber",
-    "Дополни новыми понятиями",
-    "https://educatieinteractiva.md/text-liber/7816"
-   ]
-  ]
- },
- "2-6": {
-  "video": [
-   [
-    "Сила трения",
-    "https://educatieonline.md/details?f36f4de9847b4e28bc1d9b8610bbe634",
-    "JY-lZEO_zrM"
-   ],
-   [
-    "Сила трения. Решение задач",
-    "https://educatieonline.md/details?1ddd4bfa75f14871a946117067bc1369",
-    "hfXs_t3hvpI"
-   ]
-  ],
-  "phet": [
-   [
-    "Силы и движение: основы (вкладка «Трение»)",
-    "https://phet.colorado.edu/en/simulations/forces-and-motion-basics",
-    "Меняй трение и массу; смотри, насколько сильно нужно толкать."
-   ],
-   [
-    "Трение",
-    "https://phet.colorado.edu/en/simulations/friction",
-    "Потри две поверхности и наблюдай, что происходит с частицами."
-   ]
-  ],
-  "fise": [
-   [
-    "Сила трения",
-    "https://educatieinteractiva.md/fisa-interactiva/227"
-   ]
-  ],
-  "jocuri": [
-   [
-    "evocare",
-    "aranjeaza-cuvinte",
-    "Составь из слов верные предложения",
-    "https://educatieinteractiva.md/aranjeaza-cuvinte/2689"
-   ],
-   [
-    "sens",
-    "adevarat-fals",
-    "Верно или неверно: сила трения",
-    "https://educatieinteractiva.md/adevarat-fals/4525"
-   ],
-   [
-    "sens",
-    "video-interactiv",
-    "Интерактивное видео: ответь на вопросы",
-    "https://educatieinteractiva.md/video-interactiv/10147"
-   ],
-   [
-    "reflectie",
-    "millionar",
-    "Игра «Миллионер»: выбери правильный ответ",
-    "https://educatieinteractiva.md/millionar/8724"
-   ]
-  ]
- },
- "2-8": {
-  "video": [
-   [
-    "Абсолютная погрешность. Запись результата измерения",
-    "https://educatieonline.md/details?5ebd87679ede487f9fb73830a05169ec",
-    "6KeBAuPTNj8"
-   ]
-  ],
-  "phet": [],
-  "fise": [
-   [
-    "Абсолютная погрешность. Запись результата измерения",
-    "https://educatieinteractiva.md/fisa-interactiva/228"
-   ]
-  ],
-  "jocuri": [
-   [
-    "evocare",
-    "cursa-cai",
-    "Скачки: выбери правильный ответ",
-    "https://educatieinteractiva.md/cursa-cai/8839"
-   ],
-   [
-    "sens",
-    "ordine-simpla",
-    "Расставь шаги по порядку: прямые измерения",
-    "https://educatieinteractiva.md/ordine-simpla/7752"
-   ],
-   [
-    "reflectie",
-    "ordine-simpla",
-    "Расставь шаги по порядку: косвенные измерения",
-    "https://educatieinteractiva.md/ordine-simpla/7753"
+    "https://educatieinteractiva.md/potriveste-perechi/12966"
    ]
   ]
  },
  "c2": {
   "video": [
    [
-    "Виды сил. Решение задач (I)",
-    "https://educatieonline.md/details?a8b0ebd284c844338b535c8ed5739377",
-    "VmLNY0y2l_M"
+    "Взаимодействия через поля. Решение задач (I)",
+    "https://educatieonline.md/details?cbd1d45bcb9a4316b1220ecd8ccc016b",
+    "f4LUnrnOp8s"
    ],
    [
-    "Виды сил. Решение задач (II)",
-    "https://educatieonline.md/details?014ccaa9aea04242a1f85e4d5db2212c",
-    "pJAGed9frYg"
+    "Взаимодействия через поля. Решение задач (II)",
+    "https://educatieonline.md/details?ca609e7e1efa4feca5af893840989471",
+    "kI1-TC32-oM"
    ]
   ],
   "phet": [],
   "fise": [
    [
-    "Систематизация и обобщение. Взаимодействия",
-    "https://educatieinteractiva.md/fisa-interactiva/231"
+    "Обобщение и систематизация. Взаимодействия через поля",
+    "https://educatieinteractiva.md/fisa-interactiva/660"
+   ],
+   [
+    "Обобщение и систематизация. Взаимодействия через поля",
+    "https://educatieinteractiva.md/fisa-interactiva/666"
    ]
   ],
   "jocuri": [
    [
-    "reflectie",
+    "sens",
     "completeaza-tabel",
-    "Заполни таблицу: характеристики сил",
-    "https://educatieinteractiva.md/completeaza-tabel/9529"
+    "Заполни таблицы: взаимодействия через поля",
+    "https://educatieinteractiva.md/completeaza-tabel/9831"
+   ],
+   [
+    "sens",
+    "millionar",
+    "Игра «Миллионер»: вся глава",
+    "https://educatieinteractiva.md/millionar/10540"
    ]
   ]
  }

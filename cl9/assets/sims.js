@@ -793,7 +793,7 @@ S.labg = (el, extra) => {
     if (medOk) {
       const [vm, ev] = rezultat(med, devM);
       h += `<div class="box ret"><h4>Rezultatul</h4><p><b><i>g</i> = (${vm} ± ${ev})&nbsp;N/kg</b></p>
-        <p class="small">Δ<i>g</i> este eroarea absolută medie: media abaterilor rezultatelor de la valoarea medie. Valoarea din tabele pentru latitudinea Moldovei este <i>g</i> ≈ 9,81&nbsp;N/kg; eroarea relativă a rezultatului tău: <i>ε</i> ≈ ${fmt(100 * Math.abs(med - GT) / GT, 1)}&nbsp;%.</p></div>
+        <p class="small">Δ<i>g</i> este eroarea absolută medie: media abaterilor rezultatelor de la valoarea medie. Valoarea din tabele pentru latitudinea Moldovei este <i>g</i> ≈ <span>${fmt(GT, 2)}&nbsp;N/kg</span>; eroarea relativă a rezultatului tău: <i>ε</i> ≈ ${fmt(100 * Math.abs(med - GT) / GT, 1)}&nbsp;%.</p></div>
         <label><b>Concluzia ta</b> (ce ai determinat, cât de precis, ce ar putea micșora erorile)</label><textarea data-k="co">${(st.concluzie || "").replace(/</g, "&lt;")}</textarea>
         <div class="acts"><button class="btn warm" data-k="sv">Salvează lucrarea</button><span data-k="sm" class="small">${st.gata ? "Lucrarea este salvată ca realizată." : ""}</span></div>`;
     }

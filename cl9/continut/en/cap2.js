@@ -149,7 +149,7 @@ T["2-2"] = {
     { t: "ext", titlu: "For the curious", h: "Until 2006 Pluto was considered the ninth planet. However, astronomers discovered many similar bodies at the edge of the Solar System, and Pluto was moved into the category of dwarf planets, together with Ceres." },
     { t: "ret", titlu: "Remember", h: "<p>The Solar System is made up of the Sun, eight planets with their moons, dwarf planets, asteroids, comets and meteorites. The planets are divided into terrestrial planets (Mercury, Venus, Earth, Mars) and giant planets (Jupiter, Saturn, Uranus, Neptune).</p><p>The gravitational attraction of the Sun keeps the planets in orbit. Distances are measured in astronomical units: 1&nbsp;AU = 150 000 000&nbsp;km.</p>" },
     { t: "marimi", lista: ["F", "M", "r", "c"] },
-    { t: "concepte", lista: ["the Solar System", "astronomical unit", "terrestrial planets", "giant planets", "asteroizii", "cometele", "meteorites", "solar cycle"] }
+    { t: "concepte", lista: ["the Solar System", "astronomical unit", "terrestrial planets", "giant planets", "asteroids", "comets", "meteorites", "solar cycle"] }
   ],
   intrebari: [
     { id: "q1", tip: "unic", text: "How many large planets does the Solar System have?", opt: ["7", "8", "9", "10"], c: 1, ex: "Eight: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune." },
@@ -311,7 +311,7 @@ T["2-4"] = {
     { t: "ext", titlu: "For the curious", h: "The proton and the electron in a hydrogen atom attract each other electrically with a force about 10<sup>39</sup> times greater than their gravitational attraction. That is why electric forces dominate in the world of atoms, while in the world of planets, where bodies are practically neutral, gravitational attraction dominates." },
     { t: "ret", titlu: "Remember", h: `<p>Charges of the same sign repel, charges of opposite signs attract. Coulomb's law: ${q("F")} = ${q("kc")}${fr(`|${q("q1")}||${q("q2")}|`, `${q("epsr")}${q("r")}<sup>2</sup>`)}, with ${q("kc")} = ${KC}.</p><p>The force decreases with the square of the distance and is ${q("epsr")} times smaller in a medium than in a vacuum. The elementary charge ${q("e")} = ${EL}.</p>` },
     { t: "marimi", lista: ["F", "q1", "q2", "kc", "eps0", "epsr", "r", "e"] },
-    { t: "concepte", lista: ["electric charge", "elementary charge", "point charge", "Coulomb's law", "relative permittivity", "coulombul", "electrostatic interaction"] }
+    { t: "concepte", lista: ["electric charge", "elementary charge", "point charge", "Coulomb's law", "relative permittivity", "coulomb", "electrostatic interaction"] }
   ],
   intrebari: [
     { id: "q1", tip: "unic", text: "How do two negative charges interact?", opt: ["They attract", "They repel", "They do not interact", "It depends on the distance"], c: 1, ex: "Charges of the same sign repel." },
@@ -588,7 +588,7 @@ T["2-8"] = {
       ] },
     { t: "def", titlu: "The Earth's magnetic field", h: `<p>The Earth is a huge magnet. The <b>magnetic south pole</b> is near the geographic North Pole, and the <b>magnetic north pole</b> near the geographic South Pole. The magnetic poles do not coincide with the geographic ones and slowly move.</p><p>At the Earth's surface the magnetic induction is about ${s("5", -5, "T")} and decreases with distance from the planet.</p>` },
     { t: "def", titlu: "The magnetosphere and the solar wind", h: "<p>The Earth's magnetic field forms a shell around the planet called the <b>magnetosphere</b>. Together with the ionosphere (the highest layer of the atmosphere, up to 1300&nbsp;km), it protects us from the <b>solar wind</b>: the stream of charged particles (protons and electrons) given off by the Sun, especially during solar flares.</p><p>The particles of the solar wind move at speeds of 400–1000&nbsp;km/s and reach the Earth 1–2 days after a flare. When they reach the Earth's magnetic field, they change its features: <b>magnetic storms</b> occur.</p>" },
-    { t: "fig", id: "magnetosfera", cap: "The Earth's magnetosphere and the radiation belts (diagram).",
+    { t: "fig", id: "magnetosphere", cap: "The Earth's magnetosphere and the radiation belts (diagram).",
       pts: [
         { x: 8, y: 40, t: "The solar wind", d: "Charged particles given off by the Sun, at speeds of hundreds of kilometres per second.", k: ["vant"] },
         { x: 39, y: 50, t: "The edge of the magnetosphere", d: "On the Sun's side the solar wind squeezes the Earth's magnetic field; most particles go round it.", k: ["front"] },
@@ -597,7 +597,7 @@ T["2-8"] = {
         { x: 56.3, y: 33.3, t: "The polar lights", d: "Particles that come in along the field lines reach the atmosphere near the poles.", k: ["aur"] }
       ] },
     { t: "p", h: "Charged particles that enter the Earth's magnetic field are deflected by the Lorentz force. Most of them go round the planet, and some are trapped and form the <b>radiation belts</b>: the inner belt, between 500 and 5000&nbsp;km, and the outer belt, between 6000 and 30 000&nbsp;km above the surface." },
-    { t: "sim", nume: "magnetosfera" },
+    { t: "sim", nume: "magnetosphere" },
     { t: "def", titlu: "The polar lights", h: "<p>The particles of the solar wind, guided by the magnetic field lines, enter the atmosphere near the poles. Colliding with the atoms and molecules of the ionosphere, they put them into an excited state, and these give off light. Red, blue or yellow-green bands appear in the night sky: the <b>polar lights</b>.</p><p>The northern lights are seen between 60° and 80° north latitude, and the southern lights between 60° and 80° south latitude.</p>" },
     { t: "stop", q: "Why are the polar lights seen mostly near the poles and not at the equator?",
       opt: ["Because it is colder at the poles", "Because the magnetic field lines guide the particles towards the polar regions", "Because the Sun shines more strongly at the poles", "Because there is no atmosphere at the equator"], c: 1,
@@ -612,7 +612,7 @@ T["2-8"] = {
     { t: "ext", titlu: "For the curious", h: "Volcanic rocks keep the direction of the magnetic field from the moment they cooled. From them geologists learned that the Earth's magnetic poles have swapped places many times in the last millions of years. Some migratory birds and sea turtles find their way by the Earth's magnetic field." },
     { t: "ret", titlu: "Remember", h: `<p>The Earth is a huge magnet: near the geographic North Pole lies the magnetic south pole. The magnetic field is created by the motion of the liquid core; at the surface ${q("B")} ≈ ${s("5", -5, "T")}.</p><p>The magnetosphere protects us from the solar wind. Trapped particles form the radiation belts, and those that reach the poles produce the polar lights. A strong solar wind produces magnetic storms.</p>` },
     { t: "marimi", lista: ["B", "v", "FL"] },
-    { t: "concepte", lista: ["Earth's magnetic field", "magnetic south pole", "magnetosfera", "solar wind", "radiation belts", "magnetic storms", "polar lights"] }
+    { t: "concepte", lista: ["Earth's magnetic field", "magnetic south pole", "magnetosphere", "solar wind", "radiation belts", "magnetic storms", "polar lights"] }
   ],
   intrebari: [
     { id: "q1", tip: "unic", text: "Which magnetic pole is near the geographic North Pole?", opt: ["The magnetic north pole", "The magnetic south pole", "Neither", "Both poles"], c: 1, ex: "The magnetic south pole; it attracts the north pole of the compass needle." },

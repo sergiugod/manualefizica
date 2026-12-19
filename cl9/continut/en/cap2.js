@@ -588,7 +588,7 @@ T["2-8"] = {
       ] },
     { t: "def", titlu: "The Earth's magnetic field", h: `<p>The Earth is a huge magnet. The <b>magnetic south pole</b> is near the geographic North Pole, and the <b>magnetic north pole</b> near the geographic South Pole. The magnetic poles do not coincide with the geographic ones and slowly move.</p><p>At the Earth's surface the magnetic induction is about ${s("5", -5, "T")} and decreases with distance from the planet.</p>` },
     { t: "def", titlu: "The magnetosphere and the solar wind", h: "<p>The Earth's magnetic field forms a shell around the planet called the <b>magnetosphere</b>. Together with the ionosphere (the highest layer of the atmosphere, up to 1300&nbsp;km), it protects us from the <b>solar wind</b>: the stream of charged particles (protons and electrons) given off by the Sun, especially during solar flares.</p><p>The particles of the solar wind move at speeds of 400–1000&nbsp;km/s and reach the Earth 1–2 days after a flare. When they reach the Earth's magnetic field, they change its features: <b>magnetic storms</b> occur.</p>" },
-    { t: "fig", id: "magnetosphere", cap: "The Earth's magnetosphere and the radiation belts (diagram).",
+    { t: "fig", id: "magnetosfera", cap: "The Earth's magnetosphere and the radiation belts (diagram).",
       pts: [
         { x: 8, y: 40, t: "The solar wind", d: "Charged particles given off by the Sun, at speeds of hundreds of kilometres per second.", k: ["vant"] },
         { x: 39, y: 50, t: "The edge of the magnetosphere", d: "On the Sun's side the solar wind squeezes the Earth's magnetic field; most particles go round it.", k: ["front"] },
@@ -597,7 +597,7 @@ T["2-8"] = {
         { x: 56.3, y: 33.3, t: "The polar lights", d: "Particles that come in along the field lines reach the atmosphere near the poles.", k: ["aur"] }
       ] },
     { t: "p", h: "Charged particles that enter the Earth's magnetic field are deflected by the Lorentz force. Most of them go round the planet, and some are trapped and form the <b>radiation belts</b>: the inner belt, between 500 and 5000&nbsp;km, and the outer belt, between 6000 and 30 000&nbsp;km above the surface." },
-    { t: "sim", nume: "magnetosphere" },
+    { t: "sim", nume: "magnetosfera" },
     { t: "def", titlu: "The polar lights", h: "<p>The particles of the solar wind, guided by the magnetic field lines, enter the atmosphere near the poles. Colliding with the atoms and molecules of the ionosphere, they put them into an excited state, and these give off light. Red, blue or yellow-green bands appear in the night sky: the <b>polar lights</b>.</p><p>The northern lights are seen between 60° and 80° north latitude, and the southern lights between 60° and 80° south latitude.</p>" },
     { t: "stop", q: "Why are the polar lights seen mostly near the poles and not at the equator?",
       opt: ["Because it is colder at the poles", "Because the magnetic field lines guide the particles towards the polar regions", "Because the Sun shines more strongly at the poles", "Because there is no atmosphere at the equator"], c: 1,

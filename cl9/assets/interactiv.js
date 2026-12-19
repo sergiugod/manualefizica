@@ -297,7 +297,7 @@ F.newton = () => `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-label=
 F.cavendish = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Balanța de torsiune: o tijă cu două bile mici atârnă de un fir subțire, lângă două bile mari de plumb">${def("cv")}
   <rect class="fl-c" x="250" y="14" width="220" height="14" rx="4"/>
   <g data-k="fir"><line class="st1" style="stroke-width:1.5" x1="360" y1="28" x2="360" y2="150"/></g>
-  <g data-k="oglinda"><rect x="352" y="96" width="16" height="22" rx="2" fill="#9fd0ff" stroke="#2f6fd6" stroke-width="2"/><line class="st3 dash" x1="368" y1="107" x2="620" y2="60"/><line class="st3 dash" x1="368" y1="107" x2="620" y2="78"/><text class="tx sm" x="626" y="58">raza de lumină</text></g>
+  <g data-k="oglinda"><rect x="352" y="96" width="16" height="22" rx="2" fill="#9fd0ff" stroke="#2f6fd6" stroke-width="2"/><line class="st3 dash" x1="352" y1="107" x2="110" y2="62"/><line class="st3 dash" x1="352" y1="107" x2="110" y2="80"/><text class="tx sm" x="20" y="48">raza de lumină</text></g>
   <g data-k="tija"><line class="st1" x1="210" y1="160" x2="510" y2="140"/><circle cx="210" cy="160" r="12" fill="#9aa7bb"/><circle cx="510" cy="140" r="12" fill="#9aa7bb"/></g>
   <g data-k="mari"><circle cx="190" cy="214" r="34" fill="#5d6b80"/><circle cx="530" cy="86" r="34" fill="#5d6b80"/></g>
   <g data-k="f">${fv("cv", "r", 210, 160, 203, 186)}${fv("cv", "r", 510, 140, 517, 114)}</g>
@@ -307,7 +307,7 @@ F.cavendish = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-lab
 F.sistemSolar = () => {
   const P = [["Mercur", 98, 5, "#b08d6c"], ["Venus", 130, 8, "#e3b061"], ["Pământul", 166, 8, "#2f86d6"], ["Marte", 200, 6, "#d65a2f"], ["Jupiter", 312, 22, "#d19a5c"], ["Saturn", 420, 18, "#e1c07f"], ["Uranus", 520, 12, "#5ccbd8"], ["Neptun", 612, 12, "#3e63d6"]];
   return `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-label="Soarele și cele opt planete în ordinea depărtării de Soare; distanțele nu sunt la scară">
-  <g data-k="soare"><circle cx="20" cy="130" r="58" fill="#f5b51b"/><text class="tx" x="20" y="214" text-anchor="middle">Soarele</text></g>
+  <g data-k="soare"><circle cx="20" cy="130" r="58" fill="#f5b51b"/><text class="tx" x="6" y="214">Soarele</text></g>
   <g data-k="tel">${P.slice(0, 4).map(([n, x, r, c], i) => `<circle cx="${x}" cy="130" r="${r}" fill="${c}"/><text class="tx sm" x="${x}" y="${i % 2 ? 176 : 100}" text-anchor="middle">${n}</text>`).join("")}</g>
   <g data-k="ast">${Array.from({ length: 22 }, (_, i) => `<circle cx="${236 + (i * 37) % 44}" cy="${70 + (i * 53) % 130}" r="1.8" class="fl-k" opacity=".6"/>`).join("")}<text class="tx sm" x="258" y="226" text-anchor="middle">centura de asteroizi</text></g>
   <g data-k="gig">${P.slice(4).map(([n, x, r, c], i) => `${n === "Saturn" ? `<ellipse cx="${x}" cy="130" rx="${r * 1.9}" ry="${r * 0.55}" fill="none" stroke="#c9a467" stroke-width="3"/>` : ""}<circle cx="${x}" cy="130" r="${r}" fill="${c}"/><text class="tx sm" x="${x}" y="${i % 2 ? 176 : 92}" text-anchor="middle">${n}</text>`).join("")}</g>
@@ -342,13 +342,14 @@ F.sarcini = () => `<svg viewBox="0 0 720 250" class="ilus" role="img" aria-label
 F.campE = () => {
   const rad = (cx, cy, s, n = 8, r1 = 22, r2 = 70) => { let h = ""; for (let i = 0; i < n; i++) { const a = i * 2 * Math.PI / n + 0.2, c = Math.cos(a), sn = Math.sin(a); h += s > 0 ? lc("ce", (cx + r1 * c).toFixed(1), (cy + r1 * sn).toFixed(1), (cx + r2 * c).toFixed(1), (cy + r2 * sn).toFixed(1)) : lc("ce", (cx + r2 * c).toFixed(1), (cy + r2 * sn).toFixed(1), (cx + r1 * c).toFixed(1), (cy + r1 * sn).toFixed(1)); } return h; };
   let dip = ""; [-60, -30, 0, 30, 60].forEach((h) => { dip += `<path class="st4" style="stroke-width:2;fill:none" d="M405 140 Q450 ${140 + h * 1.6} 495 140"/>`; });
-  dip += lc("ce", 444, 140 + 0, 456, 140);
+  [-60, -30, 0, 30, 60].forEach((h) => { dip += lc("ce", 444, 140 + h * 0.8, 456, 140 + h * 0.8); });
+  dip += lc("ce", 391, 140, 362, 140) + lc("ce", 540, 140, 511, 140);
   let pl = ""; for (let x = 572; x <= 692; x += 24) pl += lc("ce", x, 78, x, 202);
   return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Liniile câmpului electric: ale unei sarcini pozitive, ale unei sarcini negative, ale unei perechi de sarcini opuse și dintre două plăci încărcate">${def("ce")}
   <g data-k="p">${rad(85, 140, 1)}${sq(85, 140, 1, 16)}<text class="tx sm" x="85" y="250" text-anchor="middle">sarcină pozitivă</text></g>
   <g data-k="n">${rad(255, 140, -1)}${sq(255, 140, -1, 16)}<text class="tx sm" x="255" y="250" text-anchor="middle">sarcină negativă</text></g>
-  <g data-k="d">${dip}<path class="st4" style="stroke-width:2;fill:none" d="M405 140 L360 140"/><path class="st4" style="stroke-width:2;fill:none" d="M495 140 L540 140"/>${sq(405, 140, 1, 14)}${sq(495, 140, -1, 14)}<text class="tx sm" x="450" y="250" text-anchor="middle">sarcini de semne opuse</text></g>
-  <g data-k="pl"><rect x="560" y="60" width="144" height="14" rx="3" fill="#d9473a"/><rect x="560" y="206" width="144" height="14" rx="3" fill="#2f6fd6"/>${pl}<text class="tx sm" x="632" y="250" text-anchor="middle">câmp uniform</text></g></svg>`;
+  <g data-k="d">${dip}${sq(405, 140, 1, 14)}${sq(495, 140, -1, 14)}<text class="tx sm" x="450" y="250" text-anchor="middle">sarcini de semne opuse</text></g>
+  <g data-k="pl"><rect x="560" y="60" width="144" height="14" rx="3" fill="#d9473a"/><rect x="560" y="206" width="144" height="14" rx="3" fill="#2f6fd6"/><text class="tx" x="548" y="73" text-anchor="middle" style="fill:#d9473a;font-weight:900">+</text><text class="tx" x="548" y="219" text-anchor="middle" style="fill:#2f6fd6;font-weight:900">−</text>${pl}<text class="tx sm" x="632" y="250" text-anchor="middle">câmp uniform</text></g></svg>`;
 };
 
 /* 2.6 Câmpul magnetic al conductorului rectiliniu și regula burghiului */
@@ -361,7 +362,7 @@ F.firB = () => {
     <line class="st4" x1="146" y1="186" x2="166" y2="186" marker-end="url(#fbb)" style="stroke-width:2"/><line class="st4" x1="120" y1="202" x2="140" y2="202" marker-end="url(#fbb)" style="stroke-width:2"/></g>
   <g data-k="regula"><text class="tx" x="430" y="60">Regula mâinii drepte:</text>
     <text class="tx sm" x="430" y="90">degetul mare arată sensul</text><text class="tx sm" x="430" y="110">curentului, iar celelalte degete,</text><text class="tx sm" x="430" y="130">care cuprind conductorul, arată</text><text class="tx sm" x="430" y="150">sensul liniilor câmpului magnetic.</text>
-    <ellipse cx="560" cy="220" rx="60" ry="18" style="fill:none;stroke:var(--c5);stroke-width:3"/><line class="st1" x1="560" y1="180" x2="560" y2="270"/>${fv("fb", "r", 540, 238, 580, 238)}<text class="tx sm" x="626" y="246">rotirea</text></g></svg>`;
+    <ellipse cx="560" cy="220" rx="60" ry="18" style="fill:none;stroke:var(--c5);stroke-width:3"/>${fv("fb", "k", 560, 272, 560, 176)}<text class="tx it" x="572" y="190">I</text>${fv("fb", "r", 540, 238, 580, 238)}<text class="tx sm" x="626" y="246">rotirea</text></g></svg>`;
 };
 
 /* 2.6 Interacțiunea conductoarelor paralele */
@@ -369,12 +370,12 @@ F.conductoare = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-l
   <line class="st2 dash ghost" x1="360" y1="20" x2="360" y2="260"/>
   <g data-k="atr"><text class="tx" x="180" y="30" text-anchor="middle">același sens: se atrag</text>
     <line x1="120" y1="50" x2="120" y2="250" stroke="#e8a25a" stroke-width="7" stroke-linecap="round"/><line x1="240" y1="50" x2="240" y2="250" stroke="#e8a25a" stroke-width="7" stroke-linecap="round"/>
-    ${fv("cd", "k", 98, 210, 98, 90)}${fv("cd", "k", 262, 210, 262, 90)}<text class="tx it" x="80" y="100">${si("I", "1", "")}</text><text class="tx it" x="270" y="100">${si("I", "2", "")}</text>
+    ${fv("cd", "k", 98, 245, 98, 185)}${fv("cd", "k", 262, 245, 262, 185)}<text class="tx it" x="60" y="222">${si("I", "1", "")}</text><text class="tx it" x="272" y="222">${si("I", "2", "")}</text>
     ${fv("cd", "r", 120, 150, 170, 150)}${fv("cd", "r", 240, 150, 190, 150)}<text class="tx it" x="180" y="134" text-anchor="middle">F</text>
     <line class="st2" x1="120" y1="268" x2="240" y2="268"/><text class="tx it" x="180" y="262" text-anchor="middle">r</text></g>
   <g data-k="resp"><text class="tx" x="540" y="30" text-anchor="middle">sensuri opuse: se resping</text>
     <line x1="480" y1="50" x2="480" y2="250" stroke="#e8a25a" stroke-width="7" stroke-linecap="round"/><line x1="600" y1="50" x2="600" y2="250" stroke="#e8a25a" stroke-width="7" stroke-linecap="round"/>
-    ${fv("cd", "k", 458, 210, 458, 90)}${fv("cd", "k", 622, 90, 622, 210)}<text class="tx it" x="440" y="100">${si("I", "1", "")}</text><text class="tx it" x="630" y="100">${si("I", "2", "")}</text>
+    ${fv("cd", "k", 458, 245, 458, 185)}${fv("cd", "k", 622, 185, 622, 245)}<text class="tx it" x="420" y="222">${si("I", "1", "")}</text><text class="tx it" x="632" y="222">${si("I", "2", "")}</text>
     ${fv("cd", "r", 480, 150, 430, 150)}${fv("cd", "r", 600, 150, 650, 150)}<text class="tx it" x="540" y="134" text-anchor="middle">F</text></g></svg>`;
 
 /* 2.7 Regula mâinii stângi pentru forța lorentziană */
@@ -387,23 +388,23 @@ F.manaStanga = () => {
     <rect x="490" y="178" width="112" height="22" rx="11" class="fl-c" style="stroke:var(--s2);stroke-width:2"/><rect x="490" y="204" width="96" height="22" rx="11" class="fl-c" style="stroke:var(--s2);stroke-width:2"/>
     <rect x="392" y="40" width="24" height="96" rx="12" class="fl-c" style="stroke:var(--s2);stroke-width:2"/></g>
   <g data-k="v">${fv("ms", "b", 520, 270, 660, 270)}<text class="tx it c4" x="670" y="276">v</text><text class="tx sm" x="560" y="296">degetele: viteza (q &gt; 0)</text></g>
-  <g data-k="F">${fv("ms", "r", 360, 120, 360, 30)}<text class="tx it c5" x="336" y="40">${si("F", "L")}</text><text class="tx sm" x="226" y="22">degetul mare: forța</text></g></svg>`;
+  <g data-k="F">${fv("ms", "r", 360, 120, 360, 30)}<text class="tx it c5" x="318" y="62">${si("F", "L")}</text><text class="tx sm" x="226" y="22">degetul mare: forța</text></g></svg>`;
 };
 
 /* 2.7 Mișcarea particulei încărcate în câmp magnetic */
 F.lorentzCerc = () => {
-  let xs = ""; for (let i = 0; i < 9; i++) for (let j = 0; j < 5; j++) xs += `<text class="tx sm" x="${150 + i * 56}" y="${40 + j * 56}" text-anchor="middle" opacity=".55">×</text>`;
-  return `<svg viewBox="0 0 720 290" class="ilus" role="img" aria-label="Un proton intră într-un câmp magnetic uniform și se mișcă pe un cerc; forța este mereu perpendiculară pe viteză">${def("lc")}
-  <g data-k="camp"><rect x="120" y="10" width="580" height="270" rx="10" class="fl-c" opacity=".5"/>${xs}<text class="tx it c4" x="676" y="36">B</text></g>
-  <g data-k="traj"><path class="st5 dash" d="M20 230 H300" style="stroke-width:2.5"/><circle cx="300" cy="140" r="90" class="st5 dash" style="fill:none;stroke-width:2.5"/></g>
-  <g data-k="v">${fv("lc", "b", 300, 230, 370, 230)}${fv("lc", "b", 390, 140, 390, 70)}<text class="tx it c4" x="376" y="252">v</text><text class="tx it c4" x="402" y="84">v</text></g>
-  <g data-k="F">${fv("lc", "r", 300, 230, 300, 172)}${fv("lc", "r", 390, 140, 334, 140)}<text class="tx it c5" x="270" y="196">F</text><text class="tx it c5" x="348" y="130">F</text></g>
-  <circle cx="300" cy="230" r="9" fill="#d9473a"/><circle cx="390" cy="140" r="9" fill="#d9473a"/><text class="tx sm" x="20" y="214">proton</text></svg>`;
+  let xs = ""; for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) xs += `<text class="tx sm" x="${330 + i * 56}" y="${40 + j * 56}" text-anchor="middle" opacity=".55">×</text>`;
+  return `<svg viewBox="0 0 720 290" class="ilus" role="img" aria-label="Un proton intră într-un câmp magnetic uniform, descrie un semicerc și iese din câmp; forța este mereu perpendiculară pe viteză">${def("lc")}
+  <g data-k="camp"><rect x="300" y="10" width="400" height="270" rx="10" class="fl-c" opacity=".5"/>${xs}<text class="tx it c4" x="676" y="36">B</text></g>
+  <g data-k="traj"><path class="st5 dash" d="M20 230 H300 A90 90 0 0 0 300 50 H40" style="stroke-width:2.5;fill:none"/>${fv("lc", "r", 120, 50, 80, 50)}</g>
+  <g data-k="v">${fv("lc", "b", 300, 230, 370, 230)}${fv("lc", "b", 390, 140, 390, 70)}<text class="tx it c4" x="376" y="256">v</text><text class="tx it c4" x="402" y="84">v</text></g>
+  <g data-k="F">${fv("lc", "r", 300, 230, 300, 172)}${fv("lc", "r", 390, 140, 334, 140)}<text class="tx it c5" x="276" y="196">F</text><text class="tx it c5" x="348" y="130">F</text></g>
+  <circle cx="300" cy="230" r="9" fill="#d9473a"/><circle cx="390" cy="140" r="9" fill="#d9473a"/><text class="tx sm" x="20" y="214">proton</text><text class="tx sm" x="20" y="36">iese din câmp</text></svg>`;
 };
 
 /* 2.8 Polii magnetici și polii geografici ai Pământului */
 F.poli = () => {
-  const dip = (L, s) => { let d = ""; for (let t = 0.32; t <= Math.PI - 0.32; t += 0.06) { const r = L * Math.sin(t) * Math.sin(t), x = 360 + s * r * Math.sin(t), y = 150 - r * Math.cos(t); d += (d ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); } return `<path class="st4" style="stroke-width:1.8;fill:none" d="${d}"/>`; };
+  const dip = (L, s) => { let d = ""; for (let t = 0.32; t <= Math.PI - 0.32; t += 0.06) { const r = L * Math.sin(t) * Math.sin(t), x = 360 + s * r * Math.sin(t), y = 150 - r * Math.cos(t); d += (d ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); } return `<path class="st4" style="stroke-width:1.8;fill:none" d="${d}"/>` + lc("po", 360 + s * L, 158, 360 + s * L, 142); };
   return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Pământul este un magnet uriaș: polul sud magnetic se află lângă polul nord geografic">${def("po")}
   <g data-k="linii" transform="rotate(-11 360 150)">${[120, 170, 230].map((L) => dip(L, 1) + dip(L, -1)).join("")}</g>
   ${planeta(360, 150, 62)}
@@ -437,11 +438,12 @@ F.maxwell = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label
 /* 2.9 Unda electromagnetică: E și B perpendiculare */
 F.undaEM = () => {
   let e = "", b = "";
-  for (let i = 0; i <= 520; i += 5) { const s = Math.sin(i / 520 * 4 * Math.PI); e += (i ? "L" : "M") + (100 + i) + " " + (150 - 80 * s).toFixed(1); b += (i ? "L" : "M") + (100 + i - 36 * s).toFixed(1) + " " + (150 + 42 * s).toFixed(1); }
+  for (let i = 0; i <= 520; i += 5) { const s = Math.sin(i / 520 * 4 * Math.PI); e += (i ? "L" : "M") + (100 + i) + " " + (150 - 80 * s).toFixed(1); b += (i ? "L" : "M") + (100 + i - 24 * s).toFixed(1) + " " + (150 + 42 * s).toFixed(1); }
+  let he = "", hb = ""; for (let i = 13; i < 520; i += 26) { const s = Math.sin(i / 520 * 4 * Math.PI); he += `<line x1="${100 + i}" y1="150" x2="${100 + i}" y2="${(150 - 80 * s).toFixed(1)}"/>`; hb += `<line x1="${100 + i}" y1="150" x2="${(100 + i - 24 * s).toFixed(1)}" y2="${(150 + 42 * s).toFixed(1)}"/>`; }
   return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="În unda electromagnetică vectorii E și B sunt perpendiculari între ei și pe direcția de propagare">${def("ue")}
   <line class="st1" style="stroke-width:2" x1="80" y1="150" x2="660" y2="150" marker-end="url(#uek)"/><text class="tx it" x="664" y="140">c</text>
-  <g data-k="E"><path class="st5" style="fill:none;stroke-width:3" d="${e}"/><text class="tx it c5" x="200" y="60">E</text></g>
-  <g data-k="B"><path class="st4" style="fill:none;stroke-width:3" d="${b}"/><text class="tx it c4" x="60" y="210">B</text></g>
+  <g data-k="E"><g class="st5" style="stroke-width:1.2;opacity:.55">${he}</g><path class="st5" style="fill:none;stroke-width:3" d="${e}"/><text class="tx it c5" x="186" y="58">E</text></g>
+  <g data-k="B"><g class="st4" style="stroke-width:1.2;opacity:.55">${hb}</g><path class="st4" style="fill:none;stroke-width:3" d="${b}"/><text class="tx it c4" x="60" y="210">B</text></g>
   <text class="tx sm" x="400" y="272" text-anchor="middle">direcția de propagare</text></svg>`;
 };
 

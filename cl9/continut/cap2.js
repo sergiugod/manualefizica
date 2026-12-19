@@ -21,10 +21,10 @@ T["2-1"] = {
     { t: "p", h: `Orice corp care are masă atrage orice alt corp care are masă. Atracția dintre două mere de pe masă există, dar este atât de mică încât nu o observăm. Când unul dintre corpuri este foarte masiv, ca Pământul sau Soarele, atracția devine importantă: ea ține atmosfera lângă Pământ, Luna pe orbită și planetele în jurul Soarelui. Această interacțiune se numește <span class="gl" data-d="Atracția reciprocă a tuturor corpurilor care au masă.">atracție universală</span> (gravitațională).` },
     { t: "fig", id: "newton", cap: "Două corpuri se atrag cu forțe egale în modul și opuse ca sens.",
       pts: [
-        { x: 22, y: 46, t: `Corpul cu masa ${q("m1")}`, d: "Primul corp. Forța cu care el este atras este aplicată lui și este orientată spre al doilea corp.", k: ["c1"] },
-        { x: 75, y: 46, t: `Corpul cu masa ${q("m2")}`, d: "Al doilea corp este atras spre primul cu o forță de același modul.", k: ["c2"] },
-        { x: 49, y: 85, t: `Distanța ${q("r")}`, d: "Se măsoară între centrele corpurilor (pentru corpuri sferice sau foarte mici față de distanța dintre ele).", k: ["r"] },
-        { x: 40, y: 38, t: `Forțele ${F12} și ${F21}`, d: "Sunt egale în modul, au sensuri opuse, sunt orientate pe dreapta care unește centrele și sunt aplicate unor corpuri diferite.", k: ["f"] }
+        { x: 15.6, y: 27, t: `Corpul cu masa ${q("m1")}`, d: "Primul corp. Forța cu care el este atras este aplicată lui și este orientată spre al doilea corp.", k: ["c1"] },
+        { x: 81.7, y: 31.5, t: `Corpul cu masa ${q("m2")}`, d: "Al doilea corp este atras spre primul cu o forță de același modul.", k: ["c2"] },
+        { x: 54, y: 87, t: `Distanța ${q("r")}`, d: "Se măsoară între centrele corpurilor (pentru corpuri sferice sau foarte mici față de distanța dintre ele).", k: ["r"] },
+        { x: 48.6, y: 46, t: `Forțele ${F12} și ${F21}`, d: "Sunt egale în modul, au sensuri opuse, sunt orientate pe dreapta care unește centrele și sunt aplicate unor corpuri diferite.", k: ["f"] }
       ] },
     { t: "def", titlu: "Legea atracției universale", h: `<p>Două corpuri punctiforme se atrag cu o forță <b>direct proporțională cu produsul maselor</b> lor și <b>invers proporțională cu pătratul distanței</b> dintre ele.</p><p>Legea este valabilă pentru corpurile ale căror dimensiuni sunt mici în comparație cu distanța dintre ele și pentru corpurile sferice; atunci ${q("r")} este distanța dintre centre.</p>` },
     { t: "fbox", titlu: "legii atracției universale", f: `${q("F")} = ${q("gam")} · ${fr(`${q("m1")} · ${q("m2")}`, `${q("r")}<sup>2</sup>`)}`, q: ["F", "gam", "m1", "m2", "r"],
@@ -38,9 +38,9 @@ T["2-1"] = {
     { t: "fig", id: "cavendish", cap: "Schema balanței de torsiune folosite de Cavendish.",
       pts: [
         { x: 50, y: 20, t: "Firul subțire", d: "Tija cu bilele mici atârnă de un fir foarte subțire, care se răsucește chiar și sub acțiunea unor forțe foarte mici.", k: ["fir"] },
-        { x: 29, y: 53, t: "Bilele mici", d: "Sunt fixate la capetele unei tije ușoare.", k: ["tija"] },
-        { x: 26, y: 71, t: "Bilele mari de plumb", d: "Atrag bilele mici; tija se rotește puțin, iar firul se răsucește.", k: ["mari", "f"] },
-        { x: 67, y: 30, t: "Oglinda și raza de lumină", d: "Oglinda fixată pe fir întoarce raza de lumină. Deplasarea razei pe un ecran îndepărtat arată unghiul foarte mic de răsucire.", k: ["oglinda"] }
+        { x: 25, y: 46.7, t: "Bilele mici", d: "Sunt fixate la capetele unei tije ușoare.", k: ["tija"] },
+        { x: 33.3, y: 80, t: "Bilele mari de plumb", d: "Atrag bilele mici; tija se rotește puțin, iar firul se răsucește.", k: ["mari", "f"] },
+        { x: 54.4, y: 35.7, t: "Oglinda și raza de lumină", d: "Oglinda fixată pe fir întoarce raza de lumină. Deplasarea razei pe un ecran îndepărtat arată unghiul foarte mic de răsucire.", k: ["oglinda"] }
       ] },
     { t: "ist", titlu: "Isaac Newton (1642–1727) și Henry Cavendish (1731–1810)", h: "Newton a formulat legea atracției universale în 1687. Valoarea constantei γ a fost măsurată abia în 1798 de Cavendish, cu balanța de torsiune. Cunoscând γ, oamenii de știință au putut calcula masa Pământului, de aceea experimentul lui Cavendish este numit și „cântărirea Pământului”." },
     { t: "sim", nume: "gravitatie" },
@@ -125,9 +125,9 @@ T["2-2"] = {
     { t: "fig", id: "sistemSolar", cap: "Soarele și planetele, în ordinea depărtării de Soare. Distanțele și dimensiunile nu sunt la scară.",
       pts: [
         { x: 5, y: 50, t: "Soarele", d: "Corpul central și cel mai mare din sistem: masa lui este de aproximativ 333 000 de ori mai mare decât masa Pământului, iar diametrul de 109 ori mai mare.", k: ["soare"] },
-        { x: 21, y: 50, t: "Planetele telurice", d: "Mercur, Venus, Pământul și Marte: planete relativ mici, cu suprafață solidă.", k: ["tel"] },
+        { x: 22.9, y: 77, t: "Planetele telurice", d: "Mercur, Venus, Pământul și Marte: planete relativ mici, cu suprafață solidă.", k: ["tel"] },
         { x: 35, y: 70, t: "Centura de asteroizi", d: "Majoritatea asteroizilor se mișcă între orbitele lui Marte și Jupiter.", k: ["ast"] },
-        { x: 58, y: 50, t: "Planetele gigante", d: "Jupiter, Saturn, Uranus și Neptun: planete foarte mari, formate în principal din gaze, cu mulți sateliți și cu inele.", k: ["gig"] }
+        { x: 65.3, y: 50, t: "Planetele gigante", d: "Jupiter, Saturn, Uranus și Neptun: planete foarte mari, formate în principal din gaze, cu mulți sateliți și cu inele.", k: ["gig"] }
       ] },
     { t: "p", h: "Toate planetele se mișcă în jurul Soarelui în <b>același sens</b>, pe orbite aproape circulare, aflate aproape în același plan. Ce le ține pe orbite? Atracția gravitațională a Soarelui: fără ea, fiecare planetă ar zbura în linie dreaptă în spațiu." },
     { t: "def", titlu: "Unitatea astronomică", h: `<p>Distanțele din Sistemul solar se exprimă comod în <b>unități astronomice</b>. O unitate astronomică este egală cu distanța medie de la Pământ până la Soare:</p><p>1&nbsp;u.a. = 150 000 000&nbsp;km = ${s("1,5", 11, "m")}.</p>` },
@@ -213,10 +213,10 @@ T["2-3"] = {
     { t: "fig", id: "campGrav", cap: "Câmpul gravitațional al unei planete. Apasă pe numere.",
       pts: [
         { x: 39, y: 15, t: "Liniile câmpului", d: "Câmpul se reprezintă prin linii orientate radial, spre centrul planetei. Ele sunt mai dese aproape de planetă, unde câmpul este mai puternic.", k: ["linii"] },
-        { x: 28, y: 50, t: "Planeta", d: `Creează câmpul gravitațional. Intensitatea câmpului depinde de masa ei ${q("M")}.`, k: ["pl"] },
-        { x: 22, y: 62, t: `Raza ${q("R")}`, d: "Raza planetei. Pentru Pământ R ≈ 6400&nbsp;km.", k: ["R"] },
-        { x: 51, y: 84, t: `Înălțimea ${q("h")}`, d: "Distanța de la suprafață până la corp. Distanța până la centru este r = R + h.", k: ["h"] },
-        { x: 64, y: 50, t: `Corpul de probă ${q("m")}`, d: "Asupra lui câmpul acționează cu forța F = m · Γ, orientată spre centrul planetei.", k: ["corp", "vec"] }
+        { x: 32, y: 36.7, t: "Planeta", d: `Creează câmpul gravitațional. Intensitatea câmpului depinde de masa ei ${q("M")}.`, k: ["pl"] },
+        { x: 29.9, y: 63.3, t: `Raza ${q("R")}`, d: "Raza planetei. Pentru Pământ R ≈ 6400&nbsp;km.", k: ["R"] },
+        { x: 55.6, y: 87.3, t: `Înălțimea ${q("h")}`, d: "Distanța de la suprafață până la corp. Distanța până la centru este r = R + h.", k: ["h"] },
+        { x: 68, y: 42.7, t: `Corpul de probă ${q("m")}`, d: "Asupra lui câmpul acționează cu forța F = m · Γ, orientată spre centrul planetei.", k: ["corp", "vec"] }
       ] },
     { t: "p", h: `La suprafața Pământului (${q("r")} = ${q("R")}) intensitatea câmpului gravitațional se notează cu ${q("g")}: ${q("g")} = ${q("gam")}${fr(q("M"), `${q("R")}<sup>2</sup>`)} ≈ 9,8&nbsp;N/kg. Forța de greutate, studiată în clasa a VII-a, este forța cu care Pământul atrage corpul: ${q("F")} = ${q("m")}${q("g")}.` },
     { t: "fbox", titlu: "intensității câmpului la înălțimea h", f: `${q("Gam")} = ${q("gam")} · ${fr(q("M"), `(${q("R")} + ${q("h")})<sup>2</sup>`)}`, q: ["Gam", "gam", "M", "R", "h"],
@@ -426,7 +426,7 @@ T["2-6"] = {
       pts: [
         { x: 28, y: 88, t: "Conductorul cu curentul I", d: "Curentul este orientat în sus. Câmpul magnetic există în jurul conductorului cât timp prin el trece curent.", k: ["fir"] },
         { x: 43, y: 50, t: "Liniile câmpului", d: "Sunt cercuri concentrice, aflate în plane perpendiculare pe conductor, cu centrul pe conductor. Privite de sus, pentru curentul orientat în sus, ele au sensul invers acelor de ceasornic.", k: ["linii"] },
-        { x: 75, y: 28, t: "Regula burghiului (a mâinii drepte)", d: "Dacă burghiul înaintează în sensul curentului, sensul rotirii mânerului arată sensul liniilor. La fel, dacă cuprinzi conductorul cu mâna dreaptă cu degetul mare în sensul curentului, celelalte degete arată sensul liniilor.", k: ["regula"] }
+        { x: 57.2, y: 18, t: "Regula burghiului (a mâinii drepte)", d: "Dacă burghiul înaintează în sensul curentului, sensul rotirii mânerului arată sensul liniilor. La fel, dacă cuprinzi conductorul cu mâna dreaptă cu degetul mare în sensul curentului, celelalte degete arată sensul liniilor.", k: ["regula"] }
       ] },
     { t: "def", titlu: "Câmpul magnetic al curentului", h: "<p>Liniile câmpului magnetic al unui conductor rectiliniu sunt <b>cercuri concentrice</b> cu centrul pe conductor. Sensul lor se află cu <b>regula mâinii drepte</b> (sau a burghiului): degetul mare întins arată sensul curentului, iar celelalte degete, care cuprind conductorul, arată sensul liniilor câmpului magnetic.</p>" },
     { t: "sim", nume: "campB" },
@@ -441,8 +441,8 @@ T["2-6"] = {
     { t: "p", h: "Două conductoare parcurse de curent, aflate unul lângă altul, interacționează: fiecare se află în câmpul magnetic al celuilalt. Ampère a stabilit experimental:" },
     { t: "fig", id: "conductoare", cap: "Interacțiunea a două conductoare paralele parcurse de curent.",
       pts: [
-        { x: 25, y: 55, t: "Curenți de același sens", d: "Conductoarele se atrag: forțele sunt orientate unul spre altul și sunt egale în modul.", k: ["atr"] },
-        { x: 75, y: 55, t: "Curenți de sensuri opuse", d: "Conductoarele se resping: forțele sunt orientate în afară.", k: ["resp"] }
+        { x: 25, y: 67.9, t: "Curenți de același sens", d: "Conductoarele se atrag: forțele sunt orientate unul spre altul și sunt egale în modul.", k: ["atr"] },
+        { x: 75, y: 67.9, t: "Curenți de sensuri opuse", d: "Conductoarele se resping: forțele sunt orientate în afară.", k: ["resp"] }
       ] },
     { t: "def", titlu: "Interacțiunea conductoarelor paralele", h: `<p>Conductoarele paralele parcurse de curenți <b>de același sens se atrag</b>, iar cele parcurse de curenți <b>de sensuri opuse se resping</b>.</p><p>Primul conductor creează în locul celui de-al doilea câmpul ${q("B")} = ${fr(`${q("mu0")}${q("I1")}`, `2π${q("r")}`)}, iar acest câmp acționează asupra lui cu forța ${q("F")} = ${q("B")}${q("I2")}${q("l")}.</p>` },
     { t: "fbox", titlu: "forței de interacțiune a conductoarelor paralele", f: `${q("F")} = ${fr(`${q("mu0")} · ${q("I1")} · ${q("I2")} · ${q("l")}`, `2π · ${q("r")}`)}`, q: ["F", "mu0", "I1", "I2", "l", "r"] },
@@ -515,12 +515,12 @@ T["2-7"] = {
         { x: 50, y: 25, t: `Forța ${q("FL")}`, d: "Degetul mare, îndepărtat la 90°, arată sensul forței lorentziene.", k: ["F"] }
       ] },
     { t: "def", titlu: "Regula mâinii stângi", h: "<p>Palma mâinii stângi se așază astfel încât liniile câmpului magnetic să intre în ea, iar cele patru degete întinse să arate sensul mișcării <b>sarcinii pozitive</b>. Atunci degetul mare, îndepărtat la 90°, arată sensul forței lorentziene.</p><p>Pentru o sarcină <b>negativă</b> (electron), cele patru degete se îndreaptă <b>opus</b> vitezei.</p>" },
-    { t: "fig", id: "lorentzCerc", cap: "Un proton într-un câmp magnetic uniform se mișcă pe un cerc.",
+    { t: "fig", id: "lorentzCerc", cap: "Un proton intră într-un câmp magnetic uniform, descrie un semicerc și iese din câmp.",
       pts: [
-        { x: 90, y: 10, t: "Câmpul magnetic uniform", d: "Liniile câmpului intră în desen (semnul ×).", k: ["camp"] },
-        { x: 13, y: 79, t: "Traiectoria", d: "Până la câmp protonul se mișcă rectiliniu, iar în câmp descrie un cerc.", k: ["traj"] },
-        { x: 52, y: 80, t: "Viteza", d: "Viteza este tangentă la traiectorie. Modulul ei nu se schimbă, se schimbă doar direcția.", k: ["v"] },
-        { x: 42, y: 64, t: "Forța lorentziană", d: "Este mereu perpendiculară pe viteză și orientată spre centrul cercului. Verifică sensul cu regula mâinii stângi.", k: ["F"] }
+        { x: 91.7, y: 89.7, t: "Câmpul magnetic uniform", d: "Liniile câmpului intră în desen (semnul ×).", k: ["camp"] },
+        { x: 22.2, y: 75.2, t: "Traiectoria", d: "Până la câmp protonul se mișcă rectiliniu. În câmp descrie un arc de cerc (aici un semicerc), apoi iese din câmp și se mișcă din nou rectiliniu, în sens opus.", k: ["traj"] },
+        { x: 55.6, y: 82.8, t: "Viteza", d: "Viteza este tangentă la traiectorie. Modulul ei nu se schimbă, se schimbă doar direcția.", k: ["v"] },
+        { x: 44.2, y: 65.5, t: "Forța lorentziană", d: "Este mereu perpendiculară pe viteză și orientată spre centrul cercului. Verifică sensul cu regula mâinii stângi.", k: ["F"] }
       ] },
     { t: "p", h: "Forța lorentziană este mereu perpendiculară pe viteză. De aceea ea nu mărește și nu micșorează viteza particulei, ci doar îi schimbă direcția: într-un câmp magnetic uniform, particula care intră perpendicular pe linii se mișcă pe un cerc. În câmpul electric, dimpotrivă, forța poate mări sau micșora viteza particulei." },
     { t: "sim", nume: "lorentz" },
@@ -583,8 +583,8 @@ T["2-8"] = {
     { t: "fig", id: "poli", cap: "Polii magnetici și polii geografici ai Pământului nu coincid.",
       pts: [
         { x: 70, y: 50, t: "Liniile câmpului magnetic", d: "Seamănă cu liniile câmpului unui magnet bară. Acul busolei se orientează de-a lungul lor.", k: ["linii"] },
-        { x: 50, y: 10, t: "Polii geografici", d: "Punctele prin care trece axa de rotație a Pământului.", k: ["geo"] },
-        { x: 32, y: 18, t: "Polii magnetici", d: "Lângă Polul Nord geografic se află polul sud magnetic. De aceea polul nord al acului busolei, atras de el, arată spre nord.", k: ["mag"] }
+        { x: 47.2, y: 87.3, t: "Polii geografici", d: "Punctele prin care trece axa de rotație a Pământului.", k: ["geo"] },
+        { x: 45, y: 33, t: "Polii magnetici", d: "Lângă Polul Nord geografic se află polul sud magnetic. De aceea polul nord al acului busolei, atras de el, arată spre nord.", k: ["mag"] }
       ] },
     { t: "def", titlu: "Câmpul magnetic al Pământului", h: `<p>Pământul este un magnet uriaș. <b>Polul sud magnetic</b> se află lângă Polul Nord geografic, iar <b>polul nord magnetic</b> lângă Polul Sud geografic. Polii magnetici nu coincid cu cei geografici și se deplasează lent.</p><p>La suprafața Pământului inducția câmpului magnetic este de aproximativ ${s("5", -5, "T")} și scade odată cu depărtarea de planetă.</p>` },
     { t: "def", titlu: "Magnetosfera și vântul solar", h: "<p>Câmpul magnetic al Pământului formează în jurul planetei un înveliș numit <b>magnetosferă</b>. Împreună cu ionosfera (stratul cel mai înalt al atmosferei, până la 1300&nbsp;km), ea ne apără de <b>vântul solar</b>: fluxul de particule încărcate (protoni și electroni) emise de Soare, mai ales în timpul erupțiilor solare.</p><p>Particulele vântului solar se mișcă cu viteze de 400–1000&nbsp;km/s și ajung la Pământ în 1–2 zile după erupție. Când ele ajung în câmpul magnetic al Pământului, îi schimbă caracteristicile: au loc <b>furtuni magnetice</b>.</p>" },
@@ -593,8 +593,8 @@ T["2-8"] = {
         { x: 8, y: 40, t: "Vântul solar", d: "Particule încărcate emise de Soare, cu viteze de sute de kilometri pe secundă.", k: ["vant"] },
         { x: 39, y: 50, t: "Limita magnetosferei", d: "Din partea Soarelui vântul solar comprimă câmpul magnetic al Pământului; majoritatea particulelor îl ocolesc.", k: ["front"] },
         { x: 80, y: 50, t: "Liniile câmpului", d: "Pe partea opusă Soarelui câmpul este întins într-o „coadă” lungă.", k: ["linii"] },
-        { x: 78, y: 92, t: "Centurile de radiație", d: "Particulele încărcate captate de câmp formează centura interioară (500–5000&nbsp;km) și cea exterioară (6000–30 000&nbsp;km).", k: ["cent"] },
-        { x: 63, y: 36, t: "Aurorele polare", d: "Particulele care pătrund de-a lungul liniilor câmpului ajung în atmosferă lângă poli.", k: ["aur"] }
+        { x: 75.7, y: 92, t: "Centurile de radiație", d: "Particulele încărcate captate de câmp formează centura interioară (500–5000&nbsp;km) și cea exterioară (6000–30 000&nbsp;km).", k: ["cent"] },
+        { x: 56.3, y: 33.3, t: "Aurorele polare", d: "Particulele care pătrund de-a lungul liniilor câmpului ajung în atmosferă lângă poli.", k: ["aur"] }
       ] },
     { t: "p", h: "Particulele încărcate care intră în câmpul magnetic al Pământului sunt deviate de forța lorentziană. Majoritatea ocolesc planeta, iar o parte sunt captate și formează <b>centurile de radiație</b>: centura interioară, între 500 și 5000&nbsp;km, și centura exterioară, între 6000 și 30 000&nbsp;km deasupra suprafeței." },
     { t: "sim", nume: "magnetosfera" },
@@ -657,8 +657,8 @@ T["2-9"] = {
     { t: "sim", nume: "inductie" },
     { t: "fig", id: "maxwell", cap: "Câmpurile variabile se generează reciproc.",
       pts: [
-        { x: 25, y: 50, t: "B variabil → câmp electric", d: "Când inducția magnetică crește, în jurul liniilor câmpului magnetic apare un câmp electric cu linii închise.", k: ["be"] },
-        { x: 75, y: 50, t: "E variabil → câmp magnetic", d: "Când intensitatea câmpului electric crește (de exemplu între plăcile unui condensator care se încarcă), în jurul liniilor ei apare un câmp magnetic.", k: ["eb"] }
+        { x: 37.2, y: 76.8, t: "B variabil → câmp electric", d: "Când inducția magnetică crește, în jurul liniilor câmpului magnetic apare un câmp electric cu linii închise.", k: ["be"] },
+        { x: 87.2, y: 76.8, t: "E variabil → câmp magnetic", d: "Când intensitatea câmpului electric crește (de exemplu între plăcile unui condensator care se încarcă), în jurul liniilor ei apare un câmp magnetic.", k: ["eb"] }
       ] },
     { t: "p", h: "Două plăci încărcate cu sarcini +q și −q sunt legate într-un circuit printr-un întrerupător. Când circuitul se închide, prin conductoare trece curent și în jurul lor apare câmp magnetic. Între plăci nu circulă sarcini, acolo doar se schimbă câmpul electric. Totuși și acolo apare câmp magnetic." },
     { t: "def", titlu: "Câmpul electric variabil creează câmp magnetic", h: "<p>Câmpul magnetic este creat atât de curentul electric, cât și de <b>câmpul electric variabil</b>. Cu cât câmpul generator variază mai repede, cu atât câmpul generat este mai intens.</p>" },
@@ -671,9 +671,9 @@ T["2-9"] = {
       indiciu: "Ce trebuie să se întâmple cu câmpul magnetic ca să apară câmp electric?" },
     { t: "fig", id: "undaEM", cap: "Unda electromagnetică: vectorii E și B sunt perpendiculari între ei și pe direcția de propagare.",
       pts: [
-        { x: 28, y: 20, t: `Câmpul electric ${q("E")}`, d: "Oscilează într-un plan.", k: ["E"] },
-        { x: 8, y: 72, t: `Câmpul magnetic ${q("B")}`, d: "Oscilează într-un plan perpendicular pe cel al câmpului electric.", k: ["B"] },
-        { x: 92, y: 46, t: `Viteza de propagare ${q("c")}`, d: "În vid câmpul electromagnetic se propagă cu viteza c = 3·10<sup>8</sup>&nbsp;m/s.", k: [] }
+        { x: 32.8, y: 17, t: `Câmpul electric ${q("E")}`, d: "Oscilează într-un plan.", k: ["E"] },
+        { x: 13.2, y: 73.2, t: `Câmpul magnetic ${q("B")}`, d: "Oscilează într-un plan perpendicular pe cel al câmpului electric.", k: ["B"] },
+        { x: 95.8, y: 60.7, t: `Viteza de propagare ${q("c")}`, d: "În vid câmpul electromagnetic se propagă cu viteza c = 3·10<sup>8</sup>&nbsp;m/s.", k: [] }
       ] },
     { t: "p", h: "Câmpurile electric și magnetic variabile se generează unul pe altul și se pot desprinde de sursa lor: câmpul electromagnetic se propagă în spațiu sub formă de <b>undă electromagnetică</b>, cu viteza de 300 000&nbsp;km/s în vid. Undele electromagnetice le studiezi în capitolul următor." },
     { t: "sim", nume: "undaEM" },

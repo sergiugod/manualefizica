@@ -1,0 +1,56 @@
+/* Cuprinsul manualului interactiv (după manualul „Fizică, clasa a IX-a”, Cartier, ediția a III-a, 2016).
+   Capitolele fără conținut („gata: false”) apar pe prima pagină ca „în pregătire”.
+   Conținutul fiecărei teme se adaugă în fișierele continut/capN.js. */
+window.MANUAL = {
+  titlu: "Fizică · clasa a IX-a",
+  manualUrl: "",
+  sursa: "Manualul „Fizică, clasa a IX-a” (I. Botgros, V. Bocancea, V. Donici, N. Constantinov, Editura Cartier, ediția a III-a, 2016)",
+  autor: "Sergiu Godovaniuc",
+  pin: "2026",
+  capitole: [
+    { nr: "I", id: "c1", titlu: "Optica geometrică", gata: false,
+      teme: [
+        { nr: "1.1", titlu: "Legile reflexiei luminii" },
+        { nr: "1.2", titlu: "Legile refracției luminii. Reflexia totală a luminii" },
+        { nr: "1.3", titlu: "Lentile" },
+        { nr: "1.4", titlu: "Formula lentilei subțiri. Mărirea liniară" },
+        { nr: "1.5", titlu: "Oglinzi sferice" },
+        { nr: "1.6", titlu: "Instrumente optice" },
+        { nr: "1.7", titlu: "Ochiul – sistem optic natural" },
+        { nr: "1.8", titlu: "Dispersia luminii" }
+      ] },
+    { nr: "II", id: "c2", titlu: "Interacțiuni prin câmpuri", gata: true,
+      teme: [
+        { id: "2-1", nr: "2.1", titlu: "Legea atracției universale", p: 40 },
+        { id: "2-2", nr: "2.2", titlu: "Sistemul solar", p: 44 },
+        { id: "2-3", nr: "2.3", titlu: "Câmpul gravitațional", p: 48 },
+        { id: "2-4", nr: "2.4", titlu: "Interacțiunea electrostatică. Legea lui Coulomb", p: 52 },
+        { id: "2-5", nr: "2.5", titlu: "Câmpul electrostatic", p: 56 },
+        { id: "2-6", nr: "2.6", titlu: "Câmpul magnetic. Interacțiunea dintre conductoare paralele parcurse de curent electric", p: 60 },
+        { id: "2-7", nr: "2.7", titlu: "Acțiunea câmpului electric și a celui magnetic asupra sarcinilor electrice aflate în mișcare", p: 64 },
+        { id: "2-8", nr: "2.8", titlu: "Câmpul magnetic al Pământului", p: 67 },
+        { id: "2-9", nr: "2.9", titlu: "Câmpul electromagnetic", p: 70 }
+      ],
+      extra: [
+        { id: "c2-rezumat", titlu: "Rezumatul capitolului", p: 73 },
+        { id: "c2-evaluare", titlu: "Evaluare sumativă", p: 74 }
+      ] },
+    { nr: "III", id: "c3", titlu: "Unde electromagnetice. Interacțiuni nucleare", gata: false,
+      teme: [
+        { nr: "3.1", titlu: "Undele electromagnetice. Viteza de propagare. Undele luminoase" },
+        { nr: "3.2", titlu: "Determinarea vitezei luminii" },
+        { nr: "3.3", titlu: "Clasificarea și proprietățile undelor electromagnetice" },
+        { nr: "3.4", titlu: "Undele radio" },
+        { nr: "3.5", titlu: "Modelul planetar al atomului" },
+        { nr: "3.6", titlu: "Nucleul atomic. Constituenții nucleului. Forțe nucleare" },
+        { nr: "3.7", titlu: "Radioactivitatea. Radiații nucleare" },
+        { nr: "3.8", titlu: "Fisiunea nucleelor de uraniu. Energetica atomică" },
+        { nr: "3.9", titlu: "Reacții termonucleare. Energetica termonucleară" },
+        { nr: "3.10", titlu: "Acțiunea radiațiilor nucleare asupra organismelor vii. Protecția contra radiației" }
+      ] }
+  ],
+  teme: {},      /* conținutul temelor, completat de continut/capN.js */
+  pagini: {}     /* rezumate, evaluări */
+};
+/* Fracție scrisă pe două rânduri, în formule */
+window.F = (a, b) => `<span class="fr"><i>${a}</i><i>${b}</i></span>`;

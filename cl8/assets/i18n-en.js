@@ -591,8 +591,8 @@ const R = [
 
 I.adauga(D, R);
 /* Pagina de start: clasa a VII-a */
-I.adauga({"Deschide clasa a VII-a": "Open Year 7", "Interacțiuni: forța, forța de greutate, forța elastică, forța de frecare, eroarea absolută": "Interactions: force, the force of gravity, the elastic force, friction, the absolute error"});
-I.adauga({"Deschide clasa a IX-a": "Open Year 9", "Interacțiuni prin câmpuri: atracția universală, câmpul gravitațional, electric și magnetic, forța lorentziană": "Interactions through fields: universal gravitation, the gravitational, electric and magnetic fields, the Lorentz force"});
+I.adauga({"Deschide clasa a VII-a": "Open Grade 7", "Interacțiuni: forța, forța de greutate, forța elastică, forța de frecare, eroarea absolută": "Interactions: force, the force of gravity, the elastic force, friction, the absolute error"});
+I.adauga({"Deschide clasa a IX-a": "Open Grade 9", "Interacțiuni prin câmpuri: atracția universală, câmpul gravitațional, electric și magnetic, forța lorentziană": "Interactions through fields: universal gravitation, the gravitational, electric and magnetic fields, the Lorentz force"});
 I.marimi = {
   x:   { n: "displacement", un: "metre", d: "the distance from the equilibrium position to the oscillating body at a given moment" },
   A:   { n: "amplitude of oscillation", un: "metre", d: "the greatest displacement; the distance from the equilibrium position to the extreme position" },

@@ -1207,7 +1207,7 @@ function paginaLab(h, p) {
     ${p.materiale ? `<p><b>Materiale:</b> ${p.materiale}</p>` : ""}
     <p><a class="btn primary" href="${FIZICALAB + LAB_FL[p.lab]}" target="_blank" rel="noopener">Deschide lucrarea pe FizicaLab ↗</a></p></div>
     ${p.legatura ? `<div class="box ret"><h4><span class="lbl">Reține</span> Ce recitești înainte</h4><p>${p.legatura}</p></div>` : ""}
-    <div class="navb">${p.inapoi ? `<a class="btn alt" href="#${p.inapoi[0]}">← ${esc(p.inapoi[1])}</a>` : "<span></span>"}${p.inainte ? `<a class="btn primary" href="#${p.inainte[0]}">${esc(p.inainte[1])} →</a>` : evx ? `<a class="btn primary" href="#${evx.id}">Evaluarea sumativă →</a>` : ""}</div></div>`;
+    <div class="navb">${p.inapoi ? `<a class="btn alt" href="#${p.inapoi[0].replace(/^#/, "")}">← ${esc(p.inapoi[1])}</a>` : "<span></span>"}${p.inainte ? `<a class="btn primary" href="#${p.inainte[0].replace(/^#/, "")}">${esc(p.inainte[1])} →</a>` : evx ? `<a class="btn primary" href="#${evx.id}">Evaluarea sumativă →</a>` : ""}</div></div>`;
     leagaNav(); return;
   }
   view.innerHTML = bandaSus({ crumb: crumbCap(h), nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. ${xPag(h).p}</a><span class="chip">laborator virtual</span>` }) + `

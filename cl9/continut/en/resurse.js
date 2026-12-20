@@ -935,5 +935,460 @@ window.RESURSE = {
     "https://educatieinteractiva.md/completeaza-tabel/9920"
    ]
   ]
+ },
+ "1-1": {
+  "video": [
+   [
+    "Reflection of light. The laws of reflection",
+    "https://www.youtube.com/watch?v=s9ScOePaosI",
+    "s9ScOePaosI"
+   ],
+   [
+    "The plane mirror. Studying the reflection of light in a plane mirror",
+    "https://www.youtube.com/watch?v=C0VDiFtePxk",
+    "C0VDiFtePxk"
+   ]
+  ],
+  "phet": [
+   [
+    "Bending Light",
+    "https://phet.colorado.edu/en/simulations/bending-light",
+    "In the “Intro” tab choose two identical media and watch the reflected ray: the angle of reflection equals the angle of incidence."
+   ]
+  ],
+  "fise": [
+   [
+    "Reflection of light. The laws of reflection",
+    "https://educatieinteractiva.md/fisa-interactiva/630"
+   ],
+   [
+    "Solving problems. Reflection of light. The laws of reflection",
+    "https://educatieinteractiva.md/fisa-interactiva/631"
+   ],
+   [
+    "The plane mirror. Uses",
+    "https://educatieinteractiva.md/fisa-interactiva/632"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-liber",
+    "Fill in with the correct answer",
+    "https://educatieinteractiva.md/text-liber/8282"
+   ],
+   [
+    "evocare",
+    "aranjeaza-cuvinte",
+    "Arrange the words into true sentences",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3292"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Watch the video and answer the questions",
+    "https://educatieinteractiva.md/video-interactiv/9475"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of drawing the image in a plane mirror in order",
+    "https://educatieinteractiva.md/ordine-simpla/8242"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Find the matching pair",
+    "https://educatieinteractiva.md/memoreaza-perechi/8148"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: the laws of reflection",
+    "https://educatieinteractiva.md/adevarat-fals/8552"
+   ]
+  ]
+ },
+ "1-2": {
+  "video": [
+   [
+    "Refraction of light. Absolute refractive index. The laws of refraction",
+    "https://www.youtube.com/watch?v=iz-KKFKZY3E",
+    "iz-KKFKZY3E"
+   ],
+   [
+    "Total internal reflection. Solving problems",
+    "https://www.youtube.com/watch?v=Wh1fpA8hAHM",
+    "Wh1fpA8hAHM"
+   ]
+  ],
+  "phet": [
+   [
+    "Bending Light",
+    "https://phet.colorado.edu/en/simulations/bending-light",
+    "Change the media and the angle of incidence, measure the angles with the protractor and find the angle at which total internal reflection appears."
+   ]
+  ],
+  "fise": [
+   [
+    "Refraction of light. Absolute refractive index. The laws of refraction",
+    "https://educatieinteractiva.md/fisa-interactiva/635"
+   ],
+   [
+    "Solving problems. Refraction of light",
+    "https://educatieinteractiva.md/fisa-interactiva/636"
+   ],
+   [
+    "Solving problems. Total internal reflection",
+    "https://educatieinteractiva.md/fisa-interactiva/638"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps",
+    "https://educatieinteractiva.md/text-lacunar/11841"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Watch the video and answer the questions",
+    "https://educatieinteractiva.md/video-interactiv/9485"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of solving a problem in order",
+    "https://educatieinteractiva.md/ordine-simpla/8591"
+   ],
+   [
+    "reflectie",
+    "millionar",
+    "Who wants to be a millionaire: refraction of light",
+    "https://educatieinteractiva.md/millionar/9960"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: refraction of light",
+    "https://educatieinteractiva.md/adevarat-fals/7898"
+   ]
+  ]
+ },
+ "1-3": {
+  "video": [
+   [
+    "Thin lenses. Drawing images",
+    "https://www.youtube.com/watch?v=kDHPO0yFA54",
+    "kDHPO0yFA54"
+   ]
+  ],
+  "phet": [
+   [
+    "Geometric Optics: Basics",
+    "https://phet.colorado.edu/en/simulations/geometric-optics-basics",
+    "Move the object relative to the lens and follow the principal rays and the image."
+   ]
+  ],
+  "fise": [
+   [
+    "Thin lenses. Drawing images in a converging lens",
+    "https://educatieinteractiva.md/fisa-interactiva/640"
+   ],
+   [
+    "Thin lenses. Drawing images in a diverging lens",
+    "https://educatieinteractiva.md/fisa-interactiva/641"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "potriveste-perechi",
+    "Find the matching pair",
+    "https://educatieinteractiva.md/potriveste-perechi/12245"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of drawing the image in a converging lens in order",
+    "https://educatieinteractiva.md/ordine-simpla/8263"
+   ],
+   [
+    "sens",
+    "aranjeaza-cuvinte",
+    "Arrange the words into true sentences",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3323"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "The race: answer correctly and win",
+    "https://educatieinteractiva.md/cursa-cai/10869"
+   ]
+  ]
+ },
+ "1-4": {
+  "video": [
+   [
+    "The thin lens formula",
+    "https://www.youtube.com/watch?v=7FAmEoRHVCM",
+    "7FAmEoRHVCM"
+   ]
+  ],
+  "phet": [
+   [
+    "Geometric Optics",
+    "https://phet.colorado.edu/en/simulations/geometric-optics",
+    "Change the focal length and the position of the object and check the lens formula with the rulers in the simulation."
+   ]
+  ],
+  "fise": [
+   [
+    "The thin lens formula",
+    "https://educatieinteractiva.md/fisa-interactiva/642"
+   ],
+   [
+    "Solving problems. The thin lens formula",
+    "https://educatieinteractiva.md/fisa-interactiva/643"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps",
+    "https://educatieinteractiva.md/text-lacunar/11945"
+   ],
+   [
+    "sens",
+    "cursa-cai",
+    "The race: answer correctly and win",
+    "https://educatieinteractiva.md/cursa-cai/10015"
+   ],
+   [
+    "sens",
+    "adevarat-fals",
+    "True or false: the lens formula",
+    "https://educatieinteractiva.md/adevarat-fals/8604"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Find the matching pair",
+    "https://educatieinteractiva.md/memoreaza-perechi/8174"
+   ]
+  ]
+ },
+ "1-5": {
+  "video": [
+   [
+    "The spherical mirror. Forming images in spherical mirrors",
+    "https://www.youtube.com/watch?v=ylvVFPYZTnc",
+    "ylvVFPYZTnc"
+   ]
+  ],
+  "phet": [
+   [
+    "Geometric Optics",
+    "https://phet.colorado.edu/en/simulations/geometric-optics",
+    "In the “Mirror” tab compare the images given by the concave and the convex mirror."
+   ]
+  ],
+  "fise": [
+   [
+    "Spherical mirrors. Drawing images. Uses",
+    "https://educatieinteractiva.md/fisa-interactiva/633"
+   ],
+   [
+    "Drawing images in mirrors",
+    "https://educatieinteractiva.md/fisa-interactiva/634"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "aranjeaza-cuvinte",
+    "Arrange the words into true sentences",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3296"
+   ],
+   [
+    "sens",
+    "text-lacunar",
+    "Fill in the gaps",
+    "https://educatieinteractiva.md/text-lacunar/11832"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: spherical mirrors",
+    "https://educatieinteractiva.md/adevarat-fals/6835"
+   ]
+  ]
+ },
+ "1-6": {
+  "video": [
+   [
+    "Optical instruments",
+    "https://www.youtube.com/watch?v=6VxmWoQd8LY",
+    "6VxmWoQd8LY"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Optical instruments: the magnifying glass, the camera, the projector, the microscope",
+    "https://educatieinteractiva.md/fisa-interactiva/645"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "memoreaza-perechi",
+    "Find the matching pair",
+    "https://educatieinteractiva.md/memoreaza-perechi/8178"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Match the instrument with its description",
+    "https://educatieinteractiva.md/potriveste-perechi/12316"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: optical instruments",
+    "https://educatieinteractiva.md/adevarat-fals/7903"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "The race: answer correctly and win",
+    "https://educatieinteractiva.md/cursa-cai/10034"
+   ]
+  ]
+ },
+ "1-7": {
+  "video": [
+   [
+    "The eye, a natural optical system",
+    "https://www.youtube.com/watch?v=zFT_zii8bUg",
+    "zFT_zii8bUg"
+   ],
+   [
+    "Defects of vision. Solving problems",
+    "https://www.youtube.com/watch?v=26RQBI5-yeA",
+    "26RQBI5-yeA"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "The eye, a natural optical system. Defects of vision. Glasses",
+    "https://educatieinteractiva.md/fisa-interactiva/646"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-liber",
+    "Answer the questions",
+    "https://educatieinteractiva.md/text-liber/8318"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Watch the video and answer the questions",
+    "https://educatieinteractiva.md/video-interactiv/9531"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: the eye and defects of vision",
+    "https://educatieinteractiva.md/adevarat-fals/8610"
+   ],
+   [
+    "reflectie",
+    "millionar",
+    "Who wants to be a millionaire: the eye",
+    "https://educatieinteractiva.md/millionar/10143"
+   ]
+  ]
+ },
+ "1-8": {
+  "video": [
+   [
+    "The optical prism. Dispersion of light",
+    "https://www.youtube.com/watch?v=Ef4vaTzBUKU",
+    "Ef4vaTzBUKU"
+   ]
+  ],
+  "phet": [
+   [
+    "Bending Light",
+    "https://phet.colorado.edu/en/simulations/bending-light",
+    "In the “Prisms” tab pass white light through a prism and watch the spectrum."
+   ]
+  ],
+  "fise": [
+   [
+    "The optical prism, dispersion of light. Uses",
+    "https://educatieinteractiva.md/fisa-interactiva/644"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "potrivire-text-imagine",
+    "Name the parts in the picture",
+    "https://educatieinteractiva.md/potrivire-text-imagine/9125"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Watch the video and answer the questions",
+    "https://educatieinteractiva.md/video-interactiv/9522"
+   ],
+   [
+    "sens",
+    "adevarat-fals",
+    "True or false: dispersion of light",
+    "https://educatieinteractiva.md/adevarat-fals/8607"
+   ],
+   [
+    "reflectie",
+    "aranjeaza-cuvinte",
+    "Arrange the words into true sentences",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3338"
+   ]
+  ]
+ },
+ "c1": {
+  "video": [],
+  "phet": [],
+  "fise": [
+   [
+    "Review and consolidation: reflection and refraction of light",
+    "https://educatieinteractiva.md/fisa-interactiva/639"
+   ],
+   [
+    "Review and consolidation. Lenses",
+    "https://educatieinteractiva.md/fisa-interactiva/647"
+   ]
+  ],
+  "jocuri": [
+   [
+    "sens",
+    "completeaza-tabel",
+    "Fill in the tables: reflection and refraction",
+    "https://educatieinteractiva.md/completeaza-tabel/9594"
+   ],
+   [
+    "reflectie",
+    "completeaza-tabel",
+    "Fill in the table: lenses",
+    "https://educatieinteractiva.md/completeaza-tabel/9664"
+   ]
+  ]
  }
 };

@@ -8,16 +8,20 @@ window.MANUAL = {
   autor: "Sergiu Godovaniuc",
   pin: "2026",
   capitole: [
-    { nr: "I", id: "c1", titlu: "Optica geometrică", gata: false,
+    { nr: "I", id: "c1", titlu: "Optica geometrică", gata: true,
       teme: [
-        { nr: "1.1", titlu: "Legile reflexiei luminii" },
-        { nr: "1.2", titlu: "Legile refracției luminii. Reflexia totală a luminii" },
-        { nr: "1.3", titlu: "Lentile" },
-        { nr: "1.4", titlu: "Formula lentilei subțiri. Mărirea liniară" },
-        { nr: "1.5", titlu: "Oglinzi sferice" },
-        { nr: "1.6", titlu: "Instrumente optice" },
-        { nr: "1.7", titlu: "Ochiul – sistem optic natural" },
-        { nr: "1.8", titlu: "Dispersia luminii" }
+        { id: "1-1", nr: "1.1", titlu: "Legile reflexiei luminii", p: 8 },
+        { id: "1-2", nr: "1.2", titlu: "Legile refracției luminii. Reflexia totală a luminii", p: 13 },
+        { id: "1-3", nr: "1.3", titlu: "Lentile", p: 17 },
+        { id: "1-4", nr: "1.4", titlu: "Formula lentilei subțiri. Mărirea liniară", p: 22 },
+        { id: "1-5", nr: "1.5", titlu: "Oglinzi sferice", p: 25 },
+        { id: "1-6", nr: "1.6", titlu: "Instrumente optice", p: 28 },
+        { id: "1-7", nr: "1.7", titlu: "Ochiul – sistem optic natural", p: 31 },
+        { id: "1-8", nr: "1.8", titlu: "Dispersia luminii", p: 34 }
+      ],
+      extra: [
+        { id: "c1-rezumat", titlu: "Rezumatul capitolului", p: 37 },
+        { id: "c1-evaluare", titlu: "Evaluare sumativă", p: 38 }
       ] },
     { nr: "II", id: "c2", titlu: "Interacțiuni prin câmpuri", gata: true,
       teme: [

@@ -91,7 +91,7 @@ function porneste(el, nume, extra) {      // pornește o simulare din sims.js
 
 /* ---------- Culori și desene pe capitole ---------- */
 const CAP = {
-  c1: { k: "#d97706", g: "linear-gradient(140deg,#f59e0b,#d97706)", arta: ["optica"] },
+  c1: { k: "#d97706", g: "linear-gradient(140deg,#f59e0b,#d97706)", arta: ["reflexie", "refractie", "lentila", "formula", "oglinda", "instrumente", "ochiul", "prisma"], extra: ["rezumat", "evaluare"] },
   c2: { k: "#0d9488", g: "linear-gradient(140deg,#22c55e,#0d9488)", arta: ["newton", "solar", "campg", "coulomb", "campe", "conductoare", "lorentz", "magnetosfera", "em"], extra: ["rezumat", "evaluare"] },
   c3: { k: "#1d5fd0", g: "linear-gradient(140deg,#16b0d4,#1d5fd0)", arta: ["em", "lumina", "spectru", "radio", "atom", "nucleu", "radiatii", "fisiune", "fuziune", "protectie"], extra: ["rezumat", "evaluare"] }
 };
@@ -175,7 +175,7 @@ function pliabile(rad) {
   });
 }
 const FIZICALAB = "https://sergiugod.github.io/fizicalab/";
-const LAB_FL = {};
+const LAB_FL = { refractieLab: "lucrari/cv9-ll1.html", lentilaLab: "lucrari/cv9-ll2.html" };
 const linkFL = (lab) => LAB_FL[lab] ? `<a class="btn alt sm" href="${FIZICALAB + LAB_FL[lab]}" target="_blank" rel="noopener">Lucrarea pe FizicaLab ↗</a>` : "";
 /* ---------- Resurse externe (educatieonline.md, PhET, educatieinteractiva.md) ---------- */
 const RS = () => window.RESURSE || {};
@@ -739,6 +739,40 @@ const EX_RO = {
   lorentz: (v, B, E) => `Un proton se mișcă cu viteza de ${v} perpendicular pe liniile unui câmp magnetic uniform cu inducția de ${B}. a) Ce forță acționează asupra protonului? b) Ce forță ar acționa asupra lui într-un câmp electric cu intensitatea de ${E}? (e = 1,6·10<sup>−19</sup>&nbsp;C)`,
   scade: (n) => `La ce înălțime deasupra suprafeței Pământului intensitatea câmpului gravitațional este de ${n} ori mai mică decât la suprafață? Cât este intensitatea câmpului la această înălțime? (R = 6400&nbsp;km, g = 9,8&nbsp;N/kg)`,
   scadePas: (n, k) => `Intensitatea scade de ${n} ori, deci distanța până la centru crește de ${k} ori:`,
+  /* Capitolul I */
+  C1: {
+    COMP: [
+      ["Unghiul de reflexie este egal cu unghiul de ___ .", ["incidență", "incidenta"]],
+      ["Schimbarea direcției luminii la trecerea dintr-un mediu transparent în altul se numește ___ .", ["refracție", "refractie", "refracția"]],
+      ["Lentila mai groasă la mijloc decât la margini se numește lentilă ___ .", ["convergentă", "convergenta"]],
+      ["Unitatea de măsură a puterii optice este ___ .", ["dioptria", "dioptrie"]],
+      ["Raza care trece prin centrul optic al lentilei nu își schimbă ___ .", ["direcția", "directia"]],
+      ["Capacitatea ochiului de a vedea clar la distanțe diferite se numește ___ .", ["acomodare", "acomodarea"]],
+      ["Miopia se corectează cu lentile ___ .", ["divergente"]],
+      ["Descompunerea luminii albe în culori se numește ___ luminii.", ["dispersia", "dispersie"]],
+      ["Lumina de o singură culoare se numește lumină ___ .", ["monocromatică", "monocromatica"]]
+    ],
+    AF: [
+      ["Imaginea unui obiect în oglinda plană este virtuală.", true],
+      ["Unghiul de incidență se măsoară de la suprafața oglinzii.", false],
+      ["La trecerea din aer în apă raza de lumină se apropie de perpendiculară.", true],
+      ["Reflexia totală are loc la trecerea luminii din aer în sticlă.", false],
+      ["Lentila divergentă dă întotdeauna o imagine virtuală, dreaptă și micșorată.", true],
+      ["Puterea optică a unei lentile divergente este pozitivă.", false],
+      ["Oglinda convexă dă întotdeauna o imagine virtuală și micșorată.", true],
+      ["Imaginea pe retina ochiului este reală și răsturnată.", true],
+      ["Hipermetropia se corectează cu lentile divergente.", false],
+      ["Lumina violetă se abate în prismă mai puțin decât lumina roșie.", false]
+    ],
+    UNIT: { Dop: "Puterea optică", Fo: "Distanța focală", alf: "Unghiul de incidență", vm: "Viteza luminii în mediu", nn: "Indicele de refracție" },
+    medii: { "1.33": "apă", "1.5": "sticlă", "1.6": "sticlă", "2.42": "diamant" },
+    refr: (m, n, a, s) => `O rază de lumină trece din aer în ${m} (n = ${n}) sub unghiul de incidență de ${a}°. Determină unghiul de refracție și viteza luminii în ${m}. (sin ${a}° ≈ ${s})`,
+    lentila: (F, d) => `Un obiect se află la ${d} de o lentilă convergentă cu distanța focală de ${F}. Determină distanța de la lentilă la imagine și mărirea liniară.`,
+    putere: (D) => `Puterea optică a unei lentile este de ${D} dioptrii. Determină distanța focală a lentilei (cu semnul ei).`,
+    oglinda: (R, d) => `Raza de curbură a unei oglinzi concave este de ${R}. Un obiect se află la ${d} de oglindă. Determină distanța de la oglindă la imagine și mărirea liniară.`,
+    limita: (m, n) => `Determină unghiul-limită de reflexie totală la trecerea luminii din ${m} (n = ${n}) în aer.`,
+    lupa: (D) => `Puterea optică a unei lupe este de ${D} dioptrii. Determină distanța focală a lupei și mărirea pe care o dă. (Distanța vederii optime este de 25&nbsp;cm.)`
+  },
   /* Capitolul III */
   C3: {
     COMP: [
@@ -785,6 +819,7 @@ const SC = (x, u, d = 2) => { const [m, e] = pw(x); return `${nb(m, d)}${sp(e)}&
 const SCm = (m, e, u) => `${nb(m, 2)}${sp(e)}&nbsp;${un(u)}`;
 function genereazaExersare(h) {
   if (capPag(h).id === "c3") return genereazaExersare3();
+  if (capPag(h).id === "c1") return genereazaExersare1();
   const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8);
   const UNIT = [["F", "N"], ["gam", "N·m²/kg²"], ["Gam", "N/kg"], ["q", "C"], ["kc", "N·m²/C²"], ["E", "N/C"], ["B", "T"], ["mu0", "N/A²"]].map(([k, u]) => [`${EX.UNIT[k]} ${q(k)}`, un(u)]);
   const itemi = [];
@@ -861,6 +896,70 @@ function genereazaExersare(h) {
   return itemi;
 }
 /* Exersarea pentru capitolul III: unde electromagnetice și fizica nucleului */
+function genereazaExersare1() {
+  const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8), X = EX.C1, G0 = Math.PI / 180;
+  const UNIT = [["Dop", "dioptrie"], ["Fo", "m"], ["alf", "°"], ["vm", "m/s"], ["nn", "–"]].map(([k, u]) => [`${X.UNIT[k]} ${q(k)}`, un(u)]);
+  const sn = (x) => `sin&nbsp;${x}`, d0 = "<i>d</i><sub>0</sub>";
+  const itemi = [];
+  itemi.push({ id: id(), pct: 3, tip: "multicomp", text: EX.tComp, rand: amesteca(X.COMP).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const u4 = amesteca(UNIT).slice(0, 4), dr = amesteca(u4.map((x) => x[1]));
+  itemi.push({ id: id(), pct: 4, tip: "pot", text: EX.tPot, st: u4.map((x) => x[0]), dr, c: u4.map((x) => dr.indexOf(x[1])) });
+  itemi.push({ id: id(), pct: 3, tip: "multiaf", text: EX.tAf, rand: amesteca(X.AF).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const cer = (l, x, u, p) => { const [m, e] = pw(x); return { l, u: `${sp(e)} ${u}`, v: m, p }; };
+  const N = [1.33, 1.5, 1.6, 2.42];
+  const G = [
+    () => {                                             // refracția: aer → mediu
+      const n = alege(N), a = alege([30, 45, 60]), sa = { 30: 0.5, 45: 0.707, 60: 0.866 }[a], sg = sa / n, g = Math.asin(sg) / G0, v = 3e8 / n, m = X.medii[String(n)];
+      return { text: X.refr(m, nb(n, 2), a, nb(sa, 3)), pct: 4,
+        cer: [{ l: q("gr"), u: "°", v: +g.toFixed(1), p: 2 }, cer(q("vm"), v, un("m/s"), 2)],
+        rez: { seDa: [`${q("alf")} = ${a}°`, `${q("nn")} = ${nb(n, 2)}`, `${q("c")} = 3${sp(8)}&nbsp;${un("m/s")}`], si: [EX.siOk],
+          pasi: [`${sn(q("gr"))} = ${fr(sn(q("alf")), q("nn"))}; &nbsp; ${sn(q("gr"))} = ${fr(nb(sa, 3), nb(n, 2))} ≈ ${nb(sg, 3)}, ${q("gr")} ≈ ${nb(g, 1)}°`, `${q("vm")} = ${fr(q("c"), q("nn"))}; &nbsp; ${q("vm")} = ${fr(`3${sp(8)}`, nb(n, 2))} ≈ ${SC(v, "m/s")}`],
+          r: `${q("gr")} ≈ ${nb(g, 1)}°; ${q("vm")} ≈ ${SC(v, "m/s")}` } };
+    },
+    () => {                                             // formula lentilei convergente
+      const [F, d] = alege([[10, 15], [10, 30], [12, 18], [15, 20], [20, 30], [20, 60], [15, 45], [10, 12], [12, 36], [20, 25]]), f = d * F / (d - F), b = f / d;
+      return { text: X.lentila(U(F, "cm"), U(d, "cm")), pct: 4,
+        cer: [{ l: q("fim"), u: un("cm"), v: f, p: 2 }, { l: q("bmr"), u: "", v: b, p: 2 }],
+        rez: { seDa: [`${q("Fo")} = ${U(F, "cm")}`, `${q("dob")} = ${U(d, "cm")}`], si: [EX.siOk],
+          pasi: [`${q("fim")} = ${fr(`${q("dob")} · ${q("Fo")}`, `${q("dob")} − ${q("Fo")}`)}; &nbsp; ${q("fim")} = ${fr(`${d} × ${F}`, `${d} − ${F}`)}&nbsp;${un("cm")} = ${U(f, "cm", 1)}`, `${q("bmr")} = ${fr(q("fim"), q("dob"))} = ${fr(nb(f, 1), String(d))} = ${nb(b, 2)}`],
+          r: `${q("fim")} = ${U(f, "cm", 1)}; ${q("bmr")} = ${nb(b, 2)}` } };
+    },
+    () => {                                             // puterea optică → distanța focală
+      const D = alege([-4, -2.5, -2, 2, 2.5, 4, 5, 8, 10]), F = 100 / D;
+      return { text: X.putere(nb(D, 1).replace("-", "−")), pct: 3,
+        cer: [{ l: q("Fo"), u: un("cm"), v: F, p: 3 }],
+        rez: { seDa: [`${q("Dop")} = ${nb(D, 1)}`], si: [EX.siOk],
+          pasi: [`${q("Fo")} = ${fr("1", q("Dop"))}; &nbsp; ${q("Fo")} = ${fr("1", nb(D, 1))}&nbsp;${un("m")} = ${U(F / 100, "m", 3)} = ${U(F, "cm", 1)}`],
+          r: `${q("Fo")} = ${U(F, "cm", 1)}` } };
+    },
+    () => {                                             // oglinda concavă
+      const [R, d] = alege([[40, 30], [40, 60], [30, 45], [20, 15], [60, 45], [60, 90], [20, 30]]), F = R / 2, f = d * F / (d - F), b = f / d;
+      return { text: X.oglinda(U(R, "cm"), U(d, "cm")), pct: 4,
+        cer: [{ l: q("fim"), u: un("cm"), v: f, p: 2 }, { l: q("bmr"), u: "", v: b, p: 2 }],
+        rez: { seDa: [`${q("Rc")} = ${U(R, "cm")}`, `${q("dob")} = ${U(d, "cm")}`], si: [EX.siOk],
+          pasi: [`${q("Fo")} = ${fr(q("Rc"), "2")} = ${U(F, "cm")}`, `${q("fim")} = ${fr(`${q("dob")} · ${q("Fo")}`, `${q("dob")} − ${q("Fo")}`)}; &nbsp; ${q("fim")} = ${fr(`${d} × ${F}`, `${d} − ${F}`)}&nbsp;${un("cm")} = ${U(f, "cm", 1)}`, `${q("bmr")} = ${fr(nb(f, 1), String(d))} = ${nb(b, 2)}`],
+          r: `${q("fim")} = ${U(f, "cm", 1)}; ${q("bmr")} = ${nb(b, 2)}` } };
+    },
+    () => {                                             // unghiul-limită
+      const n = alege(N), a0 = Math.asin(1 / n) / G0, m = X.medii[String(n)];
+      return { text: X.limita(m, nb(n, 2)), pct: 3,
+        cer: [{ l: q("a0"), u: "°", v: +a0.toFixed(1), p: 3 }],
+        rez: { seDa: [`${q("nn")} = ${nb(n, 2)}`], si: [EX.siOk],
+          pasi: [`${sn(q("a0"))} = ${fr("1", q("nn"))}; &nbsp; ${sn(q("a0"))} = ${fr("1", nb(n, 2))} ≈ ${nb(1 / n, 3)}`, `${q("a0")} ≈ ${nb(a0, 1)}°`],
+          r: `${q("a0")} ≈ ${nb(a0, 1)}°` } };
+    },
+    () => {                                             // lupa
+      const D = alege([10, 20, 25, 40]), F = 100 / D, b = 25 / F;
+      return { text: X.lupa(D), pct: 4,
+        cer: [{ l: q("Fo"), u: un("cm"), v: F, p: 2 }, { l: q("bmr"), u: "", v: b, p: 2 }],
+        rez: { seDa: [`${q("Dop")} = ${D}`, `${d0} = ${U(25, "cm")}`], si: [EX.siOk],
+          pasi: [`${q("Fo")} = ${fr("1", q("Dop"))} = ${fr("1", String(D))}&nbsp;${un("m")} = ${U(F, "cm", 1)}`, `${q("bmr")} = ${fr(d0, q("Fo"))} = ${fr(U(25, "cm"), U(F, "cm", 1))} = ${nb(b, 2)}`],
+          r: `${q("Fo")} = ${U(F, "cm", 1)}; ${q("bmr")} = ${nb(b, 2)}` } };
+    }
+  ];
+  amesteca(G).slice(0, 4).forEach((g) => { const x = g(); x.cer.forEach((c) => { if (c.u) c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });
+  return itemi;
+}
 function genereazaExersare3() {
   const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8), X = EX.C3;
   const nuc = (A, Z, S) => `<span class="nuc"><span><sup>${A}</sup><sub>${Z}</sub></span>${S}</span>`;

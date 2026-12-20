@@ -667,6 +667,7 @@ I.adauga({"Interacțiuni: forța, greutatea, forța elastică, frecarea. Statica
 I.adauga({"Interacțiuni, statica fluidelor, lucrul mecanic, puterea și energia mecanică": "Взаимодействия, статика жидкостей и газов, механическая работа, мощность и механическая энергия"}, [[/^Capitolele (\d+(?:, \d+)+) și (\d+)$/, (m, a, b) => `Главы ${a} и ${b}`]]);
 I.adauga({"Interacțiuni, statica fluidelor, lucrul mecanic și energia, echilibrul de rotație": "Взаимодействия, статика жидкостей и газов, механическая работа и энергия, равновесие при вращении"});
 I.adauga({"Mișcarea și repausul, interacțiuni, statica fluidelor, lucrul mecanic și energia, echilibrul de rotație": "Движение и покой, взаимодействия, статика жидкостей и газов, механическая работа и энергия, равновесие при вращении"});
+I.adauga({"Optica geometrică, interacțiuni prin câmpuri, unde electromagnetice, atomul și nucleul, radioactivitatea, fisiunea și fuziunea": "Геометрическая оптика, взаимодействия посредством полей, электромагнитные волны, атом и ядро, радиоактивность, деление и синтез ядер"}, [[/^Capitolele ([IVX]+(?:, [IVX]+)+) și ([IVX]+)$/, (m, a, b) => `Главы ${a} и ${b}`]]);
 /* Textele scrise deja în pagină se traduc din nou, acum că dicționarul e încărcat. */
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();

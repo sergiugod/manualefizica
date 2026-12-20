@@ -57,7 +57,23 @@ const Q = IX.Q = {
   D:    { s: it("D"), n: "doza de radiație absorbită", un: "gray", u: "Gy", d: "energia radiației ionizante absorbite de 1 kg din corpul iradiat: D = E/m" },
   Eab:  { s: it("E"), n: "energia radiației absorbite", un: "joule", u: "J", d: "energia radiației ionizante pe care a primit-o corpul iradiat" },
   Ab:   { s: it("A"), n: "doza biologică efectivă", un: "sievert", u: "Sv", d: "ține cont de felul radiației: A = kD; doza anuală admisibilă este de 5 mSv" },
-  kf:   { s: it("k"), n: "factorul de calitate al radiației", un: "mărime adimensională", u: "–", d: "arată cât de puternic acționează radiația asupra organismului: 1 pentru razele γ și până la 20 pentru particulele α" }
+  kf:   { s: it("k"), n: "factorul de calitate al radiației", un: "mărime adimensională", u: "–", d: "arată cât de puternic acționează radiația asupra organismului: 1 pentru razele γ și până la 20 pentru particulele α" },
+  /* Capitolul I: optica geometrică */
+  alf:  { s: it("α"), n: "unghiul de incidență", un: "grad", u: "°", d: "unghiul dintre raza incidentă și perpendiculara (normala) ridicată în punctul de incidență" },
+  bet:  { s: it("β"), n: "unghiul de reflexie", un: "grad", u: "°", d: "unghiul dintre raza reflectată și perpendiculara ridicată în punctul de incidență; β = α" },
+  gr:   { s: it("γ"), n: "unghiul de refracție", un: "grad", u: "°", d: "unghiul dintre raza refractată și perpendiculara ridicată în punctul de incidență" },
+  nn:   { s: it("n"), n: "indicele absolut de refracție", un: "mărime adimensională", u: "–", d: "arată de câte ori viteza luminii în vid este mai mare decât în mediu: n = c/v" },
+  n21:  { s: sb("n", "21"), n: "indicele relativ de refracție", un: "mărime adimensională", u: "–", d: "indicele de refracție al mediului al doilea față de primul: n₂₁ = sin α / sin γ = n₂/n₁" },
+  vm:   { s: it("v"), n: "viteza luminii în mediu", un: "metru pe secundă", u: "m/s", d: "viteza cu care se propagă lumina într-un mediu transparent; este mai mică decât c" },
+  a0:   { s: sb("α", "0"), n: "unghiul-limită de reflexie totală", un: "grad", u: "°", d: "unghiul de incidență pentru care unghiul de refracție devine 90°: sin α₀ = 1/n" },
+  Fo:   { s: it("F"), n: "distanța focală", un: "metru", u: "m", d: "distanța de la centrul optic al lentilei (sau de la vârful oglinzii) până la focarul principal" },
+  dob:  { s: it("d"), n: "distanța de la obiect la lentilă", un: "metru", u: "m", d: "distanța de la obiect până la lentilă (sau până la oglindă)" },
+  fim:  { s: it("f"), n: "distanța de la lentilă la imagine", un: "metru", u: "m", d: "distanța de la lentilă (sau oglindă) până la imagine; pentru imaginea virtuală se ia cu semnul minus" },
+  Dop:  { s: it("D"), n: "puterea optică", un: "dioptrie", u: "dioptrie (m⁻¹)", d: "mărimea inversă distanței focale: D = 1/F; pentru lentila divergentă D < 0" },
+  bmr:  { s: it("β"), n: "mărirea liniară", un: "mărime adimensională", u: "–", d: "arată de câte ori imaginea este mai mare decât obiectul: β = H/h = f/d" },
+  hob:  { s: it("h"), n: "înălțimea obiectului", un: "metru", u: "m", d: "dimensiunea liniară a obiectului, perpendiculară pe axa optică principală" },
+  Him:  { s: it("H"), n: "înălțimea imaginii", un: "metru", u: "m", d: "dimensiunea liniară a imaginii, perpendiculară pe axa optică principală" },
+  Rc:   { s: it("R"), n: "raza de curbură a oglinzii", un: "metru", u: "m", d: "raza sferei din care face parte oglinda; pentru oglinda sferică F = R/2" },
 };
 /* În rusă și engleză denumirile, unitățile și explicațiile vin din dicționar (I18N.marimi) */
 if (window.I18N && window.I18N.marimi) for (const k in window.I18N.marimi) if (Q[k]) Object.assign(Q[k], window.I18N.marimi[k]);
@@ -623,5 +639,140 @@ F.protectie = () => `<svg viewBox="0 0 720 240" class="ilus" role="img" aria-lab
   <g data-k="hartie"><rect x="242" y="40" width="6" height="160" fill="#f3efe0" stroke="#b9ad86"/><text class="tx sm" x="245" y="222" text-anchor="middle">hârtie</text></g>
   <g data-k="al"><rect x="397" y="40" width="14" height="160" fill="#c9d1dc" stroke="#7b8aa8"/><text class="tx sm" x="404" y="222" text-anchor="middle">aluminiu</text></g>
   <g data-k="pb"><rect x="560" y="40" width="40" height="160" fill="#55607a"/><text class="tx sm" x="580" y="222" text-anchor="middle">plumb</text></g></svg>`;
+
+/* ===== Desenele capitolului I „Optica geometrică” (clasa a IX-a) ===== */
+const cota = (x1, x2, y, t) => `<path class="st2" d="M${x1} ${y - 8} V${y + 8} M${x2} ${y - 8} V${y + 8}"/><line class="st2" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/><text class="tx it" x="${(x1 + x2) / 2}" y="${y - 10}" text-anchor="middle">${t}</text>`;
+/* rază de lumină cu săgeată la mijloc; cls „st5” = raza reală, „st5 dash” = prelungire */
+const rz = (p, x1, y1, x2, y2, cls = "st5", sag = true) => { [x1, y1, x2, y2] = [x1, y1, x2, y2].map(Number); return `<path class="${cls}" style="fill:none" d="M${x1} ${y1} L${((x1 + x2) / 2).toFixed(1)} ${((y1 + y2) / 2).toFixed(1)} L${x2} ${y2}"${sag ? ` marker-mid="url(#${p}r)"` : ""}/>`; };
+const prel = (x1, y1, x2, y2) => `<line class="st5 dash" style="stroke-width:1.6;opacity:.8" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+const axa = (x1, x2, y) => `<line class="st2" style="stroke-width:1.5" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>`;
+const norm = (x, y1, y2) => `<line class="st2 dash" x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/>`;
+const pf = (x, y, t, dy = 22) => `<circle class="fl-k" cx="${x}" cy="${y}" r="3.5"/><text class="tx sm" x="${x}" y="${y + dy}" text-anchor="middle">${t}</text>`;
+/* lentilă: convergentă (biconvexă) sau divergentă (biconcavă), centrată în (x, y), înaltă 2h */
+const lentila = (x, y, h, conv) => conv
+  ? `<path class="fl-c" style="stroke:var(--c4);stroke-width:2;opacity:.9" d="M${x} ${y - h} Q${x + 26} ${y} ${x} ${y + h} Q${x - 26} ${y} ${x} ${y - h}z"/>`
+  : `<path class="fl-c" style="stroke:var(--c4);stroke-width:2;opacity:.9" d="M${x - 12} ${y - h} L${x + 12} ${y - h} Q${x + 2} ${y} ${x + 12} ${y + h} L${x - 12} ${y + h} Q${x - 2} ${y} ${x - 12} ${y - h}z"/>`;
+/* obiect (săgeată verticală) de la (x, y0) la (x, y1) */
+const obiect = (p, x, y0, y1, cls = "st1", c = "k") => `<line class="${cls}" style="stroke-width:3" x1="${x}" y1="${y0}" x2="${x}" y2="${y1}" marker-end="url(#${p}${c})"/>`;
+const arcU = (cx, cy, r, a1, a2) => arcS(cx, cy, r, a1 * Math.PI / 180, a2 * Math.PI / 180, "st2", "stroke-width:1.8");
+const lblU = (cx, cy, r, a, t, cls = "tx it") => `<text class="${cls}" x="${(cx + r * Math.cos(a * Math.PI / 180)).toFixed(1)}" y="${(cy + r * Math.sin(a * Math.PI / 180) + 7).toFixed(1)}" text-anchor="middle">${t}</text>`;
+
+/* 1.1 Legile reflexiei */
+F.reflexie = () => `<svg viewBox="0 0 720 270" class="ilus" role="img" aria-label="Raza incidentă AO, raza reflectată OB și perpendiculara OC: unghiul de reflexie este egal cu unghiul de incidență">${def("rf")}
+  <g data-k="ogl"><line class="st1" style="stroke-width:4" x1="160" y1="220" x2="560" y2="220"/>${Array.from({ length: 20 }, (_, i) => `<line class="st2" x1="${168 + i * 20}" y1="222" x2="${158 + i * 20}" y2="236"/>`).join("")}<text class="tx" x="146" y="216" text-anchor="end">M</text><text class="tx" x="574" y="216">N</text></g>
+  <g data-k="norm">${norm(360, 40, 220)}<text class="tx" x="368" y="44">C</text><text class="tx" x="368" y="252">O</text></g>
+  <g data-k="inc">${rz("rf", 244.3, 82.1, 360, 220)}<text class="tx" x="232" y="74" text-anchor="end">A</text></g>
+  <g data-k="refl">${rz("rf", 360, 220, 475.7, 82.1)}<text class="tx" x="486" y="74">B</text></g>
+  <g data-k="alfa">${arcU(360, 220, 52, -130, -90)}${lblU(360, 220, 72, -112, "α")}</g>
+  <g data-k="beta">${arcU(360, 220, 52, -90, -50)}${lblU(360, 220, 72, -68, "β")}</g></svg>`;
+
+/* 1.1 Imaginea unei surse punctiforme în oglinda plană */
+F.oglindaPlana = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Razele reflectate de oglinda plană par să vină din punctul S1, aflat în spatele oglinzii la aceeași distanță ca sursa S">${def("op")}
+  <g data-k="ogl"><line class="st1" style="stroke-width:4" x1="360" y1="20" x2="360" y2="260"/>${Array.from({ length: 12 }, (_, i) => `<line class="st2" x1="362" y1="${28 + i * 20}" x2="376" y2="${18 + i * 20}"/>`).join("")}</g>
+  <g data-k="sursa"><circle cx="250" cy="100" r="9" fill="#f59e0b"/><text class="tx" x="244" y="82" text-anchor="end">S</text></g>
+  <g data-k="raze">${rz("op", 250, 100, 360, 60)}${rz("op", 250, 100, 360, 170)}</g>
+  <g data-k="refl">${rz("op", 360, 60, 228, 12)}${rz("op", 360, 170, 228, 254)}</g>
+  <g data-k="prel">${prel(360, 60, 470, 100)}${prel(360, 170, 470, 100)}<circle class="fl-k" cx="470" cy="100" r="5" style="opacity:.6"/><text class="tx" x="482" y="92">S<tspan dy="6" font-size="13">1</tspan></text></g>
+  <g data-k="dist"><line class="st2 dash" x1="250" y1="100" x2="470" y2="100"/>${cota(250, 360, 128, "d")}${cota(360, 470, 128, "d")}</g></svg>`;
+
+/* 1.2 Refracția la trecerea din aer în sticlă */
+F.refractie = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="La trecerea din aer în sticlă raza se apropie de perpendiculară: unghiul de refracție este mai mic decât unghiul de incidență">${def("rr")}
+  <g data-k="medii"><rect x="80" y="150" width="560" height="125" class="fl-c" style="opacity:.8"/><line class="st1" style="stroke-width:2.5" x1="80" y1="150" x2="640" y2="150"/><text class="tx sm" x="100" y="128">aer</text><text class="tx sm" x="100" y="180">sticlă</text><text class="tx" x="70" y="156" text-anchor="end">M</text><text class="tx" x="650" y="156">N</text></g>
+  <g data-k="norm">${norm(360, 30, 275)}<text class="tx" x="368" y="36">H</text><text class="tx" x="348" y="170" text-anchor="end">O</text></g>
+  <g data-k="inc">${rz("rr", 229.8, 40.7, 360, 150)}<text class="tx" x="220" y="38" text-anchor="end">A</text></g>
+  <g data-k="refr">${rz("rr", 360, 150, 422.2, 264.2)}<text class="tx" x="430" y="262">C</text></g>
+  <g data-k="refl">${rz("rr", 360, 150, 457.7, 68, "st5 dash")}</g>
+  <g data-k="alfa">${arcU(360, 150, 46, -140, -90)}${lblU(360, 150, 64, -115, "α")}</g>
+  <g data-k="gama">${arcU(360, 150, 50, 61.4, 90)}${lblU(360, 150, 68, 75.7, "γ")}</g></svg>`;
+
+/* 1.2 Reflexia totală: unghiul-limită */
+F.reflexieTotala = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Razele care vin din apă spre aer: la unghiul-limită raza refractată merge de-a lungul suprafeței, iar la unghiuri mai mari lumina se reflectă total">${def("rt")}
+  <g data-k="medii"><rect x="40" y="110" width="670" height="165" fill="#5ab4e6" style="opacity:.22"/><line class="st1" style="stroke-width:2.5" x1="40" y1="110" x2="710" y2="110"/><text class="tx sm" x="56" y="90">aer</text><text class="tx sm" x="56" y="140">apă</text></g>
+  <g data-k="sursa"><circle cx="300" cy="250" r="9" fill="#f59e0b"/><text class="tx" x="284" y="258" text-anchor="end">S</text></g>
+  <g data-k="r1">${rz("rt", 300, 250, 365.3, 110)}${rz("rt", 365.3, 110, 421.5, 27.3)}</g>
+  <g data-k="r2">${rz("rt", 300, 250, 459.6, 110)}${rz("rt", 459.6, 106, 548, 106)}${norm(459.6, 40, 200)}${arcU(459.6, 110, 34, 90, 138.7)}${lblU(459.6, 110, 54, 104, "α<tspan dy='6' font-size='13'>0</tspan>")}</g>
+  <g data-k="r3">${rz("rt", 300, 250, 600.2, 110)}${rz("rt", 600.2, 110, 700, 157)}</g></svg>`;
+
+/* 1.3 Lentila convergentă și lentila divergentă */
+F.lentile = () => {
+  const yc = 140, ya = [80, 110, 170, 200], yb = [110, 125, 155, 170];
+  const conv = ya.map((y) => rz("le", 40, y, 180, y) + rz("le", 180, y, 330, (140 + (y - 140) * (1 - 150 / 90)).toFixed(1))).join("");
+  const div = yb.map((y) => rz("le", 390, y, 520, y) + rz("le", 520, y, 690, (140 + (y - 140) * (260 / 90)).toFixed(1)) + prel(520, y, 430, 140)).join("");
+  return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Lentila convergentă strânge razele paralele în focarul ei; lentila divergentă le împrăștie, iar prelungirile lor trec prin focarul virtual">${def("le")}
+  <g data-k="conv">${axa(30, 340, yc)}${conv}${lentila(180, yc, 90, true)}<text class="tx sm" x="180" y="255" text-anchor="middle">lentila convergentă</text></g>
+  <g data-k="fc">${pf(270, yc, "F")}${pf(90, yc, "F")}<text class="tx sm" x="196" y="134">O</text></g>
+  <g data-k="div">${axa(380, 700, yc)}${div}${lentila(520, yc, 90, false)}<text class="tx sm" x="520" y="255" text-anchor="middle">lentila divergentă</text></g>
+  <g data-k="fd">${pf(430, yc, "F", -12)}${pf(610, yc, "F", -12)}</g></svg>`;
+};
+
+/* 1.4 Construcția imaginii în lentila convergentă (F < d < 2F) */
+F.imagineLentila = () => `<svg viewBox="0 0 720 290" class="ilus" role="img" aria-label="Obiectul AB aflat între F și 2F dă o imagine reală, răsturnată și mărită A1B1; d și f sunt distanțele obiectului și imaginii până la lentilă">${def("il")}
+  ${axa(40, 690, 140)}${lentila(300, 140, 125, true)}${pf(200, 140, "F")}${pf(400, 140, "F")}${pf(100, 140, "2F")}${pf(500, 140, "2F")}<text class="tx sm" x="318" y="134">O</text>
+  <g data-k="obj">${obiect("il", 150, 140, 82)}<text class="tx" x="150" y="162" text-anchor="middle">A</text><text class="tx" x="138" y="80" text-anchor="end">B</text><text class="tx it" x="132" y="122" text-anchor="end">h</text></g>
+  <g data-k="r1">${rz("il", 150, 80, 300, 80)}${rz("il", 300, 80, 600, 260)}</g>
+  <g data-k="r2">${rz("il", 150, 80, 300, 140)}${rz("il", 300, 140, 600, 260)}</g>
+  <g data-k="r3">${rz("il", 150, 80, 300, 260)}${rz("il", 300, 260, 600, 260)}</g>
+  <g data-k="img">${obiect("il", 600, 140, 254, "st4", "b")}<text class="tx" x="606" y="132">A<tspan dy="6" font-size="13">1</tspan></text><text class="tx" x="612" y="276">B<tspan dy="6" font-size="13">1</tspan></text><text class="tx it" x="618" y="206">H</text></g>
+  <g data-k="cd">${cota(150, 300, 214, "d")}</g>
+  <g data-k="cf">${cota(300, 600, 34, "f")}</g></svg>`;
+
+/* 1.5 Oglinda concavă și oglinda convexă */
+F.oglinziSferice = () => {
+  const arc = (cx, a1, a2) => { let d = ""; for (let a = a1; a <= a2 + 1e-9; a += 2) { const t = a * Math.PI / 180; d += (a === a1 ? "M" : "L") + (cx + 180 * Math.cos(t)).toFixed(1) + " " + (140 + 180 * Math.sin(t)).toFixed(1); } return `<path class="st1" style="fill:none;stroke-width:4" d="${d}"/>`; };
+  const conc = [95, 115, 165, 185].map((y) => { const x = (120 + Math.sqrt(180 * 180 - (y - 140) ** 2)).toFixed(1); const xe = 150, ye = (140 + (y - 140) * (xe - 210) / (x - 210)).toFixed(1); return rz("os", 30, y, x, y) + rz("os", x, y, xe, ye); }).join("");
+  const conv = [110, 125, 155, 170].map((y) => { const x = (620 - Math.sqrt(180 * 180 - (y - 140) ** 2)).toFixed(1); const ye = (140 + (y - 140) * (530 - 370) / (530 - x)).toFixed(1); return rz("os", 370, y, x, y) + rz("os", x, y, 370, ye) + prel(x, y, 530, 140); }).join("");
+  return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Oglinda concavă adună razele paralele în focarul real F; oglinda convexă le împrăștie, iar prelungirile lor trec prin focarul virtual">${def("os")}
+  <g data-k="conc">${axa(20, 320, 140)}${arc(120, -36, 36)}${conc}<text class="tx sm" x="250" y="268" text-anchor="middle">oglinda concavă</text></g>
+  <g data-k="fconc">${pf(210, 140, "F")}${pf(120, 140, "O")}${pf(300, 140, "V")}</g>
+  <g data-k="conv">${axa(360, 700, 140)}${arc(620, 146, 214)}${conv}<text class="tx sm" x="470" y="268" text-anchor="middle">oglinda convexă</text></g>
+  <g data-k="fconv">${pf(530, 140, "F", -12)}${pf(620, 140, "O", -12)}${pf(440, 140, "V", 22)}</g></svg>`;
+};
+
+/* 1.6 Lupa: imaginea virtuală, dreaptă și mărită */
+F.lupa = () => `<svg viewBox="0 0 720 290" class="ilus" role="img" aria-label="Obiectul AB este între lupă și focarul ei; ochiul vede imaginea A1B1 virtuală, dreaptă și mărită">${def("lu")}
+  ${axa(120, 640, 160)}${lentila(360, 160, 110, true)}${pf(260, 160, "F")}${pf(460, 160, "F")}<text class="tx sm" x="376" y="154">O</text>
+  <g data-k="obj">${obiect("lu", 300, 160, 112)}<text class="tx" x="300" y="182" text-anchor="middle">A</text><text class="tx" x="290" y="108" text-anchor="end">B</text></g>
+  <g data-k="r1">${rz("lu", 300, 110, 360, 110)}${rz("lu", 360, 110, 560, 210)}${prel(360, 110, 210, 35)}</g>
+  <g data-k="r2">${rz("lu", 300, 110, 360, 160)}${rz("lu", 360, 160, 480, 260)}${prel(360, 160, 210, 35)}</g>
+  <g data-k="img"><line class="st4 dash" style="stroke-width:3" x1="210" y1="160" x2="210" y2="42"/><polygon points="210,32 203,46 217,46" class="mk4" style="opacity:.8"/><text class="tx" x="210" y="182" text-anchor="middle">A<tspan dy="6" font-size="13">1</tspan></text><text class="tx" x="198" y="32" text-anchor="end">B<tspan dy="6" font-size="13">1</tspan></text></g>
+  <g data-k="ochi"><path class="st1" style="fill:none;stroke-width:2.5" d="M600 196 Q630 176 660 196 Q630 216 600 196z"/><circle class="fl-k" cx="630" cy="196" r="6"/><text class="tx sm" x="630" y="236" text-anchor="middle">ochiul</text></g></svg>`;
+
+/* 1.7 Structura ochiului */
+F.ochi = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Secțiunea ochiului: corneea, irisul cu pupila, cristalinul, mușchii, umoarea sticloasă, retina și nervul optic">${def("oc")}
+  <g data-k="scl"><circle cx="360" cy="150" r="115" class="fl-w" style="stroke-width:3"/></g>
+  <g data-k="umoare"><circle cx="372" cy="150" r="100" fill="#5ab4e6" style="opacity:.12"/></g>
+  <g data-k="retina"><path style="fill:none;stroke:#e0571a;stroke-width:6;opacity:.75" d="M${(360 + 112 * Math.cos(-1.1)).toFixed(1)} ${(150 + 112 * Math.sin(-1.1)).toFixed(1)} A112 112 0 0 1 ${(360 + 112 * Math.cos(1.1)).toFixed(1)} ${(150 + 112 * Math.sin(1.1)).toFixed(1)}"/></g>
+  <g data-k="nerv"><path class="fl-y" style="opacity:.85" d="M470 132 L560 120 L560 180 L470 168z"/></g>
+  <g data-k="cornee"><path style="fill:none;stroke:var(--c4);stroke-width:4" d="M262 92 Q214 150 262 208"/></g>
+  <g data-k="iris"><line style="stroke:#7a5230;stroke-width:7" x1="272" y1="92" x2="272" y2="128"/><line style="stroke:#7a5230;stroke-width:7" x1="272" y1="172" x2="272" y2="208"/></g>
+  <g data-k="cristalin"><ellipse cx="292" cy="150" rx="17" ry="44" class="fl-c" style="stroke:var(--c4);stroke-width:2"/></g>
+  <g data-k="muschi"><line class="st2" style="stroke-width:3" x1="292" y1="106" x2="300" y2="62"/><line class="st2" style="stroke-width:3" x1="292" y1="194" x2="300" y2="238"/></g>
+  <g data-k="raze">${rz("oc", 60, 110, 272, 125)}${rz("oc", 272, 125, 474, 150)}${rz("oc", 60, 190, 272, 175)}${rz("oc", 272, 175, 474, 150)}</g></svg>`;
+
+/* 1.7 Miopia și hipermetropia, corectate cu ochelari (pe pași) */
+F.defecte = () => {
+  const ochi = (cx) => `<circle cx="${cx}" cy="140" r="72" class="fl-w"/><path style="fill:none;stroke:#e0571a;stroke-width:5;opacity:.75" d="M${cx + 40} ${140 - 60} A72 72 0 0 1 ${cx + 40} ${140 + 60}"/><ellipse cx="${cx - 52}" cy="140" rx="10" ry="30" class="fl-c" style="stroke:var(--c4);stroke-width:2"/>`;
+  const dr = (pts) => pts.slice(1).map((q, i) => rz("dv", pts[i][0], pts[i][1], q[0], q[1], "st5", i === 0)).join("");
+  const sim = (pts) => dr(pts) + dr(pts.map(([x, y]) => [x, 280 - y]));
+  return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="La miopie imaginea se formează în fața retinei și se corectează cu lentile divergente; la hipermetropie se formează în spatele retinei și se corectează cu lentile convergente">${def("dv")}
+  <g data-k="ochiM">${ochi(200)}<text class="tx sm" x="200" y="238" text-anchor="middle">miopie</text></g>
+  <g data-k="razeM">${sim([[10, 112], [148, 112], [222, 140]])}<circle class="fl-k" cx="222" cy="140" r="4"/></g>
+  <g data-k="corM">${lentila(48, 140, 44, false)}${sim([[10, 120], [48, 120], [148, 110], [272, 140]])}<circle class="fl-k" cx="272" cy="140" r="4"/><text class="tx sm c4" x="8" y="206">lentilă divergentă</text></g>
+  <g data-k="ochiH">${ochi(560)}<text class="tx sm" x="560" y="238" text-anchor="middle">hipermetropie</text></g>
+  <g data-k="razeH">${sim([[370, 112], [508, 112], [632, 135]])}${prel(632, 135, 660, 140)}${prel(632, 145, 660, 140)}<circle class="fl-k" cx="660" cy="140" r="4"/></g>
+  <g data-k="corH">${lentila(408, 140, 44, true)}${sim([[370, 108], [408, 108], [508, 120], [632, 140]])}<circle class="fl-k" cx="632" cy="140" r="4"/><text class="tx sm c4" x="408" y="206" text-anchor="middle">lentilă convergentă</text></g></svg>`;
+};
+
+/* 1.8 Dispersia luminii albe în prismă */
+F.prisma = () => {
+  const COL = ["#e53935", "#fb8c00", "#fdd835", "#43a047", "#29b6f6", "#3949ab", "#8e24aa"];
+  const fan = COL.map((c, i) => `<line x1="385" y1="149" x2="668" y2="${(112 + i * 15).toFixed(1)}" style="stroke:${c};stroke-width:4;opacity:.9"/>`).join("");
+  return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Prisma descompune lumina albă în spectru: roșul se abate cel mai puțin, violetul cel mai mult">${def("pr")}
+  <g data-k="alb"><line x1="40" y1="176" x2="270" y2="158" style="stroke:#c9d1dc;stroke-width:6"/><text class="tx sm" x="60" y="206">lumină albă</text></g>
+  <g data-k="prisma"><polygon points="330,50 230,230 430,230" class="fl-c" style="stroke:var(--s1);stroke-width:2.5;opacity:.85"/><line x1="270" y1="158" x2="385" y2="149" style="stroke:#c9d1dc;stroke-width:5"/><text class="tx" x="330" y="40" text-anchor="middle">A</text><text class="tx" x="220" y="248" text-anchor="middle">B</text><text class="tx" x="440" y="248" text-anchor="middle">C</text></g>
+  <g data-k="spectru">${fan}<rect x="668" y="100" width="12" height="120" class="fl-k" style="opacity:.8"/><text class="tx sm" x="674" y="240" text-anchor="middle">ecran</text></g>
+  <g data-k="rosu"><text class="tx sm" x="650" y="104" text-anchor="end" style="fill:#e53935">roșu</text></g>
+  <g data-k="violet"><text class="tx sm" x="650" y="222" text-anchor="end" style="fill:#8e24aa">violet</text></g></svg>`;
+};
 
 })();

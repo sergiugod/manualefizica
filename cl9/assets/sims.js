@@ -272,7 +272,7 @@ S.hero = (c) => {
     sageata(x, qx, qy, qx + 46 * Math.sin(b), qy - 46 * Math.cos(b), cy, 3);
     sageata(x, qx, qy, qx + (CX - qx) * 0.55, qy + (CY - qy) * 0.55, "#ffd166", 3);
     x.fillStyle = "rgba(255,255,255,.82)"; x.font = "600 15px Inter, sans-serif"; x.textAlign = "left";
-    x.fillText("câmpul gravitațional", 70, 262); x.fillText("câmpul electric", 440, 60); x.fillText("câmpul magnetic", 300, 470);
+    x.fillText(window.I18N.T("câmpul gravitațional"), 70, 262); x.fillText(window.I18N.T("câmpul electric"), 440, 60); x.fillText(window.I18N.T("câmpul magnetic"), 300, 470);
   };
   if (redus()) { t = 0.8; desen(); return null; }
   return bucla(c, (dt) => { t += dt; desen(); });
@@ -1192,6 +1192,343 @@ S.arta = (c, tip, k) => {
   else if (tip === "fisiune") { disc(x, 30, 90, 6, "#d6deea"); linie(x, 40, 90, 90, 90, sl, 2); sfera(x, 120, 90, 26, "#9fd0ff", "#1d5fd0"); sfera(x, 230, 50, 18, "#ff9b8f", "#c7362b"); sfera(x, 230, 132, 16, "#ff9b8f", "#c7362b"); [[290, 80], [296, 100], [284, 120]].forEach(([a, b]) => disc(x, a, b, 5, "#d6deea")); }
   else if (tip === "fuziune") { sfera(x, 160, 90, 44, "#fff3b0", "#f59e0b"); sfera(x, 80, 60, 10, "#ff9b8f", "#c7362b"); sfera(x, 80, 120, 10, "#ff9b8f", "#c7362b"); linie(x, 92, 64, 120, 78, sl, 2); linie(x, 92, 116, 120, 102, sl, 2); disc(x, 262, 90, 6, "#d6deea"); }
   else if (tip === "protectie") { disc(x, 40, 90, 12, "#ffd166"); x.fillStyle = "#f3efe0"; x.fillRect(110, 30, 5, 120); x.fillStyle = "#c9d1dc"; x.fillRect(180, 30, 10, 120); x.fillStyle = "#55607a"; x.fillRect(250, 30, 28, 120); linie(x, 52, 60, 108, 60, or, 3); linie(x, 52, 90, 178, 90, cy, 3); linie(x, 52, 120, 248, 120, ve, 3); }
+  return null;
+};
+
+/* ===== Simulările capitolului I „Optica geometrică” (clasa a IX-a) ===== */
+const TR = (s) => (window.I18N ? window.I18N.t(s) : s);
+const RAD = Math.PI / 180, GR = (r) => r / RAD;
+const RAZA = "#ffd166", RAZA2 = "rgba(255,209,102,.45)";
+/* rază cu săgeată la mijloc */
+function raza(x, x1, y1, x2, y2, col = RAZA, w = 3, punctat = false) {
+  linie(x, x1, y1, x2, y2, col, w, punctat);
+  if (punctat) return;
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, a = Math.atan2(y2 - y1, x2 - x1);
+  x.fillStyle = col; x.beginPath(); x.moveTo(mx + 8 * Math.cos(a), my + 8 * Math.sin(a));
+  x.lineTo(mx - 6 * Math.cos(a) + 5 * Math.sin(a), my - 6 * Math.sin(a) - 5 * Math.cos(a)); x.lineTo(mx - 6 * Math.cos(a) - 5 * Math.sin(a), my - 6 * Math.sin(a) + 5 * Math.cos(a)); x.fill();
+}
+function arcG(x, cx, cy, r, a1, a2, col) { x.save(); x.strokeStyle = col; x.lineWidth = 1.8; x.beginPath(); x.arc(cx, cy, r, a1, a2); x.stroke(); x.restore(); }
+/* lentilă desenată pe pânză */
+function lentilaC(x, cx, cy, h, conv, C) {
+  x.save(); x.fillStyle = "rgba(126,224,245,.22)"; x.strokeStyle = C.sky; x.lineWidth = 2; x.beginPath();
+  if (conv) { x.moveTo(cx, cy - h); x.quadraticCurveTo(cx + 26, cy, cx, cy + h); x.quadraticCurveTo(cx - 26, cy, cx, cy - h); }
+  else { x.moveTo(cx - 12, cy - h); x.lineTo(cx + 12, cy - h); x.quadraticCurveTo(cx - 6, cy, cx + 12, cy + h); x.lineTo(cx - 12, cy + h); x.quadraticCurveTo(cx + 6, cy, cx - 12, cy - h); }
+  x.closePath(); x.fill(); x.stroke(); x.restore();
+}
+function sagObiect(x, px, y0, y1, col, w = 4, punctat = false) {
+  if (Math.abs(y1 - y0) < 2) return;
+  linie(x, px, y0, px, y1, col, w, punctat);
+  const s = Math.sign(y1 - y0); x.fillStyle = col; x.beginPath(); x.moveTo(px, y1 + s * 2); x.lineTo(px - 7, y1 - s * 11); x.lineTo(px + 7, y1 - s * 11); x.fill();
+}
+/* prelungește segmentul (x1,y1)→(x2,y2) până iese din dreptunghiul [0,W]×[0,H] */
+function pana(x1, y1, x2, y2, W, H) {
+  const dx = x2 - x1, dy = y2 - y1; let t = 1e4;
+  if (dx > 0) t = Math.min(t, (W - x1) / dx); if (dx < 0) t = Math.min(t, -x1 / dx);
+  if (dy > 0) t = Math.min(t, (H - y1) / dy); if (dy < 0) t = Math.min(t, -y1 / dy);
+  return [x1 + dx * t, y1 + dy * t];
+}
+const caract = (real, rast, b) => [TR(real ? "reală" : "virtuală"), TR(rast ? "răsturnată" : "dreaptă"), TR(Math.abs(b - 1) < 0.02 ? "egală cu obiectul" : b > 1 ? "mărită" : "micșorată")].join(", ");
+
+/* Încheierea unei lucrări de laborator: rezultatul, concluzia și salvarea (marchează lucrarea ca realizată) */
+const LABST = (id) => (window.FIZ8 ? window.FIZ8.lab(id) : {});
+function incheiere(zona, st, rezHtml, extra) {
+  zona.innerHTML = `<div class="box ret"><h4>Rezultatul</h4>${rezHtml}
+    <label><b>Concluzia ta</b> (ce ai determinat și ce ar putea face rezultatul mai precis)</label><textarea data-k="co">${(st.concluzie || "").replace(/</g, "&lt;")}</textarea>
+    <div class="acts"><button class="btn warm" data-k="sv">Salvează lucrarea</button><span data-k="sm" class="small">${st.gata ? "Lucrarea este salvată ca realizată." : ""}</span></div></div>`;
+  const b = (k) => zona.querySelector(`[data-k="${k}"]`);
+  b("co").oninput = (e) => { st.concluzie = e.target.value; };
+  b("sv").onclick = () => {
+    if ((st.concluzie || "").trim().length < 15) { b("sm").textContent = "Scrie mai întâi o concluzie de cel puțin o propoziție."; return; }
+    st.gata = true; if (window.FIZ8) window.FIZ8.salveaza();
+    b("sm").textContent = window.FIZ8 && window.FIZ8.prof() ? "În regimul profesor lucrarea nu se salvează." : "Lucrarea este salvată ca realizată.";
+    extra && extra.gata && extra.gata();
+  };
+}
+
+/* ---------- 1.1 Legile reflexiei ---------- */
+S.reflexie = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: legile reflexiei");
+  indemn(box, "Mută glisorul ca să schimbi unghiul de incidență. Raza reflectată face mereu cu perpendiculara același unghi ca raza incidentă.");
+  const P = panza(box, 640, 300, "O rază de lumină cade pe o oglindă plană și se reflectă");
+  const ctl = controale(box, rng("a", "Unghiul de incidență α, °", 0, 85, 1, 40));
+  const r = afisaj(box, [["a", "Unghiul de incidență α"], ["b", "Unghiul de reflexie β"], ["ab", "Unghiul dintre raze"]]);
+  const A = ctl.querySelector('[data-k="a"]');
+  return bucla(P.c, () => {
+    const a = +A.value, x = P.x, O = [320, 250], L = 210;
+    x.clearRect(0, 0, 640, 300);
+    x.fillStyle = "rgba(190,210,255,.15)"; x.fillRect(90, 250, 460, 14); linie(x, 90, 250, 550, 250, C.ink, 4);
+    for (let i = 0; i < 23; i++) linie(x, 96 + i * 20, 264, 86 + i * 20, 280, C.line, 1.5);
+    linie(x, O[0], O[1], O[0], 30, C.muted, 1.5, true);
+    const Sr = [O[0] - L * Math.sin(a * RAD), O[1] - L * Math.cos(a * RAD)], B = [O[0] + L * Math.sin(a * RAD), O[1] - L * Math.cos(a * RAD)];
+    cutieR(x, Sr[0] - 14, Sr[1] - 9, 28, 18, 4, "#5b6b8c", null);
+    raza(x, Sr[0], Sr[1], O[0], O[1]); raza(x, O[0], O[1], B[0], B[1]);
+    if (a > 0) { arcG(x, O[0], O[1], 48, -Math.PI / 2 - a * RAD, -Math.PI / 2, C.acc); arcG(x, O[0], O[1], 56, -Math.PI / 2, -Math.PI / 2 + a * RAD, C.sky); }
+    text(x, "α", O[0] - 70 * Math.sin(a * RAD / 2), O[1] - 70 * Math.cos(a * RAD / 2) + 5, C.acc, "center", "italic 700 20px 'Times New Roman', serif");
+    text(x, "β", O[0] + 76 * Math.sin(a * RAD / 2), O[1] - 76 * Math.cos(a * RAD / 2) + 5, C.sky, "center", "italic 700 20px 'Times New Roman', serif");
+    ctl.querySelector('[data-v="a"]').textContent = a + "°";
+    r.a.textContent = a + "°"; r.b.textContent = a + "°"; r.ab.textContent = 2 * a + "°";
+  });
+};
+
+/* ---------- 1.2 Refracția și reflexia totală ---------- */
+const MEDII = [["aer", 1.00], ["apă", 1.33], ["gheață", 1.31], ["sticlă", 1.60], ["diamant", 2.42]];
+function simRefractie(el, lab, extra) {
+  const C = culori(), box = cutie(el, lab ? "Laborator virtual: indicele de refracție al sticlei" : "Simulare: refracția luminii și reflexia totală");
+  indemn(box, lab ? "Mută glisorul, citește unghiurile pe raportor și apasă „Notează măsurarea”. Fă cel puțin trei măsurări și compară valorile lui n." : "Alege cele două medii și unghiul de incidență. Când lumina trece într-un mediu mai puțin dens optic, la unghiuri mari ea se reflectă total.");
+  const P = panza(box, 640, 320, "O rază de lumină trece prin suprafața de separare a două medii");
+  const opt = (v) => MEDII.map(([n, k], i) => `<option value="${i}"${i === v ? " selected" : ""}>${n} (n = ${fx(k, 2)})</option>`).join("");
+  const ctl = controale(box, (lab ? "" : `<label>Mediul de sus <select class="inp" data-k="m1">${opt(0)}</select></label><label>Mediul de jos <select class="inp" data-k="m2">${opt(3)}</select></label>`) + rng("a", "Unghiul de incidență α, °", 0, 89, 1, 40) + (lab ? `<button class="btn" data-k="nt">Notează măsurarea</button><button class="btn alt" data-k="sterge">Șterge tabelul</button>` : ""));
+  const r = afisaj(box, lab ? [["a", "Unghiul de incidență α"], ["g", "Unghiul de refracție γ"], ["n", "sin α / sin γ"], ["m", "Media lui n"]] : [["a", "Unghiul de incidență α"], ["g", "Unghiul de refracție γ"], ["n", "Indicele relativ n₂₁"], ["l", "Unghiul-limită α₀"], ["t", "Reflexie totală"]]);
+  const stL = lab ? LABST("refractieLab") : {}; stL.rows = stL.rows || [];
+  let tab = null, zona = null; const rows = stL.rows;
+  if (lab) { tab = document.createElement("div"); box.appendChild(tab); zona = document.createElement("div"); box.appendChild(zona); }
+  const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  const st = { g: null };
+  if (lab) {
+    q("nt").onclick = () => { if (st.g == null || +q("a").value === 0) return; const a = +q("a").value; if (rows.some((r) => r[0] === a)) return; rows.push([a, +st.g.toFixed(1)]); if (window.FIZ8) window.FIZ8.salveaza(); deseneazaTab(); };
+    q("sterge").onclick = () => { rows.length = 0; stL.gata = false; if (window.FIZ8) window.FIZ8.salveaza(); deseneazaTab(); };
+  }
+  function deseneazaTab() {
+    const nM = rows.length ? rows.reduce((s2, [a1, g1]) => s2 + Math.sin(a1 * RAD) / Math.sin(g1 * RAD), 0) / rows.length : 0;
+    if (rows.length >= 3) incheiere(zona, stL, `<p><b>${TR("Indicele de refracție al sticlei")}: <i>n</i> ≈ ${fx(nM, 2)}</b></p>`, extra); else zona.innerHTML = `<p class="small muted">${TR("Fă cel puțin trei măsurări cu unghiuri de incidență diferite.")}</p>`;
+    tab.innerHTML = rows.length ? `<table class="tab"><tr><th>α</th><th>γ</th><th>sin α</th><th>sin γ</th><th>n</th></tr>${rows.map(([a, g]) => `<tr><td>${a}°</td><td>${fx(g, 1)}°</td><td>${fx(Math.sin(a * RAD), 3)}</td><td>${fx(Math.sin(g * RAD), 3)}</td><td>${fx(Math.sin(a * RAD) / Math.sin(g * RAD), 2)}</td></tr>`).join("")}</table>` : "";
+  }
+  if (lab) deseneazaTab();
+  return bucla(P.c, () => {
+    const n1 = lab ? 1 : MEDII[+q("m1").value][1], n2 = lab ? 1.6 : MEDII[+q("m2").value][1], a = +q("a").value;
+    const x = P.x, O = [320, 160], L = 150; x.clearRect(0, 0, 640, 320);
+    const dens = (n) => `rgba(90,180,230,${(0.06 + (n - 1) * 0.22).toFixed(2)})`;
+    x.fillStyle = dens(n1); x.fillRect(0, 0, 640, 160); x.fillStyle = dens(n2); x.fillRect(0, 160, 640, 160);
+    linie(x, 0, 160, 640, 160, C.ink, 2);
+    text(x, lab ? TR("aer") : TR(MEDII[+q("m1").value][0]), 14, 24, C.muted); text(x, lab ? TR("sticlă") : TR(MEDII[+q("m2").value][0]), 14, 306, C.muted);
+    /* raportorul */
+    x.save(); x.strokeStyle = "rgba(190,210,255,.25)"; x.lineWidth = 1; x.beginPath(); x.arc(O[0], O[1], 130, 0, PI2); x.stroke();
+    for (let g = 0; g < 360; g += 10) { const c = Math.cos(g * RAD), s = Math.sin(g * RAD); linie(x, O[0] + 124 * c, O[1] + 124 * s, O[0] + 130 * c, O[1] + 130 * s, "rgba(190,210,255,.35)", 1); }
+    x.restore();
+    linie(x, O[0], 20, O[0], 300, C.muted, 1.5, true);
+    const Sr = [O[0] - L * Math.sin(a * RAD), O[1] - L * Math.cos(a * RAD)];
+    raza(x, Sr[0], Sr[1], O[0], O[1]);
+    const sg = n1 / n2 * Math.sin(a * RAD), tot = sg > 1;
+    const Rf = [O[0] + L * Math.sin(a * RAD), O[1] - L * Math.cos(a * RAD)];
+    raza(x, O[0], O[1], Rf[0], Rf[1], tot ? RAZA : RAZA2, tot ? 3 : 2);
+    let g = null;
+    if (!tot) { g = GR(Math.asin(sg)); const T2 = [O[0] + L * Math.sin(g * RAD), O[1] + L * Math.cos(g * RAD)]; raza(x, O[0], O[1], T2[0], T2[1]); if (g > 0.5) arcG(x, O[0], O[1], 52, Math.PI / 2 - g * RAD, Math.PI / 2, C.sky); text(x, "γ", O[0] + 72 * Math.sin(g * RAD / 2), O[1] + 72 * Math.cos(g * RAD / 2) + 6, C.sky, "center", "italic 700 20px 'Times New Roman', serif"); }
+    if (a > 0) arcG(x, O[0], O[1], 46, -Math.PI / 2 - a * RAD, -Math.PI / 2, C.acc);
+    text(x, "α", O[0] - 66 * Math.sin(a * RAD / 2), O[1] - 66 * Math.cos(a * RAD / 2) + 6, C.acc, "center", "italic 700 20px 'Times New Roman', serif");
+    if (tot) text(x, TR("reflexie totală"), 620, 150, C.acc, "right", "700 15px Inter, sans-serif");
+    st.g = g;
+    ctl.querySelector('[data-v="a"]').textContent = a + "°";
+    r.a.textContent = a + "°"; r.g.textContent = g == null ? "—" : fx(g, 1) + "°";
+    if (lab) {
+      r.n.textContent = g && a ? fx(Math.sin(a * RAD) / Math.sin(g * RAD), 2) : "—";
+      r.m.textContent = rows.length ? fx(rows.reduce((s, [a1, g1]) => s + Math.sin(a1 * RAD) / Math.sin(g1 * RAD), 0) / rows.length, 2) + " (" + rows.length + ")" : "—";
+    } else {
+      r.n.textContent = fx(n2 / n1, 2);
+      r.l.textContent = n1 > n2 ? fx(GR(Math.asin(n2 / n1)), 1) + "°" : TR("nu există");
+      r.t.textContent = TR(tot ? "da" : "nu");
+    }
+  });
+}
+S.refractie = (el) => simRefractie(el, false);
+S.refractieLab = (el, extra) => simRefractie(el, true, extra);
+
+/* ---------- 1.3–1.4 Imaginea în lentilă ---------- */
+function simLentila(el, lab, extra) {
+  const C = culori(), box = cutie(el, lab ? "Laborator virtual: distanța focală a lentilei convergente" : "Simulare: imaginea dată de o lentilă");
+  indemn(box, lab ? "Alege distanța de la obiect la lentilă, apoi mută ecranul până când imaginea devine clară. Notează d și f și calculează F. Distanța focală a lentilei nu este cunoscută dinainte." : "Mută obiectul și urmărește cele trei raze principale. Când obiectul trece de focar, imaginea reală devine virtuală.");
+  const P = panza(box, 640, 300, "Un obiect în fața unei lentile, razele principale și imaginea lui");
+  const FL = lab ? [8, 10, 12, 15][Math.floor(Math.random() * 4)] : 10;
+  const ctl = controale(box, (lab ? "" : `<label>Lentila <select class="inp" data-k="tip"><option value="1">convergentă</option><option value="0">divergentă</option></select></label>${rng("F", "Distanța focală F, cm", 5, 15, 1, 10)}`) + rng("d", "Distanța obiectului d, cm", lab ? 20 : 2, lab ? 40 : 30, lab ? 1 : 0.5, lab ? 25 : 15) + (lab ? rng("e", "Distanța ecranului, cm", 10, 60, 0.5, 30) + `<button class="btn" data-k="nt">Notează măsurarea</button>` : ""));
+  const r = afisaj(box, lab ? [["d", "d"], ["e", "Distanța ecranului"], ["c", "Imaginea pe ecran"], ["F", "F = d·f/(d + f)"]] : [["d", "Distanța obiectului d"], ["f", "Distanța imaginii f"], ["b", "Mărirea liniară β"], ["D", "Puterea optică D"], ["i", "Imaginea"]]);
+  const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  const stL = lab ? LABST("lentilaLab") : {}; stL.rows = stL.rows || [];
+  let tab = null, zona = null; const rows = stL.rows, ultim = { clar: false };
+  const deseneaza = () => { if (!rows.length) { tab.innerHTML = ""; zona.innerHTML = ""; return; } tab.innerHTML = `<table class="tab"><tr><th>d, cm</th><th>f, cm</th><th>F, cm</th></tr>${rows.map(([a, b]) => `<tr><td>${fx(a, 1)}</td><td>${fx(b, 1)}</td><td>${fx(a * b / (a + b), 1)}</td></tr>`).join("")}</table>`;
+    const Fm = rows.reduce((s2, [a, b]) => s2 + a * b / (a + b), 0) / rows.length;
+    if (rows.length >= 3) incheiere(zona, stL, `<p><b>${TR("Distanța focală a lentilei")}: <i>F</i> ≈ ${fx(Fm, 1)} cm; <i>D</i> ≈ ${fx(100 / Fm, 1)} ${TR("dioptrii")}</b></p>`, extra); else zona.innerHTML = `<p class="small muted">${TR("Fă cel puțin trei măsurări cu distanțe diferite ale obiectului.")}</p>`; };
+  if (lab) { tab = document.createElement("div"); box.appendChild(tab); zona = document.createElement("div"); box.appendChild(zona);
+    q("nt").onclick = () => { const d = +q("d").value, e = +q("e").value; if (!ultim.clar) { zona.innerHTML = `<p class="small muted">${TR("Imaginea nu este clară. Mută ecranul până când imaginea devine clară.")}</p>`; return; } if (rows.some((r) => r[0] === d)) return; rows.push([d, e]); if (window.FIZ8) window.FIZ8.salveaza(); deseneaza(); };
+    deseneaza(); }
+  const K = lab ? 5 : 10, O = [lab ? 240 : 330, 150], h = lab ? 8 : 4;   // scara desenului: px într-un cm; înălțimea obiectului, cm
+  return bucla(P.c, () => {
+    const conv = lab ? true : q("tip").value === "1", F = lab ? FL : +q("F").value, Fs = conv ? F : -F, d = +q("d").value;
+    const x = P.x; x.clearRect(0, 0, 640, 300);
+    linie(x, 0, O[1], 640, O[1], C.line, 1.5);
+    lentilaC(x, O[0], O[1], 120, conv, C);
+    if (!lab) [-2, -1, 1, 2].forEach((k) => { const px = O[0] + k * F * K; disc(x, px, O[1], 3.5, C.ink); text(x, (Math.abs(k) === 2 ? "2" : "") + "F", px, O[1] + 20, C.muted, "center"); });
+    const xa = O[0] - d * K, yb = O[1] - h * K;
+    sagObiect(x, xa, O[1], yb, C.acc);
+    const den = d - Fs, f = Math.abs(den) < 1e-6 ? Infinity : d * Fs / den, b = isFinite(f) ? -f / d : Infinity;
+    const xi = O[0] + f * K, yi = O[1] - b * h * K;
+    /* raza 1: paralelă, apoi prin focar */
+    raza(x, xa, yb, O[0], yb);
+    if (Fs > 0) { const e1 = pana(O[0], yb, O[0] + Fs * K, O[1], 640, 300); raza(x, O[0], yb, e1[0], e1[1]); }
+    else { const dx = O[0] - (O[0] + Fs * K), dy = yb - O[1]; const e = pana(O[0], yb, O[0] + dx, yb + dy, 640, 300); raza(x, O[0], yb, e[0], e[1]); linie(x, O[0], yb, O[0] + Fs * K, O[1], RAZA2, 1.5, true); }
+    /* raza 2: prin centrul optic */
+    const e2 = pana(xa, yb, O[0], O[1], 640, 300); raza(x, xa, yb, O[0], O[1]); raza(x, O[0], O[1], e2[0], e2[1]);
+    /* prelungirile pentru imaginea virtuală */
+    if (isFinite(f) && f < 0) { linie(x, O[0], yb, xi, yi, RAZA2, 1.5, true); linie(x, O[0], O[1], xi, yi, RAZA2, 1.5, true); }
+    if (!lab && isFinite(f) && Math.abs(xi) < 2000) sagObiect(x, xi, O[1], Math.max(-40, Math.min(340, yi)), C.sky, 4, f < 0);
+    const ctlv = (k, v) => { const s = ctl.querySelector(`[data-v="${k}"]`); if (s) s.textContent = v; };
+    ctlv("d", fx(d, 1)); ctlv("F", F);
+    if (lab) {
+      const e = +q("e").value, xe = O[0] + e * K; ctlv("e", fx(e, 1));
+      x.fillStyle = "rgba(232,240,255,.85)"; x.fillRect(xe - 3, 40, 6, 220);
+      const clar = isFinite(f) && f > 0 && Math.abs(e - f) / f < 0.03; ultim.clar = clar;
+      if (isFinite(f) && f > 0) { const blur = Math.min(30, Math.abs(e - f) * 2.5); x.save(); x.globalAlpha = Math.max(0.15, 1 - blur / 30); sagObiect(x, xe, O[1], O[1] - b * h * K * (e / f), C.sky, 4 + blur); x.restore(); }
+      r.d.textContent = fx(d, 1) + " cm"; r.e.textContent = fx(e, 1) + " cm"; r.c.textContent = TR(clar ? "clară" : "neclară"); r.F.textContent = clar ? fx(d * e / (d + e), 1) + " cm" : "—";
+      return;
+    }
+    r.d.textContent = fx(d, 1) + " cm";
+    if (!isFinite(f)) { r.f.textContent = "∞"; r.b.textContent = "∞"; r.i.textContent = TR("nu se formează (razele ies paralele)"); }
+    else { r.f.textContent = (f < 0 ? "−" : "") + fx(Math.abs(f), 1) + " cm"; r.b.textContent = fx(Math.abs(b), 2); r.i.textContent = caract(f > 0, b < 0, Math.abs(b)); }
+    r.D.textContent = (Fs < 0 ? "−" : "+") + fx(100 / F, 1) + " " + TR("dioptrii");
+  });
+}
+S.lentila = (el) => simLentila(el, false);
+S.lentilaLab = (el, extra) => simLentila(el, true, extra);
+
+/* ---------- 1.5 Oglinzi sferice ---------- */
+S.oglinda = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: imaginea în oglinzi sferice");
+  indemn(box, "Alege oglinda și mută obiectul. Raza paralelă se reflectă prin focar, iar raza care trece prin centru se întoarce pe același drum.");
+  const P = panza(box, 640, 300, "Un obiect în fața unei oglinzi sferice și imaginea lui");
+  const ctl = controale(box, `<label>Oglinda <select class="inp" data-k="tip"><option value="1">concavă</option><option value="0">convexă</option></select></label>${rng("d", "Distanța obiectului d, cm", 2, 40, 0.5, 30)}`);
+  const r = afisaj(box, [["d", "Distanța obiectului d"], ["f", "Distanța imaginii f"], ["b", "Mărirea liniară β"], ["i", "Imaginea"]]);
+  const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  const K = 10, V = [450, 150], R = 20, h = 4;
+  return bucla(P.c, () => {
+    const conc = q("tip").value === "1", F = conc ? R / 2 : -R / 2, d = +q("d").value, x = P.x;
+    x.clearRect(0, 0, 640, 300); linie(x, 0, V[1], 640, V[1], C.line, 1.5);
+    /* oglinda: arc de cerc cu raza R (desenat în pixeli) */
+    const Rp = R * K, cx = conc ? V[0] - Rp : V[0] + Rp;
+    x.save(); x.strokeStyle = C.ink; x.lineWidth = 4; x.beginPath();
+    if (conc) x.arc(cx, V[1], Rp, -0.6, 0.6); else x.arc(cx, V[1], Rp, Math.PI - 0.6, Math.PI + 0.6); x.stroke(); x.restore();
+    disc(x, V[0] - F * K, V[1], 3.5, C.ink); text(x, "F", V[0] - F * K, V[1] + 20, C.muted, "center");
+    disc(x, cx, V[1], 3.5, C.ink); text(x, "O", cx, V[1] + 20, C.muted, "center");
+    const xa = V[0] - d * K, yb = V[1] - h * K; sagObiect(x, xa, V[1], yb, C.acc);
+    const f = Math.abs(d - F) < 1e-6 ? Infinity : d * F / (d - F), b = -f / d;
+    const xi = V[0] - f * K, yi = V[1] - b * h * K;
+    /* raza paralelă → prin focar (sau prelungirea ei) */
+    raza(x, xa, yb, V[0], yb);
+    const Fx = V[0] - F * K, dir = [Fx - V[0], V[1] - yb];
+    if (conc) { const e = pana(V[0], yb, V[0] + dir[0], yb + dir[1], 640, 300); raza(x, V[0], yb, e[0], e[1]); }
+    else { const e = pana(V[0], yb, V[0] - dir[0], yb - dir[1], 640, 300); raza(x, V[0], yb, e[0], e[1]); linie(x, V[0], yb, Fx, V[1], RAZA2, 1.5, true); }
+    /* raza spre vârf → simetrică față de axă */
+    const e2 = pana(V[0], V[1], xa, V[1] + (V[1] - yb), 640, 300); raza(x, xa, yb, V[0], V[1]); raza(x, V[0], V[1], e2[0], e2[1]);
+    if (isFinite(f) && f < 0) { linie(x, V[0], yb, xi, yi, RAZA2, 1.5, true); linie(x, V[0], V[1], xi, yi, RAZA2, 1.5, true); }
+    if (isFinite(f) && Math.abs(xi) < 2000) sagObiect(x, xi, V[1], Math.max(-40, Math.min(340, yi)), C.sky, 4, f < 0);
+    ctl.querySelector('[data-v="d"]').textContent = fx(d, 1);
+    r.d.textContent = fx(d, 1) + " cm";
+    if (!isFinite(f)) { r.f.textContent = "∞"; r.b.textContent = "∞"; r.i.textContent = TR("nu se formează (razele ies paralele)"); }
+    else { r.f.textContent = (f < 0 ? "−" : "") + fx(Math.abs(f), 1) + " cm"; r.b.textContent = fx(Math.abs(b), 2); r.i.textContent = caract(f > 0, b < 0, Math.abs(b)); }
+  });
+};
+
+/* ---------- 1.7 Ochiul: acomodarea și ochelarii ---------- */
+S.ochi = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: ochiul și ochelarii");
+  indemn(box, "Mută obiectul mai aproape sau mai departe. Cristalinul își schimbă puterea optică doar între anumite limite. Alege un defect al vederii și pune ochelarii potriviți.");
+  const P = panza(box, 640, 260, "Razele de la un obiect intră în ochi și formează imaginea pe retină sau lângă ea");
+  const ctl = controale(box, `<label>Ochiul <select class="inp" data-k="tip"><option value="0">normal</option><option value="1">miop</option><option value="2">hipermetrop</option></select></label>${rng("x", "Distanța până la obiect", 0, 100, 1, 100)}<label><input type="checkbox" data-k="oc"> Ochelari</label>`);
+  const r = afisaj(box, [["x", "Distanța până la obiect"], ["o", "Ochelarii"], ["i", "Imaginea se formează"], ["v", "Vederea"]]);
+  const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  const Lo = 0.024, D0 = 1 / Lo, AC = 4;            // lungimea ochiului 2,4 cm; amplitudinea acomodării 4 dioptrii
+  return bucla(P.c, () => {
+    const tip = +q("tip").value, s = +q("x").value, dist = s >= 100 ? Infinity : 0.1 * Math.pow(100, s / 100);   // de la 10 cm la ∞
+    const Dmin = D0 + [0, 2, -2][tip], Dmax = Dmin + AC, Doc = q("oc").checked ? [0, -2, 2][tip] : 0;
+    const Dnec = D0 + (isFinite(dist) ? 1 / dist : 0) - Doc, D = Math.max(Dmin, Math.min(Dmax, Dnec));
+    const v = 1 / (D + Doc - (isFinite(dist) ? 1 / dist : 0));   // distanța imaginii în spatele cristalinului
+    const x = P.x; x.clearRect(0, 0, 640, 260);
+    const E = [380, 130], RO = 100, Lp = 200;            // ochiul desenat: cristalinul la E.x - 60, retina la +Lp
+    const xl = E[0] - 70, xr = xl + Lp;
+    x.save(); x.strokeStyle = C.muted; x.lineWidth = 2; x.beginPath(); x.ellipse(xl + Lp / 2 - 14, E[1], Lp / 2 + 14, RO, 0, 0, PI2); x.stroke(); x.restore();
+    x.save(); x.strokeStyle = "#ff8f80"; x.lineWidth = 5; x.beginPath(); x.ellipse(xl + Lp / 2 - 14, E[1], Lp / 2 + 14, RO, 0, -0.55, 0.55); x.stroke(); x.restore();
+    x.save(); x.fillStyle = "rgba(126,224,245,.3)"; x.strokeStyle = C.sky; x.beginPath(); x.ellipse(xl, E[1], 10 + (D - Dmin) * 2.2, 44, 0, 0, PI2); x.fill(); x.stroke(); x.restore();
+    if (Doc) lentilaC(x, xl - 90, E[1], 56, Doc > 0, C);
+    const xv = Math.min(640, xr + (v - Lo) / Lo * Lp * 4);   // abaterea de la retină, mărită de 4 ori ca să se vadă
+    const src = isFinite(dist) ? [Math.max(20, xl - 140 - dist * 60), E[1]] : null;
+    [-36, 36].forEach((dy) => {
+      const y0 = E[1] + dy;
+      const start = src ? [src[0], src[1]] : [20, y0];
+      raza(x, start[0], start[1], xl - (Doc ? 90 : 0), src ? src[1] + (y0 - src[1]) * ((xl - (Doc ? 90 : 0)) - src[0]) / (xl - src[0]) : y0, RAZA, 2.5);
+      if (Doc) { const y1 = src ? src[1] + (y0 - src[1]) * ((xl - 90) - src[0]) / (xl - src[0]) : y0; linie(x, xl - 90, y1, xl, y0, RAZA, 2.5); }
+      const yt = E[1];
+      if (xv <= xr) { linie(x, xl, y0, xv, yt, RAZA, 2.5); linie(x, xv, yt, xr, yt + (yt - y0) * (xr - xv) / (xv - xl), RAZA, 2.5); }
+      else { linie(x, xl, y0, xr, y0 + (yt - y0) * (xr - xl) / (xv - xl), RAZA, 2.5); linie(x, xr, y0 + (yt - y0) * (xr - xl) / (xv - xl), Math.min(xv, 640), yt, RAZA2, 1.5, true); }
+    });
+    if (src) { disc(x, src[0], src[1], 6, C.acc); disc(x, src[0], src[1], 11, "rgba(255,154,77,.25)"); }
+    const pe = Math.abs(v - Lo) < 0.0004;
+    const val = isFinite(dist) ? (dist >= 1 ? fx(dist, 1) + " m" : fx(dist * 100, 0) + " cm") : TR("foarte departe");
+    ctl.querySelector('[data-v="x"]').textContent = val;
+    r.x.textContent = val; r.o.textContent = Doc ? (Doc > 0 ? "+" : "−") + "2 " + TR("dioptrii") : TR("fără");
+    r.i.textContent = TR(pe ? "pe retină" : v < Lo ? "în fața retinei" : "în spatele retinei"); r.v.textContent = TR(pe ? "clară" : "neclară");
+  });
+};
+
+/* ---------- 1.8 Prisma și dispersia ---------- */
+S.prisma = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: dispersia luminii în prismă");
+  indemn(box, "Alege lumina și unghiul de incidență. Lumina albă se descompune în culori, pentru că indicele de refracție al sticlei este diferit pentru fiecare culoare.");
+  const P = panza(box, 640, 300, "O rază de lumină trece printr-o prismă triunghiulară de sticlă");
+  const CUL = [["roșie", "#ff5a4e", 1.51], ["portocalie", "#ff9a3c", 1.515], ["galbenă", "#ffe14d", 1.52], ["verde", "#5fe36a", 1.527], ["albastră", "#4fc3ff", 1.535], ["indigo", "#6d7bff", 1.542], ["violetă", "#c06bff", 1.55]];
+  const ctl = controale(box, `<label>Lumina <select class="inp" data-k="l"><option value="-1">albă</option>${CUL.map((c, i) => `<option value="${i}">${c[0]}</option>`).join("")}</select></label>${rng("a", "Unghiul de incidență, °", 20, 75, 1, 45)}`);
+  const r = afisaj(box, [["r", "Devierea luminii roșii"], ["v", "Devierea luminii violete"], ["n", "Indicele de refracție"]]);
+  const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  const A = [300, 40], B = [180, 248], Cc = [420, 248];   // prismă echilaterală
+  const sub = (p, q2) => [p[0] - q2[0], p[1] - q2[1]], dot = (p, q2) => p[0] * q2[0] + p[1] * q2[1], nrm = (p) => { const l = Math.hypot(p[0], p[1]); return [p[0] / l, p[1] / l]; };
+  const inters = (p, d, a, b) => { const e = sub(b, a), den = d[0] * e[1] - d[1] * e[0]; if (Math.abs(den) < 1e-9) return null; const t = ((a[0] - p[0]) * e[1] - (a[1] - p[1]) * e[0]) / den, u = ((a[0] - p[0]) * d[1] - (a[1] - p[1]) * d[0]) / den; return t > 1e-6 && u >= 0 && u <= 1 ? [p[0] + d[0] * t, p[1] + d[1] * t] : null; };
+  const refr = (d, nOut, n1, n2) => { let n = nOut; let ci = -dot(n, d); if (ci < 0) { n = [-n[0], -n[1]]; ci = -ci; } const k = n1 / n2, s = 1 - k * k * (1 - ci * ci); if (s < 0) return null; const c = k * ci - Math.sqrt(s); return nrm([k * d[0] + c * n[0], k * d[1] + c * n[1]]); };
+  const nAB = nrm([-(B[1] - A[1]), B[0] - A[0]]), nAC = nrm([Cc[1] - A[1], -(Cc[0] - A[0])]);
+  const urm = (a, n) => {   // drumul unei raze care cade pe fața AB
+    const P1 = [A[0] + (B[0] - A[0]) * 0.55, A[1] + (B[1] - A[1]) * 0.55];
+    const nIn = [-nAB[0], -nAB[1]]; const rot = (v, g) => [v[0] * Math.cos(g) - v[1] * Math.sin(g), v[0] * Math.sin(g) + v[1] * Math.cos(g)];
+    const d0 = rot(nIn, -a * RAD);                         // direcția incidentă, la unghiul a față de normală
+    const d1 = refr(d0, nAB, 1, n); if (!d1) return null;
+    const P2 = inters(P1, d1, A, Cc); if (!P2) return { P1, d0, d1, P2: null };
+    const d2 = refr(d1, nAC, n, 1);
+    return { P1, d0, d1, P2, d2 };
+  };
+  return bucla(P.c, () => {
+    const a = +q("a").value, li = +q("l").value, x = P.x; x.clearRect(0, 0, 640, 300);
+    x.save(); x.fillStyle = "rgba(126,224,245,.16)"; x.strokeStyle = C.ink; x.lineWidth = 2; x.beginPath(); x.moveTo(...A); x.lineTo(...B); x.lineTo(...Cc); x.closePath(); x.fill(); x.stroke(); x.restore();
+    x.fillStyle = "rgba(232,240,255,.85)"; x.fillRect(612, 20, 8, 260);
+    const lista = li < 0 ? CUL : [CUL[li]], dev = {};
+    lista.forEach(([nume, col, n], j) => {
+      const u = urm(a, n); if (!u) return;
+      const S0 = [u.P1[0] - u.d0[0] * 200, u.P1[1] - u.d0[1] * 200];
+      if (j === 0) linie(x, S0[0], S0[1], u.P1[0], u.P1[1], li < 0 ? "#f4f6fb" : col, 4);
+      if (!u.P2) return;
+      linie(x, u.P1[0], u.P1[1], u.P2[0], u.P2[1], li < 0 ? "rgba(244,246,251,.7)" : col, li < 0 ? 2 : 3);
+      if (!u.d2) { text(x, TR("reflexie totală"), 420, 30, C.acc, "right"); return; }
+      const e = pana(u.P2[0], u.P2[1], u.P2[0] + u.d2[0], u.P2[1] + u.d2[1], 616, 300);
+      linie(x, u.P2[0], u.P2[1], e[0], e[1], col, 3);
+      dev[nume] = GR(Math.acos(Math.max(-1, Math.min(1, dot(u.d0, u.d2)))));
+    });
+    ctl.querySelector('[data-v="a"]').textContent = a + "°";
+    const one = li >= 0 ? CUL[li] : null;
+    r.r.textContent = dev["roșie"] != null ? fx(dev["roșie"], 1) + "°" : "—"; r.v.textContent = dev["violetă"] != null ? fx(dev["violetă"], 1) + "°" : "—";
+    r.n.textContent = one ? fx(one[2], 3) : "1,510 … 1,550".replace(/,/g, ZEC === "." ? "." : ",");
+  });
+};
+
+/* Ilustrațiile cardurilor pentru temele capitolului I */
+const ARTA1 = S.arta;
+S.arta = (c, tip, k) => {
+  if (!["reflexie", "refractie", "lentila", "formula", "oglinda", "instrumente", "ochiul", "prisma"].includes(tip)) return ARTA1(c, tip, k);
+  ARTA1(c, "__fundal", k);
+  const W = 320, H = 180, x = c.getContext("2d"); x.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#2a1d08"); g.addColorStop(1, "#140d03"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = "rgba(255,255,255,.05)"; x.lineWidth = 1; for (let i = 0; i < W; i += 20) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, H); x.stroke(); } for (let j = 0; j < H; j += 20) { x.beginPath(); x.moveTo(0, j); x.lineTo(W, j); x.stroke(); }
+  const sl = "rgba(232,240,255,.4)", C2 = { sky: "#7ee0f5" };
+  if (tip === "reflexie") { linie(x, 60, 150, 260, 150, "#e8f0ff", 4); linie(x, 160, 150, 160, 30, sl, 1.5, true); raza(x, 80, 60, 160, 150); raza(x, 160, 150, 240, 60); }
+  else if (tip === "refractie") { x.fillStyle = "rgba(90,180,230,.3)"; x.fillRect(0, 95, W, 85); linie(x, 0, 95, W, 95, "#e8f0ff", 2); linie(x, 160, 20, 160, 170, sl, 1.5, true); raza(x, 90, 25, 160, 95); raza(x, 160, 95, 196, 170); }
+  else if (tip === "lentila") { linie(x, 10, 90, 310, 90, sl, 1.5); lentilaC(x, 150, 90, 66, true, C2); [-40, -20, 20, 40].forEach((d) => { raza(x, 14, 90 + d, 150, 90 + d, RAZA, 2.5); linie(x, 150, 90 + d, 300, 90 - d * 1.15, RAZA, 2.5); }); disc(x, 220, 90, 4, "#ff9a4d"); }
+  else if (tip === "formula") { linie(x, 10, 110, 310, 110, sl, 1.5); lentilaC(x, 150, 110, 64, true, C2); sagObiect(x, 70, 110, 70, "#ff9a4d"); sagObiect(x, 250, 110, 160, "#7ee0f5"); text(x, "1/F = 1/d + 1/f", 160, 32, "#e8f0ff", "center", "italic 700 18px 'Times New Roman', serif"); }
+  else if (tip === "oglinda") { x.save(); x.strokeStyle = "#e8f0ff"; x.lineWidth = 4; x.beginPath(); x.arc(60, 90, 200, -0.45, 0.45); x.stroke(); x.restore(); [-40, -20, 20, 40].forEach((d) => { raza(x, 20, 90 + d, 256, 90 + d, RAZA, 2.5); linie(x, 256, 90 + d, 160, 90, RAZA, 2.5); }); disc(x, 160, 90, 4, "#ff9a4d"); }
+  else if (tip === "instrumente") { x.fillStyle = "#8ea3c4"; x.fillRect(120, 30, 40, 100); x.fillRect(100, 140, 120, 16); x.fillRect(150, 120, 40, 10); lentilaC(x, 140, 26, 14, true, C2); disc(x, 140, 118, 5, "#ff9a4d"); }
+  else if (tip === "ochiul") { x.save(); x.strokeStyle = "#e8f0ff"; x.lineWidth = 3; x.beginPath(); x.ellipse(170, 90, 90, 70, 0, 0, PI2); x.stroke(); x.restore(); lentilaC(x, 100, 90, 34, true, C2); raza(x, 10, 70, 100, 70, RAZA, 2.5); raza(x, 10, 110, 100, 110, RAZA, 2.5); linie(x, 100, 70, 258, 90, RAZA, 2.5); linie(x, 100, 110, 258, 90, RAZA, 2.5); }
+  else if (tip === "prisma") { x.fillStyle = "rgba(126,224,245,.2)"; x.beginPath(); x.moveTo(150, 20); x.lineTo(90, 150); x.lineTo(210, 150); x.closePath(); x.fill(); linie(x, 10, 110, 118, 100, "#f4f6fb", 4); linie(x, 118, 100, 182, 98, "rgba(244,246,251,.7)", 2); ["#ff5a4e", "#ff9a3c", "#ffe14d", "#5fe36a", "#4fc3ff", "#6d7bff", "#c06bff"].forEach((c2, i) => linie(x, 182, 98, 310, 60 + i * 14, c2, 3)); }
   return null;
 };
 

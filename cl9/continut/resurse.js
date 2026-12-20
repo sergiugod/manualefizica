@@ -1,4 +1,4 @@
-/* Resurse externe pentru fiecare temă din capitolele II și III (clasa a IX-a).
+/* Resurse externe pentru fiecare temă din capitolele I, II și III (clasa a IX-a).
    video  – lecții video de pe educatieonline.md (teoria): [titlu, pagina, id YouTube]
    phet   – simulări PhET (se deschid într-o filă nouă)
    fise   – fișa interactivă de pe educatieinteractiva.md
@@ -7,6 +7,162 @@
   const EO = "https://educatieonline.md/details?", EI = "https://educatieinteractiva.md/";
   const PH = "https://phet.colorado.edu/", YT = "https://www.youtube.com/watch?v=";
   window.RESURSE = {
+    "1-1": {
+      video: [
+        ["Reflexia luminii. Legile reflexiei", YT + "s9ScOePaosI", "s9ScOePaosI"],
+        ["Oglinda plană. Studiul reflexiei luminii în oglinda plană", YT + "C0VDiFtePxk", "C0VDiFtePxk"]
+      ],
+      phet: [
+        ["Refracția luminii (Bending Light)", PH + "en/simulations/bending-light", "În fila „Intro” alege două medii la fel și observă raza reflectată: unghiul de reflexie este egal cu cel de incidență."]
+      ],
+      fise: [
+        ["Reflexia luminii. Legile reflexiei", EI + "fisa-interactiva/630"],
+        ["Rezolvarea problemelor. Reflexia luminii. Legile reflexiei", EI + "fisa-interactiva/631"],
+        ["Oglinda plană. Aplicații", EI + "fisa-interactiva/632"]
+      ],
+      jocuri: [
+        ["evocare", "text-liber", "Completează cu răspunsul corect", EI + "text-liber/8282"],
+        ["evocare", "aranjeaza-cuvinte", "Aranjează cuvintele în propoziții adevărate", EI + "aranjeaza-cuvinte/3292"],
+        ["sens", "video-interactiv", "Privește filmulețul și răspunde la întrebări", EI + "video-interactiv/9475"],
+        ["sens", "ordine-simpla", "Ordonează pașii construirii imaginii în oglinda plană", EI + "ordine-simpla/8242"],
+        ["reflectie", "memoreaza-perechi", "Găsește perechea potrivită", EI + "memoreaza-perechi/8148"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: legile reflexiei", EI + "adevarat-fals/8552"]
+      ]
+    },
+    "1-2": {
+      video: [
+        ["Refracția luminii. Indice absolut de refracție. Legile refracției", YT + "iz-KKFKZY3E", "iz-KKFKZY3E"],
+        ["Reflexia totală. Rezolvarea problemelor", YT + "Wh1fpA8hAHM", "Wh1fpA8hAHM"]
+      ],
+      phet: [
+        ["Refracția luminii (Bending Light)", PH + "en/simulations/bending-light", "Schimbă mediile și unghiul de incidență, măsoară unghiurile cu raportorul și găsește unghiul la care apare reflexia totală."]
+      ],
+      fise: [
+        ["Refracția luminii. Indice absolut de refracție. Legile refracției", EI + "fisa-interactiva/635"],
+        ["Rezolvarea problemelor. Refracția luminii", EI + "fisa-interactiva/636"],
+        ["Rezolvarea problemelor. Reflexia totală", EI + "fisa-interactiva/638"]
+      ],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere", EI + "text-lacunar/11841"],
+        ["sens", "video-interactiv", "Privește filmulețul și răspunde la întrebări", EI + "video-interactiv/9485"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării unei probleme", EI + "ordine-simpla/8591"],
+        ["reflectie", "millionar", "Vrei să fii milionar: refracția luminii", EI + "millionar/9960"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: refracția luminii", EI + "adevarat-fals/7898"]
+      ]
+    },
+    "1-3": {
+      video: [
+        ["Lentile subțiri. Construirea imaginilor", YT + "kDHPO0yFA54", "kDHPO0yFA54"]
+      ],
+      phet: [
+        ["Optica geometrică: noțiuni de bază", PH + "en/simulations/geometric-optics-basics", "Mută obiectul față de lentilă și urmărește razele principale și imaginea."]
+      ],
+      fise: [
+        ["Lentile subțiri. Construirea imaginilor în lentila convergentă", EI + "fisa-interactiva/640"],
+        ["Lentile subțiri. Construirea imaginilor în lentila divergentă", EI + "fisa-interactiva/641"]
+      ],
+      jocuri: [
+        ["evocare", "potriveste-perechi", "Găsește perechea potrivită", EI + "potriveste-perechi/12245"],
+        ["sens", "ordine-simpla", "Ordonează pașii construirii imaginii în lentila convergentă", EI + "ordine-simpla/8263"],
+        ["sens", "aranjeaza-cuvinte", "Aranjează cuvintele în propoziții adevărate", EI + "aranjeaza-cuvinte/3323"],
+        ["reflectie", "cursa-cai", "Cursa: răspunde corect și câștigă", EI + "cursa-cai/10869"]
+      ]
+    },
+    "1-4": {
+      video: [
+        ["Formula lentilei subțiri", YT + "7FAmEoRHVCM", "7FAmEoRHVCM"]
+      ],
+      phet: [
+        ["Optica geometrică", PH + "en/simulations/geometric-optics", "Schimbă distanța focală și poziția obiectului și verifică formula lentilei cu riglele din simulare."]
+      ],
+      fise: [
+        ["Formula lentilei subțiri", EI + "fisa-interactiva/642"],
+        ["Rezolvarea problemelor. Formula lentilei subțiri", EI + "fisa-interactiva/643"]
+      ],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere", EI + "text-lacunar/11945"],
+        ["sens", "cursa-cai", "Cursa: răspunde corect și câștigă", EI + "cursa-cai/10015"],
+        ["sens", "adevarat-fals", "Adevărat sau fals: formula lentilei", EI + "adevarat-fals/8604"],
+        ["reflectie", "memoreaza-perechi", "Găsește perechea potrivită", EI + "memoreaza-perechi/8174"]
+      ]
+    },
+    "1-5": {
+      video: [
+        ["Oglinda sferică. Obținerea imaginilor în oglinzile sferice", YT + "ylvVFPYZTnc", "ylvVFPYZTnc"]
+      ],
+      phet: [
+        ["Optica geometrică", PH + "en/simulations/geometric-optics", "În fila „Oglindă” compară imaginile date de oglinda concavă și de cea convexă."]
+      ],
+      fise: [
+        ["Oglinzi sferice. Construirea imaginilor. Aplicații", EI + "fisa-interactiva/633"],
+        ["Construirea imaginilor în oglinzi", EI + "fisa-interactiva/634"]
+      ],
+      jocuri: [
+        ["evocare", "aranjeaza-cuvinte", "Aranjează cuvintele în propoziții adevărate", EI + "aranjeaza-cuvinte/3296"],
+        ["sens", "text-lacunar", "Completează spațiile libere", EI + "text-lacunar/11832"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: oglinzile sferice", EI + "adevarat-fals/6835"]
+      ]
+    },
+    "1-6": {
+      video: [
+        ["Instrumente optice", YT + "6VxmWoQd8LY", "6VxmWoQd8LY"]
+      ],
+      phet: [],
+      fise: [
+        ["Instrumente optice: lupa, aparatul fotografic, aparatul de proiecție, microscopul", EI + "fisa-interactiva/645"]
+      ],
+      jocuri: [
+        ["evocare", "memoreaza-perechi", "Găsește perechea potrivită", EI + "memoreaza-perechi/8178"],
+        ["sens", "potriveste-perechi", "Potrivește instrumentul cu descrierea lui", EI + "potriveste-perechi/12316"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: instrumentele optice", EI + "adevarat-fals/7903"],
+        ["reflectie", "cursa-cai", "Cursa: răspunde corect și câștigă", EI + "cursa-cai/10034"]
+      ]
+    },
+    "1-7": {
+      video: [
+        ["Ochiul – sistem optic natural", YT + "zFT_zii8bUg", "zFT_zii8bUg"],
+        ["Defectele vederii. Rezolvarea problemelor", YT + "26RQBI5-yeA", "26RQBI5-yeA"]
+      ],
+      phet: [],
+      fise: [
+        ["Ochiul – sistem optic natural. Defectele vederii. Ochelarii", EI + "fisa-interactiva/646"]
+      ],
+      jocuri: [
+        ["evocare", "text-liber", "Răspunde la întrebări", EI + "text-liber/8318"],
+        ["sens", "video-interactiv", "Privește filmulețul și răspunde la întrebări", EI + "video-interactiv/9531"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: ochiul și defectele vederii", EI + "adevarat-fals/8610"],
+        ["reflectie", "millionar", "Vrei să fii milionar: ochiul", EI + "millionar/10143"]
+      ]
+    },
+    "1-8": {
+      video: [
+        ["Prisma optică. Dispersia luminii", YT + "Ef4vaTzBUKU", "Ef4vaTzBUKU"]
+      ],
+      phet: [
+        ["Refracția luminii (Bending Light)", PH + "en/simulations/bending-light", "În fila „Prisme” trece lumina albă printr-o prismă și observă spectrul."]
+      ],
+      fise: [
+        ["Prisma optică, dispersia luminii. Aplicații", EI + "fisa-interactiva/644"]
+      ],
+      jocuri: [
+        ["evocare", "potrivire-text-imagine", "Numește elementele de pe imagine", EI + "potrivire-text-imagine/9125"],
+        ["sens", "video-interactiv", "Privește filmulețul și răspunde la întrebări", EI + "video-interactiv/9522"],
+        ["sens", "adevarat-fals", "Adevărat sau fals: dispersia luminii", EI + "adevarat-fals/8607"],
+        ["reflectie", "aranjeaza-cuvinte", "Aranjează cuvintele în propoziții adevărate", EI + "aranjeaza-cuvinte/3338"]
+      ]
+    },
+    "c1": {
+      video: [],
+      phet: [],
+      fise: [
+        ["Generalizare și sistematizare: reflexia și refracția luminii", EI + "fisa-interactiva/639"],
+        ["Generalizare și sistematizare. Lentilele", EI + "fisa-interactiva/647"]
+      ],
+      jocuri: [
+        ["sens", "completeaza-tabel", "Completează tabelele: reflexia și refracția", EI + "completeaza-tabel/9594"],
+        ["reflectie", "completeaza-tabel", "Completează tabelul: lentilele", EI + "completeaza-tabel/9664"]
+      ]
+    },
     "2-1": {
       video: [
         ["Legea atracției universale", EO + "ee343368759a4944ac947d1d4b963df6", "KN7UBVPJF34"],

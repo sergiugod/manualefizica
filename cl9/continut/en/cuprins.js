@@ -7,16 +7,20 @@ window.MANUAL = {
   autor: "Sergiu Godovaniuc",
   pin: "2026",
   capitole: [
-    { nr: "I", id: "c1", titlu: "Geometrical optics", gata: false,
+    { nr: "I", id: "c1", titlu: "Geometrical optics", gata: true,
       teme: [
-        { nr: "1.1", titlu: "The laws of reflection of light" },
-        { nr: "1.2", titlu: "The laws of refraction of light. Total internal reflection" },
-        { nr: "1.3", titlu: "Lenses" },
-        { nr: "1.4", titlu: "The thin lens formula. Linear magnification" },
-        { nr: "1.5", titlu: "Spherical mirrors" },
-        { nr: "1.6", titlu: "Optical instruments" },
-        { nr: "1.7", titlu: "The eye, a natural optical system" },
-        { nr: "1.8", titlu: "Dispersion of light" }
+        { id: "1-1", nr: "1.1", titlu: "The laws of reflection of light", p: 8 },
+        { id: "1-2", nr: "1.2", titlu: "The laws of refraction of light. Total internal reflection", p: 13 },
+        { id: "1-3", nr: "1.3", titlu: "Lenses", p: 17 },
+        { id: "1-4", nr: "1.4", titlu: "The thin lens formula. Linear magnification", p: 22 },
+        { id: "1-5", nr: "1.5", titlu: "Spherical mirrors", p: 25 },
+        { id: "1-6", nr: "1.6", titlu: "Optical instruments", p: 28 },
+        { id: "1-7", nr: "1.7", titlu: "The eye, a natural optical system", p: 31 },
+        { id: "1-8", nr: "1.8", titlu: "Dispersion of light", p: 34 }
+      ],
+      extra: [
+        { id: "c1-rezumat", titlu: "Chapter summary", p: 37 },
+        { id: "c1-evaluare", titlu: "Summative assessment", p: 38 }
       ] },
     { nr: "II", id: "c2", titlu: "Interactions through fields", gata: true,
       teme: [

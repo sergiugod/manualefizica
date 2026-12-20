@@ -1,4 +1,4 @@
-/* Онлайн-ресурсы для каждой темы глав II и III (русская версия).
+/* Онлайн-ресурсы для каждой темы глав I, II и III (русская версия).
    Видео, рабочие листы и игры взяты с educatieonline.md и educatieinteractiva.md и даны на румынском языке. */
 window.RESURSE = {
  "2-1": {
@@ -933,6 +933,461 @@ window.RESURSE = {
     "completeaza-tabel",
     "Заполни таблицы: физика ядра",
     "https://educatieinteractiva.md/completeaza-tabel/9920"
+   ]
+  ]
+ },
+ "1-1": {
+  "video": [
+   [
+    "Отражение света. Законы отражения",
+    "https://www.youtube.com/watch?v=s9ScOePaosI",
+    "s9ScOePaosI"
+   ],
+   [
+    "Плоское зеркало. Изучение отражения света в плоском зеркале",
+    "https://www.youtube.com/watch?v=C0VDiFtePxk",
+    "C0VDiFtePxk"
+   ]
+  ],
+  "phet": [
+   [
+    "Преломление света",
+    "https://phet.colorado.edu/ru/simulations/bending-light",
+    "Во вкладке «Введение» выбери две одинаковые среды и понаблюдай за отражённым лучом: угол отражения равен углу падения."
+   ]
+  ],
+  "fise": [
+   [
+    "Отражение света. Законы отражения",
+    "https://educatieinteractiva.md/fisa-interactiva/630"
+   ],
+   [
+    "Решение задач. Отражение света. Законы отражения",
+    "https://educatieinteractiva.md/fisa-interactiva/631"
+   ],
+   [
+    "Плоское зеркало. Применения",
+    "https://educatieinteractiva.md/fisa-interactiva/632"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-liber",
+    "Дополни правильным ответом",
+    "https://educatieinteractiva.md/text-liber/8282"
+   ],
+   [
+    "evocare",
+    "aranjeaza-cuvinte",
+    "Составь из слов верные предложения",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3292"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Посмотри видео и ответь на вопросы",
+    "https://educatieinteractiva.md/video-interactiv/9475"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги построения изображения в плоском зеркале",
+    "https://educatieinteractiva.md/ordine-simpla/8242"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Найди подходящую пару",
+    "https://educatieinteractiva.md/memoreaza-perechi/8148"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: законы отражения",
+    "https://educatieinteractiva.md/adevarat-fals/8552"
+   ]
+  ]
+ },
+ "1-2": {
+  "video": [
+   [
+    "Преломление света. Абсолютный показатель преломления. Законы преломления",
+    "https://www.youtube.com/watch?v=iz-KKFKZY3E",
+    "iz-KKFKZY3E"
+   ],
+   [
+    "Полное отражение. Решение задач",
+    "https://www.youtube.com/watch?v=Wh1fpA8hAHM",
+    "Wh1fpA8hAHM"
+   ]
+  ],
+  "phet": [
+   [
+    "Преломление света",
+    "https://phet.colorado.edu/ru/simulations/bending-light",
+    "Меняй среды и угол падения, измеряй углы транспортиром и найди угол, при котором возникает полное отражение."
+   ]
+  ],
+  "fise": [
+   [
+    "Преломление света. Абсолютный показатель преломления. Законы преломления",
+    "https://educatieinteractiva.md/fisa-interactiva/635"
+   ],
+   [
+    "Решение задач. Преломление света",
+    "https://educatieinteractiva.md/fisa-interactiva/636"
+   ],
+   [
+    "Решение задач. Полное отражение",
+    "https://educatieinteractiva.md/fisa-interactiva/638"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски",
+    "https://educatieinteractiva.md/text-lacunar/11841"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Посмотри видео и ответь на вопросы",
+    "https://educatieinteractiva.md/video-interactiv/9485"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи",
+    "https://educatieinteractiva.md/ordine-simpla/8591"
+   ],
+   [
+    "reflectie",
+    "millionar",
+    "Кто хочет стать миллионером: преломление света",
+    "https://educatieinteractiva.md/millionar/9960"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: преломление света",
+    "https://educatieinteractiva.md/adevarat-fals/7898"
+   ]
+  ]
+ },
+ "1-3": {
+  "video": [
+   [
+    "Тонкие линзы. Построение изображений",
+    "https://www.youtube.com/watch?v=kDHPO0yFA54",
+    "kDHPO0yFA54"
+   ]
+  ],
+  "phet": [
+   [
+    "Геометрическая оптика: основы",
+    "https://phet.colorado.edu/ru/simulations/geometric-optics-basics",
+    "Перемещай предмет относительно линзы и следи за главными лучами и изображением."
+   ]
+  ],
+  "fise": [
+   [
+    "Тонкие линзы. Построение изображений в собирающей линзе",
+    "https://educatieinteractiva.md/fisa-interactiva/640"
+   ],
+   [
+    "Тонкие линзы. Построение изображений в рассеивающей линзе",
+    "https://educatieinteractiva.md/fisa-interactiva/641"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "potriveste-perechi",
+    "Найди подходящую пару",
+    "https://educatieinteractiva.md/potriveste-perechi/12245"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги построения изображения в собирающей линзе",
+    "https://educatieinteractiva.md/ordine-simpla/8263"
+   ],
+   [
+    "sens",
+    "aranjeaza-cuvinte",
+    "Составь из слов верные предложения",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3323"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "Гонка: отвечай правильно и побеждай",
+    "https://educatieinteractiva.md/cursa-cai/10869"
+   ]
+  ]
+ },
+ "1-4": {
+  "video": [
+   [
+    "Формула тонкой линзы",
+    "https://www.youtube.com/watch?v=7FAmEoRHVCM",
+    "7FAmEoRHVCM"
+   ]
+  ],
+  "phet": [
+   [
+    "Геометрическая оптика",
+    "https://phet.colorado.edu/ru/simulations/geometric-optics",
+    "Меняй фокусное расстояние и положение предмета и проверь формулу линзы линейками симуляции."
+   ]
+  ],
+  "fise": [
+   [
+    "Формула тонкой линзы",
+    "https://educatieinteractiva.md/fisa-interactiva/642"
+   ],
+   [
+    "Решение задач. Формула тонкой линзы",
+    "https://educatieinteractiva.md/fisa-interactiva/643"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски",
+    "https://educatieinteractiva.md/text-lacunar/11945"
+   ],
+   [
+    "sens",
+    "cursa-cai",
+    "Гонка: отвечай правильно и побеждай",
+    "https://educatieinteractiva.md/cursa-cai/10015"
+   ],
+   [
+    "sens",
+    "adevarat-fals",
+    "Верно или неверно: формула линзы",
+    "https://educatieinteractiva.md/adevarat-fals/8604"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Найди подходящую пару",
+    "https://educatieinteractiva.md/memoreaza-perechi/8174"
+   ]
+  ]
+ },
+ "1-5": {
+  "video": [
+   [
+    "Сферическое зеркало. Получение изображений в сферических зеркалах",
+    "https://www.youtube.com/watch?v=ylvVFPYZTnc",
+    "ylvVFPYZTnc"
+   ]
+  ],
+  "phet": [
+   [
+    "Геометрическая оптика",
+    "https://phet.colorado.edu/ru/simulations/geometric-optics",
+    "Во вкладке «Зеркало» сравни изображения, которые дают вогнутое и выпуклое зеркала."
+   ]
+  ],
+  "fise": [
+   [
+    "Сферические зеркала. Построение изображений. Применения",
+    "https://educatieinteractiva.md/fisa-interactiva/633"
+   ],
+   [
+    "Построение изображений в зеркалах",
+    "https://educatieinteractiva.md/fisa-interactiva/634"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "aranjeaza-cuvinte",
+    "Составь из слов верные предложения",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3296"
+   ],
+   [
+    "sens",
+    "text-lacunar",
+    "Заполни пропуски",
+    "https://educatieinteractiva.md/text-lacunar/11832"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: сферические зеркала",
+    "https://educatieinteractiva.md/adevarat-fals/6835"
+   ]
+  ]
+ },
+ "1-6": {
+  "video": [
+   [
+    "Оптические приборы",
+    "https://www.youtube.com/watch?v=6VxmWoQd8LY",
+    "6VxmWoQd8LY"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Оптические приборы: лупа, фотоаппарат, проекционный аппарат, микроскоп",
+    "https://educatieinteractiva.md/fisa-interactiva/645"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "memoreaza-perechi",
+    "Найди подходящую пару",
+    "https://educatieinteractiva.md/memoreaza-perechi/8178"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Сопоставь прибор с его описанием",
+    "https://educatieinteractiva.md/potriveste-perechi/12316"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: оптические приборы",
+    "https://educatieinteractiva.md/adevarat-fals/7903"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "Гонка: отвечай правильно и побеждай",
+    "https://educatieinteractiva.md/cursa-cai/10034"
+   ]
+  ]
+ },
+ "1-7": {
+  "video": [
+   [
+    "Глаз — естественная оптическая система",
+    "https://www.youtube.com/watch?v=zFT_zii8bUg",
+    "zFT_zii8bUg"
+   ],
+   [
+    "Недостатки зрения. Решение задач",
+    "https://www.youtube.com/watch?v=26RQBI5-yeA",
+    "26RQBI5-yeA"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Глаз — естественная оптическая система. Недостатки зрения. Очки",
+    "https://educatieinteractiva.md/fisa-interactiva/646"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-liber",
+    "Ответь на вопросы",
+    "https://educatieinteractiva.md/text-liber/8318"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Посмотри видео и ответь на вопросы",
+    "https://educatieinteractiva.md/video-interactiv/9531"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: глаз и недостатки зрения",
+    "https://educatieinteractiva.md/adevarat-fals/8610"
+   ],
+   [
+    "reflectie",
+    "millionar",
+    "Кто хочет стать миллионером: глаз",
+    "https://educatieinteractiva.md/millionar/10143"
+   ]
+  ]
+ },
+ "1-8": {
+  "video": [
+   [
+    "Оптическая призма. Дисперсия света",
+    "https://www.youtube.com/watch?v=Ef4vaTzBUKU",
+    "Ef4vaTzBUKU"
+   ]
+  ],
+  "phet": [
+   [
+    "Преломление света",
+    "https://phet.colorado.edu/ru/simulations/bending-light",
+    "Во вкладке «Призмы» пропусти белый свет через призму и понаблюдай за спектром."
+   ]
+  ],
+  "fise": [
+   [
+    "Оптическая призма, дисперсия света. Применения",
+    "https://educatieinteractiva.md/fisa-interactiva/644"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "potrivire-text-imagine",
+    "Назови элементы на рисунке",
+    "https://educatieinteractiva.md/potrivire-text-imagine/9125"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Посмотри видео и ответь на вопросы",
+    "https://educatieinteractiva.md/video-interactiv/9522"
+   ],
+   [
+    "sens",
+    "adevarat-fals",
+    "Верно или неверно: дисперсия света",
+    "https://educatieinteractiva.md/adevarat-fals/8607"
+   ],
+   [
+    "reflectie",
+    "aranjeaza-cuvinte",
+    "Составь из слов верные предложения",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3338"
+   ]
+  ]
+ },
+ "c1": {
+  "video": [],
+  "phet": [],
+  "fise": [
+   [
+    "Обобщение и систематизация: отражение и преломление света",
+    "https://educatieinteractiva.md/fisa-interactiva/639"
+   ],
+   [
+    "Обобщение и систематизация. Линзы",
+    "https://educatieinteractiva.md/fisa-interactiva/647"
+   ]
+  ],
+  "jocuri": [
+   [
+    "sens",
+    "completeaza-tabel",
+    "Заполни таблицы: отражение и преломление",
+    "https://educatieinteractiva.md/completeaza-tabel/9594"
+   ],
+   [
+    "reflectie",
+    "completeaza-tabel",
+    "Заполни таблицу: линзы",
+    "https://educatieinteractiva.md/completeaza-tabel/9664"
    ]
   ]
  }

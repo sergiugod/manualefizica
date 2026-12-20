@@ -299,7 +299,7 @@ T["4-4"] = {
     { t: "fig", id: "cadere", cap: "O bilă cade liber de la înălțimea h, prin pozițiile a, b, c, d și e. Apasă pe numere.",
       pts: [
         { x: 26, y: 13, t: "Poziția a", d: "Bila este în repaus la înălțimea h. Energia potențială este maximă, energia cinetică este zero.", k: ["bila", "bare"] },
-        { x: 55, y: 55, t: "Pozițiile b, c, d", d: "Pe măsură ce bila coboară, energia potențială scade, iar energia cinetică crește cu tot atât. Bara galbenă se micșorează, bara roșie crește.", k: ["bare"] },
+        { x: 55, y: 55, t: "Pozițiile b, c, d", d: "Pe măsură ce bila coboară, energia potențială scade, iar energia cinetică crește cu tot atât. Bara galbenă se micșorează, bara albastră crește.", k: ["bare"] },
         { x: 90, y: 55, t: "Poziția e", d: "Chiar înainte de atingerea solului energia potențială este zero, iar energia cinetică este maximă și egală cu energia potențială de la început.", k: ["bare"] },
         { x: 96, y: 8, t: "Energia mecanică", d: "Înălțimea totală a celor două bare este aceeași în toate pozițiile: energia mecanică a bilei se conservă.", k: ["leg"] }
       ] },

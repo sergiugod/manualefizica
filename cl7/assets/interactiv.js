@@ -41,7 +41,7 @@ const Q = IX.Q = {
   p:    { s: it("p"), n: "presiunea", un: "pascal", u: "Pa", d: "mărimea fizică egală cu raportul dintre forța care acționează perpendicular pe o suprafață și aria acestei suprafețe" },
   Fn:   { s: sb("F", "n"), n: "forța de apăsare normală", un: "newton", u: "N", d: "forța care acționează perpendicular pe suprafață; pentru un corp așezat pe un suport orizontal ea este egală cu ponderea corpului" },
   S:    { s: it("S"), n: "aria suprafeței", un: "metru pătrat", u: "m²", d: "mărimea suprafeței de contact asupra căreia acționează forța" },
-  h:    { s: it("h"), n: "înălțimea coloanei de lichid (adâncimea)", un: "metru", u: "m", d: "distanța pe verticală de la suprafața liberă a lichidului până la punctul în care se determină presiunea" },
+  h:    { s: it("h"), n: "înălțimea (adâncimea)", un: "metru", u: "m", d: "distanța pe verticală: în lichide, de la suprafața liberă până la punctul în care se determină presiunea; pentru energia potențială, de la nivelul ales ca zero până la corp" },
   p0:   { s: sb("p", "0"), n: "presiunea atmosferică", un: "pascal", u: "Pa", d: "presiunea exercitată de aerul atmosferei; presiunea atmosferică normală este 101&nbsp;325&nbsp;Pa, adică 760&nbsp;mm ai coloanei de mercur" },
   FA:   { s: sb("F", "A"), n: "forța Arhimede", un: "newton", u: "N", d: "forța orientată vertical în sus, cu care lichidul (sau gazul) acționează asupra corpului cufundat în el; este egală cu ponderea lichidului dezlocuit" },
   Vd:   { s: sb("V", "d"), n: "volumul lichidului dezlocuit", un: "metru cub", u: "m³", d: "volumul părții corpului aflate în lichid; pentru un corp cufundat complet este egal cu volumul corpului" },
@@ -752,12 +752,12 @@ F.maxwell = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label
 /* 4.4 Bila care cade: energia potențială scade, energia cinetică crește, suma rămâne aceeași */
 F.cadere = () => {
   const poz = [[250, 0], [210, 0.2], [170, 0.4], [130, 0.6], [90, 0.8], [50, 1]].slice(0, 5);
-  const bare = (x, f) => `<rect class="fl-y" x="${x}" y="${250 - (1 - f) * 150}" width="22" height="${(1 - f) * 150}"/><rect class="bc" x="${x + 26}" y="${250 - f * 150}" width="22" height="${f * 150}"/>`;
+  const bare = (x, f) => `<rect class="fl-y" x="${x}" y="${250 - (1 - f) * 150}" width="22" height="${(1 - f) * 150}"/><rect class="bp" x="${x + 26}" y="${250 - f * 150}" width="22" height="${f * 150}"/>`;
   return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Bila care cade: energia potențială scade, energia cinetică crește, iar energia mecanică rămâne aceeași">
   ${solH(40, 220, 262)}
   <g data-k="bila">${[0, 0.25, 0.5, 0.75, 1].map((f, i) => `<circle class="fl-k${i ? " ghost" : ""}" cx="120" cy="${(40 + f * 206).toFixed(0)}" r="12"/><text class="tx sm" x="60" y="${(45 + f * 206).toFixed(0)}">${"abcde"[i]}</text>`).join("")}</g>
   <g data-k="bare">${[0, 0.25, 0.5, 0.75, 1].map((f, i) => `${bare(270 + i * 86, f)}<text class="tx sm" x="${294 + i * 86}" y="276" text-anchor="middle">${"abcde"[i]}</text>`).join("")}<line class="st2 dash" x1="262" y1="100" x2="700" y2="100"/></g>
-  <g data-k="leg"><rect class="fl-y" x="300" y="22" width="16" height="16"/><text class="tx sm" x="322" y="35">E<tspan dy="4" font-size="10">p</tspan></text><rect class="bc" x="400" y="22" width="16" height="16"/><text class="tx sm" x="422" y="35">E<tspan dy="4" font-size="10">c</tspan></text><text class="tx sm" x="500" y="35">E = E<tspan dy="4" font-size="10">p</tspan><tspan dy="-4"> + E</tspan><tspan dy="4" font-size="10">c</tspan><tspan dy="-4"> = const</tspan></text></g></svg>`;
+  <g data-k="leg"><rect class="fl-y" x="300" y="22" width="16" height="16"/><text class="tx sm" x="322" y="35">E<tspan dy="4" font-size="10">p</tspan></text><rect class="bp" x="400" y="22" width="16" height="16"/><text class="tx sm" x="422" y="35">E<tspan dy="4" font-size="10">c</tspan></text><text class="tx sm" x="500" y="35">E = E<tspan dy="4" font-size="10">p</tspan><tspan dy="-4"> + E</tspan><tspan dy="4" font-size="10">c</tspan><tspan dy="-4"> = const</tspan></text></g></svg>`;
 };
 
 })();

@@ -978,7 +978,7 @@ S.putere = (el) => {
       r["P" + (i + 1)].textContent = fmt(Pw, 0) + " W";
       if (f >= 1) text(x, "Gata", c.x, 22, C.ok, "center");
     });
-    linie(x, 600, YS + 0, 600, Y0, C.muted, 1, true); text(x, "12 m", 606, (YS + Y0) / 2, C.muted);
+    linie(x, 600, YS + 40, 600, Y0, C.muted, 1, true); text(x, "12 m", 606, (YS + 40 + Y0) / 2, C.muted);
   });
 };
 

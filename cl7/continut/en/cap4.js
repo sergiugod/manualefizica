@@ -299,7 +299,7 @@ T["4-4"] = {
     { t: "fig", id: "cadere", cap: "A ball falls freely from the height h, through the positions a, b, c, d and e. Tap the numbers.",
       pts: [
         { x: 26, y: 13, t: "Position a", d: "The ball is at rest at the height h. The potential energy is maximum, the kinetic energy is zero.", k: ["bila", "bare"] },
-        { x: 55, y: 55, t: "Positions b, c, d", d: "As the ball comes down, the potential energy decreases and the kinetic energy increases by the same amount. The yellow bar gets shorter, the red bar grows.", k: ["bare"] },
+        { x: 55, y: 55, t: "Positions b, c, d", d: "As the ball comes down, the potential energy decreases and the kinetic energy increases by the same amount. The yellow bar gets shorter, the blue bar grows.", k: ["bare"] },
         { x: 90, y: 55, t: "Position e", d: "Just before reaching the ground the potential energy is zero, and the kinetic energy is maximum and equal to the potential energy at the start.", k: ["bare"] },
         { x: 96, y: 8, t: "Mechanical energy", d: "The total height of the two bars is the same in all positions: the mechanical energy of the ball is conserved.", k: ["leg"] }
       ] },

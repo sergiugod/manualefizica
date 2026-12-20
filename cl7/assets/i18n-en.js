@@ -934,7 +934,7 @@ Object.assign(I.marimi, {
   p:    { n: "pressure", un: "pascal", u: "Pa", d: "the physical quantity equal to the ratio of the force acting perpendicular to a surface to the area of that surface" },
   Fn:   { n: "normal pressing force", un: "newton", u: "N", d: "the force acting perpendicular to the surface; for a body resting on a horizontal support it equals the weight of the body" },
   S:    { n: "surface area", un: "square metre", u: "m²", d: "the size of the contact surface on which the force acts" },
-  h:    { n: "height of the liquid column (depth)", un: "metre", u: "m", d: "the vertical distance from the free surface of the liquid to the point where the pressure is found" },
+  h:    { n: "height (depth)", un: "metre", u: "m", d: "the vertical distance: in liquids, from the free surface to the point where the pressure is found; for potential energy, from the level chosen as zero to the body" },
   p0:   { n: "atmospheric pressure", un: "pascal", u: "Pa", d: "the pressure exerted by the air of the atmosphere; normal atmospheric pressure is 101&nbsp;325&nbsp;Pa, that is 760&nbsp;mm of mercury" },
   FA:   { n: "Archimedes force", un: "newton", u: "N", d: "the force pointing vertically upwards with which a liquid (or gas) acts on a body immersed in it; it equals the weight of the displaced liquid" },
   Vd:   { n: "volume of displaced liquid", un: "cubic metre", u: "m³", d: "the volume of the part of the body that is in the liquid; for a fully immersed body it equals the volume of the body" },

@@ -7,14 +7,18 @@ window.MANUAL = {
   autor: "Sergiu Godovaniuc",
   pin: "2026",
   capitole: [
-    { nr: "1", id: "c1", titlu: "Motion and rest", gata: false,
+    { nr: "1", id: "c1", titlu: "Motion and rest", gata: true,
       teme: [
-        { nr: "1.1", titlu: "The position of a body in space" },
-        { nr: "1.2", titlu: "Mechanical motion" },
-        { nr: "1.3", titlu: "Describing mechanical motion" },
-        { nr: "1.4", titlu: "Uniform motion in a straight line. Speed" },
-        { nr: "1.5", titlu: "Laboratory work \"Finding the average speed of a moving body\"" },
-        { nr: "1.6", titlu: "Graphs of motion" }
+        { id: "1-1", nr: "1.1", titlu: "The position of a body in space", p: 7 },
+        { id: "1-2", nr: "1.2", titlu: "Mechanical motion", p: 10 },
+        { id: "1-3", nr: "1.3", titlu: "Describing mechanical motion", p: 13 },
+        { id: "1-4", nr: "1.4", titlu: "Uniform motion in a straight line. Speed", p: 16 },
+        { pg: "c1-lab15", nr: "1.5", titlu: "Laboratory work \"Finding the average speed of a moving body\"", p: 20 },
+        { id: "1-6", nr: "1.6", titlu: "Graphs of motion", p: 21 }
+      ],
+      extra: [
+        { id: "c1-rezumat", titlu: "Chapter summary", p: 31 },
+        { id: "c1-evaluare", titlu: "Summative assessment", p: 32 }
       ] },
     { nr: "2", id: "c2", titlu: "Interactions", gata: true,
       teme: [

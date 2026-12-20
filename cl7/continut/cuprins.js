@@ -9,14 +9,18 @@ window.MANUAL = {
   autor: "Sergiu Godovaniuc",
   pin: "2026",
   capitole: [
-    { nr: "1", id: "c1", titlu: "Mișcarea și repausul", gata: false,
+    { nr: "1", id: "c1", titlu: "Mișcarea și repausul", gata: true,
       teme: [
-        { nr: "1.1", titlu: "Poziția unui corp în spațiu" },
-        { nr: "1.2", titlu: "Mișcarea mecanică" },
-        { nr: "1.3", titlu: "Descrierea mișcării mecanice" },
-        { nr: "1.4", titlu: "Mișcarea rectilinie uniformă. Viteza" },
-        { nr: "1.5", titlu: "Lucrare de laborator „Determinarea vitezei medii a unui mobil”" },
-        { nr: "1.6", titlu: "Reprezentarea grafică a mișcării" }
+        { id: "1-1", nr: "1.1", titlu: "Poziția unui corp în spațiu", p: 7 },
+        { id: "1-2", nr: "1.2", titlu: "Mișcarea mecanică", p: 10 },
+        { id: "1-3", nr: "1.3", titlu: "Descrierea mișcării mecanice", p: 13 },
+        { id: "1-4", nr: "1.4", titlu: "Mișcarea rectilinie uniformă. Viteza", p: 16 },
+        { pg: "c1-lab15", nr: "1.5", titlu: "Lucrare de laborator „Determinarea vitezei medii a unui mobil”", p: 20 },
+        { id: "1-6", nr: "1.6", titlu: "Reprezentarea grafică a mișcării", p: 21 }
+      ],
+      extra: [
+        { id: "c1-rezumat", titlu: "Rezumatul capitolului", p: 31 },
+        { id: "c1-evaluare", titlu: "Evaluare sumativă", p: 32 }
       ] },
     { nr: "2", id: "c2", titlu: "Interacțiuni", gata: true,
       teme: [

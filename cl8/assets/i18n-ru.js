@@ -666,6 +666,7 @@ I.adauga({"Interacțiuni prin câmpuri, unde electromagnetice, atomul și nucleu
 I.adauga({"Interacțiuni: forța, greutatea, forța elastică, frecarea. Statica fluidelor: presiunea, legea lui Pascal, forța Arhimede": "Взаимодействия: сила, сила тяжести, сила упругости, трение. Статика жидкостей и газов: давление, закон Паскаля, архимедова сила"});
 I.adauga({"Interacțiuni, statica fluidelor, lucrul mecanic, puterea și energia mecanică": "Взаимодействия, статика жидкостей и газов, механическая работа, мощность и механическая энергия"}, [[/^Capitolele (\d+(?:, \d+)+) și (\d+)$/, (m, a, b) => `Главы ${a} и ${b}`]]);
 I.adauga({"Interacțiuni, statica fluidelor, lucrul mecanic și energia, echilibrul de rotație": "Взаимодействия, статика жидкостей и газов, механическая работа и энергия, равновесие при вращении"});
+I.adauga({"Mișcarea și repausul, interacțiuni, statica fluidelor, lucrul mecanic și energia, echilibrul de rotație": "Движение и покой, взаимодействия, статика жидкостей и газов, механическая работа и энергия, равновесие при вращении"});
 /* Textele scrise deja în pagină se traduc din nou, acum că dicționarul e încărcat. */
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();

@@ -1,6 +1,280 @@
-/* Online resources for each topic of Chapters 2 "Interactions", 3 "Fluid statics", 4 "Mechanical work, power and mechanical energy" and 5 "Rotational balance" (English version).
+/* Online resources for each topic of Chapters 1 "Motion and rest", 2 "Interactions", 3 "Fluid statics", 4 "Mechanical work, power and mechanical energy" and 5 "Rotational balance" (English version).
    Videos, worksheets and games come from educatieonline.md and educatieinteractiva.md and are in Romanian. */
 window.RESURSE = {
+ "1-1": {
+  "video": [
+   [
+    "The position of a body in space",
+    "https://educatieinteractiva.md/fisa-interactiva/180",
+    "A0cHcMxRJ5U"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "The position of a body in space",
+    "https://educatieinteractiva.md/fisa-interactiva/180"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps with the terms you have studied",
+    "https://educatieinteractiva.md/text-lacunar/9508"
+   ],
+   [
+    "sens",
+    "adevarat-fals",
+    "True or false: the position of a body",
+    "https://educatieinteractiva.md/adevarat-fals/2860"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Choose the correct answer",
+    "https://educatieinteractiva.md/alegere-multipla/9582"
+   ]
+  ]
+ },
+ "1-2": {
+  "video": [
+   [
+    "Mechanical motion",
+    "https://educatieinteractiva.md/fisa-interactiva/186",
+    "ftH3YokKjB0"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Mechanical motion",
+    "https://educatieinteractiva.md/fisa-interactiva/186"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "Read the text: which sentences are true?",
+    "https://educatieinteractiva.md/adevarat-fals/3989"
+   ],
+   [
+    "sens",
+    "adevarat-fals",
+    "Separate the true statements from the false ones",
+    "https://educatieinteractiva.md/adevarat-fals/8700"
+   ],
+   [
+    "sens",
+    "cursa-cai",
+    "Horse race: choose the correct option",
+    "https://educatieinteractiva.md/cursa-cai/8590"
+   ],
+   [
+    "reflectie",
+    "text-lacunar",
+    "Fill in the gaps: motion and rest",
+    "https://educatieinteractiva.md/text-lacunar/9509"
+   ]
+  ]
+ },
+ "1-3": {
+  "video": [
+   [
+    "Describing mechanical motion",
+    "https://educatieinteractiva.md/fisa-interactiva/189",
+    "5wRaTuVJgCU"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Describing mechanical motion",
+    "https://educatieinteractiva.md/fisa-interactiva/189"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "True or false: describing motion",
+    "https://educatieinteractiva.md/adevarat-fals/3997"
+   ],
+   [
+    "sens",
+    "millionar",
+    "“Millionaire” game: choose the correct option",
+    "https://educatieinteractiva.md/millionar/8493"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Interactive video: path and distance travelled",
+    "https://educatieinteractiva.md/video-interactiv/10137"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Choose the correct answer",
+    "https://educatieinteractiva.md/alegere-multipla/9592"
+   ]
+  ]
+ },
+ "1-4": {
+  "video": [
+   [
+    "Uniform straight-line motion. Speed",
+    "https://educatieinteractiva.md/fisa-interactiva/191",
+    "_qlwLTEuNgM"
+   ],
+   [
+    "Speed. Problem solving (I)",
+    "https://educatieinteractiva.md/fisa-interactiva/195",
+    "QyI49h8ytqU"
+   ],
+   [
+    "Speed. Problem solving (II)",
+    "https://educatieinteractiva.md/fisa-interactiva/200",
+    "25wvff9S5rA"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Uniform straight-line motion. Speed",
+    "https://educatieinteractiva.md/fisa-interactiva/191"
+   ],
+   [
+    "Speed. Problem solving (I)",
+    "https://educatieinteractiva.md/fisa-interactiva/195"
+   ],
+   [
+    "Speed. Problem solving (II)",
+    "https://educatieinteractiva.md/fisa-interactiva/200"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "aranjeaza-cuvinte",
+    "Arrange the words into correct sentences",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/2563"
+   ],
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps: speed",
+    "https://educatieinteractiva.md/text-lacunar/13054"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Solve and find the matching pair",
+    "https://educatieinteractiva.md/potriveste-perechi/9635"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Interactive video: uniform motion",
+    "https://educatieinteractiva.md/video-interactiv/10138"
+   ],
+   [
+    "sens",
+    "cursa-cai",
+    "Horse race: solve and choose the correct answer",
+    "https://educatieinteractiva.md/cursa-cai/10925"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of the solution in order",
+    "https://educatieinteractiva.md/ordine-simpla/8609"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Choose the correct answer",
+    "https://educatieinteractiva.md/alegere-multipla/9597"
+   ]
+  ]
+ },
+ "1-6": {
+  "video": [
+   [
+    "Graphs of uniform straight-line motion",
+    "https://educatieinteractiva.md/fisa-interactiva/198",
+    "hZ1SxokMXpA"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Graphs of uniform straight-line motion",
+    "https://educatieinteractiva.md/fisa-interactiva/198"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps: the motion graph",
+    "https://educatieinteractiva.md/text-lacunar/13061"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps for drawing the graph in order",
+    "https://educatieinteractiva.md/ordine-simpla/7676"
+   ],
+   [
+    "reflectie",
+    "text-liber",
+    "Fill in the gaps",
+    "https://educatieinteractiva.md/text-liber/7767"
+   ],
+   [
+    "reflectie",
+    "potrivire-text-imagine",
+    "Answer the questions from the graph",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8373"
+   ]
+  ]
+ },
+ "c1": {
+  "video": [
+   [
+    "Uniform straight-line motion. Speed",
+    "https://educatieinteractiva.md/fisa-interactiva/191",
+    "_qlwLTEuNgM"
+   ],
+   [
+    "Speed. Problem solving (I)",
+    "https://educatieinteractiva.md/fisa-interactiva/195",
+    "QyI49h8ytqU"
+   ],
+   [
+    "Graphs of uniform straight-line motion",
+    "https://educatieinteractiva.md/fisa-interactiva/198",
+    "hZ1SxokMXpA"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Review and summary: motion and rest",
+    "https://educatieinteractiva.md/fisa-interactiva/209"
+   ]
+  ],
+  "jocuri": [
+   [
+    "sens",
+    "text-lacunar",
+    "Complete the sentences with the terms and quantities you have studied",
+    "https://educatieinteractiva.md/text-lacunar/11766"
+   ]
+  ]
+ },
  "2-1": {
   "video": [
    [

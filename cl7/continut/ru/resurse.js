@@ -1,6 +1,280 @@
-/* Онлайн-ресурсы для каждой темы глав 2 «Взаимодействия», 3 «Статика жидкостей и газов», 4 «Механическая работа, мощность и механическая энергия» и 5 «Равновесие при вращении» (русская версия).
+/* Онлайн-ресурсы для каждой темы глав 1 «Движение и покой», 2 «Взаимодействия», 3 «Статика жидкостей и газов», 4 «Механическая работа, мощность и механическая энергия» и 5 «Равновесие при вращении» (русская версия).
    Видео, рабочие листы и игры взяты с educatieonline.md и educatieinteractiva.md и даны на румынском языке. */
 window.RESURSE = {
+ "1-1": {
+  "video": [
+   [
+    "Положение тела в пространстве",
+    "https://educatieinteractiva.md/fisa-interactiva/180",
+    "A0cHcMxRJ5U"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Положение тела в пространстве",
+    "https://educatieinteractiva.md/fisa-interactiva/180"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски изученными понятиями",
+    "https://educatieinteractiva.md/text-lacunar/9508"
+   ],
+   [
+    "sens",
+    "adevarat-fals",
+    "Верно или неверно: положение тела",
+    "https://educatieinteractiva.md/adevarat-fals/2860"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Выбери правильный ответ",
+    "https://educatieinteractiva.md/alegere-multipla/9582"
+   ]
+  ]
+ },
+ "1-2": {
+  "video": [
+   [
+    "Механическое движение",
+    "https://educatieinteractiva.md/fisa-interactiva/186",
+    "ftH3YokKjB0"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Механическое движение",
+    "https://educatieinteractiva.md/fisa-interactiva/186"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "Прочитай текст: какие предложения верны?",
+    "https://educatieinteractiva.md/adevarat-fals/3989"
+   ],
+   [
+    "sens",
+    "adevarat-fals",
+    "Отдели верные утверждения от неверных",
+    "https://educatieinteractiva.md/adevarat-fals/8700"
+   ],
+   [
+    "sens",
+    "cursa-cai",
+    "Скачки: выбери правильный вариант",
+    "https://educatieinteractiva.md/cursa-cai/8590"
+   ],
+   [
+    "reflectie",
+    "text-lacunar",
+    "Заполни пропуски: движение и покой",
+    "https://educatieinteractiva.md/text-lacunar/9509"
+   ]
+  ]
+ },
+ "1-3": {
+  "video": [
+   [
+    "Описание механического движения",
+    "https://educatieinteractiva.md/fisa-interactiva/189",
+    "5wRaTuVJgCU"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Описание механического движения",
+    "https://educatieinteractiva.md/fisa-interactiva/189"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "Верно или неверно: описание движения",
+    "https://educatieinteractiva.md/adevarat-fals/3997"
+   ],
+   [
+    "sens",
+    "millionar",
+    "Игра «Миллионер»: выбери правильный вариант",
+    "https://educatieinteractiva.md/millionar/8493"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Интерактивное видео: траектория и пройденный путь",
+    "https://educatieinteractiva.md/video-interactiv/10137"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Выбери правильный ответ",
+    "https://educatieinteractiva.md/alegere-multipla/9592"
+   ]
+  ]
+ },
+ "1-4": {
+  "video": [
+   [
+    "Прямолинейное равномерное движение. Скорость",
+    "https://educatieinteractiva.md/fisa-interactiva/191",
+    "_qlwLTEuNgM"
+   ],
+   [
+    "Скорость. Решение задач (I)",
+    "https://educatieinteractiva.md/fisa-interactiva/195",
+    "QyI49h8ytqU"
+   ],
+   [
+    "Скорость. Решение задач (II)",
+    "https://educatieinteractiva.md/fisa-interactiva/200",
+    "25wvff9S5rA"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Прямолинейное равномерное движение. Скорость",
+    "https://educatieinteractiva.md/fisa-interactiva/191"
+   ],
+   [
+    "Скорость. Решение задач (I)",
+    "https://educatieinteractiva.md/fisa-interactiva/195"
+   ],
+   [
+    "Скорость. Решение задач (II)",
+    "https://educatieinteractiva.md/fisa-interactiva/200"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "aranjeaza-cuvinte",
+    "Составь из слов правильные предложения",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/2563"
+   ],
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски: скорость",
+    "https://educatieinteractiva.md/text-lacunar/13054"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Реши и найди подходящую пару",
+    "https://educatieinteractiva.md/potriveste-perechi/9635"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Интерактивное видео: равномерное движение",
+    "https://educatieinteractiva.md/video-interactiv/10138"
+   ],
+   [
+    "sens",
+    "cursa-cai",
+    "Скачки: реши и выбери правильный ответ",
+    "https://educatieinteractiva.md/cursa-cai/10925"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи",
+    "https://educatieinteractiva.md/ordine-simpla/8609"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Выбери правильный ответ",
+    "https://educatieinteractiva.md/alegere-multipla/9597"
+   ]
+  ]
+ },
+ "1-6": {
+  "video": [
+   [
+    "Графическое представление прямолинейного равномерного движения",
+    "https://educatieinteractiva.md/fisa-interactiva/198",
+    "hZ1SxokMXpA"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Графическое представление прямолинейного равномерного движения",
+    "https://educatieinteractiva.md/fisa-interactiva/198"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски: график движения",
+    "https://educatieinteractiva.md/text-lacunar/13061"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги построения графика",
+    "https://educatieinteractiva.md/ordine-simpla/7676"
+   ],
+   [
+    "reflectie",
+    "text-liber",
+    "Заполни пропуски",
+    "https://educatieinteractiva.md/text-liber/7767"
+   ],
+   [
+    "reflectie",
+    "potrivire-text-imagine",
+    "Ответь на вопросы по графику",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8373"
+   ]
+  ]
+ },
+ "c1": {
+  "video": [
+   [
+    "Прямолинейное равномерное движение. Скорость",
+    "https://educatieinteractiva.md/fisa-interactiva/191",
+    "_qlwLTEuNgM"
+   ],
+   [
+    "Скорость. Решение задач (I)",
+    "https://educatieinteractiva.md/fisa-interactiva/195",
+    "QyI49h8ytqU"
+   ],
+   [
+    "Графическое представление прямолинейного равномерного движения",
+    "https://educatieinteractiva.md/fisa-interactiva/198",
+    "hZ1SxokMXpA"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Систематизация и обобщение: движение и покой",
+    "https://educatieinteractiva.md/fisa-interactiva/209"
+   ]
+  ],
+  "jocuri": [
+   [
+    "sens",
+    "text-lacunar",
+    "Дополни предложения изученными понятиями и величинами",
+    "https://educatieinteractiva.md/text-lacunar/11766"
+   ]
+  ]
+ },
  "2-1": {
   "video": [
    [

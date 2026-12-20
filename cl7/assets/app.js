@@ -84,7 +84,7 @@ function porneste(el, nume, extra) {      // pornește o simulare din sims.js
 
 /* ---------- Culori și desene pe capitole ---------- */
 const CAP = {
-  c1: { k: "#1d5fd0", g: "linear-gradient(140deg,#16b0d4,#1d5fd0)", arta: ["cursa"] },
+  c1: { k: "#1d5fd0", g: "linear-gradient(140deg,#16b0d4,#1d5fd0)", arta: ["pozitie", "miscare", "traiectorie", "viteza", "vitezalab", "grafic"], extra: ["rezumat", "evaluare"] },
   c2: { k: "#0d9488", g: "linear-gradient(140deg,#22c55e,#0d9488)", arta: ["interactiune", "vector", "echilibru", "greutate", "resort", "frecare", "dinamometru", "eroare", "resortk"], extra: ["rezumat", "evaluare"] },
   c3: { k: "#0e7fc0", g: "linear-gradient(140deg,#38bdf8,#0e7fc0)", arta: ["presiune", "hidro", "atmosfera", "pascal", "vase", "arhimede", "densitate"], extra: ["rezumat", "evaluare"] },
   c4: { k: "#f06d1a", g: "linear-gradient(140deg,#f59e0b,#f06d1a)", arta: ["lucru", "putere", "energie", "conservare"], extra: ["rezumat", "evaluare"] },
@@ -169,7 +169,7 @@ function pliabile(rad) {
   });
 }
 const FIZICALAB = "https://sergiugod.github.io/fizicalab/";
-const LAB_FL = { l27: "lucrari/cv7-ll2.html", l29: "lucrari/cv7-ll3.html", l37: "lucrari/cv7-ll4.html", l54: "lucrari/cv7-ll6.html" };
+const LAB_FL = { l15: "lucrari/cv7-ll1.html", l27: "lucrari/cv7-ll2.html", l29: "lucrari/cv7-ll3.html", l37: "lucrari/cv7-ll4.html", l54: "lucrari/cv7-ll6.html" };
 const linkFL = (lab) => LAB_FL[lab] ? `<a class="btn alt sm" href="${FIZICALAB + LAB_FL[lab]}" target="_blank" rel="noopener">Lucrarea pe FizicaLab ↗</a>` : "";
 /* ---------- Resurse externe (educatieonline.md, PhET, educatieinteractiva.md) ---------- */
 const RS = () => window.RESURSE || {};
@@ -848,7 +848,39 @@ const EX_RO = {
     putere: (m, h, t) => `Un muncitor ridică uniform o ladă cu masa de ${m} la înălțimea de ${h} cu un scripete mobil, în ${t}. Determină forța aplicată și puterea dezvoltată de muncitor. (g = 10&nbsp;N/kg)`,
     propriu: (Ps, F) => `Un scripete mobil are greutatea de ${Ps}. La capătul liber al firului se aplică o forță de ${F}. Ce masă are corpul ridicat uniform? Frecarea se neglijează. (g = 10&nbsp;N/kg)`,
     propriuPas: "Firul ține și corpul, și scripetele:"
+  },
+  C1: {
+    COMP: [
+      ["Corpul în raport cu care se stabilește poziția altor corpuri se numește corp de ___ .", ["referință", "referinta"]],
+      ["Schimbarea în timp a poziției unui corp față de alte corpuri se numește mișcare ___ .", ["mecanică", "mecanica"]],
+      ["Linia descrisă de corp în timpul mișcării se numește ___ .", ["traiectorie", "traiectoria"]],
+      ["Lungimea traiectoriei se numește drum ___ .", ["parcurs"]],
+      ["Corpul ale cărui dimensiuni pot fi neglijate în condițiile date se numește punct ___ .", ["material"]],
+      ["Unghiul măsurat de la direcția nord spre corp, în sensul acelor de ceasornic, se numește ___ .", ["azimut", "azimutul"]],
+      ["Mișcarea în care mobilul parcurge distanțe egale în intervale de timp egale se numește mișcare ___ .", ["uniformă", "uniforma"]],
+      ["Raportul dintre distanța totală parcursă și timpul total se numește viteză ___ .", ["medie"]]
+    ],
+    AF: [
+      ["Mișcarea și repausul sunt relative.", true],
+      ["Pasagerul care stă pe scaun în trenul în mers se mișcă față de vagon.", false],
+      ["1&nbsp;m/s este egal cu 3,6&nbsp;km/h.", true],
+      ["Graficul distanței în mișcarea uniformă este o linie dreaptă.", true],
+      ["În mișcarea uniformă viteza mobilului crește.", false],
+      ["Drumul parcurs este întotdeauna egal cu distanța în linie dreaptă dintre punctul de plecare și cel de sosire.", false],
+      ["Graficul vitezei în mișcarea uniformă este o dreaptă paralelă cu axa timpului.", true],
+      ["Un automobil poate fi considerat punct material când calculăm durata unei călătorii lungi.", true]
+    ],
+    UNIT: { dp: "Drumul parcurs", t: "Timpul", v: "Viteza", m: "Masa", F: "Forța" },
+    viteza: (d, t) => `Un biciclist parcurge uniform ${d} în ${t}. Determină viteza biciclistului în m/s și în km/h.`,
+    kmh: "Transformăm în kilometri pe oră:",
+    dist: (v, t) => `Un autobuz merge uniform cu viteza de ${v}. Exprimă viteza în m/s și determină distanța parcursă de autobuz în ${t}.`,
+    timp: (v, d) => `Un tren merge uniform cu viteza de ${v}. În cât timp parcurge distanța de ${d}? Exprimă rezultatul în secunde și în minute.`,
+    medie: (t1, v1, t2, v2) => `Un automobil a mers ${t1} cu viteza de ${v1}, apoi ${t2} cu viteza de ${v2}. Determină distanța totală parcursă și viteza medie a automobilului.`,
+    grafic: (t, d, t2) => `Graficul distanței unui mobil în mișcare uniformă trece prin punctele (0; 0) și (${t}; ${d}). Determină viteza mobilului și distanța parcursă în ${t2}.`,
+    intalnire: (l, v1, v2) => `Din două localități aflate la ${l} una de alta pornesc în același timp, unul spre altul, un pieton cu viteza de ${v1} și un biciclist cu viteza de ${v2}. După cât timp se întâlnesc și ce distanță parcurge pietonul până la întâlnire?`,
+    intalnirePas: "Într-o oră pietonul și biciclistul se apropie unul de altul cu suma vitezelor lor:"
   }
+
 };
 const EX = Object.assign({}, EX_RO, (window.I18N && window.I18N.exersare) || {});
 const AFL = { ru: ["В", "Н"], en: ["T", "F"] }[LB] || ["A", "F"];             // adevărat / fals, prescurtat
@@ -857,6 +889,7 @@ function genereazaExersare(h) {
   if (h && capPag(h).id === "c3") return genereazaExersare3();
   if (h && capPag(h).id === "c4") return genereazaExersare4();
   if (h && capPag(h).id === "c5") return genereazaExersare5();
+  if (h && capPag(h).id === "c1") return genereazaExersare1();
   const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8);
   const UNIT = [["F", "N"], ["k", "N/m"], ["g", "N/kg"], ["m", "kg"], ["dl", "m"], ["rho", "kg/m³"]].map(([k, u]) => [`${EX.UNIT[k]} ${q(k)}`, un(u)]);
   const itemi = [];
@@ -1085,6 +1118,72 @@ function genereazaExersare4() {
   return itemi;
 }
 /* Exersarea pentru capitolul 5 „Echilibrul de rotație” */
+function genereazaExersare1() {
+  const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8), X = EX.C1;
+  const UNIT = [["dp", "m"], ["t", "s"], ["v", "m/s"], ["m", "kg"], ["F", "N"]].map(([k, u]) => [`${X.UNIT[k]} ${q(k)}`, un(u)]);
+  const itemi = [];
+  itemi.push({ id: id(), pct: 3, tip: "multicomp", text: EX.tComp, rand: amesteca(X.COMP).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const u4 = amesteca(UNIT).slice(0, 4), dr = amesteca(u4.map((x) => x[1]));
+  itemi.push({ id: id(), pct: 4, tip: "pot", text: EX.tPot, st: u4.map((x) => x[0]), dr, c: u4.map((x) => dr.indexOf(x[1])) });
+  itemi.push({ id: id(), pct: 3, tip: "multiaf", text: EX.tAf, rand: amesteca(X.AF).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const rnd = (x) => Math.round(x * 1e6) / 1e6;
+  const d = q("dp"), t = q("t"), v = q("v"), vm = q("vm");
+  const d1 = q("dp", "<i>d</i><sub>1</sub>"), d2 = q("dp", "<i>d</i><sub>2</sub>"), t1 = q("t", "<i>t</i><sub>1</sub>"), t2 = q("t", "<i>t</i><sub>2</sub>"), v1 = q("v", "<i>v</i><sub>1</sub>"), v2 = q("v", "<i>v</i><sub>2</sub>");
+  const dt = q("dp", "<i>d</i><sub>tot</sub>"), tt = q("t", "<i>t</i><sub>tot</sub>");
+  const G0 = () => {                                    // viteza din distanță și timp: d (km), t (min) → v
+    const [dv, tv] = alege([[1.2, 4], [3, 10], [1.8, 6], [2.4, 8], [4.5, 15], [3.6, 12], [6, 20]]), vv = rnd(dv * 1000 / (tv * 60)), kv = rnd(vv * 3.6);
+    return { text: X.viteza(U(dv, "km"), U(tv, "min")),
+      cer: [{ l: v, u: "m/s", v: vv, p: 2 }, { l: v, u: "km/h", v: kv, p: 1 }], pct: 3,
+      rez: { seDa: [`${d} = ${U(dv, "km")}`, `${t} = ${U(tv, "min")}`], si: [`${d} = ${U(dv * 1000, "m")}`, `${t} = ${U(tv * 60, "s")}`],
+        pasi: [`${v} = ${fr(d, t)}; &nbsp; ${v} = ${fr(U(dv * 1000, "m"), U(tv * 60, "s"))} = ${U(vv, "m/s")}`, `${X.kmh} ${v} = ${nb(vv)} × 3,6&nbsp;${un("km/h")} = ${U(kv, "km/h")}`],
+        r: `${v} = ${U(vv, "m/s")} = ${U(kv, "km/h")}` } };
+  };
+  const GEN = [
+    () => {                                             // distanța: v (km/h), t (min) → v (m/s), d (m)
+      const vk = alege([36, 54, 72, 18, 45, 90]), tv = alege([2, 5, 10, 4, 3]), vv = rnd(vk / 3.6), dv = rnd(vv * tv * 60);
+      return { text: X.dist(U(vk, "km/h"), U(tv, "min")),
+        cer: [{ l: v, u: "m/s", v: vv, p: 2 }, { l: d, u: "m", v: dv, p: 2 }], pct: 4,
+        rez: { seDa: [`${v} = ${U(vk, "km/h")}`, `${t} = ${U(tv, "min")}`], si: [`${v} = ${fr(nb(vk), "3,6")}&nbsp;${un("m/s")} = ${U(vv, "m/s")}`, `${t} = ${U(tv * 60, "s")}`],
+          pasi: [`${d} = ${v} · ${t}; &nbsp; ${d} = ${U(vv, "m/s")} × ${U(tv * 60, "s")} = ${U(dv, "m")}`],
+          r: `${v} = ${U(vv, "m/s")}; ${d} = ${U(dv, "m")}` } };
+    },
+    () => {                                             // timpul: v (m/s), d (km) → t (s, min)
+      const [vv, dv] = alege([[20, 12], [25, 60], [15, 9], [30, 36], [10, 6], [20, 48]]), tv = rnd(dv * 1000 / vv), tm = rnd(tv / 60);
+      return { text: X.timp(U(vv, "m/s"), U(dv, "km")),
+        cer: [{ l: t, u: "s", v: tv, p: 2 }, { l: t, u: "min", v: tm, p: 2 }], pct: 4,
+        rez: { seDa: [`${v} = ${U(vv, "m/s")}`, `${d} = ${U(dv, "km")}`], si: [`${d} = ${U(dv * 1000, "m")}`],
+          pasi: [`${t} = ${fr(d, v)}; &nbsp; ${t} = ${fr(U(dv * 1000, "m"), U(vv, "m/s"))} = ${U(tv, "s")}`, `${t} = ${fr(U(tv, "s"), "60")} = ${U(tm, "min")}`],
+          r: `${t} = ${U(tv, "s")} = ${U(tm, "min")}` } };
+    },
+    () => {                                             // viteza medie pe două porțiuni
+      const [t1v, v1v, t2v, v2v] = alege([[1, 60, 2, 90], [2, 50, 1, 80], [1, 90, 1, 70], [3, 60, 1, 100], [2, 75, 2, 45], [1, 40, 3, 80]]);
+      const d1v = t1v * v1v, d2v = t2v * v2v, dtv = d1v + d2v, ttv = t1v + t2v, vmv = rnd(dtv / ttv);
+      return { text: X.medie(U(t1v, "h"), U(v1v, "km/h"), U(t2v, "h"), U(v2v, "km/h")),
+        cer: [{ l: dt, u: "km", v: dtv, p: 2 }, { l: vm, u: "km/h", v: vmv, p: 2, tol: 0.02 }], pct: 4,
+        rez: { seDa: [`${t1} = ${U(t1v, "h")}`, `${v1} = ${U(v1v, "km/h")}`, `${t2} = ${U(t2v, "h")}`, `${v2} = ${U(v2v, "km/h")}`], si: [EX.siOk],
+          pasi: [`${d1} = ${v1} · ${t1} = ${U(d1v, "km")}; ${d2} = ${v2} · ${t2} = ${U(d2v, "km")}`, `${dt} = ${d1} + ${d2} = ${U(dtv, "km")}; ${tt} = ${U(ttv, "h")}`, `${vm} = ${fr(dt, tt)}; &nbsp; ${vm} = ${fr(U(dtv, "km"), U(ttv, "h"))} ${Number.isInteger(rnd(vmv * 100)) ? "=" : "≈"} ${U(vmv, "km/h", 1)}`],
+          r: `${dt} = ${U(dtv, "km")}; ${vm} ${Number.isInteger(rnd(vmv * 100)) ? "=" : "≈"} ${U(vmv, "km/h", 1)}` } };
+    },
+    () => {                                             // citirea graficului distanței
+      const [tv, dv, t2v] = alege([[8, 40, 12], [5, 20, 9], [4, 30, 10], [6, 18, 15], [10, 25, 16], [3, 36, 7]]), vv = rnd(dv / tv), d2v = rnd(vv * t2v);
+      return { text: X.grafic(U(tv, "s"), U(dv, "m"), U(t2v, "s")),
+        cer: [{ l: v, u: "m/s", v: vv, p: 2 }, { l: d2, u: "m", v: d2v, p: 2 }], pct: 4,
+        rez: { seDa: [`${t1} = ${U(tv, "s")}`, `${d1} = ${U(dv, "m")}`, `${t2} = ${U(t2v, "s")}`], si: [EX.siOk],
+          pasi: [`${v} = ${fr(d1, t1)}; &nbsp; ${v} = ${fr(U(dv, "m"), U(tv, "s"))} = ${U(vv, "m/s")}`, `${d2} = ${v} · ${t2}; &nbsp; ${d2} = ${U(vv, "m/s")} × ${U(t2v, "s")} = ${U(d2v, "m")}`],
+          r: `${v} = ${U(vv, "m/s")}; ${d2} = ${U(d2v, "m")}` } };
+    },
+    () => {                                             // întâlnirea a doi mobili care merg unul spre altul
+      const [lv, v1v, v2v] = alege([[12, 4, 20], [15, 5, 25], [9, 4, 14], [20, 5, 15], [24, 4, 20], [10, 5, 15]]), tv = rnd(lv / (v1v + v2v)), d1v = rnd(v1v * tv);
+      return { text: X.intalnire(U(lv, "km"), U(v1v, "km/h"), U(v2v, "km/h")),
+        cer: [{ l: t, u: "h", v: tv, p: 2 }, { l: d1, u: "km", v: d1v, p: 2 }], pct: 4,
+        rez: { seDa: [`l = ${U(lv, "km")}`, `${v1} = ${U(v1v, "km/h")}`, `${v2} = ${U(v2v, "km/h")}`], si: [EX.siOk],
+          pasi: [`${X.intalnirePas} ${v1} + ${v2} = ${U(v1v + v2v, "km/h")}`, `${t} = ${fr("l", `${v1} + ${v2}`)}; &nbsp; ${t} = ${fr(U(lv, "km"), U(v1v + v2v, "km/h"))} = ${U(tv, "h")}`, `${d1} = ${v1} · ${t}; &nbsp; ${d1} = ${U(v1v, "km/h")} × ${U(tv, "h")} = ${U(d1v, "km")}`],
+          r: `${t} = ${U(tv, "h")}; ${d1} = ${U(d1v, "km")}` } };
+    }
+  ];
+  [G0, ...amesteca(GEN).slice(0, 3)].forEach((gf) => { const x = gf(); x.cer.forEach((c) => { c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });
+  return itemi;
+}
 function genereazaExersare5() {
   const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8), X = EX.C5;
   const UNIT = [["F1", "N"], ["b", "m"], ["L", "J"], ["Pu", "W"], ["h", "m"], ["m", "kg"]].map(([k, u]) => [`${X.UNIT[k]} ${q(k)}`, un(u)]);

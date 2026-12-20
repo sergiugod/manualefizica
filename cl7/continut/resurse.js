@@ -1,4 +1,4 @@
-/* Resurse externe pentru fiecare temă din capitolele 2 „Interacțiuni”, 3 „Statica fluidelor” și 4 „Lucrul mecanic, puterea și energia mecanică” (clasa a VII-a).
+/* Resurse externe pentru fiecare temă din capitolele 1 „Mișcarea și repausul”, 2 „Interacțiuni”, 3 „Statica fluidelor” și 4 „Lucrul mecanic, puterea și energia mecanică” (clasa a VII-a).
    video  – lecții video de pe educatieonline.md (teoria): [titlu, pagina, id YouTube]
    phet   – simulări PhET (se deschid într-o filă nouă)
    fise   – fișa interactivă de pe educatieinteractiva.md
@@ -7,6 +7,79 @@
   const EO = "https://educatieonline.md/details?", EI = "https://educatieinteractiva.md/";
   const PH = "https://phet.colorado.edu/";
   window.RESURSE = {
+    "1-1": {
+      video: [["Poziția unui corp în spațiu", EI + "fisa-interactiva/180", "A0cHcMxRJ5U"]],
+      phet: [],
+      fise: [["Poziția unui corp în spațiu", EI + "fisa-interactiva/180"]],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere cu noțiunile studiate", EI + "text-lacunar/9508"],
+        ["sens", "adevarat-fals", "Adevărat sau fals: poziția corpului", EI + "adevarat-fals/2860"],
+        ["reflectie", "alegere-multipla", "Alege răspunsul corect", EI + "alegere-multipla/9582"]
+      ]
+    },
+    "1-2": {
+      video: [["Mișcarea mecanică", EI + "fisa-interactiva/186", "ftH3YokKjB0"]],
+      phet: [],
+      fise: [["Mișcarea mecanică", EI + "fisa-interactiva/186"]],
+      jocuri: [
+        ["evocare", "adevarat-fals", "Citește textul: care propoziții sunt adevărate?", EI + "adevarat-fals/3989"],
+        ["sens", "adevarat-fals", "Separă afirmațiile adevărate de cele false", EI + "adevarat-fals/8700"],
+        ["sens", "cursa-cai", "Cursa cailor: alege varianta corectă", EI + "cursa-cai/8590"],
+        ["reflectie", "text-lacunar", "Completează spațiile libere: mișcare și repaus", EI + "text-lacunar/9509"]
+      ]
+    },
+    "1-3": {
+      video: [["Descrierea mișcării mecanice", EI + "fisa-interactiva/189", "5wRaTuVJgCU"]],
+      phet: [],
+      fise: [["Descrierea mișcării mecanice", EI + "fisa-interactiva/189"]],
+      jocuri: [
+        ["evocare", "adevarat-fals", "Adevărat sau fals: descrierea mișcării", EI + "adevarat-fals/3997"],
+        ["sens", "millionar", "Joc „Milionarul”: alege varianta corectă", EI + "millionar/8493"],
+        ["sens", "video-interactiv", "Video interactiv: traiectoria și drumul parcurs", EI + "video-interactiv/10137"],
+        ["reflectie", "alegere-multipla", "Alege răspunsul corect", EI + "alegere-multipla/9592"]
+      ]
+    },
+    "1-4": {
+      video: [
+        ["Mișcarea rectilinie uniformă. Viteza", EI + "fisa-interactiva/191", "_qlwLTEuNgM"],
+        ["Viteza. Rezolvarea problemelor (I)", EI + "fisa-interactiva/195", "QyI49h8ytqU"],
+        ["Viteza. Rezolvarea problemelor (II)", EI + "fisa-interactiva/200", "25wvff9S5rA"]
+      ],
+      phet: [],
+      fise: [["Mișcarea rectilinie uniformă. Viteza", EI + "fisa-interactiva/191"], ["Viteza. Rezolvarea problemelor (I)", EI + "fisa-interactiva/195"], ["Viteza. Rezolvarea problemelor (II)", EI + "fisa-interactiva/200"]],
+      jocuri: [
+        ["evocare", "aranjeaza-cuvinte", "Aranjează cuvintele în propoziții corecte", EI + "aranjeaza-cuvinte/2563"],
+        ["evocare", "text-lacunar", "Completează spațiile libere: viteza", EI + "text-lacunar/13054"],
+        ["sens", "potriveste-perechi", "Rezolvă și găsește perechea potrivită", EI + "potriveste-perechi/9635"],
+        ["sens", "video-interactiv", "Video interactiv: mișcarea uniformă", EI + "video-interactiv/10138"],
+        ["sens", "cursa-cai", "Cursa cailor: rezolvă și alege răspunsul corect", EI + "cursa-cai/10925"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei", EI + "ordine-simpla/8609"],
+        ["reflectie", "alegere-multipla", "Alege răspunsul corect", EI + "alegere-multipla/9597"]
+      ]
+    },
+    "1-6": {
+      video: [["Reprezentarea grafică a mișcării rectilinii uniforme", EI + "fisa-interactiva/198", "hZ1SxokMXpA"]],
+      phet: [],
+      fise: [["Reprezentarea grafică a mișcării rectilinii uniforme", EI + "fisa-interactiva/198"]],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere: graficul mișcării", EI + "text-lacunar/13061"],
+        ["sens", "ordine-simpla", "Ordonează pașii pentru construirea graficului", EI + "ordine-simpla/7676"],
+        ["reflectie", "text-liber", "Completează spațiile", EI + "text-liber/7767"],
+        ["reflectie", "potrivire-text-imagine", "Răspunde la întrebări după grafic", EI + "potrivire-text-imagine/8373"]
+      ]
+    },
+    "c1": {
+      video: [
+        ["Mișcarea rectilinie uniformă. Viteza", EI + "fisa-interactiva/191", "_qlwLTEuNgM"],
+        ["Viteza. Rezolvarea problemelor (I)", EI + "fisa-interactiva/195", "QyI49h8ytqU"],
+        ["Reprezentarea grafică a mișcării rectilinii uniforme", EI + "fisa-interactiva/198", "hZ1SxokMXpA"]
+      ],
+      phet: [],
+      fise: [["Sistematizare și generalizare: mișcarea și repausul", EI + "fisa-interactiva/209"]],
+      jocuri: [
+        ["sens", "text-lacunar", "Completează propozițiile cu noțiunile și mărimile studiate", EI + "text-lacunar/11766"]
+      ]
+    },
     "2-1": {
       video: [
         ["Interacțiunea. Efectele interacțiunii. Forța – măsură a interacțiunii", EO + "4ae742ddbc55421da4040d5bcebb34a4", "_mKttoq0A50"],

@@ -55,6 +55,8 @@ const Q = IX.Q = {
   d:    { s: it("d"), n: "distanța parcursă", un: "metru", u: "m", d: "lungimea drumului parcurs de corp pe direcția forței" },
   t:    { s: it("t"), n: "timpul", un: "secundă", u: "s", d: "intervalul de timp în care s-a efectuat lucrul mecanic sau s-a produs mișcarea" },
   v:    { s: it("v"), n: "viteza", un: "metru pe secundă", u: "m/s", d: "distanța parcursă de corp într-o unitate de timp: v = d : t" },
+  vm:   { s: sb("v", "med"), n: "viteza medie", un: "metru pe secundă", u: "m/s", d: "raportul dintre distanța totală parcursă de corp și intervalul de timp total" },
+  dp:   { s: it("d"), n: "drumul parcurs (distanța parcursă)", un: "metru", u: "m", d: "lungimea traiectoriei descrise de corp" },
   Pu:   { s: it("P"), n: "puterea mecanică", un: "watt", u: "W", d: "mărimea fizică egală cu raportul dintre lucrul mecanic și timpul în care a fost efectuat; arată cât de repede se efectuează lucrul" },
   Ec:   { s: sb("E", "c"), n: "energia cinetică", un: "joule", u: "J", d: "energia pe care o are corpul datorită mișcării sale; crește cu masa și cu viteza corpului" },
   Ep:   { s: sb("E", "p"), n: "energia potențială gravitațională", un: "joule", u: "J", d: "energia pe care o are sistemul corp–Pământ datorită poziției corpului deasupra nivelului ales ca zero" },
@@ -860,6 +862,79 @@ F.plan = () => {
   <g data-k="F">${fv("pl", "r", r(Fa[0]), r(Fa[1]), r(Fv[0]), r(Fv[1]))}${lbl(r(Fv[0] + 8), r(Fv[1] + 4), "F", "")}</g>
   <g data-k="h"><line class="st2 dash" x1="${r(C[0])}" y1="${r(C[1])}" x2="${r(C[0] + 46)}" y2="${r(C[1])}"/>${cotaV(Math.round(C[0] + 40), Math.round(C[1]), 280, "h")}</g>
   <g data-k="l"><text class="tx it" x="${r(lt[0])}" y="${r(lt[1])}" text-anchor="middle">l</text></g></svg>`;
+};
+
+/* ===== Desenele capitolului 1 „Mișcarea și repausul” (clasa a VII-a) ===== */
+const steag = (x, y, t) => `<rect class="fl-w" x="${x - 34}" y="${y - 30}" width="68" height="24" rx="4"/><text class="tx sm" x="${x}" y="${y - 13}" text-anchor="middle">${t}</text><line class="st1" x1="${x}" y1="${y - 6}" x2="${x}" y2="${y + 14}"/>`;
+const copac = (x, y) => `<rect class="fl-y" x="${x - 4}" y="${y - 26}" width="8" height="26"/><circle class="fl-o" cx="${x}" cy="${y - 38}" r="18"/>`;
+const casa = (x, y) => `<rect class="fl-c" x="${x - 22}" y="${y - 30}" width="44" height="30"/><polygon class="fl-y" points="${x - 28},${y - 30} ${x},${y - 52} ${x + 28},${y - 30}"/>`;
+
+/* 1.1 Poziția corpului: distanța față de corpul de referință și orientarea (azimutul) */
+F.pozitie = () => {
+  const Cx = 560, Cy = 150, R = 92, A = 120 * Math.PI / 180, Tx = Cx + 0.85 * R * Math.sin(A), Ty = Cy - 0.85 * R * Math.cos(A), r = (v) => v.toFixed(1);
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Poziția unui corp: distanța până la corpul de referință și orientarea față de nord">${def("po")}
+  <line class="st1" x1="30" y1="170" x2="400" y2="170"/><line class="st2 dash" x1="30" y1="170" x2="400" y2="170"/>
+  <g data-k="ref">${casa(60, 166)}<text class="tx sm" x="60" y="196" text-anchor="middle">Chișinău</text></g>
+  <g data-k="dist"><circle class="fl-k" cx="300" cy="170" r="9"/><line class="st2 dash" x1="60" y1="200" x2="60" y2="250"/><line class="st2 dash" x1="300" y1="182" x2="300" y2="250"/>${cota(60, 300, 244, "d = 14 km")}</g>
+  <g data-k="borna">${steag(300, 130, "14 km")}</g>
+  <g data-k="nord"><circle class="fl-w" cx="${Cx}" cy="${Cy}" r="${R}"/><line class="st2 dash" x1="${Cx}" y1="${Cy}" x2="${Cx}" y2="${Cy - R}"/><text class="tx it" x="${Cx}" y="${Cy - R - 10}" text-anchor="middle">N</text>
+    <text class="tx sm" x="${Cx + R + 8}" y="${Cy + 5}">E</text><text class="tx sm" x="${Cx}" y="${Cy + R + 22}" text-anchor="middle">S</text><text class="tx sm" x="${Cx - R - 8}" y="${Cy + 5}" text-anchor="end">V</text></g>
+  <g data-k="unghi"><path class="st4" d="M${Cx} ${Cy - 40} A40 40 0 0 1 ${r(Cx + 40 * Math.sin(A))} ${r(Cy - 40 * Math.cos(A))}" fill="none"/><text class="tx sm" x="${Cx + 36}" y="${Cy - 18}">120°</text>
+    ${fv("po", "b", Cx, Cy, r(Tx), r(Ty))}${copac(r(Tx + 22), r(Ty + 26))}<circle class="fl-k" cx="${Cx}" cy="${Cy}" r="5"/></g></svg>`;
+};
+
+/* 1.2 Mișcarea și repausul sunt relative: autobuzul, pasagerul și copacul la două momente */
+F.relativ = () => {
+  const bus = (x, k) => `<g data-k="${k}"><rect class="fl-c" x="${x}" y="150" width="200" height="74" rx="12"/><rect class="fl-w" x="${x + 16}" y="162" width="40" height="30" rx="4"/><rect class="fl-w" x="${x + 66}" y="162" width="40" height="30" rx="4"/><rect class="fl-w" x="${x + 116}" y="162" width="40" height="30" rx="4"/>
+    <circle class="fl-k" cx="${x + 40}" cy="226" r="14"/><circle class="fl-k" cx="${x + 160}" cy="226" r="14"/><circle class="fl-y" cx="${x + 86}" cy="174" r="9"/><rect class="fl-y" x="${x + 78}" y="183" width="16" height="9" rx="3"/></g>`;
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Pasagerul stă în repaus față de autobuz și se mișcă față de copac">
+  ${solH(20, 700, 242)}<g data-k="copac">${copac(110, 240)}</g>${bus(170, "t1")}${bus(440, "t2")}
+  <g data-k="m1"><text class="tx sm" x="350" y="140" text-anchor="middle">9:00</text></g><g data-k="m2"><text class="tx sm" x="620" y="140" text-anchor="middle">9:01</text></g>
+  <g data-k="fata"><line class="st4 dash" x1="110" y1="276" x2="256" y2="276"/><line class="st4 dash" x1="110" y1="290" x2="526" y2="290"/><text class="tx sm c4" x="640" y="290" text-anchor="middle">față de copac</text></g>
+  <g data-k="bus"><line class="st5 dash" x1="256" y1="110" x2="256" y2="150"/><line class="st5 dash" x1="526" y1="110" x2="526" y2="150"/><text class="tx sm c5" x="390" y="106" text-anchor="middle">același loc în autobuz</text></g></svg>`;
+};
+
+/* 1.3 Traiectoria rectilinie și curbilinie; drumul parcurs depinde de traiectorie */
+F.traiectorii = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="De la A la B automobilul merge pe un drum curb, iar biciclistul pe un drum drept; acul ceasornicului descrie un cerc">
+  <g data-k="curba"><path class="st4" fill="none" d="M70 230 C 130 60, 260 60, 300 150 S 420 250, 450 90"/><circle class="fl-y" cx="300" cy="150" r="8"/><text class="tx sm c4" x="190" y="70" text-anchor="middle">automobilul</text></g>
+  <g data-k="dreapta"><line class="st5" x1="70" y1="230" x2="450" y2="90"/><circle class="fl-k" cx="260" cy="160" r="7"/><text class="tx sm c5" x="250" y="196" text-anchor="middle">biciclistul</text></g>
+  <circle class="fl-k" cx="70" cy="230" r="6"/><text class="tx it" x="56" y="258">A</text><circle class="fl-k" cx="450" cy="90" r="6"/><text class="tx it" x="462" y="84">B</text>
+  <g data-k="cerc"><circle class="fl-w" cx="600" cy="150" r="76"/><circle class="st2 dash" cx="600" cy="150" r="58" fill="none"/><line class="st1" x1="600" y1="150" x2="641" y2="109"/><circle class="fl-k" cx="641" cy="109" r="5"/><circle class="fl-k" cx="600" cy="150" r="4"/></g></svg>`;
+
+/* 1.4 Urmele picăturilor: la intervale egale de timp, distanțe egale (uniformă) sau diferite (neuniformă) */
+F.picaturi = () => {
+  const banda = (y, xs, k) => `<g data-k="${k}"><rect class="fl-w" x="40" y="${y}" width="640" height="40" rx="6"/>${xs.map((x) => `<circle class="fl-k" cx="${x}" cy="${y + 20}" r="6"/>`).join("")}</g>`;
+  const u = [70, 160, 250, 340, 430, 520, 610], v = [70, 90, 130, 190, 270, 370, 490, 630];
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Urmele picăturilor la intervale egale de timp: în mișcarea uniformă sunt la distanțe egale, în mișcarea neuniformă distanțele cresc">
+  <text class="tx sm" x="40" y="44">mișcare uniformă</text>${banda(56, u, "uni")}
+  <g data-k="egal">${cota(160, 250, 128, "d")}${cota(430, 520, 128, "d")}</g>
+  <text class="tx sm" x="40" y="186">mișcare neuniformă</text>${banda(198, v, "var")}
+  <g data-k="cresc">${cota(70, 90, 270, "d<tspan dy=\"6\" font-size=\"15\">1</tspan>")}${cota(370, 490, 270, "d<tspan dy=\"6\" font-size=\"15\">2</tspan>")}</g></svg>`;
+};
+
+/* 1.6 Graficul distanței în mișcarea uniformă: biciclistul cu v = 5 m/s (1 s = 70 px, 5 m = 36 px) */
+const axe1 = (o, ex, ey, tx, ty) => `<line class="st1" x1="${o[0]}" y1="${o[1]}" x2="${ex}" y2="${o[1]}" marker-end="url(#gdk)"/><line class="st1" x1="${o[0]}" y1="${o[1]}" x2="${o[0]}" y2="${ey}" marker-end="url(#gdk)"/><text class="tx it" x="${ex - 4}" y="${o[1] + 30}" text-anchor="end">${tx}</text><text class="tx it" x="${o[0] + 10}" y="${ey + 8}">${ty}</text>`;
+F.graficD = () => {
+  const O = [80, 260], X = (t) => O[0] + t * 70, Y = (d) => O[1] - d * 36 / 5, r = (v) => v.toFixed(1);
+  const ox = [0, 1, 2, 3, 4, 5, 6].map((t) => `<line class="st2" x1="${X(t)}" y1="${O[1]}" x2="${X(t)}" y2="${O[1] + 6}"/><text class="tx sm" x="${X(t)}" y="${O[1] + 24}" text-anchor="middle">${t}</text>`).join("");
+  const oy = [5, 10, 15, 20, 25, 30].map((d) => `<line class="st2" x1="${O[0] - 6}" y1="${Y(d)}" x2="${O[0]}" y2="${Y(d)}"/><text class="tx sm" x="${O[0] - 10}" y="${Y(d) + 5}" text-anchor="end">${d}</text>`).join("");
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Graficul distanței parcurse de biciclist este o dreaptă; din grafic se citesc distanța și timpul">${def("gd")}
+  ${axe1(O, 640, 24, "t, s", "d, m")}${ox}${oy}
+  <g data-k="pct">${[1, 2, 3, 4, 5, 6].map((t) => `<circle class="fl-k" cx="${X(t)}" cy="${Y(5 * t)}" r="6"/>`).join("")}<circle class="fl-k" cx="${X(0)}" cy="${Y(0)}" r="6"/></g>
+  <g data-k="dr"><line class="st4" x1="${X(0)}" y1="${Y(0)}" x2="${X(6.6)}" y2="${r(Y(33))}"/></g>
+  <g data-k="A"><line class="st2 dash" x1="${X(4.5)}" y1="${O[1]}" x2="${X(4.5)}" y2="${Y(22.5)}"/><line class="st2 dash" x1="${X(4.5)}" y1="${Y(22.5)}" x2="${O[0]}" y2="${Y(22.5)}"/><circle class="fl-y" cx="${X(4.5)}" cy="${Y(22.5)}" r="7"/><text class="tx it" x="${X(4.5) + 10}" y="${Y(22.5) + 22}">A</text><text class="tx sm c5" x="${X(4.5) + 34}" y="${Y(22.5) + 38}">t = 4,5 s → d = 22,5 m</text></g>
+  <g data-k="B"><line class="st2 dash" x1="${O[0]}" y1="${Y(17.5)}" x2="${X(3.5)}" y2="${Y(17.5)}"/><line class="st2 dash" x1="${X(3.5)}" y1="${Y(17.5)}" x2="${X(3.5)}" y2="${O[1]}"/><circle class="fl-y" cx="${X(3.5)}" cy="${Y(17.5)}" r="7"/><text class="tx it" x="${X(3.5) - 26}" y="${Y(17.5) - 10}">B</text><text class="tx sm c5" x="${O[0] + 10}" y="${Y(17.5) - 8}">d = 17,5 m → t = 3,5 s</text></g></svg>`;
+};
+
+/* 1.6 Graficul vitezei în mișcarea uniformă: dreaptă paralelă cu axa timpului (v = 4 m/s) */
+F.graficV = () => {
+  const O = [80, 250], X = (t) => O[0] + t * 90, Y = (v) => O[1] - v * 40;
+  const ox = [0, 1, 2, 3, 4, 5].map((t) => `<line class="st2" x1="${X(t)}" y1="${O[1]}" x2="${X(t)}" y2="${O[1] + 6}"/><text class="tx sm" x="${X(t)}" y="${O[1] + 24}" text-anchor="middle">${t}</text>`).join("");
+  const oy = [1, 2, 3, 4, 5].map((v) => `<line class="st2" x1="${O[0] - 6}" y1="${Y(v)}" x2="${O[0]}" y2="${Y(v)}"/><text class="tx sm" x="${O[0] - 10}" y="${Y(v) + 5}" text-anchor="end">${v}</text>`).join("");
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Graficul vitezei în mișcarea uniformă este o dreaptă paralelă cu axa timpului">${def("gd")}
+  ${axe1(O, 640, 20, "t, s", "v, m/s")}${ox}${oy}
+  <g data-k="arie"><rect class="fl-a" x="${X(0)}" y="${Y(4)}" width="${X(5) - X(0)}" height="${O[1] - Y(4)}"/><text class="tx sm c4" x="${(X(0) + X(5)) / 2}" y="${(Y(4) + O[1]) / 2 + 5}" text-anchor="middle">d = 4 m/s × 5 s = 20 m</text></g>
+  <g data-k="v"><line class="st5" x1="${X(0)}" y1="${Y(4)}" x2="${X(5.6)}" y2="${Y(4)}"/></g></svg>`;
 };
 
 })();

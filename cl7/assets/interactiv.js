@@ -819,14 +819,14 @@ F.regulaAur = () => {
 /* 5.2 Scripetele fix și scripetele mobil */
 F.scripeti = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Scripetele fix schimbă sensul forței; scripetele mobil dă câștig în forță de două ori">${def("sc")}
   ${tavan(100, 600, 22)}
-  <line class="st2" x1="144" y1="70" x2="144" y2="190"/><line class="st2" x1="216" y1="70" x2="216" y2="196"/>
+  <line class="st2" x1="144" y1="70" x2="144" y2="190"/><line class="st2" x1="216" y1="70" x2="216" y2="196"/><path class="st2" d="M144 70 A36 36 0 0 1 216 70"/>
   <g data-k="fix"><line class="st1" x1="180" y1="22" x2="180" y2="70"/><circle class="fl-c" cx="180" cy="70" r="36"/><circle class="fl-k" cx="180" cy="70" r="5"/></g>
   <rect class="fl-y" x="114" y="190" width="60" height="50" rx="4"/><rect class="fl-k" x="208" y="196" width="16" height="10" rx="3"/>
   <g data-k="f2a">${fv("sc", "r", 144, 215, 144, 275)}${lbl(154, 272, "F", "2")}</g>
   <g data-k="f1a">${fv("sc", "r", 216, 206, 216, 266)}${lbl(226, 262, "F", "1")}</g>
   <g data-k="c"><circle class="fl-k" cx="440" cy="22" r="5"/><text class="tx it" x="424" y="44" text-anchor="end">C</text></g>
   <line class="st2" x1="512" y1="150" x2="512" y2="86"/>
-  <g data-k="mobil"><line class="st2" x1="440" y1="22" x2="440" y2="150"/><circle class="fl-c" cx="476" cy="150" r="36"/><circle class="fl-k" cx="476" cy="150" r="5"/><line class="st1" x1="476" y1="150" x2="476" y2="200"/></g>
+  <g data-k="mobil"><line class="st2" x1="440" y1="22" x2="440" y2="150"/><circle class="fl-c" cx="476" cy="150" r="36"/><path class="st2" d="M440 150 A36 36 0 0 0 512 150"/><circle class="fl-k" cx="476" cy="150" r="5"/><line class="st1" x1="476" y1="150" x2="476" y2="200"/></g>
   <rect class="fl-k" x="504" y="76" width="16" height="10" rx="3"/>
   <rect class="fl-y" x="446" y="200" width="60" height="50" rx="4"/>
   <g data-k="f1b">${fv("sc", "r", 512, 76, 512, 46)}${lbl(522, 58, "F", "1")}</g>
@@ -836,7 +836,7 @@ F.scripeti = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-labe
 /* 5.2 Scripetele mobil: corpul urcă cu h, mâna urcă cu 2h */
 F.scripeteMobil = () => {
   const poz = (k, x, yp, yh) => `<g data-k="${k}">${tavan(x - 40, x + 60, 22)}<line class="st2" x1="${x}" y1="22" x2="${x}" y2="${yp}"/><line class="st2" x1="${x + 72}" y1="${yp}" x2="${x + 72}" y2="${yh + 10}"/><circle class="fl-k" cx="${x}" cy="22" r="4"/>
-    <circle class="fl-c" cx="${x + 36}" cy="${yp}" r="36"/><circle class="fl-k" cx="${x + 36}" cy="${yp}" r="5"/><line class="st1" x1="${x + 36}" y1="${yp}" x2="${x + 36}" y2="${yp + 40}"/>
+    <circle class="fl-c" cx="${x + 36}" cy="${yp}" r="36"/><path class="st2" d="M${x} ${yp} A36 36 0 0 0 ${x + 72} ${yp}"/><circle class="fl-k" cx="${x + 36}" cy="${yp}" r="5"/><line class="st1" x1="${x + 36}" y1="${yp}" x2="${x + 36}" y2="${yp + 40}"/>
     <rect class="fl-y" x="${x + 6}" y="${yp + 40}" width="60" height="40" rx="4"/><rect class="fl-k" x="${x + 64}" y="${yh}" width="16" height="10" rx="3"/>
     ${fv("sm" + k, "r", x + 36, yp + 60, x + 36, yp + 110)}${fv("sm" + k, "r", x + 72, yh, x + 72, yh - 25)}</g>`;
   return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="La scripetele mobil corpul urcă cu h, iar capătul firului urcă cu 2h">${def("smstart")}${def("smfinal")}

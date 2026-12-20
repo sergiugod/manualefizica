@@ -1075,7 +1075,7 @@ S.parghie = (el) => {
   const P = panza(box, 640, 290, "O pârghie cu greutăți atârnate de ambele părți ale punctului de sprijin");
   const opt = (v) => [1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}"${n === v ? " selected" : ""}>${n} × 1 N</option>`).join("");
   const ctl = controale(box, `<label>Stânga <select data-k="n1">${opt(2)}</select></label><label>Dreapta <select data-k="n2">${opt(1)}</select></label><button class="btn alt" data-k="r">Reia</button>`);
-  const r = afisaj(box, [["s", "Stânga: F · b"], ["d", "Dreapta: F · b"], ["e", "Starea pârghiei"]]);
+  const r = afisaj(box, [["s", "Stânga: F · b, în N · m"], ["d", "Dreapta: F · b, în N · m"], ["e", "Starea pârghiei"]]);
   const OX = 320, OY = 130, PAS = 46, NP = 6;   // 6 cârlige de fiecare parte; distanța dintre cârlige 10 cm
   const st = { n: [2, 1], p: [-3, 4] };   // poziția: numărul cârligului (negativ = stânga)
   let ung = 0, prins = -1;
@@ -1084,7 +1084,7 @@ S.parghie = (el) => {
   q("r").onclick = () => { st.n = [2, 1]; st.p = [-3, 4]; q("n1").value = 2; q("n2").value = 1; };
   const pct = (k, a) => [OX + k * PAS * Math.cos(a), OY + k * PAS * Math.sin(a)];
   tragere(P, {
-    start: (px, py) => { prins = [0, 1].find((i) => { const [hx, hy] = pct(st.p[i], ung); return Math.abs(px - hx) < 26 && py > hy - 10 && py < hy + 40 + st.n[i] * 16; }); if (prins === undefined) prins = -1; return prins >= 0; },
+    start: (px, py) => { prins = [0, 1].find((i) => { const [hx, hy] = pct(st.p[i], ung); return Math.abs(px - hx) < 26 && py > hy - 10 && py < hy + 40 + st.n[i] * 38; }); if (prins === undefined) prins = -1; return prins >= 0; },
     muta: (px) => { if (prins < 0) return; const k = Math.round((px - OX) / PAS); st.p[prins] = prins === 0 ? Math.max(-NP, Math.min(-1, k)) : Math.max(1, Math.min(NP, k)); },
     lasa: () => { prins = -1; }
   });
@@ -1100,16 +1100,17 @@ S.parghie = (el) => {
     x.restore(); disc(x, OX, OY, 6, C.ink);
     [0, 1].forEach((i) => {
       const [hx, hy] = pct(st.p[i], ung), n = st.n[i];
-      linie(x, hx, hy + 6, hx, hy + 30, C.ink, 2);
-      for (let j = 0; j < n; j++) cutieR(x, hx - 14, hy + 30 + j * 16, 28, 14, 3, i ? "#5aa8ff" : C.acc, null);
-      sageata(x, hx, hy, hx, hy + 22 * n, C.bad, 3);   // forța aplicată pârghiei în punctul de suspensie: 22 px pentru 1 N
+      const yg = hy + 22 * n + 14;   // greutățile atârnă sub săgeată, ca forța să se vadă întreagă
+      linie(x, hx, hy + 6, hx, yg, C.ink, 2);
+      for (let j = 0; j < n; j++) cutieR(x, hx - 14, yg + j * 16, 28, 14, 3, i ? "#5aa8ff" : C.acc, null);
+      sageata(x, hx, hy, hx, hy + 22 * n, C.bad, 4);   // forța aplicată pârghiei în punctul de suspensie: 22 px pentru 1 N
       text(x, "F" + (i + 1) + " = " + n + " N", hx + (i ? 18 : -18), hy - 22, C.bad, i ? "left" : "right");
       linie(x, OX, 30, hx, 30, C.muted, 1); linie(x, hx, 24, hx, 36, C.muted, 1);
       text(x, "b" + (i + 1) + " = " + fmt(Math.abs(st.p[i]) * 10, 0) + " cm", (OX + hx) / 2, 22, C.ink, "center");
     });
     linie(x, OX, 24, OX, 36, C.muted, 1);
-    r.s.textContent = st.n[0] + " N × " + fmt(-st.p[0] * 0.1, 1) + " m = " + fmt(M1 * 0.1, 1) + " N · m";
-    r.d.textContent = st.n[1] + " N × " + fmt(st.p[1] * 0.1, 1) + " m = " + fmt(M2 * 0.1, 1) + " N · m";
+    r.s.textContent = st.n[0] + " N × " + fmt(-st.p[0] * 0.1, 1) + " m = " + fmt(M1 * 0.1, 1);
+    r.d.textContent = st.n[1] + " N × " + fmt(st.p[1] * 0.1, 1) + " m = " + fmt(M2 * 0.1, 1);
     r.e.textContent = M1 === M2 ? "în echilibru" : (M1 > M2 ? "se rotește spre stânga" : "se rotește spre dreapta");
   });
 };
@@ -1122,36 +1123,34 @@ S.scripete = (el) => {
   const ctl = controale(box, `<label>Scripetele <select data-k="t"><option value="fix">fix</option><option value="mobil" selected>mobil</option></select></label>
     <label>Masa corpului <select data-k="m"><option value="0.2">200 g</option><option value="0.4" selected>400 g</option><option value="0.8">800 g</option></select></label><button class="btn alt" data-k="r">Reia</button>`);
   const r = afisaj(box, [["F1", "Forța activă F1"], ["F2", "Forța rezistentă F2"], ["d", "Distanța parcursă de mână"], ["h", "Înălțimea la care urcă corpul"], ["L1", "Lucrul forței active"], ["L2", "Lucrul forței rezistente"]]);
-  const PX = 200;   // 200 px = 1 m; săgeata greutății are mereu 70 px, celelalte forțe la aceeași scară
+  const PX = 150;   // 150 px = 1 m; săgeata greutății are mereu 60 px, celelalte forțe la aceeași scară
   let tip = "mobil", m = 0.4, d = 0, trage = false;
   const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
   q("t").onchange = (e) => { tip = e.target.value; d = 0; }; q("m").onchange = (e) => { m = +e.target.value; d = 0; }; q("r").onclick = () => { d = 0; };
-  const dmax = () => tip === "fix" ? 0.5 : 0.8;   // cât poate parcurge mâna, în m
-  const mana = () => tip === "fix" ? [380, 150 + d * PX] : [380, 230 - d * PX];
+  const dmax = () => 0.6;   // cât poate parcurge mâna, în m
+  const mana = () => tip === "fix" ? [350, 120 + d * PX] : [350, 130 - d * PX];
   tragere(P, {
     start: (px, py) => { const [hx, hy] = mana(); return Math.hypot(px - hx, py - hy) < 34; },
-    muta: (px, py) => { const nou = tip === "fix" ? (py - 150) / PX : (230 - py) / PX; d = Math.max(d, Math.min(dmax(), nou)); trage = true; },
+    muta: (px, py) => { const nou = tip === "fix" ? (py - 120) / PX : (130 - py) / PX; d = Math.max(d, Math.min(dmax(), nou)); trage = true; },
     lasa: () => { trage = false; }
   });
   return bucla(P.c, () => {
-    const G = m * 10, F1 = tip === "fix" ? G : G / 2, h = tip === "fix" ? d : d / 2, KF = 70 / G;
+    const G = m * 10, F1 = tip === "fix" ? G : G / 2, h = tip === "fix" ? d : d / 2, KF = 60 / G;
     const x = P.x; x.clearRect(0, 0, 640, 300);
     suport(x, C, 220, 420, 22);
-    const [hx, hy] = mana();
+    const [hx, hy] = mana(), roata = (cy, sus) => { disc(x, 320, cy, 30, "rgba(232,240,255,.22)"); x.strokeStyle = C.ink; x.lineWidth = 2; x.beginPath(); x.arc(320, cy, 30, sus ? Math.PI : 0, sus ? 0 : Math.PI); x.stroke(); disc(x, 320, cy, 4, C.ink); };
     if (tip === "fix") {
-      const yc = 240 - h * PX;   // marginea de sus a corpului
-      linie(x, 320, 22, 320, 70, C.ink, 3); linie(x, 260, 70, 260, yc, C.ink, 2); linie(x, 380, 70, 380, hy, C.ink, 2);
-      disc(x, 320, 70, 60, "rgba(232,240,255,.22)"); disc(x, 320, 70, 5, C.ink);
-      cutieR(x, 236, yc, 48, 36, 4, BRUN, null);
-      sageata(x, 260, yc + 18, 260, yc + 18 + G * KF, C.bad, 3); text(x, "F2", 268, yc + 18 + G * KF, C.bad);
-      if (trage) { sageata(x, hx, hy, hx, hy + F1 * KF, C.ok, 4); text(x, "F1", hx + 10, hy + F1 * KF, C.ok); }
+      const yc = 200 - h * PX;   // marginea de sus a corpului
+      linie(x, 320, 22, 320, 60, C.ink, 3); linie(x, 290, 60, 290, yc, C.ink, 2); linie(x, 350, 60, 350, hy, C.ink, 2); roata(60, true);
+      cutieR(x, 270, yc, 40, 30, 4, BRUN, null);
+      sageata(x, 290, yc + 15, 290, yc + 15 + G * KF, C.bad, 3); text(x, "F2", 260, yc + 15 + G * KF, C.bad, "right");
+      if (trage) { sageata(x, hx, hy, hx, hy + F1 * KF, C.ok, 4); text(x, "F1", hx + 12, hy + F1 * KF, C.ok); }
     } else {
-      const yp = 200 - h * PX;   // centrul scripetelui mobil
-      linie(x, 260, 22, 260, yp, C.ink, 2); disc(x, 260, 22, 4, C.ink); linie(x, 380, yp, 380, hy, C.ink, 2);
-      disc(x, 320, yp, 60, "rgba(232,240,255,.22)"); disc(x, 320, yp, 5, C.ink); linie(x, 320, yp, 320, yp + 34, C.ink, 2);
-      cutieR(x, 296, yp + 34, 48, 36, 4, BRUN, null);
-      sageata(x, 320, yp + 52, 320, yp + 52 + G * KF, C.bad, 3); text(x, "F2", 328, yp + 52 + G * KF, C.bad);
-      if (trage) { sageata(x, hx, hy, hx, hy - F1 * KF, C.ok, 4); text(x, "F1", hx + 10, hy - F1 * KF + 10, C.ok); }
+      const yp = 190 - h * PX;   // centrul scripetelui mobil
+      linie(x, 290, 22, 290, yp, C.ink, 2); disc(x, 290, 22, 4, C.ink); linie(x, 350, yp, 350, hy, C.ink, 2); roata(yp, false);
+      linie(x, 320, yp, 320, yp + 30, C.ink, 2); cutieR(x, 300, yp + 30, 40, 30, 4, BRUN, null);
+      sageata(x, 320, yp + 45, 320, yp + 45 + G * KF, C.bad, 3); text(x, "F2", 330, yp + 45 + G * KF, C.bad);
+      if (trage) { sageata(x, hx, hy, hx, hy - F1 * KF, C.ok, 4); text(x, "F1", hx + 12, hy - F1 * KF + 10, C.ok); }
     }
     cutieR(x, hx - 14, hy - 6, 28, 12, 4, C.acc, null);
     if (d >= dmax() - 0.001) text(x, "Apasă „Reia” ca să tragi din nou.", 520, 290, C.ink, "center");

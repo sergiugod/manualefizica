@@ -1114,8 +1114,8 @@ I.adauga({
 "O pârghie cu greutăți atârnate de ambele părți ale punctului de sprijin":"Рычаг с грузами, подвешенными по обе стороны от точки опоры",
 "Stânga":"Слева",
 "Dreapta":"Справа",
-"Stânga: F · b":"Слева: F · b",
-"Dreapta: F · b":"Справа: F · b",
+"Stânga: F · b, în N · m":"Слева: F · b, в Н · м",
+"Dreapta: F · b, în N · m":"Справа: F · b, в Н · м",
 "Starea pârghiei":"Состояние рычага",
 "în echilibru":"в равновесии",
 "se rotește spre stânga":"поворачивается влево",
@@ -1143,7 +1143,6 @@ I.adauga({
 "Înălțimea urcată h":"Высота подъёма h"
 }, [
   [/^(\d+) × 1 N$/, (m, a) => `${a} × 1 Н`],
-  [/^(\d+) N × ([\d,]+) m = ([\d,]+) N · m$/, (m, a, b, c) => `${a} Н × ${b} м = ${c} Н · м`],
   [/^F(\d) = (\d+) N$/, (m, a, b) => `F${a} = ${b} Н`],
   [/^b(\d) = (\d+) cm$/, (m, a, b) => `b${a} = ${b} см`],
   [/^l = (.+) m$/, (m, a) => `l = ${a} м`]

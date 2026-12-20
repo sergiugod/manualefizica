@@ -57,7 +57,7 @@
   /* ---------- Traducerea interfeței chiar în pagină ---------- */
   const ATR = ["placeholder", "title", "aria-label", "alt", "label"];
   const SARI = /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/;
-  const LIT = /[A-Za-zĂÂÎȘȚăâîșțŞŢşţ]/;
+  const LIT = /[A-Za-zĂÂÎȘȚăâîșțŞŢşţΩ]/;   // Ω: valorile „6 Ω” se traduc și ele (în rusă „6 Ом”)
   function atr(n, a) {
     if (!n.hasAttribute || !n.hasAttribute(a)) return;
     const v = n.getAttribute(a); if (!LIT.test(v)) return;

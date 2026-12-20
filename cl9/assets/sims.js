@@ -1085,7 +1085,7 @@ S.lant = (el) => {
   let U = [], N = [], fis = 0, hist = [];
   const reset = () => { U = []; for (let i = 0; i < 14; i++) for (let j = 0; j < 8; j++) U.push({ x: 40 + i * 42 + (j % 2) * 21, y: 30 + j * 34, f: 0 }); N = []; fis = 0; hist = []; };
   reset(); ctl.querySelector('[data-k="r"]').onclick = reset;
-  ctl.querySelector('[data-k="go"]').onclick = () => N.push({ x: 4, y: 150, vx: 160, vy: (Math.random() - 0.5) * 40, t: 0 });
+  ctl.querySelector('[data-k="go"]').onclick = () => N.push({ x: 4, y: 30 + 34 * (1 + 2 * Math.floor(Math.random() * 4)), vx: 160, vy: 0, t: 0, p: 1 });   // neutronul trimis merge pe un rând de nuclee și nu e absorbit
   let tick = 0;
   return bucla(P.c, (dt) => {
     const ab = +SB.value / 100; ctl.querySelector('[data-v="b"]').textContent = SB.value;
@@ -1093,7 +1093,7 @@ S.lant = (el) => {
     N = N.filter((n) => {
       n.x += n.vx * dt; n.y += n.vy * dt; n.t += dt;
       if (n.x < 0 || n.x > 640 || n.y < 0 || n.y > 300) return false;
-      if (Math.random() < ab * dt * 1.6) return false;                     // absorbit de barele de control
+      if (!n.p && Math.random() < ab * dt * 1.6) return false;                     // absorbit de barele de control
       const u = U.find((q) => !q.f && Math.hypot(q.x - n.x, q.y - n.y) < 9);
       if (u) { u.f = 1; fis++; const k = Math.random() < 0.5 ? 2 : 3; for (let i = 0; i < k; i++) { const a = Math.random() * PI2; noi.push({ x: u.x, y: u.y, vx: 150 * Math.cos(a), vy: 150 * Math.sin(a), t: 0 }); } return false; }
       return true;
@@ -1106,7 +1106,7 @@ S.lant = (el) => {
     for (const n of N) disc(x, n.x, n.y, 3, "#ffd166");
     r.f.textContent = fis; r.n.textContent = N.length;
     const h0 = hist[0] || 0, h1 = hist[hist.length - 1] || 0;
-    const reg = N.length === 0 ? (fis ? "reacția s-a stins" : "—") : h1 > h0 * 1.3 + 2 ? "reacția crește" : h1 < h0 * 0.7 ? "reacția scade" : "aproape constantă";
+    const reg = N.length === 0 ? (fis ? "reacția s-a stins" : "—") : !fis ? "—" : h1 > h0 * 1.3 + 2 ? "reacția crește" : h1 < h0 * 0.7 ? "reacția scade" : "aproape constantă";
     r.k.textContent = window.I18N ? window.I18N.t(reg) : reg;
   });
 };

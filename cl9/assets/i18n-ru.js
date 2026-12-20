@@ -1049,6 +1049,9 @@ I.exersare = {
 
 /* Clasa a IX-a, capitolul III */
 I.adauga({
+"1 mm":"1 мм",
+"1 nm":"1 нм",
+"10⁻¹² m":"10⁻¹² м",
 "unde radio":"радиоволны",
 "Simulare: frecvența și lungimea de undă":"Симуляция: частота и длина волны",
 "Mută glisorul: când frecvența crește, lungimea de undă scade, iar unda trece în alt domeniu al scării.":"Двигай ползунок: когда частота растёт, длина волны уменьшается, и волна переходит в другой диапазон шкалы.",

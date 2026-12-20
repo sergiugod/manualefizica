@@ -494,6 +494,7 @@ T["3-8"] = {
       opt: ["Să se mărească masa uraniului", "Să se absoarbă o parte din neutroni, astfel încât numărul lor să rămână constant", "Să se încălzească uraniul", "Să se scoată moderatorul"], c: 1,
       ex: "Barele de control din bor sau cadmiu absorb neutronii de prisos.",
       indiciu: "Reacția se oprește sau crește după numărul de neutroni din fiecare generație." },
+    { t: "p", h: "În reactor reacția în lanț este controlată: <b>moderatorul</b> încetinește neutronii rapizi, iar <b>barele de control</b> absorb neutronii de prisos. Urmărește pe schemă drumul energiei de la reactor la rețeaua electrică." },
     { t: "fig", id: "reactor", cap: "Schema unei centrale nucleare cu reactor.",
       pts: [
         { x: 15.3, y: 60, t: "Barele de uraniu", d: "Combustibilul nuclear. În ele are loc fisiunea și se degajă căldură.", k: ["comb"] },
@@ -621,6 +622,7 @@ T["3-10"] = {
       forme: { D: `${q("D")} = ${fr(q("Ab"), q("kf"))}` },
       nota: `Unitatea în SI este sievertul (Sv). Factorul de calitate ${q("kf")} este 1 pentru razele γ și X și ajunge la 20 pentru particulele α.` },
     { t: "ret", titlu: "Doze de comparație", h: "<p>Fondul radioactiv natural: circa <b>0,002&nbsp;Gy pe an</b>; împreună cu sursele create de om, până la 0,0035&nbsp;Gy pe an.</p><p>Doza anuală admisibilă pentru persoanele care lucrează cu surse de radiații: <b>0,05&nbsp;Gy</b>.</p><p>Doza biologică efectivă admisibilă pentru populație: <b>5&nbsp;mSv pe an</b>.</p><p>O doză de câțiva gray primită într-un timp scurt este mortală.</p>" },
+    { t: "p", h: "Doza biologică efectivă se măsoară în <b>sievert</b> (Sv). Dozele obișnuite sunt mici, de aceea se folosește milisievertul: 1&nbsp;mSv = 0,001&nbsp;Sv." },
     { t: "fig", id: "protectie", cap: "Puterea de pătrundere a radiațiilor α, β și γ.",
       pts: [
         { x: 7.6, y: 50, t: "Sursa radioactivă", d: "Emite radiații α, β și γ.", k: ["sursa"] },

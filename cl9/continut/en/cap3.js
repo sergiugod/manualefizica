@@ -172,7 +172,7 @@ T["3-3"] = {
       ] },
     { t: "sim", nume: "spectru" },
     { t: "def", titlu: "The electromagnetic spectrum", h: "<p>The <b>shorter the wavelength</b> (the higher the frequency), the more the wave:</p><p>• carries energy;</p><p>• penetrates matter easily;</p><p>• affects living organisms.</p><p>Long-wavelength waves travel more easily over large distances, bend round obstacles and are suitable for communication.</p>" },
-    { t: "p", h: "The ranges of the spectrum have no strict boundaries: neighbouring ranges partly overlap. They differ mainly in <b>how they are produced</b>: radio waves are emitted by electrons oscillating in aerials, infrared radiation, light and ultraviolet are emitted by atoms and molecules, X-rays appear when fast electrons are slowed down, and gamma rays are emitted by atomic nuclei." },
+    { t: "p", h: "The ranges of the spectrum have no strict boundaries: neighbouring ranges partly overlap. They differ mainly in <b>how they are produced</b>: radio waves are emitted by electrons oscillating in aerials, infrared radiation, light and ultraviolet radiation are emitted by atoms and molecules, X-rays appear when fast electrons are slowed down, and gamma rays are emitted by atomic nuclei." },
     { t: "stop", q: "Which radiation has the shortest wavelength?",
       opt: ["Radio waves", "Red light", "Ultraviolet rays", "Gamma rays"], c: 3,
       ex: "Gamma rays have wavelengths below 10<sup>−11</sup>&nbsp;m, the shortest on the spectrum.",
@@ -494,6 +494,7 @@ T["3-8"] = {
       opt: ["Increase the mass of uranium", "Absorb some of the neutrons so that their number stays constant", "Heat the uranium", "Remove the moderator"], c: 1,
       ex: "Control rods of boron or cadmium absorb the extra neutrons.",
       indiciu: "The reaction stops or grows depending on the number of neutrons in each generation." },
+    { t: "p", h: "In the reactor the chain reaction is controlled: the <b>moderator</b> slows the fast neutrons down, and the <b>control rods</b> absorb the extra neutrons. Follow on the diagram how the energy travels from the reactor to the electricity grid." },
     { t: "fig", id: "reactor", cap: "Diagram of a nuclear power station with a reactor.",
       pts: [
         { x: 15.3, y: 60, t: "Uranium rods", d: "The nuclear fuel. Fission takes place in them and heat is given off.", k: ["comb"] },
@@ -621,6 +622,7 @@ T["3-10"] = {
       forme: { D: `${q("D")} = ${fr(q("Ab"), q("kf"))}` },
       nota: `The SI unit is the sievert (Sv). The quality factor ${q("kf")} is 1 for γ rays and X-rays and reaches 20 for α particles.` },
     { t: "ret", titlu: "Doses for comparison", h: "<p>Natural background radiation: about <b>0.002&nbsp;Gy per year</b>; together with man-made sources, up to 0.0035&nbsp;Gy per year.</p><p>Permitted yearly dose for people who work with radiation sources: <b>0.05&nbsp;Gy</b>.</p><p>Permitted effective biological dose for the public: <b>5&nbsp;mSv per year</b>.</p><p>A dose of a few grays received in a short time is fatal.</p>" },
+    { t: "p", h: "The effective biological dose is measured in <b>sieverts</b> (Sv). Ordinary doses are small, so the millisievert is used: 1&nbsp;mSv = 0.001&nbsp;Sv." },
     { t: "fig", id: "protectie", cap: "How far α, β and γ radiation penetrate.",
       pts: [
         { x: 7.6, y: 50, t: "Radioactive source", d: "It emits α, β and γ radiation.", k: ["sursa"] },

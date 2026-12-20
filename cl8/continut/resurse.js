@@ -1,4 +1,4 @@
-/* Resurse externe pentru fiecare temă din Capitolul I.
+/* Resurse externe pentru fiecare temă din capitolele I, II și III.
    video  – lecții video de pe educatieonline.md (teoria): [titlu, pagina, id YouTube]
    phet   – simulări PhET (se deschid într-o filă nouă)
    fisa   – fișa interactivă de pe educatieinteractiva.md
@@ -193,6 +193,137 @@
       phet: [],
       fise: [["Sistematizare și generalizare. Fenomene termice", EI + "fisa-interactiva/564"]],
       jocuri: [["reflectie", "memoreaza-perechi", "Găsește perechea potrivită: tot capitolul", EI + "memoreaza-perechi/8372"]]
+    },
+    "3-1": {
+      video: [
+        ["Tensiunea electrică", EI + "fisa-interactiva/587", "7CdRlalllAI"],
+        ["Tensiunea electrică. Rezolvarea problemelor", EI + "fisa-interactiva/588", "gAS95H773QU"]
+      ],
+      phet: [
+        ["Kit de construcție a circuitelor (CC)", PH + "en/simulations/circuit-construction-kit-dc", "Construiește un circuit cu baterie, bec și întrerupător și măsoară tensiunea cu voltmetrul."]
+      ],
+      fise: [
+        ["Curentul electric continuu. Circuite electrice", EI + "fisa-interactiva/585"],
+        ["Tensiunea electrică", EI + "fisa-interactiva/587"]
+      ],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere", EI + "text-lacunar/12834"],
+        ["sens", "text-liber", "Completează propozițiile cu noțiunile noi", EI + "text-liber/8507"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: tensiunea electrică", EI + "adevarat-fals/8317"],
+        ["reflectie", "cursa-cai", "Cursa: circuitul electric", EI + "cursa-cai/10636"]
+      ]
+    },
+    "3-2": {
+      video: [
+        ["Câmpul electric. Curentul electric continuu. Intensitatea curentului", EI + "fisa-interactiva/586", "xluGzkKLHU8"],
+        ["Intensitatea curentului electric. Rezolvarea problemelor", EI + "fisa-interactiva/588", "ROorCduMAQ4"]
+      ],
+      phet: [
+        ["Kit de construcție a circuitelor (CC)", PH + "en/simulations/circuit-construction-kit-dc", "Pornește afișarea electronilor și conectează ampermetrul în serie cu becul."]
+      ],
+      fise: [
+        ["Intensitatea curentului electric", EI + "fisa-interactiva/586"],
+        ["Rezolvarea problemelor. Intensitatea curentului și tensiunea", EI + "fisa-interactiva/588"],
+        ["Instrumente de măsurat: ampermetru, voltmetru, multimetru", EI + "fisa-interactiva/589"]
+      ],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere", EI + "text-lacunar/12819"],
+        ["sens", "video-interactiv", "Privește filmulețul și răspunde la întrebări", EI + "video-interactiv/9939"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării unei probleme", EI + "ordine-simpla/8567"],
+        ["reflectie", "memoreaza-perechi", "Găsește perechea potrivită", EI + "memoreaza-perechi/8377"],
+        ["reflectie", "millionar", "Joc „Milionarul”: intensitatea curentului", EI + "millionar/11138"]
+      ]
+    },
+    "3-3": {
+      video: [
+        ["Rezistența electrică. Reostate", EI + "fisa-interactiva/590", "wuZdp-IgcZk"],
+        ["Rezistența electrică. Rezolvarea problemelor", EI + "fisa-interactiva/591", "m_SNuU05BzM"]
+      ],
+      phet: [
+        ["Rezistența unui fir", PH + "en/simulations/resistance-in-a-wire", "Schimbă rezistivitatea, lungimea și aria secțiunii și urmărește cum se schimbă rezistența."]
+      ],
+      fise: [
+        ["Instrumente de măsurat: ampermetru, voltmetru, multimetru", EI + "fisa-interactiva/589"],
+        ["Rezistența electrică. Reostate", EI + "fisa-interactiva/590"],
+        ["Rezolvarea problemelor. Rezistența electrică", EI + "fisa-interactiva/591"]
+      ],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere", EI + "text-lacunar/12860"],
+        ["sens", "text-lacunar", "Completează spațiile libere: aparatele de măsură", EI + "text-lacunar/12837"],
+        ["sens", "potriveste-perechi", "Găsește perechea potrivită", EI + "potriveste-perechi/13316"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării unei probleme", EI + "ordine-simpla/8635"],
+        ["reflectie", "memoreaza-perechi", "Găsește perechea potrivită: aparatele de măsură", EI + "memoreaza-perechi/8390"],
+        ["reflectie", "alegere-multipla", "Răspunde corect la întrebări", EI + "alegere-multipla/12590"]
+      ]
+    },
+    "3-4": {
+      video: [
+        ["Legea lui Ohm pentru o porțiune de circuit", EI + "fisa-interactiva/592", "47UJT7IDxCM"],
+        ["Conexiunea în serie a conductoarelor", EI + "fisa-interactiva/593", "tcnBKKWpUS0"],
+        ["Conexiunea în paralel a conductoarelor", EI + "fisa-interactiva/593", "YFx-o6NU6rw"]
+      ],
+      phet: [
+        ["Legea lui Ohm", PH + "en/simulations/ohms-law", "Schimbă tensiunea și rezistența și urmărește cum se schimbă intensitatea curentului."],
+        ["Kit de construcție a circuitelor (CC)", PH + "en/simulations/circuit-construction-kit-dc", "Leagă două becuri în serie, apoi în paralel, și compară curenții și tensiunile."]
+      ],
+      fise: [
+        ["Legea lui Ohm pentru o porțiune de circuit", EI + "fisa-interactiva/592"],
+        ["Gruparea în serie și în paralel a conductoarelor", EI + "fisa-interactiva/593"],
+        ["Rezolvarea problemelor. Gruparea conductoarelor", EI + "fisa-interactiva/594"]
+      ],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere", EI + "text-lacunar/12865"],
+        ["sens", "video-interactiv", "Privește filmulețul și răspunde la întrebări: legea lui Ohm", EI + "video-interactiv/9983"],
+        ["sens", "video-interactiv", "Privește filmulețul și răspunde la întrebări: gruparea", EI + "video-interactiv/9985"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării: legarea în serie", EI + "ordine-simpla/8561"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării: legarea în paralel", EI + "ordine-simpla/8572"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: legea lui Ohm", EI + "adevarat-fals/8382"],
+        ["reflectie", "memoreaza-perechi", "Găsește perechea potrivită: gruparea conductoarelor", EI + "memoreaza-perechi/8395"]
+      ]
+    },
+    "3-5": {
+      video: [
+        ["Lucrul și puterea curentului electric", EI + "fisa-interactiva/595", "Zq_6Q2pVTgE"],
+        ["Lucrul și puterea curentului. Rezolvarea problemelor", EI + "fisa-interactiva/596", "r8Tlda-as5g"],
+        ["Legea lui Joule. Aplicații", EI + "fisa-interactiva/597", "LbVu37wEY4Q"],
+        ["Legea lui Joule. Rezolvarea problemelor", EI + "fisa-interactiva/598", "5jgDwd07M5o"]
+      ],
+      phet: [
+        ["Kit de construcție a circuitelor (CC)", PH + "en/simulations/circuit-construction-kit-dc", "Mărește tensiunea și urmărește cum se încălzește firul și cât de tare luminează becul."]
+      ],
+      fise: [
+        ["Lucrul și puterea curentului electric", EI + "fisa-interactiva/595"],
+        ["Rezolvarea problemelor. Lucrul și puterea curentului", EI + "fisa-interactiva/596"],
+        ["Legea lui Joule. Aplicații", EI + "fisa-interactiva/597"],
+        ["Rezolvarea problemelor. Legea lui Joule", EI + "fisa-interactiva/598"]
+      ],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează propozițiile", EI + "text-lacunar/12892"],
+        ["sens", "potriveste-perechi", "Găsește perechea potrivită", EI + "potriveste-perechi/13343"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării unei probleme", EI + "ordine-simpla/8569"],
+        ["sens", "video-interactiv", "Privește filmulețul și răspunde la întrebări: legea lui Joule", EI + "video-interactiv/10006"],
+        ["reflectie", "millionar", "Joc „Milionarul”: lucrul și puterea curentului", EI + "millionar/11039"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: legea lui Joule", EI + "adevarat-fals/8430"],
+        ["reflectie", "ordine-simpla", "Ordonează rezolvarea problemei: legea lui Joule", EI + "ordine-simpla/8570"]
+      ]
+    },
+    "3-6": {
+      video: [],
+      phet: [
+        ["Kit de construcție a circuitelor (CC)", PH + "en/simulations/circuit-construction-kit-dc", "Dă bateriei o rezistență internă și urmărește cum scade tensiunea la borne când crește curentul."],
+        ["Kit de construcție a circuitelor (CC): laborator virtual", PH + "en/simulations/circuit-construction-kit-dc-virtual-lab", "Construiește o grupare mixtă de rezistoare și verifică prin măsurări rezistența echivalentă."]
+      ],
+      fise: [],
+      jocuri: []
+    },
+    "c3": {
+      video: [],
+      phet: [],
+      fise: [["Sistematizare și generalizare. Electrocinetica", EI + "fisa-interactiva/599"]],
+      jocuri: [
+        ["reflectie", "completeaza-tabel", "Completează tabelele: tot capitolul", EI + "completeaza-tabel/10145"],
+        ["reflectie", "text-liber", "Completează spațiile libere: tot capitolul", EI + "text-liber/8529"]
+      ]
     },
     "c1": {
       video: [["Oscilații și unde mecanice. Rezolvarea problemelor", EO + "40cc3a37c7214194bca21edc5eec70ac", "TNDO8_Btpnw"]],

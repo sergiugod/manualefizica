@@ -1,4 +1,4 @@
-/* Online resources for each topic of Chapters I and II (English version).
+/* Online resources for each topic of Chapters I, II and III (English version).
    The videos, worksheets and games come from educatieonline.md and educatieinteractiva.md and are in Romanian. */
 window.RESURSE = {
  "1-1": {
@@ -620,6 +620,426 @@ window.RESURSE = {
     "memoreaza-perechi",
     "Find the matching pair: the whole chapter",
     "https://educatieinteractiva.md/memoreaza-perechi/8372"
+   ]
+  ]
+ },
+ "3-1": {
+  "video": [
+   [
+    "Electric voltage",
+    "https://educatieinteractiva.md/fisa-interactiva/587",
+    "7CdRlalllAI"
+   ],
+   [
+    "Electric voltage. Solving problems",
+    "https://educatieinteractiva.md/fisa-interactiva/588",
+    "gAS95H773QU"
+   ]
+  ],
+  "phet": [
+   [
+    "Circuit Construction Kit: DC",
+    "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc",
+    "Build a circuit with a battery, a bulb and a switch and measure the voltage with the voltmeter."
+   ]
+  ],
+  "fise": [
+   [
+    "Direct electric current. Electric circuits",
+    "https://educatieinteractiva.md/fisa-interactiva/585"
+   ],
+   [
+    "Electric voltage",
+    "https://educatieinteractiva.md/fisa-interactiva/587"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps",
+    "https://educatieinteractiva.md/text-lacunar/12834"
+   ],
+   [
+    "sens",
+    "text-liber",
+    "Complete the sentences with the new terms",
+    "https://educatieinteractiva.md/text-liber/8507"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: electric voltage",
+    "https://educatieinteractiva.md/adevarat-fals/8317"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "The race: the electric circuit",
+    "https://educatieinteractiva.md/cursa-cai/10636"
+   ]
+  ]
+ },
+ "3-2": {
+  "video": [
+   [
+    "The electric field. Direct current. Current strength",
+    "https://educatieinteractiva.md/fisa-interactiva/586",
+    "xluGzkKLHU8"
+   ],
+   [
+    "Current strength. Solving problems",
+    "https://educatieinteractiva.md/fisa-interactiva/588",
+    "ROorCduMAQ4"
+   ]
+  ],
+  "phet": [
+   [
+    "Circuit Construction Kit: DC",
+    "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc",
+    "Turn on the electron view and connect the ammeter in series with the bulb."
+   ]
+  ],
+  "fise": [
+   [
+    "Electric current strength",
+    "https://educatieinteractiva.md/fisa-interactiva/586"
+   ],
+   [
+    "Solving problems. Current and voltage",
+    "https://educatieinteractiva.md/fisa-interactiva/588"
+   ],
+   [
+    "Measuring instruments: ammeter, voltmeter, multimeter",
+    "https://educatieinteractiva.md/fisa-interactiva/589"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps",
+    "https://educatieinteractiva.md/text-lacunar/12819"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Watch the video and answer the questions",
+    "https://educatieinteractiva.md/video-interactiv/9939"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of solving a problem in order",
+    "https://educatieinteractiva.md/ordine-simpla/8567"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Find the matching pair",
+    "https://educatieinteractiva.md/memoreaza-perechi/8377"
+   ],
+   [
+    "reflectie",
+    "millionar",
+    "“Millionaire” game: current strength",
+    "https://educatieinteractiva.md/millionar/11138"
+   ]
+  ]
+ },
+ "3-3": {
+  "video": [
+   [
+    "Electric resistance. Rheostats",
+    "https://educatieinteractiva.md/fisa-interactiva/590",
+    "wuZdp-IgcZk"
+   ],
+   [
+    "Electric resistance. Solving problems",
+    "https://educatieinteractiva.md/fisa-interactiva/591",
+    "m_SNuU05BzM"
+   ]
+  ],
+  "phet": [
+   [
+    "Resistance in a Wire",
+    "https://phet.colorado.edu/en/simulations/resistance-in-a-wire",
+    "Change the resistivity, the length and the cross-sectional area and watch how the resistance changes."
+   ]
+  ],
+  "fise": [
+   [
+    "Measuring instruments: ammeter, voltmeter, multimeter",
+    "https://educatieinteractiva.md/fisa-interactiva/589"
+   ],
+   [
+    "Electric resistance. Rheostats",
+    "https://educatieinteractiva.md/fisa-interactiva/590"
+   ],
+   [
+    "Solving problems. Electric resistance",
+    "https://educatieinteractiva.md/fisa-interactiva/591"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps",
+    "https://educatieinteractiva.md/text-lacunar/12860"
+   ],
+   [
+    "sens",
+    "text-lacunar",
+    "Fill in the gaps: measuring instruments",
+    "https://educatieinteractiva.md/text-lacunar/12837"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Find the matching pair",
+    "https://educatieinteractiva.md/potriveste-perechi/13316"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of solving a problem in order",
+    "https://educatieinteractiva.md/ordine-simpla/8635"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Find the matching pair: measuring instruments",
+    "https://educatieinteractiva.md/memoreaza-perechi/8390"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Answer the questions correctly",
+    "https://educatieinteractiva.md/alegere-multipla/12590"
+   ]
+  ]
+ },
+ "3-4": {
+  "video": [
+   [
+    "Ohm's law for a part of a circuit",
+    "https://educatieinteractiva.md/fisa-interactiva/592",
+    "47UJT7IDxCM"
+   ],
+   [
+    "Series connection of conductors",
+    "https://educatieinteractiva.md/fisa-interactiva/593",
+    "tcnBKKWpUS0"
+   ],
+   [
+    "Parallel connection of conductors",
+    "https://educatieinteractiva.md/fisa-interactiva/593",
+    "YFx-o6NU6rw"
+   ]
+  ],
+  "phet": [
+   [
+    "Ohm's Law",
+    "https://phet.colorado.edu/en/simulations/ohms-law",
+    "Change the voltage and the resistance and watch how the current changes."
+   ],
+   [
+    "Circuit Construction Kit: DC",
+    "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc",
+    "Connect two bulbs in series, then in parallel, and compare the currents and voltages."
+   ]
+  ],
+  "fise": [
+   [
+    "Ohm's law for a part of a circuit",
+    "https://educatieinteractiva.md/fisa-interactiva/592"
+   ],
+   [
+    "Series and parallel connection of conductors",
+    "https://educatieinteractiva.md/fisa-interactiva/593"
+   ],
+   [
+    "Solving problems. Grouping conductors",
+    "https://educatieinteractiva.md/fisa-interactiva/594"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps",
+    "https://educatieinteractiva.md/text-lacunar/12865"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Watch the video and answer the questions: Ohm's law",
+    "https://educatieinteractiva.md/video-interactiv/9983"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Watch the video and answer the questions: grouping conductors",
+    "https://educatieinteractiva.md/video-interactiv/9985"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the solution steps in order: series connection",
+    "https://educatieinteractiva.md/ordine-simpla/8561"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the solution steps in order: parallel connection",
+    "https://educatieinteractiva.md/ordine-simpla/8572"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: Ohm's law",
+    "https://educatieinteractiva.md/adevarat-fals/8382"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Find the matching pair: grouping conductors",
+    "https://educatieinteractiva.md/memoreaza-perechi/8395"
+   ]
+  ]
+ },
+ "3-5": {
+  "video": [
+   [
+    "Work and power of the electric current",
+    "https://educatieinteractiva.md/fisa-interactiva/595",
+    "Zq_6Q2pVTgE"
+   ],
+   [
+    "Work and power of the current. Solving problems",
+    "https://educatieinteractiva.md/fisa-interactiva/596",
+    "r8Tlda-as5g"
+   ],
+   [
+    "Joule's law. Applications",
+    "https://educatieinteractiva.md/fisa-interactiva/597",
+    "LbVu37wEY4Q"
+   ],
+   [
+    "Joule's law. Solving problems",
+    "https://educatieinteractiva.md/fisa-interactiva/598",
+    "5jgDwd07M5o"
+   ]
+  ],
+  "phet": [
+   [
+    "Circuit Construction Kit: DC",
+    "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc",
+    "Raise the voltage and watch how the wire heats up and how brightly the bulb shines."
+   ]
+  ],
+  "fise": [
+   [
+    "Work and power of the electric current",
+    "https://educatieinteractiva.md/fisa-interactiva/595"
+   ],
+   [
+    "Solving problems. Work and power of the current",
+    "https://educatieinteractiva.md/fisa-interactiva/596"
+   ],
+   [
+    "Joule's law. Applications",
+    "https://educatieinteractiva.md/fisa-interactiva/597"
+   ],
+   [
+    "Solving problems. Joule's law",
+    "https://educatieinteractiva.md/fisa-interactiva/598"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Complete the sentences",
+    "https://educatieinteractiva.md/text-lacunar/12892"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Find the matching pair",
+    "https://educatieinteractiva.md/potriveste-perechi/13343"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of solving a problem in order",
+    "https://educatieinteractiva.md/ordine-simpla/8569"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Watch the video and answer the questions: Joule's law",
+    "https://educatieinteractiva.md/video-interactiv/10006"
+   ],
+   [
+    "reflectie",
+    "millionar",
+    "“Millionaire” game: work and power of the current",
+    "https://educatieinteractiva.md/millionar/11039"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: Joule's law",
+    "https://educatieinteractiva.md/adevarat-fals/8430"
+   ],
+   [
+    "reflectie",
+    "ordine-simpla",
+    "Put the solution in order: Joule's law",
+    "https://educatieinteractiva.md/ordine-simpla/8570"
+   ]
+  ]
+ },
+ "3-6": {
+  "video": [],
+  "phet": [
+   [
+    "Circuit Construction Kit: DC",
+    "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc",
+    "Give the battery an internal resistance and watch the terminal voltage drop as the current grows."
+   ],
+   [
+    "Circuit Construction Kit: DC - Virtual Lab",
+    "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc-virtual-lab",
+    "Build a mixed group of resistors and check the equivalent resistance by measuring."
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "c3": {
+  "video": [],
+  "phet": [],
+  "fise": [
+   [
+    "Review and consolidation. Electrokinetics",
+    "https://educatieinteractiva.md/fisa-interactiva/599"
+   ]
+  ],
+  "jocuri": [
+   [
+    "reflectie",
+    "completeaza-tabel",
+    "Complete the tables: the whole chapter",
+    "https://educatieinteractiva.md/completeaza-tabel/10145"
+   ],
+   [
+    "reflectie",
+    "text-liber",
+    "Fill in the gaps: the whole chapter",
+    "https://educatieinteractiva.md/text-liber/8529"
    ]
   ]
  }

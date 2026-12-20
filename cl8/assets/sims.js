@@ -1018,5 +1018,548 @@ S.arta = (c, tip, k) => {
   return r;
 };
 
+/* ====================== Capitolul III. Electrocinetica ====================== */
+const FIR = "#c9d6ee", CUR = "#ffd166", ELN = "#5ab4ff";
+/* Sursa (element galvanic) desenată vertical: linia lungă (+) sus, cea scurtă și groasă (−) jos */
+function sursa(x, C, cx, cy, eticheta) {
+  x.fillStyle = C.bg; x.fillRect(cx - 24, cy - 12, 48, 24);
+  linie(x, cx - 20, cy - 8, cx + 20, cy - 8, C.ink, 2); linie(x, cx - 10, cy + 8, cx + 10, cy + 8, C.ink, 5);
+  text(x, "+", cx + 26, cy - 4, C.bad, "left", "700 15px Inter, sans-serif"); text(x, "−", cx + 18, cy + 16, C.sky, "left", "700 15px Inter, sans-serif");
+  if (eticheta) text(x, eticheta, cx - 30, cy + 5, C.muted, "right", "600 13px Inter, sans-serif");
+}
+/* Becul: cerc cu cruce; strălucirea crește cu puterea (0…1) */
+function becC(x, C, cx, cy, r, a) {
+  if (a > 0.02) { const g = x.createRadialGradient(cx, cy, 2, cx, cy, r * 3); g.addColorStop(0, `rgba(255,226,122,${0.85 * a})`); g.addColorStop(1, "rgba(255,226,122,0)"); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r * 3, 0, PI2); x.fill(); }
+  x.fillStyle = a > 0.02 ? `rgba(255,236,160,${0.25 + 0.7 * a})` : C.bg; x.beginPath(); x.arc(cx, cy, r, 0, PI2); x.fill();
+  x.strokeStyle = C.ink; x.lineWidth = 2; x.beginPath(); x.arc(cx, cy, r, 0, PI2); x.stroke();
+  const d = r * 0.7; linie(x, cx - d, cy - d, cx + d, cy + d, C.ink, 1.6); linie(x, cx - d, cy + d, cx + d, cy - d, C.ink, 1.6);
+}
+/* Aparat de măsură: cerc cu litera V sau A și indicația alături */
+function aparat(x, C, cx, cy, lit, val, dx = 0, dy = -24) {
+  x.fillStyle = "#eef4ff"; x.beginPath(); x.arc(cx, cy, 15, 0, PI2); x.fill();
+  x.strokeStyle = lit === "V" ? C.acc : C.ok; x.lineWidth = 2.5; x.beginPath(); x.arc(cx, cy, 15, 0, PI2); x.stroke();
+  text(x, lit, cx, cy + 6, "#0b1a38", "center", "800 16px Inter, sans-serif");
+  if (val) { x.fillStyle = "rgba(11,26,56,.85)"; x.font = "700 13px Inter, sans-serif"; const w = x.measureText(val).width + 12; x.fillRect(cx + dx - w / 2, cy + dy - 14, w, 20); text(x, val, cx + dx, cy + dy + 1, lit === "V" ? C.acc : C.ok, "center", "700 13px Inter, sans-serif"); }
+}
+/* Rezistor: dreptunghi pe un fir orizontal sau vertical */
+function rezistorC(x, C, cx, cy, vert, et, col) {
+  x.fillStyle = C.bg; x.strokeStyle = col || C.ink; x.lineWidth = 2;
+  if (vert) { x.fillRect(cx - 9, cy - 24, 18, 48); x.strokeRect(cx - 9, cy - 24, 18, 48); if (et) text(x, et, cx + 16, cy + 5, C.ink, "left", "italic 700 14px 'Times New Roman', serif"); }
+  else { x.fillRect(cx - 24, cy - 9, 48, 18); x.strokeRect(cx - 24, cy - 9, 48, 18); if (et) text(x, et, cx, cy - 16, C.ink, "center", "italic 700 14px 'Times New Roman', serif"); }
+}
+/* Puncte care se mișcă pe un segment: viteza proporțională cu curentul */
+function curg(x, a, b, faza, col, r = 3) {
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 1) return;
+  for (let s = ((faza % 22) + 22) % 22; s < L; s += 22) disc(x, a[0] + (b[0] - a[0]) * s / L, a[1] + (b[1] - a[1]) * s / L, r, col);
+}
+const sag = (x, x1, y1, x2, y2, col, g = 2.5) => {
+  linie(x, x1, y1, x2, y2, col, g); const a = Math.atan2(y2 - y1, x2 - x1);
+  x.fillStyle = col; x.beginPath(); x.moveTo(x2, y2); x.lineTo(x2 - 11 * Math.cos(a - 0.4), y2 - 11 * Math.sin(a - 0.4)); x.lineTo(x2 - 11 * Math.cos(a + 0.4), y2 - 11 * Math.sin(a + 0.4)); x.fill();
+};
+const vV = (v) => fx(v, v < 10 ? 2 : 1) + " V", vA = (v) => fx(v, v < 1 ? 3 : 2) + " A";
+
+/* ---------- Becuri în serie și în paralel: voltmetrul (3.1) și ampermetrul (3.2) ---------- */
+function circuitSP(el, mod) {
+  const C = culori(), V = mod === "V";
+  const box = cutie(el, V ? "Simulare: tensiunea pe becuri legate în serie și în paralel" : "Simulare: intensitatea curentului în serie și în paralel");
+  indemn(box, V ? "Alege legarea și locul voltmetrului. Compară tensiunile pe becuri cu tensiunea sursei." : "Alege legarea și locul ampermetrului. Urmărește punctele: ele arată sensul curentului.");
+  const P = panza(box, 640, 300, V ? "Două becuri, o sursă și un voltmetru" : "Două becuri, o sursă și un ampermetru");
+  const loc = V ? [["b1", "becul 1"], ["b2", "becul 2"], ["s", "sursa (toată gruparea)"]] : [["a", "lângă sursă"], ["b", "lângă becul 1"], ["c", "lângă becul 2"]];
+  const ctl = controale(box, `<label>Legarea <select data-k="m"><option value="s">în serie</option><option value="p">în paralel</option></select></label>
+    <label>${V ? "Voltmetrul la" : "Ampermetrul"} <select data-k="l">${loc.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select></label>
+    <label><input type="checkbox" data-k="k" checked> întrerupătorul închis</label>`);
+  const R = afisaj(box, V ? [["u1", "Tensiunea pe becul 1"], ["u2", "Tensiunea pe becul 2"], ["u", "Tensiunea sursei"], ["r", "Voltmetrul arată"]]
+    : [["i1", "Curentul prin becul 1"], ["i2", "Curentul prin becul 2"], ["i", "Curentul prin sursă"], ["r", "Ampermetrul arată"]]);
+  const E = 4.5, R1 = 6, R2 = 12;
+  let ser = true, poz = loc[0][0], inchis = true, faza = 0;
+  ctl.querySelector('[data-k="m"]').onchange = (e) => { ser = e.target.value === "s"; };
+  ctl.querySelector('[data-k="l"]').onchange = (e) => { poz = e.target.value; };
+  ctl.querySelector('[data-k="k"]').onchange = (e) => { inchis = e.target.checked; };
+  return bucla(P.c, (dt) => {
+    const x = P.x; x.clearRect(0, 0, 640, 300);
+    let I, I1, I2, U1, U2;
+    if (!inchis) { I = I1 = I2 = U1 = U2 = 0; }
+    else if (ser) { I = I1 = I2 = E / (R1 + R2); U1 = I * R1; U2 = I * R2; }
+    else { U1 = U2 = E; I1 = E / R1; I2 = E / R2; I = I1 + I2; }
+    faza += dt * 60;
+    const top = 70, bot = 230, xs = 80;
+    /* sursa și întrerupătorul */
+    linie(x, xs, top, xs, 138, FIR, 2.5); linie(x, xs, 162, xs, bot, FIR, 2.5); sursa(x, C, xs, 150, "4,5 V");
+    const kx = 170;
+    if (ser) {
+      const xr = 560, b1 = 250, b2 = 420;
+      linie(x, xs, top, xr, top, FIR, 2.5); linie(x, xr, top, xr, bot, FIR, 2.5); linie(x, xr, bot, kx + 20, bot, FIR, 2.5); linie(x, kx - 20, bot, xs, bot, FIR, 2.5);
+      const v = I * 70; const tr = [[[xs, 138], [xs, top]], [[xs, top], [xr, top]], [[xr, top], [xr, bot]], [[xr, bot], [kx + 20, bot]], [[kx - 20, bot], [xs, bot]], [[xs, bot], [xs, 162]]];
+      if (!V && I > 0) tr.forEach(([a, b]) => curg(x, a, b, faza * v / 60 * 8, CUR));
+      becC(x, C, b1, top, 18, Math.min(1, U1 * I1 / 3.4) * 1.6); becC(x, C, b2, top, 18, Math.min(1, U2 * I2 / 3.4) * 1.6);
+      text(x, "becul 1", b1, top - 28, C.muted, "center", "600 12px Inter, sans-serif"); text(x, "becul 2", b2, top - 28, C.muted, "center", "600 12px Inter, sans-serif");
+      if (V) {
+        const [cx, ax, bx, ay] = poz === "b1" ? [b1, b1 - 30, b1 + 30, top] : poz === "b2" ? [b2, b2 - 30, b2 + 30, top] : [140, 0, 0, 0];
+        if (poz === "s") { linie(x, xs, top, 140, top, C.acc, 1.5); linie(x, 140, top, 140, 135, C.acc, 1.5, true); linie(x, 140, 165, 140, bot - 40, C.acc, 1.5, true); aparat(x, C, 140, 150, "V", vV(inchis ? E : E), 56, 0); }
+        else { linie(x, ax, ay, ax, 160, C.acc, 1.5, true); linie(x, bx, ay, bx, 160, C.acc, 1.5, true); linie(x, ax, 160, bx, 160, C.acc, 1.5, true); aparat(x, C, cx, 160, "V", vV(poz === "b1" ? U1 : U2), 0, 36); }
+      } else {
+        const [ax, ay] = poz === "a" ? [165, top] : poz === "b" ? [335, top] : [xr, 150];
+        aparat(x, C, ax, ay, "A", vA(I), poz === "c" ? -58 : 0, poz === "c" ? 0 : -26);
+      }
+    } else {
+      const p1 = 320, p2 = 490;
+      linie(x, xs, top, p2, top, FIR, 2.5); linie(x, p2, bot, kx + 20, bot, FIR, 2.5); linie(x, kx - 20, bot, xs, bot, FIR, 2.5);
+      linie(x, p1, top, p1, bot, FIR, 2.5); linie(x, p2, top, p2, bot, FIR, 2.5);
+      disc(x, p1, top, 4, FIR); disc(x, p1, bot, 4, FIR);
+      if (!V && I > 0) {
+        const f = (i) => faza * i * 70 / 60 * 8;
+        [[[xs, 138], [xs, top]], [[xs, top], [p1, top]], [[p1, bot], [kx + 20, bot]], [[kx - 20, bot], [xs, bot]], [[xs, bot], [xs, 162]]].forEach(([a, b]) => curg(x, a, b, f(I), CUR));
+        curg(x, [p1, top], [p2, top], f(I2), CUR); curg(x, [p2, bot], [p1, bot], f(I2), CUR);
+        curg(x, [p1, top], [p1, bot], f(I1), CUR); curg(x, [p2, top], [p2, bot], f(I2), CUR);
+      }
+      becC(x, C, p1, 150, 18, Math.min(1, U1 * I1 / 3.4)); becC(x, C, p2, 150, 18, Math.min(1, U2 * I2 / 3.4));
+      text(x, "becul 1", p1 + 26, 155, C.muted, "left", "600 12px Inter, sans-serif"); text(x, "becul 2", p2 + 26, 155, C.muted, "left", "600 12px Inter, sans-serif");
+      if (V) {
+        if (poz === "s") { linie(x, 140, top, 140, 135, C.acc, 1.5, true); linie(x, 140, 165, 140, bot, C.acc, 1.5, true); aparat(x, C, 140, 150, "V", vV(E), 56, 0); }
+        else { const px = poz === "b1" ? p1 : p2, vx = px + 90; linie(x, px, 112, vx, 112, C.acc, 1.5, true); linie(x, px, 188, vx, 188, C.acc, 1.5, true); linie(x, vx, 112, vx, 188, C.acc, 1.5, true); aparat(x, C, vx, 150, "V", vV(poz === "b1" ? U1 : U2), 0, 52); }
+      } else {
+        const [ax, ay, val] = poz === "a" ? [200, top, I] : poz === "b" ? [p1, 100, I1] : [p2, 100, I2];
+        aparat(x, C, ax, ay, "A", vA(val), poz === "a" ? 0 : -60, poz === "a" ? -26 : 0);
+      }
+    }
+    /* întrerupătorul */
+    disc(x, kx - 20, bot, 4, C.ink); disc(x, kx + 20, bot, 4, C.ink);
+    if (inchis) linie(x, kx - 20, bot, kx + 20, bot, C.ink, 3); else linie(x, kx - 20, bot, kx + 14, bot - 22, C.ink, 3);
+    if (V) { R.u1.textContent = vV(U1); R.u2.textContent = vV(U2); R.u.textContent = vV(E); R.r.textContent = vV(poz === "b1" ? U1 : poz === "b2" ? U2 : E); }
+    else { R.i1.textContent = vA(I1); R.i2.textContent = vA(I2); R.i.textContent = vA(I); R.r.textContent = vA(ser ? I : poz === "a" ? I : poz === "b" ? I1 : I2); }
+  });
+}
+S.tensiune = (el) => circuitSP(el, "V");
+S.curenti = (el) => circuitSP(el, "A");
+
+/* ---------- Electronii în conductor și sensul curentului (3.2) ---------- */
+S.curent = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: electronii într-un conductor metalic");
+  indemn(box, "Alege intensitatea curentului și apasă Pornește. Numără sarcina care trece prin secțiunea marcată.");
+  const P = panza(box, 640, 280, "Un fir metalic cu ioni și electroni liberi, legat la o sursă");
+  const ctl = controale(box, `<label>Intensitatea curentului <input type="range" min="0.2" max="2" step="0.1" value="1" data-k="i"></label>
+    <button class="btn primary" data-k="p">Pornește</button><button class="btn alt" data-k="r">De la zero</button>`);
+  const R = afisaj(box, [["i", "Intensitatea I"], ["t", "Timpul t"], ["q", "Sarcina q = I · t"], ["n", "Electroni trecuți N = q : e"]]);
+  let I = 1, t = 0, merge = false; const el0 = Array.from({ length: 46 }, (_, k) => [110 + (k * 97) % 420, 112 + (k * 37) % 56]);
+  const bP = ctl.querySelector('[data-k="p"]');
+  ctl.querySelector('[data-k="i"]').oninput = (e) => { I = +e.target.value; };
+  bP.onclick = () => { merge = !merge; bP.textContent = merge ? "Pauză" : "Pornește"; };
+  ctl.querySelector('[data-k="r"]').onclick = () => { t = 0; };
+  return bucla(P.c, (dt) => {
+    if (merge) t += dt;
+    const x = P.x; x.clearRect(0, 0, 640, 280);
+    /* firul și ionii */
+    x.fillStyle = "rgba(201,214,238,.12)"; x.fillRect(100, 100, 440, 80); x.strokeStyle = FIR; x.lineWidth = 2; x.strokeRect(100, 100, 440, 80);
+    for (let i = 0; i < 11; i++) for (let j = 0; j < 3; j++) { const cx = 120 + i * 40, cy = 115 + j * 25; disc(x, cx, cy, 6, "rgba(255,143,128,.55)"); text(x, "+", cx, cy + 4, "#fff", "center", "700 10px Inter, sans-serif"); }
+    /* electronii: agitație + deplasare spre stânga (spre polul +) */
+    const now = performance.now() / 1000;
+    el0.forEach(([a, b], k) => {
+      const dx = merge || t > 0 ? -((t * I * 40 + 0) % 440) : 0;
+      let px = a + dx; while (px < 102) px += 436;
+      disc(x, px + 3 * Math.sin(now * 7 + k), b + 3 * Math.cos(now * 5 + k * 2), 3.5, ELN);
+    });
+    /* secțiunea */
+    linie(x, 320, 88, 320, 192, C.acc, 2, true); text(x, "secțiunea", 320, 208, C.acc, "center", "600 12px Inter, sans-serif");
+    /* sursa: + la stânga, − la dreapta */
+    linie(x, 100, 140, 60, 140, FIR, 2.5); linie(x, 60, 140, 60, 245, FIR, 2.5); linie(x, 60, 245, 300, 245, FIR, 2.5);
+    linie(x, 540, 140, 580, 140, FIR, 2.5); linie(x, 580, 140, 580, 245, FIR, 2.5); linie(x, 580, 245, 340, 245, FIR, 2.5);
+    x.fillStyle = C.bg; x.fillRect(300, 228, 40, 34); linie(x, 308, 228, 308, 262, C.ink, 2); linie(x, 330, 236, 330, 254, C.ink, 5);
+    text(x, "+", 296, 226, C.bad, "center", "700 15px Inter, sans-serif"); text(x, "−", 344, 226, C.sky, "center", "700 15px Inter, sans-serif");
+    /* săgețile */
+    sag(x, 130, 50, 270, 50, CUR); text(x, "sensul curentului", 200, 36, CUR, "center", "600 13px Inter, sans-serif");
+    sag(x, 510, 50, 370, 50, ELN); text(x, "mișcarea electronilor", 440, 36, ELN, "center", "600 13px Inter, sans-serif");
+    const q = I * t;
+    R.i.textContent = fx(I, 1) + " A"; R.t.textContent = fx(t, 1) + " s"; R.q.textContent = fx(q, 2) + " C"; R.n.textContent = q > 0 ? fx(q / 1.6e-19 / 1e18, 2) + "·10¹⁸" : "0";
+  });
+};
+
+/* ---------- R = ρ · l : S (3.3) ---------- */
+const MAT = [["cupru", 1.7e-8, "#e08a4e"], ["aluminiu", 2.8e-8, "#c9d3df"], ["fier", 1.0e-7, "#8e9aab"], ["nichelină", 4.2e-7, "#b8c27a"], ["constantan", 5.0e-7, "#d3a96a"], ["nicrom", 1.1e-6, "#9db2b8"]];
+S.rezistenta = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: de ce depinde rezistența unui conductor");
+  indemn(box, "Schimbă materialul, lungimea și aria secțiunii firului. Urmărește cum se schimbă rezistența.");
+  const P = panza(box, 640, 220, "Un fir conductor cu lungimea și grosimea alese");
+  const ctl = controale(box, `<label>Materialul <select data-k="m">${MAT.map(([n], i) => `<option value="${i}">${n}</option>`).join("")}</select></label>
+    <label>Lungimea <input type="range" min="0.5" max="10" step="0.5" value="5" data-k="l"></label>
+    <label>Aria secțiunii <select data-k="s">${[0.1, 0.2, 0.5, 1, 2].map((v) => `<option value="${v}"${v === 0.5 ? " selected" : ""}>${fx(v, v < 1 ? 1 : 0)} mm²</option>`).join("")}</select></label>`);
+  const R = afisaj(box, [["r", "Rezistivitatea ρ"], ["l", "Lungimea l"], ["s", "Aria S"], ["R", "Rezistența R = ρ · l : S"]]);
+  let m = 0, l = 5, s = 0.5;
+  ctl.querySelector('[data-k="m"]').onchange = (e) => { m = +e.target.value; };
+  ctl.querySelector('[data-k="l"]').oninput = (e) => { l = +e.target.value; };
+  ctl.querySelector('[data-k="s"]').onchange = (e) => { s = +e.target.value; };
+  return bucla(P.c, () => {
+    const x = P.x; x.clearRect(0, 0, 640, 220);
+    const Rv = MAT[m][1] * l / (s * 1e-6), w = 40 + l * 50, h = 6 + Math.sqrt(s) * 18, x0 = (640 - w) / 2, y0 = 90 - h / 2;
+    x.fillStyle = MAT[m][2]; x.fillRect(x0, y0, w, h); x.strokeStyle = C.ink; x.lineWidth = 1; x.strokeRect(x0, y0, w, h);
+    disc(x, x0 - 8, 90, 7, C.muted); disc(x, x0 + w + 8, 90, 7, C.muted);
+    linie(x, x0, 150, x0 + w, 150, C.sky, 1.5); linie(x, x0, 144, x0, 156, C.sky, 1.5); linie(x, x0 + w, 144, x0 + w, 156, C.sky, 1.5);
+    text(x, "l = " + fx(l, 1) + " m", 320, 172, C.sky, "center", "700 13px Inter, sans-serif");
+    x.fillStyle = MAT[m][2]; x.beginPath(); x.ellipse(590, 40, Math.sqrt(s) * 12 + 3, Math.sqrt(s) * 12 + 3, 0, 0, PI2); x.fill();
+    text(x, "S = " + fx(s, s < 1 ? 1 : 0) + " mm²", 590, 78 + Math.sqrt(s) * 8, C.muted, "center", "600 12px Inter, sans-serif");
+    /* bara rezistenței pe scară logaritmică */
+    const lg = Math.max(0, Math.min(1, (Math.log10(Rv) + 3) / 5));
+    x.fillStyle = "rgba(255,255,255,.08)"; x.fillRect(60, 196, 520, 12); x.fillStyle = C.acc; x.fillRect(60, 196, 520 * lg, 12);
+    text(x, "R", 50, 207, C.ink, "right", "italic 700 14px 'Times New Roman', serif");
+    R.r.textContent = fx(MAT[m][1] * 1e8, MAT[m][1] < 1e-7 ? 1 : 0) + "·10⁻⁸ Ω·m"; R.l.textContent = fx(l, 1) + " m"; R.s.textContent = fx(s, s < 1 ? 1 : 0) + " mm²";
+    R.R.textContent = Rv < 10 ? fx(Rv, 3) + " Ω" : fx(Rv, 1) + " Ω";
+  });
+};
+
+/* ---------- Reostatul (3.3) ---------- */
+S.reostat = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: reostatul într-un circuit cu un bec");
+  indemn(box, "Mută cursorul reostatului. Urmărește indicația ampermetrului și strălucirea becului.");
+  const P = panza(box, 640, 280, "Circuit cu sursă, bec, ampermetru și reostat cu cursor");
+  const ctl = controale(box, `<label>Cursorul reostatului <input type="range" min="0" max="1" step="0.02" value="0.5" data-k="c"></label>`);
+  const R = afisaj(box, [["r", "Rezistența reostatului"], ["i", "Ampermetrul arată"], ["b", "Becul"]]);
+  const E = 4.5, RB = 6, RMAX = 20; let c = 0.5;
+  ctl.querySelector('[data-k="c"]').oninput = (e) => { c = +e.target.value; };
+  return bucla(P.c, () => {
+    const x = P.x; x.clearRect(0, 0, 640, 280);
+    const Rr = c * RMAX, I = E / (RB + Rr);
+    linie(x, 80, 60, 80, 128, FIR, 2.5); linie(x, 80, 152, 80, 230, FIR, 2.5); sursa(x, C, 80, 140, "4,5 V");
+    linie(x, 80, 60, 600, 60, FIR, 2.5); linie(x, 600, 60, 600, 230, FIR, 2.5); linie(x, 600, 230, 80, 230, FIR, 2.5);
+    becC(x, C, 200, 60, 18, Math.min(1, I * I * RB / 3.4)); text(x, "becul", 200, 32, C.muted, "center", "600 12px Inter, sans-serif");
+    aparat(x, C, 600, 145, "A", fx(I, 2) + " A", -60, 0);
+    /* reostatul: cilindru cu spire, tijă, cursor */
+    const x0 = 300, x1 = 520, yc = 190;
+    x.fillStyle = "#2b3d5e"; x.fillRect(x0, yc - 16, x1 - x0, 32);
+    for (let s = x0 + 4; s < x1; s += 6) linie(x, s, yc - 16, s + 3, yc + 16, "#b8c27a", 1.6);
+    linie(x, x0 - 10, yc - 34, x1 + 10, yc - 34, C.muted, 3);
+    const cx = x0 + c * (x1 - x0);
+    x.fillStyle = C.acc; x.fillRect(cx - 7, yc - 42, 14, 28);
+    /* legăturile: borna stângă a firului și capătul tijei */
+    linie(x, x0, yc, x0 - 30, yc, FIR, 2.5); linie(x, x0 - 30, yc, x0 - 30, 230, FIR, 2.5);
+    linie(x, x1 + 10, yc - 34, x1 + 40, yc - 34, FIR, 2.5); linie(x, x1 + 40, yc - 34, x1 + 40, 230, FIR, 2.5);
+    x.clearRect(x0 - 28, 228, x1 + 66 - x0, 6); linie(x, 80, 230, x0 - 30, 230, FIR, 2.5); linie(x, x1 + 40, 230, 600, 230, FIR, 2.5);
+    /* porțiunea de fir prin care trece curentul */
+    x.fillStyle = "rgba(255,154,77,.25)"; x.fillRect(x0, yc - 16, cx - x0, 32);
+    text(x, "C", cx, yc - 48, C.acc, "center", "700 13px Inter, sans-serif");
+    R.r.textContent = fx(Rr, 1) + " Ω"; R.i.textContent = fx(I, 2) + " A"; R.b.textContent = I > 0.5 ? "luminează puternic" : I > 0.3 ? "luminează" : "luminează slab";
+  });
+};
+
+/* ---------- Legea lui Ohm: graficul I(U) (3.4) ---------- */
+S.ohm = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: legea lui Ohm, graficul I(U)");
+  indemn(box, "Schimbă tensiunea și rezistența. Pentru fiecare rezistor, punctele stau pe o dreaptă care trece prin origine.");
+  const P = panza(box, 640, 300, "Graficul intensității curentului în funcție de tensiune pentru mai multe rezistoare");
+  const RS = [2, 4, 6, 10, 20];
+  const ctl = controale(box, `<label>Tensiunea U <input type="range" min="0" max="12" step="0.5" value="6" data-k="u"></label>
+    <label>Rezistența <select data-k="r">${RS.map((v) => `<option value="${v}"${v === 6 ? " selected" : ""}>${v} Ω</option>`).join("")}</select></label>`);
+  const R = afisaj(box, [["u", "Tensiunea U"], ["r", "Rezistența R"], ["i", "Intensitatea I = U : R"]]);
+  let U = 6, Rv = 6; const cul = ["#ff8f80", "#ffd36b", "#5fe39a", "#5ad1ef", "#c39bff"];
+  ctl.querySelector('[data-k="u"]').oninput = (e) => { U = +e.target.value; };
+  ctl.querySelector('[data-k="r"]').onchange = (e) => { Rv = +e.target.value; };
+  return bucla(P.c, () => {
+    const x = P.x; x.clearRect(0, 0, 640, 300);
+    const { X, Y } = axe(x, C, { x0: 70, y0: 30, w: 400, h: 220, xmin: 0, xmax: 12, ymin: 0, ymax: 6, xp: 2, yp: 1, xl: "U, V", yl: "I, A" });
+    RS.forEach((r, i) => {
+      const um = Math.min(12, 6 * r); x.strokeStyle = cul[i]; x.globalAlpha = r === Rv ? 1 : 0.35; x.lineWidth = r === Rv ? 3 : 2;
+      x.beginPath(); x.moveTo(X(0), Y(0)); x.lineTo(X(um), Y(um / r)); x.stroke(); x.globalAlpha = 1;
+      text(x, r + " Ω", Math.min(X(um) + 6, 500), Y(um / r) + 4, cul[i], "left", "600 12px Inter, sans-serif");
+    });
+    const I = U / Rv, k = RS.indexOf(Rv);
+    if (I <= 6) { linie(x, X(U), Y(0), X(U), Y(I), C.muted, 1, true); linie(x, X(0), Y(I), X(U), Y(I), C.muted, 1, true); disc(x, X(U), Y(I), 7, cul[k]); }
+    /* circuitul mic */
+    linie(x, 540, 60, 540, 108, FIR, 2); linie(x, 540, 132, 540, 220, FIR, 2); sursa(x, C, 540, 120);
+    linie(x, 540, 60, 620, 60, FIR, 2); linie(x, 620, 60, 620, 220, FIR, 2); linie(x, 620, 220, 540, 220, FIR, 2);
+    rezistorC(x, C, 620, 150, true, "", cul[k]); aparat(x, C, 580, 60, "A", "", 0, 0);
+    text(x, fx(U, 1) + " V", 506, 125, C.muted, "right", "600 12px Inter, sans-serif");
+    R.u.textContent = fx(U, 1) + " V"; R.r.textContent = Rv + " Ω"; R.i.textContent = fx(I, 2) + " A";
+  });
+};
+
+/* ---------- Gruparea rezistoarelor (3.4) ---------- */
+S.grupare = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: două rezistoare în serie și în paralel (U = 12 V)");
+  indemn(box, "Alege rezistențele și legarea. Compară rezistența totală cu R₁ și R₂.");
+  const P = panza(box, 640, 260, "Două rezistoare legate la o sursă de 12 V");
+  const ctl = controale(box, `<label>Legarea <select data-k="m"><option value="s">în serie</option><option value="p">în paralel</option></select></label>
+    <label>R₁ <input type="range" min="1" max="20" step="1" value="6" data-k="a"></label><label>R₂ <input type="range" min="1" max="20" step="1" value="12" data-k="b"></label>`);
+  const R = afisaj(box, [["r1", "R₁"], ["r2", "R₂"], ["R", "Rezistența totală R"], ["I", "Curentul total I"], ["x1", "Prin R₁ / pe R₁"], ["x2", "Prin R₂ / pe R₂"]]);
+  let ser = true, a = 6, b = 12; const E = 12;
+  ctl.querySelector('[data-k="m"]').onchange = (e) => { ser = e.target.value === "s"; };
+  ctl.querySelector('[data-k="a"]').oninput = (e) => { a = +e.target.value; };
+  ctl.querySelector('[data-k="b"]').oninput = (e) => { b = +e.target.value; };
+  return bucla(P.c, () => {
+    const x = P.x; x.clearRect(0, 0, 640, 260);
+    const Rt = ser ? a + b : a * b / (a + b), I = E / Rt;
+    linie(x, 80, 50, 80, 118, FIR, 2.5); linie(x, 80, 142, 80, 210, FIR, 2.5); sursa(x, C, 80, 130, "12 V");
+    if (ser) {
+      linie(x, 80, 50, 560, 50, FIR, 2.5); linie(x, 560, 50, 560, 210, FIR, 2.5); linie(x, 560, 210, 80, 210, FIR, 2.5);
+      rezistorC(x, C, 260, 50, false, "R₁"); rezistorC(x, C, 420, 50, false, "R₂");
+      text(x, fx(I * a, 2) + " V", 260, 86, C.acc, "center", "700 13px Inter, sans-serif"); text(x, fx(I * b, 2) + " V", 420, 86, C.acc, "center", "700 13px Inter, sans-serif");
+      text(x, "I = " + fx(I, 2) + " A", 320, 236, C.ok, "center", "700 13px Inter, sans-serif");
+      R.x1.textContent = fx(I, 2) + " A / " + fx(I * a, 2) + " V"; R.x2.textContent = fx(I, 2) + " A / " + fx(I * b, 2) + " V";
+    } else {
+      linie(x, 80, 50, 440, 50, FIR, 2.5); linie(x, 440, 210, 80, 210, FIR, 2.5); linie(x, 300, 50, 300, 210, FIR, 2.5); linie(x, 440, 50, 440, 210, FIR, 2.5);
+      disc(x, 300, 50, 4, FIR); disc(x, 300, 210, 4, FIR);
+      rezistorC(x, C, 300, 130, true, "R₁"); rezistorC(x, C, 440, 130, true, "R₂");
+      text(x, fx(E / a, 2) + " A", 280, 135, C.ok, "right", "700 13px Inter, sans-serif"); text(x, fx(E / b, 2) + " A", 480, 135, C.ok, "left", "700 13px Inter, sans-serif");
+      text(x, "I = " + fx(I, 2) + " A", 190, 236, C.ok, "center", "700 13px Inter, sans-serif");
+      R.x1.textContent = fx(E / a, 2) + " A / 12 V"; R.x2.textContent = fx(E / b, 2) + " A / 12 V";
+    }
+    R.r1.textContent = a + " Ω"; R.r2.textContent = b + " Ω"; R.R.textContent = fx(Rt, 2) + " Ω"; R.I.textContent = fx(I, 2) + " A";
+  });
+};
+
+/* ---------- Legea lui Joule: un încălzitor în apă (3.5) ---------- */
+S.joule = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: căldura degajată de un încălzitor (legea lui Joule)");
+  indemn(box, "Alege curentul și rezistența spiralei, apoi apasă Pornește. Spirala încălzește 1 kg de apă, fără pierderi.");
+  const P = panza(box, 640, 280, "O spirală parcursă de curent încălzește apa dintr-un vas");
+  const RS = [10, 20, 44];
+  const ctl = controale(box, `<label>Intensitatea I <input type="range" min="0.5" max="5" step="0.5" value="2" data-k="i"></label>
+    <label>Rezistența spiralei <select data-k="r">${RS.map((v) => `<option value="${v}"${v === 20 ? " selected" : ""}>${v} Ω</option>`).join("")}</select></label>
+    <button class="btn primary" data-k="p">Pornește</button><button class="btn alt" data-k="z">De la zero</button>`);
+  const R = afisaj(box, [["p", "Puterea P = I² · R"], ["t", "Timpul t"], ["q", "Căldura Q = I² · R · t"], ["w", "Temperatura apei"]]);
+  let I = 2, Rv = 20, t = 0, merge = false; const T0 = 20;
+  const bP = ctl.querySelector('[data-k="p"]');
+  ctl.querySelector('[data-k="i"]').oninput = (e) => { I = +e.target.value; };
+  ctl.querySelector('[data-k="r"]').onchange = (e) => { Rv = +e.target.value; };
+  bP.onclick = () => { merge = !merge; bP.textContent = merge ? "Pauză" : "Pornește"; };
+  ctl.querySelector('[data-k="z"]').onclick = () => { t = 0; merge = false; bP.textContent = "Pornește"; };
+  return bucla(P.c, (dt) => {
+    const Pw = I * I * Rv, tw = () => Math.min(100, T0 + Pw * t / 4200);
+    if (merge) { t += dt * 30; if (tw() >= 100) { merge = false; bP.textContent = "Pornește"; } }
+    const x = P.x; x.clearRect(0, 0, 640, 280); const tc = tw();
+    x.fillStyle = culT(tc); x.globalAlpha = 0.75; x.fillRect(214, 110, 172, 120); x.globalAlpha = 1;
+    x.strokeStyle = C.ink; x.lineWidth = 2; x.beginPath(); x.moveTo(206, 70); x.lineTo(206, 238); x.lineTo(394, 238); x.lineTo(394, 70); x.stroke();
+    const gl = Math.min(1, Pw / 1100), sc = `rgb(${Math.round(150 + 105 * gl)},${Math.round(150 - 60 * gl)},${Math.round(150 - 110 * gl)})`;
+    x.strokeStyle = sc; x.lineWidth = 4; x.beginPath(); for (let k = 0; k <= 60; k++) { const px = 240 + k * 2, py = 200 + 12 * Math.sin(k * 0.6); k ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke();
+    linie(x, 240, 200, 240, 40, FIR, 2.5); linie(x, 360, 200, 360, 40, FIR, 2.5); linie(x, 240, 40, 360, 40, FIR, 2.5);
+    x.fillStyle = C.bg; x.fillRect(284, 26, 32, 28); linie(x, 292, 28, 292, 52, C.ink, 2); linie(x, 308, 34, 308, 46, C.ink, 5);
+    if (merge) for (let k = 0; k < 6; k++) { const yy = 120 + ((performance.now() / 20 + k * 30) % 100); disc(x, 250 + k * 22, 230 - (yy - 120), 2.5, "rgba(255,255,255,.5)"); }
+    termometru(x, C, 450, 70, 220, tc, 0, 100, CALD); text(x, fx(tc, 1) + " °C", 450, 56, C.ink, "center");
+    text(x, Rv + " Ω", 300, 260, C.muted, "center", "600 12px Inter, sans-serif");
+    R.p.textContent = fx(Pw, 0) + " W"; R.t.textContent = fx(t, 0) + " s"; R.q.textContent = mare(Pw * t, "J"); R.w.textContent = fx(tc, 1) + " °C";
+  });
+};
+
+/* ---------- Costul energiei consumate (3.5) ---------- */
+S.factura = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: cât consumă aparatele într-o lună (30 de zile)");
+  indemn(box, "Alege un aparat și câte ore funcționează pe zi, apoi apasă Adaugă. Compară consumul aparatelor.");
+  const AP = [["bec LED", 9], ["bec cu incandescență", 100], ["televizor", 120], ["laptop", 65], ["frigider", 150], ["fierbător", 2000], ["mașină de spălat", 2200], ["aspirator", 1400]];
+  const P = panza(box, 640, 260, "Bare cu energia consumată de fiecare aparat într-o lună");
+  const ctl = controale(box, `<label>Aparatul <select data-k="a">${AP.map(([n, p], i) => `<option value="${i}">${n} (${p} W)</option>`).join("")}</select></label>
+    <label>Ore pe zi <input type="range" min="0.5" max="24" step="0.5" value="4" data-k="h"></label>
+    <label>Prețul 1 kWh, lei <input class="inp" data-k="p" value="${fx(3, 2)}" inputmode="decimal" style="width:5em"></label>
+    <button class="btn primary" data-k="d">Adaugă</button><button class="btn alt" data-k="g">Golește</button>`);
+  const R = afisaj(box, [["h", "Ore pe zi"], ["e", "Energia în 30 de zile"], ["c", "Costul"], ["t", "Total pentru listă"]]);
+  let a = 0, h = 4, pret = 3, lista = [];
+  ctl.querySelector('[data-k="a"]').onchange = (e) => { a = +e.target.value; };
+  ctl.querySelector('[data-k="h"]').oninput = (e) => { h = +e.target.value; };
+  ctl.querySelector('[data-k="p"]').oninput = (e) => { const v = window.num(e.target.value); if (v > 0) pret = v; };
+  ctl.querySelector('[data-k="d"]').onclick = () => { if (lista.length >= 6) lista.shift(); lista.push({ a, h }); };
+  ctl.querySelector('[data-k="g"]').onclick = () => { lista = []; };
+  const kwh = (o) => AP[o.a][1] * o.h * 30 / 1000;
+  return bucla(P.c, () => {
+    const x = P.x; x.clearRect(0, 0, 640, 260);
+    const arata = lista.concat([{ a, h, nou: true }]), mx = Math.max(10, ...arata.map(kwh));
+    arata.forEach((o, i) => {
+      const y = 20 + i * 33, w = 330 * kwh(o) / mx;
+      x.fillStyle = o.nou ? "rgba(255,154,77,.35)" : "rgba(90,209,239,.75)"; x.fillRect(220, y, w, 22);
+      text(x, AP[o.a][0], 210, y + 16, o.nou ? C.acc : C.ink, "right", "600 12px Inter, sans-serif");
+      text(x, fx(kwh(o), 1) + " kWh", 226 + w, y + 16, C.muted, "left", "600 12px Inter, sans-serif");
+    });
+    const e = kwh({ a, h }), tot = lista.reduce((s, o) => s + kwh(o), 0);
+    R.h.textContent = fx(h, 1) + " h"; R.e.textContent = fx(e, 1) + " kWh"; R.c.textContent = fx(e * pret, 2) + " lei";
+    R.t.textContent = fx(tot, 1) + " kWh · " + fx(tot * pret, 2) + " lei";
+  });
+};
+
+/* ---------- Legea lui Ohm pentru un circuit întreg (3.6) ---------- */
+S.circuitint = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: sursa cu rezistență interioară");
+  indemn(box, "Schimbă rezistența exterioară și rezistența interioară. Urmărește cum se împarte t.e.m. între R și r.");
+  const P = panza(box, 640, 260, "O sursă cu t.e.m. și rezistență interioară legată la un rezistor");
+  const ctl = controale(box, `<label>T.e.m. <select data-k="e"><option value="4.5">4,5 V</option><option value="12">12 V</option></select></label>
+    <label>Rezistența exterioară R <input type="range" min="0" max="20" step="0.5" value="5" data-k="R"></label>
+    <label>Rezistența interioară r <input type="range" min="0.1" max="3" step="0.1" value="1" data-k="r"></label>`);
+  const R = afisaj(box, [["i", "Curentul I = ℰ : (R + r)"], ["u", "Tensiunea la borne U = I · R"], ["ir", "Pe rezistența interioară I · r"]]);
+  let E = 4.5, Re = 5, ri = 1;
+  ctl.querySelector('[data-k="e"]').onchange = (e) => { E = +e.target.value; };
+  ctl.querySelector('[data-k="R"]').oninput = (e) => { Re = +e.target.value; };
+  ctl.querySelector('[data-k="r"]').oninput = (e) => { ri = +e.target.value; };
+  return bucla(P.c, () => {
+    const x = P.x; x.clearRect(0, 0, 640, 260);
+    const I = E / (Re + ri), U = I * Re;
+    x.strokeStyle = C.muted; x.setLineDash([5, 5]); x.lineWidth = 1.5; x.strokeRect(40, 70, 120, 140); x.setLineDash([]);
+    text(x, "sursa", 100, 64, C.muted, "center", "600 12px Inter, sans-serif");
+    linie(x, 100, 40, 100, 98, FIR, 2.5); linie(x, 100, 122, 100, 150, FIR, 2.5); sursa(x, C, 100, 110);
+    rezistorC(x, C, 100, 176, true, "r"); linie(x, 100, 200, 100, 230, FIR, 2.5);
+    linie(x, 100, 40, 380, 40, FIR, 2.5); linie(x, 380, 40, 380, 230, FIR, 2.5); linie(x, 380, 230, 100, 230, FIR, 2.5);
+    rezistorC(x, C, 380, 135, true, Re > 0 ? "R" : "");
+    if (Re === 0) text(x, "scurtcircuit!", 380, 255, C.bad, "center", "700 13px Inter, sans-serif");
+    /* bara t.e.m. împărțită */
+    const H = 180, y0 = 40, k = H / E;
+    x.fillStyle = "rgba(90,209,239,.8)"; x.fillRect(470, y0 + H - U * k, 50, U * k);
+    x.fillStyle = "rgba(255,143,128,.8)"; x.fillRect(470, y0, 50, H - U * k);
+    x.strokeStyle = C.ink; x.strokeRect(470, y0, 50, H);
+    text(x, "ℰ = " + fx(E, 1) + " V", 495, y0 - 10, C.ink, "center", "700 13px Inter, sans-serif");
+    text(x, "U", 530, y0 + H - U * k / 2 + 5, C.sky, "left", "italic 700 15px 'Times New Roman', serif");
+    text(x, "I·r", 530, y0 + (H - U * k) / 2 + 5, C.bad, "left", "italic 700 15px 'Times New Roman', serif");
+    R.i.textContent = fx(I, 2) + " A"; R.u.textContent = fx(U, 2) + " V"; R.ir.textContent = fx(I * ri, 2) + " V";
+  });
+};
+
+/* ---------- Laboratoarele 4 și 5: circuit cu reostat, voltmetru și ampermetru ---------- */
+const CONF3 = {
+  lab4: {
+    pasi: ["Rezistorul R are o rezistență necunoscută. Montajul este gata: sursă, întrerupător, reostat, rezistor, ampermetru în serie și voltmetru în paralel cu rezistorul.",
+      "Mută cursorul reostatului și citește indicațiile ampermetrului și voltmetrului.", "Apasă „Înregistrează” pentru trei poziții diferite ale cursorului.",
+      "Calculează <i>R</i> = <i>U</i>/<i>I</i> pentru fiecare măsurare, apoi valoarea medie. Abaterile Δ<i>R</i> și rezultatul final apar după verificare."],
+    cols: [{ k: "R", h: "<i>R</i> = <i>U</i>/<i>I</i>, Ω", v: (r) => r.u / r.i, tol: 0.01 }]
+  },
+  lab5: {
+    pasi: ["Montajul este gata: sursă, întrerupător, reostat, bec, ampermetru în serie și voltmetru în paralel cu becul.",
+      "Mută cursorul reostatului, citește indicațiile aparatelor și apasă „Înregistrează”. Fă trei măsurări, la poziții diferite.",
+      "Calculează puterea <i>P</i> = <i>U</i> · <i>I</i>, lucrul curentului în 24&nbsp;h <i>L</i> = <i>P</i> · <i>t</i> (în kWh) și costul energiei <i>p</i> = <i>p</i><sub>0</sub> · <i>L</i>, cu <i>p</i><sub>0</sub> = 3&nbsp;lei/kWh."],
+    cols: [{ k: "P", h: "<i>P</i> = <i>U</i>·<i>I</i>, W", v: (r) => r.u * r.i, tol: 0.02 },
+      { k: "L", h: "<i>L</i> în 24 h, kWh", v: (r) => r.u * r.i * 24 / 1000, tol: 0.02 },
+      { k: "p", h: "<i>p</i>, lei", v: (r) => 3 * r.u * r.i * 24 / 1000, tol: 0.03 }]
+  }
+};
+function labCircuit(el, extra, id) {
+  const cfg = CONF3[id], st = FIZ8.lab(id), C = culori(), E = id === "lab4" ? 6 : 4.5, rint = 0.5;
+  st.rows = st.rows || []; st.v = st.v || {};
+  if (id === "lab4" && !st.R) { st.R = Math.round((8 + Math.random() * 7) * 10) / 10; FIZ8.salveaza(); }
+  const box = cutie(el, "Laboratorul virtual");
+  box.insertAdjacentHTML("beforeend", `<ol class="steps">${cfg.pasi.map((p) => `<li><span>${p}</span></li>`).join("")}</ol>`);
+  const P = panza(box, 640, 300, id === "lab4" ? "Montaj pentru măsurarea rezistenței unui rezistor" : "Montaj pentru determinarea puterii unui bec");
+  const ctl = controale(box, `<label>Cursorul reostatului <input type="range" min="0" max="1" step="0.05" value="0.3" data-k="c"></label>
+    <label><input type="checkbox" data-k="k" checked> întrerupătorul închis</label><button class="btn warm" data-k="a">Înregistrează</button>`);
+  const info = document.createElement("div"); info.className = "acts"; box.appendChild(info);
+  const zona = document.createElement("div"); el.appendChild(zona);
+  let c = 0.3, inchis = true;
+  /* curentul: rezistor fix (lab4) sau bec cu rezistența crescând cu temperatura (lab5) */
+  const stare = () => {
+    if (!inchis) return { i: 0, u: 0 };
+    const Rr = c * 20;
+    if (id === "lab4") { const i = E / (st.R + Rr + rint); return { i, u: i * st.R }; }
+    const a = 10, b = 4 + Rr + rint, i = (-b + Math.sqrt(b * b + 4 * a * E)) / (2 * a); return { i, u: i * (4 + 10 * i) };
+  };
+  const citire = () => { const s = stare(); return { i: Math.round(s.i * 100) / 100, u: Math.round(s.u * 20) / 20 }; };
+  ctl.querySelector('[data-k="c"]').oninput = (e) => { c = +e.target.value; };
+  ctl.querySelector('[data-k="k"]').onchange = (e) => { inchis = e.target.checked; };
+  ctl.querySelector('[data-k="a"]').onclick = () => {
+    const r = citire();
+    if (!inchis || r.i <= 0) { info.innerHTML = `<span class="small">Închide întrerupătorul ca să treacă curent.</span>`; return; }
+    if (st.rows.length >= 3) { info.innerHTML = `<span class="small muted">Tabelul are deja 3 măsurări.</span>`; return; }
+    if (st.rows.some((o) => Math.abs(o.c - c) < 0.04)) { info.innerHTML = `<span class="small">Mută cursorul în altă poziție pentru o măsurare nouă.</span>`; return; }
+    st.rows.push({ u: r.u, i: r.i, c }); FIZ8.salveaza(); info.innerHTML = ""; tabel();
+  };
+  const ok = (k, corect, tol) => { const s = st.v[k]; return s != null && s !== "" && window.aproape(window.num(s), corect, tol); };
+  const camp = (k, corect, tol) => { const s = st.v[k] || ""; const cl = s === "" ? "" : ok(k, corect, tol) ? "ok" : "bad"; return `<input data-v="${k}" value="${s.replace(/"/g, "")}" class="${cl}" inputmode="decimal" aria-label="valoare" style="width:6.5em">`; };
+  function tabel() {
+    const rows = st.rows, gata3 = rows.length === 3;
+    const rowsOk = gata3 && rows.every((r, i) => cfg.cols.every((cc) => ok(cc.k + i, cc.v(r), cc.tol)));
+    let h = `<div class="sim"><h4 style="margin:0">Tabelul de măsurări</h4><div style="overflow-x:auto"><table class="tab"><thead><tr><th>Nr.</th><th><i>U</i>, V</th><th><i>I</i>, A</th>${cfg.cols.map((cc) => `<th>${cc.h}</th>`).join("")}${id === "lab4" ? "<th>Δ<i>R</i>, Ω</th>" : ""}</tr></thead><tbody>`;
+    let medOk = false, Rm = 0, dev = [], dm = 0;
+    if (id === "lab4" && rows.length) { Rm = rows.reduce((s, r) => s + r.u / r.i, 0) / rows.length; dev = rows.map((r) => Math.abs(Rm - r.u / r.i)); dm = dev.reduce((a, b) => a + b, 0) / dev.length; medOk = rowsOk && ok("mR", Rm, 0.01); }
+    for (let i = 0; i < 3; i++) {
+      const r = rows[i];
+      h += r ? `<tr><td>${i + 1}</td><td>${fx(r.u, 2)}</td><td>${fx(r.i, 2)}</td>${cfg.cols.map((cc) => `<td>${camp(cc.k + i, cc.v(r), cc.tol)}</td>`).join("")}${id === "lab4" ? `<td>${medOk ? fx(dev[i], 2) : ""}</td>` : ""}</tr>`
+        : `<tr><td>${i + 1}</td><td class="muted">—</td><td class="muted">—</td>${cfg.cols.map(() => "<td></td>").join("")}${id === "lab4" ? "<td></td>" : ""}</tr>`;
+    }
+    if (id === "lab4" && rowsOk) h += `<tr><th>Media</th><td></td><td></td><td>${camp("mR", Rm, 0.01)}</td><td>${medOk ? "<b>" + fx(dm, 2) + "</b>" : ""}</td></tr>`;
+    h += `</tbody></table></div>
+      <div class="acts">${rows.length ? `<button class="btn" data-k="v">Verifică tabelul</button>` : ""}<button class="btn alt prof-only" data-k="pf">Completează (profesor)</button>${rows.length ? `<button class="btn alt" data-k="g">Reia lucrarea</button>` : ""}</div>
+      <p class="small muted">${!gata3 ? `Măsurări în tabel: ${rows.length} din 3.` : !rowsOk ? "Completează coloanele de calcul și apasă „Verifică tabelul”. Rotunjește la două zecimale." : id === "lab4" && !medOk ? "Calculează valoarea medie a rezistenței și verifică din nou." : "Tabelul este corect."}</p>`;
+    const gataRez = id === "lab4" ? medOk : rowsOk;
+    if (gataRez) {
+      h += `<div class="box ret"><h4>Rezultatul</h4>`;
+      if (id === "lab4") {
+        const [vm, ev] = rezultat(Rm, dm);
+        h += `<p><b><i>R</i> = (${vm} ± ${ev})&nbsp;Ω</b></p><p class="small">Δ<i>R</i> este eroarea absolută medie: media abaterilor |<i>R</i><sub>med</sub> − <i>R</i>| ale măsurărilor de la valoarea medie.</p>` +
+          (st.vazut ? `<p>Măsurat cu multimetrul, rezistorul are <b>${fmt(st.R, 1)}&nbsp;Ω</b>. Eroarea relativă: <i>ε</i> ≈ ${fmt(100 * Math.abs(Rm - st.R) / st.R, 1)}&nbsp;%.</p>` : `<button class="btn" data-k="mm">Verifică cu multimetrul</button>`);
+      } else {
+        h += rows.map((r, i) => `<p>Măsurarea ${i + 1}: <b><i>P</i> ≈ ${fx(r.u * r.i, 2)}&nbsp;W; <i>L</i> ≈ ${fx(r.u * r.i * 86400, 0)}&nbsp;J = ${fx(r.u * r.i * 0.024, 4)}&nbsp;kWh; <i>p</i> ≈ ${fx(r.u * r.i * 0.072, 3)}&nbsp;lei</b></p>`).join("") +
+          `<p class="small">Puterea becului crește când curentul prin el crește: mutând cursorul spre capăt, rezistența reostatului crește, iar curentul și puterea scad.</p>`;
+      }
+      h += `</div>`;
+      if (id === "lab5" || st.vazut) h += `<label><b>Concluzia ta</b> (ce ai determinat, cum depinde rezultatul de poziția cursorului, ce ar micșora erorile)</label><textarea data-k="co">${(st.concluzie || "").replace(/</g, "&lt;")}</textarea>
+        <div class="acts"><button class="btn warm" data-k="sv">Salvează lucrarea</button><span data-k="sm" class="small">${st.gata ? "Lucrarea este salvată ca realizată." : ""}</span></div>`;
+    }
+    h += `</div>`;
+    zona.innerHTML = h;
+    zona.querySelectorAll("[data-v]").forEach((i) => i.oninput = () => { st.v[i.dataset.v] = i.value; });
+    const b = (k) => zona.querySelector(`[data-k="${k}"]`);
+    if (b("v")) b("v").onclick = () => { FIZ8.salveaza(); tabel(); };
+    if (b("g")) b("g").onclick = () => { st.rows = []; st.v = {}; st.gata = false; st.vazut = false; if (id === "lab4") st.R = Math.round((8 + Math.random() * 7) * 10) / 10; FIZ8.salveaza(); tabel(); };
+    b("pf").onclick = () => {
+      rows.forEach((r, i) => cfg.cols.forEach((cc) => st.v[cc.k + i] = fmt(cc.v(r), 4)));
+      if (id === "lab4" && rows.length === 3) st.v.mR = fmt(Rm, 3);
+      tabel();
+    };
+    if (b("mm")) b("mm").onclick = () => { st.vazut = true; FIZ8.salveaza(); tabel(); };
+    if (b("co")) b("co").oninput = (e) => { st.concluzie = e.target.value; };
+    if (b("sv")) b("sv").onclick = () => {
+      const m = b("sm");
+      if ((st.concluzie || "").trim().length < 15) { m.textContent = "Scrie mai întâi o concluzie de cel puțin o propoziție."; return; }
+      st.gata = true; FIZ8.salveaza(); m.textContent = FIZ8.prof() ? "În regimul profesor lucrarea nu se salvează." : "Lucrarea este salvată ca realizată.";
+      extra && extra.gata && extra.gata();
+    };
+  }
+  tabel();
+  return bucla(P.c, () => {
+    const x = P.x; x.clearRect(0, 0, 640, 300); const s = stare(), r = citire();
+    linie(x, 80, 60, 80, 138, FIR, 2.5); linie(x, 80, 162, 80, 240, FIR, 2.5); sursa(x, C, 80, 150, fx(E, 1) + " V");
+    linie(x, 80, 60, 580, 60, FIR, 2.5); linie(x, 580, 60, 580, 240, FIR, 2.5); linie(x, 580, 240, 190, 240, FIR, 2.5); linie(x, 150, 240, 80, 240, FIR, 2.5);
+    disc(x, 150, 240, 4, C.ink); disc(x, 190, 240, 4, C.ink);
+    if (inchis) linie(x, 150, 240, 190, 240, C.ink, 3); else linie(x, 150, 240, 184, 218, C.ink, 3);
+    /* reostatul pe latura de sus */
+    const x0 = 180, x1 = 330;
+    x.fillStyle = "#2b3d5e"; x.fillRect(x0, 48, x1 - x0, 24); for (let k = x0 + 4; k < x1; k += 6) linie(x, k, 48, k + 3, 72, "#b8c27a", 1.6);
+    x.fillStyle = "rgba(255,154,77,.25)"; x.fillRect(x0, 48, c * (x1 - x0), 24);
+    const cx = x0 + c * (x1 - x0); x.fillStyle = C.acc; x.fillRect(cx - 6, 30, 12, 22); text(x, "reostat", (x0 + x1) / 2, 98, C.muted, "center", "600 12px Inter, sans-serif");
+    /* consumatorul și aparatele */
+    if (id === "lab4") rezistorC(x, C, 450, 60, false, "R"); else becC(x, C, 450, 60, 18, Math.min(1, s.u * s.i / 1.8));
+    linie(x, 410, 60, 410, 140, C.acc, 1.5, true); linie(x, 490, 60, 490, 140, C.acc, 1.5, true); linie(x, 410, 140, 490, 140, C.acc, 1.5, true);
+    aparat(x, C, 450, 140, "V", fx(r.u, 2) + " V", 0, 38);
+    aparat(x, C, 580, 160, "A", fx(r.i, 2) + " A", -62, 0);
+  });
+}
+S.lab4 = (el, extra) => labCircuit(el, extra, "lab4");
+S.lab5 = (el, extra) => labCircuit(el, extra, "lab5");
+
+/* ---------- Desene pentru cardurile temelor capitolului III ---------- */
+const artaC2 = S.arta;
+S.arta = (c, tip, k) => {
+  const r = artaC2(c, tip, k);
+  if (!["volt", "curent", "rezistor", "ohm", "bec", "tem"].includes(tip)) return r;
+  const x = c.getContext("2d"), alb = "rgba(232,240,255,.92)", sl = "rgba(232,240,255,.3)", cy = "#7ee0f5", or = "#ffb066", ve = "#5fe39a";
+  const cerc = (cx, cy0, l, col) => { disc(x, cx, cy0, 18, "#eef4ff"); x.strokeStyle = col; x.lineWidth = 3; x.beginPath(); x.arc(cx, cy0, 18, 0, PI2); x.stroke(); text(x, l, cx, cy0 + 7, "#0b1a38", "center", "800 18px Inter, sans-serif"); };
+  if (tip === "volt") {
+    x.strokeStyle = cy; x.lineWidth = 3; x.strokeRect(60, 40, 200, 100); cerc(160, 40, "V", or);
+    linie(x, 150, 132, 150, 148, alb, 3); linie(x, 166, 126, 166, 154, alb, 3); disc(x, 60, 90, 14, "#ffe27a");
+  } else if (tip === "curent") {
+    x.fillStyle = sl; x.fillRect(40, 70, 240, 40);
+    for (let i = 0; i < 9; i++) disc(x, 60 + i * 26, 82 + (i % 2) * 16, 5, "#5ab4ff");
+    linie(x, 70, 140, 230, 140, or, 4); x.fillStyle = or; x.beginPath(); x.moveTo(244, 140); x.lineTo(228, 131); x.lineTo(228, 149); x.fill();
+    cerc(270, 40, "A", ve);
+  } else if (tip === "rezistor") {
+    x.strokeStyle = alb; x.lineWidth = 3; linie(x, 40, 90, 110, 90, alb, 3); linie(x, 210, 90, 280, 90, alb, 3); x.strokeRect(110, 72, 100, 36);
+    for (let s = 120; s < 205; s += 9) linie(x, s, 72, s + 5, 108, "#b8c27a", 2);
+    text(x, "R", 160, 140, or, "center", "italic 700 22px 'Times New Roman', serif");
+  } else if (tip === "ohm") {
+    linie(x, 50, 150, 280, 150, sl, 2); linie(x, 50, 150, 50, 20, sl, 2);
+    [[cy, 1.5], [ve, 0.8], [or, 0.45]].forEach(([col, s]) => linie(x, 50, 150, 50 + 220, 150 - 220 * s * 0.55, col, 3));
+    text(x, "I = U/R", 210, 40, alb, "center", "italic 700 20px 'Times New Roman', serif");
+  } else if (tip === "bec") {
+    const g = x.createRadialGradient(160, 80, 4, 160, 80, 80); g.addColorStop(0, "rgba(255,226,122,.9)"); g.addColorStop(1, "rgba(255,226,122,0)"); x.fillStyle = g; x.fillRect(60, 0, 200, 170);
+    x.strokeStyle = alb; x.lineWidth = 3; x.beginPath(); x.arc(160, 76, 38, 0.75 * Math.PI, 0.25 * Math.PI); x.stroke();
+    x.fillStyle = "#9fb3d1"; x.fillRect(142, 112, 36, 28); linie(x, 148, 90, 172, 90, or, 3);
+  } else if (tip === "tem") {
+    x.strokeStyle = sl; x.setLineDash([6, 6]); x.lineWidth = 2; x.strokeRect(40, 50, 90, 90); x.setLineDash([]);
+    linie(x, 70, 84, 100, 84, alb, 3); linie(x, 78, 98, 92, 98, alb, 6); x.strokeStyle = cy; x.lineWidth = 3; x.strokeRect(76, 112, 18, 22);
+    x.strokeStyle = cy; x.strokeRect(130, 30, 150, 120); x.strokeStyle = or; x.lineWidth = 3; x.strokeRect(266, 70, 28, 44);
+    text(x, "ℰ", 85, 44, or, "center", "italic 700 20px 'Times New Roman', serif");
+  }
+  return r;
+};
+
 window.SIMS = S;
 }

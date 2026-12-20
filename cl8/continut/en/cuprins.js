@@ -33,13 +33,18 @@ window.MANUAL = {
         { id: "c2-evaluare", titlu: "Summative assessment", p: 52 },
         { id: "c2-lab3", titlu: "Going further: Laboratory work no. 3", p: 53 }
       ] },
-    { nr: "III", id: "c3", titlu: "Electromagnetic phenomena. Electric current", gata: false,
+    { nr: "III", id: "c3", titlu: "Electromagnetic phenomena. Electrokinetics", gata: true,
       teme: [
-        { nr: "3.1", titlu: "Voltage. The voltmeter. The electric circuit" },
-        { nr: "3.2", titlu: "Electric current. The ammeter" },
-        { nr: "3.3", titlu: "Electrical resistance. The multimeter" },
-        { nr: "3.4", titlu: "Ohm's law for a section of a circuit" },
-        { nr: "3.5", titlu: "The work and power of an electric current. Joule's law" }
+        { id: "3-1", nr: "3.1", titlu: "Electric voltage. The voltmeter. The electric circuit", p: 55 },
+        { id: "3-2", nr: "3.2", titlu: "Direct electric current. Current strength. The ammeter", p: 59 },
+        { id: "3-3", nr: "3.3", titlu: "Electric resistance. The multimeter", p: 63 },
+        { id: "3-4", nr: "3.4", titlu: "Ohm's law for a part of a circuit", p: 67 },
+        { id: "3-5", nr: "3.5", titlu: "Work and power of the electric current. Joule's law", p: 71 },
+        { id: "3-6", nr: "3.6", titlu: "Going further: Ohm's law for a complete circuit. Mixed connection", p: 77 }
+      ],
+      extra: [
+        { id: "c3-rezumat", titlu: "Chapter summary", p: 74 },
+        { id: "c3-evaluare", titlu: "Summative assessment", p: 76 }
       ] },
     { nr: "IV", id: "c4", titlu: "The magnetic effect of electric current", gata: false,
       teme: [

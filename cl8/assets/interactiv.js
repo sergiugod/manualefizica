@@ -51,7 +51,24 @@ const Q = IX.Q = {
   Pm:  { s: it("P"), n: "puterea", un: "watt", u: "W", d: "lucrul efectuat într-o secundă: P = L/τ" },
   tau: { s: it("τ"), n: "timpul", un: "secundă", u: "s", d: "durata procesului (încălzirii, funcționării motorului)" },
   V:   { s: it("V"), n: "volumul", un: "metru cub", u: "m³", d: "spațiul ocupat de corp; 1 l = 1 dm³ = 0,001 m³" },
-  rho: { s: it("ρ"), n: "densitatea", un: "kilogram pe metru cub", u: "kg/m³", d: "masa unității de volum a substanței: ρ = m/V" }
+  rho: { s: it("ρ"), n: "densitatea", un: "kilogram pe metru cub", u: "kg/m³", d: "masa unității de volum a substanței: ρ = m/V" },
+  /* Capitolul III. Electrocinetica */
+  qe:  { s: it("q"), n: "sarcina electrică", un: "coulomb", u: "C", d: "caracterizează starea de electrizare a unui corp; sarcina transportată de curent: q = I·t" },
+  ee:  { s: it("e"), n: "sarcina electronului (sarcina elementară)", un: "coulomb", u: "C", d: "cea mai mică sarcină electrică: e = 1,6·10⁻¹⁹ C; sarcina electronului este negativă" },
+  Ne:  { s: it("N"), n: "numărul de electroni", un: "mărime adimensională", u: "–", d: "câte particule încărcate au trecut: q = N·e" },
+  Ue:  { s: it("U"), n: "tensiunea electrică", un: "volt", u: "V", d: "lucrul efectuat la deplasarea sarcinii de 1 C între două puncte: U = L/q; se măsoară cu voltmetrul" },
+  Ie:  { s: it("I"), n: "intensitatea curentului electric", un: "amper", u: "A", d: "sarcina care trece prin secțiunea transversală a conductorului într-o secundă: I = q/t; se măsoară cu ampermetrul" },
+  te:  { s: it("t"), n: "timpul", un: "secundă", u: "s", d: "intervalul de timp în care trece curentul" },
+  Re:  { s: it("R"), n: "rezistența electrică", un: "ohm", u: "Ω", d: "caracterizează proprietatea conductorului de a se opune trecerii curentului; se măsoară cu ohmmetrul" },
+  rr:  { s: it("ρ"), n: "rezistivitatea", un: "ohm-metru", u: "Ω·m", d: "constanta substanței din care este făcut conductorul: rezistența unui conductor cu lungimea de 1 m și aria secțiunii de 1 m²" },
+  lc:  { s: it("l"), n: "lungimea conductorului", un: "metru", u: "m", d: "lungimea firului prin care trece curentul" },
+  Sa:  { s: it("S"), n: "aria secțiunii transversale", un: "metru pătrat", u: "m²", d: "aria tăieturii conductorului, perpendiculară pe lungimea lui; 1 mm² = 10⁻⁶ m²" },
+  Le:  { s: it("L"), n: "lucrul curentului electric", un: "joule", u: "J", d: "lucrul efectuat de curent pe o porțiune de circuit: L = U·I·t; în practică se măsoară și în kWh" },
+  Pe:  { s: it("P"), n: "puterea curentului electric", un: "watt", u: "W", d: "lucrul curentului efectuat într-o secundă: P = U·I" },
+  Qj:  { s: it("Q"), n: "căldura degajată", un: "joule", u: "J", d: "căldura degajată de conductorul parcurs de curent: Q = I²·R·t (legea lui Joule)" },
+  Wk:  { s: it("E"), n: "energia electrică consumată", un: "kilowatt-oră", u: "kWh", d: "unitate practică de energie: 1 kWh = 3,6·10⁶ J" },
+  eps: { s: `<span class="mi">ℰ</span>`, n: "tensiunea electromotoare (t.e.m.)", un: "volt", u: "V", d: "lucrul forțelor secundare la deplasarea sarcinii de 1 C prin interiorul sursei: ℰ = L/q" },
+  ri:  { s: it("r"), n: "rezistența interioară a sursei", un: "ohm", u: "Ω", d: "rezistența pe care o opune sursa însăși trecerii curentului" }
 };
 /* În rusă și engleză denumirile, unitățile și explicațiile vin din dicționar (I18N.marimi) */
 if (window.I18N && window.I18N.marimi) for (const k in window.I18N.marimi) if (Q[k]) Object.assign(Q[k], window.I18N.marimi[k]);
@@ -635,5 +652,75 @@ F.sera = () => `<svg viewBox="0 0 680 300" class="ilus" role="img" aria-label="E
   <g data-k="ir"><path class="st4" d="M330 246 q-10 -12 0 -24 t0 -24 t0 -24 t0 -24 t0 -24 t0 -24" style="fill:none" marker-end="url(#sgT7)"/><path class="st4" d="M430 246 q-10 -12 0 -24 t0 -24 t0 -24 t0 -24" style="fill:none"/><path class="st4" d="M430 150 L470 226" style="fill:none" marker-end="url(#sgT7)"/></g>
   <g data-k="co2">${[[380, 128], [520, 132], [250, 132], [470, 124]].map(([x, y]) => `<circle class="fl-k" cx="${x}" cy="${y}" r="5"/><circle style="fill:#ef4444" cx="${x - 9}" cy="${y}" r="4"/><circle style="fill:#ef4444" cx="${x + 9}" cy="${y}" r="4"/>`).join("")}</g>
   <defs>${sag2("sgT6", "mk4")}${sag2("sgT7", "mk4")}</defs></svg>`;
+
+/* ===== Desenele capitolului III „Electrocinetica” (clasa a VIII-a) ===== */
+const bec3 = (cx, cy, r = 22) => `<circle class="fl-w" cx="${cx}" cy="${cy}" r="${r}"/><line class="st1" x1="${cx - r * 0.7}" y1="${cy - r * 0.7}" x2="${cx + r * 0.7}" y2="${cy + r * 0.7}"/><line class="st1" x1="${cx - r * 0.7}" y1="${cy + r * 0.7}" x2="${cx + r * 0.7}" y2="${cy - r * 0.7}"/>`;
+const ap3 = (cx, cy, l) => `<circle class="fl-w" cx="${cx}" cy="${cy}" r="24"/><text class="tx" x="${cx}" y="${cy + 7}" text-anchor="middle" style="font-size:22px;font-weight:800">${l}</text>`;
+const rz3 = (x, y, w = 60, h = 20) => `<rect class="fl-w" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+/* Semnele convenționale din schemele electrice */
+F.simboluri = () => `<svg viewBox="0 0 700 300" class="ilus" role="img" aria-label="Semne convenționale: conectarea firelor, intersecția fără conexiune, borne, întrerupător, bec, voltmetru, ampermetru, element galvanic, baterie de elemente, rezistor">
+  <g data-k="s1"><line class="st1" x1="20" y1="85" x2="120" y2="85"/><line class="st1" x1="70" y1="85" x2="70" y2="130"/><circle class="fl-k" cx="70" cy="85" r="6"/></g>
+  <g data-k="s2"><line class="st1" x1="160" y1="85" x2="260" y2="85"/><line class="st1" x1="210" y1="40" x2="210" y2="130"/></g>
+  <g data-k="s3"><line class="st1" x1="296" y1="85" x2="314" y2="85"/><circle class="fl-w" cx="322" cy="85" r="8"/><circle class="fl-w" cx="378" cy="85" r="8"/><line class="st1" x1="386" y1="85" x2="404" y2="85"/></g>
+  <g data-k="s4"><line class="st1" x1="436" y1="85" x2="470" y2="85"/><circle class="fl-k" cx="472" cy="85" r="4"/><line class="st1" x1="472" y1="85" x2="510" y2="60"/><circle class="fl-k" cx="514" cy="85" r="4"/><line class="st1" x1="514" y1="85" x2="548" y2="85"/></g>
+  <g data-k="s5"><line class="st1" x1="580" y1="85" x2="608" y2="85"/><line class="st1" x1="652" y1="85" x2="680" y2="85"/>${bec3(630, 85)}</g>
+  <g data-k="s6"><line class="st1" x1="20" y1="230" x2="46" y2="230"/><line class="st1" x1="94" y1="230" x2="120" y2="230"/>${ap3(70, 230, "V")}</g>
+  <g data-k="s7"><line class="st1" x1="160" y1="230" x2="186" y2="230"/><line class="st1" x1="234" y1="230" x2="260" y2="230"/>${ap3(210, 230, "A")}</g>
+  <g data-k="s8"><line class="st1" x1="300" y1="230" x2="342" y2="230"/><line class="st1" x1="342" y1="204" x2="342" y2="256"/><line class="st1" x1="358" y1="218" x2="358" y2="242" style="stroke-width:7"/><line class="st1" x1="358" y1="230" x2="400" y2="230"/>
+    <text class="tx sm" x="334" y="200" text-anchor="middle">+</text><text class="tx sm" x="368" y="214" text-anchor="middle">−</text></g>
+  <g data-k="s9"><line class="st1" x1="436" y1="230" x2="466" y2="230"/><line class="st1" x1="466" y1="204" x2="466" y2="256"/><line class="st1" x1="478" y1="218" x2="478" y2="242" style="stroke-width:7"/>
+    <line class="st2 dash" x1="482" y1="230" x2="504" y2="230"/><line class="st1" x1="508" y1="204" x2="508" y2="256"/><line class="st1" x1="520" y1="218" x2="520" y2="242" style="stroke-width:7"/><line class="st1" x1="520" y1="230" x2="548" y2="230"/></g>
+  <g data-k="s10"><line class="st1" x1="580" y1="230" x2="600" y2="230"/>${rz3(600, 220)}<line class="st1" x1="660" y1="230" x2="680" y2="230"/></g>
+  <line class="st2 ghost" x1="0" y1="150" x2="700" y2="150"/>
+</svg>`;
+/* Elementul galvanic Leclanché (secțiune) */
+F.leclanche = () => `<svg viewBox="0 0 400 320" class="ilus" role="img" aria-label="Elementul Leclanché: vas de zinc, vergea de grafit, soluție de clorură de amoniu și săculeț cu dioxid de mangan">
+  <g data-k="sol"><rect x="86" y="96" width="228" height="198" style="fill:#0ea5e9;opacity:.25"/></g>
+  <g data-k="zinc"><path d="M80 80 L80 300 L320 300 L320 80" style="fill:none;stroke:#9aa7b8;stroke-width:10"/><rect x="300" y="50" width="14" height="34" style="fill:#9aa7b8"/><text class="tx" x="334" y="70" style="fill:#0ea5e9;font-size:24px">−</text></g>
+  <g data-k="sac"><rect x="160" y="120" width="80" height="160" rx="10" style="fill:#57534e;opacity:.85"/></g>
+  <g data-k="grafit"><rect x="190" y="36" width="20" height="236" rx="4" style="fill:#1f2937"/><circle cx="200" cy="34" r="9" style="fill:#b45309"/><text class="tx" x="226" y="30" style="fill:#ef4444;font-size:24px">+</text></g>
+</svg>`;
+/* Multimetrul digital */
+F.multimetru = () => `<svg viewBox="0 0 400 420" class="ilus" role="img" aria-label="Multimetrul digital: ecranul, comutatorul rotativ, sectorul ohm și bornele COM și V Ω">
+  <rect x="80" y="10" width="240" height="400" rx="26" style="fill:#f59e0b"/><rect x="92" y="22" width="216" height="376" rx="20" style="fill:#1f2937"/>
+  <g data-k="ecr"><rect x="110" y="34" width="180" height="76" rx="6" style="fill:#c7d9c0"/><text x="200" y="88" text-anchor="middle" style="font:700 40px 'Courier New',monospace;fill:#1f2937">12.48</text></g>
+  <g data-k="om">${["200", "2k", "20k", "200k", "2M"].map((t, i) => `<text x="${112 + 6 * Math.abs(i - 2)}" y="${190 + i * 22}" style="font:600 13px Inter,sans-serif;fill:#facc15">${t}</text>`).join("")}<text x="104" y="172" style="font:700 16px Inter,sans-serif;fill:#facc15">Ω</text></g>
+  <g data-k="com2"><circle cx="210" cy="240" r="58" style="fill:#374151;stroke:#9ca3af;stroke-width:3"/><rect x="204" y="186" width="12" height="60" rx="4" style="fill:#e5e7eb" transform="rotate(-62 210 240)"/>
+    ${["V", "A", "OFF"].map((t, i) => `<text x="${[258, 282, 214][i]}" y="${[176, 238, 172][i]}" style="font:600 13px Inter,sans-serif;fill:#e5e7eb">${t}</text>`).join("")}</g>
+  <g data-k="com"><circle cx="150" cy="372" r="13" style="fill:#111827;stroke:#e5e7eb;stroke-width:2"/><text x="150" y="350" text-anchor="middle" style="font:600 12px Inter,sans-serif;fill:#e5e7eb">COM</text></g>
+  <g data-k="vo"><circle cx="236" cy="372" r="13" style="fill:#b91c1c;stroke:#e5e7eb;stroke-width:2"/><text x="236" y="350" text-anchor="middle" style="font:600 12px Inter,sans-serif;fill:#e5e7eb">VΩ</text></g>
+  <circle cx="296" cy="372" r="11" style="fill:#111827;stroke:#e5e7eb;stroke-width:2"/><text x="296" y="350" text-anchor="middle" style="font:600 12px Inter,sans-serif;fill:#e5e7eb">10A</text>
+</svg>`;
+/* Reostatul cu cursor și semnul lui */
+F.reostat = () => `<svg viewBox="0 0 640 260" class="ilus" role="img" aria-label="Reostatul cu cursor: cilindru izolator cu fir înfășurat, tijă metalică, cursor; în dreapta, semnul convențional">
+  <g data-k="cil"><rect x="60" y="140" width="320" height="60" rx="14" style="fill:#d6d3d1"/></g>
+  <g data-k="fir">${Array.from({ length: 52 }, (_, i) => `<line x1="${66 + i * 6}" y1="140" x2="${70 + i * 6}" y2="200" style="stroke:#a16207;stroke-width:2.2"/>`).join("")}</g>
+  <g data-k="tija"><line class="st1" x1="44" y1="112" x2="398" y2="112" style="stroke-width:5"/><circle class="fl-k" cx="40" cy="112" r="7"/><circle class="fl-k" cx="402" cy="112" r="7"/></g>
+  <g data-k="cur"><rect x="325" y="96" width="22" height="54" rx="4" style="fill:#f97316"/></g>
+  <circle class="fl-k" cx="52" cy="200" r="7"/><circle class="fl-k" cx="388" cy="200" r="7"/>
+  <g data-k="semn"><line class="st1" x1="460" y1="172" x2="500" y2="172"/>${rz3(500, 160, 80, 24)}<line class="st1" x1="580" y1="172" x2="620" y2="172"/><line class="st4" x1="508" y1="204" x2="574" y2="138"/><path d="M574 138 l-14 4 l10 10z" class="mk4"/></g>
+  <text class="tx sm" x="336" y="86" text-anchor="middle">C</text><text class="tx sm" x="420" y="106">T</text>
+</svg>`;
+/* Becul cu incandescență */
+F.bec = () => `<svg viewBox="0 0 360 420" class="ilus" role="img" aria-label="Becul cu incandescență: balonul de sticlă, filamentul de wolfram, electrozii, soclul filetat și contactul central">
+  <g data-k="balon"><path d="M140 262 C140 228 70 210 70 140 A110 110 0 0 1 290 140 C290 210 220 228 220 262 Z" style="fill:#fde68a;opacity:.35;stroke:var(--s2);stroke-width:2"/></g>
+  <g data-k="elec"><line class="st1" x1="160" y1="262" x2="146" y2="150"/><line class="st1" x1="200" y1="262" x2="214" y2="150"/></g>
+  <g data-k="fil"><polyline points="146,150 154,138 162,152 170,138 178,152 186,138 194,152 202,138 214,150" style="fill:none;stroke:#f97316;stroke-width:3"/></g>
+  <g data-k="soclu"><rect x="134" y="262" width="92" height="96" rx="6" style="fill:#9ca3af"/>${[278, 296, 314, 332].map((y) => `<line x1="134" y1="${y}" x2="226" y2="${y + 8}" style="stroke:#6b7280;stroke-width:3"/>`).join("")}</g>
+  <g data-k="cont"><rect x="150" y="358" width="60" height="14" style="fill:#1f2937"/><circle cx="180" cy="384" r="12" style="fill:#b45309"/></g>
+</svg>`;
+/* Gruparea mixtă și simplificarea ei */
+F.mixt = () => `<svg viewBox="0 0 640 260" class="ilus" role="img" aria-label="Rezistoarele R1 și R2 în serie, legate în paralel cu R3, și circuitul simplificat cu R12 și R3">
+  <g data-k="r12"><line class="st1" x1="90" y1="60" x2="290" y2="60"/>${rz3(112, 50, 56, 20)}${rz3(212, 50, 56, 20)}<text class="tx it" x="140" y="40" text-anchor="middle">R₁</text><text class="tx it" x="240" y="40" text-anchor="middle">R₂</text></g>
+  <g data-k="r3"><line class="st1" x1="90" y1="160" x2="290" y2="160"/>${rz3(162, 150, 56, 20)}<text class="tx it" x="190" y="198" text-anchor="middle">R₃</text></g>
+  <line class="st1" x1="90" y1="60" x2="90" y2="230"/><line class="st1" x1="290" y1="60" x2="290" y2="230"/><circle class="fl-k" cx="90" cy="160" r="5"/><circle class="fl-k" cx="290" cy="160" r="5"/>
+  <line class="st1" x1="90" y1="230" x2="180" y2="230"/><line class="st1" x1="200" y1="230" x2="290" y2="230"/><line class="st1" x1="180" y1="214" x2="180" y2="246"/><line class="st1" x1="196" y1="222" x2="196" y2="238" style="stroke-width:6"/>
+  <text class="tx sm" x="190" y="20" text-anchor="middle">a)</text><text class="tx sm" x="480" y="20" text-anchor="middle">b)</text>
+  <g data-k="simpl"><line class="st1" x1="380" y1="60" x2="580" y2="60"/>${rz3(448, 50, 64, 20)}<text class="tx it" x="480" y="40" text-anchor="middle">R₁₂</text>
+    <line class="st1" x1="380" y1="160" x2="580" y2="160"/>${rz3(452, 150, 56, 20)}<text class="tx it" x="480" y="198" text-anchor="middle">R₃</text>
+    <line class="st1" x1="380" y1="60" x2="380" y2="230"/><line class="st1" x1="580" y1="60" x2="580" y2="230"/><line class="st1" x1="380" y1="230" x2="470" y2="230"/><line class="st1" x1="490" y1="230" x2="580" y2="230"/>
+    <line class="st1" x1="470" y1="214" x2="470" y2="246"/><line class="st1" x1="486" y1="222" x2="486" y2="238" style="stroke-width:6"/></g>
+  <path d="M310 130 L350 130" class="st4"/><path d="M352 130 l-12 -6 l0 12z" class="mk4"/>
+</svg>`;
 
 })();

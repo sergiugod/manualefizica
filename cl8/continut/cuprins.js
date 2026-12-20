@@ -34,13 +34,18 @@ window.MANUAL = {
         { id: "c2-evaluare", titlu: "Evaluare sumativă", p: 52 },
         { id: "c2-lab3", titlu: "Extindere: Lucrarea de laborator nr. 3", p: 53 }
       ] },
-    { nr: "III", id: "c3", titlu: "Fenomene electromagnetice. Electrocinetica", gata: false,
+    { nr: "III", id: "c3", titlu: "Fenomene electromagnetice. Electrocinetica", gata: true,
       teme: [
-        { nr: "3.1", titlu: "Tensiunea electrică. Voltmetrul. Circuitul electric" },
-        { nr: "3.2", titlu: "Intensitatea curentului electric. Ampermetrul" },
-        { nr: "3.3", titlu: "Rezistența electrică. Multimetrul" },
-        { nr: "3.4", titlu: "Legea lui Ohm pentru o porțiune de circuit" },
-        { nr: "3.5", titlu: "Lucrul și puterea curentului electric. Legea lui Joule" }
+        { id: "3-1", nr: "3.1", titlu: "Tensiunea electrică. Voltmetrul. Circuitul electric", p: 55 },
+        { id: "3-2", nr: "3.2", titlu: "Curentul electric continuu. Intensitatea curentului. Ampermetrul", p: 59 },
+        { id: "3-3", nr: "3.3", titlu: "Rezistența electrică. Multimetrul", p: 63 },
+        { id: "3-4", nr: "3.4", titlu: "Legea lui Ohm pentru o porțiune de circuit", p: 67 },
+        { id: "3-5", nr: "3.5", titlu: "Lucrul și puterea curentului electric. Legea lui Joule", p: 71 },
+        { id: "3-6", nr: "3.6", titlu: "Extindere: Legea lui Ohm pentru un circuit întreg. Gruparea mixtă", p: 77 }
+      ],
+      extra: [
+        { id: "c3-rezumat", titlu: "Rezumatul capitolului", p: 74 },
+        { id: "c3-evaluare", titlu: "Evaluare sumativă", p: 76 }
       ] },
     { nr: "IV", id: "c4", titlu: "Efectul magnetic al curentului electric", gata: false,
       teme: [

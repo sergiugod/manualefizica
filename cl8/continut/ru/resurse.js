@@ -1,4 +1,4 @@
-/* Онлайн-ресурсы для каждой темы глав I и II (русская версия).
+/* Онлайн-ресурсы для каждой темы глав I, II и III (русская версия).
    Видео, рабочие листы и игры взяты с educatieonline.md и educatieinteractiva.md и даны на румынском языке. */
 window.RESURSE = {
  "1-1": {
@@ -620,6 +620,426 @@ window.RESURSE = {
     "memoreaza-perechi",
     "Найди подходящую пару: вся глава",
     "https://educatieinteractiva.md/memoreaza-perechi/8372"
+   ]
+  ]
+ },
+ "3-1": {
+  "video": [
+   [
+    "Электрическое напряжение",
+    "https://educatieinteractiva.md/fisa-interactiva/587",
+    "7CdRlalllAI"
+   ],
+   [
+    "Электрическое напряжение. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/588",
+    "gAS95H773QU"
+   ]
+  ],
+  "phet": [
+   [
+    "Конструктор цепей постоянного тока",
+    "https://phet.colorado.edu/ru/simulations/circuit-construction-kit-dc",
+    "Собери цепь из батареи, лампы и выключателя и измерь напряжение вольтметром."
+   ]
+  ],
+  "fise": [
+   [
+    "Постоянный электрический ток. Электрические цепи",
+    "https://educatieinteractiva.md/fisa-interactiva/585"
+   ],
+   [
+    "Электрическое напряжение",
+    "https://educatieinteractiva.md/fisa-interactiva/587"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски",
+    "https://educatieinteractiva.md/text-lacunar/12834"
+   ],
+   [
+    "sens",
+    "text-liber",
+    "Дополни предложения новыми понятиями",
+    "https://educatieinteractiva.md/text-liber/8507"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: электрическое напряжение",
+    "https://educatieinteractiva.md/adevarat-fals/8317"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "Гонка: электрическая цепь",
+    "https://educatieinteractiva.md/cursa-cai/10636"
+   ]
+  ]
+ },
+ "3-2": {
+  "video": [
+   [
+    "Электрическое поле. Постоянный ток. Сила тока",
+    "https://educatieinteractiva.md/fisa-interactiva/586",
+    "xluGzkKLHU8"
+   ],
+   [
+    "Сила тока. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/588",
+    "ROorCduMAQ4"
+   ]
+  ],
+  "phet": [
+   [
+    "Конструктор цепей постоянного тока",
+    "https://phet.colorado.edu/ru/simulations/circuit-construction-kit-dc",
+    "Включи показ электронов и подключи амперметр последовательно с лампой."
+   ]
+  ],
+  "fise": [
+   [
+    "Сила электрического тока",
+    "https://educatieinteractiva.md/fisa-interactiva/586"
+   ],
+   [
+    "Решение задач. Сила тока и напряжение",
+    "https://educatieinteractiva.md/fisa-interactiva/588"
+   ],
+   [
+    "Измерительные приборы: амперметр, вольтметр, мультиметр",
+    "https://educatieinteractiva.md/fisa-interactiva/589"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски",
+    "https://educatieinteractiva.md/text-lacunar/12819"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Посмотри видео и ответь на вопросы",
+    "https://educatieinteractiva.md/video-interactiv/9939"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи",
+    "https://educatieinteractiva.md/ordine-simpla/8567"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Найди подходящую пару",
+    "https://educatieinteractiva.md/memoreaza-perechi/8377"
+   ],
+   [
+    "reflectie",
+    "millionar",
+    "Игра «Миллионер»: сила тока",
+    "https://educatieinteractiva.md/millionar/11138"
+   ]
+  ]
+ },
+ "3-3": {
+  "video": [
+   [
+    "Электрическое сопротивление. Реостаты",
+    "https://educatieinteractiva.md/fisa-interactiva/590",
+    "wuZdp-IgcZk"
+   ],
+   [
+    "Электрическое сопротивление. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/591",
+    "m_SNuU05BzM"
+   ]
+  ],
+  "phet": [
+   [
+    "Сопротивление проводника",
+    "https://phet.colorado.edu/ru/simulations/resistance-in-a-wire",
+    "Меняй удельное сопротивление, длину и площадь сечения и следи, как меняется сопротивление."
+   ]
+  ],
+  "fise": [
+   [
+    "Измерительные приборы: амперметр, вольтметр, мультиметр",
+    "https://educatieinteractiva.md/fisa-interactiva/589"
+   ],
+   [
+    "Электрическое сопротивление. Реостаты",
+    "https://educatieinteractiva.md/fisa-interactiva/590"
+   ],
+   [
+    "Решение задач. Электрическое сопротивление",
+    "https://educatieinteractiva.md/fisa-interactiva/591"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски",
+    "https://educatieinteractiva.md/text-lacunar/12860"
+   ],
+   [
+    "sens",
+    "text-lacunar",
+    "Заполни пропуски: измерительные приборы",
+    "https://educatieinteractiva.md/text-lacunar/12837"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Найди подходящую пару",
+    "https://educatieinteractiva.md/potriveste-perechi/13316"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи",
+    "https://educatieinteractiva.md/ordine-simpla/8635"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Найди подходящую пару: измерительные приборы",
+    "https://educatieinteractiva.md/memoreaza-perechi/8390"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Ответь правильно на вопросы",
+    "https://educatieinteractiva.md/alegere-multipla/12590"
+   ]
+  ]
+ },
+ "3-4": {
+  "video": [
+   [
+    "Закон Ома для участка цепи",
+    "https://educatieinteractiva.md/fisa-interactiva/592",
+    "47UJT7IDxCM"
+   ],
+   [
+    "Последовательное соединение проводников",
+    "https://educatieinteractiva.md/fisa-interactiva/593",
+    "tcnBKKWpUS0"
+   ],
+   [
+    "Параллельное соединение проводников",
+    "https://educatieinteractiva.md/fisa-interactiva/593",
+    "YFx-o6NU6rw"
+   ]
+  ],
+  "phet": [
+   [
+    "Закон Ома",
+    "https://phet.colorado.edu/ru/simulations/ohms-law",
+    "Меняй напряжение и сопротивление и следи, как меняется сила тока."
+   ],
+   [
+    "Конструктор цепей постоянного тока",
+    "https://phet.colorado.edu/ru/simulations/circuit-construction-kit-dc",
+    "Соедини две лампы последовательно, затем параллельно, и сравни токи и напряжения."
+   ]
+  ],
+  "fise": [
+   [
+    "Закон Ома для участка цепи",
+    "https://educatieinteractiva.md/fisa-interactiva/592"
+   ],
+   [
+    "Последовательное и параллельное соединение проводников",
+    "https://educatieinteractiva.md/fisa-interactiva/593"
+   ],
+   [
+    "Решение задач. Соединение проводников",
+    "https://educatieinteractiva.md/fisa-interactiva/594"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски",
+    "https://educatieinteractiva.md/text-lacunar/12865"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Посмотри видео и ответь на вопросы: закон Ома",
+    "https://educatieinteractiva.md/video-interactiv/9983"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Посмотри видео и ответь на вопросы: соединение проводников",
+    "https://educatieinteractiva.md/video-interactiv/9985"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения: последовательное соединение",
+    "https://educatieinteractiva.md/ordine-simpla/8561"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения: параллельное соединение",
+    "https://educatieinteractiva.md/ordine-simpla/8572"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: закон Ома",
+    "https://educatieinteractiva.md/adevarat-fals/8382"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Найди подходящую пару: соединение проводников",
+    "https://educatieinteractiva.md/memoreaza-perechi/8395"
+   ]
+  ]
+ },
+ "3-5": {
+  "video": [
+   [
+    "Работа и мощность электрического тока",
+    "https://educatieinteractiva.md/fisa-interactiva/595",
+    "Zq_6Q2pVTgE"
+   ],
+   [
+    "Работа и мощность тока. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/596",
+    "r8Tlda-as5g"
+   ],
+   [
+    "Закон Джоуля. Применения",
+    "https://educatieinteractiva.md/fisa-interactiva/597",
+    "LbVu37wEY4Q"
+   ],
+   [
+    "Закон Джоуля. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/598",
+    "5jgDwd07M5o"
+   ]
+  ],
+  "phet": [
+   [
+    "Конструктор цепей постоянного тока",
+    "https://phet.colorado.edu/ru/simulations/circuit-construction-kit-dc",
+    "Увеличивай напряжение и следи, как нагревается провод и как ярко светит лампа."
+   ]
+  ],
+  "fise": [
+   [
+    "Работа и мощность электрического тока",
+    "https://educatieinteractiva.md/fisa-interactiva/595"
+   ],
+   [
+    "Решение задач. Работа и мощность тока",
+    "https://educatieinteractiva.md/fisa-interactiva/596"
+   ],
+   [
+    "Закон Джоуля. Применения",
+    "https://educatieinteractiva.md/fisa-interactiva/597"
+   ],
+   [
+    "Решение задач. Закон Джоуля",
+    "https://educatieinteractiva.md/fisa-interactiva/598"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Дополни предложения",
+    "https://educatieinteractiva.md/text-lacunar/12892"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Найди подходящую пару",
+    "https://educatieinteractiva.md/potriveste-perechi/13343"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи",
+    "https://educatieinteractiva.md/ordine-simpla/8569"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Посмотри видео и ответь на вопросы: закон Джоуля",
+    "https://educatieinteractiva.md/video-interactiv/10006"
+   ],
+   [
+    "reflectie",
+    "millionar",
+    "Игра «Миллионер»: работа и мощность тока",
+    "https://educatieinteractiva.md/millionar/11039"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: закон Джоуля",
+    "https://educatieinteractiva.md/adevarat-fals/8430"
+   ],
+   [
+    "reflectie",
+    "ordine-simpla",
+    "Расставь по порядку решение задачи: закон Джоуля",
+    "https://educatieinteractiva.md/ordine-simpla/8570"
+   ]
+  ]
+ },
+ "3-6": {
+  "video": [],
+  "phet": [
+   [
+    "Конструктор цепей постоянного тока",
+    "https://phet.colorado.edu/ru/simulations/circuit-construction-kit-dc",
+    "Задай батарее внутреннее сопротивление и следи, как падает напряжение на клеммах, когда растёт ток."
+   ],
+   [
+    "Конструктор цепей постоянного тока: виртуальная лаборатория",
+    "https://phet.colorado.edu/ru/simulations/circuit-construction-kit-dc-virtual-lab",
+    "Собери смешанное соединение резисторов и проверь измерениями эквивалентное сопротивление."
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "c3": {
+  "video": [],
+  "phet": [],
+  "fise": [
+   [
+    "Систематизация и обобщение. Электрокинетика",
+    "https://educatieinteractiva.md/fisa-interactiva/599"
+   ]
+  ],
+  "jocuri": [
+   [
+    "reflectie",
+    "completeaza-tabel",
+    "Заполни таблицы: вся глава",
+    "https://educatieinteractiva.md/completeaza-tabel/10145"
+   ],
+   [
+    "reflectie",
+    "text-liber",
+    "Заполни пропуски: вся глава",
+    "https://educatieinteractiva.md/text-liber/8529"
    ]
   ]
  }

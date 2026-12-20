@@ -762,8 +762,9 @@ S.presa = (el) => {
     const x = P.x; x.clearRect(0, 0, 640, 300);
     const wa = 20 + s1 * 6, wb = 60 + s2 * 0.9;
     // uleiul
-    x.fillStyle = "rgba(255,200,80,.35)";
-    x.fillRect(XA - wa / 2, Y0 + d1, wa, 250 - Y0 - d1); x.fillRect(XB - wb / 2, Y0 - hb, wb, 250 - Y0 + hb); x.fillRect(XA, 230, XB - XA, 30);
+    x.fillStyle = "rgba(255,200,80,.35)";               // o singură formă, ca să nu se suprapună straturile transparente
+    x.beginPath(); x.moveTo(XA - wa / 2, Y0 + d1); x.lineTo(XA + wa / 2, Y0 + d1); x.lineTo(XA + wa / 2, 228); x.lineTo(XB - wb / 2, 228);
+    x.lineTo(XB - wb / 2, Y0 - hb); x.lineTo(XB + wb / 2, Y0 - hb); x.lineTo(XB + wb / 2, 262); x.lineTo(XA - wa / 2, 262); x.closePath(); x.fill();
     linie(x, XA - wa / 2, 60, XA - wa / 2, 262, C.ink, 3); linie(x, XA + wa / 2, 60, XA + wa / 2, 228, C.ink, 3);
     linie(x, XB - wb / 2, 40, XB - wb / 2, 228, C.ink, 3); linie(x, XB + wb / 2, 40, XB + wb / 2, 262, C.ink, 3);
     linie(x, XA - wa / 2, 262, XB + wb / 2, 262, C.ink, 3); linie(x, XA + wa / 2, 228, XB - wb / 2, 228, C.ink, 3);
@@ -773,9 +774,9 @@ S.presa = (el) => {
     cutieR(x, XB - 50, Y0 - hb - 56, 100, 46, 6, m >= 1200 ? "#5aa8ff" : m >= 500 ? "#ff8f80" : BRUN, null);
     // forțele: F1 pe pistonul mic (în jos), F2 pe pistonul mare (în sus)
     const LF1 = Math.min(70, 10 + F1 * 0.2);
-    sageata(x, XA, Y0 + d1 - 10, XA, Y0 + d1 - 10 + LF1, C.acc, 4); text(x, "F₁", XA + 14, Y0 + d1 + 30, C.acc);
+    sageata(x, XA, Y0 + d1 - 10, XA, Y0 + d1 - 10 + LF1, C.acc, 4); text(x, "F₁ = " + fmt(F1, 0) + " N", XA + 14, Y0 + d1 + 30, C.acc, "left");
     const LF2 = Math.min(150, 20 + F2 * 0.012);
-    sageata(x, XB, Y0 - hb, XB, Y0 - hb - LF2, C.sky, 4); text(x, "F₂", XB + 12, Y0 - hb - LF2 + 16, C.sky);
+    sageata(x, XB, Y0 - hb, XB, Y0 - hb - LF2, C.sky, 4); text(x, "F₂ = " + fmt(F2, 0) + " N", XB + 12, Y0 - hb - LF2 + 16, C.sky, "left");
     text(x, F2 >= G ? "Apasă pistonul mic în jos" : "F₂ este mai mică decât greutatea corpului", 320, 290, F2 >= G ? C.ok : C.bad, "center");
     r.p.textContent = fmt(pk, 0) + " kPa";
     r.F2.textContent = fmt(F2, 0) + " N";
@@ -794,10 +795,10 @@ S.arhimede = (el) => {
   const r = afisaj(box, [["P1", "Ponderea în aer P₁"], ["P", "Dinamometrul arată"], ["FA", "Forța Arhimede FA"], ["V", "Volumul cufundat"]]);
   const LAT = 46.4, KD = 4.64;                       // cub de 100 cm³: latura 4,64 cm; 10 px pe cm
   const YS = 170, XV1 = 200, XV2 = 440;               // suprafața lichidului; pereții vasului
-  let rc = 2700, rl = 1000, yb = 80, prins = false;  // yb: fața de jos a corpului
+  let rc = 2700, rl = 1000, yb = 161, prins = false; // yb: fața de jos a corpului (corpul atârnă sub dinamometru)
   ctl.querySelector('[data-k="c"]').onchange = (e) => { rc = +e.target.value; };
   ctl.querySelector('[data-k="l"]').onchange = (e) => { rl = +e.target.value; };
-  tragere(P, { start: (x, y) => { prins = Math.abs(x - 320) < 50 && y > yb - LAT - 20 && y < yb + 20; return prins; }, muta: (x, y) => { yb = Math.max(70, Math.min(290, y + LAT / 2)); }, lasa: () => { prins = false; } });
+  tragere(P, { start: (x, y) => { prins = Math.abs(x - 320) < 50 && y > yb - LAT - 20 && y < yb + 20; return prins; }, muta: (x, y) => { yb = Math.max(161, Math.min(290, y + LAT / 2)); }, lasa: () => { prins = false; } });
   return bucla(P.c, () => {
     const V = 0.0001, G = rc * V * 10;
     let f = Math.max(0, Math.min(1, (yb - YS) / LAT));
@@ -807,8 +808,8 @@ S.arhimede = (el) => {
     const x = P.x; x.clearRect(0, 0, 640, 310);
     suport(x, C, 200, 440, 18);
     // dinamometrul: carcasa, resortul (alungirea ∝ indicația), firul
-    const ext = Pd * 14, ytop = 22;
-    cutieR(x, 300, ytop, 40, 120, 8, "rgba(255,255,255,.08)", C.line);
+    const ext = Pd * 6, ytop = 22;
+    cutieR(x, 300, ytop, 40, 80, 8, "rgba(255,255,255,.08)", C.line);
     resortZ(x, 320, ytop + 6, 320, ytop + 30 + ext, C.sky, 10, 7, 2);
     linie(x, 306, ytop + 30 + ext, 334, ytop + 30 + ext, C.acc, 3);
     text(x, fmt(Pd, 2) + " N", 346, ytop + 36 + ext, C.ink);

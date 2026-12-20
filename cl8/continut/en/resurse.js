@@ -513,7 +513,7 @@ window.RESURSE = {
    ]
   ]
  },
- "2-4": {
+  "2-4": {
   "video": [
    [
     "Producing heat. Fuels. Heat of combustion",
@@ -524,6 +524,11 @@ window.RESURSE = {
     "Ways of transferring heat",
     "https://educatieinteractiva.md/fisa-interactiva/556",
     "iV19QJryVtY"
+   ],
+   [
+    "Fuels. Heat of combustion. Solving problems",
+    "https://educatieinteractiva.md/fisa-interactiva/581",
+    "4-Ndi1sfS5w"
    ]
   ],
   "phet": [
@@ -541,6 +546,10 @@ window.RESURSE = {
    [
     "Ways of transferring heat",
     "https://educatieinteractiva.md/fisa-interactiva/556"
+   ],
+   [
+    "Solving problems. Fuels. Heat of combustion",
+    "https://educatieinteractiva.md/fisa-interactiva/581"
    ]
   ],
   "jocuri": [
@@ -563,6 +572,12 @@ window.RESURSE = {
     "https://educatieinteractiva.md/potriveste-perechi/13171"
    ],
    [
+    "sens",
+    "ordine-simpla",
+    "Put the solution in order: burning fuel",
+    "https://educatieinteractiva.md/ordine-simpla/8642"
+   ],
+   [
     "reflectie",
     "adevarat-fals",
     "True or false: fuels",
@@ -576,8 +591,19 @@ window.RESURSE = {
    ]
   ]
  },
- "2-5": {
-  "video": [],
+  "2-5": {
+  "video": [
+   [
+    "Turning mechanical energy into heat",
+    "https://educatieinteractiva.md/fisa-interactiva/582",
+    "0lEFuEoNbEQ"
+   ],
+   [
+    "Heat engines. Efficiency of heat engines",
+    "https://educatieinteractiva.md/fisa-interactiva/583",
+    "TuD_6XlSkZ0"
+   ]
+  ],
   "phet": [
    [
     "Energy Forms and Changes",
@@ -590,11 +616,51 @@ window.RESURSE = {
     "Compress the gas with the piston and watch the pressure and the temperature rise."
    ]
   ],
-  "fise": [],
-  "jocuri": []
+  "fise": [
+   [
+    "Work and heat turning into each other",
+    "https://educatieinteractiva.md/fisa-interactiva/582"
+   ],
+   [
+    "Heat engines. Efficiency of heat engines. Pollution",
+    "https://educatieinteractiva.md/fisa-interactiva/583"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Complete the sentences",
+    "https://educatieinteractiva.md/text-lacunar/12774"
+   ],
+   [
+    "sens",
+    "text-liber",
+    "Fill in the gaps: work and heat",
+    "https://educatieinteractiva.md/text-liber/8498"
+   ],
+   [
+    "sens",
+    "potrivire-text-imagine",
+    "The parts of the engine and its strokes",
+    "https://educatieinteractiva.md/potrivire-text-imagine/9453"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: work and heat",
+    "https://educatieinteractiva.md/adevarat-fals/8261"
+   ]
+  ]
  },
- "2-6": {
-  "video": [],
+  "2-6": {
+  "video": [
+   [
+    "Heat engines. Efficiency of heat engines",
+    "https://educatieinteractiva.md/fisa-interactiva/583",
+    "TuD_6XlSkZ0"
+   ]
+  ],
   "phet": [
    [
     "The Greenhouse Effect",
@@ -602,16 +668,38 @@ window.RESURSE = {
     "Change the concentration of greenhouse gases and watch the Earth's temperature."
    ]
   ],
-  "fise": [],
-  "jocuri": []
+  "fise": [
+   [
+    "Heat engines. Efficiency of heat engines. Pollution",
+    "https://educatieinteractiva.md/fisa-interactiva/583"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps: heat engines",
+    "https://educatieinteractiva.md/text-lacunar/12789"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Choose the correct answer: heat engines",
+    "https://educatieinteractiva.md/alegere-multipla/12524"
+   ]
+  ]
  },
- "c2": {
+  "c2": {
   "video": [],
   "phet": [],
   "fise": [
    [
     "Review and consolidation. Thermal phenomena",
     "https://educatieinteractiva.md/fisa-interactiva/564"
+   ],
+   [
+    "Review and consolidation. Thermal phenomena (2)",
+    "https://educatieinteractiva.md/fisa-interactiva/584"
    ]
   ],
   "jocuri": [
@@ -620,6 +708,12 @@ window.RESURSE = {
     "memoreaza-perechi",
     "Find the matching pair: the whole chapter",
     "https://educatieinteractiva.md/memoreaza-perechi/8372"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Find the matching pair: heat engines",
+    "https://educatieinteractiva.md/memoreaza-perechi/8373"
    ]
   ]
  },

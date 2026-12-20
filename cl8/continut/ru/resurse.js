@@ -513,7 +513,7 @@ window.RESURSE = {
    ]
   ]
  },
- "2-4": {
+  "2-4": {
   "video": [
    [
     "Получение теплоты. Топливо. Удельная теплота сгорания",
@@ -524,6 +524,11 @@ window.RESURSE = {
     "Способы теплопередачи",
     "https://educatieinteractiva.md/fisa-interactiva/556",
     "iV19QJryVtY"
+   ],
+   [
+    "Топливо. Удельная теплота сгорания. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/581",
+    "4-Ndi1sfS5w"
    ]
   ],
   "phet": [
@@ -541,6 +546,10 @@ window.RESURSE = {
    [
     "Способы теплопередачи",
     "https://educatieinteractiva.md/fisa-interactiva/556"
+   ],
+   [
+    "Решение задач. Топливо. Удельная теплота сгорания",
+    "https://educatieinteractiva.md/fisa-interactiva/581"
    ]
   ],
   "jocuri": [
@@ -563,6 +572,12 @@ window.RESURSE = {
     "https://educatieinteractiva.md/potriveste-perechi/13171"
    ],
    [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку решение задачи: сгорание топлива",
+    "https://educatieinteractiva.md/ordine-simpla/8642"
+   ],
+   [
     "reflectie",
     "adevarat-fals",
     "Верно или неверно: топливо",
@@ -576,8 +591,19 @@ window.RESURSE = {
    ]
   ]
  },
- "2-5": {
-  "video": [],
+  "2-5": {
+  "video": [
+   [
+    "Превращение механической энергии в теплоту",
+    "https://educatieinteractiva.md/fisa-interactiva/582",
+    "0lEFuEoNbEQ"
+   ],
+   [
+    "Тепловые машины. КПД тепловых машин",
+    "https://educatieinteractiva.md/fisa-interactiva/583",
+    "TuD_6XlSkZ0"
+   ]
+  ],
   "phet": [
    [
     "Формы и превращения энергии",
@@ -590,11 +616,51 @@ window.RESURSE = {
     "Сожми газ поршнем и следи, как растут давление и температура."
    ]
   ],
-  "fise": [],
-  "jocuri": []
+  "fise": [
+   [
+    "Взаимные превращения работы и теплоты",
+    "https://educatieinteractiva.md/fisa-interactiva/582"
+   ],
+   [
+    "Тепловые машины. КПД тепловых машин. Загрязнение окружающей среды",
+    "https://educatieinteractiva.md/fisa-interactiva/583"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Дополни предложения",
+    "https://educatieinteractiva.md/text-lacunar/12774"
+   ],
+   [
+    "sens",
+    "text-liber",
+    "Заполни пропуски: работа и теплота",
+    "https://educatieinteractiva.md/text-liber/8498"
+   ],
+   [
+    "sens",
+    "potrivire-text-imagine",
+    "Части двигателя и его такты",
+    "https://educatieinteractiva.md/potrivire-text-imagine/9453"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: работа и теплота",
+    "https://educatieinteractiva.md/adevarat-fals/8261"
+   ]
+  ]
  },
- "2-6": {
-  "video": [],
+  "2-6": {
+  "video": [
+   [
+    "Тепловые машины. КПД тепловых машин",
+    "https://educatieinteractiva.md/fisa-interactiva/583",
+    "TuD_6XlSkZ0"
+   ]
+  ],
   "phet": [
    [
     "Парниковый эффект",
@@ -602,16 +668,38 @@ window.RESURSE = {
     "Меняй концентрацию парниковых газов и следи за температурой Земли."
    ]
   ],
-  "fise": [],
-  "jocuri": []
+  "fise": [
+   [
+    "Тепловые машины. КПД тепловых машин. Загрязнение окружающей среды",
+    "https://educatieinteractiva.md/fisa-interactiva/583"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски: тепловые двигатели",
+    "https://educatieinteractiva.md/text-lacunar/12789"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Выбери правильный ответ: тепловые машины",
+    "https://educatieinteractiva.md/alegere-multipla/12524"
+   ]
+  ]
  },
- "c2": {
+  "c2": {
   "video": [],
   "phet": [],
   "fise": [
    [
     "Систематизация и обобщение. Тепловые явления",
     "https://educatieinteractiva.md/fisa-interactiva/564"
+   ],
+   [
+    "Систематизация и обобщение. Тепловые явления (2)",
+    "https://educatieinteractiva.md/fisa-interactiva/584"
    ]
   ],
   "jocuri": [
@@ -620,6 +708,12 @@ window.RESURSE = {
     "memoreaza-perechi",
     "Найди подходящую пару: вся глава",
     "https://educatieinteractiva.md/memoreaza-perechi/8372"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Найди подходящую пару: тепловые двигатели",
+    "https://educatieinteractiva.md/memoreaza-perechi/8373"
    ]
   ]
  },

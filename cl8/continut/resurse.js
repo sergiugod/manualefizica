@@ -154,45 +154,66 @@
     "2-4": {
       video: [
         ["Producerea căldurii. Combustibili. Puterea calorică", EI + "fisa-interactiva/565", "DirwvfZy3dc"],
-        ["Moduri de transmitere a căldurii", EI + "fisa-interactiva/556", "iV19QJryVtY"]
+        ["Moduri de transmitere a căldurii", EI + "fisa-interactiva/556", "iV19QJryVtY"],
+        ["Combustibili. Puterea calorică. Rezolvarea problemelor", EI + "fisa-interactiva/581", "4-Ndi1sfS5w"]
       ],
       phet: [
         ["Forme și transformări ale energiei", PH + "en/simulations/energy-forms-and-changes", "Urmărește cum trece energia de la flacără la apă și la aer."]
       ],
       fise: [
         ["Combustibili. Puterea calorică", EI + "fisa-interactiva/565"],
-        ["Moduri de transmitere a căldurii", EI + "fisa-interactiva/556"]
+        ["Moduri de transmitere a căldurii", EI + "fisa-interactiva/556"],
+        ["Rezolvarea problemelor. Combustibili. Puterea calorică", EI + "fisa-interactiva/581"]
       ],
       jocuri: [
         ["evocare", "text-lacunar", "Completează propozițiile despre combustibili", EI + "text-lacunar/12772"],
         ["sens", "video-interactiv", "Privește filmulețul și răspunde la întrebări", EI + "video-interactiv/9927"],
         ["sens", "potriveste-perechi", "Alege perechea potrivită: modurile de transfer", EI + "potriveste-perechi/13171"],
+        ["sens", "ordine-simpla", "Ordonează rezolvarea unei probleme: arderea combustibilului", EI + "ordine-simpla/8642"],
         ["reflectie", "adevarat-fals", "Adevărat sau fals: combustibilii", EI + "adevarat-fals/8254"],
         ["reflectie", "cursa-cai", "Cursa: transmiterea căldurii", EI + "cursa-cai/10597"]
       ]
     },
     "2-5": {
-      video: [],
+      video: [
+        ["Transformarea energiei mecanice în căldură", EI + "fisa-interactiva/582", "0lEFuEoNbEQ"],
+        ["Mașini termice. Randamentul mașinilor termice", EI + "fisa-interactiva/583", "TuD_6XlSkZ0"]
+      ],
       phet: [
         ["Forme și transformări ale energiei", PH + "en/simulations/energy-forms-and-changes", "Construiește un lanț de transformări: arderea încălzește apa, aburul rotește o turbină."],
         ["Proprietățile gazelor", PH + "en/simulations/gas-properties", "Comprimă gazul cu pistonul și urmărește cum cresc presiunea și temperatura."]
       ],
-      fise: [],
-      jocuri: []
+      fise: [
+        ["Transformări reciproce ale lucrului și căldurii", EI + "fisa-interactiva/582"],
+        ["Mașini termice. Randamentul mașinilor termice. Poluarea mediului", EI + "fisa-interactiva/583"]
+      ],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează propozițiile", EI + "text-lacunar/12774"],
+        ["sens", "text-liber", "Completează spațiile libere: lucrul și căldura", EI + "text-liber/8498"],
+        ["sens", "potrivire-text-imagine", "Părțile motorului și timpii lui de lucru", EI + "potrivire-text-imagine/9453"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: lucrul și căldura", EI + "adevarat-fals/8261"]
+      ]
     },
     "2-6": {
-      video: [],
+      video: [
+        ["Mașini termice. Randamentul mașinilor termice", EI + "fisa-interactiva/583", "TuD_6XlSkZ0"]
+      ],
       phet: [
         ["Efectul de seră", PH + "en/simulations/greenhouse-effect", "Schimbă concentrația gazelor cu efect de seră și urmărește temperatura Pământului."]
       ],
-      fise: [],
-      jocuri: []
+      fise: [
+        ["Mașini termice. Randamentul mașinilor termice. Poluarea mediului", EI + "fisa-interactiva/583"]
+      ],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere: motoarele termice", EI + "text-lacunar/12789"],
+        ["reflectie", "alegere-multipla", "Alege răspunsul corect: mașinile termice", EI + "alegere-multipla/12524"]
+      ]
     },
     "c2": {
       video: [],
       phet: [],
-      fise: [["Sistematizare și generalizare. Fenomene termice", EI + "fisa-interactiva/564"]],
-      jocuri: [["reflectie", "memoreaza-perechi", "Găsește perechea potrivită: tot capitolul", EI + "memoreaza-perechi/8372"]]
+      fise: [["Sistematizare și generalizare. Fenomene termice", EI + "fisa-interactiva/564"], ["Sistematizare și generalizare. Fenomene termice (2)", EI + "fisa-interactiva/584"]],
+      jocuri: [["reflectie", "memoreaza-perechi", "Găsește perechea potrivită: tot capitolul", EI + "memoreaza-perechi/8372"], ["reflectie", "memoreaza-perechi", "Găsește perechea potrivită: motoarele termice", EI + "memoreaza-perechi/8373"]]
     },
     "3-1": {
       video: [

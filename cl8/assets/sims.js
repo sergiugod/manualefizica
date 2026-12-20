@@ -808,7 +808,8 @@ S.amestec = (el) => {
     if (amest) {
       [[v.t1, CALD], [v.t2, RECE]].forEach(([t0, cl]) => { x.strokeStyle = cl; x.lineWidth = 3; x.beginPath(); for (let s = 0; s <= tau; s += 0.1) { const y = T + (t0 - T) * Math.exp(-s * 0.7); s ? x.lineTo(X(s), Y(y)) : x.moveTo(X(s), Y(y)); } x.stroke(); });
     }
-    R.d.innerHTML = `${fmt(v.m1, 1)} kg la ${fmt(v.t1, 0)} °C + ${fmt(v.m2, 1)} kg la ${fmt(v.t2, 0)} °C`;
+    const LA = { ru: "при", en: "at" }[window.I18N && window.I18N.limba] || "la";
+    R.d.innerHTML = `${fmt(v.m1, 1)} kg ${LA} ${fmt(v.t1, 0)} °C + ${fmt(v.m2, 1)} kg ${LA} ${fmt(v.t2, 0)} °C`;
     R.tf.textContent = fmt(T, 1) + " °C";
     R.qc.textContent = mare(4200 * v.m1 * (v.t1 - T), "J"); R.qp.textContent = mare(4200 * v.m2 * (T - v.t2), "J");
   });

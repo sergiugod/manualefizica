@@ -657,6 +657,7 @@ I.exersare = {
   sunet: (src, nu) => `${src} produces a sound with a frequency of ${nu}. Find the period of the oscillations and the wavelength of the sound in air, if its speed is 340&nbsp;m/s.`
 };
 
+I.adauga({"Interacțiuni prin câmpuri, unde electromagnetice, atomul și nucleul, radioactivitatea, fisiunea și fuziunea": "Interactions through fields, electromagnetic waves, the atom and the nucleus, radioactivity, fission and fusion"}, [[/^Capitolele ([IVX0-9]+) și ([IVX0-9]+)$/, (m, a, b) => `Chapters ${a} and ${b}`]]);
 /* Textele scrise deja în pagină se traduc din nou, acum că dicționarul e încărcat. */
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();

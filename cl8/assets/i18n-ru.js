@@ -662,6 +662,7 @@ I.exersare = {
   sunet: (src, nu) => `${src} издаёт звук частотой ${nu}. Определи период колебаний и длину звуковой волны в воздухе, если скорость звука 340&nbsp;м/с.`
 };
 
+I.adauga({"Interacțiuni prin câmpuri, unde electromagnetice, atomul și nucleul, radioactivitatea, fisiunea și fuziunea": "Взаимодействия посредством полей, электромагнитные волны, атом и ядро, радиоактивность, деление и синтез"}, [[/^Capitolele ([IVX0-9]+) și ([IVX0-9]+)$/, (m, a, b) => `Главы ${a} и ${b}`]]);
 /* Textele scrise deja în pagină se traduc din nou, acum că dicționarul e încărcat. */
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();

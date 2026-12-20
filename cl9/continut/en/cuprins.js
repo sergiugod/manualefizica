@@ -34,18 +34,22 @@ window.MANUAL = {
         { id: "c2-rezumat", titlu: "Chapter summary", p: 73 },
         { id: "c2-evaluare", titlu: "Summative assessment", p: 74 }
       ] },
-    { nr: "III", id: "c3", titlu: "Electromagnetic waves. Nuclear interactions", gata: false,
+    { nr: "III", id: "c3", titlu: "Electromagnetic waves. Nuclear interactions", gata: true,
       teme: [
-        { nr: "3.1", titlu: "Electromagnetic waves. Their speed. Light waves" },
-        { nr: "3.2", titlu: "Measuring the speed of light" },
-        { nr: "3.3", titlu: "Types and properties of electromagnetic waves" },
-        { nr: "3.4", titlu: "Radio waves" },
-        { nr: "3.5", titlu: "The planetary model of the atom" },
-        { nr: "3.6", titlu: "The atomic nucleus. Its constituents. Nuclear forces" },
-        { nr: "3.7", titlu: "Radioactivity. Nuclear radiation" },
-        { nr: "3.8", titlu: "Fission of uranium nuclei. Nuclear power" },
-        { nr: "3.9", titlu: "Thermonuclear reactions. Fusion power" },
-        { nr: "3.10", titlu: "The effect of nuclear radiation on living organisms. Radiation protection" }
+        { id: "3-1", nr: "3.1", titlu: "Electromagnetic waves. Their speed. Light waves", p: 76 },
+        { id: "3-2", nr: "3.2", titlu: "Measuring the speed of light", p: 80 },
+        { id: "3-3", nr: "3.3", titlu: "Types and properties of electromagnetic waves", p: 83 },
+        { id: "3-4", nr: "3.4", titlu: "Radio waves", p: 86 },
+        { id: "3-5", nr: "3.5", titlu: "The planetary model of the atom", p: 88 },
+        { id: "3-6", nr: "3.6", titlu: "The atomic nucleus. Its constituents. Nuclear forces", p: 91 },
+        { id: "3-7", nr: "3.7", titlu: "Radioactivity. Nuclear radiation", p: 95 },
+        { id: "3-8", nr: "3.8", titlu: "Fission of uranium nuclei. Nuclear power", p: 99 },
+        { id: "3-9", nr: "3.9", titlu: "Thermonuclear reactions. Fusion power", p: 103 },
+        { id: "3-10", nr: "3.10", titlu: "The effect of nuclear radiation on living organisms. Radiation protection", p: 106 }
+      ],
+      extra: [
+        { id: "c3-rezumat", titlu: "Chapter summary", p: 109 },
+        { id: "c3-evaluare", titlu: "Summative assessment", p: 110 }
       ] }
   ],
   teme: {},      /* conținutul temelor, completat de continut/capN.js */

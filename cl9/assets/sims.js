@@ -827,5 +827,373 @@ S.labg = (el, extra) => {
   });
 };
 
+
+/* =================== Capitolul III: unde electromagnetice și fizica nucleului =================== */
+const C0 = 3e8;
+/* domeniul scării după lungimea de undă (m) */
+function domeniu(l) {
+  if (l >= 0.3) return "unde radio";
+  if (l >= 1e-3) return "microunde";
+  if (l >= 7.6e-7) return "radiație infraroșie";
+  if (l >= 3.8e-7) return "lumină vizibilă";
+  if (l >= 1e-8) return "radiație ultravioletă";
+  if (l >= 1e-11) return "raze X";
+  return "radiație gama";
+}
+/* culoarea luminii vizibile după lungimea de undă */
+function culoareLambda(l) {
+  const n = l * 1e9; let r = 0, g = 0, b = 0;
+  if (n < 440) { r = (440 - n) / 60; b = 1; } else if (n < 490) { g = (n - 440) / 50; b = 1; } else if (n < 510) { g = 1; b = (510 - n) / 20; }
+  else if (n < 580) { r = (n - 510) / 70; g = 1; } else if (n < 645) { r = 1; g = (645 - n) / 65; } else r = 1;
+  return `rgb(${Math.round(255 * Math.min(1, r))},${Math.round(255 * Math.min(1, g))},${Math.round(255 * Math.min(1, b))})`;
+}
+/* durată scrisă omenește */
+function durata(t) {
+  if (t < 1) return sci(t, 2) + " s";
+  if (t < 120) return fx(t, t < 10 ? 2 : 1) + " s";
+  if (t < 7200) return fx(t / 60, 1) + " min";
+  if (t < 86400 * 2) return fx(t / 3600, 1) + " h";
+  return fx(t / (365.25 * 86400), 1) + " ani";
+}
+
+/* ---------- 3.1 Lungimea de undă și frecvența ---------- */
+S.undaLambda = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: frecvența și lungimea de undă");
+  indemn(box, "Mută glisorul: când frecvența crește, lungimea de undă scade, iar unda trece în alt domeniu al scării.");
+  const P = panza(box, 640, 220, "O undă electromagnetică a cărei lungime de undă se schimbă cu frecvența");
+  const r = afisaj(box, [["nu", "Frecvența ν"], ["l", "Lungimea de undă λ"], ["T", "Perioada T"], ["d", "Domeniul"]]);
+  const ctl = controale(box, `<label>Frecvența (scară logaritmică) <input type="range" data-k="f" min="0" max="100" step="1" value="30"></label>`);
+  const F = ctl.querySelector('[data-k="f"]'); let t = 0;
+  return bucla(P.c, (dt) => {
+    t += dt;
+    const f = +F.value, nu = Math.pow(10, 4 + f * 0.15), l = C0 / nu, dom = domeniu(l);
+    const x = P.x; x.clearRect(0, 0, 640, 220);
+    const px = 260 - f * 2.3, col = dom === "lumină vizibilă" ? culoareLambda(l) : C.sky;          // lungimea de undă desenată (în pixeli)
+    linie(x, 20, 110, 620, 110, C.line, 1);
+    x.strokeStyle = col; x.lineWidth = 3; x.beginPath();
+    for (let i = 0; i <= 600; i += 2) { const y = 110 - 60 * Math.sin(PI2 * (i / px) - t * 4); i ? x.lineTo(20 + i, y) : x.moveTo(20, y); }
+    x.stroke();
+    const ph = (t * 4 / PI2 * px) % px, x0 = 20 + ((px / 4 + ph) % px);   // primul maxim vizibil
+    if (x0 + px < 620) { linie(x, x0, 40, x0, 190, C.muted, 1, true); linie(x, x0 + px, 40, x0 + px, 190, C.muted, 1, true); sageata(x, x0 + px / 2, 200, x0, 200, C.acc, 2); sageata(x, x0 + px / 2, 200, x0 + px, 200, C.acc, 2); text(x, "λ", x0 + px / 2, 194, C.acc, "center", "italic 700 18px 'Times New Roman', serif"); }
+    text(x, dom, 620, 24, C.ink, "right", "700 14px Inter, sans-serif");
+    r.nu.textContent = sci(nu, 2) + " Hz"; r.l.textContent = sci(l, 2) + " m"; r.T.textContent = sci(1 / nu, 2) + " s"; r.d.textContent = window.I18N ? window.I18N.t(dom) : dom;
+  });
+};
+
+/* ---------- 3.2 Cât timp merge lumina ---------- */
+S.vitezaLumina = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: cât timp călătorește lumina");
+  indemn(box, "Alege ținta și trimite semnalul. Animația este încetinită, dar timpul afișat este cel real.");
+  const P = panza(box, 640, 200, "Un semnal luminos pleacă de pe Pământ spre o țintă aleasă");
+  const T = [["Luna", 3.84e8], ["Soarele", 1.5e11], ["Marte (cel mai aproape)", 7.8e10], ["Jupiter", 6.3e11], ["Proxima Centauri", 4.0e16]];
+  const r = afisaj(box, [["r", "Distanța"], ["t", "Timpul de propagare"], ["m", "Pe ecran"]]);
+  const ctl = controale(box, `<label>Ținta <select class="inp" data-k="t">${T.map((x, i) => `<option value="${i}">${x[0]}</option>`).join("")}</select></label><button class="btn" data-k="go">Trimite semnalul</button>`);
+  const S1 = ctl.querySelector('[data-k="t"]'); let u = -1;
+  ctl.querySelector('[data-k="go"]').onclick = () => { u = 0; };
+  S1.onchange = () => { u = -1; };
+  return bucla(P.c, (dt) => {
+    const [nume, d] = T[+S1.value], t = d / C0;
+    if (u >= 0 && u < 1) u = Math.min(1, u + dt / 2.5);
+    const x = P.x; x.clearRect(0, 0, 640, 200);
+    pamant(x, 60, 100, 28);
+    const tx = 580; if (+S1.value === 1) sfera(x, tx, 100, 30, "#fff3b0", "#f59e0b"); else if (+S1.value === 4) sfera(x, tx, 100, 12, "#ffd4d4", "#e04444"); else sfera(x, tx, 100, +S1.value === 0 ? 16 : 22, "#e8e2d4", +S1.value === 2 ? "#c1440e" : "#a7988a");
+    linie(x, 92, 100, tx - 34, 100, C.line, 1.5, true);
+    text(x, nume, tx, 160, C.ink, "center", "600 13px Inter, sans-serif");
+    if (u >= 0) { const px = 92 + (tx - 126) * u; linie(x, 92, 100, px, 100, "#ffd166", 3); disc(x, px, 100, 6, "#fff3b0"); }
+    r.r.textContent = sci(d, 2) + " m"; r.t.textContent = durata(t); r.m.textContent = u < 0 ? "—" : u < 1 ? "semnalul este pe drum" : "semnalul a ajuns";
+  });
+};
+
+/* ---------- 3.3 Scara undelor ---------- */
+S.spectru = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: scara undelor electromagnetice");
+  indemn(box, "Trage indicatorul de-a lungul scării sau apasă pe un domeniu și citește proprietățile lui.");
+  const P = panza(box, 640, 170, "Scara undelor electromagnetice, de la undele radio la razele gama");
+  const r = afisaj(box, [["d", "Domeniul"], ["l", "λ"], ["nu", "ν"], ["s", "Sursa"], ["a", "Aplicații"]]);
+  const INFO = {
+    "unde radio": ["antene, circuite oscilante", "radio, televiziune, comunicații"],
+    "microunde": ["antene speciale, magnetroane", "radar, telefonie mobilă, Wi-Fi, cuptor cu microunde"],
+    "radiație infraroșie": ["corpurile încălzite", "telecomenzi, termoviziune, încălzire"],
+    "lumină vizibilă": ["Soarele, becurile, flacăra", "vederea, fotografia, iluminatul"],
+    "radiație ultravioletă": ["Soarele, lămpile cu mercur", "dezinfectare, bronzare (cu protecție)"],
+    "raze X": ["frânarea electronilor rapizi", "radiografie, controlul bagajelor"],
+    "radiație gama": ["nucleele atomice", "tratarea tumorilor, sterilizare"]
+  };
+  const lg = (X) => 3 - (X - 20) / 600 * 17;          // poziția pe scară -> lg(λ/m): de la 10³ m la 10⁻¹⁴ m
+  let X = 300;
+  tragere(P, { start: (a, b) => b > 40 && b < 130, muta: (a) => { X = Math.max(20, Math.min(620, a)); }, lasa: () => {} });
+  return bucla(P.c, () => {
+    const x = P.x; x.clearRect(0, 0, 640, 170);
+    for (let i = 20; i < 620; i += 2) { const l = Math.pow(10, lg(i)), d = domeniu(l); x.fillStyle = d === "lumină vizibilă" ? culoareLambda(l) : { "unde radio": "#3b4d78", "microunde": "#4a5f92", "radiație infraroșie": "#8c3b2a", "radiație ultravioletă": "#6a43a8", "raze X": "#36508a", "radiație gama": "#263a66" }[d]; x.fillRect(i, 60, 2, 50); }
+    [[3, "1 km"], [0, "1 m"], [-3, "1 mm"], [-6, "1 μm"], [-9, "1 nm"], [-12, "1 pm"]].forEach(([e, t]) => { const px = 20 + (3 - e) / 17 * 600; linie(x, px, 110, px, 120, C.muted, 1); text(x, t, px, 136, C.muted, "center", "600 12px Inter, sans-serif"); });
+    sageata(x, 200, 156, 440, 156, C.muted, 2); text(x, "λ scade, ν crește", 320, 150, C.muted, "center", "600 12px Inter, sans-serif");
+    const l = Math.pow(10, lg(X)), d = domeniu(l);
+    linie(x, X, 46, X, 116, "#fff", 3); x.fillStyle = "#fff"; x.beginPath(); x.moveTo(X, 52); x.lineTo(X - 8, 38); x.lineTo(X + 8, 38); x.fill();
+    text(x, d, Math.max(80, Math.min(560, X)), 28, C.ink, "center", "700 14px Inter, sans-serif");
+    const T = (s) => (window.I18N ? window.I18N.t(s) : s);
+    r.d.textContent = T(d); r.l.textContent = sci(l, 2) + " m"; r.nu.textContent = sci(C0 / l, 2) + " Hz"; r.s.textContent = T(INFO[d][0]); r.a.textContent = T(INFO[d][1]);
+  });
+};
+
+/* ---------- 3.4 Propagarea undelor radio ---------- */
+S.radioUnde = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: cum se propagă undele radio");
+  indemn(box, "Alege lungimea de undă și urmărește unde ajunge semnalul emis de antenă.");
+  const P = panza(box, 640, 260, "Undele radio de diferite lungimi se propagă diferit în jurul Pământului");
+  const B = [["unde lungi (1–10 km)", 3000], ["unde medii (100–1000 m)", 300], ["unde scurte (10–100 m)", 30], ["unde ultrascurte (sub 10 m)", 3]];
+  const r = afisaj(box, [["l", "λ"], ["nu", "ν"], ["p", "Cum se propagă"]]);
+  const ctl = controale(box, `<label>Banda <select class="inp" data-k="b">${B.map((x, i) => `<option value="${i}">${x[0]}</option>`).join("")}</select></label>`);
+  const SB = ctl.querySelector('[data-k="b"]'); let t = 0;
+  SB.onchange = () => { t = 0; };
+  const cx = 320, cy = 520, R = 330, RI = 440;                // Pământul și ionosfera (cercuri concentrice)
+  const pe = (a, rr) => [cx + rr * Math.sin(a), cy - rr * Math.cos(a)];
+  return bucla(P.c, (dt) => {
+    t = (t + dt * 0.35) % 1.25;
+    const i = +SB.value, l = B[i][1], x = P.x; x.clearRect(0, 0, 640, 260);
+    x.strokeStyle = "rgba(126,224,245,.22)"; x.lineWidth = 22; x.beginPath(); x.arc(cx, cy, RI, -Math.PI / 2 - 0.9, -Math.PI / 2 + 0.9); x.stroke();
+    text(x, "ionosfera", 70, 112, C.muted, "left", "600 12px Inter, sans-serif");
+    sfera(x, cx, cy, R, "#3b82f6", "#0b3d73");
+    const [ax, ay] = pe(-0.45, R); linie(x, ax, ay, ax - 4, ay - 22, C.ink, 2.5);
+    const u = Math.min(1, t);
+    x.strokeStyle = "#ffd166"; x.lineWidth = 3; x.beginPath();
+    let msg = "";
+    if (i <= 1) {                                       // undele lungi și medii ocolesc suprafața
+      for (let k = 0; k <= 60 * u; k++) { const [px, py] = pe(-0.45 + k / 60 * 0.95, R + 10); k ? x.lineTo(px, py) : x.moveTo(px, py); }
+      msg = "ocolesc suprafața Pământului";
+    } else if (i === 2) {                               // undele scurte: reflexii repetate
+      const pts = [[-0.45, R + 4], [-0.17, RI - 12], [0.11, R + 4], [0.39, RI - 12], [0.67, R + 4]];
+      const n = (pts.length - 1) * u;
+      for (let k = 0; k <= n; k += 0.02) { const j = Math.floor(k), f = k - j, A = pts[j], Bp = pts[Math.min(j + 1, pts.length - 1)]; const [px, py] = pe(A[0] + (Bp[0] - A[0]) * f, A[1] + (Bp[1] - A[1]) * f); k ? x.lineTo(px, py) : x.moveTo(px, py); }
+      msg = "se reflectă de ionosferă și de Pământ";
+    } else {                                            // undele ultrascurte trec prin ionosferă
+      const [x1, y1] = pe(-0.45, R + 4); x.moveTo(x1, y1); x.lineTo(x1 + (380 - x1) * u, y1 + (-10 - y1) * u);
+      msg = "trec prin ionosferă în spațiul cosmic";
+    }
+    x.stroke();
+    if (i === 3) { sfera(x, 380, 14, 7, "#e8f0ff", "#8ea3c4"); }
+    r.l.textContent = (l >= 1000 ? fx(l / 1000, 0) + " km" : fx(l, 0) + " m") + " (" + (window.I18N ? window.I18N.t("exemplu") : "exemplu") + ")";
+    r.nu.textContent = sci(C0 / l, 2) + " Hz"; r.p.textContent = window.I18N ? window.I18N.t(msg) : msg;
+  });
+};
+
+/* ---------- 3.5 Experimentul lui Rutherford ---------- */
+S.rutherford = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: experimentul lui Rutherford");
+  indemn(box, "Particulele α zboară spre un atom. Compară modelul planetar cu modelul lui Thomson și numără particulele deviate.");
+  const P = panza(box, 640, 300, "Particule α deviate de nucleul unui atom");
+  const r = afisaj(box, [["a", "Aproape nedeviate (< 10°)"], ["b", "Deviate (10°–90°)"], ["c", "Întoarse (> 90°)"]]);
+  const ctl = controale(box, `<label>Modelul <select class="inp" data-k="m"><option value="r">planetar (Rutherford)</option><option value="t">Thomson</option></select></label>
+    <label>Atomul <select class="inp" data-k="z"><option value="79">aur (Z = 79)</option><option value="47">argint (Z = 47)</option><option value="13">aluminiu (Z = 13)</option></select></label><button class="btn alt" data-k="r">Reia numărătoarea</button>`);
+  const SM = ctl.querySelector('[data-k="m"]'), SZ = ctl.querySelector('[data-k="z"]');
+  const cx = 330, cy = 150, RT = 80; let parts = [], urme = [], n = [0, 0, 0], tn = 0;
+  const reset = () => { parts = []; urme = []; n = [0, 0, 0]; };
+  ctl.querySelector('[data-k="r"]').onclick = reset; SM.onchange = reset; SZ.onchange = reset;
+  return bucla(P.c, (dt) => {
+    const Z = +SZ.value, thom = SM.value === "t", K = 1.6 * Z;
+    tn += dt; if (tn > 0.09) { tn = 0; const b = (Math.random() - 0.5) * 2 * 120; parts.push({ x: 0, y: cy + b, vx: 240, vy: 0, tr: [[0, cy + b]] }); }
+    for (const p of parts) {
+      for (let s = 0; s < 6; s++) {
+        const h = dt / 6, dx = p.x - cx, dy = p.y - cy, d = Math.max(3, Math.hypot(dx, dy));
+        const F = thom ? (d < RT ? K * 20 * d / (RT * RT * RT) : 0) : K * 20 / (d * d);   // Thomson: sarcina împrăștiată, forță mică; Rutherford: sarcina concentrată în nucleu
+        p.vx += F * dx / d * h * 60; p.vy += F * dy / d * h * 60;
+        const v = Math.hypot(p.vx, p.vy); p.vx *= 240 / v; p.vy *= 240 / v;       // energia se păstrează: viteza în modul rămâne aceeași
+        p.x += p.vx * h; p.y += p.vy * h;
+      }
+      p.tr.push([p.x, p.y]);
+    }
+    parts = parts.filter((p) => {
+      if (p.x > -10 && p.x < 650 && p.y > -10 && p.y < 310) return true;
+      const a = Math.abs(Math.atan2(p.vy, p.vx)) * 180 / Math.PI; n[a < 10 ? 0 : a < 90 ? 1 : 2]++;
+      if (a >= 10) { urme.push(p.tr); if (urme.length > 25) urme.shift(); }
+      return false;
+    });
+    const x = P.x; x.clearRect(0, 0, 640, 300);
+    if (thom) { x.fillStyle = "rgba(255,143,128,.18)"; x.beginPath(); x.arc(cx, cy, RT, 0, PI2); x.fill(); x.strokeStyle = "rgba(255,143,128,.5)"; x.lineWidth = 1.5; x.stroke(); }
+    else { for (const rr of [40, 70, 100]) { x.strokeStyle = C.line; x.lineWidth = 1; x.beginPath(); x.arc(cx, cy, rr, 0, PI2); x.stroke(); } disc(x, cx, cy, 5, "#ff8f80"); }
+    for (const tr of urme) { x.strokeStyle = "rgba(255,209,102,.35)"; x.lineWidth = 1.5; x.beginPath(); tr.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); }
+    for (const p of parts) disc(x, p.x, p.y, 3, "#ffd166");
+    text(x, thom ? "modelul lui Thomson" : "nucleul", cx, thom ? cy - RT - 10 : cy - 14, C.muted, "center", "600 12px Inter, sans-serif");
+    r.a.textContent = n[0]; r.b.textContent = n[1]; r.c.textContent = n[2];
+  });
+};
+
+/* ---------- 3.6 Construiește un nucleu ---------- */
+const SIMB = ["", "H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne", "Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar", "K", "Ca", "Sc", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn", "Ga", "Ge", "As", "Se", "Br", "Kr", "Rb", "Sr", "Y", "Zr", "Nb", "Mo", "Tc", "Ru", "Rh", "Pd", "Ag", "Cd", "In", "Sn", "Sb", "Te", "I", "Xe", "Cs", "Ba", "La", "Ce", "Pr", "Nd", "Pm", "Sm", "Eu", "Gd", "Tb", "Dy", "Ho", "Er", "Tm", "Yb", "Lu", "Hf", "Ta", "W", "Re", "Os", "Ir", "Pt", "Au", "Hg", "Tl", "Pb", "Bi", "Po", "At", "Rn", "Fr", "Ra", "Ac", "Th", "Pa", "U"];
+const NUME = ["", "hidrogen", "heliu", "litiu", "beriliu", "bor", "carbon", "azot", "oxigen", "fluor", "neon"];
+S.nucleu = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: construiește un nucleu");
+  indemn(box, "Adaugă sau scoate protoni și neutroni. Urmărește cum se schimbă elementul și izotopul.");
+  const P = panza(box, 640, 240, "Nucleul unui atom construit din protoni și neutroni");
+  const r = afisaj(box, [["e", "Elementul"], ["z", "Z (protoni)"], ["n", "N (neutroni)"], ["a", "A (nucleoni)"], ["s", "În natură"]]);
+  const ctl = controale(box, `<button class="btn" data-k="p+">+ proton</button><button class="btn alt" data-k="p-">− proton</button><button class="btn" data-k="n+">+ neutron</button><button class="btn alt" data-k="n-">− neutron</button>`);
+  let Z = 3, N = 4;
+  const STAB = { "1-0": 1, "1-1": 1, "1-2": 2, "2-1": 1, "2-2": 1, "3-3": 1, "3-4": 1, "4-5": 1, "4-6": 2, "5-5": 1, "5-6": 1, "6-6": 1, "6-7": 1, "6-8": 2, "7-7": 1, "7-8": 1, "8-8": 1, "8-9": 1, "8-10": 1, "9-10": 1, "10-10": 1, "10-11": 1, "10-12": 1 };
+  ctl.querySelectorAll("button").forEach((b) => b.onclick = () => { const k = b.dataset.k; if (k === "p+") Z = Math.min(10, Z + 1); if (k === "p-") Z = Math.max(1, Z - 1); if (k === "n+") N = Math.min(12, N + 1); if (k === "n-") N = Math.max(0, N - 1); });
+  let t = 0;
+  return bucla(P.c, (dt) => {
+    t += dt; const x = P.x; x.clearRect(0, 0, 640, 240);
+    const tot = Z + N, bile = [];
+    for (let i = 0; i < tot; i++) { const a = i * 2.39996, rr = 13 * Math.sqrt(i); bile.push([200 + rr * Math.cos(a), 120 + rr * Math.sin(a)]); }
+    // protonii și neutronii alternează cât se poate
+    let pz = Z, nn = N; bile.forEach(([a, b], i) => { const pr = (i % 2 === 0 && pz > 0) || nn === 0; if (pr) pz--; else nn--; sfera(x, a, b, 12, pr ? "#ff9b8f" : "#d6deea", pr ? "#c7362b" : "#7b8aa8"); if (pr) text(x, "+", a, b + 5, "#fff", "center", "800 14px Inter, sans-serif"); });
+    for (let i = 0; i < Z; i++) { const a = t * (0.8 + i * 0.07) + i * PI2 / Z, rx = 110 + (i % 3) * 26, ry = 60 + (i % 3) * 16; disc(x, 200 + rx * Math.cos(a), 120 + ry * Math.sin(a), 5, "#5aa8ff"); }
+    const s = SIMB[Z], k = STAB[Z + "-" + N];
+    text(x, String(Z + N), 470, 92, C.ink, "right", "700 22px 'Times New Roman', serif"); text(x, String(Z), 470, 150, C.ink, "right", "700 22px 'Times New Roman', serif");
+    text(x, s, 476, 140, C.ink, "left", "700 64px 'Times New Roman', serif");
+    r.e.textContent = (window.I18N ? window.I18N.t(NUME[Z]) : NUME[Z]) + " (" + s + ")"; r.z.textContent = Z; r.n.textContent = N; r.a.textContent = Z + N;
+    const st = k === 1 ? "izotop stabil" : k === 2 ? "izotop radioactiv" : "nu se întâlnește (prea instabil)";
+    r.s.textContent = window.I18N ? window.I18N.t(st) : st;
+  });
+};
+
+/* ---------- 3.7 Dezintegrări α și β pe diagrama N–Z ---------- */
+S.dezintegrare = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: dezintegrările α și β");
+  indemn(box, "Alege nucleul și aplică dezintegrări. Pe diagramă: α deplasează nucleul cu 2 în jos și 2 la stânga, β cu 1 în sus și 1 la stânga.");
+  const P = panza(box, 640, 300, "Drumul nucleului pe diagrama numărul de neutroni – numărul de protoni");
+  const ST = [["U", 92, 238], ["Th", 90, 232], ["Ra", 88, 226], ["Rn", 86, 222], ["Bi", 83, 210], ["Tl", 81, 210]];
+  const r = afisaj(box, [["x", "Nucleul"], ["z", "Z"], ["a", "A"], ["n", "N"], ["s", "Dezintegrări"]]);
+  const ctl = controale(box, `<label>Nucleul inițial <select class="inp" data-k="s">${ST.map((x, i) => `<option value="${i}">${x[0]}-${x[2]}</option>`).join("")}</select></label><button class="btn" data-k="a">Dezintegrare α</button><button class="btn" data-k="b">Dezintegrare β</button><button class="btn alt" data-k="r">Reia</button>`);
+  const SS = ctl.querySelector('[data-k="s"]'); let drum = [], na = 0, nb = 0;
+  const reset = () => { const [, z, a] = ST[+SS.value]; drum = [[z, a]]; na = 0; nb = 0; };
+  reset(); SS.onchange = reset; ctl.querySelector('[data-k="r"]').onclick = reset;
+  ctl.querySelector('[data-k="a"]').onclick = () => { const [z, a] = drum[drum.length - 1]; if (z > 78 && drum.length < 18) { drum.push([z - 2, a - 4]); na++; } };
+  ctl.querySelector('[data-k="b"]').onclick = () => { const [z, a] = drum[drum.length - 1]; if (z < 92 && drum.length < 18) { drum.push([z + 1, a]); nb++; } };
+  return bucla(P.c, () => {
+    const x = P.x; x.clearRect(0, 0, 640, 300);
+    const N0 = 118, Z0 = 76, X = (n) => 70 + (n - N0) * 18, Y = (z) => 260 - (z - Z0) * 14;
+    for (let n = N0; n <= 148; n += 2) { linie(x, X(n), 40, X(n), 260, C.line, 1); if (n % 4 === 0) text(x, String(n), X(n), 280, C.muted, "center", "600 11px Inter, sans-serif"); }
+    for (let z = Z0; z <= 92; z += 1) { linie(x, 70, Y(z), 610, Y(z), z % 2 ? "rgba(190,210,255,.1)" : C.line, 1); if (z % 2 === 0) text(x, String(z), 60, Y(z) + 4, C.muted, "right", "600 11px Inter, sans-serif"); }
+    text(x, "N", 620, 280, C.muted, "center", "italic 700 15px 'Times New Roman', serif"); text(x, "Z", 40, 32, C.muted, "center", "italic 700 15px 'Times New Roman', serif");
+    for (let i = 1; i < drum.length; i++) { const [z1, a1] = drum[i - 1], [z2, a2] = drum[i]; sageata(x, X(a1 - z1), Y(z1), X(a2 - z2), Y(z2), z2 < z1 ? "#ff9a4d" : "#5ad1ef", 3); }
+    const [z, a] = drum[drum.length - 1];
+    drum.forEach(([zz, aa], i) => disc(x, X(aa - zz), Y(zz), i === drum.length - 1 ? 7 : 4, i === drum.length - 1 ? "#5fe39a" : "#e8f0ff"));
+    text(x, SIMB[z] + "-" + a, X(a - z) + 10, Y(z) - 10, C.ink, "left", "700 14px Inter, sans-serif");
+    text(x, "α", 520, 30, "#ff9a4d", "left", "700 16px Inter, sans-serif"); text(x, "β", 560, 30, "#5ad1ef", "left", "700 16px Inter, sans-serif");
+    r.x.textContent = SIMB[z] + "-" + a; r.z.textContent = z; r.a.textContent = a; r.n.textContent = a - z; r.s.textContent = na + " α, " + nb + " β";
+  });
+};
+
+/* ---------- 3.8 Reacția în lanț ---------- */
+S.lant = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: reacția în lanț");
+  indemn(box, "Trimite un neutron în uraniu. Coboară sau ridică barele de control și urmărește dacă reacția crește, rămâne constantă sau se stinge.");
+  const P = panza(box, 640, 300, "Neutronii provoacă fisiunea nucleelor de uraniu și eliberează noi neutroni");
+  const r = afisaj(box, [["f", "Fisiuni"], ["n", "Neutroni în mișcare"], ["k", "Regimul"]]);
+  const ctl = controale(box, `${rng("b", "Barele de control (absorbție, %)", 0, 90, 5, 40)}<button class="btn" data-k="go">Trimite un neutron</button><button class="btn alt" data-k="r">Reia</button>`);
+  const SB = ctl.querySelector('[data-k="b"]');
+  let U = [], N = [], fis = 0, hist = [];
+  const reset = () => { U = []; for (let i = 0; i < 14; i++) for (let j = 0; j < 8; j++) U.push({ x: 40 + i * 42 + (j % 2) * 21, y: 30 + j * 34, f: 0 }); N = []; fis = 0; hist = []; };
+  reset(); ctl.querySelector('[data-k="r"]').onclick = reset;
+  ctl.querySelector('[data-k="go"]').onclick = () => N.push({ x: 4, y: 150, vx: 160, vy: (Math.random() - 0.5) * 40, t: 0 });
+  let tick = 0;
+  return bucla(P.c, (dt) => {
+    const ab = +SB.value / 100; ctl.querySelector('[data-v="b"]').textContent = SB.value;
+    const noi = [];
+    N = N.filter((n) => {
+      n.x += n.vx * dt; n.y += n.vy * dt; n.t += dt;
+      if (n.x < 0 || n.x > 640 || n.y < 0 || n.y > 300) return false;
+      if (Math.random() < ab * dt * 1.6) return false;                     // absorbit de barele de control
+      const u = U.find((q) => !q.f && Math.hypot(q.x - n.x, q.y - n.y) < 9);
+      if (u) { u.f = 1; fis++; const k = Math.random() < 0.5 ? 2 : 3; for (let i = 0; i < k; i++) { const a = Math.random() * PI2; noi.push({ x: u.x, y: u.y, vx: 150 * Math.cos(a), vy: 150 * Math.sin(a), t: 0 }); } return false; }
+      return true;
+    });
+    N.push(...noi); if (N.length > 400) N.length = 400;
+    tick += dt; if (tick > 0.25) { tick = 0; hist.push(N.length); if (hist.length > 8) hist.shift(); }
+    const x = P.x; x.clearRect(0, 0, 640, 300);
+    for (let i = 0; i < 6; i++) { const h = 300 * ab; x.fillStyle = "rgba(142,163,196,.25)"; x.fillRect(66 + i * 100, 0, 8, h); }
+    for (const u of U) { if (u.f) { disc(x, u.x - 4, u.y, 4, "rgba(255,154,77,.45)"); disc(x, u.x + 4, u.y, 4, "rgba(255,154,77,.45)"); } else sfera(x, u.x, u.y, 8, "#9fd0ff", "#1d5fd0"); }
+    for (const n of N) disc(x, n.x, n.y, 3, "#ffd166");
+    r.f.textContent = fis; r.n.textContent = N.length;
+    const h0 = hist[0] || 0, h1 = hist[hist.length - 1] || 0;
+    const reg = N.length === 0 ? (fis ? "reacția s-a stins" : "—") : h1 > h0 * 1.3 + 2 ? "reacția crește" : h1 < h0 * 0.7 ? "reacția scade" : "aproape constantă";
+    r.k.textContent = window.I18N ? window.I18N.t(reg) : reg;
+  });
+};
+
+/* ---------- 3.9 Fuziunea: temperatura învinge respingerea ---------- */
+S.fuziune = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: fuziunea deuteriului cu tritiul (model simplificat)");
+  indemn(box, "Alege temperatura și ciocnește nucleele. La temperatură mică ele se resping, la temperatură mare se unesc.");
+  const P = panza(box, 640, 220, "Un nucleu de deuteriu și unul de tritiu se apropie unul de altul");
+  const r = afisaj(box, [["T", "Temperatura"], ["d", "Cea mai mică distanță"], ["e", "Rezultatul"]]);
+  const ctl = controale(box, `${rng("T", "Temperatura, milioane de grade", 1, 150, 1, 20)}<button class="btn" data-k="go">Ciocnește nucleele</button>`);
+  const ST = ctl.querySelector('[data-k="T"]');
+  let s = null, rez = "—", dmin = null;
+  ctl.querySelector('[data-k="go"]').onclick = () => { const T = +ST.value; s = { a: 60, b: 580, v: 40 + T * 2.2, fuz: false, t: 0, T }; dmin = 520; rez = "—"; };
+  const nuc = (x, cx, l) => l.forEach(([a, b, p]) => sfera(x, cx + a, 110 + b, 9, p ? "#ff9b8f" : "#d6deea", p ? "#c7362b" : "#7b8aa8"));
+  return bucla(P.c, (dt) => {
+    const T = +ST.value; ctl.querySelector('[data-v="T"]').textContent = T;
+    const x = P.x; x.clearRect(0, 0, 640, 220);
+    if (s && !s.fuz) {
+      const d = s.b - s.a, Fr = 3.2e6 / (d * d);                     // respingerea crește când nucleele se apropie
+      s.v -= Fr * dt; s.a += s.v * dt / 2; s.b -= s.v * dt / 2; dmin = Math.min(dmin, d);
+      if (d < 26) { s.fuz = true; rez = "fuziune: heliu + neutron"; }
+      if (s.v < 0 && d > 520) { rez = "nucleele s-au respins"; s = null; }
+    }
+    if (s && s.fuz) {
+      s.t += dt; const k = s.t * 160, m = (s.a + s.b) / 2;
+      if (s.t < 0.35) { x.fillStyle = `rgba(255,209,102,${0.8 - s.t * 2})`; x.beginPath(); x.arc(m, 110, 20 + s.t * 120, 0, PI2); x.fill(); }
+      nuc(x, m - k * 0.4, [[-8, -8, 1], [8, -8, 0], [-8, 8, 0], [8, 8, 1]]); sfera(x, m + k * 1.6, 110, 9, "#d6deea", "#7b8aa8");
+      text(x, "He", m - k * 0.4, 146, C.ink, "center", "700 13px Inter, sans-serif"); text(x, "n", m + k * 1.6, 134, C.ink, "center", "700 13px Inter, sans-serif");
+      if (m + k * 1.6 > 700) s = null;
+    } else if (s) {
+      nuc(x, s.a, [[-8, 0, 1], [8, 0, 0]]); nuc(x, s.b, [[-8, -6, 1], [8, -6, 0], [0, 9, 0]]);
+      text(x, "D", s.a, 146, C.ink, "center", "700 13px Inter, sans-serif"); text(x, "T", s.b, 146, C.ink, "center", "700 13px Inter, sans-serif");
+    } else { nuc(x, 60, [[-8, 0, 1], [8, 0, 0]]); nuc(x, 580, [[-8, -6, 1], [8, -6, 0], [0, 9, 0]]); }
+    text(x, "distanța la care acționează forțele nucleare", 320, 205, C.muted, "center", "600 12px Inter, sans-serif"); linie(x, 307, 188, 333, 188, C.ok, 3);
+    r.T.textContent = T + " · 10⁶ °C"; r.d.textContent = dmin == null ? "—" : fx(Math.max(0, dmin) / 26, 1) + " × " + (window.I18N ? window.I18N.t("raza de acțiune") : "raza de acțiune");
+    r.e.textContent = window.I18N ? window.I18N.t(rez) : rez;
+  });
+};
+
+/* ---------- 3.10 Doza de radiație: distanța, ecranul, timpul ---------- */
+S.doza = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: cum micșorăm doza de radiație");
+  indemn(box, "Schimbă distanța până la sursă, adăpostul și timpul petrecut. Valorile sunt orientative, pentru o sursă γ.");
+  const P = panza(box, 640, 200, "Un om la o anumită distanță de o sursă de radiație, cu sau fără adăpost");
+  const r = afisaj(box, [["h", "Doza pe oră"], ["D", "Doza în timpul ales"], ["c", "Față de limita anuală (5 mSv)"]]);
+  const AD = [["fără adăpost", 1], ["casă de lemn (de 7 ori mai puțin)", 7], ["casă de piatră (de 30 de ori mai puțin)", 30], ["subsol (de 50 de ori mai puțin)", 50]];
+  const ctl = controale(box, `${rng("r", "Distanța, m", 1, 10, 0.5, 2)}${rng("t", "Timpul, ore", 0.5, 12, 0.5, 2)}<label>Adăpostul <select class="inp" data-k="a">${AD.map((x, i) => `<option value="${i}">${x[0]}</option>`).join("")}</select></label>`);
+  const SR = ctl.querySelector('[data-k="r"]'), STm = ctl.querySelector('[data-k="t"]'), SA = ctl.querySelector('[data-k="a"]');
+  let t = 0;
+  return bucla(P.c, (dt) => {
+    t += dt;
+    const d = +SR.value, ore = +STm.value, f = AD[+SA.value][1], h = 2 / (d * d) / f, D = h * ore;   // mSv pe oră la 1 m: 2
+    ctl.querySelector('[data-v="r"]').textContent = fx(d, 1); ctl.querySelector('[data-v="t"]').textContent = fx(ore, 1);
+    const x = P.x; x.clearRect(0, 0, 640, 200);
+    const sx = 50, px = 50 + d * 52;
+    sfera(x, sx, 100, 14, "#fff3b0", "#f59e0b");
+    for (let k = 0; k < 14; k++) { const a = k * PI2 / 14 + t * 0.3, len = 20 + ((t * 80 + k * 17) % 90); linie(x, sx + 18 * Math.cos(a), 100 + 18 * Math.sin(a), sx + len * Math.cos(a), 100 + len * Math.sin(a), "rgba(255,209,102,.35)", 2); }
+    if (f > 1) { x.fillStyle = "rgba(142,163,196,.35)"; x.fillRect(px - 34, 50, 10 + Math.log(f) * 3, 110); }
+    disc(x, px, 70, 9, C.ink); linie(x, px, 79, px, 120, C.ink, 4); linie(x, px, 120, px - 10, 150, C.ink, 4); linie(x, px, 120, px + 10, 150, C.ink, 4); linie(x, px - 14, 92, px + 14, 92, C.ink, 4);
+    linie(x, sx, 175, px, 175, C.muted, 1.5); text(x, fx(d, 1) + " m", (sx + px) / 2, 192, C.muted, "center", "600 12px Inter, sans-serif");
+    const bar = Math.min(1, D / 5); x.fillStyle = C.line; x.fillRect(580, 30, 26, 140); x.fillStyle = D > 5 ? C.bad : C.ok; x.fillRect(580, 170 - 140 * bar, 26, 140 * bar); text(x, "5 mSv", 593, 22, C.muted, "center", "600 11px Inter, sans-serif");
+    r.h.textContent = fmt(h, 3) + " mSv"; r.D.textContent = fmt(D, 3) + " mSv";
+    r.c.textContent = fmt(D / 5 * 100, 1) + " %";
+  });
+};
+
+/* desenele cardurilor temelor din capitolul III */
+const ARTA3 = S.arta;
+S.arta = (c, tip, k) => {
+  if (!["lumina", "spectru", "radio", "atom", "nucleu", "radiatii", "fisiune", "fuziune", "protectie"].includes(tip)) return ARTA3(c, tip, k);
+  ARTA3(c, "__fundal", k);                                  // fundalul cu grilă (ramura implicită desenează pendulul, o acoperim)
+  const W = 320, H = 180, x = c.getContext("2d"); x.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#0d2238"); g.addColorStop(1, "#071526"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = "rgba(255,255,255,.05)"; x.lineWidth = 1; for (let i = 0; i < W; i += 20) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, H); x.stroke(); } for (let j = 0; j < H; j += 20) { x.beginPath(); x.moveTo(0, j); x.lineTo(W, j); x.stroke(); }
+  const sl = "rgba(232,240,255,.3)", cy = "#7ee0f5", or = "#ffb066", ve = "#5fe39a";
+  if (tip === "lumina") { pamant(x, 50, 90, 26); sfera(x, 280, 90, 30, "#fff3b0", "#f59e0b"); linie(x, 80, 90, 246, 90, "#ffd166", 3, true); text(x, "c", 160, 78, "#fff", "center", "italic 700 18px 'Times New Roman', serif"); }
+  else if (tip === "spectru") { for (let i = 0; i < 280; i++) { const l = Math.pow(10, -2 - i / 280 * 10); x.fillStyle = domeniu(l) === "lumină vizibilă" ? culoareLambda(l) : `hsl(${220 + i / 4},45%,${30 + i / 20}%)`; x.fillRect(20 + i, 70, 1, 40); } x.strokeStyle = cy; x.lineWidth = 2; x.beginPath(); for (let i = 0; i <= 280; i += 2) { const y = 40 - 14 * Math.sin(0.0008 * i * i); i ? x.lineTo(20 + i, y) : x.moveTo(20, y); } x.stroke(); }
+  else if (tip === "radio") { sfera(x, 160, 300, 170, "#3b82f6", "#0b3d73"); x.strokeStyle = "rgba(126,224,245,.3)"; x.lineWidth = 12; x.beginPath(); x.arc(160, 300, 260, -2.3, -0.84); x.stroke(); linie(x, 160, 130, 160, 108, "#fff", 3); [16, 28, 40].forEach((rr) => { x.strokeStyle = or; x.lineWidth = 2; x.beginPath(); x.arc(160, 112, rr, -2.4, -0.7); x.stroke(); }); }
+  else if (tip === "atom") { [0, 1, 2].forEach((i) => { x.strokeStyle = sl; x.lineWidth = 1.5; x.beginPath(); x.ellipse(160, 90, 110, 34, i * Math.PI / 3, 0, PI2); x.stroke(); }); disc(x, 160, 90, 7, "#ff7a6b"); disc(x, 268, 84, 5, cy); disc(x, 110, 140, 5, cy); disc(x, 190, 30, 5, cy); }
+  else if (tip === "nucleu") { [[-12, -10, 1], [10, -12, 0], [0, 6, 1], [-18, 12, 0], [18, 10, 1], [4, 26, 0], [-8, -28, 0]].forEach(([a, b, p]) => sfera(x, 160 + a * 1.4, 92 + b * 1.4, 13, p ? "#ff9b8f" : "#d6deea", p ? "#c7362b" : "#7b8aa8")); }
+  else if (tip === "radiatii") { x.fillStyle = "#7b8aa8"; x.fillRect(130, 140, 60, 30); linie(x, 160, 140, 160, 22, "#ffd166", 3); x.strokeStyle = or; x.lineWidth = 3; x.beginPath(); x.moveTo(160, 140); x.quadraticCurveTo(155, 70, 112, 26); x.stroke(); x.strokeStyle = cy; x.beginPath(); x.moveTo(160, 140); x.quadraticCurveTo(170, 70, 250, 50); x.stroke(); text(x, "α", 100, 30, or, "center", "700 18px Inter, sans-serif"); text(x, "β", 264, 52, cy, "center", "700 18px Inter, sans-serif"); text(x, "γ", 176, 30, "#ffd166", "center", "700 18px Inter, sans-serif"); }
+  else if (tip === "fisiune") { disc(x, 30, 90, 6, "#d6deea"); linie(x, 40, 90, 90, 90, sl, 2); sfera(x, 120, 90, 26, "#9fd0ff", "#1d5fd0"); sfera(x, 230, 50, 18, "#ff9b8f", "#c7362b"); sfera(x, 230, 132, 16, "#ff9b8f", "#c7362b"); [[290, 80], [296, 100], [284, 120]].forEach(([a, b]) => disc(x, a, b, 5, "#d6deea")); }
+  else if (tip === "fuziune") { sfera(x, 160, 90, 44, "#fff3b0", "#f59e0b"); sfera(x, 80, 60, 10, "#ff9b8f", "#c7362b"); sfera(x, 80, 120, 10, "#ff9b8f", "#c7362b"); linie(x, 92, 64, 120, 78, sl, 2); linie(x, 92, 116, 120, 102, sl, 2); disc(x, 262, 90, 6, "#d6deea"); }
+  else if (tip === "protectie") { disc(x, 40, 90, 12, "#ffd166"); x.fillStyle = "#f3efe0"; x.fillRect(110, 30, 5, 120); x.fillStyle = "#c9d1dc"; x.fillRect(180, 30, 10, 120); x.fillStyle = "#55607a"; x.fillRect(250, 30, 28, 120); linie(x, 52, 60, 108, 60, or, 3); linie(x, 52, 90, 178, 90, cy, 3); linie(x, 52, 120, 248, 120, ve, 3); }
+  return null;
+};
+
 window.SIMS = S;
 }

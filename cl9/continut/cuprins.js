@@ -35,18 +35,22 @@ window.MANUAL = {
         { id: "c2-rezumat", titlu: "Rezumatul capitolului", p: 73 },
         { id: "c2-evaluare", titlu: "Evaluare sumativă", p: 74 }
       ] },
-    { nr: "III", id: "c3", titlu: "Unde electromagnetice. Interacțiuni nucleare", gata: false,
+    { nr: "III", id: "c3", titlu: "Unde electromagnetice. Interacțiuni nucleare", gata: true,
       teme: [
-        { nr: "3.1", titlu: "Undele electromagnetice. Viteza de propagare. Undele luminoase" },
-        { nr: "3.2", titlu: "Determinarea vitezei luminii" },
-        { nr: "3.3", titlu: "Clasificarea și proprietățile undelor electromagnetice" },
-        { nr: "3.4", titlu: "Undele radio" },
-        { nr: "3.5", titlu: "Modelul planetar al atomului" },
-        { nr: "3.6", titlu: "Nucleul atomic. Constituenții nucleului. Forțe nucleare" },
-        { nr: "3.7", titlu: "Radioactivitatea. Radiații nucleare" },
-        { nr: "3.8", titlu: "Fisiunea nucleelor de uraniu. Energetica atomică" },
-        { nr: "3.9", titlu: "Reacții termonucleare. Energetica termonucleară" },
-        { nr: "3.10", titlu: "Acțiunea radiațiilor nucleare asupra organismelor vii. Protecția contra radiației" }
+        { id: "3-1", nr: "3.1", titlu: "Undele electromagnetice. Viteza de propagare. Undele luminoase", p: 76 },
+        { id: "3-2", nr: "3.2", titlu: "Determinarea vitezei luminii", p: 80 },
+        { id: "3-3", nr: "3.3", titlu: "Clasificarea și proprietățile undelor electromagnetice", p: 83 },
+        { id: "3-4", nr: "3.4", titlu: "Undele radio", p: 86 },
+        { id: "3-5", nr: "3.5", titlu: "Modelul planetar al atomului", p: 88 },
+        { id: "3-6", nr: "3.6", titlu: "Nucleul atomic. Constituenții nucleului. Forțe nucleare", p: 91 },
+        { id: "3-7", nr: "3.7", titlu: "Radioactivitatea. Radiații nucleare", p: 95 },
+        { id: "3-8", nr: "3.8", titlu: "Fisiunea nucleelor de uraniu. Energetica atomică", p: 99 },
+        { id: "3-9", nr: "3.9", titlu: "Reacții termonucleare. Energetica termonucleară", p: 103 },
+        { id: "3-10", nr: "3.10", titlu: "Acțiunea radiațiilor nucleare asupra organismelor vii. Protecția contra radiației", p: 106 }
+      ],
+      extra: [
+        { id: "c3-rezumat", titlu: "Rezumatul capitolului", p: 109 },
+        { id: "c3-evaluare", titlu: "Evaluare sumativă", p: 110 }
       ] }
   ],
   teme: {},      /* conținutul temelor, completat de continut/capN.js */

@@ -93,7 +93,7 @@ function porneste(el, nume, extra) {      // pornește o simulare din sims.js
 const CAP = {
   c1: { k: "#d97706", g: "linear-gradient(140deg,#f59e0b,#d97706)", arta: ["optica"] },
   c2: { k: "#0d9488", g: "linear-gradient(140deg,#22c55e,#0d9488)", arta: ["newton", "solar", "campg", "coulomb", "campe", "conductoare", "lorentz", "magnetosfera", "em"], extra: ["rezumat", "evaluare"] },
-  c3: { k: "#1d5fd0", g: "linear-gradient(140deg,#16b0d4,#1d5fd0)", arta: ["nuclear"] }
+  c3: { k: "#1d5fd0", g: "linear-gradient(140deg,#16b0d4,#1d5fd0)", arta: ["em", "lumina", "spectru", "radio", "atom", "nucleu", "radiatii", "fisiune", "fuziune", "protectie"], extra: ["rezumat", "evaluare"] }
 };
 /* Capitolul din care face parte o pagină (rezumat, evaluare, lucrare) și pagina din manual */
 const capPag = (h) => M.capitole.find((c) => [...(c.extra || []), ...c.teme.filter((t) => t.pg).map((t) => ({ id: t.pg }))].some((x) => x.id === h)) || M.capitole.find((c) => c.gata) || M.capitole[0];
@@ -519,7 +519,7 @@ function paginaRezumat(h, p) {
     <div class="exniv">${[["usor", "Ușor", "var(--teal)"], ["mediu", "Mediu", "var(--blue)"], ["avansat", "Avansat", "var(--orange)"]].map(([k, t, c]) => `<div class="exniv-c"><h3><span class="lbl" style="background:${c}">${t}</span></h3>${p.exemple.filter((x) => x.niv === k).map((x, j) => `<div class="card exr"><p><b>Problema ${j + 1}.</b> ${x.text}</p><button type="button" class="btn alt sm exr-b" aria-expanded="false">Arată rezolvarea</button><div class="exr-r" hidden>${rezHTML(x.rez)}</div></div>`).join("")}</div>`).join("")}</div>` : ""}
     <div class="sh"><div><div class="kick">Autoevaluare</div><h2>Ce știu să fac</h2><p>Bifează ce poți face acum. Ce rămâne nebifat recitește în tema respectivă.</p></div></div>
     <div>${p.obiective.map((o, j) => `<label class="check"><input type="checkbox" data-j="${j}" ${ch[j] ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}</div>
-    ${RS()[cp.id] ? `<div class="sh"><div><div class="kick">Online</div><h2>Recapitulare cu jocuri și video</h2><p>Lecția video de rezolvare a problemelor și jocurile de sistematizare pentru tot capitolul.</p></div></div>${resurseTeorie(RS()[cp.id])}<div style="margin-top:14px">${resurseJocuri(RS()[cp.id])}</div>` : ""}
+    ${RS()[cp.id] ? `<div class="sh"><div><div class="kick">Online</div><h2>${RS()[cp.id].video.length ? "Recapitulare cu jocuri și video" : "Recapitulare cu jocuri"}</h2><p>${RS()[cp.id].video.length ? "Lecția video de rezolvare a problemelor și jocurile de sistematizare pentru tot capitolul." : "Fișa și jocurile de sistematizare pentru tot capitolul."}</p></div></div>${resurseTeorie(RS()[cp.id])}<div style="margin-top:14px">${resurseJocuri(RS()[cp.id])}</div>` : ""}
     <div class="navb">${ult ? `<a class="btn alt" href="#tema-${ult.id}">← ${ult.nr} ${esc(ult.titlu.split(".")[0])}</a>` : "<span></span>"}${evx ? `<a class="btn primary" href="#${evx.id}">Treci la evaluarea sumativă →</a>` : ""}</div>
   </div>`;
   leagaNav();
@@ -738,7 +738,42 @@ const EX_RO = {
   conductoare: (I1, I2, l, r) => `Două conductoare rectilinii paralele, cu lungimea de ${l}, se află în vid la distanța de ${r} unul de altul și sunt parcurse de curenții de ${I1} și ${I2}. Determină inducția câmpului magnetic creat de primul conductor în locul unde se află al doilea și forța de interacțiune dintre conductoare.`,
   lorentz: (v, B, E) => `Un proton se mișcă cu viteza de ${v} perpendicular pe liniile unui câmp magnetic uniform cu inducția de ${B}. a) Ce forță acționează asupra protonului? b) Ce forță ar acționa asupra lui într-un câmp electric cu intensitatea de ${E}? (e = 1,6·10<sup>−19</sup>&nbsp;C)`,
   scade: (n) => `La ce înălțime deasupra suprafeței Pământului intensitatea câmpului gravitațional este de ${n} ori mai mică decât la suprafață? Cât este intensitatea câmpului la această înălțime? (R = 6400&nbsp;km, g = 9,8&nbsp;N/kg)`,
-  scadePas: (n, k) => `Intensitatea scade de ${n} ori, deci distanța până la centru crește de ${k} ori:`
+  scadePas: (n, k) => `Intensitatea scade de ${n} ori, deci distanța până la centru crește de ${k} ori:`,
+  /* Capitolul III */
+  C3: {
+    COMP: [
+      ["Câmpul electromagnetic care se propagă în spațiu se numește ___ electromagnetică.", ["undă", "unda"]],
+      ["Radiația cu lungimea de undă mai mică decât a luminii violete se numește radiație ___ .", ["ultravioletă", "ultravioleta", "UV"]],
+      ["Nucleul de uraniu-235 fisionează eficient sub acțiunea neutronilor ___ .", ["lenți", "lenti"]],
+      ["Particulele care formează nucleul atomic se numesc ___ .", ["nucleoni"]],
+      ["Atomii aceluiași element cu număr diferit de neutroni se numesc ___ .", ["izotopi"]],
+      ["Radiația α este un flux de nuclee de ___ .", ["heliu"]],
+      ["Unirea nucleelor ușoare într-un nucleu mai greu se numește ___ .", ["fuziune", "fuziunea", "reacție termonucleară"]],
+      ["Instrumentul care măsoară doza de radiație se numește ___ .", ["dozimetru", "dozimetrul"]],
+      ["Unitatea de măsură a frecvenței în SI este ___ .", ["hertz", "hertzul", "Hz"]]
+    ],
+    AF: [
+      ["Undele electromagnetice sunt unde transversale.", true],
+      ["Undele electromagnetice nu se pot propaga în vid.", false],
+      ["În vid toate undele electromagnetice au aceeași viteză.", true],
+      ["Razele gama au lungimea de undă mai mare decât undele radio.", false],
+      ["Undele radio cu lungimea mai mică de 10 m trec prin ionosferă.", true],
+      ["Neutronul are sarcină electrică pozitivă.", false],
+      ["La dezintegrarea β numărul de masă al nucleului nu se schimbă.", true],
+      ["La dezintegrarea α numărul de ordine al nucleului crește cu 2.", false],
+      ["Barele de control ale reactorului absorb neutronii.", true],
+      ["Energia ce revine unui nucleon este mai mare la fuziune decât la fisiune.", true]
+    ],
+    UNIT: { lam: "Lungimea de undă", nu: "Frecvența", D: "Doza de radiație absorbită", Ab: "Doza biologică efectivă", c: "Viteza luminii", Tu: "Perioada" },
+    statie: (l) => `O stație de emisie funcționează pe lungimea de undă de ${l}. Determină frecvența și perioada oscilațiilor din undă.`,
+    frecv: (f) => `Un post de radio emite pe frecvența de ${f}. Determină lungimea de undă și perioada oscilațiilor din undă.`,
+    semnal: (r) => `Un semnal radio este trimis spre o sondă spațială aflată la ${r} de Pământ. În cât timp ajunge semnalul la sondă?`,
+    nucleu: (x) => `Determină numărul de nucleoni, de protoni și de neutroni din nucleul ${x}.`,
+    dezint: (x, a, b) => `Nucleul ${x} suferă ${a} dezintegrări α și ${b} dezintegrări β. Determină numărul de ordine și numărul de masă al nucleului obținut.`,
+    doza: (m, E, k) => `Un om cu masa de ${m} a absorbit energia de ${E} din radiație cu factorul de calitate k = ${k}. Determină doza absorbită și doza biologică efectivă.`,
+    rNuc: "nucleoni", rPro: "protoni", rNeu: "neutroni",
+    pasA: (a, b) => `după ${a} dezintegrări α și ${b} dezintegrări β:`
+  }
 };
 const EX = Object.assign({}, EX_RO, (window.I18N && window.I18N.exersare) || {});
 const AFL = { ru: ["В", "Н"], en: ["T", "F"] }[LB] || ["A", "F"];             // adevărat / fals, prescurtat
@@ -748,7 +783,8 @@ const pw = (x) => { let e = Math.floor(Math.log10(Math.abs(x))), m = x / Math.po
 const sp = (e) => `·10<sup>${e < 0 ? "−" + -e : e}</sup>`;
 const SC = (x, u, d = 2) => { const [m, e] = pw(x); return `${nb(m, d)}${sp(e)}&nbsp;${un(u)}`; };
 const SCm = (m, e, u) => `${nb(m, 2)}${sp(e)}&nbsp;${un(u)}`;
-function genereazaExersare() {
+function genereazaExersare(h) {
+  if (capPag(h).id === "c3") return genereazaExersare3();
   const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8);
   const UNIT = [["F", "N"], ["gam", "N·m²/kg²"], ["Gam", "N/kg"], ["q", "C"], ["kc", "N·m²/C²"], ["E", "N/C"], ["B", "T"], ["mu0", "N/A²"]].map(([k, u]) => [`${EX.UNIT[k]} ${q(k)}`, un(u)]);
   const itemi = [];
@@ -824,8 +860,75 @@ function genereazaExersare() {
   [G0, ...amesteca(G).slice(0, 3)].forEach((g) => { const x = g(); x.cer.forEach((c) => { c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });
   return itemi;
 }
+/* Exersarea pentru capitolul III: unde electromagnetice și fizica nucleului */
+function genereazaExersare3() {
+  const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8), X = EX.C3;
+  const nuc = (A, Z, S) => `<span class="nuc"><span><sup>${A}</sup><sub>${Z}</sub></span>${S}</span>`;
+  const UNIT = [["lam", "m"], ["nu", "Hz"], ["D", "Gy"], ["Ab", "Sv"], ["c", "m/s"], ["Tu", "s"]].map(([k, u]) => [`${X.UNIT[k]} ${q(k)}`, un(u)]);
+  const itemi = [];
+  itemi.push({ id: id(), pct: 3, tip: "multicomp", text: EX.tComp, rand: amesteca(X.COMP).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const u4 = amesteca(UNIT).slice(0, 4), dr = amesteca(u4.map((x) => x[1]));
+  itemi.push({ id: id(), pct: 4, tip: "pot", text: EX.tPot, st: u4.map((x) => x[0]), dr, c: u4.map((x) => dr.indexOf(x[1])) });
+  itemi.push({ id: id(), pct: 3, tip: "multiaf", text: EX.tAf, rand: amesteca(X.AF).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const Ch = `3${sp(8)}&nbsp;${un("m/s")}`, ex = (c) => Object.assign(c, { tol: 1e-6 });
+  const cer = (l, x, u, p) => { const [m, e] = pw(x); return { l, u: `${sp(e)} ${u}`, v: m, p }; };
+  const NUC = [["Be", 4, 9], ["O", 8, 17], ["Na", 11, 23], ["Al", 13, 27], ["Fe", 26, 56], ["Cu", 29, 64], ["Ag", 47, 108], ["Au", 79, 197], ["Po", 84, 210], ["Ra", 88, 226], ["U", 92, 235], ["U", 92, 238]];
+  const G = [
+    () => {                                             // stația de emisie: λ → ν, T
+      const l = alege([150, 200, 250, 300, 400, 500, 600]), nu = 3e8 / l, T = 1 / nu;
+      return { text: X.statie(U(l, "m")), pct: 4,
+        cer: [{ l: q("nu"), u: un("MHz"), v: nu / 1e6, p: 2 }, cer(q("Tu"), T, un("s"), 2)],
+        rez: { seDa: [`${q("lam")} = ${U(l, "m")}`, `${q("c")} = ${Ch}`], si: [EX.siOk],
+          pasi: [`${q("nu")} = ${fr(q("c"), q("lam"))}; &nbsp; ${q("nu")} = ${fr(`3${sp(8)}`, nb(l))} = ${SC(nu, "Hz")} = ${U(nu / 1e6, "MHz")}`, `${q("Tu")} = ${fr("1", q("nu"))}; &nbsp; ${q("Tu")} = ${fr("1", SC(nu, "Hz").replace(/&nbsp;.*$/, ""))} ≈ ${SC(T, "s")}`],
+          r: `${q("nu")} = ${U(nu / 1e6, "MHz")}; ${q("Tu")} ≈ ${SC(T, "s")}` } };
+    },
+    () => {                                             // post de radio: ν → λ, T
+      const f = alege([60, 75, 90, 100, 120, 150]), nu = f * 1e6, l = 3e8 / nu, T = 1 / nu;
+      return { text: X.frecv(U(f, "MHz")), pct: 4,
+        cer: [{ l: q("lam"), u: un("m"), v: l, p: 2 }, cer(q("Tu"), T, un("s"), 2)],
+        rez: { seDa: [`${q("nu")} = ${U(f, "MHz")}`, `${q("c")} = ${Ch}`], si: [`${q("nu")} = ${SC(nu, "Hz")}`],
+          pasi: [`${q("lam")} = ${fr(q("c"), q("nu"))}; &nbsp; ${q("lam")} = ${fr(`3${sp(8)}`, SC(nu, "Hz").replace(/&nbsp;.*$/, ""))} = ${U(l, "m")}`, `${q("Tu")} = ${fr("1", q("nu"))} ≈ ${SC(T, "s")}`],
+          r: `${q("lam")} = ${U(l, "m")}; ${q("Tu")} ≈ ${SC(T, "s")}` } };
+    },
+    () => {                                             // timpul de propagare a semnalului
+      const r = alege([384, 1500, 9000, 45000, 78000]) * 1000, t = r / 3e5;
+      return { text: X.semnal(U(r, "km")), pct: 3,
+        cer: [{ l: q("t"), u: un("s"), v: t, p: 3 }],
+        rez: { seDa: [`${q("r")} = ${U(r, "km")}`, `${q("c")} = ${U(300000, "km/s")}`], si: [EX.siOk],
+          pasi: [`${q("t")} = ${fr(q("r"), q("c"))}; &nbsp; ${q("t")} = ${fr(U(r, "km"), U(300000, "km/s"))} = ${U(t, "s")}`],
+          r: `${q("t")} = ${U(t, "s")}` } };
+    },
+    () => {                                             // compoziția nucleului
+      const [S, Z, A] = alege(NUC), N = A - Z;
+      return { text: X.nucleu(nuc(A, Z, S)), pct: 3,
+        cer: [ex({ l: q("A"), u: "", v: A, p: 1 }), ex({ l: q("Z"), u: "", v: Z, p: 1 }), ex({ l: q("Nn"), u: "", v: N, p: 1 })],
+        rez: { seDa: [`${q("A")} = ${A}`, `${q("Z")} = ${Z}`], si: [EX.siOk],
+          pasi: [`${X.rNuc}: ${q("A")} = ${A}; ${X.rPro}: ${q("Z")} = ${Z}`, `${X.rNeu}: ${q("Nn")} = ${q("A")} − ${q("Z")} = ${A} − ${Z} = ${N}`],
+          r: `${A}; ${Z}; ${N}` } };
+    },
+    () => {                                             // dezintegrări α și β
+      const [S, Z, A] = alege([["U", 92, 238], ["Th", 90, 232], ["Ra", 88, 226], ["Rn", 86, 222], ["Bi", 83, 214], ["Tl", 81, 210]]), a = alege([1, 2, 3]), b = alege([1, 2, 3]);
+      const Z2 = Z - 2 * a + b, A2 = A - 4 * a;
+      return { text: X.dezint(nuc(A, Z, S), a, b), pct: 4,
+        cer: [ex({ l: q("Z"), u: "", v: Z2, p: 2 }), ex({ l: q("A"), u: "", v: A2, p: 2 })],
+        rez: { seDa: [`${nuc(A, Z, S)}`, `${a} α, ${b} β`], si: [EX.siOk],
+          pasi: [`${X.pasA(a, b)} ${q("Z")}′ = ${Z} − 2 × ${a} + ${b} = ${Z2}`, `${q("A")}′ = ${A} − 4 × ${a} = ${A2}`],
+          r: `${q("Z")}′ = ${Z2}; ${q("A")}′ = ${A2}` } };
+    },
+    () => {                                             // doza absorbită și doza biologică efectivă
+      const m = alege([50, 60, 70, 80]), Dm = alege([1, 2, 4, 5]) / 10000, E = Dm * m, k = alege([1, 1, 10, 20]), A = k * Dm;
+      return { text: X.doza(U(m, "kg"), U(E, "J", 4), k), pct: 4,
+        cer: [cer(q("D"), Dm, un("Gy"), 2), { l: q("Ab"), u: un("mSv"), v: A * 1000, p: 2 }],
+        rez: { seDa: [`${q("m")} = ${U(m, "kg")}`, `${q("Eab")} = ${U(E, "J", 4)}`, `${q("kf")} = ${k}`], si: [EX.siOk],
+          pasi: [`${q("D")} = ${fr(q("Eab"), q("m"))}; &nbsp; ${q("D")} = ${fr(U(E, "J", 4), U(m, "kg"))} = ${SC(Dm, "Gy")}`, `${q("Ab")} = ${q("kf")}${q("D")} = ${k} × ${SC(Dm, "Sv")} = ${U(A * 1000, "mSv", 2)}`],
+          r: `${q("D")} = ${SC(Dm, "Gy")}; ${q("Ab")} = ${U(A * 1000, "mSv", 2)}` } };
+    }
+  ];
+  amesteca(G).slice(0, 4).forEach((g) => { const x = g(); x.cer.forEach((c) => { if (c.u) c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });
+  return itemi;
+}
 function exersare(h, p) {
-  const itemi = window.__ultimExersare = genereazaExersare(), total = itemi.reduce((s, it) => s + it.pct, 0);
+  const itemi = window.__ultimExersare = genereazaExersare(h), total = itemi.reduce((s, it) => s + it.pct, 0);
   view.innerHTML = bandaSus({ crumb: crumbCap(h), nav: navSus(h), h1: `Exersare · <span class="gtext">${crumbCap(h)}</span>`,
     chips: `<span class="chip k">fără timp și fără notă</span><span class="chip">${itemi.length} itemi · ${total} puncte</span>`,
     p: "Exerciții de același tip ca în test, cu alte date la fiecare generare. Verifică fiecare item, apoi compară cu rezolvarea." }) + `

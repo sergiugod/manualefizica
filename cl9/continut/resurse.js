@@ -1,11 +1,11 @@
-/* Resurse externe pentru fiecare temă din Capitolul II „Interacțiuni prin câmpuri” (clasa a IX-a).
+/* Resurse externe pentru fiecare temă din capitolele II și III (clasa a IX-a).
    video  – lecții video de pe educatieonline.md (teoria): [titlu, pagina, id YouTube]
    phet   – simulări PhET (se deschid într-o filă nouă)
    fise   – fișa interactivă de pe educatieinteractiva.md
    jocuri – exercițiile-joc din fișă, cu etapa lecției pentru care sunt recomandate */
 (function () {
   const EO = "https://educatieonline.md/details?", EI = "https://educatieinteractiva.md/";
-  const PH = "https://phet.colorado.edu/";
+  const PH = "https://phet.colorado.edu/", YT = "https://www.youtube.com/watch?v=";
   window.RESURSE = {
     "2-1": {
       video: [
@@ -173,6 +173,172 @@
       jocuri: [
         ["sens", "completeaza-tabel", "Completează tabelele: interacțiuni prin câmpuri", EI + "completeaza-tabel/9831"],
         ["sens", "millionar", "Joc „Milionarul”: tot capitolul", EI + "millionar/10540"]
+      ]
+    },
+    "3-1": {
+      video: [
+        ["Câmpul electromagnetic. Undele electromagnetice. Viteza de propagare a undelor", YT + "GrOuks7-Qos", "GrOuks7-Qos"]
+      ],
+      phet: [],
+      fise: [
+        ["Câmpul electromagnetic. Undele electromagnetice", EI + "fisa-interactiva/661"]
+      ],
+      jocuri: [
+        ["evocare", "potriveste-perechi", "Alege perechea potrivită", EI + "potriveste-perechi/12748"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: undele electromagnetice", EI + "adevarat-fals/7570"]
+      ]
+    },
+    "3-2": {
+      video: [
+        ["Viteza de propagare a undelor electromagnetice. Rezolvarea problemelor", YT + "H-P8KVmNdpw", "H-P8KVmNdpw"]
+      ],
+      phet: [],
+      fise: [
+        ["Viteza de propagare a undelor electromagnetice", EI + "fisa-interactiva/662"],
+        ["Rezolvarea problemelor. Viteza de propagare a undelor electromagnetice", EI + "fisa-interactiva/663"]
+      ],
+      jocuri: [
+        ["sens", "adevarat-fals", "Adevărat sau fals: viteza undelor", EI + "adevarat-fals/7583"],
+        ["reflectie", "alegere-multipla", "Răspunde corect la întrebări", EI + "alegere-multipla/12046"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei", EI + "ordine-simpla/8602"]
+      ]
+    },
+    "3-3": {
+      video: [
+        ["Clasificarea undelor electromagnetice. Aplicații", YT + "xCrEDA8bmy8", "xCrEDA8bmy8"]
+      ],
+      phet: [
+        ["Moleculele și lumina", PH + "en/simulations/molecules-and-light", "Trimite microunde, radiație infraroșie, lumină vizibilă și ultraviolete asupra moleculelor și compară efectul lor."]
+      ],
+      fise: [
+        ["Clasificarea undelor electromagnetice", EI + "fisa-interactiva/664"]
+      ],
+      jocuri: [
+        ["evocare", "ordine-simpla", "Ordonează undele după lungimea de undă", EI + "ordine-simpla/8411"],
+        ["sens", "text-lacunar", "Completează spațiile libere", EI + "text-lacunar/12405"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: scara undelor", EI + "adevarat-fals/7890"],
+        ["reflectie", "potriveste-perechi", "Găsește perechile potrivite", EI + "potriveste-perechi/12789"]
+      ]
+    },
+    "3-4": {
+      video: [],
+      phet: [],
+      fise: [
+        ["Unde radio. Unde luminoase. Aplicații", EI + "fisa-interactiva/665"]
+      ],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează cu cuvintele propuse", EI + "text-lacunar/12422"],
+        ["sens", "adevarat-fals", "Adevărat sau fals: undele radio", EI + "adevarat-fals/7642"],
+        ["reflectie", "potriveste-perechi", "Alege perechile potrivite", EI + "potriveste-perechi/12797"]
+      ]
+    },
+    "3-5": {
+      video: [
+        ["Modelul planetar al atomului. Nucleul atomic. Constituenții nucleului atomic", YT + "EO2EIEO1KaY", "EO2EIEO1KaY"]
+      ],
+      phet: [
+        ["Împrăștierea Rutherford", PH + "en/simulations/rutherford-scattering", "Trimite particule α spre atomul lui Thomson și spre atomul cu nucleu și compară traiectoriile."]
+      ],
+      fise: [
+        ["Nucleul atomic. Constituenții nucleului atomic. Forțe nucleare", EI + "fisa-interactiva/667"]
+      ],
+      jocuri: [
+        ["evocare", "potrivire-text-imagine", "Numește particulele din atom", EI + "potrivire-text-imagine/9317"]
+      ]
+    },
+    "3-6": {
+      video: [
+        ["Modelul planetar al atomului. Nucleul atomic. Constituenții nucleului atomic", YT + "EO2EIEO1KaY", "EO2EIEO1KaY"]
+      ],
+      phet: [
+        ["Construiește un atom", PH + "en/simulations/build-an-atom", "Adaugă protoni, neutroni și electroni și află elementul, sarcina și numărul de masă."],
+        ["Izotopii și masa atomică", PH + "en/simulations/isotopes-and-atomic-mass", "Construiește izotopii aceluiași element și compară-le masele."]
+      ],
+      fise: [
+        ["Nucleul atomic. Constituenții nucleului atomic. Forțe nucleare", EI + "fisa-interactiva/667"],
+        ["Rezolvarea problemelor. Nucleul atomic", EI + "fisa-interactiva/668"]
+      ],
+      jocuri: [
+        ["sens", "text-lacunar", "Completează spațiile libere", EI + "text-lacunar/12439"],
+        ["sens", "adevarat-fals", "Adevărat sau fals: nucleul atomic", EI + "adevarat-fals/8675"],
+        ["reflectie", "millionar", "Joc „Milionarul”: nucleul atomic", EI + "millionar/10554"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei", EI + "ordine-simpla/8605"],
+        ["reflectie", "cursa-cai", "Cursa: răspunde corect", EI + "cursa-cai/10897"]
+      ]
+    },
+    "3-7": {
+      video: [
+        ["Radioactivitatea. Radiații nucleare", YT + "UaaZ-PeGst8", "UaaZ-PeGst8"]
+      ],
+      phet: [
+        ["Construiește un nucleu", PH + "en/simulations/build-a-nucleus", "Construiește nuclee și urmărește dezintegrările α și β."]
+      ],
+      fise: [
+        ["Radioactivitatea. Radiații nucleare", EI + "fisa-interactiva/669"]
+      ],
+      jocuri: [
+        ["evocare", "potriveste-perechi", "Găsește perechea potrivită", EI + "potriveste-perechi/12874"],
+        ["evocare", "adevarat-fals", "Adevărat sau fals: radioactivitatea", EI + "adevarat-fals/7716"],
+        ["sens", "text-lacunar", "Completează propozițiile", EI + "text-lacunar/12441"],
+        ["reflectie", "completeaza-tabel", "Completează tabelele", EI + "completeaza-tabel/9871"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: radiațiile nucleare", EI + "adevarat-fals/8699"]
+      ]
+    },
+    "3-8": {
+      video: [
+        ["Fisiunea nucleelor de uraniu. Energetica atomică (nucleară)", YT + "ZR7Xxl5wozE", "ZR7Xxl5wozE"]
+      ],
+      phet: [],
+      fise: [
+        ["Fisiunea nucleelor de uraniu. Conservarea numărului de sarcină și de masă", EI + "fisa-interactiva/671"],
+        ["Energetica atomică (nucleară)", EI + "fisa-interactiva/672"]
+      ],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere: fisiunea", EI + "text-lacunar/12536"],
+        ["sens", "potrivire-text-imagine", "Numește procesele fisiunii pe imagine", EI + "potrivire-text-imagine/9341"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: fisiunea", EI + "adevarat-fals/7824"],
+        ["evocare", "text-lacunar", "Completează spațiile libere: energetica nucleară", EI + "text-lacunar/12509"],
+        ["sens", "potrivire-text-imagine", "Numește părțile reactorului nuclear", EI + "potrivire-text-imagine/9354"],
+        ["reflectie", "cursa-cai", "Cursa: răspunde corect", EI + "cursa-cai/10463"]
+      ]
+    },
+    "3-9": {
+      video: [
+        ["Reacții termonucleare. Energetica termonucleară", YT + "AnX1gf7MUxY", "AnX1gf7MUxY"]
+      ],
+      phet: [],
+      fise: [
+        ["Reacții termonucleare. Energetica termonucleară", EI + "fisa-interactiva/673"]
+      ],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere", EI + "text-lacunar/12538"],
+        ["sens", "potrivire-text-imagine", "Indică particulele reacției de fuziune", EI + "potrivire-text-imagine/9356"],
+        ["reflectie", "potriveste-perechi", "Alege perechea potrivită", EI + "potriveste-perechi/12949"]
+      ]
+    },
+    "3-10": {
+      video: [
+        ["Acțiunea radiațiilor nucleare asupra organismelor vii", YT + "2hYdj-4-keU", "2hYdj-4-keU"]
+      ],
+      phet: [],
+      fise: [
+        ["Acțiunea radiațiilor nucleare asupra organismelor vii. Regulile de protecție", EI + "fisa-interactiva/670"]
+      ],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere", EI + "text-lacunar/12500"],
+        ["sens", "potriveste-perechi", "Găsește perechea potrivită", EI + "potriveste-perechi/12883"],
+        ["sens", "ordine-simpla", "Ordonează regulile de protecție", EI + "ordine-simpla/8433"],
+        ["reflectie", "alegere-multipla", "Răspunde corect la întrebări", EI + "alegere-multipla/12218"]
+      ]
+    },
+    "c3": {
+      video: [],
+      phet: [],
+      fise: [
+        ["Generalizare și sistematizare. Elemente de fizică a nucleului", EI + "fisa-interactiva/674"]
+      ],
+      jocuri: [
+        ["sens", "completeaza-tabel", "Completează tabelele: fizica nucleului", EI + "completeaza-tabel/9920"]
       ]
     }
   };

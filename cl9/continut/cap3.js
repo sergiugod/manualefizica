@@ -1,0 +1,772 @@
+/* Capitolul III. Unde electromagnetice. Interacțiuni nucleare (clasa a IX-a)
+   Text, întrebări și probleme originale, redactate pe baza informației din manual.
+   Numerele foarte mari și foarte mici se scriu cu puteri ale lui 10. În probleme, unitatea „·10<sup>n</sup> m” cere mantisa.
+   Nucleele se scriu cu numărul de masă sus și numărul de ordine jos, în stânga simbolului: nu(235, 92, "U").
+   Tipuri de blocuri: p, def, ret, ist, exp, ext, fig, fbox, stop, sim, marimi, exemplu, concepte.
+   Tipuri de întrebări: unic, mult, af, comp, pot. Problemele: cer = { l: eticheta, u: unitatea, v: valoarea, tol: toleranța relativă }. */
+(() => {
+const T = window.MANUAL.teme, P = window.MANUAL.pagini, IX = window.IX, q = IX.q, fr = IX.fr, rad = IX.rad;
+const p10 = (e) => `·10<sup>${e < 0 ? "−" + -e : e}</sup>`;                 // ·10ⁿ
+const s = (m, e, u) => `${m}${p10(e)}${u ? "&nbsp;" + u : ""}`;             // 3·10⁸ m/s
+const U = (e, u) => `${p10(e)} ${u}`;                                        // unitatea unui răspuns cu putere
+const nu = (A, Z, X) => `<span class="nuc"><span><sup>${A}</sup><sub>${Z}</sub></span>${X}</span>`;   // nucleul ᴬ_Z X
+const C = s("3", 8, "m/s"), EL = s("1,6", -19, "C");
+const ALFA = nu(4, 2, "He"), NEU = nu(1, 0, "n");
+
+/* ===================== 3.1 ===================== */
+T["3-1"] = {
+  intro: "Radioul, televizorul, telefonul mobil și lumina Soarelui au ceva în comun: toate transmit energie și informație prin unde electromagnetice. Afli cum apare o undă electromagnetică, ce o caracterizează și cum a demonstrat Hertz că ea există.",
+  invata: [
+    { t: "p", h: `Din teoria lui Maxwell știi că un câmp electric variabil creează un câmp magnetic variabil, iar acesta, la rândul lui, creează un câmp electric variabil. Dacă într-un loc din spațiu sarcinile electrice oscilează, câmpul din jurul lor se schimbă mereu, iar aceste schimbări se transmit din punct în punct. Câmpul electromagnetic se „desprinde” de sursă și pornește în spațiu.` },
+    { t: "def", titlu: "Unda electromagnetică", h: "<p><b>Unda electromagnetică</b> este câmpul electromagnetic care se propagă în spațiu.</p><p>Undele electromagnetice apar atunci când sarcinile electrice se mișcă <b>accelerat</b>, de exemplu când oscilează într-un conductor. Ele se propagă și în vid, fără să aibă nevoie de un mediu.</p>" },
+    { t: "fig", id: "undaEM", cap: "În unda electromagnetică vectorii E și B sunt perpendiculari între ei și pe direcția de propagare.",
+      pts: [
+        { x: 32.8, y: 17, t: `Intensitatea câmpului electric ${q("E")}`, d: "Oscilează într-un plan, perpendicular pe direcția de propagare.", k: ["E"] },
+        { x: 13.2, y: 73.2, t: `Inducția câmpului magnetic ${q("B")}`, d: "Oscilează într-un plan perpendicular pe cel al câmpului electric. Cele două câmpuri ating maximul în aceleași puncte.", k: ["B"] },
+        { x: 95.8, y: 60.7, t: "Direcția de propagare", d: "Vectorii E și B sunt perpendiculari pe ea. De aceea unda electromagnetică este o undă <b>transversală</b>.", k: [] }
+      ] },
+    { t: "ret", titlu: "Proprietățile undei electromagnetice", h: "<p>1. Vectorii E și B sunt perpendiculari între ei și pe direcția de propagare: unda este <b>transversală</b>.</p><p>2. În vid toate undele electromagnetice se propagă cu aceeași viteză, c = 3·10<sup>8</sup>&nbsp;m/s.</p><p>3. Unda electromagnetică transportă energie.</p>" },
+    { t: "sim", nume: "undaEM" },
+    { t: "p", h: `Ca orice undă, unda electromagnetică este caracterizată de <b>perioada</b> ${q("Tu")}, <b>frecvența</b> ${q("nu")} și <b>lungimea de undă</b> ${q("lam")}. Lungimea de undă este distanța pe care se propagă unda într-o perioadă, adică distanța dintre două maxime vecine. Frecvența se măsoară în herți: 1&nbsp;kHz = 10<sup>3</sup>&nbsp;Hz, 1&nbsp;MHz = 10<sup>6</sup>&nbsp;Hz, 1&nbsp;GHz = 10<sup>9</sup>&nbsp;Hz.` },
+    { t: "fbox", titlu: "vitezei de propagare a undei", f: `${q("ups")} = ${fr(q("lam"), q("Tu"))} = ${q("lam")} · ${q("nu")}`, q: ["ups", "lam", "Tu", "nu"],
+      forme: { lam: `${q("lam")} = ${fr(q("ups"), q("nu"))} = ${q("ups")} · ${q("Tu")}`, nu: `${q("nu")} = ${fr(q("ups"), q("lam"))} = ${fr("1", q("Tu"))}`, Tu: `${q("Tu")} = ${fr("1", q("nu"))} = ${fr(q("lam"), q("ups"))}` },
+      nota: `Pentru undele electromagnetice în vid (și practic în aer) ${q("ups")} = ${q("c")} = ${C}, deci ${q("lam")} = ${fr(q("c"), q("nu"))}.` },
+    { t: "sim", nume: "undaLambda" },
+    { t: "stop", q: "Frecvența unei unde electromagnetice s-a mărit de 2 ori. Ce s-a întâmplat cu lungimea ei de undă?",
+      opt: ["A crescut de 2 ori", "A scăzut de 2 ori", "Nu s-a schimbat", "A scăzut de 4 ori"], c: 1,
+      ex: "λ = c/ν, iar viteza c este aceeași pentru toate undele electromagnetice. Dacă ν crește de 2 ori, λ scade de 2 ori.",
+      indiciu: "Viteza de propagare în vid nu se schimbă." },
+    { t: "fig", id: "hertz", cap: "Schema experimentului lui Hertz: vibratorul emite unda, rezonatorul o recepționează.",
+      pts: [
+        { x: 15, y: 18, t: "Bobina de inducție", d: "Creează o tensiune foarte mare între cele două bile ale vibratorului.", k: ["bob"] },
+        { x: 30, y: 52, t: "Vibratorul", d: "Două tije cu bile, separate de un mic interval cu aer. Când tensiunea devine destul de mare, între bile sare o scânteie și sarcinile încep să oscileze foarte repede.", k: ["vib"] },
+        { x: 54, y: 30, t: "Unda electromagnetică", d: "Pornește de la vibrator și se propagă în toate direcțiile perpendiculare pe tije.", k: ["unda"] },
+        { x: 82, y: 52, t: "Rezonatorul", d: "Un inel de sârmă cu un interval foarte mic. Când unda ajunge la el, în interval sare o scânteie: unda a fost recepționată.", k: ["rez"] }
+      ] },
+    { t: "ist", titlu: "Heinrich Hertz (1857–1894)", h: "Fizician german. În 1886–1888 a obținut experimental undele electromagnetice prezise de Maxwell. A arătat că ele se reflectă, se refractă, au viteza luminii și sunt transversale. Unitatea de măsură a frecvenței, hertzul, îi poartă numele." },
+    { t: "exemplu", enunt: "Un post de radio emite unde cu lungimea de 300&nbsp;m. Determină frecvența și perioada oscilațiilor din undă.",
+      seDa: [`${q("lam")} = 300&nbsp;m`, `${q("c")} = ${C}`], si: ["datele sunt în SI"],
+      pasi: [`${q("nu")} = ${fr(q("c"), q("lam"))} = ${fr(`3${p10(8)}&nbsp;m/s`, "300&nbsp;m")} = ${s("1", 6, "Hz")} = 1&nbsp;MHz`, `${q("Tu")} = ${fr("1", q("nu"))} = ${fr("1", `10<sup>6</sup>&nbsp;Hz`)} = ${s("1", -6, "s")} = 1&nbsp;μs`], r: `${q("nu")} = 1&nbsp;MHz; ${q("Tu")} = 1&nbsp;μs` },
+    { t: "ext", titlu: "Pentru curioși", h: "Primul semnal radio fără fir peste Oceanul Atlantic a fost transmis în 1901 de Guglielmo Marconi. Astăzi aceleași unde, cu frecvențe mult mai mari, poartă convorbirile telefonice, imaginile de la sateliți și semnalul Wi-Fi din casa ta." },
+    { t: "marimi", lista: ["lam", "nu", "Tu", "ups", "c", "E", "B"] },
+    { t: "concepte", lista: ["undă electromagnetică", "undă transversală", "lungimea de undă", "frecvența", "perioada", "vibratorul lui Hertz", "rezonator"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "Ce este unda electromagnetică?", opt: ["Mișcarea electronilor prin conductor", "Câmpul electromagnetic care se propagă în spațiu", "Oscilația particulelor aerului", "Un curent electric alternativ"], c: 1, ex: "Unda electromagnetică este câmpul electromagnetic care se propagă în spațiu." },
+    { id: "q2", tip: "af", text: "Undele electromagnetice nu se pot propaga în vid.", c: false, ex: "Fals. Spre deosebire de sunet, ele nu au nevoie de un mediu: lumina Soarelui ajunge la noi prin spațiul cosmic." },
+    { id: "q3", tip: "unic", text: "Ce unghi formează vectorii E și B ai undei electromagnetice?", opt: ["0°", "45°", "90°", "180°"], c: 2, ex: "Vectorii E și B sunt perpendiculari între ei și pe direcția de propagare." },
+    { id: "q4", tip: "af", text: "Unda electromagnetică este o undă transversală.", c: true, ex: "Adevărat: vectorii E și B oscilează perpendicular pe direcția de propagare." },
+    { id: "q5", tip: "unic", text: "Când apar undele electromagnetice?", opt: ["Când sarcinile electrice stau pe loc", "Când sarcinile electrice se mișcă accelerat", "Doar când trece un curent constant", "Doar în prezența aerului"], c: 1, ex: "De exemplu, când sarcinile oscilează în antenă." },
+    { id: "q6", tip: "comp", text: "1&nbsp;MHz = 10<sup>___</sup>&nbsp;Hz.", num: true, c: [6], ex: "Prefixul mega înseamnă un milion: 1&nbsp;MHz = 10<sup>6</sup>&nbsp;Hz." },
+    { id: "q7", tip: "unic", text: "Cine a obținut pentru prima dată experimental undele electromagnetice?", opt: ["Maxwell", "Hertz", "Faraday", "Newton"], c: 1, ex: "Heinrich Hertz, în 1886–1888. Maxwell le-a prezis teoretic." },
+    { id: "q8", tip: "mult", text: "Bifează relațiile corecte pentru o undă electromagnetică în vid.", opt: ["λ = c/ν", "ν = 1/T", "λ = c · ν", "c = λ/T"], c: [0, 1, 3], ex: "Viteza este c = λν = λ/T, deci λ = c/ν." },
+    { id: "q9", tip: "unic", text: "Lungimea de undă a crescut de 3 ori. Cum s-a schimbat frecvența?", opt: ["A crescut de 3 ori", "A scăzut de 3 ori", "A scăzut de 9 ori", "Nu s-a schimbat"], c: 1, ex: "ν = c/λ: frecvența este invers proporțională cu lungimea de undă." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: "Un post de radio emite pe frecvența de 100&nbsp;MHz. Determină lungimea undei emise.",
+      cer: [{ l: q("lam"), u: "m", v: 3 }], indiciu: "λ = c/ν; transformă megaherții în herți.",
+      rez: { seDa: [`${q("nu")} = 100&nbsp;MHz`, `${q("c")} = ${C}`], si: [`${q("nu")} = ${s("1", 8, "Hz")}`], pasi: [`${q("lam")} = ${fr(q("c"), q("nu"))} = ${fr(`3${p10(8)}&nbsp;m/s`, `10<sup>8</sup>&nbsp;Hz`)} = 3&nbsp;m`], r: `${q("lam")} = 3&nbsp;m` } },
+    { id: "p2", nivel: 1, text: "O undă electromagnetică și o undă sonoră au aceeași lungime de undă, de 5&nbsp;m. Determină frecvența fiecăreia. (Viteza sunetului în aer este de 340&nbsp;m/s.)",
+      cer: [{ l: `${q("nu")}<sub>el</sub>`, u: "MHz", v: 60 }, { l: `${q("nu")}<sub>sunet</sub>`, u: "Hz", v: 68 }], indiciu: "Aceeași formulă ν = υ/λ, dar vitezele sunt foarte diferite.",
+      rez: { seDa: [`${q("lam")} = 5&nbsp;m`, `${q("c")} = ${C}`, `${q("ups")}<sub>sunet</sub> = 340&nbsp;m/s`], si: ["datele sunt în SI"], pasi: [`${q("nu")}<sub>el</sub> = ${fr(q("c"), q("lam"))} = ${fr(`3${p10(8)}&nbsp;m/s`, "5&nbsp;m")} = ${s("6", 7, "Hz")} = 60&nbsp;MHz`, `${q("nu")}<sub>sunet</sub> = ${fr(`${q("ups")}<sub>sunet</sub>`, q("lam"))} = ${fr("340&nbsp;m/s", "5&nbsp;m")} = 68&nbsp;Hz`], r: "60&nbsp;MHz; 68&nbsp;Hz" } },
+    { id: "p3", nivel: 2, text: "Frecvența oscilațiilor dintr-o undă electromagnetică este de 20&nbsp;MHz. Determină perioada oscilațiilor și lungimea de undă.",
+      cer: [{ l: q("Tu"), u: "μs", v: 0.05 }, { l: q("lam"), u: "m", v: 15 }], indiciu: "T = 1/ν, apoi λ = cT.",
+      rez: { seDa: [`${q("nu")} = 20&nbsp;MHz`, `${q("c")} = ${C}`], si: [`${q("nu")} = ${s("2", 7, "Hz")}`], pasi: [`${q("Tu")} = ${fr("1", q("nu"))} = ${fr("1", `2${p10(7)}&nbsp;Hz`)} = ${s("5", -8, "s")} = 0,05&nbsp;μs`, `${q("lam")} = ${q("c")} · ${q("Tu")} = 3${p10(8)}&nbsp;m/s × 5${p10(-8)}&nbsp;s = 15&nbsp;m`], r: `${q("Tu")} = 0,05&nbsp;μs; ${q("lam")} = 15&nbsp;m` } },
+    { id: "p4", nivel: 2, text: "Undele scurte au lungimi de undă cuprinse între 10&nbsp;m și 100&nbsp;m. Determină intervalul lor de frecvențe.",
+      cer: [{ l: `${q("nu")}<sub>min</sub>`, u: "MHz", v: 3 }, { l: `${q("nu")}<sub>max</sub>`, u: "MHz", v: 30 }], indiciu: "Lungimii de undă mai mari îi corespunde frecvența mai mică.",
+      rez: { seDa: [`${q("lam")}<sub>1</sub> = 10&nbsp;m`, `${q("lam")}<sub>2</sub> = 100&nbsp;m`], si: ["datele sunt în SI"], pasi: [`${q("nu")}<sub>max</sub> = ${fr(q("c"), `${q("lam")}<sub>1</sub>`)} = ${fr(`3${p10(8)}`, "10")}&nbsp;Hz = ${s("3", 7, "Hz")} = 30&nbsp;MHz`, `${q("nu")}<sub>min</sub> = ${fr(q("c"), `${q("lam")}<sub>2</sub>`)} = ${fr(`3${p10(8)}`, "100")}&nbsp;Hz = ${s("3", 6, "Hz")} = 3&nbsp;MHz`], r: "de la 3&nbsp;MHz până la 30&nbsp;MHz" } },
+    { id: "p5", nivel: 2, text: "Un telefon mobil lucrează pe frecvența de 900&nbsp;MHz, iar un cuptor cu microunde pe frecvența de 2,45&nbsp;GHz. Determină lungimea de undă în fiecare caz.",
+      cer: [{ l: `${q("lam")}<sub>1</sub>`, u: "m", v: 0.333, tol: 0.02 }, { l: `${q("lam")}<sub>2</sub>`, u: "m", v: 0.122, tol: 0.02 }], indiciu: "1&nbsp;GHz = 10<sup>9</sup>&nbsp;Hz.",
+      rez: { seDa: [`${q("nu")}<sub>1</sub> = 900&nbsp;MHz`, `${q("nu")}<sub>2</sub> = 2,45&nbsp;GHz`], si: [`${q("nu")}<sub>1</sub> = ${s("9", 8, "Hz")}; ${q("nu")}<sub>2</sub> = ${s("2,45", 9, "Hz")}`], pasi: [`${q("lam")}<sub>1</sub> = ${fr(`3${p10(8)}`, `9${p10(8)}`)}&nbsp;m ≈ 0,333&nbsp;m`, `${q("lam")}<sub>2</sub> = ${fr(`3${p10(8)}`, `2,45${p10(9)}`)}&nbsp;m ≈ 0,122&nbsp;m`], r: "≈ 33&nbsp;cm; ≈ 12&nbsp;cm" } },
+    { id: "p6", nivel: 3, text: "O undă electromagnetică cu frecvența de 1&nbsp;MHz parcurge distanța de 300&nbsp;km. Cât timp durează propagarea și câte oscilații complete au loc în acest timp?",
+      cer: [{ l: q("t"), u: "ms", v: 1 }, { l: "numărul de oscilații", u: "", v: 1000 }], indiciu: "t = r/c, iar numărul de oscilații este t/T = tν.",
+      rez: { seDa: [`${q("nu")} = 1&nbsp;MHz`, `${q("r")} = 300&nbsp;km`], si: [`${q("nu")} = 10<sup>6</sup>&nbsp;Hz; ${q("r")} = ${s("3", 5, "m")}`], pasi: [`${q("t")} = ${fr(q("r"), q("c"))} = ${fr(`3${p10(5)}&nbsp;m`, `3${p10(8)}&nbsp;m/s`)} = ${s("1", -3, "s")} = 1&nbsp;ms`, `numărul de oscilații = ${q("t")} · ${q("nu")} = 10<sup>−3</sup>&nbsp;s × 10<sup>6</sup>&nbsp;Hz = 1000`, `Altfel: λ = c/ν = 300&nbsp;m, iar 300&nbsp;km cuprind 1000 de lungimi de undă.`], r: "1&nbsp;ms; 1000 de oscilații" } }
+  ]
+};
+
+/* ===================== 3.2 ===================== */
+T["3-2"] = {
+  intro: "Lumina pare să ajungă instantaneu: aprinzi becul și camera se luminează imediat. Totuși lumina are o viteză finită. Afli cum au reușit fizicienii să măsoare o viteză atât de mare și de ce viteza luminii este una dintre cele mai importante constante ale naturii.",
+  invata: [
+    { t: "p", h: "Galileo Galilei a încercat primul să măsoare viteza luminii. Doi observatori cu felinare stăteau pe două dealuri: primul descoperea felinarul, iar al doilea își descoperea felinarul imediat ce vedea lumina primului. Timpul măsurat era, de fapt, timpul de reacție al oamenilor. Galilei a concluzionat că lumina se propagă foarte repede, dar n-a putut-o măsura." },
+    { t: "fig", id: "roemer", cap: "Metoda lui Roemer: când Pământul se îndepărtează de Jupiter, eclipsa satelitului Io se vede mai târziu.",
+      pts: [
+        { x: 30, y: 50, t: "Soarele", d: "Pământul se rotește în jurul lui pe o orbită cu diametrul de circa 300 de milioane de kilometri.", k: ["soare"] },
+        { x: 47, y: 29, t: "Pământul aproape de Jupiter", d: "Eclipsele lui Io se observă la timpul calculat.", k: ["p1"] },
+        { x: 9.9, y: 64, t: "Pământul departe de Jupiter", d: "Lumina are de parcurs în plus diametrul orbitei Pământului, iar eclipsa se vede cu aproximativ 22 de minute mai târziu.", k: ["p2"] },
+        { x: 85, y: 34, t: "Jupiter și satelitul Io", d: "Io intră periodic în umbra lui Jupiter. Aceste eclipse sunt un ceas cosmic foarte precis.", k: ["jup"] }
+      ] },
+    { t: "ist", titlu: "Ole Roemer (1644–1710)", h: "Astronom danez. În 1676 a observat că eclipsele satelitului Io al lui Jupiter întârzie atunci când Pământul se află mai departe de Jupiter. A explicat întârzierea prin timpul de propagare a luminii și a obținut prima valoare a vitezei ei, de circa 220&nbsp;000&nbsp;km/s." },
+    { t: "p", h: "Metoda lui Roemer este <b>astronomică</b>: ea folosește distanțe foarte mari, pe care lumina le parcurge în câteva minute. Pe Pământ distanțele sunt mici, de aceea în <b>metodele de laborator</b> se măsoară intervale de timp foarte scurte, cu roți dințate sau oglinzi care se rotesc repede." },
+    { t: "p", h: "În 1849 Armand Fizeau a trimis un fascicul de lumină printre dinții unei roți care se rotea, spre o oglindă aflată la peste 8&nbsp;km. Lumina reflectată se întorcea tot printre dinți. La o anumită viteză de rotație, roata se rotea cât lumina mergea dus-întors, iar lumina întâlnea un dinte. Fizeau a obținut 313&nbsp;000&nbsp;km/s." },
+    { t: "fig", id: "michelson", cap: "Metoda lui Michelson: prisma octogonală se rotește cu 1/8 de rotație cât timp lumina parcurge distanța 2l.",
+      pts: [
+        { x: 9, y: 55, t: "Sursa de lumină", d: "Fasciculul cade pe o față a prismei de oglinzi.", k: ["sursa"] },
+        { x: 30, y: 50, t: "Prisma octogonală", d: "Are 8 fețe-oglindă și se rotește foarte repede. Lumina se vede în lunetă doar când, în timpul drumului dus-întors, prisma s-a rotit exact cu o față (1/8 de rotație).", k: ["prisma"] },
+        { x: 85, y: 50, t: "Oglinda îndepărtată", d: "În experimentul lui Michelson se afla pe un munte, la distanța l = 35&nbsp;km.", k: ["oglinda"] },
+        { x: 30, y: 15, t: "Luneta", d: "Observatorul vede lumina întoarsă după reflexia pe altă față a prismei.", k: ["luneta"] }
+      ] },
+    { t: "fbox", titlu: "vitezei luminii (metoda lui Michelson)", f: `${q("c")} = ${fr(`2${q("l", "<i>l</i>")}`, q("t"))} = 16 · ${q("l", "<i>l</i>")} · ${q("nrot")}`, q: ["c", "t", "nrot"],
+      forme: { nrot: `${q("nrot")} = ${fr(q("c"), `16 ${q("l", "<i>l</i>")}`)}` },
+      nota: `Prisma se rotește cu 1/8 de rotație în timpul ${q("t")} = ${fr("1", `8${q("nrot")}`)}, iar lumina parcurge în acest timp distanța 2<i>l</i>.` },
+    { t: "exemplu", enunt: "Michelson a așezat oglinda la distanța de 35&nbsp;km, iar lumina se vedea în lunetă când prisma făcea 32&nbsp;138 de rotații pe minut. Ce valoare a vitezei luminii a obținut?",
+      seDa: ["<i>l</i> = 35&nbsp;km", `${q("nrot")} = 32&nbsp;138&nbsp;rot/min`], si: [`<i>l</i> = ${s("3,5", 4, "m")}`, `${q("nrot")} = ${fr("32 138", "60")}&nbsp;rot/s ≈ 535,6&nbsp;rot/s`],
+      pasi: [`${q("t")} = ${fr("1", `8${q("nrot")}`)} = ${fr("1", "8 × 535,6")}&nbsp;s ≈ ${s("2,334", -4, "s")}`, `${q("c")} = ${fr("2<i>l</i>", q("t"))} = ${fr(`7${p10(4)}&nbsp;m`, `2,334${p10(-4)}&nbsp;s`)} ≈ ${s("3,0", 8, "m/s")}`], r: `${q("c")} ≈ 300&nbsp;000&nbsp;km/s` },
+    { t: "def", titlu: "Viteza luminii", h: `<p>Măsurările precise de astăzi au dat pentru viteza luminii în vid valoarea <b>c = 299&nbsp;792,458&nbsp;km/s</b>. În probleme se folosește valoarea rotunjită:</p><p style="text-align:center"><b>c ≈ 300&nbsp;000&nbsp;km/s = ${C}</b>.</p><p>Cu aceeași viteză se propagă în vid <b>toate</b> undele electromagnetice. Aceasta a confirmat ideea lui Maxwell că lumina este o undă electromagnetică.</p>` },
+    { t: "stop", q: "De ce Galilei nu a putut măsura viteza luminii cu felinarele?",
+      opt: ["Felinarele erau prea slabe", "Lumina parcurgea distanța într-un timp mult mai mic decât timpul de reacție al oamenilor", "Lumina nu se propagă prin aer", "Dealurile erau prea apropiate pentru a se vedea"], c: 1,
+      ex: "Lumina parcurge câțiva kilometri în câteva milionimi de secundă, iar omul reacționează în zecimi de secundă.",
+      indiciu: "Compară timpul în care lumina trece câțiva kilometri cu timpul de reacție al omului." },
+    { t: "sim", nume: "vitezaLumina" },
+    { t: "ext", titlu: "Pentru curioși", h: "Distanțele dintre stele se măsoară în <b>ani-lumină</b>. Un an-lumină este distanța parcursă de lumină într-un an, aproape 9,5 mii de miliarde de kilometri. Lumina celei mai apropiate stele după Soare, Proxima Centauri, vine la noi în circa 4,2 ani." },
+    { t: "marimi", lista: ["c", "t", "r", "nrot"] },
+    { t: "concepte", lista: ["viteza luminii", "metoda astronomică", "metoda de laborator", "metoda lui Roemer", "metoda lui Fizeau", "metoda lui Michelson", "an-lumină"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "Cine a obținut prima valoare a vitezei luminii?", opt: ["Galilei", "Roemer", "Michelson", "Maxwell"], c: 1, ex: "Ole Roemer, în 1676, prin observarea eclipselor satelitului Io." },
+    { id: "q2", tip: "unic", text: "Ce a observat Roemer?", opt: ["Eclipsele Lunii", "Întârzierea eclipselor satelitului Io al lui Jupiter", "Reflexia luminii pe un munte", "Rotația unei roți dințate"], c: 1, ex: "Când Pământul era mai departe de Jupiter, eclipsele lui Io se vedeau mai târziu." },
+    { id: "q3", tip: "comp", text: "Viteza luminii în vid este de aproximativ ___ km/s.", num: true, c: [300000], ex: "c ≈ 300&nbsp;000&nbsp;km/s = 3·10<sup>8</sup>&nbsp;m/s." },
+    { id: "q4", tip: "af", text: "Metoda lui Fizeau este o metodă de laborator.", c: true, ex: "Adevărat: distanța și timpul s-au măsurat pe Pământ, cu o roată dințată care se rotea." },
+    { id: "q5", tip: "unic", text: "Ce formă avea prisma de oglinzi folosită de Michelson?", opt: ["Triunghiulară", "Pătrată", "Octogonală", "Rotundă"], c: 2, ex: "Prisma avea 8 fețe-oglindă." },
+    { id: "q6", tip: "af", text: "Undele radio și lumina se propagă în vid cu viteze diferite.", c: false, ex: "Fals. Toate undele electromagnetice se propagă în vid cu aceeași viteză c." },
+    { id: "q7", tip: "unic", text: "Ce este anul-lumină?", opt: ["O unitate de timp", "Distanța parcursă de lumină într-un an", "Timpul în care lumina ajunge de la Soare", "Vârsta unei stele"], c: 1, ex: "Este o unitate de lungime folosită în astronomie." },
+    { id: "q8", tip: "pot", text: "Potrivește savantul cu metoda folosită.", st: ["Roemer", "Fizeau", "Michelson"], dr: ["roata dințată", "prisma octogonală de oglinzi", "eclipsele satelitului Io"], c: [2, 0, 1], ex: "Roemer: metoda astronomică; Fizeau și Michelson: metode de laborator." },
+    { id: "q9", tip: "unic", text: "De ce în metodele de laborator se folosesc corpuri care se rotesc foarte repede?", opt: ["Ca să lumineze mai tare", "Ca să se poată măsura intervale de timp foarte scurte", "Ca să încălzească aerul", "Ca să mărească viteza luminii"], c: 1, ex: "Pe distanțe de câțiva kilometri lumina are nevoie de zeci de microsecunde." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: "Distanța de la Pământ la Soare este de 150 de milioane de kilometri. În cât timp ajunge lumina Soarelui la noi?",
+      cer: [{ l: q("t"), u: "s", v: 500 }], indiciu: "t = r/c. Răspunsul îl poți scrie și în minute.",
+      rez: { seDa: [`${q("r")} = 150&nbsp;000&nbsp;000&nbsp;km`, `${q("c")} = 300&nbsp;000&nbsp;km/s`], si: ["se pot folosi kilometrii"], pasi: [`${q("t")} = ${fr(q("r"), q("c"))} = ${fr("150 000 000&nbsp;km", "300 000&nbsp;km/s")} = 500&nbsp;s = 8&nbsp;min 20&nbsp;s`], r: `${q("t")} = 500&nbsp;s` } },
+    { id: "p2", nivel: 1, text: "Un semnal laser trimis spre Lună s-a întors după 2,56&nbsp;s. Determină distanța de la Pământ la Lună.",
+      cer: [{ l: q("r"), u: "km", v: 384000 }], indiciu: "Lumina a parcurs distanța de două ori.",
+      rez: { seDa: [`${q("t")} = 2,56&nbsp;s`, `${q("c")} = 300&nbsp;000&nbsp;km/s`], si: ["se pot folosi kilometrii"], pasi: [`2${q("r")} = ${q("c")}${q("t")} &nbsp;⇒&nbsp; ${q("r")} = ${fr(`${q("c")}${q("t")}`, "2")} = ${fr("300 000 × 2,56", "2")}&nbsp;km = 384&nbsp;000&nbsp;km`], r: `${q("r")} = 384&nbsp;000&nbsp;km` } },
+    { id: "p3", nivel: 2, text: "Un semnal radio de la o sondă de lângă Marte a ajuns pe Pământ în 12&nbsp;min 40&nbsp;s. La ce distanță se afla Marte?",
+      cer: [{ l: q("r"), u: U(11, "m"), v: 2.28 }], indiciu: "Transformă timpul în secunde.",
+      rez: { seDa: [`${q("t")} = 12&nbsp;min 40&nbsp;s`], si: [`${q("t")} = 760&nbsp;s`], pasi: [`${q("r")} = ${q("c")}${q("t")} = 3${p10(8)}&nbsp;m/s × 760&nbsp;s = ${s("2,28", 11, "m")} = 228 de milioane de kilometri`], r: `${q("r")} = ${s("2,28", 11, "m")}` } },
+    { id: "p4", nivel: 2, text: "Calculează un an-lumină în metri. Consideră că anul are 365 de zile.",
+      cer: [{ l: q("r"), u: U(15, "m"), v: 9.46, tol: 0.01 }], indiciu: "Află numărul de secunde dintr-un an.",
+      rez: { seDa: [`${q("t")} = 365&nbsp;zile`, `${q("c")} = ${C}`], si: [`${q("t")} = 365 × 24 × 3600&nbsp;s = ${s("3,1536", 7, "s")}`], pasi: [`${q("r")} = ${q("c")}${q("t")} = 3${p10(8)} × 3,1536${p10(7)}&nbsp;m ≈ ${s("9,46", 15, "m")}`], r: `1 an-lumină ≈ ${s("9,46", 15, "m")} ≈ 9461 miliarde de kilometri` } },
+    { id: "p5", nivel: 2, text: "Distanța medie de la Soare la Jupiter este de 778 de milioane de kilometri. În câte minute ajunge lumina Soarelui la Jupiter?",
+      cer: [{ l: q("t"), u: "min", v: 43.2, tol: 0.01 }], indiciu: "Calculează timpul în secunde, apoi împarte la 60.",
+      rez: { seDa: [`${q("r")} = 778&nbsp;000&nbsp;000&nbsp;km`], si: ["se pot folosi kilometrii"], pasi: [`${q("t")} = ${fr("778 000 000&nbsp;km", "300 000&nbsp;km/s")} ≈ 2593&nbsp;s`, `${q("t")} = ${fr("2593", "60")}&nbsp;min ≈ 43,2&nbsp;min`], r: `${q("t")} ≈ 43,2&nbsp;min` } },
+    { id: "p6", nivel: 3, text: "Într-o instalație Michelson oglinda îndepărtată se află la 35&nbsp;km. Cu ce frecvență trebuie să se rotească prisma octogonală, pentru ca lumina să se vadă în lunetă? Exprimă rezultatul în rotații pe secundă și în rotații pe minut. (c = 3·10<sup>8</sup>&nbsp;m/s)",
+      cer: [{ l: q("nrot"), u: "rot/s", v: 535.7, tol: 0.01 }, { l: q("nrot"), u: "rot/min", v: 32143, tol: 0.01 }], indiciu: "Prisma trebuie să se rotească cu 1/8 de rotație în timpul t = 2l/c.",
+      rez: { seDa: ["<i>l</i> = 35&nbsp;km", `${q("c")} = ${C}`], si: [`<i>l</i> = ${s("3,5", 4, "m")}`], pasi: [`${q("t")} = ${fr("2<i>l</i>", q("c"))} = ${fr(`7${p10(4)}`, `3${p10(8)}`)}&nbsp;s ≈ ${s("2,333", -4, "s")}`, `În acest timp prisma face 1/8 de rotație: ${q("nrot")} = ${fr("1", `8${q("t")}`)} = ${fr(q("c"), "16<i>l</i>")} = ${fr(`3${p10(8)}`, `16 × 3,5${p10(4)}`)}&nbsp;rot/s ≈ 535,7&nbsp;rot/s`, `${q("nrot")} ≈ 535,7 × 60&nbsp;rot/min ≈ 32&nbsp;143&nbsp;rot/min`], r: "≈ 535,7&nbsp;rot/s ≈ 32&nbsp;143&nbsp;rot/min" } }
+  ]
+};
+
+/* ===================== 3.3 ===================== */
+T["3-3"] = {
+  intro: "Undele radio, lumina, razele X și razele gama sunt de aceeași natură: toate sunt unde electromagnetice. Ele diferă doar prin lungimea de undă, dar această diferență le schimbă complet proprietățile. Afli cum este alcătuită scara undelor electromagnetice și unde se folosește fiecare domeniu.",
+  invata: [
+    { t: "p", h: "Toate undele electromagnetice se propagă în vid cu aceeași viteză și transportă energie. Ele se deosebesc prin <b>lungimea de undă</b> (și deci prin frecvență). Lungimile de undă cunoscute sunt cuprinse între circa 10<sup>−14</sup>&nbsp;m și sute de kilometri. Ordonate după lungimea de undă, undele formează <b>scara (spectrul) undelor electromagnetice</b>." },
+    { t: "fig", id: "spectru", cap: "Scara undelor electromagnetice: de la stânga la dreapta lungimea de undă scade, iar frecvența crește.",
+      pts: [
+        { x: 12, y: 40, t: "Undele radio", d: "Lungimi de undă de la circa 1&nbsp;mm până la sute de kilometri. Se obțin cu circuite oscilante și antene.", k: ["radio"] },
+        { x: 30, y: 40, t: "Microundele", d: "Lungimi de undă de la circa 1&nbsp;mm la 30&nbsp;cm. Sunt folosite de radare, telefoane mobile, rețele Wi-Fi și cuptoare cu microunde.", k: ["micro"] },
+        { x: 45, y: 40, t: "Radiația infraroșie", d: "Între 1&nbsp;mm și 0,76&nbsp;μm. O emit toate corpurile încălzite; o simțim ca pe o căldură.", k: ["ir"] },
+        { x: 54.5, y: 40, t: "Lumina vizibilă", d: "Între 0,76&nbsp;μm (roșu) și 0,38&nbsp;μm (violet). Este singurul domeniu pe care îl percepe ochiul.", k: ["viz"] },
+        { x: 64, y: 40, t: "Radiația ultravioletă", d: "Între 0,38&nbsp;μm și circa 10<sup>−9</sup>&nbsp;m. O emite Soarele; în doze mici produce bronzul, în doze mari arde pielea.", k: ["uv"] },
+        { x: 78, y: 40, t: "Razele X (Röntgen)", d: "Între circa 10<sup>−8</sup>&nbsp;m și 10<sup>−11</sup>&nbsp;m. Trec prin țesuturile moi și sunt oprite de oase și de metale.", k: ["x"] },
+        { x: 92, y: 40, t: "Radiația gama", d: "Sub 10<sup>−11</sup>&nbsp;m. Este emisă de nucleele atomice; are cea mai mare putere de pătrundere și o oprește doar un strat gros de plumb sau beton.", k: ["g"] }
+      ] },
+    { t: "sim", nume: "spectru" },
+    { t: "def", titlu: "Scara undelor electromagnetice", h: "<p>Cu cât <b>lungimea de undă este mai mică</b> (frecvența mai mare), cu atât unda:</p><p>• poartă mai multă energie;</p><p>• pătrunde mai ușor prin substanțe;</p><p>• acționează mai puternic asupra organismelor vii.</p><p>Undele cu lungime de undă mare se propagă mai ușor pe distanțe mari, ocolesc obstacolele și sunt potrivite pentru comunicații.</p>" },
+    { t: "p", h: "Domeniile scării nu au granițe stricte: domeniile vecine se suprapun parțial. Ele diferă mai ales prin <b>modul în care se obțin</b>: undele radio le emit electronii care oscilează în antene, radiația infraroșie, lumina și ultravioletele le emit atomii și moleculele, razele X apar la frânarea electronilor rapizi, iar razele gama sunt emise de nucleele atomice." },
+    { t: "stop", q: "Care dintre radiații are cea mai mică lungime de undă?",
+      opt: ["Undele radio", "Lumina roșie", "Razele ultraviolete", "Razele gama"], c: 3,
+      ex: "Razele gama au lungimi de undă sub 10<sup>−11</sup>&nbsp;m, cele mai mici de pe scară.",
+      indiciu: "Gândește-te care radiație are cea mai mare putere de pătrundere." },
+    { t: "ret", titlu: "Lumina vizibilă", h: "<p>Ochiul percepe undele cu lungimea între <b>0,38&nbsp;μm</b> (violet) și <b>0,76&nbsp;μm</b> (roșu). Între ele se află culorile curcubeului: roșu, oranj, galben, verde, albastru, indigo, violet.</p><p>Lumina albă a Soarelui este un amestec al tuturor acestor culori.</p>" },
+    { t: "ist", titlu: "Wilhelm Conrad Röntgen (1845–1923)", h: "Fizician german. În 1895 a descoperit o radiație necunoscută care trecea prin hârtie, lemn și prin mâna omului, lăsând pe placa fotografică umbra oaselor. A numit-o raze X. În 1901 a primit primul Premiu Nobel pentru fizică." },
+    { t: "exemplu", enunt: "Determină frecvența luminii verzi cu lungimea de undă de 0,5&nbsp;μm.",
+      seDa: [`${q("lam")} = 0,5&nbsp;μm`, `${q("c")} = ${C}`], si: [`${q("lam")} = ${s("5", -7, "m")}`],
+      pasi: [`${q("nu")} = ${fr(q("c"), q("lam"))} = ${fr(`3${p10(8)}&nbsp;m/s`, `5${p10(-7)}&nbsp;m`)} = ${s("6", 14, "Hz")}`], r: `${q("nu")} = ${s("6", 14, "Hz")}` },
+    { t: "ext", titlu: "Aplicații și protecție", h: "Radiația infraroșie este folosită în camerele de termoviziune și în telecomenzi. Ultravioletele dezinfectează apa și aerul, dar pot arde pielea și ochii: de aceea vara folosim cremă de protecție și ochelari de soare. Razele X sunt folosite în radiografie, iar razele gama în tratarea tumorilor și în sterilizarea instrumentelor medicale. Lucrul cu razele X și gama cere ecrane de protecție din plumb." },
+    { t: "marimi", lista: ["lam", "nu", "c"] },
+    { t: "concepte", lista: ["scara undelor electromagnetice", "unde radio", "microunde", "radiație infraroșie", "lumina vizibilă", "radiație ultravioletă", "raze X", "radiație gama"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "Prin ce se deosebesc între ele undele electromagnetice din domenii diferite?", opt: ["Prin viteza de propagare în vid", "Prin lungimea de undă (frecvență)", "Prin faptul că unele sunt longitudinale", "Prin sarcina electrică"], c: 1, ex: "În vid toate au aceeași viteză; diferă lungimea de undă și deci frecvența." },
+    { id: "q2", tip: "pot", text: "Potrivește radiația cu una dintre aplicațiile ei.", st: ["Radiația infraroșie", "Razele X", "Microundele", "Razele gama"], dr: ["radiografia oaselor", "tratarea tumorilor", "telecomanda televizorului", "telefonia mobilă"], c: [2, 0, 3, 1], ex: "Fiecare domeniu are aplicațiile lui, după cum pătrunde prin substanță și cât de puternic acționează." },
+    { id: "q3", tip: "af", text: "Lumina vizibilă ocupă o parte foarte mică din scara undelor electromagnetice.", c: true, ex: "Adevărat: doar între 0,38&nbsp;μm și 0,76&nbsp;μm." },
+    { id: "q4", tip: "unic", text: "Care culoare are cea mai mare lungime de undă?", opt: ["Violet", "Verde", "Albastru", "Roșu"], c: 3, ex: "Lumina roșie are circa 0,76&nbsp;μm, iar cea violetă 0,38&nbsp;μm." },
+    { id: "q5", tip: "mult", text: "Bifează radiațiile care au lungimea de undă mai mică decât lumina vizibilă.", opt: ["Ultravioletele", "Razele X", "Undele radio", "Razele gama", "Radiația infraroșie"], c: [0, 1, 3], ex: "Spre lungimi de undă mici urmează ultravioletele, razele X și razele gama." },
+    { id: "q6", tip: "unic", text: "Cine a descoperit razele X?", opt: ["Hertz", "Röntgen", "Becquerel", "Rutherford"], c: 1, ex: "Wilhelm Conrad Röntgen, în 1895." },
+    { id: "q7", tip: "af", text: "Undele cu frecvența mai mare pătrund mai ușor prin substanțe.", c: true, ex: "Adevărat: de aceea razele X și gama trec prin corpul omului, iar lumina nu." },
+    { id: "q8", tip: "unic", text: "Ce radiație ne arde pielea vara, dacă stăm mult la soare?", opt: ["Infraroșie", "Ultravioletă", "Undele radio", "Microundele"], c: 1, ex: "Ultravioletele produc bronzul, iar în doze mari arsuri." },
+    { id: "q9", tip: "comp", text: "Ochiul percepe lumina cu lungimea de undă între 0,38&nbsp;μm și ___ μm.", num: true, c: [0.76], ex: "Lumina roșie are lungimea de undă de circa 0,76&nbsp;μm." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: "Determină frecvența luminii roșii cu lungimea de undă de 0,75&nbsp;μm.",
+      cer: [{ l: q("nu"), u: U(14, "Hz"), v: 4 }], indiciu: "1&nbsp;μm = 10<sup>−6</sup>&nbsp;m.",
+      rez: { seDa: [`${q("lam")} = 0,75&nbsp;μm`], si: [`${q("lam")} = ${s("7,5", -7, "m")}`], pasi: [`${q("nu")} = ${fr(q("c"), q("lam"))} = ${fr(`3${p10(8)}`, `7,5${p10(-7)}`)}&nbsp;Hz = ${s("4", 14, "Hz")}`], r: `${q("nu")} = ${s("4", 14, "Hz")}` } },
+    { id: "p2", nivel: 1, text: `Razele X folosite în radiografie au lungimea de undă de ${s("1", -10, "m")}. Determină frecvența lor.`,
+      cer: [{ l: q("nu"), u: U(18, "Hz"), v: 3 }], indiciu: "ν = c/λ.",
+      rez: { seDa: [`${q("lam")} = ${s("1", -10, "m")}`], si: ["datele sunt în SI"], pasi: [`${q("nu")} = ${fr(`3${p10(8)}`, `10<sup>−10</sup>`)}&nbsp;Hz = ${s("3", 18, "Hz")}`], r: `${q("nu")} = ${s("3", 18, "Hz")}` } },
+    { id: "p3", nivel: 2, text: `O radiație are frecvența de ${s("1", 15, "Hz")}. Determină lungimea ei de undă și spune din ce domeniu al scării face parte.`,
+      cer: [{ l: q("lam"), u: U(-7, "m"), v: 3 }], indiciu: "Compară rezultatul cu limitele luminii vizibile (0,38–0,76&nbsp;μm).",
+      rez: { seDa: [`${q("nu")} = ${s("1", 15, "Hz")}`], si: ["datele sunt în SI"], pasi: [`${q("lam")} = ${fr(q("c"), q("nu"))} = ${fr(`3${p10(8)}`, `10<sup>15</sup>`)}&nbsp;m = ${s("3", -7, "m")} = 0,3&nbsp;μm`, "0,3&nbsp;μm < 0,38&nbsp;μm, deci radiația este ultravioletă."], r: `${q("lam")} = 0,3&nbsp;μm; radiație ultravioletă` } },
+    { id: "p4", nivel: 2, text: "Determină intervalul de frecvențe al luminii vizibile (0,38&nbsp;μm – 0,76&nbsp;μm).",
+      cer: [{ l: `${q("nu")}<sub>min</sub>`, u: U(14, "Hz"), v: 3.95, tol: 0.01 }, { l: `${q("nu")}<sub>max</sub>`, u: U(14, "Hz"), v: 7.89, tol: 0.01 }], indiciu: "Frecvența cea mai mică îi corespunde luminii roșii.",
+      rez: { seDa: [`${q("lam")}<sub>1</sub> = 0,38&nbsp;μm`, `${q("lam")}<sub>2</sub> = 0,76&nbsp;μm`], si: [`${q("lam")}<sub>1</sub> = ${s("3,8", -7, "m")}; ${q("lam")}<sub>2</sub> = ${s("7,6", -7, "m")}`], pasi: [`${q("nu")}<sub>min</sub> = ${fr(`3${p10(8)}`, `7,6${p10(-7)}`)}&nbsp;Hz ≈ ${s("3,95", 14, "Hz")}`, `${q("nu")}<sub>max</sub> = ${fr(`3${p10(8)}`, `3,8${p10(-7)}`)}&nbsp;Hz ≈ ${s("7,89", 14, "Hz")}`], r: `de la ${s("3,95", 14, "Hz")} până la ${s("7,89", 14, "Hz")}` } },
+    { id: "p5", nivel: 2, text: "Telecomanda unui televizor emite radiație infraroșie cu lungimea de undă de 940&nbsp;nm. Determină frecvența ei. (1&nbsp;nm = 10<sup>−9</sup>&nbsp;m)",
+      cer: [{ l: q("nu"), u: U(14, "Hz"), v: 3.19, tol: 0.01 }], indiciu: "Transformă nanometrii în metri.",
+      rez: { seDa: [`${q("lam")} = 940&nbsp;nm`], si: [`${q("lam")} = ${s("9,4", -7, "m")}`], pasi: [`${q("nu")} = ${fr(`3${p10(8)}`, `9,4${p10(-7)}`)}&nbsp;Hz ≈ ${s("3,19", 14, "Hz")}`], r: `${q("nu")} ≈ ${s("3,19", 14, "Hz")}` } },
+    { id: "p6", nivel: 3, text: "Un radar trimite un impuls de microunde spre un avion. Impulsul reflectat se întoarce după 200&nbsp;μs. La ce distanță se află avionul?",
+      cer: [{ l: q("r"), u: "km", v: 30 }], indiciu: "Unda parcurge distanța până la avion de două ori.",
+      rez: { seDa: [`${q("t")} = 200&nbsp;μs`, `${q("c")} = ${C}`], si: [`${q("t")} = ${s("2", -4, "s")}`], pasi: [`2${q("r")} = ${q("c")}${q("t")} &nbsp;⇒&nbsp; ${q("r")} = ${fr(`${q("c")}${q("t")}`, "2")} = ${fr(`3${p10(8)} × 2${p10(-4)}`, "2")}&nbsp;m = ${s("3", 4, "m")} = 30&nbsp;km`], r: `${q("r")} = 30&nbsp;km` } }
+  ]
+};
+
+/* ===================== 3.4 ===================== */
+T["3-4"] = {
+  intro: "Ascultăm radioul în mașină, vorbim la telefon cu prietenii din alt oraș și vedem transmisii în direct de pe alt continent. Toate acestea sunt posibile datorită undelor radio. Afli cum se împart undele radio după lungimea de undă și de ce unele ocolesc Pământul, iar altele pleacă în spațiul cosmic.",
+  invata: [
+    { t: "p", h: "<b>Undele radio</b> sunt undele electromagnetice cu lungimea de undă mai mare de circa 1&nbsp;mm. Ele sunt emise de antenele în care oscilează curenți electrici de frecvență înaltă și sunt recepționate de alte antene, în care produc curenți foarte slabi, amplificați apoi de aparat." },
+    { t: "def", titlu: "Clasificarea undelor radio", h: "<p><b>Unde foarte lungi</b>: zeci de kilometri.</p><p><b>Unde lungi</b>: de la 10<sup>4</sup>&nbsp;m la 10<sup>3</sup>&nbsp;m.</p><p><b>Unde medii</b>: de la 10<sup>3</sup>&nbsp;m la 10<sup>2</sup>&nbsp;m.</p><p><b>Unde scurte</b>: de la 100&nbsp;m la 10&nbsp;m.</p><p><b>Unde ultrascurte</b>: metrice (10&nbsp;m – 1&nbsp;m), decimetrice și centimetrice.</p>" },
+    { t: "fig", id: "ionosfera", cap: "Propagarea undelor radio: undele lungi ocolesc Pământul, cele scurte se reflectă de ionosferă, cele ultrascurte trec prin ea.",
+      pts: [
+        { x: 34.7, y: 10.5, t: "Ionosfera", d: "Stratul superior al atmosferei, la 100–300&nbsp;km înălțime, în care aerul este ionizat de radiația Soarelui. Ea reflectă undele radio cu lungimea mai mare de 10&nbsp;m.", k: ["iono"] },
+        { x: 27.8, y: 74, t: "Undele lungi și medii", d: "Lungimea de undă de peste 100&nbsp;m: ocolesc suprafața Pământului (se propagă de-a lungul ei).", k: ["lungi"] },
+        { x: 57.5, y: 41.2, t: "Undele scurte", d: "Între 10&nbsp;m și 100&nbsp;m: se reflectă de ionosferă și de suprafața Pământului, de mai multe ori, și pot ajunge pe partea opusă a planetei.", k: ["scurte"] },
+        { x: 68.2, y: 34.3, t: "Undele ultrascurte", d: "Sub 10&nbsp;m: trec prin ionosferă în spațiul cosmic. Se folosesc pentru legătura cu sateliții și navele cosmice, iar pe Pământ doar în limita vizibilității directe.", k: ["us"] }
+      ] },
+    { t: "sim", nume: "radioUnde" },
+    { t: "ret", titlu: "Cum se propagă undele radio", h: "<p>1. Undele cu λ &gt; 100&nbsp;m <b>ocolesc</b> Pământul.</p><p>2. Undele cu 10&nbsp;m &lt; λ &lt; 100&nbsp;m se <b>reflectă de ionosferă</b>: cu ele se poate comunica pe orice distanță de pe Pământ.</p><p>3. Undele cu λ &lt; 10&nbsp;m <b>trec prin ionosferă</b>: ele servesc pentru televiziune, telefonie mobilă, radiolocație și comunicații cosmice.</p>" },
+    { t: "stop", q: "Pe ce unde ar trebui să lucreze stația care comunică cu o sondă spațială?",
+      opt: ["Unde lungi", "Unde medii", "Unde scurte", "Unde ultrascurte"], c: 3,
+      ex: "Doar undele cu lungimea mai mică de 10&nbsp;m trec prin ionosferă spre spațiul cosmic.",
+      indiciu: "Care unde nu sunt reflectate de ionosferă?" },
+    { t: "ist", titlu: "Inventatorii radioului", h: "În 1895 Alexandr Popov a construit un aparat care recepționa undele electromagnetice și a înregistrat descărcările de fulger. În același timp Guglielmo Marconi a realizat transmisii fără fir tot mai departe: în 1899 peste Canalul Mânecii, între Anglia și Franța, iar în 1901 peste Oceanul Atlantic. În 1909 Marconi a primit Premiul Nobel pentru fizică." },
+    { t: "p", h: "<b>Radiolocația (radarul)</b> folosește microundele: antena trimite impulsuri scurte, iar acestea se reflectă de avioane, nave sau nori. Din timpul în care impulsul se întoarce se calculează distanța până la obiect. Radarele dirijează traficul aerian, arată furtunile și măsoară viteza mașinilor." },
+    { t: "exemplu", enunt: "Un post de radio emite pe frecvența de 101,5&nbsp;MHz. Determină lungimea de undă și domeniul din care face parte.",
+      seDa: [`${q("nu")} = 101,5&nbsp;MHz`], si: [`${q("nu")} = ${s("1,015", 8, "Hz")}`],
+      pasi: [`${q("lam")} = ${fr(q("c"), q("nu"))} = ${fr(`3${p10(8)}`, `1,015${p10(8)}`)}&nbsp;m ≈ 2,96&nbsp;m`, "1&nbsp;m < λ < 10&nbsp;m: unde ultrascurte metrice."], r: `${q("lam")} ≈ 2,96&nbsp;m; unde ultrascurte` },
+    { t: "ext", titlu: "Pentru curioși", h: "Sateliții geostaționari se află la circa 36&nbsp;000&nbsp;km deasupra ecuatorului și se rotesc odată cu Pământul, de aceea par nemișcați pe cer. Antena de televiziune prin satelit este îndreptată mereu spre același punct de pe cer." },
+    { t: "marimi", lista: ["lam", "nu", "c", "t"] },
+    { t: "concepte", lista: ["unde radio", "unde lungi", "unde medii", "unde scurte", "unde ultrascurte", "ionosfera", "radiolocația", "antenă"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "Ce unde radio se reflectă de ionosferă?", opt: ["Undele cu λ < 10&nbsp;m", "Undele cu 10&nbsp;m < λ < 100&nbsp;m", "Doar undele foarte lungi", "Niciuna"], c: 1, ex: "Undele scurte se reflectă de ionosferă și de suprafața Pământului." },
+    { id: "q2", tip: "comp", text: "Ionosfera se află la înălțimea de 100 – ___ km.", num: true, c: [300], ex: "Ionosfera este stratul ionizat al atmosferei, la 100–300&nbsp;km." },
+    { id: "q3", tip: "af", text: "Undele ultrascurte trec prin ionosferă în spațiul cosmic.", c: true, ex: "Adevărat: de aceea ele se folosesc pentru comunicațiile cosmice." },
+    { id: "q4", tip: "unic", text: "Între ce valori se află lungimea undelor medii?", opt: ["10–100&nbsp;m", "100–1000&nbsp;m", "1–10&nbsp;km", "1–10&nbsp;m"], c: 1, ex: "Undele medii: de la 10<sup>2</sup>&nbsp;m la 10<sup>3</sup>&nbsp;m." },
+    { id: "q5", tip: "unic", text: "Ce unde folosește radarul?", opt: ["Unde lungi", "Unde medii", "Microunde", "Raze X"], c: 2, ex: "Radarul trimite impulsuri de microunde (unde centimetrice)." },
+    { id: "q6", tip: "mult", text: "Bifează afirmațiile corecte despre Marconi.", opt: ["A transmis semnale radio peste Atlantic în 1901", "A primit Premiul Nobel în 1909", "A descoperit razele X", "A transmis semnale între Anglia și Franța în 1899"], c: [0, 1, 3], ex: "Razele X le-a descoperit Röntgen." },
+    { id: "q7", tip: "af", text: "Undele lungi ocolesc suprafața Pământului.", c: true, ex: "Adevărat: undele cu λ > 100&nbsp;m se propagă de-a lungul suprafeței Pământului." },
+    { id: "q8", tip: "unic", text: "De ce televiziunea pe unde ultrascurte se recepționează doar în limita vizibilității directe a antenei?", opt: ["Pentru că aceste unde sunt foarte slabe", "Pentru că ele nu ocolesc Pământul și nu se reflectă de ionosferă", "Pentru că se propagă mai încet", "Pentru că sunt absorbite de apă"], c: 1, ex: "Ele se propagă în linie dreaptă și pleacă în spațiul cosmic." },
+    { id: "q9", tip: "unic", text: "Ce lungime de undă are un post de radio pe frecvența de 1&nbsp;MHz?", opt: ["3&nbsp;m", "30&nbsp;m", "300&nbsp;m", "3&nbsp;km"], c: 2, ex: "λ = c/ν = 3·10<sup>8</sup>/10<sup>6</sup>&nbsp;m = 300&nbsp;m: unde medii." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: "Un post de radio pe unde medii emite unde cu lungimea de 250&nbsp;m. Pe ce frecvență lucrează?",
+      cer: [{ l: q("nu"), u: "MHz", v: 1.2 }], indiciu: "ν = c/λ.",
+      rez: { seDa: [`${q("lam")} = 250&nbsp;m`], si: ["datele sunt în SI"], pasi: [`${q("nu")} = ${fr(`3${p10(8)}&nbsp;m/s`, "250&nbsp;m")} = ${s("1,2", 6, "Hz")} = 1,2&nbsp;MHz`], r: `${q("nu")} = 1,2&nbsp;MHz` } },
+    { id: "p2", nivel: 1, text: "Un satelit geostaționar se află la 36&nbsp;000&nbsp;km deasupra Pământului. În cât timp ajunge semnalul de la stația de emisie la satelit și înapoi pe Pământ?",
+      cer: [{ l: q("t"), u: "s", v: 0.24 }], indiciu: "Semnalul parcurge de două ori distanța până la satelit.",
+      rez: { seDa: [`${q("r")} = 36&nbsp;000&nbsp;km`, `${q("c")} = 300&nbsp;000&nbsp;km/s`], si: ["se pot folosi kilometrii"], pasi: [`${q("t")} = ${fr(`2${q("r")}`, q("c"))} = ${fr("72 000&nbsp;km", "300 000&nbsp;km/s")} = 0,24&nbsp;s`], r: `${q("t")} = 0,24&nbsp;s` } },
+    { id: "p3", nivel: 2, text: "Undele lungi au lungimea de undă de la 1&nbsp;km la 10&nbsp;km. Determină intervalul lor de frecvențe în kiloherți.",
+      cer: [{ l: `${q("nu")}<sub>min</sub>`, u: "kHz", v: 30 }, { l: `${q("nu")}<sub>max</sub>`, u: "kHz", v: 300 }], indiciu: "1&nbsp;kHz = 10<sup>3</sup>&nbsp;Hz.",
+      rez: { seDa: [`${q("lam")}<sub>1</sub> = 1&nbsp;km`, `${q("lam")}<sub>2</sub> = 10&nbsp;km`], si: [`${q("lam")}<sub>1</sub> = 10<sup>3</sup>&nbsp;m; ${q("lam")}<sub>2</sub> = 10<sup>4</sup>&nbsp;m`], pasi: [`${q("nu")}<sub>max</sub> = ${fr(`3${p10(8)}`, "10<sup>3</sup>")}&nbsp;Hz = ${s("3", 5, "Hz")} = 300&nbsp;kHz`, `${q("nu")}<sub>min</sub> = ${fr(`3${p10(8)}`, "10<sup>4</sup>")}&nbsp;Hz = ${s("3", 4, "Hz")} = 30&nbsp;kHz`], r: "de la 30&nbsp;kHz până la 300&nbsp;kHz" } },
+    { id: "p4", nivel: 2, text: "O undă scurtă pornește vertical în sus, se reflectă de ionosferă la înălțimea de 300&nbsp;km și se întoarce în locul de unde a pornit. Cât durează drumul ei?",
+      cer: [{ l: q("t"), u: "ms", v: 2 }], indiciu: "Distanța parcursă este de 600&nbsp;km.",
+      rez: { seDa: [`${q("h")} = 300&nbsp;km`], si: [`${q("h")} = ${s("3", 5, "m")}`], pasi: [`${q("t")} = ${fr(`2${q("h")}`, q("c"))} = ${fr(`6${p10(5)}&nbsp;m`, `3${p10(8)}&nbsp;m/s`)} = ${s("2", -3, "s")} = 2&nbsp;ms`], r: `${q("t")} = 2&nbsp;ms` } },
+    { id: "p5", nivel: 2, text: "Cât timp i-ar trebui unui semnal radio să înconjoare Pământul de-a lungul ecuatorului, a cărui lungime este de 40&nbsp;000&nbsp;km?",
+      cer: [{ l: q("t"), u: "s", v: 0.133, tol: 0.01 }], indiciu: "t = l/c.",
+      rez: { seDa: ["<i>l</i> = 40&nbsp;000&nbsp;km"], si: ["se pot folosi kilometrii"], pasi: [`${q("t")} = ${fr("40 000&nbsp;km", "300 000&nbsp;km/s")} ≈ 0,133&nbsp;s`], r: `${q("t")} ≈ 0,13&nbsp;s` } },
+    { id: "p6", nivel: 3, text: "Un radar al aeroportului trimite 1000 de impulsuri pe secundă. Care este cea mai mare distanță la care se poate afla un avion, pentru ca impulsul reflectat să se întoarcă înainte de plecarea impulsului următor?",
+      cer: [{ l: q("r"), u: "km", v: 150 }], indiciu: "Între două impulsuri trece 1/1000&nbsp;s; în acest timp unda merge până la avion și înapoi.",
+      rez: { seDa: ["1000 de impulsuri pe secundă"], si: [`${q("t")} = ${fr("1", "1000")}&nbsp;s = ${s("1", -3, "s")}`], pasi: [`2${q("r")} = ${q("c")}${q("t")} &nbsp;⇒&nbsp; ${q("r")} = ${fr(`3${p10(8)} × 10<sup>−3</sup>`, "2")}&nbsp;m = ${s("1,5", 5, "m")} = 150&nbsp;km`], r: `${q("r")} = 150&nbsp;km` } }
+  ]
+};
+
+/* ===================== 3.5 ===================== */
+T["3-5"] = {
+  intro: "Cuvântul „atom” înseamnă în greacă „indivizibil”. Timp de peste două mii de ani oamenii au crezut că atomul este cea mai mică particulă, fără părți componente. Afli cum experimentele au arătat că atomul are o structură și cum s-a ajuns la modelul planetar al atomului.",
+  invata: [
+    { t: "p", h: "Ideea că substanța este formată din particule mici a apărut în Grecia antică: Democrit (secolul V î.Hr.) le-a numit <b>atomi</b>. În secolul al XIX-lea John Dalton și Amedeo Avogadro au arătat că atomii și moleculele există cu adevărat și au explicat cu ajutorul lor reacțiile chimice. Totuși atomul era considerat o bilă indivizibilă." },
+    { t: "p", h: "În 1897 Joseph John Thomson a descoperit <b>electronul</b>, o particulă cu sarcină negativă, de aproape 2000 de ori mai ușoară decât cel mai ușor atom. Electronii puteau fi scoși din orice substanță, deci ei fac parte din toți atomii. Atomul este neutru, de aceea în el trebuie să existe și o sarcină pozitivă, egală cu cea a electronilor." },
+    { t: "fig", id: "modeleAtom", cap: "Modelul lui Thomson (stânga) și modelul planetar al lui Rutherford (dreapta).",
+      pts: [
+        { x: 22, y: 50, t: "Modelul lui Thomson (1903)", d: "Atomul este o sferă cu sarcina pozitivă distribuită uniform, în care sunt „înfipți” electronii, ca stafidele într-un cozonac.", k: ["thomson"] },
+        { x: 75, y: 50, t: "Nucleul", d: "Toată sarcina pozitivă și aproape toată masa atomului sunt concentrate în nucleu, de circa 10<sup>−14</sup>&nbsp;m.", k: ["nucleu"] },
+        { x: 85.7, y: 37, t: "Electronii", d: "Se rotesc în jurul nucleului la distanțe de circa 10<sup>−10</sup>&nbsp;m, ca planetele în jurul Soarelui.", k: ["el"] }
+      ] },
+    { t: "fig", id: "rutherford", cap: "Experimentul lui Rutherford: particulele α trec printr-o foiță subțire de aur.",
+      pts: [
+        { x: 8, y: 50, t: "Sursa de particule α", d: "Un preparat de poloniu într-un cilindru de plumb cu un orificiu îngust. Din el iese un fascicul subțire de particule α, cu sarcină pozitivă.", k: ["sursa"] },
+        { x: 48, y: 50, t: "Foița de aur", d: "Grosimea ei este de numai câteva sute de straturi de atomi.", k: ["folie"] },
+        { x: 82, y: 50, t: "Ecranul", d: "Este acoperit cu sulfură de zinc: în locul în care lovește o particulă α apare o scânteiere slabă, care se vede la microscop.", k: ["ecran"] },
+        { x: 61.9, y: 15.4, t: "Particule deviate puternic", d: "Foarte puține particule sunt deviate la unghiuri mari, iar unele chiar se întorc înapoi.", k: ["dev"] }
+      ] },
+    { t: "sim", nume: "rutherford" },
+    { t: "def", titlu: "Concluziile lui Rutherford (1911)", h: "<p>1. Cele mai multe particule α trec prin foiță aproape fără să-și schimbe direcția: <b>atomul este în cea mai mare parte gol</b>.</p><p>2. Puține particule sunt deviate puternic: ele trec foarte aproape de o sarcină pozitivă mare, concentrată într-un volum foarte mic, numit <b>nucleu</b>.</p><p>3. Nucleul conține aproape toată masa atomului; raza lui este de circa 10<sup>−14</sup>&nbsp;m, de 10&nbsp;000 de ori mai mică decât raza atomului (10<sup>−10</sup>&nbsp;m).</p>" },
+    { t: "stop", q: "De ce majoritatea particulelor α trec prin foița de aur fără să fie deviate?",
+      opt: ["Pentru că se mișcă foarte încet", "Pentru că atomul este în cea mai mare parte gol, iar nucleul este foarte mic", "Pentru că aurul nu are sarcină electrică", "Pentru că electronii le atrag înainte"], c: 1,
+      ex: "Nucleul ocupă o parte foarte mică din volumul atomului, de aceea puține particule trec aproape de el.",
+      indiciu: "Compară raza nucleului cu raza atomului." },
+    { t: "def", titlu: "Modelul planetar al atomului", h: "<p>În centrul atomului se află <b>nucleul</b>, încărcat pozitiv, iar în jurul lui se rotesc <b>electronii</b>. Sarcina nucleului este egală în modul cu sarcina tuturor electronilor, de aceea atomul este neutru.</p><p>Electronii sunt ținuți lângă nucleu de forța de atracție electrostatică (legea lui Coulomb).</p>" },
+    { t: "ist", titlu: "Ernest Rutherford și Niels Bohr", h: "Ernest Rutherford (1871–1937), fizician britanic născut în Noua Zeelandă, a propus în 1911 modelul planetar al atomului. Fizicianul danez Niels Bohr (1885–1962) l-a completat în 1913: electronii se pot mișca doar pe anumite orbite permise, pe care nu emit energie; atomul emite sau absoarbe lumină doar când electronul trece de pe o orbită pe alta. În 1915 Arnold Sommerfeld a adăugat orbitele eliptice." },
+    { t: "exemplu", enunt: `În atomul de hidrogen electronul se rotește în jurul protonului la distanța de ${s("5,3", -11, "m")}. Cu ce forță se atrag electronul și nucleul?`,
+      seDa: [`${q("r")} = ${s("5,3", -11, "m")}`, `${q("e")} = ${EL}`, `${q("kc")} = ${s("9", 9, "N·m²/C²")}`], si: ["datele sunt în SI"],
+      pasi: [`${q("F")} = ${q("kc")}${fr(`${q("e")}<sup>2</sup>`, `${q("r")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`(1,6${p10(-19)})<sup>2</sup>`, `(5,3${p10(-11)})<sup>2</sup>`)}&nbsp;N ≈ ${s("8,2", -8, "N")}`], r: `${q("F")} ≈ ${s("8,2", -8, "N")}` },
+    { t: "ext", titlu: "Pentru curioși", h: "Dacă am mări un atom până la dimensiunile unui stadion de fotbal, nucleul ar fi cât o boabă de mazăre în centrul terenului, iar electronii s-ar mișca undeva în tribune. Restul spațiului este gol." },
+    { t: "marimi", lista: ["F", "e", "r", "kc", "Z"] },
+    { t: "concepte", lista: ["atom", "electron", "modelul lui Thomson", "experimentul lui Rutherford", "particule α", "nucleul atomic", "modelul planetar al atomului", "postulatele lui Bohr"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "Cine a descoperit electronul?", opt: ["Rutherford", "Thomson", "Bohr", "Dalton"], c: 1, ex: "Joseph John Thomson, în 1897." },
+    { id: "q2", tip: "unic", text: "Ce particule a folosit Rutherford pentru a „sonda” atomul?", opt: ["Electroni", "Neutroni", "Particule α", "Raze X"], c: 2, ex: "Particule α, cu sarcină pozitivă, emise de poloniu." },
+    { id: "q3", tip: "af", text: "Majoritatea particulelor α au fost deviate puternic de foița de aur.", c: false, ex: "Fals. Majoritatea au trecut aproape fără să fie deviate; doar foarte puține au fost deviate puternic." },
+    { id: "q4", tip: "unic", text: "De câte ori este raza atomului mai mare decât raza nucleului?", opt: ["De 10 ori", "De 100 de ori", "De 10&nbsp;000 de ori", "De 1&nbsp;000&nbsp;000 de ori"], c: 2, ex: "10<sup>−10</sup>&nbsp;m : 10<sup>−14</sup>&nbsp;m = 10<sup>4</sup> = 10&nbsp;000." },
+    { id: "q5", tip: "mult", text: "Bifează afirmațiile corecte despre modelul planetar al atomului.", opt: ["Nucleul are sarcină pozitivă", "Aproape toată masa atomului este în nucleu", "Electronii stau nemișcați în nucleu", "Atomul este neutru"], c: [0, 1, 3], ex: "Electronii se rotesc în jurul nucleului." },
+    { id: "q6", tip: "comp", text: "Modelul atomului propus de Thomson a fost comparat cu un ___ cu stafide.", c: ["cozonac", "cozonacul"], ex: "Sarcina pozitivă era „aluatul”, iar electronii erau „stafidele”." },
+    { id: "q7", tip: "unic", text: "Ce forță ține electronii lângă nucleu?", opt: ["Atracția gravitațională", "Atracția electrostatică", "Forța de frecare", "Forța nucleară"], c: 1, ex: "Electronii negativi sunt atrași de nucleul pozitiv, după legea lui Coulomb." },
+    { id: "q8", tip: "af", text: "După Bohr, electronul care se mișcă pe o orbită permisă nu emite energie.", c: true, ex: "Adevărat: atomul emite energie doar când electronul trece pe o orbită mai apropiată de nucleu." },
+    { id: "q9", tip: "unic", text: "Ce s-a folosit pe ecranul din experimentul lui Rutherford pentru a vedea particulele α?", opt: ["Hârtie fotografică", "Sulfură de zinc, care scânteiază", "O oglindă", "Un magnet"], c: 1, ex: "Fiecare particulă α care lovește ecranul produce o scânteiere slabă." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: `Raza atomului este de circa ${s("1", -10, "m")}, iar raza nucleului de circa ${s("1", -14, "m")}. De câte ori este atomul mai mare decât nucleul?`,
+      cer: [{ l: "de câte ori", u: "", v: 10000 }], indiciu: "Împarte cele două raze.",
+      rez: { seDa: [`${q("R")}<sub>at</sub> = ${s("1", -10, "m")}`, `${q("R")}<sub>n</sub> = ${s("1", -14, "m")}`], si: ["datele sunt în SI"], pasi: [`${fr(`${q("R")}<sub>at</sub>`, `${q("R")}<sub>n</sub>`)} = ${fr("10<sup>−10</sup>", "10<sup>−14</sup>")} = 10<sup>4</sup> = 10&nbsp;000`], r: "de 10&nbsp;000 de ori" } },
+    { id: "p2", nivel: 1, text: "Într-un model la scară nucleul atomului este o bilă cu diametrul de 1&nbsp;mm. Ce diametru ar trebui să aibă atomul în acest model?",
+      cer: [{ l: "diametrul atomului", u: "m", v: 10 }], indiciu: "Atomul este de 10&nbsp;000 de ori mai mare decât nucleul.",
+      rez: { seDa: ["<i>d</i><sub>n</sub> = 1&nbsp;mm"], si: ["<i>d</i><sub>n</sub> = 0,001&nbsp;m"], pasi: ["<i>d</i><sub>at</sub> = 10&nbsp;000 × 0,001&nbsp;m = 10&nbsp;m"], r: "<i>d</i><sub>at</sub> = 10&nbsp;m" } },
+    { id: "p3", nivel: 2, text: "Nucleul atomului de sodiu are 11 protoni. Determină sarcina nucleului și numărul de electroni din atomul neutru de sodiu.",
+      cer: [{ l: q("Q"), u: U(-18, "C"), v: 1.76 }, { l: "numărul de electroni", u: "", v: 11 }], indiciu: "Sarcina nucleului este Q = Ze.",
+      rez: { seDa: [`${q("Z")} = 11`, `${q("e")} = ${EL}`], si: ["datele sunt în SI"], pasi: [`${q("Q")} = ${q("Z")}${q("e")} = 11 × 1,6${p10(-19)}&nbsp;C = ${s("1,76", -18, "C")}`, "Atomul este neutru, deci are tot atâția electroni câți protoni are nucleul: 11."], r: `${q("Q")} = ${s("1,76", -18, "C")}; 11 electroni` } },
+    { id: "p4", nivel: 2, text: "Atomul de aur are 79 de electroni. Ce sarcină are nucleul atomului de aur?",
+      cer: [{ l: q("Q"), u: U(-17, "C"), v: 1.264, tol: 0.01 }], indiciu: "Sarcina nucleului este egală în modul cu sarcina tuturor electronilor.",
+      rez: { seDa: [`${q("Z")} = 79`], si: ["datele sunt în SI"], pasi: [`${q("Q")} = ${q("Z")}${q("e")} = 79 × 1,6${p10(-19)}&nbsp;C ≈ ${s("1,26", -17, "C")}`], r: `${q("Q")} ≈ ${s("1,26", -17, "C")}` } },
+    { id: "p5", nivel: 2, text: `Particula α are sarcina 2e. Determină forța cu care nucleul de aur (sarcina 79e) respinge particula α aflată la distanța de ${s("1", -12, "m")}.`,
+      cer: [{ l: q("F"), u: U(-2, "N"), v: 3.64, tol: 0.01 }], indiciu: "Legea lui Coulomb, cu q₁ = 2e și q₂ = 79e.",
+      rez: { seDa: [`${q("q1")} = 2${q("e")}`, `${q("q2")} = 79${q("e")}`, `${q("r")} = ${s("1", -12, "m")}`], si: [`${q("q1")} = ${s("3,2", -19, "C")}; ${q("q2")} = ${s("1,264", -17, "C")}`], pasi: [`${q("F")} = ${q("kc")}${fr(`${q("q1")}${q("q2")}`, `${q("r")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`3,2${p10(-19)} × 1,264${p10(-17)}`, "(10<sup>−12</sup>)<sup>2</sup>")}&nbsp;N ≈ ${s("3,64", -2, "N")}`], r: `${q("F")} ≈ ${s("3,64", -2, "N")}` } },
+    { id: "p6", nivel: 3, text: "Cum se schimbă forța de respingere din problema precedentă, dacă particula α se apropie de nucleu de 100 de ori mai mult (până la 10<sup>−14</sup>&nbsp;m)? Calculează forța și explică de ce o astfel de particulă este deviată puternic.",
+      cer: [{ l: q("F"), u: "N", v: 364, tol: 0.01 }], indiciu: "Forța este invers proporțională cu pătratul distanței.",
+      rez: { seDa: [`${q("r")}′ = ${fr(q("r"), "100")}`], si: ["datele sunt în SI"], pasi: [`Distanța scade de 100 de ori, deci forța crește de 100<sup>2</sup> = 10&nbsp;000 de ori.`, `${q("F")}′ = 10<sup>4</sup> × 3,64${p10(-2)}&nbsp;N = 364&nbsp;N`, "O forță atât de mare asupra unei particule foarte ușoare îi schimbă puternic direcția mișcării."], r: `${q("F")}′ ≈ 364&nbsp;N` } }
+  ]
+};
+
+/* ===================== 3.6 ===================== */
+T["3-6"] = {
+  intro: "Rutherford a arătat că în centrul atomului se află un nucleu foarte mic, încărcat pozitiv. Din ce este format acest nucleu? Afli ce sunt protonii și neutronii, cum se notează nucleele, ce sunt izotopii și ce forțe țin nucleul întreg.",
+  invata: [
+    { t: "p", h: `Sarcina nucleului este un multiplu al sarcinii elementare: ${q("Q")} = ${q("Z")}${q("e")}. Numărul ${q("Z")} se numește <b>număr de ordine</b> sau <b>număr de sarcină</b> și coincide cu numărul de ordine al elementului în tabelul lui Mendeleev. Atomul neutru are în jurul nucleului tot ${q("Z")} electroni.` },
+    { t: "def", titlu: "Constituenții nucleului atomic", h: `<p>Nucleul este format din două feluri de particule, numite <b>nucleoni</b>:</p><p>• <b>protonul</b> (p) are sarcina pozitivă +e și masa de circa 1836 de ori mai mare decât a electronului;</p><p>• <b>neutronul</b> (n) nu are sarcină electrică, iar masa lui este aproape egală cu a protonului.</p><p>Numărul protonilor din nucleu este ${q("Z")}, iar numărul total de nucleoni este <b>numărul de masă</b> ${q("A")}.</p>` },
+    { t: "fbox", titlu: "numărului de neutroni", f: `${q("Nn")} = ${q("A")} − ${q("Z")}`, q: ["Nn", "A", "Z"],
+      forme: { A: `${q("A")} = ${q("Z")} + ${q("Nn")}`, Z: `${q("Z")} = ${q("A")} − ${q("Nn")}` },
+      nota: `Nucleul elementului X se notează ${nu("A", "Z", "X")}: sus numărul de masă, jos numărul de ordine. De exemplu, ${nu(16, 8, "O")} are 8 protoni și 16 − 8 = 8 neutroni.` },
+    { t: "fig", id: "nucleu", cap: "Atomul de litiu: nucleul are 3 protoni și 4 neutroni, iar în jurul lui se mișcă 3 electroni.",
+      pts: [
+        { x: 50, y: 41.5, t: "Nucleul", d: "Conține 3 protoni și 4 neutroni: Z = 3, A = 7. Notarea lui este ⁷₃Li.", k: ["nucleu"] },
+        { x: 5.6, y: 90.8, t: "Protonul", d: "Particulă cu sarcina +e = +1,6·10<sup>−19</sup>&nbsp;C.", k: ["p"] },
+        { x: 20.8, y: 90.8, t: "Neutronul", d: "Particulă fără sarcină electrică, cu masa aproape egală cu a protonului.", k: ["n"] },
+        { x: 76.2, y: 28.5, t: "Electronii", d: "Atomul neutru are tot atâția electroni câți protoni are nucleul.", k: ["el"] }
+      ] },
+    { t: "sim", nume: "nucleu" },
+    { t: "def", titlu: "Izotopii", h: `<p><b>Izotopii</b> sunt atomii aceluiași element chimic ale căror nuclee au același număr de protoni, dar număr diferit de neutroni.</p><p>Hidrogenul are trei izotopi: <b>protiul</b> ${nu(1, 1, "H")} (fără neutroni), <b>deuteriul</b> ${nu(2, 1, "H")} (un neutron) și <b>tritiul</b> ${nu(3, 1, "H")} (doi neutroni). Uraniul are, de exemplu, izotopii ${nu(235, 92, "U")} și ${nu(238, 92, "U")}.</p><p>Izotopii au aceleași proprietăți chimice, dar mase diferite.</p>` },
+    { t: "ist", titlu: "Descoperirea protonului și a neutronului", h: `În 1919 Rutherford a bombardat azotul cu particule α și a observat că din nuclee zboară nuclee de hidrogen. Le-a numit <b>protoni</b>. În 1932 James Chadwick a studiat radiația care apare când beriliul este bombardat cu particule α: ea nu era deviată de câmpuri, dar scotea protoni din parafină. Era formată din particule neutre, <b>neutronii</b>. Tot în 1932 Werner Heisenberg și Dmitri Ivanenko au propus modelul protono-neutronic al nucleului.` },
+    { t: "stop", q: `Câți neutroni are nucleul ${nu(27, 13, "Al")}?`,
+      opt: ["13", "14", "27", "40"], c: 1,
+      ex: "N = A − Z = 27 − 13 = 14.",
+      indiciu: "Numărul de masă este numărul tuturor nucleonilor." },
+    { t: "def", titlu: "Forțele nucleare", h: "<p>Protonii din nucleu se resping electrostatic, și totuși nucleul nu se dezmembrează. Între nucleoni acționează <b>forțele nucleare</b>:</p><p>• sunt forțe de atracție, de circa 100 de ori mai mari decât forțele electrostatice;</p><p>• acționează doar la distanțe foarte mici, de ordinul dimensiunilor nucleului (circa 10<sup>−15</sup>&nbsp;m), adică au <b>rază mică de acțiune</b>;</p><p>• acționează la fel între proton și proton, între neutron și neutron și între proton și neutron.</p>" },
+    { t: "exemplu", enunt: `Determină numărul de protoni, de neutroni și de electroni din atomul ${nu(56, 26, "Fe")}.`,
+      seDa: [`${q("A")} = 56`, `${q("Z")} = 26`], si: ["mărimi fără unitate de măsură"],
+      pasi: [`protoni: ${q("Z")} = 26`, `neutroni: ${q("Nn")} = ${q("A")} − ${q("Z")} = 56 − 26 = 30`, "electroni (atom neutru): 26"], r: "26 de protoni, 30 de neutroni, 26 de electroni" },
+    { t: "ext", titlu: "Pentru curioși", h: "Densitatea substanței din nucleu este uriașă: un vârf de ac umplut cu substanță nucleară ar cântări cât un vapor mare. Astfel de densități există în stelele neutronice, rămășițe ale unor stele care au explodat." },
+    { t: "marimi", lista: ["Z", "A", "Nn", "Q", "e"] },
+    { t: "concepte", lista: ["nucleul atomic", "proton", "neutron", "nucleoni", "numărul de ordine", "numărul de masă", "izotopi", "forțe nucleare"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "Din ce particule este format nucleul atomic?", opt: ["Protoni și electroni", "Protoni și neutroni", "Neutroni și electroni", "Doar protoni"], c: 1, ex: "Nucleul este format din protoni și neutroni, numiți nucleoni." },
+    { id: "q2", tip: "unic", text: "Ce arată numărul de masă A?", opt: ["Numărul protonilor", "Numărul neutronilor", "Numărul tuturor nucleonilor", "Numărul electronilor"], c: 2, ex: "A = Z + N." },
+    { id: "q3", tip: "af", text: "Neutronul are sarcină electrică negativă.", c: false, ex: "Fals. Neutronul nu are sarcină electrică." },
+    { id: "q4", tip: "comp", text: `Nucleul ${nu(9, 4, "Be")} are 4 protoni și ___ neutroni.`, num: true, c: [5], ex: "N = 9 − 4 = 5." },
+    { id: "q5", tip: "unic", text: "Ce au la fel izotopii aceluiași element?", opt: ["Numărul de neutroni", "Numărul de protoni", "Numărul de masă", "Masa nucleului"], c: 1, ex: "Izotopii au același Z și număr diferit de neutroni." },
+    { id: "q6", tip: "pot", text: "Potrivește izotopul hidrogenului cu numărul de neutroni din nucleu.", st: ["Protiul", "Deuteriul", "Tritiul"], dr: ["2", "0", "1"], c: [1, 2, 0], ex: "Protiul nu are neutroni, deuteriul are unul, tritiul are doi." },
+    { id: "q7", tip: "mult", text: "Bifează proprietățile forțelor nucleare.", opt: ["Sunt forțe de atracție", "Acționează pe distanțe foarte mici", "Acționează doar între protoni", "Sunt mult mai mari decât forțele electrostatice"], c: [0, 1, 3], ex: "Ele acționează între orice nucleoni: p–p, n–n, p–n." },
+    { id: "q8", tip: "unic", text: "Cine a descoperit neutronul?", opt: ["Rutherford", "Chadwick", "Thomson", "Becquerel"], c: 1, ex: "James Chadwick, în 1932." },
+    { id: "q9", tip: "unic", text: `Câți neutroni are nucleul ${nu(235, 92, "U")}?`, opt: ["92", "143", "235", "327"], c: 1, ex: "N = 235 − 92 = 143." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: `Determină numărul de protoni și numărul de neutroni din nucleul ${nu(9, 4, "Be")}.`,
+      cer: [{ l: q("Z"), u: "", v: 4 }, { l: q("Nn"), u: "", v: 5 }], indiciu: "N = A − Z.",
+      rez: { seDa: [`${q("A")} = 9`, `${q("Z")} = 4`], si: ["mărimi fără unitate de măsură"], pasi: [`protoni: ${q("Z")} = 4`, `${q("Nn")} = ${q("A")} − ${q("Z")} = 9 − 4 = 5`], r: "4 protoni și 5 neutroni" } },
+    { id: "p2", nivel: 1, text: `Câți protoni și câți neutroni are nucleul ${nu(234, 90, "Th")}?`,
+      cer: [{ l: q("Z"), u: "", v: 90 }, { l: q("Nn"), u: "", v: 144 }], indiciu: "Citește A și Z din notarea nucleului.",
+      rez: { seDa: [`${q("A")} = 234`, `${q("Z")} = 90`], si: ["mărimi fără unitate de măsură"], pasi: [`${q("Nn")} = 234 − 90 = 144`], r: "90 de protoni și 144 de neutroni" } },
+    { id: "p3", nivel: 2, text: "Clorul natural este un amestec de doi izotopi, cu numerele de masă 35 și 37. Numărul de ordine al clorului este 17. Câți neutroni are nucleul fiecărui izotop?",
+      cer: [{ l: `${q("Nn")}<sub>1</sub>`, u: "", v: 18 }, { l: `${q("Nn")}<sub>2</sub>`, u: "", v: 20 }], indiciu: "Ambii izotopi au 17 protoni.",
+      rez: { seDa: [`${q("Z")} = 17`, `${q("A")}<sub>1</sub> = 35`, `${q("A")}<sub>2</sub> = 37`], si: ["mărimi fără unitate de măsură"], pasi: [`${q("Nn")}<sub>1</sub> = 35 − 17 = 18`, `${q("Nn")}<sub>2</sub> = 37 − 17 = 20`], r: "18 și 20 de neutroni" } },
+    { id: "p4", nivel: 2, text: `Determină sarcina nucleului ${nu(16, 8, "O")} și numărul de nucleoni din el.`,
+      cer: [{ l: q("Q"), u: U(-18, "C"), v: 1.28 }, { l: q("A"), u: "", v: 16 }], indiciu: "Q = Ze.",
+      rez: { seDa: [`${q("Z")} = 8`, `${q("A")} = 16`], si: ["datele sunt în SI"], pasi: [`${q("Q")} = ${q("Z")}${q("e")} = 8 × 1,6${p10(-19)}&nbsp;C = ${s("1,28", -18, "C")}`, `numărul de nucleoni: ${q("A")} = 16`], r: `${q("Q")} = ${s("1,28", -18, "C")}; 16 nucleoni` } },
+    { id: "p5", nivel: 2, text: "Un nucleu are 92 de protoni și 146 de neutroni. Determină numărul de masă și scrie notarea nucleului (elementul cu Z = 92 este uraniul).",
+      cer: [{ l: q("A"), u: "", v: 238 }], indiciu: "A = Z + N.",
+      rez: { seDa: [`${q("Z")} = 92`, `${q("Nn")} = 146`], si: ["mărimi fără unitate de măsură"], pasi: [`${q("A")} = ${q("Z")} + ${q("Nn")} = 92 + 146 = 238`, `Nucleul este ${nu(238, 92, "U")}.`], r: `${q("A")} = 238; ${nu(238, 92, "U")}` } },
+    { id: "p6", nivel: 3, text: `Doi protoni din nucleu se află la distanța de ${s("2", -15, "m")}. Cu ce forță se resping ei electrostatic? Ce poți spune despre forța nucleară care îi ține împreună?`,
+      cer: [{ l: q("F"), u: "N", v: 57.6 }], indiciu: "Legea lui Coulomb pentru două sarcini egale cu e.",
+      rez: { seDa: [`${q("r")} = ${s("2", -15, "m")}`, `${q("e")} = ${EL}`], si: ["datele sunt în SI"], pasi: [`${q("F")} = ${q("kc")}${fr(`${q("e")}<sup>2</sup>`, `${q("r")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`(1,6${p10(-19)})<sup>2</sup>`, `(2${p10(-15)})<sup>2</sup>`)}&nbsp;N = 57,6&nbsp;N`, "Forța nucleară de atracție este mai mare decât această respingere (de circa 100 de ori), de aceea nucleul rămâne întreg."], r: `${q("F")} = 57,6&nbsp;N` } }
+  ]
+};
+
+/* ===================== 3.7 ===================== */
+T["3-7"] = {
+  intro: "Unele nuclee se transformă singure în alte nuclee și emit în acest timp radiații invizibile. Fenomenul a fost descoperit întâmplător, cu o placă fotografică uitată într-un sertar. Afli ce sunt radiațiile α, β și γ și după ce reguli se schimbă nucleul care le emite.",
+  invata: [
+    { t: "ist", titlu: "Descoperirea radioactivității", h: "În 1896 Henri Becquerel a pus o sare de uraniu pe o placă fotografică învelită în hârtie neagră. După developare placa era înnegrită: uraniul emitea singur o radiație invizibilă, care trecea prin hârtie. Marie Skłodowska-Curie și Pierre Curie au descoperit apoi elemente mult mai active, poloniul și radiul. Fenomenul a fost numit <b>radioactivitate</b>." },
+    { t: "def", titlu: "Radioactivitatea", h: "<p><b>Radioactivitatea</b> este transformarea spontană a unor nuclee atomice în alte nuclee, însoțită de emisia unor radiații.</p><p>Radioactivitatea nu depinde de temperatură, presiune sau de compusul chimic în care se află elementul: ea este o proprietate a <b>nucleului</b>.</p>" },
+    { t: "fig", id: "alfaBeta", cap: "În câmp magnetic fasciculul radiației radioactive se desface în trei componente.",
+      pts: [
+        { x: 50, y: 88, t: "Preparatul radioactiv", d: "Se află pe fundul unui canal îngust dintr-un bloc de plumb, de aceea radiația iese ca un fascicul îngust, în sus.", k: ["sursa"] },
+        { x: 12.5, y: 33, t: "Câmpul magnetic", d: "Liniile lui sunt perpendiculare pe planul desenului, orientate de la noi spre desen (×).", k: ["B"] },
+        { x: 44.9, y: 25.5, t: "Radiația α", d: "Este deviată puțin, spre stânga: particulele au sarcină pozitivă și masă mare. Sensul îl dă regula mâinii stângi.", k: ["a"] },
+        { x: 50, y: 13.3, t: "Radiația γ", d: "Nu este deviată: nu are sarcină electrică.", k: ["g"] },
+        { x: 60.8, y: 40.9, t: "Radiația β", d: "Este deviată puternic, în sens opus radiației α: particulele au sarcină negativă și masă foarte mică.", k: ["b"] }
+      ] },
+    { t: "def", titlu: "Radiațiile α, β și γ", h: `<p><b>Radiația α</b> este un flux de nuclee de heliu ${ALFA}: 2 protoni și 2 neutroni, sarcina +2e. Este oprită de o foaie de hârtie.</p><p><b>Radiația β</b> este un flux de electroni rapizi, emiși de nucleu. Este oprită de o placă de aluminiu de câțiva milimetri.</p><p><b>Radiația γ</b> este o radiație electromagnetică cu lungimea de undă foarte mică. Nu are sarcină și este cea mai pătrunzătoare: o slăbesc doar straturile groase de plumb sau beton.</p>` },
+    { t: "stop", q: "De ce radiația γ nu este deviată de câmpul magnetic?",
+      opt: ["Pentru că se mișcă prea repede", "Pentru că nu are sarcină electrică", "Pentru că are masă prea mare", "Pentru că este absorbită de aer"], c: 1,
+      ex: "Câmpul magnetic acționează doar asupra particulelor încărcate în mișcare. Radiația γ este o undă electromagnetică.",
+      indiciu: "Amintește-ți asupra cui acționează forța lorentziană." },
+    { t: "def", titlu: "Regulile deplasării (Soddy)", h: `<p>La <b>dezintegrarea α</b> nucleul pierde 2 protoni și 2 neutroni: numărul de ordine scade cu 2, iar numărul de masă scade cu 4. Elementul se deplasează cu <b>două căsuțe spre începutul</b> tabelului lui Mendeleev:</p><p style="text-align:center">${nu("A", "Z", "X")} → ${nu("A−4", "Z−2", "Y")} + ${ALFA}</p><p>La <b>dezintegrarea β</b> un neutron din nucleu se transformă în proton și emite un electron: numărul de ordine crește cu 1, iar numărul de masă nu se schimbă. Elementul se deplasează cu <b>o căsuță spre sfârșitul</b> tabelului:</p><p style="text-align:center">${nu("A", "Z", "X")} → ${nu("A", "Z+1", "Y")} + ${nu(0, "−1", "e")}</p>` },
+    { t: "ret", titlu: "Conservarea sarcinii și a numărului de nucleoni", h: "<p>În orice transformare nucleară <b>suma numerelor de ordine</b> (sus) și <b>suma numerelor de masă</b> (jos) sunt aceleași înainte și după transformare.</p><p>Cu această regulă se poate afla nucleul care se obține.</p>" },
+    { t: "sim", nume: "dezintegrare" },
+    { t: "exemplu", enunt: `Nucleul de radiu ${nu(226, 88, "Ra")} suferă o dezintegrare α. Ce nucleu se obține? (Elementul cu Z = 86 este radonul, Rn.)`,
+      seDa: [`${q("A")} = 226`, `${q("Z")} = 88`, "dezintegrare α"], si: ["mărimi fără unitate de măsură"],
+      pasi: [`${q("Z")}′ = 88 − 2 = 86; &nbsp; ${q("A")}′ = 226 − 4 = 222`, `${nu(226, 88, "Ra")} → ${nu(222, 86, "Rn")} + ${ALFA}`, "Verificare: 226 = 222 + 4; 88 = 86 + 2."], r: `se obține radonul ${nu(222, 86, "Rn")}` },
+    { t: "ext", titlu: "Pentru curioși", h: "Marie Skłodowska-Curie este singura persoană care a primit Premiul Nobel în două științe diferite: la fizică (1903, împreună cu Pierre Curie și Henri Becquerel) și la chimie (1911). Caietele ei de laborator sunt radioactive și astăzi și se păstrează în cutii de plumb." },
+    { t: "marimi", lista: ["Z", "A", "Nn", "B"] },
+    { t: "concepte", lista: ["radioactivitate", "radiația α", "radiația β", "radiația γ", "dezintegrarea α", "dezintegrarea β", "regulile deplasării", "conservarea sarcinii"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "Cine a descoperit radioactivitatea?", opt: ["Röntgen", "Becquerel", "Rutherford", "Chadwick"], c: 1, ex: "Henri Becquerel, în 1896, studiind sărurile de uraniu." },
+    { id: "q2", tip: "unic", text: "Ce este radiația α?", opt: ["Un flux de electroni", "Un flux de nuclee de heliu", "O undă electromagnetică", "Un flux de neutroni"], c: 1, ex: "Particula α are 2 protoni și 2 neutroni." },
+    { id: "q3", tip: "af", text: "La dezintegrarea β numărul de masă al nucleului nu se schimbă.", c: true, ex: "Adevărat: un neutron devine proton, numărul total de nucleoni rămâne același." },
+    { id: "q4", tip: "pot", text: "Potrivește radiația cu obstacolul care o oprește.", st: ["Radiația α", "Radiația β", "Radiația γ"], dr: ["un strat gros de plumb", "o foaie de hârtie", "o placă de aluminiu"], c: [1, 2, 0], ex: "Puterea de pătrundere crește de la α la γ." },
+    { id: "q5", tip: "unic", text: "Cum se schimbă numărul de ordine la dezintegrarea α?", opt: ["Crește cu 1", "Scade cu 2", "Scade cu 4", "Nu se schimbă"], c: 1, ex: "Nucleul pierde 2 protoni." },
+    { id: "q6", tip: "af", text: "Radioactivitatea unei substanțe se poate opri prin răcire puternică.", c: false, ex: "Fals. Ea nu depinde de temperatură, presiune sau compusul chimic." },
+    { id: "q7", tip: "mult", text: "Bifează radiațiile care sunt deviate de câmpul magnetic.", opt: ["α", "β", "γ"], c: [0, 1], ex: "Doar radiațiile formate din particule încărcate." },
+    { id: "q8", tip: "comp", text: `${nu(24, 11, "Na")} suferă o dezintegrare β. Numărul de ordine al nucleului obținut este ___ .`, num: true, c: [12], ex: "Z crește cu 1: se obține magneziul ²⁴₁₂Mg." },
+    { id: "q9", tip: "unic", text: "Ce radiație are cea mai mare putere de pătrundere?", opt: ["α", "β", "γ", "Toate la fel"], c: 2, ex: "Radiația γ trece prin corpul omului și o slăbește doar plumbul gros." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: `Nucleul ${nu(24, 11, "Na")} suferă o dezintegrare β. Determină numărul de ordine și numărul de masă al nucleului obținut. (Elementul cu Z = 12 este magneziul.)`,
+      cer: [{ l: q("Z"), u: "", v: 12 }, { l: q("A"), u: "", v: 24 }], indiciu: "La dezintegrarea β, Z crește cu 1, A rămâne același.",
+      rez: { seDa: [`${nu(24, 11, "Na")}`, "dezintegrare β"], si: ["mărimi fără unitate de măsură"], pasi: [`${q("Z")}′ = 11 + 1 = 12; ${q("A")}′ = 24`, `${nu(24, 11, "Na")} → ${nu(24, 12, "Mg")} + ${nu(0, "−1", "e")}`], r: `magneziul ${nu(24, 12, "Mg")}` } },
+    { id: "p2", nivel: 1, text: `Nucleul ${nu(238, 92, "U")} suferă o dezintegrare α. Ce nucleu se obține? (Z = 90 este toriul.)`,
+      cer: [{ l: q("Z"), u: "", v: 90 }, { l: q("A"), u: "", v: 234 }], indiciu: "La dezintegrarea α, Z scade cu 2, A scade cu 4.",
+      rez: { seDa: [`${nu(238, 92, "U")}`, "dezintegrare α"], si: ["mărimi fără unitate de măsură"], pasi: [`${q("Z")}′ = 92 − 2 = 90; ${q("A")}′ = 238 − 4 = 234`, `${nu(238, 92, "U")} → ${nu(234, 90, "Th")} + ${ALFA}`], r: `toriul ${nu(234, 90, "Th")}` } },
+    { id: "p3", nivel: 2, text: `Nucleul ${nu(210, 83, "Bi")} suferă o dezintegrare β. Ce nucleu se obține? (Z = 84 este poloniul.)`,
+      cer: [{ l: q("Z"), u: "", v: 84 }, { l: q("A"), u: "", v: 210 }], indiciu: "Aplică regula deplasării pentru dezintegrarea β.",
+      rez: { seDa: [`${nu(210, 83, "Bi")}`, "dezintegrare β"], si: ["mărimi fără unitate de măsură"], pasi: [`${nu(210, 83, "Bi")} → ${nu(210, 84, "Po")} + ${nu(0, "−1", "e")}`], r: `poloniul ${nu(210, 84, "Po")}` } },
+    { id: "p4", nivel: 2, text: `Nucleul ${nu(230, 90, "Th")} suferă trei dezintegrări α succesive. Ce nucleu se obține? (Z = 84 este poloniul.)`,
+      cer: [{ l: q("Z"), u: "", v: 84 }, { l: q("A"), u: "", v: 218 }], indiciu: "Fiecare dezintegrare α micșorează Z cu 2 și A cu 4.",
+      rez: { seDa: [`${nu(230, 90, "Th")}`, "3 dezintegrări α"], si: ["mărimi fără unitate de măsură"], pasi: [`${q("Z")}′ = 90 − 3 × 2 = 84`, `${q("A")}′ = 230 − 3 × 4 = 218`], r: `poloniul ${nu(218, 84, "Po")}` } },
+    { id: "p5", nivel: 2, text: `Nucleul ${nu(238, 92, "U")} suferă o dezintegrare α și două dezintegrări β. Ce nucleu se obține?`,
+      cer: [{ l: q("Z"), u: "", v: 92 }, { l: q("A"), u: "", v: 234 }], indiciu: "Aplică regulile pe rând și compară rezultatul cu nucleul inițial.",
+      rez: { seDa: [`${nu(238, 92, "U")}`, "1 dezintegrare α, 2 dezintegrări β"], si: ["mărimi fără unitate de măsură"], pasi: [`după α: ${q("Z")} = 90, ${q("A")} = 234`, `după două β: ${q("Z")} = 90 + 2 = 92, ${q("A")} = 234`, "Z = 92: tot uraniu, dar alt izotop."], r: `izotopul de uraniu ${nu(234, 92, "U")}` } },
+    { id: "p6", nivel: 3, text: `Radonul ${nu(222, 86, "Rn")} se transformă, prin mai multe dezintegrări, în plumbul stabil ${nu(206, 82, "Pb")}. Câte dezintegrări α și câte dezintegrări β au avut loc?`,
+      cer: [{ l: "dezintegrări α", u: "", v: 4 }, { l: "dezintegrări β", u: "", v: 4 }], indiciu: "Numărul de masă se schimbă doar la dezintegrările α.",
+      rez: { seDa: [`${nu(222, 86, "Rn")} → ${nu(206, 82, "Pb")}`], si: ["mărimi fără unitate de măsură"], pasi: ["A a scăzut cu 222 − 206 = 16, deci au fost 16 : 4 = 4 dezintegrări α.", "După 4 dezintegrări α: Z = 86 − 8 = 78.", "Ca să ajungă la Z = 82, Z trebuie să crească cu 4: 4 dezintegrări β."], r: "4 dezintegrări α și 4 dezintegrări β" } }
+  ]
+};
+
+/* ===================== 3.8 ===================== */
+T["3-8"] = {
+  intro: "Un singur neutron poate rupe un nucleu greu în două, iar la ruperea lui se eliberează o energie de milioane de ori mai mare decât la arderea unei molecule de combustibil. Afli cum are loc fisiunea nucleelor de uraniu, ce este reacția în lanț și cum funcționează o centrală nucleară.",
+  invata: [
+    { t: "ist", titlu: "Descoperirea fisiunii", h: "În 1938 chimiștii germani Otto Hahn și Fritz Strassmann au bombardat uraniul cu neutroni și au găsit printre produse bariu, un element cu nucleu de două ori mai ușor. Lise Meitner și Otto Frisch au explicat rezultatul: nucleul de uraniu se rupe în două părți. Fenomenul a fost numit <b>fisiune</b>." },
+    { t: "def", titlu: "Fisiunea nucleară", h: `<p><b>Fisiunea</b> este ruperea unui nucleu greu în două nuclee mai ușoare (fragmente), însoțită de emisia a 2–3 neutroni și de eliberarea unei energii mari.</p><p>Nucleul ${nu(235, 92, "U")} fisionează cel mai eficient sub acțiunea <b>neutronilor lenți</b>, cu viteze de circa 1000&nbsp;m/s.</p>` },
+    { t: "fig", id: "fisiune", cap: "Fisiunea nucleului de uraniu-235 sub acțiunea unui neutron lent.",
+      pts: [
+        { x: 6, y: 50, t: "Neutronul lent", d: "Neutronul nu are sarcină, de aceea nu este respins de nucleu și pătrunde ușor în el.", k: ["n"] },
+        { x: 25, y: 50, t: "Nucleul de uraniu-235", d: "Absoarbe neutronul, se deformează și se alungește.", k: ["u"] },
+        { x: 45, y: 50, t: "Nucleul deformat", d: "Forțele electrostatice de respingere dintre cele două părți ale lui devin mai mari decât forțele nucleare.", k: ["def"] },
+        { x: 80, y: 24, t: "Fragmentele", d: "Două nuclee mai ușoare, de exemplu bariu și kripton, care zboară în părți opuse cu viteze foarte mari.", k: ["frag"] },
+        { x: 95.6, y: 61.5, t: "Neutronii noi", d: "La fiecare fisiune se eliberează 2–3 neutroni, care pot provoca alte fisiuni.", k: ["nn"] }
+      ] },
+    { t: "p", h: `Un exemplu de reacție de fisiune: ${NEU} + ${nu(235, 92, "U")} → ${nu(141, 56, "Ba")} + ${nu(92, 36, "Kr")} + 3${NEU}. Verifică: sus 1 + 235 = 141 + 92 + 3 = 236, jos 0 + 92 = 56 + 36 = 92. În fisiune, ca în orice transformare nucleară, se conservă <b>numărul de masă</b> și <b>numărul de sarcină</b>.` },
+    { t: "def", titlu: "Reacția în lanț", h: "<p>Neutronii eliberați la o fisiune pot provoca fisiunea altor nuclee, care eliberează noi neutroni, și așa mai departe. Aceasta este <b>reacția nucleară în lanț</b>.</p><p>Dacă numărul de neutroni crește de la o generație la alta, reacția devine necontrolată și energia se eliberează aproape instantaneu. Dacă numărul de neutroni rămâne constant, reacția este <b>controlată</b> și energia se eliberează uniform, ca în reactorul nuclear.</p>" },
+    { t: "sim", nume: "lant" },
+    { t: "stop", q: "Ce trebuie făcut ca reacția în lanț să fie controlată?",
+      opt: ["Să se mărească masa uraniului", "Să se absoarbă o parte din neutroni, astfel încât numărul lor să rămână constant", "Să se încălzească uraniul", "Să se scoată moderatorul"], c: 1,
+      ex: "Barele de control din bor sau cadmiu absorb neutronii de prisos.",
+      indiciu: "Reacția se oprește sau crește după numărul de neutroni din fiecare generație." },
+    { t: "fig", id: "reactor", cap: "Schema unei centrale nucleare cu reactor.",
+      pts: [
+        { x: 15.3, y: 60, t: "Barele de uraniu", d: "Combustibilul nuclear. În ele are loc fisiunea și se degajă căldură.", k: ["comb"] },
+        { x: 18.75, y: 20, t: "Barele de control", d: "Sunt din bor sau cadmiu, care absorb bine neutronii. Coborâte mai adânc, ele micșorează numărul de neutroni și încetinesc reacția.", k: ["ctrl"] },
+        { x: 26.4, y: 83.3, t: "Moderatorul", d: "Grafit, apă sau apă grea: încetinește neutronii rapizi până la viteze la care fisionează eficient uraniul-235.", k: ["mod"] },
+        { x: 40.3, y: 36.7, t: "Circuitul I", d: "Lichidul care răcește reactorul preia căldura și o duce la generatorul de abur. Acest circuit este închis, pentru ca substanțele radioactive să nu iasă afară.", k: ["c1"] },
+        { x: 52.8, y: 56.7, t: "Generatorul de abur", d: "Apa din circuitul II se transformă în abur.", k: ["gab"] },
+        { x: 73.3, y: 26, t: "Turbina și generatorul electric", d: "Aburul rotește turbina, iar aceasta rotește generatorul care produce curent electric.", k: ["turb"] },
+        { x: 88.2, y: 68.7, t: "Condensatorul", d: "Aburul se răcește și redevine apă, care se întoarce în generatorul de abur.", k: ["cond"] },
+        { x: 17.5, y: 96, t: "Învelișul de protecție", d: "Un strat gros de beton care oprește radiațiile.", k: ["prot"] }
+      ] },
+    { t: "ret", titlu: "Centrala nucleară", h: "<p><b>Avantaje</b>: un gram de uraniu dă tot atâta energie cât circa 3 tone de cărbune; centrala nu elimină în atmosferă dioxid de carbon.</p><p><b>Pericole</b>: deșeurile radioactive trebuie păstrate sute și mii de ani; o avarie poate contamina teritorii mari, cum s-a întâmplat la Cernobîl (1986) și la Fukushima (2011).</p>" },
+    { t: "exemplu", enunt: `Determină câți neutroni se eliberează în reacția: ${NEU} + ${nu(235, 92, "U")} → ${nu(140, 54, "Xe")} + ${nu(94, 38, "Sr")} + <i>k</i>${NEU}.`,
+      seDa: ["reacția de fisiune"], si: ["mărimi fără unitate de măsură"],
+      pasi: ["Numerele de masă: 1 + 235 = 140 + 94 + <i>k</i> · 1", "236 = 234 + <i>k</i> &nbsp;⇒&nbsp; <i>k</i> = 2", "Verificarea sarcinii: 0 + 92 = 54 + 38 = 92."], r: "se eliberează 2 neutroni" },
+    { t: "ext", titlu: "Energetica nucleară azi", h: "În lume funcționează peste 400 de reactoare nucleare, care produc circa o zecime din energia electrică a omenirii. Cea mai apropiată centrală nucleară de Republica Moldova este cea de la Cernavodă, în România. Energia nucleară a fost folosită din păcate și ca armă: în 1945 bombele atomice au distrus orașele japoneze Hiroshima și Nagasaki." },
+    { t: "marimi", lista: ["A", "Z", "Nn"] },
+    { t: "concepte", lista: ["fisiune", "neutroni lenți", "fragmente de fisiune", "reacție în lanț", "reactor nuclear", "moderator", "bare de control", "centrală nucleară"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "Ce este fisiunea nucleară?", opt: ["Unirea a două nuclee ușoare", "Ruperea unui nucleu greu în două nuclee mai ușoare", "Emisia unei particule α", "Transformarea unui neutron în proton"], c: 1, ex: "Nucleul greu se rupe în două fragmente și emite 2–3 neutroni." },
+    { id: "q2", tip: "unic", text: "Ce neutroni provoacă cel mai eficient fisiunea uraniului-235?", opt: ["Neutronii foarte rapizi", "Neutronii lenți", "Neutronii din aer", "Oricare, la fel"], c: 1, ex: "Neutronii lenți, cu viteze de circa 1000&nbsp;m/s." },
+    { id: "q3", tip: "comp", text: "La fiecare fisiune a nucleului de uraniu se eliberează 2–___ neutroni.", num: true, c: [3], ex: "De obicei 2 sau 3 neutroni." },
+    { id: "q4", tip: "af", text: "Barele de control din bor sau cadmiu absorb neutronii.", c: true, ex: "Adevărat: așa se reglează viteza reacției în reactor." },
+    { id: "q5", tip: "unic", text: "Care este rolul moderatorului în reactor?", opt: ["Absoarbe toți neutronii", "Încetinește neutronii", "Răcește turbina", "Oprește radiațiile"], c: 1, ex: "Moderatorul (grafit, apă) încetinește neutronii rapizi." },
+    { id: "q6", tip: "mult", text: "Bifează avantajele centralelor nucleare.", opt: ["Consumă foarte puțin combustibil", "Nu elimină dioxid de carbon", "Deșeurile nu sunt periculoase", "Produc multă energie"], c: [0, 1, 3], ex: "Deșeurile radioactive sunt periculoase și trebuie păstrate foarte mult timp." },
+    { id: "q7", tip: "unic", text: "De ce neutronul pătrunde ușor în nucleu, iar protonul nu?", opt: ["Neutronul este mai mic", "Neutronul nu are sarcină și nu este respins", "Neutronul este mai greu", "Protonul este atras de electroni"], c: 1, ex: "Protonul pozitiv este respins de nucleul pozitiv." },
+    { id: "q8", tip: "af", text: "În reacția de fisiune suma numerelor de masă se conservă.", c: true, ex: "Adevărat: atât numărul de masă, cât și numărul de sarcină se conservă." },
+    { id: "q9", tip: "unic", text: "Ce transformare de energie are loc în centrala nucleară?", opt: ["Energia luminii → energie electrică", "Energia nucleară → energia internă a aburului → energie mecanică → energie electrică", "Energia vântului → energie electrică", "Energia chimică → energie electrică"], c: 1, ex: "Căldura din reactor produce abur, aburul rotește turbina, turbina rotește generatorul." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: `Câți neutroni se eliberează în reacția ${NEU} + ${nu(235, 92, "U")} → ${nu(139, 54, "Xe")} + ${nu(95, 38, "Sr")} + <i>k</i>${NEU}?`,
+      cer: [{ l: "<i>k</i>", u: "", v: 2 }], indiciu: "Egalează sumele numerelor de masă.",
+      rez: { seDa: ["reacția de fisiune"], si: ["mărimi fără unitate de măsură"], pasi: ["1 + 235 = 139 + 95 + <i>k</i>", "236 = 234 + <i>k</i> &nbsp;⇒&nbsp; <i>k</i> = 2"], r: "2 neutroni" } },
+    { id: "p2", nivel: 1, text: `În reacția ${NEU} + ${nu(235, 92, "U")} → ${nu(144, 56, "Ba")} + <sup>A</sup><sub>Z</sub>X + 3${NEU} determină numărul de ordine și numărul de masă al nucleului X. (Z = 36 este kriptonul.)`,
+      cer: [{ l: q("Z"), u: "", v: 36 }, { l: q("A"), u: "", v: 89 }], indiciu: "Conservarea numărului de sarcină și a numărului de masă.",
+      rez: { seDa: ["reacția de fisiune"], si: ["mărimi fără unitate de măsură"], pasi: ["sarcina: 0 + 92 = 56 + Z &nbsp;⇒&nbsp; Z = 36", "masa: 1 + 235 = 144 + A + 3 &nbsp;⇒&nbsp; A = 89"], r: `kriptonul ${nu(89, 36, "Kr")}` } },
+    { id: "p3", nivel: 2, text: "Într-o bucată de uraniu fiecare fisiune provoacă în medie încă 2 fisiuni. Câte fisiuni au loc în generația a 10-a, dacă prima generație a avut o singură fisiune?",
+      cer: [{ l: "numărul de fisiuni", u: "", v: 512 }], indiciu: "Generația 1: 1 fisiune; generația 2: 2; generația 3: 4; ...",
+      rez: { seDa: ["factorul de multiplicare 2", "generația a 10-a"], si: ["mărimi fără unitate de măsură"], pasi: ["În generația <i>n</i> numărul de fisiuni este 2<sup><i>n</i> − 1</sup>.", "2<sup>9</sup> = 512"], r: "512 fisiuni" } },
+    { id: "p4", nivel: 2, text: "Un gram de uraniu-235 dă la fisiune tot atâta energie cât circa 3 tone de cărbune. Câte tone de cărbune ar înlocui 2&nbsp;kg de uraniu-235 consumate într-o zi de o centrală nucleară?",
+      cer: [{ l: "<i>m</i><sub>cărbune</sub>", u: "t", v: 6000 }], indiciu: "2&nbsp;kg = 2000&nbsp;g.",
+      rez: { seDa: ["<i>m</i><sub>U</sub> = 2&nbsp;kg", "1&nbsp;g U ↔ 3&nbsp;t cărbune"], si: ["<i>m</i><sub>U</sub> = 2000&nbsp;g"], pasi: ["<i>m</i><sub>cărbune</sub> = 2000 × 3&nbsp;t = 6000&nbsp;t"], r: "6000&nbsp;t (circa 100 de vagoane)" } },
+    { id: "p5", nivel: 2, text: "În reactor sunt 1000 de neutroni care provoacă fisiuni. Barele de control absorb 60 de neutroni din fiecare 100 eliberați, iar o fisiune eliberează în medie 2,5 neutroni. Câți neutroni vor provoca fisiuni în generația următoare? Este reacția controlată?",
+      cer: [{ l: "numărul de neutroni", u: "", v: 1000 }], indiciu: "Calculează câți neutroni se eliberează și câți rămân după absorbție.",
+      rez: { seDa: ["1000 de neutroni", "2,5 neutroni la o fisiune", "se absorb 60%"], si: ["mărimi fără unitate de măsură"], pasi: ["neutroni eliberați: 1000 × 2,5 = 2500", "rămân 40%: 2500 × 0,4 = 1000", "Numărul de neutroni rămâne constant: reacția este controlată."], r: "1000 de neutroni; reacția este controlată" } },
+    { id: "p6", nivel: 3, text: `La fisiunea unui nucleu de uraniu-235 se eliberează circa ${s("3,2", -11, "J")}. Un gram de uraniu-235 conține circa ${s("2,56", 21, "")} nuclee. Ce energie se eliberează la fisiunea tuturor nucleelor dintr-un gram? Câți kilograme de cărbune trebuie arse pentru aceeași energie, dacă 1&nbsp;kg de cărbune dă ${s("2,9", 7, "J")}?`,
+      cer: [{ l: "<i>E</i>", u: U(10, "J"), v: 8.19, tol: 0.01 }, { l: "<i>m</i><sub>cărbune</sub>", u: "kg", v: 2824, tol: 0.02 }], indiciu: "Înmulțește energia unei fisiuni cu numărul de nuclee.",
+      rez: { seDa: [`<i>E</i><sub>1</sub> = ${s("3,2", -11, "J")}`, `<i>N</i> = ${s("2,56", 21, "")}`, `<i>q</i> = ${s("2,9", 7, "J/kg")}`], si: ["datele sunt în SI"], pasi: [`<i>E</i> = <i>N</i> · <i>E</i><sub>1</sub> = 2,56${p10(21)} × 3,2${p10(-11)}&nbsp;J ≈ ${s("8,19", 10, "J")}`, `<i>m</i> = ${fr("<i>E</i>", "<i>q</i>")} = ${fr(`8,19${p10(10)}`, `2,9${p10(7)}`)}&nbsp;kg ≈ 2824&nbsp;kg ≈ 3&nbsp;t`], r: `<i>E</i> ≈ ${s("8,2", 10, "J")}; circa 3&nbsp;t de cărbune` } }
+  ]
+};
+
+/* ===================== 3.9 ===================== */
+T["3-9"] = {
+  intro: "Soarele strălucește de miliarde de ani. De unde ia atâta energie? Răspunsul este în nucleele cele mai ușoare: când ele se unesc, se eliberează o energie uriașă. Afli ce sunt reacțiile termonucleare, de ce au nevoie de temperaturi de milioane de grade și ce speranțe leagă oamenii de ele.",
+  invata: [
+    { t: "def", titlu: "Reacția termonucleară (fuziunea)", h: `<p><b>Reacția termonucleară</b> (fuziunea) este unirea unor nuclee ușoare într-un nucleu mai greu, însoțită de eliberarea unei energii mari.</p><p>Exemplu: deuteriul și tritiul formează heliu și un neutron:</p><p style="text-align:center">${nu(2, 1, "H")} + ${nu(3, 1, "H")} → ${ALFA} + ${NEU}</p>` },
+    { t: "fig", id: "fuziune", cap: "Fuziunea deuteriului cu tritiul: se formează un nucleu de heliu și un neutron.",
+      pts: [
+        { x: 10, y: 35, t: "Deuteriul", d: "Un proton și un neutron.", k: ["d"] },
+        { x: 10, y: 70, t: "Tritiul", d: "Un proton și doi neutroni.", k: ["t"] },
+        { x: 43.9, y: 50, t: "Apropierea nucleelor", d: "Nucleele se resping electrostatic. Ca să se apropie până la distanța la care acționează forțele nucleare, ele trebuie să aibă viteze foarte mari, adică temperatura trebuie să fie de zeci de milioane de grade.", k: ["ap"] },
+        { x: 78, y: 32, t: "Nucleul de heliu", d: "2 protoni și 2 neutroni, foarte stabil.", k: ["he"] },
+        { x: 82, y: 76, t: "Neutronul", d: "Zboară cu energie mare și duce cea mai mare parte din energia eliberată.", k: ["n"] }
+      ] },
+    { t: "sim", nume: "fuziune" },
+    { t: "p", h: "Nucleele se resping electrostatic. Ca să se unească, ele trebuie să se apropie foarte mult, iar pentru aceasta trebuie să se ciocnească cu viteze uriașe. Asemenea viteze au nucleele la temperaturi de <b>zeci de milioane de grade</b>, de aceea reacțiile se numesc termonucleare. La astfel de temperaturi atomii pierd toți electronii, iar substanța devine <b>plasmă</b>: un amestec de nuclee și electroni liberi." },
+    { t: "ret", titlu: "Fuziunea și fisiunea", h: "<p>La fuziune energia eliberată ce revine unui nucleon este de circa <b>4 ori mai mare</b> decât la fisiunea uraniului.</p><p>Combustibilul fuziunii, deuteriul, se găsește din abundență în apa oceanelor, iar produsul reacției, heliul, nu este radioactiv.</p>" },
+    { t: "stop", q: "De ce fuziunea are nevoie de temperaturi atât de mari?",
+      opt: ["Ca să se topească nucleele", "Ca nucleele să aibă viteze destul de mari pentru a învinge respingerea electrostatică", "Ca să se formeze electroni", "Ca să se încetinească neutronii"], c: 1,
+      ex: "Doar nucleele foarte rapide se apropie până la distanța la care acționează forțele nucleare.",
+      indiciu: "Nucleele au sarcini de același semn." },
+    { t: "def", titlu: "Energia Soarelui și a stelelor", h: "<p>Soarele este format în cea mai mare parte din hidrogen (circa 70%). La suprafață temperatura lui este de circa 6000&nbsp;°C, iar în centru de circa 15 milioane de grade. Acolo, prin reacții termonucleare, hidrogenul se transformă în heliu.</p><p>Energia eliberată în centrul Soarelui ajunge la suprafață și este emisă ca lumină și căldură. Din ea provine aproape toată energia de pe Pământ.</p>" },
+    { t: "p", h: "Pe Pământ oamenii încearcă de zeci de ani să realizeze <b>fuziunea controlată</b>. Plasma fierbinte nu poate atinge pereții niciunui vas, de aceea este ținută în interiorul unor câmpuri magnetice puternice, în instalații numite tokamak. Instalațiile experimentale au produs deja reacții de fuziune, dar o centrală termonucleară care să dea curent în rețea nu există încă." },
+    { t: "exemplu", enunt: `Determină particula X din reacția ${nu(2, 1, "H")} + ${nu(2, 1, "H")} → ${nu(3, 2, "He")} + X.`,
+      seDa: ["reacția de fuziune"], si: ["mărimi fără unitate de măsură"],
+      pasi: ["numărul de masă: 2 + 2 = 3 + A &nbsp;⇒&nbsp; A = 1", "numărul de sarcină: 1 + 1 = 2 + Z &nbsp;⇒&nbsp; Z = 0", "Particula cu A = 1 și Z = 0 este neutronul."], r: `X este neutronul ${NEU}` },
+    { t: "ext", titlu: "Pentru curioși", h: "Cea mai mare instalație de fuziune experimentală, ITER, se construiește în Franța de 35 de țări. Scopul ei este să arate că fuziunea poate produce de zece ori mai multă energie decât consumă pentru încălzirea plasmei." },
+    { t: "marimi", lista: ["A", "Z"] },
+    { t: "concepte", lista: ["reacție termonucleară", "fuziune", "deuteriu", "tritiu", "plasmă", "fuziune controlată", "energia Soarelui"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "Ce este fuziunea?", opt: ["Ruperea unui nucleu greu", "Unirea unor nuclee ușoare într-un nucleu mai greu", "Emisia radiației γ", "Arderea hidrogenului în oxigen"], c: 1, ex: "De exemplu deuteriul și tritiul formează heliu." },
+    { id: "q2", tip: "af", text: "Energia ce revine unui nucleon la fuziune este mai mare decât la fisiunea uraniului.", c: true, ex: "Adevărat: de circa 4 ori mai mare." },
+    { id: "q3", tip: "unic", text: "Ce este plasma?", opt: ["Un gaz rece", "Un amestec de nuclee și electroni liberi", "Un lichid radioactiv", "Un metal topit"], c: 1, ex: "La temperaturi uriașe atomii pierd electronii." },
+    { id: "q4", tip: "comp", text: "Temperatura în centrul Soarelui este de circa ___ milioane de grade.", num: true, c: [15], ex: "Circa 15 milioane de grade." },
+    { id: "q5", tip: "unic", text: "Din ce element este format în cea mai mare parte Soarele?", opt: ["Heliu", "Hidrogen", "Oxigen", "Fier"], c: 1, ex: "Circa 70% din masa Soarelui este hidrogen." },
+    { id: "q6", tip: "mult", text: "Bifează avantajele energeticii termonucleare.", opt: ["Combustibilul (deuteriul) se găsește în apa oceanelor", "Heliul obținut nu este radioactiv", "Reacția are loc la temperatura camerei", "Eliberează foarte multă energie"], c: [0, 1, 3], ex: "Reacția are nevoie de zeci de milioane de grade." },
+    { id: "q7", tip: "af", text: "Pe Pământ funcționează deja centrale termonucleare care dau curent în rețea.", c: false, ex: "Fals. Fuziunea controlată se studiază încă în instalații experimentale." },
+    { id: "q8", tip: "unic", text: "Cum este ținută plasma fierbinte în instalațiile de tip tokamak?", opt: ["În vase de plumb", "Cu ajutorul câmpurilor magnetice", "În apă grea", "Cu ajutorul moderatorului"], c: 1, ex: "Plasma este formată din particule încărcate, asupra cărora acționează câmpul magnetic." },
+    { id: "q9", tip: "pot", text: "Potrivește reacția cu tipul ei.", st: ["Ruperea uraniului în bariu și kripton", "Unirea deuteriului cu tritiul", "Emisia unui nucleu de heliu de către radiu"], dr: ["fuziune", "dezintegrare α", "fisiune"], c: [2, 0, 1], ex: "Fisiunea rupe nuclee grele, fuziunea unește nuclee ușoare." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: `Determină particula X din reacția ${nu(2, 1, "H")} + ${nu(3, 1, "H")} → ${ALFA} + X: scrie numărul ei de sarcină și numărul de masă.`,
+      cer: [{ l: q("Z"), u: "", v: 0 }, { l: q("A"), u: "", v: 1 }], indiciu: "Egalează sumele de sus și de jos.",
+      rez: { seDa: ["reacția de fuziune"], si: ["mărimi fără unitate de măsură"], pasi: ["2 + 3 = 4 + A &nbsp;⇒&nbsp; A = 1", "1 + 1 = 2 + Z &nbsp;⇒&nbsp; Z = 0"], r: "X este neutronul" } },
+    { id: "p2", nivel: 1, text: "Temperatura în centrul Soarelui este de circa 15 milioane de grade, iar la suprafață de circa 6000&nbsp;°C. De câte ori este mai cald în centru?",
+      cer: [{ l: "de câte ori", u: "", v: 2500 }], indiciu: "15&nbsp;000&nbsp;000 : 6000.",
+      rez: { seDa: ["<i>t</i><sub>c</sub> = 15&nbsp;000&nbsp;000&nbsp;°C", "<i>t</i><sub>s</sub> = 6000&nbsp;°C"], si: ["se pot folosi gradele Celsius"], pasi: [`${fr("15 000 000", "6000")} = 2500`], r: "de 2500 de ori" } },
+    { id: "p3", nivel: 2, text: `Masa Soarelui este de ${s("2", 30, "kg")}, iar hidrogenul formează circa 70% din ea. Ce masă de hidrogen conține Soarele?`,
+      cer: [{ l: "<i>m</i><sub>H</sub>", u: U(30, "kg"), v: 1.4 }], indiciu: "70% = 0,7.",
+      rez: { seDa: [`${q("M")} = ${s("2", 30, "kg")}`, "70%"], si: ["datele sunt în SI"], pasi: [`<i>m</i><sub>H</sub> = 0,7 × 2${p10(30)}&nbsp;kg = ${s("1,4", 30, "kg")}`], r: `${s("1,4", 30, "kg")}` } },
+    { id: "p4", nivel: 2, text: "La o reacție deuteriu–tritiu se eliberează 17,6&nbsp;MeV, iar la fisiunea unui nucleu de uraniu-235 circa 200&nbsp;MeV. Determină energia ce revine unui nucleon în fiecare caz și de câte ori este mai mare la fuziune.",
+      cer: [{ l: "fuziune", u: "MeV", v: 3.52, tol: 0.01 }, { l: "fisiune", u: "MeV", v: 0.85, tol: 0.02 }, { l: "de câte ori", u: "", v: 4.1, tol: 0.03 }], indiciu: "La fuziune participă 2 + 3 = 5 nucleoni, la fisiune 235 + 1 = 236.",
+      rez: { seDa: ["<i>E</i><sub>1</sub> = 17,6&nbsp;MeV, 5 nucleoni", "<i>E</i><sub>2</sub> = 200&nbsp;MeV, 236 de nucleoni"], si: ["se pot folosi megaelectronvolții (MeV), unitate de energie din fizica nucleară"], pasi: [`fuziune: ${fr("17,6", "5")}&nbsp;MeV ≈ 3,52&nbsp;MeV`, `fisiune: ${fr("200", "236")}&nbsp;MeV ≈ 0,85&nbsp;MeV`, `${fr("3,52", "0,85")} ≈ 4,1`], r: "≈ 3,5&nbsp;MeV; ≈ 0,85&nbsp;MeV; de circa 4 ori" } },
+    { id: "p5", nivel: 2, text: `La o reacție deuteriu–tritiu se eliberează ${s("2,8", -12, "J")}. Câte reacții trebuie să aibă loc pentru a elibera 1&nbsp;J?`,
+      cer: [{ l: "<i>N</i>", u: p10(11), v: 3.57, tol: 0.01 }], indiciu: "Împarte energia totală la energia unei reacții.",
+      rez: { seDa: [`<i>E</i><sub>1</sub> = ${s("2,8", -12, "J")}`, "<i>E</i> = 1&nbsp;J"], si: ["datele sunt în SI"], pasi: [`<i>N</i> = ${fr("<i>E</i>", "<i>E</i><sub>1</sub>")} = ${fr("1", `2,8${p10(-12)}`)} ≈ ${s("3,57", 11, "")}`], r: `≈ ${s("3,6", 11, "")} reacții` } },
+    { id: "p6", nivel: 3, text: `În reactorul de fuziune neutronii sunt folosiți pentru a obține tritiul din litiu: ${nu(6, 3, "Li")} + ${NEU} → ${ALFA} + X. Determină X: numărul de sarcină, numărul de masă și numărul de neutroni.`,
+      cer: [{ l: q("Z"), u: "", v: 1 }, { l: q("A"), u: "", v: 3 }, { l: q("Nn"), u: "", v: 2 }], indiciu: "Aplică legile de conservare, apoi N = A − Z.",
+      rez: { seDa: ["reacția cu litiu"], si: ["mărimi fără unitate de măsură"], pasi: ["6 + 1 = 4 + A &nbsp;⇒&nbsp; A = 3", "3 + 0 = 2 + Z &nbsp;⇒&nbsp; Z = 1", `${q("Nn")} = 3 − 1 = 2`], r: `X este tritiul ${nu(3, 1, "H")}` } }
+  ]
+};
+
+/* ===================== 3.10 ===================== */
+T["3-10"] = {
+  intro: "Radiațiile nucleare nu se văd, nu se aud și nu se simt, dar pot vătăma organismul. Totuși ele sunt folosite pentru a trata boli și a obține soiuri noi de plante. Afli cum acționează radiațiile asupra organismelor vii, cum se măsoară doza de radiație și ce trebuie să faci pentru a te proteja.",
+  invata: [
+    { t: "p", h: "Pe Pământ există mereu un <b>fond radioactiv natural</b>: radiația cosmică, substanțele radioactive din sol, din materialele de construcție, din aer și chiar din corpul nostru. Organismele vii s-au adaptat la acest fond. Pericolul apare atunci când radiația este mult mai puternică decât fondul natural." },
+    { t: "def", titlu: "Acțiunea radiațiilor asupra organismului", h: "<p>Radiațiile nucleare sunt <b>ionizante</b>: ele scot electroni din atomi și rup moleculele din celulele vii. Celulele vătămate pot muri sau se pot divide greșit.</p><p>Cele mai sensibile sunt celulele care se divid des: măduva osoasă, sângele, pielea, mucoasele. Dozele mari provoacă <b>boala de iradiere</b>, iar dozele mai mici, primite timp îndelungat, pot provoca boli grave după mulți ani.</p>" },
+    { t: "fbox", titlu: "dozei de radiație absorbite", f: `${q("D")} = ${fr(q("Eab"), q("m"))}`, q: ["D", "Eab", "m"],
+      forme: { Eab: `${q("Eab")} = ${q("D")} · ${q("m")}`, m: `${q("m")} = ${fr(q("Eab"), q("D"))}` },
+      nota: `Unitatea în SI este grayul: 1&nbsp;Gy = 1&nbsp;J/kg. Se folosește și unitatea veche röntgen: 1&nbsp;R ≈ 0,01&nbsp;Gy.` },
+    { t: "fbox", titlu: "dozei biologice efective", f: `${q("Ab")} = ${q("kf")} · ${q("D")}`, q: ["Ab", "kf", "D"],
+      forme: { D: `${q("D")} = ${fr(q("Ab"), q("kf"))}` },
+      nota: `Unitatea în SI este sievertul (Sv). Factorul de calitate ${q("kf")} este 1 pentru razele γ și X și ajunge la 20 pentru particulele α.` },
+    { t: "ret", titlu: "Doze de comparație", h: "<p>Fondul radioactiv natural: circa <b>0,002&nbsp;Gy pe an</b>; împreună cu sursele create de om, până la 0,0035&nbsp;Gy pe an.</p><p>Doza anuală admisibilă pentru persoanele care lucrează cu surse de radiații: <b>0,05&nbsp;Gy</b>.</p><p>Doza biologică efectivă admisibilă pentru populație: <b>5&nbsp;mSv pe an</b>.</p><p>O doză de câțiva gray primită într-un timp scurt este mortală.</p>" },
+    { t: "fig", id: "protectie", cap: "Puterea de pătrundere a radiațiilor α, β și γ.",
+      pts: [
+        { x: 7.6, y: 50, t: "Sursa radioactivă", d: "Emite radiații α, β și γ.", k: ["sursa"] },
+        { x: 34, y: 50, t: "Foaia de hârtie", d: "Oprește particulele α. Și pielea omului le oprește, dar substanțele care emit α sunt foarte periculoase dacă ajung în interiorul corpului, cu aerul sau cu hrana.", k: ["hartie"] },
+        { x: 56, y: 50, t: "Placa de aluminiu", d: "Câțiva milimetri de aluminiu opresc radiația β.", k: ["al"] },
+        { x: 80, y: 50, t: "Stratul de plumb", d: "Doar un strat gros de plumb sau de beton slăbește puternic radiația γ.", k: ["pb"] }
+      ] },
+    { t: "sim", nume: "doza" },
+    { t: "def", titlu: "Regulile de protecție", h: "<p>1. Cea mai bună protecție este să <b>părăsești rapid zona contaminată</b> sau să te îndepărtezi cât mai mult de sursă: radiația slăbește odată cu distanța.</p><p>2. Dacă nu poți pleca, adăpostește-te într-o clădire cu pereți groși, de preferat în subsol, și închide ușile și ferestrele. O casă de lemn micșorează doza de 4–10 ori, una de piatră de 10–50 de ori, iar un subsol de 5–100 de ori.</p><p>3. Pe drum folosește orice acoperământ și protejează căile respiratorii cu o batistă sau o cârpă umedă.</p><p>4. Urmează indicațiile autorităților și folosește doar apa și hrana verificate.</p><p>Doza se măsoară cu instrumente speciale, numite <b>dozimetre</b>.</p>" },
+    { t: "stop", q: "Ești pe stradă și se anunță un accident cu eliberare de substanțe radioactive. Care este cea mai bună acțiune?",
+      opt: ["Să privesc de pe un loc deschis ce se întâmplă", "Să mă îndepărtez rapid de zonă sau să intru într-o clădire cu pereți groși și să închid ferestrele", "Să beau apă din fântâna din apropiere", "Să rămân pe loc, pentru că radiația nu se simte"], c: 1,
+      ex: "Distanța și pereții groși micșorează doza. Apa și hrana neverificate pot conține substanțe radioactive.",
+      indiciu: "Gândește-te ce micșorează doza: distanța și ecranarea." },
+    { t: "exemplu", enunt: "Un om cu masa de 60&nbsp;kg a absorbit energia radiației γ de 0,6&nbsp;J. Determină doza absorbită și doza biologică efectivă.",
+      seDa: [`${q("m")} = 60&nbsp;kg`, `${q("Eab")} = 0,6&nbsp;J`, `${q("kf")} = 1 (radiația γ)`], si: ["datele sunt în SI"],
+      pasi: [`${q("D")} = ${fr(q("Eab"), q("m"))} = ${fr("0,6&nbsp;J", "60&nbsp;kg")} = 0,01&nbsp;Gy`, `${q("Ab")} = ${q("kf")}${q("D")} = 1 × 0,01 = 0,01&nbsp;Sv = 10&nbsp;mSv`], r: `${q("D")} = 0,01&nbsp;Gy; ${q("Ab")} = 10&nbsp;mSv` },
+    { t: "ext", titlu: "Radiațiile în folosul omului", h: "Iradierea semințelor cu doze mici a dat soiuri noi de plante. În medicină, izotopul cobalt-60 este folosit pentru tratarea tumorilor, iodul-131 pentru tratarea glandei tiroide, iar fosforul-32 pentru diagnosticare. Radiațiile sterilizează instrumentele medicale și unele alimente." },
+    { t: "marimi", lista: ["D", "Eab", "m", "Ab", "kf"] },
+    { t: "concepte", lista: ["fond radioactiv natural", "radiații ionizante", "doza de radiație absorbită", "gray", "doza biologică efectivă", "sievert", "dozimetru", "reguli de protecție"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "Ce arată doza de radiație absorbită?", opt: ["Energia radiației absorbite de 1&nbsp;kg din corp", "Viteza radiației", "Numărul de nuclee radioactive", "Distanța până la sursă"], c: 0, ex: "D = E/m." },
+    { id: "q2", tip: "unic", text: "În ce unitate se măsoară doza absorbită în SI?", opt: ["Sievert", "Gray", "Röntgen", "Becquerel"], c: 1, ex: "1&nbsp;Gy = 1&nbsp;J/kg." },
+    { id: "q3", tip: "comp", text: "Doza biologică efectivă admisibilă pentru populație este de ___ mSv pe an.", num: true, c: [5], ex: "5&nbsp;mSv pe an." },
+    { id: "q4", tip: "af", text: "Particulele α au factorul de calitate mai mare decât razele γ.", c: true, ex: "Adevărat: k = 20 pentru α și k = 1 pentru γ." },
+    { id: "q5", tip: "mult", text: "Bifează acțiunile corecte în cazul unei contaminări radioactive.", opt: ["Să părăsesc rapid zona", "Să mă adăpostesc în subsol", "Să protejez căile respiratorii cu o cârpă umedă", "Să mănânc fructe din livada din apropiere"], c: [0, 1, 2], ex: "Hrana neverificată poate conține substanțe radioactive." },
+    { id: "q6", tip: "unic", text: "Ce instrument măsoară doza de radiație?", opt: ["Termometrul", "Dozimetrul", "Ampermetrul", "Barometrul"], c: 1, ex: "Dozimetrul." },
+    { id: "q7", tip: "af", text: "Fondul radioactiv natural nu există: toate radiațiile sunt create de om.", c: false, ex: "Fals. Radiația cosmică și substanțele radioactive din sol formează fondul natural." },
+    { id: "q8", tip: "unic", text: "Care celule sunt cele mai sensibile la radiații?", opt: ["Celulele care se divid des, de exemplu din măduva osoasă", "Celulele oaselor", "Celulele unghiilor", "Toate la fel"], c: 0, ex: "Celulele care se divid des sunt vătămate cel mai ușor." },
+    { id: "q9", tip: "unic", text: "Ce adăpost micșorează cel mai mult doza de radiație?", opt: ["Un cort", "O casă de lemn", "Un subsol cu pereți groși", "Un automobil"], c: 2, ex: "Subsolul poate micșora doza de până la 100 de ori." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: "Un om cu masa de 70&nbsp;kg a absorbit într-un an energia radiațiilor de 0,14&nbsp;J. Determină doza absorbită.",
+      cer: [{ l: q("D"), u: "Gy", v: 0.002 }], indiciu: "D = E/m.",
+      rez: { seDa: [`${q("m")} = 70&nbsp;kg`, `${q("Eab")} = 0,14&nbsp;J`], si: ["datele sunt în SI"], pasi: [`${q("D")} = ${fr("0,14&nbsp;J", "70&nbsp;kg")} = 0,002&nbsp;Gy`, "Este exact doza anuală a fondului natural."], r: `${q("D")} = 0,002&nbsp;Gy` } },
+    { id: "p2", nivel: 1, text: "Ce energie absoarbe un corp cu masa de 50&nbsp;kg, dacă primește doza de 0,05&nbsp;Gy?",
+      cer: [{ l: q("Eab"), u: "J", v: 2.5 }], indiciu: "E = D · m.",
+      rez: { seDa: [`${q("m")} = 50&nbsp;kg`, `${q("D")} = 0,05&nbsp;Gy`], si: ["datele sunt în SI"], pasi: [`${q("Eab")} = ${q("D")}${q("m")} = 0,05&nbsp;Gy × 50&nbsp;kg = 2,5&nbsp;J`], r: `${q("Eab")} = 2,5&nbsp;J` } },
+    { id: "p3", nivel: 2, text: "Un om a primit doza absorbită de 0,0005&nbsp;Gy de radiație α (k = 20). Determină doza biologică efectivă în milisievert și compar-o cu doza anuală admisibilă de 5&nbsp;mSv.",
+      cer: [{ l: q("Ab"), u: "mSv", v: 10 }], indiciu: "A = kD; 1&nbsp;Sv = 1000&nbsp;mSv.",
+      rez: { seDa: [`${q("D")} = 0,0005&nbsp;Gy`, `${q("kf")} = 20`], si: ["datele sunt în SI"], pasi: [`${q("Ab")} = ${q("kf")}${q("D")} = 20 × 0,0005&nbsp;Sv = 0,01&nbsp;Sv = 10&nbsp;mSv`, "10&nbsp;mSv este de 2 ori mai mult decât doza anuală admisibilă."], r: `${q("Ab")} = 10&nbsp;mSv, de 2 ori peste limită` } },
+    { id: "p4", nivel: 2, text: "Afară dozimetrul arată 0,5&nbsp;mGy pe oră. Ce doză ar primi într-o oră un om adăpostit într-o casă de piatră care micșorează doza de 20 de ori? Dar în 10 ore?",
+      cer: [{ l: "într-o oră", u: "mGy", v: 0.025 }, { l: "în 10 ore", u: "mGy", v: 0.25 }], indiciu: "Împarte doza la factorul de protecție.",
+      rez: { seDa: ["0,5&nbsp;mGy pe oră afară", "factorul de protecție 20"], si: ["se pot folosi miligray (mGy)"], pasi: [`într-o oră: ${fr("0,5", "20")}&nbsp;mGy = 0,025&nbsp;mGy`, "în 10 ore: 10 × 0,025&nbsp;mGy = 0,25&nbsp;mGy"], r: "0,025&nbsp;mGy; 0,25&nbsp;mGy" } },
+    { id: "p5", nivel: 2, text: "Câte radiografii, fiecare cu doza de 0,1&nbsp;mSv, s-ar putea face într-un an fără a depăși doza admisibilă de 5&nbsp;mSv?",
+      cer: [{ l: "numărul de radiografii", u: "", v: 50 }], indiciu: "Împarte doza admisibilă la doza unei radiografii.",
+      rez: { seDa: ["0,1&nbsp;mSv o radiografie", "5&nbsp;mSv pe an"], si: ["se pot folosi milisievert"], pasi: [`${fr("5", "0,1")} = 50`], r: "50 de radiografii (în practică se fac doar cele necesare)" } },
+    { id: "p6", nivel: 3, text: "La distanța de 2&nbsp;m de o sursă mică de radiație γ dozimetrul arată 8&nbsp;mGy pe oră. Doza scade invers proporțional cu pătratul distanței. Ce arată dozimetrul la 10&nbsp;m? La ce distanță doza ar fi de 100 de ori mai mică decât la 2&nbsp;m?",
+      cer: [{ l: "la 10&nbsp;m", u: "mGy", v: 0.32 }, { l: q("r"), u: "m", v: 20 }], indiciu: "Distanța crește de 5 ori: doza scade de 25 de ori.",
+      rez: { seDa: [`${q("r")}<sub>1</sub> = 2&nbsp;m`, "8&nbsp;mGy pe oră", `${q("r")}<sub>2</sub> = 10&nbsp;m`], si: ["se pot folosi miligray (mGy)"], pasi: [`${fr(`${q("r")}<sub>2</sub>`, `${q("r")}<sub>1</sub>`)} = 5, doza scade de 5<sup>2</sup> = 25 de ori: ${fr("8", "25")}&nbsp;mGy = 0,32&nbsp;mGy pe oră`, "Doza de 100 de ori mai mică cere distanța de √100 = 10 ori mai mare: 2&nbsp;m × 10 = 20&nbsp;m."], r: "0,32&nbsp;mGy pe oră; la 20&nbsp;m" } }
+  ]
+};
+
+/* ===================== Rezumatul capitolului ===================== */
+P["c3-rezumat"] = {
+  tip: "rezumat", cap: "c3", titlu: "Rezumatul capitolului III",
+  cartonase: [
+    ["Unda electromagnetică", "Câmpul electromagnetic care se propagă în spațiu. Vectorii E și B sunt perpendiculari între ei și pe direcția de propagare: unda este transversală."],
+    ["Mărimile undei", `${q("lam")} = ${q("ups")}${q("Tu")} = ${fr(q("ups"), q("nu"))}; ${q("nu")} = ${fr("1", q("Tu"))}. În vid ${q("ups")} = ${q("c")} = ${C}.`],
+    ["Experimentul lui Hertz", "Vibratorul emite unde electromagnetice, rezonatorul le recepționează (1886–1888)."],
+    ["Viteza luminii", "Roemer (1676, metoda astronomică), Fizeau și Michelson (metode de laborator). c ≈ 300&nbsp;000&nbsp;km/s."],
+    ["Scara undelor", "Unde radio, microunde, infraroșu, lumină vizibilă (0,38–0,76&nbsp;μm), ultraviolete, raze X, raze γ: lungimea de undă scade, frecvența și puterea de pătrundere cresc."],
+    ["Undele radio", "λ > 100&nbsp;m ocolesc Pământul; 10–100&nbsp;m se reflectă de ionosferă; λ < 10&nbsp;m trec în spațiul cosmic."],
+    ["Modelul planetar", "Rutherford (1911): nucleu mic și greu, pozitiv, în centrul atomului, iar în jurul lui electronii. Raza nucleului ≈ 10<sup>−14</sup>&nbsp;m, a atomului ≈ 10<sup>−10</sup>&nbsp;m."],
+    ["Nucleul", `Protoni (Z) și neutroni (N): ${q("A")} = ${q("Z")} + ${q("Nn")}. Notarea: ${nu("A", "Z", "X")}. Izotopii au același Z și N diferit.`],
+    ["Forțele nucleare", "Forțe de atracție între nucleoni, de circa 100 de ori mai mari decât cele electrostatice, cu rază mică de acțiune."],
+    ["Radioactivitatea", "Transformarea spontană a nucleelor, cu emisia radiațiilor α (nuclee de heliu), β (electroni) și γ (undă electromagnetică)."],
+    ["Regulile deplasării", "α: Z scade cu 2, A scade cu 4. β: Z crește cu 1, A nu se schimbă. Se conservă suma numerelor de masă și de sarcină."],
+    ["Fisiunea", `Nucleul ${nu(235, 92, "U")} se rupe sub acțiunea neutronilor lenți în două fragmente și 2–3 neutroni. Reacția în lanț controlată are loc în reactor.`],
+    ["Fuziunea", "Unirea nucleelor ușoare la zeci de milioane de grade. Energia pe nucleon este de circa 4 ori mai mare decât la fisiune. Din ea provine energia Soarelui."],
+    ["Doza de radiație", `${q("D")} = ${fr(q("Eab"), q("m"))} (Gy); ${q("Ab")} = ${q("kf")}${q("D")} (Sv). Doza admisibilă pentru populație: 5&nbsp;mSv pe an. Protecția: distanța, pereții groși, timpul scurt.`]
+  ],
+  formule: [
+    ["Viteza undei", `${q("ups")} = ${q("lam")}${q("nu")} = ${fr(q("lam"), q("Tu"))}`, "m/s"],
+    ["Lungimea undei electromagnetice", `${q("lam")} = ${fr(q("c"), q("nu"))}`, "m"],
+    ["Frecvența și perioada", `${q("nu")} = ${fr("1", q("Tu"))}`, "Hz"],
+    ["Timpul de propagare", `${q("t")} = ${fr(q("r"), q("c"))}`, "s"],
+    ["Sarcina nucleului", `${q("Q")} = ${q("Z")}${q("e")}`, "C"],
+    ["Numărul de neutroni", `${q("Nn")} = ${q("A")} − ${q("Z")}`, "–"],
+    ["Doza absorbită", `${q("D")} = ${fr(q("Eab"), q("m"))}`, "Gy"],
+    ["Doza biologică efectivă", `${q("Ab")} = ${q("kf")}${q("D")}`, "Sv"]
+  ],
+  obiective: [
+    "Pot explica cum apare și cum se propagă o undă electromagnetică.",
+    "Pot calcula lungimea de undă, frecvența și perioada unei unde electromagnetice.",
+    "Pot descrie metodele de măsurare a vitezei luminii și pot calcula timpul de propagare a semnalelor.",
+    "Pot ordona domeniile scării undelor electromagnetice și pot da exemple de aplicații.",
+    "Pot explica de ce undele radio de lungimi diferite se propagă diferit în jurul Pământului.",
+    "Pot descrie experimentul lui Rutherford și modelul planetar al atomului.",
+    "Pot determina numărul de protoni, de neutroni și de electroni după notarea nucleului.",
+    "Pot aplica regulile deplasării pentru dezintegrările α și β.",
+    "Pot explica fisiunea, reacția în lanț și funcționarea centralei nucleare.",
+    "Pot explica reacțiile termonucleare și sursa energiei Soarelui.",
+    "Pot calcula doza absorbită și doza biologică efectivă și cunosc regulile de protecție."
+  ],
+  exemple: [
+    { niv: "usor", text: "Un post de radio emite pe lungimea de undă de 200&nbsp;m. Determină frecvența și perioada oscilațiilor din undă.",
+      rez: { seDa: [`${q("lam")} = 200&nbsp;m`, `${q("c")} = ${C}`], si: ["datele sunt în SI"], pasi: [`${q("nu")} = ${fr(q("c"), q("lam"))} = ${fr(`3${p10(8)}`, "200")}&nbsp;Hz = ${s("1,5", 6, "Hz")} = 1,5&nbsp;MHz`, `${q("Tu")} = ${fr("1", q("nu"))} = ${fr("1", `1,5${p10(6)}`)}&nbsp;s ≈ ${s("6,67", -7, "s")}`], r: `${q("nu")} = 1,5&nbsp;MHz; ${q("Tu")} ≈ ${s("6,67", -7, "s")}` } },
+    { niv: "usor", text: `Câți protoni, neutroni și nucleoni are nucleul ${nu(210, 84, "Po")}?`,
+      rez: { seDa: [`${q("A")} = 210`, `${q("Z")} = 84`], si: ["mărimi fără unitate de măsură"], pasi: ["nucleoni: A = 210", "protoni: Z = 84", `neutroni: ${q("Nn")} = 210 − 84 = 126`], r: "210 nucleoni, 84 de protoni, 126 de neutroni" } },
+    { niv: "mediu", text: `Nucleul ${nu(210, 81, "Tl")} suferă trei dezintegrări β și o dezintegrare α. Ce nucleu se obține? (Z = 82 este plumbul.)`,
+      rez: { seDa: [`${nu(210, 81, "Tl")}`, "3 dezintegrări β, 1 dezintegrare α"], si: ["mărimi fără unitate de măsură"], pasi: ["după trei β: Z = 81 + 3 = 84, A = 210", "după α: Z = 84 − 2 = 82, A = 210 − 4 = 206"], r: `plumbul ${nu(206, 82, "Pb")}` } },
+    { niv: "mediu", text: "Un om cu masa de 80&nbsp;kg a absorbit energia de 0,16&nbsp;J din radiația β (k = 1). Determină doza absorbită și doza biologică efectivă în milisievert.",
+      rez: { seDa: [`${q("m")} = 80&nbsp;kg`, `${q("Eab")} = 0,16&nbsp;J`, `${q("kf")} = 1`], si: ["datele sunt în SI"], pasi: [`${q("D")} = ${fr("0,16", "80")}&nbsp;Gy = 0,002&nbsp;Gy`, `${q("Ab")} = 1 × 0,002&nbsp;Sv = 2&nbsp;mSv`], r: `${q("D")} = 0,002&nbsp;Gy; ${q("Ab")} = 2&nbsp;mSv` } },
+    { niv: "avansat", text: "Undele radio folosite pentru comunicațiile cosmice au lungimi de undă de la 1&nbsp;cm la 10&nbsp;m. Determină intervalul lor de frecvențe și de perioade.",
+      rez: { seDa: [`${q("lam")}<sub>1</sub> = 1&nbsp;cm`, `${q("lam")}<sub>2</sub> = 10&nbsp;m`], si: [`${q("lam")}<sub>1</sub> = 0,01&nbsp;m`], pasi: [`${q("nu")}<sub>max</sub> = ${fr(`3${p10(8)}`, "0,01")}&nbsp;Hz = ${s("3", 10, "Hz")}; ${q("nu")}<sub>min</sub> = ${fr(`3${p10(8)}`, "10")}&nbsp;Hz = ${s("3", 7, "Hz")}`, `${q("Tu")}<sub>min</sub> = ${fr("1", `3${p10(10)}`)}&nbsp;s ≈ ${s("3,3", -11, "s")}; ${q("Tu")}<sub>max</sub> = ${fr("1", `3${p10(7)}`)}&nbsp;s ≈ ${s("3,3", -8, "s")}`], r: `de la 30&nbsp;MHz până la 30&nbsp;GHz; perioade de la ${s("3,3", -11, "s")} până la ${s("3,3", -8, "s")}` } },
+    { niv: "avansat", text: `Uraniul ${nu(238, 92, "U")} se transformă, printr-un șir de dezintegrări, în plumbul ${nu(206, 82, "Pb")}. Câte dezintegrări α și câte β au avut loc?`,
+      rez: { seDa: [`${nu(238, 92, "U")} → ${nu(206, 82, "Pb")}`], si: ["mărimi fără unitate de măsură"], pasi: ["A scade cu 238 − 206 = 32: 32 : 4 = 8 dezintegrări α", "După 8 α: Z = 92 − 16 = 76", "Ca să ajungă la Z = 82: 82 − 76 = 6 dezintegrări β"], r: "8 dezintegrări α și 6 dezintegrări β" } }
+  ]
+};
+
+/* ===================== Evaluare sumativă ===================== */
+P["c3-evaluare"] = {
+  tip: "evaluare", cap: "c3", titlu: "Evaluare sumativă · Capitolul III", timp: 45,
+  itemi: [
+    { id: "e1", pct: 3, tip: "multicomp", text: "Completează afirmațiile, astfel încât să fie corecte.",
+      rand: [
+        { text: "Câmpul electromagnetic care se propagă în spațiu se numește ___ electromagnetică.", c: ["undă", "unda"] },
+        { text: "Radiația cu lungimea de undă mai mică decât a luminii violete se numește radiație ___ .", c: ["ultravioletă", "ultravioleta", "UV"] },
+        { text: "Nucleul de uraniu-235 fisionează eficient sub acțiunea neutronilor ___ .", c: ["lenți", "lenti"] }
+      ] },
+    { id: "e2", pct: 4, tip: "pot", text: "Potrivește fiecare mărime fizică cu unitatea ei în SI.",
+      st: [`Lungimea de undă ${q("lam")}`, `Doza de radiație absorbită ${q("D")}`, `Frecvența ${q("nu")}`, `Doza biologică efectivă ${q("Ab")}`], dr: ["Hz", "Sv", "m", "Gy"], c: [2, 3, 0, 1] },
+    { id: "e3", pct: 3, tip: "multiaf", text: "Stabilește dacă afirmațiile sunt adevărate (A) sau false (F).",
+      rand: [
+        { text: "Undele electromagnetice sunt unde transversale.", c: true },
+        { text: "La dezintegrarea β numărul de masă al nucleului crește cu două unități.", c: false },
+        { text: "Energia eliberată ce revine unui nucleon este mai mare la fuziune decât la fisiunea uraniului.", c: true }
+      ] },
+    { id: "e4", pct: 3, tip: "prob", text: `Determină numărul de nucleoni, numărul de protoni și numărul de neutroni din nucleul ${nu(210, 84, "Po")}.`,
+      cer: [{ l: q("A"), u: "", v: 210, p: 1 }, { l: q("Z"), u: "", v: 84, p: 1 }, { l: q("Nn"), u: "", v: 126, p: 1 }],
+      rez: { seDa: [`${nu(210, 84, "Po")}`], si: ["mărimi fără unitate de măsură"], pasi: ["nucleoni: A = 210; protoni: Z = 84", `${q("Nn")} = ${q("A")} − ${q("Z")} = 210 − 84 = 126`], r: "210 nucleoni, 84 de protoni, 126 de neutroni" } },
+    { id: "e5", pct: 4, tip: "prob", text: `Nucleul de taliu ${nu(210, 81, "Tl")} suferă trei dezintegrări β succesive și o dezintegrare α. Determină numărul de ordine și numărul de masă al nucleului obținut.`,
+      cer: [{ l: q("Z"), u: "", v: 82, p: 2 }, { l: q("A"), u: "", v: 206, p: 2 }],
+      rez: { seDa: [`${nu(210, 81, "Tl")}`, "3 dezintegrări β, 1 dezintegrare α"], si: ["mărimi fără unitate de măsură"], pasi: ["după trei β: Z = 81 + 3 = 84, A = 210", "după α: Z = 84 − 2 = 82, A = 210 − 4 = 206"], r: `plumbul ${nu(206, 82, "Pb")}` } },
+    { id: "e6", pct: 4, tip: "prob", text: "O stație de emisie funcționează pe lungimea de undă de 200&nbsp;m. Determină frecvența și perioada oscilațiilor din undă.",
+      cer: [{ l: q("nu"), u: "MHz", v: 1.5, p: 2 }, { l: q("Tu"), u: U(-7, "s"), v: 6.67, p: 2, tol: 0.01 }],
+      rez: { seDa: [`${q("lam")} = 200&nbsp;m`, `${q("c")} = ${C}`], si: ["datele sunt în SI"], pasi: [`${q("nu")} = ${fr(q("c"), q("lam"))} = ${fr(`3${p10(8)}`, "200")}&nbsp;Hz = ${s("1,5", 6, "Hz")} = 1,5&nbsp;MHz`, `${q("Tu")} = ${fr("1", q("nu"))} = ${fr("1", `1,5${p10(6)}`)}&nbsp;s ≈ ${s("6,67", -7, "s")}`], r: `${q("nu")} = 1,5&nbsp;MHz; ${q("Tu")} ≈ ${s("6,67", -7, "s")}` } },
+    { id: "e7", pct: 4, tip: "prob", text: "Un om cu masa de 60&nbsp;kg a absorbit energia de 0,03&nbsp;J din radiația α (k = 20). Determină doza absorbită și doza biologică efectivă în milisievert.",
+      cer: [{ l: q("D"), u: U(-4, "Gy"), v: 5, p: 2 }, { l: q("Ab"), u: "mSv", v: 10, p: 2 }],
+      rez: { seDa: [`${q("m")} = 60&nbsp;kg`, `${q("Eab")} = 0,03&nbsp;J`, `${q("kf")} = 20`], si: ["datele sunt în SI"], pasi: [`${q("D")} = ${fr(q("Eab"), q("m"))} = ${fr("0,03&nbsp;J", "60&nbsp;kg")} = ${s("5", -4, "Gy")}`, `${q("Ab")} = ${q("kf")}${q("D")} = 20 × 5${p10(-4)}&nbsp;Sv = 0,01&nbsp;Sv = 10&nbsp;mSv`], r: `${q("D")} = ${s("5", -4, "Gy")}; ${q("Ab")} = 10&nbsp;mSv` } }
+  ]
+};
+
+/* Numerele de protoni, neutroni, nucleoni, oscilații și dezintegrări se cer exact (fără toleranța de 2%) */
+const exact = (c) => { if (c.u === "" && Number.isInteger(c.v) && c.tol == null) c.tol = 1e-6; };
+Object.keys(T).filter((k) => k.startsWith("3-")).forEach((k) => (T[k].probleme || []).forEach((p) => p.cer.forEach(exact)));
+P["c3-evaluare"].itemi.forEach((it) => (it.cer || []).forEach(exact));
+})();

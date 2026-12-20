@@ -44,7 +44,20 @@ const Q = IX.Q = {
   FL:   { s: sb("F", "L"), n: "forța lorentziană", un: "newton", u: "N", d: "forța cu care câmpul magnetic acționează asupra unei particule încărcate aflate în mișcare: F = qvB" },
   c:    { s: it("c"), n: "viteza luminii în vid", un: "metru pe secundă", u: "m/s", d: "viteza de propagare a câmpului electromagnetic în vid: c = 3·10⁸ m/s" },
   T:    { s: it("T"), n: "perioada oscilațiilor", un: "secundă", u: "s", d: "durata unei oscilații complete a pendulului: T = t/N" },
-  t:    { s: it("t"), n: "timpul", un: "secundă", u: "s", d: "durata măsurată cu cronometrul" }
+  t:    { s: it("t"), n: "timpul", un: "secundă", u: "s", d: "durata măsurată cu cronometrul" },
+  /* Capitolul III: unde electromagnetice și fizica nucleului */
+  lam:  { s: it("λ"), n: "lungimea de undă", un: "metru", u: "m", d: "distanța pe care se propagă unda într-o perioadă; distanța dintre două maxime vecine ale undei" },
+  nu:   { s: it("ν"), n: "frecvența oscilațiilor", un: "hertz", u: "Hz", d: "numărul de oscilații într-o secundă: ν = 1/T; 1 MHz = 10⁶ Hz" },
+  Tu:   { s: it("T"), n: "perioada oscilațiilor din undă", un: "secundă", u: "s", d: "durata unei oscilații complete a câmpului din undă: T = 1/ν" },
+  ups:  { s: it("υ"), n: "viteza de propagare a undei", un: "metru pe secundă", u: "m/s", d: "viteza cu care se deplasează unda; pentru undele electromagnetice în vid υ = c = 3·10⁸ m/s" },
+  nrot: { s: it("n"), n: "frecvența de rotație", un: "rotații pe secundă", u: "rot/s", d: "câte rotații complete face un corp într-o secundă" },
+  Z:    { s: it("Z"), n: "numărul de ordine (numărul de sarcină)", un: "mărime adimensională", u: "–", d: "numărul de protoni din nucleu, egal cu numărul de ordine al elementului în tabelul lui Mendeleev; sarcina nucleului este Q = Ze" },
+  A:    { s: it("A"), n: "numărul de masă", un: "mărime adimensională", u: "–", d: "numărul total de nucleoni (protoni și neutroni) din nucleu" },
+  Nn:   { s: it("N"), n: "numărul de neutroni", un: "mărime adimensională", u: "–", d: "câți neutroni are nucleul: N = A − Z" },
+  D:    { s: it("D"), n: "doza de radiație absorbită", un: "gray", u: "Gy", d: "energia radiației ionizante absorbite de 1 kg din corpul iradiat: D = E/m" },
+  Eab:  { s: it("E"), n: "energia radiației absorbite", un: "joule", u: "J", d: "energia radiației ionizante pe care a primit-o corpul iradiat" },
+  Ab:   { s: it("A"), n: "doza biologică efectivă", un: "sievert", u: "Sv", d: "ține cont de felul radiației: A = kD; doza anuală admisibilă este de 5 mSv" },
+  kf:   { s: it("k"), n: "factorul de calitate al radiației", un: "mărime adimensională", u: "–", d: "arată cât de puternic acționează radiația asupra organismului: 1 pentru razele γ și până la 20 pentru particulele α" }
 };
 /* În rusă și engleză denumirile, unitățile și explicațiile vin din dicționar (I18N.marimi) */
 if (window.I18N && window.I18N.marimi) for (const k in window.I18N.marimi) if (Q[k]) Object.assign(Q[k], window.I18N.marimi[k]);
@@ -446,5 +459,169 @@ F.undaEM = () => {
   <g data-k="B"><g class="st4" style="stroke-width:1.2;opacity:.55">${hb}</g><path class="st4" style="fill:none;stroke-width:3" d="${b}"/><text class="tx it c4" x="60" y="210">B</text></g>
   <text class="tx sm" x="400" y="272" text-anchor="middle">direcția de propagare</text></svg>`;
 };
+
+
+/* ===== Desenele capitolului III „Unde electromagnetice. Interacțiuni nucleare” ===== */
+const bila = (x, y, r, c, t, tc = "#fff") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>${t ? `<text class="tx" x="${x}" y="${y + r * 0.42}" text-anchor="middle" style="fill:${tc};font-size:${Math.round(r * 1.15)}px;font-weight:800">${t}</text>` : ""}`;
+const PRO = "#d9473a", NEUC = "#8a97ad", ELC = "#2f6fd6";
+const arcS = (cx, cy, r, a1, a2, cls, st = "") => { const p = (a) => [(cx + r * Math.cos(a)).toFixed(1), (cy + r * Math.sin(a)).toFixed(1)]; const [x1, y1] = p(a1), [x2, y2] = p(a2); return `<path class="${cls}" style="fill:none;${st}" d="M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}"/>`; };
+/* nucleu desenat din bile: lista [dx, dy, "p" sau "n"] */
+const ghem = (x, y, l, r = 11) => l.map(([a, b, t]) => bila(x + a, y + b, r, t === "p" ? PRO : NEUC, t === "p" ? "+" : "")).join("");
+
+/* 3.1 Experimentul lui Hertz */
+F.hertz = () => `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-label="Vibratorul lui Hertz emite unda electromagnetică, iar rezonatorul o recepționează">${def("hz")}
+  <g data-k="bob"><rect x="55" y="22" width="110" height="46" rx="8" class="fl-c" stroke="var(--s2)" stroke-width="2"/>${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<line class="st2" x1="${72 + i * 11}" y1="28" x2="${78 + i * 11}" y2="62"/>`).join("")}
+    <polyline class="st2" points="80,68 80,104 206,104 206,126" style="fill:none"/><polyline class="st2" points="140,68 140,94 226,94 226,126" style="fill:none"/><text class="tx sm" x="175" y="40">bobina de inducție</text></g>
+  <g data-k="vib"><line class="st1" x1="130" y1="135" x2="208" y2="135"/><line class="st1" x1="224" y1="135" x2="302" y2="135"/>${bila(126, 135, 15, "#7b8aa8")}${bila(306, 135, 15, "#7b8aa8")}${bila(208, 135, 6, "#7b8aa8")}${bila(224, 135, 6, "#7b8aa8")}
+    <polyline points="210,128 214,138 218,130 222,140" style="fill:none;stroke:#f59e0b;stroke-width:2.5"/><text class="tx sm" x="216" y="176" text-anchor="middle">vibratorul</text></g>
+  <g data-k="unda">${[70, 110, 150, 190].map((r) => arcS(216, 135, r, -0.5, 0.5, "st4", "stroke-width:2;opacity:.8")).join("")}${fv("hz", "b", 330, 135, 420, 135)}<text class="tx sm" x="330" y="60">unda electromagnetică</text></g>
+  <g data-k="rez"><circle cx="590" cy="135" r="46" class="st1" style="stroke-dasharray:281 8;stroke-dashoffset:144"/>${bila(545, 129, 4, "#7b8aa8")}${bila(545, 141, 4, "#7b8aa8")}
+    <polyline points="540,130 546,134 541,137 547,141" style="fill:none;stroke:#f59e0b;stroke-width:2"/><text class="tx sm" x="590" y="210" text-anchor="middle">rezonatorul</text></g></svg>`;
+
+/* 3.2 Metoda lui Roemer */
+F.roemer = () => {
+  const P1 = [338, 86], P2 = [71, 192];
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Când Pământul este mai departe de Jupiter, lumina de la satelitul Io parcurge un drum mai lung">${def("rm")}
+  <ellipse cx="216" cy="150" rx="160" ry="100" class="arc"/><text class="tx sm" x="150" y="276">orbita Pământului</text>
+  <g data-k="soare"><circle cx="216" cy="150" r="26" fill="#f59e0b"/><text class="tx sm" x="216" y="196" text-anchor="middle">Soarele</text></g>
+  <g data-k="jup"><path d="M612 102 L720 80 L720 124 Z" class="fl-c" opacity=".7"/><circle cx="612" cy="102" r="22" fill="#e0a26a"/><circle cx="662" cy="102" r="5" fill="#7b8aa8"/><text class="tx sm" x="612" y="146" text-anchor="middle">Jupiter</text><text class="tx sm" x="662" y="90" text-anchor="middle">Io</text></g>
+  <g data-k="p1"><line class="st3 dash" x1="${P1[0]}" y1="${P1[1]}" x2="590" y2="100"/>${planeta(P1[0], P1[1], 12)}<text class="tx sm" x="${P1[0]}" y="${P1[1] - 20}" text-anchor="middle">Pământul</text></g>
+  <g data-k="p2"><line class="st3 dash" x1="${P2[0]}" y1="${P2[1]}" x2="590" y2="108"/>${planeta(P2[0], P2[1], 12)}<text class="tx sm" x="${P2[0]}" y="${P2[1] + 30}" text-anchor="middle">Pământul</text></g></svg>`;
+};
+
+/* 3.2 Metoda lui Michelson */
+F.michelson = () => {
+  let o = ""; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; o += (i ? "L" : "M") + (216 + 32 * Math.cos(a)).toFixed(1) + " " + (130 + 32 * Math.sin(a)).toFixed(1); }
+  return `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-label="Lumina se reflectă pe prisma octogonală, ajunge la oglinda îndepărtată și se întoarce spre lunetă">${def("mi")}
+  <g data-k="sursa"><rect x="40" y="128" width="40" height="30" rx="6" class="fl-c" stroke="var(--s2)" stroke-width="2"/><circle cx="60" cy="143" r="8" fill="#f59e0b"/><text class="tx sm" x="60" y="182" text-anchor="middle">sursa de lumină</text>
+    <line class="st3" x1="80" y1="143" x2="186" y2="140" marker-end="url(#mir)"/></g>
+  <g data-k="prisma"><path d="${o}Z" class="fl-c" stroke="var(--s1)" stroke-width="2.5"/><path d="M216 130 m-12 -26 a28 28 0 0 1 30 4" class="st2" style="fill:none" marker-end="url(#mik)"/><text class="tx sm" x="216" y="186" text-anchor="middle">prisma</text></g>
+  <line class="st3" x1="246" y1="124" x2="596" y2="124" marker-end="url(#mir)"/><line class="st3 dash" x1="600" y1="136" x2="250" y2="136" marker-end="url(#mir)"/>
+  <g data-k="luneta"><line class="st3" x1="216" y1="98" x2="216" y2="62" marker-end="url(#mir)"/><rect x="202" y="18" width="28" height="40" rx="5" class="fl-c" stroke="var(--s1)" stroke-width="2"/><text class="tx sm" x="242" y="40">luneta</text></g>
+  <g data-k="oglinda"><path d="M604 96 Q616 130 604 164" class="st1" style="stroke-width:6"/><text class="tx sm" x="612" y="190" text-anchor="middle">oglinda</text></g>
+  <line class="st2" x1="216" y1="226" x2="604" y2="226"/><line class="st2" x1="216" y1="216" x2="216" y2="236"/><line class="st2" x1="604" y1="216" x2="604" y2="236"/><text class="tx it" x="410" y="218" text-anchor="middle">l</text></svg>`;
+};
+
+/* 3.3 Scara undelor electromagnetice */
+F.spectru = () => {
+  const B = [["radio", 0, 150, "unde radio", "#5b6b8c"], ["micro", 150, 280, "microunde", "#6d7fa3"], ["ir", 280, 370, "infraroșu", "#b4472e"], ["viz", 370, 415, "", ""], ["uv", 415, 505, "ultraviolet", "#7c4dbe"], ["x", 505, 620, "raze X", "#455a8c"], ["g", 620, 720, "raze γ", "#2b3a63"]];
+  let w = ""; for (let x = 0; x <= 720; x += 2) { const k = 0.02 * Math.pow(1.0062, x) * x; w += (x ? "L" : "M") + x + " " + (34 - 16 * Math.sin(k)).toFixed(1); }
+  const bands = B.map(([k, a, b, t, c]) => k === "viz"
+    ? `<g data-k="viz"><rect x="${a}" y="60" width="${b - a}" height="60" fill="url(#spv)"/><text class="tx sm" x="${(a + b) / 2}" y="140" text-anchor="middle">vizibil</text></g>`
+    : `<g data-k="${k}"><rect x="${a}" y="60" width="${b - a}" height="60" fill="${c}" opacity=".9"/><text class="tx" x="${(a + b) / 2}" y="96" text-anchor="middle" style="fill:#fff;font-size:${t.length > 10 ? 12 : 14}px">${t}</text></g>`).join("");
+  const tick = [[75, "1 km"], [210, "1 m"], [290, "1 mm"], [392, "1 μm"], [500, "1 nm"], [660, "10⁻¹² m"]].map(([x, t]) => `<line class="st2" x1="${x}" y1="120" x2="${x}" y2="${x === 392 ? 128 : 132}"/>${x === 392 ? "" : `<text class="tx sm" x="${x}" y="148" text-anchor="middle">${t}</text>`}`).join("");
+  return `<svg viewBox="0 0 720 220" class="ilus" role="img" aria-label="Scara undelor electromagnetice: de la undele radio la razele gama lungimea de undă scade">${def("sp")}
+  <defs><linearGradient id="spv" x1="0" x2="1"><stop offset="0" stop-color="#e3262b"/><stop offset=".2" stop-color="#f59e0b"/><stop offset=".4" stop-color="#facc15"/><stop offset=".6" stop-color="#22c55e"/><stop offset=".8" stop-color="#3b82f6"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+  <path d="${w}" class="st4" style="fill:none;stroke-width:2"/>${bands}${tick}
+  <line class="st1" style="stroke-width:2" x1="120" y1="180" x2="600" y2="180" marker-end="url(#spk)"/><text class="tx sm" x="360" y="172" text-anchor="middle">λ scade, ν crește</text><text class="tx sm" x="16" y="210">λ</text></svg>`;
+};
+
+/* 3.4 Propagarea undelor radio */
+F.ionosfera = () => {
+  const sol = (x) => 290 - 280 * (x / 720) * (1 - x / 720), io = (x) => 95 - 280 * (x / 720) * (1 - x / 720);
+  let iono = "", d = "", lung = "";
+  for (let x = 0; x <= 720; x += 10) { iono += (x ? "L" : "M") + x + " " + io(x).toFixed(1); d += (x ? "L" : "M") + x + " " + sol(x).toFixed(1); }
+  for (let x = 348; x >= 70; x -= 4) lung += (x === 348 ? "M" : "L") + x + " " + (sol(x) - 12 - 5 * Math.sin(x / 7)).toFixed(1);
+  const zz = [[368, 205], [460, io(460) + 12], [560, sol(560) - 4], [640, io(640) + 12], [712, sol(712) - 4]].map((p) => p.map((v) => +v.toFixed(1)));
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Undele lungi ocolesc Pământul, undele scurte se reflectă de ionosferă, undele ultrascurte trec în spațiul cosmic">${def("io")}
+  <g data-k="iono"><path d="${iono}" style="fill:none;stroke:var(--cc);stroke-width:26"/><text class="tx sm" x="80" y="58">ionosfera</text></g>
+  <path d="${d}L720 300L0 300Z" fill="#2f86d6" opacity=".25"/><path d="${d}" class="st1" style="stroke-width:2.5"/>
+  <line class="st1" x1="360" y1="220" x2="360" y2="196"/><line class="st1" style="stroke-width:2" x1="350" y1="220" x2="360" y2="204"/><line class="st1" style="stroke-width:2" x1="370" y1="220" x2="360" y2="204"/>
+  <g data-k="lungi"><path d="${lung}" class="st5" style="fill:none;stroke-width:2.5" marker-end="url(#ior)"/><text class="tx sm" x="150" y="${(sol(150) + 18).toFixed(0)}">unde lungi</text></g>
+  <g data-k="scurte"><polyline points="${zz.map((p) => p.join(",")).join(" ")}" class="st4" style="fill:none;stroke-width:2.5"/><text class="tx sm" x="470" y="110">unde scurte</text></g>
+  <g data-k="us"><line class="st3" x1="372" y1="200" x2="610" y2="6" marker-end="url(#ior)"/><text class="tx sm" x="560" y="60" text-anchor="end">unde ultrascurte</text></g></svg>`;
+};
+
+/* 3.5 Modelele atomului */
+F.modeleAtom = () => {
+  let el = ""; [[-40, -30], [30, -45], [52, 18], [-15, 45], [-55, 20], [10, 0]].forEach(([a, b]) => { el += bila(160 + a, 130 + b, 9, ELC, "−"); });
+  const orb = [0, 60, 120].map((r) => `<ellipse cx="540" cy="130" rx="120" ry="44" transform="rotate(${r} 540 130)" class="st2" style="fill:none"/>`).join("");
+  const ep = (r, a) => { const t = a * Math.PI / 180, x = 120 * Math.cos(t), y = 44 * Math.sin(t), R = r * Math.PI / 180; return [540 + x * Math.cos(R) - y * Math.sin(R), 130 + x * Math.sin(R) + y * Math.cos(R)]; };
+  const E = [ep(0, -50), ep(60, 140), ep(120, 30)];
+  return `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-label="Modelul lui Thomson: sarcina pozitivă cu electroni înăuntru. Modelul planetar: nucleu mic în centru și electroni în jur">${def("ma")}
+  <g data-k="thomson"><circle cx="160" cy="130" r="88" fill="#f4a3a0" opacity=".55" stroke="${PRO}" stroke-width="2"/>${[[-62, -50], [62, -52], [70, 55], [-60, 60], [0, -72], [0, 76]].map(([a, b]) => `<text class="tx" x="${160 + a}" y="${136 + b * 0.75}" text-anchor="middle" style="fill:${PRO};font-size:18px">+</text>`).join("")}${el}<text class="tx sm" x="160" y="248" text-anchor="middle">modelul lui Thomson</text></g>
+  ${orb}<g data-k="nucleu">${bila(540, 130, 9, PRO, "+")}</g>
+  <g data-k="el">${E.map(([x, y]) => bila(x.toFixed(1), y.toFixed(1), 8, ELC, "−")).join("")}</g><text class="tx sm" x="540" y="248" text-anchor="middle">modelul planetar</text></svg>`;
+};
+
+/* 3.5 Experimentul lui Rutherford */
+F.rutherford = () => {
+  const traj = [[0, 0], [8, -14], [-6, 18], [4, 40], [-10, -40]].map(([a, dy]) => `<line class="st5" style="stroke-width:1.6;opacity:.85" x1="94" y1="${130 + a * 0.4}" x2="346" y2="${130 + a * 0.4}"/><line class="st5" style="stroke-width:1.6;opacity:.85" x1="346" y1="${130 + a * 0.4}" x2="584" y2="${130 + a * 0.4 + dy}" marker-end="url(#rfr)"/>`).join("");
+  return `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-label="Majoritatea particulelor α trec prin foița de aur, câteva sunt deviate puternic sau se întorc">${def("rf")}
+  <g data-k="sursa"><rect x="20" y="100" width="74" height="60" rx="6" fill="#7b8aa8"/><rect x="44" y="126" width="50" height="8" class="fl-c"/>${bila(40, 130, 7, "#f59e0b")}<text class="tx sm" x="57" y="182" text-anchor="middle">sursa α</text></g>
+  ${traj}
+  <g data-k="folie"><rect x="343" y="40" width="7" height="180" fill="#f2c14e" stroke="#b8860b"/><text class="tx sm" x="346" y="242" text-anchor="middle">foița de aur</text></g>
+  <g data-k="ecran">${arcS(346, 130, 244, -0.45, 0.45, "st1", "stroke-width:7;opacity:.6")}<text class="tx sm" x="628" y="40">ecranul</text></g>
+  <g data-k="dev"><path d="M346 128 Q380 110 446 40" class="st5" style="fill:none;stroke-width:2.2" marker-end="url(#rfr)"/><path d="M346 134 Q330 170 250 200" class="st5" style="fill:none;stroke-width:2.2" marker-end="url(#rfr)"/></g></svg>`;
+};
+
+/* 3.6 Atomul de litiu */
+F.nucleu = () => {
+  const N = [[-14, -12, "p"], [14, -14, "n"], [0, 8, "p"], [-22, 10, "n"], [22, 10, "n"], [10, 28, "p"], [-10, 30, "n"]];
+  const ep = (r, a) => { const t = a * Math.PI / 180, x = 230 * Math.cos(t), y = 80 * Math.sin(t), R = r * Math.PI / 180; return [360 + x * Math.cos(R) - y * Math.sin(R), 120 + x * Math.sin(R) + y * Math.cos(R)]; };
+  const E = [ep(0, -35), ep(30, 150), ep(-30, 80)];
+  return `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-label="Atomul de litiu: nucleul are 3 protoni și 4 neutroni, în jurul lui se mișcă 3 electroni">${def("nc")}
+  ${[0, 30, -30].map((r) => `<ellipse cx="360" cy="120" rx="230" ry="80" transform="rotate(${r} 360 120)" class="st2" style="fill:none;opacity:.7"/>`).join("")}
+  <g data-k="nucleu">${ghem(360, 108, N)}</g><g data-k="p"><circle cx="346" cy="96" r="15" style="fill:none;stroke:var(--c5);stroke-width:2"/></g><g data-k="n"><circle cx="374" cy="94" r="15" style="fill:none;stroke:var(--c4);stroke-width:2"/></g>
+  <g data-k="el">${E.map(([x, y]) => bila(x.toFixed(1), y.toFixed(1), 9, ELC, "−")).join("")}</g>
+  ${bila(40, 236, 9, PRO, "+")}<text class="tx sm" x="56" y="241">proton</text>${bila(150, 236, 9, NEUC)}<text class="tx sm" x="166" y="241">neutron</text>${bila(266, 236, 9, ELC, "−")}<text class="tx sm" x="282" y="241">electron</text></svg>`;
+};
+
+/* 3.7 Radiațiile α, β, γ în câmp magnetic (B spre desen: α deviată spre stânga, β spre dreapta) */
+F.alfaBeta = () => {
+  let xs = ""; for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) xs += `<text class="tx sm" x="${100 + i * 66}" y="${44 + j * 50}" text-anchor="middle" opacity=".5">×</text>`;
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="În câmpul magnetic radiația α este deviată puțin într-o parte, radiația β puternic în partea opusă, iar radiația γ nu este deviată">${def("ab")}
+  <g data-k="B">${xs}<text class="tx it c4" x="90" y="100">B</text></g>
+  <g data-k="sursa"><rect x="300" y="232" width="120" height="60" rx="6" fill="#7b8aa8"/><rect x="354" y="232" width="12" height="40" class="fl-c"/>${bila(360, 266, 6, "#f59e0b")}<text class="tx sm" x="440" y="268">preparat radioactiv</text></g>
+  <g data-k="a"><path d="M360 232 Q352 120 300 30" class="st5" style="fill:none;stroke-width:3" marker-end="url(#abr)"/><text class="tx it c5" x="282" y="54">α</text></g>
+  <g data-k="g"><line x1="360" y1="232" x2="360" y2="24" class="st3" style="stroke-width:3" marker-end="url(#abk)"/><text class="tx it" x="374" y="34">γ</text></g>
+  <g data-k="b"><path d="M360 232 Q372 120 560 78" class="st4" style="fill:none;stroke-width:3" marker-end="url(#abb)"/><text class="tx it c4" x="566" y="70">β</text></g></svg>`;
+};
+
+/* 3.8 Fisiunea nucleului de uraniu */
+F.fisiune = () => {
+  let u = ""; for (let i = 0; i < 26; i++) { const a = i * 2.4, r = 6 + 2.2 * Math.sqrt(i) * 2.3; u += bila(180 + r * Math.cos(a), 130 + r * Math.sin(a), 7, i % 2 ? NEUC : PRO); }
+  return `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-label="Un neutron lent pătrunde în nucleul de uraniu-235, nucleul se deformează și se rupe în două fragmente și câțiva neutroni">${def("fs")}
+  <g data-k="n">${bila(42, 130, 9, NEUC)}${fv("fs", "k", 54, 130, 128, 130)}<text class="tx sm" x="42" y="160" text-anchor="middle">neutron lent</text></g>
+  <g data-k="u">${u}<text class="tx sm" x="180" y="194" text-anchor="middle">uraniu-235</text></g>
+  ${fv("fs", "k", 232, 130, 270, 130)}
+  <g data-k="def"><ellipse cx="300" cy="130" rx="26" ry="30" fill="${PRO}" opacity=".75"/><ellipse cx="350" cy="130" rx="26" ry="30" fill="${NEUC}" opacity=".85"/><rect x="300" y="118" width="50" height="24" fill="${PRO}" opacity=".5"/></g>
+  <g data-k="frag">${fv("fs", "k", 380, 112, 532, 70)}${bila(566, 62, 30, PRO, "Ba", "#fff")}${fv("fs", "k", 370, 152, 464, 206)}${bila(494, 214, 26, NEUC, "Kr", "#fff")}<text class="tx sm" x="610" y="30">fragmente</text></g>
+  <g data-k="nn">${[[656, 124], [688, 160], [646, 196]].map(([x, y]) => fv("fs", "b", 400, 136, x - 14, y) + bila(x, y, 8, NEUC)).join("")}<text class="tx sm" x="620" y="236">neutroni</text></g></svg>`;
+};
+
+/* 3.8 Schema centralei nucleare */
+F.reactor = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Reactorul încălzește apa din circuitul I, aceasta transformă în abur apa din circuitul II, aburul rotește turbina și generatorul">${def("rc")}
+  <g data-k="prot"><rect x="10" y="18" width="232" height="270" rx="14" fill="none" stroke="#7b8aa8" stroke-width="12" opacity=".6"/><text class="tx sm" x="126" y="14" text-anchor="middle">beton</text></g>
+  <rect x="30" y="40" width="192" height="230" rx="10" class="fl-c" stroke="var(--s1)" stroke-width="2"/>
+  <g data-k="mod"><rect x="34" y="110" width="184" height="156" rx="8" fill="#2f86d6" opacity=".28"/><text class="tx sm" x="44" y="258">moderator</text></g>
+  <g data-k="comb">${[60, 110, 160].map((x) => `<rect x="${x - 7}" y="120" width="14" height="110" rx="4" fill="#e0571a"/>`).join("")}</g>
+  <g data-k="ctrl">${[85, 135, 185].map((x) => `<rect x="${x - 5}" y="26" width="10" height="120" rx="3" fill="#4d5d7a"/>`).join("")}<text class="tx sm" x="250" y="56">bare de control</text></g>
+  <g data-k="c1"><polyline points="222,100 290,100 290,120 330,120" class="st5" style="fill:none;stroke-width:6"/><polyline points="330,210 290,210 290,230 222,230" class="st4" style="fill:none;stroke-width:6"/><text class="tx sm" x="248" y="150">circuitul I</text></g>
+  <g data-k="gab"><rect x="330" y="96" width="100" height="140" rx="10" class="fl-c" stroke="var(--s1)" stroke-width="2"/><path d="M340 200 q15 -18 30 0 t30 0 t20 0" class="st5" style="fill:none"/><text class="tx sm" x="380" y="256" text-anchor="middle">generator de abur</text></g>
+  <polyline points="430,112 500,112 500,90" class="st2" style="fill:none;stroke-width:5"/>
+  <g data-k="turb"><path d="M500 60 L556 46 L556 110 L500 96 Z" fill="#7b8aa8"/><line class="st1" x1="556" y1="78" x2="586" y2="78"/><rect x="586" y="56" width="74" height="44" rx="8" class="fl-c" stroke="var(--s1)" stroke-width="2"/><text class="tx" x="623" y="84" text-anchor="middle" style="font-size:15px">G</text><text class="tx sm" x="500" y="30">turbina și generatorul</text></g>
+  <polyline points="530,108 530,150 620,150 620,178" class="st2" style="fill:none;stroke-width:5"/>
+  <g data-k="cond"><rect x="580" y="178" width="110" height="56" rx="8" class="fl-c" stroke="var(--s1)" stroke-width="2"/><text class="tx sm" x="635" y="256" text-anchor="middle">condensator</text></g>
+  <polyline points="580,214 470,214 470,200 430,200" class="st4" style="fill:none;stroke-width:5"/></svg>`;
+
+/* 3.9 Fuziunea deuteriului cu tritiul */
+F.fuziune = () => `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-label="Deuteriul și tritiul se unesc într-un nucleu de heliu și un neutron">${def("fz")}
+  <g data-k="d">${ghem(72, 91, [[-10, 0, "p"], [10, 0, "n"]])}<text class="tx sm" x="72" y="62" text-anchor="middle">deuteriu</text></g>
+  <g data-k="t">${ghem(72, 182, [[-12, -6, "p"], [10, -8, "n"], [0, 12, "n"]])}<text class="tx sm" x="72" y="228" text-anchor="middle">tritiu</text></g>
+  <g data-k="ap">${fv("fz", "k", 100, 100, 270, 128)}${fv("fz", "k", 100, 176, 270, 142)}<path d="M302 106 l8 20 l20 -6 l-14 16 l16 12 l-22 0 l-4 20 l-8 -18 l-20 6 l12 -16 l-14 -12 l20 0 z" fill="#f59e0b"/></g>
+  <g data-k="he">${fv("fz", "k", 330, 124, 520, 90)}${ghem(562, 83, [[-11, -11, "p"], [11, -11, "n"], [-11, 11, "n"], [11, 11, "p"]])}<text class="tx sm" x="562" y="128" text-anchor="middle">heliu</text></g>
+  <g data-k="n">${fv("fz", "k", 330, 146, 568, 194)}${bila(590, 198, 11, NEUC)}<text class="tx sm" x="590" y="232" text-anchor="middle">neutron</text></g>
+  <text class="tx sm" x="300" y="210" text-anchor="middle">energie</text></svg>`;
+
+/* 3.10 Puterea de pătrundere a radiațiilor */
+F.protectie = () => `<svg viewBox="0 0 720 240" class="ilus" role="img" aria-label="Hârtia oprește radiația α, aluminiul oprește radiația β, plumbul gros slăbește radiația γ">${def("pr")}
+  <g data-k="sursa"><rect x="20" y="70" width="70" height="100" rx="8" fill="#7b8aa8"/>${bila(58, 120, 9, "#f59e0b")}</g>
+  ${fv("pr", "r", 90, 74, 238, 74)}<text class="tx it c5" x="150" y="62">α</text>
+  ${fv("pr", "b", 90, 120, 394, 120)}<text class="tx it c4" x="150" y="110">β</text>
+  <line class="st3" style="stroke-width:3" x1="90" y1="166" x2="560" y2="166"/><line class="st3" style="stroke-width:3;opacity:.4" x1="600" y1="166" x2="690" y2="166" marker-end="url(#prk)"/><text class="tx it" x="150" y="158">γ</text>
+  <g data-k="hartie"><rect x="242" y="40" width="6" height="160" fill="#f3efe0" stroke="#b9ad86"/><text class="tx sm" x="245" y="222" text-anchor="middle">hârtie</text></g>
+  <g data-k="al"><rect x="397" y="40" width="14" height="160" fill="#c9d1dc" stroke="#7b8aa8"/><text class="tx sm" x="404" y="222" text-anchor="middle">aluminiu</text></g>
+  <g data-k="pb"><rect x="560" y="40" width="40" height="160" fill="#55607a"/><text class="tx sm" x="580" y="222" text-anchor="middle">plumb</text></g></svg>`;
 
 })();

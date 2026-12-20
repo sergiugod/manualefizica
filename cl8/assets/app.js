@@ -34,7 +34,7 @@ window.FIZ8 = {                           // acces pentru simulări (laboratoare
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[.!]+$/, "").replace(/\s+/g, " ").trim();
 function num(s) {                         // acceptă 0,5 · 0.5 · 1 450 · 2 s
-  let t = String(s).replace(/[\s\u00a0\u202f]/g, "");
+  let t = String(s).replace(/[\s\u00a0\u202f]/g, "").replace(/[\u2212\u2013]/g, "-");   // acceptă și semnul minus tipografic
   if (LB === "en" && /^[-+]?\d{1,3}(,\d{3})+(\.\d+)?/.test(t)) t = t.replace(/,/g, "");   // în engleză: 20,000 = douăzeci de mii
   t = t.replace(",", ".");
   const m = t.match(/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?/i);
@@ -85,10 +85,15 @@ function porneste(el, nume, extra) {      // pornește o simulare din sims.js
 /* ---------- Culori și desene pe capitole ---------- */
 const CAP = {
   c1: { k: "#0ea5c6", g: "linear-gradient(140deg,#16b0d4,#1d5fd0)", arta: ["pendul", "energie", "unda", "sunet"], extra: ["rezumat", "evaluare", "lab"] },
-  c2: { k: "#f06d1a", g: "linear-gradient(140deg,#f59e0b,#f06d1a)", arta: ["termic"] },
+  c2: { k: "#f06d1a", g: "linear-gradient(140deg,#f59e0b,#f06d1a)", arta: ["molecule", "caldura", "topire", "ardere", "motor", "sera"], extra: ["rezumat", "evaluare", "lab"] },
   c3: { k: "#16a34a", g: "linear-gradient(140deg,#22c55e,#0d9488)", arta: ["circuit"] },
   c4: { k: "#1d5fd0", g: "linear-gradient(140deg,#2563eb,#0b1d4a)", arta: ["magnet"] }
 };
+/* Capitolul din care face parte o pagină (rezumat, evaluare, lucrare) și pagina din manual */
+const capPag = (h) => M.capitole.find((c) => [...(c.extra || []), ...c.teme.filter((t) => t.pg).map((t) => ({ id: t.pg }))].some((x) => x.id === h)) || M.capitole.find((c) => c.gata) || M.capitole[0];
+const xPag = (h) => { const c = capPag(h); return (c.extra || []).find((x) => x.id === h) || c.teme.find((t) => t.pg === h) || {}; };
+const crumbCap = (h) => `Capitolul ${capPag(h).nr}`;
+const primaTema = () => (toateTemele()[0] || { id: "" });
 const capInfo = (c) => CAP[c.id] || CAP.c1;
 function bandaSus(o) {               // banda bleumarin de sus a paginilor interioare
   return `<header class="lhead"><div class="w">
@@ -104,7 +109,7 @@ function bandaSus(o) {               // banda bleumarin de sus a paginilor inter
 function ordine() {
   const o = [];
   M.capitole.forEach((c) => {
-    c.teme.forEach((t) => o.push({ h: t.id && M.teme[t.id] ? "tema-" + t.id : "", nr: t.nr, t: t.titlu, cap: c }));
+    c.teme.forEach((t) => o.push({ h: t.pg && M.pagini[t.pg] ? t.pg : t.id && M.teme[t.id] ? "tema-" + t.id : "", nr: t.nr, t: t.titlu, cap: c }));
     (c.extra || []).forEach((x) => o.push({ h: x.id, nr: "", t: x.titlu, cap: c }));
   });
   return o;
@@ -163,7 +168,7 @@ function pliabile(rad) {
   });
 }
 const FIZICALAB = "https://sergiugod.github.io/fizicalab/";
-const LAB_FL = { lab1: "lucrari/cv8-ll1.html", lab2: "lucrari/cv8-ll2.html" };
+const LAB_FL = { lab1: "lucrari/cv8-ll1.html", lab2: "lucrari/cv8-ll2.html", lab3: "lucrari/cv8-ll3.html" };
 const linkFL = (lab) => LAB_FL[lab] ? `<a class="btn alt sm" href="${FIZICALAB + LAB_FL[lab]}" target="_blank" rel="noopener">Lucrarea pe FizicaLab ↗</a>` : "";
 /* ---------- Resurse externe (educatieonline.md, PhET, educatieinteractiva.md) ---------- */
 const RS = () => window.RESURSE || {};
@@ -271,7 +276,12 @@ function sectiuneCapitol(c) {
   const ci = capInfo(c);
   const carduri = c.teme.map((t, j) => {
     const art = ci.arta[j % ci.arta.length];
-    if (c.gata && t.id) {
+    if (t.pg && M.pagini[t.pg]) {
+      const pg = M.pagini[t.pg], lab = pg.lab && P.lab[pg.lab];
+      return `<a class="lc tema-card" href="#${t.pg}" style="--k:${ci.k}"><div class="art"><canvas data-art="${art}" data-k="${ci.k}" width="320" height="180" aria-hidden="true"></canvas><span class="no"><small>TEMA</small><b>${t.nr}</b></span>${lab && lab.gata ? '<span class="st ok">✓ realizată</span>' : ""}</div>
+        <div class="cb"><span class="meta">Capitolul ${c.nr} · manual p. ${t.p}</span><h3>${esc(t.titlu)}</h3><p>${esc(pg.desc || "Lucrare de laborator pe FizicaLab")}</p></div></a>`;
+    }
+    if (c.gata && t.id && M.teme[t.id]) {
       const p = progresTema(t.id), d = M.teme[t.id];
       return `<a class="lc tema-card" href="#tema-${t.id}" style="--k:${ci.k}"><div class="art"><canvas data-art="${art}" data-k="${ci.k}" width="320" height="180" aria-hidden="true"></canvas><span class="no"><small>TEMA</small><b>${t.nr}</b></span>${p >= 100 ? '<span class="st ok">✓ gata</span>' : p ? `<span class="st">${p}%</span>` : ""}</div>
         <div class="cb"><span class="meta">Capitolul ${c.nr} · manual p. ${t.p}</span><h3>${esc(t.titlu)}</h3><p>${d.intrebari.length} întrebări · ${d.probleme.length} probleme${d.lab ? " · laborator" : ""}</p><div class="prg">${bara(p)}<span>${p}%</span></div></div></a>`;
@@ -282,8 +292,8 @@ function sectiuneCapitol(c) {
   const extra = (c.extra || []).map((x, j) => {
     const r = P.teste[x.id], pg = M.pagini[x.id], lab = pg && pg.lab && P.lab[pg.lab];
     const st = r ? `<span class="st ok">${fmt(r.best, 1)} / ${r.max} p</span>` : lab && lab.gata ? '<span class="st ok">✓ realizată</span>' : "";
-    const desc = pg && pg.tip === "rezumat" ? "Cartonașe, formule și autoevaluare" : pg && pg.tip === "evaluare" ? `${pg.timp} min · 25 de puncte` : "Pendulul ca instrument de măsură";
-    return `<a class="lc tema-card" href="#${x.id}" style="--k:var(--orange)"><div class="art"><canvas data-art="${(ci.extra || [])[j] || "rezumat"}" data-k="${ci.k}" width="320" height="180" aria-hidden="true"></canvas>${st}</div>
+    const desc = pg && pg.tip === "rezumat" ? "Cartonașe, formule și autoevaluare" : pg && pg.tip === "evaluare" ? `${pg.timp} min · 25 de puncte` : (pg && pg.desc) || "Pendulul ca instrument de măsură";
+    return `<a class="lc tema-card" href="#${x.id}" style="--k:var(--orange)"><div class="art"><canvas data-art="${pg && pg.tip === "lab" ? "lab" : (ci.extra || [])[j] || "rezumat"}" data-k="${ci.k}" width="320" height="180" aria-hidden="true"></canvas>${st}</div>
       <div class="cb"><span class="meta" style="color:var(--orange)">Capitolul ${c.nr} · p. ${x.p}</span><h3>${esc(x.titlu)}</h3><p>${desc}</p></div></a>`;
   }).join("");
   return `<section class="sec cap" id="cap-${c.id}"><div class="fbar"><div class="badge"><b style="background:${ci.k}">Capitolul ${c.nr}</b><span style="font-size:20px;font-weight:800;color:var(--ink)">${esc(c.titlu)}</span></div>${c.gata ? "" : '<span class="tag">în pregătire</span>'}</div>
@@ -295,8 +305,8 @@ function paginaTema(id) {
   const m = temaMeta(id), d = M.teme[id];
   if (!m || !d) { paginaAcasa(); return; }
   BL = []; IX.reset();
-  const lista = toateTemele(), i = lista.findIndex((t) => t.id === id);
-  const prev = lista[i - 1], next = lista[i + 1];
+  const ord = ordine().filter((x) => x.h), i = ord.findIndex((x) => x.h === "tema-" + id);
+  const prev = ord[i - 1], next = ord[i + 1] && ord[i + 1].cap === m.cap ? ord[i + 1] : null;
   const rs = RS()[id];
   const sect = [["s-invata", "Învață", ""], d.lab && ["s-lab", "Laborator", ""], ["s-intrebari", "Întrebări", d.intrebari.length], ["s-probleme", "Probleme", d.probleme.length], rs && rs.jocuri.length && ["s-online", "Jocuri online", rs.jocuri.length]].filter(Boolean);
   view.innerHTML = bandaSus({
@@ -322,8 +332,8 @@ function paginaTema(id) {
   ${rs && rs.jocuri.length ? `<section class="pan" id="s-online" hidden><div class="sh"><div><div class="kick">La oră</div><h2>Jocuri și fișe online</h2><p>Exerciții-joc pentru fiecare etapă a lecției: evocare, realizarea sensului și reflecție.</p></div></div>${resurseJocuri(rs)}</section>` : ""}
   </div></div>
   <div class="navb">
-    ${prev ? `<a class="btn alt" href="#tema-${prev.id}">← ${prev.nr} ${esc(prev.titlu)}</a>` : "<span></span>"}
-    ${next ? `<a class="btn primary" href="#tema-${next.id}">${next.nr} ${esc(next.titlu)} →</a>` : (m.cap.extra ? `<a class="btn primary" href="#${m.cap.extra[0].id}">Rezumatul capitolului →</a>` : "")}
+    ${prev ? `<a class="btn alt" href="#${prev.h}">← ${prev.nr ? prev.nr + " " : ""}${esc(prev.t)}</a>` : "<span></span>"}
+    ${next ? `<a class="btn primary" href="#${next.h}">${next.nr ? next.nr + " " : ""}${esc(next.t)} →</a>` : ""}
   </div></div>`;
   /* Fila deschisă și modul „alături”: pe ecrane late, teoria stă în stânga, iar practica în dreapta. */
   const corp = document.getElementById("corp"), tabs = [...view.querySelectorAll("[data-tab]")], tabs2 = [...view.querySelectorAll("[data-tab2]")];
@@ -491,7 +501,8 @@ function leagaProblema(el, p, cheie, dupa) {
 /* ---------- Rezumat ---------- */
 function paginaRezumat(h, p) {
   const ch = P.check[h] || [];
-  view.innerHTML = bandaSus({ crumb: "Capitolul I", nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. 19–20</a><span class="chip">${p.cartonase.length} cartonașe</span><span class="chip">${p.formule.length} formule</span>` }) + `
+  const cp = capPag(h), ult = cp.teme.filter((t) => t.id && M.teme[t.id]).slice(-1)[0], evx = (cp.extra || []).find((x) => M.pagini[x.id] && M.pagini[x.id].tip === "evaluare");
+  view.innerHTML = bandaSus({ crumb: crumbCap(h), nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. ${xPag(h).p}</a><span class="chip">${p.cartonase.length} cartonașe</span><span class="chip">${p.formule.length} formule</span>` }) + `
   <div class="w band pan">
     <div class="sh"><div><div class="kick">Repetă</div><h2>Concepte-cheie</h2><p>Gândește-te la definiție, apoi apasă pe cartonaș ca să te verifici.</p></div></div>
     <div class="cards">${p.cartonase.map(([a, b], j) => `<button class="flip" data-j="${j}"><b>${a}</b><span class="d" hidden>${b}</span><span class="small muted c">apasă pentru definiție</span></button>`).join("")}</div>
@@ -501,8 +512,8 @@ function paginaRezumat(h, p) {
     <div class="exniv">${[["usor", "Ușor", "var(--teal)"], ["mediu", "Mediu", "var(--blue)"], ["avansat", "Avansat", "var(--orange)"]].map(([k, t, c]) => `<div class="exniv-c"><h3><span class="lbl" style="background:${c}">${t}</span></h3>${p.exemple.filter((x) => x.niv === k).map((x, j) => `<div class="card exr"><p><b>Problema ${j + 1}.</b> ${x.text}</p><button type="button" class="btn alt sm exr-b" aria-expanded="false">Arată rezolvarea</button><div class="exr-r" hidden>${rezHTML(x.rez)}</div></div>`).join("")}</div>`).join("")}</div>` : ""}
     <div class="sh"><div><div class="kick">Autoevaluare</div><h2>Ce știu să fac</h2><p>Bifează ce poți face acum. Ce rămâne nebifat recitește în tema respectivă.</p></div></div>
     <div>${p.obiective.map((o, j) => `<label class="check"><input type="checkbox" data-j="${j}" ${ch[j] ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}</div>
-    ${RS().c1 ? `<div class="sh"><div><div class="kick">Online</div><h2>Recapitulare cu jocuri și video</h2><p>Lecția video de rezolvare a problemelor și jocurile de sistematizare pentru tot capitolul.</p></div></div>${resurseTeorie(RS().c1)}<div style="margin-top:14px">${resurseJocuri(RS().c1)}</div>` : ""}
-    <div class="navb"><a class="btn alt" href="#tema-1-4">← 1.4 ${esc((temaMeta("1-4") || { tema: { titlu: "" } }).tema.titlu.split(".")[0])}</a><a class="btn primary" href="#c1-evaluare">Treci la evaluarea sumativă →</a></div>
+    ${RS()[cp.id] ? `<div class="sh"><div><div class="kick">Online</div><h2>Recapitulare cu jocuri și video</h2><p>Lecția video de rezolvare a problemelor și jocurile de sistematizare pentru tot capitolul.</p></div></div>${resurseTeorie(RS()[cp.id])}<div style="margin-top:14px">${resurseJocuri(RS()[cp.id])}</div>` : ""}
+    <div class="navb">${ult ? `<a class="btn alt" href="#tema-${ult.id}">← ${ult.nr} ${esc(ult.titlu.split(".")[0])}</a>` : "<span></span>"}${evx ? `<a class="btn primary" href="#${evx.id}">Treci la evaluarea sumativă →</a>` : ""}</div>
   </div>`;
   leagaNav();
   view.querySelectorAll(".exr-b").forEach((b) => b.onclick = () => { const r = b.nextElementSibling, o = r.hidden; r.hidden = !o; b.textContent = o ? "Ascunde rezolvarea" : "Arată rezolvarea"; b.setAttribute("aria-expanded", o); });
@@ -524,7 +535,7 @@ function paginaEvaluare(h, p, mod) {
   if (mod === "ex") return exersare(h, p);
   if (mod === "rez" && st && st.gata) return rezultatEv(h, p);
   const max = p.itemi.reduce((s, it) => s + it.pct, 0), r = P.teste[h];
-  view.innerHTML = bandaSus({ crumb: "Capitolul I", nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`,
+  view.innerHTML = bandaSus({ crumb: crumbCap(h), nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`,
     chips: `<span class="chip k">${p.timp} min</span><span class="chip">${p.itemi.length} itemi · ${max} puncte</span>${r ? `<span class="chip">Cel mai bun rezultat: ${fmt(r.best, 1)} / ${max} p</span>` : ""}`,
     tile: `<div class="ltile"><small>TIMP</small><strong style="font-size:34px;padding:6px 0">${p.timp}:00</strong><em>LA PORNIRE</em></div>` }) + `
   <div class="w band pan ev-start">
@@ -545,7 +556,7 @@ function paginaEvaluare(h, p, mod) {
         <button class="btn warm" id="ev-start" disabled>Încep testul</button>
         ${st && st.gata ? `<p class="small muted" style="margin:10px 0 0">Ai deja ${st.incercari || 1} ${(st.incercari || 1) === 1 ? "încercare" : "încercări"}. <a href="#" id="ev-ult">Vezi ultimul rezultat</a></p>` : ""}</div>
     </div>
-    ${RS().c1 ? `<div class="sh" style="margin-top:28px"><div><div class="kick">Înainte de test</div><h2>Exersează online</h2><p>Jocurile de sistematizare pentru tot capitolul.</p></div></div><div class="rs-row">${resurseJocuri(RS().c1)}</div>` : ""}
+    ${RS()[capPag(h).id] ? `<div class="sh" style="margin-top:28px"><div><div class="kick">Înainte de test</div><h2>Exersează online</h2><p>Jocurile de sistematizare pentru tot capitolul.</p></div></div><div class="rs-row">${resurseJocuri(RS()[capPag(h).id])}</div>` : ""}
   </div>`;
   leagaNav();
   const nume = document.getElementById("ev-nume"), ang = document.getElementById("ev-ang"), go = document.getElementById("ev-start");
@@ -572,7 +583,7 @@ function filigran(nume, t0) {
 function testActiv(h, p, reluat) {
   const st = P.evStare[h], max = p.itemi.reduce((s, it) => s + it.pct, 0), durata = p.timp * 60 * 1000;
   if (reluat) { st.iesiri = (st.iesiri || 0) + 1; salveaza(); }     // reîncărcarea paginii contează ca părăsire
-  view.innerHTML = bandaSus({ crumb: "Capitolul I", h1: `<span class="gtext">${esc(p.titlu)}</span>`,
+  view.innerHTML = bandaSus({ crumb: crumbCap(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`,
     chips: `<span class="chip k">${esc(st.nume)}</span><span class="chip">început la ${ora(st.t0)}</span><span class="chip" id="ev-av">Avertismente: ${st.iesiri} din ${EV_IESIRI}</span>`,
     tile: `<div class="ltile"><small>TIMP</small><strong id="ceas" style="font-size:34px;padding:6px 0">${p.timp}:00</strong><em>RĂMAS</em></div>` }) + `
   <div class="w band ev-test" id="ev-zona">
@@ -657,7 +668,7 @@ function testActiv(h, p, reluat) {
 function rezultatEv(h, p) {
   const st = P.evStare[h], min = Math.max(1, Math.round((st.tf - st.t0) / 60000));
   const mot = { predat: "Lucrarea a fost predată de elev.", timp: "Timpul s-a terminat, iar testul s-a predat automat.", blocat: `Testul s-a blocat după ce pagina a fost părăsită de ${st.iesiri} ori și s-a predat automat.` }[st.motiv] || "";
-  view.innerHTML = bandaSus({ crumb: "Capitolul I", nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`,
+  view.innerHTML = bandaSus({ crumb: crumbCap(h), nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`,
     chips: `<span class="chip k">${esc(st.nume)}</span><span class="chip">${zi(st.t0)}, ${ora(st.t0)}–${ora(st.tf)}</span><span class="chip">părăsiri ale paginii: ${st.iesiri}</span>`,
     tile: tileProgres(Math.round(100 * st.scor / st.max), "PUNCTAJ") }) + `
   <div class="w band ev-test">
@@ -719,12 +730,51 @@ const EX_RO = {
   ecou: (loc, t) => `Un elev strigă ${loc} și aude ecoul după ${t}. La ce distanță se află obstacolul? Viteza sunetului în aer este 340&nbsp;m/s.`,
   ecouPas: (d2) => `Sunetul merge până la obstacol și se întoarce, deci parcurge distanța ${d2}:`,
   surse: ["Un diapazon", "O coardă de chitară", "Un difuzor"],
-  sunet: (src, nu) => `${src} produce un sunet cu frecvența de ${nu}. Determină perioada oscilațiilor și lungimea de undă a sunetului în aer, dacă viteza lui este 340&nbsp;m/s.`
+  sunet: (src, nu) => `${src} produce un sunet cu frecvența de ${nu}. Determină perioada oscilațiilor și lungimea de undă a sunetului în aer, dacă viteza lui este 340&nbsp;m/s.`,
+  C2: {
+    COMP: [
+      ["Pătrunderea moleculelor unei substanțe în spațiile dintre moleculele altei substanțe se numește ___ .", ["difuziune", "difuziunea"]],
+      ["Starea în care temperatura corpurilor aflate în contact nu se mai schimbă se numește echilibru ___ .", ["termic"]],
+      ["Trecerea substanței din stare solidă în stare lichidă se numește ___ .", ["topire", "topirea"]],
+      ["Trecerea substanței din stare gazoasă în stare lichidă se numește ___ .", ["condensare", "condensarea"]],
+      ["Vaporizarea care are loc numai la suprafața lichidului se numește ___ .", ["evaporare", "evaporarea"]],
+      ["Vaporizarea care are loc în tot volumul lichidului se numește ___ .", ["fierbere", "fierberea"]],
+      ["Substanțele prin a căror ardere se obține căldură se numesc ___ .", ["combustibili", "combustibilii"]],
+      ["Transferul de căldură prin curenții de lichid sau de gaz se numește ___ .", ["convecție", "convectie", "convecția", "convectia"]],
+      ["Mașina care transformă căldura degajată la ardere în lucru mecanic se numește motor ___ .", ["termic"]]
+    ],
+    AF: [
+      ["Difuziunea are loc mai repede la temperaturi mai înalte.", true],
+      ["În timpul topirii gheții temperatura ei crește.", false],
+      ["Prin vid căldura se transmite prin radiație.", true],
+      ["Metalele sunt buni conductori de căldură.", true],
+      ["Randamentul unui motor termic poate fi mai mare de 100&nbsp;%.", false],
+      ["La condensarea vaporilor se degajă căldură.", true],
+      ["Căldura trece de la sine de la corpul mai rece la corpul mai cald.", false],
+      ["La temperatura de 0&nbsp;K mișcarea termică a moleculelor ar înceta.", true],
+      ["În timpul fierberii temperatura apei rămâne constantă.", true],
+      ["Dioxidul de carbon reduce efectul de seră.", false]
+    ],
+    UNIT: { Qc: "Cantitatea de căldură", cs: "Căldura specifică", lt: "Căldura latentă specifică de topire", Tk: "Temperatura absolută", Cc: "Capacitatea termică", tc: "Temperatura" },
+    sub: { ced: "cedat" },
+    subst: [["aluminiu", 920], ["oțel", 500], ["fier", 460], ["cupru", 380]],
+    incalz: (sub, m, t1, t2, c) => `Un corp din ${sub}, cu masa de ${m}, se încălzește de la ${t1} până la ${t2}. Determină variația temperaturii și cantitatea de căldură primită. (c = ${c})`,
+    amestec: (m1, t1, m2, t2) => `Se amestecă ${m1} de apă la ${t1} cu ${m2} de apă la ${t2}. Determină temperatura amestecului și căldura cedată de apa caldă. Pierderile se neglijează. (c<sub>apă</sub> = 4200&nbsp;J/(kg·°C))`,
+    amestecPas: "Fără pierderi, căldura cedată de apa caldă este egală cu cea primită de apa rece:",
+    gheata: (m, t2) => `O bucată de gheață cu masa de ${m}, luată la 0&nbsp;°C, se topește, iar apa obținută se încălzește până la ${t2}. Determină căldura necesară pentru topire și căldura totală. (λ<sub>t</sub> = 3,3·10<sup>5</sup>&nbsp;J/kg, c<sub>apă</sub> = 4200&nbsp;J/(kg·°C))`,
+    vapori: (m, t1) => `Ce cantitate de căldură este necesară pentru a încălzi ${m} de apă de la ${t1} până la fierbere și a o transforma complet în vapori? (c<sub>apă</sub> = 4200&nbsp;J/(kg·°C), λ<sub>v</sub> = 2,3·10<sup>6</sup>&nbsp;J/kg)`,
+    combust: [["lemne uscate", 1.0], ["turbă", 1.4], ["cărbune de pământ", 2.7], ["gaz natural", 4.4]],
+    ardere: (f, m, q, e) => `La arderea completă a ${m} de ${f} într-o sobă cu randamentul de ${e} se încălzește apă de la 20&nbsp;°C la 100&nbsp;°C. Ce cantitate de căldură se degajă și ce masă de apă se încălzește? (q = ${q}, c<sub>apă</sub> = 4200&nbsp;J/(kg·°C))`,
+    motor: (f, m, q, e) => `Un motor cu randamentul de ${e} consumă ${m} de ${f}. Ce lucru mecanic efectuează motorul și câtă căldură se pierde în mediul înconjurător? (q = ${q})`,
+    motorC: [["benzină", 4.6], ["motorină", 4.2]],
+    pierdut: "pierdut"
+  }
 };
 const EX = Object.assign({}, EX_RO, (window.I18N && window.I18N.exersare) || {});
 const AFL = { ru: ["В", "Н"], en: ["T", "F"] }[LB] || ["A", "F"];             // adevărat / fals, prescurtat
 const un = (u) => (EX.un && EX.un[u]) || u;                                  // unitatea, în limba paginii
-function genereazaExersare() {
+function genereazaExersare(h) {
+  if (h && capPag(h).id === "c2") return genereazaExersare2();
   const q = IX.q, fr = IX.fr, rad = IX.rad, id = () => "x" + Math.random().toString(36).slice(2, 8);
   const UNIT = [["A", "m"], ["T", "s"], ["nu", "Hz"], ["v", "m/s"], ["Ep", "J"], ["m", "kg"]].map(([k, u]) => [`${EX.UNIT[k]} ${q(k)}`, un(u)]);
   const itemi = [];
@@ -794,9 +844,85 @@ function genereazaExersare() {
   amesteca(G).slice(0, 4).forEach((g) => { const x = g(); x.cer.forEach((c) => { c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });
   return itemi;
 }
+function genereazaExersare2() {
+  const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8), X = EX.C2;
+  const UNIT = [["Qc", "J"], ["cs", "J/(kg·°C)"], ["lt", "J/kg"], ["Tk", "K"], ["Cc", "J/°C"], ["tc", "°C"]].map(([k, u]) => [`${X.UNIT[k]} ${q(k)}`, un(u)]);
+  const itemi = [];
+  itemi.push({ id: id(), pct: 3, tip: "multicomp", text: EX.tComp, rand: amesteca(X.COMP).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const u4 = amesteca(UNIT).slice(0, 4), dr = amesteca(u4.map((x) => x[1]));
+  itemi.push({ id: id(), pct: 4, tip: "pot", text: EX.tPot, st: u4.map((x) => x[0]), dr, c: u4.map((x) => dr.indexOf(x[1])) });
+  itemi.push({ id: id(), pct: 3, tip: "multiaf", text: EX.tAf, rand: amesteca(X.AF).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const Q = q("Qc"), c = q("cs"), m = q("mc"), dt = q("dtc"), lt = q("lt"), lv = q("lv"), qc = q("qc"), eta = q("eta"), L = q("Lm"), Qt = q("Qt"), Qu = q("Qu");
+  const t1 = q("tc", "<i>t</i><sub>1</sub>"), t2 = q("tc", "<i>t</i><sub>2</sub>"), t = q("tc"), m1 = q("mc", "<i>m</i><sub>1</sub>"), m2 = q("mc", "<i>m</i><sub>2</sub>");
+  const Q1 = q("Qc", "<i>Q</i><sub>1</sub>"), Q2 = q("Qc", "<i>Q</i><sub>2</sub>"), Qced = q("Qc", `<i>Q</i><sub>${X.sub.ced}</sub>`), Qp = q("Qc", `<i>Q</i><sub>${X.pierdut}</sub>`);
+  const CU = `&nbsp;${un("J/(kg·°C)")}`, c4 = `4200${CU}`, rnd = (x) => Math.round(x * 1e6) / 1e6, e7 = (v) => `${nb(v, 2)}·10<sup>7</sup>&nbsp;${un("J/kg")}`;
+  const G0 = () => {                                    // încălzirea unui corp: c, m, t1, t2 → Δt, Q
+    const [s, cv] = alege(X.subst), mg = alege([200, 400, 500, 800, 1500, 2000]), a = alege([10, 15, 20, 25]), b = a + alege([20, 30, 40, 50, 60]), mk = mg / 1000, d = b - a, Qv = rnd(cv * mk * d);
+    const md = mg >= 1000 ? U(mk, "kg") : U(mg, "g");
+    return { text: X.incalz(s, md, U(a, "°C"), U(b, "°C"), U(cv, "J/(kg·°C)")),
+      cer: [{ l: dt, u: "°C", v: d, p: 1 }, { l: Q, u: "J", v: Qv, p: 2 }], pct: 3,
+      rez: { seDa: [`${m} = ${md}`, `${t1} = ${U(a, "°C")}`, `${t2} = ${U(b, "°C")}`, `${c} = ${nb(cv)}${CU}`], si: mg >= 1000 ? [EX.siOk] : [`${m} = ${U(mk, "kg")}`],
+        pasi: [`${dt} = ${t2} − ${t1}; &nbsp; ${dt} = ${U(b, "°C")} − ${U(a, "°C")} = ${U(d, "°C")}`, `${Q} = ${c} · ${m} · ${dt}; &nbsp; ${Q} = ${nb(cv)}${CU} × ${U(mk, "kg")} × ${U(d, "°C")} = ${U(Qv, "J")}`],
+        r: `${dt} = ${U(d, "°C")}; ${Q} = ${U(Qv, "J")}` } };
+  };
+  const G = [
+    () => {                                             // amestecul a două cantități de apă
+      const a = alege([0.5, 1, 1.5, 2]), b = alege([0.5, 1, 2, 3]), ta = alege([60, 70, 80, 90]), tb = alege([10, 15, 20]), tf = rnd((a * ta + b * tb) / (a + b)), Qv = rnd(4200 * a * (ta - tf));
+      return { text: X.amestec(U(a, "kg"), U(ta, "°C"), U(b, "kg"), U(tb, "°C")),
+        cer: [{ l: t, u: "°C", v: tf, p: 2 }, { l: Qced, u: "J", v: Qv, p: 2 }], pct: 4,
+        rez: { seDa: [`${m1} = ${U(a, "kg")}`, `${t1} = ${U(ta, "°C")}`, `${m2} = ${U(b, "kg")}`, `${t2} = ${U(tb, "°C")}`], si: [EX.siOk],
+          pasi: [`${X.amestecPas} &nbsp; ${c} · ${m1} · (${t1} − ${t}) = ${c} · ${m2} · (${t} − ${t2})`,
+            `${t} = ${fr(`${m1} · ${t1} + ${m2} · ${t2}`, `${m1} + ${m2}`)}; &nbsp; ${t} = ${fr(`${nb(a)} × ${nb(ta)} + ${nb(b)} × ${nb(tb)}`, `${nb(a)} + ${nb(b)}`)}&nbsp;${un("°C")} = ${U(tf, "°C", 2)}`,
+            `${Qced} = ${c} · ${m1} · (${t1} − ${t}); &nbsp; ${Qced} = ${c4} × ${U(a, "kg")} × ${U(rnd(ta - tf), "°C", 2)} = ${U(Qv, "J", 0)}`],
+          r: `${t} = ${U(tf, "°C", 2)}; ${Qced} = ${U(Qv, "J", 0)}` } };
+    },
+    () => {                                             // gheața se topește și apa se încălzește
+      const mg = alege([100, 200, 250, 400, 500]), mk = mg / 1000, b = alege([10, 20, 30, 40, 50]), q1 = rnd(3.3e5 * mk), q2 = rnd(4200 * mk * b), qt = rnd(q1 + q2);
+      return { text: X.gheata(U(mg, "g"), U(b, "°C")),
+        cer: [{ l: Q1, u: "J", v: q1, p: 2 }, { l: Q, u: "J", v: qt, p: 2 }], pct: 4,
+        rez: { seDa: [`${m} = ${U(mg, "g")}`, `${t2} = ${U(b, "°C")}`], si: [`${m} = ${U(mk, "kg")}`],
+          pasi: [`${Q1} = ${lt} · ${m}; &nbsp; ${Q1} = 3,3·10<sup>5</sup>&nbsp;${un("J/kg")} × ${U(mk, "kg")} = ${U(q1, "J")}`,
+            `${Q2} = ${c} · ${m} · ${dt}; &nbsp; ${Q2} = ${c4} × ${U(mk, "kg")} × ${U(b, "°C")} = ${U(q2, "J")}`,
+            `${Q} = ${Q1} + ${Q2} = ${U(qt, "J")}`],
+          r: `${Q1} = ${U(q1, "J")}; ${Q} = ${U(qt, "J")}` } };
+    },
+    () => {                                             // încălzirea apei până la fierbere și vaporizarea
+      const mk = alege([0.2, 0.5, 1, 2]), a = alege([10, 20, 25, 40]), q1 = rnd(4200 * mk * (100 - a)), q2 = rnd(2.3e6 * mk), qt = rnd(q1 + q2);
+      return { text: X.vapori(U(mk, "kg"), U(a, "°C")),
+        cer: [{ l: Q1, u: "J", v: q1, p: 2 }, { l: Q, u: "J", v: qt, p: 2 }], pct: 4,
+        rez: { seDa: [`${m} = ${U(mk, "kg")}`, `${t1} = ${U(a, "°C")}`, `${t2} = ${U(100, "°C")}`], si: [EX.siOk],
+          pasi: [`${Q1} = ${c} · ${m} · (${t2} − ${t1}); &nbsp; ${Q1} = ${c4} × ${U(mk, "kg")} × ${U(100 - a, "°C")} = ${U(q1, "J")}`,
+            `${Q2} = ${lv} · ${m}; &nbsp; ${Q2} = 2,3·10<sup>6</sup>&nbsp;${un("J/kg")} × ${U(mk, "kg")} = ${U(q2, "J")}`,
+            `${Q} = ${Q1} + ${Q2} = ${U(qt, "J")}`],
+          r: `${Q1} = ${U(q1, "J")}; ${Q} = ${U(qt, "J")}` } };
+    },
+    () => {                                             // arderea combustibilului și apa încălzită
+      const [f, qv] = alege(X.combust), mk = alege([0.5, 1, 2, 3, 4]), e = alege([30, 40, 50, 60]), Qv = rnd(qv * 1e7 * mk), Quv = rnd(Qv * e / 100), ma = rnd(Quv / (4200 * 80));
+      return { text: X.ardere(f, U(mk, "kg"), e7(qv), `${e}&nbsp;%`),
+        cer: [{ l: Qt, u: "J", v: Qv, p: 2 }, { l: m2, u: "kg", v: ma, p: 2 }], pct: 4,
+        rez: { seDa: [`${m1} = ${U(mk, "kg")}`, `${qc} = ${e7(qv)}`, `${eta} = ${e}&nbsp;%`, `${t1} = 20&nbsp;${un("°C")}`, `${t2} = 100&nbsp;${un("°C")}`], si: [`${eta} = ${nb(e / 100)}`],
+          pasi: [`${Qt} = ${qc} · ${m1}; &nbsp; ${Qt} = ${e7(qv)} × ${U(mk, "kg")} = ${U(Qv, "J")}`,
+            `${Qu} = ${eta} · ${Qt}; &nbsp; ${Qu} = ${nb(e / 100)} × ${U(Qv, "J")} = ${U(Quv, "J")}`,
+            `${m2} = ${fr(Qu, `${c} · (${t2} − ${t1})`)}; &nbsp; ${m2} = ${fr(U(Quv, "J"), `${c4} × 80&nbsp;${un("°C")}`)} ≈ ${U(ma, "kg", 2)}`],
+          r: `${Qt} = ${U(Qv, "J")}; ${m2} ≈ ${U(ma, "kg", 2)}` } };
+    },
+    () => {                                             // randamentul motorului: lucrul util și căldura pierdută
+      const [f, qv] = alege(X.motorC), mk = alege([1, 2, 5, 10, 20]), e = alege([20, 25, 30, 35, 40]), Qv = rnd(qv * 1e7 * mk), Lv = rnd(Qv * e / 100), Pv = rnd(Qv - Lv);
+      return { text: X.motor(f, U(mk, "kg"), e7(qv), `${e}&nbsp;%`),
+        cer: [{ l: L, u: "J", v: Lv, p: 2 }, { l: Qp, u: "J", v: Pv, p: 2 }], pct: 4,
+        rez: { seDa: [`${eta} = ${e}&nbsp;%`, `${m} = ${U(mk, "kg")}`, `${qc} = ${e7(qv)}`], si: [`${eta} = ${nb(e / 100)}`],
+          pasi: [`${Qt} = ${qc} · ${m}; &nbsp; ${Qt} = ${e7(qv)} × ${U(mk, "kg")} = ${U(Qv, "J")}`,
+            `${L} = ${eta} · ${Qt}; &nbsp; ${L} = ${nb(e / 100)} × ${U(Qv, "J")} = ${U(Lv, "J")}`,
+            `${Qp} = ${Qt} − ${L}; &nbsp; ${Qp} = ${U(Qv, "J")} − ${U(Lv, "J")} = ${U(Pv, "J")}`],
+          r: `${L} = ${U(Lv, "J")}; ${Qp} = ${U(Pv, "J")}` } };
+    }
+  ];
+  [G0, ...amesteca(G).slice(0, 3)].forEach((g) => { const x = g(); x.cer.forEach((k) => { k.u = un(k.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });
+  return itemi;
+}
 function exersare(h, p) {
-  const itemi = window.__ultimExersare = genereazaExersare(), total = itemi.reduce((s, it) => s + it.pct, 0);
-  view.innerHTML = bandaSus({ crumb: "Capitolul I", nav: navSus(h), h1: `Exersare · <span class="gtext">Capitolul I</span>`,
+  const itemi = window.__ultimExersare = genereazaExersare(h), total = itemi.reduce((s, it) => s + it.pct, 0);
+  view.innerHTML = bandaSus({ crumb: crumbCap(h), nav: navSus(h), h1: `Exersare · <span class="gtext">${crumbCap(h)}</span>`,
     chips: `<span class="chip k">fără timp și fără notă</span><span class="chip">${itemi.length} itemi · ${total} puncte</span>`,
     p: "Exerciții de același tip ca în test, cu alte date la fiecare generare. Verifică fiecare item, apoi compară cu rezolvarea." }) + `
   <div class="w band pan">
@@ -835,14 +961,17 @@ function corecteazaEv(el, it) {
 
 /* ---------- Laborator de extindere ---------- */
 function paginaLab(h, p) {
-  if (p.fl) {                                   // lucrarea se face pe FizicaLab: aici doar scopul și linkul
-    view.innerHTML = bandaSus({ crumb: "Capitolul I", nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. 22</a><span class="chip">pe FizicaLab</span>` }) + `
-    <div class="w band pan"><div class="card"><span class="lbl" style="background:var(--orange)">Scopul lucrării</span><p class="lead" style="margin-top:10px">${esc(p.scop)}</p><p>${esc(p.teorie)}</p>
+  const cp = capPag(h), evx = (cp.extra || []).find((x) => M.pagini[x.id] && M.pagini[x.id].tip === "evaluare");
+  if (p.fl) {                                   // lucrarea se face pe FizicaLab: aici scopul, ce îți trebuie, și linkul
+    view.innerHTML = bandaSus({ crumb: crumbCap(h), nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. ${xPag(h).p}</a><span class="chip">pe FizicaLab</span>` }) + `
+    <div class="w band pan"><div class="card"><span class="lbl" style="background:var(--orange)">Scopul lucrării</span><p class="lead" style="margin-top:10px">${esc(p.scop)}</p><p>${p.teorie}</p>
+    ${p.materiale ? `<p><b>Materiale:</b> ${p.materiale}</p>` : ""}
     <p><a class="btn primary" href="${FIZICALAB + LAB_FL[p.lab]}" target="_blank" rel="noopener">Deschide lucrarea pe FizicaLab ↗</a></p></div>
-    <div class="navb"><a class="btn alt" href="#c1-evaluare">← Evaluarea sumativă</a><a class="btn primary" href="#parcurs">Parcursul meu →</a></div></div>`;
+    ${p.legatura ? `<div class="box ret"><h4><span class="lbl">Reține</span> Ce recitești înainte</h4><p>${p.legatura}</p></div>` : ""}
+    <div class="navb">${p.inapoi ? `<a class="btn alt" href="#${p.inapoi[0].replace(/^#/, "")}">← ${esc(p.inapoi[1])}</a>` : `<a class="btn alt" href="#c1-evaluare">← Evaluarea sumativă</a>`}${p.inainte ? `<a class="btn primary" href="#${p.inainte[0].replace(/^#/, "")}">${esc(p.inainte[1])} →</a>` : `<a class="btn primary" href="#parcurs">Parcursul meu →</a>`}</div></div>`;
     leagaNav(); return;
   }
-  view.innerHTML = bandaSus({ crumb: "Capitolul I", nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. 22</a><span class="chip">laborator virtual</span>` }) + `
+  view.innerHTML = bandaSus({ crumb: crumbCap(h), nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. ${xPag(h).p}</a><span class="chip">laborator virtual</span>` }) + `
   <div class="w band pan"><div class="card"><span class="lbl" style="background:var(--orange)">Scopul lucrării</span><p class="lead" style="margin-top:10px">${esc(p.scop)}</p>${linkFL(p.lab)}</div><div class="box def"><h4><span class="lbl">Considerații teoretice</span></h4>${p.teorie}</div><div class="sim-mount" data-sim="${p.lab}"></div></div>`;
   leagaNav();
   view.querySelectorAll(".sim-mount").forEach((el) => porneste(el, el.dataset.sim, {}));
@@ -927,6 +1056,7 @@ function regimProfesor(on) {
   };
   const inp = document.getElementById("cauta"), res = document.getElementById("hres");
   const index = [...M.capitole.flatMap((c) => c.teme.filter((t) => t.id && M.teme[t.id]).map((t) => ({ h: "#tema-" + t.id, t: t.nr + ". " + t.titlu, s: "Capitolul " + c.nr, txt: norm(t.titlu + " " + M.teme[t.id].intro.replace(/<[^>]+>/g, "")) }))),
+    ...M.capitole.flatMap((c) => c.teme.filter((t) => t.pg && M.pagini[t.pg]).map((t) => ({ h: "#" + t.pg, t: t.nr + ". " + t.titlu, s: "Capitolul " + c.nr, txt: norm(t.titlu) }))),
     ...M.capitole.flatMap((c) => (c.extra || []).map((x) => ({ h: "#" + x.id, t: x.titlu, s: "Capitolul " + c.nr, txt: norm(x.titlu) })))];
   inp.oninput = () => {
     const q = norm(inp.value);

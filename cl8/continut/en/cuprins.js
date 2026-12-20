@@ -19,14 +19,19 @@ window.MANUAL = {
         { id: "c1-evaluare", titlu: "Summative assessment", p: 21 },
         { id: "c1-lab2", titlu: "Going further: Laboratory work no. 2", p: 22 }
       ] },
-    { nr: "II", id: "c2", titlu: "Thermal phenomena", gata: false,
+    { nr: "II", id: "c2", titlu: "Thermal phenomena", gata: true,
       teme: [
-        { nr: "2.1", titlu: "The structure of matter. Molecular motion. Thermal equilibrium" },
-        { nr: "2.2", titlu: "Specific heat. Heat capacity" },
-        { nr: "2.3", titlu: "Latent heat" },
-        { nr: "2.4", titlu: "Producing heat. Fuels. Calorific value" },
-        { nr: "2.5", titlu: "Heat and mechanical work. The heat engine" },
-        { nr: "2.6", titlu: "Heat engines and environmental pollution" }
+        { id: "2-1", nr: "2.1", titlu: "The structure of matter. Molecular motion. Thermal equilibrium", p: 24 },
+        { id: "2-2", nr: "2.2", titlu: "Specific heat capacity. Heat capacity", p: 29 },
+        { id: "2-3", nr: "2.3", titlu: "Latent heats", p: 33 },
+        { id: "2-4", nr: "2.4", titlu: "Producing heat. Fuels. Heat of combustion", p: 39 },
+        { id: "2-5", nr: "2.5", titlu: "Heat and mechanical work. The heat engine", p: 44 },
+        { id: "2-6", nr: "2.6", titlu: "Heat engines and environmental pollution", p: 49 }
+      ],
+      extra: [
+        { id: "c2-rezumat", titlu: "Chapter summary", p: 50 },
+        { id: "c2-evaluare", titlu: "Summative assessment", p: 52 },
+        { id: "c2-lab3", titlu: "Going further: Laboratory work no. 3", p: 53 }
       ] },
     { nr: "III", id: "c3", titlu: "Electromagnetic phenomena. Electric current", gata: false,
       teme: [

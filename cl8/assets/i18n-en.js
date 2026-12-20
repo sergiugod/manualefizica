@@ -663,6 +663,138 @@ I.adauga({"Interacțiuni, statica fluidelor, lucrul mecanic, puterea și energia
 I.adauga({"Interacțiuni, statica fluidelor, lucrul mecanic și energia, echilibrul de rotație": "Interactions, fluid statics, mechanical work and energy, rotational balance"});
 I.adauga({"Mișcarea și repausul, interacțiuni, statica fluidelor, lucrul mecanic și energia, echilibrul de rotație": "Motion and rest, interactions, fluid statics, mechanical work and energy, rotational balance"});
 I.adauga({"Optica geometrică, interacțiuni prin câmpuri, unde electromagnetice, atomul și nucleul, radioactivitatea, fisiunea și fuziunea": "Geometric optics, interactions through fields, electromagnetic waves, the atom and the nucleus, radioactivity, fission and fusion"}, [[/^Capitolele ([IVX]+(?:, [IVX]+)+) și ([IVX]+)$/, (m, a, b) => `Chapters ${a} and ${b}`]]);
+/* ===== Clasa a VIII-a, capitolul II: simulări, desene, mărimi, exersare ===== */
+{
+const FU = { "lemn uscat": "dry wood", "turbă": "peat", "alcool": "alcohol", "cărbune de pământ": "coal", "cărbune de lemn": "charcoal", "motorină": "diesel fuel", "gaz natural": "natural gas", "benzină": "petrol" };
+const SU = { "apă": "water", "ulei": "oil", "aluminiu": "aluminium", "oțel": "steel", "fier": "iron", "cupru": "copper", "plumb": "lead" };
+const D2 = {
+  "Simulare: mișcarea moleculelor și temperatura": "Simulation: molecular motion and temperature",
+  "Schimbă temperatura și urmărește cât de repede se mișcă moleculele. Bifează „Două gaze” ca să vezi difuziunea.": "Change the temperature and watch how fast the molecules move. Tick “Two gases” to see diffusion.",
+  "Molecule care se mișcă haotic într-un vas": "Molecules moving chaotically in a container",
+  "Temperatura": "Temperature", "Două gaze (difuziunea)": "Two gases (diffusion)",
+  "Temperatura t": "Temperature t", "Temperatura absolută T": "Absolute temperature T", "Viteza moleculelor față de 0 °C": "Speed of the molecules compared with 0 °C",
+  "contact termic": "thermal contact", "echilibru termic": "thermal equilibrium", "fierberea apei": "water boils", "corpul omenesc": "human body", "topirea gheții": "ice melts",
+  "Un corp cald și un corp rece în contact: căldura trece de la corpul cald la cel rece până când temperaturile devin egale": "A hot body and a cold body in contact: heat passes from the hot body to the cold one until their temperatures are equal",
+  "Un termometru cu scara Celsius în stânga și scara Kelvin în dreapta": "A thermometer with the Celsius scale on the left and the Kelvin scale on the right",
+  "Simulare: încălzirea substanțelor cu același încălzitor (P = 500 W)": "Simulation: heating substances with the same heater (P = 500 W)",
+  "Alege substanța și masa, apoi apasă Pornește. Curbele rămân pe grafic, ca să compari substanțele.": "Choose the substance and the mass, then press Start. The curves stay on the graph so you can compare substances.",
+  "Corp încălzit și graficul temperaturii în funcție de timp": "A heated body and the graph of temperature against time",
+  "Substanța": "Substance", "Masa": "Mass", "Șterge graficul": "Clear the graph", "Masa m": "Mass m", "Timpul τ": "Time τ", "Căldura primită Q": "Heat received Q",
+  "apă (c = 4200)": "water (c = 4200)", "ulei de floarea-soarelui (c = 1700)": "sunflower oil (c = 1700)", "aluminiu (c = 920)": "aluminium (c = 920)", "oțel (c = 500)": "steel (c = 500)", "fier (c = 460)": "iron (c = 460)", "cupru (c = 380)": "copper (c = 380)", "plumb (c = 140)": "lead (c = 140)",
+  "apă": "water", "ulei de floarea-soarelui": "sunflower oil", "aluminiu": "aluminium", "oțel": "steel", "fier": "iron", "cupru": "copper", "plumb": "lead",
+  "încălzitor 500 W": "heater 500 W", "Pauză": "Pause",
+  "Simulare: amestecul apei calde cu apa rece (fără pierderi)": "Simulation: mixing hot and cold water (no losses)",
+  "Alege masele și temperaturile, apoi apasă Amestecă. Urmărește cum se stabilește echilibrul termic.": "Choose the masses and temperatures, then press Mix. Watch how thermal equilibrium is reached.",
+  "Două cantități de apă care ajung la echilibru termic": "Two amounts of water reaching thermal equilibrium",
+  "(caldă)": "(hot)", "(rece)": "(cold)", "Amestecă": "Mix", "Datele": "Data", "Temperatura de echilibru t": "Equilibrium temperature t",
+  "Căldura cedată de apa caldă": "Heat given off by the hot water", "Căldura primită de apa rece": "Heat received by the cold water",
+  "apa caldă cedează căldură": "the hot water gives off heat", "apa rece primește căldură": "the cold water receives heat", "apa caldă": "hot water", "apa rece": "cold water", "timp": "time",
+  "Calorimetrul: vasul exterior, vasul calorimetric cu apă, suporturile termoizolatoare, termometrul și agitatorul": "The calorimeter: the outer vessel, the calorimeter vessel with water, the insulating supports, the thermometer and the stirrer",
+  "gheață": "ice", "solid": "solid", "lichid": "liquid", "vapori": "vapour", "gaz": "gas", "topire": "melting", "solidificare": "solidification", "vaporizare": "vaporisation", "condensare": "condensation",
+  "Simulare: de la gheață la vapori (m = 0,5 kg, gheața luată la −20 °C)": "Simulation: from ice to vapour (m = 0.5 kg, ice taken at −20 °C)",
+  "Apasă Pornește și urmărește graficul. Pe porțiunile orizontale temperatura nu se schimbă, deși corpul primește căldură.": "Press Start and watch the graph. On the flat sections the temperature does not change, although the body receives heat.",
+  "Graficul temperaturii gheții care se topește și al apei care fierbe": "Graph of the temperature of melting ice and boiling water",
+  "Viteza": "Speed", "Ce se întâmplă": "What is happening", "gheața se încălzește": "the ice heats up", "gheața se topește (0 °C)": "the ice melts (0 °C)", "apa se încălzește": "the water heats up", "apa fierbe (100 °C)": "the water boils (100 °C)", "toată apa s-a transformat în vapori": "all the water has turned into vapour",
+  "Schema trecerilor dintre stările de agregare ale apei: topire, solidificare, vaporizare, condensare": "Diagram of the changes between the states of water: melting, solidification, vaporisation, condensation",
+  "Graficul temperaturii în funcție de timp la încălzirea gheții până la fierberea apei": "Graph of temperature against time when ice is heated until the water boils",
+  "Simulare: căldura degajată la arderea combustibililor": "Simulation: the heat given off by burning fuels",
+  "Alege combustibilul, masa lui și randamentul sobei. Graficul compară căldura degajată de aceeași masă din fiecare combustibil.": "Choose the fuel, its mass and the efficiency of the stove. The chart compares the heat given off by the same mass of each fuel.",
+  "Căldura degajată la arderea a diferiți combustibili": "The heat given off by burning different fuels",
+  "lemn uscat": "dry wood", "turbă": "peat", "alcool": "alcohol", "cărbune de pământ": "coal", "cărbune de lemn": "charcoal", "motorină": "diesel fuel", "gaz natural": "natural gas", "benzină": "petrol",
+  "Combustibilul": "Fuel", "Randamentul sobei": "Stove efficiency", "Puterea calorică q": "Heat of combustion q", "Căldura degajată Q = q · m": "Heat given off Q = q · m", "Căldura utilă": "Useful heat", "Apă încălzită de la 20 °C la 100 °C": "Water heated from 20 °C to 100 °C",
+  "conductibilitate termică": "conduction", "convecție": "convection", "radiație": "radiation",
+  "Conductibilitatea termică într-o bară de metal, convecția în apă și radiația de la foc": "Conduction in a metal rod, convection in water and radiation from a fire",
+  "Simulare: motorul cu ardere internă în patru timpi": "Simulation: the four-stroke internal combustion engine",
+  "Pornește motorul sau treci pas cu pas prin cei patru timpi. Urmărește pistonul și cele două supape.": "Start the engine or go step by step through the four strokes. Watch the piston and the two valves.",
+  "Cilindrul unui motor cu ardere internă în patru timpi": "The cylinder of a four-stroke internal combustion engine",
+  "Cei patru timpi ai motorului cu ardere internă: admisia, compresiunea, aprinderea și destinderea, evacuarea": "The four strokes of the internal combustion engine: intake, compression, ignition and power, exhaust",
+  "Timpul următor": "Next stroke", "Timpul": "Stroke", "Pistonul": "Piston", "Supapa A (admisie)": "Valve A (inlet)", "Supapa B (evacuare)": "Valve B (exhaust)",
+  "I. Admisia": "I. Intake", "II. Compresiunea": "II. Compression", "III. Aprinderea și destinderea": "III. Ignition and power stroke", "IV. Evacuarea": "IV. Exhaust",
+  "coboară": "moves down", "urcă": "moves up", "deschisă": "open", "închisă": "closed",
+  "intră amestecul": "the mixture enters", "amestecul se comprimă": "the mixture is compressed", "gazele efectuează lucru": "the gases do work", "ies gazele arse": "the burnt gases leave",
+  "Simulare: ce consumă și ce degajă un automobil la o călătorie": "Simulation: what a car uses and gives off on a journey",
+  "Alege distanța, consumul și randamentul motorului. Vezi câtă căldură devine lucru util, câtă se pierde și cât CO₂ ajunge în aer.": "Choose the distance, the fuel consumption and the engine efficiency. See how much heat becomes useful work, how much is lost and how much CO₂ goes into the air.",
+  "Bilanțul energetic al unei călătorii cu automobilul": "The energy balance of a car journey",
+  "Distanța": "Distance", "Consumul, L la 100 km": "Consumption, L per 100 km", "Randamentul motorului": "Engine efficiency",
+  "Volumul combustibilului": "Volume of fuel", "Masa combustibilului": "Mass of fuel", "Căldura degajată": "Heat given off", "Lucrul util": "Useful work", "CO₂ eliminat (aprox.)": "CO₂ given off (approx.)",
+  "o bulă ≈ 5 kg de CO₂": "one bubble ≈ 5 kg of CO₂",
+  "atmosfera": "atmosphere", "Pământul": "the Earth", "Soarele": "the Sun",
+  "Efectul de seră: razele Soarelui încălzesc Pământul, iar atmosfera reține o parte din radiația termică a solului": "The greenhouse effect: sunlight warms the Earth, and the atmosphere holds back part of the thermal radiation of the ground",
+  "Materiale:": "Equipment:", "Ce recitești înainte": "What to re-read first"
+};
+const R2 = [
+  [/^(apă|ulei|aluminiu|oțel|fier|cupru|plumb), ([\d,.]+) kg$/, (m, a, b) => `${SU[a]}, ${b} kg`],
+  [/^(lemn uscat|turbă|alcool|cărbune de pământ|cărbune de lemn|motorină|gaz natural|benzină), ([\d,.]+) kg$/, (m, a, b) => `${FU[a]}, ${b} kg`],
+  [/^Q, MJ \(aceeași masă, ([\d,.]+) kg\)$/, (m, a) => `Q, MJ (same mass, ${a} kg)`],
+  [/^Căldura degajată la arderea a ([\d,.]+) kg de (benzină|motorină)$/, (m, a, b) => `Heat given off by burning ${a} kg of ${FU[b]}`],
+  [/^lucru util (\d+) %$/, (m, a) => `useful work ${a} %`],
+  [/^căldură pierdută (\d+) %$/, (m, a) => `heat lost ${a} %`],
+  [/^CO₂ eliminat: circa ([\d\s ]+) kg$/, (m, a) => `CO₂ given off: about ${a} kg`],
+  [/^([\d,.]+) kg la (\d+) °C \+ ([\d,.]+) kg la (\d+) °C$/, (m, a, b, c, d) => `${a} kg at ${b} °C + ${c} kg at ${d} °C`]
+];
+I.adauga(D2, R2);
+Object.assign(I.marimi, {
+  tc:  { n: "temperature", un: "degree Celsius", u: "°C", d: "the physical quantity that characterises how hot a body is; measured with a thermometer" },
+  Tk:  { n: "absolute temperature", un: "kelvin", u: "K", d: "temperature on the Kelvin scale: T = t + 273.15; at 0 K the thermal motion of the molecules stops" },
+  dtc: { n: "change in temperature", un: "degree Celsius", u: "°C", d: "the difference between the final and initial temperatures: Δt = t₂ − t₁; numerically equal to ΔT" },
+  dTk: { n: "change in absolute temperature", un: "kelvin", u: "K", d: "ΔT = T₂ − T₁; a change of 1 K equals a change of 1 °C" },
+  U:   { n: "internal energy", un: "joule", u: "J", d: "the energy of motion and interaction of all the particles that make up a body" },
+  Qc:  { n: "quantity of heat", un: "joule", u: "J", d: "the quantity that shows how much the internal energy of a body changes in heat transfer: ΔU = Q" },
+  cs:  { n: "specific heat capacity", un: "joule per kilogram degree Celsius", u: "J/(kg·°C)", d: "the heat needed to change the temperature of 1 kg of a substance by 1 °C; it depends on the substance" },
+  Cc:  { n: "heat capacity", un: "joule per degree Celsius", u: "J/°C", d: "the heat needed to change the temperature of the whole body by 1 °C: C = c·m" },
+  lt:  { n: "specific latent heat of melting", un: "joule per kilogram", u: "J/kg", d: "the heat needed to melt 1 kg of a substance at its melting temperature" },
+  lv:  { n: "specific latent heat of vaporisation", un: "joule per kilogram", u: "J/kg", d: "the heat needed to turn 1 kg of liquid into vapour at its boiling temperature" },
+  qc:  { n: "heat of combustion of a fuel", un: "joule per kilogram", u: "J/kg", d: "the heat given off when 1 kg of fuel burns completely" },
+  mc:  { n: "mass", un: "kilogram", u: "kg", d: "the mass of the body (of the substance or the fuel)" },
+  eta: { n: "efficiency", un: "dimensionless quantity", u: "–", d: "shows what part of the heat obtained from burning the fuel becomes useful work or useful heat; η < 1" },
+  Lm:  { n: "mechanical work", un: "joule", u: "J", d: "the work of a constant force: L = F·d" },
+  Qu:  { n: "useful heat", un: "joule", u: "J", d: "the part of the heat given off by burning that reaches the heated body or becomes useful work" },
+  Qt:  { n: "total heat", un: "joule", u: "J", d: "the heat given off when the fuel burns completely: Q = q·m" },
+  Fm:  { n: "force", un: "newton", u: "N", d: "the pulling force of the engine" },
+  Pm:  { n: "power", un: "watt", u: "W", d: "the work done in one second: P = L/τ" },
+  tau: { n: "time", un: "second", u: "s", d: "the duration of the process (heating, running the engine)" },
+  V:   { n: "volume", un: "cubic metre", u: "m³", d: "the space a body takes up; 1 L = 1 dm³ = 0.001 m³" },
+  rho: { n: "density", un: "kilogram per cubic metre", u: "kg/m³", d: "the mass of a unit volume of the substance: ρ = m/V" }
+});
+I.exersare.C2 = {
+  COMP: [
+    ["The penetration of the molecules of one substance into the spaces between the molecules of another substance is called ___ .", ["diffusion"]],
+    ["The state in which the temperature of bodies in contact no longer changes is called ___ equilibrium.", ["thermal"]],
+    ["The passage of a substance from the solid state to the liquid state is called ___ .", ["melting", "fusion"]],
+    ["The passage of a substance from the gas state to the liquid state is called ___ .", ["condensation"]],
+    ["Vaporisation that takes place only at the surface of a liquid is called ___ .", ["evaporation"]],
+    ["Vaporisation that takes place throughout the volume of a liquid is called ___ .", ["boiling"]],
+    ["Substances that are burned to obtain heat are called ___ .", ["fuels", "fuel"]],
+    ["Heat transfer by currents of liquid or gas is called ___ .", ["convection"]],
+    ["A machine that turns the heat given off by burning into mechanical work is called a ___ engine.", ["heat", "thermal"]]
+  ],
+  AF: [
+    ["Diffusion happens faster at higher temperatures.", true],
+    ["While ice melts, its temperature rises.", false],
+    ["Through a vacuum heat is transferred by radiation.", true],
+    ["Metals are good conductors of heat.", true],
+    ["The efficiency of a heat engine can be greater than 100&nbsp;%.", false],
+    ["Heat is given off when vapour condenses.", true],
+    ["By itself heat passes from the colder body to the hotter body.", false],
+    ["At a temperature of 0&nbsp;K the thermal motion of the molecules would stop.", true],
+    ["While water boils, its temperature stays constant.", true],
+    ["Carbon dioxide weakens the greenhouse effect.", false]
+  ],
+  UNIT: { Qc: "Quantity of heat", cs: "Specific heat capacity", lt: "Specific latent heat of melting", Tk: "Absolute temperature", Cc: "Heat capacity", tc: "Temperature" },
+  sub: { ced: "given" },
+  subst: [["aluminium", 920], ["steel", 500], ["iron", 460], ["copper", 380]],
+  incalz: (sub, m, t1, t2, c) => `A body made of ${sub}, with a mass of ${m}, is heated from ${t1} to ${t2}. Find the change in temperature and the quantity of heat received. (c = ${c})`,
+  amestec: (m1, t1, m2, t2) => `${m1} of water at ${t1} are mixed with ${m2} of water at ${t2}. Find the temperature of the mixture and the heat given off by the hot water. Losses are neglected. (c<sub>water</sub> = 4200&nbsp;J/(kg·°C))`,
+  amestecPas: "Without losses, the heat given off by the hot water equals the heat received by the cold water:",
+  gheata: (m, t2) => `A piece of ice with a mass of ${m}, taken at 0&nbsp;°C, melts, and the water obtained is heated to ${t2}. Find the heat needed for melting and the total heat. (λ<sub>t</sub> = 3.3·10<sup>5</sup>&nbsp;J/kg, c<sub>water</sub> = 4200&nbsp;J/(kg·°C))`,
+  vapori: (m, t1) => `What quantity of heat is needed to heat ${m} of water from ${t1} to boiling and turn it completely into vapour? (c<sub>water</sub> = 4200&nbsp;J/(kg·°C), λ<sub>v</sub> = 2.3·10<sup>6</sup>&nbsp;J/kg)`,
+  combust: [["dry wood", 1.0], ["peat", 1.4], ["coal", 2.7], ["natural gas", 4.4]],
+  ardere: (f, m, q, e) => `When ${m} of ${f} burn completely in a stove with an efficiency of ${e}, water is heated from 20&nbsp;°C to 100&nbsp;°C. What quantity of heat is given off, and what mass of water is heated? (q = ${q}, c<sub>water</sub> = 4200&nbsp;J/(kg·°C))`,
+  motor: (f, m, q, e) => `An engine with an efficiency of ${e} uses ${m} of ${f}. How much mechanical work does the engine do, and how much heat is lost to the surroundings? (q = ${q})`,
+  motorC: [["petrol", 4.6], ["diesel fuel", 4.2]],
+  pierdut: "lost"
+};
+}
 /* Textele scrise deja în pagină se traduc din nou, acum că dicționarul e încărcat. */
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();

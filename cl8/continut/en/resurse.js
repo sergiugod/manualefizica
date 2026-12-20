@@ -1,4 +1,4 @@
-/* Online resources for each topic of Chapter I (English version).
+/* Online resources for each topic of Chapters I and II (English version).
    The videos, worksheets and games come from educatieonline.md and educatieinteractiva.md and are in Romanian. */
 window.RESURSE = {
  "1-1": {
@@ -290,6 +290,336 @@ window.RESURSE = {
     "millionar",
     "“Millionaire” game: the whole chapter",
     "https://educatieinteractiva.md/millionar/11124"
+   ]
+  ]
+ },
+ "2-1": {
+  "video": [
+   [
+    "Motion of molecules. Thermal equilibrium. Temperature",
+    "https://educatieinteractiva.md/fisa-interactiva/554",
+    "sYpJau62TDw"
+   ],
+   [
+    "Internal energy. Quantity of heat",
+    "https://educatieinteractiva.md/fisa-interactiva/555",
+    "6gt54sVvUcM"
+   ]
+  ],
+  "phet": [
+   [
+    "Diffusion",
+    "https://phet.colorado.edu/en/simulations/diffusion",
+    "Lift the divider and watch how two gases at different temperatures mix."
+   ],
+   [
+    "States of Matter: Basics",
+    "https://phet.colorado.edu/en/simulations/states-of-matter-basics",
+    "Heat and cool the substance and watch the motion of the molecules."
+   ]
+  ],
+  "fise": [
+   [
+    "Structure of matter. Motion of molecules. Thermal equilibrium. Temperature",
+    "https://educatieinteractiva.md/fisa-interactiva/554"
+   ],
+   [
+    "Internal energy. Quantity of heat",
+    "https://educatieinteractiva.md/fisa-interactiva/555"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps",
+    "https://educatieinteractiva.md/text-lacunar/12734"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Watch the video and answer the questions",
+    "https://educatieinteractiva.md/video-interactiv/9933"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Find the matching pair",
+    "https://educatieinteractiva.md/potriveste-perechi/13150"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: temperature and the motion of molecules",
+    "https://educatieinteractiva.md/adevarat-fals/8508"
+   ],
+   [
+    "reflectie",
+    "millionar",
+    "“Millionaire” game: internal energy",
+    "https://educatieinteractiva.md/millionar/10858"
+   ]
+  ]
+ },
+ "2-2": {
+  "video": [
+   [
+    "Specific heat. Heat capacity",
+    "https://educatieinteractiva.md/fisa-interactiva/557",
+    "YPYLCb2SdWQ"
+   ],
+   [
+    "Specific heat. Heat capacity. Solving problems",
+    "https://educatieinteractiva.md/fisa-interactiva/558",
+    "vJDvuFMAaQs"
+   ]
+  ],
+  "phet": [
+   [
+    "Energy Forms and Changes",
+    "https://phet.colorado.edu/en/simulations/energy-forms-and-changes",
+    "Heat the water, the oil, the iron and the brick and compare how fast they warm up."
+   ]
+  ],
+  "fise": [
+   [
+    "Specific heat. Heat capacity",
+    "https://educatieinteractiva.md/fisa-interactiva/557"
+   ],
+   [
+    "Solving problems. Specific heat. Heat capacity",
+    "https://educatieinteractiva.md/fisa-interactiva/558"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps",
+    "https://educatieinteractiva.md/text-lacunar/12759"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Watch the experiment and answer the questions",
+    "https://educatieinteractiva.md/video-interactiv/9921"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of solving a problem in order",
+    "https://educatieinteractiva.md/ordine-simpla/8640"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Find the matching pair",
+    "https://educatieinteractiva.md/memoreaza-perechi/8364"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: specific heat",
+    "https://educatieinteractiva.md/adevarat-fals/8510"
+   ]
+  ]
+ },
+ "2-3": {
+  "video": [
+   [
+    "Melting and solidification. Specific latent heat of fusion",
+    "https://educatieinteractiva.md/fisa-interactiva/559",
+    "tlP4tW9HCao"
+   ],
+   [
+    "Vaporization and condensation. Specific latent heat of vaporization",
+    "https://educatieinteractiva.md/fisa-interactiva/560",
+    "cQabpUyvAYI"
+   ],
+   [
+    "Melting and solidification. Solving problems",
+    "https://educatieinteractiva.md/fisa-interactiva/561",
+    "gebPwdr83Mo"
+   ]
+  ],
+  "phet": [
+   [
+    "States of Matter: Basics",
+    "https://phet.colorado.edu/en/simulations/states-of-matter-basics",
+    "Watch the molecules during melting, boiling and condensation."
+   ],
+   [
+    "States of Matter",
+    "https://phet.colorado.edu/en/simulations/states-of-matter",
+    "The phase diagram and changes of state for several substances."
+   ]
+  ],
+  "fise": [
+   [
+    "Melting and solidification. Specific latent heat of fusion",
+    "https://educatieinteractiva.md/fisa-interactiva/559"
+   ],
+   [
+    "Vaporization and condensation. Specific latent heat of vaporization",
+    "https://educatieinteractiva.md/fisa-interactiva/560"
+   ],
+   [
+    "Solving problems. Melting and solidification",
+    "https://educatieinteractiva.md/fisa-interactiva/561"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps",
+    "https://educatieinteractiva.md/text-lacunar/12767"
+   ],
+   [
+    "sens",
+    "alegere-multipla",
+    "Choose the correct answer",
+    "https://educatieinteractiva.md/alegere-multipla/12504"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Watch the video and answer the questions",
+    "https://educatieinteractiva.md/video-interactiv/9929"
+   ],
+   [
+    "sens",
+    "aranjeaza-cuvinte",
+    "Arrange the words into true sentences",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3715"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of solving a problem in order",
+    "https://educatieinteractiva.md/ordine-simpla/8641"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "The race: answer correctly and win",
+    "https://educatieinteractiva.md/cursa-cai/10613"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Find the matching pair: vaporization",
+    "https://educatieinteractiva.md/memoreaza-perechi/8369"
+   ]
+  ]
+ },
+ "2-4": {
+  "video": [
+   [
+    "Producing heat. Fuels. Heat of combustion",
+    "https://educatieinteractiva.md/fisa-interactiva/565",
+    "DirwvfZy3dc"
+   ],
+   [
+    "Ways of transferring heat",
+    "https://educatieinteractiva.md/fisa-interactiva/556",
+    "iV19QJryVtY"
+   ]
+  ],
+  "phet": [
+   [
+    "Energy Forms and Changes",
+    "https://phet.colorado.edu/en/simulations/energy-forms-and-changes",
+    "Watch how energy passes from the flame to the water and the air."
+   ]
+  ],
+  "fise": [
+   [
+    "Fuels. Heat of combustion",
+    "https://educatieinteractiva.md/fisa-interactiva/565"
+   ],
+   [
+    "Ways of transferring heat",
+    "https://educatieinteractiva.md/fisa-interactiva/556"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Complete the sentences about fuels",
+    "https://educatieinteractiva.md/text-lacunar/12772"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Watch the video and answer the questions",
+    "https://educatieinteractiva.md/video-interactiv/9927"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Choose the matching pair: ways of transfer",
+    "https://educatieinteractiva.md/potriveste-perechi/13171"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: fuels",
+    "https://educatieinteractiva.md/adevarat-fals/8254"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "The race: heat transfer",
+    "https://educatieinteractiva.md/cursa-cai/10597"
+   ]
+  ]
+ },
+ "2-5": {
+  "video": [],
+  "phet": [
+   [
+    "Energy Forms and Changes",
+    "https://phet.colorado.edu/en/simulations/energy-forms-and-changes",
+    "Build a chain of changes: burning heats the water, the steam turns a turbine."
+   ],
+   [
+    "Gas Properties",
+    "https://phet.colorado.edu/en/simulations/gas-properties",
+    "Compress the gas with the piston and watch the pressure and the temperature rise."
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "2-6": {
+  "video": [],
+  "phet": [
+   [
+    "The Greenhouse Effect",
+    "https://phet.colorado.edu/en/simulations/greenhouse-effect",
+    "Change the concentration of greenhouse gases and watch the Earth's temperature."
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "c2": {
+  "video": [],
+  "phet": [],
+  "fise": [
+   [
+    "Review and consolidation. Thermal phenomena",
+    "https://educatieinteractiva.md/fisa-interactiva/564"
+   ]
+  ],
+  "jocuri": [
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Find the matching pair: the whole chapter",
+    "https://educatieinteractiva.md/memoreaza-perechi/8372"
    ]
   ]
  }

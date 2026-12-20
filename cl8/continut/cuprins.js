@@ -20,14 +20,19 @@ window.MANUAL = {
         { id: "c1-evaluare", titlu: "Evaluare sumativă", p: 21 },
         { id: "c1-lab2", titlu: "Extindere: Lucrarea de laborator nr. 2", p: 22 }
       ] },
-    { nr: "II", id: "c2", titlu: "Fenomene termice", gata: false,
+    { nr: "II", id: "c2", titlu: "Fenomene termice", gata: true,
       teme: [
-        { nr: "2.1", titlu: "Structura substanței. Mișcarea moleculelor. Echilibrul termic" },
-        { nr: "2.2", titlu: "Căldura specifică. Capacitatea termică" },
-        { nr: "2.3", titlu: "Călduri latente" },
-        { nr: "2.4", titlu: "Producerea căldurii. Combustibili. Puterea calorică" },
-        { nr: "2.5", titlu: "Transformarea reciprocă a căldurii și lucrului mecanic. Motorul termic" },
-        { nr: "2.6", titlu: "Mașinile termice și poluarea mediului" }
+        { id: "2-1", nr: "2.1", titlu: "Structura substanței. Mișcarea moleculelor. Echilibrul termic", p: 24 },
+        { id: "2-2", nr: "2.2", titlu: "Căldura specifică. Capacitatea termică", p: 29 },
+        { id: "2-3", nr: "2.3", titlu: "Călduri latente", p: 33 },
+        { id: "2-4", nr: "2.4", titlu: "Producerea căldurii. Combustibili. Puterea calorică", p: 39 },
+        { id: "2-5", nr: "2.5", titlu: "Transformarea reciprocă a căldurii și lucrului mecanic. Motorul termic", p: 44 },
+        { id: "2-6", nr: "2.6", titlu: "Mașinile termice și poluarea mediului", p: 49 }
+      ],
+      extra: [
+        { id: "c2-rezumat", titlu: "Rezumatul capitolului", p: 50 },
+        { id: "c2-evaluare", titlu: "Evaluare sumativă", p: 52 },
+        { id: "c2-lab3", titlu: "Extindere: Lucrarea de laborator nr. 3", p: 53 }
       ] },
     { nr: "III", id: "c3", titlu: "Fenomene electromagnetice. Electrocinetica", gata: false,
       teme: [

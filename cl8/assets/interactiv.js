@@ -29,7 +29,29 @@ const Q = IX.Q = {
   Ep:  { s: `${it("E")}<sub>p</sub>`, n: "energia potențială", un: "joule", u: "J", d: "energia datorată poziției corpului sau deformării resortului" },
   v:   { s: `<span class="mi">𝓋</span>`, n: "viteza", un: "metru pe secundă", u: "m/s", d: "distanța parcursă într-o unitate de timp" },
   lam: { s: it("λ"), n: "lungimea de undă", un: "metru", u: "m", d: "distanța pe care se propagă unda într-o perioadă" },
-  Lp:  { s: `${it("L")}<sub>p</sub>`, n: "nivelul sonor", un: "decibel (unitate din afara SI)", u: "dB", d: "arată tăria sunetului percepută de om" }
+  Lp:  { s: `${it("L")}<sub>p</sub>`, n: "nivelul sonor", un: "decibel (unitate din afara SI)", u: "dB", d: "arată tăria sunetului percepută de om" },
+  /* Capitolul II: fenomene termice */
+  tc:  { s: it("t"), n: "temperatura", un: "grad Celsius", u: "°C", d: "mărimea fizică ce caracterizează starea de încălzire a unui corp; se măsoară cu termometrul" },
+  Tk:  { s: it("T"), n: "temperatura absolută", un: "kelvin", u: "K", d: "temperatura după scara Kelvin: T = t + 273,15; la 0 K mișcarea termică a moleculelor încetează" },
+  dtc: { s: `Δ${it("t")}`, n: "variația temperaturii", un: "grad Celsius", u: "°C", d: "diferența dintre temperatura finală și cea inițială: Δt = t₂ − t₁; numeric este egală cu ΔT" },
+  dTk: { s: `Δ${it("T")}`, n: "variația temperaturii absolute", un: "kelvin", u: "K", d: "ΔT = T₂ − T₁; o variație de 1 K este egală cu o variație de 1 °C" },
+  U:   { s: it("U"), n: "energia internă", un: "joule", u: "J", d: "energia de mișcare și de interacțiune a tuturor particulelor din care este alcătuit corpul" },
+  Qc:  { s: it("Q"), n: "cantitatea de căldură", un: "joule", u: "J", d: "mărimea care arată cu cât variază energia internă a corpului la transferul de căldură: ΔU = Q" },
+  cs:  { s: it("c"), n: "căldura specifică", un: "joule pe kilogram-grad Celsius", u: "J/(kg·°C)", d: "căldura necesară pentru a schimba cu 1 °C temperatura a 1 kg de substanță; depinde de natura substanței" },
+  Cc:  { s: it("C"), n: "capacitatea termică", un: "joule pe grad Celsius", u: "J/°C", d: "căldura necesară pentru a schimba cu 1 °C temperatura întregului corp: C = c·m" },
+  lt:  { s: `${it("λ")}<sub>t</sub>`, n: "căldura latentă specifică de topire", un: "joule pe kilogram", u: "J/kg", d: "căldura necesară pentru a topi 1 kg de substanță aflată la temperatura de topire" },
+  lv:  { s: `${it("λ")}<sub>v</sub>`, n: "căldura latentă specifică de vaporizare", un: "joule pe kilogram", u: "J/kg", d: "căldura necesară pentru a transforma în vapori 1 kg de lichid la temperatura de fierbere" },
+  qc:  { s: it("q"), n: "puterea calorică a combustibilului", un: "joule pe kilogram", u: "J/kg", d: "căldura care se degajă la arderea completă a 1 kg de combustibil" },
+  mc:  { s: it("m"), n: "masa", un: "kilogram", u: "kg", d: "masa corpului (a substanței sau a combustibilului)" },
+  eta: { s: it("η"), n: "randamentul", un: "mărime adimensională", u: "–", d: "arată ce parte din căldura obținută la arderea combustibilului devine lucru util sau căldură utilă; η < 1 (sau sub 100 %)" },
+  Lm:  { s: it("L"), n: "lucrul mecanic", un: "joule", u: "J", d: "lucrul unei forțe constante: L = F·d" },
+  Qu:  { s: `${it("Q")}<sub>u</sub>`, n: "căldura utilă", un: "joule", u: "J", d: "partea din căldura degajată la ardere care ajunge la corpul încălzit sau se transformă în lucru util" },
+  Qt:  { s: `${it("Q")}<sub>t</sub>`, n: "căldura totală", un: "joule", u: "J", d: "căldura degajată la arderea completă a combustibilului: Q = q·m" },
+  Fm:  { s: it("F"), n: "forța", un: "newton", u: "N", d: "forța de tracțiune a motorului" },
+  Pm:  { s: it("P"), n: "puterea", un: "watt", u: "W", d: "lucrul efectuat într-o secundă: P = L/τ" },
+  tau: { s: it("τ"), n: "timpul", un: "secundă", u: "s", d: "durata procesului (încălzirii, funcționării motorului)" },
+  V:   { s: it("V"), n: "volumul", un: "metru cub", u: "m³", d: "spațiul ocupat de corp; 1 l = 1 dm³ = 0,001 m³" },
+  rho: { s: it("ρ"), n: "densitatea", un: "kilogram pe metru cub", u: "kg/m³", d: "masa unității de volum a substanței: ρ = m/V" }
 };
 /* În rusă și engleză denumirile, unitățile și explicațiile vin din dicționar (I18N.marimi) */
 if (window.I18N && window.I18N.marimi) for (const k in window.I18N.marimi) if (Q[k]) Object.assign(Q[k], window.I18N.marimi[k]);
@@ -518,4 +540,100 @@ F.ecou = () => `<svg viewBox="0 0 680 250" class="ilus" role="img" aria-label="S
   <g data-k="intors"><line class="st5" x1="592" y1="140" x2="110" y2="140" marker-end="url(#sg20)"/><text class="tx sm c5" x="340" y="162" text-anchor="middle">ecoul</text></g>
   <g data-k="d"><line class="st2" x1="70" y1="234" x2="596" y2="234" marker-end="url(#sg21)" marker-start="url(#sg21)"/><rect class="fl-w" x="322" y="222" width="36" height="24" rx="4"/><text class="tx it" x="340" y="242" text-anchor="middle">d</text></g>
   <defs>${sag("sg19", "mk4")}${sag("sg20", "mk5")}<marker id="sg21" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk4"/></marker></defs></svg>`;
+/* ===== Desenele capitolului II „Fenomene termice” (clasa a VIII-a) ===== */
+const CALD = "fill:#f97316", RECE = "fill:#0ea5e9", MIJ = "fill:#a3a83a";
+const sag2 = (id, cls) => `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="${cls}"/></marker>`;
+/* Termometrul cu două scări: Celsius și Kelvin */
+F.scari = () => {
+  const y = (t) => 200 - 1.4 * t, rep = [[100, "373", "fierberea apei"], [37, "310", "corpul omenesc"], [0, "273", "topirea gheții"], [-20, "253", ""]];
+  return `<svg viewBox="0 0 640 340" class="ilus" role="img" aria-label="Un termometru cu scara Celsius în stânga și scara Kelvin în dreapta">
+  <g data-k="tub"><rect class="fl-w" x="306" y="34" width="28" height="248" rx="14"/><circle class="fl-w" cx="320" cy="292" r="26"/>
+    <rect style="fill:#ef4444" x="314" y="${y(37)}" width="12" height="${292 - y(37)}" rx="6"/><circle style="fill:#ef4444" cx="320" cy="292" r="18"/></g>
+  <g data-k="cel"><text class="tx" x="262" y="26" text-anchor="middle">°C</text>${rep.map(([t]) => `<line class="st2" x1="286" y1="${y(t)}" x2="306" y2="${y(t)}"/><text class="tx sm" x="280" y="${y(t) + 5}" text-anchor="end">${String(t).replace("-", "−")}</text>`).join("")}</g>
+  <g data-k="kel"><text class="tx" x="378" y="26" text-anchor="middle">K</text>${rep.map(([t, k]) => `<line class="st2" x1="334" y1="${y(t)}" x2="354" y2="${y(t)}"/><text class="tx sm" x="360" y="${y(t) + 5}">${k}</text>`).join("")}</g>
+  <g data-k="rep">${rep.filter((r) => r[2]).map(([t, , n]) => `<line class="st2 dash ghost" x1="400" y1="${y(t)}" x2="452" y2="${y(t)}"/><text class="tx sm" x="458" y="${y(t) + 5}">${n}</text>`).join("")}</g>
+</svg>`;
+};
+/* Contactul termic și echilibrul termic */
+F.echilibru = () => `<svg viewBox="0 0 660 260" class="ilus" role="img" aria-label="Un corp cald și un corp rece în contact: căldura trece de la corpul cald la cel rece până când temperaturile devin egale">
+  <g data-k="cald"><rect style="${CALD}" x="40" y="90" width="130" height="100" rx="10"/><text class="tx" x="105" y="168" text-anchor="middle" style="fill:#fff">80 °C</text></g>
+  <g data-k="rece"><rect style="${RECE}" x="170" y="90" width="130" height="100" rx="10"/><text class="tx" x="235" y="168" text-anchor="middle" style="fill:#fff">20 °C</text></g>
+  <g data-k="q"><line class="st4" x1="120" y1="62" x2="232" y2="62" marker-end="url(#sgT1)"/><text class="tx it c4" x="176" y="52" text-anchor="middle">Q</text></g>
+  <line class="st2 dash" x1="330" y1="40" x2="330" y2="230"/>
+  <g data-k="ech"><rect style="${MIJ}" x="360" y="90" width="130" height="100" rx="10"/><rect style="${MIJ}" x="490" y="90" width="130" height="100" rx="10"/>
+    <text class="tx" x="425" y="168" text-anchor="middle" style="fill:#fff">50 °C</text><text class="tx" x="555" y="168" text-anchor="middle" style="fill:#fff">50 °C</text></g>
+  <text class="tx sm" x="170" y="222" text-anchor="middle">contact termic</text><text class="tx sm" x="490" y="222" text-anchor="middle">echilibru termic</text>
+  <defs>${sag2("sgT1", "mk4")}</defs></svg>`;
+/* Calorimetrul */
+F.calorimetru = () => `<svg viewBox="0 0 560 360" class="ilus" role="img" aria-label="Calorimetrul: vasul exterior, vasul calorimetric cu apă, suporturile termoizolatoare, termometrul și agitatorul">
+  <g data-k="ext"><path class="st1" d="M90 120 L90 320 L470 320 L470 120" style="fill:var(--cc)"/></g>
+  <g data-k="sup"><rect class="fl-k" x="170" y="296" width="30" height="22" rx="3"/><rect class="fl-k" x="360" y="296" width="30" height="22" rx="3"/></g>
+  <g data-k="int"><path class="st1" d="M150 140 L150 296 L410 296 L410 140" style="fill:var(--cw)"/></g>
+  <g data-k="apa"><rect style="fill:#0ea5e9;opacity:.55" x="153" y="190" width="254" height="104"/></g>
+  <g data-k="cap"><rect class="fl-c" x="80" y="104" width="400" height="16" rx="5"/></g>
+  <g data-k="term"><rect class="fl-w" x="226" y="30" width="16" height="230" rx="8"/><circle style="fill:#ef4444" cx="234" cy="262" r="12"/><rect style="fill:#ef4444" x="230" y="150" width="8" height="112"/></g>
+  <g data-k="ag"><line class="st1" x1="330" y1="40" x2="330" y2="250"/><line class="st1" x1="290" y1="250" x2="370" y2="250"/><circle class="fl-k" cx="330" cy="38" r="8"/></g>
+</svg>`;
+/* Curba de încălzire a gheții */
+F.curba = () => {
+  const X = (m) => 100 + m * 4.8, Y = (t) => 250 - (t + 20) * 1.8, p = [[0, -20], [10, 0], [40, 0], [70, 100], [100, 100]];
+  const L = ["A", "B", "C", "D", "E"];
+  return `<svg viewBox="0 0 640 330" class="ilus" role="img" aria-label="Graficul temperaturii în funcție de timp la încălzirea gheții până la fierberea apei">
+  <line class="st2" x1="80" y1="290" x2="80" y2="20" marker-end="url(#sgT2)"/><line class="st2" x1="80" y1="${Y(-20)}" x2="${X(0)}" y2="${Y(-20)}" style="stroke-dasharray:3 4;opacity:.5"/><line class="st2" x1="60" y1="${Y(0)}" x2="${X(110)}" y2="${Y(0)}" marker-end="url(#sgT2)"/>
+  <text class="tx sm" x="88" y="26">t, °C</text><text class="tx sm" x="${X(110)}" y="${Y(0) + 22}" text-anchor="end">τ, min</text>
+  <text class="tx sm" x="72" y="${Y(100) + 5}" text-anchor="end">100</text><text class="tx sm" x="72" y="${Y(0) - 6}" text-anchor="end">0</text><text class="tx sm" x="72" y="${Y(-20) + 5}" text-anchor="end">−20</text>
+  <line class="st2 dash ghost" x1="80" y1="${Y(100)}" x2="${X(70)}" y2="${Y(100)}"/>
+  <g data-k="ab"><line class="st1" x1="${X(0)}" y1="${Y(-20)}" x2="${X(10)}" y2="${Y(0)}"/></g>
+  <g data-k="bc"><line class="st4" x1="${X(10)}" y1="${Y(0)}" x2="${X(40)}" y2="${Y(0)}" style="stroke-width:5"/></g>
+  <g data-k="cd"><line class="st1" x1="${X(40)}" y1="${Y(0)}" x2="${X(70)}" y2="${Y(100)}"/></g>
+  <g data-k="de"><line class="st5" x1="${X(70)}" y1="${Y(100)}" x2="${X(100)}" y2="${Y(100)}" style="stroke-width:5"/></g>
+  ${p.map(([m, t], i) => `<circle class="fl-k" cx="${X(m)}" cy="${Y(t)}" r="5"/><text class="tx sm" x="${X(m) + (i ? 0 : 14)}" y="${Y(t) + (t === 100 ? -12 : i ? 22 : 18)}" text-anchor="middle">${L[i]}</text>`).join("")}
+  <defs>${sag2("sgT2", "mk4")}</defs></svg>`;
+};
+/* Schimbările stării de agregare */
+F.stari = () => `<svg viewBox="0 0 700 250" class="ilus" role="img" aria-label="Schema trecerilor dintre stările de agregare ale apei: topire, solidificare, vaporizare, condensare">
+  <g data-k="sol"><rect class="fl-w" x="20" y="90" width="150" height="70" rx="12"/><text class="tx" x="95" y="122" text-anchor="middle">gheață</text><text class="tx sm" x="95" y="145" text-anchor="middle">solid</text></g>
+  <g data-k="lic"><rect class="fl-w" x="275" y="90" width="150" height="70" rx="12"/><text class="tx" x="350" y="122" text-anchor="middle">apă</text><text class="tx sm" x="350" y="145" text-anchor="middle">lichid</text></g>
+  <g data-k="gaz"><rect class="fl-w" x="530" y="90" width="150" height="70" rx="12"/><text class="tx" x="605" y="122" text-anchor="middle">vapori</text><text class="tx sm" x="605" y="145" text-anchor="middle">gaz</text></g>
+  <g data-k="top"><path class="st4" d="M150 88 Q222 30 295 88" style="fill:none" marker-end="url(#sgT3)"/><text class="tx sm c4" x="222" y="40" text-anchor="middle">topire</text></g>
+  <g data-k="sld"><path class="st5" d="M295 162 Q222 220 150 162" style="fill:none" marker-end="url(#sgT4)"/><text class="tx sm c5" x="222" y="226" text-anchor="middle">solidificare</text></g>
+  <g data-k="vap"><path class="st4" d="M405 88 Q478 30 550 88" style="fill:none" marker-end="url(#sgT3)"/><text class="tx sm c4" x="478" y="40" text-anchor="middle">vaporizare</text></g>
+  <g data-k="cond"><path class="st5" d="M550 162 Q478 220 405 162" style="fill:none" marker-end="url(#sgT4)"/><text class="tx sm c5" x="478" y="226" text-anchor="middle">condensare</text></g>
+  <defs>${sag2("sgT3", "mk4")}${sag2("sgT4", "mk5")}</defs></svg>`;
+/* Cele trei moduri de transfer al căldurii */
+F.transfer = () => {
+  const flac = (cx, cy) => `<path style="fill:#f97316" d="M${cx} ${cy} q-14 -18 0 -42 q14 24 0 42z"/><path style="fill:#facc15" d="M${cx} ${cy} q-7 -10 0 -24 q7 14 0 24z"/>`;
+  return `<svg viewBox="0 0 720 270" class="ilus" role="img" aria-label="Conductibilitatea termică într-o bară de metal, convecția în apă și radiația de la foc">
+  <g data-k="cond"><line class="st2" x1="30" y1="40" x2="30" y2="200"/><rect class="fl-c" x="30" y="80" width="190" height="14" rx="4"/>
+    ${[80, 120, 160].map((x, i) => `<rect class="fl-k" x="${x}" y="94" width="5" height="${i ? 34 : 18}" transform="rotate(${i ? 0 : 35} ${x} 94)"/><circle style="fill:#ef4444" cx="${x + 2}" cy="${i ? 130 : 108}" r="4"/>`).join("")}
+    ${flac(210, 150)}<text class="tx sm" x="120" y="262" text-anchor="middle">conductibilitate termică</text></g>
+  <g data-k="conv"><path class="st1" d="M290 60 L290 190 Q290 200 300 200 L420 200 Q430 200 430 190 L430 60" style="fill:none"/><rect style="fill:#0ea5e9;opacity:.4" x="292" y="90" width="136" height="108"/>
+    <line class="st4" x1="360" y1="186" x2="360" y2="112" marker-end="url(#sgT5)"/><line class="st4" x1="356" y1="102" x2="312" y2="102" marker-end="url(#sgT5)"/><line class="st4" x1="364" y1="102" x2="408" y2="102" marker-end="url(#sgT5)"/><line class="st4" x1="304" y1="112" x2="304" y2="178" marker-end="url(#sgT5)"/><line class="st4" x1="416" y1="112" x2="416" y2="178" marker-end="url(#sgT5)"/><line class="st4" x1="310" y1="190" x2="346" y2="190" marker-end="url(#sgT5)"/><line class="st4" x1="410" y1="190" x2="374" y2="190" marker-end="url(#sgT5)"/>
+    ${flac(360, 246)}<text class="tx sm" x="360" y="262" text-anchor="middle">convecție</text></g>
+  <g data-k="rad"><circle style="fill:#facc15" cx="560" cy="130" r="34"/>${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const a = i * Math.PI / 4; return `<line class="st3" x1="${(560 + 42 * Math.cos(a)).toFixed(1)}" y1="${(130 + 42 * Math.sin(a)).toFixed(1)}" x2="${(560 + 58 * Math.cos(a)).toFixed(1)}" y2="${(130 + 58 * Math.sin(a)).toFixed(1)}"/>`; }).join("")}
+    <path class="st4" d="M612 130 q8 -10 16 0 t16 0 t16 0 t16 0" style="fill:none" marker-end="url(#sgT5)"/><text class="tx sm" x="600" y="262" text-anchor="middle">radiație</text></g>
+  <defs>${sag2("sgT5", "mk4")}</defs></svg>`;
+};
+/* Motorul cu ardere internă în patru timpi */
+F.motor = () => {
+  const cil = (x0, k, nr, yp, A, B, foc, jos) => `<g data-k="${k}"><path class="st1" d="M${x0} 70 L${x0} 230 M${x0 + 110} 70 L${x0 + 110} 230" style="fill:none"/><line class="st1" x1="${x0}" y1="70" x2="${x0 + 22}" y2="70"/><line class="st1" x1="${x0 + 88}" y1="70" x2="${x0 + 110}" y2="70"/>
+    <line class="st1" x1="${x0 + 44}" y1="70" x2="${x0 + 66}" y2="70"/>
+    <g><line class="st2" x1="${x0 + 33}" y1="${A ? 40 : 26}" x2="${x0 + 33}" y2="${A ? 80 : 68}"/><path class="fl-k" d="M${x0 + 20} ${A ? 80 : 68} h26 l-4 6 h-18z"/><text class="tx sm" x="${x0 + 18}" y="22" text-anchor="middle">A</text></g>
+    <g><line class="st2" x1="${x0 + 77}" y1="${B ? 40 : 26}" x2="${x0 + 77}" y2="${B ? 80 : 68}"/><path class="fl-k" d="M${x0 + 64} ${B ? 80 : 68} h26 l-4 6 h-18z"/><text class="tx sm" x="${x0 + 92}" y="22" text-anchor="middle">B</text></g>
+    ${foc ? `<path style="fill:#facc15" d="M${x0 + 55} 78 l6 10 l-6 -2 l4 12 l-10 -14 l6 2z"/><rect style="fill:#f97316;opacity:.45" x="${x0 + 2}" y="72" width="106" height="${yp - 74}"/>` : `<rect style="fill:#0ea5e9;opacity:.25" x="${x0 + 2}" y="72" width="106" height="${yp - 74}"/>`}
+    <rect class="fl-c" x="${x0 + 3}" y="${yp}" width="104" height="22" rx="3" style="stroke:var(--s1);stroke-width:2"/><line class="st1" x1="${x0 + 55}" y1="${yp + 22}" x2="${x0 + 55}" y2="250"/>
+    <line class="st4" x1="${x0 + 128}" y1="${jos ? 120 : 180}" x2="${x0 + 128}" y2="${jos ? 180 : 120}" marker-end="url(#sgT8)"/><text class="tx" x="${x0 + 55}" y="280" text-anchor="middle">${nr}</text></g>`;
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Cei patru timpi ai motorului cu ardere internă: admisia, compresiunea, aprinderea și destinderea, evacuarea">
+  ${cil(25, "adm", "I", 196, true, false, false, true)}${cil(200, "comp", "II", 100, false, false, false, false)}${cil(375, "dest", "III", 196, false, false, true, true)}${cil(550, "evac", "IV", 100, false, true, false, false)}<defs>${sag2("sgT8", "mk4")}</defs></svg>`;
+};
+/* Efectul de seră */
+F.sera = () => `<svg viewBox="0 0 680 300" class="ilus" role="img" aria-label="Efectul de seră: razele Soarelui încălzesc Pământul, iar atmosfera reține o parte din radiația termică a solului">
+  <g data-k="soare"><circle style="fill:#facc15" cx="70" cy="60" r="40"/></g>
+  <g data-k="atm"><path d="M0 120 Q340 80 680 120 L680 150 Q340 110 0 150z" style="fill:#0ea5e9;opacity:.3"/><text class="tx sm" x="600" y="104" text-anchor="middle">atmosfera</text></g>
+  <g data-k="pam"><rect x="0" y="250" width="680" height="50" style="fill:#16a34a;opacity:.75"/><text class="tx sm" x="600" y="282" text-anchor="middle" style="fill:#fff">Pământul</text></g>
+  <g data-k="raze"><line class="st3" x1="110" y1="80" x2="300" y2="246" marker-end="url(#sgT6)"/><line class="st3" x1="105" y1="92" x2="190" y2="140"/><line class="st3 ghost" x1="190" y1="140" x2="260" y2="40" marker-end="url(#sgT6)"/></g>
+  <g data-k="ir"><path class="st4" d="M330 246 q-10 -12 0 -24 t0 -24 t0 -24 t0 -24 t0 -24 t0 -24" style="fill:none" marker-end="url(#sgT7)"/><path class="st4" d="M430 246 q-10 -12 0 -24 t0 -24 t0 -24 t0 -24" style="fill:none"/><path class="st4" d="M430 150 L470 226" style="fill:none" marker-end="url(#sgT7)"/></g>
+  <g data-k="co2">${[[380, 128], [520, 132], [250, 132], [470, 124]].map(([x, y]) => `<circle class="fl-k" cx="${x}" cy="${y}" r="5"/><circle style="fill:#ef4444" cx="${x - 9}" cy="${y}" r="4"/><circle style="fill:#ef4444" cx="${x + 9}" cy="${y}" r="4"/>`).join("")}</g>
+  <defs>${sag2("sgT6", "mk4")}${sag2("sgT7", "mk4")}</defs></svg>`;
+
 })();

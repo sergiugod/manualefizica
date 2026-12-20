@@ -669,5 +669,353 @@ function laborator(el, extra, id) {
 S.lab1 = (el, extra) => laborator(el, extra, "lab1");
 S.lab2 = (el, extra) => laborator(el, extra, "lab2");
 
+
+/* ====================== Capitolul II. Fenomene termice ====================== */
+const CALD = "#ff8a4c", RECE = "#4cc3ff";
+/* Grafic simplu: axe, gradații și etichete; întoarce funcțiile de conversie */
+function axe(x, C, o) {
+  const { x0, y0, w, h, xmin, xmax, ymin, ymax, xp, yp, xl, yl, xf, yf } = o;
+  const X = (v) => x0 + (v - xmin) / (xmax - xmin) * w, Y = (v) => y0 + h - (v - ymin) / (ymax - ymin) * h;
+  x.strokeStyle = C.line; x.lineWidth = 1;
+  for (let v = ymin; v <= ymax + 1e-9; v += yp) { linie(x, x0, Y(v), x0 + w, Y(v), C.line); text(x, (yf || ((u) => fmt(u, 0)))(v), x0 - 6, Y(v) + 4, C.muted, "right", "500 11px Inter, sans-serif"); }
+  for (let v = xmin; v <= xmax + 1e-9; v += xp) { linie(x, X(v), y0, X(v), y0 + h, C.line); text(x, (xf || ((u) => fmt(u, 0)))(v), X(v), y0 + h + 15, C.muted, "center", "500 11px Inter, sans-serif"); }
+  linie(x, x0, y0 + h, x0 + w, y0 + h, C.ink, 1.5); linie(x, x0, y0, x0, y0 + h, C.ink, 1.5);
+  text(x, xl, x0 + w, y0 + h + 30, C.ink, "right", "600 12px Inter, sans-serif");
+  text(x, yl, x0, y0 - 8, C.ink, "left", "600 12px Inter, sans-serif");
+  return { X, Y };
+}
+/* Termometru desenat: tub, rezervor și coloană până la temperatura t */
+function termometru(x, C, cx, top, bot, t, tmin, tmax, col) {
+  x.strokeStyle = C.ink; x.lineWidth = 2;
+  x.beginPath(); x.roundRect ? x.roundRect(cx - 7, top, 14, bot - top, 7) : x.rect(cx - 7, top, 14, bot - top); x.stroke();
+  disc(x, cx, bot + 6, 11, col);
+  const y = bot - (Math.max(tmin, Math.min(tmax, t)) - tmin) / (tmax - tmin) * (bot - top - 8);
+  x.fillStyle = col; x.fillRect(cx - 3, y, 6, bot - y + 4);
+}
+const culT = (t) => t <= 30 ? `hsl(${Math.round(205 - t)},85%,58%)` : `hsl(${Math.round(50 - 40 * Math.min(1, (t - 30) / 60))},90%,58%)`;   // rece: albastru, călduță: galben, fierbinte: portocaliu
+const mare = (v, u) => Math.abs(v) >= 1e6 ? fmt(v / 1e6, 2) + " M" + u : Math.abs(v) >= 1e3 ? fmt(v / 1e3, 1) + " k" + u : fmt(v, 0) + " " + u;
+
+/* ---------- Mișcarea moleculelor și temperatura (tema 2.1) ---------- */
+S.molecule = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: mișcarea moleculelor și temperatura");
+  indemn(box, "Schimbă temperatura și urmărește cât de repede se mișcă moleculele. Bifează „Două gaze” ca să vezi difuziunea.");
+  const P = panza(box, 640, 300, "Molecule care se mișcă haotic într-un vas");
+  const ctl = controale(box, `<label>Temperatura <input type="range" min="-150" max="300" step="10" value="20" data-k="t"></label>
+    <label><input type="checkbox" data-k="d"> Două gaze (difuziunea)</label><button class="btn alt" data-k="r">Reia</button>`);
+  const R = afisaj(box, [["t", "Temperatura t"], ["T", "Temperatura absolută T"], ["v", "Viteza moleculelor față de 0 °C"]]);
+  let mol = [], tC = 20, dif = false;
+  const reia = () => {
+    mol = [];
+    for (let i = 0; i < 70; i++) {
+      const a = i < 35 || !dif ? 0 : 1, x0 = dif ? (a ? 330 : 30) + Math.random() * 270 : 30 + Math.random() * 570;
+      mol.push({ x: x0, y: 40 + Math.random() * 230, u: Math.random() * PI2, f: 0.55 + Math.random() * 0.9, a });
+    }
+  };
+  reia();
+  ctl.querySelector('[data-k="t"]').oninput = (e) => { tC = +e.target.value; };
+  ctl.querySelector('[data-k="d"]').onchange = (e) => { dif = e.target.checked; reia(); };
+  ctl.querySelector('[data-k="r"]').onclick = reia;
+  return bucla(P.c, (dt) => {
+    const k = Math.sqrt((tC + 273.15) / 273.15), x = P.x; x.clearRect(0, 0, 640, 300);
+    x.strokeStyle = C.ink; x.lineWidth = 2; x.strokeRect(16, 26, 600, 258);
+    mol.forEach((p) => {
+      p.u += (Math.random() - 0.5) * 1.6 * dt * 4;
+      const v = 80 * k * p.f; p.x += v * Math.cos(p.u) * dt; p.y += v * Math.sin(p.u) * dt;
+      if (p.x < 24) { p.x = 24; p.u = Math.PI - p.u; } if (p.x > 608) { p.x = 608; p.u = Math.PI - p.u; }
+      if (p.y < 34) { p.y = 34; p.u = -p.u; } if (p.y > 276) { p.y = 276; p.u = -p.u; }
+      disc(x, p.x, p.y, 6, p.a ? C.acc : C.sky);
+    });
+    text(x, "t = " + fmt(tC, 0) + " °C", 20, 18, C.ink);
+    R.t.textContent = fmt(tC, 0) + " °C"; R.T.textContent = fmt(tC + 273.15, 2) + " K"; R.v.textContent = fmt(k, 2) + " ×";
+  });
+};
+
+/* ---------- Încălzirea diferitelor substanțe (tema 2.2) ---------- */
+S.incalzire = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: încălzirea substanțelor cu același încălzitor (P = 500 W)");
+  indemn(box, "Alege substanța și masa, apoi apasă Pornește. Curbele rămân pe grafic, ca să compari substanțele.");
+  const SUB = [["apă", 4200], ["ulei de floarea-soarelui", 1700], ["aluminiu", 920], ["oțel", 500], ["fier", 460], ["cupru", 380], ["plumb", 140]];
+  const P = panza(box, 640, 300, "Corp încălzit și graficul temperaturii în funcție de timp");
+  const ctl = controale(box, `<label>Substanța <select data-k="s">${SUB.map(([n, c], i) => `<option value="${i}">${n} (c = ${c})</option>`).join("")}</select></label>
+    <label>Masa <input type="range" min="0.2" max="2" step="0.1" value="1" data-k="m"></label>
+    <button class="btn primary" data-k="p">Pornește</button><button class="btn alt" data-k="r">Șterge graficul</button>`);
+  const R = afisaj(box, [["m", "Masa m"], ["tau", "Timpul τ"], ["Q", "Căldura primită Q"], ["dt", "Δt"], ["t", "Temperatura t"]]);
+  const T0 = 20, PW = 500, TMAX = 300;
+  let s = 0, m = 1, tau = 0, merge = false, curbe = [], cur = [];
+  const temp = () => Math.min(100, T0 + PW * tau / (SUB[s][1] * m));
+  const bP = ctl.querySelector('[data-k="p"]');
+  const nou = () => { if (cur.length > 1) curbe.push({ s, m, pts: cur }); cur = []; tau = 0; merge = false; bP.textContent = "Pornește"; };
+  ctl.querySelector('[data-k="s"]').onchange = (e) => { nou(); s = +e.target.value; };
+  ctl.querySelector('[data-k="m"]').oninput = (e) => { nou(); m = +e.target.value; };
+  bP.onclick = () => { if (temp() >= 100 || tau >= TMAX) nou(); merge = !merge; bP.textContent = merge ? "Pauză" : "Pornește"; };
+  ctl.querySelector('[data-k="r"]').onclick = () => { curbe = []; cur = []; tau = 0; merge = false; bP.textContent = "Pornește"; };
+  return bucla(P.c, (dt) => {
+    if (merge) { tau = Math.min(TMAX, tau + dt * 20); cur.push([tau, temp()]); if (temp() >= 100 || tau >= TMAX) { merge = false; bP.textContent = "Pornește"; } }
+    const x = P.x; x.clearRect(0, 0, 640, 300); const t = temp();
+    /* vasul cu corpul și încălzitorul */
+    x.fillStyle = "rgba(255,255,255,.06)"; x.fillRect(40, 120, 120, 110);
+    const col = culT(t);
+    x.fillStyle = col; x.globalAlpha = 0.85; x.fillRect(48, 150 + (1 - m / 2) * 40, 104, 74 - (1 - m / 2) * 40); x.globalAlpha = 1;
+    x.strokeStyle = C.ink; x.lineWidth = 2; x.strokeRect(40, 120, 120, 110);
+    x.fillStyle = C.bad; x.fillRect(30, 236, 140, 12); text(x, "încălzitor 500 W", 100, 288, C.muted, "center", "500 12px Inter, sans-serif");
+    if (merge) for (let i = 0; i < 5; i++) { const yy = 254 + 6 * Math.sin(performance.now() / 150 + i); linie(x, 44 + i * 28, yy, 56 + i * 28, yy + 6, CALD, 2); }
+    termometru(x, C, 190, 70, 220, t, 0, 100, CALD);
+    text(x, fmt(t, 1) + " °C", 190, 56, C.ink, "center");
+    text(x, SUB[s][0], 100, 108, C.ink, "center", "600 13px Inter, sans-serif");
+    /* graficul */
+    const { X, Y } = axe(x, C, { x0: 270, y0: 30, w: 340, h: 220, xmin: 0, xmax: TMAX, ymin: 20, ymax: 100, xp: 60, yp: 20, xl: "τ, s", yl: "t, °C" });
+    const traseu = (pts, cl, g) => { x.strokeStyle = cl; x.lineWidth = g; x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(X(a), Y(b)) : x.moveTo(X(a), Y(b))); x.stroke(); };
+    curbe.forEach((c, i) => { traseu(c.pts, ["#8ea3c4", "#5fe39a", "#c39bff", "#ffd36b", "#ff8f80"][i % 5], 2); const [a, b] = c.pts[c.pts.length - 1]; text(x, SUB[c.s][0].split(" ")[0] + ", " + fmt(c.m, 1) + " kg", Math.min(X(a) + 4, 560), Y(b) - 4, C.muted, "left", "500 11px Inter, sans-serif"); });
+    if (cur.length > 1) traseu(cur, C.acc, 3);
+    R.m.textContent = fmt(m, 1) + " kg"; R.tau.textContent = fmt(tau, 0) + " s"; R.Q.textContent = mare(PW * tau, "J");
+    R.dt.textContent = fmt(t - T0, 1) + " °C"; R.t.textContent = fmt(t, 1) + " °C";
+  });
+};
+
+/* ---------- Amestecul apei calde cu apa rece (tema 2.2) ---------- */
+S.amestec = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: amestecul apei calde cu apa rece (fără pierderi)");
+  indemn(box, "Alege masele și temperaturile, apoi apasă Amestecă. Urmărește cum se stabilește echilibrul termic.");
+  const P = panza(box, 640, 290, "Două cantități de apă care ajung la echilibru termic");
+  const ctl = controale(box, `<label>m<sub>1</sub> (caldă) <input type="range" min="0.1" max="2" step="0.1" value="1" data-k="m1"></label>
+    <label>t<sub>1</sub> <input type="range" min="40" max="100" step="5" value="80" data-k="t1"></label>
+    <label>m<sub>2</sub> (rece) <input type="range" min="0.1" max="2" step="0.1" value="1" data-k="m2"></label>
+    <label>t<sub>2</sub> <input type="range" min="0" max="35" step="5" value="20" data-k="t2"></label>
+    <button class="btn primary" data-k="a">Amestecă</button>`);
+  const R = afisaj(box, [["d", "Datele"], ["tf", "Temperatura de echilibru t"], ["qc", "Căldura cedată de apa caldă"], ["qp", "Căldura primită de apa rece"]]);
+  const v = { m1: 1, t1: 80, m2: 1, t2: 20 }; let tau = -1, a = 80, b = 20;
+  const tf = () => (v.m1 * v.t1 + v.m2 * v.t2) / (v.m1 + v.m2);
+  ["m1", "t1", "m2", "t2"].forEach((k) => ctl.querySelector(`[data-k="${k}"]`).oninput = (e) => { v[k] = +e.target.value; tau = -1; });
+  ctl.querySelector('[data-k="a"]').onclick = () => { tau = 0; };
+  return bucla(P.c, (dt) => {
+    const T = tf();
+    if (tau >= 0) tau = Math.min(8, tau + dt);
+    const e = tau < 0 ? 1 : Math.exp(-tau * 0.7); a = T + (v.t1 - T) * e; b = T + (v.t2 - T) * e;
+    const x = P.x; x.clearRect(0, 0, 640, 290);
+    const vas = (cx, mm, t, cl, et) => {
+      const h = 30 + mm * 45; x.fillStyle = cl; x.globalAlpha = 0.75; x.fillRect(cx - 50, 240 - h, 100, h); x.globalAlpha = 1;
+      x.strokeStyle = C.ink; x.lineWidth = 2; x.beginPath(); x.moveTo(cx - 54, 130); x.lineTo(cx - 54, 244); x.lineTo(cx + 54, 244); x.lineTo(cx + 54, 130); x.stroke();
+      termometru(x, C, cx + 30, 96, 226, t, 0, 100, cl); text(x, fmt(t, 1) + " °C", cx, 118, C.ink, "center");
+      text(x, et, cx, 268, C.muted, "center", "500 12px Inter, sans-serif");
+    };
+    const amest = tau >= 0;
+    const ca = culT;
+    vas(90, v.m1, a, ca(a), amest ? "apa caldă cedează căldură" : "apa caldă");
+    vas(270, v.m2, b, ca(b), amest ? "apa rece primește căldură" : "apa rece");
+    if (amest && tau < 7.5) { x.fillStyle = CALD; x.beginPath(); x.moveTo(212, 190); x.lineTo(196, 181); x.lineTo(196, 199); x.fill(); linie(x, 150, 190, 198, 190, CALD, 4); text(x, "Q", 180, 176, CALD, "center"); }
+    const { X, Y } = axe(x, C, { x0: 410, y0: 30, w: 210, h: 200, xmin: 0, xmax: 8, ymin: 0, ymax: 100, xp: 2, yp: 20, xl: "timp", yl: "t, °C", xf: () => "" });
+    linie(x, X(0), Y(T), X(8), Y(T), C.ok, 1.5, true); text(x, "t = " + fmt(T, 1) + " °C", X(8), Y(T) - 6, C.ok, "right", "600 12px Inter, sans-serif");
+    if (amest) {
+      [[v.t1, CALD], [v.t2, RECE]].forEach(([t0, cl]) => { x.strokeStyle = cl; x.lineWidth = 3; x.beginPath(); for (let s = 0; s <= tau; s += 0.1) { const y = T + (t0 - T) * Math.exp(-s * 0.7); s ? x.lineTo(X(s), Y(y)) : x.moveTo(X(s), Y(y)); } x.stroke(); });
+    }
+    R.d.innerHTML = `${fmt(v.m1, 1)} kg la ${fmt(v.t1, 0)} °C + ${fmt(v.m2, 1)} kg la ${fmt(v.t2, 0)} °C`;
+    R.tf.textContent = fmt(T, 1) + " °C";
+    R.qc.textContent = mare(4200 * v.m1 * (v.t1 - T), "J"); R.qp.textContent = mare(4200 * v.m2 * (T - v.t2), "J");
+  });
+};
+
+/* ---------- Gheața se încălzește, se topește și apa fierbe (tema 2.3) ---------- */
+S.gheata = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: de la gheață la vapori (m = 0,5 kg, gheața luată la −20 °C)");
+  indemn(box, "Apasă Pornește și urmărește graficul. Pe porțiunile orizontale temperatura nu se schimbă, deși corpul primește căldură.");
+  const P = panza(box, 640, 300, "Graficul temperaturii gheții care se topește și al apei care fierbe");
+  const ctl = controale(box, `<button class="btn primary" data-k="p">Pornește</button><button class="btn alt" data-k="r">Reia</button>
+    <label>Viteza <input type="range" min="1" max="6" step="1" value="3" data-k="v"></label>`);
+  const R = afisaj(box, [["st", "Ce se întâmplă"], ["t", "Temperatura t"], ["Q", "Căldura primită Q"]]);
+  const m = 0.5, Q1 = 2100 * m * 20, Q2 = 3.3e5 * m, Q3 = 4200 * m * 100, Q4 = 2.3e6 * m;
+  const L = [Q1, Q1 + Q2, Q1 + Q2 + Q3, Q1 + Q2 + Q3 + Q4], QT = L[3];
+  let Q = 0, merge = false, vit = 3;
+  const bP = ctl.querySelector('[data-k="p"]');
+  bP.onclick = () => { if (Q >= QT) Q = 0; merge = !merge; bP.textContent = merge ? "Pauză" : "Pornește"; };
+  ctl.querySelector('[data-k="r"]').onclick = () => { Q = 0; merge = false; bP.textContent = "Pornește"; };
+  ctl.querySelector('[data-k="v"]').oninput = (e) => { vit = +e.target.value; };
+  const stare = (q) => q < L[0] ? [-20 + q / (2100 * m), "gheața se încălzește", 0] : q < L[1] ? [0, "gheața se topește (0 °C)", (q - L[0]) / Q2] :
+    q < L[2] ? [(q - L[1]) / (4200 * m), "apa se încălzește", 1] : q < L[3] ? [100, "apa fierbe (100 °C)", 1] : [100, "toată apa s-a transformat în vapori", 1];
+  return bucla(P.c, (dt) => {
+    if (merge) { Q = Math.min(QT, Q + dt * vit * 60000); if (Q >= QT) { merge = false; bP.textContent = "Pornește"; } }
+    const [t, nume, topit] = stare(Q), x = P.x; x.clearRect(0, 0, 640, 300);
+    /* vasul */
+    const vap = Q > L[2] ? (Q - L[2]) / Q4 : 0, nivel = 70 * (1 - vap);
+    x.fillStyle = "rgba(90,209,239,.55)"; if (topit > 0) x.fillRect(42, 230 - nivel * Math.min(1, topit + 0.15), 116, nivel * Math.min(1, topit + 0.15));
+    if (topit < 1) { const s = 60 * Math.cbrt(1 - topit); x.fillStyle = "rgba(220,240,255,.9)"; x.fillRect(100 - s / 2, 230 - s, s, s); }
+    if (Q > L[2] && Q < L[3]) for (let i = 0; i < 8; i++) { const yy = 225 - ((performance.now() / 12 + i * 37) % Math.max(10, nivel)); disc(x, 52 + i * 13, yy, 3, "rgba(255,255,255,.7)"); }
+    if (vap > 0) for (let i = 0; i < 6; i++) { x.strokeStyle = "rgba(200,215,240,.5)"; x.lineWidth = 3; x.beginPath(); const x0 = 60 + i * 16, y0 = 150 - nivel * 0.2; x.moveTo(x0, y0); x.quadraticCurveTo(x0 + 10, y0 - 25, x0, y0 - 50 - 10 * Math.sin(performance.now() / 300 + i)); x.stroke(); }
+    x.strokeStyle = C.ink; x.lineWidth = 2; x.beginPath(); x.moveTo(38, 120); x.lineTo(38, 234); x.lineTo(162, 234); x.lineTo(162, 120); x.stroke();
+    x.fillStyle = merge ? C.bad : "rgba(255,143,128,.35)"; x.fillRect(30, 240, 140, 10);
+    text(x, fmt(t, 1) + " °C", 100, 280, C.ink, "center");
+    /* graficul t(Q) */
+    const { X, Y } = axe(x, C, { x0: 240, y0: 30, w: 370, h: 210, xmin: 0, xmax: 1.6, ymin: -20, ymax: 120, xp: 0.2, yp: 20, xl: "Q, MJ", yl: "t, °C", xf: (u) => fmt(u, 1) });
+    const pts = [[0, -20], [L[0], 0], [L[1], 0], [L[2], 100], [L[3], 100]];
+    x.strokeStyle = C.line; x.lineWidth = 2; x.setLineDash([4, 4]); x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(X(a / 1e6), Y(b)) : x.moveTo(X(a / 1e6), Y(b))); x.stroke(); x.setLineDash([]);
+    x.strokeStyle = C.acc; x.lineWidth = 3; x.beginPath(); x.moveTo(X(0), Y(-20));
+    pts.slice(1).forEach(([a, b], i) => { const [pa, pb] = pts[i]; if (Q >= a) x.lineTo(X(a / 1e6), Y(b)); else if (Q > pa) x.lineTo(X(Q / 1e6), Y(pb + (b - pb) * (Q - pa) / (a - pa))); });
+    x.stroke();
+    [["AB", 0, 16, 4], ["BC", 1, 0, -8], ["CD", 2, -16, 0], ["DE", 3, 0, -8]].forEach(([n, k, dx, dy]) => { const a = pts[k], b = pts[k + 1]; text(x, n, X((a[0] + b[0]) / 2e6) + dx, Y((a[1] + b[1]) / 2) + dy, C.muted, "center", "600 11px Inter, sans-serif"); });
+    R.st.textContent = nume; R.t.textContent = fmt(t, 1) + " °C"; R.Q.textContent = mare(Q, "J");
+  });
+};
+
+/* ---------- Arderea combustibililor (tema 2.4) ---------- */
+S.ardere = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: căldura degajată la arderea combustibililor");
+  indemn(box, "Alege combustibilul, masa lui și randamentul sobei. Graficul compară căldura degajată de aceeași masă din fiecare combustibil.");
+  const FU = [["lemn uscat", 1.0], ["turbă", 1.4], ["alcool", 2.7], ["cărbune de pământ", 2.7], ["cărbune de lemn", 3.4], ["motorină", 4.2], ["gaz natural", 4.4], ["benzină", 4.6]];
+  const P = panza(box, 640, 300, "Căldura degajată la arderea a diferiți combustibili");
+  const ctl = controale(box, `<label>Combustibilul <select data-k="f">${FU.map(([n], i) => `<option value="${i}">${n}</option>`).join("")}</select></label>
+    <label>Masa <input type="range" min="0.1" max="5" step="0.1" value="1" data-k="m"></label>
+    <label>Randamentul sobei <input type="range" min="10" max="90" step="5" value="50" data-k="e"></label>`);
+  const R = afisaj(box, [["q", "Puterea calorică q"], ["m", "Masa m"], ["Q", "Căldura degajată Q = q · m"], ["Qu", "Căldura utilă"], ["ma", "Apă încălzită de la 20 °C la 100 °C"]]);
+  let f = 0, m = 1, e = 50;
+  ctl.querySelector('[data-k="f"]').onchange = (ev) => { f = +ev.target.value; };
+  ctl.querySelector('[data-k="m"]').oninput = (ev) => { m = +ev.target.value; };
+  ctl.querySelector('[data-k="e"]').oninput = (ev) => { e = +ev.target.value; };
+  return bucla(P.c, () => {
+    const x = P.x, now = performance.now() / 1000; x.clearRect(0, 0, 640, 300);
+    /* flacăra */
+    const hF = 40 + 25 * Math.sqrt(m) * FU[f][1] / 4.6;
+    for (let i = 0; i < 3; i++) {
+      const w = 38 - i * 11, h = hF * (1 - i * 0.25) * (1 + 0.08 * Math.sin(now * 9 + i)), cl = ["#ff6a3d", "#ffa94d", "#ffe27a"][i];
+      x.fillStyle = cl; x.beginPath(); x.moveTo(90 - w, 220); x.quadraticCurveTo(90 - w, 220 - h * 0.6, 90 + 4 * Math.sin(now * 7), 220 - h); x.quadraticCurveTo(90 + w, 220 - h * 0.6, 90 + w, 220); x.closePath(); x.fill();
+    }
+    x.fillStyle = "#6b4a2e"; x.fillRect(40, 222, 100, 14);
+    text(x, FU[f][0] + ", " + fmt(m, 1) + " kg", 90, 262, C.ink, "center", "600 13px Inter, sans-serif");
+    /* bare */
+    const Qs = FU.map(([, q]) => q * 1e7 * m), Qm = 4.6e7 * 5;
+    text(x, "Q, MJ (aceeași masă, " + fmt(m, 1) + " kg)", 200, 24, C.ink, "left", "600 12px Inter, sans-serif");
+    FU.forEach(([n], i) => {
+      const y = 40 + i * 30, w = 300 * Qs[i] / Qm, sel = i === f;
+      text(x, n, 330, y + 14, sel ? C.ink : C.muted, "right", (sel ? "700" : "500") + " 12px Inter, sans-serif");
+      x.fillStyle = sel ? C.acc : "rgba(142,163,196,.45)"; x.fillRect(338, y, Math.max(2, w), 20);
+      if (sel) { x.fillStyle = C.ok; x.fillRect(338, y + 22, Math.max(2, w * e / 100), 4); }
+      text(x, fmt(Qs[i] / 1e6, 0), 344 + w, y + 14, sel ? C.ink : C.muted, "left", "500 11px Inter, sans-serif");
+    });
+    const Q = Qs[f], Qu = Q * e / 100;
+    R.q.innerHTML = fmt(FU[f][1], 1) + "·10<sup>7</sup> J/kg"; R.m.textContent = fmt(m, 1) + " kg";
+    R.Q.textContent = mare(Q, "J"); R.Qu.textContent = mare(Qu, "J") + " (" + e + " %)"; R.ma.textContent = fmt(Qu / (4200 * 80), 1) + " kg";
+  });
+};
+
+/* ---------- Motorul în patru timpi (tema 2.5) ---------- */
+S.motor = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: motorul cu ardere internă în patru timpi");
+  indemn(box, "Pornește motorul sau treci pas cu pas prin cei patru timpi. Urmărește pistonul și cele două supape.");
+  const P = panza(box, 640, 320, "Cilindrul unui motor cu ardere internă în patru timpi");
+  const ctl = controale(box, `<button class="btn primary" data-k="p">Pornește</button><button class="btn alt" data-k="s">Timpul următor</button>
+    <label>Viteza <input type="range" min="0.2" max="2" step="0.1" value="0.6" data-k="v"></label>`);
+  const R = afisaj(box, [["t", "Timpul"], ["p", "Pistonul"], ["a", "Supapa A (admisie)"], ["b", "Supapa B (evacuare)"]]);
+  const TIMPI = [["I. Admisia", "coboară", "deschisă", "închisă"], ["II. Compresiunea", "urcă", "închisă", "închisă"],
+    ["III. Aprinderea și destinderea", "coboară", "închisă", "închisă"], ["IV. Evacuarea", "urcă", "închisă", "deschisă"]];
+  let fi = 0.01, merge = false, vit = 0.6, tinta = null;
+  const bP = ctl.querySelector('[data-k="p"]');
+  bP.onclick = () => { merge = !merge; tinta = null; bP.textContent = merge ? "Pauză" : "Pornește"; };
+  ctl.querySelector('[data-k="s"]').onclick = () => { merge = false; bP.textContent = "Pornește"; tinta = (Math.floor(fi / Math.PI) + 1) * Math.PI + 0.01; };
+  ctl.querySelector('[data-k="v"]').oninput = (e) => { vit = +e.target.value; };
+  return bucla(P.c, (dt) => {
+    if (merge) fi += dt * vit * PI2; else if (tinta !== null) { fi = Math.min(tinta, fi + dt * 2 * PI2); if (fi >= tinta) tinta = null; }
+    if (fi >= 2 * PI2) { fi -= 2 * PI2; if (tinta !== null) tinta -= 2 * PI2; }
+    const k = Math.min(3, Math.floor(fi / Math.PI)), fz = (fi % Math.PI) / Math.PI, x = P.x; x.clearRect(0, 0, 640, 320);
+    /* manivela: unghiul 0 = piston sus */
+    const cx = 200, cy = 262, r = 34, Lb = 110, ang = fi;
+    const px = cx + r * Math.sin(ang), py = cy - r * Math.cos(ang), yP = py - Math.sqrt(Lb * Lb - (px - cx) * (px - cx));
+    const top = 84, xs = 150, xd = 250;
+    /* gazul din cilindru */
+    const gaz = [ "rgba(90,209,239,.35)", "rgba(90,209,239,.6)", fz < 0.15 ? "rgba(255,226,122,.95)" : `rgba(255,${Math.round(140 + 60 * fz)},77,${0.85 - 0.5 * fz})`, "rgba(160,170,190,.45)"][k];
+    x.fillStyle = gaz; x.fillRect(xs, top, xd - xs, yP - 14 - top);
+    /* pereții cilindrului */
+    x.fillStyle = "#3a4f72"; x.fillRect(xs - 14, top - 10, 14, 200); x.fillRect(xd, top - 10, 14, 200); x.fillRect(xs - 14, top - 24, 128, 14);
+    /* supapele */
+    const sA = k === 0 ? 10 * Math.sin(fz * Math.PI) + 2 : 0, sB = k === 3 ? 10 * Math.sin(fz * Math.PI) + 2 : 0;
+    const supapa = (x0, s, cl, et) => { linie(x, x0, top - 50, x0, top - 10 + s, C.ink, 3); x.fillStyle = cl; x.fillRect(x0 - 14, top - 12 + s, 28, 6); text(x, et, x0, top - 56, C.ink, "center", "700 13px Inter, sans-serif"); };
+    supapa(170, sA, sA > 0 ? C.ok : C.muted, "A"); supapa(230, sB, sB > 0 ? C.ok : C.muted, "B");
+    if (sA > 0) for (let i = 0; i < 3; i++) { const yy = top - 30 + ((performance.now() / 8 + i * 12) % 40); disc(x, 160 + i * 6, yy, 2.5, C.sky); }
+    if (sB > 0) for (let i = 0; i < 3; i++) { const yy = top - ((performance.now() / 8 + i * 12) % 40); disc(x, 236 + i * 6, yy, 2.5, "#b9c2d4"); }
+    /* bujia */
+    linie(x, 200, top - 40, 200, top - 10, C.muted, 4);
+    if (k === 2 && fz < 0.12) for (let i = 0; i < 6; i++) { const u = i * Math.PI / 3; linie(x, 200, top - 6, 200 + 12 * Math.cos(u), top - 6 + 12 * Math.sin(u), "#ffe27a", 2); }
+    /* pistonul, biela, manivela */
+    x.fillStyle = "#9fb3d1"; x.fillRect(xs + 2, yP - 14, xd - xs - 4, 30);
+    linie(x, cx, yP + 4, px, py, C.ink, 6); x.strokeStyle = C.line; x.lineWidth = 2; x.beginPath(); x.arc(cx, cy, r, 0, PI2); x.stroke();
+    linie(x, cx, cy, px, py, C.acc, 6); disc(x, cx, cy, 6, C.ink); disc(x, px, py, 5, C.acc);
+    if (k === 2) { x.fillStyle = C.ok; x.beginPath(); x.moveTo(200, yP - 18); x.lineTo(190, yP - 32); x.lineTo(210, yP - 32); x.fill(); linie(x, 200, yP - 30, 200, yP - 52, C.ok, 4); }
+    /* diagrama timpilor */
+    TIMPI.forEach(([n], i) => {
+      const y = 50 + i * 58, on = i === k;
+      x.fillStyle = on ? "rgba(255,154,77,.18)" : "rgba(255,255,255,.04)"; x.fillRect(340, y, 280, 46);
+      x.strokeStyle = on ? C.acc : C.line; x.lineWidth = on ? 2 : 1; x.strokeRect(340, y, 280, 46);
+      text(x, n, 354, y + 20, on ? C.ink : C.muted, "left", (on ? "700" : "500") + " 13px Inter, sans-serif");
+      text(x, ["intră amestecul", "amestecul se comprimă", "gazele efectuează lucru", "ies gazele arse"][i], 354, y + 38, C.muted, "left", "500 11px Inter, sans-serif");
+      if (on) { x.fillStyle = C.acc; x.fillRect(340, y + 44, 280 * fz, 3); }
+    });
+    R.t.textContent = TIMPI[k][0]; R.p.textContent = TIMPI[k][1]; R.a.textContent = TIMPI[k][2]; R.b.textContent = TIMPI[k][3];
+  });
+};
+
+/* ---------- Combustibilul consumat de un automobil (tema 2.6) ---------- */
+S.consum = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: ce consumă și ce degajă un automobil la o călătorie");
+  indemn(box, "Alege distanța, consumul și randamentul motorului. Vezi câtă căldură devine lucru util, câtă se pierde și cât CO₂ ajunge în aer.");
+  const CB = { b: ["benzină", 0.71, 4.6e7, 3.1], m: ["motorină", 0.84, 4.2e7, 3.2] };
+  const P = panza(box, 640, 260, "Bilanțul energetic al unei călătorii cu automobilul");
+  const ctl = controale(box, `<label>Combustibilul <select data-k="c"><option value="b">benzină</option><option value="m">motorină</option></select></label>
+    <label>Distanța <input type="range" min="10" max="500" step="10" value="100" data-k="d"></label>
+    <label>Consumul, L la 100 km <input type="range" min="4" max="15" step="0.5" value="7" data-k="k"></label>
+    <label>Randamentul motorului <input type="range" min="15" max="45" step="1" value="25" data-k="e"></label>`);
+  const R = afisaj(box, [["d", "Distanța"], ["V", "Volumul combustibilului"], ["m", "Masa combustibilului"], ["Q", "Căldura degajată"], ["L", "Lucrul util"], ["co", "CO₂ eliminat (aprox.)"]]);
+  const v = { c: "b", d: 100, k: 7, e: 25 };
+  ["d", "k", "e"].forEach((k) => ctl.querySelector(`[data-k="${k}"]`).oninput = (ev) => { v[k] = +ev.target.value; });
+  ctl.querySelector('[data-k="c"]').onchange = (ev) => { v.c = ev.target.value; };
+  return bucla(P.c, () => {
+    const [n, rho, q, co2] = CB[v.c], V = v.d * v.k / 100, m = rho * V, Q = q * m, L = Q * v.e / 100;
+    const x = P.x; x.clearRect(0, 0, 640, 260);
+    text(x, "Căldura degajată la arderea a " + fmt(m, 1) + " kg de " + n, 20, 30, C.ink, "left", "600 13px Inter, sans-serif");
+    const W = 600, wL = W * v.e / 100;
+    x.fillStyle = C.ok; x.fillRect(20, 46, wL, 44); x.fillStyle = C.bad; x.fillRect(20 + wL, 46, W - wL, 44);
+    text(x, "lucru util " + v.e + " %", 28, 74, "#0b1a38", "left", "700 13px Inter, sans-serif");
+    text(x, "căldură pierdută " + (100 - v.e) + " %", 612, 74, "#0b1a38", "right", "700 13px Inter, sans-serif");
+    text(x, mare(L, "J"), 20 + wL / 2, 110, C.ok, "center", "600 12px Inter, sans-serif");
+    text(x, mare(Q - L, "J"), 20 + wL + (W - wL) / 2, 110, C.bad, "center", "600 12px Inter, sans-serif");
+    /* CO2: bule proporționale */
+    const kg = co2 * m; text(x, "CO₂ eliminat: circa " + fmt(kg, 0) + " kg", 20, 150, C.ink, "left", "600 13px Inter, sans-serif");
+    const nb = Math.min(60, Math.round(kg / 5));
+    for (let i = 0; i < nb; i++) disc(x, 30 + (i % 30) * 20, 175 + Math.floor(i / 30) * 22, 8, "rgba(160,170,190,.6)");
+    text(x, "o bulă ≈ 5 kg de CO₂", 620, 245, C.muted, "right", "500 11px Inter, sans-serif");
+    R.d.textContent = fmt(v.d, 0) + " km"; R.V.textContent = fmt(V, 1) + " L"; R.m.textContent = fmt(m, 1) + " kg";
+    R.Q.textContent = mare(Q, "J"); R.L.textContent = mare(L, "J") + " (" + v.e + " %)"; R.co.textContent = fmt(kg, 0) + " kg";
+  });
+};
+
+/* ---------- Desene pentru cardurile temelor capitolului II ---------- */
+const artaC1 = S.arta;
+S.arta = (c, tip, k) => {
+  const r = artaC1(c, tip, k);
+  if (!["molecule", "caldura", "topire", "ardere", "motor", "sera"].includes(tip)) return r;
+  const x = c.getContext("2d"), alb = "rgba(232,240,255,.92)", sl = "rgba(232,240,255,.3)", cy = "#7ee0f5", or = "#ffb066";
+  if (tip === "molecule") {
+    x.strokeStyle = sl; x.lineWidth = 2; x.strokeRect(70, 30, 180, 120);
+    [[100, 60], [150, 110], [200, 70], [120, 125], [225, 120], [175, 50], [95, 95]].forEach(([a, b], i) => { disc(x, a, b, 9, i % 2 ? cy : or); linie(x, a, b, a + 18 * Math.cos(i * 1.7), b + 18 * Math.sin(i * 1.7), sl, 2); });
+  } else if (tip === "caldura") {
+    x.fillStyle = "rgba(255,138,76,.75)"; x.fillRect(50, 70, 80, 70); x.fillStyle = "rgba(76,195,255,.75)"; x.fillRect(190, 70, 80, 70);
+    linie(x, 136, 105, 176, 105, or, 4); x.fillStyle = or; x.beginPath(); x.moveTo(186, 105); x.lineTo(172, 96); x.lineTo(172, 114); x.fill();
+    text(x, "Q", 158, 92, or, "center", "italic 700 16px 'Times New Roman', serif");
+  } else if (tip === "topire") {
+    x.strokeStyle = sl; x.lineWidth = 2; x.beginPath(); x.moveTo(40, 30); x.lineTo(40, 150); x.lineTo(290, 150); x.stroke();
+    x.strokeStyle = or; x.lineWidth = 3; x.beginPath(); x.moveTo(50, 135); x.lineTo(90, 110); x.lineTo(150, 110); x.lineTo(200, 60); x.lineTo(280, 60); x.stroke();
+    x.fillStyle = "rgba(220,240,255,.9)"; x.fillRect(110, 86, 18, 18); x.fillStyle = "rgba(90,209,239,.6)"; x.fillRect(230, 66, 26, 10);
+  } else if (tip === "ardere") {
+    [["#ff6a3d", 40, 90], ["#ffa94d", 28, 66], ["#ffe27a", 16, 44]].forEach(([cl, w, h]) => { x.fillStyle = cl; x.beginPath(); x.moveTo(160 - w, 140); x.quadraticCurveTo(160 - w, 140 - h * 0.6, 160, 140 - h); x.quadraticCurveTo(160 + w, 140 - h * 0.6, 160 + w, 140); x.fill(); });
+    x.fillStyle = "#6b4a2e"; x.fillRect(110, 142, 100, 12);
+  } else if (tip === "motor") {
+    x.fillStyle = "#3a4f72"; x.fillRect(120, 30, 10, 110); x.fillRect(190, 30, 10, 110); x.fillRect(120, 22, 80, 10);
+    x.fillStyle = "rgba(255,169,77,.7)"; x.fillRect(130, 32, 60, 40); x.fillStyle = "#9fb3d1"; x.fillRect(132, 72, 56, 22);
+    linie(x, 160, 90, 176, 140, alb, 4); x.strokeStyle = sl; x.lineWidth = 2; x.beginPath(); x.arc(160, 148, 18, 0, PI2); x.stroke();
+  } else if (tip === "sera") {
+    disc(x, 50, 40, 20, "#ffe27a");
+    x.strokeStyle = cy; x.lineWidth = 2; x.beginPath(); x.ellipse(160, 200, 190, 120, 0, Math.PI, 0); x.stroke();
+    x.fillStyle = "#3d7a4a"; x.fillRect(0, 160, 320, 20);
+    linie(x, 70, 55, 150, 158, "#ffe27a", 3); linie(x, 170, 158, 210, 100, or, 3, true); linie(x, 210, 100, 240, 158, or, 3, true);
+  }
+  return r;
+};
+
 window.SIMS = S;
 }

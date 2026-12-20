@@ -64,7 +64,7 @@
     "#parere .phint{font-size:13.5px;color:var(--mut);margin:8px 0 12px}" +
     "#parere label{display:block;font-weight:700;font-size:13.5px;margin:10px 0 5px}" +
     "#parere .pstars{display:flex;gap:4px}#parere .pstars button{border:0;background:none;font-size:26px;line-height:1;color:var(--line);cursor:pointer;padding:0 2px}#parere .pstars button.on{color:#f59e0b}" +
-    "#parere .prow{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){#parere .prow{grid-template-columns:1fr}}" +
+    "#parere .pprow{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){#parere .pprow{grid-template-columns:1fr}}" +
     "#parere input,#parere select,#parere textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);font:inherit;padding:10px 12px}" +
     "#parere textarea{min-height:110px;resize:vertical}#parere .pcnt{text-align:right;font-size:12px;color:var(--mut);margin-top:4px}" +
     "#parere .php{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}" +
@@ -83,7 +83,7 @@
     '<h2>💬 ' + t("h") + '</h2><p class="pintro">' + t("intro") + '</p><div class="pgrid">' +
     '<form class="pcard" novalidate><div class="ptype" role="group"></div><p class="phint"></p>' +
     '<label>' + t("ls") + '</label><div class="pstars" role="radiogroup"></div>' +
-    '<div class="prow"><div><label for="pNume">' + t("ln") + '</label><input id="pNume" maxlength="40" autocomplete="off"></div>' +
+    '<div class="pprow"><div><label for="pNume">' + t("ln") + '</label><input id="pNume" maxlength="40" autocomplete="off"></div>' +
     '<div><label for="pRol">' + t("lr") + '</label><select id="pRol"></select></div></div>' +
     (MANUAL ? "" : '<label for="pPag">' + t("lp") + '</label><select id="pPag"></select>') +
     '<label for="pMsg">' + t("lm") + '</label><textarea id="pMsg" maxlength="600"></textarea><div class="pcnt">0/600</div>' +

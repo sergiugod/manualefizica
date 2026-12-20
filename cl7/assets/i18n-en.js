@@ -1088,6 +1088,94 @@ I.exersare.C4 = {
   kwh: (P, t) => `An appliance with a power of ${P} runs for ${t}. Find the energy used, in kilowatt-hours and in megajoules.`
 };
 
+/* Clasa a VII-a, capitolul 5 „Echilibrul de rotație” */
+I.adauga({
+"Pârghiile de ordinul întâi, al doilea și al treilea, cu forța activă și forța rezistentă":"First-, second- and third-class levers with the effort and the load",
+"Brațul forței oblice este perpendiculara coborâtă din punctul de sprijin pe suportul forței":"The arm of a slanted force is the perpendicular from the fulcrum to the line of action of the force",
+"Când pârghia se rotește, capătul brațului lung parcurge o distanță mai mare decât capătul brațului scurt":"When the lever turns, the end of the long arm moves further than the end of the short arm",
+"Scripetele fix schimbă sensul forței; scripetele mobil dă câștig în forță de două ori":"A fixed pulley changes the direction of the force; a movable pulley gives a gain in force of two",
+"La scripetele mobil corpul urcă cu h, iar capătul firului urcă cu 2h":"With a movable pulley the body rises by h and the end of the string rises by 2h",
+"Corp tras uniform pe un plan înclinat neted: forța de greutate, forța de reacțiune normală și forța activă":"A body pulled steadily up a smooth inclined plane: the force of gravity, the normal reaction and the effort",
+"Simulare: echilibrul pârghiei":"Simulation: balancing a lever",
+"Alege câte greutăți atârnă de fiecare parte și trage-le de-a lungul barei. Pârghia stă orizontal când produsul dintre forță și braț este același de ambele părți.":"Choose how many weights hang on each side and drag them along the bar. The lever stays level when force times arm is the same on both sides.",
+"O pârghie cu greutăți atârnate de ambele părți ale punctului de sprijin":"A lever with weights hanging on both sides of the fulcrum",
+"Stânga":"Left",
+"Dreapta":"Right",
+"Stânga: F · b":"Left: F · b",
+"Dreapta: F · b":"Right: F · b",
+"Starea pârghiei":"State of the lever",
+"în echilibru":"in balance",
+"se rotește spre stânga":"turns to the left",
+"se rotește spre dreapta":"turns to the right",
+"Simulare: scripetele":"Simulation: the pulley",
+"Alege scripetele și masa corpului, apoi trage de mâner. Compară forța activă cu greutatea și distanța parcursă de mână cu înălțimea la care urcă corpul.":"Choose the pulley and the mass of the body, then pull the handle. Compare the effort with the weight, and the distance moved by the hand with the height the body rises.",
+"Un corp ridicat cu un scripete fix sau cu un scripete mobil":"A body lifted with a fixed pulley or a movable pulley",
+"Scripetele":"Pulley",
+"fix":"fixed",
+"mobil":"movable",
+"Forța activă F1":"Effort F1",
+"Forța rezistentă F2":"Load F2",
+"Distanța parcursă de mână":"Distance moved by the hand",
+"Înălțimea la care urcă corpul":"Height the body rises",
+"Lucrul forței active":"Work of the effort",
+"Lucrul forței rezistente":"Work of the load",
+"Simulare: planul înclinat":"Simulation: the inclined plane",
+"Alege înălțimea planului și trage dinamometrul în sus de-a lungul planului. Compară forța activă cu greutatea, apoi lucrul forței active cu lucrul forței rezistente.":"Choose the height of the plane and pull the spring balance up along the plane. Compare the effort with the weight, then the work of the effort with the work of the load.",
+"Un corp tras uniform pe un plan înclinat cu un dinamometru":"A body pulled steadily up an inclined plane with a spring balance",
+"Înălțimea planului":"Height of the plane",
+"Cu frecare":"With friction",
+"Greutatea G":"Weight G",
+"Forța activă F":"Effort F",
+"Distanța pe plan d":"Distance along the plane d",
+"Înălțimea urcată h":"Height gained h"
+});
+Object.assign(I.marimi, {
+  F1:  { n: "effort", un: "newton", u: "N", d: "the force applied to a machine to overcome the load" },
+  F2:  { n: "load", un: "newton", u: "N", d: "the force to be overcome with the machine, for example the weight of the body being lifted" },
+  b:   { n: "arm of a force", un: "metre", u: "m", d: "the shortest distance from the axis of rotation (the fulcrum) to the line of action of the force" },
+  b1:  { n: "arm of the effort", un: "metre", u: "m", d: "the shortest distance from the fulcrum to the line of action of the effort" },
+  b2:  { n: "arm of the load", un: "metre", u: "m", d: "the shortest distance from the fulcrum to the line of action of the load" },
+  lp:  { n: "length of the inclined plane", un: "metre", u: "m", d: "the distance along the plane from its base to its top" },
+  cf:  { n: "mechanical advantage", un: "dimensionless quantity", u: "–", d: "shows how many times smaller the effort is than the load" },
+  eta: { n: "efficiency", un: "dimensionless quantity (given as a percentage)", u: "%", d: "the ratio of useful work to total work; shows what part of the total work serves the purpose of the machine" },
+  Lu:  { n: "useful work", un: "joule", u: "J", d: "the work done for the purpose of the machine; when a body is lifted it equals m · g · h" },
+  Lc:  { n: "total work (work input)", un: "joule", u: "J", d: "the work done by the effort" }
+});
+I.exersare.C5 = {
+  COMP: [
+    ["A simple machine made of a bar that can turn about an axis is called a ___ .", ["lever"]],
+    ["The shortest distance from the fulcrum to the line of action of a force is called the ___ of the force.", ["arm", "lever arm", "moment arm"]],
+    ["A pulley whose axle stays in place is called a ___ pulley.", ["fixed"]],
+    ["A pulley whose axle moves with the body is called a ___ pulley.", ["movable", "moveable", "mobile"]],
+    ["A movable pulley gives a gain in force of ___ .", ["2", "two"]],
+    ["A plane that makes an acute angle with the horizontal plane is called an ___ plane.", ["inclined"]],
+    ["Whatever is gained in force is lost in ___ .", ["distance"]],
+    ["The state of rest or of uniform rotation of a body about an axis is called ___ balance.", ["rotational"]]
+  ],
+  AF: [
+    ["A fixed pulley gives no gain in force.", true],
+    ["A lever can give a gain in mechanical work.", false],
+    ["The smaller force that balances a lever acts on the longer arm.", true],
+    ["On a smooth inclined plane the effort is greater than the weight of the body.", false],
+    ["With a movable pulley the end of the string moves twice as far as the body.", true],
+    ["The force of gravity on a body on an inclined plane is perpendicular to the plane.", false],
+    ["Scissors are a first-class lever.", true],
+    ["The longer an inclined plane is for the same height, the smaller the effort.", true]
+  ],
+  UNIT: { F1: "Effort", b: "Arm of a force", L: "Mechanical work", Pu: "Power", h: "Height", m: "Mass" },
+  parghie: (b1, b2, F) => `The arms of a balanced lever are ${b1} and ${b2}. A force of ${F} acts on the longer arm. Find the force on the shorter arm and the mechanical advantage.`,
+  mobil: (m, d) => `A body with a mass of ${m} is lifted steadily with a movable pulley, and the end of the string rises by ${d}. Find the force applied to the end of the string and the height the body rises. (g = 10&nbsp;N/kg)`,
+  mobilPas: "A movable pulley gives a gain in force of two:",
+  mobilDist: "The body rises half as far as the end of the string:",
+  plan: (m, l, h) => `A body with a mass of ${m} is moved steadily up a smooth inclined plane ${l} long and ${h} high. Find the effort and the mechanical work done. (g = 10&nbsp;N/kg)`,
+  lung: (m, h, F) => `How long must a smooth inclined plane ${h} high be for a body with a mass of ${m} to be moved up steadily with a force of ${F}? What is the mechanical advantage? (g = 10&nbsp;N/kg)`,
+  sprijin: (l, m1, m2) => `Bodies with masses of ${m1} and ${m2} hang from the ends of a light bar ${l} long. How far from the lighter body must the bar be supported for it to balance? (g = 10&nbsp;N/kg)`,
+  sprijinPas: "Call the arm of the smaller force x; the arm of the other force is l − x:",
+  putere: (m, h, t) => `A worker lifts a crate with a mass of ${m} steadily to a height of ${h} with a movable pulley in ${t}. Find the applied force and the power the worker develops. (g = 10&nbsp;N/kg)`,
+  propriu: (Ps, F) => `A movable pulley weighs ${Ps}. A force of ${F} is applied to the free end of the string. What is the mass of the body lifted steadily? Neglect friction. (g = 10&nbsp;N/kg)`,
+  propriuPas: "The string holds both the body and the pulley:"
+};
+
 /* Textele scrise deja în pagină se traduc din nou, acum că dicționarul e încărcat. */
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();

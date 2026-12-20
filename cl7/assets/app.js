@@ -88,7 +88,7 @@ const CAP = {
   c2: { k: "#0d9488", g: "linear-gradient(140deg,#22c55e,#0d9488)", arta: ["interactiune", "vector", "echilibru", "greutate", "resort", "frecare", "dinamometru", "eroare", "resortk"], extra: ["rezumat", "evaluare"] },
   c3: { k: "#0e7fc0", g: "linear-gradient(140deg,#38bdf8,#0e7fc0)", arta: ["presiune", "hidro", "atmosfera", "pascal", "vase", "arhimede", "densitate"], extra: ["rezumat", "evaluare"] },
   c4: { k: "#f06d1a", g: "linear-gradient(140deg,#f59e0b,#f06d1a)", arta: ["lucru", "putere", "energie", "conservare"], extra: ["rezumat", "evaluare"] },
-  c5: { k: "#0b3b8c", g: "linear-gradient(140deg,#2563eb,#0b1d4a)", arta: ["parghie"] }
+  c5: { k: "#0b3b8c", g: "linear-gradient(140deg,#2563eb,#0b1d4a)", arta: ["parghie", "scripete", "plan", "planlab"], extra: ["rezumat", "evaluare"] }
 };
 /* Capitolul din care face parte o pagină (rezumat, evaluare, lucrare) și pagina din manual */
 const capPag = (h) => M.capitole.find((c) => [...(c.extra || []), ...c.teme.filter((t) => t.pg).map((t) => ({ id: t.pg }))].some((x) => x.id === h)) || M.capitole.find((c) => c.gata) || M.capitole[0];
@@ -169,7 +169,7 @@ function pliabile(rad) {
   });
 }
 const FIZICALAB = "https://sergiugod.github.io/fizicalab/";
-const LAB_FL = { l27: "lucrari/cv7-ll2.html", l29: "lucrari/cv7-ll3.html", l37: "lucrari/cv7-ll4.html" };
+const LAB_FL = { l27: "lucrari/cv7-ll2.html", l29: "lucrari/cv7-ll3.html", l37: "lucrari/cv7-ll4.html", l54: "lucrari/cv7-ll6.html" };
 const linkFL = (lab) => LAB_FL[lab] ? `<a class="btn alt sm" href="${FIZICALAB + LAB_FL[lab]}" target="_blank" rel="noopener">Lucrarea pe FizicaLab ↗</a>` : "";
 /* ---------- Resurse externe (educatieonline.md, PhET, educatieinteractiva.md) ---------- */
 const RS = () => window.RESURSE || {};
@@ -814,6 +814,40 @@ const EX_RO = {
     sus: (m, v) => `O minge cu masa de ${m} este aruncată vertical în sus cu viteza de ${v}. Determină energia cinetică a mingii la aruncare și înălțimea maximă la care urcă. Neglijează rezistența aerului. (g = 10&nbsp;N/kg)`,
     susPas: "În punctul cel mai înalt viteza este zero, iar energia cinetică s-a transformat toată în energie potențială:",
     kwh: (P, t) => `Un aparat cu puterea de ${P} funcționează ${t}. Determină energia consumată, în kilowatt-oră și în megajouli.`
+  },
+  C5: {
+    COMP: [
+      ["Mecanismul simplu alcătuit dintr-o bară care se poate roti în jurul unei axe se numește ___ .", ["pârghie", "parghie", "pârghia", "parghia"]],
+      ["Distanța cea mai mică de la punctul de sprijin la suportul forței se numește ___ forței.", ["brațul", "bratul", "braț", "brat"]],
+      ["Scripetele a cărui axă stă pe loc se numește scripete ___ .", ["fix"]],
+      ["Scripetele a cărui axă se mișcă împreună cu corpul se numește scripete ___ .", ["mobil"]],
+      ["Scripetele mobil dă câștig în forță de ___ ori.", ["2", "două", "doua", "doi"]],
+      ["Planul care formează un unghi ascuțit cu planul orizontal se numește plan ___ .", ["înclinat", "inclinat"]],
+      ["De câte ori se câștigă în forță, de atâtea ori se pierde în ___ .", ["distanță", "distanta", "drum"]],
+      ["Starea de repaus sau de rotație uniformă a unui corp în jurul unei axe se numește echilibru de ___ .", ["rotație", "rotatie"]]
+    ],
+    AF: [
+      ["Scripetele fix nu dă câștig în forță.", true],
+      ["Cu ajutorul pârghiei se poate câștiga în lucru mecanic.", false],
+      ["Forța mai mică ce echilibrează pârghia acționează pe brațul mai mare.", true],
+      ["Pe un plan înclinat neted forța activă este mai mare decât greutatea corpului.", false],
+      ["La scripetele mobil capătul firului parcurge o distanță de două ori mai mare decât corpul.", true],
+      ["Forța de greutate a unui corp aflat pe un plan înclinat este perpendiculară pe plan.", false],
+      ["Foarfecele este o pârghie de ordinul întâi.", true],
+      ["Cu cât planul înclinat este mai lung la aceeași înălțime, cu atât forța activă este mai mică.", true]
+    ],
+    UNIT: { F1: "Forța activă", b: "Brațul forței", L: "Lucrul mecanic", Pu: "Puterea", h: "Înălțimea", m: "Masa" },
+    parghie: (b1, b2, F) => `Brațele unei pârghii aflate în echilibru sunt ${b1} și ${b2}. Pe brațul mai lung acționează o forță de ${F}. Determină forța care acționează pe brațul mai scurt și câștigul în forță.`,
+    mobil: (m, d) => `Un corp cu masa de ${m} este ridicat uniform cu un scripete mobil, iar capătul firului urcă cu ${d}. Determină forța aplicată la capătul firului și înălțimea la care urcă corpul. (g = 10&nbsp;N/kg)`,
+    mobilPas: "Scripetele mobil dă câștig în forță de două ori:",
+    mobilDist: "Corpul urcă de două ori mai puțin decât capătul firului:",
+    plan: (m, l, h) => `Un corp cu masa de ${m} este urcat uniform pe un plan înclinat neted cu lungimea de ${l} și înălțimea de ${h}. Determină forța activă și lucrul mecanic efectuat. (g = 10&nbsp;N/kg)`,
+    lung: (m, h, F) => `Ce lungime trebuie să aibă un plan înclinat neted cu înălțimea de ${h}, pentru ca un corp cu masa de ${m} să fie urcat uniform cu o forță de ${F}? De câte ori se câștigă în forță? (g = 10&nbsp;N/kg)`,
+    sprijin: (l, m1, m2) => `De capetele unei bare ușoare cu lungimea de ${l} sunt atârnate corpuri cu masele de ${m1} și ${m2}. La ce distanță de corpul mai ușor trebuie sprijinită bara, pentru ca ea să fie în echilibru? (g = 10&nbsp;N/kg)`,
+    sprijinPas: "Notăm cu x brațul forței mai mici; brațul celeilalte forțe este l − x:",
+    putere: (m, h, t) => `Un muncitor ridică uniform o ladă cu masa de ${m} la înălțimea de ${h} cu un scripete mobil, în ${t}. Determină forța aplicată și puterea dezvoltată de muncitor. (g = 10&nbsp;N/kg)`,
+    propriu: (Ps, F) => `Un scripete mobil are greutatea de ${Ps}. La capătul liber al firului se aplică o forță de ${F}. Ce masă are corpul ridicat uniform? Frecarea se neglijează. (g = 10&nbsp;N/kg)`,
+    propriuPas: "Firul ține și corpul, și scripetele:"
   }
 };
 const EX = Object.assign({}, EX_RO, (window.I18N && window.I18N.exersare) || {});
@@ -822,6 +856,7 @@ const un = (u) => (EX.un && EX.un[u]) || u;                                  // 
 function genereazaExersare(h) {
   if (h && capPag(h).id === "c3") return genereazaExersare3();
   if (h && capPag(h).id === "c4") return genereazaExersare4();
+  if (h && capPag(h).id === "c5") return genereazaExersare5();
   const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8);
   const UNIT = [["F", "N"], ["k", "N/m"], ["g", "N/kg"], ["m", "kg"], ["dl", "m"], ["rho", "kg/m³"]].map(([k, u]) => [`${EX.UNIT[k]} ${q(k)}`, un(u)]);
   const itemi = [];
@@ -1044,6 +1079,81 @@ function genereazaExersare4() {
         rez: { seDa: [`${Pu} = ${U(Pk, "kW")}`, `${t} = ${U(th, "h")}`], si: [`1&nbsp;${un("kW · h")} = 1000&nbsp;${un("W")} × 3600&nbsp;${un("s")} = 3,6&nbsp;${un("MJ")}`.replace("3,6", nb(3.6))],
           pasi: [`${L} = ${Pu} · ${t}; &nbsp; ${L} = ${U(Pk, "kW")} × ${U(th, "h")} = ${U(kwh, "kW · h")}`, `${L} = ${nb(kwh)} × ${U(3.6, "MJ")} = ${U(MJ, "MJ")}`],
           r: `${L} = ${U(kwh, "kW · h")} = ${U(MJ, "MJ")}` } };
+    }
+  ];
+  [G0, ...amesteca(GEN).slice(0, 3)].forEach((gf) => { const x = gf(); x.cer.forEach((c) => { c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });
+  return itemi;
+}
+/* Exersarea pentru capitolul 5 „Echilibrul de rotație” */
+function genereazaExersare5() {
+  const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8), X = EX.C5;
+  const UNIT = [["F1", "N"], ["b", "m"], ["L", "J"], ["Pu", "W"], ["h", "m"], ["m", "kg"]].map(([k, u]) => [`${X.UNIT[k]} ${q(k)}`, un(u)]);
+  const itemi = [];
+  itemi.push({ id: id(), pct: 3, tip: "multicomp", text: EX.tComp, rand: amesteca(X.COMP).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  let u4 = amesteca(UNIT).slice(0, 4);
+  while (new Set(u4.map((x) => x[1])).size < 4) u4 = amesteca(UNIT).slice(0, 4);   // unitățile din dreapta trebuie să fie diferite
+  const dr = amesteca(u4.map((x) => x[1]));
+  itemi.push({ id: id(), pct: 4, tip: "pot", text: EX.tPot, st: u4.map((x) => x[0]), dr, c: u4.map((x) => dr.indexOf(x[1])) });
+  itemi.push({ id: id(), pct: 3, tip: "multiaf", text: EX.tAf, rand: amesteca(X.AF).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const g10 = `10&nbsp;${un("N/kg")}`, rnd = (x) => Math.round(x * 1e6) / 1e6, eq = (x) => Number.isInteger(rnd(x * 100)) ? "=" : "≈";
+  const g = q("g"), m = q("m"), h = q("h"), t = q("t"), d = q("d"), L = q("L"), Pu = q("Pu"), G = q("G"), F = q("F"), F1 = q("F1"), F2 = q("F2"), b1 = q("b1"), b2 = q("b2"), lp = q("lp"), cf = q("cf");
+  const Ps = q("P", "<i>P</i><sub>s</sub>"), G1 = q("G", "<i>G</i><sub>1</sub>"), G2 = q("G", "<i>G</i><sub>2</sub>");
+  const G0 = () => {                                    // condiția de echilibru a pârghiei
+    const [c1, c2] = alege([[60, 10], [60, 15], [80, 20], [90, 15], [40, 8], [50, 10], [75, 25]]), Fv = alege([2, 3, 4, 5, 6, 8, 10]), F2v = Fv * c1 / c2, x = c1 / c2;
+    return { text: X.parghie(U(c1, "cm"), U(c2, "cm"), U(Fv, "N")),
+      cer: [{ l: F2, u: "N", v: F2v, p: 2 }, { l: cf, u: "", v: x, p: 1 }], pct: 3,
+      rez: { seDa: [`${b1} = ${U(c1, "cm")}`, `${b2} = ${U(c2, "cm")}`, `${F1} = ${U(Fv, "N")}`], si: [`${b1} = ${U(c1 / 100, "m")}`, `${b2} = ${U(c2 / 100, "m")}`],
+        pasi: [`${F1} · ${b1} = ${F2} · ${b2}, ${F2} = ${fr(`${F1} · ${b1}`, b2)}; &nbsp; ${F2} = ${fr(`${U(Fv, "N")} × ${U(c1 / 100, "m")}`, U(c2 / 100, "m"))} = ${U(F2v, "N")}`, `${cf} = ${fr(F2, F1)} = ${fr(U(F2v, "N"), U(Fv, "N"))} = ${nb(x)}`],
+        r: `${F2} = ${U(F2v, "N")}; ${cf} = ${nb(x)}` } };
+  };
+  const GEN = [
+    () => {                                             // scripetele mobil: m, d → F1, h
+      const mv = alege([10, 16, 24, 30, 45, 50, 80]), dv = alege([2, 3, 4, 5, 6, 8]), Fv = mv * 5, hv = dv / 2;
+      return { text: X.mobil(U(mv, "kg"), U(dv, "m")),
+        cer: [{ l: F1, u: "N", v: Fv, p: 2 }, { l: h, u: "m", v: hv, p: 2 }], pct: 4,
+        rez: { seDa: [`${m} = ${U(mv, "kg")}`, `${d} = ${U(dv, "m")}`, `${g} = ${g10}`], si: [EX.siOk],
+          pasi: [`${F2} = ${G} = ${m} · ${g}; &nbsp; ${F2} = ${U(mv, "kg")} × ${g10} = ${U(mv * 10, "N")}`, `${X.mobilPas} ${F1} = ${fr(F2, "2")}; &nbsp; ${F1} = ${fr(U(mv * 10, "N"), "2")} = ${U(Fv, "N")}`, `${X.mobilDist} ${h} = ${fr(d, "2")}; &nbsp; ${h} = ${fr(U(dv, "m"), "2")} = ${U(hv, "m")}`],
+          r: `${F1} = ${U(Fv, "N")}; ${h} = ${U(hv, "m")}` } };
+    },
+    () => {                                             // planul înclinat neted: m, l, h → F, L
+      const [lv, hv] = alege([[2, 0.5], [3, 1], [4, 1], [5, 1], [2.5, 0.5], [4, 1.2], [6, 1.5], [5, 2]]), mv = alege([20, 40, 50, 60, 80, 120]), Gv = mv * 10, Fv = rnd(Gv * hv / lv), Lv = rnd(Fv * lv);
+      return { text: X.plan(U(mv, "kg"), U(lv, "m"), U(hv, "m")),
+        cer: [{ l: F, u: "N", v: Fv, p: 2 }, { l: L, u: "J", v: Lv, p: 2 }], pct: 4,
+        rez: { seDa: [`${m} = ${U(mv, "kg")}`, `${lp} = ${U(lv, "m")}`, `${h} = ${U(hv, "m")}`, `${g} = ${g10}`], si: [EX.siOk],
+          pasi: [`${G} = ${m} · ${g}; &nbsp; ${G} = ${U(mv, "kg")} × ${g10} = ${U(Gv, "N")}`, `${F} · ${lp} = ${G} · ${h}, ${F} = ${G} · ${fr(h, lp)}; &nbsp; ${F} = ${U(Gv, "N")} × ${fr(U(hv, "m"), U(lv, "m"))} = ${U(Fv, "N")}`, `${L} = ${F} · ${lp}; &nbsp; ${L} = ${U(Fv, "N")} × ${U(lv, "m")} = ${U(Lv, "J")}`],
+          r: `${F} = ${U(Fv, "N")}; ${L} = ${U(Lv, "J")}` } };
+    },
+    () => {                                             // lungimea planului: m, h, F → l, x
+      const [mv, hv, Fv] = alege([[90, 1, 180], [60, 1, 150], [50, 1.2, 150], [80, 0.5, 100], [120, 1, 300], [40, 1.5, 120]]), Gv = mv * 10, lv = rnd(Gv * hv / Fv), xv = rnd(Gv / Fv);
+      return { text: X.lung(U(mv, "kg"), U(hv, "m"), U(Fv, "N")),
+        cer: [{ l: lp, u: "m", v: lv, p: 2 }, { l: cf, u: "", v: xv, p: 2 }], pct: 4,
+        rez: { seDa: [`${m} = ${U(mv, "kg")}`, `${h} = ${U(hv, "m")}`, `${F} = ${U(Fv, "N")}`, `${g} = ${g10}`], si: [EX.siOk],
+          pasi: [`${G} = ${m} · ${g}; &nbsp; ${G} = ${U(mv, "kg")} × ${g10} = ${U(Gv, "N")}`, `${lp} = ${fr(`${G} · ${h}`, F)}; &nbsp; ${lp} = ${fr(`${U(Gv, "N")} × ${U(hv, "m")}`, U(Fv, "N"))} = ${U(lv, "m")}`, `${cf} = ${fr(G, F)}; &nbsp; ${cf} = ${fr(U(Gv, "N"), U(Fv, "N"))} = ${nb(xv)}`],
+          r: `${lp} = ${U(lv, "m")}; ${cf} = ${nb(xv)}` } };
+    },
+    () => {                                             // punctul de sprijin al barei cu două corpuri
+      const [lv, m1v, m2v] = alege([[1, 0.5, 2], [1.2, 2, 4], [1.5, 1, 4], [1, 1, 4], [0.9, 1, 2], [2, 1, 3]]), G1v = m1v * 10, G2v = m2v * 10, xv = rnd(G2v * lv / (G1v + G2v)), yv = rnd(lv - xv);
+      return { text: X.sprijin(U(lv, "m"), U(m1v, "kg"), U(m2v, "kg")),
+        cer: [{ l: b1, u: "m", v: xv, p: 2 }, { l: b2, u: "m", v: yv, p: 2 }], pct: 4,
+        rez: { seDa: [`l = ${U(lv, "m")}`, `${q("m", "<i>m</i><sub>1</sub>")} = ${U(m1v, "kg")}`, `${q("m", "<i>m</i><sub>2</sub>")} = ${U(m2v, "kg")}`, `${g} = ${g10}`], si: [EX.siOk],
+          pasi: [`${G1} = ${U(G1v, "N")}; ${G2} = ${U(G2v, "N")}`, `${X.sprijinPas} ${G1} · x = ${G2} · (l − x); &nbsp; ${nb(G1v)} · x = ${nb(G2v)} · (${nb(lv)} − x), x = ${fr(`${nb(G2v)} × ${nb(lv)}`, nb(G1v + G2v))} = ${nb(xv)}`, `${b1} = ${U(xv, "m")}; ${b2} = l − ${b1} = ${U(yv, "m")}`],
+          r: `${b1} = ${U(xv, "m")}; ${b2} = ${U(yv, "m")}` } };
+    },
+    () => {                                             // puterea la ridicarea cu scripetele mobil
+      const [mv, hv, tv] = alege([[60, 4, 40], [40, 5, 20], [50, 6, 30], [80, 3, 24], [30, 10, 50], [100, 2, 20]]), Fv = mv * 5, dv = 2 * hv, Lv = Fv * dv, Pv = rnd(Lv / tv);
+      return { text: X.putere(U(mv, "kg"), U(hv, "m"), U(tv, "s")),
+        cer: [{ l: F1, u: "N", v: Fv, p: 2 }, { l: Pu, u: "W", v: Pv, p: 2, tol: 0.02 }], pct: 4,
+        rez: { seDa: [`${m} = ${U(mv, "kg")}`, `${h} = ${U(hv, "m")}`, `${t} = ${U(tv, "s")}`, `${g} = ${g10}`], si: [EX.siOk],
+          pasi: [`${X.mobilPas} ${F1} = ${fr(`${m} · ${g}`, "2")}; &nbsp; ${F1} = ${fr(U(mv * 10, "N"), "2")} = ${U(Fv, "N")}`, `${d} = 2 · ${h} = ${U(dv, "m")}; ${L} = ${F1} · ${d} = ${U(Fv, "N")} × ${U(dv, "m")} = ${U(Lv, "J")}`, `${Pu} = ${fr(L, t)}; &nbsp; ${Pu} = ${fr(U(Lv, "J"), U(tv, "s"))} ${eq(Pv)} ${U(Pv, "W", 1)}`],
+          r: `${F1} = ${U(Fv, "N")}; ${Pu} ${eq(Pv)} ${U(Pv, "W", 1)}` } };
+    },
+    () => {                                             // scripetele mobil cu greutate proprie
+      const Psv = alege([10, 15, 20, 30]), Fv = alege([110, 160, 210, 255, 300]), Gv = 2 * Fv - Psv, mv = rnd(Gv / 10);
+      return { text: X.propriu(U(Psv, "N"), U(Fv, "N")),
+        cer: [{ l: G, u: "N", v: Gv, p: 2 }, { l: m, u: "kg", v: mv, p: 2 }], pct: 4,
+        rez: { seDa: [`${Ps} = ${U(Psv, "N")}`, `${F1} = ${U(Fv, "N")}`, `${g} = ${g10}`], si: [EX.siOk],
+          pasi: [`${X.propriuPas} 2 · ${F1} = ${G} + ${Ps}, ${G} = 2 · ${F1} − ${Ps}; &nbsp; ${G} = 2 × ${U(Fv, "N")} − ${U(Psv, "N")} = ${U(Gv, "N")}`, `${m} = ${fr(G, g)}; &nbsp; ${m} = ${fr(U(Gv, "N"), g10)} = ${U(mv, "kg")}`],
+          r: `${G} = ${U(Gv, "N")}; ${m} = ${U(mv, "kg")}` } };
     }
   ];
   [G0, ...amesteca(GEN).slice(0, 3)].forEach((gf) => { const x = gf(); x.cer.forEach((c) => { c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });

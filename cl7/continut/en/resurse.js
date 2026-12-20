@@ -1,4 +1,4 @@
-/* Online resources for each topic of Chapters 2 "Interactions", 3 "Fluid statics" and 4 "Mechanical work, power and mechanical energy" (English version).
+/* Online resources for each topic of Chapters 2 "Interactions", 3 "Fluid statics", 4 "Mechanical work, power and mechanical energy" and 5 "Rotational balance" (English version).
    Videos, worksheets and games come from educatieonline.md and educatieinteractiva.md and are in Romanian. */
 window.RESURSE = {
  "2-1": {
@@ -1139,6 +1139,204 @@ window.RESURSE = {
     "completeaza-tabel",
     "Complete the tables: work, power and energy",
     "https://educatieinteractiva.md/completeaza-tabel/9531"
+   ]
+  ]
+ },
+ "5-1": {
+  "video": [
+   [
+    "Simple machines: the lever",
+    "https://educatieinteractiva.md/fisa-interactiva/257",
+    "JjpZ9KH6__g"
+   ],
+   [
+    "The lever. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/258",
+    "G0pd39KM0aM"
+   ]
+  ],
+  "phet": [
+   [
+    "Balancing Act",
+    "https://phet.colorado.edu/en/simulations/balancing-act",
+    "Place bodies on a plank supported in the middle and find the positions where it stays balanced."
+   ]
+  ],
+  "fise": [
+   [
+    "Rotational balance. Applications",
+    "https://educatieinteractiva.md/fisa-interactiva/256"
+   ],
+   [
+    "The lever",
+    "https://educatieinteractiva.md/fisa-interactiva/257"
+   ],
+   [
+    "The lever. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/258"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps with the terms you have studied",
+    "https://educatieinteractiva.md/text-lacunar/13076"
+   ],
+   [
+    "evocare",
+    "adevarat-fals",
+    "True or false: the lever",
+    "https://educatieinteractiva.md/adevarat-fals/6572"
+   ],
+   [
+    "sens",
+    "text-liber",
+    "Complete the sentences about the lever",
+    "https://educatieinteractiva.md/text-liber/8254"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of the solution in order",
+    "https://educatieinteractiva.md/ordine-simpla/8633"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Find the matching pair",
+    "https://educatieinteractiva.md/memoreaza-perechi/8110"
+   ]
+  ]
+ },
+ "5-2": {
+  "video": [
+   [
+    "Simple machines: the pulley",
+    "https://educatieinteractiva.md/fisa-interactiva/259",
+    "2H1Zrp0pK-s"
+   ],
+   [
+    "The pulley. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/260",
+    "phmJ-TyAYsI"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "The pulley",
+    "https://educatieinteractiva.md/fisa-interactiva/259"
+   ],
+   [
+    "The pulley. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/260"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "potrivire-text-imagine",
+    "Name the parts of the pulley",
+    "https://educatieinteractiva.md/potrivire-text-imagine/9064"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Interactive video: watch and answer the questions",
+    "https://educatieinteractiva.md/video-interactiv/9404"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of the solution in order",
+    "https://educatieinteractiva.md/ordine-simpla/8634"
+   ],
+   [
+    "reflectie",
+    "completeaza-tabel",
+    "Fill in the tables correctly",
+    "https://educatieinteractiva.md/completeaza-tabel/9501"
+   ]
+  ]
+ },
+ "5-3": {
+  "video": [
+   [
+    "Simple machines: the inclined plane",
+    "https://educatieinteractiva.md/fisa-interactiva/266",
+    "BgVCIKGLzPE"
+   ],
+   [
+    "The inclined plane. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/266",
+    "dF9KUmlLATE"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "The inclined plane",
+    "https://educatieinteractiva.md/fisa-interactiva/266"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "potrivire-text-imagine",
+    "Label the parts of the inclined plane and the forces",
+    "https://educatieinteractiva.md/potrivire-text-imagine/9067"
+   ],
+   [
+    "sens",
+    "cursa-cai",
+    "The race: choose the correct answer",
+    "https://educatieinteractiva.md/cursa-cai/9853"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Find the matching pair",
+    "https://educatieinteractiva.md/memoreaza-perechi/8135"
+   ]
+  ]
+ },
+ "c5": {
+  "video": [
+   [
+    "Review and summary: simple machines",
+    "https://educatieinteractiva.md/fisa-interactiva/267",
+    "tvjDuWTnTx0"
+   ],
+   [
+    "The lever. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/258",
+    "G0pd39KM0aM"
+   ],
+   [
+    "The pulley. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/260",
+    "phmJ-TyAYsI"
+   ],
+   [
+    "The inclined plane. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/266",
+    "dF9KUmlLATE"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Review and summary. Rotational balance",
+    "https://educatieinteractiva.md/fisa-interactiva/267"
+   ]
+  ],
+  "jocuri": [
+   [
+    "sens",
+    "completeaza-tabel",
+    "Complete the tables: simple machines",
+    "https://educatieinteractiva.md/completeaza-tabel/9537"
    ]
   ]
  }

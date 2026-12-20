@@ -57,12 +57,16 @@ window.MANUAL = {
         { id: "c4-rezumat", titlu: "Chapter summary", p: 112 },
         { id: "c4-evaluare", titlu: "Summative assessment", p: 113 }
       ] },
-    { nr: "5", id: "c5", titlu: "Rotational balance", gata: false,
+    { nr: "5", id: "c5", titlu: "Rotational balance", gata: true,
       teme: [
-        { nr: "5.1", titlu: "The lever" },
-        { nr: "5.2", titlu: "The pulley" },
-        { nr: "5.3", titlu: "The inclined plane" },
-        { nr: "5.4", titlu: "Laboratory work \"Finding the work of the driving force and of the resistive force, and comparing them\"" }
+        { id: "5-1", nr: "5.1", titlu: "The lever", p: 118 },
+        { id: "5-2", nr: "5.2", titlu: "The pulley", p: 121 },
+        { id: "5-3", nr: "5.3", titlu: "The inclined plane", p: 124 },
+        { pg: "c5-lab54", nr: "5.4", titlu: "Laboratory work \"Finding the work of the driving force and of the resistive force, and comparing them\"", p: 126 }
+      ],
+      extra: [
+        { id: "c5-rezumat", titlu: "Chapter summary", p: 130 },
+        { id: "c5-evaluare", titlu: "Summative assessment", p: 131 }
       ] }
   ],
   teme: {},      

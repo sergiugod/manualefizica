@@ -1,4 +1,4 @@
-/* Онлайн-ресурсы для каждой темы глав 2 «Взаимодействия», 3 «Статика жидкостей и газов» и 4 «Механическая работа, мощность и механическая энергия» (русская версия).
+/* Онлайн-ресурсы для каждой темы глав 2 «Взаимодействия», 3 «Статика жидкостей и газов», 4 «Механическая работа, мощность и механическая энергия» и 5 «Равновесие при вращении» (русская версия).
    Видео, рабочие листы и игры взяты с educatieonline.md и educatieinteractiva.md и даны на румынском языке. */
 window.RESURSE = {
  "2-1": {
@@ -1139,6 +1139,204 @@ window.RESURSE = {
     "completeaza-tabel",
     "Заполни таблицы: работа, мощность и энергия",
     "https://educatieinteractiva.md/completeaza-tabel/9531"
+   ]
+  ]
+ },
+ "5-1": {
+  "video": [
+   [
+    "Простые механизмы: рычаг",
+    "https://educatieinteractiva.md/fisa-interactiva/257",
+    "JjpZ9KH6__g"
+   ],
+   [
+    "Рычаг. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/258",
+    "G0pd39KM0aM"
+   ]
+  ],
+  "phet": [
+   [
+    "Равновесие рычага",
+    "https://phet.colorado.edu/en/simulations/balancing-act",
+    "Расставляй тела на доске, опирающейся посередине, и находи положения, при которых она остаётся в равновесии."
+   ]
+  ],
+  "fise": [
+   [
+    "Равновесие при вращении. Применения",
+    "https://educatieinteractiva.md/fisa-interactiva/256"
+   ],
+   [
+    "Рычаг",
+    "https://educatieinteractiva.md/fisa-interactiva/257"
+   ],
+   [
+    "Рычаг. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/258"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски изученными понятиями",
+    "https://educatieinteractiva.md/text-lacunar/13076"
+   ],
+   [
+    "evocare",
+    "adevarat-fals",
+    "Верно или неверно: рычаг",
+    "https://educatieinteractiva.md/adevarat-fals/6572"
+   ],
+   [
+    "sens",
+    "text-liber",
+    "Дополни предложения о рычаге",
+    "https://educatieinteractiva.md/text-liber/8254"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи",
+    "https://educatieinteractiva.md/ordine-simpla/8633"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Найди подходящую пару",
+    "https://educatieinteractiva.md/memoreaza-perechi/8110"
+   ]
+  ]
+ },
+ "5-2": {
+  "video": [
+   [
+    "Простые механизмы: блок",
+    "https://educatieinteractiva.md/fisa-interactiva/259",
+    "2H1Zrp0pK-s"
+   ],
+   [
+    "Блок. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/260",
+    "phmJ-TyAYsI"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Блок",
+    "https://educatieinteractiva.md/fisa-interactiva/259"
+   ],
+   [
+    "Блок. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/260"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "potrivire-text-imagine",
+    "Назови составные части блока",
+    "https://educatieinteractiva.md/potrivire-text-imagine/9064"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Интерактивное видео: смотри и отвечай на вопросы",
+    "https://educatieinteractiva.md/video-interactiv/9404"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи",
+    "https://educatieinteractiva.md/ordine-simpla/8634"
+   ],
+   [
+    "reflectie",
+    "completeaza-tabel",
+    "Правильно заполни таблицы",
+    "https://educatieinteractiva.md/completeaza-tabel/9501"
+   ]
+  ]
+ },
+ "5-3": {
+  "video": [
+   [
+    "Простые механизмы: наклонная плоскость",
+    "https://educatieinteractiva.md/fisa-interactiva/266",
+    "BgVCIKGLzPE"
+   ],
+   [
+    "Наклонная плоскость. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/266",
+    "dF9KUmlLATE"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Наклонная плоскость",
+    "https://educatieinteractiva.md/fisa-interactiva/266"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "potrivire-text-imagine",
+    "Укажи элементы наклонной плоскости и силы",
+    "https://educatieinteractiva.md/potrivire-text-imagine/9067"
+   ],
+   [
+    "sens",
+    "cursa-cai",
+    "Скачки: выбери правильный ответ",
+    "https://educatieinteractiva.md/cursa-cai/9853"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Найди подходящую пару",
+    "https://educatieinteractiva.md/memoreaza-perechi/8135"
+   ]
+  ]
+ },
+ "c5": {
+  "video": [
+   [
+    "Систематизация и обобщение: простые механизмы",
+    "https://educatieinteractiva.md/fisa-interactiva/267",
+    "tvjDuWTnTx0"
+   ],
+   [
+    "Рычаг. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/258",
+    "G0pd39KM0aM"
+   ],
+   [
+    "Блок. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/260",
+    "phmJ-TyAYsI"
+   ],
+   [
+    "Наклонная плоскость. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/266",
+    "dF9KUmlLATE"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Систематизация и обобщение. Равновесие при вращении",
+    "https://educatieinteractiva.md/fisa-interactiva/267"
+   ]
+  ],
+  "jocuri": [
+   [
+    "sens",
+    "completeaza-tabel",
+    "Заполни таблицы: простые механизмы",
+    "https://educatieinteractiva.md/completeaza-tabel/9537"
    ]
   ]
  }

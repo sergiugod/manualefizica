@@ -335,6 +335,63 @@
       jocuri: [
         ["sens", "completeaza-tabel", "Completează tabelele: lucrul, puterea și energia", EI + "completeaza-tabel/9531"]
       ]
+    },
+    "5-1": {
+      video: [
+        ["Mecanisme simple: pârghia", EI + "fisa-interactiva/257", "JjpZ9KH6__g"],
+        ["Pârghia. Rezolvarea problemelor", EI + "fisa-interactiva/258", "G0pd39KM0aM"]
+      ],
+      phet: [
+        ["Echilibrul pârghiei", PH + "en/simulations/balancing-act", "Așază corpuri pe o scândură sprijinită la mijloc și găsește pozițiile în care ea rămâne în echilibru."]
+      ],
+      fise: [["Echilibrul de rotație. Aplicații", EI + "fisa-interactiva/256"], ["Pârghia", EI + "fisa-interactiva/257"], ["Pârghia. Rezolvarea problemelor", EI + "fisa-interactiva/258"]],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere cu noțiunile studiate", EI + "text-lacunar/13076"],
+        ["evocare", "adevarat-fals", "Adevărat sau fals: pârghia", EI + "adevarat-fals/6572"],
+        ["sens", "text-liber", "Completează propozițiile despre pârghie", EI + "text-liber/8254"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei", EI + "ordine-simpla/8633"],
+        ["reflectie", "memoreaza-perechi", "Găsește perechea potrivită", EI + "memoreaza-perechi/8110"]
+      ]
+    },
+    "5-2": {
+      video: [
+        ["Mecanisme simple: scripetele", EI + "fisa-interactiva/259", "2H1Zrp0pK-s"],
+        ["Scripetele. Rezolvarea problemelor", EI + "fisa-interactiva/260", "phmJ-TyAYsI"]
+      ],
+      phet: [],
+      fise: [["Scripetele", EI + "fisa-interactiva/259"], ["Scripetele. Rezolvarea problemelor", EI + "fisa-interactiva/260"]],
+      jocuri: [
+        ["evocare", "potrivire-text-imagine", "Numește părțile componente ale scripetelui", EI + "potrivire-text-imagine/9064"],
+        ["sens", "video-interactiv", "Video interactiv: privește și răspunde la întrebări", EI + "video-interactiv/9404"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei", EI + "ordine-simpla/8634"],
+        ["reflectie", "completeaza-tabel", "Completează corect tabelele", EI + "completeaza-tabel/9501"]
+      ]
+    },
+    "5-3": {
+      video: [
+        ["Mecanisme simple: planul înclinat", EI + "fisa-interactiva/266", "BgVCIKGLzPE"],
+        ["Planul înclinat. Rezolvarea problemelor", EI + "fisa-interactiva/266", "dF9KUmlLATE"]
+      ],
+      phet: [],
+      fise: [["Planul înclinat", EI + "fisa-interactiva/266"]],
+      jocuri: [
+        ["evocare", "potrivire-text-imagine", "Indică elementele planului înclinat și forțele", EI + "potrivire-text-imagine/9067"],
+        ["sens", "cursa-cai", "Cursa: alege răspunsul corect", EI + "cursa-cai/9853"],
+        ["reflectie", "memoreaza-perechi", "Găsește perechea potrivită", EI + "memoreaza-perechi/8135"]
+      ]
+    },
+    "c5": {
+      video: [
+        ["Sistematizare și generalizare: mecanismele simple", EI + "fisa-interactiva/267", "tvjDuWTnTx0"],
+        ["Pârghia. Rezolvarea problemelor", EI + "fisa-interactiva/258", "G0pd39KM0aM"],
+        ["Scripetele. Rezolvarea problemelor", EI + "fisa-interactiva/260", "phmJ-TyAYsI"],
+        ["Planul înclinat. Rezolvarea problemelor", EI + "fisa-interactiva/266", "dF9KUmlLATE"]
+      ],
+      phet: [],
+      fise: [["Sistematizare și generalizare. Echilibrul de rotație", EI + "fisa-interactiva/267"]],
+      jocuri: [
+        ["sens", "completeaza-tabel", "Completează tabelele: mecanismele simple", EI + "completeaza-tabel/9537"]
+      ]
     }
   };
 })();

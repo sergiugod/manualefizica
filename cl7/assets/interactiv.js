@@ -58,7 +58,18 @@ const Q = IX.Q = {
   Pu:   { s: it("P"), n: "puterea mecanică", un: "watt", u: "W", d: "mărimea fizică egală cu raportul dintre lucrul mecanic și timpul în care a fost efectuat; arată cât de repede se efectuează lucrul" },
   Ec:   { s: sb("E", "c"), n: "energia cinetică", un: "joule", u: "J", d: "energia pe care o are corpul datorită mișcării sale; crește cu masa și cu viteza corpului" },
   Ep:   { s: sb("E", "p"), n: "energia potențială gravitațională", un: "joule", u: "J", d: "energia pe care o are sistemul corp–Pământ datorită poziției corpului deasupra nivelului ales ca zero" },
-  E:    { s: it("E"), n: "energia mecanică", un: "joule", u: "J", d: "suma energiei cinetice și a energiei potențiale a corpului: E = E<sub>c</sub> + E<sub>p</sub>" }
+  E:    { s: it("E"), n: "energia mecanică", un: "joule", u: "J", d: "suma energiei cinetice și a energiei potențiale a corpului: E = E<sub>c</sub> + E<sub>p</sub>" },
+  /* Capitolul 5 „Echilibrul de rotație” */
+  F1:   { s: sb("F", "1"), n: "forța activă", un: "newton", u: "N", d: "forța pe care o aplicăm mecanismului pentru a învinge forța rezistentă" },
+  F2:   { s: sb("F", "2"), n: "forța rezistentă", un: "newton", u: "N", d: "forța care trebuie învinsă cu ajutorul mecanismului, de exemplu greutatea corpului ridicat" },
+  b:    { s: it("b"), n: "brațul forței", un: "metru", u: "m", d: "distanța cea mai mică de la axa de rotație (punctul de sprijin) până la suportul forței" },
+  b1:   { s: sb("b", "1"), n: "brațul forței active", un: "metru", u: "m", d: "distanța cea mai mică de la punctul de sprijin până la suportul forței active" },
+  b2:   { s: sb("b", "2"), n: "brațul forței rezistente", un: "metru", u: "m", d: "distanța cea mai mică de la punctul de sprijin până la suportul forței rezistente" },
+  lp:   { s: it("l"), n: "lungimea planului înclinat", un: "metru", u: "m", d: "distanța măsurată de-a lungul planului, de la bază până în vârf" },
+  cf:   { s: it("x"), n: "câștigul în forță", un: "mărime adimensională", u: "–", d: "arată de câte ori forța activă este mai mică decât forța rezistentă" },
+  eta:  { s: it("η"), n: "randamentul", un: "mărime adimensională (se exprimă în procente)", u: "%", d: "raportul dintre lucrul util și lucrul total; arată ce parte din lucrul total este folosită pentru scopul mecanismului" },
+  Lu:   { s: sb("L", "u"), n: "lucrul util", un: "joule", u: "J", d: "lucrul efectuat conform destinației mecanismului; la ridicarea unui corp este egal cu m · g · h" },
+  Lc:   { s: sb("L", "t"), n: "lucrul total (consumat)", un: "joule", u: "J", d: "lucrul efectuat de forța activă" }
 };
 /* În rusă și engleză denumirile, unitățile și explicațiile vin din dicționar (I18N.marimi) */
 if (window.I18N && window.I18N.marimi) for (const k in window.I18N.marimi) if (Q[k]) Object.assign(Q[k], window.I18N.marimi[k]);
@@ -758,6 +769,97 @@ F.cadere = () => {
   <g data-k="bila">${[0, 0.25, 0.5, 0.75, 1].map((f, i) => `<circle class="fl-k${i ? " ghost" : ""}" cx="120" cy="${(40 + f * 206).toFixed(0)}" r="12"/><text class="tx sm" x="60" y="${(45 + f * 206).toFixed(0)}">${"abcde"[i]}</text>`).join("")}</g>
   <g data-k="bare">${[0, 0.25, 0.5, 0.75, 1].map((f, i) => `${bare(270 + i * 86, f)}<text class="tx sm" x="${294 + i * 86}" y="276" text-anchor="middle">${"abcde"[i]}</text>`).join("")}<line class="st2 dash" x1="262" y1="100" x2="700" y2="100"/></g>
   <g data-k="leg"><rect class="fl-y" x="300" y="22" width="16" height="16"/><text class="tx sm" x="322" y="35">E<tspan dy="4" font-size="10">p</tspan></text><rect class="bp" x="400" y="22" width="16" height="16"/><text class="tx sm" x="422" y="35">E<tspan dy="4" font-size="10">c</tspan></text><text class="tx sm" x="500" y="35">E = E<tspan dy="4" font-size="10">p</tspan><tspan dy="-4"> + E</tspan><tspan dy="4" font-size="10">c</tspan><tspan dy="-4"> = const</tspan></text></g></svg>`;
+};
+
+/* ===== Desenele capitolului 5 „Echilibrul de rotație” (clasa a VII-a) ===== */
+/* forțele pornesc din punctul de aplicație; lungimile săgeților respectă condiția de echilibru */
+const sprijin = (x, y) => `<polygon class="fl-c" points="${x},${y + 2} ${x - 14},${y + 28} ${x + 14},${y + 28}"/><text class="tx it" x="${x}" y="${y + 48}" text-anchor="middle">O</text>`;
+const bara = (x1, x2, y) => `<rect class="fl-y" x="${x1}" y="${y - 5}" width="${x2 - x1}" height="10" rx="3"/>`;
+
+/* 5.1 Cele trei tipuri de pârghii */
+F.parghii = () => {
+  const panou = (k, x0, O, a1, f1, a2, f2, nr) => {   // a: punctul de aplicație; f: lungimea săgeții (negativ = în sus)
+    const y = 150, sus1 = f1 < 0, sus2 = f2 < 0;
+    return `<g data-k="${k}">${bara(x0, x0 + 180, y)}${sprijin(O, y)}<text class="tx" x="${x0 + 8}" y="44" font-weight="800" font-size="22">${nr}</text>
+      ${fv(k, "r", a1, y, a1, y + f1)}${lbl(a1 + 8, sus1 ? y + f1 + 14 : y + f1 - 2, "F", "1")}
+      ${fv(k, "r", a2, y, a2, y + f2)}${lbl(a2 + 8, sus2 ? y + f2 + 14 : y + f2 - 2, "F", "2")}</g>`;
+  };
+  const brate = `<g data-k="brat">${cota(74, 200, 262, "b₁")}${cota(20, 74, 262, "b₂")}${cota(260, 314, 240, "b₂")}${cota(260, 440, 274, "b₁")}${cota(500, 554, 240, "b₁")}${cota(500, 680, 274, "b₂")}</g>`;
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Pârghiile de ordinul întâi, al doilea și al treilea, cu forța activă și forța rezistentă">${def("o1")}${def("o2")}${def("o3")}
+  ${panou("o1", 20, 74, 200, 30, 20, 70, "I")}${panou("o2", 260, 260, 440, -24, 314, 80, "II")}${panou("o3", 500, 500, 554, -80, 680, 24, "III")}${brate}</svg>`;
+};
+
+/* 5.1 Brațul unei forțe oblice */
+F.brat = () => {
+  const O = [340, 150], P = [620, 150], u = [-0.5, Math.sqrt(3) / 2], f1 = 67, pr = 140;
+  const pic = [P[0] + pr * u[0], P[1] + pr * u[1]];                 // piciorul perpendicularei din O pe suportul forței
+  const s1 = [P[0] - 150 * u[0], P[1] - 150 * u[1]], s2 = [P[0] + 161 * u[0], P[1] + 161 * u[1]];
+  const v = [O[0] - pic[0], O[1] - pic[1]], lv = Math.hypot(...v), w = [v[0] / lv * 14, v[1] / lv * 14], z = [-u[0] * 14, -u[1] * 14];
+  const r = (n) => n.toFixed(1);
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Brațul forței oblice este perpendiculara coborâtă din punctul de sprijin pe suportul forței">${def("br")}
+  ${bara(140, 630, 150)}<g data-k="o">${sprijin(340, 150)}</g>
+  <g data-k="suport"><line class="st2 dash" x1="${r(s1[0])}" y1="${r(s1[1])}" x2="${r(s2[0])}" y2="${r(s2[1])}"/></g>
+  ${fv("br", "r", P[0], P[1], r(P[0] + f1 * u[0]), r(P[1] + f1 * u[1]))}${lbl(548, 186, "F", "1")}
+  <g data-k="brat1"><line class="st1" x1="${O[0]}" y1="${O[1]}" x2="${r(pic[0])}" y2="${r(pic[1])}"/><path class="st2" d="M${r(pic[0] + w[0])} ${r(pic[1] + w[1])} L${r(pic[0] + w[0] + z[0])} ${r(pic[1] + w[1] + z[1])} L${r(pic[0] + z[0])} ${r(pic[1] + z[1])}"/><text class="tx it" x="452" y="194">b<tspan dy="6" font-size="15">1</tspan></text></g>
+  <g data-k="brat2">${fv("br", "r", 160, 150, 160, 240)}${lbl(172, 236, "F", "2")}${cota(160, 340, 112, "b₂")}</g></svg>`;
+};
+
+/* 5.1 Regula de aur: capetele pârghiei parcurg distanțe proporționale cu brațele */
+F.regulaAur = () => {
+  const O = [300, 150], b1 = 360, b2 = 120, a = 12 * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), r = (n) => n.toFixed(1);
+  const D = [O[0] + b1 * c, O[1] + b1 * s], S = [O[0] - b2 * c, O[1] - b2 * s];
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Când pârghia se rotește, capătul brațului lung parcurge o distanță mai mare decât capătul brațului scurt">${def("ra")}
+  <g class="ghost">${bara(180, 660, 150)}</g>
+  <g transform="rotate(12 300 150)">${bara(180, 660, 150)}</g>${sprijin(300, 150)}
+  <g data-k="d1"><path class="arc" d="M660 150 A360 360 0 0 1 ${r(D[0])} ${r(D[1])}"/>${fv("ra", "r", r(D[0]), r(D[1]), r(D[0]), r(D[1] + 30))}${lbl(r(D[0] - 10), r(D[1] + 34), "F", "1", "end")}${cotaV(676, 150, Math.round(D[1]), "d₁")}</g>
+  <g data-k="d2"><path class="arc" d="M180 150 A120 120 0 0 1 ${r(S[0])} ${r(S[1])}"/>${fv("ra", "r", r(S[0]), r(S[1]), r(S[0]), r(S[1] + 90))}${lbl(r(S[0] + 10), r(S[1] + 86), "F", "2")}${cotaV(130, Math.round(S[1]), 150, "d₂")}</g>
+  <text class="tx" x="560" y="290" text-anchor="middle">F₁ · d₁ = F₂ · d₂</text></svg>`;
+};
+
+/* 5.2 Scripetele fix și scripetele mobil */
+F.scripeti = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Scripetele fix schimbă sensul forței; scripetele mobil dă câștig în forță de două ori">${def("sc")}
+  ${tavan(100, 600, 22)}
+  <line class="st2" x1="144" y1="70" x2="144" y2="190"/><line class="st2" x1="216" y1="70" x2="216" y2="196"/>
+  <g data-k="fix"><line class="st1" x1="180" y1="22" x2="180" y2="70"/><circle class="fl-c" cx="180" cy="70" r="36"/><circle class="fl-k" cx="180" cy="70" r="5"/></g>
+  <rect class="fl-y" x="114" y="190" width="60" height="50" rx="4"/><rect class="fl-k" x="208" y="196" width="16" height="10" rx="3"/>
+  <g data-k="f2a">${fv("sc", "r", 144, 215, 144, 275)}${lbl(154, 272, "F", "2")}</g>
+  <g data-k="f1a">${fv("sc", "r", 216, 206, 216, 266)}${lbl(226, 262, "F", "1")}</g>
+  <g data-k="c"><circle class="fl-k" cx="440" cy="22" r="5"/><text class="tx it" x="424" y="44" text-anchor="end">C</text></g>
+  <line class="st2" x1="512" y1="150" x2="512" y2="86"/>
+  <g data-k="mobil"><line class="st2" x1="440" y1="22" x2="440" y2="150"/><circle class="fl-c" cx="476" cy="150" r="36"/><circle class="fl-k" cx="476" cy="150" r="5"/><line class="st1" x1="476" y1="150" x2="476" y2="200"/></g>
+  <rect class="fl-k" x="504" y="76" width="16" height="10" rx="3"/>
+  <rect class="fl-y" x="446" y="200" width="60" height="50" rx="4"/>
+  <g data-k="f1b">${fv("sc", "r", 512, 76, 512, 46)}${lbl(522, 58, "F", "1")}</g>
+  ${fv("sc", "r", 476, 225, 476, 285)}${lbl(486, 282, "F", "2")}
+  <text class="tx sm" x="180" y="296" text-anchor="middle">F₁ = F₂</text><text class="tx sm" x="610" y="200" text-anchor="middle">F₁ = F₂ : 2</text></svg>`;
+
+/* 5.2 Scripetele mobil: corpul urcă cu h, mâna urcă cu 2h */
+F.scripeteMobil = () => {
+  const poz = (k, x, yp, yh) => `<g data-k="${k}">${tavan(x - 40, x + 60, 22)}<line class="st2" x1="${x}" y1="22" x2="${x}" y2="${yp}"/><line class="st2" x1="${x + 72}" y1="${yp}" x2="${x + 72}" y2="${yh + 10}"/><circle class="fl-k" cx="${x}" cy="22" r="4"/>
+    <circle class="fl-c" cx="${x + 36}" cy="${yp}" r="36"/><circle class="fl-k" cx="${x + 36}" cy="${yp}" r="5"/><line class="st1" x1="${x + 36}" y1="${yp}" x2="${x + 36}" y2="${yp + 40}"/>
+    <rect class="fl-y" x="${x + 6}" y="${yp + 40}" width="60" height="40" rx="4"/><rect class="fl-k" x="${x + 64}" y="${yh}" width="16" height="10" rx="3"/>
+    ${fv("sm" + k, "r", x + 36, yp + 60, x + 36, yp + 110)}${fv("sm" + k, "r", x + 72, yh, x + 72, yh - 25)}</g>`;
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="La scripetele mobil corpul urcă cu h, iar capătul firului urcă cu 2h">${def("smstart")}${def("smfinal")}
+  ${poz("start", 180, 180, 150)}${poz("final", 440, 120, 30)}
+  <g data-k="h"><line class="st2 dash" x1="186" y1="260" x2="660" y2="260"/><line class="st2 dash" x1="446" y1="200" x2="660" y2="200"/>${cotaV(660, 200, 260, "h")}</g>
+  <g data-k="dh"><line class="st2 dash" x1="268" y1="150" x2="560" y2="150"/><line class="st2 dash" x1="528" y1="30" x2="560" y2="30"/>${cotaV(560, 30, 150, "2h")}</g></svg>`;
+};
+
+/* 5.3 Forțele pe planul înclinat neted (l = 420 px, h = 168 px, h : l = 0,4) */
+F.plan = () => {
+  const A = [120, 280], lpx = 420, hpx = 168, bz = Math.sqrt(lpx * lpx - hpx * hpx), u = [bz / lpx, -hpx / lpx], n = [-hpx / lpx, -bz / lpx], r = (x) => x.toFixed(1);
+  const B = [A[0] + bz, A[1]], C = [A[0] + bz, A[1] - hpx], pt = (s, k) => [A[0] + s * u[0] + k * n[0], A[1] + s * u[1] + k * n[1]];
+  const c1 = pt(155, 0), c2 = pt(245, 0), c3 = pt(245, 50), c4 = pt(155, 50), P0 = pt(200, 0), Cc = pt(200, 25), Fa = pt(245, 25);
+  const Gl = 90, Nl = Gl * bz / lpx, Fl = Gl * hpx / lpx;     // forțe proporționale: N = G · cos α, F = G · h : l
+  const Fv = [Fa[0] + Fl * u[0], Fa[1] + Fl * u[1]], Nv = [P0[0] + Nl * n[0], P0[1] + Nl * n[1]], lt = pt(385, 18);
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Corp tras uniform pe un plan înclinat neted: forța de greutate, forța de reacțiune normală și forța activă">${def("pl")}
+  ${solH(60, 640, 280)}<polygon class="fl-c" points="${A.join(",")} ${r(B[0])},${B[1]} ${r(C[0])},${r(C[1])}"/>
+  <polygon class="fl-y" points="${[c1, c2, c3, c4].map((p) => p.map(r).join(",")).join(" ")}"/>
+  <g data-k="G">${fv("pl", "r", r(Cc[0]), r(Cc[1]), r(Cc[0]), r(Cc[1] + Gl))}${lbl(r(Cc[0] + 10), r(Cc[1] + Gl - 2), "G", "")}</g>
+  <g data-k="N">${fv("pl", "r", r(P0[0]), r(P0[1]), r(Nv[0]), r(Nv[1]))}${lbl(r(Nv[0] - 10), r(Nv[1] + 6), "N", "", "end")}</g>
+  <g data-k="F">${fv("pl", "r", r(Fa[0]), r(Fa[1]), r(Fv[0]), r(Fv[1]))}${lbl(r(Fv[0] + 8), r(Fv[1] + 4), "F", "")}</g>
+  <g data-k="h"><line class="st2 dash" x1="${r(C[0])}" y1="${r(C[1])}" x2="${r(C[0] + 46)}" y2="${r(C[1])}"/>${cotaV(Math.round(C[0] + 40), Math.round(C[1]), 280, "h")}</g>
+  <g data-k="l"><text class="tx it" x="${r(lt[0])}" y="${r(lt[1])}" text-anchor="middle">l</text></g></svg>`;
 };
 
 })();

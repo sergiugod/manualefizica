@@ -59,12 +59,16 @@ window.MANUAL = {
         { id: "c4-rezumat", titlu: "Rezumatul capitolului", p: 112 },
         { id: "c4-evaluare", titlu: "Evaluare sumativă", p: 113 }
       ] },
-    { nr: "5", id: "c5", titlu: "Echilibrul de rotație", gata: false,
+    { nr: "5", id: "c5", titlu: "Echilibrul de rotație", gata: true,
       teme: [
-        { nr: "5.1", titlu: "Pârghia" },
-        { nr: "5.2", titlu: "Scripetele" },
-        { nr: "5.3", titlu: "Planul înclinat" },
-        { nr: "5.4", titlu: "Lucrare de laborator „Determinarea lucrului forței active, lucrul forței rezistente, compararea valorilor obținute”" }
+        { id: "5-1", nr: "5.1", titlu: "Pârghia", p: 118 },
+        { id: "5-2", nr: "5.2", titlu: "Scripetele", p: 121 },
+        { id: "5-3", nr: "5.3", titlu: "Planul înclinat", p: 124 },
+        { pg: "c5-lab54", nr: "5.4", titlu: "Lucrare de laborator „Determinarea lucrului forței active, a lucrului forței rezistente, compararea valorilor obținute”", p: 126 }
+      ],
+      extra: [
+        { id: "c5-rezumat", titlu: "Rezumatul capitolului", p: 130 },
+        { id: "c5-evaluare", titlu: "Evaluare sumativă", p: 131 }
       ] }
   ],
   teme: {},      /* conținutul temelor, completat de continut/capN.js */

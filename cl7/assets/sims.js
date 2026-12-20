@@ -195,6 +195,16 @@ S.arta = (c, tip, k) => {
     x.fillStyle = sl; x.beginPath(); x.moveTo(160, 120); x.lineTo(146, 148); x.lineTo(174, 148); x.fill();
     x.save(); x.translate(160, 118); x.rotate(-0.12); x.fillStyle = or; x.fillRect(-120, -5, 240, 8); x.restore();
     cutieR(x, 50, 106, 34, 26, 4, cy, null); sageata(x, 262, 72, 262, 100, ve, 4);
+  } else if (tip === "scripete") {
+    x.fillStyle = sl; x.fillRect(90, 16, 140, 4); linie(x, 120, 20, 120, 100, alb, 2); disc(x, 156, 100, 30, "rgba(232,240,255,.25)"); disc(x, 156, 100, 4, alb);
+    linie(x, 156, 100, 156, 120, alb, 2); cutieR(x, 136, 120, 40, 30, 4, or, null); linie(x, 192, 100, 192, 56, alb, 2); sageata(x, 192, 56, 192, 30, ve, 4);
+    text(x, "F = G : 2", 214, 120, cy, "left", "italic 700 18px 'Times New Roman', serif");
+  } else if (tip === "plan" || tip === "planlab") {
+    x.fillStyle = "rgba(232,240,255,.18)"; x.beginPath(); x.moveTo(30, 150); x.lineTo(250, 150); x.lineTo(250, 62); x.closePath(); x.fill(); baza(150);
+    x.save(); x.translate(130, 110); x.rotate(-Math.atan2(88, 220)); cutieR(x, -22, -28, 44, 28, 4, or, null); x.restore();
+    sageata(x, 152, 98, 196, 80, ve, 4);
+    if (tip === "planlab") { linie(x, 196, 80, 230, 66, alb, 2); cutieR(x, 228, 54, 44, 14, 3, cy, null); text(x, "L = F · d", 230, 140, cy, "left", "italic 700 16px 'Times New Roman', serif"); }
+    else text(x, "F = G · h : l", 176, 40, cy, "left", "italic 700 18px 'Times New Roman', serif");
   } else if (tip === "rezumat") {
     [[40, 40, cy], [120, 54, or], [200, 40, ve]].forEach(([px, py, col]) => { x.fillStyle = "rgba(255,255,255,.08)"; x.strokeStyle = col; x.lineWidth = 2; x.beginPath(); x.roundRect ? x.roundRect(px, py, 76, 92, 10) : x.rect(px, py, 76, 92); x.fill(); x.stroke(); x.fillStyle = col; x.fillRect(px + 12, py + 18, 40, 6); x.fillStyle = sl; x.fillRect(px + 12, py + 34, 52, 4); x.fillRect(px + 12, py + 46, 46, 4); });
   } else if (tip === "evaluare") {
@@ -1055,6 +1065,150 @@ S.conservare = (el) => {
     bar(440, Ep, C.acc, "Ep"); bar(488, Ec, C.sky, "Ec"); bar(536, E, C.ok, "E"); if (fr) bar(584, Q, C.bad, "Q");
     r.Ep.textContent = fmt(Ep, 2) + " J"; r.Ec.textContent = fmt(Ec, 2) + " J"; r.E.textContent = fmt(E, 2) + " J";
     r.Q.textContent = fr ? fmt(Q, 2) + " J" : "0 J";
+  });
+};
+
+/* ---------- Pârghia: condiția de echilibru (tema 5.1) ---------- */
+S.parghie = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: echilibrul pârghiei");
+  indemn(box, "Alege câte greutăți atârnă de fiecare parte și trage-le de-a lungul barei. Pârghia stă orizontal când produsul dintre forță și braț este același de ambele părți.");
+  const P = panza(box, 640, 290, "O pârghie cu greutăți atârnate de ambele părți ale punctului de sprijin");
+  const opt = (v) => [1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}"${n === v ? " selected" : ""}>${n} × 1 N</option>`).join("");
+  const ctl = controale(box, `<label>Stânga <select data-k="n1">${opt(2)}</select></label><label>Dreapta <select data-k="n2">${opt(1)}</select></label><button class="btn alt" data-k="r">Reia</button>`);
+  const r = afisaj(box, [["s", "Stânga: F · b"], ["d", "Dreapta: F · b"], ["e", "Starea pârghiei"]]);
+  const OX = 320, OY = 130, PAS = 46, NP = 6;   // 6 cârlige de fiecare parte; distanța dintre cârlige 10 cm
+  const st = { n: [2, 1], p: [-3, 4] };   // poziția: numărul cârligului (negativ = stânga)
+  let ung = 0, prins = -1;
+  const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  q("n1").onchange = (e) => { st.n[0] = +e.target.value; }; q("n2").onchange = (e) => { st.n[1] = +e.target.value; };
+  q("r").onclick = () => { st.n = [2, 1]; st.p = [-3, 4]; q("n1").value = 2; q("n2").value = 1; };
+  const pct = (k, a) => [OX + k * PAS * Math.cos(a), OY + k * PAS * Math.sin(a)];
+  tragere(P, {
+    start: (px, py) => { prins = [0, 1].find((i) => { const [hx, hy] = pct(st.p[i], ung); return Math.abs(px - hx) < 26 && py > hy - 10 && py < hy + 40 + st.n[i] * 16; }); if (prins === undefined) prins = -1; return prins >= 0; },
+    muta: (px) => { if (prins < 0) return; const k = Math.round((px - OX) / PAS); st.p[prins] = prins === 0 ? Math.max(-NP, Math.min(-1, k)) : Math.max(1, Math.min(NP, k)); },
+    lasa: () => { prins = -1; }
+  });
+  return bucla(P.c, (dt) => {
+    const M1 = st.n[0] * -st.p[0], M2 = st.n[1] * st.p[1];   // F · b, în N · (10 cm)
+    const tinta = M1 === M2 ? 0 : (M1 > M2 ? -0.16 : 0.16);
+    ung += (tinta - ung) * Math.min(1, dt * (redus() ? 30 : 4));
+    const x = P.x; x.clearRect(0, 0, 640, 290);
+    podea(x, C, 220, 420, 270);
+    x.fillStyle = C.muted; x.beginPath(); x.moveTo(OX, OY + 4); x.lineTo(OX - 22, 270); x.lineTo(OX + 22, 270); x.closePath(); x.fill();
+    x.save(); x.translate(OX, OY); x.rotate(ung); cutieR(x, -NP * PAS - 16, -6, 2 * NP * PAS + 32, 12, 4, BRUN, null);
+    for (let k = -NP; k <= NP; k++) if (k) { x.fillStyle = C.ink; x.fillRect(k * PAS - 1.5, 6, 3, 6); text(x, String(Math.abs(k)), k * PAS, -12, C.muted, "center", "600 11px Inter, system-ui, sans-serif"); }
+    x.restore(); disc(x, OX, OY, 6, C.ink);
+    [0, 1].forEach((i) => {
+      const [hx, hy] = pct(st.p[i], ung), n = st.n[i];
+      linie(x, hx, hy + 6, hx, hy + 30, C.ink, 2);
+      for (let j = 0; j < n; j++) cutieR(x, hx - 14, hy + 30 + j * 16, 28, 14, 3, i ? "#5aa8ff" : C.acc, null);
+      sageata(x, hx, hy, hx, hy + 22 * n, C.bad, 3);   // forța aplicată pârghiei în punctul de suspensie: 22 px pentru 1 N
+      text(x, "F" + (i + 1) + " = " + n + " N", hx + (i ? 18 : -18), hy - 22, C.bad, i ? "left" : "right");
+      linie(x, OX, 30, hx, 30, C.muted, 1); linie(x, hx, 24, hx, 36, C.muted, 1);
+      text(x, "b" + (i + 1) + " = " + fmt(Math.abs(st.p[i]) * 10, 0) + " cm", (OX + hx) / 2, 22, C.ink, "center");
+    });
+    linie(x, OX, 24, OX, 36, C.muted, 1);
+    r.s.textContent = st.n[0] + " N × " + fmt(-st.p[0] * 0.1, 1) + " m = " + fmt(M1 * 0.1, 1) + " N · m";
+    r.d.textContent = st.n[1] + " N × " + fmt(st.p[1] * 0.1, 1) + " m = " + fmt(M2 * 0.1, 1) + " N · m";
+    r.e.textContent = M1 === M2 ? "în echilibru" : (M1 > M2 ? "se rotește spre stânga" : "se rotește spre dreapta");
+  });
+};
+
+/* ---------- Scripetele fix și scripetele mobil (tema 5.2) ---------- */
+S.scripete = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: scripetele");
+  indemn(box, "Alege scripetele și masa corpului, apoi trage de mâner. Compară forța activă cu greutatea și distanța parcursă de mână cu înălțimea la care urcă corpul.");
+  const P = panza(box, 640, 300, "Un corp ridicat cu un scripete fix sau cu un scripete mobil");
+  const ctl = controale(box, `<label>Scripetele <select data-k="t"><option value="fix">fix</option><option value="mobil" selected>mobil</option></select></label>
+    <label>Masa corpului <select data-k="m"><option value="0.2">200 g</option><option value="0.4" selected>400 g</option><option value="0.8">800 g</option></select></label><button class="btn alt" data-k="r">Reia</button>`);
+  const r = afisaj(box, [["F1", "Forța activă F1"], ["F2", "Forța rezistentă F2"], ["d", "Distanța parcursă de mână"], ["h", "Înălțimea la care urcă corpul"], ["L1", "Lucrul forței active"], ["L2", "Lucrul forței rezistente"]]);
+  const PX = 200;   // 200 px = 1 m; săgeata greutății are mereu 70 px, celelalte forțe la aceeași scară
+  let tip = "mobil", m = 0.4, d = 0, trage = false;
+  const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  q("t").onchange = (e) => { tip = e.target.value; d = 0; }; q("m").onchange = (e) => { m = +e.target.value; d = 0; }; q("r").onclick = () => { d = 0; };
+  const dmax = () => tip === "fix" ? 0.5 : 0.8;   // cât poate parcurge mâna, în m
+  const mana = () => tip === "fix" ? [380, 150 + d * PX] : [380, 230 - d * PX];
+  tragere(P, {
+    start: (px, py) => { const [hx, hy] = mana(); return Math.hypot(px - hx, py - hy) < 34; },
+    muta: (px, py) => { const nou = tip === "fix" ? (py - 150) / PX : (230 - py) / PX; d = Math.max(d, Math.min(dmax(), nou)); trage = true; },
+    lasa: () => { trage = false; }
+  });
+  return bucla(P.c, () => {
+    const G = m * 10, F1 = tip === "fix" ? G : G / 2, h = tip === "fix" ? d : d / 2, KF = 70 / G;
+    const x = P.x; x.clearRect(0, 0, 640, 300);
+    suport(x, C, 220, 420, 22);
+    const [hx, hy] = mana();
+    if (tip === "fix") {
+      const yc = 240 - h * PX;   // marginea de sus a corpului
+      linie(x, 320, 22, 320, 70, C.ink, 3); linie(x, 260, 70, 260, yc, C.ink, 2); linie(x, 380, 70, 380, hy, C.ink, 2);
+      disc(x, 320, 70, 60, "rgba(232,240,255,.22)"); disc(x, 320, 70, 5, C.ink);
+      cutieR(x, 236, yc, 48, 36, 4, BRUN, null);
+      sageata(x, 260, yc + 18, 260, yc + 18 + G * KF, C.bad, 3); text(x, "F2", 268, yc + 18 + G * KF, C.bad);
+      if (trage) { sageata(x, hx, hy, hx, hy + F1 * KF, C.ok, 4); text(x, "F1", hx + 10, hy + F1 * KF, C.ok); }
+    } else {
+      const yp = 200 - h * PX;   // centrul scripetelui mobil
+      linie(x, 260, 22, 260, yp, C.ink, 2); disc(x, 260, 22, 4, C.ink); linie(x, 380, yp, 380, hy, C.ink, 2);
+      disc(x, 320, yp, 60, "rgba(232,240,255,.22)"); disc(x, 320, yp, 5, C.ink); linie(x, 320, yp, 320, yp + 34, C.ink, 2);
+      cutieR(x, 296, yp + 34, 48, 36, 4, BRUN, null);
+      sageata(x, 320, yp + 52, 320, yp + 52 + G * KF, C.bad, 3); text(x, "F2", 328, yp + 52 + G * KF, C.bad);
+      if (trage) { sageata(x, hx, hy, hx, hy - F1 * KF, C.ok, 4); text(x, "F1", hx + 10, hy - F1 * KF + 10, C.ok); }
+    }
+    cutieR(x, hx - 14, hy - 6, 28, 12, 4, C.acc, null);
+    if (d >= dmax() - 0.001) text(x, "Apasă „Reia” ca să tragi din nou.", 520, 290, C.ink, "center");
+    r.F1.textContent = trage || d > 0 ? fmt(F1, 1) + " N" : "0 N"; r.F2.textContent = fmt(G, 1) + " N";
+    r.d.textContent = fmt(d, 2) + " m"; r.h.textContent = fmt(h, 2) + " m";
+    r.L1.textContent = fmt(F1 * d, 2) + " J"; r.L2.textContent = fmt(G * h, 2) + " J";
+  });
+};
+
+/* ---------- Planul înclinat (tema 5.3 și lucrarea 5.4) ---------- */
+S.plan = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: planul înclinat");
+  indemn(box, "Alege înălțimea planului și trage dinamometrul în sus de-a lungul planului. Compară forța activă cu greutatea, apoi lucrul forței active cu lucrul forței rezistente.");
+  const P = panza(box, 640, 300, "Un corp tras uniform pe un plan înclinat cu un dinamometru");
+  const ctl = controale(box, `<label>Înălțimea planului <select data-k="h"><option value="0.2">0,2 m</option><option value="0.4" selected>0,4 m</option><option value="0.6">0,6 m</option><option value="0.8">0,8 m</option></select></label>
+    <label>Masa corpului <select data-k="m"><option value="0.5">0,5 kg</option><option value="1" selected>1 kg</option><option value="2">2 kg</option></select></label>
+    <label><input type="checkbox" data-k="f"> Cu frecare</label><button class="btn alt" data-k="r">Reia</button>`);
+  const r = afisaj(box, [["G", "Greutatea G"], ["F", "Forța activă F"], ["d", "Distanța pe plan d"], ["h", "Înălțimea urcată h"], ["LA", "Lucrul forței active"], ["LR", "Lucrul forței rezistente"]]);
+  const LP = 1, PX = 300, A = [80, 270], MU = 0.25;   // lungimea planului 1 m; 300 px = 1 m
+  let H = 0.4, m = 1, fr = false, s = 0, trage = false;
+  const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  q("h").onchange = (e) => { H = +e.target.value; s = 0; }; q("m").onchange = (e) => { m = +e.target.value; s = 0; };
+  q("f").onchange = (e) => { fr = e.target.checked; s = 0; }; q("r").onclick = () => { s = 0; };
+  const geom = () => { const sn = H / LP, cs = Math.sqrt(1 - sn * sn); return { sn, cs, u: [cs, -sn], n: [-sn, -cs] }; };
+  const BL = 70, BH = 40, S0 = 0.04, SMAX = LP - BL / PX - 0.3;   // poziția corpului pe plan, în m
+  const dinam = (gm) => { const c = S0 + s + BL / PX; return [A[0] + (c * PX + 60) * gm.u[0] + BH / 2 * gm.n[0], A[1] + (c * PX + 60) * gm.u[1] + BH / 2 * gm.n[1]]; };
+  tragere(P, {
+    start: (px, py) => { const [dx, dy] = dinam(geom()); return Math.hypot(px - dx, py - dy) < 34; },
+    muta: (px, py) => { const gm = geom(), rel = [px - A[0] - BH / 2 * gm.n[0], py - A[1] - BH / 2 * gm.n[1]], pr = (rel[0] * gm.u[0] + rel[1] * gm.u[1] - 60) / PX - BL / PX - S0; s = Math.max(s, Math.min(SMAX - S0, pr)); trage = true; },
+    lasa: () => { trage = false; }
+  });
+  return bucla(P.c, () => {
+    const gm = geom(), G = m * 10, F = G * gm.sn + (fr ? MU * G * gm.cs : 0), h = s * gm.sn;
+    const x = P.x; x.clearRect(0, 0, 640, 300);
+    const B = [A[0] + LP * PX * gm.cs, A[1]], Cv = [B[0], A[1] - LP * PX * gm.sn];
+    podea(x, C, 30, 610, A[1]);
+    x.fillStyle = fr ? "rgba(185,130,79,.35)" : "rgba(232,240,255,.16)"; x.beginPath(); x.moveTo(...A); x.lineTo(...B); x.lineTo(...Cv); x.closePath(); x.fill();
+    linie(x, ...A, ...Cv, fr ? "#b9824f" : C.muted, 3);
+    linie(x, Cv[0] + 6, Cv[1], Cv[0] + 36, Cv[1], C.muted, 1, true); linie(x, Cv[0] + 30, Cv[1], Cv[0] + 30, A[1], C.muted, 1);
+    text(x, "h = " + fmt(H, 1) + " m", Cv[0] + 38, (Cv[1] + A[1]) / 2 + 5, C.muted); text(x, "l = 1 m", (A[0] + Cv[0]) / 2 - 40, (A[1] + Cv[1]) / 2 - 30, C.muted);
+    const pt = (a, b) => [A[0] + a * gm.u[0] + b * gm.n[0], A[1] + a * gm.u[1] + b * gm.n[1]];
+    const a0 = (S0 + s) * PX;
+    if (s > 0.004) { x.save(); x.globalAlpha = 0.25; x.fillStyle = BRUN; x.beginPath(); [pt(S0 * PX, 0), pt(S0 * PX + BL, 0), pt(S0 * PX + BL, BH), pt(S0 * PX, BH)].forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.closePath(); x.fill(); x.restore(); }
+    x.fillStyle = BRUN; x.beginPath(); [pt(a0, 0), pt(a0 + BL, 0), pt(a0 + BL, BH), pt(a0, BH)].forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.closePath(); x.fill();
+    // forțele, la aceeași scară: G vertical din centru, N perpendicular pe plan, F de-a lungul planului
+    const K = 80 / G, cc = pt(a0 + BL / 2, BH / 2), cn = pt(a0 + BL / 2, 0), fa = pt(a0 + BL, BH / 2);
+    sageata(x, cc[0], cc[1], cc[0], cc[1] + G * K, C.bad, 3); text(x, "G", cc[0] + 8, cc[1] + G * K, C.bad);
+    sageata(x, cn[0], cn[1], cn[0] + gm.n[0] * G * gm.cs * K, cn[1] + gm.n[1] * G * gm.cs * K, C.sky, 3); text(x, "N", cn[0] + gm.n[0] * G * gm.cs * K - 16, cn[1] + gm.n[1] * G * gm.cs * K, C.sky);
+    const [dx, dy] = dinam(gm);
+    linie(x, fa[0], fa[1], dx, dy, C.ink, 2); x.save(); x.translate(dx, dy); x.rotate(Math.atan2(gm.u[1], gm.u[0])); cutieR(x, -4, -9, 50, 18, 4, C.acc, null); x.restore();
+    if (trage) { sageata(x, fa[0], fa[1] - 0, fa[0] + gm.u[0] * F * K, fa[1] + gm.u[1] * F * K, C.ok, 4); text(x, "F", fa[0] + gm.u[0] * F * K + 6, fa[1] + gm.u[1] * F * K - 8, C.ok); }
+    if (fr && trage) { const cf = pt(a0 + BL / 2, 0); sageata(x, cf[0], cf[1], cf[0] - gm.u[0] * MU * G * gm.cs * K, cf[1] - gm.u[1] * MU * G * gm.cs * K, C.bad, 3); }
+    if (s >= SMAX - S0 - 0.001) text(x, "Apasă „Reia” ca să tragi din nou.", 320, 28, C.ink, "center");
+    const LA = F * s, LR = G * h;
+    r.G.textContent = fmt(G, 1) + " N"; r.F.textContent = trage || s > 0 ? fmt(F, 2) + " N" : "0 N";
+    r.d.textContent = fmt(s, 2) + " m"; r.h.textContent = fmt(h, 2) + " m";
+    r.LA.textContent = fmt(LA, 2) + " J"; r.LR.textContent = fmt(LR, 2) + " J";
   });
 };
 

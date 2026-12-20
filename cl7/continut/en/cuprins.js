@@ -46,12 +46,16 @@ window.MANUAL = {
         { id: "c3-rezumat", titlu: "Chapter summary", p: 86 },
         { id: "c3-evaluare", titlu: "Summative assessment", p: 87 }
       ] },
-    { nr: "4", id: "c4", titlu: "Mechanical work, power and mechanical energy", gata: false,
+    { nr: "4", id: "c4", titlu: "Mechanical work, power and mechanical energy", gata: true,
       teme: [
-        { nr: "4.1", titlu: "Mechanical work" },
-        { nr: "4.2", titlu: "Mechanical power" },
-        { nr: "4.3", titlu: "Mechanical energy" },
-        { nr: "4.4", titlu: "Conservation of mechanical energy" }
+        { id: "4-1", nr: "4.1", titlu: "Mechanical work", p: 91 },
+        { id: "4-2", nr: "4.2", titlu: "Mechanical power", p: 95 },
+        { id: "4-3", nr: "4.3", titlu: "Mechanical energy", p: 98 },
+        { id: "4-4", nr: "4.4", titlu: "Conservation of mechanical energy", p: 102 }
+      ],
+      extra: [
+        { id: "c4-rezumat", titlu: "Chapter summary", p: 112 },
+        { id: "c4-evaluare", titlu: "Summative assessment", p: 113 }
       ] },
     { nr: "5", id: "c5", titlu: "Rotational balance", gata: false,
       teme: [

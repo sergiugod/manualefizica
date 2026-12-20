@@ -48,12 +48,16 @@ window.MANUAL = {
         { id: "c3-rezumat", titlu: "Rezumatul capitolului", p: 86 },
         { id: "c3-evaluare", titlu: "Evaluare sumativă", p: 87 }
       ] },
-    { nr: "4", id: "c4", titlu: "Lucrul mecanic, puterea și energia mecanică", gata: false,
+    { nr: "4", id: "c4", titlu: "Lucrul mecanic, puterea și energia mecanică", gata: true,
       teme: [
-        { nr: "4.1", titlu: "Lucrul mecanic" },
-        { nr: "4.2", titlu: "Puterea mecanică" },
-        { nr: "4.3", titlu: "Energia mecanică" },
-        { nr: "4.4", titlu: "Conservarea energiei mecanice" }
+        { id: "4-1", nr: "4.1", titlu: "Lucrul mecanic", p: 91 },
+        { id: "4-2", nr: "4.2", titlu: "Puterea mecanică", p: 95 },
+        { id: "4-3", nr: "4.3", titlu: "Energia mecanică", p: 98 },
+        { id: "4-4", nr: "4.4", titlu: "Conservarea energiei mecanice", p: 102 }
+      ],
+      extra: [
+        { id: "c4-rezumat", titlu: "Rezumatul capitolului", p: 112 },
+        { id: "c4-evaluare", titlu: "Evaluare sumativă", p: 113 }
       ] },
     { nr: "5", id: "c5", titlu: "Echilibrul de rotație", gata: false,
       teme: [

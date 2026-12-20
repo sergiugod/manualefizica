@@ -1,4 +1,4 @@
-/* Онлайн-ресурсы для каждой темы глав 2 «Взаимодействия» и 3 «Статика жидкостей и газов» (русская версия).
+/* Онлайн-ресурсы для каждой темы глав 2 «Взаимодействия», 3 «Статика жидкостей и газов» и 4 «Механическая работа, мощность и механическая энергия» (русская версия).
    Видео, рабочие листы и игры взяты с educatieonline.md и educatieinteractiva.md и даны на румынском языке. */
 window.RESURSE = {
  "2-1": {
@@ -858,6 +858,287 @@ window.RESURSE = {
     "ordine-simpla",
     "Расставь по порядку шаги решения задачи",
     "https://educatieinteractiva.md/ordine-simpla/8628"
+   ]
+  ]
+ },
+ "4-1": {
+  "video": [
+   [
+    "Механическая работа",
+    "https://educatieinteractiva.md/fisa-interactiva/244",
+    "Lnm7o5he6c0"
+   ],
+   [
+    "Механическая работа. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/247",
+    "0Y1FDEIAjaI"
+   ]
+  ],
+  "phet": [
+   [
+    "Силы и движение: основы",
+    "https://phet.colorado.edu/en/simulations/forces-and-motion-basics",
+    "Тяни ящик с некоторой силой и следи, как трение противодействует движению."
+   ]
+  ],
+  "fise": [
+   [
+    "Работа постоянных сил. Механическая мощность",
+    "https://educatieinteractiva.md/fisa-interactiva/244"
+   ],
+   [
+    "Механическая работа. Мощность. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/247"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски изученными понятиями",
+    "https://educatieinteractiva.md/text-lacunar/11242"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Интерактивное видео: смотри и отвечай на вопросы",
+    "https://educatieinteractiva.md/video-interactiv/9249"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи",
+    "https://educatieinteractiva.md/ordine-simpla/8629"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: механическая работа и мощность",
+    "https://educatieinteractiva.md/adevarat-fals/8763"
+   ]
+  ]
+ },
+ "4-2": {
+  "video": [
+   [
+    "Механическая мощность",
+    "https://educatieinteractiva.md/fisa-interactiva/244",
+    "zqBotFsyB0Q"
+   ],
+   [
+    "Механическая работа. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/247",
+    "0Y1FDEIAjaI"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Работа постоянных сил. Механическая мощность",
+    "https://educatieinteractiva.md/fisa-interactiva/244"
+   ],
+   [
+    "Механическая работа. Мощность. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/247"
+   ]
+  ],
+  "jocuri": [
+   [
+    "sens",
+    "video-interactiv",
+    "Интерактивное видео: смотри и отвечай на вопросы",
+    "https://educatieinteractiva.md/video-interactiv/9243"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи",
+    "https://educatieinteractiva.md/ordine-simpla/8630"
+   ]
+  ]
+ },
+ "4-3": {
+  "video": [
+   [
+    "Кинетическая энергия",
+    "https://educatieinteractiva.md/fisa-interactiva/249",
+    "YagWuvKW98g"
+   ],
+   [
+    "Кинетическая энергия. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/250",
+    "6pMAtqfYfQg"
+   ],
+   [
+    "Потенциальная энергия",
+    "https://educatieinteractiva.md/fisa-interactiva/251",
+    "HtZl1-bxrek"
+   ],
+   [
+    "Потенциальная энергия. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/253",
+    "-wHe5W02Ni4"
+   ]
+  ],
+  "phet": [
+   [
+    "Энергия в скейт-парке: основы",
+    "https://phet.colorado.edu/en/simulations/energy-skate-park-basics",
+    "Меняй массу и высоту скейтбордиста и следи за кинетической и потенциальной энергией."
+   ]
+  ],
+  "fise": [
+   [
+    "Кинетическая энергия",
+    "https://educatieinteractiva.md/fisa-interactiva/249"
+   ],
+   [
+    "Кинетическая энергия. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/250"
+   ],
+   [
+    "Гравитационная потенциальная энергия",
+    "https://educatieinteractiva.md/fisa-interactiva/251"
+   ],
+   [
+    "Потенциальная энергия. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/253"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "cursa-cai",
+    "Скачки: дополни предложения",
+    "https://educatieinteractiva.md/cursa-cai/9655"
+   ],
+   [
+    "evocare",
+    "alegere-multipla",
+    "Выбери правильный ответ",
+    "https://educatieinteractiva.md/alegere-multipla/11137"
+   ],
+   [
+    "sens",
+    "millionar",
+    "Игра «Миллионер»: кинетическая энергия",
+    "https://educatieinteractiva.md/millionar/9587"
+   ],
+   [
+    "sens",
+    "millionar",
+    "Игра «Миллионер»: потенциальная энергия",
+    "https://educatieinteractiva.md/millionar/9603"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи (I)",
+    "https://educatieinteractiva.md/ordine-simpla/8631"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи (II)",
+    "https://educatieinteractiva.md/ordine-simpla/8632"
+   ],
+   [
+    "reflectie",
+    "potriveste-perechi",
+    "Найди подходящую пару",
+    "https://educatieinteractiva.md/potriveste-perechi/11733"
+   ],
+   [
+    "reflectie",
+    "millionar",
+    "Игра «Миллионер»: повторение",
+    "https://educatieinteractiva.md/millionar/9655"
+   ]
+  ]
+ },
+ "4-4": {
+  "video": [
+   [
+    "Сохранение механической энергии",
+    "https://educatieinteractiva.md/fisa-interactiva/254",
+    "yyeEgGqN2wI"
+   ]
+  ],
+  "phet": [
+   [
+    "Энергия в скейт-парке: основы",
+    "https://phet.colorado.edu/en/simulations/energy-skate-park-basics",
+    "Следи, как потенциальная энергия превращается в кинетическую, с трением и без трения."
+   ],
+   [
+    "Лаборатория маятника",
+    "https://phet.colorado.edu/en/simulations/pendulum-lab",
+    "Отклони маятник и следи за столбиками кинетической и потенциальной энергии."
+   ]
+  ],
+  "fise": [
+   [
+    "Механическая энергия. Сохранение механической энергии",
+    "https://educatieinteractiva.md/fisa-interactiva/254"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "Верно или неверно: механическая энергия",
+    "https://educatieinteractiva.md/adevarat-fals/6450"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку этапы решения задачи",
+    "https://educatieinteractiva.md/ordine-simpla/8186"
+   ],
+   [
+    "reflectie",
+    "video-interactiv",
+    "Интерактивное видео: смотри и отвечай на вопросы",
+    "https://educatieinteractiva.md/video-interactiv/9267"
+   ]
+  ]
+ },
+ "c4": {
+  "video": [
+   [
+    "Систематизация и обобщение: работа, мощность и механическая энергия",
+    "https://educatieinteractiva.md/fisa-interactiva/255",
+    "dmjhpE3a2Y8"
+   ],
+   [
+    "Механическая работа. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/247",
+    "0Y1FDEIAjaI"
+   ],
+   [
+    "Кинетическая энергия. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/250",
+    "6pMAtqfYfQg"
+   ],
+   [
+    "Потенциальная энергия. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/253",
+    "-wHe5W02Ni4"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Систематизация и обобщение. Работа, мощность и механическая энергия",
+    "https://educatieinteractiva.md/fisa-interactiva/255"
+   ]
+  ],
+  "jocuri": [
+   [
+    "sens",
+    "completeaza-tabel",
+    "Заполни таблицы: работа, мощность и энергия",
+    "https://educatieinteractiva.md/completeaza-tabel/9531"
    ]
   ]
  }

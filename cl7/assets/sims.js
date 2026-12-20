@@ -179,6 +179,18 @@ S.arta = (c, tip, k) => {
   } else if (tip === "energie") {
     x.strokeStyle = sl; x.lineWidth = 2; x.beginPath(); x.moveTo(30, 40); x.quadraticCurveTo(160, 230, 290, 40); x.stroke();
     disc(x, 62, 72, 10, or); disc(x, 160, 134, 10, cy);
+  } else if (tip === "lucru") {
+    baza(140); cutieR(x, 70, 94, 64, 46, 5, or, null); x.save(); x.globalAlpha = 0.3; cutieR(x, 20, 94, 64, 46, 5, or, null); x.restore();
+    sageata(x, 134, 117, 200, 117, ve, 4); linie(x, 52, 160, 102, 160, alb, 2); text(x, "d", 77, 156, alb, "center", "italic 700 16px 'Times New Roman', serif");
+    text(x, "L = F · d", 214, 70, cy, "left", "italic 700 18px 'Times New Roman', serif");
+  } else if (tip === "putere") {
+    baza(150); linie(x, 90, 150, 90, 30, alb, 5); linie(x, 80, 34, 200, 34, alb, 4); linie(x, 180, 34, 180, 70, sl, 2);
+    cutieR(x, 164, 70, 32, 28, 4, or, null); sageata(x, 180, 70, 180, 44, ve, 3);
+    text(x, "P = L : t", 214, 120, cy, "left", "italic 700 18px 'Times New Roman', serif");
+  } else if (tip === "conservare") {
+    x.fillStyle = sl; x.fillRect(130, 16, 60, 4); linie(x, 160, 20, 100, 110, alb, 2); disc(x, 100, 110, 11, or);
+    x.strokeStyle = sl; x.setLineDash([4, 5]); x.beginPath(); x.arc(160, 20, 108, 0.55 * Math.PI, 0.95 * Math.PI, false); x.stroke(); x.setLineDash([]);
+    [[230, 60, or], [256, 30, cy], [282, 90, ve]].forEach(([bx, hgt, col]) => { x.fillStyle = col; x.fillRect(bx, 150 - hgt, 18, hgt); });
   } else if (tip === "parghie") {
     x.fillStyle = sl; x.beginPath(); x.moveTo(160, 120); x.lineTo(146, 148); x.lineTo(174, 148); x.fill();
     x.save(); x.translate(160, 118); x.rotate(-0.12); x.fillStyle = or; x.fillRect(-120, -5, 240, 8); x.restore();
@@ -873,6 +885,176 @@ S.plutire = (el) => {
     const c = corp[ales], sub = Math.max(0, Math.min(1, (c.y + A / 2 - YS) / A));
     r.c.textContent = c.nume; r.rc.textContent = fmt(c.rho, 0) + " kg/m³"; r.rl.textContent = fmt(rl, 0) + " kg/m³";
     r.f.textContent = fmt(sub * 100, 0) + " %";
+  });
+};
+
+/* =====================================================================
+   Capitolul 4 „Lucrul mecanic, puterea și energia mecanică” (clasa a VII-a)
+   ===================================================================== */
+
+/* ---------- Lucrul forței de tracțiune și al forței de frecare (tema 4.1) ---------- */
+S.lucru = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: lucrul mecanic");
+  indemn(box, "Trage mânerul spre dreapta. Lada se mișcă uniform: forța de tracțiune este egală cu forța de frecare. Urmărește distanța și lucrul fiecărei forțe.");
+  const P = panza(box, 640, 270, "O ladă trasă uniform pe o suprafață orizontală");
+  const ctl = controale(box, `<label>Masa lăzii <select data-k="m"><option value="2">2 kg</option><option value="4" selected>4 kg</option><option value="8">8 kg</option></select></label>
+    <label>Suprafața <select data-k="s"><option value="0.3" selected>lemn pe lemn</option><option value="0.6">șmirghel</option><option value="0.05">gheață</option></select></label>
+    <button class="btn alt" data-k="r">Reia</button>`);
+  const r = afisaj(box, [["F", "Forța de tracțiune F"], ["d", "Distanța d"], ["Lt", "Lucrul forței de tracțiune"], ["Lf", "Lucrul forței de frecare"], ["LG", "Lucrul forței de greutate"]]);
+  const Y = 200, BW = 84, BH = 56, X0 = 30, PX = 100, LR = 60;   // 100 px = 1 m; LR: lungimea frânghiei
+  let m = 4, mu = 0.3, bx = X0, merge = false;
+  const reia = () => { bx = X0; merge = false; };
+  ctl.querySelector('[data-k="m"]').onchange = (e) => { m = +e.target.value; reia(); };
+  ctl.querySelector('[data-k="s"]').onchange = (e) => { mu = +e.target.value; reia(); };
+  ctl.querySelector('[data-k="r"]').onclick = reia;
+  tragere(P, {
+    start: (px, py) => Math.abs(px - (bx + BW + LR)) < 40 && Math.abs(py - (Y - BH / 2)) < 50,
+    muta: (px) => { const nou = Math.min(640 - 24 - LR - BW, px - LR - BW); if (nou > bx) bx = nou; merge = true; },
+    lasa: () => { merge = false; }
+  });
+  return bucla(P.c, () => {
+    const G = m * 10, Ff = mu * G, d = (bx - X0) / PX;
+    const x = P.x; x.clearRect(0, 0, 640, 270);
+    const cul = mu >= 0.6 ? "#8b7a5a" : mu <= 0.05 ? "#bfe6ff" : C.muted;
+    x.fillStyle = cul; x.globalAlpha = 0.3; x.fillRect(0, Y, 640, 22); x.globalAlpha = 1; linie(x, 0, Y, 640, Y, cul, 2);
+    // poziția inițială și distanța parcursă
+    if (bx > X0 + 2) {
+      x.save(); x.globalAlpha = 0.25; cutieR(x, X0, Y - BH, BW, BH, 6, BRUN, null); x.restore();
+      const yc = Y + 40; linie(x, X0 + BW / 2, yc - 7, X0 + BW / 2, yc + 7, C.ink, 2); linie(x, bx + BW / 2, yc - 7, bx + BW / 2, yc + 7, C.ink, 2);
+      linie(x, X0 + BW / 2, yc, bx + BW / 2, yc, C.ink, 2); text(x, "d = " + fmt(d, 2) + " m", (X0 + bx + BW) / 2, yc - 8, C.ink, "center");
+    }
+    cutieR(x, bx, Y - BH, BW, BH, 6, BRUN, null);
+    const xm = bx + BW + LR, ym = Y - BH / 2;
+    linie(x, bx + BW, ym, xm, ym, C.ink, 2); cutieR(x, xm - 6, ym - 14, 12, 28, 4, C.acc, null);
+    // forțele, la aceeași scară: F și Ff egale (mișcare uniformă), G și N egale
+    const K = 90 / G, cx = bx + BW / 2, cy = Y - BH / 2;   // G are mereu 90 px; celelalte forțe, la aceeași scară
+    sageata(x, cx, cy, cx, cy + G * K, C.bad, 3); text(x, "G", cx + 8, cy + G * K - 2, C.bad);
+    sageata(x, cx, Y, cx, Y - G * K, C.sky, 3); text(x, "N", cx + 8, Y - G * K + 12, C.sky);
+    if (merge) {
+      sageata(x, bx + BW, ym - 8, bx + BW + Ff * K, ym - 8, C.ok, 4); text(x, "F", bx + BW + Ff * K - 4, ym - 18, C.ok, "right");
+      sageata(x, cx, Y - 3, cx - Ff * K, Y - 3, C.bad, 4); text(x, "Ff", cx - Ff * K - 6, Y - 10, C.bad, "right");
+    }
+    if (bx >= 640 - 24 - LR - BW - 1) text(x, "Apasă „Reia” ca să tragi din nou.", 320, 28, C.ink, "center");
+    r.F.textContent = merge ? fmt(Ff, 1) + " N" : "0 N";
+    r.d.textContent = fmt(d, 2) + " m";
+    r.Lt.textContent = fmt(Ff * d, 1) + " J";
+    r.Lf.textContent = (d > 0.004 ? "−" : "") + fmt(Ff * d, 1) + " J";
+    r.LG.textContent = "0 J";
+  });
+};
+
+/* ---------- Puterea: aceeași ladă ridicată în timpi diferiți (tema 4.2) ---------- */
+S.putere = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: puterea mecanică");
+  indemn(box, "Alege masa și timpul pentru fiecare macara, apoi apasă „Pornește”. Ambele ridică lada la înălțimea de 12 m.");
+  const P = panza(box, 640, 300, "Două macarale ridică lăzi la aceeași înălțime");
+  const ctl = controale(box, `<label>Masa 1 <select data-k="m1"><option value="100">100 kg</option><option value="200" selected>200 kg</option><option value="400">400 kg</option></select></label>
+    <label>Timpul 1 <select data-k="t1"><option value="20">20 s</option><option value="40" selected>40 s</option><option value="60">60 s</option></select></label>
+    <label>Masa 2 <select data-k="m2"><option value="100">100 kg</option><option value="200" selected>200 kg</option><option value="400">400 kg</option></select></label>
+    <label>Timpul 2 <select data-k="t2"><option value="20">20 s</option><option value="40">40 s</option><option value="60" selected>60 s</option></select></label>
+    <button class="btn" data-k="p">Pornește</button>`);
+  const r = afisaj(box, [["L1", "Lucrul macaralei 1"], ["P1", "Puterea macaralei 1"], ["L2", "Lucrul macaralei 2"], ["P2", "Puterea macaralei 2"]]);
+  const H = 12, Y0 = 262, YS = 62, VIT = 10;   // înălțimea, în m; 10 s din simulare trec într-o secundă
+  const M = [{ m: 200, t: 40, x: 180 }, { m: 200, t: 60, x: 460 }];
+  let ceas = 0, merge = false;
+  const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  const opreste = () => { merge = false; ceas = 0; };
+  ["m1", "t1", "m2", "t2"].forEach((k) => q(k).onchange = (e) => { M[+k[1] - 1][k[0]] = +e.target.value; opreste(); });
+  q("p").onclick = () => { ceas = 0; merge = true; };
+  return bucla(P.c, (dt) => {
+    if (merge) { ceas += dt * VIT; if (ceas >= Math.max(M[0].t, M[1].t)) { ceas = Math.max(M[0].t, M[1].t); merge = false; } }
+    const x = P.x; x.clearRect(0, 0, 640, 300);
+    podea(x, C, 20, 620, Y0 + 12);
+    M.forEach((c, i) => {
+      const f = Math.min(1, ceas / c.t), h = f * H, yb = Y0 - f * (Y0 - YS - 40), lat = 26 + c.m / 400 * 22;
+      linie(x, c.x - 70, Y0 + 12, c.x - 70, 30, C.ink, 6); linie(x, c.x - 80, 34, c.x + 60, 34, C.ink, 5);
+      linie(x, c.x, 34, c.x, yb - lat, C.muted, 2);
+      cutieR(x, c.x - lat / 2, yb - lat, lat, lat, 4, i ? "#5aa8ff" : BRUN, null);
+      if (f > 0 && f < 1) sageata(x, c.x, yb - lat, c.x, yb - lat - 40, C.ok, 4);
+      text(x, (i + 1) + ": " + fmt(Math.min(ceas, c.t), 0) + " s", c.x, Y0 + 34, C.ink, "center");
+      text(x, "h = " + fmt(h, 1) + " m", c.x + 30, yb - lat / 2 + 5, C.muted);
+      const L = c.m * 10 * H, Pw = L / c.t;
+      r["L" + (i + 1)].textContent = fmt(L / 1000, 0) + " kJ";
+      r["P" + (i + 1)].textContent = fmt(Pw, 0) + " W";
+      if (f >= 1) text(x, "Gata", c.x, 22, C.ok, "center");
+    });
+    linie(x, 600, YS + 0, 600, Y0, C.muted, 1, true); text(x, "12 m", 606, (YS + Y0) / 2, C.muted);
+  });
+};
+
+/* ---------- Energia cinetică și energia potențială (tema 4.3) ---------- */
+S.energie = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: energia mecanică");
+  indemn(box, "Schimbă masa, viteza și înălțimea corpului. Urmărește cum se schimbă energia cinetică și energia potențială.");
+  const P = panza(box, 640, 280, "Un corp la o înălțime deasupra solului, care se mișcă cu o viteză");
+  const ctl = controale(box, `<label>Masa <input type="range" data-k="m" min="0.5" max="5" step="0.5" value="2"> <span data-k="mv">2 kg</span></label>
+    <label>Viteza <input type="range" data-k="v" min="0" max="10" step="1" value="4"> <span data-k="vv">4 m/s</span></label>
+    <label>Înălțimea <input type="range" data-k="h" min="0" max="10" step="1" value="5"> <span data-k="hv">5 m</span></label>`);
+  const r = afisaj(box, [["Ec", "Energia cinetică"], ["Ep", "Energia potențială"], ["E", "Energia mecanică"]]);
+  let m = 2, v = 4, h = 5, poz = 0;
+  const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  q("m").oninput = (e) => { m = +e.target.value; q("mv").textContent = fmt(m, 1) + " kg"; };
+  q("v").oninput = (e) => { v = +e.target.value; q("vv").textContent = fmt(v, 0) + " m/s"; };
+  q("h").oninput = (e) => { h = +e.target.value; q("hv").textContent = fmt(h, 0) + " m"; };
+  const Y0 = 250, KH = 18, X1 = 40, X2 = 360;
+  return bucla(P.c, (dt) => {
+    poz = (poz + dt * v * 18) % (X2 - X1 - 40);
+    const Ec = m * v * v / 2, Ep = m * 10 * h, E = Ec + Ep;
+    const x = P.x; x.clearRect(0, 0, 640, 280);
+    podea(x, C, 20, 400, Y0);
+    const yp = Y0 - h * KH;
+    if (h > 0) { linie(x, X1, yp, X2, yp, C.muted, 3); linie(x, 380, yp, 380, Y0, C.muted, 1, true); text(x, "h = " + fmt(h, 0) + " m", 386, (yp + Y0) / 2 + 5, C.muted); }
+    const lat = 16 + m * 4, bx = X1 + 20 + poz;
+    cutieR(x, bx - lat / 2, yp - lat, lat, lat, 4, BRUN, null);
+    if (v > 0) { sageata(x, bx, yp - lat - 10, bx + 12 + v * 5, yp - lat - 10, C.sky, 3); text(x, "v", bx + 16 + v * 5, yp - lat - 6, C.sky); }
+    // barele: aceeași scară pentru toate trei
+    const Y = 250, Kb = 200 / 750, bar = (bx2, val, col, et) => {
+      x.fillStyle = col; x.fillRect(bx2, Y - val * Kb, 46, val * Kb);
+      text(x, et, bx2 + 23, Y + 18, C.ink, "center"); text(x, fmt(val, 0) + " J", bx2 + 23, Y - val * Kb - 6, C.ink, "center");
+    };
+    linie(x, 430, Y, 620, Y, C.muted, 2);
+    bar(440, Ec, C.sky, "Ec"); bar(506, Ep, C.acc, "Ep"); bar(572, E, C.ok, "E");
+    r.Ec.textContent = fmt(Ec, 0) + " J"; r.Ep.textContent = fmt(Ep, 0) + " J"; r.E.textContent = fmt(E, 0) + " J";
+  });
+};
+
+/* ---------- Conservarea energiei mecanice: pendulul (tema 4.4) ---------- */
+S.conservare = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: conservarea energiei mecanice");
+  indemn(box, "Trage bila pendulului într-o parte și dă-i drumul. Urmărește cum se transformă energia potențială în energie cinetică și invers.");
+  const P = panza(box, 640, 300, "Un pendul care oscilează și barele energiilor lui");
+  const ctl = controale(box, `<label><input type="checkbox" data-k="f"> Cu frecarea aerului</label><button class="btn alt" data-k="r">Oprește</button>`);
+  const r = afisaj(box, [["Ep", "Energia potențială"], ["Ec", "Energia cinetică"], ["E", "Energia mecanică"], ["Q", "Pierdută prin frecare"]]);
+  const OX = 210, OY = 30, LP = 200, PXM = 200, m = 0.5, g = 10;   // lungimea firului: 200 px = 1 m; masa bilei 0,5 kg
+  let th = 0, om = 0, fr = false, prins = false, E0 = 0;
+  ctl.querySelector('[data-k="f"]').onchange = (e) => { fr = e.target.checked; };
+  ctl.querySelector('[data-k="r"]').onclick = () => { th = 0; om = 0; E0 = 0; };
+  const L = LP / PXM;
+  tragere(P, {
+    start: (px, py) => { const bx = OX + LP * Math.sin(th), by = OY + LP * Math.cos(th); prins = Math.hypot(px - bx, py - by) < 30; return prins; },
+    muta: (px, py) => { th = Math.max(-1.2, Math.min(1.2, Math.atan2(px - OX, Math.max(1, py - OY)))); om = 0; E0 = m * g * L * (1 - Math.cos(th)); },
+    lasa: () => { prins = false; }
+  });
+  return bucla(P.c, (dt) => {
+    if (!prins) for (let i = 0; i < 20; i++) { const h = dt / 20; om += (-(g / L) * Math.sin(th) - (fr ? 0.35 * om : 0)) * h; th += om * h; }
+    const Ep = m * g * L * (1 - Math.cos(th)), Ec = m * (om * L) ** 2 / 2;
+    const E = Ep + Ec;
+    const Q = Math.max(0, E0 - E);
+    const x = P.x; x.clearRect(0, 0, 640, 300);
+    suport(x, C, OX - 60, OX + 60, OY);
+    const bx = OX + LP * Math.sin(th), by = OY + LP * Math.cos(th);
+    linie(x, OX, OY + LP, OX + 160, OY + LP, C.muted, 1, true); linie(x, OX - 160, OY + LP, OX, OY + LP, C.muted, 1, true);
+    text(x, "nivelul de zero", OX - 150, OY + LP + 18, C.muted, "left", "600 12px Inter, system-ui, sans-serif");
+    linie(x, OX, OY, bx, by, C.ink, 2); disc(x, bx, by, 14, C.acc);
+    if (Math.abs(by - (OY + LP)) > 4) { linie(x, bx + 24, by, bx + 24, OY + LP, C.muted, 1); text(x, "h", bx + 30, (by + OY + LP) / 2 + 5, C.muted); }
+    // barele energiilor, la aceeași scară
+    const Y = 270, Emax = m * g * L * (1 - Math.cos(1.2)), Kb = 200 / Emax, bar = (xb, val, col, et) => {
+      x.fillStyle = col; x.fillRect(xb, Y - val * Kb, 40, val * Kb); text(x, et, xb + 20, Y + 18, C.ink, "center");
+    };
+    linie(x, 430, Y, 630, Y, C.muted, 2);
+    bar(440, Ep, C.acc, "Ep"); bar(488, Ec, C.sky, "Ec"); bar(536, E, C.ok, "E"); if (fr) bar(584, Q, C.bad, "Q");
+    r.Ep.textContent = fmt(Ep, 2) + " J"; r.Ec.textContent = fmt(Ec, 2) + " J"; r.E.textContent = fmt(E, 2) + " J";
+    r.Q.textContent = fr ? fmt(Q, 2) + " J" : "0 J";
   });
 };
 

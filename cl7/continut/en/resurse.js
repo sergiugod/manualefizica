@@ -1,4 +1,4 @@
-/* Online resources for each topic of Chapters 2 "Interactions" and 3 "Fluid statics" (English version).
+/* Online resources for each topic of Chapters 2 "Interactions", 3 "Fluid statics" and 4 "Mechanical work, power and mechanical energy" (English version).
    Videos, worksheets and games come from educatieonline.md and educatieinteractiva.md and are in Romanian. */
 window.RESURSE = {
  "2-1": {
@@ -858,6 +858,287 @@ window.RESURSE = {
     "ordine-simpla",
     "Put the steps of the solution in order",
     "https://educatieinteractiva.md/ordine-simpla/8628"
+   ]
+  ]
+ },
+ "4-1": {
+  "video": [
+   [
+    "Mechanical work",
+    "https://educatieinteractiva.md/fisa-interactiva/244",
+    "Lnm7o5he6c0"
+   ],
+   [
+    "Mechanical work. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/247",
+    "0Y1FDEIAjaI"
+   ]
+  ],
+  "phet": [
+   [
+    "Forces and Motion: Basics",
+    "https://phet.colorado.edu/en/simulations/forces-and-motion-basics",
+    "Pull the crate with a force and watch how friction opposes the motion."
+   ]
+  ],
+  "fise": [
+   [
+    "Work done by constant forces. Mechanical power",
+    "https://educatieinteractiva.md/fisa-interactiva/244"
+   ],
+   [
+    "Mechanical work. Power. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/247"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps with the terms you have studied",
+    "https://educatieinteractiva.md/text-lacunar/11242"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Interactive video: watch and answer the questions",
+    "https://educatieinteractiva.md/video-interactiv/9249"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of the solution in order",
+    "https://educatieinteractiva.md/ordine-simpla/8629"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: mechanical work and power",
+    "https://educatieinteractiva.md/adevarat-fals/8763"
+   ]
+  ]
+ },
+ "4-2": {
+  "video": [
+   [
+    "Mechanical power",
+    "https://educatieinteractiva.md/fisa-interactiva/244",
+    "zqBotFsyB0Q"
+   ],
+   [
+    "Mechanical work. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/247",
+    "0Y1FDEIAjaI"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Work done by constant forces. Mechanical power",
+    "https://educatieinteractiva.md/fisa-interactiva/244"
+   ],
+   [
+    "Mechanical work. Power. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/247"
+   ]
+  ],
+  "jocuri": [
+   [
+    "sens",
+    "video-interactiv",
+    "Interactive video: watch and answer the questions",
+    "https://educatieinteractiva.md/video-interactiv/9243"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of the solution in order",
+    "https://educatieinteractiva.md/ordine-simpla/8630"
+   ]
+  ]
+ },
+ "4-3": {
+  "video": [
+   [
+    "Kinetic energy",
+    "https://educatieinteractiva.md/fisa-interactiva/249",
+    "YagWuvKW98g"
+   ],
+   [
+    "Kinetic energy. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/250",
+    "6pMAtqfYfQg"
+   ],
+   [
+    "Potential energy",
+    "https://educatieinteractiva.md/fisa-interactiva/251",
+    "HtZl1-bxrek"
+   ],
+   [
+    "Potential energy. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/253",
+    "-wHe5W02Ni4"
+   ]
+  ],
+  "phet": [
+   [
+    "Energy Skate Park: Basics",
+    "https://phet.colorado.edu/en/simulations/energy-skate-park-basics",
+    "Change the mass and height of the skater and watch the kinetic and potential energy."
+   ]
+  ],
+  "fise": [
+   [
+    "Kinetic energy",
+    "https://educatieinteractiva.md/fisa-interactiva/249"
+   ],
+   [
+    "Kinetic energy. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/250"
+   ],
+   [
+    "Gravitational potential energy",
+    "https://educatieinteractiva.md/fisa-interactiva/251"
+   ],
+   [
+    "Potential energy. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/253"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "cursa-cai",
+    "The race: complete the sentences",
+    "https://educatieinteractiva.md/cursa-cai/9655"
+   ],
+   [
+    "evocare",
+    "alegere-multipla",
+    "Choose the correct answer",
+    "https://educatieinteractiva.md/alegere-multipla/11137"
+   ],
+   [
+    "sens",
+    "millionar",
+    "“Millionaire” game: kinetic energy",
+    "https://educatieinteractiva.md/millionar/9587"
+   ],
+   [
+    "sens",
+    "millionar",
+    "“Millionaire” game: potential energy",
+    "https://educatieinteractiva.md/millionar/9603"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of the solution in order (I)",
+    "https://educatieinteractiva.md/ordine-simpla/8631"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of the solution in order (II)",
+    "https://educatieinteractiva.md/ordine-simpla/8632"
+   ],
+   [
+    "reflectie",
+    "potriveste-perechi",
+    "Find the matching pair",
+    "https://educatieinteractiva.md/potriveste-perechi/11733"
+   ],
+   [
+    "reflectie",
+    "millionar",
+    "“Millionaire” game: review",
+    "https://educatieinteractiva.md/millionar/9655"
+   ]
+  ]
+ },
+ "4-4": {
+  "video": [
+   [
+    "Conservation of mechanical energy",
+    "https://educatieinteractiva.md/fisa-interactiva/254",
+    "yyeEgGqN2wI"
+   ]
+  ],
+  "phet": [
+   [
+    "Energy Skate Park: Basics",
+    "https://phet.colorado.edu/en/simulations/energy-skate-park-basics",
+    "Watch how potential energy turns into kinetic energy, with and without friction."
+   ],
+   [
+    "Pendulum Lab",
+    "https://phet.colorado.edu/en/simulations/pendulum-lab",
+    "Pull the pendulum aside and watch the kinetic and potential energy bars."
+   ]
+  ],
+  "fise": [
+   [
+    "Mechanical energy. Conservation of mechanical energy",
+    "https://educatieinteractiva.md/fisa-interactiva/254"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "True or false: mechanical energy",
+    "https://educatieinteractiva.md/adevarat-fals/6450"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the stages of solving a problem in order",
+    "https://educatieinteractiva.md/ordine-simpla/8186"
+   ],
+   [
+    "reflectie",
+    "video-interactiv",
+    "Interactive video: watch and answer the questions",
+    "https://educatieinteractiva.md/video-interactiv/9267"
+   ]
+  ]
+ },
+ "c4": {
+  "video": [
+   [
+    "Review and summary: work, power and mechanical energy",
+    "https://educatieinteractiva.md/fisa-interactiva/255",
+    "dmjhpE3a2Y8"
+   ],
+   [
+    "Mechanical work. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/247",
+    "0Y1FDEIAjaI"
+   ],
+   [
+    "Kinetic energy. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/250",
+    "6pMAtqfYfQg"
+   ],
+   [
+    "Potential energy. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/253",
+    "-wHe5W02Ni4"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Review and summary. Work, power and mechanical energy",
+    "https://educatieinteractiva.md/fisa-interactiva/255"
+   ]
+  ],
+  "jocuri": [
+   [
+    "sens",
+    "completeaza-tabel",
+    "Complete the tables: work, power and energy",
+    "https://educatieinteractiva.md/completeaza-tabel/9531"
    ]
   ]
  }

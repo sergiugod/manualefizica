@@ -984,6 +984,110 @@ I.exersare.C3 = {
   pluti: (pr, V) => `A uniform body with a volume of ${V} floats in water with ${pr} of its volume immersed. Find the density of the body and the Archimedes force acting on it. (g = 10&nbsp;N/kg)`
 };
 
+/* Clasa a VII-a, capitolul 4 „Lucrul mecanic, puterea și energia mecanică” */
+I.adauga({
+"Lucrul mecanic, puterea și energia mecanică":"Mechanical work, power and mechanical energy",
+"urcare: L = −G · h":"going up: L = −G · h",
+"coborâre: L = G · h":"coming down: L = G · h",
+"mai repede":"faster",
+"bila mică (m₁)":"small ball (m₁)",
+"bila mare (m₂ > m₁)":"large ball (m₂ > m₁)",
+"maximă":"maximum",
+"O ladă trasă pe masă de forța de tracțiune parcurge distanța d în sensul forței":"A crate pulled across the table by the traction force travels the distance d in the direction of the force",
+"Forța în sensul mișcării efectuează lucru pozitiv, forța perpendiculară nu efectuează lucru, forța de frecare efectuează lucru negativ":"The force in the direction of motion does positive work, the perpendicular force does no work, the friction force does negative work",
+"La urcare forța de greutate efectuează lucru negativ, la coborâre lucru pozitiv":"Going up, the force of gravity does negative work; coming down, positive work",
+"Două macarale ridică aceeași ladă la aceeași înălțime în timpi diferiți":"Two cranes lift the same crate to the same height in different times",
+"Bila cu masa mai mare, lansată de la aceeași înălțime, deplasează bara pe o distanță mai mare":"The ball with the greater mass, released from the same height, moves the block a greater distance",
+"Un berbec ridicat la înălțimea h deasupra unui țăruș are energie potențială":"A pile driver raised to the height h above a stake has potential energy",
+"Discul suspendat pe două fire coboară rotindu-se și urcă din nou aproape la aceeași înălțime":"The disc hung on two threads goes down spinning and rises again almost to the same height",
+"Bila care cade: energia potențială scade, energia cinetică crește, iar energia mecanică rămâne aceeași":"The falling ball: potential energy decreases, kinetic energy increases, and mechanical energy stays the same",
+"Simulare: lucrul mecanic":"Simulation: mechanical work",
+"Trage mânerul spre dreapta. Lada se mișcă uniform: forța de tracțiune este egală cu forța de frecare. Urmărește distanța și lucrul fiecărei forțe.":"Drag the handle to the right. The crate moves uniformly: the traction force equals the friction force. Watch the distance and the work of each force.",
+"O ladă trasă uniform pe o suprafață orizontală":"A crate pulled uniformly along a horizontal surface",
+"Masa lăzii":"Mass of the crate",
+"Suprafața":"Surface",
+"Forța de tracțiune F":"Traction force F",
+"Distanța d":"Distance d",
+"Lucrul forței de tracțiune":"Work of the traction force",
+"Lucrul forței de frecare":"Work of the friction force",
+"Lucrul forței de greutate":"Work of the force of gravity",
+"Simulare: puterea mecanică":"Simulation: mechanical power",
+"Alege masa și timpul pentru fiecare macara, apoi apasă „Pornește”. Ambele ridică lada la înălțimea de 12 m.":"Choose the mass and the time for each crane, then press “Start”. Both lift the crate to a height of 12 m.",
+"Două macarale ridică lăzi la aceeași înălțime":"Two cranes lift crates to the same height",
+"Masa 1":"Mass 1",
+"Masa 2":"Mass 2",
+"Timpul 1":"Time 1",
+"Timpul 2":"Time 2",
+"Lucrul macaralei 1":"Work of crane 1",
+"Puterea macaralei 1":"Power of crane 1",
+"Lucrul macaralei 2":"Work of crane 2",
+"Puterea macaralei 2":"Power of crane 2",
+"Gata":"Done",
+"Simulare: energia mecanică":"Simulation: mechanical energy",
+"Schimbă masa, viteza și înălțimea corpului. Urmărește cum se schimbă energia cinetică și energia potențială.":"Change the mass, the speed and the height of the body. Watch how the kinetic energy and the potential energy change.",
+"Un corp la o înălțime deasupra solului, care se mișcă cu o viteză":"A body at some height above the ground, moving with some speed",
+"Viteza":"Speed",
+"Înălțimea":"Height",
+"Simulare: conservarea energiei mecanice":"Simulation: conservation of mechanical energy",
+"Trage bila pendulului într-o parte și dă-i drumul. Urmărește cum se transformă energia potențială în energie cinetică și invers.":"Pull the pendulum bob to one side and let it go. Watch how potential energy turns into kinetic energy and back.",
+"Un pendul care oscilează și barele energiilor lui":"A swinging pendulum and the bars of its energies",
+"Cu frecarea aerului":"With air friction",
+"Oprește":"Stop",
+"Pierdută prin frecare":"Lost to friction",
+"nivelul de zero":"zero level"
+}, []);
+Object.assign(I.marimi, {
+  L:  { n: "mechanical work", un: "joule", u: "J", d: "the physical quantity equal to the product of the force that moves the body in its own direction and the distance travelled" },
+  d:  { n: "distance travelled", un: "metre", u: "m", d: "the length of the path travelled by the body along the direction of the force" },
+  t:  { n: "time", un: "second", u: "s", d: "the time interval in which the work was done or the motion took place" },
+  v:  { n: "speed", un: "metre per second", u: "m/s", d: "the distance travelled by the body per unit of time: v = d : t" },
+  Pu: { n: "mechanical power", un: "watt", u: "W", d: "the physical quantity equal to the ratio of the mechanical work to the time in which it was done; it shows how fast work is done" },
+  Ec: { n: "kinetic energy", un: "joule", u: "J", d: "the energy that a body has because of its motion; it grows with the mass and the speed of the body" },
+  Ep: { n: "gravitational potential energy", un: "joule", u: "J", d: "the energy that the body–Earth system has because of the position of the body above the level chosen as zero" },
+  E:  { n: "mechanical energy", un: "joule", u: "J", d: "the sum of the kinetic and potential energies of the body: E = E<sub>c</sub> + E<sub>p</sub>" }
+});
+I.exersare.C4 = {
+  COMP: [
+    ["The SI unit of mechanical work is called the ___ .", ["joule", "J"]],
+    ["The SI unit of power is called the ___ .", ["watt", "W"]],
+    ["The energy that a body has because of its motion is called ___ energy.", ["kinetic"]],
+    ["The energy determined by the position of interacting bodies is called ___ energy.", ["potential"]],
+    ["The sum of the kinetic energy and the potential energy is called ___ energy.", ["mechanical"]],
+    ["The work of the friction force on a sliding body is ___ .", ["negative"]],
+    ["A force perpendicular to the direction of motion ___ mechanical work.", ["does no", "does not do", "doesn't do"]],
+    ["The physical quantity that shows how fast mechanical work is done is called ___ .", ["power", "mechanical power"]],
+    ["When a body falls, its potential energy turns into ___ energy.", ["kinetic"]]
+  ],
+  AF: [
+    ["Mechanical work is a scalar physical quantity.", true],
+    ["A person holding a load motionless does mechanical work on it.", false],
+    ["When a body goes up, the work of the force of gravity is negative.", true],
+    ["1&nbsp;kW · h is a unit of power.", false],
+    ["For the same mechanical work, the power is greater when the time is shorter.", true],
+    ["Kinetic energy depends on the mass and the speed of the body.", true],
+    ["If the speed of a body doubles, its kinetic energy doubles.", false],
+    ["A book lying on a shelf has potential energy relative to the floor.", true],
+    ["When there is no friction, the mechanical energy of a body stays the same.", true],
+    ["The potential energy of a body does not depend on the height at which it is.", false]
+  ],
+  UNIT: { L: "Mechanical work", Pu: "Power", F: "Force", d: "Distance", t: "Time", v: "Speed", m: "Mass" },
+  corpuri: ["A crate", "A sledge", "A box of books", "A table", "A bench"],
+  lucru: (corp, F, d) => `${corp} is pulled uniformly over a distance of ${d} by a force of ${F} pointing in the direction of motion. Find the mechanical work done by this force and the work of the friction force.`,
+  lucruPas: "The motion is uniform, so the friction force equals the traction force and points opposite to the motion:",
+  ridica: (m, h) => `A body with a mass of ${m} is raised uniformly to a height of ${h}. Find the force of gravity and the mechanical work done by the force that raises the body. (g = 10&nbsp;N/kg)`,
+  ridicaPas: "The body is raised uniformly, so the force that raises it equals the force of gravity:",
+  putere: (m, h, t) => `A crane uniformly lifts a beam with a mass of ${m} to a height of ${h} in ${t}. Find the mechanical work done and the power of the crane. (g = 10&nbsp;N/kg)`,
+  viteza: (P, v) => `A car moves uniformly at ${v}, and its engine develops a power of ${P}. Find the traction force of the engine and the work done by the engine in one minute.`,
+  minut: "In one minute:",
+  cinetica: (m, v) => `A body with a mass of ${m} moves at ${v}. Find the kinetic energy of the body and its kinetic energy if the speed doubles.`,
+  dublu: "When the speed doubles:",
+  cade: (m, h) => `An apple with a mass of ${m} falls from a tree from a height of ${h}. Find the potential energy of the apple before it falls and its kinetic energy just before it reaches the ground. Air resistance is neglected. (g = 10&nbsp;N/kg)`,
+  cadePas: "Without friction, mechanical energy is conserved: all the potential energy turns into kinetic energy.",
+  sus: (m, v) => `A ball with a mass of ${m} is thrown vertically upward at ${v}. Find the kinetic energy of the ball at launch and the maximum height it reaches. Air resistance is neglected. (g = 10&nbsp;N/kg)`,
+  susPas: "At the highest point the speed is zero, and all the kinetic energy has turned into potential energy:",
+  kwh: (P, t) => `An appliance with a power of ${P} runs for ${t}. Find the energy used, in kilowatt-hours and in megajoules.`
+};
+
 /* Textele scrise deja în pagină se traduc din nou, acum că dicționarul e încărcat. */
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();

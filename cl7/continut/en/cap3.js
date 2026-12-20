@@ -308,8 +308,8 @@ T["3-4"] = {
     { t: "p", h: "A balloon with a little air in it, placed under a glass bell jar, swells up when the air is pumped out from under the bell jar. The balloon becomes round: the gas inside presses equally in all directions. What happens if we press on a liquid or a gas that is enclosed?" },
     { t: "fig", id: "pascal", cap: "Pascal's ball, step by step. Use the arrows.", pasi: [
         { t: "The ball with holes and the cylinder are full of water. The piston is not being pushed.", on: ["bila"], ascunde: ["forta", "jet"] },
-        { t: "We push the piston with a downward force. The water under the piston receives extra pressure.", on: ["forta"], ascunde: ["jet"] },
-        { t: "Water spurts out of <b>all</b> the holes equally strongly: the pressure was transmitted in all directions, not only downwards.", on: ["jet", "forta"] }
+        { t: "We push the piston towards the ball with the force F. The water in front of the piston receives extra pressure.", on: ["forta"], ascunde: ["jet"] },
+        { t: "Water spurts out of <b>all</b> the holes equally strongly: the pressure was transmitted in all directions, not only in the direction of the force.", on: ["jet", "forta"] }
       ] },
     { t: "def", titlu: "Pascal's law", h: "<p>Pressure applied to a liquid or a gas is transmitted <b>equally in all directions</b>.</p>" },
     { t: "p", h: "A solid passes a force on only in the direction in which it acts: if you push on a nail, it goes in only forwards. The particles of liquids and gases can move freely relative to each other, so the transmission of pressure takes place in all directions. Pascal's law explains why soap bubbles and balloons are round and why a bottle full of water can break if you hit its stopper." },

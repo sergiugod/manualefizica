@@ -308,8 +308,8 @@ T["3-4"] = {
     { t: "p", h: "Un balon cu puțin aer, așezat sub un clopot de sticlă, se umflă când aerul de sub clopot este scos. Balonul ia o formă sferică: gazul din el apasă la fel în toate direcțiile. Ce se întâmplă dacă apăsăm asupra unui lichid sau a unui gaz închis?" },
     { t: "fig", id: "pascal", cap: "Bila lui Pascal, pas cu pas. Folosește săgețile.", pasi: [
         { t: "Bila cu găuri și cilindrul sunt pline cu apă. Pistonul nu este apăsat.", on: ["bila"], ascunde: ["forta", "jet"] },
-        { t: "Apăsăm pistonul cu o forță orientată în jos. Apa de sub piston primește o presiune suplimentară.", on: ["forta"], ascunde: ["jet"] },
-        { t: "Apa țâșnește din <b>toate</b> găurile, la fel de puternic: presiunea s-a transmis în toate direcțiile, nu doar în jos.", on: ["jet", "forta"] }
+        { t: "Împingem pistonul spre bilă cu forța F. Apa din fața pistonului primește o presiune suplimentară.", on: ["forta"], ascunde: ["jet"] },
+        { t: "Apa țâșnește din <b>toate</b> găurile, la fel de puternic: presiunea s-a transmis în toate direcțiile, nu doar în direcția forței.", on: ["jet", "forta"] }
       ] },
     { t: "def", titlu: "Legea lui Pascal", h: "<p>Presiunea exercitată asupra unui lichid sau gaz se transmite <b>la fel în toate direcțiile</b>.</p>" },
     { t: "p", h: "Un corp solid transmite forța doar în direcția în care acționează: apăsând un cui, el pătrunde doar înainte. Particulele lichidelor și gazelor se pot mișca liber unele față de altele, de aceea transmiterea presiunii are loc în toate părțile. Legea lui Pascal explică de ce bulele de săpun și baloanele sunt rotunde și de ce o sticlă plină cu apă se poate sparge când lovim dopul." },

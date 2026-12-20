@@ -1,4 +1,4 @@
-/* Resurse externe pentru fiecare temă din capitolele 2 „Interacțiuni” și 3 „Statica fluidelor” (clasa a VII-a).
+/* Resurse externe pentru fiecare temă din capitolele 2 „Interacțiuni”, 3 „Statica fluidelor” și 4 „Lucrul mecanic, puterea și energia mecanică” (clasa a VII-a).
    video  – lecții video de pe educatieonline.md (teoria): [titlu, pagina, id YouTube]
    phet   – simulări PhET (se deschid într-o filă nouă)
    fise   – fișa interactivă de pe educatieinteractiva.md
@@ -256,6 +256,84 @@
         ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei (II)", EI + "ordine-simpla/8625"],
         ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei", EI + "ordine-simpla/8627"],
         ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei", EI + "ordine-simpla/8628"]
+      ]
+    },
+    "4-1": {
+      video: [
+        ["Lucrul mecanic", EI + "fisa-interactiva/244", "Lnm7o5he6c0"],
+        ["Lucrul mecanic. Rezolvarea problemelor", EI + "fisa-interactiva/247", "0Y1FDEIAjaI"]
+      ],
+      phet: [
+        ["Forțe și mișcare: noțiuni de bază", PH + "en/simulations/forces-and-motion-basics", "Trage lada cu o forță și urmărește cum frecarea se opune mișcării."]
+      ],
+      fise: [["Lucrul mecanic efectuat de forțe constante. Puterea mecanică", EI + "fisa-interactiva/244"], ["Lucrul mecanic. Puterea. Rezolvarea problemelor", EI + "fisa-interactiva/247"]],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere cu noțiunile studiate", EI + "text-lacunar/11242"],
+        ["sens", "video-interactiv", "Video interactiv: privește și răspunde la întrebări", EI + "video-interactiv/9249"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei", EI + "ordine-simpla/8629"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: lucrul mecanic și puterea", EI + "adevarat-fals/8763"]
+      ]
+    },
+    "4-2": {
+      video: [
+        ["Puterea mecanică", EI + "fisa-interactiva/244", "zqBotFsyB0Q"],
+        ["Lucrul mecanic. Rezolvarea problemelor", EI + "fisa-interactiva/247", "0Y1FDEIAjaI"]
+      ],
+      phet: [],
+      fise: [["Lucrul mecanic efectuat de forțe constante. Puterea mecanică", EI + "fisa-interactiva/244"], ["Lucrul mecanic. Puterea. Rezolvarea problemelor", EI + "fisa-interactiva/247"]],
+      jocuri: [
+        ["sens", "video-interactiv", "Video interactiv: privește și răspunde la întrebări", EI + "video-interactiv/9243"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei", EI + "ordine-simpla/8630"]
+      ]
+    },
+    "4-3": {
+      video: [
+        ["Energia cinetică", EI + "fisa-interactiva/249", "YagWuvKW98g"],
+        ["Energia cinetică. Rezolvarea problemelor", EI + "fisa-interactiva/250", "6pMAtqfYfQg"],
+        ["Energia potențială", EI + "fisa-interactiva/251", "HtZl1-bxrek"],
+        ["Energia potențială. Rezolvarea problemelor", EI + "fisa-interactiva/253", "-wHe5W02Ni4"]
+      ],
+      phet: [
+        ["Parcul de skateboard: energia (noțiuni de bază)", PH + "en/simulations/energy-skate-park-basics", "Schimbă masa și înălțimea skaterului și urmărește energia cinetică și energia potențială."]
+      ],
+      fise: [["Energia cinetică", EI + "fisa-interactiva/249"], ["Energia cinetică. Rezolvarea problemelor", EI + "fisa-interactiva/250"], ["Energia potențială gravitațională", EI + "fisa-interactiva/251"], ["Energia potențială. Rezolvarea problemelor", EI + "fisa-interactiva/253"]],
+      jocuri: [
+        ["evocare", "cursa-cai", "Cursa: completează propozițiile", EI + "cursa-cai/9655"],
+        ["evocare", "alegere-multipla", "Alege răspunsul corect", EI + "alegere-multipla/11137"],
+        ["sens", "millionar", "Joc „Milionarul”: energia cinetică", EI + "millionar/9587"],
+        ["sens", "millionar", "Joc „Milionarul”: energia potențială", EI + "millionar/9603"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei (I)", EI + "ordine-simpla/8631"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei (II)", EI + "ordine-simpla/8632"],
+        ["reflectie", "potriveste-perechi", "Găsește perechea potrivită", EI + "potriveste-perechi/11733"],
+        ["reflectie", "millionar", "Joc „Milionarul”: recapitulare", EI + "millionar/9655"]
+      ]
+    },
+    "4-4": {
+      video: [
+        ["Conservarea energiei mecanice", EI + "fisa-interactiva/254", "yyeEgGqN2wI"]
+      ],
+      phet: [
+        ["Parcul de skateboard: energia (noțiuni de bază)", PH + "en/simulations/energy-skate-park-basics", "Urmărește cum energia potențială se transformă în energie cinetică, cu frecare și fără frecare."],
+        ["Laboratorul pendulului", PH + "en/simulations/pendulum-lab", "Deviază pendulul și urmărește barele energiilor cinetică și potențială."]
+      ],
+      fise: [["Energia mecanică. Conservarea energiei mecanice", EI + "fisa-interactiva/254"]],
+      jocuri: [
+        ["evocare", "adevarat-fals", "Adevărat sau fals: energia mecanică", EI + "adevarat-fals/6450"],
+        ["sens", "ordine-simpla", "Ordonează etapele rezolvării unei probleme", EI + "ordine-simpla/8186"],
+        ["reflectie", "video-interactiv", "Video interactiv: privește și răspunde la întrebări", EI + "video-interactiv/9267"]
+      ]
+    },
+    "c4": {
+      video: [
+        ["Sistematizare și generalizare: lucrul, puterea și energia mecanică", EI + "fisa-interactiva/255", "dmjhpE3a2Y8"],
+        ["Lucrul mecanic. Rezolvarea problemelor", EI + "fisa-interactiva/247", "0Y1FDEIAjaI"],
+        ["Energia cinetică. Rezolvarea problemelor", EI + "fisa-interactiva/250", "6pMAtqfYfQg"],
+        ["Energia potențială. Rezolvarea problemelor", EI + "fisa-interactiva/253", "-wHe5W02Ni4"]
+      ],
+      phet: [],
+      fise: [["Sistematizare și generalizare. Lucrul, puterea și energia mecanică", EI + "fisa-interactiva/255"]],
+      jocuri: [
+        ["sens", "completeaza-tabel", "Completează tabelele: lucrul, puterea și energia", EI + "completeaza-tabel/9531"]
       ]
     }
   };

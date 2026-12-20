@@ -34,7 +34,7 @@ window.FIZ8 = {                           // acces pentru simulări (laboratoare
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[.!]+$/, "").replace(/\s+/g, " ").trim();
 function num(s) {                         // acceptă 0,5 · 0.5 · 1 450 · 2 s
-  let t = String(s).replace(/[\s\u00a0\u202f]/g, "");
+  let t = String(s).replace(/[\s\u00a0\u202f]/g, "").replace(/[\u2212\u2013]/g, "-");   // acceptă și semnul minus tipografic
   if (LB === "en" && /^[-+]?\d{1,3}(,\d{3})+(\.\d+)?/.test(t)) t = t.replace(/,/g, "");   // în engleză: 20,000 = douăzeci de mii
   t = t.replace(",", ".");
   const m = t.match(/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?/i);
@@ -87,7 +87,7 @@ const CAP = {
   c1: { k: "#1d5fd0", g: "linear-gradient(140deg,#16b0d4,#1d5fd0)", arta: ["cursa"] },
   c2: { k: "#0d9488", g: "linear-gradient(140deg,#22c55e,#0d9488)", arta: ["interactiune", "vector", "echilibru", "greutate", "resort", "frecare", "dinamometru", "eroare", "resortk"], extra: ["rezumat", "evaluare"] },
   c3: { k: "#0e7fc0", g: "linear-gradient(140deg,#38bdf8,#0e7fc0)", arta: ["presiune", "hidro", "atmosfera", "pascal", "vase", "arhimede", "densitate"], extra: ["rezumat", "evaluare"] },
-  c4: { k: "#f06d1a", g: "linear-gradient(140deg,#f59e0b,#f06d1a)", arta: ["energie"] },
+  c4: { k: "#f06d1a", g: "linear-gradient(140deg,#f59e0b,#f06d1a)", arta: ["lucru", "putere", "energie", "conservare"], extra: ["rezumat", "evaluare"] },
   c5: { k: "#0b3b8c", g: "linear-gradient(140deg,#2563eb,#0b1d4a)", arta: ["parghie"] }
 };
 /* Capitolul din care face parte o pagină (rezumat, evaluare, lucrare) și pagina din manual */
@@ -773,6 +773,47 @@ const EX_RO = {
     arh: (V, lichid, P1) => `Un corp cu volumul de ${V}, suspendat de un dinamometru, este cufundat complet în ${lichid}. În aer dinamometrul arăta ${P1}. Determină forța Arhimede și indicația dinamometrului în lichid. (g = 10&nbsp;N/kg)`,
     arhDin: (P1, P2) => `Un corp suspendat de un dinamometru îl face să arate ${P1} în aer și ${P2} când este cufundat complet în apă. Determină forța Arhimede și volumul corpului. (g = 10&nbsp;N/kg)`,
     pluti: (pr, V) => `Un corp omogen cu volumul de ${V} plutește în apă, având ${pr} din volum cufundat. Determină densitatea corpului și forța Arhimede care acționează asupra lui. (g = 10&nbsp;N/kg)`
+  },
+  C4: {
+    COMP: [
+      ["Unitatea lucrului mecanic în SI se numește ___ .", ["joule", "joule-ul", "joul", "J"]],
+      ["Unitatea puterii în SI se numește ___ .", ["watt", "watt-ul", "wattul", "W"]],
+      ["Energia pe care o are un corp datorită mișcării sale se numește energie ___ .", ["cinetică", "cinetica"]],
+      ["Energia determinată de poziția corpurilor care interacționează se numește energie ___ .", ["potențială", "potentiala", "potenţială"]],
+      ["Suma energiei cinetice și a energiei potențiale se numește energie ___ .", ["mecanică", "mecanica"]],
+      ["Lucrul forței de frecare asupra unui corp care alunecă este ___ .", ["negativ"]],
+      ["Forța perpendiculară pe direcția mișcării ___ lucru mecanic.", ["nu efectuează", "nu efectueaza", "nu face"]],
+      ["Mărimea fizică ce arată cât de repede se efectuează lucrul mecanic se numește ___ .", ["putere", "puterea", "putere mecanică"]],
+      ["Când un corp cade, energia lui potențială se transformă în energie ___ .", ["cinetică", "cinetica"]]
+    ],
+    AF: [
+      ["Lucrul mecanic este o mărime fizică scalară.", true],
+      ["Un om care ține nemișcată o greutate efectuează lucru mecanic asupra ei.", false],
+      ["La urcarea unui corp, lucrul forței de greutate este negativ.", true],
+      ["1&nbsp;kW · h este o unitate de putere.", false],
+      ["La același lucru mecanic, puterea este mai mare când timpul este mai scurt.", true],
+      ["Energia cinetică depinde de masa și de viteza corpului.", true],
+      ["Dacă viteza corpului se dublează, energia lui cinetică se dublează.", false],
+      ["O carte așezată pe un raft are energie potențială față de podea.", true],
+      ["Când nu există frecare, energia mecanică a corpului rămâne aceeași.", true],
+      ["Energia potențială a unui corp nu depinde de înălțimea la care se află.", false]
+    ],
+    UNIT: { L: "Lucrul mecanic", Pu: "Puterea", F: "Forța", d: "Distanța", t: "Timpul", v: "Viteza", m: "Masa" },
+    corpuri: ["O ladă", "O sanie", "O cutie cu cărți", "O masă", "O bancă"],
+    lucru: (corp, F, d) => `${corp} este trasă uniform pe distanța de ${d} cu o forță de ${F}, orientată în sensul mișcării. Determină lucrul mecanic efectuat de această forță și lucrul forței de frecare.`,
+    lucruPas: "Mișcarea este uniformă, deci forța de frecare este egală cu forța de tracțiune și este orientată opus mișcării:",
+    ridica: (m, h) => `Un corp cu masa de ${m} este ridicat uniform la înălțimea de ${h}. Determină forța de greutate și lucrul mecanic efectuat de forța care ridică corpul. (g = 10&nbsp;N/kg)`,
+    ridicaPas: "Corpul este ridicat uniform, deci forța care îl ridică este egală cu forța de greutate:",
+    putere: (m, h, t) => `O macara ridică uniform o grindă cu masa de ${m} la înălțimea de ${h} în ${t}. Determină lucrul mecanic efectuat și puterea macaralei. (g = 10&nbsp;N/kg)`,
+    viteza: (P, v) => `Un automobil se deplasează uniform cu viteza de ${v}, iar motorul lui dezvoltă puterea de ${P}. Determină forța de tracțiune a motorului și lucrul efectuat de motor într-un minut.`,
+    minut: "Într-un minut:",
+    cinetica: (m, v) => `Un corp cu masa de ${m} se mișcă cu viteza de ${v}. Determină energia cinetică a corpului și energia lui cinetică dacă viteza se dublează.`,
+    dublu: "Când viteza se dublează:",
+    cade: (m, h) => `Un măr cu masa de ${m} cade dintr-un copac de la înălțimea de ${h}. Determină energia potențială a mărului înainte de cădere și energia lui cinetică chiar înainte de a atinge solul. Neglijează rezistența aerului. (g = 10&nbsp;N/kg)`,
+    cadePas: "Fără frecare, energia mecanică se conservă: energia potențială se transformă toată în energie cinetică.",
+    sus: (m, v) => `O minge cu masa de ${m} este aruncată vertical în sus cu viteza de ${v}. Determină energia cinetică a mingii la aruncare și înălțimea maximă la care urcă. Neglijează rezistența aerului. (g = 10&nbsp;N/kg)`,
+    susPas: "În punctul cel mai înalt viteza este zero, iar energia cinetică s-a transformat toată în energie potențială:",
+    kwh: (P, t) => `Un aparat cu puterea de ${P} funcționează ${t}. Determină energia consumată, în kilowatt-oră și în megajouli.`
   }
 };
 const EX = Object.assign({}, EX_RO, (window.I18N && window.I18N.exersare) || {});
@@ -780,6 +821,7 @@ const AFL = { ru: ["В", "Н"], en: ["T", "F"] }[LB] || ["A", "F"];             
 const un = (u) => (EX.un && EX.un[u]) || u;                                  // unitatea, în limba paginii
 function genereazaExersare(h) {
   if (h && capPag(h).id === "c3") return genereazaExersare3();
+  if (h && capPag(h).id === "c4") return genereazaExersare4();
   const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8);
   const UNIT = [["F", "N"], ["k", "N/m"], ["g", "N/kg"], ["m", "kg"], ["dl", "m"], ["rho", "kg/m³"]].map(([k, u]) => [`${EX.UNIT[k]} ${q(k)}`, un(u)]);
   const itemi = [];
@@ -924,6 +966,87 @@ function genereazaExersare3() {
     }
   ];
   [G0, ...amesteca(G).slice(0, 3)].forEach((gf) => { const x = gf(); x.cer.forEach((c) => { c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });
+  return itemi;
+}
+/* Exersarea pentru capitolul 4 „Lucrul mecanic, puterea și energia mecanică” */
+function genereazaExersare4() {
+  const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8), X = EX.C4;
+  const UNIT = [["L", "J"], ["Pu", "W"], ["F", "N"], ["d", "m"], ["t", "s"], ["v", "m/s"], ["m", "kg"]].map(([k, u]) => [`${X.UNIT[k]} ${q(k)}`, un(u)]);
+  const itemi = [];
+  itemi.push({ id: id(), pct: 3, tip: "multicomp", text: EX.tComp, rand: amesteca(X.COMP).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const u4 = amesteca(UNIT).slice(0, 4), dr = amesteca(u4.map((x) => x[1]));
+  itemi.push({ id: id(), pct: 4, tip: "pot", text: EX.tPot, st: u4.map((x) => x[0]), dr, c: u4.map((x) => dr.indexOf(x[1])) });
+  itemi.push({ id: id(), pct: 3, tip: "multiaf", text: EX.tAf, rand: amesteca(X.AF).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const g10 = `10&nbsp;${un("N/kg")}`, rnd = (x) => Math.round(x * 1e6) / 1e6;
+  const g = q("g"), m = q("m"), h = q("h"), t = q("t"), d = q("d"), v = q("v"), L = q("L"), Pu = q("Pu"), G = q("G"), Ec = q("Ec"), Ep = q("Ep"), Ft = q("Ft"), Ff = q("Ff");
+  const Lf = q("L", "<i>L</i><sub>f</sub>"), Lt = q("L", "<i>L</i><sub>t</sub>"), v2 = q("v", "<i>v</i><sub>2</sub>"), Ec2 = q("Ec", "<i>E</i><sub>c2</sub>");
+  const G0 = () => {                                    // lucrul forței de tracțiune și al forței de frecare
+    const F = alege([20, 40, 50, 80, 120, 150]), dv = alege([3, 5, 8, 12, 15, 20]), Lv = F * dv;
+    return { text: X.lucru(alege(X.corpuri), U(F, "N"), U(dv, "m")),
+      cer: [{ l: Lt, u: "J", v: Lv, p: 1.5 }, { l: Lf, u: "J", v: -Lv, p: 1.5 }], pct: 3,
+      rez: { seDa: [`${Ft} = ${U(F, "N")}`, `${d} = ${U(dv, "m")}`], si: [EX.siOk],
+        pasi: [`${Lt} = ${Ft} · ${d}; &nbsp; ${Lt} = ${U(F, "N")} × ${U(dv, "m")} = ${U(Lv, "J")}`, `${X.lucruPas} ${Ff} = ${U(F, "N")}`, `${Lf} = −${Ff} · ${d}; &nbsp; ${Lf} = −${U(F, "N")} × ${U(dv, "m")} = −${U(Lv, "J")}`],
+        r: `${Lt} = ${U(Lv, "J")}; ${Lf} = −${U(Lv, "J")}` } };
+  };
+  const GEN = [
+    () => {                                             // ridicarea uniformă: m, h → G, L
+      const mv = alege([5, 12, 25, 40, 60, 150]), hv = alege([2, 3, 5, 8, 12]), Gv = mv * 10, Lv = Gv * hv;
+      return { text: X.ridica(U(mv, "kg"), U(hv, "m")),
+        cer: [{ l: G, u: "N", v: Gv, p: 2 }, { l: L, u: "J", v: Lv, p: 2 }], pct: 4,
+        rez: { seDa: [`${m} = ${U(mv, "kg")}`, `${h} = ${U(hv, "m")}`, `${g} = ${g10}`], si: [EX.siOk],
+          pasi: [`${G} = ${m} · ${g}; &nbsp; ${G} = ${U(mv, "kg")} × ${g10} = ${U(Gv, "N")}`, `${X.ridicaPas} ${L} = ${G} · ${h}; &nbsp; ${L} = ${U(Gv, "N")} × ${U(hv, "m")} = ${U(Lv, "J")}`],
+          r: `${G} = ${U(Gv, "N")}; ${L} = ${U(Lv, "J")}` } };
+    },
+    () => {                                             // puterea macaralei: m, h, t (min) → L, P
+      const mv = alege([200, 300, 500, 600, 800, 1200]), hv = alege([6, 9, 12, 15, 18]), tm = alege([0.5, 1, 1.5, 2]), ts = tm * 60, Lv = mv * 10 * hv, Pv = rnd(Lv / ts);
+      return { text: X.putere(U(mv, "kg"), U(hv, "m"), U(tm, "min")),
+        cer: [{ l: L, u: "J", v: Lv, p: 2 }, { l: Pu, u: "W", v: Pv, p: 2, tol: 0.02 }], pct: 4,
+        rez: { seDa: [`${m} = ${U(mv, "kg")}`, `${h} = ${U(hv, "m")}`, `${t} = ${U(tm, "min")}`, `${g} = ${g10}`], si: [`${t} = ${U(ts, "s")}`],
+          pasi: [`${L} = ${m} · ${g} · ${h}; &nbsp; ${L} = ${U(mv, "kg")} × ${g10} × ${U(hv, "m")} = ${U(Lv, "J")}`, `${Pu} = ${fr(L, t)}; &nbsp; ${Pu} = ${fr(U(Lv, "J"), U(ts, "s"))} ${Number.isInteger(Pv) ? "=" : "≈"} ${U(Pv, "W", 1)}`],
+          r: `${L} = ${U(Lv, "J")}; ${Pu} ${Number.isInteger(Pv) ? "=" : "≈"} ${U(Pv, "W", 1)}` } };
+    },
+    () => {                                             // P = F · v: P (kW), v (km/h) → F, L într-un minut
+      const Pk = alege([18, 24, 36, 45, 60, 72]), vk = alege([36, 54, 72, 90, 108]), vs = vk / 3.6, Pw = Pk * 1000, Fv = rnd(Pw / vs), Lv = Pw * 60;
+      return { text: X.viteza(U(Pk, "kW"), U(vk, "km/h")),
+        cer: [{ l: Ft, u: "N", v: Fv, p: 2, tol: 0.02 }, { l: L, u: "J", v: Lv, p: 2 }], pct: 4,
+        rez: { seDa: [`${Pu} = ${U(Pk, "kW")}`, `${v} = ${U(vk, "km/h")}`, `${t} = 1&nbsp;${un("min")}`], si: [`${Pu} = ${U(Pw, "W")}`, `${v} = ${U(vs, "m/s")}`, `${t} = 60&nbsp;${un("s")}`],
+          pasi: [`${Pu} = ${Ft} · ${v}, ${Ft} = ${fr(Pu, v)}; &nbsp; ${Ft} = ${fr(U(Pw, "W"), U(vs, "m/s"))} ${Number.isInteger(Fv) ? "=" : "≈"} ${U(Fv, "N", 1)}`, `${X.minut} ${L} = ${Pu} · ${t}; &nbsp; ${L} = ${U(Pw, "W")} × 60&nbsp;${un("s")} = ${U(Lv, "J")}`],
+          r: `${Ft} ${Number.isInteger(Fv) ? "=" : "≈"} ${U(Fv, "N", 1)}; ${L} = ${U(Lv, "J")}` } };
+    },
+    () => {                                             // energia cinetică și dublarea vitezei
+      const mg = alege([200, 400, 500, 800, 1500, 2000]), mv = mg / 1000, vv = alege([2, 3, 4, 5, 6, 10]), E1 = rnd(mv * vv * vv / 2), E2 = rnd(E1 * 4);
+      return { text: X.cinetica(U(mg, "g"), U(vv, "m/s")),
+        cer: [{ l: Ec, u: "J", v: E1, p: 2 }, { l: Ec2, u: "J", v: E2, p: 2 }], pct: 4,
+        rez: { seDa: [`${m} = ${U(mg, "g")}`, `${v} = ${U(vv, "m/s")}`, `${v2} = 2${v}`], si: [`${m} = ${U(mv, "kg")}`],
+          pasi: [`${Ec} = ${fr(`${m} · ${v}²`, "2")}; &nbsp; ${Ec} = ${fr(`${U(mv, "kg")} × (${U(vv, "m/s")})²`, "2")} = ${U(E1, "J")}`, `${X.dublu} ${Ec2} = ${fr(`${m} · (2${v})²`, "2")} = 4 · ${Ec} = 4 × ${U(E1, "J")} = ${U(E2, "J")}`],
+          r: `${Ec} = ${U(E1, "J")}; ${Ec2} = ${U(E2, "J")}` } };
+    },
+    () => {                                             // căderea liberă: Ep sus = Ec jos
+      const mg = alege([100, 150, 200, 250, 300]), mv = mg / 1000, hv = alege([2, 2.5, 3, 4, 5]), Epv = rnd(mv * 10 * hv);
+      return { text: X.cade(U(mg, "g"), U(hv, "m")),
+        cer: [{ l: Ep, u: "J", v: Epv, p: 2 }, { l: Ec, u: "J", v: Epv, p: 2 }], pct: 4,
+        rez: { seDa: [`${m} = ${U(mg, "g")}`, `${h} = ${U(hv, "m")}`, `${g} = ${g10}`], si: [`${m} = ${U(mv, "kg")}`],
+          pasi: [`${Ep} = ${m} · ${g} · ${h}; &nbsp; ${Ep} = ${U(mv, "kg")} × ${g10} × ${U(hv, "m")} = ${U(Epv, "J")}`, `${X.cadePas} ${Ec} = ${Ep} = ${U(Epv, "J")}`],
+          r: `${Ep} = ${U(Epv, "J")}; ${Ec} = ${U(Epv, "J")}` } };
+    },
+    () => {                                             // aruncarea în sus: v → Ec, hmax
+      const mg = alege([200, 400, 500, 600]), mv = mg / 1000, vv = alege([4, 6, 8, 10, 12]), Ecv = rnd(mv * vv * vv / 2), hv = rnd(Ecv / (mv * 10));
+      return { text: X.sus(U(mg, "g"), U(vv, "m/s")),
+        cer: [{ l: Ec, u: "J", v: Ecv, p: 2 }, { l: h, u: "m", v: hv, p: 2 }], pct: 4,
+        rez: { seDa: [`${m} = ${U(mg, "g")}`, `${v} = ${U(vv, "m/s")}`, `${g} = ${g10}`], si: [`${m} = ${U(mv, "kg")}`],
+          pasi: [`${Ec} = ${fr(`${m} · ${v}²`, "2")}; &nbsp; ${Ec} = ${fr(`${U(mv, "kg")} × (${U(vv, "m/s")})²`, "2")} = ${U(Ecv, "J")}`, `${X.susPas} ${Ep} = ${Ec}, ${m} · ${g} · ${h} = ${Ec}`, `${h} = ${fr(Ec, `${m} · ${g}`)}; &nbsp; ${h} = ${fr(U(Ecv, "J"), `${U(mv, "kg")} × ${g10}`)} = ${U(hv, "m")}`],
+          r: `${Ec} = ${U(Ecv, "J")}; ${h} = ${U(hv, "m")}` } };
+    },
+    () => {                                             // energia consumată: kW · h și MJ
+      const Pk = alege([0.5, 1, 1.5, 2, 2.5]), th = alege([2, 3, 4, 6]), kwh = Pk * th, MJ = rnd(kwh * 3.6);
+      return { text: X.kwh(U(Pk, "kW"), U(th, "h")),
+        cer: [{ l: `${L} (${un("kW · h")})`, u: "kW · h", v: kwh, p: 2 }, { l: `${L} (${un("MJ")})`, u: "MJ", v: MJ, p: 2 }], pct: 4,
+        rez: { seDa: [`${Pu} = ${U(Pk, "kW")}`, `${t} = ${U(th, "h")}`], si: [`1&nbsp;${un("kW · h")} = 1000&nbsp;${un("W")} × 3600&nbsp;${un("s")} = 3,6&nbsp;${un("MJ")}`.replace("3,6", nb(3.6))],
+          pasi: [`${L} = ${Pu} · ${t}; &nbsp; ${L} = ${U(Pk, "kW")} × ${U(th, "h")} = ${U(kwh, "kW · h")}`, `${L} = ${nb(kwh)} × ${U(3.6, "MJ")} = ${U(MJ, "MJ")}`],
+          r: `${L} = ${U(kwh, "kW · h")} = ${U(MJ, "MJ")}` } };
+    }
+  ];
+  [G0, ...amesteca(GEN).slice(0, 3)].forEach((gf) => { const x = gf(); x.cer.forEach((c) => { c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });
   return itemi;
 }
 function exersare(h, p) {

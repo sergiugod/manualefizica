@@ -49,7 +49,16 @@ const Q = IX.Q = {
   rhol: { s: sb("ρ", "l"), n: "densitatea lichidului", un: "kilogram pe metru cub", u: "kg/m³", d: "masa unității de volum a lichidului în care se află corpul" },
   rhoc: { s: sb("ρ", "c"), n: "densitatea corpului", un: "kilogram pe metru cub", u: "kg/m³", d: "masa unității de volum a substanței din care este făcut corpul" },
   P1:   { s: sb("P", "1"), n: "ponderea corpului în aer", un: "newton", u: "N", d: "indicația dinamometrului când corpul suspendat se află în aer" },
-  P2:   { s: sb("P", "2"), n: "ponderea corpului în lichid", un: "newton", u: "N", d: "indicația dinamometrului când corpul suspendat este cufundat în lichid; este mai mică decât ponderea în aer cu valoarea forței Arhimede" }
+  P2:   { s: sb("P", "2"), n: "ponderea corpului în lichid", un: "newton", u: "N", d: "indicația dinamometrului când corpul suspendat este cufundat în lichid; este mai mică decât ponderea în aer cu valoarea forței Arhimede" },
+  /* Capitolul 4 „Lucrul mecanic, puterea și energia mecanică” */
+  L:    { s: it("L"), n: "lucrul mecanic", un: "joule", u: "J", d: "mărimea fizică egală cu produsul dintre forța care deplasează corpul pe direcția și în sensul ei și distanța parcursă" },
+  d:    { s: it("d"), n: "distanța parcursă", un: "metru", u: "m", d: "lungimea drumului parcurs de corp pe direcția forței" },
+  t:    { s: it("t"), n: "timpul", un: "secundă", u: "s", d: "intervalul de timp în care s-a efectuat lucrul mecanic sau s-a produs mișcarea" },
+  v:    { s: it("v"), n: "viteza", un: "metru pe secundă", u: "m/s", d: "distanța parcursă de corp într-o unitate de timp: v = d : t" },
+  Pu:   { s: it("P"), n: "puterea mecanică", un: "watt", u: "W", d: "mărimea fizică egală cu raportul dintre lucrul mecanic și timpul în care a fost efectuat; arată cât de repede se efectuează lucrul" },
+  Ec:   { s: sb("E", "c"), n: "energia cinetică", un: "joule", u: "J", d: "energia pe care o are corpul datorită mișcării sale; crește cu masa și cu viteza corpului" },
+  Ep:   { s: sb("E", "p"), n: "energia potențială gravitațională", un: "joule", u: "J", d: "energia pe care o are sistemul corp–Pământ datorită poziției corpului deasupra nivelului ales ca zero" },
+  E:    { s: it("E"), n: "energia mecanică", un: "joule", u: "J", d: "suma energiei cinetice și a energiei potențiale a corpului: E = E<sub>c</sub> + E<sub>p</sub>" }
 };
 /* În rusă și engleză denumirile, unitățile și explicațiile vin din dicționar (I18N.marimi) */
 if (window.I18N && window.I18N.marimi) for (const k in window.I18N.marimi) if (Q[k]) Object.assign(Q[k], window.I18N.marimi[k]);
@@ -668,6 +677,87 @@ F.plutire = () => {
   <g data-k="c">${vas(520)}<rect class="fl-g" style="opacity:.9" x="570" y="52" width="60" height="54" rx="4"/><rect class="st2" x="570" y="52" width="60" height="54" rx="4"/>
     ${fv("pl", "r", 600, 79, 600, 128)}${fv("pl", "b", 600, 88, 600, 39)}${lbl(612, 126, "G", "")}${lbl(612, 32, "F", "A", "start", "c4")}<text class="tx sm" x="600" y="276" text-anchor="middle">plutește la suprafață</text></g>
   <text class="tx sm" x="120" y="296" text-anchor="middle">ρ<tspan dy="4" font-size="10">c</tspan><tspan dy="-4"> &gt; ρ</tspan><tspan dy="4" font-size="10">l</tspan></text><text class="tx sm" x="360" y="296" text-anchor="middle">ρ<tspan dy="4" font-size="10">c</tspan><tspan dy="-4"> = ρ</tspan><tspan dy="4" font-size="10">l</tspan></text><text class="tx sm" x="600" y="296" text-anchor="middle">ρ<tspan dy="4" font-size="10">c</tspan><tspan dy="-4"> &lt; ρ</tspan><tspan dy="4" font-size="10">l</tspan></text></svg>`;
+};
+
+
+/* ===== Desenele capitolului 4 „Lucrul mecanic, puterea și energia mecanică” (clasa a VII-a) ===== */
+/* forțele (roșu) pornesc din punctul de aplicație; viteza (albastru) pornește din centrul corpului */
+const cota = (x1, x2, y, t) => `<path class="st2" d="M${x1} ${y - 8} V${y + 8} M${x2} ${y - 8} V${y + 8}"/><line class="st2" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/><text class="tx it" x="${(x1 + x2) / 2}" y="${y - 10}" text-anchor="middle">${t}</text>`;
+const cotaV = (x, y1, y2, t) => `<path class="st2" d="M${x - 8} ${y1} H${x + 8} M${x - 8} ${y2} H${x + 8}"/><line class="st2" x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/><text class="tx it" x="${x + 14}" y="${(y1 + y2) / 2 + 8}">${t}</text>`;
+const solH = (x1, x2, y) => `<line class="st1" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>${Array.from({ length: Math.floor((x2 - x1) / 24) }, (_, i) => `<line class="hatch" x1="${x1 + 12 + i * 24}" y1="${y + 2}" x2="${x1 + i * 24}" y2="${y + 14}"/>`).join("")}`;
+
+/* 4.1 Forța de tracțiune deplasează corpul pe distanța d */
+F.lucru = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="O ladă trasă pe masă de forța de tracțiune parcurge distanța d în sensul forței">${def("lu")}
+  ${solH(30, 690, 200)}
+  <g data-k="start"><rect class="fl-y ghost" x="80" y="130" width="110" height="70" rx="4"/>${fv("lu", "r", 190, 165, 270, 165)}<text class="tx it c5 ghost" x="232" y="152" text-anchor="middle">F</text></g>
+  <g data-k="corp"><rect class="fl-y" x="420" y="130" width="110" height="70" rx="4"/></g>
+  <g data-k="forta">${fv("lu", "r", 530, 165, 610, 165)}<text class="tx it c5" x="572" y="152" text-anchor="middle">F</text></g>
+  <g data-k="dist">${cota(135, 475, 245, "d")}</g>
+  <g data-k="viteza">${fv("lu", "b", 475, 108, 535, 108)}<text class="tx it c4" x="505" y="96" text-anchor="middle">v</text></g></svg>`;
+
+/* 4.1 Semnul lucrului mecanic: forța în sensul mișcării, perpendiculară, opusă */
+F.semnLucru = () => {
+  const panou = (x, k, forta, et) => `<g data-k="${k}">${solH(x - 100, x + 100, 210)}<rect class="fl-y" x="${x - 45}" y="150" width="90" height="60" rx="4"/>
+    ${fv("sl", "b", x, 120, x + 60, 120)}<text class="tx it c4" x="${x + 70}" y="126">v</text>${forta}<text class="tx" x="${x}" y="290" text-anchor="middle">${et}</text></g>`;
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Forța în sensul mișcării efectuează lucru pozitiv, forța perpendiculară nu efectuează lucru, forța de frecare efectuează lucru negativ">${def("sl")}
+  ${panou(120, "poz", `${fv("sl", "r", 165, 180, 225, 180)}${lbl(190, 168, "F", "t")}`, "L &gt; 0")}
+  ${panou(360, "zero", `${fv("sl", "r", 360, 180, 360, 250)}${lbl(372, 248, "G", "")}`, "L = 0")}
+  ${panou(600, "neg", `${fv("sl", "r", 600, 204, 530, 204)}${lbl(536, 238, "F", "f", "end")}`, "L &lt; 0")}</svg>`;
+};
+
+/* 4.1 Lucrul forței de greutate la urcare și la coborâre */
+F.lucruG = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="La urcare forța de greutate efectuează lucru negativ, la coborâre lucru pozitiv">${def("lg")}
+  ${solH(40, 680, 270)}
+  <g data-k="urca"><circle class="fl-y" cx="200" cy="120" r="20"/>${fv("lg", "b", 200, 100, 200, 46)}<text class="tx it c4" x="214" y="62">v</text>
+    ${fv("lg", "r", 200, 120, 200, 176)}${lbl(212, 172, "G", "")}${cotaV(110, 120, 270, "h")}<text class="tx sm" x="200" y="22" text-anchor="middle">urcare: L = −G · h</text></g>
+  <g data-k="coboara"><circle class="fl-y" cx="520" cy="120" r="20"/>${fv("lg", "b", 520, 140, 520, 194)}<text class="tx it c4" x="534" y="196">v</text>
+    ${fv("lg", "r", 520, 120, 520, 176)}${lbl(490, 172, "G", "", "end")}${cotaV(610, 120, 270, "h")}<text class="tx sm" x="520" y="22" text-anchor="middle">coborâre: L = G · h</text></g></svg>`;
+
+/* 4.2 Același lucru, timpi diferiți */
+F.putere = () => {
+  const mac = (x, k, t, rap) => `<g data-k="${k}"><rect class="fl-c" x="${x - 70}" y="262" width="140" height="14" rx="3"/><line class="st1" style="stroke-width:6" x1="${x - 50}" y1="262" x2="${x - 50}" y2="40"/><line class="st1" style="stroke-width:5" x1="${x - 60}" y1="44" x2="${x + 40}" y2="44"/>
+    <line class="st2" x1="${x + 30}" y1="44" x2="${x + 30}" y2="88"/><rect class="fl-y" x="${x + 8}" y="88" width="44" height="36" rx="3"/>${fv("pu", "r", x + 30, 88, x + 30, 60)}
+    <rect class="fl-y ghost" x="${x + 8}" y="226" width="44" height="36" rx="3"/><path class="arc" d="M${x + 30} 222 V128"/>
+    <text class="tx" x="${x}" y="296" text-anchor="middle">${t}</text>${rap ? `<text class="tx sm" x="${x + 64}" y="110">mai repede</text>` : ""}</g>`;
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Două macarale ridică aceeași ladă la aceeași înălțime în timpi diferiți">${def("pu")}
+  ${mac(200, "rapid", "t₁ = 60 s", true)}${mac(500, "lent", "t₂ = 90 s", false)}
+  <g data-k="h">${cotaV(650, 106, 262, "h")}</g></svg>`;
+};
+
+/* 4.3 Energia cinetică: bilele lovesc bara, care se deplasează */
+F.cinetica = () => {
+  const rand = (y, r, d, k, et) => `<g data-k="${k}"><path class="st1" d="M40 ${y - 70} L230 ${y} H690"/><circle class="fl-k" cx="${70}" cy="${y - 70 + 11 - r}" r="${r}"/>
+    <rect class="fl-y ghost" x="300" y="${y - 30}" width="40" height="30" rx="3"/><rect class="fl-y" x="${300 + d}" y="${y - 30}" width="40" height="30" rx="3"/>
+    ${cota(320, 320 + d, y + 40, k === "a" ? "d₁" : "d₂")}<text class="tx sm" x="60" y="${y + 20}">${et}</text></g>`;
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Bila cu masa mai mare, lansată de la aceeași înălțime, deplasează bara pe o distanță mai mare">
+  ${rand(118, 10, 110, "a", "bila mică (m₁)")}${rand(258, 17, 300, "b", "bila mare (m₂ > m₁)")}</svg>`;
+};
+
+/* 4.3 Energia potențială: berbecul ridicat deasupra țărușului */
+F.potentiala = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Un berbec ridicat la înălțimea h deasupra unui țăruș are energie potențială">${def("po")}
+  <line class="st1" style="stroke-width:6" x1="300" y1="20" x2="300" y2="250"/><line class="st1" style="stroke-width:6" x1="420" y1="20" x2="420" y2="250"/><line class="st1" style="stroke-width:6" x1="290" y1="22" x2="430" y2="22"/>
+  <line class="st2" x1="360" y1="22" x2="360" y2="58"/>
+  <g data-k="corp"><rect class="fl-k" x="320" y="58" width="80" height="52" rx="5"/>${fv("po", "r", 360, 84, 360, 150)}${lbl(372, 146, "G", "")}</g>
+  <g data-k="tarus"><polygon class="fl-y" points="345,212 375,212 368,262 352,262"/></g>
+  ${solH(60, 660, 250)}
+  <g data-k="h">${cotaV(470, 110, 212, "h")}<line class="st2 dash" x1="400" y1="110" x2="478" y2="110"/><line class="st2 dash" x1="375" y1="212" x2="478" y2="212"/></g></svg>`;
+
+/* 4.4 Discul lui Maxwell: energia potențială se transformă în energie cinetică și invers */
+F.maxwell = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Discul suspendat pe două fire coboară rotindu-se și urcă din nou aproape la aceeași înălțime">
+  ${tavan(140, 580, 28)}<line class="st2 dash" x1="120" y1="252" x2="600" y2="252"/><text class="tx sm" x="608" y="256">O</text><text class="tx sm" x="96" y="256">O</text>
+  <g data-k="sus"><line class="st2" x1="230" y1="28" x2="230" y2="66"/><ellipse class="fl-y" cx="230" cy="80" rx="46" ry="14"/><circle class="fl-k" cx="230" cy="80" r="5"/>${cotaV(160, 80, 252, "h")}<text class="tx sm" x="198" y="122">E<tspan dy="4" font-size="10">p</tspan><tspan dy="-4"> maximă</tspan></text></g>
+  <g data-k="mijloc"><line class="st2" x1="380" y1="28" x2="380" y2="156"/><ellipse class="fl-y" cx="380" cy="170" rx="46" ry="14"/><circle class="fl-k" cx="380" cy="170" r="5"/><path class="arc" d="M340 150 A46 14 0 0 1 420 150"/><text class="tx sm" x="356" y="210">E<tspan dy="4" font-size="10">p</tspan><tspan dy="-4"> → E</tspan><tspan dy="4" font-size="10">c</tspan></text></g>
+  <g data-k="jos"><line class="st2" x1="520" y1="28" x2="520" y2="238"/><ellipse class="fl-y" cx="520" cy="252" rx="46" ry="14"/><circle class="fl-k" cx="520" cy="252" r="5"/><text class="tx sm" x="488" y="290">E<tspan dy="4" font-size="10">c</tspan><tspan dy="-4"> maximă</tspan></text></g></svg>`;
+
+/* 4.4 Bila care cade: energia potențială scade, energia cinetică crește, suma rămâne aceeași */
+F.cadere = () => {
+  const poz = [[250, 0], [210, 0.2], [170, 0.4], [130, 0.6], [90, 0.8], [50, 1]].slice(0, 5);
+  const bare = (x, f) => `<rect class="fl-y" x="${x}" y="${250 - (1 - f) * 150}" width="22" height="${(1 - f) * 150}"/><rect class="bc" x="${x + 26}" y="${250 - f * 150}" width="22" height="${f * 150}"/>`;
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Bila care cade: energia potențială scade, energia cinetică crește, iar energia mecanică rămâne aceeași">
+  ${solH(40, 220, 262)}
+  <g data-k="bila">${[0, 0.25, 0.5, 0.75, 1].map((f, i) => `<circle class="fl-k${i ? " ghost" : ""}" cx="120" cy="${(40 + f * 206).toFixed(0)}" r="12"/><text class="tx sm" x="60" y="${(45 + f * 206).toFixed(0)}">${"abcde"[i]}</text>`).join("")}</g>
+  <g data-k="bare">${[0, 0.25, 0.5, 0.75, 1].map((f, i) => `${bare(270 + i * 86, f)}<text class="tx sm" x="${294 + i * 86}" y="276" text-anchor="middle">${"abcde"[i]}</text>`).join("")}<line class="st2 dash" x1="262" y1="100" x2="700" y2="100"/></g>
+  <g data-k="leg"><rect class="fl-y" x="300" y="22" width="16" height="16"/><text class="tx sm" x="322" y="35">E<tspan dy="4" font-size="10">p</tspan></text><rect class="bc" x="400" y="22" width="16" height="16"/><text class="tx sm" x="422" y="35">E<tspan dy="4" font-size="10">c</tspan></text><text class="tx sm" x="500" y="35">E = E<tspan dy="4" font-size="10">p</tspan><tspan dy="-4"> + E</tspan><tspan dy="4" font-size="10">c</tspan><tspan dy="-4"> = const</tspan></text></g></svg>`;
 };
 
 })();

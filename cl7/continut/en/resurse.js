@@ -1,4 +1,4 @@
-/* Online resources for each topic of Chapter 2 "Interactions" (English version).
+/* Online resources for each topic of Chapters 2 "Interactions" and 3 "Fluid statics" (English version).
    Videos, worksheets and games come from educatieonline.md and educatieinteractiva.md and are in Romanian. */
 window.RESURSE = {
  "2-1": {
@@ -425,6 +425,439 @@ window.RESURSE = {
     "completeaza-tabel",
     "Complete the table: characteristics of forces",
     "https://educatieinteractiva.md/completeaza-tabel/9529"
+   ]
+  ]
+ },
+ "3-1": {
+  "video": [
+   [
+    "Pressure of a solid",
+    "https://educatieinteractiva.md/fisa-interactiva/232",
+    "iDegNxHX6DA"
+   ],
+   [
+    "Pressure of a solid. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/233",
+    "CZuQRfgmYLo"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Pressure of a solid",
+    "https://educatieinteractiva.md/fisa-interactiva/232"
+   ],
+   [
+    "Pressure of a solid. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/233"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps",
+    "https://educatieinteractiva.md/text-lacunar/10040"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Find the matching pair",
+    "https://educatieinteractiva.md/potriveste-perechi/10178"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Memory game: matching pairs",
+    "https://educatieinteractiva.md/memoreaza-perechi/7782"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: pressure of solids",
+    "https://educatieinteractiva.md/adevarat-fals/8757"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of the solution in order (I)",
+    "https://educatieinteractiva.md/ordine-simpla/8621"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of the solution in order (II)",
+    "https://educatieinteractiva.md/ordine-simpla/8622"
+   ]
+  ]
+ },
+ "3-2": {
+  "video": [
+   [
+    "Hydrostatic pressure",
+    "https://educatieinteractiva.md/fisa-interactiva/234",
+    "G4j8B9Idbjs"
+   ],
+   [
+    "Hydrostatic pressure. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/235",
+    "VkRQUg2ZoZ4"
+   ]
+  ],
+  "phet": [
+   [
+    "Under Pressure",
+    "https://phet.colorado.edu/en/simulations/under-pressure",
+    "Change the liquid and the depth and measure the pressure with the gauge."
+   ]
+  ],
+  "fise": [
+   [
+    "Hydrostatic pressure",
+    "https://educatieinteractiva.md/fisa-interactiva/234"
+   ],
+   [
+    "Hydrostatic pressure. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/235"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps with the terms you have studied",
+    "https://educatieinteractiva.md/text-lacunar/10898"
+   ],
+   [
+    "sens",
+    "cursa-cai",
+    "The race: answer the questions",
+    "https://educatieinteractiva.md/cursa-cai/9390"
+   ],
+   [
+    "reflectie",
+    "text-liber",
+    "Fill in the gaps",
+    "https://educatieinteractiva.md/text-liber/7910"
+   ],
+   [
+    "reflectie",
+    "aranjeaza-cuvinte",
+    "Arrange the words into a true statement",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3780"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of the solution in order (I)",
+    "https://educatieinteractiva.md/ordine-simpla/8624"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of the solution in order (II)",
+    "https://educatieinteractiva.md/ordine-simpla/8625"
+   ]
+  ]
+ },
+ "3-3": {
+  "video": [
+   [
+    "Atmospheric pressure",
+    "https://educatieinteractiva.md/fisa-interactiva/236",
+    "liVh3EH37iw"
+   ],
+   [
+    "Atmospheric pressure. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/238",
+    "7htp8qYndKI"
+   ]
+  ],
+  "phet": [
+   [
+    "Under Pressure (with and without the atmosphere)",
+    "https://phet.colorado.edu/en/simulations/under-pressure",
+    "Turn the atmosphere on and off and compare the pressure at the water surface."
+   ]
+  ],
+  "fise": [
+   [
+    "Atmospheric pressure",
+    "https://educatieinteractiva.md/fisa-interactiva/236"
+   ],
+   [
+    "Atmospheric pressure. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/238"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps with terms you know",
+    "https://educatieinteractiva.md/text-lacunar/11134"
+   ],
+   [
+    "sens",
+    "cursa-cai",
+    "The race: answer the questions",
+    "https://educatieinteractiva.md/cursa-cai/9413"
+   ],
+   [
+    "reflectie",
+    "video-interactiv",
+    "Interactive video: answer the questions",
+    "https://educatieinteractiva.md/video-interactiv/9146"
+   ],
+   [
+    "reflectie",
+    "aranjeaza-cuvinte",
+    "Arrange the words into a true statement",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3781"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of the solution in order",
+    "https://educatieinteractiva.md/ordine-simpla/8627"
+   ]
+  ]
+ },
+ "3-4": {
+  "video": [
+   [
+    "Pressure in liquids and gases. Pascal's law. Applications (I)",
+    "https://educatieinteractiva.md/fisa-interactiva/239",
+    "-uJQPeSBT64"
+   ]
+  ],
+  "phet": [
+   [
+    "Gases Intro",
+    "https://phet.colorado.edu/en/simulations/gases-intro",
+    "Pump in gas, change the volume and temperature and watch the pressure."
+   ]
+  ],
+  "fise": [
+   [
+    "Pascal's law",
+    "https://educatieinteractiva.md/fisa-interactiva/239"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "ordine-simpla",
+    "Put the stages of the experiment in order",
+    "https://educatieinteractiva.md/ordine-simpla/8100"
+   ],
+   [
+    "sens",
+    "text-lacunar",
+    "Fill in the gaps with the terms you have studied",
+    "https://educatieinteractiva.md/text-lacunar/13073"
+   ],
+   [
+    "reflectie",
+    "aranjeaza-cuvinte",
+    "Arrange the words into true statements",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3122"
+   ]
+  ]
+ },
+ "3-5": {
+  "video": [
+   [
+    "Pressure in liquids and gases. Pascal's law. Applications (II)",
+    "https://educatieinteractiva.md/fisa-interactiva/240",
+    "rrg1JudK08E"
+   ]
+  ],
+  "phet": [
+   [
+    "Under Pressure (containers of different shapes)",
+    "https://phet.colorado.edu/en/simulations/under-pressure",
+    "Compare the pressure at the bottom of containers of different shapes."
+   ]
+  ],
+  "fise": [
+   [
+    "Applications: the hydraulic press, communicating vessels",
+    "https://educatieinteractiva.md/fisa-interactiva/240"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "potrivire-text-imagine",
+    "Name the parts of the hydraulic press",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8965"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Find the matching pair",
+    "https://educatieinteractiva.md/potriveste-perechi/11593"
+   ],
+   [
+    "sens",
+    "text-liber",
+    "Continue the sentences",
+    "https://educatieinteractiva.md/text-liber/8170"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: applications of Pascal's law",
+    "https://educatieinteractiva.md/adevarat-fals/6132"
+   ]
+  ]
+ },
+ "3-6": {
+  "video": [
+   [
+    "The Archimedes force",
+    "https://educatieinteractiva.md/fisa-interactiva/241",
+    "gm0UytKIzJs"
+   ],
+   [
+    "The Archimedes force. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/242",
+    "m6UzK4DV8xc"
+   ]
+  ],
+  "phet": [
+   [
+    "Buoyancy: Basics",
+    "https://phet.colorado.edu/en/simulations/buoyancy-basics",
+    "Immerse bodies in different liquids and compare the Archimedes force with the force of gravity."
+   ],
+   [
+    "Buoyancy",
+    "https://phet.colorado.edu/en/simulations/buoyancy",
+    "Measure the Archimedes force and the displaced volume for different bodies."
+   ],
+   [
+    "Density",
+    "https://phet.colorado.edu/en/simulations/density",
+    "Find out which bodies float by comparing their density with that of water."
+   ]
+  ],
+  "fise": [
+   [
+    "Archimedes' law. Applications",
+    "https://educatieinteractiva.md/fisa-interactiva/241"
+   ],
+   [
+    "Archimedes' law. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/242"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps with the terms you have studied",
+    "https://educatieinteractiva.md/text-lacunar/11230"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Find the matching pair",
+    "https://educatieinteractiva.md/potriveste-perechi/11633"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Choose the correct answer",
+    "https://educatieinteractiva.md/alegere-multipla/11030"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of the solution in order",
+    "https://educatieinteractiva.md/ordine-simpla/8628"
+   ]
+  ]
+ },
+ "c3": {
+  "video": [
+   [
+    "Pressure of a solid. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/233",
+    "CZuQRfgmYLo"
+   ],
+   [
+    "Hydrostatic pressure. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/235",
+    "VkRQUg2ZoZ4"
+   ],
+   [
+    "Atmospheric pressure. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/238",
+    "7htp8qYndKI"
+   ],
+   [
+    "The Archimedes force. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/242",
+    "m6UzK4DV8xc"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Pressure of a solid. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/233"
+   ],
+   [
+    "Hydrostatic pressure. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/235"
+   ],
+   [
+    "Atmospheric pressure. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/238"
+   ],
+   [
+    "Archimedes' law. Problem solving",
+    "https://educatieinteractiva.md/fisa-interactiva/242"
+   ]
+  ],
+  "jocuri": [
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of the solution in order (I)",
+    "https://educatieinteractiva.md/ordine-simpla/8621"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of the solution in order (II)",
+    "https://educatieinteractiva.md/ordine-simpla/8622"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of the solution in order (I)",
+    "https://educatieinteractiva.md/ordine-simpla/8624"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of the solution in order (II)",
+    "https://educatieinteractiva.md/ordine-simpla/8625"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of the solution in order",
+    "https://educatieinteractiva.md/ordine-simpla/8627"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of the solution in order",
+    "https://educatieinteractiva.md/ordine-simpla/8628"
    ]
   ]
  }

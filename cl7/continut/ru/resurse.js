@@ -1,4 +1,4 @@
-/* Онлайн-ресурсы для каждой темы главы 2 «Взаимодействия» (русская версия).
+/* Онлайн-ресурсы для каждой темы глав 2 «Взаимодействия» и 3 «Статика жидкостей и газов» (русская версия).
    Видео, рабочие листы и игры взяты с educatieonline.md и educatieinteractiva.md и даны на румынском языке. */
 window.RESURSE = {
  "2-1": {
@@ -425,6 +425,439 @@ window.RESURSE = {
     "completeaza-tabel",
     "Заполни таблицу: характеристики сил",
     "https://educatieinteractiva.md/completeaza-tabel/9529"
+   ]
+  ]
+ },
+ "3-1": {
+  "video": [
+   [
+    "Давление твёрдого тела",
+    "https://educatieinteractiva.md/fisa-interactiva/232",
+    "iDegNxHX6DA"
+   ],
+   [
+    "Давление твёрдого тела. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/233",
+    "CZuQRfgmYLo"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Давление твёрдого тела",
+    "https://educatieinteractiva.md/fisa-interactiva/232"
+   ],
+   [
+    "Давление твёрдого тела. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/233"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски",
+    "https://educatieinteractiva.md/text-lacunar/10040"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Найди подходящую пару",
+    "https://educatieinteractiva.md/potriveste-perechi/10178"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Игра на память: подходящие пары",
+    "https://educatieinteractiva.md/memoreaza-perechi/7782"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: давление твёрдых тел",
+    "https://educatieinteractiva.md/adevarat-fals/8757"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи (I)",
+    "https://educatieinteractiva.md/ordine-simpla/8621"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи (II)",
+    "https://educatieinteractiva.md/ordine-simpla/8622"
+   ]
+  ]
+ },
+ "3-2": {
+  "video": [
+   [
+    "Гидростатическое давление",
+    "https://educatieinteractiva.md/fisa-interactiva/234",
+    "G4j8B9Idbjs"
+   ],
+   [
+    "Гидростатическое давление. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/235",
+    "VkRQUg2ZoZ4"
+   ]
+  ],
+  "phet": [
+   [
+    "Под давлением",
+    "https://phet.colorado.edu/en/simulations/under-pressure",
+    "Меняй жидкость и глубину и измеряй давление манометром."
+   ]
+  ],
+  "fise": [
+   [
+    "Гидростатическое давление",
+    "https://educatieinteractiva.md/fisa-interactiva/234"
+   ],
+   [
+    "Гидростатическое давление. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/235"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски изученными понятиями",
+    "https://educatieinteractiva.md/text-lacunar/10898"
+   ],
+   [
+    "sens",
+    "cursa-cai",
+    "Скачки: отвечай на вопросы",
+    "https://educatieinteractiva.md/cursa-cai/9390"
+   ],
+   [
+    "reflectie",
+    "text-liber",
+    "Заполни пропуски",
+    "https://educatieinteractiva.md/text-liber/7910"
+   ],
+   [
+    "reflectie",
+    "aranjeaza-cuvinte",
+    "Составь из слов верное утверждение",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3780"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи (I)",
+    "https://educatieinteractiva.md/ordine-simpla/8624"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи (II)",
+    "https://educatieinteractiva.md/ordine-simpla/8625"
+   ]
+  ]
+ },
+ "3-3": {
+  "video": [
+   [
+    "Атмосферное давление",
+    "https://educatieinteractiva.md/fisa-interactiva/236",
+    "liVh3EH37iw"
+   ],
+   [
+    "Атмосферное давление. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/238",
+    "7htp8qYndKI"
+   ]
+  ],
+  "phet": [
+   [
+    "Под давлением (с атмосферой и без неё)",
+    "https://phet.colorado.edu/en/simulations/under-pressure",
+    "Включай и выключай атмосферу и сравнивай давление у поверхности воды."
+   ]
+  ],
+  "fise": [
+   [
+    "Атмосферное давление",
+    "https://educatieinteractiva.md/fisa-interactiva/236"
+   ],
+   [
+    "Атмосферное давление. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/238"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски известными понятиями",
+    "https://educatieinteractiva.md/text-lacunar/11134"
+   ],
+   [
+    "sens",
+    "cursa-cai",
+    "Скачки: отвечай на вопросы",
+    "https://educatieinteractiva.md/cursa-cai/9413"
+   ],
+   [
+    "reflectie",
+    "video-interactiv",
+    "Интерактивное видео: отвечай на вопросы",
+    "https://educatieinteractiva.md/video-interactiv/9146"
+   ],
+   [
+    "reflectie",
+    "aranjeaza-cuvinte",
+    "Составь из слов верное утверждение",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3781"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи",
+    "https://educatieinteractiva.md/ordine-simpla/8627"
+   ]
+  ]
+ },
+ "3-4": {
+  "video": [
+   [
+    "Давление в жидкостях и газах. Закон Паскаля. Применения (I)",
+    "https://educatieinteractiva.md/fisa-interactiva/239",
+    "-uJQPeSBT64"
+   ]
+  ],
+  "phet": [
+   [
+    "Газы: введение",
+    "https://phet.colorado.edu/en/simulations/gases-intro",
+    "Накачивай газ, меняй объём и температуру и следи за давлением."
+   ]
+  ],
+  "fise": [
+   [
+    "Закон Паскаля",
+    "https://educatieinteractiva.md/fisa-interactiva/239"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "ordine-simpla",
+    "Расставь по порядку этапы опыта",
+    "https://educatieinteractiva.md/ordine-simpla/8100"
+   ],
+   [
+    "sens",
+    "text-lacunar",
+    "Заполни пропуски изученными понятиями",
+    "https://educatieinteractiva.md/text-lacunar/13073"
+   ],
+   [
+    "reflectie",
+    "aranjeaza-cuvinte",
+    "Составь из слов верные выражения",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3122"
+   ]
+  ]
+ },
+ "3-5": {
+  "video": [
+   [
+    "Давление в жидкостях и газах. Закон Паскаля. Применения (II)",
+    "https://educatieinteractiva.md/fisa-interactiva/240",
+    "rrg1JudK08E"
+   ]
+  ],
+  "phet": [
+   [
+    "Под давлением (сосуды разной формы)",
+    "https://phet.colorado.edu/en/simulations/under-pressure",
+    "Сравни давление на дне сосудов разной формы."
+   ]
+  ],
+  "fise": [
+   [
+    "Применения: гидравлический пресс, сообщающиеся сосуды",
+    "https://educatieinteractiva.md/fisa-interactiva/240"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "potrivire-text-imagine",
+    "Назови части гидравлического пресса",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8965"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Найди подходящую пару",
+    "https://educatieinteractiva.md/potriveste-perechi/11593"
+   ],
+   [
+    "sens",
+    "text-liber",
+    "Продолжи предложения",
+    "https://educatieinteractiva.md/text-liber/8170"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: применения закона Паскаля",
+    "https://educatieinteractiva.md/adevarat-fals/6132"
+   ]
+  ]
+ },
+ "3-6": {
+  "video": [
+   [
+    "Архимедова сила",
+    "https://educatieinteractiva.md/fisa-interactiva/241",
+    "gm0UytKIzJs"
+   ],
+   [
+    "Архимедова сила. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/242",
+    "m6UzK4DV8xc"
+   ]
+  ],
+  "phet": [
+   [
+    "Плавучесть: основы",
+    "https://phet.colorado.edu/en/simulations/buoyancy-basics",
+    "Погружай тела в разные жидкости и сравнивай архимедову силу с силой тяжести."
+   ],
+   [
+    "Плавучесть",
+    "https://phet.colorado.edu/en/simulations/buoyancy",
+    "Измеряй архимедову силу и вытесненный объём для разных тел."
+   ],
+   [
+    "Плотность",
+    "https://phet.colorado.edu/en/simulations/density",
+    "Узнай, какие тела плавают, сравнивая их плотность с плотностью воды."
+   ]
+  ],
+  "fise": [
+   [
+    "Закон Архимеда. Применения",
+    "https://educatieinteractiva.md/fisa-interactiva/241"
+   ],
+   [
+    "Закон Архимеда. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/242"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски изученными понятиями",
+    "https://educatieinteractiva.md/text-lacunar/11230"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Найди подходящую пару",
+    "https://educatieinteractiva.md/potriveste-perechi/11633"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Выбери правильный ответ",
+    "https://educatieinteractiva.md/alegere-multipla/11030"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи",
+    "https://educatieinteractiva.md/ordine-simpla/8628"
+   ]
+  ]
+ },
+ "c3": {
+  "video": [
+   [
+    "Давление твёрдого тела. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/233",
+    "CZuQRfgmYLo"
+   ],
+   [
+    "Гидростатическое давление. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/235",
+    "VkRQUg2ZoZ4"
+   ],
+   [
+    "Атмосферное давление. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/238",
+    "7htp8qYndKI"
+   ],
+   [
+    "Архимедова сила. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/242",
+    "m6UzK4DV8xc"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Давление твёрдого тела. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/233"
+   ],
+   [
+    "Гидростатическое давление. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/235"
+   ],
+   [
+    "Атмосферное давление. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/238"
+   ],
+   [
+    "Закон Архимеда. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/242"
+   ]
+  ],
+  "jocuri": [
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи (I)",
+    "https://educatieinteractiva.md/ordine-simpla/8621"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи (II)",
+    "https://educatieinteractiva.md/ordine-simpla/8622"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи (I)",
+    "https://educatieinteractiva.md/ordine-simpla/8624"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи (II)",
+    "https://educatieinteractiva.md/ordine-simpla/8625"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи",
+    "https://educatieinteractiva.md/ordine-simpla/8627"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи",
+    "https://educatieinteractiva.md/ordine-simpla/8628"
    ]
   ]
  }

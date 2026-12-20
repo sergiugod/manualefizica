@@ -86,7 +86,7 @@ function porneste(el, nume, extra) {      // pornește o simulare din sims.js
 const CAP = {
   c1: { k: "#1d5fd0", g: "linear-gradient(140deg,#16b0d4,#1d5fd0)", arta: ["cursa"] },
   c2: { k: "#0d9488", g: "linear-gradient(140deg,#22c55e,#0d9488)", arta: ["interactiune", "vector", "echilibru", "greutate", "resort", "frecare", "dinamometru", "eroare", "resortk"], extra: ["rezumat", "evaluare"] },
-  c3: { k: "#0e7fc0", g: "linear-gradient(140deg,#38bdf8,#0e7fc0)", arta: ["fluide"] },
+  c3: { k: "#0e7fc0", g: "linear-gradient(140deg,#38bdf8,#0e7fc0)", arta: ["presiune", "hidro", "atmosfera", "pascal", "vase", "arhimede", "densitate"], extra: ["rezumat", "evaluare"] },
   c4: { k: "#f06d1a", g: "linear-gradient(140deg,#f59e0b,#f06d1a)", arta: ["energie"] },
   c5: { k: "#0b3b8c", g: "linear-gradient(140deg,#2563eb,#0b1d4a)", arta: ["parghie"] }
 };
@@ -169,7 +169,7 @@ function pliabile(rad) {
   });
 }
 const FIZICALAB = "https://sergiugod.github.io/fizicalab/";
-const LAB_FL = { l27: "lucrari/cv7-ll2.html", l29: "lucrari/cv7-ll3.html" };
+const LAB_FL = { l27: "lucrari/cv7-ll2.html", l29: "lucrari/cv7-ll3.html", l37: "lucrari/cv7-ll4.html" };
 const linkFL = (lab) => LAB_FL[lab] ? `<a class="btn alt sm" href="${FIZICALAB + LAB_FL[lab]}" target="_blank" rel="noopener">Lucrarea pe FizicaLab ↗</a>` : "";
 /* ---------- Resurse externe (educatieonline.md, PhET, educatieinteractiva.md) ---------- */
 const RS = () => window.RESURSE || {};
@@ -733,12 +733,53 @@ const EX_RO = {
   rez: (F1, F2) => `Asupra unui corp acționează, de-a lungul aceleiași drepte, două forțe: ${F1} și ${F2}. Determină rezultanta lor, dacă forțele au: a) același sens; b) sensuri opuse.`,
   marimi: ["Lungimea unei cărți", "Lățimea unei bănci", "Lungimea unui creion", "Înălțimea unui vas"],
   eroare: (ob, vals) => `${ob} a fost măsurată de trei ori: ${vals}. Determină valoarea medie și eroarea absolută medie.`,
-  erori: "Erorile absolute:"
+  erori: "Erorile absolute:",
+  /* Capitolul 3 „Statica fluidelor” */
+  C3: {
+    COMP: [
+      ["Unitatea presiunii în SI se numește ___ .", ["pascal", "pascalul", "Pa"]],
+      ["Presiunea exercitată de un lichid aflat în repaus se numește presiune ___ .", ["hidrostatică", "hidrostatica"]],
+      ["Instrumentul cu care se măsoară presiunea lichidelor și a gazelor se numește ___ .", ["manometru", "manometrul"]],
+      ["Instrumentul cu care se măsoară presiunea atmosferică se numește ___ .", ["barometru", "barometrul", "barometru aneroid"]],
+      ["Presiunea exercitată asupra unui lichid sau gaz se transmite la fel în toate ___ .", ["direcțiile", "direcţiile", "directiile", "direcții", "părțile"]],
+      ["Vasele unite între ele în partea de jos se numesc vase ___ .", ["comunicante"]],
+      ["Forța orientată vertical în sus, care acționează asupra corpului cufundat în lichid, se numește forța ___ .", ["Arhimede", "lui Arhimede"]],
+      ["Presiunea gazului este cauzată de ciocnirile ___ de pereții vasului.", ["moleculelor", "particulelor"]],
+      ["Presa hidraulică funcționează pe baza legii lui ___ .", ["Pascal"]]
+    ],
+    AF: [
+      ["Presiunea este o mărime fizică scalară.", true],
+      ["La aceeași forță, presiunea este mai mare când aria suprafeței de contact este mai mare.", false],
+      ["Presiunea hidrostatică nu depinde de forma vasului.", true],
+      ["Presiunea atmosferică crește odată cu altitudinea.", false],
+      ["Presiunea atmosferică normală este egală cu 760&nbsp;mm Hg.", true],
+      ["Un solid transmite presiunea la fel în toate direcțiile.", false],
+      ["În vasele comunicante cu același lichid, suprafețele libere sunt la același nivel.", true],
+      ["Forța Arhimede depinde de densitatea corpului.", false],
+      ["Un corp cu densitatea mai mică decât a lichidului plutește la suprafață.", true],
+      ["Forța Arhimede acționează și asupra corpurilor din aer.", true]
+    ],
+    UNIT: { p: "Presiunea", FA: "Forța Arhimede", S: "Aria suprafeței", V: "Volumul", rho: "Densitatea", h: "Adâncimea" },
+    corpuri: ["O ladă", "Un dulap", "O cutie cu cărți", "Un acvariu", "Un frigider"],
+    presiune: (corp, m, S) => `${corp} cu masa de ${m} stă pe podea. Aria suprafeței de contact este ${S}. Determină forța de apăsare și presiunea exercitată asupra podelei. (g = 10&nbsp;N/kg)`,
+    presPas: "Corpul stă pe un suport orizontal, deci forța de apăsare este egală cu ponderea:",
+    lichide: ["apă", "apă de mare", "ulei", "alcool"],
+    hidro: (lichid, h, S) => `Un vas conține ${lichid}. Determină presiunea hidrostatică la adâncimea de ${h} și forța cu care lichidul apasă asupra unei plăci cu aria de ${S}, aflate la această adâncime. (g = 10&nbsp;N/kg)`,
+    adanc: (lichid, p) => `Într-un rezervor cu ${lichid}, presiunea hidrostatică la fund este ${p}. Determină adâncimea lichidului și presiunea la jumătatea acestei adâncimi. (g = 10&nbsp;N/kg)`,
+    jum: "La jumătatea adâncimii, h este de două ori mai mică:",
+    presa: (S1, S2, F1) => `Pistoanele unei prese hidraulice au ariile de ${S1} și ${S2}. Asupra pistonului mic se acționează cu forța de ${F1}. Determină de câte ori aria pistonului mare este mai mare și forța care acționează asupra pistonului mare.`,
+    raport: "raportul ariilor",
+    raportPas: "Ariile se compară în aceleași unități:",
+    arh: (V, lichid, P1) => `Un corp cu volumul de ${V}, suspendat de un dinamometru, este cufundat complet în ${lichid}. În aer dinamometrul arăta ${P1}. Determină forța Arhimede și indicația dinamometrului în lichid. (g = 10&nbsp;N/kg)`,
+    arhDin: (P1, P2) => `Un corp suspendat de un dinamometru îl face să arate ${P1} în aer și ${P2} când este cufundat complet în apă. Determină forța Arhimede și volumul corpului. (g = 10&nbsp;N/kg)`,
+    pluti: (pr, V) => `Un corp omogen cu volumul de ${V} plutește în apă, având ${pr} din volum cufundat. Determină densitatea corpului și forța Arhimede care acționează asupra lui. (g = 10&nbsp;N/kg)`
+  }
 };
 const EX = Object.assign({}, EX_RO, (window.I18N && window.I18N.exersare) || {});
 const AFL = { ru: ["В", "Н"], en: ["T", "F"] }[LB] || ["A", "F"];             // adevărat / fals, prescurtat
 const un = (u) => (EX.un && EX.un[u]) || u;                                  // unitatea, în limba paginii
-function genereazaExersare() {
+function genereazaExersare(h) {
+  if (h && capPag(h).id === "c3") return genereazaExersare3();
   const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8);
   const UNIT = [["F", "N"], ["k", "N/m"], ["g", "N/kg"], ["m", "kg"], ["dl", "m"], ["rho", "kg/m³"]].map(([k, u]) => [`${EX.UNIT[k]} ${q(k)}`, un(u)]);
   const itemi = [];
@@ -811,8 +852,82 @@ function genereazaExersare() {
   [G0, ...amesteca(G).slice(0, 3)].forEach((g) => { const x = g(); x.cer.forEach((c) => { c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });
   return itemi;
 }
+/* Exersarea pentru capitolul 3 „Statica fluidelor” */
+function genereazaExersare3() {
+  const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8), X = EX.C3;
+  const UNIT = [["p", "Pa"], ["FA", "N"], ["S", "m²"], ["V", "m³"], ["rho", "kg/m³"], ["h", "m"]].map(([k, u]) => [`${X.UNIT[k]} ${q(k)}`, un(u)]);
+  const itemi = [];
+  itemi.push({ id: id(), pct: 3, tip: "multicomp", text: EX.tComp, rand: amesteca(X.COMP).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const u4 = amesteca(UNIT).slice(0, 4), dr = amesteca(u4.map((x) => x[1]));
+  itemi.push({ id: id(), pct: 4, tip: "pot", text: EX.tPot, st: u4.map((x) => x[0]), dr, c: u4.map((x) => dr.indexOf(x[1])) });
+  itemi.push({ id: id(), pct: 3, tip: "multiaf", text: EX.tAf, rand: amesteca(X.AF).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const g10 = `10&nbsp;${un("N/kg")}`, RO = [1000, 1030, 900, 800], rnd = (x) => Math.round(x * 1e6) / 1e6;
+  const g = q("g"), p = q("p"), S = q("S"), h = q("h"), rho = q("rho"), F = q("F"), Fn = q("Fn"), FA = q("FA"), P1 = q("P1"), P2 = q("P2"), Vd = q("Vd"), Vc = q("Vc"), rl = q("rhol"), rc = q("rhoc");
+  const F1 = q("F", "<i>F</i><sub>1</sub>"), F2 = q("F", "<i>F</i><sub>2</sub>"), S1 = q("S", "<i>S</i><sub>1</sub>"), S2 = q("S", "<i>S</i><sub>2</sub>");
+  const G0 = () => {                                    // presiunea solidelor: m, S → Fn, p
+    const m = alege([12, 24, 30, 45, 60, 90]), Sa = alege([0.02, 0.04, 0.05, 0.06, 0.08, 0.12]), Fv = m * 10, pv = rnd(Fv / Sa);
+    return { text: X.presiune(alege(X.corpuri), U(m, "kg"), U(Sa, "m²")),
+      cer: [{ l: Fn, u: "N", v: Fv, p: 1.5 }, { l: p, u: "Pa", v: pv, p: 1.5 }], pct: 3,
+      rez: { seDa: [`${q("m")} = ${U(m, "kg")}`, `${S} = ${U(Sa, "m²")}`, `${g} = ${g10}`], si: [EX.siOk],
+        pasi: [`${X.presPas} ${Fn} = ${q("m")} · ${g}; &nbsp; ${Fn} = ${U(m, "kg")} × ${g10} = ${U(Fv, "N")}`, `${p} = ${fr(Fn, S)}; &nbsp; ${p} = ${fr(U(Fv, "N"), U(Sa, "m²"))} = ${U(pv, "Pa")}`],
+        r: `${Fn} = ${U(Fv, "N")}; ${p} = ${U(pv, "Pa")}` } };
+  };
+  const G = [
+    () => {                                             // presiunea hidrostatică: lichid, h, S → p, F
+      const i = Math.floor(Math.random() * 4), hv = alege([0.5, 1.5, 2, 3, 4.5, 8]), Sa = alege([0.01, 0.02, 0.05]), pv = rnd(RO[i] * 10 * hv), Fv = rnd(pv * Sa);
+      return { text: X.hidro(X.lichide[i], U(hv, "m"), U(Sa, "m²")),
+        cer: [{ l: p, u: "Pa", v: pv, p: 2 }, { l: F, u: "N", v: Fv, p: 2 }], pct: 4,
+        rez: { seDa: [`${rho} = ${U(RO[i], "kg/m³")}`, `${h} = ${U(hv, "m")}`, `${S} = ${U(Sa, "m²")}`, `${g} = ${g10}`], si: [EX.siOk],
+          pasi: [`${p} = ${rho} · ${g} · ${h}; &nbsp; ${p} = ${U(RO[i], "kg/m³")} × ${g10} × ${U(hv, "m")} = ${U(pv, "Pa")}`, `${F} = ${p} · ${S}; &nbsp; ${F} = ${U(pv, "Pa")} × ${U(Sa, "m²")} = ${U(Fv, "N")}`],
+          r: `${p} = ${U(pv, "Pa")}; ${F} = ${U(Fv, "N")}` } };
+    },
+    () => {                                             // adâncimea din presiune
+      const i = alege([0, 0, 2, 3]), hv = alege([2, 5, 12, 20, 35]), pv = RO[i] * 10 * hv, pk = pv / 1000;
+      return { text: X.adanc(X.lichide[i], U(pk, "kPa")),
+        cer: [{ l: h, u: "m", v: hv, p: 2 }, { l: `${p} (${nb(hv / 2)}&nbsp;${un("m")})`, u: "Pa", v: pv / 2, p: 2 }], pct: 4,
+        rez: { seDa: [`${p} = ${U(pk, "kPa")}`, `${rho} = ${U(RO[i], "kg/m³")}`, `${g} = ${g10}`], si: [`${p} = ${U(pv, "Pa")}`],
+          pasi: [`${h} = ${fr(p, `${rho} · ${g}`)}; &nbsp; ${h} = ${fr(U(pv, "Pa"), `${U(RO[i], "kg/m³")} × ${g10}`)} = ${U(hv, "m")}`, `${X.jum} ${p} = ${U(RO[i], "kg/m³")} × ${g10} × ${U(hv / 2, "m")} = ${U(pv / 2, "Pa")}`],
+          r: `${h} = ${U(hv, "m")}; ${U(pv / 2, "Pa")}` } };
+    },
+    () => {                                             // presa hidraulică
+      const s1 = alege([2, 4, 5, 8, 10]), k = alege([20, 25, 40, 50, 100]), s2 = s1 * k, f1 = alege([40, 50, 80, 100, 150]), f2 = f1 * k;
+      return { text: X.presa(U(s1, "cm²"), U(s2, "cm²"), U(f1, "N")),
+        cer: [{ l: X.raport, u: "", v: k, p: 2 }, { l: F2, u: "N", v: f2, p: 2 }], pct: 4,
+        rez: { seDa: [`${S1} = ${U(s1, "cm²")}`, `${S2} = ${U(s2, "cm²")}`, `${F1} = ${U(f1, "N")}`], si: [X.raportPas],
+          pasi: [`${fr(S2, S1)} = ${fr(U(s2, "cm²"), U(s1, "cm²"))} = ${nb(k)}`, `${F2} = ${F1} · ${fr(S2, S1)}; &nbsp; ${F2} = ${U(f1, "N")} × ${nb(k)} = ${U(f2, "N")}`],
+          r: `${fr(S2, S1)} = ${nb(k)}; ${F2} = ${U(f2, "N")}` } };
+    },
+    () => {                                             // forța Arhimede din volum și lichid
+      const i = Math.floor(Math.random() * 4), Vcm = alege([20, 40, 50, 80, 100, 200]), Vm = Vcm / 1e6, rcv = alege([2700, 7800, 8900]), p1 = rnd(rcv * Vm * 10), fa = rnd(RO[i] * 10 * Vm), p2 = rnd(p1 - fa);
+      const inL = (X.lichideIn || X.lichide)[i];
+      return { text: X.arh(U(Vcm, "cm³"), inL, U(p1, "N")),
+        cer: [{ l: FA, u: "N", v: fa, p: 2 }, { l: P2, u: "N", v: p2, p: 2 }], pct: 4,
+        rez: { seDa: [`${Vd} = ${U(Vcm, "cm³")}`, `${rl} = ${U(RO[i], "kg/m³")}`, `${P1} = ${U(p1, "N")}`, `${g} = ${g10}`], si: [`${Vd} = ${U(Vm, "m³", 6)}`],
+          pasi: [`${FA} = ${rl} · ${g} · ${Vd}; &nbsp; ${FA} = ${U(RO[i], "kg/m³")} × ${g10} × ${U(Vm, "m³", 6)} = ${U(fa, "N")}`, `${P2} = ${P1} − ${FA}; &nbsp; ${P2} = ${U(p1, "N")} − ${U(fa, "N")} = ${U(p2, "N")}`],
+          r: `${FA} = ${U(fa, "N")}; ${P2} = ${U(p2, "N")}` } };
+    },
+    () => {                                             // forța Arhimede cu dinamometrul și volumul corpului
+      const Vcm = alege([50, 100, 150, 200, 250]), rcv = alege([2500, 2700, 7800]), p1 = rnd(rcv * Vcm / 1e6 * 10), fa = rnd(Vcm / 1e6 * 1e4), p2 = rnd(p1 - fa);
+      return { text: X.arhDin(U(p1, "N"), U(p2, "N")),
+        cer: [{ l: FA, u: "N", v: fa, p: 2 }, { l: Vd, u: "cm³", v: Vcm, p: 2 }], pct: 4,
+        rez: { seDa: [`${P1} = ${U(p1, "N")}`, `${P2} = ${U(p2, "N")}`, `${rl} = ${U(1000, "kg/m³")}`, `${g} = ${g10}`], si: [EX.siOk],
+          pasi: [`${FA} = ${P1} − ${P2}; &nbsp; ${FA} = ${U(p1, "N")} − ${U(p2, "N")} = ${U(fa, "N")}`, `${Vd} = ${fr(FA, `${rl} · ${g}`)}; &nbsp; ${Vd} = ${fr(U(fa, "N"), `${U(1000, "kg/m³")} × ${g10}`)} = ${U(Vcm / 1e6, "m³", 6)} = ${U(Vcm, "cm³")}`],
+          r: `${FA} = ${U(fa, "N")}; ${Vd} = ${U(Vcm, "cm³")}` } };
+    },
+    () => {                                             // plutirea la suprafață
+      const pr = alege([40, 50, 60, 75, 80, 90]), Vcm = alege([100, 200, 400, 500]), rcv = pr * 10, Vdm = Vcm * pr / 100 / 1e6, fa = rnd(1000 * 10 * Vdm);
+      return { text: X.pluti(`${nb(pr)}&nbsp;%`, U(Vcm, "cm³")),
+        cer: [{ l: rc, u: "kg/m³", v: rcv, p: 2 }, { l: FA, u: "N", v: fa, p: 2 }], pct: 4,
+        rez: { seDa: [`${fr(Vd, Vc)} = ${nb(pr / 100)}`, `${Vc} = ${U(Vcm, "cm³")}`, `${rl} = ${U(1000, "kg/m³")}`, `${g} = ${g10}`], si: [`${Vd} = ${nb(pr / 100)} × ${U(Vcm, "cm³")} = ${U(Vdm, "m³", 6)}`],
+          pasi: [`${fr(Vd, Vc)} = ${fr(rc, rl)}, ${rc} = ${rl} · ${fr(Vd, Vc)} = ${U(1000, "kg/m³")} × ${nb(pr / 100)} = ${U(rcv, "kg/m³")}`, `${FA} = ${rl} · ${g} · ${Vd} = ${U(1000, "kg/m³")} × ${g10} × ${U(Vdm, "m³", 6)} = ${U(fa, "N")}`],
+          r: `${rc} = ${U(rcv, "kg/m³")}; ${FA} = ${U(fa, "N")}` } };
+    }
+  ];
+  [G0, ...amesteca(G).slice(0, 3)].forEach((gf) => { const x = gf(); x.cer.forEach((c) => { c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });
+  return itemi;
+}
 function exersare(h, p) {
-  const itemi = window.__ultimExersare = genereazaExersare(), total = itemi.reduce((s, it) => s + it.pct, 0);
+  const itemi = window.__ultimExersare = genereazaExersare(h), total = itemi.reduce((s, it) => s + it.pct, 0);
   view.innerHTML = bandaSus({ crumb: crumbCap(h), nav: navSus(h), h1: `Exersare · <span class="gtext">${crumbCap(h)}</span>`,
     chips: `<span class="chip k">fără timp și fără notă</span><span class="chip">${itemi.length} itemi · ${total} puncte</span>`,
     p: "Exerciții de același tip ca în test, cu alte date la fiecare generare. Verifică fiecare item, apoi compară cu rezolvarea." }) + `
@@ -856,7 +971,7 @@ function paginaLab(h, p) {
   if (p.fl) {                                   // lucrarea se face pe FizicaLab: aici scopul, ce îți trebuie, și linkul
     view.innerHTML = bandaSus({ crumb: crumbCap(h), nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `<a class="chip k" href="${M.manualUrl}">Manualul, p. ${xPag(h).p}</a><span class="chip">pe FizicaLab</span>` }) + `
     <div class="w band pan"><div class="card"><span class="lbl" style="background:var(--orange)">Scopul lucrării</span><p class="lead" style="margin-top:10px">${esc(p.scop)}</p><p>${p.teorie}</p>
-    ${p.materiale ? `<p><b>Materiale:</b> ${esc(p.materiale)}</p>` : ""}
+    ${p.materiale ? `<p><b>Materiale:</b> ${p.materiale}</p>` : ""}
     <p><a class="btn primary" href="${FIZICALAB + LAB_FL[p.lab]}" target="_blank" rel="noopener">Deschide lucrarea pe FizicaLab ↗</a></p></div>
     ${p.legatura ? `<div class="box ret"><h4><span class="lbl">Reține</span> Ce recitești înainte</h4><p>${p.legatura}</p></div>` : ""}
     <div class="navb">${p.inapoi ? `<a class="btn alt" href="#${p.inapoi[0]}">← ${esc(p.inapoi[1])}</a>` : "<span></span>"}${p.inainte ? `<a class="btn primary" href="#${p.inainte[0]}">${esc(p.inainte[1])} →</a>` : evx ? `<a class="btn primary" href="#${evx.id}">Evaluarea sumativă →</a>` : ""}</div></div>`;

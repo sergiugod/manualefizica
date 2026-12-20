@@ -34,15 +34,19 @@ window.MANUAL = {
         { id: "c2-rezumat", titlu: "Rezumatul capitolului", p: 59 },
         { id: "c2-evaluare", titlu: "Evaluare sumativă", p: 60 }
       ] },
-    { nr: "3", id: "c3", titlu: "Statica fluidelor", gata: false,
+    { nr: "3", id: "c3", titlu: "Statica fluidelor", gata: true,
       teme: [
-        { nr: "3.1", titlu: "Presiunea solidelor" },
-        { nr: "3.2", titlu: "Presiunea hidrostatică" },
-        { nr: "3.3", titlu: "Presiunea atmosferică" },
-        { nr: "3.4", titlu: "Presiunea în gaze. Legea lui Pascal" },
-        { nr: "3.5", titlu: "Aplicații. Vase comunicante. Sisteme hidraulice" },
-        { nr: "3.6", titlu: "Forța Arhimede. Plutirea corpurilor" },
-        { nr: "3.7", titlu: "Lucrare de laborator „Determinarea densității unui lichid necunoscut, aplicând legea lui Arhimede”" }
+        { id: "3-1", nr: "3.1", titlu: "Presiunea solidelor", p: 63 },
+        { id: "3-2", nr: "3.2", titlu: "Presiunea hidrostatică", p: 66 },
+        { id: "3-3", nr: "3.3", titlu: "Presiunea atmosferică", p: 69 },
+        { id: "3-4", nr: "3.4", titlu: "Presiunea în gaze. Legea lui Pascal", p: 71 },
+        { id: "3-5", nr: "3.5", titlu: "Aplicații. Vase comunicante. Sisteme hidraulice", p: 74 },
+        { id: "3-6", nr: "3.6", titlu: "Forța Arhimede. Plutirea corpurilor", p: 76 },
+        { pg: "c3-lab37", nr: "3.7", titlu: "Lucrare de laborator „Determinarea densității unui lichid necunoscut, aplicând legea lui Arhimede”", p: 80 }
+      ],
+      extra: [
+        { id: "c3-rezumat", titlu: "Rezumatul capitolului", p: 86 },
+        { id: "c3-evaluare", titlu: "Evaluare sumativă", p: 87 }
       ] },
     { nr: "4", id: "c4", titlu: "Lucrul mecanic, puterea și energia mecanică", gata: false,
       teme: [

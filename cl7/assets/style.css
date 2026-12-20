@@ -372,7 +372,7 @@ dialog .db p{margin:0 0 10px}
 .ilus .ghost{opacity:.35}
 .ilus .arc{stroke:var(--s2);stroke-width:1.5;fill:none;stroke-dasharray:3 5}
 .ilus .hatch{stroke:var(--s2);stroke-width:2}
-.ilus .fl-y{fill:var(--y)}.ilus .fl-g{fill:var(--y);opacity:.3}.ilus .fl-k{fill:var(--s1)}.ilus .fl-c{fill:var(--cc)}.ilus .fl-w{fill:var(--cw);stroke:var(--s2);stroke-width:2}.ilus .fl-o{fill:#16a34a}
+.ilus .fl-y{fill:var(--y)}.ilus .fl-g{fill:var(--y);opacity:.3}.ilus .fl-k{fill:var(--s1)}.ilus .fl-c{fill:var(--cc)}.ilus .fl-w{fill:var(--cw);stroke:var(--s2);stroke-width:2}.ilus .fl-o{fill:#16a34a}.ilus .fl-a{fill:var(--c4);fill-opacity:.2}.ilus .fl-m{fill:var(--s2);opacity:.85}
 .ilus .tx{fill:var(--s1);font:600 16px Inter,system-ui,sans-serif}.ilus .tx.sm{font-size:13px;fill:var(--k)}
 .ilus .tx.it{font:italic 600 22px 'Times New Roman',serif}.ilus .c4{fill:var(--c4)}.ilus .c5{fill:var(--c5)}
 .ilus .mk4{fill:var(--c4)}.ilus .mk5{fill:var(--c5)}

@@ -1,4 +1,4 @@
-/* Resurse externe pentru fiecare temă din Capitolul 2 „Interacțiuni” (clasa a VII-a).
+/* Resurse externe pentru fiecare temă din capitolele 2 „Interacțiuni” și 3 „Statica fluidelor” (clasa a VII-a).
    video  – lecții video de pe educatieonline.md (teoria): [titlu, pagina, id YouTube]
    phet   – simulări PhET (se deschid într-o filă nouă)
    fise   – fișa interactivă de pe educatieinteractiva.md
@@ -139,6 +139,123 @@
       fise: [["Sistematizare și generalizare. Interacțiuni", EI + "fisa-interactiva/231"]],
       jocuri: [
         ["reflectie", "completeaza-tabel", "Completează tabelul: caracteristicile forțelor", EI + "completeaza-tabel/9529"]
+      ]
+    },
+    /* Capitolul 3 „Statica fluidelor”: fișele 232–242 de pe educatieinteractiva.md, cu lecțiile video Educație Online */
+    "3-1": {
+      video: [
+        ["Presiunea corpului solid", EI + "fisa-interactiva/232", "iDegNxHX6DA"],
+        ["Presiunea corpului solid. Rezolvarea problemelor", EI + "fisa-interactiva/233", "CZuQRfgmYLo"]
+      ],
+      phet: [],
+      fise: [["Presiunea corpului solid", EI + "fisa-interactiva/232"], ["Presiunea corpului solid. Rezolvarea problemelor", EI + "fisa-interactiva/233"]],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere", EI + "text-lacunar/10040"],
+        ["sens", "potriveste-perechi", "Găsește perechea potrivită", EI + "potriveste-perechi/10178"],
+        ["reflectie", "memoreaza-perechi", "Joc de memorie: perechile potrivite", EI + "memoreaza-perechi/7782"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: presiunea solidelor", EI + "adevarat-fals/8757"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei (I)", EI + "ordine-simpla/8621"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei (II)", EI + "ordine-simpla/8622"]
+      ]
+    },
+    "3-2": {
+      video: [
+        ["Presiunea hidrostatică", EI + "fisa-interactiva/234", "G4j8B9Idbjs"],
+        ["Presiunea hidrostatică. Rezolvarea problemelor", EI + "fisa-interactiva/235", "VkRQUg2ZoZ4"]
+      ],
+      phet: [
+        ["Sub presiune", PH + "en/simulations/under-pressure", "Schimbă lichidul și adâncimea și măsoară presiunea cu manometrul."]
+      ],
+      fise: [["Presiunea hidrostatică", EI + "fisa-interactiva/234"], ["Presiunea hidrostatică. Rezolvarea problemelor", EI + "fisa-interactiva/235"]],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere cu noțiunile studiate", EI + "text-lacunar/10898"],
+        ["sens", "cursa-cai", "Cursa: răspunde la întrebări", EI + "cursa-cai/9390"],
+        ["reflectie", "text-liber", "Completează spațiile libere", EI + "text-liber/7910"],
+        ["reflectie", "aranjeaza-cuvinte", "Aranjează cuvintele într-o afirmație adevărată", EI + "aranjeaza-cuvinte/3780"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei (I)", EI + "ordine-simpla/8624"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei (II)", EI + "ordine-simpla/8625"]
+      ]
+    },
+    "3-3": {
+      video: [
+        ["Presiunea atmosferică", EI + "fisa-interactiva/236", "liVh3EH37iw"],
+        ["Presiunea atmosferică. Rezolvarea problemelor", EI + "fisa-interactiva/238", "7htp8qYndKI"]
+      ],
+      phet: [
+        ["Sub presiune (cu și fără atmosferă)", PH + "en/simulations/under-pressure", "Pornește și oprește atmosfera și compară presiunea la suprafața apei."]
+      ],
+      fise: [["Presiunea atmosferică", EI + "fisa-interactiva/236"], ["Presiunea atmosferică. Rezolvarea problemelor", EI + "fisa-interactiva/238"]],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere cu noțiunile cunoscute", EI + "text-lacunar/11134"],
+        ["sens", "cursa-cai", "Cursa: răspunde la întrebări", EI + "cursa-cai/9413"],
+        ["reflectie", "video-interactiv", "Video interactiv: răspunde la întrebări", EI + "video-interactiv/9146"],
+        ["reflectie", "aranjeaza-cuvinte", "Aranjează cuvintele într-o afirmație adevărată", EI + "aranjeaza-cuvinte/3781"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei", EI + "ordine-simpla/8627"]
+      ]
+    },
+    "3-4": {
+      video: [
+        ["Presiunea în lichide și gaze. Legea lui Pascal. Aplicații (I)", EI + "fisa-interactiva/239", "-uJQPeSBT64"]
+      ],
+      phet: [
+        ["Gazele: introducere", PH + "en/simulations/gases-intro", "Pompează gaz, schimbă volumul și temperatura și urmărește presiunea."]
+      ],
+      fise: [["Legea lui Pascal", EI + "fisa-interactiva/239"]],
+      jocuri: [
+        ["evocare", "ordine-simpla", "Ordonează etapele experimentului", EI + "ordine-simpla/8100"],
+        ["sens", "text-lacunar", "Completează spațiile libere cu noțiunile studiate", EI + "text-lacunar/13073"],
+        ["reflectie", "aranjeaza-cuvinte", "Aranjează cuvintele în expresii adevărate", EI + "aranjeaza-cuvinte/3122"]
+      ]
+    },
+    "3-5": {
+      video: [
+        ["Presiunea în lichide și gaze. Legea lui Pascal. Aplicații (II)", EI + "fisa-interactiva/240", "rrg1JudK08E"]
+      ],
+      phet: [
+        ["Sub presiune (vase de forme diferite)", PH + "en/simulations/under-pressure", "Compară presiunea la fundul vaselor de forme diferite."]
+      ],
+      fise: [["Aplicații: presa hidraulică, vase comunicante", EI + "fisa-interactiva/240"]],
+      jocuri: [
+        ["evocare", "potrivire-text-imagine", "Numește părțile presei hidraulice", EI + "potrivire-text-imagine/8965"],
+        ["sens", "potriveste-perechi", "Găsește perechea potrivită", EI + "potriveste-perechi/11593"],
+        ["sens", "text-liber", "Continuă propozițiile", EI + "text-liber/8170"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: aplicațiile legii lui Pascal", EI + "adevarat-fals/6132"]
+      ]
+    },
+    "3-6": {
+      video: [
+        ["Forța Arhimede", EI + "fisa-interactiva/241", "gm0UytKIzJs"],
+        ["Forța Arhimede. Rezolvarea problemelor", EI + "fisa-interactiva/242", "m6UzK4DV8xc"]
+      ],
+      phet: [
+        ["Flotabilitate: noțiuni de bază", PH + "en/simulations/buoyancy-basics", "Cufundă corpuri în lichide diferite și compară forța Arhimede cu greutatea."],
+        ["Flotabilitate", PH + "en/simulations/buoyancy", "Măsoară forța Arhimede și volumul dezlocuit pentru corpuri diferite."],
+        ["Densitatea", PH + "en/simulations/density", "Află ce corpuri plutesc, comparând densitatea lor cu a apei."]
+      ],
+      fise: [["Legea lui Arhimede. Aplicații", EI + "fisa-interactiva/241"], ["Legea lui Arhimede. Rezolvarea problemelor", EI + "fisa-interactiva/242"]],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere cu noțiunile studiate", EI + "text-lacunar/11230"],
+        ["sens", "potriveste-perechi", "Găsește perechea potrivită", EI + "potriveste-perechi/11633"],
+        ["reflectie", "alegere-multipla", "Alege răspunsul corect", EI + "alegere-multipla/11030"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei", EI + "ordine-simpla/8628"]
+      ]
+    },
+    "c3": {
+      video: [
+        ["Presiunea corpului solid. Rezolvarea problemelor", EI + "fisa-interactiva/233", "CZuQRfgmYLo"],
+        ["Presiunea hidrostatică. Rezolvarea problemelor", EI + "fisa-interactiva/235", "VkRQUg2ZoZ4"],
+        ["Presiunea atmosferică. Rezolvarea problemelor", EI + "fisa-interactiva/238", "7htp8qYndKI"],
+        ["Forța Arhimede. Rezolvarea problemelor", EI + "fisa-interactiva/242", "m6UzK4DV8xc"]
+      ],
+      phet: [],
+      fise: [["Presiunea corpului solid. Rezolvarea problemelor", EI + "fisa-interactiva/233"], ["Presiunea hidrostatică. Rezolvarea problemelor", EI + "fisa-interactiva/235"], ["Presiunea atmosferică. Rezolvarea problemelor", EI + "fisa-interactiva/238"], ["Legea lui Arhimede. Rezolvarea problemelor", EI + "fisa-interactiva/242"]],
+      jocuri: [
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei (I)", EI + "ordine-simpla/8621"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei (II)", EI + "ordine-simpla/8622"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei (I)", EI + "ordine-simpla/8624"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei (II)", EI + "ordine-simpla/8625"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei", EI + "ordine-simpla/8627"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării problemei", EI + "ordine-simpla/8628"]
       ]
     }
   };

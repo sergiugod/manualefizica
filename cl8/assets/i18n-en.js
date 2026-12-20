@@ -658,6 +658,7 @@ I.exersare = {
 };
 
 I.adauga({"Interacțiuni prin câmpuri, unde electromagnetice, atomul și nucleul, radioactivitatea, fisiunea și fuziunea": "Interactions through fields, electromagnetic waves, the atom and the nucleus, radioactivity, fission and fusion"}, [[/^Capitolele ([IVX0-9]+) și ([IVX0-9]+)$/, (m, a, b) => `Chapters ${a} and ${b}`]]);
+I.adauga({"Interacțiuni: forța, greutatea, forța elastică, frecarea. Statica fluidelor: presiunea, legea lui Pascal, forța Arhimede": "Interactions: force, the force of gravity, the elastic force, friction. Fluid statics: pressure, Pascal's law, the Archimedes force"});
 /* Textele scrise deja în pagină se traduc din nou, acum că dicționarul e încărcat. */
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();

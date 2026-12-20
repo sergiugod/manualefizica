@@ -32,15 +32,19 @@ window.MANUAL = {
         { id: "c2-rezumat", titlu: "Chapter summary", p: 59 },
         { id: "c2-evaluare", titlu: "Summative assessment", p: 60 }
       ] },
-    { nr: "3", id: "c3", titlu: "Fluid statics", gata: false,
+    { nr: "3", id: "c3", titlu: "Fluid statics", gata: true,
       teme: [
-        { nr: "3.1", titlu: "Pressure of solids" },
-        { nr: "3.2", titlu: "Hydrostatic pressure" },
-        { nr: "3.3", titlu: "Atmospheric pressure" },
-        { nr: "3.4", titlu: "Pressure in gases. Pascal's law" },
-        { nr: "3.5", titlu: "Applications. Communicating vessels. Hydraulic systems" },
-        { nr: "3.6", titlu: "The buoyant force. Floating bodies" },
-        { nr: "3.7", titlu: "Laboratory work \"Finding the density of an unknown liquid using Archimedes' principle\"" }
+        { id: "3-1", nr: "3.1", titlu: "Pressure of solids", p: 63 },
+        { id: "3-2", nr: "3.2", titlu: "Hydrostatic pressure", p: 66 },
+        { id: "3-3", nr: "3.3", titlu: "Atmospheric pressure", p: 69 },
+        { id: "3-4", nr: "3.4", titlu: "Pressure in gases. Pascal's law", p: 71 },
+        { id: "3-5", nr: "3.5", titlu: "Applications. Communicating vessels. Hydraulic systems", p: 74 },
+        { id: "3-6", nr: "3.6", titlu: "The Archimedes force. Floating bodies", p: 76 },
+        { pg: "c3-lab37", nr: "3.7", titlu: "Laboratory work \"Finding the density of an unknown liquid using Archimedes' law\"", p: 80 }
+      ],
+      extra: [
+        { id: "c3-rezumat", titlu: "Chapter summary", p: 86 },
+        { id: "c3-evaluare", titlu: "Summative assessment", p: 87 }
       ] },
     { nr: "4", id: "c4", titlu: "Mechanical work, power and mechanical energy", gata: false,
       teme: [

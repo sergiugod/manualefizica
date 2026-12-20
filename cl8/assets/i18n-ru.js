@@ -663,6 +663,7 @@ I.exersare = {
 };
 
 I.adauga({"Interacțiuni prin câmpuri, unde electromagnetice, atomul și nucleul, radioactivitatea, fisiunea și fuziunea": "Взаимодействия посредством полей, электромагнитные волны, атом и ядро, радиоактивность, деление и синтез"}, [[/^Capitolele ([IVX0-9]+) și ([IVX0-9]+)$/, (m, a, b) => `Главы ${a} и ${b}`]]);
+I.adauga({"Interacțiuni: forța, greutatea, forța elastică, frecarea. Statica fluidelor: presiunea, legea lui Pascal, forța Arhimede": "Взаимодействия: сила, сила тяжести, сила упругости, трение. Статика жидкостей и газов: давление, закон Паскаля, архимедова сила"});
 /* Textele scrise deja în pagină se traduc din nou, acum că dicționarul e încărcat. */
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();

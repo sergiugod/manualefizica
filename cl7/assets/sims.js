@@ -1,4 +1,4 @@
-/* Simulări interactive pentru Capitolul 2 „Interacțiuni” (clasa a VII-a).
+/* Simulări interactive pentru capitolele 2 „Interacțiuni” și 3 „Statica fluidelor” (clasa a VII-a).
    Fiecare simulare primește un element container și întoarce o funcție care o oprește.
    Notă: în simulări g = 10 N/kg (pe Pământ), cu excepția dinamometrului, unde g = 9,8 N/kg. */
 {
@@ -188,6 +188,34 @@ S.arta = (c, tip, k) => {
   } else if (tip === "evaluare") {
     for (let i = 0; i < 4; i++) { const y = 42 + i * 30; x.strokeStyle = i < 3 ? ve : sl; x.lineWidth = 2; x.strokeRect(70, y - 10, 18, 18); if (i < 3) linie(x, 73, y, 78, y + 5, ve, 3), linie(x, 78, y + 5, 86, y - 6, ve, 3); x.fillStyle = sl; x.fillRect(100, y - 3, 140 - i * 14, 6); }
     text(x, "25 p", 262, 100, or, "center", "900 24px Inter, sans-serif");
+  } else if (tip === "presiune") {
+    x.fillStyle = "rgba(201,164,106,.45)"; x.fillRect(20, 120, 280, 50); linie(x, 20, 120, 300, 120, "#c9a46a", 2);
+    cutieR(x, 50, 92, 110, 32, 4, "#c0603a", null); cutieR(x, 220, 30, 32, 104, 4, "#c0603a", null);
+    sageata(x, 105, 124, 105, 150, or, 3); sageata(x, 236, 134, 236, 160, or, 3);
+  } else if (tip === "hidro") {
+    cutieR(x, 90, 30, 110, 130, 6, null, sl); x.fillStyle = "rgba(90,168,255,.4)"; x.fillRect(92, 50, 106, 108);
+    [[70, 8], [100, 16], [130, 24]].forEach(([y, L]) => sageata(x, 90, y, 90 - L, y, or, 3));
+    x.strokeStyle = cy; x.lineWidth = 4; [[80, 40], [115, 75], [148, 110]].forEach(([y, L]) => { x.beginPath(); x.moveTo(200, y); x.quadraticCurveTo(200 + L * 0.6, y, 200 + L, 165); x.stroke(); });
+  } else if (tip === "atmosfera") {
+    x.fillStyle = "#9aa6b8"; x.fillRect(90, 132, 150, 34); linie(x, 84, 110, 84, 168, alb, 2); linie(x, 246, 110, 246, 168, alb, 2);
+    x.fillStyle = "#9aa6b8"; x.fillRect(156, 48, 18, 110); x.strokeStyle = alb; x.lineWidth = 2; x.strokeRect(154, 20, 22, 140);
+    [110, 200, 220].forEach((xa) => sageata(x, xa, 132, xa, 156, cy, 3)); text(x, "760 mm", 190, 90, or, "left", "700 15px Inter, sans-serif");
+  } else if (tip === "pascal") {
+    x.fillStyle = "rgba(90,168,255,.4)"; x.beginPath(); x.arc(190, 90, 38, 0, PI2); x.fill(); x.fillRect(60, 80, 100, 20);
+    cutieR(x, 60, 76, 10, 28, 2, alb, null); sageata(x, 30, 90, 70, 90, or, 4);
+    for (let k = 0; k < 7; k++) { const a = -Math.PI / 2 + k * Math.PI / 4; if (Math.abs(a - Math.PI) < 0.1) continue; linie(x, 190 + 38 * Math.cos(a), 90 + 38 * Math.sin(a), 190 + 70 * Math.cos(a), 90 + 70 * Math.sin(a), cy, 3); }
+  } else if (tip === "vase") {
+    x.fillStyle = "rgba(90,168,255,.4)"; x.fillRect(60, 80, 24, 80); x.fillRect(84, 140, 150, 20); x.fillRect(150, 80, 60, 60); x.fillRect(234, 80, 20, 80);
+    linie(x, 40, 80, 290, 80, or, 2, true);
+  } else if (tip === "arhimede") {
+    x.fillStyle = "rgba(90,168,255,.35)"; x.fillRect(60, 60, 200, 110);
+    cutieR(x, 140, 84, 40, 40, 4, "#cfd8e3", null);
+    sageata(x, 160, 104, 160, 150, ro, 4); sageata(x, 160, 104, 160, 74, ve, 4);
+  } else if (tip === "densitate") {
+    baza(14); resortZ(x, 120, 18, 120, 82, cy, 9, 8, 3); linie(x, 120, 82, 120, 100, alb, 2);
+    x.strokeStyle = alb; x.lineWidth = 2; x.strokeRect(96, 80, 48, 90); x.fillStyle = "rgba(90,168,255,.35)"; x.fillRect(97, 110, 46, 59);
+    cutieR(x, 108, 100, 24, 30, 3, or, null);
+    for (let i = 0; i < 6; i++) linie(x, 220, 40 + i * 22, 236, 40 + i * 22, sl, 2); text(x, "ρ = ?", 240, 100, or, "left", "italic 700 18px 'Times New Roman', serif");
   } else {   // lucrare de laborator
     baza(18); resortZ(x, 160, 22, 160, 110, cy, 10, 10, 3); cutieR(x, 142, 110, 36, 30, 5, or, null);
   }
@@ -548,6 +576,303 @@ S.eroare = (el) => {
   ctl.querySelector('[data-k="s"]').onclick = () => { val = []; scrie(); };
   scrie();
   return null;
+};
+
+/* ===================== Capitolul 3 „Statica fluidelor” ===================== */
+const APA = "rgba(90,168,255,.32)", APA2 = "rgba(90,168,255,.6)";
+const LICHIDE = { "1000": "apă", "1030": "apă de mare", "1200": "apă foarte sărată", "900": "ulei", "800": "alcool", "13600": "mercur" };
+const optLichid = (lista, sel) => lista.map((r) => `<option value="${r}"${r === sel ? " selected" : ""}>${LICHIDE[r]} (${r} kg/m³)</option>`).join("");
+
+/* ---------- Presiunea solidelor: cărămida pe nisip (tema 3.1) ---------- */
+S.presiune = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: presiunea unei cărămizi pe nisip");
+  indemn(box, "Alege fața pe care stă cărămida și masa ei. Urmărește cât de adânc se afundă în nisip.");
+  const P = panza(box, 640, 320, "O cărămidă așezată pe nisip pe fețe diferite");
+  const ctl = controale(box, `<label>Fața de sprijin <select data-k="f"><option value="0">fața mare (25 cm × 12 cm)</option><option value="1">fața laterală (25 cm × 6,5 cm)</option><option value="2">fața mică (12 cm × 6,5 cm)</option></select></label>
+    <label>Masa <input type="range" data-k="m" min="1" max="10" step="0.5" value="3.5"> <span data-k="mv">3,5 kg</span></label>`);
+  const r = afisaj(box, [["F", "Forța de apăsare Fn"], ["S", "Aria S"], ["p", "Presiunea p"]]);
+  const FETE = [[25, 6.5, 0.03], [25, 12, 0.01625], [12, 25, 0.0078]];    // lățimea și înălțimea desenului (cm), aria fețelor (m²)
+  let f = 0, m = 3.5, d = 0;
+  ctl.querySelector('[data-k="f"]').onchange = (e) => { f = +e.target.value; };
+  ctl.querySelector('[data-k="m"]').oninput = (e) => { m = +e.target.value; ctl.querySelector('[data-k="mv"]').textContent = fmt(m, 1) + " kg"; };
+  const Y = 190, K = 6;            // nivelul nisipului; pixeli pe centimetru
+  return bucla(P.c, (dt) => {
+    const [w, h, S0] = FETE[f], F = m * 10, p = F / S0, tinta = Math.min(60, p / 200);
+    d += (tinta - d) * Math.min(1, dt * 4);
+    const x = P.x; x.clearRect(0, 0, 640, 320);
+    x.fillStyle = "#c9a46a"; x.globalAlpha = 0.45; x.fillRect(0, Y, 640, 130); x.globalAlpha = 1;
+    linie(x, 0, Y, 640, Y, "#c9a46a", 2);
+    const W = w * K, H = h * K, X0 = 320 - W / 2, yb = Y + d;
+    x.fillStyle = "#0f1f3d"; x.fillRect(X0 - 2, Y, W + 4, d);               // groapa lăsată în nisip
+    cutieR(x, X0, yb - H, W, H, 4, "#c0603a", null);
+    for (let i = 1; i < 3; i++) linie(x, X0 + 4, yb - H * i / 3, X0 + W - 4, yb - H * i / 3, "rgba(0,0,0,.18)", 1);
+    const L = Math.min(50, 8 + F * 0.42);
+    sageata(x, 320, yb, 320, yb + L, C.acc, 4); text(x, "Fn", 332, yb + L - 6, C.acc);
+    text(x, "adâncimea urmei: " + fmt(d / 10, 1) + " cm", 20, 30, C.ink);
+    r.F.textContent = fmt(F, 0) + " N";
+    r.S.textContent = fmt(S0, 5) + " m²";
+    r.p.textContent = fmt(Math.round(p), 0) + " Pa";
+  });
+};
+
+/* ---------- Presiunea hidrostatică și manometrul (tema 3.2) ---------- */
+S.hidro = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: presiunea în lichid și manometrul");
+  indemn(box, "Trage capsula manometrului în orice loc din lichid. Compară indicațiile la aceeași adâncime și la adâncimi diferite.");
+  const P = panza(box, 640, 300, "Un vas cu lichid, capsula manometrului și un manometru cu apă în formă de U");
+  const ctl = controale(box, `<label>Lichidul <select data-k="l">${optLichid(["1000", "1030", "900", "800"], "1000")}</select></label>`);
+  const r = afisaj(box, [["h", "Adâncimea h"], ["p", "Presiunea p"], ["d", "Denivelarea în manometru"]]);
+  const X1 = 40, X2 = 360, YS = 70, YF = 290, K = 5.5;   // vasul; pixeli pe centimetru (40 cm de lichid)
+  let rho = 1000, px = 200, py = 150, prins = false;
+  ctl.querySelector('[data-k="l"]').onchange = (e) => { rho = +e.target.value; };
+  tragere(P, {
+    start: (x, y) => { prins = Math.hypot(x - px, y - py) < 40; return prins; },
+    muta: (x, y) => { px = Math.max(X1 + 24, Math.min(X2 - 24, x)); py = Math.max(YS + 4, Math.min(YF - 16, y)); },
+    lasa: () => { prins = false; }
+  });
+  return bucla(P.c, () => {
+    const hcm = (py - YS) / K, pPa = rho * 10 * hcm / 100, dcm = pPa / (1000 * 10) * 100, dpx = dcm * K;
+    const x = P.x; x.clearRect(0, 0, 640, 300);
+    x.fillStyle = rho === 900 ? "rgba(255,200,80,.3)" : rho === 800 ? "rgba(200,230,255,.22)" : APA; x.fillRect(X1, YS, X2 - X1, YF - YS);
+    linie(x, X1, 40, X1, YF, C.ink, 3); linie(x, X2, 40, X2, YF, C.ink, 3); linie(x, X1, YF, X2, YF, C.ink, 3);
+    linie(x, X1, py, X2, py, C.line, 1, true);
+    linie(x, X1 + 12, YS, X1 + 12, py, C.acc, 2); text(x, "h", X1 + 18, (YS + py) / 2 + 5, C.acc, "left", "italic 700 18px 'Times New Roman', serif");
+    // furtunul și capsula
+    x.strokeStyle = "rgba(232,240,255,.55)"; x.lineWidth = 5; x.beginPath(); x.moveTo(px, py - 12); x.lineTo(px, 24); x.lineTo(470, 24); x.lineTo(470, 60); x.stroke();
+    cutieR(x, px - 18, py - 12, 36, 22, 5, "#e8f0ff", null); linie(x, px - 18, py + 10, px + 18, py + 10, C.acc, 4);
+    // manometrul în formă de U (cu apă colorată)
+    const A = 470, B = 550, Y0 = 170, sus = Math.min(110, dpx / 2);
+    x.fillStyle = "rgba(255,154,77,.75)";
+    x.fillRect(A - 9, Y0 + sus, 18, 270 - (Y0 + sus)); x.fillRect(B - 9, Y0 - sus, 18, 270 - (Y0 - sus));
+    x.beginPath(); x.arc((A + B) / 2, 270, (B - A) / 2 + 9, 0, Math.PI); x.arc((A + B) / 2, 270, (B - A) / 2 - 9, Math.PI, 0, true); x.fill();
+    x.strokeStyle = C.ink; x.lineWidth = 2;
+    for (const s of [-1, 1]) { x.beginPath(); x.moveTo(A + 9 * s, 60); x.lineTo(A + 9 * s, 270); x.stroke(); x.beginPath(); x.moveTo(B + 9 * s, 30); x.lineTo(B + 9 * s, 270); x.stroke(); }
+    x.beginPath(); x.arc((A + B) / 2, 270, (B - A) / 2 + 9, 0, Math.PI); x.stroke(); x.beginPath(); x.arc((A + B) / 2, 270, (B - A) / 2 - 9, 0, Math.PI); x.stroke();
+    if (sus > 2) { linie(x, A, Y0 + sus, 600, Y0 + sus, C.line, 1, true); linie(x, B, Y0 - sus, 600, Y0 - sus, C.line, 1, true); linie(x, 595, Y0 - sus, 595, Y0 + sus, C.acc, 2); }
+    r.h.textContent = fmt(hcm, 1) + " cm";
+    r.p.textContent = fmt(Math.round(pPa), 0) + " Pa";
+    r.d.textContent = fmt(dcm, 1) + " cm";
+  });
+};
+
+/* ---------- Experimentul lui Torricelli (tema 3.3) ---------- */
+S.torricelli = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: experimentul lui Torricelli");
+  indemn(box, "Schimbă altitudinea și vremea. Trage de capătul de sus al tubului ca să-l înclini: urmărește înălțimea coloanei pe verticală.");
+  const P = panza(box, 640, 300, "Un tub cu mercur cufundat într-un vas cu mercur");
+  const ctl = controale(box, `<label>Altitudinea <input type="range" data-k="a" min="0" max="3000" step="50" value="0"> <span data-k="av">0 m</span></label>
+    <label>Vremea <select data-k="v"><option value="10">senină</option><option value="0" selected>obișnuită</option><option value="-12">ploioasă</option></select></label>`);
+  const r = afisaj(box, [["h", "Coloana pe verticală"], ["p", "Presiunea atmosferică"], ["L", "Mercurul de-a lungul tubului"]]);
+  const PX = 320, PY = 262, K = 0.24, LT = 1000;          // punctul de sprijin al tubului; px pe mm; lungimea tubului (mm)
+  let alt = 0, vr = 0, ung = 0;
+  ctl.querySelector('[data-k="a"]').oninput = (e) => { alt = +e.target.value; ctl.querySelector('[data-k="av"]').textContent = fmt(alt, 0) + " m"; };
+  ctl.querySelector('[data-k="v"]').onchange = (e) => { vr = +e.target.value; };
+  tragere(P, {
+    start: (x, y) => { const tx = PX + Math.sin(ung) * LT * K, ty = PY - Math.cos(ung) * LT * K; return Math.hypot(x - tx, y - ty) < 60; },
+    muta: (x, y) => { ung = Math.max(-1.0, Math.min(1.0, Math.atan2(x - PX, PY - y))); },
+    lasa: () => {}
+  });
+  return bucla(P.c, () => {
+    const H = 760 * Math.exp(-alt / 8400) + vr, L = Math.min(LT - (PY - 232) / K / Math.cos(ung), H / Math.cos(ung));
+    const x = P.x; x.clearRect(0, 0, 640, 300);
+    // vasul cu mercur
+    x.fillStyle = "#9aa6b8"; x.fillRect(150, 232, 340, 58); linie(x, 140, 200, 140, 292, C.ink, 3); linie(x, 500, 200, 500, 292, C.ink, 3); linie(x, 140, 292, 500, 292, C.ink, 3);
+    for (const xa of [200, 420, 460]) sageata(x, xa, 232, xa, 268, C.sky, 3);
+    // tubul înclinat
+    x.save(); x.translate(PX, PY); x.rotate(ung);
+    const lt = LT * K, s0 = (PY - 232) / Math.cos(ung), lh = Math.min(lt, s0 + L * K);
+    x.fillStyle = "#9aa6b8"; x.fillRect(-11, -lh, 22, lh);
+    x.fillStyle = "rgba(255,255,255,.06)"; x.fillRect(-11, -lt, 22, lt - lh);
+    x.strokeStyle = C.ink; x.lineWidth = 3; x.beginPath(); x.moveTo(-13, 0); x.lineTo(-13, -lt); x.arc(0, -lt, 13, Math.PI, 0); x.lineTo(13, 0); x.stroke();
+    if (lh < lt - 2) text(x, "vid", 22, -lt + 22, C.muted);
+    x.restore();
+    // înălțimea pe verticală
+    const yv = 232 - H * K;
+    linie(x, 40, yv, 600, yv, C.line, 1, true); linie(x, 500, 232, 600, 232, C.line, 1, true);
+    linie(x, 585, yv, 585, 232, C.acc, 2); text(x, "h", 592, (yv + 232) / 2 + 5, C.acc, "left", "italic 700 18px 'Times New Roman', serif");
+    r.h.textContent = fmt(H, 0) + " mm";
+    r.p.textContent = fmt(H * 133.3 / 1000, 1) + " kPa";
+    r.L.textContent = fmt(L, 0) + " mm";
+  });
+};
+
+/* ---------- Presiunea gazului: moleculele lovesc pereții (tema 3.4) ---------- */
+S.gaz = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: presiunea gazului");
+  indemn(box, "Trage pistonul ca să micșorezi sau să mărești volumul gazului. Încălzește sau răcește gazul.");
+  const P = panza(box, 640, 260, "Un cilindru cu gaz închis de un piston; moleculele lovesc pereții");
+  const ctl = controale(box, `<label>Gazul <select data-k="t"><option value="0.85">rece</option><option value="1" selected>la temperatura camerei</option><option value="1.15">încălzit</option></select></label>`);
+  const r = afisaj(box, [["V", "Volumul"], ["n", "Lovituri pe secundă"], ["p", "Presiunea"]]);
+  const X0 = 40, Y1 = 40, Y2 = 220, XMAX = 600;
+  let xp = 600, vt = 1, lov = 0, rata = 0, t0 = 0;
+  const mol = Array.from({ length: 36 }, () => { const a = Math.random() * PI2; return { x: X0 + 20 + Math.random() * 400, y: Y1 + 10 + Math.random() * (Y2 - Y1 - 20), vx: Math.cos(a) * 160, vy: Math.sin(a) * 160, f: 0 }; });
+  ctl.querySelector('[data-k="t"]').onchange = (e) => { vt = +e.target.value; };
+  tragere(P, { start: (x) => Math.abs(x - xp) < 40, muta: (x) => { xp = Math.max(200, Math.min(XMAX, x)); }, lasa: () => {} });
+  return bucla(P.c, (dt, now) => {
+    const x = P.x; x.clearRect(0, 0, 640, 260);
+    for (const m of mol) {
+      m.x += m.vx * vt * dt; m.y += m.vy * vt * dt; m.f = Math.max(0, m.f - dt);
+      if (m.x < X0 + 6) { m.x = X0 + 6; m.vx = Math.abs(m.vx); lov++; m.f = 0.15; }
+      if (m.x > xp - 6) { m.x = xp - 6; m.vx = -Math.abs(m.vx); lov++; m.f = 0.15; }
+      if (m.y < Y1 + 6) { m.y = Y1 + 6; m.vy = Math.abs(m.vy); lov++; m.f = 0.15; }
+      if (m.y > Y2 - 6) { m.y = Y2 - 6; m.vy = -Math.abs(m.vy); lov++; m.f = 0.15; }
+    }
+    if (now - t0 > 1000) { rata = lov * 1000 / (now - t0 || 1); lov = 0; t0 = now; }
+    x.fillStyle = "rgba(90,168,255,.08)"; x.fillRect(X0, Y1, xp - X0, Y2 - Y1);
+    linie(x, X0, Y1, 620, Y1, C.ink, 3); linie(x, X0, Y2, 620, Y2, C.ink, 3); linie(x, X0, Y1, X0, Y2, C.ink, 3);
+    cutieR(x, xp, Y1 + 2, 14, Y2 - Y1 - 4, 3, C.acc, null); linie(x, xp + 14, (Y1 + Y2) / 2, 636, (Y1 + Y2) / 2, C.acc, 5);
+    for (const m of mol) disc(x, m.x, m.y, 5, m.f > 0 ? "#ffffff" : C.acc);
+    const V = (xp - X0) / (XMAX - X0), pk = 100 / V * vt * vt;
+    r.V.textContent = fmt(V * 100, 0) + " %";
+    r.n.textContent = rata ? fmt(Math.round(rata), 0) : "—";
+    r.p.textContent = fmt(pk, 0) + " kPa";
+  });
+};
+
+/* ---------- Presa hidraulică (tema 3.5) ---------- */
+S.presa = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: presa hidraulică");
+  indemn(box, "Alege ariile pistoanelor și forța F₁. Apasă pistonul mic în jos și dă-i drumul de mai multe ori, ca la o pompă.");
+  const P = panza(box, 640, 300, "Presa hidraulică cu pistonul mic și pistonul mare");
+  const ctl = controale(box, `<label>Pistonul mic S₁ <select data-k="s1"><option value="2">2 cm²</option><option value="4" selected>4 cm²</option></select></label>
+    <label>Pistonul mare S₂ <select data-k="s2"><option value="40">40 cm²</option><option value="100" selected>100 cm²</option><option value="200">200 cm²</option></select></label>
+    <label>Forța F₁ <input type="range" data-k="f" min="20" max="300" step="10" value="100"> <span data-k="fv">100 N</span></label>
+    <label>Corpul <select data-k="m"><option value="200">ladă, 200 kg</option><option value="500" selected>motocicletă, 500 kg</option><option value="1200">automobil, 1200 kg</option></select></label>
+    <button class="btn alt" data-k="r">Reia</button>`);
+  const r = afisaj(box, [["p", "Presiunea în ulei"], ["F2", "Forța F₂"], ["G", "Greutatea corpului"], ["h", "Corpul s-a ridicat cu"]]);
+  let s1 = 4, s2 = 100, F1 = 100, m = 500, d1 = 0, ridicat = 0, prins = false, ultim = 0;
+  const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  q("s1").onchange = (e) => { s1 = +e.target.value; }; q("s2").onchange = (e) => { s2 = +e.target.value; };
+  q("f").oninput = (e) => { F1 = +e.target.value; q("fv").textContent = F1 + " N"; };
+  q("m").onchange = (e) => { m = +e.target.value; ridicat = 0; };
+  q("r").onclick = () => { ridicat = 0; d1 = 0; };
+  const XA = 100, XB = 440, Y0 = 120;            // pistonul mic, pistonul mare, nivelul pistoanelor în repaus
+  tragere(P, {
+    start: (x, y) => { prins = Math.abs(x - XA) < 50 && y < Y0 + d1 + 40; ultim = y; return prins; },
+    muta: (x, y) => {
+      const F2 = F1 * s2 / s1, poate = F2 >= m * 10;
+      if (!poate) return;
+      const nou = Math.max(0, Math.min(90, d1 + (y - ultim))); if (nou > d1) ridicat += (nou - d1) * s1 / s2; d1 = nou; ultim = y;
+    },
+    lasa: () => { prins = false; }
+  });
+  return bucla(P.c, (dt) => {
+    if (!prins && d1 > 0) d1 = Math.max(0, d1 - dt * 200);              // pistonul mic revine, supapa lasă uleiul din rezervor
+    const F2 = F1 * s2 / s1, G = m * 10, pk = F1 / (s1 / 10000) / 1000, hb = Math.min(60, ridicat);
+    const x = P.x; x.clearRect(0, 0, 640, 300);
+    const wa = 20 + s1 * 6, wb = 60 + s2 * 0.9;
+    // uleiul
+    x.fillStyle = "rgba(255,200,80,.35)";
+    x.fillRect(XA - wa / 2, Y0 + d1, wa, 250 - Y0 - d1); x.fillRect(XB - wb / 2, Y0 - hb, wb, 250 - Y0 + hb); x.fillRect(XA, 230, XB - XA, 30);
+    linie(x, XA - wa / 2, 60, XA - wa / 2, 262, C.ink, 3); linie(x, XA + wa / 2, 60, XA + wa / 2, 228, C.ink, 3);
+    linie(x, XB - wb / 2, 40, XB - wb / 2, 228, C.ink, 3); linie(x, XB + wb / 2, 40, XB + wb / 2, 262, C.ink, 3);
+    linie(x, XA - wa / 2, 262, XB + wb / 2, 262, C.ink, 3); linie(x, XA + wa / 2, 228, XB - wb / 2, 228, C.ink, 3);
+    // pistoanele
+    cutieR(x, XA - wa / 2 + 2, Y0 + d1 - 10, wa - 4, 10, 2, C.muted, null);
+    cutieR(x, XB - wb / 2 + 2, Y0 - hb - 10, wb - 4, 10, 2, C.muted, null);
+    cutieR(x, XB - 50, Y0 - hb - 56, 100, 46, 6, m >= 1200 ? "#5aa8ff" : m >= 500 ? "#ff8f80" : BRUN, null);
+    // forțele: F1 pe pistonul mic (în jos), F2 pe pistonul mare (în sus)
+    const LF1 = Math.min(70, 10 + F1 * 0.2);
+    sageata(x, XA, Y0 + d1 - 10, XA, Y0 + d1 - 10 + LF1, C.acc, 4); text(x, "F₁", XA + 14, Y0 + d1 + 30, C.acc);
+    const LF2 = Math.min(150, 20 + F2 * 0.012);
+    sageata(x, XB, Y0 - hb, XB, Y0 - hb - LF2, C.sky, 4); text(x, "F₂", XB + 12, Y0 - hb - LF2 + 16, C.sky);
+    text(x, F2 >= G ? "Apasă pistonul mic în jos" : "F₂ este mai mică decât greutatea corpului", 320, 290, F2 >= G ? C.ok : C.bad, "center");
+    r.p.textContent = fmt(pk, 0) + " kPa";
+    r.F2.textContent = fmt(F2, 0) + " N";
+    r.G.textContent = fmt(G, 0) + " N";
+    r.h.textContent = fmt(ridicat / 10, 1) + " cm";
+  });
+};
+
+/* ---------- Forța Arhimede cu dinamometrul (tema 3.6) ---------- */
+S.arhimede = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: forța Arhimede");
+  indemn(box, "Trage corpul în jos, în lichid, și urmărește indicația dinamometrului. Schimbă corpul și lichidul.");
+  const P = panza(box, 640, 310, "Un corp suspendat de dinamometru, cufundat într-un vas cu lichid");
+  const ctl = controale(box, `<label>Corpul (100 cm³) <select data-k="c"><option value="2700">aluminiu</option><option value="7800">fier</option><option value="700">lemn de stejar</option></select></label>
+    <label>Lichidul <select data-k="l">${optLichid(["1000", "1030", "900", "800"], "1000")}</select></label>`);
+  const r = afisaj(box, [["P1", "Ponderea în aer P₁"], ["P", "Dinamometrul arată"], ["FA", "Forța Arhimede FA"], ["V", "Volumul cufundat"]]);
+  const LAT = 46.4, KD = 4.64;                       // cub de 100 cm³: latura 4,64 cm; 10 px pe cm
+  const YS = 170, XV1 = 200, XV2 = 440;               // suprafața lichidului; pereții vasului
+  let rc = 2700, rl = 1000, yb = 80, prins = false;  // yb: fața de jos a corpului
+  ctl.querySelector('[data-k="c"]').onchange = (e) => { rc = +e.target.value; };
+  ctl.querySelector('[data-k="l"]').onchange = (e) => { rl = +e.target.value; };
+  tragere(P, { start: (x, y) => { prins = Math.abs(x - 320) < 50 && y > yb - LAT - 20 && y < yb + 20; return prins; }, muta: (x, y) => { yb = Math.max(70, Math.min(290, y + LAT / 2)); }, lasa: () => { prins = false; } });
+  return bucla(P.c, () => {
+    const V = 0.0001, G = rc * V * 10;
+    let f = Math.max(0, Math.min(1, (yb - YS) / LAT));
+    let FA = rl * 10 * V * f, pl = false;
+    if (FA >= G && rc < rl) { f = rc / rl; FA = G; pl = true; yb = Math.min(yb, YS + f * LAT); }   // corpul plutește: firul nu mai e întins
+    const Pd = Math.max(0, G - FA);
+    const x = P.x; x.clearRect(0, 0, 640, 310);
+    suport(x, C, 200, 440, 18);
+    // dinamometrul: carcasa, resortul (alungirea ∝ indicația), firul
+    const ext = Pd * 14, ytop = 22;
+    cutieR(x, 300, ytop, 40, 120, 8, "rgba(255,255,255,.08)", C.line);
+    resortZ(x, 320, ytop + 6, 320, ytop + 30 + ext, C.sky, 10, 7, 2);
+    linie(x, 306, ytop + 30 + ext, 334, ytop + 30 + ext, C.acc, 3);
+    text(x, fmt(Pd, 2) + " N", 346, ytop + 36 + ext, C.ink);
+    linie(x, 320, ytop + 30 + ext, 320, yb - LAT, pl ? C.line : C.ink, 2, pl);
+    // corpul, apoi lichidul transparent peste el
+    cutieR(x, 320 - LAT / 2, yb - LAT, LAT, LAT, 4, rc === 700 ? BRUN : rc === 7800 ? "#8a94a6" : "#cfd8e3", null);
+    x.fillStyle = rl === 900 ? "rgba(255,200,80,.3)" : rl === 800 ? "rgba(200,230,255,.22)" : APA;
+    const ridic = f * LAT * LAT / (XV2 - XV1) * 0.3;      // nivelul urcă puțin când corpul dezlocuiește lichid
+    x.fillRect(XV1, YS - ridic, XV2 - XV1, 300 - YS + ridic);
+    linie(x, XV1, 120, XV1, 300, C.ink, 3); linie(x, XV2, 120, XV2, 300, C.ink, 3); linie(x, XV1, 300, XV2, 300, C.ink, 3);
+    // forțele: G din centrul corpului, FA din centrul părții cufundate
+    const yc = yb - LAT / 2, KF = 22;
+    sageata(x, 320, yc, 320, yc + G * KF, C.bad, 4); text(x, "G", 330, yc + G * KF - 4, C.bad);
+    if (FA > 0.005) { const ya = yb - f * LAT / 2; sageata(x, 320, ya, 320, ya - FA * KF, C.ok, 4); text(x, "FA", 310, ya - FA * KF + 8, C.ok, "right"); }
+    if (pl) text(x, "Corpul plutește: firul nu mai este întins.", 320, 305, C.ok, "center");
+    r.P1.textContent = fmt(G, 2) + " N";
+    r.P.textContent = fmt(Pd, 2) + " N";
+    r.FA.textContent = fmt(FA, 2) + " N";
+    r.V.textContent = fmt(f * 100, 0) + " cm³";
+  });
+};
+
+/* ---------- Plutirea corpurilor (tema 3.6) ---------- */
+S.plutire = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: plutirea corpurilor");
+  indemn(box, "Trage corpurile în lichid și dă-le drumul. Schimbă lichidul și urmărește care corpuri plutesc și cât de adânc se afundă.");
+  const P = panza(box, 640, 300, "Un vas cu lichid și patru corpuri din materiale diferite");
+  const ctl = controale(box, `<label>Lichidul <select data-k="l">${optLichid(["1000", "900", "1200", "13600"], "1000")}</select></label><button class="btn alt" data-k="r">Reia</button>`);
+  const r = afisaj(box, [["c", "Corpul ales"], ["rc", "Densitatea corpului"], ["rl", "Densitatea lichidului"], ["f", "Partea cufundată"]]);
+  const YS = 110, YF = 286, X1 = 30, X2 = 610, A = 44;
+  const COR = [["lemn de pin", 500, BRUN], ["gheață", 900, "#bfe6ff"], ["cărămidă", 1800, "#c0603a"], ["oțel", 7800, "#8a94a6"]];
+  let rl = 1000, ales = 0, tras = -1;
+  const corp = COR.map((c, i) => ({ nume: c[0], rho: c[1], col: c[2], x: 110 + i * 140, y: 50, liber: false }));
+  const reia = () => corp.forEach((c, i) => { c.x = 110 + i * 140; c.y = 50; c.liber = false; });
+  ctl.querySelector('[data-k="l"]').onchange = (e) => { rl = +e.target.value; corp.forEach((c) => { if (c.y > YS - A) c.liber = true; }); };
+  ctl.querySelector('[data-k="r"]').onclick = reia;
+  tragere(P, {
+    start: (x, y) => { tras = corp.findIndex((c) => Math.abs(x - c.x) < A / 2 + 6 && Math.abs(y - c.y) < A / 2 + 6); if (tras >= 0) ales = tras; return tras >= 0; },
+    muta: (x, y) => { const c = corp[tras]; c.x = Math.max(X1 + A / 2, Math.min(X2 - A / 2, x)); c.y = Math.max(A / 2, Math.min(YF - A / 2, y)); c.liber = false; },
+    lasa: () => { if (tras >= 0) corp[tras].liber = true; tras = -1; }
+  });
+  return bucla(P.c, (dt) => {
+    const x = P.x; x.clearRect(0, 0, 640, 300);
+    const KF = 22, sageti = [];
+    corp.forEach((c, i) => {
+      if (c.liber && c.y > YS - A / 2 - 1) {                     // în lichid: corpul se mișcă spre poziția de echilibru
+        let tinta = c.y;
+        if (c.rho > rl) tinta = YF - A / 2;
+        else if (c.rho < rl) tinta = YS + A * c.rho / rl - A / 2;
+        c.y += (tinta - c.y) * Math.min(1, dt * 2.5);
+      } else if (c.liber) c.y = Math.min(YS - A / 2, c.y + dt * 260);   // în aer cade spre lichid
+      const sub = Math.max(0, Math.min(1, (c.y + A / 2 - YS) / A));
+      cutieR(x, c.x - A / 2, c.y - A / 2, A, A, 4, c.col, i === ales ? C.acc : null);
+      const G = c.rho / 1000, FA = rl / 1000 * sub;               // forțe relative, pentru același volum
+      if (c.y > YS - A / 2 && (c.liber || tras === i)) sageti.push([c.x, c.y, Math.min(70, G * KF), c.y + A / 2 - sub * A / 2, FA > 0.01 ? Math.min(70, FA * KF) : 0]);
+      text(x, c.nume, c.x, Math.max(14, c.y - A / 2 - 8), C.muted, "center", "600 12px Inter, system-ui, sans-serif");
+    });
+    x.fillStyle = rl === 13600 ? "rgba(154,166,184,.6)" : rl === 900 ? "rgba(255,200,80,.3)" : APA; x.fillRect(X1, YS, X2 - X1, YF - YS);
+    linie(x, X1, 70, X1, YF, C.ink, 3); linie(x, X2, 70, X2, YF, C.ink, 3); linie(x, X1, YF, X2, YF, C.ink, 3);
+    for (const [cx, cy, lg, ya, la] of sageti) { sageata(x, cx, cy, cx, cy + lg, C.bad, 3); if (la) sageata(x, cx, ya, cx, ya - la, C.ok, 3); }
+    const c = corp[ales], sub = Math.max(0, Math.min(1, (c.y + A / 2 - YS) / A));
+    r.c.textContent = c.nume; r.rc.textContent = fmt(c.rho, 0) + " kg/m³"; r.rl.textContent = fmt(rl, 0) + " kg/m³";
+    r.f.textContent = fmt(sub * 100, 0) + " %";
+  });
 };
 
 window.SIMS = S;

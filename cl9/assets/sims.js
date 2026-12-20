@@ -994,7 +994,7 @@ S.rutherford = (el) => {
     for (const p of parts) {
       for (let s = 0; s < 6; s++) {
         const h = dt / 6, dx = p.x - cx, dy = p.y - cy, d = Math.max(3, Math.hypot(dx, dy));
-        const F = thom ? (d < RT ? K * 20 * d / (RT * RT * RT) : 0) : K * 20 / (d * d);   // Thomson: sarcina împrăștiată, forță mică; Rutherford: sarcina concentrată în nucleu
+        const F = thom ? (d < RT ? K * 20 * d / (RT * RT * RT) : 0) : K * 4 / (d * d);   // Thomson: sarcina împrăștiată, forță mică; Rutherford: sarcina concentrată în nucleu
         p.vx += F * dx / d * h * 60; p.vy += F * dy / d * h * 60;
         const v = Math.hypot(p.vx, p.vy); p.vx *= 240 / v; p.vy *= 240 / v;       // energia se păstrează: viteza în modul rămâne aceeași
         p.x += p.vx * h; p.y += p.vy * h;

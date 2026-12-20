@@ -162,13 +162,13 @@ T["3-3"] = {
     { t: "p", h: "Toate undele electromagnetice se propagă în vid cu aceeași viteză și transportă energie. Ele se deosebesc prin <b>lungimea de undă</b> (și deci prin frecvență). Lungimile de undă cunoscute sunt cuprinse între circa 10<sup>−14</sup>&nbsp;m și sute de kilometri. Ordonate după lungimea de undă, undele formează <b>scara (spectrul) undelor electromagnetice</b>." },
     { t: "fig", id: "spectru", cap: "Scara undelor electromagnetice: de la stânga la dreapta lungimea de undă scade, iar frecvența crește.",
       pts: [
-        { x: 12, y: 40, t: "Undele radio", d: "Lungimi de undă de la circa 1&nbsp;mm până la sute de kilometri. Se obțin cu circuite oscilante și antene.", k: ["radio"] },
-        { x: 30, y: 40, t: "Microundele", d: "Lungimi de undă de la circa 1&nbsp;mm la 30&nbsp;cm. Sunt folosite de radare, telefoane mobile, rețele Wi-Fi și cuptoare cu microunde.", k: ["micro"] },
-        { x: 45, y: 40, t: "Radiația infraroșie", d: "Între 1&nbsp;mm și 0,76&nbsp;μm. O emit toate corpurile încălzite; o simțim ca pe o căldură.", k: ["ir"] },
-        { x: 54.5, y: 40, t: "Lumina vizibilă", d: "Între 0,76&nbsp;μm (roșu) și 0,38&nbsp;μm (violet). Este singurul domeniu pe care îl percepe ochiul.", k: ["viz"] },
-        { x: 64, y: 40, t: "Radiația ultravioletă", d: "Între 0,38&nbsp;μm și circa 10<sup>−9</sup>&nbsp;m. O emite Soarele; în doze mici produce bronzul, în doze mari arde pielea.", k: ["uv"] },
-        { x: 78, y: 40, t: "Razele X (Röntgen)", d: "Între circa 10<sup>−8</sup>&nbsp;m și 10<sup>−11</sup>&nbsp;m. Trec prin țesuturile moi și sunt oprite de oase și de metale.", k: ["x"] },
-        { x: 92, y: 40, t: "Radiația gama", d: "Sub 10<sup>−11</sup>&nbsp;m. Este emisă de nucleele atomice; are cea mai mare putere de pătrundere și o oprește doar un strat gros de plumb sau beton.", k: ["g"] }
+        { x: 12, y: 33, t: "Undele radio", d: "Lungimi de undă de la circa 1&nbsp;mm până la sute de kilometri. Se obțin cu circuite oscilante și antene.", k: ["radio"] },
+        { x: 30, y: 33, t: "Microundele", d: "Lungimi de undă de la circa 1&nbsp;mm la 30&nbsp;cm. Sunt folosite de radare, telefoane mobile, rețele Wi-Fi și cuptoare cu microunde.", k: ["micro"] },
+        { x: 45, y: 33, t: "Radiația infraroșie", d: "Între 1&nbsp;mm și 0,76&nbsp;μm. O emit toate corpurile încălzite; o simțim ca pe o căldură.", k: ["ir"] },
+        { x: 54.5, y: 33, t: "Lumina vizibilă", d: "Între 0,76&nbsp;μm (roșu) și 0,38&nbsp;μm (violet). Este singurul domeniu pe care îl percepe ochiul.", k: ["viz"] },
+        { x: 64, y: 33, t: "Radiația ultravioletă", d: "Între 0,38&nbsp;μm și circa 10<sup>−9</sup>&nbsp;m. O emite Soarele; în doze mici produce bronzul, în doze mari arde pielea.", k: ["uv"] },
+        { x: 78, y: 33, t: "Razele X (Röntgen)", d: "Între circa 10<sup>−8</sup>&nbsp;m și 10<sup>−11</sup>&nbsp;m. Trec prin țesuturile moi și sunt oprite de oase și de metale.", k: ["x"] },
+        { x: 92, y: 33, t: "Radiația gama", d: "Sub 10<sup>−11</sup>&nbsp;m. Este emisă de nucleele atomice; are cea mai mare putere de pătrundere și o oprește doar un strat gros de plumb sau beton.", k: ["g"] }
       ] },
     { t: "sim", nume: "spectru" },
     { t: "def", titlu: "Scara undelor electromagnetice", h: "<p>Cu cât <b>lungimea de undă este mai mică</b> (frecvența mai mare), cu atât unda:</p><p>• poartă mai multă energie;</p><p>• pătrunde mai ușor prin substanțe;</p><p>• acționează mai puternic asupra organismelor vii.</p><p>Undele cu lungime de undă mare se propagă mai ușor pe distanțe mari, ocolesc obstacolele și sunt potrivite pentru comunicații.</p>" },
@@ -230,7 +230,7 @@ T["3-4"] = {
         { x: 34.7, y: 10.5, t: "Ionosfera", d: "Stratul superior al atmosferei, la 100–300&nbsp;km înălțime, în care aerul este ionizat de radiația Soarelui. Ea reflectă undele radio cu lungimea mai mare de 10&nbsp;m.", k: ["iono"] },
         { x: 27.8, y: 74, t: "Undele lungi și medii", d: "Lungimea de undă de peste 100&nbsp;m: ocolesc suprafața Pământului (se propagă de-a lungul ei).", k: ["lungi"] },
         { x: 57.5, y: 41.2, t: "Undele scurte", d: "Între 10&nbsp;m și 100&nbsp;m: se reflectă de ionosferă și de suprafața Pământului, de mai multe ori, și pot ajunge pe partea opusă a planetei.", k: ["scurte"] },
-        { x: 68.2, y: 34.3, t: "Undele ultrascurte", d: "Sub 10&nbsp;m: trec prin ionosferă în spațiul cosmic. Se folosesc pentru legătura cu sateliții și navele cosmice, iar pe Pământ doar în limita vizibilității directe.", k: ["us"] }
+        { x: 36.3, y: 34, t: "Undele ultrascurte", d: "Sub 10&nbsp;m: trec prin ionosferă în spațiul cosmic. Se folosesc pentru legătura cu sateliții și navele cosmice, iar pe Pământ doar în limita vizibilității directe.", k: ["us"] }
       ] },
     { t: "sim", nume: "radioUnde" },
     { t: "ret", titlu: "Cum se propagă undele radio", h: "<p>1. Undele cu λ &gt; 100&nbsp;m <b>ocolesc</b> Pământul.</p><p>2. Undele cu 10&nbsp;m &lt; λ &lt; 100&nbsp;m se <b>reflectă de ionosferă</b>: cu ele se poate comunica pe orice distanță de pe Pământ.</p><p>3. Undele cu λ &lt; 10&nbsp;m <b>trec prin ionosferă</b>: ele servesc pentru televiziune, telefonie mobilă, radiolocație și comunicații cosmice.</p>" },
@@ -288,8 +288,8 @@ T["3-5"] = {
     { t: "p", h: "În 1897 Joseph John Thomson a descoperit <b>electronul</b>, o particulă cu sarcină negativă, de aproape 2000 de ori mai ușoară decât cel mai ușor atom. Electronii puteau fi scoși din orice substanță, deci ei fac parte din toți atomii. Atomul este neutru, de aceea în el trebuie să existe și o sarcină pozitivă, egală cu cea a electronilor." },
     { t: "fig", id: "modeleAtom", cap: "Modelul lui Thomson (stânga) și modelul planetar al lui Rutherford (dreapta).",
       pts: [
-        { x: 22, y: 50, t: "Modelul lui Thomson (1903)", d: "Atomul este o sferă cu sarcina pozitivă distribuită uniform, în care sunt „înfipți” electronii, ca stafidele într-un cozonac.", k: ["thomson"] },
-        { x: 75, y: 50, t: "Nucleul", d: "Toată sarcina pozitivă și aproape toată masa atomului sunt concentrate în nucleu, de circa 10<sup>−14</sup>&nbsp;m.", k: ["nucleu"] },
+        { x: 14, y: 30, t: "Modelul lui Thomson (1903)", d: "Atomul este o sferă cu sarcina pozitivă distribuită uniform, în care sunt „înfipți” electronii, ca stafidele într-un cozonac.", k: ["thomson"] },
+        { x: 77.5, y: 57, t: "Nucleul", d: "Toată sarcina pozitivă și aproape toată masa atomului sunt concentrate în nucleu, de circa 10<sup>−14</sup>&nbsp;m.", k: ["nucleu"] },
         { x: 85.7, y: 37, t: "Electronii", d: "Se rotesc în jurul nucleului la distanțe de circa 10<sup>−10</sup>&nbsp;m, ca planetele în jurul Soarelui.", k: ["el"] }
       ] },
     { t: "fig", id: "rutherford", cap: "Experimentul lui Rutherford: particulele α trec printr-o foiță subțire de aur.",
@@ -306,7 +306,7 @@ T["3-5"] = {
       ex: "Nucleul ocupă o parte foarte mică din volumul atomului, de aceea puține particule trec aproape de el.",
       indiciu: "Compară raza nucleului cu raza atomului." },
     { t: "def", titlu: "Modelul planetar al atomului", h: "<p>În centrul atomului se află <b>nucleul</b>, încărcat pozitiv, iar în jurul lui se rotesc <b>electronii</b>. Sarcina nucleului este egală în modul cu sarcina tuturor electronilor, de aceea atomul este neutru.</p><p>Electronii sunt ținuți lângă nucleu de forța de atracție electrostatică (legea lui Coulomb).</p>" },
-    { t: "ist", titlu: "Ernest Rutherford și Niels Bohr", h: "Ernest Rutherford (1871–1937), fizician britanic născut în Noua Zeelandă, a propus în 1911 modelul planetar al atomului. Fizicianul danez Niels Bohr (1885–1962) l-a completat în 1913: electronii se pot mișca doar pe anumite orbite permise, pe care nu emit energie; atomul emite sau absoarbe lumină doar când electronul trece de pe o orbită pe alta. În 1915 Arnold Sommerfeld a adăugat orbitele eliptice." },
+    { t: "ist", titlu: "Ernest Rutherford și Niels Bohr", h: "Ernest Rutherford (1871–1937), fizician britanic născut în Noua Zeelandă, a propus în 1911 modelul planetar al atomului. Fizicianul danez Niels Bohr (1885–1962) l-a completat în 1913 prin <b>postulatele lui Bohr</b>: electronii se pot mișca doar pe anumite orbite permise, pe care nu emit energie; atomul emite sau absoarbe lumină doar când electronul trece de pe o orbită pe alta. În 1915 Arnold Sommerfeld a adăugat orbitele eliptice." },
     { t: "exemplu", enunt: `În atomul de hidrogen electronul se rotește în jurul protonului la distanța de ${s("5,3", -11, "m")}. Cu ce forță se atrag electronul și nucleul?`,
       seDa: [`${q("r")} = ${s("5,3", -11, "m")}`, `${q("e")} = ${EL}`, `${q("kc")} = ${s("9", 9, "N·m²/C²")}`], si: ["datele sunt în SI"],
       pasi: [`${q("F")} = ${q("kc")}${fr(`${q("e")}<sup>2</sup>`, `${q("r")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`(1,6${p10(-19)})<sup>2</sup>`, `(5,3${p10(-11)})<sup>2</sup>`)}&nbsp;N ≈ ${s("8,2", -8, "N")}`], r: `${q("F")} ≈ ${s("8,2", -8, "N")}` },
@@ -420,7 +420,7 @@ T["3-7"] = {
     { t: "fig", id: "alfaBeta", cap: "În câmp magnetic fasciculul radiației radioactive se desface în trei componente.",
       pts: [
         { x: 50, y: 88, t: "Preparatul radioactiv", d: "Se află pe fundul unui canal îngust dintr-un bloc de plumb, de aceea radiația iese ca un fascicul îngust, în sus.", k: ["sursa"] },
-        { x: 12.5, y: 33, t: "Câmpul magnetic", d: "Liniile lui sunt perpendiculare pe planul desenului, orientate de la noi spre desen (×).", k: ["B"] },
+        { x: 24, y: 16, t: "Câmpul magnetic", d: "Liniile lui sunt perpendiculare pe planul desenului, orientate de la noi spre desen (×).", k: ["B"] },
         { x: 44.9, y: 25.5, t: "Radiația α", d: "Este deviată puțin, spre stânga: particulele au sarcină pozitivă și masă mare. Sensul îl dă regula mâinii stângi.", k: ["a"] },
         { x: 50, y: 13.3, t: "Radiația γ", d: "Nu este deviată: nu are sarcină electrică.", k: ["g"] },
         { x: 60.8, y: 40.9, t: "Radiația β", d: "Este deviată puternic, în sens opus radiației α: particulele au sarcină negativă și masă foarte mică.", k: ["b"] }
@@ -431,7 +431,7 @@ T["3-7"] = {
       ex: "Câmpul magnetic acționează doar asupra particulelor încărcate în mișcare. Radiația γ este o undă electromagnetică.",
       indiciu: "Amintește-ți asupra cui acționează forța lorentziană." },
     { t: "def", titlu: "Regulile deplasării (Soddy)", h: `<p>La <b>dezintegrarea α</b> nucleul pierde 2 protoni și 2 neutroni: numărul de ordine scade cu 2, iar numărul de masă scade cu 4. Elementul se deplasează cu <b>două căsuțe spre începutul</b> tabelului lui Mendeleev:</p><p style="text-align:center">${nu("A", "Z", "X")} → ${nu("A−4", "Z−2", "Y")} + ${ALFA}</p><p>La <b>dezintegrarea β</b> un neutron din nucleu se transformă în proton și emite un electron: numărul de ordine crește cu 1, iar numărul de masă nu se schimbă. Elementul se deplasează cu <b>o căsuță spre sfârșitul</b> tabelului:</p><p style="text-align:center">${nu("A", "Z", "X")} → ${nu("A", "Z+1", "Y")} + ${nu(0, "−1", "e")}</p>` },
-    { t: "ret", titlu: "Conservarea sarcinii și a numărului de nucleoni", h: "<p>În orice transformare nucleară <b>suma numerelor de ordine</b> (sus) și <b>suma numerelor de masă</b> (jos) sunt aceleași înainte și după transformare.</p><p>Cu această regulă se poate afla nucleul care se obține.</p>" },
+    { t: "ret", titlu: "Conservarea sarcinii și a numărului de nucleoni", h: "<p>În orice transformare nucleară <b>suma numerelor de masă</b> (sus) și <b>suma numerelor de ordine</b> (jos) sunt aceleași înainte și după transformare.</p><p>Cu această regulă se poate afla nucleul care se obține.</p>" },
     { t: "sim", nume: "dezintegrare" },
     { t: "exemplu", enunt: `Nucleul de radiu ${nu(226, 88, "Ra")} suferă o dezintegrare α. Ce nucleu se obține? (Elementul cu Z = 86 este radonul, Rn.)`,
       seDa: [`${q("A")} = 226`, `${q("Z")} = 88`, "dezintegrare α"], si: ["mărimi fără unitate de măsură"],

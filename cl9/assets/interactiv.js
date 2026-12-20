@@ -474,7 +474,7 @@ F.hertz = () => `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-label="
     <polyline class="st2" points="80,68 80,104 206,104 206,126" style="fill:none"/><polyline class="st2" points="140,68 140,94 226,94 226,126" style="fill:none"/><text class="tx sm" x="175" y="40">bobina de inducție</text></g>
   <g data-k="vib"><line class="st1" x1="130" y1="135" x2="208" y2="135"/><line class="st1" x1="224" y1="135" x2="302" y2="135"/>${bila(126, 135, 15, "#7b8aa8")}${bila(306, 135, 15, "#7b8aa8")}${bila(208, 135, 6, "#7b8aa8")}${bila(224, 135, 6, "#7b8aa8")}
     <polyline points="210,128 214,138 218,130 222,140" style="fill:none;stroke:#f59e0b;stroke-width:2.5"/><text class="tx sm" x="216" y="176" text-anchor="middle">vibratorul</text></g>
-  <g data-k="unda">${[70, 110, 150, 190].map((r) => arcS(216, 135, r, -0.5, 0.5, "st4", "stroke-width:2;opacity:.8")).join("")}${fv("hz", "b", 330, 135, 420, 135)}<text class="tx sm" x="330" y="60">unda electromagnetică</text></g>
+  <g data-k="unda">${[125, 160, 195, 230].map((r) => arcS(216, 135, r, -0.42, 0.42, "st4", "stroke-width:2;opacity:.8")).join("")}${fv("hz", "b", 462, 135, 520, 135)}<text class="tx sm" x="330" y="60">unda electromagnetică</text></g>
   <g data-k="rez"><circle cx="590" cy="135" r="46" class="st1" style="stroke-dasharray:281 8;stroke-dashoffset:144"/>${bila(545, 129, 4, "#7b8aa8")}${bila(545, 141, 4, "#7b8aa8")}
     <polyline points="540,130 546,134 541,137 547,141" style="fill:none;stroke:#f59e0b;stroke-width:2"/><text class="tx sm" x="590" y="210" text-anchor="middle">rezonatorul</text></g></svg>`;
 
@@ -505,15 +505,15 @@ F.michelson = () => {
 /* 3.3 Scara undelor electromagnetice */
 F.spectru = () => {
   const B = [["radio", 0, 150, "unde radio", "#5b6b8c"], ["micro", 150, 280, "microunde", "#6d7fa3"], ["ir", 280, 370, "infraroșu", "#b4472e"], ["viz", 370, 415, "", ""], ["uv", 415, 505, "ultraviolet", "#7c4dbe"], ["x", 505, 620, "raze X", "#455a8c"], ["g", 620, 720, "raze γ", "#2b3a63"]];
-  let w = ""; for (let x = 0; x <= 720; x += 2) { const k = 0.02 * Math.pow(1.0062, x) * x; w += (x ? "L" : "M") + x + " " + (34 - 16 * Math.sin(k)).toFixed(1); }
+  let w = "", ph = 0; for (let x = 0; x <= 720; x += 1) { ph += 2 * Math.PI / (150 * Math.pow(0.06, x / 720)); w += (x ? "L" : "M") + x + " " + (32 - 14 * Math.sin(ph)).toFixed(1); }   // lungimea de undă desenată scade de la 150 px la 9 px
   const bands = B.map(([k, a, b, t, c]) => k === "viz"
     ? `<g data-k="viz"><rect x="${a}" y="60" width="${b - a}" height="60" fill="url(#spv)"/><text class="tx sm" x="${(a + b) / 2}" y="140" text-anchor="middle">vizibil</text></g>`
-    : `<g data-k="${k}"><rect x="${a}" y="60" width="${b - a}" height="60" fill="${c}" opacity=".9"/><text class="tx" x="${(a + b) / 2}" y="96" text-anchor="middle" style="fill:#fff;font-size:${t.length > 10 ? 12 : 14}px">${t}</text></g>`).join("");
+    : `<g data-k="${k}"><rect x="${a}" y="60" width="${b - a}" height="60" fill="${c}" opacity=".9"/><text class="tx" x="${(a + b) / 2}" y="112" text-anchor="middle" style="fill:#fff;font-size:${t.length > 10 ? 12 : 14}px">${t}</text></g>`).join("");
   const tick = [[75, "1 km"], [210, "1 m"], [290, "1 mm"], [392, "1 μm"], [500, "1 nm"], [660, "10⁻¹² m"]].map(([x, t]) => `<line class="st2" x1="${x}" y1="120" x2="${x}" y2="${x === 392 ? 128 : 132}"/>${x === 392 ? "" : `<text class="tx sm" x="${x}" y="148" text-anchor="middle">${t}</text>`}`).join("");
   return `<svg viewBox="0 0 720 220" class="ilus" role="img" aria-label="Scara undelor electromagnetice: de la undele radio la razele gama lungimea de undă scade">${def("sp")}
   <defs><linearGradient id="spv" x1="0" x2="1"><stop offset="0" stop-color="#e3262b"/><stop offset=".2" stop-color="#f59e0b"/><stop offset=".4" stop-color="#facc15"/><stop offset=".6" stop-color="#22c55e"/><stop offset=".8" stop-color="#3b82f6"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
   <path d="${w}" class="st4" style="fill:none;stroke-width:2"/>${bands}${tick}
-  <line class="st1" style="stroke-width:2" x1="120" y1="180" x2="600" y2="180" marker-end="url(#spk)"/><text class="tx sm" x="360" y="172" text-anchor="middle">λ scade, ν crește</text><text class="tx sm" x="16" y="210">λ</text></svg>`;
+  <line class="st1" style="stroke-width:2" x1="120" y1="180" x2="600" y2="180" marker-end="url(#spk)"/><text class="tx sm" x="360" y="172" text-anchor="middle">λ scade, ν crește</text></svg>`;
 };
 
 /* 3.4 Propagarea undelor radio */
@@ -528,8 +528,8 @@ F.ionosfera = () => {
   <path d="${d}L720 300L0 300Z" fill="#2f86d6" opacity=".25"/><path d="${d}" class="st1" style="stroke-width:2.5"/>
   <line class="st1" x1="360" y1="220" x2="360" y2="196"/><line class="st1" style="stroke-width:2" x1="350" y1="220" x2="360" y2="204"/><line class="st1" style="stroke-width:2" x1="370" y1="220" x2="360" y2="204"/>
   <g data-k="lungi"><path d="${lung}" class="st5" style="fill:none;stroke-width:2.5" marker-end="url(#ior)"/><text class="tx sm" x="150" y="${(sol(150) + 18).toFixed(0)}">unde lungi</text></g>
-  <g data-k="scurte"><polyline points="${zz.map((p) => p.join(",")).join(" ")}" class="st4" style="fill:none;stroke-width:2.5"/><text class="tx sm" x="470" y="110">unde scurte</text></g>
-  <g data-k="us"><line class="st3" x1="372" y1="200" x2="610" y2="6" marker-end="url(#ior)"/><text class="tx sm" x="560" y="60" text-anchor="end">unde ultrascurte</text></g></svg>`;
+  <g data-k="scurte"><polyline points="${zz.map((p) => p.join(",")).join(" ")}" class="st4" style="fill:none;stroke-width:2.5"/><text class="tx sm" x="494" y="68">unde scurte</text></g>
+  <g data-k="us"><line class="st3" x1="350" y1="200" x2="170" y2="6" marker-end="url(#ior)"/><text class="tx sm" x="150" y="150" text-anchor="middle">unde ultrascurte</text></g></svg>`;
 };
 
 /* 3.5 Modelele atomului */

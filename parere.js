@@ -44,6 +44,8 @@
     none: { ro: "Încă nu sunt comentarii. Fii primul!", ru: "Пока нет комментариев. Будьте первым!", en: "No comments yet. Be the first!" },
     anon: { ro: "Anonim", ru: "Аноним", en: "Anonymous" },
     load: { ro: "Se încarcă…", ru: "Загрузка…", en: "Loading…" },
+    box: { ro: "Ți-a folosit manualul? Ce să îmbunătățim? Scrie-ne în câteva cuvinte.", ru: "Учебник был полезен? Что улучшить? Напишите нам пару слов.", en: "Did the textbook help? What should we improve? Write us a few words." },
+    boxb: { ro: "Lasă un mesaj", ru: "Оставить отзыв", en: "Leave a message" },
     foot: { ro: "Mesajele trimise prin formularul „Părerea ta contează” ajung la autor.", ru: "Сообщения из формы «Ваше мнение важно» приходят автору.", en: "Messages sent through the “Your opinion matters” form reach the author." },
     demo1: { ro: "Simulările m-au ajutat să înțeleg tema. Mulțumesc!", ru: "Симуляции помогли мне понять тему. Спасибо!", en: "The simulations helped me understand the topic. Thank you!" },
     demo2: { ro: "Folosesc figurile interactive la lecție, elevilor le plac.", ru: "Использую интерактивные рисунки на уроке, ученикам нравится.", en: "I use the interactive figures in class and my students like them." }
@@ -73,7 +75,10 @@
     "#parere h3{margin:0 0 10px;font-size:18px}#parere .pempty{color:var(--mut);margin:0}" +
     "#parere .pcm{border-top:1px solid var(--line);padding:12px 0}#parere .pcm:first-of-type{border-top:0;padding-top:2px}" +
     "#parere .pcm .h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-bottom:3px}#parere .pcm .st{color:#f59e0b;letter-spacing:1px}#parere .pcm small{color:var(--mut)}#parere .pcm p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}" +
-    ".plink{display:inline-block;margin-top:6px;font-weight:700;color:inherit}";
+    ".plink{display:inline-block;margin-top:6px;font-weight:700;color:inherit}" +
+    ".pbox{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-top:18px;max-width:620px;padding:12px 14px 12px 16px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}" +
+    ".pbox b{font-size:15.5px;margin-right:2px}.pbox span{flex:1 1 260px;font-size:14.5px;line-height:1.45;opacity:.92}" +
+    ".pbox a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#fff;color:#0d1b3d;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}.pbox a:hover{background:#e8f3ff}";
   document.head.appendChild(css);
 
   /* ---------- secțiunea ---------- */
@@ -175,6 +180,17 @@
       else sec.scrollIntoView({ behavior: "smooth" });
     });
     p.appendChild(document.createTextNode(t("foot") + " ")); p.appendChild(a); fw.appendChild(p);
+    /* pe pagina de start: caseta din partea de sus, sub butoanele claselor */
+    var bt = !MANUAL && document.querySelector('a.btn[href="cl7/"]');
+    if (bt && bt.parentNode) {
+      var box = document.createElement("div"); box.className = "pbox notr"; box.setAttribute("translate", "no");
+      var bb = document.createElement("b"); bb.textContent = "💬 " + t("h");
+      var bs = document.createElement("span"); bs.appendChild(bb); bs.appendChild(document.createTextNode(" " + t("box")));
+      var ba = document.createElement("a"); ba.href = "#parere"; ba.textContent = t("boxb");
+      ba.addEventListener("click", function (e) { e.preventDefault(); sec.scrollIntoView({ behavior: "smooth" }); setTimeout(function () { var m = sec.querySelector("#pMsg"); if (m) m.focus({ preventScroll: true }); }, 500); });
+      box.appendChild(bs); box.appendChild(ba);
+      bt.parentNode.parentNode.insertBefore(box, bt.parentNode.nextSibling);
+    }
     vizibil(); incarca();
   }
   /* în manuale formularul stă pe pagina cu cuprinsul; pe pagina de start, mereu */

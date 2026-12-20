@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   /* Adresa aplicației web Google Apps Script (Implementare > Aplicație web). Se completează o singură dată. */
-  var PARERE_URL = "";
+  var PARERE_URL = "https://script.google.com/macros/s/AKfycbz6FBuDahH6e8HJ_D0XuyshAEh04xwMqioFIk6yjcv34kovHuCTY21sFOrZYpCVhHVQ/exec";
 
   var demo = /[?&]parere=demo\b/.test(location.search);
   if (!PARERE_URL && !demo) return;

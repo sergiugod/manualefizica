@@ -1260,6 +1260,8 @@ I.adauga({
 "curbilinie":"curved",
 "curbilinie (frântă)":"curved (broken line)",
 "circulară":"circular",
+"t = 4,5 s → d = 22,5 m":"t = 4.5 s → d = 22.5 m",
+"d = 17,5 m → t = 3,5 s":"d = 17.5 m → t = 3.5 s",
 "Mișcarea și repausul":"Motion and rest"
 }, [
   [/^(\d+) din (\d+)$/, (m, a, b) => `${a} of ${b}`]

@@ -1251,7 +1251,7 @@ S.azimut = (el) => {
   return bucla(P.c, () => {
     const x = P.x; x.clearRect(0, 0, 640, 320);
     [40, 80, 120, 160].forEach((d) => { x.strokeStyle = C.line; x.lineWidth = 1; x.setLineDash([4, 6]); x.beginPath(); x.arc(O[0], O[1], d * K, 0, PI2); x.stroke(); x.setLineDash([]); });
-    linie(x, O[0], O[1] - 160 * K - 6, O[0], O[1], C.muted, 1, true); text(x, "N", O[0], O[1] - 160 * K - 10, C.ink, "center", "700 15px Inter, sans-serif");
+    linie(x, O[0], O[1] - 160 * K - 6, O[0], O[1], C.muted, 1, true); text(x, document.documentElement.lang === "ru" ? "С" : "N", O[0], O[1] - 160 * K - 10, C.ink, "center", "700 15px Inter, sans-serif");
     text(x, "100 m", O[0] + 100 * K * 0.71 + 4, O[1] + 100 * K * 0.71 + 12, C.muted);
     OB.forEach(([n, az, d, col]) => { const [px, py] = poz(az, d); disc(x, px, py, 9, col); text(x, n, px, py - 14, gasit.has(n) ? C.ok : C.ink, "center"); });
     cutieR(x, O[0] - 16, O[1] - 12, 32, 24, 4, C.muted, null); text(x, "școala", O[0], O[1] + 28, C.ink, "center");

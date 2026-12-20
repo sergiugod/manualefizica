@@ -871,14 +871,15 @@ const casa = (x, y) => `<rect class="fl-c" x="${x - 22}" y="${y - 30}" width="44
 
 /* 1.1 Poziția corpului: distanța față de corpul de referință și orientarea (azimutul) */
 F.pozitie = () => {
+  const PC = { ru: ["С", "В", "Ю", "З"], en: ["N", "E", "S", "W"] }[document.documentElement.lang] || ["N", "E", "S", "V"];   // punctele cardinale
   const Cx = 560, Cy = 150, R = 92, A = 120 * Math.PI / 180, Tx = Cx + 0.85 * R * Math.sin(A), Ty = Cy - 0.85 * R * Math.cos(A), r = (v) => v.toFixed(1);
   return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Poziția unui corp: distanța până la corpul de referință și orientarea față de nord">${def("po")}
   <line class="st1" x1="30" y1="170" x2="400" y2="170"/><line class="st2 dash" x1="30" y1="170" x2="400" y2="170"/>
   <g data-k="ref">${casa(60, 166)}<text class="tx sm" x="60" y="196" text-anchor="middle">Chișinău</text></g>
   <g data-k="dist"><circle class="fl-k" cx="300" cy="170" r="9"/><line class="st2 dash" x1="60" y1="200" x2="60" y2="250"/><line class="st2 dash" x1="300" y1="182" x2="300" y2="250"/>${cota(60, 300, 244, "d = 14 km")}</g>
   <g data-k="borna">${steag(300, 130, "14 km")}</g>
-  <g data-k="nord"><circle class="fl-w" cx="${Cx}" cy="${Cy}" r="${R}"/><line class="st2 dash" x1="${Cx}" y1="${Cy}" x2="${Cx}" y2="${Cy - R}"/><text class="tx it" x="${Cx}" y="${Cy - R - 10}" text-anchor="middle">N</text>
-    <text class="tx sm" x="${Cx + R + 8}" y="${Cy + 5}">E</text><text class="tx sm" x="${Cx}" y="${Cy + R + 22}" text-anchor="middle">S</text><text class="tx sm" x="${Cx - R - 8}" y="${Cy + 5}" text-anchor="end">V</text></g>
+  <g data-k="nord"><circle class="fl-w" cx="${Cx}" cy="${Cy}" r="${R}"/><line class="st2 dash" x1="${Cx}" y1="${Cy}" x2="${Cx}" y2="${Cy - R}"/><text class="tx it" x="${Cx}" y="${Cy - R - 10}" text-anchor="middle">${PC[0]}</text>
+    <text class="tx sm" x="${Cx + R + 8}" y="${Cy + 5}">${PC[1]}</text><text class="tx sm" x="${Cx}" y="${Cy + R + 22}" text-anchor="middle">${PC[2]}</text><text class="tx sm" x="${Cx - R - 8}" y="${Cy + 5}" text-anchor="end">${PC[3]}</text></g>
   <g data-k="unghi"><path class="st4" d="M${Cx} ${Cy - 40} A40 40 0 0 1 ${r(Cx + 40 * Math.sin(A))} ${r(Cy - 40 * Math.cos(A))}" fill="none"/><text class="tx sm" x="${Cx + 36}" y="${Cy - 18}">120°</text>
     ${fv("po", "b", Cx, Cy, r(Tx), r(Ty))}${copac(r(Tx + 22), r(Ty + 26))}<circle class="fl-k" cx="${Cx}" cy="${Cy}" r="5"/></g></svg>`;
 };

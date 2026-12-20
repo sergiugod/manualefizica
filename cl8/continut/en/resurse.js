@@ -1136,5 +1136,259 @@ window.RESURSE = {
     "https://educatieinteractiva.md/text-liber/8529"
    ]
   ]
+ },
+ "4-1": {
+  "video": [
+   [
+    "The magnetic field of an electric current. The right-hand rule",
+    "https://educatieinteractiva.md/fisa-interactiva/605",
+    "Mmh4rH9k47w"
+   ]
+  ],
+  "phet": [
+   [
+    "Magnet and Compass",
+    "https://phet.colorado.edu/en/simulations/magnet-and-compass",
+    "Move the magnet and the compass, switch on the field lines and watch the compass needle."
+   ],
+   [
+    "Magnets and Electromagnets",
+    "https://phet.colorado.edu/en/simulations/magnets-and-electromagnets",
+    "Compare the field of a bar magnet with that of a coil carrying a current; reverse the current."
+   ]
+  ],
+  "fise": [
+   [
+    "The magnetic field. The magnetic field of a permanent magnet",
+    "https://educatieinteractiva.md/fisa-interactiva/604"
+   ],
+   [
+    "The magnetic field of an electric current. The right-hand rule",
+    "https://educatieinteractiva.md/fisa-interactiva/605"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps: the permanent magnet",
+    "https://educatieinteractiva.md/text-lacunar/12906"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Watch the video and answer the questions: the magnetic field",
+    "https://educatieinteractiva.md/video-interactiv/10018"
+   ],
+   [
+    "sens",
+    "text-liber",
+    "Fill in the gaps: the magnetic field of a current",
+    "https://educatieinteractiva.md/text-liber/8539"
+   ],
+   [
+    "reflectie",
+    "aranjeaza-cuvinte",
+    "Arrange the words into true statements",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3683"
+   ],
+   [
+    "reflectie",
+    "millionar",
+    "“Millionaire” game: the magnetic field of a current",
+    "https://educatieinteractiva.md/millionar/11056"
+   ]
+  ]
+ },
+ "4-2": {
+  "video": [],
+  "phet": [
+   [
+    "Magnets and Electromagnets",
+    "https://phet.colorado.edu/en/simulations/magnets-and-electromagnets",
+    "Change the battery voltage and the number of turns and measure with the probe how the field of the electromagnet changes."
+   ]
+  ],
+  "fise": [
+   [
+    "Electromagnets. Uses",
+    "https://educatieinteractiva.md/fisa-interactiva/606"
+   ],
+   [
+    "The force of an electromagnet: the current, the turns and the core",
+    "https://educatieinteractiva.md/fisa-interactiva/607"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps: electromagnets",
+    "https://educatieinteractiva.md/text-lacunar/12914"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Find the matching pair: electromagnets",
+    "https://educatieinteractiva.md/potriveste-perechi/13376"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Watch the video and answer: the force of an electromagnet (1)",
+    "https://educatieinteractiva.md/video-interactiv/10040"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Watch the video and answer: the force of an electromagnet (2)",
+    "https://educatieinteractiva.md/video-interactiv/10041"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: the electromagnet",
+    "https://educatieinteractiva.md/adevarat-fals/8495"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "The race: answer correctly and win",
+    "https://educatieinteractiva.md/cursa-cai/10762"
+   ]
+  ]
+ },
+ "4-3": {
+  "video": [
+   [
+    "The electromagnetic force. The left-hand rule",
+    "https://educatieinteractiva.md/fisa-interactiva/609",
+    "3j74hDy3-Mk"
+   ],
+   [
+    "The electromagnetic force. Solving problems",
+    "https://educatieinteractiva.md/fisa-interactiva/610",
+    "uQZfj_zclY8"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Magnetic induction",
+    "https://educatieinteractiva.md/fisa-interactiva/608"
+   ],
+   [
+    "The electromagnetic force. The left-hand rule",
+    "https://educatieinteractiva.md/fisa-interactiva/609"
+   ],
+   [
+    "Solving problems. The electromagnetic force",
+    "https://educatieinteractiva.md/fisa-interactiva/610"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Complete the sentences: the electromagnetic force",
+    "https://educatieinteractiva.md/text-lacunar/12925"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Find the matching pair: magnetic induction",
+    "https://educatieinteractiva.md/potriveste-perechi/13380"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Watch the video and answer: the left-hand rule",
+    "https://educatieinteractiva.md/video-interactiv/10042"
+   ],
+   [
+    "sens",
+    "potrivire-text-imagine",
+    "Find the poles of the magnets from the direction of the force",
+    "https://educatieinteractiva.md/potrivire-text-imagine/9543"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Put the steps of solving a problem in order",
+    "https://educatieinteractiva.md/ordine-simpla/8575"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: magnetic induction",
+    "https://educatieinteractiva.md/adevarat-fals/8473"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Find the matching pair: the electromagnetic force",
+    "https://educatieinteractiva.md/memoreaza-perechi/8411"
+   ]
+  ]
+ },
+ "4-4": {
+  "video": [
+   [
+    "Electric motors",
+    "https://educatieinteractiva.md/fisa-interactiva/611",
+    "vskL6QVbSUc"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Uses: the electric motor",
+    "https://educatieinteractiva.md/fisa-interactiva/611"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps: the electric motor",
+    "https://educatieinteractiva.md/text-lacunar/12942"
+   ],
+   [
+    "sens",
+    "potrivire-text-imagine",
+    "Label the parts of the simplest electric motor",
+    "https://educatieinteractiva.md/potrivire-text-imagine/9513"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: the electric motor",
+    "https://educatieinteractiva.md/adevarat-fals/8496"
+   ]
+  ]
+ },
+ "c4": {
+  "video": [
+   [
+    "Electromagnetic phenomena. Review and consolidation",
+    "https://educatieinteractiva.md/fisa-interactiva/612",
+    "3CBJ59K9bcA"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Review and consolidation. The magnetic effect of electric current",
+    "https://educatieinteractiva.md/fisa-interactiva/612"
+   ]
+  ],
+  "jocuri": [
+   [
+    "reflectie",
+    "potriveste-perechi",
+    "Choose the matching pair: the whole chapter",
+    "https://educatieinteractiva.md/potriveste-perechi/13403"
+   ]
+  ]
  }
 };

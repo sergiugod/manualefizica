@@ -46,12 +46,16 @@ window.MANUAL = {
         { id: "c3-rezumat", titlu: "Chapter summary", p: 74 },
         { id: "c3-evaluare", titlu: "Summative assessment", p: 76 }
       ] },
-    { nr: "IV", id: "c4", titlu: "The magnetic effect of electric current", gata: false,
+    { nr: "IV", id: "c4", titlu: "Electromagnetic phenomena. The magnetic effect of electric current", gata: true,
       teme: [
-        { nr: "4.1", titlu: "The magnetic field of a direct current" },
-        { nr: "4.2", titlu: "Electromagnets and their uses" },
-        { nr: "4.3", titlu: "The electromagnetic force" },
-        { nr: "4.4", titlu: "Electric motors" }
+        { id: "4-1", nr: "4.1", titlu: "The magnetic field. The magnetic field of a direct electric current", p: 80 },
+        { id: "4-2", nr: "4.2", titlu: "Electromagnets and their uses", p: 84 },
+        { id: "4-3", nr: "4.3", titlu: "The electromagnetic force", p: 87 },
+        { id: "4-4", nr: "4.4", titlu: "Electric motors", p: 91 }
+      ],
+      extra: [
+        { id: "c4-rezumat", titlu: "Chapter summary", p: 94 },
+        { id: "c4-evaluare", titlu: "Summative assessment", p: 96 }
       ] }
   ],
   teme: {},

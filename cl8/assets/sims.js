@@ -1561,5 +1561,290 @@ S.arta = (c, tip, k) => {
   return r;
 };
 
+
+/* ====================== Capitolul IV. Efectul magnetic al curentului electric ====================== */
+const RN4 = "#ff6b6b", BS4 = "#4f8dff";
+/* Acul magnetic pe pânză: unghiul a (radiani, coordonatele pânzei) este sensul polului nord */
+function acMag(x, cx, cy, a, L = 18) {
+  const dx = Math.cos(a), dy = Math.sin(a), w = L * 0.3, px = -dy * w, py = dx * w;
+  x.fillStyle = RN4; x.beginPath(); x.moveTo(cx + dx * L, cy + dy * L); x.lineTo(cx + px, cy + py); x.lineTo(cx - px, cy - py); x.fill();
+  x.fillStyle = "#dbe4f3"; x.beginPath(); x.moveTo(cx - dx * L, cy - dy * L); x.lineTo(cx + px, cy + py); x.lineTo(cx - px, cy - py); x.fill();
+  disc(x, cx, cy, 2.5, "#0b1a38");
+}
+/* Conductor perpendicular pe pânză: s = +1 curent spre noi (⊙), −1 de la noi (⊗), 0 fără curent */
+function firSec(x, C, cx, cy, s, r = 13) {
+  x.fillStyle = "#2b3d5e"; x.beginPath(); x.arc(cx, cy, r, 0, PI2); x.fill();
+  x.strokeStyle = "#ffb066"; x.lineWidth = 2.5; x.beginPath(); x.arc(cx, cy, r, 0, PI2); x.stroke();
+  if (s > 0) disc(x, cx, cy, 4, C.ink);
+  else if (s < 0) { const d = r * 0.6; linie(x, cx - d, cy - d, cx + d, cy + d, C.ink, 2.5); linie(x, cx - d, cy + d, cx + d, cy - d, C.ink, 2.5); }
+}
+/* Săgeată (vârf) mică, pentru liniile de câmp */
+function varfC(x, px, py, a, col, s = 8) {
+  x.fillStyle = col; x.beginPath(); x.moveTo(px + s * Math.cos(a), py + s * Math.sin(a));
+  x.lineTo(px + s * Math.cos(a + 2.5), py + s * Math.sin(a + 2.5)); x.lineTo(px + s * Math.cos(a - 2.5), py + s * Math.sin(a - 2.5)); x.fill();
+}
+const rotCatre = (a, b, k) => { let d = b - a; while (d > Math.PI) d -= PI2; while (d < -Math.PI) d += PI2; return a + d * k; };
+
+/* ---------- Experimentul lui Oersted: acele magnetice în jurul unui conductor (4.1) ---------- */
+S.oersted = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: acele magnetice în jurul unui conductor cu curent");
+  indemn(box, "Conductorul este perpendicular pe ecran. Pornește curentul, schimbă-i sensul și mărește-l. Urmărește acele magnetice.");
+  const P = panza(box, 640, 320, "Un conductor perpendicular pe ecran, înconjurat de ace magnetice");
+  const ctl = controale(box, `<label>Curentul <select data-k="s"><option value="0">oprit</option><option value="1" selected>spre noi (⊙)</option><option value="-1">de la noi (⊗)</option></select></label>
+    <label>Intensitatea <input type="range" min="0.5" max="10" step="0.5" value="5" data-k="i"></label>
+    <label><input type="checkbox" data-k="l" checked> liniile de câmp</label>`);
+  const R = afisaj(box, [["i", "Intensitatea curentului"], ["s", "Liniile de câmp, privite de noi"]]);
+  let s = 1, I = 5, lin = true, faza = 0;
+  ctl.querySelector('[data-k="s"]').onchange = (e) => { s = +e.target.value; };
+  ctl.querySelector('[data-k="i"]').oninput = (e) => { I = +e.target.value; };
+  ctl.querySelector('[data-k="l"]').onchange = (e) => { lin = e.target.checked; };
+  const cx = 320, cy = 165, ace = [];
+  [[70, 8], [125, 12]].forEach(([r, n]) => { for (let j = 0; j < n; j++) { const t = j * PI2 / n + (r > 100 ? 0.26 : 0); ace.push({ x: cx + r * Math.cos(t), y: cy + r * Math.sin(t), a: -Math.PI / 2 }); } });
+  return bucla(P.c, (dt) => {
+    const x = P.x; x.clearRect(0, 0, 640, 320); faza += dt * I;
+    /* nordul geografic: câmpul Pământului îndreaptă acele în sus */
+    linie(x, 600, 60, 600, 24, C.muted, 2); varfC(x, 600, 22, -Math.PI / 2, C.muted, 8); text(x, "nord", 590, 44, C.muted, "right", "600 12px Inter, sans-serif");
+    if (s && lin) [45, 100, 150].forEach((r) => {
+      x.strokeStyle = "rgba(90,209,239,.45)"; x.lineWidth = 1.5; x.beginPath(); x.arc(cx, cy, r, 0, PI2); x.stroke();
+      for (let k = 0; k < 4; k++) {
+        const t = k * Math.PI / 2 + (s > 0 ? -1 : 1) * (faza * 0.15 % (Math.PI / 2)) + 0.4;
+        /* pe pânză y crește în jos: sensul opus acelor de ceasornic (s > 0) înseamnă unghi care scade */
+        const a = s > 0 ? t - Math.PI / 2 : t + Math.PI / 2;
+        varfC(x, cx + r * Math.cos(t), cy + r * Math.sin(t), a, C.sky, 8);
+      }
+    });
+    firSec(x, C, cx, cy, s, 15);
+    ace.forEach((p) => {
+      const dx = p.x - cx, dy = p.y - cy, r = Math.hypot(dx, dy), b = s ? 60 * I / r : 0;
+      /* câmpul conductorului (tangent la cerc) + câmpul Pământului (în sus, mărime 1) */
+      const tx = s > 0 ? dy / r : -dy / r, ty = s > 0 ? -dx / r : dx / r;
+      const bx = b * tx, by = b * ty - 1;
+      p.a = rotCatre(p.a, Math.atan2(by, bx), Math.min(1, dt * 6));
+      acMag(x, p.x, p.y, p.a, 15);
+    });
+    R.i.textContent = s ? fx(I, 1) + " A" : "0 A";
+    R.s.textContent = !s ? "nu există câmp al curentului" : s > 0 ? "în sens opus acelor de ceasornic" : "în sensul acelor de ceasornic";
+  });
+};
+
+/* ---------- Polii unei bobine parcurse de curent (4.1) ---------- */
+S.solenoid = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: polii unei bobine parcurse de curent");
+  indemn(box, "Întoarce bateria și urmărește sensul curentului în spire, polii bobinei și acele magnetice.");
+  const P = panza(box, 640, 300, "O bobină legată la o baterie, cu ace magnetice la capete și deasupra");
+  const ctl = controale(box, `<label><input type="checkbox" data-k="b"> întoarce bateria</label>
+    <label><input type="checkbox" data-k="k" checked> întrerupătorul închis</label>
+    <label><input type="checkbox" data-k="l" checked> liniile de câmp</label>`);
+  const R = afisaj(box, [["c", "Curentul în spirele din față"], ["n", "Polul nord al bobinei"]]);
+  let inv = false, on = true, lin = true, faza = 0;
+  ctl.querySelector('[data-k="b"]').onchange = (e) => { inv = e.target.checked; };
+  ctl.querySelector('[data-k="k"]').onchange = (e) => { on = e.target.checked; };
+  ctl.querySelector('[data-k="l"]').onchange = (e) => { lin = e.target.checked; };
+  const x0 = 200, x1 = 440, cy = 120, Rb = 46, ns = 10;
+  const ace = [{ x: 120, y: cy, a: -Math.PI / 2 }, { x: 520, y: cy, a: -Math.PI / 2 }, { x: 320, y: 40, a: -Math.PI / 2 }];
+  return bucla(P.c, (dt) => {
+    const x = P.x; x.clearRect(0, 0, 640, 300); faza += dt * 40;
+    /* d = +1: curentul intră prin capătul stâng, iar în spirele din față merge în jos; polul nord este în dreapta */
+    const d = on ? (inv ? -1 : 1) : 0;
+    /* spatele spirelor */
+    for (let i = 0; i < ns; i++) { const sx = x0 + 10 + i * (x1 - x0 - 20) / (ns - 1); x.strokeStyle = "rgba(255,176,102,.35)"; x.lineWidth = 2; x.setLineDash([4, 4]); x.beginPath(); x.moveTo(sx - 6, cy - Rb); x.quadraticCurveTo(sx + 10, cy, sx - 6, cy + Rb); x.stroke(); x.setLineDash([]); }
+    if (d && lin) {
+      [-24, -8, 8, 24].forEach((o) => { linie(x, x0 - 10, cy + o, x1 + 10, cy + o, "rgba(90,209,239,.6)", 1.5); varfC(x, 320 + ((faza % 40) - 20) * d, cy + o, d > 0 ? 0 : Math.PI, C.sky, 7); });
+      /* liniile din exterior: semielipse de la un capăt la celălalt, cu sensul opus celui din interior */
+      [70, 100].forEach((h) => [-1, 1].forEach((sg) => {
+        x.strokeStyle = "rgba(90,209,239,.45)"; x.lineWidth = 1.5; x.beginPath(); x.ellipse(320, cy, (x1 - x0) / 2 + 26, h, 0, sg < 0 ? Math.PI : 0, sg < 0 ? PI2 : Math.PI); x.stroke();
+        varfC(x, 320, cy + sg * h, d > 0 ? Math.PI : 0, C.sky, 7);
+      }));
+    }
+    /* fața spirelor, cu sensul curentului */
+    for (let i = 0; i < ns; i++) {
+      const sx = x0 + 10 + i * (x1 - x0 - 20) / (ns - 1);
+      x.strokeStyle = "#ffb066"; x.lineWidth = 3.5; x.beginPath(); x.moveTo(sx - 6, cy - Rb); x.quadraticCurveTo(sx - 22, cy, sx - 6, cy + Rb); x.stroke();
+      if (d && i % 3 === 1) varfC(x, sx - 14, cy + 6 * d, d > 0 ? Math.PI / 2 : -Math.PI / 2, CUR, 9);
+    }
+    /* polii */
+    if (d) { text(x, d > 0 ? "S" : "N", x0 - 36, cy + 9, d > 0 ? BS4 : RN4, "center", "800 26px Inter, sans-serif"); text(x, d > 0 ? "N" : "S", x1 + 36, cy + 9, d > 0 ? RN4 : BS4, "center", "800 26px Inter, sans-serif"); }
+    /* circuitul: capătul stâng și cel drept coboară la baterie */
+    linie(x, x0 + 4, cy + Rb, x0 + 4, 250, FIR, 2.5); linie(x, x1 - 16, cy + Rb, x1 - 16, 250, FIR, 2.5);
+    linie(x, x0 + 4, 250, 290, 250, FIR, 2.5); linie(x, 350, 250, x1 - 16, 250, FIR, 2.5);
+    /* bateria orizontală: linia lungă este „+”, linia scurtă și groasă este „−” */
+    const lp = inv ? 330 : 310, lm = inv ? 310 : 330;
+    linie(x, 290, 250, 310, 250, FIR, 2.5); linie(x, 330, 250, 350, 250, FIR, 2.5);
+    linie(x, lp, 232, lp, 268, C.ink, 2.5); linie(x, lm, 240, lm, 260, C.ink, 6);
+    text(x, "+", lp, 290, C.bad, "center", "700 16px Inter, sans-serif"); text(x, "−", lm, 290, C.sky, "center", "700 16px Inter, sans-serif");
+    if (!on) { x.fillStyle = C.bg; x.fillRect(372, 244, 30, 12); disc(x, 372, 250, 3, C.ink); disc(x, 402, 250, 3, C.ink); linie(x, 372, 250, 398, 234, C.ink, 2.5); }
+    else { disc(x, 372, 250, 3, C.ink); disc(x, 402, 250, 3, C.ink); }
+    /* acele: în exterior, pe axă câmpul are sensul celui din interior; deasupra bobinei, sens opus */
+    ace.forEach((p, j) => {
+      const tinta = !d ? -Math.PI / 2 : (j < 2 ? (d > 0 ? 0 : Math.PI) : (d > 0 ? Math.PI : 0));
+      p.a = rotCatre(p.a, tinta, Math.min(1, dt * 5)); acMag(x, p.x, p.y, p.a, 16);
+    });
+    R.c.textContent = !d ? "nu trece curent" : d > 0 ? "în jos" : "în sus";
+    R.n.textContent = !d ? "—" : d > 0 ? "capătul drept" : "capătul stâng";
+  });
+};
+
+/* ---------- Forța de atracție a electromagnetului (4.2) ---------- */
+S.electromagnet = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: de ce depinde forța de atracție a electromagnetului");
+  indemn(box, "Alege numărul de spire, intensitatea curentului și dacă bobina are miez. Numără agrafele ridicate.");
+  const P = panza(box, 640, 300, "Un electromagnet vertical care ține un lanț de agrafe");
+  const ctl = controale(box, `<label>Numărul de spire <select data-k="n"><option value="50">50</option><option value="100">100</option><option value="200" selected>200</option><option value="400">400</option></select></label>
+    <label>Intensitatea <input type="range" min="0" max="2" step="0.1" value="1" data-k="i"></label>
+    <label><input type="checkbox" data-k="m" checked> miez de fier</label>`);
+  const R = afisaj(box, [["n", "Numărul de spire"], ["i", "Intensitatea curentului"], ["a", "Agrafe ridicate"]]);
+  let n = 200, I = 1, miez = true, k = 0;
+  ctl.querySelector('[data-k="n"]').onchange = (e) => { n = +e.target.value; };
+  ctl.querySelector('[data-k="i"]').oninput = (e) => { I = +e.target.value; };
+  ctl.querySelector('[data-k="m"]').onchange = (e) => { miez = e.target.checked; };
+  return bucla(P.c, (dt) => {
+    const x = P.x; x.clearRect(0, 0, 640, 300);
+    /* model simplificat: numărul de agrafe crește cu produsul n·I; fără miez, câmpul e mult mai slab */
+    const agr = Math.min(14, Math.floor(n * I * (miez ? 1 : 0.03) / 30));
+    k += (agr - k) * Math.min(1, dt * 4);
+    const cx = 220, top = 30, h = 120;
+    if (miez) { x.fillStyle = "#94a3b8"; x.fillRect(cx - 14, top, 28, h + 16); }
+    else { x.strokeStyle = "rgba(148,163,184,.5)"; x.setLineDash([4, 4]); x.strokeRect(cx - 14, top, 28, h + 16); x.setLineDash([]); }
+    const sp = Math.max(6, Math.min(24, n / 16));
+    for (let j = 0; j < sp; j++) { const y = top + 8 + j * (h - 8) / sp; x.strokeStyle = "#ffb066"; x.lineWidth = 2.5; x.beginPath(); x.ellipse(cx, y, 30, 5, 0, 0, Math.PI); x.stroke(); }
+    linie(x, cx + 30, top + 8, 330, top + 8, FIR, 2); linie(x, cx + 30, top + h, 330, top + h, FIR, 2);
+    linie(x, 330, top + 8, 330, 60, FIR, 2); linie(x, 330, top + h, 330, 110, FIR, 2); sursa(x, C, 330, 85, "");
+    /* agrafele: lanț sub capătul electromagnetului; când n·I scade, cele de jos cad pe masă */
+    const yb = top + h + 16, ka = Math.round(k);
+    for (let j = 0; j < ka; j++) { x.strokeStyle = C.ink; x.lineWidth = 2; x.strokeRect(cx - 5, yb + 2 + j * 9, 10, 8); }
+    linie(x, 60, 286, 580, 286, C.line, 2);
+    for (let j = 0; j < 14 - ka; j++) { x.strokeStyle = C.muted; x.lineWidth = 2; x.strokeRect(80 + (j % 7) * 18, 276 - Math.floor(j / 7) * 6, 14, 6); }
+    text(x, "agrafe pe masă", 80, 262, C.muted, "left", "600 12px Inter, sans-serif");
+    text(x, "Model simplificat: arată doar cum crește forța.", 620, 22, C.muted, "right", "600 12px Inter, sans-serif");
+    R.n.textContent = String(n); R.i.textContent = fx(I, 1) + " A"; R.a.textContent = agr >= 14 ? "toate (14)" : String(agr);
+  });
+};
+
+/* ---------- Forța electromagnetică: conductor între polii unui magnet (4.3) ---------- */
+S.forta = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: forța electromagnetică asupra unui conductor cu curent");
+  indemn(box, "Conductorul este perpendicular pe ecran. Schimbă sensul curentului, întoarce magnetul și modifică B, I și l. Verifică sensul forței cu regula mâinii stângi.");
+  const P = panza(box, 640, 300, "Un conductor perpendicular pe ecran, între polul nord și polul sud ai unui magnet");
+  const ctl = controale(box, `<label>Curentul <select data-k="s"><option value="1">spre noi (⊙)</option><option value="-1">de la noi (⊗)</option></select></label>
+    <label><input type="checkbox" data-k="m"> întoarce magnetul</label>
+    <label>Inducția B <input type="range" min="0.1" max="1" step="0.05" value="0.4" data-k="b"></label>
+    <label>Intensitatea I <input type="range" min="0" max="10" step="0.5" value="5" data-k="i"></label>
+    <label>Lungimea l <input type="range" min="5" max="50" step="5" value="20" data-k="l"></label>`);
+  const R = afisaj(box, [["b", "Inducția B"], ["i", "Intensitatea I"], ["l", "Lungimea l"], ["f", "Forța F = B · I · l"], ["d", "Sensul forței"]]);
+  let s = 1, inv = false, B = 0.4, I = 5, L = 20, dx = 0;
+  ctl.querySelector('[data-k="s"]').onchange = (e) => { s = +e.target.value; };
+  ctl.querySelector('[data-k="m"]').onchange = (e) => { inv = e.target.checked; };
+  ctl.querySelector('[data-k="b"]').oninput = (e) => { B = +e.target.value; };
+  ctl.querySelector('[data-k="i"]').oninput = (e) => { I = +e.target.value; };
+  ctl.querySelector('[data-k="l"]').oninput = (e) => { L = +e.target.value; };
+  return bucla(P.c, (dt) => {
+    const x = P.x; x.clearRect(0, 0, 640, 300);
+    /* polul N sus (B în jos) sau, întors, polul N jos (B în sus) */
+    const sb = inv ? -1 : 1, F = B * I * L / 100, sf = F > 0 ? s * sb : 0;
+    x.fillStyle = inv ? BS4 : RN4; x.fillRect(140, 20, 280, 44); x.fillStyle = inv ? RN4 : BS4; x.fillRect(140, 236, 280, 44);
+    text(x, inv ? "S" : "N", 280, 51, "#fff", "center", "800 24px Inter, sans-serif"); text(x, inv ? "N" : "S", 280, 267, "#fff", "center", "800 24px Inter, sans-serif");
+    const al = 0.25 + 0.6 * B;
+    [170, 210, 350, 390].forEach((lx) => { linie(x, lx, 70, lx, 230, `rgba(90,209,239,${al})`, 1.5); varfC(x, lx, sb > 0 ? 200 : 100, sb > 0 ? Math.PI / 2 : -Math.PI / 2, C.sky, 8); });
+    text(x, "B", 196, 120, C.sky, "center", "italic 700 18px 'Times New Roman', serif");
+    /* conductorul se deplasează puțin în sensul forței (ca un leagăn) */
+    dx += (sf * Math.min(40, F * 60) - dx) * Math.min(1, dt * 3);
+    firSec(x, C, 280 + dx, 150, I > 0 ? s : 0, 16);
+    if (F > 0.0001) {
+      const lg = Math.max(26, Math.min(170, F * 160)), x1 = 280 + dx + sf * (22 + lg);
+      linie(x, 280 + dx + sf * 22, 150, x1, 150, C.acc, 4); varfC(x, x1, 150, sf > 0 ? 0 : Math.PI, C.acc, 13);
+      text(x, "F", x1 + sf * 4, 134, C.acc, "center", "italic 700 20px 'Times New Roman', serif");
+    }
+    text(x, "vedere din față", 600, 290, C.muted, "right", "600 12px Inter, sans-serif");
+    R.b.textContent = fx(B, 2) + " T"; R.i.textContent = fx(I, 1) + " A"; R.l.textContent = fx(L / 100, 2) + " m";
+    R.f.textContent = fx(F, 3) + " N"; R.d.textContent = !(F > 0) ? "—" : sf > 0 ? "spre dreapta" : "spre stânga";
+  });
+};
+
+/* ---------- Motorul electric de curent continuu (4.4) ---------- */
+S.motor = (el) => {
+  const C = culori(), box = cutie(el, "Simulare: modelul motorului electric de curent continuu");
+  indemn(box, "Pornește curentul. Scoate colectorul și vezi ce se întâmplă. Schimbă sensul curentului și intensitatea lui.");
+  const P = panza(box, 640, 320, "Cadrul unui motor electric, văzut de-a lungul axului, între polii unui magnet");
+  const ctl = controale(box, `<label><input type="checkbox" data-k="k"> pornește curentul</label>
+    <label><input type="checkbox" data-k="c" checked> cu colector</label>
+    <label><input type="checkbox" data-k="b"> întoarce bateria</label>
+    <label>Intensitatea <input type="range" min="0.5" max="3" step="0.1" value="1.5" data-k="i"></label>`);
+  const R = afisaj(box, [["r", "Rotația"], ["v", "Viteza de rotație"], ["s", "Curentul în laturile cadrului"]]);
+  let on = false, col = true, inv = false, I = 1.5, phi = 0.9, w = 0;
+  ctl.querySelector('[data-k="k"]').onchange = (e) => { on = e.target.checked; };
+  ctl.querySelector('[data-k="c"]').onchange = (e) => { col = e.target.checked; };
+  ctl.querySelector('[data-k="b"]').onchange = (e) => { inv = e.target.checked; };
+  ctl.querySelector('[data-k="i"]').oninput = (e) => { I = +e.target.value; };
+  const cx = 320, cy = 150, Rr = 80;
+  return bucla(P.c, (dt) => {
+    const x = P.x; x.clearRect(0, 0, 640, 320);
+    /* phi: unghiul laturii A, în sens matematic (opus acelor de ceasornic), măsurat de la dreapta.
+       B este îndreptat spre dreapta (N stânga, S dreapta). Peria din dreapta este legată la „+”.
+       sA = +1: curentul prin latura A vine spre noi (⊙); sA = −1: merge de la noi (⊗). */
+    const d = inv ? -1 : 1, cA = Math.cos(phi);
+    let sA = 0;
+    if (on) sA = col ? (cA >= 0 ? -d : d) : -d;
+    /* momentul forțelor (sens matematic): latura cu ⊙ este împinsă în sus, cea cu ⊗ în jos */
+    const tau = on ? 2 * I * sA * cA * 6 : 0;
+    w += (tau - 1.2 * w) * dt; phi += w * dt;
+    /* statorul */
+    x.fillStyle = RN4; x.fillRect(100, 40, 70, 220); x.fillStyle = BS4; x.fillRect(470, 40, 70, 220);
+    text(x, "N", 135, 160, "#fff", "center", "800 24px Inter, sans-serif"); text(x, "S", 505, 160, "#fff", "center", "800 24px Inter, sans-serif");
+    [80, 120, 180, 220].forEach((y) => { linie(x, 172, y, 468, y, "rgba(90,209,239,.35)", 1.5); varfC(x, 455, y, 0, C.sky, 7); });
+    /* cadrul: latura A (cerc cu marginea portocalie) și latura B, unite printr-o bară */
+    const ax = cx + Rr * Math.cos(phi), ay = cy - Rr * Math.sin(phi), bx = cx - Rr * Math.cos(phi), by = cy + Rr * Math.sin(phi);
+    linie(x, ax, ay, bx, by, "#ffb066", 5);
+    /* colectorul: semiinelul A este centrat pe direcția laturii A; periile stau în stânga și în dreapta */
+    if (col) {
+      x.lineWidth = 7; x.strokeStyle = "#f59e0b"; x.beginPath(); x.arc(cx, cy, 22, -phi - Math.PI / 2 + 0.15, -phi + Math.PI / 2 - 0.15); x.stroke();
+      x.strokeStyle = "#b45309"; x.beginPath(); x.arc(cx, cy, 22, -phi + Math.PI / 2 + 0.15, -phi + 1.5 * Math.PI - 0.15); x.stroke();
+    } else { x.strokeStyle = "#f59e0b"; x.lineWidth = 7; x.beginPath(); x.arc(cx, cy, 22, 0, PI2); x.stroke(); }
+    disc(x, cx, cy, 4, C.ink);
+    x.fillStyle = "#64748b"; x.fillRect(cx - 41, cy - 6, 15, 12); x.fillRect(cx + 27, cy - 6, 15, 12);
+    linie(x, cx - 41, cy, cx - 60, cy, FIR, 2); linie(x, cx - 60, cy, cx - 60, 296, FIR, 2); linie(x, cx + 42, cy, cx + 60, cy, FIR, 2); linie(x, cx + 60, cy, cx + 60, 296, FIR, 2);
+    linie(x, cx - 60, 296, cx - 14, 296, FIR, 2); linie(x, cx + 14, 296, cx + 60, 296, FIR, 2);
+    const xp = inv ? cx - 10 : cx + 10, xm = inv ? cx + 10 : cx - 10;
+    linie(x, xp, 280, xp, 312, C.ink, 2.5); linie(x, xm, 288, xm, 304, C.ink, 6);
+    text(x, "+", xp + (inv ? -14 : 14), 300, C.bad, "center", "700 15px Inter, sans-serif");
+    if (!on) { x.fillStyle = C.bg; x.fillRect(cx + 26, 290, 30, 12); linie(x, cx + 28, 296, cx + 52, 282, C.ink, 2.5); }
+    firSec(x, C, ax, ay, sA, 14); firSec(x, C, bx, by, -sA, 14);
+    text(x, "A", ax + 18, ay - 14, "#ffb066", "center", "700 14px Inter, sans-serif");
+    if (on) {
+      const L = 26 + 14 * I;
+      [[ax, ay, sA], [bx, by, -sA]].forEach(([px, py, ss]) => { const y1 = py - ss * (18 + L); linie(x, px, py - ss * 18, px, y1, C.acc, 3.5); varfC(x, px, y1, ss > 0 ? -Math.PI / 2 : Math.PI / 2, C.acc, 11); });
+    }
+    const rpm = Math.abs(w) * 60 / PI2;
+    R.r.textContent = rpm < 3 ? (on ? "cadrul se oprește în poziția de echilibru" : "oprit") : w < 0 ? "în sensul acelor de ceasornic" : "în sens opus acelor de ceasornic";
+    R.v.textContent = rpm < 3 ? "0" : fx(rpm, 0) + " rot/min";
+    R.s.textContent = !on ? "nu trece curent" : col ? "se schimbă la fiecare jumătate de rotație" : "nu se schimbă";
+  });
+};
+
+/* ---------- Desene pentru cardurile temelor capitolului IV ---------- */
+const artaC3 = S.arta;
+S.arta = (c, tip, k) => {
+  const r = artaC3(c, tip, k);
+  if (!["oersted", "elmag", "fem", "motorel"].includes(tip)) return r;
+  const x = c.getContext("2d"), alb = "rgba(232,240,255,.92)", sl = "rgba(232,240,255,.3)", cy = "#7ee0f5", or = "#ffb066";
+  if (tip === "oersted") {
+    [30, 55, 80].forEach((rr) => { x.strokeStyle = sl; x.lineWidth = 2; x.beginPath(); x.arc(160, 90, rr, 0, PI2); x.stroke(); });
+    disc(x, 160, 90, 12, "#2b3d5e"); disc(x, 160, 90, 4, alb);
+    acMag(x, 215, 90, -Math.PI / 2, 16); acMag(x, 105, 90, Math.PI / 2, 16);
+  } else if (tip === "elmag") {
+    x.fillStyle = "#94a3b8"; x.fillRect(140, 20, 40, 110);
+    for (let y = 30; y < 120; y += 10) { x.strokeStyle = or; x.lineWidth = 3; x.beginPath(); x.ellipse(160, y, 32, 5, 0, 0, Math.PI); x.stroke(); }
+    for (let j = 0; j < 4; j++) { x.strokeStyle = alb; x.lineWidth = 2; x.strokeRect(154, 134 + j * 9, 12, 8); }
+  } else if (tip === "fem") {
+    x.fillStyle = RN4; x.fillRect(60, 20, 200, 30); x.fillStyle = BS4; x.fillRect(60, 130, 200, 30);
+    [90, 230].forEach((lx) => linie(x, lx, 52, lx, 128, cy, 2));
+    disc(x, 160, 90, 13, "#2b3d5e"); disc(x, 160, 90, 4, alb); linie(x, 178, 90, 240, 90, or, 4); varfC(x, 244, 90, 0, or, 12);
+  } else if (tip === "motorel") {
+    x.fillStyle = RN4; x.fillRect(40, 30, 40, 120); x.fillStyle = BS4; x.fillRect(240, 30, 40, 120);
+    linie(x, 110, 120, 210, 60, or, 5); disc(x, 110, 120, 10, "#2b3d5e"); disc(x, 210, 60, 10, "#2b3d5e"); disc(x, 160, 90, 14, "#f59e0b"); disc(x, 160, 90, 4, "#0b1a38");
+    x.strokeStyle = alb; x.lineWidth = 2; x.beginPath(); x.arc(160, 90, 62, -2.4, -0.9); x.stroke(); varfC(x, 160 + 62 * Math.cos(-0.9), 90 + 62 * Math.sin(-0.9), 0.7, alb, 9);
+  }
+  return r;
+};
+
 window.SIMS = S;
 }

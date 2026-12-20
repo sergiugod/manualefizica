@@ -1136,5 +1136,259 @@ window.RESURSE = {
     "https://educatieinteractiva.md/text-liber/8529"
    ]
   ]
+ },
+ "4-1": {
+  "video": [
+   [
+    "Магнитное поле электрического тока. Правило правой руки",
+    "https://educatieinteractiva.md/fisa-interactiva/605",
+    "Mmh4rH9k47w"
+   ]
+  ],
+  "phet": [
+   [
+    "Магнит и компас",
+    "https://phet.colorado.edu/ru/simulations/magnet-and-compass",
+    "Передвигай магнит и компас, включи показ линий поля и следи за стрелкой компаса."
+   ],
+   [
+    "Магниты и электромагниты",
+    "https://phet.colorado.edu/ru/simulations/magnets-and-electromagnets",
+    "Сравни поле полосового магнита с полем катушки с током; измени направление тока."
+   ]
+  ],
+  "fise": [
+   [
+    "Магнитное поле. Магнитное поле постоянного магнита",
+    "https://educatieinteractiva.md/fisa-interactiva/604"
+   ],
+   [
+    "Магнитное поле электрического тока. Правило правой руки",
+    "https://educatieinteractiva.md/fisa-interactiva/605"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски: постоянный магнит",
+    "https://educatieinteractiva.md/text-lacunar/12906"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Посмотри видео и ответь на вопросы: магнитное поле",
+    "https://educatieinteractiva.md/video-interactiv/10018"
+   ],
+   [
+    "sens",
+    "text-liber",
+    "Заполни пропуски: магнитное поле тока",
+    "https://educatieinteractiva.md/text-liber/8539"
+   ],
+   [
+    "reflectie",
+    "aranjeaza-cuvinte",
+    "Расставь слова так, чтобы получились верные утверждения",
+    "https://educatieinteractiva.md/aranjeaza-cuvinte/3683"
+   ],
+   [
+    "reflectie",
+    "millionar",
+    "Игра «Миллионер»: магнитное поле тока",
+    "https://educatieinteractiva.md/millionar/11056"
+   ]
+  ]
+ },
+ "4-2": {
+  "video": [],
+  "phet": [
+   [
+    "Магниты и электромагниты",
+    "https://phet.colorado.edu/ru/simulations/magnets-and-electromagnets",
+    "Меняй напряжение батарейки и число витков и измеряй зондом, как меняется поле электромагнита."
+   ]
+  ],
+  "fise": [
+   [
+    "Электромагниты. Применение",
+    "https://educatieinteractiva.md/fisa-interactiva/606"
+   ],
+   [
+    "Сила электромагнита: ток, витки и сердечник",
+    "https://educatieinteractiva.md/fisa-interactiva/607"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски: электромагниты",
+    "https://educatieinteractiva.md/text-lacunar/12914"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Найди подходящую пару: электромагниты",
+    "https://educatieinteractiva.md/potriveste-perechi/13376"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Посмотри видео и ответь: сила электромагнита (1)",
+    "https://educatieinteractiva.md/video-interactiv/10040"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Посмотри видео и ответь: сила электромагнита (2)",
+    "https://educatieinteractiva.md/video-interactiv/10041"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: электромагнит",
+    "https://educatieinteractiva.md/adevarat-fals/8495"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "Гонка: ответь правильно и выиграй",
+    "https://educatieinteractiva.md/cursa-cai/10762"
+   ]
+  ]
+ },
+ "4-3": {
+  "video": [
+   [
+    "Электромагнитная сила. Правило левой руки",
+    "https://educatieinteractiva.md/fisa-interactiva/609",
+    "3j74hDy3-Mk"
+   ],
+   [
+    "Электромагнитная сила. Решение задач",
+    "https://educatieinteractiva.md/fisa-interactiva/610",
+    "uQZfj_zclY8"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Магнитная индукция",
+    "https://educatieinteractiva.md/fisa-interactiva/608"
+   ],
+   [
+    "Электромагнитная сила. Правило левой руки",
+    "https://educatieinteractiva.md/fisa-interactiva/609"
+   ],
+   [
+    "Решение задач. Электромагнитная сила",
+    "https://educatieinteractiva.md/fisa-interactiva/610"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Дополни предложения: электромагнитная сила",
+    "https://educatieinteractiva.md/text-lacunar/12925"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Найди подходящую пару: магнитная индукция",
+    "https://educatieinteractiva.md/potriveste-perechi/13380"
+   ],
+   [
+    "sens",
+    "video-interactiv",
+    "Посмотри видео и ответь: правило левой руки",
+    "https://educatieinteractiva.md/video-interactiv/10042"
+   ],
+   [
+    "sens",
+    "potrivire-text-imagine",
+    "Определи полюсы магнитов по направлению силы",
+    "https://educatieinteractiva.md/potrivire-text-imagine/9543"
+   ],
+   [
+    "sens",
+    "ordine-simpla",
+    "Расставь по порядку шаги решения задачи",
+    "https://educatieinteractiva.md/ordine-simpla/8575"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: магнитная индукция",
+    "https://educatieinteractiva.md/adevarat-fals/8473"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Найди подходящую пару: электромагнитная сила",
+    "https://educatieinteractiva.md/memoreaza-perechi/8411"
+   ]
+  ]
+ },
+ "4-4": {
+  "video": [
+   [
+    "Электродвигатели",
+    "https://educatieinteractiva.md/fisa-interactiva/611",
+    "vskL6QVbSUc"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Применение: электродвигатель",
+    "https://educatieinteractiva.md/fisa-interactiva/611"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски: электродвигатель",
+    "https://educatieinteractiva.md/text-lacunar/12942"
+   ],
+   [
+    "sens",
+    "potrivire-text-imagine",
+    "Укажи части простейшего электродвигателя",
+    "https://educatieinteractiva.md/potrivire-text-imagine/9513"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: электродвигатель",
+    "https://educatieinteractiva.md/adevarat-fals/8496"
+   ]
+  ]
+ },
+ "c4": {
+  "video": [
+   [
+    "Электромагнитные явления. Обобщение и систематизация",
+    "https://educatieinteractiva.md/fisa-interactiva/612",
+    "3CBJ59K9bcA"
+   ]
+  ],
+  "phet": [],
+  "fise": [
+   [
+    "Систематизация и обобщение. Магнитное действие электрического тока",
+    "https://educatieinteractiva.md/fisa-interactiva/612"
+   ]
+  ],
+  "jocuri": [
+   [
+    "reflectie",
+    "potriveste-perechi",
+    "Выбери подходящую пару: вся глава",
+    "https://educatieinteractiva.md/potriveste-perechi/13403"
+   ]
+  ]
  }
 };

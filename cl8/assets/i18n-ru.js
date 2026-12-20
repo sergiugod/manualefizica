@@ -1037,6 +1037,140 @@ I.exersare.C3 = {
   costul: "стоимость", lei: "лей"
 };
 }
+/* ===== Clasa a VIII-a, capitolul IV: simulări, desene, mărimi, exersare ===== */
+{
+const D4 = {
+  "Simulare: acele magnetice în jurul unui conductor cu curent": "Симуляция: магнитные стрелки вокруг проводника с током",
+  "Conductorul este perpendicular pe ecran. Pornește curentul, schimbă-i sensul și mărește-l. Urmărește acele magnetice.": "Проводник перпендикулярен экрану. Включи ток, измени его направление и увеличь его. Следи за магнитными стрелками.",
+  "Un conductor perpendicular pe ecran, înconjurat de ace magnetice": "Проводник, перпендикулярный экрану, окружённый магнитными стрелками",
+  "Curentul": "Ток",
+  "oprit": "выключен",
+  "spre noi (⊙)": "к нам (⊙)",
+  "de la noi (⊗)": "от нас (⊗)",
+  "Intensitatea": "Сила тока",
+  "liniile de câmp": "линии поля",
+  "Intensitatea curentului": "Сила тока",
+  "Liniile de câmp, privite de noi": "Линии поля, если смотреть с нашей стороны",
+  "nu există câmp al curentului": "магнитного поля тока нет",
+  "în sens opus acelor de ceasornic": "против часовой стрелки",
+  "în sensul acelor de ceasornic": "по часовой стрелке",
+  "nord": "север",
+  "Simulare: polii unei bobine parcurse de curent": "Симуляция: полюсы катушки с током",
+  "Întoarce bateria și urmărește sensul curentului în spire, polii bobinei și acele magnetice.": "Переверни батарейку и следи за направлением тока в витках, полюсами катушки и магнитными стрелками.",
+  "O bobină legată la o baterie, cu ace magnetice la capete și deasupra": "Катушка, подключённая к батарейке, с магнитными стрелками у концов и сверху",
+  "întoarce bateria": "переверни батарейку",
+  "întrerupătorul închis": "выключатель замкнут",
+  "Curentul în spirele din față": "Ток в передних частях витков",
+  "Polul nord al bobinei": "Северный полюс катушки",
+  "nu trece curent": "ток не идёт",
+  "în jos": "вниз",
+  "în sus": "вверх",
+  "capătul drept": "правый конец",
+  "capătul stâng": "левый конец",
+  "Simulare: de ce depinde forța de atracție a electromagnetului": "Симуляция: от чего зависит сила притяжения электромагнита",
+  "Alege numărul de spire, intensitatea curentului și dacă bobina are miez. Numără agrafele ridicate.": "Выбери число витков, силу тока и есть ли у катушки сердечник. Посчитай поднятые скрепки.",
+  "Un electromagnet vertical care ține un lanț de agrafe": "Вертикальный электромагнит, удерживающий цепочку скрепок",
+  "Numărul de spire": "Число витков",
+  "miez de fier": "железный сердечник",
+  "Agrafe ridicate": "Поднято скрепок",
+  "agrafe pe masă": "скрепки на столе",
+  "Model simplificat: arată doar cum crește forța.": "Упрощённая модель: показывает только, как растёт сила.",
+  "Simulare: forța electromagnetică asupra unui conductor cu curent": "Симуляция: электромагнитная сила, действующая на проводник с током",
+  "Conductorul este perpendicular pe ecran. Schimbă sensul curentului, întoarce magnetul și modifică B, I și l. Verifică sensul forței cu regula mâinii stângi.": "Проводник перпендикулярен экрану. Меняй направление тока, переворачивай магнит и изменяй B, I и l. Проверь направление силы по правилу левой руки.",
+  "Un conductor perpendicular pe ecran, între polul nord și polul sud ai unui magnet": "Проводник, перпендикулярный экрану, между северным и южным полюсами магнита",
+  "întoarce magnetul": "переверни магнит",
+  "Inducția B": "Индукция B",
+  "Intensitatea I": "Сила тока I",
+  "Lungimea l": "Длина l",
+  "Forța F = B · I · l": "Сила F = B · I · l",
+  "Sensul forței": "Направление силы",
+  "spre dreapta": "вправо",
+  "spre stânga": "влево",
+  "vedere din față": "вид спереди",
+  "Simulare: modelul motorului electric de curent continuu": "Симуляция: модель электродвигателя постоянного тока",
+  "Pornește curentul. Scoate colectorul și vezi ce se întâmplă. Schimbă sensul curentului și intensitatea lui.": "Включи ток. Убери коллектор и посмотри, что произойдёт. Измени направление тока и его силу.",
+  "Cadrul unui motor electric, văzut de-a lungul axului, între polii unui magnet": "Рамка электродвигателя, вид вдоль оси, между полюсами магнита",
+  "pornește curentul": "включи ток",
+  "cu colector": "с коллектором",
+  "Rotația": "Вращение",
+  "Viteza de rotație": "Скорость вращения",
+  "Curentul în laturile cadrului": "Ток в сторонах рамки",
+  "cadrul se oprește în poziția de echilibru": "рамка останавливается в положении равновесия",
+  "se schimbă la fiecare jumătate de rotație": "меняется при каждом полуобороте",
+  "nu se schimbă": "не меняется",
+  "fără curent": "без тока",
+  "curent spre nord": "ток на север",
+  "curent spre sud": "ток на юг",
+  "curentul spre noi": "ток к нам",
+  "curentul de la noi": "ток от нас",
+  "armătura (placă de fier)": "якорь (железная пластина)",
+  "sursa": "источник",
+  "întrerupătorul": "выключатель",
+  "buton": "кнопка",
+  "curent mic": "слабый ток",
+  "curent mare": "сильный ток",
+  "arc": "пружина",
+  "sursă puternică": "мощный источник",
+  "contacte": "контакты",
+  "× liniile de câmp intră în foaie (în palmă)": "× линии поля входят в лист (в ладонь)",
+  "mâna stângă, cu palma spre tine": "левая рука, ладонью к тебе",
+  "Experimentul lui Oersted privit de sus: fără curent acul arată spre nord; cu curent spre nord acul se rotește spre vest; cu curent spre sud acul se rotește spre est": "Опыт Эрстеда, вид сверху: без тока стрелка показывает на север; при токе на север стрелка поворачивается на запад; при токе на юг – на восток",
+  "Liniile câmpului magnetic al unui magnet bară: ies din polul nord, ocolesc magnetul și intră în polul sud; acele magnetice sunt tangente la linii": "Линии магнитного поля полосового магнита: выходят из северного полюса, огибают магнит и входят в южный; магнитные стрелки направлены по касательной к линиям",
+  "Liniile câmpului magnetic al unui conductor drept sunt cercuri concentrice: pentru curentul spre noi se rotesc în sens opus acelor de ceasornic, pentru curentul de la noi în sensul acelor de ceasornic": "Линии магнитного поля прямого проводника – концентрические окружности: для тока к нам они направлены против часовой стрелки, для тока от нас – по часовой",
+  "Liniile câmpului magnetic al unui solenoid: în interior paralele, spre polul nord din dreapta; în exterior ies din polul nord și intră în polul sud": "Линии магнитного поля соленоида: внутри параллельны и направлены к северному полюсу справа; снаружи выходят из северного полюса и входят в южный",
+  "Electromagnet în formă de potcoavă: miezul de fier în formă de U, bobinele pe brațe, armătura atrasă dedesubt, sursa și întrerupătorul": "Подковообразный электромагнит: U-образный железный сердечник, катушки на плечах, притянутый снизу якорь, источник и выключатель",
+  "Releul electromagnetic: circuitul de comandă cu baterie și buton trece prin bobina electromagnetului; armătura atrasă închide contactele circuitului cu sursa puternică și motorul": "Электромагнитное реле: цепь управления с батарейкой и кнопкой проходит через катушку электромагнита; притянутый якорь замыкает контакты цепи с мощным источником и двигателем",
+  "Stânga: conductor cu curent spre noi între polul nord de sus și polul sud de jos; forța electromagnetică îl împinge spre dreapta. Dreapta: regula mâinii stângi, cu liniile de câmp intrând în palmă, degetele în sensul curentului și degetul mare în sensul forței": "Слева: проводник с током к нам между северным полюсом сверху и южным снизу; электромагнитная сила выталкивает его вправо. Справа: правило левой руки – линии поля входят в ладонь, пальцы по току, большой палец по силе",
+  "Modelul motorului electric văzut de-a lungul axului: magnetul cu polul nord în stânga și sud în dreapta, cadrul cu laturile parcurse de curent în sensuri opuse, forțele de sensuri opuse care îl rotesc, colectorul cu două semiinele și cele două perii": "Модель электродвигателя, вид вдоль оси: магнит с северным полюсом слева и южным справа, рамка, по сторонам которой ток идёт в противоположных направлениях, противоположные силы, которые её поворачивают, коллектор из двух полуколец и две щётки"
+};
+const U4 = { T: "Тл", N: "Н", m: "м", A: "А", "rot/min": "об/мин" };
+I.adauga(D4, [
+  [/^([\d,]+) (T|N|m|A|rot\/min)$/, (m, v, u) => `${v} ${U4[u]}`],
+  [/^toate \((\d+)\)$/, (m, n) => `все (${n})`]
+]);
+Object.assign(I.exersare.un, { T: "Тл", mT: "мТл", N: "Н", kN: "кН", mN: "мН", "%": "%" });
+Object.assign(I.marimi, {
+  Bm: {"n": "магнитная индукция", "un": "тесла", "u": "Тл", "d": "векторная величина, характеризующая магнитное поле; вектор B направлен по касательной к линии поля, туда, куда показывает северный полюс стрелки"},
+  Fe: {"n": "электромагнитная сила", "un": "ньютон", "u": "Н", "d": "сила, с которой магнитное поле действует на проводник с током; для проводника, перпендикулярного линиям: F = B·I·l"},
+  Fa: {"n": "сила притяжения электромагнита", "un": "ньютон", "u": "Н", "d": "сила, с которой электромагнит притягивает железное тело; она может уравновесить вес поднимаемого тела"},
+  Gw: {"n": "вес", "un": "ньютон", "u": "Н", "d": "сила, с которой тело давит на опору или растягивает подвес: G = m·g"},
+  ns: {"n": "число витков", "un": "безразмерная величина", "u": "–", "d": "сколько витков провода имеет катушка"},
+  Pu: {"n": "полезная мощность", "un": "ватт", "u": "Вт", "d": "часть потребляемой мощности, которая превращается в полезную механическую работу"},
+  etm: {"n": "КПД двигателя", "un": "безразмерная величина", "u": "–", "d": "показывает, какая часть потреблённой электрической энергии превращается в механическую работу: η = P<sub>u</sub> : P"}
+});
+I.exersare.C4 = {
+  COMP: [
+    ["Проводник с током поворачивает соседнюю магнитную стрелку: это ___ действие тока.", ["магнитное", "магнитным"]],
+    ["Вне магнита линии магнитного поля выходят из ___ полюса.", ["северного", "северный", "N"]],
+    ["Катушка с железным сердечником, по которой идёт ток, называется ___ .", ["электромагнитом", "электромагнит"]],
+    ["Единица магнитной индукции в СИ – ___ .", ["тесла", "Тл", "T"]],
+    ["Направление электромагнитной силы определяют по правилу ___ руки.", ["левой", "левая"]],
+    ["Неподвижная часть электродвигателя, создающая магнитное поле, называется ___ .", ["статором", "статор"]],
+    ["Часть двигателя, которая меняет направление тока в рамке при каждом полуобороте, называется ___ .", ["коллектором", "коллектор"]],
+    ["Вектор магнитной индукции направлен по ___ к линии поля.", ["касательной", "касательная"]],
+    ["Длинная катушка с плотными витками называется ___ .", ["соленоидом", "соленоид"]]
+  ],
+  AF: [
+    ["Линии магнитного поля прямого проводника – концентрические окружности вокруг него.", true],
+    ["Линии магнитного поля пересекаются у полюсов магнита.", false],
+    ["При изменении направления тока полюсы катушки меняются местами.", true],
+    ["Без железного сердечника катушка сильнее притягивает гвозди.", false],
+    ["Сила притяжения электромагнита растёт с силой тока.", true],
+    ["Электромагнитная сила равна нулю, если проводник параллелен линиям поля.", true],
+    ["Направление электромагнитной силы определяют по правилу правой руки.", false],
+    ["Электродвигатель превращает механическую энергию в электрическую.", false],
+    ["Коллектор меняет направление тока в рамке двигателя.", true],
+    ["1&nbsp;Тл = 1&nbsp;Н : (А·м).", true]
+  ],
+  UNIT: { Bm: "Магнитная индукция", Fe: "Электромагнитная сила", Ie: "Сила тока", lc: "Длина проводника", Pe: "Потребляемая мощность", Ue: "Электрическое напряжение" },
+  forta: (b, i, l) => `По проводнику длиной ${l}, перпендикулярному линиям магнитного поля с индукцией ${b}, идёт ток ${i}. Переведи данные в СИ и определи электромагнитную силу.`,
+  inductie: (f, i, l) => `На проводник длиной ${l}, перпендикулярный линиям поля, с током ${i} действует сила ${f}. Определи индукцию магнитного поля.`,
+  curent: (f, b, l) => `Проводник длиной ${l} расположен перпендикулярно линиям поля с индукцией ${b}. Какой должна быть сила тока, чтобы электромагнитная сила была ${f}?`,
+  lungime: (f, b, i) => `Проводник с током ${i} расположен перпендикулярно линиям поля с индукцией ${b}. На него действует сила ${f}. Какова длина части проводника, находящейся в поле?`,
+  macara: (f) => `Электромагнит крана может развить силу притяжения не больше ${f}. Какую наибольшую массу он может поднять? (g = 10&nbsp;Н/кг)`,
+  motor: (u, i, pu) => `Электродвигатель подключён к напряжению ${u}, сила тока в нём ${i}. Полезная мощность ${pu}. Определи потребляемую мощность и КПД двигателя в процентах.`
+};
+}
 /* Textele scrise deja în pagină se traduc din nou, acum că dicționarul e încărcat. */
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();

@@ -87,7 +87,7 @@ const CAP = {
   c1: { k: "#0ea5c6", g: "linear-gradient(140deg,#16b0d4,#1d5fd0)", arta: ["pendul", "energie", "unda", "sunet"], extra: ["rezumat", "evaluare", "lab"] },
   c2: { k: "#f06d1a", g: "linear-gradient(140deg,#f59e0b,#f06d1a)", arta: ["molecule", "caldura", "topire", "ardere", "motor", "sera"], extra: ["rezumat", "evaluare", "lab"] },
   c3: { k: "#16a34a", g: "linear-gradient(140deg,#22c55e,#0d9488)", arta: ["volt", "curent", "rezistor", "ohm", "bec", "tem"], extra: ["rezumat", "evaluare"] },
-  c4: { k: "#1d5fd0", g: "linear-gradient(140deg,#2563eb,#0b1d4a)", arta: ["magnet"] }
+  c4: { k: "#1d5fd0", g: "linear-gradient(140deg,#2563eb,#0ea5c6)", arta: ["oersted", "elmag", "fem", "motorel"], extra: ["rezumat", "evaluare"] }
 };
 /* Capitolul din care face parte o pagină (rezumat, evaluare, lucrare) și pagina din manual */
 const capPag = (h) => M.capitole.find((c) => [...(c.extra || []), ...c.teme.filter((t) => t.pg).map((t) => ({ id: t.pg }))].some((x) => x.id === h)) || M.capitole.find((c) => c.gata) || M.capitole[0];
@@ -804,6 +804,38 @@ const EX_RO = {
     cost: (ap, p, h, z) => `${ap} cu puterea de ${p} funcționează ${h} pe zi timp de ${z} zile. Determină energia consumată, în kWh, și costul ei, dacă 1&nbsp;kWh costă 3&nbsp;lei.`,
     joule: (i, r, t) => `Prin spirala unui încălzitor cu rezistența de ${r} trece un curent de ${i}. Determină puterea încălzitorului și căldura degajată în ${t}.`,
     costul: "costul", lei: "lei"
+  },
+  C4: {
+    COMP: [
+      ["Un conductor parcurs de curent rotește acul magnetic din apropiere: aceasta este efectul ___ al curentului.", ["magnetic"]],
+      ["În afara magnetului, liniile câmpului magnetic ies din polul ___ .", ["nord", "N"]],
+      ["Bobina cu miez de fier parcursă de curent se numește ___ .", ["electromagnet", "electromagnetul"]],
+      ["Unitatea inducției magnetice în SI este ___ .", ["tesla", "T"]],
+      ["Sensul forței electromagnetice se află cu regula mâinii ___ .", ["stângi", "stangi", "stânga", "stanga"]],
+      ["Partea fixă a motorului electric, care creează câmpul magnetic, se numește ___ .", ["stator", "statorul"]],
+      ["Partea motorului care schimbă sensul curentului în cadru la fiecare jumătate de rotație se numește ___ .", ["colector", "colectorul"]],
+      ["Vectorul inducției magnetice este ___ la linia de câmp.", ["tangent"]],
+      ["O bobină lungă, cu spire dese, se numește ___ .", ["solenoid", "solenoidul"]]
+    ],
+    AF: [
+      ["Liniile câmpului magnetic ale unui conductor drept sunt cercuri concentrice în jurul lui.", true],
+      ["Liniile câmpului magnetic se intersectează la polii magnetului.", false],
+      ["La schimbarea sensului curentului, polii unei bobine își schimbă locul.", true],
+      ["Fără miez de fier, bobina atrage mai puternic cuiele.", false],
+      ["Forța de atracție a electromagnetului crește cu intensitatea curentului.", true],
+      ["Forța electromagnetică este nulă dacă conductorul este paralel cu liniile de câmp.", true],
+      ["Sensul forței electromagnetice se află cu regula mâinii drepte.", false],
+      ["Motorul electric transformă energia mecanică în energie electrică.", false],
+      ["Colectorul schimbă sensul curentului în cadrul motorului.", true],
+      ["1&nbsp;T = 1&nbsp;N : (A·m).", true]
+    ],
+    UNIT: { Bm: "Inducția magnetică", Fe: "Forța electromagnetică", Ie: "Intensitatea curentului", lc: "Lungimea conductorului", Pe: "Puterea consumată", Ue: "Tensiunea electrică" },
+    forta: (b, i, l) => `Un conductor cu lungimea de ${l}, perpendicular pe liniile unui câmp magnetic cu inducția de ${b}, este parcurs de un curent de ${i}. Transformă datele în SI și determină forța electromagnetică.`,
+    inductie: (f, i, l) => `Asupra unui conductor de ${l}, perpendicular pe liniile de câmp și parcurs de un curent de ${i}, acționează o forță de ${f}. Determină inducția câmpului magnetic.`,
+    curent: (f, b, l) => `Un conductor de ${l} stă perpendicular pe liniile unui câmp cu inducția de ${b}. Ce intensitate trebuie să aibă curentul, pentru ca forța electromagnetică să fie de ${f}?`,
+    lungime: (f, b, i) => `Un conductor parcurs de un curent de ${i} se află perpendicular pe liniile unui câmp cu inducția de ${b}. Asupra lui acționează o forță de ${f}. Ce lungime are porțiunea de conductor aflată în câmp?`,
+    macara: (f) => `Electromagnetul unei macarale poate dezvolta o forță de atracție de cel mult ${f}. Ce masă maximă poate ridica? (g = 10&nbsp;N/kg)`,
+    motor: (u, i, pu) => `Un motor electric este legat la tensiunea de ${u}, iar curentul prin el este de ${i}. Puterea utilă este de ${pu}. Determină puterea consumată și randamentul motorului, în procente.`
   }
 };
 const EX = Object.assign({}, EX_RO, (window.I18N && window.I18N.exersare) || {});
@@ -812,6 +844,7 @@ const un = (u) => (EX.un && EX.un[u]) || u;                                  // 
 function genereazaExersare(h) {
   if (h && capPag(h).id === "c2") return genereazaExersare2();
   if (h && capPag(h).id === "c3") return genereazaExersare3();
+  if (h && capPag(h).id === "c4") return genereazaExersare4();
   const q = IX.q, fr = IX.fr, rad = IX.rad, id = () => "x" + Math.random().toString(36).slice(2, 8);
   const UNIT = [["A", "m"], ["T", "s"], ["nu", "Hz"], ["v", "m/s"], ["Ep", "J"], ["m", "kg"]].map(([k, u]) => [`${EX.UNIT[k]} ${q(k)}`, un(u)]);
   const itemi = [];
@@ -1023,6 +1056,64 @@ function genereazaExersare3() {
         rez: { seDa: [`${I} = ${U(Iv, "A")}`, `${R} = ${U(Rv, "Ω")}`, `${t} = ${U(mn, "min")}`], si: [`${t} = ${U(mn * 60, "s")}`],
           pasi: [`${P} = ${I}<sup>2</sup> · ${R}; &nbsp; ${P} = (${U(Iv, "A")})² × ${U(Rv, "Ω")} = ${U(Pv, "W")}`, `${Qj} = ${I}<sup>2</sup> · ${R} · ${t}; &nbsp; ${Qj} = ${U(Pv, "W")} × ${U(mn * 60, "s")} = ${U(Qv, "J")}`],
           r: `${P} = ${U(Pv, "W")}; ${Qj} = ${U(Qv, "J")}` } };
+    }
+  ];
+  [G0, ...amesteca(G).slice(0, 3)].forEach((g) => { const x = g(); x.cer.forEach((k) => { k.u = un(k.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });
+  return itemi;
+}
+function genereazaExersare4() {
+  const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8), X = EX.C4;
+  const UNIT = [["Bm", "T"], ["Fe", "N"], ["Ie", "A"], ["lc", "m"], ["Pe", "W"], ["Ue", "V"]].map(([k, u]) => [`${X.UNIT[k]} ${q(k)}`, un(u)]);
+  const itemi = [];
+  itemi.push({ id: id(), pct: 3, tip: "multicomp", text: EX.tComp, rand: amesteca(X.COMP).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const u4 = amesteca(UNIT).slice(0, 4), dr = amesteca(u4.map((x) => x[1]));
+  itemi.push({ id: id(), pct: 4, tip: "pot", text: EX.tPot, st: u4.map((x) => x[0]), dr, c: u4.map((x) => dr.indexOf(x[1])) });
+  itemi.push({ id: id(), pct: 3, tip: "multiaf", text: EX.tAf, rand: amesteca(X.AF).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const B = q("Bm"), F = q("Fe"), I = q("Ie"), l = q("lc"), m = q("mc"), g = q("g"), Gw = q("Gw"), Uq = q("Ue"), P = q("Pe"), Pu = q("Pu"), eta = q("etm");
+  const rnd = (x) => Math.round(x * 1e6) / 1e6, BIl = `${B} · ${I} · ${l}`;
+  const G0 = () => {                                    // F = B·I·l cu transformări
+    const bm = alege([20, 40, 50, 80, 100, 200, 250]), Iv = alege([2, 3, 4, 5, 6]), lc = alege([5, 10, 15, 20, 25]), Fv = rnd(bm / 1000 * Iv * lc / 100);
+    return { text: X.forta(U(bm, "mT"), U(Iv, "A"), U(lc, "cm")), pct: 3,
+      cer: [{ l: B, u: "T", v: rnd(bm / 1000), p: 1 }, { l: F, u: "N", v: Fv, p: 2 }],
+      rez: { seDa: [`${B} = ${U(bm, "mT")}`, `${I} = ${U(Iv, "A")}`, `${l} = ${U(lc, "cm")}`], si: [`${B} = ${U(rnd(bm / 1000), "T")}; ${l} = ${U(rnd(lc / 100), "m")}`],
+        pasi: [`${F} = ${BIl}; &nbsp; ${F} = ${U(rnd(bm / 1000), "T")} × ${U(Iv, "A")} × ${U(rnd(lc / 100), "m")} = ${U(Fv, "N")}`], r: `${F} = ${U(Fv, "N")}` } };
+  };
+  const G = [
+    () => {                                             // inducția
+      const Bv = alege([0.1, 0.2, 0.25, 0.4, 0.5]), Iv = alege([2, 4, 5, 8]), lc = alege([10, 20, 25, 40, 50]), Fv = rnd(Bv * Iv * lc / 100), fm = rnd(Fv * 1000);
+      return { text: X.inductie(U(fm, "mN"), U(Iv, "A"), U(lc, "cm")), pct: 4,
+        cer: [{ l: F, u: "N", v: Fv, p: 1 }, { l: B, u: "T", v: Bv, p: 3 }],
+        rez: { seDa: [`${F} = ${U(fm, "mN")}`, `${I} = ${U(Iv, "A")}`, `${l} = ${U(lc, "cm")}`], si: [`${F} = ${U(Fv, "N")}; ${l} = ${U(rnd(lc / 100), "m")}`],
+          pasi: [`${B} = ${fr(F, `${I} · ${l}`)}; &nbsp; ${B} = ${fr(U(Fv, "N"), `${U(Iv, "A")} × ${U(rnd(lc / 100), "m")}`)} = ${U(Bv, "T")}`], r: `${B} = ${U(Bv, "T")}` } };
+    },
+    () => {                                             // intensitatea
+      const Bv = alege([0.1, 0.2, 0.25, 0.5]), Iv = alege([1, 2, 3, 4, 5]), lc = alege([10, 20, 40, 50]), Fv = rnd(Bv * Iv * lc / 100), fm = rnd(Fv * 1000);
+      return { text: X.curent(U(fm, "mN"), U(Bv, "T"), U(lc, "cm")), pct: 4,
+        cer: [{ l: F, u: "N", v: Fv, p: 1 }, { l: I, u: "A", v: Iv, p: 3 }],
+        rez: { seDa: [`${F} = ${U(fm, "mN")}`, `${B} = ${U(Bv, "T")}`, `${l} = ${U(lc, "cm")}`], si: [`${F} = ${U(Fv, "N")}; ${l} = ${U(rnd(lc / 100), "m")}`],
+          pasi: [`${I} = ${fr(F, `${B} · ${l}`)}; &nbsp; ${I} = ${fr(U(Fv, "N"), `${U(Bv, "T")} × ${U(rnd(lc / 100), "m")}`)} = ${U(Iv, "A")}`], r: `${I} = ${U(Iv, "A")}` } };
+    },
+    () => {                                             // lungimea
+      const Bv = alege([0.2, 0.4, 0.5, 0.8]), Iv = alege([2, 4, 5, 10]), lc = alege([5, 10, 20, 25]), Fv = rnd(Bv * Iv * lc / 100);
+      return { text: X.lungime(U(Fv, "N"), U(Bv, "T"), U(Iv, "A")), pct: 4,
+        cer: [{ l: l, u: "m", v: rnd(lc / 100), p: 3 }, { l: l, u: "cm", v: lc, p: 1 }],
+        rez: { seDa: [`${F} = ${U(Fv, "N")}`, `${B} = ${U(Bv, "T")}`, `${I} = ${U(Iv, "A")}`], si: [EX.siOk],
+          pasi: [`${l} = ${fr(F, `${B} · ${I}`)}; &nbsp; ${l} = ${fr(U(Fv, "N"), `${U(Bv, "T")} × ${U(Iv, "A")}`)} = ${U(rnd(lc / 100), "m")} = ${U(lc, "cm")}`], r: `${l} = ${U(rnd(lc / 100), "m")}` } };
+    },
+    () => {                                             // electromagnetul macaralei
+      const kn = alege([2, 5, 8, 12, 15, 24]), mv = kn * 100;
+      return { text: X.macara(U(kn, "kN")), pct: 4,
+        cer: [{ l: Gw, u: "N", v: kn * 1000, p: 1 }, { l: m, u: "kg", v: mv, p: 3 }],
+        rez: { seDa: [`${q("Fa")} = ${U(kn, "kN")}`, `g = 10&nbsp;${un("N/kg")}`], si: [`${q("Fa")} = ${U(kn * 1000, "N")}`],
+          pasi: [`${Gw} = ${q("Fa")} = ${U(kn * 1000, "N")}`, `${m} = ${fr(Gw, g)}; &nbsp; ${m} = ${fr(U(kn * 1000, "N"), `10&nbsp;${un("N/kg")}`)} = ${U(mv, "kg")}`], r: `${m} = ${U(mv, "kg")}` } };
+    },
+    () => {                                             // randamentul motorului
+      const [Uv, Iv] = alege([[12, 2], [24, 5], [220, 0.5], [220, 2], [230, 4]]), Pv = rnd(Uv * Iv), e = alege([0.75, 0.8, 0.85, 0.9]), Puv = rnd(Pv * e);
+      return { text: X.motor(U(Uv, "V"), U(Iv, "A"), U(Puv, "W")), pct: 4,
+        cer: [{ l: P, u: "W", v: Pv, p: 2 }, { l: eta, u: "%", v: rnd(e * 100), p: 2 }],
+        rez: { seDa: [`${Uq} = ${U(Uv, "V")}`, `${I} = ${U(Iv, "A")}`, `${Pu} = ${U(Puv, "W")}`], si: [EX.siOk],
+          pasi: [`${P} = ${Uq} · ${I}; &nbsp; ${P} = ${U(Uv, "V")} × ${U(Iv, "A")} = ${U(Pv, "W")}`, `${eta} = ${fr(Pu, P)}; &nbsp; ${eta} = ${fr(U(Puv, "W"), U(Pv, "W"))} = ${nb(e)} = ${nb(rnd(e * 100))}&nbsp;%`],
+          r: `${P} = ${U(Pv, "W")}; ${eta} = ${nb(rnd(e * 100))}&nbsp;%` } };
     }
   ];
   [G0, ...amesteca(G).slice(0, 3)].forEach((g) => { const x = g(); x.cer.forEach((k) => { k.u = un(k.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });

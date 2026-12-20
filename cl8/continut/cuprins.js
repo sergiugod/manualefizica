@@ -47,12 +47,16 @@ window.MANUAL = {
         { id: "c3-rezumat", titlu: "Rezumatul capitolului", p: 74 },
         { id: "c3-evaluare", titlu: "Evaluare sumativă", p: 76 }
       ] },
-    { nr: "IV", id: "c4", titlu: "Efectul magnetic al curentului electric", gata: false,
+    { nr: "IV", id: "c4", titlu: "Fenomene electromagnetice. Efectul magnetic al curentului electric", gata: true,
       teme: [
-        { nr: "4.1", titlu: "Câmpul magnetic al curentului electric continuu" },
-        { nr: "4.2", titlu: "Electromagneții și aplicațiile lor" },
-        { nr: "4.3", titlu: "Forța electromagnetică" },
-        { nr: "4.4", titlu: "Motoare electrice" }
+        { id: "4-1", nr: "4.1", titlu: "Câmpul magnetic. Câmpul magnetic al curentului electric continuu", p: 80 },
+        { id: "4-2", nr: "4.2", titlu: "Electromagneții și aplicațiile lor", p: 84 },
+        { id: "4-3", nr: "4.3", titlu: "Forța electromagnetică", p: 87 },
+        { id: "4-4", nr: "4.4", titlu: "Motoare electrice", p: 91 }
+      ],
+      extra: [
+        { id: "c4-rezumat", titlu: "Rezumatul capitolului", p: 94 },
+        { id: "c4-evaluare", titlu: "Evaluare sumativă", p: 96 }
       ] }
   ],
   teme: {},      /* completat de continut/capN.js: id temă -> conținut */

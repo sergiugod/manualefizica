@@ -68,7 +68,15 @@ const Q = IX.Q = {
   Qj:  { s: it("Q"), n: "căldura degajată", un: "joule", u: "J", d: "căldura degajată de conductorul parcurs de curent: Q = I²·R·t (legea lui Joule)" },
   Wk:  { s: it("E"), n: "energia electrică consumată", un: "kilowatt-oră", u: "kWh", d: "unitate practică de energie: 1 kWh = 3,6·10⁶ J" },
   eps: { s: `<span class="mi">ℰ</span>`, n: "tensiunea electromotoare (t.e.m.)", un: "volt", u: "V", d: "lucrul forțelor secundare la deplasarea sarcinii de 1 C prin interiorul sursei: ℰ = L/q" },
-  ri:  { s: it("r"), n: "rezistența interioară a sursei", un: "ohm", u: "Ω", d: "rezistența pe care o opune sursa însăși trecerii curentului" }
+  ri:  { s: it("r"), n: "rezistența interioară a sursei", un: "ohm", u: "Ω", d: "rezistența pe care o opune sursa însăși trecerii curentului" },
+  /* Capitolul IV. Efectul magnetic al curentului electric */
+  Bm:  { s: it("B"), n: "inducția magnetică", un: "tesla", u: "T", d: "mărimea vectorială ce caracterizează câmpul magnetic; vectorul B este tangent la linia de câmp și are sensul polului N al acului magnetic" },
+  Fe:  { s: it("F"), n: "forța electromagnetică", un: "newton", u: "N", d: "forța cu care câmpul magnetic acționează asupra unui conductor parcurs de curent; pentru un conductor perpendicular pe linii: F = B·I·l" },
+  Fa:  { s: it("F"), n: "forța de atracție a electromagnetului", un: "newton", u: "N", d: "forța cu care electromagnetul atrage un corp de fier; ea poate echilibra greutatea corpului ridicat" },
+  Gw:  { s: it("G"), n: "greutatea", un: "newton", u: "N", d: "forța cu care corpul apasă pe suport sau întinde suspensia: G = m·g" },
+  ns:  { s: it("n"), n: "numărul de spire", un: "mărime adimensională", u: "–", d: "câte spire (bucle de sârmă) are bobina" },
+  Pu:  { s: `${it("P")}<sub>u</sub>`, n: "puterea utilă", un: "watt", u: "W", d: "partea din puterea consumată care se transformă în lucru mecanic util" },
+  etm: { s: it("η"), n: "randamentul motorului", un: "mărime adimensională", u: "–", d: "arată ce parte din energia electrică consumată se transformă în lucru mecanic: η = P<sub>u</sub> : P" },
 };
 /* În rusă și engleză denumirile, unitățile și explicațiile vin din dicționar (I18N.marimi) */
 if (window.I18N && window.I18N.marimi) for (const k in window.I18N.marimi) if (Q[k]) Object.assign(Q[k], window.I18N.marimi[k]);
@@ -722,5 +730,220 @@ F.mixt = () => `<svg viewBox="0 0 640 260" class="ilus" role="img" aria-label="R
     <line class="st1" x1="470" y1="214" x2="470" y2="246"/><line class="st1" x1="486" y1="222" x2="486" y2="238" style="stroke-width:6"/></g>
   <path d="M310 130 L350 130" class="st4"/><path d="M352 130 l-12 -6 l0 12z" class="mk4"/>
 </svg>`;
+
+/* ===== Desenele capitolului IV „Efectul magnetic al curentului electric” (clasa a VIII-a) =====
+   Convenții: polul nord roșu, polul sud albastru; vârful roșu al acului magnetic este polul lui nord.
+   ⊙ = curent spre cititor, ⊗ = curent de la cititor. Unghiurile sunt în coordonatele SVG (y în jos). */
+const RN = "#ef4444", BS = "#3b82f6";
+const r1 = (v) => Math.round(v * 10) / 10;
+/* Acul magnetic: centrul (cx, cy), unghiul spre care arată polul N (grade, 0 = dreapta, −90 = sus) */
+const ac4 = (cx, cy, ang, L = 22) => {
+  const a = ang * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a), w = L * 0.28;
+  const nx = cx + dx * L, ny = cy + dy * L, sx = cx - dx * L, sy = cy - dy * L, px = -dy * w, py = dx * w;
+  return `<polygon points="${r1(nx)},${r1(ny)} ${r1(cx + px)},${r1(cy + py)} ${r1(cx - px)},${r1(cy - py)}" style="fill:${RN}"/><polygon points="${r1(sx)},${r1(sy)} ${r1(cx + px)},${r1(cy + py)} ${r1(cx - px)},${r1(cy - py)}" style="fill:#cbd5e1;stroke:#64748b;stroke-width:1"/><circle cx="${cx}" cy="${cy}" r="2.5" class="fl-k"/>`;
+};
+/* Vârf de săgeată în punctul (x, y), orientat după unghiul a (radiani) */
+const varf4 = (x, y, a, cls = "fl-k", s = 9) => `<polygon class="${cls}" points="${r1(x + s * Math.cos(a))},${r1(y + s * Math.sin(a))} ${r1(x + s * Math.cos(a + 2.5))},${r1(y + s * Math.sin(a + 2.5))} ${r1(x + s * Math.cos(a - 2.5))},${r1(y + s * Math.sin(a - 2.5))}"/>`;
+const spreNoi = (cx, cy, r = 13) => `<circle class="fl-w" cx="${cx}" cy="${cy}" r="${r}" style="stroke-width:2.5"/><circle class="fl-k" cx="${cx}" cy="${cy}" r="4"/>`;
+const dela = (cx, cy, r = 13) => { const d = r * 0.62; return `<circle class="fl-w" cx="${cx}" cy="${cy}" r="${r}" style="stroke-width:2.5"/><line class="st1" x1="${cx - d}" y1="${cy - d}" x2="${cx + d}" y2="${cy + d}" style="stroke-width:2.5"/><line class="st1" x1="${cx - d}" y1="${cy + d}" x2="${cx + d}" y2="${cy - d}" style="stroke-width:2.5"/>`; };
+const sag4 = (x1, y1, x2, y2, cls = "st5", fcls = "mk5") => `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke-width:4"/>${varf4(x2, y2, Math.atan2(y2 - y1, x2 - x1), fcls, 12)}`;
+/* Liniile de câmp ale unui dipol (doi „poli” punctiformi): integrare numerică, pentru desene realiste */
+function liniiDipol(N, S, unghiuri, box, pas = 3) {
+  const B = (x, y) => {
+    const a = [x - N[0], y - N[1]], b = [x - S[0], y - S[1]], ra = Math.hypot(...a) ** 3, rb = Math.hypot(...b) ** 3;
+    return [a[0] / ra - b[0] / rb, a[1] / ra - b[1] / rb];
+  };
+  return unghiuri.map((u) => {
+    let x = N[0] + 9 * Math.cos(u), y = N[1] + 9 * Math.sin(u); const pts = [[x, y]];
+    for (let i = 0; i < 900; i++) {
+      const [bx, by] = B(x, y), m = Math.hypot(bx, by); if (!m) break;
+      x += pas * bx / m; y += pas * by / m; pts.push([x, y]);
+      if (Math.hypot(x - S[0], y - S[1]) < 8 || x < box[0] || x > box[2] || y < box[1] || y > box[3]) break;
+    }
+    return pts;
+  });
+}
+function liniiSim(N, S, unghiuri, box) {
+  const ax = (N[0] + S[0]) / 2, out = [];
+  liniiDipol(N, S, unghiuri, box).forEach((p) => {
+    out.push(p);
+    const [lx, ly] = p[p.length - 1];
+    if (Math.hypot(lx - S[0], ly - S[1]) > 10) out.push(p.map(([x, y]) => [2 * ax - x, y]).reverse());
+  });
+  return out;
+}
+const cale4 = (pts) => "M" + pts.map(([x, y]) => `${r1(x)} ${r1(y)}`).join(" L");
+/* Săgeată la mijlocul unei linii de câmp */
+const sagMij = (pts, f = 0.5, cls = "fl-k") => { const i = Math.max(1, Math.min(pts.length - 2, Math.round(pts.length * f))); const [x0, y0] = pts[i - 1], [x1, y1] = pts[i + 1]; return varf4(pts[i][0], pts[i][1], Math.atan2(y1 - y0, x1 - x0), cls, 8); };
+
+/* ---------- Experimentul lui Oersted, privit de sus (nordul în sus) ---------- */
+F.oersted = () => {
+  const panou = (x0, k, titlu, dir, ang) => {
+    const cx = x0 + 115, cy = 175;
+    const fir = `<line class="st1" x1="${cx}" y1="70" x2="${cx}" y2="285" style="stroke:#b45309;stroke-width:7;opacity:.9"/>`;
+    const cur = dir ? sag4(cx + 26, dir > 0 ? 250 : 110, cx + 26, dir > 0 ? 110 : 250, "st4", "mk4") + `<text class="tx it c4" x="${cx + 36}" y="186">I</text>` : "";
+    return `<g data-k="${k}"><rect x="${x0 + 10}" y="58" width="210" height="240" rx="14" class="fl-c" style="opacity:.55"/>
+      <circle cx="${cx}" cy="${cy}" r="36" class="fl-w"/>${ac4(cx, cy, ang, 30)}${fir}${cur}
+      <text class="tx sm" x="${cx}" y="318" text-anchor="middle">${titlu}</text></g>`;
+  };
+  return `<svg viewBox="0 0 700 330" class="ilus" role="img" aria-label="Experimentul lui Oersted privit de sus: fără curent acul arată spre nord; cu curent spre nord acul se rotește spre vest; cu curent spre sud acul se rotește spre est">
+  ${panou(0, "a1", "fără curent", 0, -90)}${panou(233, "a2", "curent spre nord", 1, -165)}${panou(466, "a3", "curent spre sud", -1, -15)}
+  <g><line class="st2" x1="672" y1="40" x2="672" y2="12"/>${varf4(672, 10, -Math.PI / 2, "fl-k", 7)}<text class="tx sm" x="660" y="24" text-anchor="end">nord</text></g>
+</svg>`;
+};
+
+/* ---------- Liniile câmpului unui magnet bară ---------- */
+F.spectru = () => {
+  const N = [262, 165], S = [438, 165];
+  const ung = [];
+  for (let d = 30; d <= 330; d += 20) if (Math.abs(d - 180) > 5) ung.push(d * Math.PI / 180 + Math.PI);
+  const lin = liniiSim(N, S, ung, [10, 8, 690, 322]);
+  const lines = lin.map((p, i) => `<path d="${cale4(p)}" class="st2"${i === 0 ? ' data-k="lin"' : ""}/>${p.length > 30 ? sagMij(p, 0.5) : ""}`).join("");
+  const dirB = (x, y) => { const a = [x - N[0], y - N[1]], b = [x - S[0], y - S[1]], ra = Math.hypot(...a) ** 3, rb = Math.hypot(...b) ** 3; return Math.atan2(a[1] / ra - b[1] / rb, a[0] / ra - b[0] / rb) * 180 / Math.PI; };
+  const ace = [[350, 250], [180, 230], [520, 230], [140, 165], [560, 165]].map(([x, y]) => ac4(x, y, dirB(x, y), 16)).join("");
+  return `<svg viewBox="0 0 700 330" class="ilus" role="img" aria-label="Liniile câmpului magnetic al unui magnet bară: ies din polul nord, ocolesc magnetul și intră în polul sud; acele magnetice sunt tangente la linii">
+  <g>${lines}</g>
+  <g data-k="pn"><rect x="250" y="145" width="100" height="40" style="fill:${RN}"/><text x="300" y="173" text-anchor="middle" style="fill:#fff;font:800 22px Inter,sans-serif">N</text></g>
+  <g data-k="ps"><rect x="350" y="145" width="100" height="40" style="fill:${BS}"/><text x="400" y="173" text-anchor="middle" style="fill:#fff;font:800 22px Inter,sans-serif">S</text></g>
+  <g data-k="ac">${ace}</g>
+</svg>`;
+};
+
+/* ---------- Liniile de câmp în jurul unui conductor drept ---------- */
+F.firlinii = () => {
+  const panou = (cx, k, out) => {
+    let g = "";
+    [40, 75, 110].forEach((r, j) => {
+      g += `<circle cx="${cx}" cy="165" r="${r}" class="st2"/>`;
+      for (let i = 0; i < 4; i++) {
+        const th = (i * 90 + 45 + j * 20) * Math.PI / 180, x = cx + r * Math.cos(th), y = 165 - r * Math.sin(th);
+        const a = out ? Math.atan2(-Math.cos(th), -Math.sin(th)) : Math.atan2(Math.cos(th), Math.sin(th));
+        g += varf4(x, y, a, "fl-k", 8);
+      }
+    });
+    return `<g data-k="${k}">${g}${out ? spreNoi(cx, 165) : dela(cx, 165)}<text class="tx" x="${cx}" y="315" text-anchor="middle">${out ? "curentul spre noi" : "curentul de la noi"}</text></g>`;
+  };
+  /* acele din panoul stâng: tangente la cerc, în sensul liniilor (opus acelor de ceasornic) */
+  const ace = [0, 90, 180, 270].map((d) => { const th = d * Math.PI / 180, x = 175 + 75 * Math.cos(th), y = 165 - 75 * Math.sin(th); return ac4(x, y, Math.atan2(-Math.cos(th), -Math.sin(th)) * 180 / Math.PI, 14); }).join("");
+  return `<svg viewBox="0 0 700 330" class="ilus" role="img" aria-label="Liniile câmpului magnetic al unui conductor drept sunt cercuri concentrice: pentru curentul spre noi se rotesc în sens opus acelor de ceasornic, pentru curentul de la noi în sensul acelor de ceasornic">
+  ${panou(175, "c1", true)}${panou(525, "c2", false)}<g data-k="ace">${ace}</g>
+</svg>`;
+};
+
+/* ---------- Câmpul magnetic al solenoidului (polul nord în dreapta) ---------- */
+F.solenoid = () => {
+  const x0 = 250, x1 = 450, cy = 165, R = 50, nsp = 8;
+  let spire = "", fata = "";
+  for (let i = 0; i < nsp; i++) {
+    const x = x0 + 14 + i * (x1 - x0 - 28) / (nsp - 1);
+    spire += `<path d="M${x - 7} ${cy - R} Q${x + 10} ${cy} ${x - 7} ${cy + R}" class="st2 dash" style="stroke:#b45309"/>`;
+    fata += `<path d="M${x - 7} ${cy - R} Q${x - 24} ${cy} ${x - 7} ${cy + R}" style="fill:none;stroke:#b45309;stroke-width:3.5"/>`;
+  }
+  /* săgeți în jos pe spirele din față: cu regula mâinii drepte, polul N este în dreapta */
+  const cur = [1, 4, 6].map((i) => { const x = x0 + 14 + i * (x1 - x0 - 28) / (nsp - 1) - 22; return varf4(x + 6, cy + 8, Math.PI / 2, "mk4", 10); }).join("");
+  /* liniile din interior: paralele, spre dreapta */
+  let int = "";
+  [-30, -10, 10, 30].forEach((d) => { int += `<line class="st4" x1="${x0 + 8}" y1="${cy + d}" x2="${x1 - 8}" y2="${cy + d}" style="stroke-width:2"/>${varf4(415, cy + d, 0, "mk4", 8)}`; });
+  /* liniile din exterior: pornesc de pe toată fața din dreapta (N) și intră în fața din stânga (S).
+     Fețele sunt modelate prin câte 9 „poli” punctiformi, ca liniile să iasă pe toată suprafața capătului. */
+  const fN = [], fS = [];
+  for (let k = -4; k <= 4; k++) { fN.push([x1, cy + k * 10.5]); fS.push([x0, cy + k * 10.5]); }
+  const Bf = (px, py) => { let bx = 0, by = 0; fN.forEach(([qx, qy]) => { const dx = px - qx, dy = py - qy, r3 = Math.hypot(dx, dy) ** 3 + 1; bx += dx / r3; by += dy / r3; }); fS.forEach(([qx, qy]) => { const dx = px - qx, dy = py - qy, r3 = Math.hypot(dx, dy) ** 3 + 1; bx -= dx / r3; by -= dy / r3; }); return [bx, by]; };
+  const urma = (x, y) => { const pts = [[x, y]]; for (let i = 0; i < 1500; i++) { const [bx, by] = Bf(x, y), m = Math.hypot(bx, by); if (!m) break; x += 2.5 * bx / m; y += 2.5 * by / m; pts.push([x, y]); if ((x < x0 + 4 && Math.abs(y - cy) < R) || x < 6 || x > 694 || y < 4 || y > 326) break; } return pts; };
+  const ext = [];
+  [-30, -18, -6, 6, 18, 30].forEach((o) => {
+    const p = urma(x1 + 3, cy + o); ext.push(p);
+    const [lx, ly] = p[p.length - 1]; if (!(lx < x0 + 4 && Math.abs(ly - cy) < R)) ext.push(p.map(([x, y]) => [x0 + x1 - x, y]).reverse());
+  });
+  let extS = ext.map((p) => `<path d="${cale4(p)}" class="st2"/>${p.length > 40 ? sagMij(p, 0.5) : ""}`).join("");
+  /* bucle închise în jurul bobinei: din polul N (dreapta) spre polul S (stânga) */
+  [[44, 118], [48, 150]].forEach(([o, h]) => [-1, 1].forEach((sg) => {
+    const ya = cy + sg * o, yc = cy + sg * h;
+    extS += `<path d="M${x1 + 2} ${ya} C${x1 + 55} ${yc} ${x0 - 55} ${yc} ${x0 - 2} ${ya}" class="st2"/>${varf4(350, cy + sg * (0.75 * h + 0.25 * o), Math.PI, "fl-k", 8)}`;
+  }));
+  return `<svg viewBox="0 0 700 330" class="ilus" role="img" aria-label="Liniile câmpului magnetic al unui solenoid: în interior paralele, spre polul nord din dreapta; în exterior ies din polul nord și intră în polul sud">
+  <g>${extS}</g>
+  <g>${spire}</g><g data-k="int">${int}</g><g data-k="cur">${fata}${cur}</g>
+  <g data-k="bn"><text x="${x1 + 30}" y="${cy + 9}" text-anchor="middle" style="fill:${RN};font:800 26px Inter,sans-serif">N</text></g>
+  <g data-k="bs"><text x="${x0 - 30}" y="${cy + 9}" text-anchor="middle" style="fill:${BS};font:800 26px Inter,sans-serif">S</text></g>
+</svg>`;
+};
+
+/* ---------- Electromagnetul în formă de potcoavă ---------- */
+F.electromagnet = () => {
+  let bob = "";
+  [200, 355].forEach((a) => { for (let y = 122; y <= 222; y += 9) bob += `<ellipse cx="${a + 22}" cy="${y}" rx="34" ry="5" style="fill:none;stroke:#b45309;stroke-width:3"/>`; });
+  return `<svg viewBox="0 0 700 330" class="ilus" role="img" aria-label="Electromagnet în formă de potcoavă: miezul de fier în formă de U, bobinele pe brațe, armătura atrasă dedesubt, sursa și întrerupătorul">
+  <g data-k="miez"><path d="M200 240 L200 80 Q200 60 220 60 L400 60 Q420 60 420 80 L420 240 L377 240 L377 103 L243 103 L243 240 Z" style="fill:#94a3b8;stroke:#475569;stroke-width:2"/></g>
+  <g data-k="bob">${bob}<path d="M256 122 L343 122" class="st1" style="stroke-width:2"/></g>
+  <g data-k="arm"><rect x="190" y="246" width="240" height="26" rx="4" style="fill:#64748b;stroke:#334155;stroke-width:2"/><text class="tx sm" x="310" y="300" text-anchor="middle">armătura (placă de fier)</text></g>
+  <g data-k="src"><path d="M188 222 L150 222 L150 30 L450 30" class="st1" style="stroke-width:2"/><circle class="fl-k" cx="450" cy="30" r="4"/><line class="st1" x1="450" y1="30" x2="498" y2="24"/><circle class="fl-k" cx="500" cy="30" r="4"/>
+    <path d="M500 30 L560 30 L560 110" class="st1" style="stroke-width:2"/><line class="st1" x1="540" y1="110" x2="580" y2="110"/><line class="st1" x1="550" y1="124" x2="570" y2="124" style="stroke-width:6"/>
+    <path d="M560 124 L560 222 L411 222" class="st1" style="stroke-width:2"/><text class="tx sm" x="588" y="114">+</text><text class="tx sm" x="578" y="134">−</text>
+    <text class="tx sm" x="588" y="172">sursa</text><text class="tx sm" x="475" y="16" text-anchor="middle">întrerupătorul</text></g>
+</svg>`;
+};
+
+/* ---------- Releul electromagnetic ---------- */
+F.releu = () => `<svg viewBox="0 0 700 330" class="ilus" role="img" aria-label="Releul electromagnetic: circuitul de comandă cu baterie și buton trece prin bobina electromagnetului; armătura atrasă închide contactele circuitului cu sursa puternică și motorul">
+  <g data-k="cmd"><path d="M60 250 L60 300 L250 300 L250 250" class="st1" style="stroke-width:2"/><line class="st1" x1="40" y1="236" x2="80" y2="236"/><line class="st1" x1="50" y1="250" x2="70" y2="250" style="stroke-width:6"/><line class="st1" x1="60" y1="236" x2="60" y2="150" style="stroke-width:2"/>
+    <line class="st1" x1="60" y1="150" x2="120" y2="150" style="stroke-width:2"/><circle class="fl-k" cx="120" cy="150" r="4"/><line class="st1" x1="120" y1="150" x2="160" y2="150" style="stroke-width:2"/><circle class="fl-k" cx="160" cy="150" r="4"/><line class="st1" x1="112" y1="138" x2="168" y2="138"/><line class="st1" x1="140" y1="138" x2="140" y2="122"/>
+    <text class="tx sm" x="140" y="112" text-anchor="middle">buton</text><line class="st1" x1="160" y1="150" x2="216" y2="150" style="stroke-width:2"/>
+    <text class="tx sm" x="155" y="290" text-anchor="middle">curent mic</text></g>
+  <g data-k="em"><rect x="216" y="130" width="34" height="120" rx="3" style="fill:#94a3b8;stroke:#475569;stroke-width:2"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<ellipse cx="233" cy="${150 + i * 10}" rx="26" ry="4" style="fill:none;stroke:#b45309;stroke-width:2.5"/>`).join("")}</g>
+  <g data-k="ar"><polygon points="196,120 400,104 400,116 196,130" style="fill:#64748b;stroke:#334155;stroke-width:2"/><circle class="fl-k" cx="196" cy="125" r="6"/><path d="M330 110 L330 90 L322 84 L338 78 L322 72 L338 66 L330 60 L330 46" class="st2"/><line class="st1" x1="300" y1="46" x2="360" y2="46"/>
+    <text class="tx sm" x="372" y="62">arc</text></g>
+  <g data-k="mot"><circle class="fl-k" cx="400" cy="122" r="5"/><line class="st1" x1="400" y1="104" x2="400" y2="40" style="stroke-width:2"/><line class="st1" x1="400" y1="40" x2="560" y2="40" style="stroke-width:2"/>
+    <line class="st1" x1="400" y1="127" x2="400" y2="290" style="stroke-width:2"/><line class="st1" x1="400" y1="290" x2="640" y2="290" style="stroke-width:2"/><line class="st1" x1="640" y1="290" x2="640" y2="200" style="stroke-width:2"/>
+    <circle class="fl-w" cx="640" cy="170" r="30"/><text class="tx" x="640" y="178" text-anchor="middle" style="font-weight:800">M</text><line class="st1" x1="640" y1="140" x2="640" y2="70" style="stroke-width:2"/>
+    <line class="st1" x1="560" y1="40" x2="600" y2="40" style="stroke-width:2"/><line class="st1" x1="600" y1="20" x2="600" y2="60"/><line class="st1" x1="614" y1="30" x2="614" y2="50" style="stroke-width:6"/><line class="st1" x1="614" y1="40" x2="640" y2="40" style="stroke-width:2"/><line class="st1" x1="640" y1="40" x2="640" y2="70" style="stroke-width:2"/>
+    <text class="tx sm" x="600" y="84" text-anchor="middle">sursă puternică</text><text class="tx sm" x="520" y="276" text-anchor="middle">curent mare</text>
+    <text class="tx sm" x="412" y="148">contacte</text></g>
+</svg>`;
+
+/* ---------- Forța electromagnetică și regula mâinii stângi ---------- */
+F.manastanga = () => {
+  /* stânga: polul N sus, S jos, B în jos; conductor ⊙ (curent spre noi): F spre dreapta */
+  let linii = "";
+  [120, 160, 240, 280].forEach((x) => { linii += `<line class="st2" x1="${x}" y1="92" x2="${x}" y2="238"/>${varf4(x, 210, Math.PI / 2, "fl-k", 8)}`; });
+  /* dreapta: câmpul intră în foaie (×), curentul spre dreapta, F în sus; mâna stângă cu palma spre noi */
+  let x = "";
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { const px = 420 + i * 46, py = 96 + j * 56; x += `<text class="tx sm" x="${px}" y="${py}" text-anchor="middle" style="font-size:15px;fill:var(--s2)">×</text>`; }
+  const mana = `<path d="M490 205 C470 205 462 190 462 176 L462 150 C462 138 470 132 482 132 L590 132 C602 132 606 140 604 146 C602 152 596 154 588 154 L548 154 L600 156 C612 156 614 166 604 170 L548 172 L598 174 C610 175 610 186 598 188 L548 190 L590 192 C600 193 600 204 588 205 Z" style="fill:#fcd9b6;stroke:#b45309;stroke-width:2;opacity:.95"/>
+    <path d="M482 132 C478 116 480 96 488 82 C494 72 506 74 506 86 L504 132" style="fill:#fcd9b6;stroke:#b45309;stroke-width:2"/>`;
+  return `<svg viewBox="0 0 700 330" class="ilus" role="img" aria-label="Stânga: conductor cu curent spre noi între polul nord de sus și polul sud de jos; forța electromagnetică îl împinge spre dreapta. Dreapta: regula mâinii stângi, cu liniile de câmp intrând în palmă, degetele în sensul curentului și degetul mare în sensul forței">
+  <g data-k="poli"><rect x="90" y="50" width="220" height="40" rx="6" style="fill:${RN}"/><text x="200" y="78" text-anchor="middle" style="fill:#fff;font:800 22px Inter,sans-serif">N</text>
+    <rect x="90" y="240" width="220" height="40" rx="6" style="fill:${BS}"/><text x="200" y="268" text-anchor="middle" style="fill:#fff;font:800 22px Inter,sans-serif">S</text></g>
+  <g>${linii}<text class="tx it" x="128" y="140">B</text></g>
+  <g data-k="cond">${spreNoi(200, 165, 16)}<text class="tx it c4" x="176" y="200">I</text></g>
+  <g data-k="forta">${sag4(222, 165, 292, 165)}<text class="tx it c5" x="268" y="152">F</text></g>
+  <text class="tx sm" x="200" y="312" text-anchor="middle">vedere din față</text>
+  <g data-k="mana"><rect x="392" y="60" width="290" height="236" rx="12" class="fl-c" style="opacity:.45"/>${x}${mana}
+    ${sag4(470, 246, 650, 246, "st4", "mk4")}<text class="tx it c4" x="640" y="236">I</text>
+    ${sag4(452, 132, 452, 72)}<text class="tx it c5" x="432" y="84">F</text>
+    <text class="tx sm" x="537" y="288" text-anchor="middle">× liniile de câmp intră în foaie (în palmă)</text>
+    <text class="tx sm" x="640" y="80" text-anchor="end">mâna stângă, cu palma spre tine</text></g>
+</svg>`;
+};
+
+/* ---------- Motorul electric de curent continuu (vedere de-a lungul axului) ---------- */
+F.motor = () => {
+  const cx = 350, cy = 160, R = 82;
+  let linii = "";
+  [110, 140, 180, 210].forEach((y) => { linii += `<line class="st2" x1="190" y1="${y}" x2="510" y2="${y}" style="opacity:.6"/>${varf4(470, y, 0, "fl-k", 7)}`; });
+  return `<svg viewBox="0 0 700 330" class="ilus" role="img" aria-label="Modelul motorului electric văzut de-a lungul axului: magnetul cu polul nord în stânga și sud în dreapta, cadrul cu laturile parcurse de curent în sensuri opuse, forțele de sensuri opuse care îl rotesc, colectorul cu două semiinele și cele două perii">
+  <g data-k="stat"><path d="M110 60 L190 60 L190 260 L110 260 Z" style="fill:${RN}"/><text x="150" y="168" text-anchor="middle" style="fill:#fff;font:800 26px Inter,sans-serif">N</text>
+    <path d="M510 60 L590 60 L590 260 L510 260 Z" style="fill:${BS}"/><text x="550" y="168" text-anchor="middle" style="fill:#fff;font:800 26px Inter,sans-serif">S</text></g>
+  <g>${linii}</g>
+  <g data-k="rot"><line class="st1" x1="${cx - R}" y1="${cy}" x2="${cx + R}" y2="${cy}" style="stroke:#b45309;stroke-width:5"/>${spreNoi(cx - R, cy, 15)}${dela(cx + R, cy, 15)}</g>
+  <g data-k="for">${sag4(cx - R, cy - 20, cx - R, cy - 82)}${sag4(cx + R, cy + 20, cx + R, cy + 82)}<text class="tx it c5" x="${cx - R - 26}" y="${cy - 60}">F</text><text class="tx it c5" x="${cx + R + 12}" y="${cy + 72}">F</text>
+    <path d="M${cx - 40} ${cy - 66} A 76 76 0 0 1 ${cx + 40} ${cy - 66}" class="st2 dash"/>${varf4(cx + 40, cy - 66, 0.6, "fl-k", 8)}</g>
+  <g data-k="col"><path d="M${cx} ${cy - 22} A 22 22 0 0 0 ${cx} ${cy + 22}" style="fill:none;stroke:#d97706;stroke-width:7"/><path d="M${cx + 3} ${cy + 22} A 22 22 0 0 0 ${cx + 3} ${cy - 22}" style="fill:none;stroke:#f59e0b;stroke-width:7"/><circle class="fl-k" cx="${cx}" cy="${cy}" r="4"/></g>
+  <g data-k="per"><rect x="${cx - 41}" y="${cy - 6}" width="15" height="12" style="fill:#334155"/><rect x="${cx + 27}" y="${cy - 6}" width="15" height="12" style="fill:#334155"/>
+    <path d="M${cx - 41} ${cy} L${cx - 60} ${cy} L${cx - 60} 300 L${cx - 16} 300" class="st1" style="stroke-width:2"/><path d="M${cx + 42} ${cy} L${cx + 60} ${cy} L${cx + 60} 300 L${cx + 16} 300" class="st1" style="stroke-width:2"/>
+    <line class="st1" x1="${cx - 16}" y1="288" x2="${cx - 16}" y2="312" style="stroke-width:6"/><line class="st1" x1="${cx + 16}" y1="280" x2="${cx + 16}" y2="320"/>
+    <text class="tx sm" x="${cx - 30}" y="324" text-anchor="middle">−</text><text class="tx sm" x="${cx + 30}" y="324" text-anchor="middle">+</text></g>
+</svg>`;
+};
 
 })();

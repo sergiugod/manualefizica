@@ -1,4 +1,4 @@
-/* Resurse externe pentru fiecare temă din capitolele I, II și III.
+/* Resurse externe pentru fiecare temă din capitolele I – IV.
    video  – lecții video de pe educatieonline.md (teoria): [titlu, pagina, id YouTube]
    phet   – simulări PhET (se deschid într-o filă nouă)
    fisa   – fișa interactivă de pe educatieinteractiva.md
@@ -354,6 +354,77 @@
         ["reflectie", "alegere-multipla", "Răspunde corect la întrebări (test)", EI + "alegere-multipla/12425"],
         ["reflectie", "millionar", "Joc „Milionarul”: tot capitolul", EI + "millionar/11124"]
       ]
+    },
+    "4-1": {
+      video: [["Câmpul magnetic al curentului electric. Regula mâinii drepte", EI + "fisa-interactiva/605", "Mmh4rH9k47w"]],
+      phet: [
+        ["Magnet și busolă", PH + "en/simulations/magnet-and-compass", "Mută magnetul și busola, pornește afișarea liniilor de câmp și urmărește acul busolei."],
+        ["Magneți și electromagneți", PH + "en/simulations/magnets-and-electromagnets", "Compară câmpul unui magnet bară cu cel al unei bobine parcurse de curent; schimbă sensul curentului."]
+      ],
+      fise: [
+        ["Câmpul magnetic. Câmpul magnetic al magnetului permanent", EI + "fisa-interactiva/604"],
+        ["Câmpul magnetic al curentului electric. Regula mâinii drepte", EI + "fisa-interactiva/605"]
+      ],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere: magnetul permanent", EI + "text-lacunar/12906"],
+        ["sens", "video-interactiv", "Privește filmulețul și răspunde la întrebări: câmpul magnetic", EI + "video-interactiv/10018"],
+        ["sens", "text-liber", "Completează spațiile libere: câmpul magnetic al curentului", EI + "text-liber/8539"],
+        ["reflectie", "aranjeaza-cuvinte", "Aranjează cuvintele în afirmații adevărate", EI + "aranjeaza-cuvinte/3683"],
+        ["reflectie", "millionar", "Joc „Milionarul”: câmpul magnetic al curentului", EI + "millionar/11056"]
+      ]
+    },
+    "4-2": {
+      video: [],
+      phet: [["Magneți și electromagneți", PH + "en/simulations/magnets-and-electromagnets", "Schimbă tensiunea bateriei și numărul de spire și măsoară cu sonda cum se schimbă câmpul electromagnetului."]],
+      fise: [
+        ["Electromagneți. Aplicații", EI + "fisa-interactiva/606"],
+        ["Forța electromagnetului: curentul, spirele și miezul", EI + "fisa-interactiva/607"]
+      ],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere: electromagneții", EI + "text-lacunar/12914"],
+        ["sens", "potriveste-perechi", "Găsește perechea potrivită: electromagneții", EI + "potriveste-perechi/13376"],
+        ["sens", "video-interactiv", "Privește filmulețul și răspunde: forța electromagnetului (1)", EI + "video-interactiv/10040"],
+        ["sens", "video-interactiv", "Privește filmulețul și răspunde: forța electromagnetului (2)", EI + "video-interactiv/10041"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: electromagnetul", EI + "adevarat-fals/8495"],
+        ["reflectie", "cursa-cai", "Cursa: răspunde corect și câștigă", EI + "cursa-cai/10762"]
+      ]
+    },
+    "4-3": {
+      video: [
+        ["Forța electromagnetică. Regula mâinii stângi", EI + "fisa-interactiva/609", "3j74hDy3-Mk"],
+        ["Forța electromagnetică. Rezolvarea problemelor", EI + "fisa-interactiva/610", "uQZfj_zclY8"]
+      ],
+      phet: [],
+      fise: [
+        ["Inducția magnetică", EI + "fisa-interactiva/608"],
+        ["Forța electromagnetică. Regula mâinii stângi", EI + "fisa-interactiva/609"],
+        ["Rezolvarea problemelor. Forța electromagnetică", EI + "fisa-interactiva/610"]
+      ],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează propozițiile: forța electromagnetică", EI + "text-lacunar/12925"],
+        ["sens", "potriveste-perechi", "Găsește perechea potrivită: inducția magnetică", EI + "potriveste-perechi/13380"],
+        ["sens", "video-interactiv", "Privește filmulețul și răspunde: regula mâinii stângi", EI + "video-interactiv/10042"],
+        ["sens", "potrivire-text-imagine", "Determină polii magneților după sensul forței", EI + "potrivire-text-imagine/9543"],
+        ["sens", "ordine-simpla", "Ordonează pașii rezolvării unei probleme", EI + "ordine-simpla/8575"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: inducția magnetică", EI + "adevarat-fals/8473"],
+        ["reflectie", "memoreaza-perechi", "Găsește perechea potrivită: forța electromagnetică", EI + "memoreaza-perechi/8411"]
+      ]
+    },
+    "4-4": {
+      video: [["Motoare electrice", EI + "fisa-interactiva/611", "vskL6QVbSUc"]],
+      phet: [],
+      fise: [["Aplicații: motorul electric", EI + "fisa-interactiva/611"]],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere: motorul electric", EI + "text-lacunar/12942"],
+        ["sens", "potrivire-text-imagine", "Indică părțile celui mai simplu motor electric", EI + "potrivire-text-imagine/9513"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: motorul electric", EI + "adevarat-fals/8496"]
+      ]
+    },
+    "c4": {
+      video: [["Fenomene electromagnetice. Generalizare și sistematizare", EI + "fisa-interactiva/612", "3CBJ59K9bcA"]],
+      phet: [],
+      fise: [["Sistematizare și generalizare. Efectul magnetic al curentului electric", EI + "fisa-interactiva/612"]],
+      jocuri: [["reflectie", "potriveste-perechi", "Alege perechea potrivită: tot capitolul", EI + "potriveste-perechi/13403"]]
     }
   };
 })();

@@ -1,0 +1,765 @@
+/* Capitolul IV. Electrostatica (clasa a XI-a, profil real și profil umanist)
+   Text, întrebări și probleme originale, redactate pe baza informației din manual (M. Marinciuc, S. Rusu, 2020).
+   Marcajul profilului: real: true pe o temă, un bloc, o întrebare sau o problemă înseamnă „doar pentru profilul real”
+   (în manual: *). Temele 4.8–4.10 sunt de extindere (e).
+   Tipuri de blocuri: p, def, ret, ist, exp, ext, fig, fbox, stop, sim, marimi, exemplu, concepte.
+   Tipuri de întrebări: unic, mult, af, comp, pot. Problemele: cer = { l: eticheta, u: unitatea, v: valoarea, tol: toleranța relativă }. */
+(() => {
+const T = window.MANUAL.teme, P = window.MANUAL.pagini, IX = window.IX, q = IX.q, fr = IX.fr, rad = IX.rad;
+const p10 = (e) => `·10<sup>${e < 0 ? "−" + -e : e}</sup>`;                 // ·10ⁿ
+const s = (m, e, u) => `${String(m).replace(",", ".")}${p10(e)}${u ? "&nbsp;" + u : ""}`;             // 8,85·10⁻¹² F/m
+const U = (e, u) => `${p10(e)} ${u}`;                                        // unitatea unui răspuns cu putere
+const KC = s("9", 9, "N·m²/C²"), EL = s("1.6", -19, "C"), EPS = s("8.85", -12, "F/m"), MEL = s("9.1", -31, "kg"), MPR = s("1.67", -27, "kg");
+const pa = (x) => `(${x})<sup>2</sup>`;
+const sb = (a, b) => `<i>${a}</i><sub>${b}</sub>`;
+
+/* ===================== 4.1 ===================== */
+T["4-1"] = {
+  intro: "Lightning, the spark that jumps when you touch a door handle after walking on a carpet, the dust that sticks to a screen: they all have the same cause, electric charges. You will review what electric charge is, learn why it is neither created nor destroyed and how to calculate the force with which two charges interact.",
+  invata: [
+    { t: "p", h: `Ordinary bodies are neutral: they have as many electrons as protons. By friction, by contact or by induction, electrons can move from one body to another. The body that has <b>gained</b> electrons acquires a <b>negative</b> charge, and the body that has <b>lost</b> electrons acquires a <b>positive</b> charge. This process is called <span class="gl" data-d="The process by which a body acquires an electric charge.">electrification</span>.` },
+    { t: "def", titlu: "Electric charge", h: `<p><b>Electric charge</b> ${q("q")} is the physical quantity that describes the property of particles and bodies to interact electrically. Its SI unit is the <b>coulomb</b> (C).</p><p>Charge is <b>discrete</b>: any charge is a whole multiple of the <b>elementary charge</b> ${q("e")} = ${EL}, the charge of the proton (positive) or of the electron (negative).</p>` },
+    { t: "fbox", titlu: "of a body's charge", f: `${q("q")} = ${q("Ne")} · ${q("e")}`, q: ["q", "Ne", "e"], forme: { Ne: `${q("Ne")} = ${fr(`|${q("q")}|`, q("e"))}` }, nota: `${q("Ne")} is the number of electrons gained or lost by the body.` },
+    { t: "p", h: `When we electrify a body, we do not "make" charge: we move it from one body to another. An ebonite rod rubbed with fur acquires a negative charge, and the fur acquires a positive charge of exactly the same magnitude. A system of bodies is called <span class="gl" data-d="A system that no charged particles enter or leave.">electrically isolated</span> if no charged particles enter or leave it.` },
+    { t: "def", titlu: "Law of conservation of electric charge", h: `<p>In an electrically isolated system <b>the algebraic sum of the charges remains constant</b>, whatever processes take place inside the system:</p><p style="text-align:center">${q("q1")} + ${q("q2")} + … + ${sb("q", "n")} = const.</p>` },
+    { t: "sim", nume: "contact" },
+    { t: "stop", q: "Two identical metal spheres have charges of +8&nbsp;nC and −2&nbsp;nC. What charge does each have after we touch them together and separate them?",
+      opt: ["+5&nbsp;nC", "+3&nbsp;nC", "+6&nbsp;nC", "−3&nbsp;nC"], c: 1,
+      ex: "The sum of the charges is conserved: +8 − 2 = +6&nbsp;nC. The spheres are identical, so the charge is shared equally: +3&nbsp;nC each.",
+      indiciu: "Add the charges with their signs and divide the sum by two." },
+    { t: "fig", id: "sarcini", cap: "Interaction of electric charges.",
+      pts: [
+        { x: 25, y: 48, t: "Same sign", d: "Two positive or two negative charges repel each other: each force points away from the other charge.", k: ["resp"] },
+        { x: 75, y: 56, t: "Opposite signs", d: "A positive and a negative charge attract each other: the forces point towards each other, are equal in magnitude and act on different bodies.", k: ["atr"] }
+      ] },
+    { t: "def", titlu: "Coulomb's law", h: `<p>Two <b>point</b> charges at rest interact with a force directly proportional to the product of the magnitudes of the charges and inversely proportional to the square of the distance between them. The force acts along the line joining the charges.</p><p>A charge is a point charge if the size of the body is small compared with the distance to the other charged bodies.</p>` },
+    { t: "fbox", titlu: "of Coulomb's law", f: `${q("F")} = ${q("kc")} · ${fr(`|${q("q1")}| · |${q("q2")}|`, `${q("epsr")} · ${q("r")}<sup>2</sup>`)}`, q: ["F", "kc", "q1", "q2", "epsr", "r"],
+      forme: { r: `${q("r")} = ${rad(fr(`${q("kc")} · |${q("q1")}| · |${q("q2")}|`, `${q("epsr")} · ${q("F")}`))}`, q1: `|${q("q1")}| = ${fr(`${q("epsr")} · ${q("F")} · ${q("r")}<sup>2</sup>`, `${q("kc")} · |${q("q2")}|`)}` },
+      nota: `${q("kc")} = ${fr("1", `4π${q("eps0")}`)} = ${KC}, where ${q("eps0")} = ${EPS} is the electric constant. In vacuum and, in practice, in air ${q("epsr")} = 1.` },
+    { t: "p", h: `<b>The relative permittivity</b> ${q("epsr")} shows how many times smaller the force between charges is in a medium than in vacuum: ${q("epsr")} = ${fr(q("F0"), q("F"))}. For petroleum ${q("epsr")} ≈ 2.1, for glass 6–10, for water 81.` },
+    { t: "sim", nume: "coulomb" },
+    { t: "p", h: `If several charges act on a charge, each acts on it as if the others did not exist. The resultant force is the <b>vector sum</b> of the forces: ${q("F")} = ${sb("F", "1")} + ${sb("F", "2")} + … This is the <b>superposition principle</b> for forces.` },
+    { t: "fig", id: "suprapunere", cap: "The resultant force is found with the parallelogram rule.",
+      pts: [
+        { x: 19.4, y: 78, t: `Positive charge ${q("q1")}`, d: "It repels the positive charge q₀, so the force F₁ points from q₁ towards q₀ and beyond.", k: ["q1", "f1"] },
+        { x: 80.6, y: 78, t: `Negative charge ${q("q2")}`, d: "It attracts the positive charge q₀, so the force F₂ points from q₀ towards q₂.", k: ["q2", "f2"] },
+        { x: 50, y: 32, t: `Charge ${q("q0")}`, d: "Both forces act at the point where this charge is.", k: ["q0"] },
+        { x: 71.4, y: 32, t: "Resultant", d: "It is the diagonal of the parallelogram built on the vectors F₁ and F₂. Here the charges q₁ and q₂ have equal magnitudes and are at the same distance from q₀, so the resultant is parallel to the line q₁q₂.", k: ["rez"] }
+      ] },
+    { t: "exemplu", enunt: "On a straight line there is a charge q₁ = +4&nbsp;nC, 10&nbsp;cm from it a charge q₂ = −2&nbsp;nC, and another 10&nbsp;cm further, beyond q₂, a charge q₀ = +1&nbsp;nC. Find the resultant force on the charge q₀ (in vacuum).",
+      seDa: [`${q("q1")} = +4&nbsp;nC`, `${q("q2")} = −2&nbsp;nC`, `${q("q0")} = +1&nbsp;nC`, `${sb("r", "1")} = 20&nbsp;cm; ${sb("r", "2")} = 10&nbsp;cm`], si: [`${q("q1")} = ${s("4", -9, "C")}; |${q("q2")}| = ${s("2", -9, "C")}; ${q("q0")} = ${s("1", -9, "C")}`, `${sb("r", "1")} = 0.2&nbsp;m; ${sb("r", "2")} = 0.1&nbsp;m`],
+      pasi: [`${sb("F", "1")} = ${q("kc")}${fr(`${q("q1")}${q("q0")}`, `${sb("r", "1")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`4${p10(-9)} × 1${p10(-9)}`, "0.2<sup>2</sup>")}&nbsp;N = ${s("9", -7, "N")}, repulsion: pointing from A towards C`,
+        `${sb("F", "2")} = ${q("kc")}${fr(`|${q("q2")}|${q("q0")}`, `${sb("r", "2")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`2${p10(-9)} × 1${p10(-9)}`, "0.1<sup>2</sup>")}&nbsp;N = ${s("1.8", -6, "N")}, attraction: pointing from C towards B`,
+        `The forces point in opposite directions: ${q("F")} = ${sb("F", "2")} − ${sb("F", "1")} = ${s("1.8", -6, "N")} − ${s("0.9", -6, "N")} = ${s("9", -7, "N")}`], r: `${q("F")} = ${s("9", -7, "N")}, pointing towards the charge q₂` },
+    { t: "ist", titlu: "Charles-Augustin de Coulomb (1736–1806)", h: "French engineer and physicist. In 1785, with a torsion balance he built himself, he measured the forces between electrified balls and established the law that bears his name. The unit of electric charge is called the coulomb in his honour." },
+    { t: "ext", titlu: "For the curious", h: `In the hydrogen atom the electron is about ${s("5.3", -11, "m")} from the proton. The electric force between them is about ${s("8", -8, "N")}, about 10<sup>39</sup> times greater than their gravitational attraction. That is why electric forces hold atoms and molecules together, while gravitational forces dominate only in the world of celestial bodies, which are practically neutral.` },
+    { t: "ret", titlu: "Remember", h: `<p>Charge is discrete: ${q("q")} = ${q("Ne")}${q("e")}, with ${q("e")} = ${EL}. In an isolated system the algebraic sum of the charges is constant.</p><p>Coulomb's law: ${q("F")} = ${q("kc")}${fr(`|${q("q1")}||${q("q2")}|`, `${q("epsr")}${q("r")}<sup>2</sup>`)}. The forces of several charges add as vectors.</p>` },
+    { t: "marimi", lista: ["q", "Ne", "e", "F", "q1", "q2", "kc", "eps0", "epsr", "r"] },
+    { t: "concepte", lista: ["electric charge", "elementary charge", "electrification", "electrically isolated system", "law of conservation of electric charge", "Coulomb's law", "point charge", "relative permittivity", "superposition principle"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "A neutral body has lost 1000 electrons. What charge does it have now?", opt: ["Negative", "Positive", "It stays neutral", "It cannot be said"], c: 1, ex: "It has more protons than electrons left, so its charge is positive: +1000e." },
+    { id: "q2", tip: "af", text: "When an ebonite rod is rubbed with fur, new electric charges are created.", c: false, ex: "False. Electrons move from the fur to the rod; the sum of the charges stays zero." },
+    { id: "q3", tip: "unic", text: "Which of the charges below can a body not have?", opt: [s("3.2", -19, "C"), s("8", -19, "C"), s("2.4", -19, "C"), s("4.8", -19, "C")], c: 2, ex: `2.4${p10(-19)} C : 1.6${p10(-19)} C = 1.5, which is not a whole number.` },
+    { id: "q4", tip: "unic", text: "The distance between two point charges has increased 3 times. How has the force between them changed?", opt: ["It has decreased 3 times", "It has decreased 9 times", "It has increased 9 times", "It has not changed"], c: 1, ex: "The force is inversely proportional to the square of the distance: 3² = 9." },
+    { id: "q5", tip: "mult", text: "What does the magnitude of the force between two point charges depend on?", opt: ["On the magnitudes of the charges", "On the distance between them", "On the medium they are in", "On the masses of the bodies"], c: [0, 1, 2], ex: "F = k|q₁||q₂|/(εr r²); mass does not appear in the formula." },
+    { id: "q6", tip: "comp", text: `The constant in Coulomb's law in SI units: ${q("kc")} = ___ ${p10(9)} N·m²/C².`, num: true, c: [9], ex: `${q("kc")} = ${KC}.` },
+    { id: "q7", tip: "unic", text: "Two charges were placed in petroleum (εr = 2.1) at the same distance. How has the force between them changed?", opt: ["It has increased 2.1 times", "It has decreased 2.1 times", "It has decreased 4.41 times", "It has not changed"], c: 1, ex: "In a medium the force is εr times smaller than in vacuum." },
+    { id: "q8", tip: "af", text: "Two forces equal in magnitude and opposite in direction act on a charge. The resultant force is zero.", c: true, ex: "True. Forces add as vectors, and two equal and opposite vectors sum to zero." },
+    { id: "q9", tip: "pot", text: "Match each quantity with its SI unit.", st: ["Electric charge", "Electric constant ε₀", "Relative permittivity εr", "Force of interaction"], dr: ["N", "C", "dimensionless quantity", "F/m"], c: [1, 3, 2, 0], ex: "[q] = C; [ε₀] = F/m = C²/(N·m²); εr has no unit; [F] = N." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: `An oil drop has a charge of −4.8&nbsp;nC. How many extra electrons does the drop have?`,
+      cer: [{ l: q("Ne"), u: U(10, ""), v: 3 }], indiciu: "Divide the magnitude of the charge by the elementary charge.",
+      rez: { seDa: [`${q("q")} = −4.8&nbsp;nC`, `${q("e")} = ${EL}`], si: [`|${q("q")}| = ${s("4.8", -9, "C")}`], pasi: [`${q("Ne")} = ${fr(`|${q("q")}|`, q("e"))} = ${fr(`4.8${p10(-9)}&nbsp;C`, `1.6${p10(-19)}&nbsp;C`)} = ${s("3", 10)}`], r: `${q("Ne")} = ${s("3", 10)} electrons` } },
+    { id: "p2", nivel: 1, text: "Two point charges of 4&nbsp;nC and 6&nbsp;nC are in vacuum 3&nbsp;cm apart. Find the force between them.",
+      cer: [{ l: q("F"), u: U(-4, "N"), v: 2.4 }], indiciu: "Convert nanocoulombs to coulombs and centimetres to metres.",
+      rez: { seDa: [`${q("q1")} = 4&nbsp;nC`, `${q("q2")} = 6&nbsp;nC`, `${q("r")} = 3&nbsp;cm`], si: [`${q("q1")} = ${s("4", -9, "C")}`, `${q("q2")} = ${s("6", -9, "C")}`, `${q("r")} = ${s("3", -2, "m")}`], pasi: [`${q("F")} = ${q("kc")}${fr(`|${q("q1")}||${q("q2")}|`, `${q("r")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`4${p10(-9)} × 6${p10(-9)}`, pa(`3${p10(-2)}`))}&nbsp;N = ${s("2.4", -4, "N")}`], r: `${q("F")} = ${s("2.4", -4, "N")}` } },
+    { id: "p3", nivel: 2, text: "Two identical metal balls with charges of +7.2&nbsp;μC and −4.8&nbsp;μC are brought into contact and then separated. What charge does each ball have after contact, and how many electrons have moved from one ball to the other?",
+      cer: [{ l: `${q("q")}′`, u: U(-6, "C"), v: 1.2 }, { l: q("Ne"), u: U(13, ""), v: 3.75 }], indiciu: "The sum of the charges is conserved and shared equally. Electrons moved onto the positive ball and reduced its charge.",
+      rez: { seDa: [`${q("q1")} = +7.2&nbsp;μC`, `${q("q2")} = −4.8&nbsp;μC`], si: [`${q("q1")} = ${s("7.2", -6, "C")}; ${q("q2")} = −${s("4.8", -6, "C")}`], pasi: [`${q("q")}′ = ${fr(`${q("q1")} + ${q("q2")}`, "2")} = ${fr("7.2 − 4.8", "2")}&nbsp;μC = +1.2&nbsp;μC`, `The charge of the first ball fell by 7.2 − 1.2 = 6&nbsp;μC, so it gained electrons: ${q("Ne")} = ${fr(`6${p10(-6)}&nbsp;C`, `1.6${p10(-19)}&nbsp;C`)} = ${s("3.75", 13)}`], r: `${q("q")}′ = +1.2&nbsp;μC; ${q("Ne")} = ${s("3.75", 13)}` } },
+    { id: "p4", nivel: 2, text: "Two charges interact in water (εr = 81) at a distance of 3&nbsp;cm. At what distance must they be in vacuum for the force to be the same?",
+      cer: [{ l: sb("r", "0"), u: "m", v: 0.27 }], indiciu: "Set the two expressions for the force equal: εr r² = r₀².",
+      rez: { seDa: [`${q("r")} = 3&nbsp;cm`, `${q("epsr")} = 81`], si: [`${q("r")} = 0.03&nbsp;m`], pasi: [`${q("kc")}${fr(`|${q("q1")}||${q("q2")}|`, `${q("epsr")}${q("r")}<sup>2</sup>`)} = ${q("kc")}${fr(`|${q("q1")}||${q("q2")}|`, `${sb("r", "0")}<sup>2</sup>`)} ⇒ ${sb("r", "0")} = ${q("r")}${rad(q("epsr"))}`, `${sb("r", "0")} = 0.03&nbsp;m × ${rad("81")} = 0.03&nbsp;m × 9 = 0.27&nbsp;m`], r: `${sb("r", "0")} = 0.27&nbsp;m = 27&nbsp;cm` } },
+    { id: "p5", nivel: 2, text: "Two point charges interact with a force of 1.2&nbsp;mN. One of the charges was increased 5 times and the distance between them was increased 2 times. What is the new force?",
+      cer: [{ l: `${q("F")}′`, u: U(-3, "N"), v: 1.5 }], indiciu: "The force increases 5 times because of the charge and decreases 2² = 4 times because of the distance.",
+      rez: { seDa: [`${q("F")} = 1.2&nbsp;mN`, `${q("q1")}′ = 5${q("q1")}`, `${q("r")}′ = 2${q("r")}`], si: [`${q("F")} = ${s("1.2", -3, "N")}`], pasi: [`${q("F")}′ = ${q("kc")}${fr(`5|${q("q1")}||${q("q2")}|`, `(2${q("r")})<sup>2</sup>`)} = ${fr("5", "4")}${q("F")}`, `${q("F")}′ = 1.25 × 1.2&nbsp;mN = 1.5&nbsp;mN`], r: `${q("F")}′ = ${s("1.5", -3, "N")}` } },
+    { id: "p6", nivel: 3, text: "The charge q₁ = +4&nbsp;nC is at point A, the charge q₂ = −2&nbsp;nC at point B, 10&nbsp;cm from A, and the charge q₀ = +1&nbsp;nC at point C, on the extension of segment AB, 10&nbsp;cm from B. Find the magnitude of the resultant force on the charge q₀ and say which point it points towards.",
+      cer: [{ l: q("F"), u: U(-7, "N"), v: 9 }], indiciu: "Calculate the two forces separately; they lie on the same line but point in opposite directions.",
+      rez: { seDa: [`${q("q1")} = +4&nbsp;nC; ${q("q2")} = −2&nbsp;nC; ${q("q0")} = +1&nbsp;nC`, "AC = 20&nbsp;cm; BC = 10&nbsp;cm"], si: ["AC = 0.2&nbsp;m; BC = 0.1&nbsp;m"], pasi: [`${sb("F", "1")} = 9${p10(9)} × ${fr(`4${p10(-9)} × ${p10(-9).slice(1)}`, "0.2<sup>2</sup>")}&nbsp;N = ${s("9", -7, "N")} (repulsion, away from A)`, `${sb("F", "2")} = 9${p10(9)} × ${fr(`2${p10(-9)} × ${p10(-9).slice(1)}`, "0.1<sup>2</sup>")}&nbsp;N = ${s("1.8", -6, "N")} (attraction, towards B)`, `${q("F")} = ${sb("F", "2")} − ${sb("F", "1")} = ${s("9", -7, "N")}`], r: `${q("F")} = ${s("9", -7, "N")}, pointing towards point B` } }
+  ]
+};
+
+/* ===================== 4.2 ===================== */
+T["4-2"] = {
+  intro: "Two charges attract or repel each other without touching, even in vacuum. You will learn what carries this interaction, how we describe the electrostatic field at a point and how we draw it with field lines.",
+  invata: [
+    { t: "p", h: `The interaction of charges is carried by the <span class="gl" data-d="The form of matter through which electric charges at rest interact.">electrostatic field</span>. Every electric charge creates an electric field around it, and this field acts on any other charge brought into it. The field of charges at rest does not change with time and is called <b>electrostatic</b>.` },
+    { t: "p", h: `To study the field, we bring a <b>test charge</b> ${q("q0")}: a positive charge so small that it does not change the field being studied. Experiment shows that the force on it is proportional to ${q("q0")}. Their ratio does not depend on the test charge, only on the field and the chosen point.` },
+    { t: "def", titlu: "Electrostatic field strength", h: `<p>The <b>field strength</b> ${q("E")} at a point is the vector physical quantity equal to the ratio of the force on a positive test charge placed at that point to this charge.</p><p>The vector ${q("E")} has the direction of the force on a <b>positive</b> charge. SI unit: N/C, equal to V/m.</p>` },
+    { t: "fbox", titlu: "of the field strength", f: `${q("E")} = ${fr(q("F"), q("q0"))}`, q: ["E", "F", "q0"], forme: { F: `${q("F")} = ${q("q0")} · ${q("E")}` }, nota: "On a negative charge the force acts opposite to the vector E." },
+    { t: "fbox", titlu: "of the field of a point charge", f: `${q("E")} = ${q("kc")} · ${fr(`|${q("Q")}|`, `${q("epsr")} · ${q("r")}<sup>2</sup>`)}`, q: ["E", "kc", "Q", "epsr", "r"], forme: { r: `${q("r")} = ${rad(fr(`${q("kc")}|${q("Q")}|`, `${q("epsr")}${q("E")}`))}` } },
+    { t: "fig", id: "intensitate", cap: "Direction of the field strength vector.",
+      pts: [
+        { x: 12.5, y: 52, t: "Positive charge", d: "It creates a field whose E vectors point away from it.", k: ["poz"] },
+        { x: 32, y: 44, t: "Point A", d: "This is where we would bring the positive test charge; it would be repelled by +Q, so E points away from the charge.", k: ["a", "ea"] },
+        { x: 87.5, y: 52, t: "Negative charge", d: "It creates a field whose E vectors point towards it: the positive test charge is attracted.", k: ["neg", "b"] }
+      ] },
+    { t: "stop", q: "The distance from a point charge to a point has increased 2 times. How has the field strength at that point changed?",
+      opt: ["It has decreased 2 times", "It has decreased 4 times", "It has increased 4 times", "It has not changed"], c: 1,
+      ex: "E = k|Q|/(εr r²): the field strength is inversely proportional to the square of the distance.", indiciu: "In the formula the distance is squared, in the denominator." },
+    { t: "def", titlu: "Superposition principle for fields", h: `<p>The strength of the field created by several charges at a point equals the <b>vector sum</b> of the field strengths created by each charge at that point: ${q("E")} = ${sb("E", "1")} + ${sb("E", "2")} + … + ${sb("E", "n")}.</p>` },
+    { t: "p", h: `The field is drawn with <b>field lines</b>: curves to which the vector ${q("E")} is tangent at every point. The lines start on positive charges and end on negative ones (or at infinity), they do not cross, and where they are denser the field is stronger.` },
+    { t: "fig", id: "campE", cap: "Electrostatic field lines for several charge distributions.",
+      pts: [
+        { x: 11.8, y: 50, t: "A positive charge", d: "The lines are radial and leave the charge.", k: ["p"] },
+        { x: 35.4, y: 50, t: "A negative charge", d: "The lines are radial and enter the charge.", k: ["n"] },
+        { x: 62.5, y: 50, t: "Two charges of opposite sign", d: "The lines leave the positive charge and end on the negative one.", k: ["d"] },
+        { x: 88.9, y: 50, t: "Two oppositely charged plates", d: "Between them the lines are parallel and equally spaced: the field is uniform, E has the same value and direction at every point.", k: ["pl"] }
+      ] },
+    { t: "sim", nume: "campE" },
+    { t: "p", h: `<b>The uniform field.</b> Between two parallel plates carrying equal charges of opposite sign, far from their edges, the field has the same strength and direction at every point. Such a field is called <span class="gl" data-d="A field in which the field strength vector is the same at every point.">uniform</span>; its lines are equally spaced parallel straight lines.` },
+    { t: "p", h: `<b>The analogy with the gravitational field.</b> <table class="tab"><tr><th></th><th>Gravitational field</th><th>Electrostatic field</th></tr><tr><td>Source</td><td>mass ${q("M")}</td><td>charge ${q("Q")}</td></tr><tr><td>Field strength</td><td>Γ = F/m</td><td>E = F/q₀</td></tr><tr><td>Point body</td><td>Γ = γM/r²</td><td>E = k|Q|/r²</td></tr><tr><td>Interaction</td><td>attraction only</td><td>attraction and repulsion</td></tr></table>` },
+    { t: "exemplu", enunt: "Two point charges of +7.2&nbsp;nC and −5&nbsp;nC are in air 8&nbsp;cm apart. At which point of the line joining them is the field strength zero?",
+      seDa: [`${q("q1")} = +7.2&nbsp;nC`, `${q("q2")} = −5&nbsp;nC`, "AB = 8&nbsp;cm"], si: ["AB = 0.08&nbsp;m"],
+      pasi: ["Between the charges the fields point the same way (from + to −), so they cannot cancel. They cancel outside the segment, closer to the charge of smaller magnitude, that is, beyond the −5&nbsp;nC charge.",
+        `Let ${q("r")} be the distance from −5&nbsp;nC: ${q("kc")}${fr("7.2", `(0.08 + ${q("r")})<sup>2</sup>`)} = ${q("kc")}${fr("5", `${q("r")}<sup>2</sup>`)} ⇒ ${fr(`0.08 + ${q("r")}`, q("r"))} = ${rad("1.44")} = 1.2`,
+        `0.08 + ${q("r")} = 1.2${q("r")} ⇒ ${q("r")} = ${fr("0.08", "0.2")}&nbsp;m = 0.4&nbsp;m`], r: "40&nbsp;cm from the −5&nbsp;nC charge, on the side opposite the +7.2&nbsp;nC charge" },
+    { t: "ret", titlu: "Remember", h: `<p>${q("E")} = ${fr(q("F"), q("q0"))}, in N/C (V/m); ${q("F")} = ${q("q0")}${q("E")}. Point charge: ${q("E")} = ${q("kc")}${fr(`|${q("Q")}|`, `${q("epsr")}${q("r")}<sup>2</sup>`)}.</p><p>The vector E leaves positive charges and enters negative ones. The fields of several charges add as vectors. Between oppositely charged plates the field is uniform.</p>` },
+    { t: "marimi", lista: ["E", "F", "q0", "Q", "kc", "epsr", "r"] },
+    { t: "concepte", lista: ["electrostatic field", "test charge", "field strength", "field lines", "uniform field", "superposition principle for fields"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "Which way does the field strength vector of a negative charge point?", opt: ["Away from the charge", "Towards the charge", "Perpendicular to a line through the charge", "It depends on the test charge"], c: 1, ex: "The positive test charge is attracted by the negative charge, so E points towards it." },
+    { id: "q2", tip: "af", text: "The field strength at a point depends on the size of the test charge brought to that point.", c: false, ex: "False. The force is proportional to q₀, and the ratio F/q₀ depends only on the field." },
+    { id: "q3", tip: "unic", text: "An electron in a uniform electric field pointing vertically upwards feels a force pointing:", opt: ["vertically upwards", "vertically downwards", "horizontally", "the force is zero"], c: 1, ex: "The electron's charge is negative, so the force F = qE points opposite to E." },
+    { id: "q4", tip: "mult", text: "Which statements about electrostatic field lines are true?", opt: ["They start on positive charges", "They can cross", "They are denser where the field is stronger", "In a uniform field they are parallel straight lines"], c: [0, 2, 3], ex: "The lines do not cross: at a point E has only one direction." },
+    { id: "q5", tip: "comp", text: "The unit of electric field strength, N/C, is equal to ___ /m.", c: ["V"], ex: "1 N/C = 1 V/m." },
+    { id: "q6", tip: "unic", text: "The charge creating the field was increased 3 times. How has the field strength at a given point changed?", opt: ["It has increased 3 times", "It has increased 9 times", "It has decreased 3 times", "It has not changed"], c: 0, ex: "E is directly proportional to |Q|." },
+    { id: "q7", tip: "af", text: "At the midpoint of the segment joining two equal charges of the same sign, the field strength is zero.", c: true, ex: "True. The vectors have equal magnitudes and opposite directions." },
+    { id: "q8", tip: "unic", text: "What is a uniform field?", opt: ["The field of a point charge", "A field with the same vector E at every point", "A field without lines", "The field inside a charge"], c: 1, ex: "Its lines are parallel straight lines equally spaced from one another." },
+    { id: "q9", tip: "pot", text: "Match each gravitational quantity with its electric counterpart.", st: ["Mass M", "Field strength Γ = F/m", "Constant γ", "Force of universal gravitation"], dr: ["Coulomb force", "Charge Q", "Constant k", "Field strength E = F/q₀"], c: [1, 3, 2, 0], ex: "The formulas have the same form; the difference is that charges can also repel." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: "A charge of 1.5&nbsp;μC at a point in a field feels a force of 6&nbsp;mN. Find the field strength at this point and the force that would act at the same point on a charge of 3.5&nbsp;μC.",
+      cer: [{ l: q("E"), u: "N/C", v: 4000 }, { l: `${q("F")}′`, u: U(-3, "N"), v: 14 }], indiciu: "E = F/q, then F′ = q′E.",
+      rez: { seDa: [`${q("q")} = 1.5&nbsp;μC`, `${q("F")} = 6&nbsp;mN`, `${q("q")}′ = 3.5&nbsp;μC`], si: [`${q("q")} = ${s("1.5", -6, "C")}; ${q("F")} = ${s("6", -3, "N")}; ${q("q")}′ = ${s("3.5", -6, "C")}`], pasi: [`${q("E")} = ${fr(q("F"), q("q"))} = ${fr(`6${p10(-3)}&nbsp;N`, `1.5${p10(-6)}&nbsp;C`)} = 4000&nbsp;N/C`, `${q("F")}′ = ${q("q")}′${q("E")} = 3.5${p10(-6)} × 4000&nbsp;N = ${s("1.4", -2, "N")}`], r: `${q("E")} = 4000&nbsp;N/C; ${q("F")}′ = 14&nbsp;mN` } },
+    { id: "p2", nivel: 1, text: "Find the strength of the field created in vacuum by a point charge of 20&nbsp;nC at a distance of 30&nbsp;cm from it.",
+      cer: [{ l: q("E"), u: "N/C", v: 2000 }], indiciu: "Use the formula for the field of a point charge.",
+      rez: { seDa: [`${q("Q")} = 20&nbsp;nC`, `${q("r")} = 30&nbsp;cm`], si: [`${q("Q")} = ${s("2", -8, "C")}; ${q("r")} = 0.3&nbsp;m`], pasi: [`${q("E")} = ${q("kc")}${fr(`|${q("Q")}|`, `${q("r")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`2${p10(-8)}`, "0.3<sup>2</sup>")}&nbsp;N/C = 2000&nbsp;N/C`], r: `${q("E")} = 2000&nbsp;N/C` } },
+    { id: "p3", nivel: 2, text: "At a distance of 15&nbsp;cm from a point charge the field strength is 400&nbsp;N/C. What is the field strength 12&nbsp;cm from the charge?",
+      cer: [{ l: `${q("E")}′`, u: "N/C", v: 625 }], indiciu: "Take the ratio of the field strengths: E′/E = (r/r′)².",
+      rez: { seDa: [`${q("E")} = 400&nbsp;N/C`, `${q("r")} = 15&nbsp;cm`, `${q("r")}′ = 12&nbsp;cm`], si: ["the ratio of distances needs no conversion"], pasi: [`${fr(`${q("E")}′`, q("E"))} = ${fr(`${q("r")}<sup>2</sup>`, `${q("r")}′<sup>2</sup>`)} = ${pa(fr("15", "12"))} = 1.5625`, `${q("E")}′ = 400 × 1.5625&nbsp;N/C = 625&nbsp;N/C`], r: `${q("E")}′ = 625&nbsp;N/C` } },
+    { id: "p4", nivel: 2, text: `A water drop of mass ${s("2", -12, "kg")} floats in air in a uniform electric field pointing vertically upwards, of strength 140&nbsp;N/C. What charge does the drop have and how many electrons is it missing? (g = 9.8&nbsp;N/kg)`,
+      cer: [{ l: q("q"), u: U(-13, "C"), v: 1.4 }, { l: q("Ne"), u: U(5, ""), v: 8.75 }], indiciu: "The drop floats: the electric force balances its weight, qE = mg.",
+      rez: { seDa: [`${q("m")} = ${s("2", -12, "kg")}`, `${q("E")} = 140&nbsp;N/C`, "g = 9.8&nbsp;N/kg"], si: ["the data are in SI units"], pasi: ["The electric force points upwards, like E, so the drop's charge is positive.", `${q("q")}${q("E")} = ${q("m")}g ⇒ ${q("q")} = ${fr(`${q("m")}g`, q("E"))} = ${fr(`2${p10(-12)} × 9.8`, "140")}&nbsp;C = ${s("1.4", -13, "C")}`, `${q("Ne")} = ${fr(q("q"), q("e"))} = ${fr(`1.4${p10(-13)}`, `1.6${p10(-19)}`)} = ${s("8.75", 5)}`], r: `${q("q")} = +${s("1.4", -13, "C")}; missing ${s("8.75", 5)} electrons` } },
+    { id: "p5", nivel: 3, text: "Two point charges of +7.2&nbsp;nC and −5&nbsp;nC are in air 8&nbsp;cm apart. At what distance from the negative charge is the resultant field strength zero?",
+      cer: [{ l: q("r"), u: "m", v: 0.4 }], indiciu: "The point lies outside the segment, closer to the charge of smaller magnitude.",
+      rez: { seDa: [`${q("q1")} = 7.2&nbsp;nC`, `|${q("q2")}| = 5&nbsp;nC`, "d = 8&nbsp;cm"], si: ["d = 0.08&nbsp;m"], pasi: [`${fr("7.2", `(0.08 + ${q("r")})<sup>2</sup>`)} = ${fr("5", `${q("r")}<sup>2</sup>`)} ⇒ ${fr(`0.08 + ${q("r")}`, q("r"))} = 1.2`, `${q("r")} = ${fr("0.08", "0.2")}&nbsp;m = 0.4&nbsp;m`], r: `${q("r")} = 0.4&nbsp;m, on the side opposite the positive charge` } },
+    { id: "p6", nivel: 3, text: "Two vertices of an equilateral triangle of side 6&nbsp;cm carry the charges +20&nbsp;nC and −20&nbsp;nC. Find the field strength at the third vertex (in air).",
+      cer: [{ l: q("E"), u: U(4, "N/C"), v: 5 }], indiciu: "Each charge creates the same field strength; the vectors make an angle of 120° with each other.",
+      rez: { seDa: [`|${q("q1")}| = |${q("q2")}| = 20&nbsp;nC`, "a = 6&nbsp;cm"], si: [`|${q("q")}| = ${s("2", -8, "C")}; a = 0.06&nbsp;m`], pasi: [`${sb("E", "1")} = ${sb("E", "2")} = ${q("kc")}${fr(`|${q("q")}|`, "a<sup>2</sup>")} = 9${p10(9)} × ${fr(`2${p10(-8)}`, "0.06<sup>2</sup>")}&nbsp;N/C = ${s("5", 4, "N/C")}`, "The vector of the positive charge points away from it, that of the negative charge points towards it; the angle between them is 120°.", `${q("E")} = 2${sb("E", "1")}cos 60° = ${sb("E", "1")} = ${s("5", 4, "N/C")}, parallel to the side joining the charges, pointing from + to −`], r: `${q("E")} = ${s("5", 4, "N/C")}` } }
+  ]
+};
+
+/* ===================== 4.3 ===================== */
+T["4-3"] = {
+  intro: "The electric field sets the electrons in wires moving and accelerates particles in accelerators: it does work. You will learn what this work depends on, what electric potential and voltage are and how voltage is linked to field strength.",
+  invata: [
+    { t: "p", h: `Let us move the positive test charge ${q("q0")} in the uniform field between two plates from point 1 to point 2. A constant force ${q("F")} = ${q("q0")}${q("E")}, acts on it, and the work of this force depends only on the displacement ${q("d")} measured <b>along the field lines</b>: ${q("L")} = ${q("q0")}${q("E")}${q("d")}.` },
+    { t: "fig", id: "lucru", cap: "The work of the uniform field does not depend on the path.",
+      pts: [
+        { x: 9, y: 47, t: "The charged plates", d: "The left plate is positive and the right plate negative; between them the field is uniform.", k: ["placi"] },
+        { x: 20.6, y: 18, t: "The vector E", d: "The field lines point from the positive plate to the negative one.", k: ["e"] },
+        { x: 50.7, y: 58, t: "Two paths", d: "On the straight path and on the broken one the work is the same: on the part perpendicular to the lines the force does no work.", k: ["drum"] },
+        { x: 50.7, y: 92, t: "The displacement d", d: "It is the projection of the displacement onto the direction of the field lines. It appears in the formula L = q₀Ed.", k: ["d"] },
+        { x: 72.2, y: 10, t: "Surfaces of equal potential", d: "All points on a line perpendicular to the field lines have the same potential.", k: ["ech"] }
+      ] },
+    { t: "def", titlu: "Potential field", h: `<p>The work of electrostatic field forces <b>does not depend on the shape of the path</b>, only on the positions of the initial and final points. Along any closed path the work is <b>zero</b>. A field with this property is called <b>potential</b> (conservative), like the gravitational field.</p>` },
+    { t: "p", h: `In a potential field a charge has <b>potential energy</b> ${q("Wp")}, and the work of the field equals its decrease: ${q("L")} = ${sb("W", "p1")} − ${sb("W", "p2")}. The potential energy is proportional to ${q("q0")}, so the ratio ${q("Wp")}/${q("q0")} describes only the field at the given point.` },
+    { t: "def", titlu: "Potential and voltage", h: `<p>The <b>potential</b> ${q("phi")} of the field at a point is the scalar physical quantity equal to the ratio of the potential energy of the test charge at that point to this charge. The SI unit is the <b>volt</b>: 1&nbsp;V = 1&nbsp;J/C.</p><p>The <b>voltage</b> (potential difference) between two points: ${q("U")} = ${q("phi1")} − ${q("phi2")}. It equals the work of the field when a charge of 1&nbsp;C moves between these points.</p>` },
+    { t: "fbox", titlu: "of the potential", f: `${q("phi")} = ${fr(q("Wp"), q("q0"))}`, q: ["phi", "Wp", "q0"], forme: { Wp: `${q("Wp")} = ${q("q0")} · ${q("phi")}` }, nota: "The value of the potential depends on the choice of reference point (zero potential): usually the Earth or a very distant point." },
+    { t: "fbox", titlu: "of the work of the field", f: `${q("L")} = ${q("q0")}(${q("phi1")} − ${q("phi2")}) = ${q("q0")} · ${q("U")}`, q: ["L", "q0", "phi1", "phi2", "U"], forme: { U: `${q("U")} = ${fr(q("L"), q("q0"))}` }, nota: `The unit of energy in atomic physics, the electronvolt: 1&nbsp;eV = ${s("1.6", -19, "J")}, the work of the field when an electron moves between points with a voltage of 1&nbsp;V.` },
+    { t: "p", h: `Comparing ${q("L")} = ${q("q0")}${q("E")}${q("d")} with ${q("L")} = ${q("q0")}${q("U")}, we obtain the link between the strength of a uniform field and voltage. This is also where the unit V/m of field strength comes from. The vector ${q("E")} points in the direction of <b>decreasing</b> potential.` },
+    { t: "fbox", titlu: "of the link between E and U (uniform field)", f: `${q("E")} = ${fr(q("U"), q("d"))}`, q: ["E", "U", "d"], forme: { U: `${q("U")} = ${q("E")} · ${q("d")}`, d: `${q("d")} = ${fr(q("U"), q("E"))}` } },
+    { t: "sim", nume: "potential" },
+    { t: "stop", q: "Between two parallel plates 5&nbsp;cm apart the voltage is 100&nbsp;V. What is the field strength between them?",
+      opt: ["20&nbsp;V/m", "500&nbsp;V/m", "2000&nbsp;V/m", "5000&nbsp;V/m"], c: 2,
+      ex: "E = U/d = 100&nbsp;V / 0.05&nbsp;m = 2000&nbsp;V/m.", indiciu: "Convert centimetres to metres." },
+    { t: "p", h: `<b>The potential of a point charge.</b> If the potential of a very distant point is taken as zero, the potential of the field created by the charge ${q("Q")} at a distance ${q("r")} is ${q("phi")} = ${q("kc")}${q("Q")}/(${q("epsr")}${q("r")}). Unlike field strength, potential has a <b>sign</b>: positive near positive charges and negative near negative ones. The potential of the field created by several charges is the <b>algebraic sum</b> of the potentials created by each charge.` },
+    { t: "fbox", titlu: "of the potential of a point charge", f: `${q("phi")} = ${q("kc")} · ${fr(q("Q"), `${q("epsr")} · ${q("r")}`)}`, q: ["phi", "kc", "Q", "epsr", "r"], forme: { r: `${q("r")} = ${fr(`${q("kc")}${q("Q")}`, `${q("epsr")}${q("phi")}`)}` } },
+    { t: "exemplu", enunt: "A charge of 2&nbsp;μC moves in the field of a point charge of 10&nbsp;μC from a point 3&nbsp;cm from it to a point 9&nbsp;cm away (in air). How much work does the field do?",
+      seDa: [`${q("Q")} = 10&nbsp;μC`, `${q("q0")} = 2&nbsp;μC`, `${sb("r", "1")} = 3&nbsp;cm; ${sb("r", "2")} = 9&nbsp;cm`], si: [`${q("Q")} = ${s("1", -5, "C")}; ${q("q0")} = ${s("2", -6, "C")}`, `${sb("r", "1")} = 0.03&nbsp;m; ${sb("r", "2")} = 0.09&nbsp;m`],
+      pasi: [`${q("phi1")} = ${q("kc")}${fr(q("Q"), sb("r", "1"))} = 9${p10(9)} × ${fr(`10<sup>−5</sup>`, "0.03")}&nbsp;V = ${s("3", 6, "V")}`, `${q("phi2")} = 9${p10(9)} × ${fr(`10<sup>−5</sup>`, "0.09")}&nbsp;V = ${s("1", 6, "V")}`, `${q("L")} = ${q("q0")}(${q("phi1")} − ${q("phi2")}) = 2${p10(-6)} × 2${p10(6)}&nbsp;J = 4&nbsp;J`], r: `${q("L")} = 4&nbsp;J: the field repels the charge and does positive work` },
+    { t: "ext", titlu: "For the curious", h: "A bird sitting on a high-voltage wire comes to no harm: all points of its body are at practically the same potential, so the voltage between its feet is almost zero and no current flows through its body. The danger arises when a body touches two points at different potentials at the same time, for example the wire and the ground." },
+    { t: "ret", titlu: "Remember", h: `<p>The electrostatic field is a potential field: the work does not depend on the path. ${q("phi")} = ${fr(q("Wp"), q("q0"))}, in volts; ${q("U")} = ${q("phi1")} − ${q("phi2")}; ${q("L")} = ${q("q0")}${q("U")}.</p><p>Uniform field: ${q("E")} = ${fr(q("U"), q("d"))}. Point charge: ${q("phi")} = ${q("kc")}${fr(q("Q"), `${q("epsr")}${q("r")}`)}; potentials add algebraically.</p>` },
+    { t: "marimi", lista: ["L", "q0", "E", "d", "Wp", "phi", "phi1", "phi2", "U", "Q", "r"] },
+    { t: "concepte", lista: ["potential field", "potential energy", "electric potential", "voltage", "volt", "electronvolt", "reference point"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "How much work does the electrostatic field do when a charge moves along a closed path?", opt: ["Positive", "Negative", "Zero", "It depends on the shape of the path"], c: 2, ex: "The field is a potential field: the work depends only on the initial and final points, which coincide here." },
+    { id: "q2", tip: "comp", text: "The SI unit of electric potential is the ___ .", c: ["volt", "V", "volts"], ex: "1 V = 1 J/C." },
+    { id: "q3", tip: "unic", text: "Which way does the vector E point relative to the potential?", opt: ["Towards increasing potential", "Towards decreasing potential", "Perpendicular to the direction of change", "There is no link"], c: 1, ex: "Field lines go from higher to lower potential." },
+    { id: "q4", tip: "af", text: "Unlike voltage, the potential of a point depends on the choice of reference point.", c: true, ex: "True. Voltage is a potential difference and does not depend on this choice." },
+    { id: "q5", tip: "unic", text: "An electron passes through a voltage of 1&nbsp;V. What energy does it gain?", opt: ["1&nbsp;J", "1&nbsp;eV", "1.6&nbsp;eV", `${s("1.6", 19, "J")}`], c: 1, ex: `1&nbsp;eV = ${s("1.6", -19, "J")}.` },
+    { id: "q6", tip: "mult", text: "Which formulas are correct for a uniform field?", opt: ["L = q₀Ed", "E = U/d", "E = Ud", "U = φ₁ − φ₂"], c: [0, 1, 3], ex: "The voltage is U = Ed, so E = U/d." },
+    { id: "q7", tip: "unic", text: "The distance from a point charge has increased 2 times. How has the potential changed?", opt: ["It has decreased 2 times", "It has decreased 4 times", "It has increased 2 times", "It has not changed"], c: 0, ex: "φ = kQ/(εr r) is inversely proportional to the distance, not to its square." },
+    { id: "q8", tip: "af", text: "At the midpoint of the segment joining two charges equal in magnitude and opposite in sign, the potential is zero.", c: true, ex: "True. Potentials add algebraically: kq/r + k(−q)/r = 0. The field strength there, however, is not zero." },
+    { id: "q9", tip: "pot", text: "Match each quantity with its unit.", st: ["Potential φ", "Potential energy Wp", "Field strength E", "Charge q"], dr: ["J", "V/m", "C", "V"], c: [3, 0, 1, 2], ex: "[φ] = V = J/C; [Wp] = J; [E] = V/m = N/C; [q] = C." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: "In a uniform field of strength 500&nbsp;V/m two points lie 10&nbsp;cm apart on the same field line. Find the voltage between them and the work of the field when a charge of 2&nbsp;μC moves between these points.",
+      cer: [{ l: q("U"), u: "V", v: 50 }, { l: q("L"), u: U(-4, "J"), v: 1 }], indiciu: "U = Ed, then L = qU.",
+      rez: { seDa: [`${q("E")} = 500&nbsp;V/m`, `${q("d")} = 10&nbsp;cm`, `${q("q0")} = 2&nbsp;μC`], si: [`${q("d")} = 0.1&nbsp;m; ${q("q0")} = ${s("2", -6, "C")}`], pasi: [`${q("U")} = ${q("E")}${q("d")} = 500 × 0.1&nbsp;V = 50&nbsp;V`, `${q("L")} = ${q("q0")}${q("U")} = 2${p10(-6)} × 50&nbsp;J = ${s("1", -4, "J")}`], r: `${q("U")} = 50&nbsp;V; ${q("L")} = ${s("1", -4, "J")}` } },
+    { id: "p2", nivel: 1, text: "Find the potential of the field created by a point charge of 5&nbsp;nC at a distance of 15&nbsp;cm from it (in air).",
+      cer: [{ l: q("phi"), u: "V", v: 300 }], indiciu: "φ = kQ/r.",
+      rez: { seDa: [`${q("Q")} = 5&nbsp;nC`, `${q("r")} = 15&nbsp;cm`], si: [`${q("Q")} = ${s("5", -9, "C")}; ${q("r")} = 0.15&nbsp;m`], pasi: [`${q("phi")} = ${q("kc")}${fr(q("Q"), q("r"))} = 9${p10(9)} × ${fr(`5${p10(-9)}`, "0.15")}&nbsp;V = 300&nbsp;V`], r: `${q("phi")} = 300&nbsp;V` } },
+    { id: "p3", nivel: 2, text: "When a charge of 3.6&nbsp;mC moved from point A to point B, the field did 0.9&nbsp;J of work. The potential of point B is 180&nbsp;V. Find the voltage between the points and the potential of point A.",
+      cer: [{ l: q("U"), u: "V", v: 250 }, { l: sb("φ", "A"), u: "V", v: 430 }], indiciu: "U = L/q, and φA = φB + U.",
+      rez: { seDa: [`${q("q0")} = 3.6&nbsp;mC`, `${q("L")} = 0.9&nbsp;J`, `${sb("φ", "B")} = 180&nbsp;V`], si: [`${q("q0")} = ${s("3.6", -3, "C")}`], pasi: [`${q("U")} = ${fr(q("L"), q("q0"))} = ${fr("0.9&nbsp;J", `3.6${p10(-3)}&nbsp;C`)} = 250&nbsp;V`, `${sb("φ", "A")} = ${sb("φ", "B")} + ${q("U")} = 180&nbsp;V + 250&nbsp;V = 430&nbsp;V`], r: `${q("U")} = 250&nbsp;V; ${sb("φ", "A")} = 430&nbsp;V` } },
+    { id: "p4", nivel: 2, text: `An electron, initially at rest, is accelerated by the field between two points with a voltage of 100&nbsp;V. What speed does it reach? (m = ${MEL}, e = ${EL})`,
+      cer: [{ l: q("v"), u: U(6, "m/s"), v: 5.93 }], indiciu: "The work of the field eU equals the electron's kinetic energy mv²/2.",
+      rez: { seDa: [`${q("U")} = 100&nbsp;V`, `${q("m")} = ${MEL}`, `${q("e")} = ${EL}`], si: ["the data are in SI units"], pasi: [`${q("e")}${q("U")} = ${fr(`${q("m")}${q("v")}<sup>2</sup>`, "2")} ⇒ ${q("v")} = ${rad(fr(`2${q("e")}${q("U")}`, q("m")))}`, `${q("v")} = ${rad(fr(`2 × 1.6${p10(-19)} × 100`, `9.1${p10(-31)}`))}&nbsp;m/s ≈ ${s("5.93", 6, "m/s")}`], r: `${q("v")} ≈ ${s("5.93", 6, "m/s")}` } },
+    { id: "p5", nivel: 2, text: "At a distance of 10&nbsp;cm from a point charge the potential is 150&nbsp;V. What is the potential 25&nbsp;cm from it?",
+      cer: [{ l: `${q("phi")}′`, u: "V", v: 60 }], indiciu: "The potential is inversely proportional to the distance.",
+      rez: { seDa: [`${q("phi")} = 150&nbsp;V`, `${q("r")} = 10&nbsp;cm`, `${q("r")}′ = 25&nbsp;cm`], si: ["the ratio of distances needs no conversion"], pasi: [`${fr(`${q("phi")}′`, q("phi"))} = ${fr(q("r"), `${q("r")}′`)} = ${fr("10", "25")} = 0.4`, `${q("phi")}′ = 0.4 × 150&nbsp;V = 60&nbsp;V`], r: `${q("phi")}′ = 60&nbsp;V` } },
+    { id: "p6", nivel: 3, text: "The vertices of a square of side 15&nbsp;cm carry the charges q, 2q, 3q and 4q, where q = 5&nbsp;nC. Find the potential at the centre of the square (in air).",
+      cer: [{ l: q("phi"), u: U(3, "V"), v: 4.243 }], indiciu: "All the charges are at the same distance from the centre, half the diagonal: r = a/√2. The potentials add algebraically.",
+      rez: { seDa: ["a = 15&nbsp;cm", "q = 5&nbsp;nC"], si: [`a = 0.15&nbsp;m; q = ${s("5", -9, "C")}`], pasi: [`${q("r")} = ${fr("a", "√2")} = ${fr("0.15", "1.414")}&nbsp;m ≈ 0.106&nbsp;m`, `${q("phi")} = ${q("kc")}${fr("q + 2q + 3q + 4q", q("r"))} = ${q("kc")}${fr("10q", q("r"))} = 9${p10(9)} × ${fr(`5${p10(-8)}`, "0.106")}&nbsp;V ≈ 4240&nbsp;V`], r: `${q("phi")} ≈ ${s("4.24", 3, "V")}` } }
+  ]
+};
+
+/* ===================== 4.4* (profil real) ===================== */
+T["4-4"] = {
+  intro: "Why are you safe in a car during a thunderstorm, and why does a lightning rod have a sharp tip? You will learn how a conductor behaves in an electrostatic field and where the charges settle on it.",
+  invata: [
+    { t: "p", h: `In metals some of the electrons are not bound to atoms: they move freely through the whole volume and form the so-called <span class="gl" data-d="All the free electrons of a metal, moving randomly through the crystal lattice.">electron gas</span>. When a metal is placed in an electric field, forces act on the free electrons and they move opposite to the vector ${q("E")}.` },
+    { t: "p", h: `The electrons gather on one side of the conductor, and on the opposite side there remains an excess of positive charge. The appearance of charges on the surface of a conductor placed in an electric field is called <span class="gl" data-d="The appearance of charges of opposite sign on the parts of a conductor placed in an electric field.">electrostatic induction</span> (charging by influence). The induced charges create their own field, opposite to the external one. The electrons keep moving until the resultant field inside the conductor becomes zero.` },
+    { t: "fig", id: "conductorE", cap: "A conductor in an external electrostatic field.",
+      pts: [
+        { x: 8, y: 18, t: "The external field", d: "The lines run from left to right. They end on the induced negative charges and start again on the positive ones.", k: ["linii"] },
+        { x: 41, y: 48, t: "The induced negative charges", d: "The free electrons have moved to the side the field lines come from.", k: ["ind"] },
+        { x: 59, y: 48, t: "The induced positive charges", d: "On the opposite side there remain atoms missing electrons.", k: ["ind"] },
+        { x: 50, y: 36, t: "Inside the conductor", d: "The field of the induced charges exactly cancels the external field: inside, E = 0.", k: ["corp"] }
+      ] },
+    { t: "def", titlu: "A conductor in electrostatic equilibrium", h: `<ul><li>Inside the conductor the field strength is <b>zero</b>: ${q("E")} = 0.</li><li>Any net charge sits only on the <b>outer surface</b> of the conductor.</li><li>The field lines are <b>perpendicular</b> to the surface of the conductor.</li><li>All points of the conductor are at the <b>same potential</b>: the conductor is an equipotential body.</li></ul>` },
+    { t: "p", h: `Why are the lines perpendicular to the surface? If the vector ${q("E")} had a component along the surface, the free electrons would move along it and there would be no equilibrium. And if ${q("E")} = 0 inside, the work of the field between any two points of the conductor is zero, so the voltage between them is zero.` },
+    { t: "sim", nume: "conductor" },
+    { t: "stop", q: "A hollow metal sphere has a charge of 20&nbsp;nC. What is the field strength at its centre?",
+      opt: ["Zero", "Maximum, because the centre is furthest from the surface", "Equal to the field strength at the surface", "It depends on the thickness of the wall"], c: 0,
+      ex: "The charge is on the outer surface, and inside the conductor, the cavity included, the field is zero.", indiciu: "Where does the charge settle on a conductor?" },
+    { t: "p", h: `<b>The charged sphere.</b> For a conducting sphere of radius ${q("Rs")} with charge ${q("q")}, outside it the field and the potential are the same as those of a point charge placed at the centre: ${q("E")} = ${q("kc")}${q("q")}/${q("r")}<sup>2</sup>, ${q("phi")} = ${q("kc")}${q("q")}/${q("r")}. Inside ${q("E")} = 0, and the potential is constant and equal to the potential of the surface, ${q("kc")}${q("q")}/${q("Rs")}.` },
+    { t: "p", h: `<b>The point effect.</b> On an irregularly shaped conductor charges gather more where the curvature is large: on points and edges. There the field next to the surface is strongest and can ionise the air. The <b>lightning rod</b> is based on this effect: its sharp tip gradually "discharges" the cloud or takes the lightning strike and leads it into the ground.` },
+    { t: "exp", titlu: "Experiment: the Faraday cage", h: `<p>Wrap a mobile phone in aluminium foil with no holes and call it from another phone. The call does not get through: the metal shell does not let the external field inside. The body of a car during a storm, the metal mesh in a microwave oven door and the metal braid of an aerial cable play the same role. This effect is called <b>electrostatic shielding</b>.</p>` },
+    { t: "exemplu", enunt: "A metal sphere of radius 10&nbsp;cm has a charge of 20&nbsp;nC. Find the field strength and the potential at the centre of the sphere, at its surface and 30&nbsp;cm from the centre (in air).",
+      seDa: [`${q("Rs")} = 10&nbsp;cm`, `${q("q")} = 20&nbsp;nC`, `${q("r")} = 30&nbsp;cm`], si: [`${q("Rs")} = 0.1&nbsp;m; ${q("q")} = ${s("2", -8, "C")}; ${q("r")} = 0.3&nbsp;m`],
+      pasi: [`At the surface: ${q("E")} = ${q("kc")}${fr(q("q"), `${q("Rs")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`2${p10(-8)}`, "0.1<sup>2</sup>")}&nbsp;V/m = 18 000&nbsp;V/m; ${q("phi")} = ${q("kc")}${fr(q("q"), q("Rs"))} = 1800&nbsp;V`,
+        `At the centre: ${q("E")} = 0, and the potential equals that of the surface: ${q("phi")} = 1800&nbsp;V`,
+        `At 30&nbsp;cm: ${q("E")} = 9${p10(9)} × ${fr(`2${p10(-8)}`, "0.3<sup>2</sup>")}&nbsp;V/m = 2000&nbsp;V/m; ${q("phi")} = 9${p10(9)} × ${fr(`2${p10(-8)}`, "0.3")}&nbsp;V = 600&nbsp;V`], r: "centre: 0 and 1800&nbsp;V; surface: 18&nbsp;kV/m and 1800&nbsp;V; 30&nbsp;cm: 2&nbsp;kV/m and 600&nbsp;V" },
+    { t: "ret", titlu: "Remember", h: `<p>In a conductor in electrostatic equilibrium: ${q("E")} = 0 inside, the charge is on the outer surface, the field lines are perpendicular to the surface and the potential is the same at all points.</p><p>Charge gathers more on points. A metal shell shields against an external electrostatic field.</p>` },
+    { t: "marimi", lista: ["E", "phi", "q", "Rs", "r", "kc"] },
+    { t: "concepte", lista: ["electron gas", "electrostatic induction", "electrostatic equilibrium", "equipotential body", "point effect", "lightning rod", "electrostatic shielding", "Faraday cage"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "Where is the net charge of a conductor in electrostatic equilibrium?", opt: ["Spread evenly through the whole volume", "On the outer surface", "At the centre of the conductor", "Only on the inner surface of cavities"], c: 1, ex: "Charges of the same sign repel and move as far apart as they can: they end up on the outer surface." },
+    { id: "q2", tip: "af", text: "Inside a charged conductor in equilibrium the electrostatic field is zero.", c: true, ex: "True. Otherwise the free electrons would move and there would be no equilibrium." },
+    { id: "q3", tip: "unic", text: "How are the field lines directed next to the surface of a conductor in equilibrium?", opt: ["Parallel to the surface", "Perpendicular to the surface", "At an angle of 45°", "There are no field lines near a conductor"], c: 1, ex: "A component parallel to the surface would move the electrons along it." },
+    { id: "q4", tip: "mult", text: "Which devices use electrostatic shielding?", opt: ["The microwave oven door with a metal mesh", "The metal braid of an aerial cable", "The body of a car during a storm", "An incandescent light bulb"], c: [0, 1, 2], ex: "A metal shell does not let the external electric field inside." },
+    { id: "q5", tip: "unic", text: "Where is the charge most concentrated on an irregularly shaped conductor?", opt: ["On the flat parts", "In the hollows", "On points and edges", "Charge always spreads evenly"], c: 2, ex: "On points, where the curvature is large: this is the point effect." },
+    { id: "q6", tip: "af", text: "Two points of the same conductor in equilibrium can have different potentials.", c: false, ex: "False. The conductor is an equipotential body: the voltage between any two of its points is zero." },
+    { id: "q7", tip: "comp", text: "The appearance of charges on the surface of a neutral conductor placed in an electric field is called ___ induction.", c: ["electrostatic"], ex: "Or charging by influence." },
+    { id: "q8", tip: "unic", text: "What is the potential inside a charged metal sphere?", opt: ["Zero", "Equal to the potential of the surface", "It increases towards the centre", "It decreases towards the centre"], c: 1, ex: "Inside E = 0, so the work of the field is zero and the potential does not change." },
+    { id: "q9", tip: "unic", text: "Which way do the free electrons of a conductor placed in an electric field move?", opt: ["In the direction of the vector E", "Opposite to the vector E", "Perpendicular to E", "They do not move"], c: 1, ex: "The electron's charge is negative, so the force qE is opposite to E." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: "A metal sphere of radius 5&nbsp;cm has a charge of 10&nbsp;nC. Find the potential of the sphere (in air).",
+      cer: [{ l: q("phi"), u: "V", v: 1800 }], indiciu: "The potential of the sphere's surface is kq/R.",
+      rez: { seDa: [`${q("Rs")} = 5&nbsp;cm`, `${q("q")} = 10&nbsp;nC`], si: [`${q("Rs")} = 0.05&nbsp;m; ${q("q")} = ${s("1", -8, "C")}`], pasi: [`${q("phi")} = ${q("kc")}${fr(q("q"), q("Rs"))} = 9${p10(9)} × ${fr(`10<sup>−8</sup>`, "0.05")}&nbsp;V = 1800&nbsp;V`], r: `${q("phi")} = 1800&nbsp;V` } },
+    { id: "p2", nivel: 1, text: "For the sphere in the previous problem (R = 5&nbsp;cm, q = 10&nbsp;nC), find the field strength at the centre of the sphere and next to its surface.",
+      cer: [{ l: `${q("E")}<sub>centre</sub>`, u: "V/m", v: 0 }, { l: `${q("E")}<sub>surface</sub>`, u: U(4, "V/m"), v: 3.6 }], indiciu: "Inside the conductor the field is zero.",
+      rez: { seDa: [`${q("Rs")} = 5&nbsp;cm`, `${q("q")} = 10&nbsp;nC`], si: [`${q("Rs")} = 0.05&nbsp;m; ${q("q")} = ${s("1", -8, "C")}`], pasi: ["At the centre, as at any point inside the conductor, E = 0.", `At the surface: ${q("E")} = ${q("kc")}${fr(q("q"), `${q("Rs")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`10<sup>−8</sup>`, "0.05<sup>2</sup>")}&nbsp;V/m = ${s("3.6", 4, "V/m")}`], r: `0; ${s("3.6", 4, "V/m")}` } },
+    { id: "p3", nivel: 2, text: "The potential of a metal sphere of radius 20&nbsp;cm is 9&nbsp;kV. What charge does the sphere have?",
+      cer: [{ l: q("q"), u: U(-7, "C"), v: 2 }], indiciu: "From φ = kq/R express q.",
+      rez: { seDa: [`${q("Rs")} = 20&nbsp;cm`, `${q("phi")} = 9&nbsp;kV`], si: [`${q("Rs")} = 0.2&nbsp;m; ${q("phi")} = 9000&nbsp;V`], pasi: [`${q("q")} = ${fr(`${q("phi")}${q("Rs")}`, q("kc"))} = ${fr("9000 × 0.2", `9${p10(9)}`)}&nbsp;C = ${s("2", -7, "C")}`], r: `${q("q")} = ${s("2", -7, "C")} = 0.2&nbsp;μC` } },
+    { id: "p4", nivel: 2, text: "A metal sphere of radius 10&nbsp;cm has a charge of 4&nbsp;nC. Find the potential at a point 5&nbsp;cm from the centre and at a point 40&nbsp;cm from the centre.",
+      cer: [{ l: q("phi1"), u: "V", v: 360 }, { l: q("phi2"), u: "V", v: 90 }], indiciu: "The first point is inside the sphere.",
+      rez: { seDa: [`${q("Rs")} = 10&nbsp;cm`, `${q("q")} = 4&nbsp;nC`, `${sb("r", "1")} = 5&nbsp;cm; ${sb("r", "2")} = 40&nbsp;cm`], si: [`${q("Rs")} = 0.1&nbsp;m; ${q("q")} = ${s("4", -9, "C")}; ${sb("r", "2")} = 0.4&nbsp;m`], pasi: [`Inside, the potential equals that of the surface: ${q("phi1")} = ${q("kc")}${fr(q("q"), q("Rs"))} = ${fr("36", "0.1")}&nbsp;V = 360&nbsp;V`, `${q("phi2")} = ${q("kc")}${fr(q("q"), sb("r", "2"))} = ${fr("36", "0.4")}&nbsp;V = 90&nbsp;V`], r: "360&nbsp;V; 90&nbsp;V" } },
+    { id: "p5", nivel: 3, text: `Air becomes a conductor (breaks down) when the field strength exceeds ${s("3", 6, "V/m")}. What is the largest charge that a metal ball of radius 2&nbsp;cm in air can take, and what is its potential then?`,
+      cer: [{ l: q("q"), u: U(-7, "C"), v: 1.333 }, { l: q("phi"), u: U(4, "V"), v: 6 }], indiciu: "The field is strongest next to the surface: E = kq/R². Then φ = kq/R = ER.",
+      rez: { seDa: [`${q("E")} = ${s("3", 6, "V/m")}`, `${q("Rs")} = 2&nbsp;cm`], si: [`${q("Rs")} = 0.02&nbsp;m`], pasi: [`${q("q")} = ${fr(`${q("E")}${q("Rs")}<sup>2</sup>`, q("kc"))} = ${fr(`3${p10(6)} × 0.02<sup>2</sup>`, `9${p10(9)}`)}&nbsp;C ≈ ${s("1.33", -7, "C")}`, `${q("phi")} = ${q("E")}${q("Rs")} = 3${p10(6)} × 0.02&nbsp;V = ${s("6", 4, "V")}`], r: `${q("q")} ≈ ${s("1.33", -7, "C")}; ${q("phi")} = 60&nbsp;kV` } },
+    { id: "p6", nivel: 3, text: "Two metal spheres of radii 2&nbsp;cm and 6&nbsp;cm, far apart, are joined by a thin conducting wire. Their total charge is 40&nbsp;nC. How is the charge shared, and what is the potential of the spheres?",
+      cer: [{ l: q("q1"), u: U(-9, "C"), v: 10 }, { l: q("q2"), u: U(-9, "C"), v: 30 }, { l: q("phi"), u: "V", v: 4500 }], indiciu: "The joined spheres form a single conductor, so they are at the same potential: q₁/R₁ = q₂/R₂.",
+      rez: { seDa: [`${sb("R", "1")} = 2&nbsp;cm; ${sb("R", "2")} = 6&nbsp;cm`, `${q("q1")} + ${q("q2")} = 40&nbsp;nC`], si: [`${sb("R", "1")} = 0.02&nbsp;m`], pasi: [`${fr(q("q1"), sb("R", "1"))} = ${fr(q("q2"), sb("R", "2"))} ⇒ ${q("q2")} = 3${q("q1")}; ${q("q1")} + 3${q("q1")} = 40&nbsp;nC ⇒ ${q("q1")} = 10&nbsp;nC, ${q("q2")} = 30&nbsp;nC`, `${q("phi")} = ${q("kc")}${fr(q("q1"), sb("R", "1"))} = 9${p10(9)} × ${fr(`10<sup>−8</sup>`, "0.02")}&nbsp;V = 4500&nbsp;V`, "The small sphere has the smaller charge, but per unit area its charge is 3 times denser: this explains the point effect."], r: "10&nbsp;nC; 30&nbsp;nC; 4500&nbsp;V" } }
+  ]
+};
+
+/* ===================== 4.5* (profil real) ===================== */
+T["4-5"] = {
+  intro: "Water weakens the interaction of two charges 81 times, and a sheet of paper between the plates of a capacitor increases its capacitance. You will learn what happens inside a dielectric placed in an electric field.",
+  invata: [
+    { t: "p", h: `<span class="gl" data-d="A substance that practically does not conduct electric current: it has no free charged particles.">Dielectrics</span> (insulators) have no free charged particles: the electrons are bound to their atoms and molecules. So in a dielectric charges cannot move over large distances, but they can shift slightly within each molecule.` },
+    { t: "def", titlu: "Polar and non-polar molecules", h: `<p>In <b>non-polar</b> molecules (H₂, O₂, N₂, CH₄) the centre of positive charge coincides with the centre of negative charge. In an electric field the electron cloud shifts slightly opposite to ${q("E")}, and the molecule becomes a small <b>dipole</b>.</p><p><b>Polar</b> molecules (H₂O, HCl, NH₃) are dipoles even without a field: the centres of their charges do not coincide. Without a field the dipoles point randomly; in a field they turn and line up along the field lines.</p>` },
+    { t: "fig", id: "dielectricP", cap: "Polarisation of non-polar molecules and alignment of polar molecules.",
+      pts: [
+        { x: 18, y: 50, t: "Non-polar molecule", d: "Without a field the charge centres coincide; in a field the nucleus shifts in the direction of E, and the electron cloud the opposite way.", k: ["nepol"] },
+        { x: 50, y: 50, t: "Polar molecules without a field", d: "They are dipoles, but randomly oriented, so their fields cancel.", k: ["haos"] },
+        { x: 82, y: 50, t: "Polar molecules in a field", d: "The dipoles turn with their positive end in the direction of E.", k: ["ord"] },
+        { x: 95, y: 58, t: "Bound charges", d: "Uncompensated charges appear on the faces of the dielectric: negative facing the positive plate and positive facing the negative plate. They cannot be separated from the dielectric.", k: ["leg"] }
+      ] },
+    { t: "def", titlu: "Polarisation of a dielectric", h: `<p>The appearance of bound charges on the surface of a dielectric placed in an electric field is called <b>polarisation</b>. The field of the bound charges is opposite to the external field, so the field in the dielectric is weaker than in vacuum. Unlike in a conductor, the field in a dielectric does not become zero.</p>` },
+    { t: "fbox", titlu: "of the field in a dielectric", f: `${q("E")} = ${fr(q("E0"), q("epsr"))}`, q: ["E", "E0", "epsr"], forme: { epsr: `${q("epsr")} = ${fr(q("E0"), q("E"))}` }, nota: "The relative permittivity shows how many times weaker the field in the dielectric is than the external field (in vacuum)." },
+    { t: "sim", nume: "dielectric" },
+    { t: "p", h: `<b>Relative permittivity of some substances:</b> <table class="tab"><tr><th>Substance</th><th>εr</th><th>Substance</th><th>εr</th></tr><tr><td>vacuum</td><td>1</td><td>amber</td><td>2.7</td></tr><tr><td>air</td><td>1.0006</td><td>porcelain</td><td>4.4–6.8</td></tr><tr><td>petroleum</td><td>2.1</td><td>quartz</td><td>5</td></tr><tr><td>paraffin</td><td>2.2</td><td>glass</td><td>6–10</td></tr><tr><td>transformer oil</td><td>2.2</td><td>alcohol</td><td>25.8</td></tr><tr><td>glycerine</td><td>43</td><td>water</td><td>81</td></tr></table>` },
+    { t: "p", h: `The field of a point charge in a dielectric and the force between two charges are ${q("epsr")} times smaller than in vacuum: ${q("E")} = ${q("kc")}|${q("Q")}|/(${q("epsr")}${q("r")}<sup>2</sup>) and ${q("F")} = ${q("kc")}|${q("q1")}||${q("q2")}|/(${q("epsr")}${q("r")}<sup>2</sup>). The high permittivity of water explains why salts dissolve in it: the attraction between the ions of the crystal drops 81 times.` },
+    { t: "stop", q: "The field between the plates of a capacitor is 2000&nbsp;V/m. A glass slab with εr = 8 is inserted between the plates. What is the field in the glass (the charge on the plates stays the same)?",
+      opt: ["16 000&nbsp;V/m", "2000&nbsp;V/m", "250&nbsp;V/m", "0"], c: 2,
+      ex: "E = E₀/εr = 2000/8 = 250&nbsp;V/m.", indiciu: "The field in the dielectric is εr times weaker." },
+    { t: "ext", titlu: "For the curious", h: "The electrostatic precipitator in the chimneys of power stations uses the strong electric field between electrodes: smoke particles become charged, are attracted to the electrodes and settle on them. Some materials, called electrets, keep their polarisation long after the field is removed; they are used in microphones and in the filters of protective masks." },
+    { t: "exemplu", enunt: "Two equal charges of 2&nbsp;nC each are in transformer oil (εr = 2.2), 3&nbsp;cm apart. Find the force between them and the strength of the field created by one charge at the position of the other.",
+      seDa: [`${q("q1")} = ${q("q2")} = 2&nbsp;nC`, `${q("r")} = 3&nbsp;cm`, `${q("epsr")} = 2.2`], si: [`${q("q1")} = ${q("q2")} = ${s("2", -9, "C")}; ${q("r")} = 0.03&nbsp;m`],
+      pasi: [`${q("F")} = ${q("kc")}${fr(`${q("q1")}${q("q2")}`, `${q("epsr")}${q("r")}<sup>2</sup>`)} = ${fr(`9${p10(9)} × 2${p10(-9)} × 2${p10(-9)}`, "2.2 × 0.03<sup>2</sup>")}&nbsp;N ≈ ${s("1.82", -5, "N")}`, `${q("E")} = ${fr(q("F"), q("q2"))} = ${fr(`1.82${p10(-5)}`, `2${p10(-9)}`)}&nbsp;V/m ≈ ${s("9.1", 3, "V/m")}`], r: `${q("F")} ≈ ${s("1.82", -5, "N")}; ${q("E")} ≈ 9.1&nbsp;kV/m` },
+    { t: "ret", titlu: "Remember", h: `<p>Dielectrics have no free charges. In a field they become polarised: non-polar molecules become dipoles and polar ones line up along the field; bound charges appear on the surface.</p><p>The field in a dielectric: ${q("E")} = ${fr(q("E0"), q("epsr"))}. The force between charges decreases ${q("epsr")} times.</p>` },
+    { t: "marimi", lista: ["E", "E0", "epsr", "F", "F0", "kc"] },
+    { t: "concepte", lista: ["dielectric", "polar molecule", "non-polar molecule", "dipole", "polarisation", "bound charges", "relative permittivity"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "How does a dielectric differ from a conductor?", opt: ["It has no electrons", "It has no free charged particles", "It has only positive charges", "It does not interact with the electric field"], c: 1, ex: "The electrons of a dielectric are bound to atoms and molecules." },
+    { id: "q2", tip: "af", text: "Inside a dielectric in an electric field the field strength is zero.", c: false, ex: "False. The field only decreases εr times; it is zero inside a conductor." },
+    { id: "q3", tip: "unic", text: "Which of the molecules is polar?", opt: ["H₂", "O₂", "H₂O", "N₂"], c: 2, ex: "In the water molecule the centres of positive and negative charge do not coincide." },
+    { id: "q4", tip: "unic", text: "How does a dipole line up in a uniform electric field?", opt: ["With its positive end in the direction of E", "With its negative end in the direction of E", "Perpendicular to E", "It does not turn"], c: 0, ex: "The force on the positive end acts in the direction of E, on the negative end in the opposite direction: the dipole turns until it lines up along the field." },
+    { id: "q5", tip: "comp", text: "The appearance of bound charges on the surface of a dielectric in an electric field is called ___ .", c: ["polarisation", "polarization"], ex: "Polarisation of the dielectric." },
+    { id: "q6", tip: "mult", text: "What happens to two charges moved from air into water, at the same distance?", opt: ["The force between them decreases 81 times", "The field of each charge decreases 81 times", "The charges decrease 81 times", "The force increases 81 times"], c: [0, 1], ex: "The charges stay the same; the field decreases, and the force with it." },
+    { id: "q7", tip: "unic", text: "The external field is 600&nbsp;V/m and the field in the dielectric is 200&nbsp;V/m. What is the relative permittivity of the dielectric?", opt: ["0.33", "3", "400", "800"], c: 1, ex: "εr = E₀/E = 600/200 = 3." },
+    { id: "q8", tip: "af", text: "The bound charges on the surface of a polarised dielectric can be separated from it, for example by touching it with a conductor.", c: false, ex: "False. They belong to the molecules of the dielectric and cannot be taken off it." },
+    { id: "q9", tip: "unic", text: "Why do salts dissolve well in water?", opt: ["Water has a high density", "The attraction between the ions drops 81 times in water", "Water contains free electrons", "Water is non-polar"], c: 1, ex: "The relative permittivity of water is 81." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: "Two charges interact in air with a force of 0.81&nbsp;N. With what force will they interact in water (εr = 81) at the same distance?",
+      cer: [{ l: `${q("F")}′`, u: "N", v: 0.01 }], indiciu: "Divide the force by εr.",
+      rez: { seDa: [`${q("F0")} = 0.81&nbsp;N`, `${q("epsr")} = 81`], si: ["the data are in SI units"], pasi: [`${q("F")}′ = ${fr(q("F0"), q("epsr"))} = ${fr("0.81&nbsp;N", "81")} = 0.01&nbsp;N`], r: `${q("F")}′ = 0.01&nbsp;N` } },
+    { id: "p2", nivel: 1, text: "A quartz slab (εr = 5) is in an external electric field of 1000&nbsp;V/m perpendicular to its faces. What is the field inside the slab?",
+      cer: [{ l: q("E"), u: "V/m", v: 200 }], indiciu: "E = E₀/εr.",
+      rez: { seDa: [`${q("E0")} = 1000&nbsp;V/m`, `${q("epsr")} = 5`], si: ["the data are in SI units"], pasi: [`${q("E")} = ${fr(q("E0"), q("epsr"))} = ${fr("1000", "5")}&nbsp;V/m = 200&nbsp;V/m`], r: `${q("E")} = 200&nbsp;V/m` } },
+    { id: "p3", nivel: 2, text: "Two charges 18&nbsp;cm apart in air interact with a certain force. At what distance must they be placed in water (εr = 81) for the force to stay the same?",
+      cer: [{ l: `${q("r")}′`, u: "m", v: 0.02 }], indiciu: "r² = εr r′².",
+      rez: { seDa: [`${q("r")} = 18&nbsp;cm`, `${q("epsr")} = 81`], si: [`${q("r")} = 0.18&nbsp;m`], pasi: [`${fr("k|q₁||q₂|", `${q("r")}<sup>2</sup>`)} = ${fr("k|q₁||q₂|", `${q("epsr")}${q("r")}′<sup>2</sup>`)} ⇒ ${q("r")}′ = ${fr(q("r"), rad(q("epsr")))} = ${fr("0.18&nbsp;m", "9")} = 0.02&nbsp;m`], r: `${q("r")}′ = 2&nbsp;cm` } },
+    { id: "p4", nivel: 2, text: "Two charges interact in water (εr = 81) at a distance of 5&nbsp;mm. At what distance must they be in petroleum (εr = 2.5) for the force to be the same?",
+      cer: [{ l: `${q("r")}′`, u: U(-2, "m"), v: 2.846 }], indiciu: "ε₁r₁² = ε₂r₂².",
+      rez: { seDa: [`${sb("ε", "1")} = 81; ${sb("r", "1")} = 5&nbsp;mm`, `${sb("ε", "2")} = 2.5`], si: [`${sb("r", "1")} = ${s("5", -3, "m")}`], pasi: [`${sb("ε", "1")}${sb("r", "1")}<sup>2</sup> = ${sb("ε", "2")}${sb("r", "2")}<sup>2</sup> ⇒ ${sb("r", "2")} = ${sb("r", "1")}${rad(fr(sb("ε", "1"), sb("ε", "2")))}`, `${sb("r", "2")} = 5${p10(-3)} × ${rad("32.4")}&nbsp;m ≈ ${s("2.85", -2, "m")}`], r: `${q("r")}′ ≈ 2.85&nbsp;cm` } },
+    { id: "p5", nivel: 2, text: "Two charged balls interact in air with a force of 1&nbsp;N, and in a liquid at the same distance with a force of 0.0388&nbsp;N. Find the relative permittivity of the liquid and, using the table, say what liquid it could be.",
+      cer: [{ l: q("epsr"), u: "", v: 25.8 }], indiciu: "εr = F₀/F.",
+      rez: { seDa: [`${q("F0")} = 1&nbsp;N`, `${q("F")} = 0.0388&nbsp;N`], si: ["the data are in SI units"], pasi: [`${q("epsr")} = ${fr(q("F0"), q("F"))} = ${fr("1", "0.0388")} ≈ 25.8`, "In the table this value corresponds to alcohol."], r: `${q("epsr")} ≈ 25.8 (alcohol)` } },
+    { id: "p6", nivel: 3, text: "Two charges interact in air with a force of 8.6&nbsp;mN. They are placed in glycerine (εr = 43), and the distance between them is reduced 4 times. Find the new force.",
+      cer: [{ l: `${q("F")}′`, u: U(-3, "N"), v: 3.2 }], indiciu: "A distance 4 times smaller increases the force 16 times, and the glycerine reduces it 43 times.",
+      rez: { seDa: [`${q("F0")} = 8.6&nbsp;mN`, `${q("epsr")} = 43`, `${q("r")}′ = ${q("r")}/4`], si: [`${q("F0")} = ${s("8.6", -3, "N")}`], pasi: [`${q("F")}′ = ${q("kc")}${fr("|q₁||q₂|", `${q("epsr")}(${q("r")}/4)<sup>2</sup>`)} = ${fr("16", q("epsr"))}${q("F0")}`, `${q("F")}′ = ${fr("16", "43")} × 8.6&nbsp;mN = 3.2&nbsp;mN`], r: `${q("F")}′ = 3.2&nbsp;mN` } }
+  ]
+};
+
+/* ===================== 4.6 ===================== */
+T["4-6"] = {
+  intro: "Camera flashes, defibrillators, keyboards with capacitive keys and almost every circuit board use capacitors. You will learn what capacitance is, how a parallel-plate capacitor is built and what its capacitance depends on.",
+  invata: [
+    { t: "p", h: `If we give an isolated conductor ever larger charges, its potential rises in proportion. The ratio of charge to potential does not depend on the charge, only on the shape and size of the conductor and on the surrounding medium. It describes the conductor's ability to store charge.` },
+    { t: "def", titlu: "The capacitor and its capacitance", h: `<p>A <b>capacitor</b> is a system of two conductors (<b>plates</b>) separated by a layer of dielectric. When it is connected to a source, the plates acquire charges equal in magnitude and opposite in sign, +${q("q")} and −${q("q")}; ${q("q")} is called the charge of the capacitor.</p><p>The <b>capacitance</b> of a capacitor is the ratio of its charge to the voltage between the plates. The SI unit is the <b>farad</b>: 1&nbsp;F = 1&nbsp;C/V.</p>` },
+    { t: "fbox", titlu: "of capacitance", f: `${q("C")} = ${fr(q("q"), q("U"))}`, q: ["C", "q", "U"], forme: { q: `${q("q")} = ${q("C")} · ${q("U")}`, U: `${q("U")} = ${fr(q("q"), q("C"))}` }, nota: "The farad is a very large unit. In practice we use 1&nbsp;μF = 10<sup>−6</sup>&nbsp;F, 1&nbsp;nF = 10<sup>−9</sup>&nbsp;F, 1&nbsp;pF = 10<sup>−12</sup>&nbsp;F." },
+    { t: "fig", id: "condPlan", cap: "The parallel-plate capacitor and its symbol.",
+      pts: [
+        { x: 40, y: 22, t: "The plates", d: "Two parallel metal plates of area S; one carries the charge +q, the other −q.", k: ["arm", "s"] },
+        { x: 13, y: 52, t: "The distance d", d: "The distance between the plates is small compared with their size, so the field between them is uniform.", k: ["d"] },
+        { x: 72, y: 46, t: "The dielectric", d: "The space between the plates can be filled with a dielectric of permittivity εr: paper, mica, ceramic, air.", k: ["diel"] },
+        { x: 61, y: 49, t: "The field", d: "It is concentrated between the plates and points from the positive plate to the negative one.", k: ["e"] },
+        { x: 85, y: 50, t: "The capacitor symbol", d: "Two parallel lines in circuit diagrams.", k: ["simb"] }
+      ] },
+    { t: "fbox", titlu: "of the capacitance of a parallel-plate capacitor", f: `${q("C")} = ${fr(`${q("eps0")} · ${q("epsr")} · ${q("S")}`, q("d"))}`, q: ["C", "eps0", "epsr", "S", "d"], forme: { S: `${q("S")} = ${fr(`${q("C")}${q("d")}`, `${q("eps0")}${q("epsr")}`)}`, d: `${q("d")} = ${fr(`${q("eps0")}${q("epsr")}${q("S")}`, q("C"))}` }, nota: `${q("eps0")} = ${EPS}. The capacitance grows with the area of the plates, falls when the distance between them increases and grows ${q("epsr")} times when the space between the plates is filled with a dielectric: ${q("C")} = ${q("epsr")}${q("C0")}.` },
+    { t: "sim", nume: "condensator" },
+    { t: "stop", q: "The distance between the plates of a parallel-plate capacitor was halved, and paraffin (εr = 2.2) was put between them. How many times has the capacitance increased?",
+      opt: ["1.1 times", "2.2 times", "4.4 times", "8.8 times"], c: 2,
+      ex: "C ∝ εr/d: 2 × 2.2 = 4.4.", indiciu: "Each change increases the capacitance; multiply the factors." },
+    { t: "p", h: `<b>Types of capacitor.</b> By dielectric: air, paper, mica, ceramic, electrolytic. A paper capacitor has plates made of long strips of foil, separated by waxed paper and rolled up. In a <b>variable</b> capacitor (in radio receivers) the area of the plates facing each other changes. Every capacitor has a <b>breakdown voltage</b>: at a higher voltage the dielectric breaks down and the capacitor is ruined.` },
+    { t: "exemplu", enunt: "A parallel-plate capacitor has plates of area 64&nbsp;cm², 0.5&nbsp;mm apart, with a glass slab of εr = 6 between them. It is charged to 9&nbsp;V and disconnected from the source. Find the charge of the capacitor, then the voltage and the field strength after the glass slab is taken out.",
+      seDa: [`${q("S")} = 64&nbsp;cm²`, `${q("d")} = 0.5&nbsp;mm`, `${q("epsr")} = 6`, `${q("U")} = 9&nbsp;V`], si: [`${q("S")} = ${s("6.4", -3, "m²")}; ${q("d")} = ${s("5", -4, "m")}`],
+      pasi: [`${q("C")} = ${fr(`${q("eps0")}${q("epsr")}${q("S")}`, q("d"))} = ${fr(`8.85${p10(-12)} × 6 × 6.4${p10(-3)}`, `5${p10(-4)}`)}&nbsp;F ≈ ${s("6.8", -10, "F")}`, `${q("q")} = ${q("C")}${q("U")} = 6.8${p10(-10)} × 9&nbsp;C ≈ ${s("6.12", -9, "C")}`,
+        `The capacitor is disconnected, so the charge stays the same, while the capacitance falls 6 times: ${q("U")}′ = ${fr(q("q"), `${q("C")}/6`)} = 6${q("U")} = 54&nbsp;V`, `${q("E")}′ = ${fr(`${q("U")}′`, q("d"))} = ${fr("54&nbsp;V", `5${p10(-4)}&nbsp;m`)} = ${s("1.08", 5, "V/m")}`], r: `${q("q")} ≈ 6.12&nbsp;nC; ${q("U")}′ = 54&nbsp;V; ${q("E")}′ = 108&nbsp;kV/m` },
+    { t: "def", real: true, titlu: "Combining capacitors", h: `<p><b>In parallel:</b> plates of the same kind are joined together. All the capacitors have <b>the same voltage</b>, and the total charge is the sum of the charges: the capacitances add.</p><p><b>In series:</b> a plate of one capacitor is joined to only one plate of the next. All the capacitors carry <b>the same charge</b>, and the total voltage is the sum of the voltages: the reciprocals of the capacitances add. The capacitance of a series combination is smaller than the smallest of the capacitances.</p>` },
+    { t: "fig", real: true, id: "grupareC", cap: "Capacitors in parallel and in series.",
+      pts: [
+        { x: 23.6, y: 50, t: "Parallel combination", d: "The upper plates are joined together, and so are the lower ones: U₁ = U₂ = U₃ = U, and q = q₁ + q₂ + q₃.", k: ["par"] },
+        { x: 75.7, y: 50, t: "Series combination", d: "The capacitors are connected one after another: q₁ = q₂ = q₃ = q, and U = U₁ + U₂ + U₃.", k: ["ser"] }
+      ] },
+    { t: "fbox", real: true, titlu: "of a parallel combination", f: `${q("Cp")} = ${q("C1")} + ${q("C2")} + … + ${sb("C", "n")}`, q: ["Cp", "C1", "C2"] },
+    { t: "fbox", real: true, titlu: "of a series combination", f: `${fr("1", q("Cs"))} = ${fr("1", q("C1"))} + ${fr("1", q("C2"))} + … + ${fr("1", sb("C", "n"))}`, q: ["Cs", "C1", "C2"], forme: { Cs: `for two capacitors: ${q("Cs")} = ${fr(`${q("C1")}${q("C2")}`, `${q("C1")} + ${q("C2")}`)}` } },
+    { t: "sim", real: true, nume: "grupare" },
+    { t: "exemplu", real: true, enunt: "Capacitors of 6&nbsp;μF and 3&nbsp;μF are connected in series, and this group is connected in parallel with a 4&nbsp;μF capacitor. Find the equivalent capacitance.",
+      seDa: [`${q("C1")} = 6&nbsp;μF; ${q("C2")} = 3&nbsp;μF`, `${sb("C", "3")} = 4&nbsp;μF`], si: ["the capacitances can be left in μF"],
+      pasi: [`${sb("C", "12")} = ${fr(`${q("C1")}${q("C2")}`, `${q("C1")} + ${q("C2")}`)} = ${fr("6 × 3", "6 + 3")}&nbsp;μF = 2&nbsp;μF`, `${sb("C", "e")} = ${sb("C", "12")} + ${sb("C", "3")} = 2&nbsp;μF + 4&nbsp;μF = 6&nbsp;μF`], r: `${sb("C", "e")} = 6&nbsp;μF` },
+    { t: "ret", titlu: "Remember", h: `<p>${q("C")} = ${fr(q("q"), q("U"))}, in farads. Parallel-plate capacitor: ${q("C")} = ${fr(`${q("eps0")}${q("epsr")}${q("S")}`, q("d"))}; the dielectric increases the capacitance ${q("epsr")} times.</p><p>Science profile: in parallel ${q("Cp")} = ${q("C1")} + ${q("C2")} (same voltage); in series ${fr("1", q("Cs"))} = ${fr("1", q("C1"))} + ${fr("1", q("C2"))} (same charge).</p>` },
+    { t: "marimi", lista: ["C", "q", "U", "eps0", "epsr", "S", "d", "C0", "Cp", "Cs"] },
+    { t: "concepte", lista: ["capacitor", "plates", "capacitance", "farad", "parallel-plate capacitor", "breakdown voltage", "parallel combination", "series combination"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "The voltage between the plates of a capacitor has doubled. What has happened to its capacitance?", opt: ["It has increased 2 times", "It has decreased 2 times", "It has not changed", "It has increased 4 times"], c: 2, ex: "The capacitance depends on how the capacitor is built; the charge doubles and the ratio q/U stays the same." },
+    { id: "q2", tip: "comp", text: "The SI unit of capacitance is the ___ .", c: ["farad", "F", "farads"], ex: "1 F = 1 C/V." },
+    { id: "q3", tip: "unic", text: "How does the capacitance of a parallel-plate capacitor change when the plate area increases 3 times?", opt: ["It increases 3 times", "It decreases 3 times", "It increases 9 times", "It does not change"], c: 0, ex: "C = ε₀εrS/d is directly proportional to S." },
+    { id: "q4", tip: "mult", text: "What increases the capacitance of a parallel-plate capacitor?", opt: ["Increasing the plate area", "Reducing the distance between the plates", "Inserting a dielectric", "Increasing the voltage"], c: [0, 1, 2], ex: "The voltage does not change the capacitance." },
+    { id: "q5", tip: "af", text: "The charges on the plates of a capacitor are equal in magnitude and opposite in sign.", c: true, ex: "True. The charge of a capacitor is the magnitude of the charge on one plate." },
+    { id: "q6", tip: "unic", text: "How many microfarads is a 4700&nbsp;nF capacitor?", opt: ["0.47&nbsp;μF", "4.7&nbsp;μF", "47&nbsp;μF", "4700&nbsp;μF"], c: 1, ex: "1 μF = 1000 nF." },
+    { id: "q7", tip: "af", text: "A capacitor can be charged to any voltage.", c: false, ex: "False. Above the breakdown voltage the dielectric becomes a conductor and the capacitor is ruined." },
+    { id: "q8", tip: "unic", real: true, text: "Two 4&nbsp;μF capacitors are connected in series. What is the capacitance of the combination?", opt: ["8&nbsp;μF", "4&nbsp;μF", "2&nbsp;μF", "16&nbsp;μF"], c: 2, ex: "Cs = C₁C₂/(C₁ + C₂) = 16/8 = 2 μF." },
+    { id: "q9", tip: "unic", real: true, text: "Which quantity is the same for all capacitors connected in parallel?", opt: ["Charge", "Voltage", "Capacitance", "Energy"], c: 1, ex: "In parallel the plates are joined, so the voltage is the same." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: "A 2&nbsp;μF capacitor is charged to 50&nbsp;V. What charge does it hold?",
+      cer: [{ l: q("q"), u: U(-4, "C"), v: 1 }], indiciu: "q = CU.",
+      rez: { seDa: [`${q("C")} = 2&nbsp;μF`, `${q("U")} = 50&nbsp;V`], si: [`${q("C")} = ${s("2", -6, "F")}`], pasi: [`${q("q")} = ${q("C")}${q("U")} = 2${p10(-6)} × 50&nbsp;C = ${s("1", -4, "C")}`], r: `${q("q")} = ${s("1", -4, "C")} = 0.1&nbsp;mC` } },
+    { id: "p2", nivel: 1, text: "Find the capacitance of a parallel-plate air capacitor with plates of 100&nbsp;cm², 1&nbsp;mm apart.",
+      cer: [{ l: q("C"), u: U(-11, "F"), v: 8.85 }], indiciu: "Convert the area to m² and the distance to m.",
+      rez: { seDa: [`${q("S")} = 100&nbsp;cm²`, `${q("d")} = 1&nbsp;mm`, `${q("epsr")} = 1`], si: [`${q("S")} = 0.01&nbsp;m²; ${q("d")} = ${s("1", -3, "m")}`], pasi: [`${q("C")} = ${fr(`${q("eps0")}${q("S")}`, q("d"))} = ${fr(`8.85${p10(-12)} × 0.01`, `10<sup>−3</sup>`)}&nbsp;F = ${s("8.85", -11, "F")}`], r: `${q("C")} = ${s("8.85", -11, "F")} = 88.5&nbsp;pF` } },
+    { id: "p3", nivel: 2, text: "The plates of a parallel-plate capacitor have an area of 50&nbsp;cm² and are separated by a layer of glass (εr = 7) 0.2&nbsp;mm thick. The capacitor is connected to a 12&nbsp;V source. Find its capacitance and charge.",
+      cer: [{ l: q("C"), u: U(-9, "F"), v: 1.549 }, { l: q("q"), u: U(-8, "C"), v: 1.859 }], indiciu: "Calculate C with the parallel-plate formula, then q = CU.",
+      rez: { seDa: [`${q("S")} = 50&nbsp;cm²`, `${q("d")} = 0.2&nbsp;mm`, `${q("epsr")} = 7`, `${q("U")} = 12&nbsp;V`], si: [`${q("S")} = ${s("5", -3, "m²")}; ${q("d")} = ${s("2", -4, "m")}`], pasi: [`${q("C")} = ${fr(`8.85${p10(-12)} × 7 × 5${p10(-3)}`, `2${p10(-4)}`)}&nbsp;F ≈ ${s("1.55", -9, "F")}`, `${q("q")} = ${q("C")}${q("U")} = 1.549${p10(-9)} × 12&nbsp;C ≈ ${s("1.86", -8, "C")}`], r: `${q("C")} ≈ 1.55&nbsp;nF; ${q("q")} ≈ 18.6&nbsp;nC` } },
+    { id: "p4", nivel: 2, text: "A parallel-plate air capacitor of 40&nbsp;pF is charged to 100&nbsp;V and disconnected from the source. Then the distance between the plates is doubled. Find the charge of the capacitor and the new voltage.",
+      cer: [{ l: q("q"), u: U(-9, "C"), v: 4 }, { l: `${q("U")}′`, u: "V", v: 200 }], indiciu: "A disconnected capacitor keeps its charge; the capacitance halves.",
+      rez: { seDa: [`${q("C")} = 40&nbsp;pF`, `${q("U")} = 100&nbsp;V`, `${q("d")}′ = 2${q("d")}`], si: [`${q("C")} = ${s("4", -11, "F")}`], pasi: [`${q("q")} = ${q("C")}${q("U")} = 4${p10(-11)} × 100&nbsp;C = ${s("4", -9, "C")}`, `${q("C")}′ = ${fr(q("C"), "2")} = 20&nbsp;pF; ${q("U")}′ = ${fr(q("q"), `${q("C")}′`)} = ${fr(`4${p10(-9)}`, `2${p10(-11)}`)}&nbsp;V = 200&nbsp;V`], r: `${q("q")} = 4&nbsp;nC; ${q("U")}′ = 200&nbsp;V` } },
+    { id: "p5", nivel: 2, real: true, text: "Capacitors of 2&nbsp;μF and 3&nbsp;μF are connected in series to a 10&nbsp;V source. Find the capacitance of the combination and the voltage across the first capacitor.",
+      cer: [{ l: q("Cs"), u: U(-6, "F"), v: 1.2 }, { l: sb("U", "1"), u: "V", v: 6 }], indiciu: "In series the charge is the same: q = CsU, then U₁ = q/C₁.",
+      rez: { seDa: [`${q("C1")} = 2&nbsp;μF; ${q("C2")} = 3&nbsp;μF`, `${q("U")} = 10&nbsp;V`], si: [`${q("C1")} = ${s("2", -6, "F")}; ${q("C2")} = ${s("3", -6, "F")}`], pasi: [`${q("Cs")} = ${fr(`${q("C1")}${q("C2")}`, `${q("C1")} + ${q("C2")}`)} = ${fr("2 × 3", "5")}&nbsp;μF = 1.2&nbsp;μF`, `${q("q")} = ${q("Cs")}${q("U")} = 1.2&nbsp;μF × 10&nbsp;V = 12&nbsp;μC`, `${sb("U", "1")} = ${fr(q("q"), q("C1"))} = ${fr("12&nbsp;μC", "2&nbsp;μF")} = 6&nbsp;V (and ${sb("U", "2")} = 4&nbsp;V)`], r: `${q("Cs")} = 1.2&nbsp;μF; ${sb("U", "1")} = 6&nbsp;V` } },
+    { id: "p6", nivel: 3, real: true, text: "Capacitors of 2&nbsp;μF and 4&nbsp;μF are connected in parallel, and this group is in series with a 3&nbsp;μF capacitor. Everything is connected to a 12&nbsp;V source. Find the equivalent capacitance and the voltage across the 3&nbsp;μF capacitor.",
+      cer: [{ l: sb("C", "e"), u: U(-6, "F"), v: 2 }, { l: sb("U", "3"), u: "V", v: 8 }], indiciu: "First the parallel combination, then the series one. The charge on the 3 μF capacitor is the total charge.",
+      rez: { seDa: [`${q("C1")} = 2&nbsp;μF; ${q("C2")} = 4&nbsp;μF; ${sb("C", "3")} = 3&nbsp;μF`, `${q("U")} = 12&nbsp;V`], si: ["the capacitances can be left in μF"], pasi: [`${q("Cp")} = 2 + 4 = 6&nbsp;μF`, `${sb("C", "e")} = ${fr(`${q("Cp")}${sb("C", "3")}`, `${q("Cp")} + ${sb("C", "3")}`)} = ${fr("6 × 3", "9")}&nbsp;μF = 2&nbsp;μF`, `${q("q")} = ${sb("C", "e")}${q("U")} = 24&nbsp;μC; ${sb("U", "3")} = ${fr(q("q"), sb("C", "3"))} = ${fr("24", "3")}&nbsp;V = 8&nbsp;V`], r: `${sb("C", "e")} = 2&nbsp;μF; ${sb("U", "3")} = 8&nbsp;V` } },
+    { id: "p7", nivel: 3, text: "A parallel-plate air capacitor has a capacitance of 50&nbsp;pF. The distance between the plates is halved, and the space between them is filled with glass (εr = 7). The capacitor is then charged to 20&nbsp;V. Find the new capacitance and the charge.",
+      cer: [{ l: `${q("C")}′`, u: U(-10, "F"), v: 7 }, { l: q("q"), u: U(-8, "C"), v: 1.4 }], indiciu: "The capacitance increases 2 times because of the distance and 7 times because of the glass.",
+      rez: { seDa: [`${q("C0")} = 50&nbsp;pF`, `${q("d")}′ = ${q("d")}/2`, `${q("epsr")} = 7`, `${q("U")} = 20&nbsp;V`], si: [`${q("C0")} = ${s("5", -11, "F")}`], pasi: [`${q("C")}′ = 2 · ${q("epsr")} · ${q("C0")} = 2 × 7 × 50&nbsp;pF = 700&nbsp;pF`, `${q("q")} = ${q("C")}′${q("U")} = 7${p10(-10)} × 20&nbsp;C = ${s("1.4", -8, "C")}`], r: `${q("C")}′ = 700&nbsp;pF; ${q("q")} = 14&nbsp;nC` } }
+  ]
+};
+
+/* ===================== 4.7 ===================== */
+T["4-7"] = {
+  intro: "A camera flash shines for an instant far more brightly than its battery could manage directly. The energy is first stored in a capacitor. You will learn how to calculate the energy of a charged capacitor and where this energy is located.",
+  invata: [
+    { t: "p", h: `To charge a capacitor, the source must move charges from one plate to the other against the forces of a field that keeps growing. The work done turns into the <b>energy of the electric field</b> between the plates. When the capacitor discharges, this energy turns into heat, light or mechanical work.` },
+    { t: "p", h: `During charging the voltage rises in proportion to the charge, from 0 to ${q("U")}. So the work equals the area of the triangle under the graph U(q), that is, the charge times the average voltage ${q("U")}/2.` },
+    { t: "fig", id: "energieGraf", cap: "The energy of the capacitor is the area under the graph of voltage against charge.",
+      pts: [
+        { x: 27, y: 62, t: "The line U(q)", d: "The voltage rises in proportion to the charge: U = q/C.", k: ["dr"] },
+        { x: 40, y: 70, t: "The area of the triangle", d: "It is numerically equal to the energy of the capacitor: W = qU/2.", k: ["arie"] },
+        { x: 72, y: 50, t: "Three forms of the formula", d: "Using q = CU, the energy can be written in terms of any two of the quantities q, U and C.", k: ["f"] }
+      ] },
+    { t: "fbox", titlu: "of the energy of a capacitor", f: `${q("W")} = ${fr(`${q("q")}${q("U")}`, "2")} = ${fr(`${q("C")}${q("U")}<sup>2</sup>`, "2")} = ${fr(`${q("q")}<sup>2</sup>`, `2${q("C")}`)}`, q: ["W", "q", "U", "C"], forme: { U: `${q("U")} = ${rad(fr(`2${q("W")}`, q("C")))}`, C: `${q("C")} = ${fr(`2${q("W")}`, `${q("U")}<sup>2</sup>`)}` } },
+    { t: "sim", nume: "energieC" },
+    { t: "stop", q: "The voltage across a capacitor has doubled. How has its energy changed?",
+      opt: ["It has increased 2 times", "It has increased 4 times", "It has decreased 2 times", "It has not changed"], c: 1,
+      ex: "W = CU²/2: the energy is proportional to the square of the voltage.", indiciu: "The capacitance does not depend on the voltage." },
+    { t: "p", h: `<b>Where is the energy?</b> For a parallel-plate capacitor ${q("C")} = ε₀εr${q("S")}/${q("d")} and ${q("U")} = ${q("E")}${q("d")}, so ${q("W")} = ε₀εr${q("E")}<sup>2</sup>${q("S")}${q("d")}/2. The product ${q("S")}${q("d")} is the volume of the space between the plates: the energy is spread through the whole volume occupied by the field. The energy in one cubic metre is called the <b>energy density</b> of the field.` },
+    { t: "fbox", titlu: "of the energy density of the field", f: `${q("w")} = ${fr(q("W"), q("Vol"))} = ${fr(`${q("eps0")}${q("epsr")}${q("E")}<sup>2</sup>`, "2")}`, q: ["w", "W", "Vol", "eps0", "epsr", "E"] },
+    { t: "exemplu", enunt: "A flash capacitor of 100&nbsp;μF is charged to 300&nbsp;V. How much energy turns into light and heat when it discharges? What is the average power of the flash if the discharge lasts 1&nbsp;ms?",
+      seDa: [`${q("C")} = 100&nbsp;μF`, `${q("U")} = 300&nbsp;V`, `${q("t")} = 1&nbsp;ms`], si: [`${q("C")} = ${s("1", -4, "F")}; ${q("t")} = ${s("1", -3, "s")}`],
+      pasi: [`${q("W")} = ${fr(`${q("C")}${q("U")}<sup>2</sup>`, "2")} = ${fr(`10<sup>−4</sup> × 300<sup>2</sup>`, "2")}&nbsp;J = 4.5&nbsp;J`, `Average power: ${fr(q("W"), q("t"))} = ${fr("4.5&nbsp;J", `10<sup>−3</sup>&nbsp;s`)} = 4500&nbsp;W`], r: `${q("W")} = 4.5&nbsp;J; average power 4.5&nbsp;kW` },
+    { t: "ext", titlu: "For the curious", h: "The defibrillator used when the heart stops stores 150–360&nbsp;J of energy in a capacitor at a voltage of several thousand volts and discharges it through the patient's chest in a few milliseconds. In power grids, banks of large capacitors smooth out sudden changes in voltage." },
+    { t: "ret", titlu: "Remember", h: `<p>The energy of a charged capacitor: ${q("W")} = ${fr(`${q("q")}${q("U")}`, "2")} = ${fr(`${q("C")}${q("U")}<sup>2</sup>`, "2")} = ${fr(`${q("q")}<sup>2</sup>`, `2${q("C")}`)}.</p><p>The energy is spread through the volume occupied by the field, with density ${q("w")} = ${fr(`${q("eps0")}${q("epsr")}${q("E")}<sup>2</sup>`, "2")}.</p>` },
+    { t: "marimi", lista: ["W", "q", "U", "C", "w", "Vol", "E", "eps0", "epsr"] },
+    { t: "concepte", lista: ["energy of the electric field", "energy of a capacitor", "energy density"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "The capacitance of a capacitor has doubled while the voltage stayed the same. How has the energy changed?", opt: ["It has increased 2 times", "It has increased 4 times", "It has decreased 2 times", "It has not changed"], c: 0, ex: "W = CU²/2 is directly proportional to C at constant U." },
+    { id: "q2", tip: "unic", text: "Why does the factor 1/2 appear in the formula W = qU/2?", opt: ["Only one plate is charged", "During charging the voltage rises gradually from 0 to U", "Half the energy is always lost", "The field exists in only half of the capacitor"], c: 1, ex: "The work of charging is calculated with the average voltage U/2." },
+    { id: "q3", tip: "af", text: "The energy of a charged capacitor is spread through the volume between the plates, where the field exists.", c: true, ex: "True. The energy belongs to the electric field." },
+    { id: "q4", tip: "comp", text: "The SI unit of field energy density is J/m___ .", c: ["3", "³"], ex: "Joule per cubic metre." },
+    { id: "q5", tip: "mult", text: "Which formulas correctly give the energy of a capacitor?", opt: ["W = qU/2", "W = CU²/2", "W = q²/(2C)", "W = CU/2"], c: [0, 1, 2], ex: "CU/2 is half the charge, not an energy." },
+    { id: "q6", tip: "unic", text: "A capacitor disconnected from the source, with constant charge, has its capacitance halved. How does its energy change?", opt: ["It decreases 2 times", "It increases 2 times", "It increases 4 times", "It does not change"], c: 1, ex: "At constant charge W = q²/(2C): smaller C, larger energy. The difference comes from the work of the external force that pulled the plates apart." },
+    { id: "q7", tip: "unic", text: "What happens to the energy of a capacitor when it discharges through a bulb?", opt: ["It disappears", "It turns into light and heat", "It stays in the capacitor", "It goes back to the source"], c: 1, ex: "Energy does not disappear: it turns into other forms." },
+    { id: "q8", tip: "af", text: "The field strength between the plates has increased 3 times. The energy density has increased 9 times.", c: true, ex: "True: w = ε₀εrE²/2." },
+    { id: "q9", tip: "pot", text: "Match each quantity with its unit.", st: ["Energy W", "Energy density w", "Capacitance C", "Voltage U"], dr: ["F", "V", "J", "J/m³"], c: [2, 3, 0, 1], ex: "[W] = J; [w] = J/m³; [C] = F; [U] = V." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: "A 10&nbsp;μF capacitor is charged to 200&nbsp;V. What is its energy?",
+      cer: [{ l: q("W"), u: "J", v: 0.2 }], indiciu: "W = CU²/2.",
+      rez: { seDa: [`${q("C")} = 10&nbsp;μF`, `${q("U")} = 200&nbsp;V`], si: [`${q("C")} = ${s("1", -5, "F")}`], pasi: [`${q("W")} = ${fr(`${q("C")}${q("U")}<sup>2</sup>`, "2")} = ${fr(`10<sup>−5</sup> × 200<sup>2</sup>`, "2")}&nbsp;J = 0.2&nbsp;J`], r: `${q("W")} = 0.2&nbsp;J` } },
+    { id: "p2", nivel: 1, text: "A capacitor holds a charge of 4&nbsp;mC at a voltage of 500&nbsp;V. Find its energy.",
+      cer: [{ l: q("W"), u: "J", v: 1 }], indiciu: "W = qU/2.",
+      rez: { seDa: [`${q("q")} = 4&nbsp;mC`, `${q("U")} = 500&nbsp;V`], si: [`${q("q")} = ${s("4", -3, "C")}`], pasi: [`${q("W")} = ${fr(`${q("q")}${q("U")}`, "2")} = ${fr(`4${p10(-3)} × 500`, "2")}&nbsp;J = 1&nbsp;J`], r: `${q("W")} = 1&nbsp;J` } },
+    { id: "p3", nivel: 2, text: "A defibrillator capacitor has a capacitance of 50&nbsp;μF. To what voltage must it be charged to store 225&nbsp;J of energy?",
+      cer: [{ l: q("U"), u: "V", v: 3000 }], indiciu: "From W = CU²/2 express U.",
+      rez: { seDa: [`${q("C")} = 50&nbsp;μF`, `${q("W")} = 225&nbsp;J`], si: [`${q("C")} = ${s("5", -5, "F")}`], pasi: [`${q("U")} = ${rad(fr(`2${q("W")}`, q("C")))} = ${rad(fr("2 × 225", `5${p10(-5)}`))}&nbsp;V = ${rad(`9${p10(6)}`)}&nbsp;V = 3000&nbsp;V`], r: `${q("U")} = 3&nbsp;kV` } },
+    { id: "p4", nivel: 2, text: "A charged parallel-plate capacitor has 2&nbsp;mJ of energy and is disconnected from the source. The distance between the plates is doubled. Find the new energy of the capacitor and the work of the external force that pulled the plates apart.",
+      cer: [{ l: `${q("W")}′`, u: U(-3, "J"), v: 4 }, { l: q("L"), u: U(-3, "J"), v: 2 }], indiciu: "The charge stays the same, the capacitance halves, and W = q²/(2C).",
+      rez: { seDa: [`${q("W")} = 2&nbsp;mJ`, `${q("d")}′ = 2${q("d")}`, `${q("q")} = const`], si: [`${q("W")} = ${s("2", -3, "J")}`], pasi: [`${q("C")}′ = ${fr(q("C"), "2")}, so ${q("W")}′ = ${fr(`${q("q")}<sup>2</sup>`, `2${q("C")}′`)} = 2${q("W")} = 4&nbsp;mJ`, `The increase in energy comes from the work of the external force: ${q("L")} = ${q("W")}′ − ${q("W")} = 2&nbsp;mJ`], r: `${q("W")}′ = 4&nbsp;mJ; ${q("L")} = 2&nbsp;mJ` } },
+    { id: "p5", nivel: 2, text: `Find the energy density of the electric field in air when its strength is ${s("3", 6, "V/m")} (the value at which air breaks down).`,
+      cer: [{ l: q("w"), u: "J/m³", v: 39.8 }], indiciu: "w = ε₀E²/2.",
+      rez: { seDa: [`${q("E")} = ${s("3", 6, "V/m")}`, `${q("epsr")} = 1`], si: ["the data are in SI units"], pasi: [`${q("w")} = ${fr(`${q("eps0")}${q("E")}<sup>2</sup>`, "2")} = ${fr(`8.85${p10(-12)} × 9${p10(12)}`, "2")}&nbsp;J/m³ ≈ 39.8&nbsp;J/m³`], r: `${q("w")} ≈ 39.8&nbsp;J/m³` } },
+    { id: "p6", nivel: 3, text: "A parallel-plate air capacitor has plates of 200&nbsp;cm², 2&nbsp;mm apart, and is charged to 400&nbsp;V. Find its energy and the energy density of the field between the plates.",
+      cer: [{ l: q("W"), u: U(-6, "J"), v: 7.08 }, { l: q("w"), u: "J/m³", v: 0.177 }], indiciu: "Calculate C, then W = CU²/2. For the density find E = U/d.",
+      rez: { seDa: [`${q("S")} = 200&nbsp;cm²`, `${q("d")} = 2&nbsp;mm`, `${q("U")} = 400&nbsp;V`], si: [`${q("S")} = 0.02&nbsp;m²; ${q("d")} = ${s("2", -3, "m")}`], pasi: [`${q("C")} = ${fr(`8.85${p10(-12)} × 0.02`, `2${p10(-3)}`)}&nbsp;F = ${s("8.85", -11, "F")}`, `${q("W")} = ${fr(`8.85${p10(-11)} × 400<sup>2</sup>`, "2")}&nbsp;J ≈ ${s("7.08", -6, "J")}`, `${q("E")} = ${fr(q("U"), q("d"))} = ${s("2", 5, "V/m")}; ${q("w")} = ${fr(`8.85${p10(-12)} × (2${p10(5)})<sup>2</sup>`, "2")}&nbsp;J/m³ = 0.177&nbsp;J/m³`, `Check: ${q("w")} · ${q("S")}${q("d")} = 0.177 × 4${p10(-5)}&nbsp;J ≈ ${s("7.08", -6, "J")}`], r: `${q("W")} ≈ 7.08&nbsp;μJ; ${q("w")} ≈ 0.177&nbsp;J/m³` } },
+    { id: "p7", nivel: 3, real: true, text: "A 2&nbsp;μF capacitor charged to 100&nbsp;V is connected in parallel with an uncharged 3&nbsp;μF capacitor. Find the common voltage and the amount of energy turned into heat in the connecting wires.",
+      cer: [{ l: `${q("U")}′`, u: "V", v: 40 }, { l: "Q", u: U(-3, "J"), v: 6 }], indiciu: "The total charge is conserved and spread over the capacitance C₁ + C₂.",
+      rez: { seDa: [`${q("C1")} = 2&nbsp;μF; ${q("U")} = 100&nbsp;V`, `${q("C2")} = 3&nbsp;μF`], si: [`${q("C1")} = ${s("2", -6, "F")}; ${q("C2")} = ${s("3", -6, "F")}`], pasi: [`${q("q")} = ${q("C1")}${q("U")} = 200&nbsp;μC; ${q("U")}′ = ${fr(q("q"), `${q("C1")} + ${q("C2")}`)} = ${fr("200&nbsp;μC", "5&nbsp;μF")} = 40&nbsp;V`, `${sb("W", "1")} = ${fr(`2${p10(-6)} × 100<sup>2</sup>`, "2")}&nbsp;J = 0.01&nbsp;J; ${sb("W", "2")} = ${fr(`5${p10(-6)} × 40<sup>2</sup>`, "2")}&nbsp;J = 0.004&nbsp;J`, `Q = ${sb("W", "1")} − ${sb("W", "2")} = 0.006&nbsp;J`], r: `${q("U")}′ = 40&nbsp;V; Q = 6&nbsp;mJ` } }
+  ]
+};
+
+/* ===================== 4.8 (e) ===================== */
+T["4-8"] = {
+  intro: "Field lines show the direction of the forces. There is also a second \"map\" of the field, which shows where the potential is the same. You will learn what equipotential surfaces are and how they lie relative to the field lines.",
+  invata: [
+    { t: "def", titlu: "Equipotential surface", h: `<p>An <b>equipotential surface</b> is the set of points of a field that are at the same potential.</p>` },
+    { t: "p", h: `On an equipotential surface the voltage between any two points is zero, so <b>the work of the field when a charge moves along this surface is zero</b>. The force ${q("q0")}${q("E")} does no work only if it is perpendicular to the displacement. It follows that <b>field lines are perpendicular to equipotential surfaces</b> and point towards surfaces of lower potential.` },
+    { t: "fig", id: "echipotF", cap: "Equipotential surfaces (dotted) and field lines.",
+      pts: [
+        { x: 25, y: 48, t: "Point charge", d: "The equipotential surfaces are concentric spheres centred on the charge (circles in the drawing), and the field lines are their radii.", k: ["q", "sp", "lp"] },
+        { x: 77, y: 48, t: "Uniform field", d: "The equipotential surfaces are parallel planes perpendicular to the field lines. At equal spacings the potential drops by the same amount: U = Ed.", k: ["lo", "po"] }
+      ] },
+    { t: "sim", nume: "echipot" },
+    { t: "p", h: `If we draw equipotential surfaces with the same potential step (for example, every 10&nbsp;V), they lie closer together where the field is stronger. The surface of any conductor in electrostatic equilibrium is an equipotential surface.` },
+    { t: "exemplu", enunt: "In a uniform field of strength 200&nbsp;V/m equipotential surfaces are drawn every 50&nbsp;V. How far apart are they?",
+      seDa: [`${q("E")} = 200&nbsp;V/m`, `${q("U")} = 50&nbsp;V`], si: ["the data are in SI units"], pasi: [`${q("d")} = ${fr(q("U"), q("E"))} = ${fr("50&nbsp;V", "200&nbsp;V/m")} = 0.25&nbsp;m`], r: `${q("d")} = 25&nbsp;cm` },
+    { t: "ret", titlu: "Remember", h: `<p>An equipotential surface joins points at the same potential. On it the work of the field is zero, and the field lines are perpendicular to it and point towards lower potentials.</p>` },
+    { t: "marimi", lista: ["phi", "U", "E", "d", "L"] },
+    { t: "concepte", lista: ["equipotential surface", "field lines"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "How much work does the field do when a charge moves along an equipotential surface?", opt: ["Positive", "Negative", "Zero", "It depends on the charge"], c: 2, ex: "The voltage between points of the surface is zero, so L = qU = 0." },
+    { id: "q2", tip: "unic", text: "What shape are the equipotential surfaces of a point charge?", opt: ["Planes", "Concentric spheres", "Cylinders", "Rays leaving the charge"], c: 1, ex: "All points at the same distance from the charge are at the same potential." },
+    { id: "q3", tip: "af", text: "Field lines are perpendicular to equipotential surfaces.", c: true, ex: "True. Otherwise the field would do work when a charge moves along the surface." },
+    { id: "q4", tip: "unic", text: "Towards which surfaces do field lines point?", opt: ["Towards higher potentials", "Towards lower potentials", "Parallel to them", "There is no rule"], c: 1, ex: "The vector E points in the direction of decreasing potential." },
+    { id: "q5", tip: "af", text: "The surface of a conductor in electrostatic equilibrium is equipotential.", c: true, ex: "True. All points of the conductor are at the same potential." },
+    { id: "q6", tip: "unic", text: "Equipotential surfaces drawn with the same potential step are closer together where:", opt: ["the field is weaker", "the field is stronger", "the potential is zero", "there are no charges"], c: 1, ex: "d = U/E: for larger E the same voltage corresponds to a smaller distance." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: "In a uniform field of strength 200&nbsp;V/m, what is the distance between equipotential surfaces whose potentials differ by 50&nbsp;V?",
+      cer: [{ l: q("d"), u: "m", v: 0.25 }], indiciu: "d = U/E.",
+      rez: { seDa: [`${q("E")} = 200&nbsp;V/m`, `${q("U")} = 50&nbsp;V`], si: ["the data are in SI units"], pasi: [`${q("d")} = ${fr(q("U"), q("E"))} = 0.25&nbsp;m`], r: `${q("d")} = 0.25&nbsp;m` } },
+    { id: "p2", nivel: 2, text: "What is the radius of the 300&nbsp;V equipotential surface of the field created by a point charge of 10&nbsp;nC (in air)?",
+      cer: [{ l: q("r"), u: "m", v: 0.3 }], indiciu: "From φ = kQ/r express r.",
+      rez: { seDa: [`${q("Q")} = 10&nbsp;nC`, `${q("phi")} = 300&nbsp;V`], si: [`${q("Q")} = ${s("1", -8, "C")}`], pasi: [`${q("r")} = ${fr(`${q("kc")}${q("Q")}`, q("phi"))} = ${fr(`9${p10(9)} × 10<sup>−8</sup>`, "300")}&nbsp;m = 0.3&nbsp;m`], r: `${q("r")} = 30&nbsp;cm` } },
+    { id: "p3", nivel: 2, text: "A charge of 2&nbsp;μC is moved along the 300&nbsp;V equipotential surface over a path 40&nbsp;cm long. How much work does the field do?",
+      cer: [{ l: q("L"), u: "J", v: 0 }], indiciu: "What is the voltage between points of an equipotential surface?",
+      rez: { seDa: [`${q("q0")} = 2&nbsp;μC`, `${q("phi1")} = ${q("phi2")} = 300&nbsp;V`], si: [`${q("q0")} = ${s("2", -6, "C")}`], pasi: [`${q("L")} = ${q("q0")}(${q("phi1")} − ${q("phi2")}) = ${q("q0")} · 0 = 0`], r: `${q("L")} = 0` } },
+    { id: "p4", nivel: 3, text: "Find the distance between the 300&nbsp;V and 200&nbsp;V equipotential surfaces of the field of a point charge of 10&nbsp;nC in air.",
+      cer: [{ l: "Δr", u: "m", v: 0.15 }], indiciu: "Find the radius of each equipotential sphere.",
+      rez: { seDa: [`${q("Q")} = 10&nbsp;nC`, `${q("phi1")} = 300&nbsp;V; ${q("phi2")} = 200&nbsp;V`], si: [`${q("Q")} = ${s("1", -8, "C")}`], pasi: [`${sb("r", "1")} = ${fr("90", "300")}&nbsp;m = 0.3&nbsp;m; ${sb("r", "2")} = ${fr("90", "200")}&nbsp;m = 0.45&nbsp;m`, `Δr = 0.45 − 0.3 = 0.15&nbsp;m`, "Between 400&nbsp;V and 300&nbsp;V the distance would be only 7.5&nbsp;cm: near the charge the surfaces are closer together."], r: "Δr = 15&nbsp;cm" } }
+  ]
+};
+
+/* ===================== 4.9 (e) ===================== */
+T["4-9"] = {
+  intro: "Even a single conductor, far from other bodies, can store charge. You will learn what the capacitance of a conducting sphere depends on and how large the capacitance of the whole Earth is.",
+  invata: [
+    { t: "def", titlu: "Capacitance of an isolated conductor", h: `<p>The capacitance of an isolated conductor is the ratio of its charge to its potential (with the potential of very distant points taken as zero): ${q("C")} = ${q("q")}/${q("phi")}. It depends on the shape and size of the conductor and on the surrounding medium, but not on the charge.</p>` },
+    { t: "p", h: `For a sphere of radius ${q("Rs")}, the potential is ${q("phi")} = ${q("q")}/(4π${q("eps0")}${q("epsr")}${q("Rs")}). Dividing the charge by the potential gives the capacitance of the sphere: it is proportional to the radius.` },
+    { t: "fbox", titlu: "of the capacitance of a conducting sphere", f: `${q("C")} = 4π${q("eps0")}${q("epsr")}${q("Rs")}`, q: ["C", "eps0", "epsr", "Rs"], forme: { Rs: `${q("Rs")} = ${fr(q("C"), `4π${q("eps0")}${q("epsr")}`)}` }, nota: `In air: ${q("C")} = ${fr(q("Rs"), q("kc"))}, that is, about ${s("1.11", -10, "F")} for every metre of radius.` },
+    { t: "sim", nume: "sferaC" },
+    { t: "p", h: `Even the Earth, with a radius of 6400&nbsp;km, has a capacitance of only about 710&nbsp;μF, like an ordinary electrolytic capacitor. A parallel-plate air capacitor of the same capacitance, with its plates 0.05&nbsp;mm apart, would have a plate area of about 4000&nbsp;m². That is why capacitors, with their closely spaced plates, store far more charge than isolated conductors of the same size.` },
+    { t: "exemplu", enunt: "Find the capacitance of the Earth, treating it as a conducting sphere of radius 6400&nbsp;km.",
+      seDa: [`${q("Rs")} = 6400&nbsp;km`], si: [`${q("Rs")} = ${s("6.4", 6, "m")}`], pasi: [`${q("C")} = ${fr(q("Rs"), q("kc"))} = ${fr(`6.4${p10(6)}`, `9${p10(9)}`)}&nbsp;F ≈ ${s("7.1", -4, "F")}`], r: `${q("C")} ≈ 710&nbsp;μF` },
+    { t: "ret", titlu: "Remember", h: `<p>Capacitance of an isolated conductor: ${q("C")} = ${q("q")}/${q("phi")}. Sphere: ${q("C")} = 4π${q("eps0")}${q("epsr")}${q("Rs")}, proportional to the radius.</p>` },
+    { t: "marimi", lista: ["C", "q", "phi", "Rs", "eps0", "epsr"] },
+    { t: "concepte", lista: ["isolated conductor", "capacitance of a sphere"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "The radius of a conducting sphere has increased 3 times. How has its capacitance changed?", opt: ["It has increased 3 times", "It has increased 9 times", "It has decreased 3 times", "It has not changed"], c: 0, ex: "C = 4πε₀εrR is proportional to the radius." },
+    { id: "q2", tip: "af", text: "The capacitance of a conducting sphere increases if we increase its charge.", c: false, ex: "False. The potential rises in proportion to the charge, and the ratio q/φ stays constant." },
+    { id: "q3", tip: "unic", text: "What is the capacitance of the Earth, approximately?", opt: ["710&nbsp;F", "710&nbsp;μF", "710&nbsp;pF", "7.1&nbsp;F"], c: 1, ex: `C = R/k = 6.4${p10(6)} / 9${p10(9)} F ≈ 7.1${p10(-4)} F.` },
+    { id: "q4", tip: "unic", text: "How does the capacitance of a sphere change when it is placed in petroleum (εr = 2.1)?", opt: ["It increases 2.1 times", "It decreases 2.1 times", "It does not change", "It becomes zero"], c: 0, ex: "C is proportional to εr." },
+    { id: "q5", tip: "af", text: "At the same voltage a capacitor stores far more charge than an isolated sphere of similar size.", c: true, ex: "True. Closely spaced plates and the dielectric greatly increase the capacitance." },
+    { id: "q6", tip: "comp", text: "The capacitance of a sphere in air is C = R/k, where k = ___ ·10⁹ N·m²/C².", num: true, c: [9], ex: "k = 1/(4πε₀) = 9·10⁹ N·m²/C²." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: "Find the capacitance of a metal sphere of radius 9&nbsp;cm in air.",
+      cer: [{ l: q("C"), u: U(-11, "F"), v: 1 }], indiciu: "C = R/k.",
+      rez: { seDa: [`${q("Rs")} = 9&nbsp;cm`], si: [`${q("Rs")} = 0.09&nbsp;m`], pasi: [`${q("C")} = ${fr(q("Rs"), q("kc"))} = ${fr("0.09", `9${p10(9)}`)}&nbsp;F = ${s("1", -11, "F")}`], r: `${q("C")} = 10&nbsp;pF` } },
+    { id: "p2", nivel: 1, text: "A conducting sphere of capacitance 10&nbsp;pF is charged to a potential of 3000&nbsp;V. What charge does it have?",
+      cer: [{ l: q("q"), u: U(-8, "C"), v: 3 }], indiciu: "q = Cφ.",
+      rez: { seDa: [`${q("C")} = 10&nbsp;pF`, `${q("phi")} = 3000&nbsp;V`], si: [`${q("C")} = ${s("1", -11, "F")}`], pasi: [`${q("q")} = ${q("C")}${q("phi")} = 10<sup>−11</sup> × 3000&nbsp;C = ${s("3", -8, "C")}`], r: `${q("q")} = 30&nbsp;nC` } },
+    { id: "p3", nivel: 2, text: "What radius must an isolated conducting sphere in air have for its capacitance to be 1&nbsp;μF?",
+      cer: [{ l: q("Rs"), u: "m", v: 9000 }], indiciu: "R = kC.",
+      rez: { seDa: [`${q("C")} = 1&nbsp;μF`], si: [`${q("C")} = ${s("1", -6, "F")}`], pasi: [`${q("Rs")} = ${q("kc")}${q("C")} = 9${p10(9)} × 10<sup>−6</sup>&nbsp;m = 9000&nbsp;m`], r: `${q("Rs")} = 9&nbsp;km: a single microfarad needs a huge sphere` } },
+    { id: "p4", nivel: 3, text: "A metal sphere of radius 5&nbsp;cm is in petroleum (εr = 2) and has a charge of 2&nbsp;nC. Find the capacitance and the potential of the sphere.",
+      cer: [{ l: q("C"), u: U(-11, "F"), v: 1.111 }, { l: q("phi"), u: "V", v: 180 }], indiciu: "C = 4πε₀εrR = εrR/k, then φ = q/C.",
+      rez: { seDa: [`${q("Rs")} = 5&nbsp;cm`, `${q("epsr")} = 2`, `${q("q")} = 2&nbsp;nC`], si: [`${q("Rs")} = 0.05&nbsp;m; ${q("q")} = ${s("2", -9, "C")}`], pasi: [`${q("C")} = ${fr(`${q("epsr")}${q("Rs")}`, q("kc"))} = ${fr("2 × 0.05", `9${p10(9)}`)}&nbsp;F ≈ ${s("1.11", -11, "F")}`, `${q("phi")} = ${fr(q("q"), q("C"))} = ${fr(`2${p10(-9)}`, `1.11${p10(-11)}`)}&nbsp;V ≈ 180&nbsp;V`], r: `${q("C")} ≈ 11.1&nbsp;pF; ${q("phi")} ≈ 180&nbsp;V` } }
+  ]
+};
+
+/* ===================== 4.10 (e) ===================== */
+T["4-10"] = {
+  intro: "In the cathode-ray tube, the electron microscope and particle accelerators, the electric field steers beams of electrons and protons. You will learn how a charged particle moves in a uniform electric field.",
+  invata: [
+    { t: "p", h: `A particle of charge ${q("q")} and mass ${q("m")}, in a uniform field, feels a constant force ${q("F")} = ${q("q")}${q("E")}. By Newton's second law the particle acquires a constant acceleration. The weight of elementary particles is negligibly small compared with the electric force.` },
+    { t: "fbox", titlu: "of the particle's acceleration", f: `${q("a")} = ${fr(`|${q("q")}|${q("E")}`, q("m"))}`, q: ["a", "q", "E", "m"], nota: "For a positive particle the acceleration is in the direction of E, and for a negative one (the electron) in the opposite direction." },
+    { t: "p", h: `<b>Acceleration along the field lines.</b> If the particle enters the field parallel to the lines, it moves in a straight line with uniform acceleration or deceleration. The work of the field ${q("q")}${q("U")} changes the kinetic energy: ${q("m")}${q("v")}<sup>2</sup>/2 − ${q("m")}${q("v0")}<sup>2</sup>/2 = ${q("q")}${q("U")}.` },
+    { t: "fbox", titlu: "of the speed after passing through the voltage U", f: `${q("v")} = ${rad(`${q("v0")}<sup>2</sup> + ${fr(`2${q("q")}${q("U")}`, q("m"))}`)}`, q: ["v", "v0", "q", "U", "m"] },
+    { t: "p", h: `<b>Deflection.</b> If the particle enters perpendicular to the field lines with speed ${q("v0")}, its motion is like that of a body thrown horizontally in the gravitational field: along the plates the speed stays ${q("v0")}, while perpendicular to them the particle moves with uniform acceleration. The path is an arc of a <b>parabola</b>.` },
+    { t: "fig", id: "deviere", cap: "The electron is deflected towards the positive plate.",
+      pts: [
+        { x: 50, y: 25, t: "The capacitor plates", d: "The upper plate is positive and the lower one negative: the field E points downwards.", k: ["placi", "e"] },
+        { x: 13, y: 47, t: `Initial speed ${q("v0")}`, d: "The electron enters the field parallel to the plates.", k: ["v0"] },
+        { x: 54, y: 32, t: "The force F", d: "The force on the electron is opposite to E, that is, upwards, towards the positive plate. It is constant throughout the space between the plates.", k: ["f"] },
+        { x: 81, y: 43, t: "The deflection y", d: "On leaving, the electron has moved by y = at²/2, where t = l/v₀; after that it moves in a straight line.", k: ["y", "tr"] }
+      ] },
+    { t: "sim", nume: "particula" },
+    { t: "ext", titlu: "For the curious", h: "In an oscilloscope the electron beam passes between two pairs of plates: one deflects it horizontally, the other vertically. The voltages applied to the plates \"draw\" the graph of the signal under study on the screen. Televisions with cathode-ray tubes worked on the same principle." },
+    { t: "exemplu", enunt: `What acceleration do a proton and an electron acquire in a uniform field of strength 100&nbsp;V/m? (mₚ = ${MPR}, mₑ = ${MEL})`,
+      seDa: [`${q("E")} = 100&nbsp;V/m`, `${q("e")} = ${EL}`], si: ["the data are in SI units"],
+      pasi: [`Proton: ${q("a")} = ${fr(`${q("e")}${q("E")}`, "mₚ")} = ${fr(`1.6${p10(-19)} × 100`, `1.67${p10(-27)}`)}&nbsp;m/s² ≈ ${s("9.58", 9, "m/s²")}`, `Electron: ${q("a")} = ${fr(`1.6${p10(-17)}`, `9.1${p10(-31)}`)}&nbsp;m/s² ≈ ${s("1.76", 13, "m/s²")}, almost 1840 times greater, because its mass is much smaller`], r: `${s("9.58", 9, "m/s²")} and ${s("1.76", 13, "m/s²")}` },
+    { t: "ret", titlu: "Remember", h: `<p>In a uniform field the particle has a constant acceleration ${q("a")} = |${q("q")}|${q("E")}/${q("m")}. Along the lines it is accelerated or slowed down: ${q("v")}<sup>2</sup> = ${q("v0")}<sup>2</sup> + 2${q("q")}${q("U")}/${q("m")}. Perpendicular to the lines it is deflected along an arc of a parabola.</p>` },
+    { t: "marimi", lista: ["a", "q", "E", "m", "v", "v0", "U"] },
+    { t: "concepte", lista: ["acceleration of particles", "deflection of the beam", "cathode-ray tube"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "An electron is at rest in a uniform electric field pointing to the right. How does it start to move?", opt: ["To the right, accelerating", "To the left, accelerating", "It stays at rest", "Uniformly to the right"], c: 1, ex: "The force on the electron is opposite to E." },
+    { id: "q2", tip: "unic", text: "What path does a proton follow when it enters perpendicular to the lines of a uniform field?", opt: ["A straight line", "A circle", "An arc of a parabola", "A spiral"], c: 2, ex: "The motion is like that of a body thrown horizontally." },
+    { id: "q3", tip: "af", text: "A proton and an electron in the same field have accelerations of equal magnitude.", c: false, ex: "False. The charges have the same magnitude, but the electron's mass is about 1840 times smaller." },
+    { id: "q4", tip: "mult", text: "Where is the motion of particles in an electric field used?", opt: ["In the oscilloscope", "In particle accelerators", "In the electron microscope", "In the mercury thermometer"], c: [0, 1, 2], ex: "A thermometer does not use charged particles steered by a field." },
+    { id: "q5", tip: "unic", text: "A proton is accelerated from rest by the voltage U. How many times does its final speed increase if the voltage increases 4 times?", opt: ["2 times", "4 times", "16 times", "It does not change"], c: 0, ex: "v = √(2qU/m) is proportional to √U." },
+    { id: "q6", tip: "af", text: "The weight of an electron in an ordinary electric field is negligible compared with the electric force.", c: true, ex: `True. mg ≈ 10<sup>−29</sup> N, while eE ≈ 10<sup>−17</sup> N even for E = 100 V/m.` }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: `What acceleration does an electron acquire in a uniform field of strength 1000&nbsp;V/m? (mₑ = ${MEL})`,
+      cer: [{ l: q("a"), u: U(14, "m/s²"), v: 1.758 }], indiciu: "a = eE/m.",
+      rez: { seDa: [`${q("E")} = 1000&nbsp;V/m`, `${q("m")} = ${MEL}`, `${q("e")} = ${EL}`], si: ["the data are in SI units"], pasi: [`${q("a")} = ${fr(`${q("e")}${q("E")}`, q("m"))} = ${fr(`1.6${p10(-19)} × 1000`, `9.1${p10(-31)}`)}&nbsp;m/s² ≈ ${s("1.76", 14, "m/s²")}`], r: `${q("a")} ≈ ${s("1.76", 14, "m/s²")}` } },
+    { id: "p2", nivel: 2, text: `A proton at rest is accelerated by a voltage of 500&nbsp;V. What speed does it reach? (mₚ = ${MPR})`,
+      cer: [{ l: q("v"), u: U(5, "m/s"), v: 3.095 }], indiciu: "v = √(2eU/m).",
+      rez: { seDa: [`${q("U")} = 500&nbsp;V`, `${q("m")} = ${MPR}`, `${q("v0")} = 0`], si: ["the data are in SI units"], pasi: [`${q("v")} = ${rad(fr(`2${q("e")}${q("U")}`, q("m")))} = ${rad(fr(`2 × 1.6${p10(-19)} × 500`, `1.67${p10(-27)}`))}&nbsp;m/s ≈ ${s("3.1", 5, "m/s")}`], r: `${q("v")} ≈ ${s("3.1", 5, "m/s")}` } },
+    { id: "p3", nivel: 2, text: `An electron moving at ${s("1", 7, "m/s")} enters a retarding field along the field lines. What voltage must it pass through to stop? (mₑ = ${MEL})`,
+      cer: [{ l: q("U"), u: "V", v: 284.4 }], indiciu: "The initial kinetic energy equals the work of the retarding force: mv₀²/2 = eU.",
+      rez: { seDa: [`${q("v0")} = ${s("1", 7, "m/s")}`, `${q("m")} = ${MEL}`], si: ["the data are in SI units"], pasi: [`${q("U")} = ${fr(`${q("m")}${q("v0")}<sup>2</sup>`, `2${q("e")}`)} = ${fr(`9.1${p10(-31)} × 10<sup>14</sup>`, `2 × 1.6${p10(-19)}`)}&nbsp;V ≈ 284&nbsp;V`], r: `${q("U")} ≈ 284&nbsp;V` } },
+    { id: "p4", nivel: 3, text: `An electron enters at ${s("2", 7, "m/s")} parallel to the plates of a parallel-plate capacitor 5&nbsp;cm long. The plates are 2&nbsp;cm apart and the voltage between them is 100&nbsp;V. How far is the electron deflected when it leaves the capacitor? (mₑ = ${MEL})`,
+      cer: [{ l: "y", u: U(-3, "m"), v: 2.747 }], indiciu: "E = U/d, a = eE/m, the time of flight t = l/v₀, and y = at²/2.",
+      rez: { seDa: [`${q("v0")} = ${s("2", 7, "m/s")}`, `${q("l")} = 5&nbsp;cm`, `${q("d")} = 2&nbsp;cm`, `${q("U")} = 100&nbsp;V`], si: [`${q("l")} = 0.05&nbsp;m; ${q("d")} = 0.02&nbsp;m`], pasi: [`${q("E")} = ${fr(q("U"), q("d"))} = 5000&nbsp;V/m; ${q("a")} = ${fr(`1.6${p10(-19)} × 5000`, `9.1${p10(-31)}`)}&nbsp;m/s² ≈ ${s("8.79", 14, "m/s²")}`, `${q("t")} = ${fr(q("l"), q("v0"))} = ${fr("0.05", `2${p10(7)}`)}&nbsp;s = ${s("2.5", -9, "s")}`, `y = ${fr(`${q("a")}${q("t")}<sup>2</sup>`, "2")} = ${fr(`8.79${p10(14)} × (2.5${p10(-9)})<sup>2</sup>`, "2")}&nbsp;m ≈ ${s("2.75", -3, "m")}`, "The deflection is less than half the distance between the plates (1&nbsp;cm), so the electron leaves the capacitor."], r: "y ≈ 2.75&nbsp;mm, towards the positive plate" } }
+  ]
+};
+
+/* ===================== Lucrarea de laborator* (profil real) ===================== */
+P["c4-lab"] = {
+  tip: "lab", cap: "c4", profil: "real", lab: "labCapacitate", titlu: "Laboratory work. Determining the capacitance of capacitors",
+  scop: "Determining the capacitance of two capacitors and studying their parallel and series combinations.",
+  teorie: `<p>When a charged capacitor discharges through a microammeter, the needle swings sharply and then slowly returns to zero. The maximum swing of the needle, <i>n</i> divisions, is proportional to the charge that passed through the meter: ${q("q")} ∼ <i>n</i>.</p> <p>We charge from the same source, that is, to the same voltage ${q("U")}, a capacitor of known capacitance ${q("C0")} and a capacitor of unknown capacitance ${q("C")}. From ${q("q")} = ${q("C")}${q("U")} it follows that:</p> <p style="text-align:center">${q("C")} = ${fr("<i>n</i>", "<i>n</i><sub>0</sub>")} · ${q("C0")}</p> <p>With the same method we measure the capacitance of the parallel and series combinations and compare the results with the theoretical values: ${q("Cp")} = ${q("C1")} + ${q("C2")} and ${q("Cs")} = ${q("C1")}${q("C2")}/(${q("C1")} + ${q("C2")}).</p> <p><b>Equipment:</b> a capacitor of known capacitance, two capacitors of unknown capacitance, a DC voltage source, a microammeter, a two-way switch, connecting wires.</p> <p><b>Errors.</b> For each measurement you calculate <i>C</i><sub>i</sub>, then the mean value, the mean absolute error Δ<i>C</i> = (|Δ<i>C</i><sub>1</sub>| + |Δ<i>C</i><sub>2</sub>| + |Δ<i>C</i><sub>3</sub>|)/3 and the relative error <i>ε</i> = Δ<i>C</i>/<i>C</i><sub>med</sub>.</p> <p><b>Questions:</b> 1. What is the idea behind the method used? 2. What does the capacitance of a capacitor depend on, and why does it not depend on the voltage?</p>`
+};
+
+/* ===================== Rezumat ===================== */
+P["c4-rezumat"] = {
+  tip: "rezumat", cap: "c4", titlu: "Summary of Chapter IV",
+  cartonase: [
+    ["Electric charge", `It is discrete: ${q("q")} = ${q("Ne")}${q("e")}, with ${q("e")} = ${EL}. In an isolated system the algebraic sum of the charges is constant.`],
+    ["Coulomb's law", `${q("F")} = ${q("kc")}${fr(`|${q("q1")}||${q("q2")}|`, `${q("epsr")}${q("r")}<sup>2</sup>`)}, ${q("kc")} = ${KC} = 1/(4π${q("eps0")}). The forces of several charges add as vectors.`],
+    ["The electrostatic field", `Field strength: ${q("E")} = ${fr(q("F"), q("q0"))}, in N/C = V/m. Point charge: ${q("E")} = ${q("kc")}${fr(`|${q("Q")}|`, `${q("epsr")}${q("r")}<sup>2</sup>`)}. Fields add as vectors.`],
+    ["Field lines", "They start on positive charges, end on negative ones and do not cross. Between oppositely charged plates the field is uniform."],
+    ["Work and potential", `The work of the field does not depend on the path. ${q("phi")} = ${fr(q("Wp"), q("q0"))}; ${q("U")} = ${q("phi1")} − ${q("phi2")}; ${q("L")} = ${q("q0")}${q("U")}. Point charge: ${q("phi")} = ${q("kc")}${q("Q")}/(${q("epsr")}${q("r")}).`],
+    ["Uniform field", `${q("E")} = ${fr(q("U"), q("d"))}; the vector E points towards lower potentials.`],
+    ["Conductors (science profile)", "In equilibrium: E = 0 inside, the charge on the outer surface, the lines perpendicular to the surface, the same potential at every point. Electrostatic shielding."],
+    ["Dielectrics (science profile)", `They have no free charges. In a field they become polarised; the field decreases ${q("epsr")} times: ${q("E")} = ${fr(q("E0"), q("epsr"))}.`],
+    ["Capacitance", `${q("C")} = ${fr(q("q"), q("U"))}, in farads. Parallel-plate capacitor: ${q("C")} = ${fr(`${q("eps0")}${q("epsr")}${q("S")}`, q("d"))}.`],
+    ["Combinations (science profile)", `In parallel: ${q("Cp")} = ${q("C1")} + ${q("C2")}, same voltage. In series: 1/${q("Cs")} = 1/${q("C1")} + 1/${q("C2")}, same charge.`],
+    ["Energy of a capacitor", `${q("W")} = ${fr(`${q("q")}${q("U")}`, "2")} = ${fr(`${q("C")}${q("U")}<sup>2</sup>`, "2")} = ${fr(`${q("q")}<sup>2</sup>`, `2${q("C")}`)}; density ${q("w")} = ${q("eps0")}${q("epsr")}${q("E")}<sup>2</sup>/2.`],
+    ["Extension", `Equipotential surfaces are perpendicular to the field lines. Sphere: ${q("C")} = 4π${q("eps0")}${q("epsr")}${q("Rs")}. A particle in a field: ${q("a")} = |${q("q")}|${q("E")}/${q("m")}.`]
+  ],
+  formule: [
+    ["Charge of a body", `${q("q")} = ${q("Ne")}${q("e")}`, "C"],
+    ["Coulomb's law", `${q("F")} = ${q("kc")}${fr(`|${q("q1")}||${q("q2")}|`, `${q("epsr")}${q("r")}<sup>2</sup>`)}`, "N"],
+    ["Field strength", `${q("E")} = ${fr(q("F"), q("q0"))}`, "N/C"],
+    ["Field of a point charge", `${q("E")} = ${q("kc")}${fr(`|${q("Q")}|`, `${q("epsr")}${q("r")}<sup>2</sup>`)}`, "N/C"],
+    ["Potential", `${q("phi")} = ${fr(q("Wp"), q("q0"))}`, "V"],
+    ["Potential of a point charge", `${q("phi")} = ${q("kc")}${fr(q("Q"), `${q("epsr")}${q("r")}`)}`, "V"],
+    ["Work of the field", `${q("L")} = ${q("q0")}(${q("phi1")} − ${q("phi2")}) = ${q("q0")}${q("U")}`, "J"],
+    ["Uniform field", `${q("E")} = ${fr(q("U"), q("d"))}`, "V/m"],
+    ["Field in a dielectric (science)", `${q("E")} = ${fr(q("E0"), q("epsr"))}`, "V/m"],
+    ["Capacitance", `${q("C")} = ${fr(q("q"), q("U"))}`, "F"],
+    ["Parallel-plate capacitor", `${q("C")} = ${fr(`${q("eps0")}${q("epsr")}${q("S")}`, q("d"))}`, "F"],
+    ["Parallel combination (science)", `${q("Cp")} = ${q("C1")} + ${q("C2")}`, "F"],
+    ["Series combination (science)", `${fr("1", q("Cs"))} = ${fr("1", q("C1"))} + ${fr("1", q("C2"))}`, "F"],
+    ["Energy of a capacitor", `${q("W")} = ${fr(`${q("C")}${q("U")}<sup>2</sup>`, "2")}`, "J"],
+    ["Energy density", `${q("w")} = ${fr(`${q("eps0")}${q("epsr")}${q("E")}<sup>2</sup>`, "2")}`, "J/m³"]
+  ],
+  obiective: [
+    "I can explain electrification and apply the law of conservation of electric charge.",
+    "I can apply Coulomb's law and the superposition principle for forces.",
+    "I can calculate the strength of an electrostatic field and draw its field lines.",
+    "I can calculate the work of the field, potential and voltage and use the relation E = U/d.",
+    "Science profile: I can explain how conductors and dielectrics behave in an electrostatic field.",
+    "I can calculate the capacitance of a parallel-plate capacitor and explain the role of the dielectric.",
+    "Science profile: I can calculate the capacitance of combinations of capacitors and determine capacitance experimentally.",
+    "I can calculate the energy of a charged capacitor and the energy density of the field."
+  ],
+  exemple: [
+    { niv: "usor", text: "Two point charges of 3&nbsp;nC and 5&nbsp;nC are in air 5&nbsp;cm apart. Find the force between them.",
+      rez: { seDa: [`${q("q1")} = 3&nbsp;nC`, `${q("q2")} = 5&nbsp;nC`, `${q("r")} = 5&nbsp;cm`], si: [`${q("q1")} = ${s("3", -9, "C")}; ${q("q2")} = ${s("5", -9, "C")}; ${q("r")} = 0.05&nbsp;m`], pasi: [`${q("F")} = ${q("kc")}${fr(`${q("q1")}${q("q2")}`, `${q("r")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`3${p10(-9)} × 5${p10(-9)}`, "0.05<sup>2</sup>")}&nbsp;N = ${s("5.4", -5, "N")}`], r: `${q("F")} = ${s("5.4", -5, "N")}` } },
+    { niv: "usor", text: "A 4&nbsp;μF capacitor is charged to 25&nbsp;V. Find its charge and energy.",
+      rez: { seDa: [`${q("C")} = 4&nbsp;μF`, `${q("U")} = 25&nbsp;V`], si: [`${q("C")} = ${s("4", -6, "F")}`], pasi: [`${q("q")} = ${q("C")}${q("U")} = 4${p10(-6)} × 25&nbsp;C = ${s("1", -4, "C")}`, `${q("W")} = ${fr(`${q("q")}${q("U")}`, "2")} = ${fr(`10<sup>−4</sup> × 25`, "2")}&nbsp;J = ${s("1.25", -3, "J")}`], r: `${q("q")} = 0.1&nbsp;mC; ${q("W")} = 1.25&nbsp;mJ` } },
+    { niv: "mediu", text: "Between two parallel plates 4&nbsp;cm apart the voltage is 200&nbsp;V. Find the field strength and the force on a charge of 5&nbsp;nC between the plates.",
+      rez: { seDa: [`${q("d")} = 4&nbsp;cm`, `${q("U")} = 200&nbsp;V`, `${q("q")} = 5&nbsp;nC`], si: [`${q("d")} = 0.04&nbsp;m; ${q("q")} = ${s("5", -9, "C")}`], pasi: [`${q("E")} = ${fr(q("U"), q("d"))} = ${fr("200", "0.04")}&nbsp;V/m = 5000&nbsp;V/m`, `${q("F")} = ${q("q")}${q("E")} = 5${p10(-9)} × 5000&nbsp;N = ${s("2.5", -5, "N")}`], r: `${q("E")} = 5000&nbsp;V/m; ${q("F")} = ${s("2.5", -5, "N")}` } },
+    { niv: "mediu", text: "A parallel-plate air capacitor with plates of 0.02&nbsp;m², 1&nbsp;mm apart, is filled with paraffin (εr = 2.2) and connected to 100&nbsp;V. Find its capacitance and charge.",
+      rez: { seDa: [`${q("S")} = 0.02&nbsp;m²`, `${q("d")} = 1&nbsp;mm`, `${q("epsr")} = 2.2`, `${q("U")} = 100&nbsp;V`], si: [`${q("d")} = ${s("1", -3, "m")}`], pasi: [`${q("C")} = ${fr(`8.85${p10(-12)} × 2.2 × 0.02`, `10<sup>−3</sup>`)}&nbsp;F ≈ ${s("3.89", -10, "F")}`, `${q("q")} = ${q("C")}${q("U")} ≈ ${s("3.89", -8, "C")}`], r: `${q("C")} ≈ 389&nbsp;pF; ${q("q")} ≈ 38.9&nbsp;nC` } },
+    { niv: "avansat", text: "Two point charges of +4&nbsp;nC and −4&nbsp;nC are in air 12&nbsp;cm apart. Find the field strength and the potential at the midpoint of the segment joining them.",
+      rez: { seDa: [`${q("q1")} = +4&nbsp;nC; ${q("q2")} = −4&nbsp;nC`, "d = 12&nbsp;cm"], si: [`|${q("q")}| = ${s("4", -9, "C")}; ${q("r")} = 0.06&nbsp;m`], pasi: [`Each charge creates ${q("E")} = 9${p10(9)} × ${fr(`4${p10(-9)}`, "0.06<sup>2</sup>")}&nbsp;V/m = 10 000&nbsp;V/m; both vectors point towards the negative charge, so they add: ${q("E")} = 20 000&nbsp;V/m`, `The potentials add algebraically: ${q("phi")} = ${q("kc")}${fr("4 nC", q("r"))} + ${q("kc")}${fr("(−4 nC)", q("r"))} = 0`], r: `${q("E")} = ${s("2", 4, "V/m")}, pointing towards the negative charge; ${q("phi")} = 0` } },
+    { niv: "avansat", real: true, text: "Three 3&nbsp;μF capacitors are connected like this: two in series, and the third in parallel with this pair. The combination is connected to 12&nbsp;V. Find the equivalent capacitance and the total energy of the combination.",
+      rez: { seDa: [`${q("C1")} = ${q("C2")} = ${sb("C", "3")} = 3&nbsp;μF`, `${q("U")} = 12&nbsp;V`], si: ["the capacitances can be left in μF"], pasi: [`The series pair: ${sb("C", "12")} = ${fr("3 × 3", "3 + 3")}&nbsp;μF = 1.5&nbsp;μF`, `${sb("C", "e")} = 1.5 + 3 = 4.5&nbsp;μF`, `${q("W")} = ${fr(`${sb("C", "e")}${q("U")}<sup>2</sup>`, "2")} = ${fr(`4.5${p10(-6)} × 144`, "2")}&nbsp;J = ${s("3.24", -4, "J")}`], r: `${sb("C", "e")} = 4.5&nbsp;μF; ${q("W")} = 0.324&nbsp;mJ` } }
+  ]
+};
+
+/* ===================== Evaluarea sumativă: profilul real ===================== */
+const cauza = (a1, a2, c1, c2, rel) => [
+  { text: `Statement 1: ${a1}`, c: c1 }, { text: `Statement 2: ${a2}`, c: c2 }, { text: "There is a cause–effect link between the statements (A = yes, F = no).", c: rel }];
+P["c4-evaluare-r"] = {
+  tip: "evaluare", cap: "c4", profil: "real", titlu: "Summative assessment · Chapter IV · Science profile", timp: 45,
+  itemi: [
+    { id: "e1", pct: 3, tip: "multicomp", text: "Complete the statements so that they are correct.",
+      rand: [
+        { text: "A body that has ___ electrons has a positive charge.", c: ["lost", "given up"] },
+        { text: "The charge of any body is a ___ multiple of the elementary charge.", c: ["whole", "integer"] },
+        { text: "When a dielectric is put between the plates of a capacitor, its capacitance ___ .", c: ["increases", "grows", "rises"] }
+      ] },
+    { id: "e2", pct: 4, tip: "pot", text: "Match each physical quantity with its SI unit.",
+      st: ["Electric charge", "Field strength", "Voltage", "Capacitance"], dr: ["C/V", "J/C", "C", "V/m"], c: [2, 3, 1, 0] },
+    { id: "e3", pct: 3, tip: "multiaf", text: "Decide whether the statements are true (A) or false (F).",
+      rand: [
+        { text: "Inside a conductor in electrostatic equilibrium the field strength is zero.", c: true },
+        { text: "Electrostatic field lines can be closed curves.", c: false },
+        { text: "When capacitors are connected in series, all of them carry the same charge.", c: true }
+      ] },
+    { id: "e4", pct: 3, tip: "multiaf", text: "The statements are joined by \"because\". Decide whether each is true (A) or false (F) and whether there is a cause–effect link between them.",
+      rand: cauza("The electrostatic field is a potential field,", "the work of its forces does not depend on the shape of the path.", true, true, true) },
+    { id: "e5", pct: 3, tip: "multiaf", text: "The statements are joined by \"because\". Decide whether each is true (A) or false (F) and whether there is a cause–effect link between them.",
+      rand: cauza("The force between two charges is 81 times smaller in water,", "water is a good conductor of electricity.", true, false, false) },
+    { id: "e6", pct: 3, tip: "prob", text: "Two point charges of +2&nbsp;nC and −4&nbsp;nC are in air 24&nbsp;cm apart. Find the field strength at the midpoint of the segment joining them and the force that would act there on a charge of 4&nbsp;μC.",
+      cer: [{ l: q("E"), u: "V/m", v: 3750, p: 1.5 }, { l: q("F"), u: U(-3, "N"), v: 15, p: 1.5 }],
+      rez: { seDa: [`${q("q1")} = +2&nbsp;nC; ${q("q2")} = −4&nbsp;nC`, "d = 24&nbsp;cm", `${q("q")} = 4&nbsp;μC`], si: [`${q("r")} = 0.12&nbsp;m; ${q("q")} = ${s("4", -6, "C")}`], pasi: [`${sb("E", "1")} = 9${p10(9)} × ${fr(`2${p10(-9)}`, "0.12<sup>2</sup>")}&nbsp;V/m = 1250&nbsp;V/m; ${sb("E", "2")} = 9${p10(9)} × ${fr(`4${p10(-9)}`, "0.12<sup>2</sup>")}&nbsp;V/m = 2500&nbsp;V/m`, `Both vectors point towards the negative charge: ${q("E")} = 1250 + 2500 = 3750&nbsp;V/m`, `${q("F")} = ${q("q")}${q("E")} = 4${p10(-6)} × 3750&nbsp;N = ${s("1.5", -2, "N")}`], r: `${q("E")} = 3750&nbsp;V/m; ${q("F")} = 15&nbsp;mN` } },
+    { id: "e7", pct: 3, tip: "prob", text: "Two small identical metal balls with charges of +0.6&nbsp;μC and −0.2&nbsp;μC are in air 30&nbsp;cm apart. a) At what distance from the positive ball, on the segment joining them, is the potential zero? b) The balls are brought into contact and returned to the same points. What is the potential at the midpoint of the segment now?",
+      cer: [{ l: "x", u: "m", v: 0.225, p: 1.5 }, { l: q("phi"), u: U(3, "V"), v: 24, p: 1.5 }],
+      rez: { seDa: [`${q("q1")} = +0.6&nbsp;μC; ${q("q2")} = −0.2&nbsp;μC`, "d = 30&nbsp;cm"], si: [`${q("q1")} = ${s("6", -7, "C")}; ${q("q2")} = −${s("2", -7, "C")}; d = 0.3&nbsp;m`], pasi: [`a) ${q("kc")}${fr("0.6", "x")} = ${q("kc")}${fr("0.2", "0.3 − x")} ⇒ 0.18 − 0.6x = 0.2x ⇒ x = 0.225&nbsp;m`, `b) After contact each ball has ${fr("0.6 − 0.2", "2")} = 0.2&nbsp;μC. At the midpoint: ${q("phi")} = 2 × 9${p10(9)} × ${fr(`2${p10(-7)}`, "0.15")}&nbsp;V = ${s("2.4", 4, "V")}`], r: `x = 22.5&nbsp;cm; ${q("phi")} = 24&nbsp;kV` } },
+    { id: "e8", pct: 3, tip: "prob", text: "A parallel-plate capacitor of 7.2&nbsp;nF with a glass slab (εr = 6.5) between the plates is connected to a 36&nbsp;V source and stays connected. The glass slab is pulled halfway out sideways, so that half the space between the plates still has glass and the other half has air. Find: a) the initial charge; b) the final charge; c) by how much the energy of the capacitor has decreased.",
+      cer: [{ l: q("q"), u: U(-7, "C"), v: 2.592, p: 1 }, { l: `${q("q")}′`, u: U(-7, "C"), v: 1.495, p: 1 }, { l: "ΔW", u: U(-6, "J"), v: 1.974, p: 1 }],
+      rez: { seDa: [`${q("C")} = 7.2&nbsp;nF`, `${q("epsr")} = 6.5`, `${q("U")} = 36&nbsp;V`], si: [`${q("C")} = ${s("7.2", -9, "F")}`], pasi: [`a) ${q("q")} = ${q("C")}${q("U")} = 7.2${p10(-9)} × 36&nbsp;C ≈ ${s("2.59", -7, "C")}`, `b) Without the glass the capacitance would be ${q("C0")} = ${fr(q("C"), q("epsr"))} ≈ 1.108&nbsp;nF. The two halves act like two capacitors in parallel: ${q("C")}′ = ${fr(q("C0"), "2")} + ${fr(`${q("epsr")}${q("C0")}`, "2")} = ${fr(`${q("C0")}(1 + ${q("epsr")})`, "2")} ≈ 4.154&nbsp;nF; ${q("q")}′ = ${q("C")}′${q("U")} ≈ ${s("1.5", -7, "C")}`, `c) ΔW = ${fr(`(${q("C")} − ${q("C")}′)${q("U")}<sup>2</sup>`, "2")} = ${fr(`(7.2 − 4.154)${p10(-9)} × 36<sup>2</sup>`, "2")}&nbsp;J ≈ ${s("1.97", -6, "J")}`], r: `${q("q")} ≈ 0.259&nbsp;μC; ${q("q")}′ ≈ 0.150&nbsp;μC; the energy decreased by ≈ 1.97&nbsp;μJ` } }
+  ]
+};
+
+/* ===================== Evaluarea sumativă: profilul umanist ===================== */
+P["c4-evaluare-u"] = {
+  tip: "evaluare", cap: "c4", profil: "uman", titlu: "Summative assessment · Chapter IV · Humanities profile", timp: 45,
+  itemi: [
+    { id: "e1", pct: 3, tip: "multicomp", text: "Complete the statements so that they are correct.",
+      rand: [
+        { text: "A body that has ___ electrons has a negative charge.", c: ["gained", "received"] },
+        { text: "The smallest free charge in nature is called the ___ charge.", c: ["elementary"] },
+        { text: "The work of electrostatic field forces along a closed path is ___ .", c: ["zero", "0", "nil"] }
+      ] },
+    { id: "e2", pct: 4, tip: "pot", text: "Match each physical quantity with its SI unit.",
+      st: ["Capacitance", "Electric potential", "Field strength", "Electric charge"], dr: ["N/C", "C", "F", "V"], c: [2, 3, 0, 1] },
+    { id: "e3", pct: 3, tip: "multiaf", text: "Decide whether the statements are true (A) or false (F).",
+      rand: [
+        { text: "Electric charges of the same sign attract each other.", c: false },
+        { text: "The capacitance of a capacitor increases when the voltage between the plates increases.", c: false },
+        { text: "The field strength vector of a positive charge points towards the charge.", c: false }
+      ] },
+    { id: "e4", pct: 3, tip: "multiaf", text: "The statements are joined by \"because\". Decide whether each is true (A) or false (F) and whether there is a cause–effect link between them.",
+      rand: cauza("The force between two point charges becomes 4 times smaller when the distance between them doubles,", "the force is inversely proportional to the square of the distance.", true, true, true) },
+    { id: "e5", pct: 3, tip: "multiaf", text: "The statements are joined by \"because\". Decide whether each is true (A) or false (F) and whether there is a cause–effect link between them.",
+      rand: cauza("The energy of a charged capacitor becomes 4 times larger when the voltage doubles,", "the capacitance of the capacitor doubles along with the voltage.", true, false, false) },
+    { id: "e6", pct: 3, tip: "prob", text: "Two point charges of 6&nbsp;μC and 5&nbsp;μC repel each other in air with a force of 12&nbsp;N. Find the distance between them and the strength of the field created by the first charge where the second one is.",
+      cer: [{ l: q("r"), u: "m", v: 0.15, p: 1.5 }, { l: q("E"), u: U(6, "N/C"), v: 2.4, p: 1.5 }],
+      rez: { seDa: [`${q("q1")} = 6&nbsp;μC; ${q("q2")} = 5&nbsp;μC`, `${q("F")} = 12&nbsp;N`], si: [`${q("q1")} = ${s("6", -6, "C")}; ${q("q2")} = ${s("5", -6, "C")}`], pasi: [`${q("r")} = ${rad(fr(`${q("kc")}${q("q1")}${q("q2")}`, q("F")))} = ${rad(fr(`9${p10(9)} × 6${p10(-6)} × 5${p10(-6)}`, "12"))}&nbsp;m = ${rad("0.0225")}&nbsp;m = 0.15&nbsp;m`, `${q("E")} = ${fr(q("F"), q("q2"))} = ${fr("12&nbsp;N", `5${p10(-6)}&nbsp;C`)} = ${s("2.4", 6, "N/C")}`], r: `${q("r")} = 15&nbsp;cm; ${q("E")} = ${s("2.4", 6, "N/C")}` } },
+    { id: "e7", pct: 3, tip: "prob", text: "When a charge of 4&nbsp;μC moved from point 1, at a potential of 50&nbsp;V, to point 2, the field did 1.4&nbsp;mJ of work. Find the potential of point 2 and the potential energy of the charge at that point.",
+      cer: [{ l: q("phi2"), u: "V", v: -300, p: 1.5 }, { l: sb("W", "p2"), u: U(-3, "J"), v: -1.2, p: 1.5 }],
+      rez: { seDa: [`${q("q0")} = 4&nbsp;μC`, `${q("phi1")} = 50&nbsp;V`, `${q("L")} = 1.4&nbsp;mJ`], si: [`${q("q0")} = ${s("4", -6, "C")}; ${q("L")} = ${s("1.4", -3, "J")}`], pasi: [`${q("L")} = ${q("q0")}(${q("phi1")} − ${q("phi2")}) ⇒ ${q("phi2")} = ${q("phi1")} − ${fr(q("L"), q("q0"))} = 50 − ${fr(`1.4${p10(-3)}`, `4${p10(-6)}`)} = 50 − 350 = −300&nbsp;V`, `${sb("W", "p2")} = ${q("q0")}${q("phi2")} = 4${p10(-6)} × (−300)&nbsp;J = −${s("1.2", -3, "J")}`], r: `${q("phi2")} = −300&nbsp;V; ${sb("W", "p2")} = −1.2&nbsp;mJ` } },
+    { id: "e8", pct: 3, tip: "prob", text: "An air capacitor of 0.8&nbsp;μF is charged to 55&nbsp;V and disconnected from the source. Then the space between the plates is filled with paraffin (εr = 2.2). Find the charge of the capacitor and the new voltage between the plates.",
+      cer: [{ l: q("q"), u: U(-6, "C"), v: 44, p: 1.5 }, { l: `${q("U")}′`, u: "V", v: 25, p: 1.5 }],
+      rez: { seDa: [`${q("C")} = 0.8&nbsp;μF`, `${q("U")} = 55&nbsp;V`, `${q("epsr")} = 2.2`], si: [`${q("C")} = ${s("8", -7, "F")}`], pasi: [`${q("q")} = ${q("C")}${q("U")} = 8${p10(-7)} × 55&nbsp;C = ${s("4.4", -5, "C")}`, `The charge stays the same, and the capacitance increases 2.2 times: ${q("U")}′ = ${fr(q("q"), `${q("epsr")}${q("C")}`)} = ${fr("55&nbsp;V", "2.2")} = 25&nbsp;V`], r: `${q("q")} = 44&nbsp;μC; ${q("U")}′ = 25&nbsp;V` } }
+  ]
+};
+})();

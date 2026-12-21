@@ -1,0 +1,81 @@
+/* Cuprinsul manualului interactiv (după manualul „Fizică. Manual pentru clasa a 11-a”, M. Marinciuc, S. Rusu, Știința, 2020).
+   Manualul este comun pentru două profiluri: temele cu „real: true” (marcate * în manual) sunt obligatorii doar la profilul real,
+   cele cu „ext: true” (marcate (e)) sunt teme de extindere. Paginile extra cu „profil” apar doar la profilul respectiv.
+   Capitolele fără conținut („gata: false”) apar pe prima pagină ca „în pregătire”.
+   Conținutul fiecărei teme se adaugă în fișierele continut/capN.js. */
+window.MANUAL = {
+  titlu: "Fizică · clasa a XI-a",
+  manualUrl: "",
+  sursa: "Manualul „Fizică. Manual pentru clasa a 11-a” (M. Marinciuc, S. Rusu, Editura Știința, 2020)",
+  autor: "Sergiu Godovaniuc",
+  pin: "2026",
+  capitole: [
+    { nr: "I", id: "c1", titlu: "Noțiuni termodinamice de bază. Teoria cinetico-moleculară a gazului ideal", gata: false,
+      teme: [
+        { nr: "1.1", titlu: "Sistem termodinamic. Parametri de stare", p: 8 },
+        { nr: "1.2", titlu: "Principiile fundamentale ale teoriei cinetico-moleculare. Structura discretă a substanței", p: 10 },
+        { nr: "1.3", titlu: "Forțe de interacțiune a moleculelor. Modele cinetico-moleculare ale stărilor de agregare", p: 14, real: true },
+        { nr: "1.4", titlu: "Teoria cinetico-moleculară a gazului ideal", p: 16 },
+        { nr: "1.5", titlu: "Temperatura. Scări de temperatură", p: 19 },
+        { nr: "1.6", titlu: "Ecuația de stare a gazului ideal", p: 21 },
+        { nr: "1.7", titlu: "Transformări simple ale gazului ideal", p: 24 }
+      ] },
+    { nr: "II", id: "c2", titlu: "Bazele termodinamicii", gata: false,
+      teme: [
+        { nr: "2.1", titlu: "Energia internă a gazului ideal", p: 47 },
+        { nr: "2.2", titlu: "Lucrul gazului în procesele termodinamice", p: 50 },
+        { nr: "2.3", titlu: "Cantitatea de căldură. Coeficienții calorici", p: 54 },
+        { nr: "2.4", titlu: "Principiul întâi al termodinamicii și aplicarea lui la diferite procese", p: 57 },
+        { nr: "2.5", titlu: "Calorimetria. Ecuația calorimetrică", p: 65, real: true },
+        { nr: "2.6", titlu: "Motoare termice. Randamentul", p: 70 },
+        { nr: "2.7", titlu: "Ciclul Carnot. Valoarea maximă a randamentului", p: 75 },
+        { nr: "2.8", titlu: "Mașinile termice și protecția mediului", p: 78 }
+      ] },
+    { nr: "III", id: "c3", titlu: "Lichide și solide. Transformări de fază", gata: false, real: true,
+      teme: [
+        { nr: "3.1", titlu: "Structura și proprietățile generale ale lichidelor", p: 91, real: true },
+        { nr: "3.2", titlu: "Fenomene superficiale", p: 92, real: true },
+        { nr: "3.3", titlu: "Structura și proprietățile generale ale solidelor", p: 101, real: true },
+        { nr: "3.4", titlu: "Deformarea corpurilor solide. Legea lui Hooke", p: 106, real: true },
+        { nr: "3.5", titlu: "Dilatarea solidelor și a lichidelor", p: 109, real: true },
+        { nr: "3.6", titlu: "Vaporizarea și condensarea", p: 114, real: true }
+      ] },
+    { nr: "IV", id: "c4", titlu: "Electrostatica", gata: true,
+      teme: [
+        { id: "4-1", nr: "4.1", titlu: "Sarcinile electrice. Legea conservării sarcinii electrice. Legea lui Coulomb", p: 130 },
+        { id: "4-2", nr: "4.2", titlu: "Câmpul electric. Intensitatea câmpului electric", p: 136 },
+        { id: "4-3", nr: "4.3", titlu: "Lucrul câmpului electric la deplasarea sarcinii punctiforme. Potențialul electric", p: 142 },
+        { id: "4-4", nr: "4.4", titlu: "Conductoarele în câmp electrostatic", p: 148, real: true },
+        { id: "4-5", nr: "4.5", titlu: "Dielectricii în câmp electrostatic", p: 151, real: true },
+        { id: "4-6", nr: "4.6", titlu: "Capacitatea electrică. Condensatoarele", p: 156 },
+        { id: "4-7", nr: "4.7", titlu: "Energia câmpului electric", p: 165 },
+        { id: "4-8", nr: "4.8", titlu: "Suprafețe echipotențiale", p: 175, ext: true },
+        { id: "4-9", nr: "4.9", titlu: "Capacitatea electrică a unui conductor izolat", p: 176, ext: true },
+        { id: "4-10", nr: "4.10", titlu: "Mișcarea particulelor încărcate în câmp electric omogen", p: 177, ext: true }
+      ],
+      extra: [
+        { id: "c4-lab", titlu: "Lucrare de laborator. Determinarea capacității electrice a unui condensator", p: 170, profil: "real" },
+        { id: "c4-rezumat", titlu: "Rezumatul capitolului" },
+        { id: "c4-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 172, profil: "real" },
+        { id: "c4-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 173, profil: "uman" }
+      ] },
+    { nr: "V", id: "c5", titlu: "Electrocinetica", gata: false,
+      teme: [
+        { nr: "5.1", titlu: "Curentul electric. Noțiuni fundamentale", p: 182 },
+        { nr: "5.2", titlu: "Legile curentului electric staționar", p: 186 },
+        { nr: "5.3", titlu: "Instrumente de măsurat digitale, reguli de utilizare", p: 199 }
+      ] },
+    { nr: "VI", id: "c6", titlu: "Curentul electric în diferite medii", gata: false,
+      teme: [
+        { nr: "6.1", titlu: "Curentul electric în metale", p: 221 },
+        { nr: "6.2", titlu: "Curentul electric în semiconductoare", p: 226 },
+        { nr: "6.3", titlu: "Curentul electric în electroliți", p: 233 },
+        { nr: "6.4", titlu: "Curentul electric în gaze. Aplicații", p: 236 },
+        { nr: "6.5", titlu: "Curentul electric în vid", p: 239 }
+      ] }
+  ],
+  teme: {},      /* conținutul temelor, completat de continut/capN.js */
+  pagini: {}     /* rezumate, evaluări, lucrări */
+};
+/* Fracție scrisă pe două rânduri, în formule */
+window.F = (a, b) => `<span class="fr"><i>${a}</i><i>${b}</i></span>`;

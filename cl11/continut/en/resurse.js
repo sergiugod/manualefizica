@@ -1,0 +1,334 @@
+/* Online resources for each topic of Chapter IV (English version).
+   The videos, worksheets and games come from educatieonline.md and educatieinteractiva.md and are in Romanian. */
+window.RESURSE = {
+ "4-1": {
+  "video": [
+   [
+    "Coulomb's law",
+    "https://www.youtube.com/watch?v=guFFPnfSluM",
+    "guFFPnfSluM"
+   ],
+   [
+    "Coulomb's law. Solving problems",
+    "https://www.youtube.com/watch?v=UOX2lzNo0FI",
+    "UOX2lzNo0FI"
+   ]
+  ],
+  "phet": [
+   [
+    "Coulomb's Law",
+    "https://phet.colorado.edu/en/simulations/coulombs-law",
+    "Change the charges and the distance between them: when the distance doubles, the force drops to a quarter."
+   ],
+   [
+    "Balloons and Static Electricity",
+    "https://phet.colorado.edu/en/simulations/balloons-and-static-electricity",
+    "Rub the balloon on the sweater and watch the electrons move: the total charge of the system stays the same."
+   ]
+  ],
+  "fise": [
+   [
+    "Electric charges. Coulomb's law. Permittivity of a medium",
+    "https://educatieinteractiva.md/page/286"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in with the given words",
+    "https://educatieinteractiva.md/text-lacunar/9585"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Choose the matching pair",
+    "https://educatieinteractiva.md/potriveste-perechi/9676"
+   ],
+   [
+    "reflectie",
+    "potrivire-text-imagine",
+    "Match the text with the picture",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8385"
+   ]
+  ]
+ },
+ "4-2": {
+  "video": [
+   [
+    "The electric field, field lines, electric field strength",
+    "https://www.youtube.com/watch?v=XmCcmkRbrWo",
+    "XmCcmkRbrWo"
+   ],
+   [
+    "The electric field. Solving problems",
+    "https://www.youtube.com/watch?v=6T9iIvTyhgw",
+    "6T9iIvTyhgw"
+   ]
+  ],
+  "phet": [
+   [
+    "Charges and Fields",
+    "https://phet.colorado.edu/en/simulations/charges-and-fields",
+    "Place two charges and field sensors between them: the field vector is the sum of the vectors created by each charge."
+   ]
+  ],
+  "fise": [
+   [
+    "The electric field. Electric field strength in a medium",
+    "https://educatieinteractiva.md/page/287"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in with the given words",
+    "https://educatieinteractiva.md/text-lacunar/9656"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Choose the matching pair",
+    "https://educatieinteractiva.md/potriveste-perechi/9723"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Choose the correct answer",
+    "https://educatieinteractiva.md/alegere-multipla/9778"
+   ]
+  ]
+ },
+ "4-3": {
+  "video": [
+   [
+    "The electric field. Solving problems (II)",
+    "https://www.youtube.com/watch?v=8Y0pGL90-cc",
+    "8Y0pGL90-cc"
+   ]
+  ],
+  "phet": [
+   [
+    "Charges and Fields: the potential",
+    "https://phet.colorado.edu/en/simulations/charges-and-fields",
+    "Tick \"Voltage\" and move the voltmeter around a charge: the potential falls with distance."
+   ]
+  ],
+  "fise": [
+   [
+    "Work of the electric field. Potential energy in a uniform field",
+    "https://educatieinteractiva.md/page/288"
+   ],
+   [
+    "Electric potential. Potential difference. Voltage",
+    "https://educatieinteractiva.md/page/289"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "True or false",
+    "https://educatieinteractiva.md/adevarat-fals/4248"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Choose the matching pair: work of the field",
+    "https://educatieinteractiva.md/potriveste-perechi/9738"
+   ],
+   [
+    "sens",
+    "text-lacunar",
+    "Fill in with the given words: potential",
+    "https://educatieinteractiva.md/text-lacunar/9685"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Choose the matching pair: potential and voltage",
+    "https://educatieinteractiva.md/potriveste-perechi/9739"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "The horse race: choose the correct option",
+    "https://educatieinteractiva.md/cursa-cai/8711"
+   ]
+  ]
+ },
+ "4-4": {
+  "video": [],
+  "phet": [],
+  "fise": [
+   [
+    "Conductors and dielectrics in an electrostatic field",
+    "https://educatieinteractiva.md/page/290"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in with the given words",
+    "https://educatieinteractiva.md/text-lacunar/9691"
+   ],
+   [
+    "sens",
+    "adevarat-fals",
+    "True or false",
+    "https://educatieinteractiva.md/adevarat-fals/4258"
+   ]
+  ]
+ },
+ "4-5": {
+  "video": [],
+  "phet": [],
+  "fise": [
+   [
+    "Conductors and dielectrics in an electrostatic field",
+    "https://educatieinteractiva.md/page/290"
+   ]
+  ],
+  "jocuri": [
+   [
+    "reflectie",
+    "potriveste-perechi",
+    "Choose the matching pair",
+    "https://educatieinteractiva.md/potriveste-perechi/9745"
+   ]
+  ]
+ },
+ "4-6": {
+  "video": [],
+  "phet": [
+   [
+    "Capacitor Lab: Basics",
+    "https://phet.colorado.edu/en/simulations/capacitor-lab-basics",
+    "Change the plate area and the distance between the plates and watch the capacitance: C grows with the area and falls with the distance."
+   ]
+  ],
+  "fise": [
+   [
+    "Capacitance. The parallel-plate capacitor",
+    "https://educatieinteractiva.md/page/291"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "True or false",
+    "https://educatieinteractiva.md/adevarat-fals/4269"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Choose the matching pair",
+    "https://educatieinteractiva.md/potriveste-perechi/9750"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Choose the correct answer",
+    "https://educatieinteractiva.md/alegere-multipla/9827"
+   ]
+  ]
+ },
+ "4-7": {
+  "video": [],
+  "phet": [
+   [
+    "Capacitor Lab: energy",
+    "https://phet.colorado.edu/en/simulations/capacitor-lab-basics",
+    "Charge the capacitor, disconnect the battery and increase the distance between the plates: the voltage and the stored energy rise."
+   ]
+  ],
+  "fise": [
+   [
+    "Combining capacitors. Energy of the electric field",
+    "https://educatieinteractiva.md/page/292"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "completeaza-tabel",
+    "Complete the table: combining capacitors",
+    "https://educatieinteractiva.md/completeaza-tabel/8453"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Choose the matching pair",
+    "https://educatieinteractiva.md/potriveste-perechi/9786"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Choose the correct answer",
+    "https://educatieinteractiva.md/alegere-multipla/9852"
+   ]
+  ]
+ },
+ "4-8": {
+  "video": [],
+  "phet": [
+   [
+    "Charges and Fields: equipotential lines",
+    "https://phet.colorado.edu/en/simulations/charges-and-fields",
+    "Use the voltmeter to trace equipotential lines around two charges: they are always perpendicular to the field lines."
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "4-9": {
+  "video": [],
+  "phet": [],
+  "fise": [
+   [
+    "Capacitance. The parallel-plate capacitor",
+    "https://educatieinteractiva.md/page/291"
+   ]
+  ],
+  "jocuri": []
+ },
+ "4-10": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": []
+ },
+ "c4": {
+  "video": [],
+  "phet": [],
+  "fise": [
+   [
+    "Electrostatics. Review and consolidation",
+    "https://educatieinteractiva.md/page/116"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "completeaza-tabel",
+    "Complete the table: units of measurement",
+    "https://educatieinteractiva.md/completeaza-tabel/8300"
+   ],
+   [
+    "sens",
+    "audio-perechi",
+    "Listen and choose the matching pair",
+    "https://educatieinteractiva.md/audio-perechi/8611"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Choose the correct answer",
+    "https://educatieinteractiva.md/alegere-multipla/9421"
+   ]
+  ]
+ }
+};

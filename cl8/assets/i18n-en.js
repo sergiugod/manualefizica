@@ -1153,6 +1153,7 @@ I.exersare.C4 = {
   motor: (u, i, pu) => `An electric motor is connected to a voltage of ${u}, and the current through it is ${i}. The useful power is ${pu}. Find the power taken in and the efficiency of the motor as a percentage.`
 };
 }
+I.adauga({"Deschide clasa a XI-a": "Open Grade 11", "Electrostatica: sarcini, câmp electric, potențial, condensatoare. Profil real și profil umanist, fiecare cu temele și evaluarea lui": "Electrostatics: charges, the electric field, potential, capacitors. Science and humanities profiles, each with its own topics and assessment"});
 /* Textele scrise deja în pagină se traduc din nou, acum că dicționarul e încărcat. */
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();

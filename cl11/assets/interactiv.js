@@ -503,6 +503,6 @@ F.deviere = () => {
   <g data-k="v0"><circle cx="60" cy="150" r="9" fill="#2f6fd6"/>${fv("dv", "k", 72, 150, 140, 150)}<text class="tx it" x="96" y="138">${si("v", "0", "")}</text></g>
   <g data-k="f"><circle cx="380" cy="${(150 - k * 180 * 180).toFixed(1)}" r="8" fill="#2f6fd6"/>${fv("dv", "r", 380, (150 - k * 180 * 180 - 10).toFixed(1), 380, (150 - k * 180 * 180 - 60).toFixed(1))}<text class="tx it" x="392" y="${(150 - k * 180 * 180 - 40).toFixed(1)}">F</text></g>
   <g data-k="y"><line class="st2 dash" x1="560" y1="150" x2="680" y2="150"/><line class="st1" style="stroke-width:1.5" x1="572" y1="150" x2="572" y2="92"/><text class="tx it" x="582" y="128">y</text></g>
-  <g data-k="l"><line class="st1" style="stroke-width:1.5" x1="200" y1="262" x2="560" y2="262"/><text class="tx it" x="380" y="256" text-anchor="middle">l</text></g></svg>`;
+  <g data-k="l"><line class="st1" style="stroke-width:1.5" x1="200" y1="264" x2="560" y2="264"/><text class="tx it" x="575" y="270">l</text></g></svg>`;
 };
 })();

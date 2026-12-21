@@ -41,9 +41,9 @@ T["4-1"] = {
     { t: "p", h: `If several charges act on a charge, each acts on it as if the others did not exist. The resultant force is the <b>vector sum</b> of the forces: ${q("F")} = ${sb("F", "1")} + ${sb("F", "2")} + … This is the <b>superposition principle</b> for forces.` },
     { t: "fig", id: "suprapunere", cap: "The resultant force is found with the parallelogram rule.",
       pts: [
-        { x: 19.4, y: 78, t: `Positive charge ${q("q1")}`, d: "It repels the positive charge q₀, so the force F₁ points from q₁ towards q₀ and beyond.", k: ["q1", "f1"] },
-        { x: 80.6, y: 78, t: `Negative charge ${q("q2")}`, d: "It attracts the positive charge q₀, so the force F₂ points from q₀ towards q₂.", k: ["q2", "f2"] },
-        { x: 50, y: 32, t: `Charge ${q("q0")}`, d: "Both forces act at the point where this charge is.", k: ["q0"] },
+        { x: 22.9, y: 78, t: `Positive charge ${q("q1")}`, d: "It repels the positive charge q₀, so the force F₁ points from q₁ towards q₀ and beyond.", k: ["q1", "f1"] },
+        { x: 84.1, y: 78, t: `Negative charge ${q("q2")}`, d: "It attracts the positive charge q₀, so the force F₂ points from q₀ towards q₂.", k: ["q2", "f2"] },
+        { x: 53.5, y: 32, t: `Charge ${q("q0")}`, d: "Both forces act at the point where this charge is.", k: ["q0"] },
         { x: 71.4, y: 32, t: "Resultant", d: "It is the diagonal of the parallelogram built on the vectors F₁ and F₂. Here the charges q₁ and q₂ have equal magnitudes and are at the same distance from q₀, so the resultant is parallel to the line q₁q₂.", k: ["rez"] }
       ] },
     { t: "exemplu", enunt: "On a straight line there is a charge q₁ = +4&nbsp;nC, 10&nbsp;cm from it a charge q₂ = −2&nbsp;nC, and another 10&nbsp;cm further, beyond q₂, a charge q₀ = +1&nbsp;nC. Find the resultant force on the charge q₀ (in vacuum).",
@@ -101,9 +101,9 @@ T["4-2"] = {
     { t: "fbox", titlu: "of the field of a point charge", f: `${q("E")} = ${q("kc")} · ${fr(`|${q("Q")}|`, `${q("epsr")} · ${q("r")}<sup>2</sup>`)}`, q: ["E", "kc", "Q", "epsr", "r"], forme: { r: `${q("r")} = ${rad(fr(`${q("kc")}|${q("Q")}|`, `${q("epsr")}${q("E")}`))}` } },
     { t: "fig", id: "intensitate", cap: "Direction of the field strength vector.",
       pts: [
-        { x: 12.5, y: 52, t: "Positive charge", d: "It creates a field whose E vectors point away from it.", k: ["poz"] },
-        { x: 32, y: 44, t: "Point A", d: "This is where we would bring the positive test charge; it would be repelled by +Q, so E points away from the charge.", k: ["a", "ea"] },
-        { x: 87.5, y: 52, t: "Negative charge", d: "It creates a field whose E vectors point towards it: the positive test charge is attracted.", k: ["neg", "b"] }
+        { x: 16, y: 52, t: "Positive charge", d: "It creates a field whose E vectors point away from it.", k: ["poz"] },
+        { x: 33.8, y: 44, t: "Point A", d: "This is where we would bring the positive test charge; it would be repelled by +Q, so E points away from the charge.", k: ["a", "ea"] },
+        { x: 91, y: 52, t: "Negative charge", d: "It creates a field whose E vectors point towards it: the positive test charge is attracted.", k: ["neg", "b"] }
       ] },
     { t: "stop", q: "The distance from a point charge to a point has increased 2 times. How has the field strength at that point changed?",
       opt: ["It has decreased 2 times", "It has decreased 4 times", "It has increased 4 times", "It has not changed"], c: 1,
@@ -112,8 +112,8 @@ T["4-2"] = {
     { t: "p", h: `The field is drawn with <b>field lines</b>: curves to which the vector ${q("E")} is tangent at every point. The lines start on positive charges and end on negative ones (or at infinity), they do not cross, and where they are denser the field is stronger.` },
     { t: "fig", id: "campE", cap: "Electrostatic field lines for several charge distributions.",
       pts: [
-        { x: 11.8, y: 50, t: "A positive charge", d: "The lines are radial and leave the charge.", k: ["p"] },
-        { x: 35.4, y: 50, t: "A negative charge", d: "The lines are radial and enter the charge.", k: ["n"] },
+        { x: 15.3, y: 50, t: "A positive charge", d: "The lines are radial and leave the charge.", k: ["p"] },
+        { x: 38.9, y: 50, t: "A negative charge", d: "The lines are radial and enter the charge.", k: ["n"] },
         { x: 62.5, y: 50, t: "Two charges of opposite sign", d: "The lines leave the positive charge and end on the negative one.", k: ["d"] },
         { x: 88.9, y: 50, t: "Two oppositely charged plates", d: "Between them the lines are parallel and equally spaced: the field is uniform, E has the same value and direction at every point.", k: ["pl"] }
       ] },
@@ -169,11 +169,11 @@ T["4-3"] = {
     { t: "p", h: `Let us move the positive test charge ${q("q0")} in the uniform field between two plates from point 1 to point 2. A constant force ${q("F")} = ${q("q0")}${q("E")}, acts on it, and the work of this force depends only on the displacement ${q("d")} measured <b>along the field lines</b>: ${q("L")} = ${q("q0")}${q("E")}${q("d")}.` },
     { t: "fig", id: "lucru", cap: "The work of the uniform field does not depend on the path.",
       pts: [
-        { x: 9, y: 47, t: "The charged plates", d: "The left plate is positive and the right plate negative; between them the field is uniform.", k: ["placi"] },
-        { x: 20.6, y: 18, t: "The vector E", d: "The field lines point from the positive plate to the negative one.", k: ["e"] },
-        { x: 50.7, y: 58, t: "Two paths", d: "On the straight path and on the broken one the work is the same: on the part perpendicular to the lines the force does no work.", k: ["drum"] },
-        { x: 50.7, y: 92, t: "The displacement d", d: "It is the projection of the displacement onto the direction of the field lines. It appears in the formula L = q₀Ed.", k: ["d"] },
-        { x: 72.2, y: 10, t: "Surfaces of equal potential", d: "All points on a line perpendicular to the field lines have the same potential.", k: ["ech"] }
+        { x: 10, y: 47, t: "The charged plates", d: "The left plate is positive and the right plate negative; between them the field is uniform.", k: ["placi"] },
+        { x: 18, y: 21.8, t: "The vector E", d: "The field lines point from the positive plate to the negative one.", k: ["e"] },
+        { x: 50, y: 51.7, t: "Two paths", d: "On the straight path and on the broken one the work is the same: on the part perpendicular to the lines the force does no work.", k: ["drum"] },
+        { x: 54.2, y: 92, t: "The displacement d", d: "It is the projection of the displacement onto the direction of the field lines. It appears in the formula L = q₀Ed.", k: ["d"] },
+        { x: 72.2, y: 15.5, t: "Surfaces of equal potential", d: "All points on a line perpendicular to the field lines have the same potential.", k: ["ech"] }
       ] },
     { t: "def", titlu: "Potential field", h: `<p>The work of electrostatic field forces <b>does not depend on the shape of the path</b>, only on the positions of the initial and final points. Along any closed path the work is <b>zero</b>. A field with this property is called <b>potential</b> (conservative), like the gravitational field.</p>` },
     { t: "p", h: `In a potential field a charge has <b>potential energy</b> ${q("Wp")}, and the work of the field equals its decrease: ${q("L")} = ${sb("W", "p1")} − ${sb("W", "p2")}. The potential energy is proportional to ${q("q0")}, so the ratio ${q("Wp")}/${q("q0")} describes only the field at the given point.` },
@@ -237,9 +237,9 @@ T["4-4"] = {
     { t: "p", h: `The electrons gather on one side of the conductor, and on the opposite side there remains an excess of positive charge. The appearance of charges on the surface of a conductor placed in an electric field is called <span class="gl" data-d="The appearance of charges of opposite sign on the parts of a conductor placed in an electric field.">electrostatic induction</span> (charging by influence). The induced charges create their own field, opposite to the external one. The electrons keep moving until the resultant field inside the conductor becomes zero.` },
     { t: "fig", id: "conductorE", cap: "A conductor in an external electrostatic field.",
       pts: [
-        { x: 8, y: 18, t: "The external field", d: "The lines run from left to right. They end on the induced negative charges and start again on the positive ones.", k: ["linii"] },
-        { x: 41, y: 48, t: "The induced negative charges", d: "The free electrons have moved to the side the field lines come from.", k: ["ind"] },
-        { x: 59, y: 48, t: "The induced positive charges", d: "On the opposite side there remain atoms missing electrons.", k: ["ind"] },
+        { x: 9.3, y: 21, t: "The external field", d: "The lines run from left to right. They end on the induced negative charges and start again on the positive ones.", k: ["linii"] },
+        { x: 38.9, y: 49.3, t: "The induced negative charges", d: "The free electrons have moved to the side the field lines come from.", k: ["ind"] },
+        { x: 61.2, y: 48, t: "The induced positive charges", d: "On the opposite side there remain atoms missing electrons.", k: ["ind"] },
         { x: 50, y: 36, t: "Inside the conductor", d: "The field of the induced charges exactly cancels the external field: inside, E = 0.", k: ["corp"] }
       ] },
     { t: "def", titlu: "A conductor in electrostatic equilibrium", h: `<ul><li>Inside the conductor the field strength is <b>zero</b>: ${q("E")} = 0.</li><li>Any net charge sits only on the <b>outer surface</b> of the conductor.</li><li>The field lines are <b>perpendicular</b> to the surface of the conductor.</li><li>All points of the conductor are at the <b>same potential</b>: the conductor is an equipotential body.</li></ul>` },
@@ -301,10 +301,10 @@ T["4-5"] = {
     { t: "def", titlu: "Polar and non-polar molecules", h: `<p>In <b>non-polar</b> molecules (H₂, O₂, N₂, CH₄) the centre of positive charge coincides with the centre of negative charge. In an electric field the electron cloud shifts slightly opposite to ${q("E")}, and the molecule becomes a small <b>dipole</b>.</p><p><b>Polar</b> molecules (H₂O, HCl, NH₃) are dipoles even without a field: the centres of their charges do not coincide. Without a field the dipoles point randomly; in a field they turn and line up along the field lines.</p>` },
     { t: "fig", id: "dielectricP", cap: "Polarisation of non-polar molecules and alignment of polar molecules.",
       pts: [
-        { x: 18, y: 50, t: "Non-polar molecule", d: "Without a field the charge centres coincide; in a field the nucleus shifts in the direction of E, and the electron cloud the opposite way.", k: ["nepol"] },
+        { x: 17.5, y: 47.9, t: "Non-polar molecule", d: "Without a field the charge centres coincide; in a field the nucleus shifts in the direction of E, and the electron cloud the opposite way.", k: ["nepol"] },
         { x: 50, y: 50, t: "Polar molecules without a field", d: "They are dipoles, but randomly oriented, so their fields cancel.", k: ["haos"] },
         { x: 82, y: 50, t: "Polar molecules in a field", d: "The dipoles turn with their positive end in the direction of E.", k: ["ord"] },
-        { x: 95, y: 58, t: "Bound charges", d: "Uncompensated charges appear on the faces of the dielectric: negative facing the positive plate and positive facing the negative plate. They cannot be separated from the dielectric.", k: ["leg"] }
+        { x: 92.9, y: 59.4, t: "Bound charges", d: "Uncompensated charges appear on the faces of the dielectric: negative facing the positive plate and positive facing the negative plate. They cannot be separated from the dielectric.", k: ["leg"] }
       ] },
     { t: "def", titlu: "Polarisation of a dielectric", h: `<p>The appearance of bound charges on the surface of a dielectric placed in an electric field is called <b>polarisation</b>. The field of the bound charges is opposite to the external field, so the field in the dielectric is weaker than in vacuum. Unlike in a conductor, the field in a dielectric does not become zero.</p>` },
     { t: "fbox", titlu: "of the field in a dielectric", f: `${q("E")} = ${fr(q("E0"), q("epsr"))}`, q: ["E", "E0", "epsr"], forme: { epsr: `${q("epsr")} = ${fr(q("E0"), q("E"))}` }, nota: "The relative permittivity shows how many times weaker the field in the dielectric is than the external field (in vacuum)." },
@@ -364,10 +364,10 @@ T["4-6"] = {
     { t: "fbox", titlu: "of capacitance", f: `${q("C")} = ${fr(q("q"), q("U"))}`, q: ["C", "q", "U"], forme: { q: `${q("q")} = ${q("C")} · ${q("U")}`, U: `${q("U")} = ${fr(q("q"), q("C"))}` }, nota: "The farad is a very large unit. In practice we use 1&nbsp;μF = 10<sup>−6</sup>&nbsp;F, 1&nbsp;nF = 10<sup>−9</sup>&nbsp;F, 1&nbsp;pF = 10<sup>−12</sup>&nbsp;F." },
     { t: "fig", id: "condPlan", cap: "The parallel-plate capacitor and its symbol.",
       pts: [
-        { x: 40, y: 22, t: "The plates", d: "Two parallel metal plates of area S; one carries the charge +q, the other −q.", k: ["arm", "s"] },
-        { x: 13, y: 52, t: "The distance d", d: "The distance between the plates is small compared with their size, so the field between them is uniform.", k: ["d"] },
-        { x: 72, y: 46, t: "The dielectric", d: "The space between the plates can be filled with a dielectric of permittivity εr: paper, mica, ceramic, air.", k: ["diel"] },
-        { x: 61, y: 49, t: "The field", d: "It is concentrated between the plates and points from the positive plate to the negative one.", k: ["e"] },
+        { x: 38.4, y: 24.2, t: "The plates", d: "Two parallel metal plates of area S; one carries the charge +q, the other −q.", k: ["arm", "s"] },
+        { x: 14, y: 52, t: "The distance d", d: "The distance between the plates is small compared with their size, so the field between them is uniform.", k: ["d"] },
+        { x: 69.5, y: 47.6, t: "The dielectric", d: "The space between the plates can be filled with a dielectric of permittivity εr: paper, mica, ceramic, air.", k: ["diel"] },
+        { x: 58.5, y: 50.6, t: "The field", d: "It is concentrated between the plates and points from the positive plate to the negative one.", k: ["e"] },
         { x: 85, y: 50, t: "The capacitor symbol", d: "Two parallel lines in circuit diagrams.", k: ["simb"] }
       ] },
     { t: "fbox", titlu: "of the capacitance of a parallel-plate capacitor", f: `${q("C")} = ${fr(`${q("eps0")} · ${q("epsr")} · ${q("S")}`, q("d"))}`, q: ["C", "eps0", "epsr", "S", "d"], forme: { S: `${q("S")} = ${fr(`${q("C")}${q("d")}`, `${q("eps0")}${q("epsr")}`)}`, d: `${q("d")} = ${fr(`${q("eps0")}${q("epsr")}${q("S")}`, q("C"))}` }, nota: `${q("eps0")} = ${EPS}. The capacitance grows with the area of the plates, falls when the distance between them increases and grows ${q("epsr")} times when the space between the plates is filled with a dielectric: ${q("C")} = ${q("epsr")}${q("C0")}.` },
@@ -441,8 +441,8 @@ T["4-7"] = {
     { t: "fig", id: "energieGraf", cap: "The energy of the capacitor is the area under the graph of voltage against charge.",
       pts: [
         { x: 27, y: 62, t: "The line U(q)", d: "The voltage rises in proportion to the charge: U = q/C.", k: ["dr"] },
-        { x: 40, y: 70, t: "The area of the triangle", d: "It is numerically equal to the energy of the capacitor: W = qU/2.", k: ["arie"] },
-        { x: 72, y: 50, t: "Three forms of the formula", d: "Using q = CU, the energy can be written in terms of any two of the quantities q, U and C.", k: ["f"] }
+        { x: 37, y: 72, t: "The area of the triangle", d: "It is numerically equal to the energy of the capacitor: W = qU/2.", k: ["arie"] },
+        { x: 77.5, y: 41.8, t: "Three forms of the formula", d: "Using q = CU, the energy can be written in terms of any two of the quantities q, U and C.", k: ["f"] }
       ] },
     { t: "fbox", titlu: "of the energy of a capacitor", f: `${q("W")} = ${fr(`${q("q")}${q("U")}`, "2")} = ${fr(`${q("C")}${q("U")}<sup>2</sup>`, "2")} = ${fr(`${q("q")}<sup>2</sup>`, `2${q("C")}`)}`, q: ["W", "q", "U", "C"], forme: { U: `${q("U")} = ${rad(fr(`2${q("W")}`, q("C")))}`, C: `${q("C")} = ${fr(`2${q("W")}`, `${q("U")}<sup>2</sup>`)}` } },
     { t: "sim", nume: "energieC" },
@@ -503,7 +503,7 @@ T["4-8"] = {
     { t: "p", h: `On an equipotential surface the voltage between any two points is zero, so <b>the work of the field when a charge moves along this surface is zero</b>. The force ${q("q0")}${q("E")} does no work only if it is perpendicular to the displacement. It follows that <b>field lines are perpendicular to equipotential surfaces</b> and point towards surfaces of lower potential.` },
     { t: "fig", id: "echipotF", cap: "Equipotential surfaces (dotted) and field lines.",
       pts: [
-        { x: 25, y: 48, t: "Point charge", d: "The equipotential surfaces are concentric spheres centred on the charge (circles in the drawing), and the field lines are their radii.", k: ["q", "sp", "lp"] },
+        { x: 28.5, y: 48, t: "Point charge", d: "The equipotential surfaces are concentric spheres centred on the charge (circles in the drawing), and the field lines are their radii.", k: ["q", "sp", "lp"] },
         { x: 77, y: 48, t: "Uniform field", d: "The equipotential surfaces are parallel planes perpendicular to the field lines. At equal spacings the potential drops by the same amount: U = Ed.", k: ["lo", "po"] }
       ] },
     { t: "sim", nume: "echipot" },
@@ -589,9 +589,9 @@ T["4-10"] = {
     { t: "fig", id: "deviere", cap: "The electron is deflected towards the positive plate.",
       pts: [
         { x: 50, y: 25, t: "The capacitor plates", d: "The upper plate is positive and the lower one negative: the field E points downwards.", k: ["placi", "e"] },
-        { x: 13, y: 47, t: `Initial speed ${q("v0")}`, d: "The electron enters the field parallel to the plates.", k: ["v0"] },
-        { x: 54, y: 32, t: "The force F", d: "The force on the electron is opposite to E, that is, upwards, towards the positive plate. It is constant throughout the space between the plates.", k: ["f"] },
-        { x: 81, y: 43, t: "The deflection y", d: "On leaving, the electron has moved by y = at²/2, where t = l/v₀; after that it moves in a straight line.", k: ["y", "tr"] }
+        { x: 10.5, y: 48.8, t: `Initial speed ${q("v0")}`, d: "The electron enters the field parallel to the plates.", k: ["v0"] },
+        { x: 51.7, y: 35.4, t: "The force F", d: "The force on the electron is opposite to E, that is, upwards, towards the positive plate. It is constant throughout the space between the plates.", k: ["f"] },
+        { x: 78, y: 45, t: "The deflection y", d: "On leaving, the electron has moved by y = at²/2, where t = l/v₀; after that it moves in a straight line.", k: ["y", "tr"] }
       ] },
     { t: "sim", nume: "particula" },
     { t: "ext", titlu: "For the curious", h: "In an oscilloscope the electron beam passes between two pairs of plates: one deflects it horizontally, the other vertically. The voltages applied to the plates \"draw\" the graph of the signal under study on the screen. Televisions with cathode-ray tubes worked on the same principle." },

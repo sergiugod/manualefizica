@@ -41,9 +41,9 @@ T["4-1"] = {
     { t: "p", h: `Dacă asupra unei sarcini acționează mai multe sarcini, fiecare acționează asupra ei ca și cum celelalte n-ar exista. Forța rezultantă este <b>suma vectorială</b> a forțelor: ${q("F")} = ${sb("F", "1")} + ${sb("F", "2")} + … Acesta este <b>principiul suprapunerii</b> (superpoziției) forțelor.` },
     { t: "fig", id: "suprapunere", cap: "Forța rezultantă se află cu regula paralelogramului.",
       pts: [
-        { x: 19.4, y: 78, t: `Sarcina pozitivă ${q("q1")}`, d: "Ea respinge sarcina pozitivă q₀, deci forța F₁ este orientată de la q₁ spre q₀ și mai departe.", k: ["q1", "f1"] },
-        { x: 80.6, y: 78, t: `Sarcina negativă ${q("q2")}`, d: "Ea atrage sarcina pozitivă q₀, deci forța F₂ este orientată de la q₀ spre q₂.", k: ["q2", "f2"] },
-        { x: 50, y: 32, t: `Sarcina ${q("q0")}`, d: "Ambele forțe sunt aplicate în punctul în care se află această sarcină.", k: ["q0"] },
+        { x: 22.9, y: 78, t: `Sarcina pozitivă ${q("q1")}`, d: "Ea respinge sarcina pozitivă q₀, deci forța F₁ este orientată de la q₁ spre q₀ și mai departe.", k: ["q1", "f1"] },
+        { x: 84.1, y: 78, t: `Sarcina negativă ${q("q2")}`, d: "Ea atrage sarcina pozitivă q₀, deci forța F₂ este orientată de la q₀ spre q₂.", k: ["q2", "f2"] },
+        { x: 53.5, y: 32, t: `Sarcina ${q("q0")}`, d: "Ambele forțe sunt aplicate în punctul în care se află această sarcină.", k: ["q0"] },
         { x: 71.4, y: 32, t: "Rezultanta", d: "Este diagonala paralelogramului construit pe vectorii F₁ și F₂. Aici sarcinile q₁ și q₂ au modulele egale și sunt la aceeași distanță de q₀, deci rezultanta este paralelă cu dreapta q₁q₂.", k: ["rez"] }
       ] },
     { t: "exemplu", enunt: "Pe o dreaptă se află sarcina q₁ = +4&nbsp;nC, la 10&nbsp;cm de ea sarcina q₂ = −2&nbsp;nC, iar la încă 10&nbsp;cm, după q₂, sarcina q₀ = +1&nbsp;nC. Determină forța rezultantă care acționează asupra sarcinii q₀ (în vid).",
@@ -101,9 +101,9 @@ T["4-2"] = {
     { t: "fbox", titlu: "câmpului sarcinii punctiforme", f: `${q("E")} = ${q("kc")} · ${fr(`|${q("Q")}|`, `${q("epsr")} · ${q("r")}<sup>2</sup>`)}`, q: ["E", "kc", "Q", "epsr", "r"], forme: { r: `${q("r")} = ${rad(fr(`${q("kc")}|${q("Q")}|`, `${q("epsr")}${q("E")}`))}` } },
     { t: "fig", id: "intensitate", cap: "Orientarea vectorului intensității câmpului.",
       pts: [
-        { x: 12.5, y: 52, t: "Sarcina pozitivă", d: "Creează un câmp ale cărui vectori E sunt orientați de la ea.", k: ["poz"] },
-        { x: 32, y: 44, t: "Punctul A", d: "Aici am aduce sarcina de probă pozitivă; ea ar fi respinsă de +Q, deci E este orientat de la sarcină.", k: ["a", "ea"] },
-        { x: 87.5, y: 52, t: "Sarcina negativă", d: "Creează un câmp ale cărui vectori E sunt orientați spre ea: sarcina de probă pozitivă este atrasă.", k: ["neg", "b"] }
+        { x: 16, y: 52, t: "Sarcina pozitivă", d: "Creează un câmp ale cărui vectori E sunt orientați de la ea.", k: ["poz"] },
+        { x: 33.8, y: 44, t: "Punctul A", d: "Aici am aduce sarcina de probă pozitivă; ea ar fi respinsă de +Q, deci E este orientat de la sarcină.", k: ["a", "ea"] },
+        { x: 91, y: 52, t: "Sarcina negativă", d: "Creează un câmp ale cărui vectori E sunt orientați spre ea: sarcina de probă pozitivă este atrasă.", k: ["neg", "b"] }
       ] },
     { t: "stop", q: "Distanța de la o sarcină punctiformă până la un punct s-a mărit de 2 ori. Cum s-a schimbat intensitatea câmpului în acel punct?",
       opt: ["A scăzut de 2 ori", "A scăzut de 4 ori", "A crescut de 4 ori", "Nu s-a schimbat"], c: 1,
@@ -112,8 +112,8 @@ T["4-2"] = {
     { t: "p", h: `Câmpul se reprezintă prin <b>linii de câmp</b>: curbe la care vectorul ${q("E")} este tangent în fiecare punct. Liniile pornesc de la sarcinile pozitive și se termină pe cele negative (sau la infinit), nu se intersectează, iar acolo unde sunt mai dese câmpul este mai intens.` },
     { t: "fig", id: "campE", cap: "Liniile câmpului electrostatic pentru câteva distribuții de sarcini.",
       pts: [
-        { x: 11.8, y: 50, t: "O sarcină pozitivă", d: "Liniile sunt radiale și pleacă de la sarcină.", k: ["p"] },
-        { x: 35.4, y: 50, t: "O sarcină negativă", d: "Liniile sunt radiale și intră în sarcină.", k: ["n"] },
+        { x: 15.3, y: 50, t: "O sarcină pozitivă", d: "Liniile sunt radiale și pleacă de la sarcină.", k: ["p"] },
+        { x: 38.9, y: 50, t: "O sarcină negativă", d: "Liniile sunt radiale și intră în sarcină.", k: ["n"] },
         { x: 62.5, y: 50, t: "Două sarcini de semne opuse", d: "Liniile pleacă de la sarcina pozitivă și se termină pe cea negativă.", k: ["d"] },
         { x: 88.9, y: 50, t: "Două plăci încărcate opus", d: "Între ele liniile sunt paralele și la distanțe egale: câmpul este omogen, E are aceeași valoare și același sens în toate punctele.", k: ["pl"] }
       ] },
@@ -169,11 +169,11 @@ T["4-3"] = {
     { t: "p", h: `Să deplasăm sarcina de probă pozitivă ${q("q0")} în câmpul omogen dintre două plăci, din punctul 1 în punctul 2. Asupra ei acționează forța constantă ${q("F")} = ${q("q0")}${q("E")}, iar lucrul acestei forțe depinde doar de deplasarea ${q("d")} măsurată <b>în lungul liniilor de câmp</b>: ${q("L")} = ${q("q0")}${q("E")}${q("d")}.` },
     { t: "fig", id: "lucru", cap: "Lucrul câmpului omogen nu depinde de drum.",
       pts: [
-        { x: 9, y: 47, t: "Plăcile încărcate", d: "Placa din stânga are sarcină pozitivă, cea din dreapta negativă; între ele câmpul este omogen.", k: ["placi"] },
-        { x: 20.6, y: 18, t: "Vectorul E", d: "Liniile câmpului sunt orientate de la placa pozitivă spre cea negativă.", k: ["e"] },
-        { x: 50.7, y: 58, t: "Două drumuri", d: "Pe drumul drept și pe cel frânt lucrul este același: pe porțiunea perpendiculară pe linii forța nu efectuează lucru.", k: ["drum"] },
-        { x: 50.7, y: 92, t: "Deplasarea d", d: "Este proiecția deplasării pe direcția liniilor de câmp. Ea intră în formula L = q₀Ed.", k: ["d"] },
-        { x: 72.2, y: 10, t: "Suprafețele cu același potențial", d: "Toate punctele aflate pe o dreaptă perpendiculară pe linii au același potențial.", k: ["ech"] }
+        { x: 10, y: 47, t: "Plăcile încărcate", d: "Placa din stânga are sarcină pozitivă, cea din dreapta negativă; între ele câmpul este omogen.", k: ["placi"] },
+        { x: 18, y: 21.8, t: "Vectorul E", d: "Liniile câmpului sunt orientate de la placa pozitivă spre cea negativă.", k: ["e"] },
+        { x: 50, y: 51.7, t: "Două drumuri", d: "Pe drumul drept și pe cel frânt lucrul este același: pe porțiunea perpendiculară pe linii forța nu efectuează lucru.", k: ["drum"] },
+        { x: 54.2, y: 92, t: "Deplasarea d", d: "Este proiecția deplasării pe direcția liniilor de câmp. Ea intră în formula L = q₀Ed.", k: ["d"] },
+        { x: 72.2, y: 15.5, t: "Suprafețele cu același potențial", d: "Toate punctele aflate pe o dreaptă perpendiculară pe linii au același potențial.", k: ["ech"] }
       ] },
     { t: "def", titlu: "Câmpul potențial", h: `<p>Lucrul forțelor câmpului electrostatic <b>nu depinde de forma traiectoriei</b>, ci doar de poziția punctului inițial și a celui final. Pe orice traiectorie închisă lucrul este <b>nul</b>. Un câmp cu această proprietate se numește <b>potențial</b> (conservativ), ca și câmpul gravitațional.</p>` },
     { t: "p", h: `Într-un câmp potențial sarcina are <b>energie potențială</b> ${q("Wp")}, iar lucrul câmpului este egal cu micșorarea ei: ${q("L")} = ${sb("W", "p1")} − ${sb("W", "p2")}. Energia potențială este proporțională cu ${q("q0")}, de aceea raportul ${q("Wp")}/${q("q0")} caracterizează doar câmpul din punctul dat.` },
@@ -237,9 +237,9 @@ T["4-4"] = {
     { t: "p", h: `Electronii se adună pe o parte a conductorului, iar pe partea opusă rămâne un surplus de sarcină pozitivă. Apariția sarcinilor pe suprafața unui conductor adus în câmp electric se numește <span class="gl" data-d="Apariția sarcinilor de semne opuse pe părțile unui conductor adus în câmp electric.">inducție electrostatică</span> (electrizare prin influență). Sarcinile induse creează propriul câmp, opus câmpului exterior. Deplasarea electronilor durează până când, în interiorul conductorului, câmpul rezultant devine nul.` },
     { t: "fig", id: "conductorE", cap: "Conductorul în câmpul electrostatic exterior.",
       pts: [
-        { x: 8, y: 18, t: "Câmpul exterior", d: "Liniile vin de la stânga spre dreapta. Ele se termină pe sarcinile negative induse și pornesc din nou de pe cele pozitive.", k: ["linii"] },
-        { x: 41, y: 48, t: "Sarcinile negative induse", d: "Electronii liberi s-au deplasat spre partea din care vin liniile câmpului.", k: ["ind"] },
-        { x: 59, y: 48, t: "Sarcinile pozitive induse", d: "Pe partea opusă au rămas atomi cu electroni lipsă.", k: ["ind"] },
+        { x: 9.3, y: 21, t: "Câmpul exterior", d: "Liniile vin de la stânga spre dreapta. Ele se termină pe sarcinile negative induse și pornesc din nou de pe cele pozitive.", k: ["linii"] },
+        { x: 38.9, y: 49.3, t: "Sarcinile negative induse", d: "Electronii liberi s-au deplasat spre partea din care vin liniile câmpului.", k: ["ind"] },
+        { x: 61.2, y: 48, t: "Sarcinile pozitive induse", d: "Pe partea opusă au rămas atomi cu electroni lipsă.", k: ["ind"] },
         { x: 50, y: 36, t: "Interiorul conductorului", d: "Câmpul sarcinilor induse anulează exact câmpul exterior: în interior E = 0.", k: ["corp"] }
       ] },
     { t: "def", titlu: "Conductorul în echilibru electrostatic", h: `<ul><li>În interiorul conductorului intensitatea câmpului este <b>nulă</b>: ${q("E")} = 0.</li><li>Sarcina necompensată se află doar pe <b>suprafața exterioară</b> a conductorului.</li><li>Liniile de câmp sunt <b>perpendiculare</b> pe suprafața conductorului.</li><li>Toate punctele conductorului au <b>același potențial</b>: conductorul este un corp echipotențial.</li></ul>` },
@@ -301,10 +301,10 @@ T["4-5"] = {
     { t: "def", titlu: "Molecule polare și nepolare", h: `<p>În moleculele <b>nepolare</b> (H₂, O₂, N₂, CH₄) centrul sarcinilor pozitive coincide cu centrul sarcinilor negative. În câmp electric norul electronic se deplasează puțin în sens opus lui ${q("E")}, iar molecula devine un mic <b>dipol</b>.</p><p>Moleculele <b>polare</b> (H₂O, HCl, NH₃) sunt dipoli chiar și fără câmp: centrele sarcinilor lor nu coincid. Fără câmp dipolii sunt orientați haotic; în câmp ei se rotesc și se orientează în lungul liniilor.</p>` },
     { t: "fig", id: "dielectricP", cap: "Polarizarea moleculelor nepolare și orientarea moleculelor polare.",
       pts: [
-        { x: 18, y: 50, t: "Moleculă nepolară", d: "Fără câmp centrele sarcinilor coincid; în câmp nucleul se deplasează în sensul lui E, iar norul electronic în sens opus.", k: ["nepol"] },
+        { x: 17.5, y: 47.9, t: "Moleculă nepolară", d: "Fără câmp centrele sarcinilor coincid; în câmp nucleul se deplasează în sensul lui E, iar norul electronic în sens opus.", k: ["nepol"] },
         { x: 50, y: 50, t: "Molecule polare fără câmp", d: "Sunt dipoli, dar orientați haotic, de aceea câmpurile lor se compensează.", k: ["haos"] },
         { x: 82, y: 50, t: "Molecule polare în câmp", d: "Dipolii se orientează cu capătul pozitiv în sensul lui E.", k: ["ord"] },
-        { x: 95, y: 58, t: "Sarcinile legate", d: "Pe fețele dielectricului apar sarcini necompensate: negative spre placa pozitivă și pozitive spre placa negativă. Ele nu pot fi separate de dielectric.", k: ["leg"] }
+        { x: 92.9, y: 59.4, t: "Sarcinile legate", d: "Pe fețele dielectricului apar sarcini necompensate: negative spre placa pozitivă și pozitive spre placa negativă. Ele nu pot fi separate de dielectric.", k: ["leg"] }
       ] },
     { t: "def", titlu: "Polarizarea dielectricului", h: `<p>Apariția sarcinilor legate pe suprafața unui dielectric adus în câmp electric se numește <b>polarizare</b>. Câmpul sarcinilor legate este opus câmpului exterior, de aceea câmpul din dielectric este mai slab decât în vid. Spre deosebire de conductor, câmpul din dielectric nu devine nul.</p>` },
     { t: "fbox", titlu: "câmpului în dielectric", f: `${q("E")} = ${fr(q("E0"), q("epsr"))}`, q: ["E", "E0", "epsr"], forme: { epsr: `${q("epsr")} = ${fr(q("E0"), q("E"))}` }, nota: "Permitivitatea relativă arată de câte ori câmpul din dielectric este mai slab decât câmpul exterior (din vid)." },
@@ -364,10 +364,10 @@ T["4-6"] = {
     { t: "fbox", titlu: "capacității electrice", f: `${q("C")} = ${fr(q("q"), q("U"))}`, q: ["C", "q", "U"], forme: { q: `${q("q")} = ${q("C")} · ${q("U")}`, U: `${q("U")} = ${fr(q("q"), q("C"))}` }, nota: "Faradul este o unitate foarte mare. În practică se folosesc 1&nbsp;μF = 10<sup>−6</sup>&nbsp;F, 1&nbsp;nF = 10<sup>−9</sup>&nbsp;F, 1&nbsp;pF = 10<sup>−12</sup>&nbsp;F." },
     { t: "fig", id: "condPlan", cap: "Condensatorul plan și simbolul lui.",
       pts: [
-        { x: 40, y: 22, t: "Armăturile", d: "Două plăci metalice paralele, cu aria S; una are sarcina +q, cealaltă −q.", k: ["arm", "s"] },
-        { x: 13, y: 52, t: "Distanța d", d: "Distanța dintre armături este mică în comparație cu dimensiunile lor, de aceea câmpul dintre ele este omogen.", k: ["d"] },
-        { x: 72, y: 46, t: "Dielectricul", d: "Spațiul dintre armături poate fi umplut cu un dielectric de permitivitate εr: hârtie, mică, ceramică, aer.", k: ["diel"] },
-        { x: 61, y: 49, t: "Câmpul", d: "Este concentrat între armături și orientat de la armătura pozitivă spre cea negativă.", k: ["e"] },
+        { x: 38.4, y: 24.2, t: "Armăturile", d: "Două plăci metalice paralele, cu aria S; una are sarcina +q, cealaltă −q.", k: ["arm", "s"] },
+        { x: 14, y: 52, t: "Distanța d", d: "Distanța dintre armături este mică în comparație cu dimensiunile lor, de aceea câmpul dintre ele este omogen.", k: ["d"] },
+        { x: 69.5, y: 47.6, t: "Dielectricul", d: "Spațiul dintre armături poate fi umplut cu un dielectric de permitivitate εr: hârtie, mică, ceramică, aer.", k: ["diel"] },
+        { x: 58.5, y: 50.6, t: "Câmpul", d: "Este concentrat între armături și orientat de la armătura pozitivă spre cea negativă.", k: ["e"] },
         { x: 85, y: 50, t: "Simbolul condensatorului", d: "Două linii paralele, în schemele electrice.", k: ["simb"] }
       ] },
     { t: "fbox", titlu: "capacității condensatorului plan", f: `${q("C")} = ${fr(`${q("eps0")} · ${q("epsr")} · ${q("S")}`, q("d"))}`, q: ["C", "eps0", "epsr", "S", "d"], forme: { S: `${q("S")} = ${fr(`${q("C")}${q("d")}`, `${q("eps0")}${q("epsr")}`)}`, d: `${q("d")} = ${fr(`${q("eps0")}${q("epsr")}${q("S")}`, q("C"))}` }, nota: `${q("eps0")} = ${EPS}. Capacitatea crește cu aria armăturilor, scade când distanța dintre ele crește și crește de ${q("epsr")} ori când spațiul dintre armături se umple cu dielectric: ${q("C")} = ${q("epsr")}${q("C0")}.` },
@@ -441,8 +441,8 @@ T["4-7"] = {
     { t: "fig", id: "energieGraf", cap: "Energia condensatorului este aria de sub graficul tensiunii în funcție de sarcină.",
       pts: [
         { x: 27, y: 62, t: "Dreapta U(q)", d: "Tensiunea crește proporțional cu sarcina: U = q/C.", k: ["dr"] },
-        { x: 40, y: 70, t: "Aria triunghiului", d: "Este numeric egală cu energia condensatorului: W = qU/2.", k: ["arie"] },
-        { x: 72, y: 50, t: "Trei forme ale formulei", d: "Folosind q = CU, energia se poate scrie în funcție de oricare două dintre mărimile q, U și C.", k: ["f"] }
+        { x: 37, y: 72, t: "Aria triunghiului", d: "Este numeric egală cu energia condensatorului: W = qU/2.", k: ["arie"] },
+        { x: 77.5, y: 41.8, t: "Trei forme ale formulei", d: "Folosind q = CU, energia se poate scrie în funcție de oricare două dintre mărimile q, U și C.", k: ["f"] }
       ] },
     { t: "fbox", titlu: "energiei condensatorului", f: `${q("W")} = ${fr(`${q("q")}${q("U")}`, "2")} = ${fr(`${q("C")}${q("U")}<sup>2</sup>`, "2")} = ${fr(`${q("q")}<sup>2</sup>`, `2${q("C")}`)}`, q: ["W", "q", "U", "C"], forme: { U: `${q("U")} = ${rad(fr(`2${q("W")}`, q("C")))}`, C: `${q("C")} = ${fr(`2${q("W")}`, `${q("U")}<sup>2</sup>`)}` } },
     { t: "sim", nume: "energieC" },
@@ -503,7 +503,7 @@ T["4-8"] = {
     { t: "p", h: `Pe o suprafață echipotențială tensiunea dintre oricare două puncte este zero, deci <b>lucrul câmpului la deplasarea unei sarcini pe această suprafață este nul</b>. Forța ${q("q0")}${q("E")} nu efectuează lucru doar dacă este perpendiculară pe deplasare. Rezultă că <b>liniile de câmp sunt perpendiculare pe suprafețele echipotențiale</b> și sunt orientate spre suprafețele cu potențial mai mic.` },
     { t: "fig", id: "echipotF", cap: "Suprafețele echipotențiale (punctat) și liniile de câmp.",
       pts: [
-        { x: 25, y: 48, t: "Sarcina punctiformă", d: "Suprafețele echipotențiale sunt sfere concentrice cu centrul în sarcină (în desen, cercuri), iar liniile de câmp sunt razele lor.", k: ["q", "sp", "lp"] },
+        { x: 28.5, y: 48, t: "Sarcina punctiformă", d: "Suprafețele echipotențiale sunt sfere concentrice cu centrul în sarcină (în desen, cercuri), iar liniile de câmp sunt razele lor.", k: ["q", "sp", "lp"] },
         { x: 77, y: 48, t: "Câmpul omogen", d: "Suprafețele echipotențiale sunt plane paralele, perpendiculare pe liniile de câmp. La distanțe egale între ele, potențialul scade cu aceeași valoare: U = Ed.", k: ["lo", "po"] }
       ] },
     { t: "sim", nume: "echipot" },
@@ -589,9 +589,9 @@ T["4-10"] = {
     { t: "fig", id: "deviere", cap: "Electronul este deviat spre placa pozitivă.",
       pts: [
         { x: 50, y: 25, t: "Plăcile condensatorului", d: "Placa de sus este pozitivă, cea de jos negativă: câmpul E este orientat în jos.", k: ["placi", "e"] },
-        { x: 13, y: 47, t: `Viteza inițială ${q("v0")}`, d: "Electronul intră în câmp paralel cu plăcile.", k: ["v0"] },
-        { x: 54, y: 32, t: "Forța F", d: "Asupra electronului forța este opusă lui E, adică în sus, spre placa pozitivă. Ea este constantă în tot spațiul dintre plăci.", k: ["f"] },
-        { x: 81, y: 43, t: "Devierea y", d: "La ieșire electronul s-a deplasat cu y = at²/2, unde t = l/v₀; apoi se mișcă rectiliniu.", k: ["y", "tr"] }
+        { x: 10.5, y: 48.8, t: `Viteza inițială ${q("v0")}`, d: "Electronul intră în câmp paralel cu plăcile.", k: ["v0"] },
+        { x: 51.7, y: 35.4, t: "Forța F", d: "Asupra electronului forța este opusă lui E, adică în sus, spre placa pozitivă. Ea este constantă în tot spațiul dintre plăci.", k: ["f"] },
+        { x: 78, y: 45, t: "Devierea y", d: "La ieșire electronul s-a deplasat cu y = at²/2, unde t = l/v₀; apoi se mișcă rectiliniu.", k: ["y", "tr"] }
       ] },
     { t: "sim", nume: "particula" },
     { t: "ext", titlu: "Pentru curioși", h: "În osciloscop, fasciculul de electroni trece printre două perechi de plăci: una îl deviază pe orizontală, cealaltă pe verticală. Tensiunile aplicate plăcilor „desenează” pe ecran graficul semnalului studiat. Pe același principiu funcționau și televizoarele cu tub catodic." },

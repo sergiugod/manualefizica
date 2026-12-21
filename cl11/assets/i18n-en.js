@@ -1488,8 +1488,8 @@ I.exersare.C1 = {
 I.adauga({
 "câmpul a două sarcini":"field of two charges",
 "câmpul condensatorului":"field of a capacitor",
-"Real":"Science",
-"Uman":"Humanities",
+"Real":"Sci.",
+"Uman":"Hum.",
 "Umanist":"Humanities",
 "clasei a XI-a":"Year 11",
 "Profilul tău":"Your profile",

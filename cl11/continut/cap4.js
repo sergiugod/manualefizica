@@ -367,7 +367,7 @@ T["4-6"] = {
         { x: 38.4, y: 24.2, t: "Armăturile", d: "Două plăci metalice paralele, cu aria S; una are sarcina +q, cealaltă −q.", k: ["arm", "s"] },
         { x: 14, y: 52, t: "Distanța d", d: "Distanța dintre armături este mică în comparație cu dimensiunile lor, de aceea câmpul dintre ele este omogen.", k: ["d"] },
         { x: 69.5, y: 47.6, t: "Dielectricul", d: "Spațiul dintre armături poate fi umplut cu un dielectric de permitivitate εr: hârtie, mică, ceramică, aer.", k: ["diel"] },
-        { x: 58.5, y: 50.6, t: "Câmpul", d: "Este concentrat între armături și orientat de la armătura pozitivă spre cea negativă.", k: ["e"] },
+        { x: 55.2, y: 50.6, t: "Câmpul", d: "Este concentrat între armături și orientat de la armătura pozitivă spre cea negativă.", k: ["e"] },
         { x: 85, y: 50, t: "Simbolul condensatorului", d: "Două linii paralele, în schemele electrice.", k: ["simb"] }
       ] },
     { t: "fbox", titlu: "capacității condensatorului plan", f: `${q("C")} = ${fr(`${q("eps0")} · ${q("epsr")} · ${q("S")}`, q("d"))}`, q: ["C", "eps0", "epsr", "S", "d"], forme: { S: `${q("S")} = ${fr(`${q("C")}${q("d")}`, `${q("eps0")}${q("epsr")}`)}`, d: `${q("d")} = ${fr(`${q("eps0")}${q("epsr")}${q("S")}`, q("C"))}` }, nota: `${q("eps0")} = ${EPS}. Capacitatea crește cu aria armăturilor, scade când distanța dintre ele crește și crește de ${q("epsr")} ori când spațiul dintre armături se umple cu dielectric: ${q("C")} = ${q("epsr")}${q("C0")}.` },

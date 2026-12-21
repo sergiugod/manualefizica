@@ -367,7 +367,7 @@ T["4-6"] = {
         { x: 38.4, y: 24.2, t: "The plates", d: "Two parallel metal plates of area S; one carries the charge +q, the other −q.", k: ["arm", "s"] },
         { x: 14, y: 52, t: "The distance d", d: "The distance between the plates is small compared with their size, so the field between them is uniform.", k: ["d"] },
         { x: 69.5, y: 47.6, t: "The dielectric", d: "The space between the plates can be filled with a dielectric of permittivity εr: paper, mica, ceramic, air.", k: ["diel"] },
-        { x: 58.5, y: 50.6, t: "The field", d: "It is concentrated between the plates and points from the positive plate to the negative one.", k: ["e"] },
+        { x: 55.2, y: 50.6, t: "The field", d: "It is concentrated between the plates and points from the positive plate to the negative one.", k: ["e"] },
         { x: 85, y: 50, t: "The capacitor symbol", d: "Two parallel lines in circuit diagrams.", k: ["simb"] }
       ] },
     { t: "fbox", titlu: "of the capacitance of a parallel-plate capacitor", f: `${q("C")} = ${fr(`${q("eps0")} · ${q("epsr")} · ${q("S")}`, q("d"))}`, q: ["C", "eps0", "epsr", "S", "d"], forme: { S: `${q("S")} = ${fr(`${q("C")}${q("d")}`, `${q("eps0")}${q("epsr")}`)}`, d: `${q("d")} = ${fr(`${q("eps0")}${q("epsr")}${q("S")}`, q("C"))}` }, nota: `${q("eps0")} = ${EPS}. The capacitance grows with the area of the plates, falls when the distance between them increases and grows ${q("epsr")} times when the space between the plates is filled with a dielectric: ${q("C")} = ${q("epsr")}${q("C0")}.` },

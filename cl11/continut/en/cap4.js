@@ -44,7 +44,7 @@ T["4-1"] = {
         { x: 22.9, y: 78, t: `Positive charge ${q("q1")}`, d: "It repels the positive charge q₀, so the force F₁ points from q₁ towards q₀ and beyond.", k: ["q1", "f1"] },
         { x: 84.1, y: 78, t: `Negative charge ${q("q2")}`, d: "It attracts the positive charge q₀, so the force F₂ points from q₀ towards q₂.", k: ["q2", "f2"] },
         { x: 53.5, y: 32, t: `Charge ${q("q0")}`, d: "Both forces act at the point where this charge is.", k: ["q0"] },
-        { x: 71.4, y: 32, t: "Resultant", d: "It is the diagonal of the parallelogram built on the vectors F₁ and F₂. Here the charges q₁ and q₂ have equal magnitudes and are at the same distance from q₀, so the resultant is parallel to the line q₁q₂.", k: ["rez"] }
+        { x: 71.4, y: 21, t: "Resultant", d: "It is the diagonal of the parallelogram built on the vectors F₁ and F₂. Here the charges q₁ and q₂ have equal magnitudes and are at the same distance from q₀, so the resultant is parallel to the line q₁q₂.", k: ["rez"] }
       ] },
     { t: "exemplu", enunt: "On a straight line there is a charge q₁ = +4&nbsp;nC, 10&nbsp;cm from it a charge q₂ = −2&nbsp;nC, and another 10&nbsp;cm further, beyond q₂, a charge q₀ = +1&nbsp;nC. Find the resultant force on the charge q₀ (in vacuum).",
       seDa: [`${q("q1")} = +4&nbsp;nC`, `${q("q2")} = −2&nbsp;nC`, `${q("q0")} = +1&nbsp;nC`, `${sb("r", "1")} = 20&nbsp;cm; ${sb("r", "2")} = 10&nbsp;cm`], si: [`${q("q1")} = ${s("4", -9, "C")}; |${q("q2")}| = ${s("2", -9, "C")}; ${q("q0")} = ${s("1", -9, "C")}`, `${sb("r", "1")} = 0.2&nbsp;m; ${sb("r", "2")} = 0.1&nbsp;m`],

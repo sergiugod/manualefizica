@@ -44,7 +44,7 @@ T["4-1"] = {
         { x: 22.9, y: 78, t: `Sarcina pozitivă ${q("q1")}`, d: "Ea respinge sarcina pozitivă q₀, deci forța F₁ este orientată de la q₁ spre q₀ și mai departe.", k: ["q1", "f1"] },
         { x: 84.1, y: 78, t: `Sarcina negativă ${q("q2")}`, d: "Ea atrage sarcina pozitivă q₀, deci forța F₂ este orientată de la q₀ spre q₂.", k: ["q2", "f2"] },
         { x: 53.5, y: 32, t: `Sarcina ${q("q0")}`, d: "Ambele forțe sunt aplicate în punctul în care se află această sarcină.", k: ["q0"] },
-        { x: 71.4, y: 32, t: "Rezultanta", d: "Este diagonala paralelogramului construit pe vectorii F₁ și F₂. Aici sarcinile q₁ și q₂ au modulele egale și sunt la aceeași distanță de q₀, deci rezultanta este paralelă cu dreapta q₁q₂.", k: ["rez"] }
+        { x: 71.4, y: 21, t: "Rezultanta", d: "Este diagonala paralelogramului construit pe vectorii F₁ și F₂. Aici sarcinile q₁ și q₂ au modulele egale și sunt la aceeași distanță de q₀, deci rezultanta este paralelă cu dreapta q₁q₂.", k: ["rez"] }
       ] },
     { t: "exemplu", enunt: "Pe o dreaptă se află sarcina q₁ = +4&nbsp;nC, la 10&nbsp;cm de ea sarcina q₂ = −2&nbsp;nC, iar la încă 10&nbsp;cm, după q₂, sarcina q₀ = +1&nbsp;nC. Determină forța rezultantă care acționează asupra sarcinii q₀ (în vid).",
       seDa: [`${q("q1")} = +4&nbsp;nC`, `${q("q2")} = −2&nbsp;nC`, `${q("q0")} = +1&nbsp;nC`, `${sb("r", "1")} = 20&nbsp;cm; ${sb("r", "2")} = 10&nbsp;cm`], si: [`${q("q1")} = ${s("4", -9, "C")}; |${q("q2")}| = ${s("2", -9, "C")}; ${q("q0")} = ${s("1", -9, "C")}`, `${sb("r", "1")} = 0,2&nbsp;m; ${sb("r", "2")} = 0,1&nbsp;m`],

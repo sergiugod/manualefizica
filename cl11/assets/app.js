@@ -31,6 +31,8 @@ document.documentElement.dataset.profil = PROFIL;
 }
 function schimbaProfil(p) { if (p === PROFIL) return; P.profil = p; salveaza(); location.reload(); }
 const numeProfil = (p) => (p === "uman" ? "Profil umanist" : "Profil real");
+/* numele profilurilor pe butoanele din pagina de start, scrise întregi în fiecare limbă (în antet rămân scurte) */
+const NUMEP = ({ ru: { real: "Реальный", uman: "Гуманитарный" }, en: { real: "Science", uman: "Humanities" } })[(window.I18N || {}).limba] || { real: "Real", uman: "Umanist" };
 const TREAL = '<span class="tag treal">profil real</span>';
 const prof = () => document.body.classList.contains("prof-on");
 function marcheaza(cheie, ok) {           // un item (întrebare/problemă) verificat
@@ -254,7 +256,7 @@ function paginaAcasa() {
       <h1>Fizica <span class="gtext">clasei a XI-a</span></h1>
       <p class="lead">Citești tema, experimentezi cu simulări, răspunzi la întrebări și rezolvi probleme cu verificare imediată. Progresul tău rămâne în acest browser.</p>
       <div class="uline"></div>
-      <div class="profil-al"><span>Profilul tău</span><div class="lgs" role="group" aria-label="Profilul">${["real", "uman"].map((k) => `<button type="button" data-profil="${k}" aria-pressed="${k === PROFIL}">${k === "uman" ? "Umanist" : "Real"}</button>`).join("")}</div><small>${PROFIL === "uman" ? "Vezi temele comune ambelor profiluri și evaluarea pentru profilul umanist." : "Vezi toate temele, inclusiv cele marcate cu * în manual, și evaluarea pentru profilul real."}</small></div>
+      <div class="profil-al"><span>Profilul tău</span><div class="lgs notr" role="group" aria-label="Profilul">${["real", "uman"].map((k) => `<button type="button" data-profil="${k}" aria-pressed="${k === PROFIL}">${NUMEP[k]}</button>`).join("")}</div><small>${PROFIL === "uman" ? "Vezi temele comune ambelor profiluri și evaluarea pentru profilul umanist." : "Vezi toate temele, inclusiv cele marcate cu * în manual, și evaluarea pentru profilul real."}</small></div>
       <div class="elev">
         <input id="nume" placeholder="Numele și prenumele" value="${esc(P.nume)}" aria-label="Numele și prenumele">
         <input id="clasa" placeholder="Clasa" value="${esc(P.clasa)}" aria-label="Clasa" style="width:120px">

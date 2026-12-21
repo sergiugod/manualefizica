@@ -1503,8 +1503,8 @@ const U11 = { "kV/m": "кВ/м", "V/m": "В/м", "N/C": "Н/Кл", "J/m³": "Д�
 I.adauga({
 "câmpul a două sarcini":"поле двух зарядов",
 "câmpul condensatorului":"поле конденсатора",
-"Real":"Реальный",
-"Uman":"Гуманитарный",
+"Real":"Реал.",
+"Uman":"Гум.",
 "Umanist":"Гуманитарный",
 "clasei a XI-a":"11 класса",
 "Profilul tău":"Твой профиль",

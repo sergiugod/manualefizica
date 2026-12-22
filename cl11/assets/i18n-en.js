@@ -2367,7 +2367,7 @@ I.adauga({
 "a tubului și citește presiunea atmosferică":"of the tube and read the atmospheric pressure",
 "₀ la barometru.":"₀ on the barometer.",
 "Coboară tubul, cu deschizătura în jos, la cel puțin cinci adâncimi":"Lower the tube, open end down, to at least five different depths",
-"diferite. De fiecare dată notează":". Each time record",
+"diferite. De fiecare dată notează":"and each time record",
 "și înălțimea":"and the height",
 "a apei intrate în tub.":"of the water that entered the tube.",
 "Calculează pentru fiecare măsurare presiunea":"For each measurement calculate the pressure",

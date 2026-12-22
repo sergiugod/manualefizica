@@ -148,6 +148,14 @@ function navSus(cur) {
   const btn = (x, cls, txt) => x ? `<a class="btn ${cls} sm" href="#${x.h}" title="${esc((x.nr ? x.nr + ". " : "") + x.t)}">${txt}</a>` : `<span class="btn ${cls} sm dis" aria-disabled="true">${txt}</span>`;
   return `<nav class="lnav" aria-label="Navigare între lecții">${btn(pv, "alt", "← Înapoi")}<select class="lsel" data-lsel aria-label="Alege lecția">${opt}</select>${btn(nx, "primary", "Înainte →")}</nav>`;
 }
+/* Navigarea de jos: pagina anterioară și cea următoare, în ordinea cuprinsului */
+function navJos(cur, inainte, inapoi) {
+  const act = ordine().filter((x) => x.h), i = act.findIndex((x) => x.h === cur), pv = i > 0 ? act[i - 1] : null, nx = i >= 0 ? act[i + 1] : null;
+  const et = (x) => `${x.nr ? x.nr + " " : ""}${esc(x.t)}`;
+  const st = inapoi ? `<a class="btn alt" href="#${inapoi[0]}">← ${esc(inapoi[1])}</a>` : pv ? `<a class="btn alt" href="#${pv.h}">← ${et(pv)}</a>` : "<span></span>";
+  const dr = inainte ? `<a class="btn primary" href="#${inainte[0]}">${esc(inainte[1])} →</a>` : nx ? `<a class="btn primary" href="#${nx.h}">${et(nx)} →</a>` : "";
+  return `<div class="navb">${st}${dr}</div>`;
+}
 function leagaNav() {
   const s = view.querySelector("[data-lsel]");
   if (s) s.onchange = () => { if (s.value) location.hash = s.value; };
@@ -337,7 +345,7 @@ function paginaTema(id) {
   if (!m || !d) { paginaAcasa(); return; }
   BL = []; IX.reset();
   const ord = ordine().filter((x) => x.h), i = ord.findIndex((x) => x.h === "tema-" + id);
-  const prev = ord[i - 1], next = ord[i + 1] && ord[i + 1].cap === m.cap ? ord[i + 1] : null;
+  const prev = ord[i - 1], next = ord[i + 1] || null;
   const rs = RS()[id];
   const sect = [["s-invata", "Învață", ""], d.lab && ["s-lab", "Laborator", ""], ["s-intrebari", "Întrebări", d.intrebari.length], ["s-probleme", "Probleme", d.probleme.length], rs && rs.jocuri.length && ["s-online", "Jocuri online", rs.jocuri.length]].filter(Boolean);
   view.innerHTML = bandaSus({
@@ -588,6 +596,7 @@ function paginaEvaluare(h, p, mod) {
         ${st && st.gata ? `<p class="small muted" style="margin:10px 0 0">Ai deja ${st.incercari || 1} ${(st.incercari || 1) === 1 ? "încercare" : "încercări"}. <a href="#" id="ev-ult">Vezi ultimul rezultat</a></p>` : ""}</div>
     </div>
     ${RS()[capPag(h).id] ? `<div class="sh" style="margin-top:28px"><div><div class="kick">Înainte de test</div><h2>Exersează online</h2><p>Jocurile de sistematizare pentru tot capitolul.</p></div></div><div class="rs-row">${resurseJocuri(RS()[capPag(h).id])}</div>` : ""}
+    ${navJos(h)}
   </div>`;
   leagaNav();
   const nume = document.getElementById("ev-nume"), ang = document.getElementById("ev-ang"), go = document.getElementById("ev-start");
@@ -706,6 +715,7 @@ function rezultatEv(h, p) {
     <div class="scor"><b>${fmt(st.scor, 1)} / ${st.max}</b><div style="font-weight:700">puncte (${Math.round(100 * st.scor / st.max)}%), în ${min} min.<br><span class="small" style="color:#d3e0f8">${mot} Sub fiecare item vezi răspunsurile corecte și rezolvările.</span></div></div>
     <div class="items ev-gata">${st.fb || ""}</div>
     <div class="acts" style="margin-top:20px"><button class="btn primary" id="ev-ex2">Exersează cu exemple noi</button><button class="btn alt" id="ev-nou">Încercare nouă</button></div>
+    ${navJos(h)}
   </div>`;
   leagaNav(); window.scrollTo(0, 0);
   view.querySelectorAll(".ev-gata input, .ev-gata select").forEach((x) => x.disabled = true);
@@ -1225,11 +1235,11 @@ function paginaLab(h, p) {
     ${p.materiale ? `<p><b>Materiale:</b> ${esc(p.materiale)}</p>` : ""}
     <p><a class="btn primary" href="${FIZICALAB + LAB_FL[p.lab]}" target="_blank" rel="noopener">Deschide lucrarea pe FizicaLab ↗</a></p></div>
     ${p.legatura ? `<div class="box ret"><h4><span class="lbl">Reține</span> Ce recitești înainte</h4><p>${p.legatura}</p></div>` : ""}
-    <div class="navb">${p.inapoi ? `<a class="btn alt" href="#${p.inapoi[0]}">← ${esc(p.inapoi[1])}</a>` : "<span></span>"}${p.inainte ? `<a class="btn primary" href="#${p.inainte[0]}">${esc(p.inainte[1])} →</a>` : evx ? `<a class="btn primary" href="#${evx.id}">Evaluarea sumativă →</a>` : ""}</div></div>`;
+    ${navJos(h, p.inainte && !/parcurs/.test(p.inainte[0]) ? [p.inainte[0].replace(/^#/, ""), p.inainte[1]] : null, p.inapoi ? [p.inapoi[0].replace(/^#/, ""), p.inapoi[1]] : null)}</div>`;
     leagaNav(); return;
   }
   view.innerHTML = bandaSus({ crumb: crumbCap(h), nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `${chipMan(xPag(h).p)}<span class="chip">laborator virtual</span>` }) + `
-  <div class="w band pan"><div class="card"><span class="lbl" style="background:var(--orange)">Scopul lucrării</span><p class="lead" style="margin-top:10px">${esc(p.scop)}</p>${linkFL(p.lab)}</div><div class="box def"><h4><span class="lbl">Considerații teoretice</span></h4>${p.teorie}</div><div class="sim-mount" data-sim="${p.lab}"></div></div>`;
+  <div class="w band pan"><div class="card"><span class="lbl" style="background:var(--orange)">Scopul lucrării</span><p class="lead" style="margin-top:10px">${esc(p.scop)}</p>${linkFL(p.lab)}</div><div class="box def"><h4><span class="lbl">Considerații teoretice</span></h4>${p.teorie}</div><div class="sim-mount" data-sim="${p.lab}"></div>${navJos(h)}</div>`;
   leagaNav();
   view.querySelectorAll(".sim-mount").forEach((el) => porneste(el, el.dataset.sim, {}));
   pliabile(view);

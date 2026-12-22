@@ -1335,19 +1335,19 @@ S.labTEM = (el, extra) => {
     faza += I * 40 * dt;
     x.clearRect(0, 0, 640, 260);
     fire(x, [[60, 200], [40, 200], [40, 60], [150, 60]], C.ink, 2); fire(x, [[190, 60], [500, 60], [500, 200], [86, 200]], C.ink, 2);
-    batC(x, 62, 200, C); text(x, "ℰ, r", 74, 236, C.muted, "center", "italic 700 14px 'Times New Roman', serif");
+    batC(x, 62, 200, C); text(x, "ℰ, r", 104, 188, C.muted, "center", "italic 700 14px 'Times New Roman', serif");
     // întrerupătorul K
     disc(x, 150, 60, 4, C.ink); disc(x, 190, 60, 4, C.ink); linie(x, 150, 60, K ? 190 : 184, K ? 60 : 36, C.acc, 3); text(x, "K", 170, 30, C.ink, "center", "700 14px Inter, sans-serif");
     // reostatul cu cursor
     cutieR(x, 260, 48, 160, 24, 4, "#13233f", C.ink); for (let i = 0; i < 16; i++) linie(x, 266 + i * 9.5, 50, 266 + i * 9.5, 70, C.line, 1.5);
     const cx = 262 + 156 * (+g("x").value) / 100; linie(x, cx, 30, cx, 46, C.acc, 3); text(x, "R", 340, 96, C.ink, "center", "italic 700 15px 'Times New Roman', serif");
     // ampermetrul și voltmetrul
-    apC(x, 500, 130, "A", C); fire(x, [[40, 130], [20, 130], [20, 250], [110, 250], [110, 200]], C.muted, 1.5);
-    apC(x, 60, 250, "V", C);
+    apC(x, 500, 130, "A", C); fire(x, [[40, 130], [20, 130], [20, 234], [110, 234], [110, 200]], C.muted, 1.5);
+    apC(x, 60, 234, "V", C);
     if (I > 0) curgere(x, [[50, 200], [40, 200], [40, 60], [500, 60], [500, 200], [86, 200]], faza, C.acc);
     // afișajele
     cutieR(x, 540, 90, 90, 36, 6, "#c7d9c0", null); text(x, fx(I, 2) + " A", 622, 114, "#1f2937", "right", "700 16px 'Courier New', monospace");
-    cutieR(x, 130, 222, 90, 36, 6, "#c7d9c0", null); text(x, fx(K ? U : st.E * 5000 / (5000 + st.r), 2) + " V", 212, 246, "#1f2937", "right", "700 16px 'Courier New', monospace");
+    cutieR(x, 130, 214, 90, 36, 6, "#c7d9c0", null); text(x, fx(K ? U : st.E * 5000 / (5000 + st.r), 2) + " V", 212, 238, "#1f2937", "right", "700 16px 'Courier New', monospace");
   });
 };
 

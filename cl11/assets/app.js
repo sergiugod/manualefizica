@@ -113,7 +113,7 @@ const CAP = {
   c3: { k: "#0d9488", g: "linear-gradient(140deg,#22c55e,#0d9488)", arta: ["rezumat"], extra: ["rezumat", "evaluare"] },
   c4: { k: "#1d5fd0", g: "linear-gradient(140deg,#16b0d4,#1d5fd0)", arta: ["coulomb", "campe", "potential", "conductor", "dielectric", "condensator", "energiec", "echipot", "sferac", "particula"], extra: ["lab", "rezumat", "evaluare", "evaluare"] },
   c5: { k: "#16a34a", g: "linear-gradient(140deg,#22c55e,#16a34a)", arta: ["curent", "ohm", "multimetru", "kirchhoff", "sunt", "precizie"], extra: ["rezumat", "evaluare"] },
-  c6: { k: "#0e7490", g: "linear-gradient(140deg,#06b6d4,#0e7490)", arta: ["rezumat"], extra: ["rezumat", "evaluare"] }
+  c6: { k: "#0e7490", g: "linear-gradient(140deg,#06b6d4,#0e7490)", arta: ["metale", "semicond", "electrolit", "gaze", "vid", "teorieE", "tranzistor", "faraday", "descarcare"], extra: ["rezumat", "evaluare", "evaluare"] }
 };
 /* Capitolul din care face parte o pagină (rezumat, evaluare, lucrare) și pagina din manual */
 const capPag = (h) => M.capitole.find((c) => [...(c.extra || []), ...c.teme.filter((t) => t.pg).map((t) => ({ id: t.pg }))].some((x) => x.id === h)) || M.capitole.find((c) => c.gata) || M.capitole[0];
@@ -880,6 +880,43 @@ const EX_RO = {
     doua: (I1, U1, I2, U2) => `Când prin sursă trece curentul de ${I1}, tensiunea la bornele ei este de ${U1}, iar la curentul de ${I2} tensiunea este de ${U2}. Determină tensiunea electromotoare și rezistența interioară a sursei.`,
     mat: { cu: "cupru", al: "aluminiu", ni: "nichelină" }
   },
+  C6: {
+    COMP: [
+      ["În metale purtătorii liberi de sarcină sunt electronii ___ .", ["liberi"]],
+      ["La încălzire rezistivitatea metalelor ___ .", ["crește", "creste"]],
+      ["La încălzire rezistivitatea semiconductoarelor ___ .", ["scade", "se micșorează", "se micsoreaza"]],
+      ["Dispozitivul semiconductor a cărui rezistență depinde de temperatură se numește ___ .", ["termistor", "termistorul"]],
+      ["Dispozitivul semiconductor a cărui rezistență depinde de iluminare se numește ___ .", ["fotorezistor", "fotorezistorul"]],
+      ["Descompunerea substanței dizolvate în ioni se numește disociere ___ .", ["electrolitică", "electrolitica"]],
+      ["Electrodul legat la polul negativ al sursei se numește ___ .", ["catod", "catodul"]],
+      ["Acoperirea unui obiect cu un strat subțire de metal prin electroliză se numește ___ .", ["galvanostegie", "galvanostegia"]],
+      ["Emisia electronilor de către un metal încălzit se numește emisie ___ .", ["termoelectronică", "termoelectronica"]],
+      ["Gazul ionizat în care concentrațiile sarcinilor pozitive și negative sunt aproape egale se numește ___ .", ["plasmă", "plasma"]],
+      ["Sub temperatura critică rezistența unui supraconductor devine ___ .", ["zero", "nulă", "nula", "0"], true],
+      ["Semiconductorul cu impurități donoare are conducție de tip ___ .", ["n"], true]
+    ],
+    AF: [
+      ["Curentul electric prin metale nu este însoțit de transportul substanței.", true],
+      ["Trecerea curentului prin electroliți este însoțită de transportul substanței.", true],
+      ["Rezistivitatea semiconductoarelor crește la iluminare.", false],
+      ["Dioda cu vid lasă curentul să treacă în ambele sensuri.", false],
+      ["Descărcarea neautonomă încetează când ionizatorul este oprit.", true],
+      ["Fulgerul este o descărcare în arc electric.", false],
+      ["Disocierea electrolitică are loc numai când prin electrolit trece curentul.", false],
+      ["Constantanul are rezistivitatea aproape independentă de temperatură.", true],
+      ["Joncțiunea p–n conduce bine curentul în ambele sensuri.", false, true],
+      ["În semiconductoarele pure concentrația electronilor de conducție este egală cu cea a golurilor.", true, true]
+    ],
+    UNIT: { rho: "Rezistivitatea", alT: "Coeficientul de temperatură al rezistivității", kel: "Echivalentul electrochimic", Fy: "Constanta lui Faraday", Rr: "Rezistența electrică", Isat: "Curentul de saturație", mdep: "Masa substanței depuse" },
+    rt: (R0, a, t, U) => `Un fir metalic are rezistența de ${R0} la 0&nbsp;°C, iar coeficientul de temperatură al rezistivității este ${a}. Determină rezistența firului la ${t} și intensitatea curentului prin el la tensiunea de ${U}.`,
+    temp: (R0, R, a) => `Un termometru cu rezistență are ${R0} la 0&nbsp;°C. Introdus într-un cuptor, rezistența lui devine ${R}. Coeficientul de temperatură este ${a}. Ce temperatură are cuptorul?`,
+    elz: (m, I, t, k) => `Prin baia unei electrolize cu soluție de sare de ${m} trece un curent de ${I} timp de ${t}. Echivalentul electrochimic este ${k}. Determină sarcina transportată și masa metalului depus la catod.`,
+    dioda: (I, t) => `Curentul de saturație al unei diode cu vid este de ${I}. Determină sarcina care trece prin diodă în ${t} și numărul electronilor emiși de catod în acest timp.`,
+    ioni: (I, t) => `Printr-o baie electrolitică trece un curent de ${I} timp de ${t}. Determină sarcina transportată și numărul ionilor monovalenți neutralizați la catod.`,
+    faraday: (m, M, n, I, t) => `Determină echivalentul electrochimic al metalului ${m} (M = ${M}, valența ${n}) și masa lui depusă la catod în ${t} la un curent de ${I}.`,
+    drift: (S, I, n) => `Printr-un fir de cupru cu aria secțiunii de ${S} trece un curent de ${I}. Concentrația electronilor liberi este ${n}. Determină viteza medie a mișcării ordonate a electronilor.`,
+    mat: { cu: "cupru", zn: "zinc", ag: "argint", ni: "nichel" }
+  },
   /* Capitolul III */
   C3: {
     COMP: [
@@ -925,6 +962,7 @@ const sp = (e) => `·10<sup>${e < 0 ? "−" + -e : e}</sup>`;
 const SC = (x, u, d = 2) => { const [m, e] = pw(x); return `${nb(m, d)}${sp(e)}&nbsp;${un(u)}`; };
 const SCm = (m, e, u) => `${nb(m, 2)}${sp(e)}&nbsp;${un(u)}`;
 function genereazaExersare(h) {
+  if (capPag(h).id === "c6") return genereazaExersare6();
   if (capPag(h).id === "c5") return genereazaExersare5();
   if (capPag(h).id === "c4") return genereazaExersare4();
   if (capPag(h).id === "c3") return genereazaExersare3();
@@ -1162,6 +1200,79 @@ function genereazaExersare5() {
         rez: { seDa: [`${sb("I", "1")} = ${U(I1, "A")}; ${sb("U", "1")} = ${U(U1, "V")}`, `${sb("I", "2")} = ${U(I2, "A")}; ${sb("U", "2")} = ${U(U2, "V")}`], si: [EX.siOk],
           pasi: [`${q("emf")} = ${sb("U", "1")} + ${sb("I", "1")}${q("rin")}; &nbsp; ${q("emf")} = ${sb("U", "2")} + ${sb("I", "2")}${q("rin")}`, `${q("rin")} = ${fr(`${sb("U", "1")} − ${sb("U", "2")}`, `${sb("I", "2")} − ${sb("I", "1")}`)} = ${fr(nb(r2(U1 - U2)), nb(r2(I2 - I1)))} = ${U(r, "Ω")}`, `${q("emf")} = ${nb(U1)} + ${nb(I1)} × ${nb(r)} = ${U(e, "V")}`],
           r: `${q("emf")} = ${U(e, "V")}; ${q("rin")} = ${U(r, "Ω")}` } };
+    }
+  ];
+  [G0, ...amesteca(real ? G.concat(GR) : G).slice(0, 3)].forEach((g) => { const x = g(); x.cer.forEach((c) => { c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });
+  return itemi;
+}
+/* Exersarea pentru capitolul VI: curentul electric în diferite medii */
+function genereazaExersare6() {
+  const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8), X = EX.C6, real = PROFIL === "real";
+  const ok = (e) => real || !e[2];
+  const UNIT = [["rho", "Ω·m"], ["alT", "K⁻¹"], ["kel", "kg/C"], ["Fy", "C/mol"], ["Rr", "Ω"], ["Isat", "A"], ["mdep", "kg"]].map(([k, u]) => [`${X.UNIT[k]} ${q(k)}`, un(u)]);
+  const itemi = [], r2 = (x) => Math.round(x * 100) / 100, F = 96500, E0 = 1.6e-19;
+  itemi.push({ id: id(), pct: 3, tip: "multicomp", text: EX.tComp, rand: amesteca(X.COMP.filter(ok)).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const u4 = amesteca(UNIT).slice(0, 4), dr = amesteca(u4.map((x) => x[1]));
+  itemi.push({ id: id(), pct: 4, tip: "pot", text: EX.tPot, st: u4.map((x) => x[0]), dr, c: u4.map((x) => dr.indexOf(x[1])) });
+  itemi.push({ id: id(), pct: 3, tip: "multiaf", text: EX.tAf, rand: amesteca(X.AF.filter(ok)).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const G0 = () => {                                    // rezistența la temperatura t
+    const R0 = alege([10, 20, 25, 40, 50]), a = alege([0.004, 0.005, 0.006]), t = alege([50, 100, 150, 200, 250]), Uv = alege([6, 12, 24]), R = R0 * (1 + a * t), I = Uv / R;
+    return { text: X.rt(U(R0, "Ω"), U(a, "K⁻¹"), U(t, "°C"), U(Uv, "V")),
+      cer: [{ l: q("Rr"), u: "Ω", v: R, p: 1.5 }, { l: q("I"), u: "A", v: I, p: 1.5 }], pct: 3,
+      rez: { seDa: [`${q("R0t")} = ${U(R0, "Ω")}`, `${q("alT")} = ${U(a, "K⁻¹")}`, `${q("tc")} = ${U(t, "°C")}`, `${q("U")} = ${U(Uv, "V")}`], si: [EX.siOk],
+        pasi: [`${q("Rr")} = ${q("R0t")}(1 + ${q("alT")}${q("tc")}); &nbsp; ${q("Rr")} = ${R0} × (1 + ${nb(a)} × ${t}) = ${U(R, "Ω", 3)}`, `${q("I")} = ${fr(q("U"), q("Rr"))}; &nbsp; ${q("I")} = ${fr(U(Uv, "V"), U(R, "Ω", 3))} ≈ ${U(I, "A", 3)}`],
+        r: `${q("Rr")} = ${U(R, "Ω", 3)}; ${q("I")} ≈ ${U(I, "A", 3)}` } };
+  };
+  const G = [
+    () => {                                             // temperatura din rezistență
+      const R0 = alege([20, 50, 100]), a = alege([0.004, 0.005]), t = alege([100, 200, 300, 400, 500]), R = r2(R0 * (1 + a * t));
+      return { text: X.temp(U(R0, "Ω"), U(R, "Ω"), U(a, "K⁻¹")),
+        cer: [{ l: q("tc"), u: "°C", v: t, p: 4 }], pct: 4,
+        rez: { seDa: [`${q("R0t")} = ${U(R0, "Ω")}`, `${q("Rr")} = ${U(R, "Ω")}`, `${q("alT")} = ${U(a, "K⁻¹")}`], si: [EX.siOk],
+          pasi: [`${q("tc")} = ${fr(`${q("Rr")} − ${q("R0t")}`, `${q("alT")}${q("R0t")}`)}; &nbsp; ${q("tc")} = ${fr(`${nb(R)} − ${R0}`, `${nb(a)} × ${R0}`)} = ${U(t, "°C")}`],
+          r: `${q("tc")} = ${U(t, "°C")}` } };
+    },
+    () => {                                             // masa depusă la electroliză
+      const [m, k] = alege([["cu", 3.3e-7], ["zn", 3.4e-7], ["ag", 1.12e-6], ["ni", 3e-7]]), I = alege([0.5, 1, 2, 2.5, 4]), tm = alege([10, 20, 30, 60]), t = tm * 60, Q = I * t, ms = k * Q;
+      return { text: X.elz(X.mat[m], U(I, "A"), U(tm, "min"), SC(k, "kg/C")),
+        cer: [{ l: q("q"), u: "C", v: Q, p: 2 }, { l: q("mdep"), u: "g", v: ms * 1000, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("I")} = ${U(I, "A")}`, `${q("t")} = ${U(tm, "min")}`, `${q("kel")} = ${SC(k, "kg/C")}`], si: [`${q("t")} = ${U(t, "s")}`],
+          pasi: [`${q("q")} = ${q("I")}${q("t")}; &nbsp; ${q("q")} = ${nb(I)} × ${t} = ${U(Q, "C")}`, `${q("mdep")} = ${q("kel")}${q("q")}; &nbsp; ${q("mdep")} = ${SC(k, "kg/C")} × ${U(Q, "C")} ≈ ${SC(ms, "kg", 3)}`],
+          r: `${q("q")} = ${U(Q, "C")}; ${q("mdep")} ≈ ${U(ms * 1000, "g", 3)}` } };
+    },
+    () => {                                             // dioda cu vid: sarcina și numărul de electroni
+      const Im = alege([2, 4, 8, 16, 20]), ts = alege([1, 10, 60]), Q = Im / 1000 * ts, N = Q / E0;
+      return { text: X.dioda(U(Im, "mA"), U(ts, "s")),
+        cer: [{ l: q("q"), u: "C", v: Q, p: 2 }, { l: "N", u: "", v: N, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("Isat")} = ${U(Im, "mA")}`, `${q("t")} = ${U(ts, "s")}`], si: [`${q("Isat")} = ${U(Im / 1000, "A")}`],
+          pasi: [`${q("q")} = ${q("Isat")}${q("t")}; &nbsp; ${q("q")} = ${nb(Im / 1000)} × ${ts} = ${U(Q, "C", 3)}`, `N = ${fr(q("q"), q("e"))}; &nbsp; N = ${fr(U(Q, "C", 3), SCm(1.6, -19, "C"))} = ${SC(N, "", 3)}`],
+          r: `${q("q")} = ${U(Q, "C", 3)}; N = ${SC(N, "", 3)}` } };
+    },
+    () => {                                             // numărul ionilor neutralizați
+      const I = alege([0.2, 0.5, 0.8, 1.2]), tm = alege([5, 10, 20]), t = tm * 60, Q = I * t, N = Q / E0;
+      return { text: X.ioni(U(I, "A"), U(tm, "min")),
+        cer: [{ l: q("q"), u: "C", v: Q, p: 2 }, { l: "N", u: "", v: N, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("I")} = ${U(I, "A")}`, `${q("t")} = ${U(tm, "min")}`], si: [`${q("t")} = ${U(t, "s")}`],
+          pasi: [`${q("q")} = ${q("I")}${q("t")}; &nbsp; ${q("q")} = ${nb(I)} × ${t} = ${U(Q, "C")}`, `N = ${fr(q("q"), q("e"))}; &nbsp; N = ${fr(U(Q, "C"), SCm(1.6, -19, "C"))} ≈ ${SC(N, "", 3)}`],
+          r: `${q("q")} = ${U(Q, "C")}; N ≈ ${SC(N, "", 3)}` } };
+    }
+  ];
+  const GR = [
+    () => {                                             // legea a doua a lui Faraday (profilul real)
+      const [m, M, n] = alege([["cu", 0.064, 2], ["zn", 0.065, 2], ["ag", 0.108, 1], ["ni", 0.059, 2]]), I = alege([1, 2, 3, 5]), th = alege([1, 2]), t = th * 3600, k = M / (F * n), ms = k * I * t;
+      return { text: X.faraday(X.mat[m], U(M, "kg/mol"), n, U(I, "A"), U(th, "h")),
+        cer: [{ l: q("kel"), u: "kg/C", v: k, p: 2 }, { l: q("mdep"), u: "g", v: ms * 1000, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("Mm")} = ${U(M, "kg/mol")}`, `${q("val")} = ${n}`, `${q("I")} = ${U(I, "A")}`, `${q("t")} = ${U(th, "h")}`], si: [`${q("t")} = ${U(t, "s")}`],
+          pasi: [`${q("kel")} = ${fr(q("Mm"), `${q("Fy")}${q("val")}`)}; &nbsp; ${q("kel")} = ${fr(nb(M), `96&nbsp;500 × ${n}`)} ≈ ${SC(k, "kg/C", 3)}`, `${q("mdep")} = ${q("kel")}${q("I")}${q("t")}; &nbsp; ${q("mdep")} ≈ ${SC(ms, "kg", 3)}`],
+          r: `${q("kel")} ≈ ${SC(k, "kg/C", 3)}; ${q("mdep")} ≈ ${U(ms * 1000, "g", 3)}` } };
+    },
+    () => {                                             // viteza medie a electronilor (profilul real)
+      const S = alege([0.5, 1, 2, 2.5]), I = alege([1, 2, 5, 10]), n = 8.4e28, v = I / (n * E0 * S * 1e-6);
+      return { text: X.drift(U(S, "mm²"), U(I, "A"), SCm(8.4, 28, "m⁻³")),
+        cer: [{ l: q("vdr"), u: "m/s", v, p: 4 }], pct: 4,
+        rez: { seDa: [`${q("Sf")} = ${U(S, "mm²")}`, `${q("I")} = ${U(I, "A")}`, `${q("nc")} = ${SCm(8.4, 28, "m⁻³")}`], si: [`${q("Sf")} = ${SCm(S, -6, "m²")}`],
+          pasi: [`${q("vdr")} = ${fr(q("I"), `${q("nc")}${q("e")}${q("Sf")}`)}; &nbsp; ${q("vdr")} = ${fr(nb(I), `8,4${sp(28)} × 1,6${sp(-19)} × ${nb(S)}${sp(-6)}`)} ≈ ${SC(v, "m/s", 3)}`],
+          r: `${q("vdr")} ≈ ${SC(v, "m/s", 3)}` } };
     }
   ];
   [G0, ...amesteca(real ? G.concat(GR) : G).slice(0, 3)].forEach((g) => { const x = g(); x.cer.forEach((c) => { c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });

@@ -73,13 +73,22 @@ window.MANUAL = {
         { id: "c5-evaluare-r", titlu: "Summative assessment. Science profile", p: 205, profil: "real" },
         { id: "c5-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 206, profil: "uman" }
       ] },
-    { nr: "VI", id: "c6", titlu: "Electric current in different media", gata: false,
+    { nr: "VI", id: "c6", titlu: "Electric current in different media", gata: true,
       teme: [
-        { nr: "6.1", titlu: "Electric current in metals", p: 221 },
-        { nr: "6.2", titlu: "Electric current in semiconductors", p: 226 },
-        { nr: "6.3", titlu: "Electric current in electrolytes", p: 233 },
-        { nr: "6.4", titlu: "Electric current in gases. Applications", p: 236 },
-        { nr: "6.5", titlu: "Electric current in vacuum", p: 239 }
+        { id: "6-1", nr: "6.1", titlu: "Electric current in metals", p: 221 },
+        { id: "6-2", nr: "6.2", titlu: "Electric current in semiconductors", p: 226 },
+        { id: "6-3", nr: "6.3", titlu: "Electric current in electrolytes", p: 233 },
+        { id: "6-4", nr: "6.4", titlu: "Electric current in gases. Applications", p: 236 },
+        { id: "6-5", nr: "6.5", titlu: "Electric current in vacuum", p: 239 },
+        { id: "6-6", nr: "6.6", titlu: "Ohm's and Joule's laws in the electron theory of metals", p: 245, ext: true },
+        { id: "6-7", nr: "6.7", titlu: "The transistor", p: 247, ext: true },
+        { id: "6-8", nr: "6.8", titlu: "Faraday's laws", p: 250, ext: true },
+        { id: "6-9", nr: "6.9", titlu: "Explaining the electric discharge in gases", p: 252, ext: true }
+      ],
+      extra: [
+        { id: "c6-rezumat", titlu: "Summary of chapter VI" },
+        { id: "c6-evaluare-r", titlu: "Summative assessment. Real profile", p: 244, profil: "real" },
+        { id: "c6-evaluare-u", titlu: "Summative assessment. Humanities profile", profil: "uman" }
       ] }
   ],
   teme: {},      /* conținutul temelor, completat de continut/capN.js */

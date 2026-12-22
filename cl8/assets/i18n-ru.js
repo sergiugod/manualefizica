@@ -1172,6 +1172,7 @@ I.exersare.C4 = {
 };
 }
 I.adauga({"Electrostatica și electrocinetica: câmp electric, condensatoare, curent continuu, legile lui Ohm, circuite. Profil real și profil umanist, fiecare cu temele și evaluarea lui": "Электростатика и электрокинетика: электрическое поле, конденсаторы, постоянный ток, законы Ома, цепи. Реальный и гуманитарный профили, у каждого свои темы и итоговая работа", "Deschide clasa a XI-a": "Открыть 11 класс", "Electrostatica: sarcini, câmp electric, potențial, condensatoare. Profil real și profil umanist, fiecare cu temele și evaluarea lui": "Электростатика: заряды, электрическое поле, потенциал, конденсаторы. Реальный и гуманитарный профили, у каждого свои темы и итоговая работа"});
+I.adauga({"Electrostatica, electrocinetica și curentul în diferite medii: câmp electric, condensatoare, legile lui Ohm, circuite, semiconductoare, electroliză, descărcări în gaze. Profil real și profil umanist, fiecare cu temele și evaluarea lui": "Электростатика, электрокинетика и ток в различных средах: электрическое поле, конденсаторы, законы Ома, цепи, полупроводники, электролиз, разряды в газах. Реальный и гуманитарный профили, у каждого свои темы и оценивание"});
 /* Textele scrise deja în pagină se traduc din nou, acum că dicționarul e încărcat. */
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();

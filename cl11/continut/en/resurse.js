@@ -1,4 +1,4 @@
-/* Online resources for each topic of Chapters IV and V (English version).
+/* Online resources for each topic of Chapters IV, V and VI (English version).
    The videos, worksheets and games come from educatieonline.md and educatieinteractiva.md and are in Romanian. */
 window.RESURSE = {
  "4-1": {
@@ -586,6 +586,150 @@ window.RESURSE = {
     "adevarat-fals",
     "True or false: connecting conductors",
     "https://educatieinteractiva.md/adevarat-fals/3990"
+   ]
+  ]
+ },
+ "6-1": {
+  "video": [],
+  "phet": [
+   [
+    "Circuit Construction Kit: DC",
+    "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc",
+    "Change the resistivity of the wire and watch how the current in the circuit changes."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "True or false: electric current in metals",
+    "https://educatieinteractiva.md/adevarat-fals/3831"
+   ],
+   [
+    "reflectie",
+    "text-liber",
+    "Answer in your own words: resistivity of metals and superconductivity",
+    "https://educatieinteractiva.md/text-liber/7758"
+   ]
+  ]
+ },
+ "6-2": {
+  "video": [],
+  "phet": [
+   [
+    "Conductivity",
+    "https://phet.colorado.edu/en/simulations/conductivity",
+    "Choose the photoconductor and switch on the flashlight: carriers appear only when the semiconductor is lit."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "True or false: semiconductors",
+    "https://educatieinteractiva.md/adevarat-fals/3867"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Find the matching pair: uses of semiconductors",
+    "https://educatieinteractiva.md/memoreaza-perechi/7580"
+   ]
+  ]
+ },
+ "6-3": {
+  "video": [],
+  "phet": [
+   [
+    "Sugar and Salt Solutions",
+    "https://phet.colorado.edu/en/simulations/sugar-and-salt-solutions",
+    "Dissolve salt, then sugar: the bulb lights only in the salt solution, where ions appear."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the blanks: electric current in electrolytes",
+    "https://educatieinteractiva.md/text-lacunar/9429"
+   ],
+   [
+    "sens",
+    "potrivire-text-imagine",
+    "Match the text with the picture: electrolysis",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8341"
+   ],
+   [
+    "sens",
+    "text-lacunar",
+    "Fill in the blanks: uses of electrolysis",
+    "https://educatieinteractiva.md/text-lacunar/9489"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Find the matching pair: electrolysis",
+    "https://educatieinteractiva.md/memoreaza-perechi/7585"
+   ]
+  ]
+ },
+ "6-4": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the blanks: electric current in gases",
+    "https://educatieinteractiva.md/text-lacunar/9488"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: plasma and discharges in gases",
+    "https://educatieinteractiva.md/adevarat-fals/3945"
+   ]
+  ]
+ },
+ "6-8": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: Faraday's laws",
+    "https://educatieinteractiva.md/adevarat-fals/17835"
+   ]
+  ]
+ },
+ "c6": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "potrivire-text-imagine",
+    "Match the text with the picture: uses of current in different media",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8350"
+   ],
+   [
+    "sens",
+    "alegere-multipla",
+    "Choose the correct answer: electrolysis, semiconductors and gases",
+    "https://educatieinteractiva.md/alegere-multipla/9543"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: electric current in different media",
+    "https://educatieinteractiva.md/adevarat-fals/3925"
    ]
   ]
  }

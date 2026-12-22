@@ -75,13 +75,22 @@ window.MANUAL = {
         { id: "c5-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 205, profil: "real" },
         { id: "c5-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 206, profil: "uman" }
       ] },
-    { nr: "VI", id: "c6", titlu: "Curentul electric în diferite medii", gata: false,
+    { nr: "VI", id: "c6", titlu: "Curentul electric în diferite medii", gata: true,
       teme: [
-        { nr: "6.1", titlu: "Curentul electric în metale", p: 221 },
-        { nr: "6.2", titlu: "Curentul electric în semiconductoare", p: 226 },
-        { nr: "6.3", titlu: "Curentul electric în electroliți", p: 233 },
-        { nr: "6.4", titlu: "Curentul electric în gaze. Aplicații", p: 236 },
-        { nr: "6.5", titlu: "Curentul electric în vid", p: 239 }
+        { id: "6-1", nr: "6.1", titlu: "Curentul electric în metale", p: 221 },
+        { id: "6-2", nr: "6.2", titlu: "Curentul electric în semiconductoare", p: 226 },
+        { id: "6-3", nr: "6.3", titlu: "Curentul electric în electroliți", p: 233 },
+        { id: "6-4", nr: "6.4", titlu: "Curentul electric în gaze. Aplicații", p: 236 },
+        { id: "6-5", nr: "6.5", titlu: "Curentul electric în vid", p: 239 },
+        { id: "6-6", nr: "6.6", titlu: "Legile lui Ohm și Joule în teoria electronică a metalelor", p: 245, ext: true },
+        { id: "6-7", nr: "6.7", titlu: "Tranzistorul", p: 247, ext: true },
+        { id: "6-8", nr: "6.8", titlu: "Legile lui Faraday", p: 250, ext: true },
+        { id: "6-9", nr: "6.9", titlu: "Explicarea fenomenului de descărcare electrică în gaze", p: 252, ext: true }
+      ],
+      extra: [
+        { id: "c6-rezumat", titlu: "Rezumatul capitolului VI" },
+        { id: "c6-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 244, profil: "real" },
+        { id: "c6-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", profil: "uman" }
       ] }
   ],
   teme: {},      /* conținutul temelor, completat de continut/capN.js */

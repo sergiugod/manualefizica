@@ -1,4 +1,4 @@
-/* Онлайн-ресурсы для каждой темы глав IV и V (русская версия).
+/* Онлайн-ресурсы для каждой темы глав IV, V и VI (русская версия).
    Видео, рабочие листы и игры взяты с educatieonline.md и educatieinteractiva.md и даны на румынском языке. */
 window.RESURSE = {
  "4-1": {
@@ -586,6 +586,150 @@ window.RESURSE = {
     "adevarat-fals",
     "Верно или неверно: соединение проводников",
     "https://educatieinteractiva.md/adevarat-fals/3990"
+   ]
+  ]
+ },
+ "6-1": {
+  "video": [],
+  "phet": [
+   [
+    "Конструктор электрических цепей (постоянный ток)",
+    "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc",
+    "Измени удельное сопротивление провода и проследи, как меняется ток в цепи."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "Верно или неверно: электрический ток в металлах",
+    "https://educatieinteractiva.md/adevarat-fals/3831"
+   ],
+   [
+    "reflectie",
+    "text-liber",
+    "Ответь своими словами: удельное сопротивление металлов и сверхпроводимость",
+    "https://educatieinteractiva.md/text-liber/7758"
+   ]
+  ]
+ },
+ "6-2": {
+  "video": [],
+  "phet": [
+   [
+    "Проводимость",
+    "https://phet.colorado.edu/en/simulations/conductivity",
+    "Выбери фотопроводник и включи фонарик: носители появляются только тогда, когда полупроводник освещён."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "Верно или неверно: полупроводники",
+    "https://educatieinteractiva.md/adevarat-fals/3867"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Найди пару: применения полупроводников",
+    "https://educatieinteractiva.md/memoreaza-perechi/7580"
+   ]
+  ]
+ },
+ "6-3": {
+  "video": [],
+  "phet": [
+   [
+    "Растворы соли и сахара",
+    "https://phet.colorado.edu/en/simulations/sugar-and-salt-solutions",
+    "Раствори соль, затем сахар: лампочка загорается только в растворе соли, где появляются ионы."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски: электрический ток в электролитах",
+    "https://educatieinteractiva.md/text-lacunar/9429"
+   ],
+   [
+    "sens",
+    "potrivire-text-imagine",
+    "Сопоставь текст и изображение: электролиз",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8341"
+   ],
+   [
+    "sens",
+    "text-lacunar",
+    "Заполни пропуски: применения электролиза",
+    "https://educatieinteractiva.md/text-lacunar/9489"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Найди пару: электролиз",
+    "https://educatieinteractiva.md/memoreaza-perechi/7585"
+   ]
+  ]
+ },
+ "6-4": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски: электрический ток в газах",
+    "https://educatieinteractiva.md/text-lacunar/9488"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: плазма и разряды в газах",
+    "https://educatieinteractiva.md/adevarat-fals/3945"
+   ]
+  ]
+ },
+ "6-8": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: законы Фарадея",
+    "https://educatieinteractiva.md/adevarat-fals/17835"
+   ]
+  ]
+ },
+ "c6": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "potrivire-text-imagine",
+    "Сопоставь текст и изображение: применения тока в различных средах",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8350"
+   ],
+   [
+    "sens",
+    "alegere-multipla",
+    "Выбери правильный ответ: электролиз, полупроводники и газы",
+    "https://educatieinteractiva.md/alegere-multipla/9543"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: электрический ток в различных средах",
+    "https://educatieinteractiva.md/adevarat-fals/3925"
    ]
   ]
  }

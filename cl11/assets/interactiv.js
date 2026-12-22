@@ -104,6 +104,27 @@ const Q = IX.Q = {
   sens: { s: it("S"), n: "sensibilitatea aparatului", un: "diviziuni pe unitatea mărimii", u: "div/A, div/V", d: "S = Δα/ΔX: cu câte diviziuni deviază acul când mărimea măsurată crește cu o unitate" },
   cdiv: { s: it("C"), n: "valoarea unei diviziuni", un: "unitatea mărimii pe diviziune", u: "A/div, V/div", d: "C = 1/S: ce valoare a mărimii revine unei diviziuni a scalei" },
   nf:   { s: it("n"), n: "de câte ori crește domeniul de măsurare", un: "mărime adimensională", u: "–", d: "raportul dintre valoarea maximă nouă și cea veche măsurată de aparat" },
+  /* Capitolul VI: curentul electric în diferite medii */
+  rho0: { s: sb("ρ", "0"), n: "rezistivitatea la 0 °C", un: "ohm-metru", u: "Ω·m", d: "rezistivitatea substanței la temperatura de 0 °C" },
+  R0t:  { s: sb("R", "0"), n: "rezistența conductorului la 0 °C", un: "ohm", u: "Ω", d: "rezistența aceluiași conductor la temperatura de 0 °C" },
+  alT:  { s: it("α"), n: "coeficientul de temperatură al rezistivității", un: "kelvin la puterea minus unu", u: "K⁻¹", d: "arată cu ce parte din ρ₀ crește rezistivitatea la încălzirea cu 1 K; pentru majoritatea metalelor α ≈ 0,004 K⁻¹" },
+  tc:   { s: it("t"), n: "temperatura", un: "grad Celsius", u: "°C", d: "temperatura conductorului măsurată în grade Celsius; o variație de 1 °C este egală cu o variație de 1 K" },
+  Tk:   { s: it("T"), n: "temperatura absolută", un: "kelvin", u: "K", d: "temperatura pe scara Kelvin: T = t + 273" },
+  Tcr:  { s: sb("T", "C"), n: "temperatura critică", un: "kelvin", u: "K", d: "temperatura sub care rezistența substanței devine nulă (starea supraconductoare)" },
+  mdep: { s: it("m"), n: "masa substanței depuse la electrod", un: "kilogram", u: "kg", d: "masa substanței care se depune pe electrod (sau se degajă la el) în timpul electrolizei" },
+  kel:  { s: it("k"), n: "echivalentul electrochimic", un: "kilogram pe coulomb", u: "kg/C", d: "masa substanței depuse la electrod când prin electrolit trece sarcina de 1 C: k = m/q" },
+  Mm:   { s: it("M"), n: "masa molară", un: "kilogram pe mol", u: "kg/mol", d: "masa unui mol de substanță; de exemplu, pentru cupru M = 0,064 kg/mol" },
+  val:  { s: it("n"), n: "valența ionului", un: "mărime adimensională", u: "–", d: "câte sarcini elementare are ionul: Cu²⁺ are n = 2, Ag⁺ are n = 1" },
+  Fy:   { s: it("F"), n: "constanta lui Faraday", un: "coulomb pe mol", u: "C/mol", d: "F = NAe = 96 500 C/mol; sarcina unui mol de sarcini elementare" },
+  NA:   { s: sb("N", "A"), n: "numărul lui Avogadro", un: "mol la puterea minus unu", u: "mol⁻¹", d: "numărul de particule dintr-un mol: NA = 6,02·10²³ mol⁻¹" },
+  nc:   { s: it("n"), n: "concentrația electronilor liberi", un: "metru la puterea minus trei", u: "m⁻³", d: "numărul de electroni liberi dintr-un metru cub de metal; pentru cupru n ≈ 8,4·10²⁸ m⁻³" },
+  vdr:  { s: it("υ"), n: "viteza medie a mișcării ordonate", un: "metru pe secundă", u: "m/s", d: "viteza medie cu care electronii liberi se deplasează în sensul opus câmpului; este de ordinul zecimilor de milimetru pe secundă" },
+  tau:  { s: it("τ"), n: "intervalul mediu dintre două ciocniri", un: "secundă", u: "s", d: "timpul mediu în care electronul se mișcă liber între două ciocniri cu ionii rețelei" },
+  me:   { s: sb("m", "e"), n: "masa electronului", un: "kilogram", u: "kg", d: "me = 9,1·10⁻³¹ kg" },
+  W0:   { s: sb("W", "0"), n: "energia de ionizare", un: "joule", u: "J", d: "energia minimă necesară pentru a scoate un electron dintr-o moleculă neutră" },
+  lmb:  { s: it("λ"), n: "drumul liber mediu", un: "metru", u: "m", d: "distanța medie parcursă de particulă între două ciocniri succesive" },
+  Isat: { s: sb("I", "S"), n: "intensitatea curentului de saturație", un: "amper", u: "A", d: "intensitatea maximă a curentului, atinsă când toți purtătorii formați într-o secundă ajung la electrozi" },
+  Lex:  { s: sb("L", "ex"), n: "lucrul de extracție", un: "joule", u: "J", d: "lucrul minim necesar pentru a scoate un electron din metal; se exprimă adesea în electronvolți (1 eV = 1,6·10⁻¹⁹ J)" },
   /* Capitolul III: unde electromagnetice și fizica nucleului */
   lam:  { s: it("λ"), n: "lungimea de undă", un: "metru", u: "m", d: "distanța pe care se propagă unda într-o perioadă; distanța dintre două maxime vecine ale undei" },
   nu:   { s: it("ν"), n: "frecvența oscilațiilor", un: "hertz", u: "Hz", d: "numărul de oscilații într-o secundă: ν = 1/T; 1 MHz = 10⁶ Hz" },
@@ -683,5 +704,179 @@ F.suntAd = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label=
   <g data-k="s">${fir5("90,190 150,190")}${rz5(150, 190)}${fir5("210,190 270,190")}<text class="tx it" x="180" y="232" text-anchor="middle">${si("R", "ș", "")}</text><text class="tx it" x="230" y="176" text-anchor="middle">${si("I", "ș")}</text></g>
   <g data-k="ad">${fir5("420,140 460,140")}${rz5(460, 140, 80)}${fir5("540,140 593,140")}<text class="tx it" x="500" y="116" text-anchor="middle">${si("R", "ad", "")}</text><circle cx="420" cy="140" r="5" class="fl-k"/><circle cx="690" cy="140" r="5" class="fl-k"/></g>
   <g data-k="v">${ap5(610, 140, "V")}${fir5("627,140 690,140")}<line class="st1" style="stroke-width:1.5" x1="420" y1="190" x2="690" y2="190"/><line class="st1" style="stroke-width:1.5" x1="420" y1="181" x2="420" y2="199"/><line class="st1" style="stroke-width:1.5" x1="690" y1="181" x2="690" y2="199"/><text class="tx it" x="555" y="218" text-anchor="middle">U</text></g></svg>`;
+
+/* ===== Desenele capitolului VI „Curentul electric în diferite medii” =====
+   Sarcinile pozitive (ionii, golurile) sunt roșii, electronii sunt albaștri, curentul convențional este roșu. */
+const ion6 = (x, y, s, r = 11) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${s > 0 ? "#d9473a" : "#2f6fd6"}"/><text class="tx" x="${x}" y="${y + 5}" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:900">${s > 0 ? "+" : "−"}</text>`;
+const gol6 = (x, y, r = 8) => `<circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--cw);stroke:#d9473a;stroke-width:2.5"/>`;
+const at6 = (x, y, e = "Si", r = 22, col) => `<circle cx="${x}" cy="${y}" r="${r}" class="fl-w"${col ? ` style="fill:${col}"` : ""}/><text class="tx" x="${x}" y="${y + 6}" text-anchor="middle" style="font-size:15px;font-weight:800${col ? ";fill:#fff" : ""}">${e}</text>`;
+/* legătură covalentă: două linii paralele între atomi, cu cei doi electroni */
+const leg6 = (x1, y1, x2, y2, gol) => {
+  const h = x1 === x2, a = h ? `<line class="st2" x1="${x1 - 4}" y1="${y1}" x2="${x2 - 4}" y2="${y2}"/><line class="st2" x1="${x1 + 4}" y1="${y1}" x2="${x2 + 4}" y2="${y2}"/>` : `<line class="st2" x1="${x1}" y1="${y1 - 4}" x2="${x2}" y2="${y2 - 4}"/><line class="st2" x1="${x1}" y1="${y1 + 4}" x2="${x2}" y2="${y2 + 4}"/>`;
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+  const p = h ? [[mx, my - 7], [mx, my + 7]] : [[mx - 7, my], [mx + 7, my]];
+  return a + p.map(([x, y], i) => (gol && i === 1 ? gol6(x, y, 6) : `<circle cx="${x}" cy="${y}" r="5" fill="#2f6fd6"/>`)).join("");
+};
+const axe6 = (p, x0, y0, x1, y1, ex, ey) => `<line class="st1" style="stroke-width:2" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" marker-end="url(#${p}k)"/><line class="st1" style="stroke-width:2" x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" marker-end="url(#${p}k)"/><text class="tx" x="${x1 - 6}" y="${y0 + 26}" text-anchor="end">${ex}</text><text class="tx" x="${x0 + 14}" y="${y1 + 8}">${ey}</text>`;
+
+/* 6.1 Experimentul Tolman–Stewart */
+F.tolman = () => {
+  let sp = ""; for (let x = 130; x <= 290; x += 16) sp += `<ellipse cx="${x}" cy="130" rx="9" ry="58" class="st1" style="stroke-width:2.5;stroke:#b9824f"/>`;
+  return `<svg viewBox="0 0 720 290" class="ilus" role="img" aria-label="Experimentul Tolman și Stewart: o bobină rotită rapid și oprită brusc; electronii își continuă mișcarea prin inerție și galvanometrul arată un curent scurt">${def("ts")}
+  <line class="st1" style="stroke-width:6" x1="40" y1="130" x2="420" y2="130"/>
+  <g data-k="rot"><path class="st5" style="fill:none" d="M78 82 A 22 48 0 1 1 78 178" marker-end="url(#tsr)"/><text class="tx it" x="50" y="70" text-anchor="middle">ω</text></g>
+  <g data-k="bob">${sp}<text class="tx sm" x="210" y="44" text-anchor="middle">bobina</text></g>
+  <g data-k="disc"><ellipse cx="350" cy="130" rx="8" ry="40" class="fl-w"/><ellipse cx="390" cy="130" rx="8" ry="40" class="fl-w"/><text class="tx sm" x="370" y="78" text-anchor="middle">discuri</text></g>
+  <g data-k="galv">${fir5("350,170 350,240 573,240")}${fir5("390,170 390,205 680,205 680,240 607,240")}${ap5(590, 240, "G")}<line class="st2" x1="340" y1="176" x2="360" y2="176"/><line class="st2" x1="380" y1="176" x2="400" y2="176"/></g>
+  <g data-k="in">${el5(180, 130)}${el5(240, 130)}${fv("ts", "b", 192, 152, 232, 152)}<text class="tx sm" x="210" y="216" text-anchor="middle">electronii continuă să se miște</text></g></svg>`;
+};
+
+/* 6.1 Rezistivitatea metalelor în funcție de temperatură */
+F.rhoT = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Rezistivitatea metalului crește liniar cu temperatura; rezistivitatea constantanului aproape nu se schimbă">${def("rt")}
+  ${axe6("rt", 80, 250, 660, 30, "t, °C", "ρ")}
+  <g data-k="graf"><line class="st5" x1="80" y1="190" x2="620" y2="70"/><text class="tx sm" x="560" y="66" text-anchor="end">metal pur</text></g>
+  <g data-k="rho0"><circle cx="80" cy="190" r="6" class="fl-k"/><text class="tx it" x="60" y="198" text-anchor="end">${si("ρ", "0", "")}</text></g>
+  <g data-k="pt"><line class="st2 dash" x1="400" y1="119" x2="400" y2="250"/><line class="st2 dash" x1="400" y1="119" x2="80" y2="119"/><circle cx="400" cy="119" r="6" class="fl-k"/><text class="tx it" x="400" y="276" text-anchor="middle">t</text><text class="tx it" x="62" y="126" text-anchor="end">ρ</text></g>
+  <g data-k="dr"><line class="st4" x1="420" y1="190" x2="420" y2="121"/><line class="st2 dash" x1="80" y1="190" x2="430" y2="190"/><text class="tx sm" x="432" y="160">Δρ = ρ₀αt</text></g>
+  <g data-k="const"><line class="st4" style="stroke-width:2" x1="80" y1="222" x2="620" y2="218"/><text class="tx sm" x="620" y="240" text-anchor="end">constantan</text></g></svg>`;
+
+/* 6.1 Supraconductibilitatea mercurului */
+F.supraR = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Rezistența mercurului scade lent la răcire, iar la temperatura critică de 4,15 K devine brusc zero">${def("sr")}
+  ${axe6("sr", 80, 240, 670, 30, "T, K", "R")}
+  ${[2, 4, 6, 8].map((t) => `<line class="st2" x1="${80 + t * 65}" y1="236" x2="${80 + t * 65}" y2="244"/><text class="tx sm" x="${80 + t * 65}" y="262" text-anchor="middle">${t}</text>`).join("")}
+  <g data-k="normal"><path class="st5" style="fill:none" d="M630 92 Q 470 120 350 152"/><text class="tx sm" x="560" y="86">starea normală</text></g>
+  <g data-k="tc"><line class="st5" x1="350" y1="152" x2="350" y2="238"/><text class="tx it" x="350" y="40" text-anchor="middle">${si("T", "C", "")}</text><line class="st2 dash" x1="350" y1="52" x2="350" y2="150"/></g>
+  <g data-k="supra"><line class="st4" style="stroke-width:6" x1="82" y1="238" x2="350" y2="238"/><text class="tx sm" x="210" y="222" text-anchor="middle">starea supraconductoare: R = 0</text></g></svg>`;
+
+/* 6.2 Rezistivitatea semiconductorului și a metalului în funcție de temperatură */
+F.rhoSemi = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Rezistivitatea semiconductorului scade la încălzire (curba 1), iar a metalului crește (curba 2)">${def("rs")}
+  ${axe6("rs", 80, 240, 660, 30, "T", "ρ")}
+  <g data-k="semi"><path class="st5" style="fill:none" d="M110 50 Q 170 200 620 222"/><text class="tx" x="128" y="56">1</text><text class="tx sm" x="140" y="96">semiconductor</text></g>
+  <g data-k="metal"><line class="st4" x1="80" y1="200" x2="620" y2="120"/><text class="tx" x="628" y="118">2</text><text class="tx sm" x="610" y="150" text-anchor="end">metal</text></g></svg>`;
+
+/* 6.2* Conducția intrinsecă: perechea electron–gol în cristalul de siliciu */
+F.cristalSi = () => {
+  const X = [120, 230, 340, 450, 560], Y = [70, 170, 270];
+  let b = "", a = "";
+  Y.forEach((y, j) => X.forEach((x, i) => {
+    if (i < 4) b += leg6(x + 22, y, X[i + 1] - 22, y, j === 1 && i === 2);
+    if (j < 2) b += leg6(x, y + 22, x, Y[j + 1] - 22, false);
+    a += at6(x, y);
+  }));
+  return `<svg viewBox="0 0 720 330" class="ilus" role="img" aria-label="Cristalul de siliciu: un electron a părăsit legătura covalentă și a devenit liber, iar în locul lui a rămas un gol încărcat pozitiv">${def("cr")}
+  <g data-k="leg">${b}</g><g data-k="at">${a}</g>
+  <g data-k="gol"><circle cx="402" cy="170" r="16" class="st2 dash" style="stroke:#d9473a"/><text class="tx it" x="402" y="214" text-anchor="middle" style="fill:#d9473a">p</text></g>
+  <g data-k="el"><circle cx="396" cy="120" r="8" fill="#2f6fd6"/><text class="tx it" x="414" y="112" style="fill:#2f6fd6">n</text>${fv("cr", "b", 386, 120, 354, 120)}</g>
+  <g data-k="e">${lc("cr", 600, 310, 700, 310)}<text class="tx it" x="584" y="318" text-anchor="end" style="fill:var(--c4)">E</text></g></svg>`;
+};
+
+/* 6.2* Semiconductoare cu impurități: tip n (donor) și tip p (acceptor) */
+F.dopaj = () => {
+  const panou = (x0, imp, n) => {
+    const X = [x0, x0 + 100, x0 + 200], Y = [60, 150, 240]; let b = "", a = "";
+    Y.forEach((y, j) => X.forEach((x, i) => {
+      if (i < 2) b += leg6(x + 22, y, X[i + 1] - 22, y, !n && j === 1 && i === 1);
+      if (j < 2) b += leg6(x, y + 22, x, Y[j + 1] - 22, false);
+      a += i === 1 && j === 1 ? at6(x, y, imp, 24, n ? "#7c3aed" : "#0e7490") : at6(x, y);
+    }));
+    return b + a;
+  };
+  return `<svg viewBox="0 0 720 320" class="ilus" role="img" aria-label="În stânga, fosforul cedează al cincilea electron: semiconductor de tip n. În dreapta, indiului îi lipsește un electron și apare un gol: semiconductor de tip p">${def("dp")}
+  <g data-k="pn">${panou(60, "P", true)}<text class="tx" x="160" y="306" text-anchor="middle">tip n</text></g>
+  <g data-k="pp">${panou(460, "In", false)}<text class="tx" x="560" y="306" text-anchor="middle">tip p</text></g>
+  <g data-k="donor"><circle cx="198" cy="112" r="8" fill="#2f6fd6"/><text class="tx it" x="214" y="102" style="fill:#2f6fd6">e⁻</text></g>
+  <g data-k="acc"><circle cx="610" cy="150" r="17" class="st2 dash" style="stroke:#d9473a"/><text class="tx sm" x="610" y="192" text-anchor="middle" style="fill:#d9473a">gol</text></g></svg>`;
+};
+
+/* 6.2* Joncțiunea p–n în sens direct și în sens invers; caracteristica diodei */
+F.jonctiune = () => {
+  const bloc = (y, w) => {
+    let g = "", e = ""; for (let i = 0; i < 5; i++) { g += gol6(78 + i * 20, y + 20 + (i % 2) * 26, 7); e += `<circle cx="${(220 + w) + i * 22}" cy="${y + 20 + ((i + 1) % 2) * 26}" r="6" fill="#2f6fd6"/>`; }
+    return `<rect x="60" y="${y}" width="140" height="66" rx="4" class="fl-w"/><rect x="200" y="${y}" width="140" height="66" rx="4" class="fl-w"/><rect x="${200 - w}" y="${y}" width="${2 * w}" height="66" style="fill:#f59e0b;opacity:.35"/>${g}${e}<text class="tx" x="70" y="${y - 8}">p</text><text class="tx" x="326" y="${y - 8}">n</text>`;
+  };
+  return `<svg viewBox="0 0 720 320" class="ilus" role="img" aria-label="Joncțiunea p–n: în sens direct stratul de baraj se îngustează și curentul trece; în sens invers stratul se lărgește și curentul aproape lipsește">${def("jn")}
+  <text class="tx sm" x="20" y="40">a)</text><text class="tx sm" x="20" y="190">b)</text>
+  <g data-k="dir">${bloc(46, 8)}${fir5("60,79 30,79 30,140 180,140")}${batH5(180, 140)}${fir5("196,140 370,140 370,79 340,79")}<text class="tx sm" x="170" y="168">+</text><text class="tx sm" x="204" y="168">−</text>${fv("jn", "r", 230, 122, 290, 122)}<text class="tx it" x="300" y="128" style="fill:var(--c5)">I</text></g>
+  <g data-k="inv">${bloc(196, 22)}${fir5("60,229 30,229 30,290 180,290")}${batH5(180, 290)}${fir5("196,290 370,290 370,229 340,229")}<text class="tx sm" x="170" y="318">+</text><text class="tx sm" x="204" y="318">−</text></g>
+  <g data-k="baraj"><line class="st2 dash" x1="200" y1="36" x2="200" y2="118"/><text class="tx sm" x="200" y="30" text-anchor="middle">stratul de baraj</text></g>
+  <g data-k="graf">${axe6("jn", 560, 230, 700, 40, "U", "I")}<line class="st1" style="stroke-width:2" x1="430" y1="230" x2="560" y2="230"/><path class="st5" style="fill:none" d="M430 234 L 560 232 Q 620 228 650 50"/></g>
+  <g data-k="simb"><line class="st1" x1="500" y1="290" x2="530" y2="290"/><polygon points="530,276 530,304 556,290" class="fl-k"/><line class="st1" x1="558" y1="274" x2="558" y2="306"/><line class="st1" x1="558" y1="290" x2="590" y2="290"/></g></svg>`;
+};
+
+/* 6.3 Baia electrolitică */
+F.electroliza = () => {
+  let c = "", n = "";
+  [[300, 150], [340, 210], [380, 130], [420, 190]].forEach(([x, y]) => { c += ion6(x, y, 1) + fv("el", "r", x + 14, y, x + 40, y); });
+  [[310, 180], [360, 240], [400, 160], [430, 230]].forEach(([x, y]) => { n += ion6(x, y, -1) + fv("el", "b", x - 14, y, x - 40, y); });
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Baia electrolitică: ionii pozitivi se deplasează spre catod, ionii negativi spre anod">${def("el")}
+  <g data-k="sol"><rect x="170" y="100" width="380" height="180" rx="10" style="fill:#5aa8ff;opacity:.16"/><path class="st1" style="fill:none" d="M170 80 L170 280 L550 280 L550 80"/></g>
+  <g data-k="sursa">${fir5("240,70 240,30 350,30")}${batH5(350, 30)}${fir5("366,30 480,30 480,70")}<text class="tx sm" x="334" y="20">+</text><text class="tx sm" x="376" y="20">−</text></g>
+  <g data-k="anod"><rect x="228" y="70" width="24" height="170" rx="3" fill="#d9473a"/><text class="tx sm" x="160" y="130" text-anchor="end">anod (+)</text></g>
+  <g data-k="catod"><rect x="468" y="70" width="24" height="170" rx="3" fill="#2f6fd6"/><text class="tx sm" x="560" y="130">catod (−)</text></g>
+  <g data-k="cat">${c}</g><g data-k="an">${n}</g></svg>`;
+};
+
+/* 6.4 Ionizarea aerului de flacără */
+F.ionizareGaz = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Două discuri încărcate, legate la un electrometru; flacăra dintre ele ionizează aerul și electrometrul se descarcă">${def("ig")}
+  <g data-k="disc"><ellipse cx="200" cy="130" rx="10" ry="70" fill="#d9473a"/><ellipse cx="330" cy="130" rx="10" ry="70" fill="#2f6fd6"/><text class="tx" x="180" y="56" text-anchor="middle">+</text><text class="tx" x="350" y="56" text-anchor="middle">−</text></g>
+  <g data-k="electro">${fir5("200,60 200,30 560,30 560,96")}${fir5("330,200 330,270 610,270 610,230")}<circle cx="560" cy="170" r="62" class="fl-w"/><line class="st1" x1="560" y1="96" x2="560" y2="180"/><line class="st5" x1="560" y1="150" x2="590" y2="190"/><circle cx="560" cy="150" r="4" class="fl-k"/></g>
+  <g data-k="flac"><rect x="245" y="245" width="40" height="30" rx="4" class="fl-w"/><path d="M265 245 C 250 225 258 205 265 190 C 272 205 280 225 265 245 Z" fill="#f59e0b"/></g>
+  <g data-k="ioni">${ion6(236, 150, 1, 9)}${fv("ig", "r", 236, 136, 236, 112)}${ion6(294, 120, -1, 9)}${fv("ig", "b", 294, 106, 294, 82)}<circle cx="268" cy="168" r="5" fill="#2f6fd6"/></g></svg>`;
+
+/* 6.5 Dioda cu vid și simbolul ei */
+F.diodaVid = () => {
+  let nor = ""; [[196, 110], [224, 98], [188, 150], [232, 140], [200, 186], [226, 196], [214, 124], [205, 168]].forEach(([x, y]) => (nor += `<circle cx="${x}" cy="${y}" r="4.5" fill="#2f6fd6"/>`));
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Dioda cu vid: catodul încălzit emite electroni care formează un nor; anodul pozitiv îi atrage. În dreapta, simbolul diodei">${def("dv")}
+  <g data-k="tub"><rect x="80" y="30" width="260" height="240" rx="110" class="st2"/><text class="tx sm" x="80" y="292">tub vidat</text></g>
+  <g data-k="anod"><rect x="140" y="80" width="140" height="140" rx="4" class="st1" style="stroke-width:6"/>${fir5("280,150 400,150")}<text class="tx it" x="300" y="138">A</text><text class="tx sm" x="404" y="142">+</text></g>
+  <g data-k="catod"><polyline class="st1" style="stroke:#f59e0b;stroke-width:4" points="210,70 200,95 220,120 200,145 220,170 200,195 210,230"/>${fir5("210,230 210,292")}<text class="tx it" x="226" y="262">C</text><text class="tx sm" x="196" y="290" text-anchor="end">−</text></g>
+  <g data-k="nor">${nor}${fv("dv", "b", 236, 160, 270, 160)}</g>
+  <g data-k="simb"><circle cx="560" cy="150" r="64" class="fl-w"/><line class="st1" x1="528" y1="118" x2="592" y2="118"/><line class="st1" x1="560" y1="118" x2="560" y2="60"/><path class="st1" d="M530 196 L 560 172 L 590 196"/><line class="st1" x1="530" y1="196" x2="530" y2="240"/><line class="st1" x1="590" y1="196" x2="590" y2="240"/><text class="tx it" x="578" y="80">A</text><text class="tx it" x="606" y="230">C</text></g></svg>`;
+};
+
+/* 6.5 Caracteristica diodei cu vid pentru două temperaturi ale catodului */
+F.graficDioda = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Intensitatea curentului prin dioda cu vid crește cu tensiunea până la valoarea de saturație, care este mai mare la temperatura mai înaltă a catodului">${def("gd")}
+  ${axe6("gd", 140, 250, 690, 30, "U", "I")}<line class="st1" style="stroke-width:2" x1="70" y1="250" x2="140" y2="250"/>
+  <g data-k="t1"><path class="st4" style="fill:none" d="M110 250 C 220 244 300 150 420 140 L 660 140"/><text class="tx it" x="664" y="132">${si("T", "1", "c4")}</text></g>
+  <g data-k="t2"><path class="st5" style="fill:none" d="M110 250 C 230 240 360 80 500 70 L 660 70"/><text class="tx it" x="664" y="62">${si("T", "2", "c5")}</text></g>
+  <g data-k="sat"><line class="st2 dash" x1="140" y1="140" x2="420" y2="140"/><line class="st2 dash" x1="140" y1="70" x2="500" y2="70"/><text class="tx it" x="124" y="146" text-anchor="end">${si("I", "S1", "")}</text><text class="tx it" x="124" y="76" text-anchor="end">${si("I", "S2", "")}</text></g>
+  <g data-k="neg"><circle cx="110" cy="250" r="6" class="fl-k"/><text class="tx sm" x="100" y="278" text-anchor="middle">U &lt; 0</text></g></svg>`;
+
+/* 6.5* Tubul cu fascicul electronic */
+F.tubCatodic = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Tubul cu fascicul electronic: tunul electronic, plăcile de deviere verticală și orizontală și ecranul fluorescent">${def("tc")}
+  <path class="st2" style="fill:none" d="M30 110 L 330 110 L 650 24 L 650 256 L 330 170 L 30 170 Z"/>
+  <g data-k="tun"><polyline class="st1" style="stroke:#f59e0b;stroke-width:3" points="44,128 50,140 56,128 62,140 68,128"/><rect x="74" y="126" width="8" height="18" fill="#9ca3af"/><rect x="90" y="118" width="34" height="34" rx="3" class="st1" style="stroke-width:2.5"/><rect x="140" y="120" width="30" height="30" rx="3" class="st1" style="stroke-width:2.5"/><rect x="186" y="116" width="44" height="38" rx="3" class="st1" style="stroke-width:2.5"/>
+    <text class="tx sm" x="56" y="104" text-anchor="middle">F</text><text class="tx sm" x="78" y="186" text-anchor="middle">C</text><text class="tx sm" x="107" y="104" text-anchor="middle">Em</text><text class="tx sm" x="155" y="186" text-anchor="middle">A₁</text><text class="tx sm" x="208" y="104" text-anchor="middle">A₂</text></g>
+  <g data-k="pv"><line class="st1" style="stroke-width:5" x1="250" y1="122" x2="300" y2="122"/><line class="st1" style="stroke-width:5" x1="250" y1="148" x2="300" y2="148"/><text class="tx sm" x="275" y="200" text-anchor="middle">PV</text></g>
+  <g data-k="po"><rect x="320" y="118" width="16" height="10" class="fl-k"/><rect x="340" y="142" width="16" height="10" class="fl-k"/><text class="tx sm" x="340" y="100" text-anchor="middle">PO</text></g>
+  <g data-k="fas"><path class="st4" style="fill:none;stroke-width:3" d="M82 135 L 260 135 Q 340 130 646 82"/></g>
+  <g data-k="ecran"><line class="st1" style="stroke:#16a34a;stroke-width:6" x1="650" y1="26" x2="650" y2="254"/><circle cx="650" cy="82" r="9" fill="#5fe39a"/><text class="tx sm" x="676" y="146" text-anchor="middle">E</text><text class="tx sm" x="672" y="84">Sp</text></g></svg>`;
+
+/* 6.6 Mișcarea ordonată a electronilor într-o porțiune de conductor */
+F.driftE = () => {
+  let e = ""; [[180, 112], [250, 150], [320, 112], [390, 150], [460, 112], [520, 150]].forEach(([x, y]) => (e += el5(x, y)));
+  return `<svg viewBox="0 0 720 270" class="ilus" role="img" aria-label="Porțiune de conductor cu lungimea l și secțiunea S; electronii se mișcă ordonat cu viteza medie υ, opus câmpului E">${def("de")}
+  <g data-k="sec"><rect x="120" y="90" width="440" height="84" rx="10" class="fl-w"/><ellipse cx="160" cy="132" rx="14" ry="42" class="st2 dash"/><ellipse cx="520" cy="132" rx="14" ry="42" class="st2 dash"/><text class="tx" x="160" y="80" text-anchor="middle">1</text><text class="tx" x="520" y="80" text-anchor="middle">2</text><text class="tx it" x="560" y="80">S</text></g>
+  <g data-k="el">${e}${fv("de", "b", 300, 150, 262, 150)}<text class="tx it" x="276" y="196" text-anchor="middle" style="fill:#2f6fd6">υ</text></g>
+  <g data-k="e">${lc("de", 240, 40, 440, 40)}<text class="tx it" x="452" y="47" style="fill:var(--c4)">E</text></g>
+  <g data-k="i">${fv("de", "r", 600, 132, 680, 132)}<text class="tx it" x="690" y="140" style="fill:var(--c5)">I</text></g>
+  <g data-k="l"><line class="st1" style="stroke-width:1.5" x1="160" y1="228" x2="520" y2="228"/><line class="st1" style="stroke-width:1.5" x1="160" y1="218" x2="160" y2="238"/><line class="st1" style="stroke-width:1.5" x1="520" y1="218" x2="520" y2="238"/><text class="tx it" x="340" y="258" text-anchor="middle">l</text></g></svg>`;
+};
+
+/* 6.7 Tranzistorul n–p–n și simbolul lui */
+F.tranzistor = () => `<svg viewBox="0 0 720 290" class="ilus" role="img" aria-label="Tranzistorul n–p–n: emitorul, baza subțire și colectorul formează două joncțiuni; în dreapta, simbolul tranzistorului">${def("tr")}
+  <g data-k="e"><rect x="80" y="70" width="140" height="90" rx="4" class="fl-w"/><text class="tx" x="150" y="122" text-anchor="middle">n</text>${fir5("150,160 150,220")}<text class="tx" x="150" y="246" text-anchor="middle">E</text><text class="tx sm" x="150" y="270" text-anchor="middle">emitor</text></g>
+  <g data-k="b"><rect x="220" y="70" width="40" height="90" style="fill:#f59e0b;opacity:.45"/><text class="tx" x="240" y="122" text-anchor="middle">p</text>${fir5("240,70 240,30")}<text class="tx" x="256" y="30">B</text><text class="tx sm" x="270" y="52">baza</text></g>
+  <g data-k="c"><rect x="260" y="70" width="140" height="90" rx="4" class="fl-w"/><text class="tx" x="330" y="122" text-anchor="middle">n</text>${fir5("330,160 330,220")}<text class="tx" x="330" y="246" text-anchor="middle">C</text><text class="tx sm" x="330" y="270" text-anchor="middle">colector</text></g>
+  <g data-k="j"><line class="st2 dash" x1="220" y1="60" x2="220" y2="180"/><line class="st2 dash" x1="260" y1="60" x2="260" y2="180"/><text class="tx sm" x="240" y="200" text-anchor="middle">două joncțiuni</text></g>
+  <g data-k="simb"><circle cx="570" cy="145" r="58" class="fl-w"/><line class="st1" style="stroke-width:5" x1="548" y1="112" x2="548" y2="178"/>${fir5("470,145 548,145")}${fir5("548,128 596,96 596,50")}<line class="st1" x1="548" y1="162" x2="590" y2="190"/>${fv("tr", "k", 560, 170, 592, 191)}${fir5("594,192 594,240")}<text class="tx" x="472" y="134">B</text><text class="tx" x="608" y="62">C</text><text class="tx" x="608" y="236">E</text></g></svg>`;
+
+/* 6.9 Caracteristica curent–tensiune a descărcării în gaz */
+F.descarcareIU = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Intensitatea curentului prin gaz: la început crește proporțional cu tensiunea, apoi ajunge la saturație, iar la tensiuni mari crește brusc prin ionizarea prin ciocniri">${def("di")}
+  ${axe6("di", 90, 250, 680, 30, "U", "I")}
+  <g data-k="oa"><line class="st5" x1="90" y1="250" x2="220" y2="170"/><text class="tx" x="76" y="270">O</text><text class="tx" x="206" y="160">A</text></g>
+  <g data-k="ab"><path class="st5" style="fill:none" d="M220 170 Q 270 140 330 132"/><text class="tx" x="330" y="122">B</text></g>
+  <g data-k="bc"><line class="st5" x1="330" y1="132" x2="520" y2="132"/><text class="tx" x="512" y="122">C</text><line class="st2 dash" x1="90" y1="132" x2="330" y2="132"/><text class="tx it" x="76" y="138" text-anchor="end">${si("I", "S", "")}</text></g>
+  <g data-k="cd"><path class="st5" style="fill:none" d="M520 132 Q 580 126 612 40"/><text class="tx" x="626" y="48">D</text></g></svg>`;
 
 })();

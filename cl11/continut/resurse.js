@@ -238,6 +238,68 @@
         ["sens", "alegere-multipla", "Alege răspunsul corect", EI + "alegere-multipla/9661"],
         ["reflectie", "adevarat-fals", "Adevărat sau fals: gruparea conductoarelor", EI + "adevarat-fals/3990"]
       ]
+    },
+    "6-1": {
+      video: [],
+      phet: [
+        ["Kit de construcție a circuitelor (CC)", PH + "en/simulations/circuit-construction-kit-dc", "Schimbă rezistivitatea firului și urmărește cum se schimbă curentul prin circuit."]
+      ],
+      fise: [],
+      jocuri: [
+        ["evocare", "adevarat-fals", "Adevărat sau fals: curentul electric în metale", EI + "adevarat-fals/3831"],
+        ["reflectie", "text-liber", "Răspunde liber: rezistivitatea metalelor și supraconductibilitatea", EI + "text-liber/7758"]
+      ]
+    },
+    "6-2": {
+      video: [],
+      phet: [
+        ["Conductibilitatea", PH + "en/simulations/conductivity", "Alege fotoconductorul și aprinde lanterna: purtătorii apar doar când semiconductorul este iluminat."]
+      ],
+      fise: [],
+      jocuri: [
+        ["evocare", "adevarat-fals", "Adevărat sau fals: semiconductoarele", EI + "adevarat-fals/3867"],
+        ["reflectie", "memoreaza-perechi", "Găsește perechea potrivită: aplicațiile semiconductoarelor", EI + "memoreaza-perechi/7580"]
+      ]
+    },
+    "6-3": {
+      video: [],
+      phet: [
+        ["Soluții de sare și zahăr", PH + "en/simulations/sugar-and-salt-solutions", "Dizolvă sare, apoi zahăr: becul se aprinde doar în soluția de sare, unde apar ioni."]
+      ],
+      fise: [],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere: curentul electric în electroliți", EI + "text-lacunar/9429"],
+        ["sens", "potrivire-text-imagine", "Potrivește textul cu imaginea: electroliza", EI + "potrivire-text-imagine/8341"],
+        ["sens", "text-lacunar", "Completează spațiile libere: aplicațiile electrolizei", EI + "text-lacunar/9489"],
+        ["reflectie", "memoreaza-perechi", "Găsește perechea potrivită: electroliza", EI + "memoreaza-perechi/7585"]
+      ]
+    },
+    "6-4": {
+      video: [],
+      phet: [],
+      fise: [],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere: curentul electric în gaze", EI + "text-lacunar/9488"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: plasma și descărcările în gaze", EI + "adevarat-fals/3945"]
+      ]
+    },
+    "6-8": {
+      video: [],
+      phet: [],
+      fise: [],
+      jocuri: [
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: legile lui Faraday", EI + "adevarat-fals/17835"]
+      ]
+    },
+    "c6": {
+      video: [],
+      phet: [],
+      fise: [],
+      jocuri: [
+        ["evocare", "potrivire-text-imagine", "Potrivește textul cu imaginea: aplicațiile curentului în diferite medii", EI + "potrivire-text-imagine/8350"],
+        ["sens", "alegere-multipla", "Alege răspunsul corect: electroliza, semiconductoarele și gazele", EI + "alegere-multipla/9543"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: curentul electric în diferite medii", EI + "adevarat-fals/3925"]
+      ]
     }
   };
 })();

@@ -11,7 +11,7 @@
   var demo = /[?&]parere=demo\b/.test(location.search);
   if (!PARERE_URL && !demo) return;
 
-  /* pagina: „start” pentru pagina de start, „cl7”, „cl8”, „cl9” pentru manuale */
+  /* pagina: „start” pentru pagina de start, „cl6” … „cl12” pentru manuale */
   var m = location.pathname.match(/\/(cl\d+)\//), PAGINA = m ? m[1] : "start", MANUAL = !!m;
   var lang = (document.documentElement.lang || "ro").slice(0, 2);
   if (["ro", "ru", "en"].indexOf(lang) < 0) lang = "ro";
@@ -31,7 +31,8 @@
     r1: { ro: "elev", ru: "ученик", en: "student" }, r2: { ro: "profesor", ru: "учитель", en: "teacher" },
     r3: { ro: "părinte", ru: "родитель", en: "parent" }, r4: { ro: "altcineva", ru: "другое", en: "other" },
     p0: { ro: "toate manualele", ru: "все учебники", en: "all textbooks" },
-    cl7: { ro: "clasa a VII-a", ru: "7 класс", en: "Grade 7" }, cl8: { ro: "clasa a VIII-a", ru: "8 класс", en: "Grade 8" }, cl9: { ro: "clasa a IX-a", ru: "9 класс", en: "Grade 9" },
+    cl6: { ro: "clasa a VI-a", ru: "6 класс", en: "Grade 6" }, cl7: { ro: "clasa a VII-a", ru: "7 класс", en: "Grade 7" }, cl8: { ro: "clasa a VIII-a", ru: "8 класс", en: "Grade 8" }, cl9: { ro: "clasa a IX-a", ru: "9 класс", en: "Grade 9" },
+    cl10: { ro: "clasa a X-a", ru: "10 класс", en: "Grade 10" }, cl11: { ro: "clasa a XI-a", ru: "11 класс", en: "Grade 11" }, cl12: { ro: "clasa a XII-a", ru: "12 класс", en: "Grade 12" },
     lm: { ro: "Mesajul tău", ru: "Ваше сообщение", en: "Your message" },
     send: { ro: "Trimite", ru: "Отправить", en: "Send" },
     ok1: { ro: "Mulțumim! Comentariul va apărea după verificare.", ru: "Спасибо! Комментарий появится после проверки.", en: "Thank you! Your comment will appear after review." },
@@ -101,7 +102,7 @@
   [["", "r0"], ["elev", "r1"], ["profesor", "r2"], ["părinte", "r3"], ["altcineva", "r4"]].forEach(function (x) {
     var o = document.createElement("option"); o.value = x[0]; o.textContent = t(x[1]); $("#pRol").appendChild(o);
   });
-  if (!MANUAL) [["start", "p0"], ["cl7", "cl7"], ["cl8", "cl8"], ["cl9", "cl9"]].forEach(function (x) {
+  if (!MANUAL) [["start", "p0"], ["cl6", "cl6"], ["cl7", "cl7"], ["cl8", "cl8"], ["cl9", "cl9"], ["cl10", "cl10"], ["cl11", "cl11"], ["cl12", "cl12"]].forEach(function (x) {
     var o = document.createElement("option"); o.value = x[0]; o.textContent = t(x[1]); $("#pPag").appendChild(o);
   });
   function deseneaza() {

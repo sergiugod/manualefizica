@@ -160,7 +160,7 @@ function faPliabil(el, cap) {
 }
 function pliabile(rad) {
   rad.querySelectorAll(".pan").forEach((pan) => {
-    const blocuriPan = [...pan.children].filter((x) => !x.matches(".sh, .items, .colh"));
+    const blocuriPan = [...pan.children].filter((x) => !x.matches(".sh, .items, .colh, .navb"));
     blocuriPan.forEach((el, j) => {
       if (pan.id === "s-invata" && j === 0) return;                 // introducerea rămâne mereu deschisă
       const tinta = el.matches(".sim-mount") || (el.matches("[data-b]") && !el.matches(".box, .card")) ? el.firstElementChild : el;

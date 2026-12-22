@@ -1,6 +1,218 @@
 /* Online resources for each topic of Chapters IV, V and VI (English version).
    The videos, worksheets and games come from educatieonline.md and educatieinteractiva.md and are in Romanian. */
 window.RESURSE = {
+ "1-1": {
+  "video": [],
+  "phet": [
+   [
+    "Gas Properties",
+    "https://phet.colorado.edu/en/simulations/gas-properties",
+    "Keep the volume, the temperature or the pressure constant in turn and watch how the other state variables change."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Choose the right answer: basic thermodynamic ideas and kinetic theory",
+    "https://educatieinteractiva.md/alegere-multipla/9970"
+   ]
+  ]
+ },
+ "1-2": {
+  "video": [],
+  "phet": [
+   [
+    "Diffusion",
+    "https://phet.colorado.edu/en/simulations/diffusion",
+    "Remove the divider and watch two gases mix; heat them and compare the speed of diffusion."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "True or false: the principles of kinetic theory",
+    "https://educatieinteractiva.md/adevarat-fals/4474"
+   ],
+   [
+    "reflectie",
+    "millionar",
+    "“Millionaire” game: the discrete structure of matter",
+    "https://educatieinteractiva.md/millionar/8676"
+   ]
+  ]
+ },
+ "1-3": {
+  "video": [],
+  "phet": [
+   [
+    "States of Matter: Basics",
+    "https://phet.colorado.edu/en/simulations/states-of-matter-basics",
+    "Heat and cool the substance and watch how the motion and arrangement of the molecules change in a solid, a liquid and a gas."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "True or false: intermolecular forces and states of matter",
+    "https://educatieinteractiva.md/adevarat-fals/4476"
+   ],
+   [
+    "sens",
+    "completeaza-tabel",
+    "Fill in the table: models of the states of matter",
+    "https://educatieinteractiva.md/completeaza-tabel/8491"
+   ],
+   [
+    "reflectie",
+    "text-lacunar",
+    "Complete the text: intermolecular forces and the ideal gas model",
+    "https://educatieinteractiva.md/text-lacunar/9800"
+   ]
+  ]
+ },
+ "1-4": {
+  "video": [],
+  "phet": [
+   [
+    "Gases Intro",
+    "https://phet.colorado.edu/en/simulations/gases-intro",
+    "Pump molecules into the box and count the hits on the walls: the pressure grows with the number and speed of the molecules."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Complete the text: the fundamental equation of kinetic theory",
+    "https://educatieinteractiva.md/text-lacunar/9802"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "Horse race: the fundamental equation of the kinetic theory of the ideal gas",
+    "https://educatieinteractiva.md/cursa-cai/8809"
+   ]
+  ]
+ },
+ "1-5": {
+  "video": [],
+  "phet": [
+   [
+    "Gas Properties",
+    "https://phet.colorado.edu/en/simulations/gas-properties",
+    "Heat the gas with the bucket below and watch the thermometer in kelvins and the speed of the molecules."
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "1-6": {
+  "video": [],
+  "phet": [
+   [
+    "Gases Intro: gas laws",
+    "https://phet.colorado.edu/en/simulations/gases-intro",
+    "On the “Laws” screen change the pressure, volume and temperature in turn and check the equation of state."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Choose the right answer: solving problems (humanities profile)",
+    "https://educatieinteractiva.md/alegere-multipla/9069"
+   ]
+  ]
+ },
+ "1-7": {
+  "video": [],
+  "phet": [
+   [
+    "Gas Properties",
+    "https://phet.colorado.edu/en/simulations/gas-properties",
+    "Choose “Hold Constant” for temperature, pressure or volume and check the laws of Boyle–Mariotte, Gay-Lussac and Charles."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "potrivire-text-imagine",
+    "Match the text with the picture: the isothermal transformation",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8437"
+   ],
+   [
+    "sens",
+    "millionar",
+    "“Millionaire” game: problems on the isothermal transformation",
+    "https://educatieinteractiva.md/millionar/8688"
+   ],
+   [
+    "sens",
+    "cursa-cai",
+    "Horse race: problems on the isobaric transformation",
+    "https://educatieinteractiva.md/cursa-cai/8815"
+   ],
+   [
+    "reflectie",
+    "potrivire-text-imagine",
+    "Match the text with the picture: the isobaric transformation",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8438"
+   ]
+  ]
+ },
+ "1-8": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "sens",
+    "potrivire-text-imagine",
+    "Match the text with the picture: a process in another coordinate system",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8440"
+   ],
+   [
+    "reflectie",
+    "potrivire-text-imagine",
+    "Match the text with the picture: the cycle in other coordinates",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8441"
+   ]
+  ]
+ },
+ "c1": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "True or false: basic thermodynamic ideas and kinetic theory",
+    "https://educatieinteractiva.md/adevarat-fals/4488"
+   ],
+   [
+    "sens",
+    "alegere-multipla",
+    "Choose the right answer: kinetic theory of the ideal gas (summary)",
+    "https://educatieinteractiva.md/alegere-multipla/9072"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: chapter review",
+    "https://educatieinteractiva.md/adevarat-fals/4489"
+   ]
+  ]
+ },
  "4-1": {
   "video": [
    [

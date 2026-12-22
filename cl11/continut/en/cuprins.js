@@ -8,15 +8,24 @@ window.MANUAL = {
   autor: "Sergiu Godovaniuc",
   pin: "2026",
   capitole: [
-    { nr: "I", id: "c1", titlu: "Basic thermodynamic ideas. Kinetic theory of the ideal gas", gata: false,
+    { nr: "I", id: "c1", titlu: "Basic thermodynamic ideas. Kinetic theory of the ideal gas", gata: true,
       teme: [
-        { nr: "1.1", titlu: "Thermodynamic system. State variables", p: 8 },
-        { nr: "1.2", titlu: "Basic principles of kinetic theory. The discrete structure of matter", p: 10 },
-        { nr: "1.3", titlu: "Intermolecular forces. Kinetic models of the states of matter", p: 14, real: true },
-        { nr: "1.4", titlu: "Kinetic theory of the ideal gas", p: 16 },
-        { nr: "1.5", titlu: "Temperature. Temperature scales", p: 19 },
-        { nr: "1.6", titlu: "The equation of state of an ideal gas", p: 21 },
-        { nr: "1.7", titlu: "Simple processes of an ideal gas", p: 24 }
+        { id: "1-1", nr: "1.1", titlu: "Thermodynamic system. State variables", p: 8 },
+        { id: "1-2", nr: "1.2", titlu: "Basic principles of kinetic theory. The discrete structure of matter", p: 10 },
+        { id: "1-3", nr: "1.3", titlu: "Intermolecular forces. Kinetic models of the states of matter", p: 14, real: true },
+        { id: "1-4", nr: "1.4", titlu: "Kinetic theory of the ideal gas", p: 16 },
+        { id: "1-5", nr: "1.5", titlu: "Temperature. Temperature scales", p: 19 },
+        { id: "1-6", nr: "1.6", titlu: "The equation of state of an ideal gas", p: 21 },
+        { id: "1-7", nr: "1.7", titlu: "Simple transformations of an ideal gas", p: 24 },
+        { id: "1-8", nr: "1.8", titlu: "Graphs of simple transformations and of sequences of transformations", p: 45, ext: true }
+      ],
+      extra: [
+        { id: "c1-lab1", titlu: "Laboratory work 1. Studying the isothermal transformation", p: 37 },
+        { id: "c1-lab2", titlu: "Laboratory work 2. Studying the isobaric transformation", p: 39, profil: "real" },
+        { id: "c1-lab3", titlu: "Laboratory work 3. Studying the isochoric transformation", p: 40, profil: "real" },
+        { id: "c1-rezumat", titlu: "Summary of chapter I" },
+        { id: "c1-evaluare-r", titlu: "Summative assessment. Science profile", p: 42, profil: "real" },
+        { id: "c1-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 43, profil: "uman" }
       ] },
     { nr: "II", id: "c2", titlu: "Foundations of thermodynamics", gata: false,
       teme: [

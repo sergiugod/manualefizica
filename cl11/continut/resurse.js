@@ -1,4 +1,4 @@
-/* Resurse externe pentru temele capitolelor IV „Electrostatica” și V „Electrocinetica” (clasa a XI-a).
+/* Resurse externe pentru temele capitolelor I, IV, V și VI (clasa a XI-a).
    video  – lecții video de pe educatieonline.md: [titlu, pagina, id YouTube]
    phet   – simulări PhET (se deschid într-o filă nouă)
    fise   – fișa interactivă de pe educatieinteractiva.md
@@ -7,6 +7,90 @@
   const EI = "https://educatieinteractiva.md/";
   const PH = "https://phet.colorado.edu/", YT = "https://www.youtube.com/watch?v=";
   window.RESURSE = {
+    "1-1": {
+      video: [],
+      phet: [
+        ["Proprietățile gazelor (Gas Properties)", PH + "en/simulations/gas-properties", "Ține constant pe rând volumul, temperatura sau presiunea și urmărește cum se schimbă ceilalți parametri de stare."]
+      ],
+      fise: [],
+      jocuri: [
+        ["reflectie", "alegere-multipla", "Alege răspunsul corect: noțiuni termodinamice de bază și teoria cinetico-moleculară", EI + "alegere-multipla/9970"]
+      ]
+    },
+    "1-2": {
+      video: [],
+      phet: [
+        ["Difuziunea (Diffusion)", PH + "en/simulations/diffusion", "Scoate peretele despărțitor și urmărește cum se amestecă două gaze; încălzește-le și compară viteza difuziunii."]
+      ],
+      fise: [],
+      jocuri: [
+        ["evocare", "adevarat-fals", "Adevărat sau fals: principiile teoriei cinetico-moleculare", EI + "adevarat-fals/4474"],
+        ["reflectie", "millionar", "Joc de tip „Milionarul”: structura discretă a substanței", EI + "millionar/8676"]
+      ]
+    },
+    "1-3": {
+      video: [],
+      phet: [
+        ["Stările materiei: noțiuni de bază (States of Matter: Basics)", PH + "en/simulations/states-of-matter-basics", "Încălzește și răcește substanța și urmărește cum se schimbă mișcarea și așezarea moleculelor în solid, lichid și gaz."]
+      ],
+      fise: [],
+      jocuri: [
+        ["evocare", "adevarat-fals", "Adevărat sau fals: forțele de interacțiune și stările de agregare", EI + "adevarat-fals/4476"],
+        ["sens", "completeaza-tabel", "Completează tabelul: modelele stărilor de agregare", EI + "completeaza-tabel/8491"],
+        ["reflectie", "text-lacunar", "Completează textul: forțele intermoleculare și modelul gazului ideal", EI + "text-lacunar/9800"]
+      ]
+    },
+    "1-4": {
+      video: [],
+      phet: [
+        ["Introducere în gaze (Gases Intro)", PH + "en/simulations/gases-intro", "Pompează molecule în vas și numără loviturile în pereți: presiunea crește cu numărul și viteza moleculelor."]
+      ],
+      fise: [],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează textul: formula fundamentală a teoriei cinetico-moleculare", EI + "text-lacunar/9802"],
+        ["reflectie", "cursa-cai", "Cursa cailor: formula fundamentală a TCM a gazului ideal", EI + "cursa-cai/8809"]
+      ]
+    },
+    "1-5": {
+      video: [],
+      phet: [
+        ["Proprietățile gazelor (Gas Properties)", PH + "en/simulations/gas-properties", "Încălzește gazul cu găleata de dedesubt și urmărește termometrul în kelvini și viteza moleculelor."]
+      ],
+      fise: [],
+      jocuri: []
+    },
+    "1-6": {
+      video: [],
+      phet: [
+        ["Introducere în gaze: legile gazelor (Gases Intro)", PH + "en/simulations/gases-intro", "Pe ecranul „Laws” schimbă pe rând presiunea, volumul și temperatura și verifică ecuația de stare."]
+      ],
+      fise: [],
+      jocuri: [
+        ["reflectie", "alegere-multipla", "Alege răspunsul corect: rezolvarea problemelor (profilul umanist)", EI + "alegere-multipla/9069"]
+      ]
+    },
+    "1-7": {
+      video: [],
+      phet: [
+        ["Proprietățile gazelor (Gas Properties)", PH + "en/simulations/gas-properties", "Alege „Hold Constant” pentru temperatură, presiune sau volum și verifică legile Boyle–Mariotte, Gay-Lussac și Charles."]
+      ],
+      fise: [],
+      jocuri: [
+        ["evocare", "potrivire-text-imagine", "Potrivește textul cu imaginea: transformarea izotermă", EI + "potrivire-text-imagine/8437"],
+        ["sens", "millionar", "Joc de tip „Milionarul”: probleme la transformarea izotermă", EI + "millionar/8688"],
+        ["sens", "cursa-cai", "Cursa cailor: probleme la transformarea izobară", EI + "cursa-cai/8815"],
+        ["reflectie", "potrivire-text-imagine", "Potrivește textul cu imaginea: transformarea izobară", EI + "potrivire-text-imagine/8438"]
+      ]
+    },
+    "1-8": {
+      video: [],
+      phet: [],
+      fise: [],
+      jocuri: [
+        ["sens", "potrivire-text-imagine", "Potrivește textul cu imaginea: un proces în alt sistem de coordonate", EI + "potrivire-text-imagine/8440"],
+        ["reflectie", "potrivire-text-imagine", "Potrivește textul cu imaginea: ciclul în alte coordonate", EI + "potrivire-text-imagine/8441"]
+      ]
+    },
     "4-1": {
       video: [
         ["Legea lui Coulomb", YT + "guFFPnfSluM", "guFFPnfSluM"],
@@ -131,6 +215,16 @@
       phet: [],
       fise: [],
       jocuri: []
+    },
+    "c1": {
+      video: [],
+      phet: [],
+      fise: [],
+      jocuri: [
+        ["evocare", "adevarat-fals", "Adevărat sau fals: noțiuni termodinamice de bază și TCM", EI + "adevarat-fals/4488"],
+        ["sens", "alegere-multipla", "Alege răspunsul corect: teoria cinetico-moleculară a gazului ideal (rezumat)", EI + "alegere-multipla/9072"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: generalizarea capitolului", EI + "adevarat-fals/4489"]
+      ]
     },
     "c4": {
       video: [],

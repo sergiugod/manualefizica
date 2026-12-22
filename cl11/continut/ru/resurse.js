@@ -1,6 +1,218 @@
-/* Онлайн-ресурсы для каждой темы глав IV, V и VI (русская версия).
+/* Онлайн-ресурсы для каждой темы глав I, IV, V и VI (русская версия).
    Видео, рабочие листы и игры взяты с educatieonline.md и educatieinteractiva.md и даны на румынском языке. */
 window.RESURSE = {
+ "1-1": {
+  "video": [],
+  "phet": [
+   [
+    "Свойства газов (Gas Properties)",
+    "https://phet.colorado.edu/ru/simulations/gas-properties",
+    "Поочерёдно держи постоянными объём, температуру или давление и следи, как меняются остальные параметры состояния."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Выбери верный ответ: основные термодинамические понятия и МКТ",
+    "https://educatieinteractiva.md/alegere-multipla/9970"
+   ]
+  ]
+ },
+ "1-2": {
+  "video": [],
+  "phet": [
+   [
+    "Диффузия (Diffusion)",
+    "https://phet.colorado.edu/ru/simulations/diffusion",
+    "Убери перегородку и следи, как смешиваются два газа; нагрей их и сравни скорость диффузии."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "Верно или неверно: положения молекулярно-кинетической теории",
+    "https://educatieinteractiva.md/adevarat-fals/4474"
+   ],
+   [
+    "reflectie",
+    "millionar",
+    "Игра «Миллионер»: дискретное строение вещества",
+    "https://educatieinteractiva.md/millionar/8676"
+   ]
+  ]
+ },
+ "1-3": {
+  "video": [],
+  "phet": [
+   [
+    "Состояния вещества: основы (States of Matter: Basics)",
+    "https://phet.colorado.edu/ru/simulations/states-of-matter-basics",
+    "Нагревай и охлаждай вещество и следи, как меняются движение и расположение молекул в твёрдом теле, жидкости и газе."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "Верно или неверно: силы взаимодействия и агрегатные состояния",
+    "https://educatieinteractiva.md/adevarat-fals/4476"
+   ],
+   [
+    "sens",
+    "completeaza-tabel",
+    "Заполни таблицу: модели агрегатных состояний",
+    "https://educatieinteractiva.md/completeaza-tabel/8491"
+   ],
+   [
+    "reflectie",
+    "text-lacunar",
+    "Дополни текст: межмолекулярные силы и модель идеального газа",
+    "https://educatieinteractiva.md/text-lacunar/9800"
+   ]
+  ]
+ },
+ "1-4": {
+  "video": [],
+  "phet": [
+   [
+    "Введение в газы (Gases Intro)",
+    "https://phet.colorado.edu/ru/simulations/gases-intro",
+    "Накачивай молекулы в сосуд и считай удары о стенки: давление растёт с числом и скоростью молекул."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Дополни текст: основное уравнение молекулярно-кинетической теории",
+    "https://educatieinteractiva.md/text-lacunar/9802"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "Скачки: основное уравнение МКТ идеального газа",
+    "https://educatieinteractiva.md/cursa-cai/8809"
+   ]
+  ]
+ },
+ "1-5": {
+  "video": [],
+  "phet": [
+   [
+    "Свойства газов (Gas Properties)",
+    "https://phet.colorado.edu/ru/simulations/gas-properties",
+    "Нагревай газ ведёрком снизу и следи за термометром в кельвинах и за скоростью молекул."
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "1-6": {
+  "video": [],
+  "phet": [
+   [
+    "Введение в газы: газовые законы (Gases Intro)",
+    "https://phet.colorado.edu/ru/simulations/gases-intro",
+    "На экране «Laws» поочерёдно меняй давление, объём и температуру и проверяй уравнение состояния."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Выбери верный ответ: решение задач (гуманитарный профиль)",
+    "https://educatieinteractiva.md/alegere-multipla/9069"
+   ]
+  ]
+ },
+ "1-7": {
+  "video": [],
+  "phet": [
+   [
+    "Свойства газов (Gas Properties)",
+    "https://phet.colorado.edu/ru/simulations/gas-properties",
+    "Выбери «Hold Constant» для температуры, давления или объёма и проверь законы Бойля–Мариотта, Гей-Люссака и Шарля."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "potrivire-text-imagine",
+    "Сопоставь текст и изображение: изотермический процесс",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8437"
+   ],
+   [
+    "sens",
+    "millionar",
+    "Игра «Миллионер»: задачи на изотермический процесс",
+    "https://educatieinteractiva.md/millionar/8688"
+   ],
+   [
+    "sens",
+    "cursa-cai",
+    "Скачки: задачи на изобарный процесс",
+    "https://educatieinteractiva.md/cursa-cai/8815"
+   ],
+   [
+    "reflectie",
+    "potrivire-text-imagine",
+    "Сопоставь текст и изображение: изобарный процесс",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8438"
+   ]
+  ]
+ },
+ "1-8": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "sens",
+    "potrivire-text-imagine",
+    "Сопоставь текст и изображение: процесс в другой системе координат",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8440"
+   ],
+   [
+    "reflectie",
+    "potrivire-text-imagine",
+    "Сопоставь текст и изображение: цикл в других координатах",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8441"
+   ]
+  ]
+ },
+ "c1": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "Верно или неверно: основные термодинамические понятия и МКТ",
+    "https://educatieinteractiva.md/adevarat-fals/4488"
+   ],
+   [
+    "sens",
+    "alegere-multipla",
+    "Выбери верный ответ: МКТ идеального газа (итоги)",
+    "https://educatieinteractiva.md/alegere-multipla/9072"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: обобщение главы",
+    "https://educatieinteractiva.md/adevarat-fals/4489"
+   ]
+  ]
+ },
  "4-1": {
   "video": [
    [

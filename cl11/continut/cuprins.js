@@ -10,15 +10,24 @@ window.MANUAL = {
   autor: "Sergiu Godovaniuc",
   pin: "2026",
   capitole: [
-    { nr: "I", id: "c1", titlu: "Noțiuni termodinamice de bază. Teoria cinetico-moleculară a gazului ideal", gata: false,
+    { nr: "I", id: "c1", titlu: "Noțiuni termodinamice de bază. Teoria cinetico-moleculară a gazului ideal", gata: true,
       teme: [
-        { nr: "1.1", titlu: "Sistem termodinamic. Parametri de stare", p: 8 },
-        { nr: "1.2", titlu: "Principiile fundamentale ale teoriei cinetico-moleculare. Structura discretă a substanței", p: 10 },
-        { nr: "1.3", titlu: "Forțe de interacțiune a moleculelor. Modele cinetico-moleculare ale stărilor de agregare", p: 14, real: true },
-        { nr: "1.4", titlu: "Teoria cinetico-moleculară a gazului ideal", p: 16 },
-        { nr: "1.5", titlu: "Temperatura. Scări de temperatură", p: 19 },
-        { nr: "1.6", titlu: "Ecuația de stare a gazului ideal", p: 21 },
-        { nr: "1.7", titlu: "Transformări simple ale gazului ideal", p: 24 }
+        { id: "1-1", nr: "1.1", titlu: "Sistem termodinamic. Parametri de stare", p: 8 },
+        { id: "1-2", nr: "1.2", titlu: "Principiile fundamentale ale teoriei cinetico-moleculare. Structura discretă a substanței", p: 10 },
+        { id: "1-3", nr: "1.3", titlu: "Forțe de interacțiune a moleculelor. Modele cinetico-moleculare ale stărilor de agregare", p: 14, real: true },
+        { id: "1-4", nr: "1.4", titlu: "Teoria cinetico-moleculară a gazului ideal", p: 16 },
+        { id: "1-5", nr: "1.5", titlu: "Temperatura. Scări de temperatură", p: 19 },
+        { id: "1-6", nr: "1.6", titlu: "Ecuația de stare a gazului ideal", p: 21 },
+        { id: "1-7", nr: "1.7", titlu: "Transformări simple ale gazului ideal", p: 24 },
+        { id: "1-8", nr: "1.8", titlu: "Reprezentarea grafică a transformărilor simple și a succesiunilor de transformări", p: 45, ext: true }
+      ],
+      extra: [
+        { id: "c1-lab1", titlu: "Lucrarea de laborator 1. Studiul transformării izoterme", p: 37 },
+        { id: "c1-lab2", titlu: "Lucrarea de laborator 2. Studiul transformării izobare", p: 39, profil: "real" },
+        { id: "c1-lab3", titlu: "Lucrarea de laborator 3. Studiul transformării izocore", p: 40, profil: "real" },
+        { id: "c1-rezumat", titlu: "Rezumatul capitolului I" },
+        { id: "c1-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 42, profil: "real" },
+        { id: "c1-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 43, profil: "uman" }
       ] },
     { nr: "II", id: "c2", titlu: "Bazele termodinamicii", gata: false,
       teme: [

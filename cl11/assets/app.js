@@ -108,7 +108,7 @@ function porneste(el, nume, extra) {      // pornește o simulare din sims.js
 
 /* ---------- Culori și desene pe capitole ---------- */
 const CAP = {
-  c1: { k: "#d97706", g: "linear-gradient(140deg,#f59e0b,#d97706)", arta: ["rezumat"], extra: ["rezumat", "evaluare"] },
+  c1: { k: "#d97706", g: "linear-gradient(140deg,#f59e0b,#d97706)", arta: ["sistem", "brown", "molecule", "presiune", "temperatura", "viteze", "izoprocese", "grafice"], extra: ["lab", "lab", "lab", "rezumat", "evaluare", "evaluare"] },
   c2: { k: "#f06d1a", g: "linear-gradient(140deg,#f59e0b,#f06d1a)", arta: ["rezumat"], extra: ["rezumat", "evaluare"] },
   c3: { k: "#0d9488", g: "linear-gradient(140deg,#22c55e,#0d9488)", arta: ["rezumat"], extra: ["rezumat", "evaluare"] },
   c4: { k: "#1d5fd0", g: "linear-gradient(140deg,#16b0d4,#1d5fd0)", arta: ["coulomb", "campe", "potential", "conductor", "dielectric", "condensator", "energiec", "echipot", "sferac", "particula"], extra: ["lab", "rezumat", "evaluare", "evaluare"] },
@@ -773,39 +773,46 @@ const EX_RO = {
   lorentz: (v, B, E) => `Un proton se mișcă cu viteza de ${v} perpendicular pe liniile unui câmp magnetic uniform cu inducția de ${B}. a) Ce forță acționează asupra protonului? b) Ce forță ar acționa asupra lui într-un câmp electric cu intensitatea de ${E}? (e = 1,6·10<sup>−19</sup>&nbsp;C)`,
   scade: (n) => `La ce înălțime deasupra suprafeței Pământului intensitatea câmpului gravitațional este de ${n} ori mai mică decât la suprafață? Cât este intensitatea câmpului la această înălțime? (R = 6400&nbsp;km, g = 9,8&nbsp;N/kg)`,
   scadePas: (n, k) => `Intensitatea scade de ${n} ori, deci distanța până la centru crește de ${k} ori:`,
-  /* Capitolul I */
+  /* Capitolul I (clasa a XI-a) */
   C1: {
     COMP: [
-      ["Unghiul de reflexie este egal cu unghiul de ___ .", ["incidență", "incidenta"]],
-      ["Schimbarea direcției luminii la trecerea dintr-un mediu transparent în altul se numește ___ .", ["refracție", "refractie", "refracția"]],
-      ["Lentila mai groasă la mijloc decât la margini se numește lentilă ___ .", ["convergentă", "convergenta"]],
-      ["Unitatea de măsură a puterii optice este ___ .", ["dioptria", "dioptrie"]],
-      ["Raza care trece prin centrul optic al lentilei nu își schimbă ___ .", ["direcția", "directia"]],
-      ["Capacitatea ochiului de a vedea clar la distanțe diferite se numește ___ .", ["acomodare", "acomodarea"]],
-      ["Miopia se corectează cu lentile ___ .", ["divergente"]],
-      ["Descompunerea luminii albe în culori se numește ___ luminii.", ["dispersia", "dispersie"]],
-      ["Lumina de o singură culoare se numește lumină ___ .", ["monocromatică", "monocromatica"]]
+      ["Cantitatea de substanță se măsoară în SI în ___ .", ["moli", "mol", "mol-i"]],
+      ["Numărul de molecule dintr-un mol de substanță se numește numărul lui ___ .", ["Avogadro"]],
+      ["Temperatura de −273 °C se numește zero ___ .", ["absolut"]],
+      ["Transformarea gazului la temperatură constantă se numește ___ .", ["izotermă", "izoterma"]],
+      ["Transformarea gazului la presiune constantă se numește ___ .", ["izobară", "izobara"]],
+      ["Transformarea gazului la volum constant se numește ___ .", ["izocoră", "izocora"]],
+      ["Mișcarea haotică a particulelor mici suspendate într-un lichid se numește mișcare ___ .", ["browniană", "browniana"]],
+      ["Pătrunderea moleculelor unei substanțe printre moleculele altei substanțe se numește ___ .", ["difuziune", "difuzie", "difuziunea"]],
+      ["Gazul ale cărui molecule interacționează numai la ciocniri se numește gaz ___ .", ["ideal"]],
+      ["Sistemul care nu schimbă cu exteriorul nici substanță, nici energie se numește sistem ___ .", ["izolat"]],
+      ["La distanța de echilibru r₀ energia potențială de interacțiune a moleculelor este ___ .", ["minimă", "minima"], true]
     ],
     AF: [
-      ["Imaginea unui obiect în oglinda plană este virtuală.", true],
-      ["Unghiul de incidență se măsoară de la suprafața oglinzii.", false],
-      ["La trecerea din aer în apă raza de lumină se apropie de perpendiculară.", true],
-      ["Reflexia totală are loc la trecerea luminii din aer în sticlă.", false],
-      ["Lentila divergentă dă întotdeauna o imagine virtuală, dreaptă și micșorată.", true],
-      ["Puterea optică a unei lentile divergente este pozitivă.", false],
-      ["Oglinda convexă dă întotdeauna o imagine virtuală și micșorată.", true],
-      ["Imaginea pe retina ochiului este reală și răsturnată.", true],
-      ["Hipermetropia se corectează cu lentile divergente.", false],
-      ["Lumina violetă se abate în prismă mai puțin decât lumina roșie.", false]
+      ["Energia cinetică medie a moleculelor gazului ideal depinde numai de temperatura absolută.", true],
+      ["La aceeași temperatură moleculele de hidrogen și cele de oxigen au aceeași viteză termică.", false],
+      ["La aceeași temperatură moleculele de hidrogen și cele de oxigen au aceeași energie cinetică medie.", true],
+      ["Un mol din orice substanță conține același număr de molecule.", true],
+      ["O variație a temperaturii de 1 K este mai mare decât o variație de 1 °C.", false],
+      ["În transformarea izotermă presiunea gazului este direct proporțională cu volumul lui.", false],
+      ["Izocorele în coordonatele p, T sunt drepte care trec prin origine.", true],
+      ["Difuziunea decurge mai repede la temperaturi mai înalte.", true],
+      ["Mișcarea browniană este mișcarea moleculelor lichidului.", false],
+      ["În starea gazoasă distanțele dintre molecule sunt mult mai mari decât dimensiunile moleculelor.", true],
+      ["La distanțe mai mici decât r₀ dintre molecule predomină forțele de atracție.", false, true]
     ],
-    UNIT: { Dop: "Puterea optică", Fo: "Distanța focală", alf: "Unghiul de incidență", vm: "Viteza luminii în mediu", nn: "Indicele de refracție" },
-    medii: { "1.33": "apă", "1.5": "sticlă", "1.6": "sticlă", "2.42": "diamant" },
-    refr: (m, n, a, s) => `O rază de lumină trece din aer în ${m} (n = ${n}) sub unghiul de incidență de ${a}°. Determină unghiul de refracție și viteza luminii în ${m}. (sin ${a}° ≈ ${s})`,
-    lentila: (F, d) => `Un obiect se află la ${d} de o lentilă convergentă cu distanța focală de ${F}. Determină distanța de la lentilă la imagine și mărirea liniară.`,
-    putere: (D) => `Puterea optică a unei lentile este de ${D} dioptrii. Determină distanța focală a lentilei (cu semnul ei).`,
-    oglinda: (R, d) => `Raza de curbură a unei oglinzi concave este de ${R}. Un obiect se află la ${d} de oglindă. Determină distanța de la oglindă la imagine și mărirea liniară.`,
-    limita: (m, n) => `Determină unghiul-limită de reflexie totală la trecerea luminii din ${m} (n = ${n}) în aer.`,
-    lupa: (D) => `Puterea optică a unei lupe este de ${D} dioptrii. Determină distanța focală a lupei și mărirea pe care o dă. (Distanța vederii optime este de 25&nbsp;cm.)`
+    UNIT: { niu: "Cantitatea de substanță", Mm: "Masa molară", nm: "Concentrația moleculelor", pg: "Presiunea gazului", Tk: "Temperatura absolută", kB: "Constanta lui Boltzmann", Rg: "Constanta universală a gazelor", NA: "Numărul lui Avogadro", vT: "Viteza termică" },
+    gaz: { o2: "oxigen", n2: "azot", co2: "dioxid de carbon", he: "heliu", h2: "hidrogen", ar: "argon" },
+    mol: (gaz, m) => `Un balon conține ${m} de ${gaz}. Determină cantitatea de substanță și numărul de molecule din balon.`,
+    m0: (gaz, M) => `Determină masa unei molecule de ${gaz} (M = ${M}) și numărul de molecule dintr-un gram de ${gaz}.`,
+    conc: (p, t) => `Gazul dintr-un vas are presiunea de ${p} și temperatura de ${t}. Determină concentrația moleculelor și energia cinetică medie a unei molecule.`,
+    viteza: (gaz, M, t) => `Determină viteza termică a moleculelor de ${gaz} (M = ${M}) și energia lor cinetică medie la temperatura de ${t}.`,
+    clapeyron: (gaz, m, M, V, t) => `Un vas cu volumul de ${V} conține ${m} de ${gaz} (M = ${M}) la temperatura de ${t}. Determină cantitatea de substanță și presiunea gazului.`,
+    izoterm: (V1, p1, V2) => `Gazul dintr-un cilindru ocupă volumul de ${V1} la presiunea de ${p1}. Pistonul comprimă gazul izoterm până la volumul de ${V2}. Determină presiunea finală și de câte ori a crescut ea.`,
+    izobar: (V1, t1, t2) => `Gazul ocupă volumul de ${V1} la temperatura de ${t1}. Ce volum va ocupa la ${t2}, dacă presiunea rămâne aceeași? Cu cât s-a schimbat volumul?`,
+    izocor: (p1, t1, t2) => `Într-un balon închis presiunea aerului este de ${p1} la temperatura de ${t1}. Ce presiune va avea aerul la ${t2}? Cu cât s-a schimbat presiunea?`,
+    clausius: (p, rho) => `Densitatea unui gaz este de ${rho}, iar presiunea lui este de ${p}. Determină viteza termică a moleculelor.`,
+    pasM: "Masa unui gram de gaz:"
   },
   /* Clasa a XI-a, capitolul IV */
   C4: {
@@ -1278,69 +1285,95 @@ function genereazaExersare6() {
   [G0, ...amesteca(real ? G.concat(GR) : G).slice(0, 3)].forEach((g) => { const x = g(); x.cer.forEach((c) => { c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });
   return itemi;
 }
-/* Exersarea pentru capitolul III: unde electromagnetice și fizica nucleului */
+/* Exersarea pentru capitolul I „Noțiuni termodinamice de bază” (clasa a XI-a) */
 function genereazaExersare1() {
-  const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8), X = EX.C1, G0 = Math.PI / 180;
-  const UNIT = [["Dop", "dioptrie"], ["Fo", "m"], ["alf", "°"], ["vm", "m/s"], ["nn", "–"]].map(([k, u]) => [`${X.UNIT[k]} ${q(k)}`, un(u)]);
-  const sn = (x) => `sin&nbsp;${x}`, d0 = "<i>d</i><sub>0</sub>";
+  const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8), X = EX.C1, real = PROFIL === "real";
+  const ok = (e) => real || !e[2], NAv = 6.02e23, kB = 1.38e-23, Rg = 8.31;
+  const UNIT = [["niu", "mol"], ["Mm", "kg/mol"], ["nm", "m⁻³"], ["pg", "Pa"], ["Tk", "K"], ["kB", "J/K"], ["Rg", "J/(mol·K)"], ["NA", "mol⁻¹"], ["vT", "m/s"]].map(([k, u]) => [`${X.UNIT[k]} ${q(k)}`, un(u)]);
+  const GZ = [["o2", 0.032], ["n2", 0.028], ["co2", 0.044], ["he", 0.004], ["h2", 0.002], ["ar", 0.04]];
+  const NAh = SCm(6.02, 23, "mol⁻¹"), KBh = SCm(1.38, -23, "J/K"), RGh = `8,31&nbsp;${un("J/(mol·K)")}`;
   const itemi = [];
-  itemi.push({ id: id(), pct: 3, tip: "multicomp", text: EX.tComp, rand: amesteca(X.COMP).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  itemi.push({ id: id(), pct: 3, tip: "multicomp", text: EX.tComp, rand: amesteca(X.COMP.filter(ok)).slice(0, 3).map(([text, c]) => ({ text, c })) });
   const u4 = amesteca(UNIT).slice(0, 4), dr = amesteca(u4.map((x) => x[1]));
   itemi.push({ id: id(), pct: 4, tip: "pot", text: EX.tPot, st: u4.map((x) => x[0]), dr, c: u4.map((x) => dr.indexOf(x[1])) });
-  itemi.push({ id: id(), pct: 3, tip: "multiaf", text: EX.tAf, rand: amesteca(X.AF).slice(0, 3).map(([text, c]) => ({ text, c })) });
-  const cer = (l, x, u, p) => { const [m, e] = pw(x); return { l, u: `${sp(e)} ${u}`, v: m, p }; };
-  const N = [1.33, 1.5, 1.6, 2.42];
+  itemi.push({ id: id(), pct: 3, tip: "multiaf", text: EX.tAf, rand: amesteca(X.AF.filter(ok)).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const G0 = () => {                                    // cantitatea de substanță și numărul de molecule
+    const [g, M] = alege(GZ), m = alege([16, 32, 64, 80, 120, 160]), nu = m / 1000 / M, N = nu * NAv;
+    return { text: X.mol(X.gaz[g], U(m, "g")),
+      cer: [{ l: q("niu"), u: "mol", v: nu, p: 1.5 }, { l: q("Nm"), u: "", v: N, p: 1.5 }], pct: 3,
+      rez: { seDa: [`${q("m")} = ${U(m, "g")}`, `${q("Mm")} = ${U(M, "kg/mol")}`, `${q("NA")} = ${NAh}`], si: [`${q("m")} = ${U(m / 1000, "kg")}`],
+        pasi: [`${q("niu")} = ${fr(q("m"), q("Mm"))}; &nbsp; ${q("niu")} = ${fr(nb(m / 1000), nb(M))} = ${U(nu, "mol", 3)}`, `${q("Nm")} = ${q("niu")}${q("NA")}; &nbsp; ${q("Nm")} = ${nb(nu, 3)} × 6,02${sp(23)} ≈ ${SC(N, "", 3)}`],
+        r: `${q("niu")} = ${U(nu, "mol", 3)}; ${q("Nm")} ≈ ${SC(N, "", 3)}` } };
+  };
   const G = [
-    () => {                                             // refracția: aer → mediu
-      const n = alege(N), a = alege([30, 45, 60]), sa = { 30: 0.5, 45: 0.707, 60: 0.866 }[a], sg = sa / n, g = Math.asin(sg) / G0, v = 3e8 / n, m = X.medii[String(n)];
-      return { text: X.refr(m, nb(n, 2), a, nb(sa, 3)), pct: 4,
-        cer: [{ l: q("gr"), u: "°", v: +g.toFixed(1), p: 2 }, cer(q("vm"), v, un("m/s"), 2)],
-        rez: { seDa: [`${q("alf")} = ${a}°`, `${q("nn")} = ${nb(n, 2)}`, `${q("c")} = 3${sp(8)}&nbsp;${un("m/s")}`], si: [EX.siOk],
-          pasi: [`${sn(q("gr"))} = ${fr(sn(q("alf")), q("nn"))}; &nbsp; ${sn(q("gr"))} = ${fr(nb(sa, 3), nb(n, 2))} ≈ ${nb(sg, 3)}, ${q("gr")} ≈ ${nb(g, 1)}°`, `${q("vm")} = ${fr(q("c"), q("nn"))}; &nbsp; ${q("vm")} = ${fr(`3${sp(8)}`, nb(n, 2))} ≈ ${SC(v, "m/s")}`],
-          r: `${q("gr")} ≈ ${nb(g, 1)}°; ${q("vm")} ≈ ${SC(v, "m/s")}` } };
+    () => {                                             // masa unei molecule
+      const [g, M] = alege(GZ), m0 = M / NAv, N = 1e-3 / m0;
+      return { text: X.m0(X.gaz[g], U(M, "kg/mol")),
+        cer: [{ l: q("m0"), u: "kg", v: m0, p: 2 }, { l: q("Nm"), u: "", v: N, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("Mm")} = ${U(M, "kg/mol")}`, `${q("m")} = ${U(1, "g")}`, `${q("NA")} = ${NAh}`], si: [`${q("m")} = ${SCm(1, -3, "kg")}`],
+          pasi: [`${q("m0")} = ${fr(q("Mm"), q("NA"))}; &nbsp; ${q("m0")} = ${fr(nb(M), `6,02${sp(23)}`)} ≈ ${SC(m0, "kg", 3)}`, `${X.pasM} ${q("Nm")} = ${fr(q("m"), q("m0"))} = ${fr(`1${sp(-3)}`, SC(m0, "", 3))} ≈ ${SC(N, "", 3)}`],
+          r: `${q("m0")} ≈ ${SC(m0, "kg", 3)}; ${q("Nm")} ≈ ${SC(N, "", 3)}` } };
     },
-    () => {                                             // formula lentilei convergente
-      const [F, d] = alege([[10, 15], [10, 30], [12, 18], [15, 20], [20, 30], [20, 60], [15, 45], [10, 12], [12, 36], [20, 25]]), f = d * F / (d - F), b = f / d;
-      return { text: X.lentila(U(F, "cm"), U(d, "cm")), pct: 4,
-        cer: [{ l: q("fim"), u: un("cm"), v: f, p: 2 }, { l: q("bmr"), u: "", v: b, p: 2 }],
-        rez: { seDa: [`${q("Fo")} = ${U(F, "cm")}`, `${q("dob")} = ${U(d, "cm")}`], si: [EX.siOk],
-          pasi: [`${q("fim")} = ${fr(`${q("dob")} · ${q("Fo")}`, `${q("dob")} − ${q("Fo")}`)}; &nbsp; ${q("fim")} = ${fr(`${d} × ${F}`, `${d} − ${F}`)}&nbsp;${un("cm")} = ${U(f, "cm", 1)}`, `${q("bmr")} = ${fr(q("fim"), q("dob"))} = ${fr(nb(f, 1), String(d))} = ${nb(b, 2)}`],
-          r: `${q("fim")} = ${U(f, "cm", 1)}; ${q("bmr")} = ${nb(b, 2)}` } };
+    () => {                                             // concentrația din p = nkT
+      const pk = alege([50, 100, 150, 200, 300]), t = alege([-23, 0, 27, 77, 127]), T = t + 273, n = pk * 1000 / (kB * T), e = 1.5 * kB * T;
+      return { text: X.conc(U(pk, "kPa"), U(t, "°C")),
+        cer: [{ l: q("nm"), u: "m⁻³", v: n, p: 2 }, { l: q("etr"), u: "J", v: e, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("pg")} = ${U(pk, "kPa")}`, `${q("tg")} = ${U(t, "°C")}`, `${q("kB")} = ${KBh}`], si: [`${q("pg")} = ${SC(pk * 1000, "Pa")}`, `${q("Tk")} = ${U(T, "K")}`],
+          pasi: [`${q("pg")} = ${q("nm")}${q("kB")}${q("Tk")} &nbsp;⇒&nbsp; ${q("nm")} = ${fr(q("pg"), `${q("kB")}${q("Tk")}`)}; &nbsp; ${q("nm")} = ${fr(SC(pk * 1000, ""), `1,38${sp(-23)} × ${T}`)} ≈ ${SC(n, "m⁻³", 3)}`, `${q("etr")} = ${fr("3", "2")}${q("kB")}${q("Tk")}; &nbsp; ${q("etr")} = 1,5 × 1,38${sp(-23)} × ${T} ≈ ${SC(e, "J", 3)}`],
+          r: `${q("nm")} ≈ ${SC(n, "m⁻³", 3)}; ${q("etr")} ≈ ${SC(e, "J", 3)}` } };
     },
-    () => {                                             // puterea optică → distanța focală
-      const D = alege([-4, -2.5, -2, 2, 2.5, 4, 5, 8, 10]), F = 100 / D;
-      return { text: X.putere(nb(D, 1).replace("-", "−")), pct: 3,
-        cer: [{ l: q("Fo"), u: un("cm"), v: F, p: 3 }],
-        rez: { seDa: [`${q("Dop")} = ${nb(D, 1)}`], si: [EX.siOk],
-          pasi: [`${q("Fo")} = ${fr("1", q("Dop"))}; &nbsp; ${q("Fo")} = ${fr("1", nb(D, 1))}&nbsp;${un("m")} = ${U(F / 100, "m", 3)} = ${U(F, "cm", 1)}`],
-          r: `${q("Fo")} = ${U(F, "cm", 1)}` } };
+    () => {                                             // viteza termică și energia cinetică medie
+      const [g, M] = alege(GZ), t = alege([-73, 0, 27, 127, 227]), T = t + 273, v = Math.sqrt(3 * Rg * T / M), e = 1.5 * kB * T;
+      return { text: X.viteza(X.gaz[g], U(M, "kg/mol"), U(t, "°C")),
+        cer: [{ l: q("vT"), u: "m/s", v, p: 2 }, { l: q("etr"), u: "J", v: e, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("Mm")} = ${U(M, "kg/mol")}`, `${q("tg")} = ${U(t, "°C")}`, `${q("Rg")} = ${RGh}`, `${q("kB")} = ${KBh}`], si: [`${q("Tk")} = ${U(T, "K")}`],
+          pasi: [`${q("vT")} = √(${fr(`3${q("Rg")}${q("Tk")}`, q("Mm"))}); &nbsp; ${q("vT")} = √(${fr(`3 × 8,31 × ${T}`, nb(M))}) ≈ ${U(v, "m/s", 0)}`, `${q("etr")} = ${fr("3", "2")}${q("kB")}${q("Tk")}; &nbsp; ${q("etr")} = 1,5 × 1,38${sp(-23)} × ${T} ≈ ${SC(e, "J", 3)}`],
+          r: `${q("vT")} ≈ ${U(v, "m/s", 0)}; ${q("etr")} ≈ ${SC(e, "J", 3)}` } };
     },
-    () => {                                             // oglinda concavă
-      const [R, d] = alege([[40, 30], [40, 60], [30, 45], [20, 15], [60, 45], [60, 90], [20, 30]]), F = R / 2, f = d * F / (d - F), b = f / d;
-      return { text: X.oglinda(U(R, "cm"), U(d, "cm")), pct: 4,
-        cer: [{ l: q("fim"), u: un("cm"), v: f, p: 2 }, { l: q("bmr"), u: "", v: b, p: 2 }],
-        rez: { seDa: [`${q("Rc")} = ${U(R, "cm")}`, `${q("dob")} = ${U(d, "cm")}`], si: [EX.siOk],
-          pasi: [`${q("Fo")} = ${fr(q("Rc"), "2")} = ${U(F, "cm")}`, `${q("fim")} = ${fr(`${q("dob")} · ${q("Fo")}`, `${q("dob")} − ${q("Fo")}`)}; &nbsp; ${q("fim")} = ${fr(`${d} × ${F}`, `${d} − ${F}`)}&nbsp;${un("cm")} = ${U(f, "cm", 1)}`, `${q("bmr")} = ${fr(nb(f, 1), String(d))} = ${nb(b, 2)}`],
-          r: `${q("fim")} = ${U(f, "cm", 1)}; ${q("bmr")} = ${nb(b, 2)}` } };
+    () => {                                             // ecuația Clapeyron–Mendeleev
+      const [g, M] = alege(GZ.slice(0, 3)), m = alege([0.32, 0.64, 1.6, 2.4]), VL = alege([10, 20, 40, 50]), t = alege([7, 17, 27, 47]), T = t + 273, nu = m / M, p = nu * Rg * T / (VL / 1000);
+      return { text: X.clapeyron(X.gaz[g], U(m, "kg"), U(M, "kg/mol"), U(VL, "L"), U(t, "°C")),
+        cer: [{ l: q("niu"), u: "mol", v: nu, p: 2 }, { l: q("pg"), u: "kPa", v: p / 1000, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("m")} = ${U(m, "kg")}`, `${q("Mm")} = ${U(M, "kg/mol")}`, `${q("Vg")} = ${U(VL, "L")}`, `${q("tg")} = ${U(t, "°C")}`, `${q("Rg")} = ${RGh}`], si: [`${q("Vg")} = ${SC(VL / 1000, "m³")}`, `${q("Tk")} = ${U(T, "K")}`],
+          pasi: [`${q("niu")} = ${fr(q("m"), q("Mm"))}; &nbsp; ${q("niu")} = ${fr(nb(m), nb(M))} = ${U(nu, "mol", 3)}`, `${q("pg")}${q("Vg")} = ${q("niu")}${q("Rg")}${q("Tk")} &nbsp;⇒&nbsp; ${q("pg")} = ${fr(`${q("niu")}${q("Rg")}${q("Tk")}`, q("Vg"))}; &nbsp; ${q("pg")} = ${fr(`${nb(nu, 3)} × 8,31 × ${T}`, SC(VL / 1000, ""))} ≈ ${SC(p, "Pa", 3)}`],
+          r: `${q("niu")} = ${U(nu, "mol", 3)}; ${q("pg")} ≈ ${U(p / 1000, "kPa", 1)}` } };
     },
-    () => {                                             // unghiul-limită
-      const n = alege(N), a0 = Math.asin(1 / n) / G0, m = X.medii[String(n)];
-      return { text: X.limita(m, nb(n, 2)), pct: 3,
-        cer: [{ l: q("a0"), u: "°", v: +a0.toFixed(1), p: 3 }],
-        rez: { seDa: [`${q("nn")} = ${nb(n, 2)}`], si: [EX.siOk],
-          pasi: [`${sn(q("a0"))} = ${fr("1", q("nn"))}; &nbsp; ${sn(q("a0"))} = ${fr("1", nb(n, 2))} ≈ ${nb(1 / n, 3)}`, `${q("a0")} ≈ ${nb(a0, 1)}°`],
-          r: `${q("a0")} ≈ ${nb(a0, 1)}°` } };
+    () => {                                             // transformarea izotermă
+      const V1 = alege([6, 8, 10, 12]), k = alege([2, 3, 4]), V2 = V1 / k, p1 = alege([100, 120, 150]), p2 = p1 * k;
+      return { text: X.izoterm(U(V1, "L"), U(p1, "kPa"), U(V2, "L")),
+        cer: [{ l: sb("p", "2"), u: "kPa", v: p2, p: 2 }, { l: `${sb("p", "2")}/${sb("p", "1")}`, u: "", v: k, p: 2 }], pct: 4,
+        rez: { seDa: [`${sb("V", "1")} = ${U(V1, "L")}`, `${sb("p", "1")} = ${U(p1, "kPa")}`, `${sb("V", "2")} = ${U(V2, "L")}`, `${q("Tk")} = const`], si: [EX.siOk],
+          pasi: [`${sb("p", "1")}${sb("V", "1")} = ${sb("p", "2")}${sb("V", "2")} &nbsp;⇒&nbsp; ${sb("p", "2")} = ${fr(`${sb("p", "1")}${sb("V", "1")}`, sb("V", "2"))}; &nbsp; ${sb("p", "2")} = ${fr(`${p1} × ${V1}`, nb(V2))} = ${U(p2, "kPa")}`, `${fr(sb("p", "2"), sb("p", "1"))} = ${fr(sb("V", "1"), sb("V", "2"))} = ${k}`],
+          r: `${sb("p", "2")} = ${U(p2, "kPa")}; ${sb("p", "2")}/${sb("p", "1")} = ${k}` } };
     },
-    () => {                                             // lupa
-      const D = alege([10, 20, 25, 40]), F = 100 / D, b = 25 / F;
-      return { text: X.lupa(D), pct: 4,
-        cer: [{ l: q("Fo"), u: un("cm"), v: F, p: 2 }, { l: q("bmr"), u: "", v: b, p: 2 }],
-        rez: { seDa: [`${q("Dop")} = ${D}`, `${d0} = ${U(25, "cm")}`], si: [EX.siOk],
-          pasi: [`${q("Fo")} = ${fr("1", q("Dop"))} = ${fr("1", String(D))}&nbsp;${un("m")} = ${U(F, "cm", 1)}`, `${q("bmr")} = ${fr(d0, q("Fo"))} = ${fr(U(25, "cm"), U(F, "cm", 1))} = ${nb(b, 2)}`],
-          r: `${q("Fo")} = ${U(F, "cm", 1)}; ${q("bmr")} = ${nb(b, 2)}` } };
+    () => {                                             // transformarea izobară
+      const V1 = alege([2, 3, 4, 5, 6]), t1 = alege([7, 17, 27]), t2 = alege([77, 127, 177, 227]), T1 = t1 + 273, T2 = t2 + 273, V2 = V1 * T2 / T1;
+      return { text: X.izobar(U(V1, "L"), U(t1, "°C"), U(t2, "°C")),
+        cer: [{ l: sb("V", "2"), u: "L", v: V2, p: 2 }, { l: `Δ${q("Vg")}`, u: "L", v: V2 - V1, p: 2 }], pct: 4,
+        rez: { seDa: [`${sb("V", "1")} = ${U(V1, "L")}`, `${sb("t", "1")} = ${U(t1, "°C")}`, `${sb("t", "2")} = ${U(t2, "°C")}`, `${q("pg")} = const`], si: [`${sb("T", "1")} = ${U(T1, "K")}`, `${sb("T", "2")} = ${U(T2, "K")}`],
+          pasi: [`${fr(sb("V", "1"), sb("T", "1"))} = ${fr(sb("V", "2"), sb("T", "2"))} &nbsp;⇒&nbsp; ${sb("V", "2")} = ${fr(`${sb("V", "1")}${sb("T", "2")}`, sb("T", "1"))}; &nbsp; ${sb("V", "2")} = ${fr(`${V1} × ${T2}`, T1)} ≈ ${U(V2, "L", 2)}`, `Δ${q("Vg")} = ${sb("V", "2")} − ${sb("V", "1")} ≈ ${U(V2 - V1, "L", 2)}`],
+          r: `${sb("V", "2")} ≈ ${U(V2, "L", 2)}; Δ${q("Vg")} ≈ ${U(V2 - V1, "L", 2)}` } };
+    },
+    () => {                                             // transformarea izocoră
+      const p1 = alege([100, 150, 200, 250]), t1 = alege([-23, 0, 17, 27]), t2 = alege([47, 77, 127, 227]), T1 = t1 + 273, T2 = t2 + 273, p2 = p1 * T2 / T1;
+      return { text: X.izocor(U(p1, "kPa"), U(t1, "°C"), U(t2, "°C")),
+        cer: [{ l: sb("p", "2"), u: "kPa", v: p2, p: 2 }, { l: `Δ${q("pg")}`, u: "kPa", v: p2 - p1, p: 2 }], pct: 4,
+        rez: { seDa: [`${sb("p", "1")} = ${U(p1, "kPa")}`, `${sb("t", "1")} = ${U(t1, "°C")}`, `${sb("t", "2")} = ${U(t2, "°C")}`, `${q("Vg")} = const`], si: [`${sb("T", "1")} = ${U(T1, "K")}`, `${sb("T", "2")} = ${U(T2, "K")}`],
+          pasi: [`${fr(sb("p", "1"), sb("T", "1"))} = ${fr(sb("p", "2"), sb("T", "2"))} &nbsp;⇒&nbsp; ${sb("p", "2")} = ${fr(`${sb("p", "1")}${sb("T", "2")}`, sb("T", "1"))}; &nbsp; ${sb("p", "2")} = ${fr(`${p1} × ${T2}`, T1)} ≈ ${U(p2, "kPa", 1)}`, `Δ${q("pg")} = ${sb("p", "2")} − ${sb("p", "1")} ≈ ${U(p2 - p1, "kPa", 1)}`],
+          r: `${sb("p", "2")} ≈ ${U(p2, "kPa", 1)}; Δ${q("pg")} ≈ ${U(p2 - p1, "kPa", 1)}` } };
     }
   ];
-  amesteca(G).slice(0, 4).forEach((g) => { const x = g(); x.cer.forEach((c) => { if (c.u) c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });
+  const GR = [
+    () => {                                             // formula lui Clausius cu densitatea (profilul real)
+      const pk = alege([100, 120, 150, 200]), rho = alege([0.09, 0.18, 1.2, 1.4, 1.8]), v = Math.sqrt(3 * pk * 1000 / rho);
+      return { text: X.clausius(U(pk, "kPa"), U(rho, "kg/m³")),
+        cer: [{ l: q("vT"), u: "m/s", v, p: 4 }], pct: 4,
+        rez: { seDa: [`${q("pg")} = ${U(pk, "kPa")}`, `${q("rhoG")} = ${U(rho, "kg/m³")}`], si: [`${q("pg")} = ${SC(pk * 1000, "Pa")}`],
+          pasi: [`${q("pg")} = ${fr("1", "3")}${q("rhoG")}${q("vT")}<sup>2</sup> &nbsp;⇒&nbsp; ${q("vT")} = √(${fr(`3${q("pg")}`, q("rhoG"))}); &nbsp; ${q("vT")} = √(${fr(`3 × ${SC(pk * 1000, "")}`, nb(rho))}) ≈ ${U(v, "m/s", 0)}`],
+          r: `${q("vT")} ≈ ${U(v, "m/s", 0)}` } };
+    }
+  ];
+  [G0, ...amesteca(real ? G.concat(GR) : G).slice(0, 3)].forEach((g) => { const x = g(); x.cer.forEach((c) => { if (c.u) c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });
   return itemi;
 }
 function genereazaExersare3() {

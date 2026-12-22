@@ -29,16 +29,25 @@ window.MANUAL = {
         { id: "c1-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 42, profil: "real" },
         { id: "c1-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 43, profil: "uman" }
       ] },
-    { nr: "II", id: "c2", titlu: "Bazele termodinamicii", gata: false,
+    { nr: "II", id: "c2", titlu: "Bazele termodinamicii", gata: true,
       teme: [
-        { nr: "2.1", titlu: "Energia internă a gazului ideal", p: 47 },
-        { nr: "2.2", titlu: "Lucrul gazului în procesele termodinamice", p: 50 },
-        { nr: "2.3", titlu: "Cantitatea de căldură. Coeficienții calorici", p: 54 },
-        { nr: "2.4", titlu: "Principiul întâi al termodinamicii și aplicarea lui la diferite procese", p: 57 },
-        { nr: "2.5", titlu: "Calorimetria. Ecuația calorimetrică", p: 65, real: true },
-        { nr: "2.6", titlu: "Motoare termice. Randamentul", p: 70 },
-        { nr: "2.7", titlu: "Ciclul Carnot. Valoarea maximă a randamentului", p: 75 },
-        { nr: "2.8", titlu: "Mașinile termice și protecția mediului", p: 78 }
+        { id: "2-1", nr: "2.1", titlu: "Energia internă a gazului ideal", p: 47 },
+        { id: "2-2", nr: "2.2", titlu: "Lucrul gazului în procesele termodinamice", p: 50 },
+        { id: "2-3", nr: "2.3", titlu: "Cantitatea de căldură. Coeficienții calorici", p: 54 },
+        { id: "2-4", nr: "2.4", titlu: "Principiul întâi al termodinamicii și aplicarea lui la diferite procese", p: 57 },
+        { id: "2-5", nr: "2.5", titlu: "Calorimetria. Ecuația calorimetrică", p: 65, real: true },
+        { id: "2-6", nr: "2.6", titlu: "Motoare termice. Randamentul", p: 70 },
+        { id: "2-7", nr: "2.7", titlu: "Ciclul Carnot. Valoarea maximă a randamentului", p: 75 },
+        { id: "2-8", nr: "2.8", titlu: "Mașinile termice și protecția mediului", p: 78 },
+        { id: "2-9", nr: "2.9", titlu: "Ecuația lui Poisson pentru transformarea adiabatică", p: 83, ext: true },
+        { id: "2-10", nr: "2.10", titlu: "Mașini frigorifice", p: 84, ext: true },
+        { id: "2-11", nr: "2.11", titlu: "Principiul al doilea al termodinamicii", p: 86, ext: true }
+      ],
+      extra: [
+        { id: "c2-lab1", titlu: "Lucrare de laborator. Determinarea căldurii latente specifice de topire a gheții", p: 69, profil: "real" },
+        { id: "c2-rezumat", titlu: "Rezumatul capitolului II" },
+        { id: "c2-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 81, profil: "real" },
+        { id: "c2-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 82, profil: "uman" }
       ] },
     { nr: "III", id: "c3", titlu: "Lichide și solide. Transformări de fază", gata: false, real: true,
       teme: [

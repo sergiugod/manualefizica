@@ -109,7 +109,7 @@ function porneste(el, nume, extra) {      // pornește o simulare din sims.js
 /* ---------- Culori și desene pe capitole ---------- */
 const CAP = {
   c1: { k: "#d97706", g: "linear-gradient(140deg,#f59e0b,#d97706)", arta: ["sistem", "brown", "molecule", "presiune", "temperatura", "viteze", "izoprocese", "grafice"], extra: ["lab", "lab", "lab", "rezumat", "evaluare", "evaluare"] },
-  c2: { k: "#f06d1a", g: "linear-gradient(140deg,#f59e0b,#f06d1a)", arta: ["rezumat"], extra: ["rezumat", "evaluare"] },
+  c2: { k: "#f06d1a", g: "linear-gradient(140deg,#f59e0b,#f06d1a)", arta: ["energie", "lucru", "caldura", "principiu", "calorimetru", "motor", "carnot", "mediu", "poisson", "frigider", "principiu2"], extra: ["lab", "rezumat", "evaluare", "evaluare"] },
   c3: { k: "#0d9488", g: "linear-gradient(140deg,#22c55e,#0d9488)", arta: ["rezumat"], extra: ["rezumat", "evaluare"] },
   c4: { k: "#1d5fd0", g: "linear-gradient(140deg,#16b0d4,#1d5fd0)", arta: ["coulomb", "campe", "potential", "conductor", "dielectric", "condensator", "energiec", "echipot", "sferac", "particula"], extra: ["lab", "rezumat", "evaluare", "evaluare"] },
   c5: { k: "#16a34a", g: "linear-gradient(140deg,#22c55e,#16a34a)", arta: ["curent", "ohm", "multimetru", "kirchhoff", "sunt", "precizie"], extra: ["rezumat", "evaluare"] },
@@ -814,6 +814,44 @@ const EX_RO = {
     clausius: (p, rho) => `Densitatea unui gaz este de ${rho}, iar presiunea lui este de ${p}. Determină viteza termică a moleculelor.`,
     pasM: "Masa unui gram de gaz:"
   },
+  C2: {
+    COMP: [
+      ["Suma energiilor cinetice ale moleculelor și a energiilor lor potențiale de interacțiune se numește energie ___ .", ["internă", "interna"]],
+      ["La destinderea gazului lucrul efectuat de gaz este ___ .", ["pozitiv"]],
+      ["Energia transmisă unui corp prin schimb de căldură se numește cantitate de ___ .", ["căldură", "caldura"]],
+      ["În transformarea izocoră a gazului ideal lucrul gazului este egal cu ___ .", ["zero", "0"]],
+      ["În transformarea izotermă a gazului ideal variația energiei interne este egală cu ___ .", ["zero", "0"]],
+      ["Partea motorului termic de la care corpul de lucru primește căldură se numește ___ .", ["încălzitor", "incalzitor", "încălzitorul", "incalzitorul"]],
+      ["Partea motorului termic căreia corpul de lucru îi cedează căldură se numește ___ .", ["răcitor", "racitor", "răcitorul", "racitorul"]],
+      ["Ciclul Carnot este format din două izoterme și două ___ .", ["adiabate"]],
+      ["Transformarea în care sistemul nu face schimb de căldură cu mediul se numește ___ .", ["adiabatică", "adiabatica"], true],
+      ["Aparatul cu care se măsoară căldurile specifice se numește ___ .", ["calorimetru", "calorimetrul"], true]
+    ],
+    AF: [
+      ["Energia internă a gazului ideal monoatomic depinde numai de temperatura lui.", true],
+      ["Variația energiei interne depinde de drumul pe care sistemul trece dintr-o stare în alta.", false],
+      ["Lucrul efectuat de gaz depinde de drumul pe care gazul trece dintr-o stare în alta.", true],
+      ["La comprimarea gazului lucrul efectuat de gaz este pozitiv.", false],
+      ["Căldura molară a gazului ideal la presiune constantă este mai mare decât cea la volum constant.", true],
+      ["Randamentul unui motor termic poate fi egal cu 100 %.", false],
+      ["Randamentul motorului ideal Carnot depinde numai de temperaturile încălzitorului și răcitorului.", true],
+      ["Un motor termic poate funcționa fără răcitor.", false],
+      ["Arderea combustibililor intensifică efectul de seră.", true],
+      ["La comprimarea adiabatică temperatura gazului scade.", false, true],
+      ["La solidificare corpul cedează căldură.", true, true]
+    ],
+    UNIT: { Ui: "Energia internă", cs: "Căldura specifică", CM: "Căldura molară", Cc: "Capacitatea calorică", lamT: "Căldura latentă specifică de topire", T1t: "Temperatura încălzitorului", pg: "Presiunea gazului", Vg: "Volumul gazului" },
+    subst: { apa: "apă", al: "aluminiu", fe: "fier", cu: "cupru" },
+    energie: (nu, t, dT) => `Un vas conține ${nu} de gaz ideal monoatomic la temperatura de ${t}. Determină energia internă a gazului și variația ei la încălzirea gazului cu ${dT}.`,
+    izobar: (nu, dT) => `${nu} de gaz ideal monoatomic se încălzesc izobar cu ${dT}. Determină lucrul efectuat de gaz și căldura primită.`,
+    lucru: (p, dV, dU) => `La presiunea constantă de ${p} volumul unui gaz crește cu ${dV}, iar energia lui internă crește cu ${dU}. Determină lucrul gazului și căldura primită.`,
+    motor: (Q1, Q2) => `Într-un ciclu un motor termic primește de la încălzitor ${Q1} și cedează răcitorului ${Q2}. Determină lucrul pe ciclu și randamentul motorului.`,
+    carnot: (t1, t2, Q1) => `Un motor ideal are încălzitorul la ${t1} și răcitorul la ${t2}. Într-un ciclu primește de la încălzitor ${Q1}. Determină randamentul motorului și lucrul pe ciclu.`,
+    incalzire: (s, m, t1, t2, c, P) => `Un corp din ${s} cu masa de ${m} (c = ${c}) se încălzește de la ${t1} la ${t2} cu un încălzitor cu puterea de ${P}. Determină căldura primită de corp și timpul încălzirii (pierderile se neglijează).`,
+    combustibil: (m, q, e) => `Un motor cu randamentul de ${e} a consumat ${m} de benzină (q = ${q}). Determină căldura degajată la arderea benzinei și lucrul util efectuat de motor.`,
+    amestec: (m1, t1, m2, t2) => `Într-un calorimetru se amestecă ${m1} de apă la ${t1} cu ${m2} de apă la ${t2}. Determină temperatura amestecului și căldura primită de apa rece (capacitatea calorică a calorimetrului se neglijează).`,
+    adiabatic: (nu, L) => `${nu} de gaz ideal monoatomic se destind adiabatic și efectuează un lucru de ${L}. Determină variația energiei interne și variația temperaturii gazului.`
+  },
   /* Clasa a XI-a, capitolul IV */
   C4: {
     COMP: [
@@ -974,6 +1012,7 @@ function genereazaExersare(h) {
   if (capPag(h).id === "c4") return genereazaExersare4();
   if (capPag(h).id === "c3") return genereazaExersare3();
   if (capPag(h).id === "c1") return genereazaExersare1();
+  if (capPag(h).id === "c2") return genereazaExersare2();
   const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8);
   const UNIT = [["F", "N"], ["gam", "N·m²/kg²"], ["Gam", "N/kg"], ["q", "C"], ["kc", "N·m²/C²"], ["E", "N/C"], ["B", "T"], ["mu0", "N/A²"]].map(([k, u]) => [`${EX.UNIT[k]} ${q(k)}`, un(u)]);
   const itemi = [];
@@ -1371,6 +1410,95 @@ function genereazaExersare1() {
         rez: { seDa: [`${q("pg")} = ${U(pk, "kPa")}`, `${q("rhoG")} = ${U(rho, "kg/m³")}`], si: [`${q("pg")} = ${SC(pk * 1000, "Pa")}`],
           pasi: [`${q("pg")} = ${fr("1", "3")}${q("rhoG")}${q("vT")}<sup>2</sup> &nbsp;⇒&nbsp; ${q("vT")} = √(${fr(`3${q("pg")}`, q("rhoG"))}); &nbsp; ${q("vT")} = √(${fr(`3 × ${SC(pk * 1000, "")}`, nb(rho))}) ≈ ${U(v, "m/s", 0)}`],
           r: `${q("vT")} ≈ ${U(v, "m/s", 0)}` } };
+    }
+  ];
+  [G0, ...amesteca(real ? G.concat(GR) : G).slice(0, 3)].forEach((g) => { const x = g(); x.cer.forEach((c) => { if (c.u) c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });
+  return itemi;
+}
+function genereazaExersare2() {
+  const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8), X = EX.C2, real = PROFIL === "real";
+  const ok = (e) => real || !e[2], Rg = 8.31;
+  const UNIT = [["Ui", "J"], ["cs", "J/(kg·K)"], ["CM", "J/(mol·K)"], ["Cc", "J/K"], ["lamT", "J/kg"], ["T1t", "K"], ["pg", "Pa"], ["Vg", "m³"]].map(([k, u]) => [`${X.UNIT[k]} ${q(k)}`, un(u)]);
+  const RGh = `8,31&nbsp;${un("J/(mol·K)")}`;
+  const itemi = [];
+  itemi.push({ id: id(), pct: 3, tip: "multicomp", text: EX.tComp, rand: amesteca(X.COMP.filter(ok)).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const u4 = amesteca(UNIT).slice(0, 4), dr = amesteca(u4.map((x) => x[1]));
+  itemi.push({ id: id(), pct: 4, tip: "pot", text: EX.tPot, st: u4.map((x) => x[0]), dr, c: u4.map((x) => dr.indexOf(x[1])) });
+  itemi.push({ id: id(), pct: 3, tip: "multiaf", text: EX.tAf, rand: amesteca(X.AF.filter(ok)).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const G0 = () => {                                    // energia internă a gazului ideal monoatomic
+    const nu = alege([1, 2, 3, 4, 5]), t = alege([-23, 0, 27, 127]), T = t + 273, dT = alege([20, 50, 100]), Uv = 1.5 * nu * Rg * T, dU = 1.5 * nu * Rg * dT;
+    return { text: X.energie(U(nu, "mol"), U(t, "°C"), U(dT, "K")),
+      cer: [{ l: q("Ui"), u: "J", v: Uv, p: 1.5 }, { l: `Δ${q("Ui")}`, u: "J", v: dU, p: 1.5 }], pct: 3,
+      rez: { seDa: [`${q("niu")} = ${U(nu, "mol")}`, `${q("tg")} = ${U(t, "°C")}`, `Δ${q("Tk")} = ${U(dT, "K")}`, `${q("Rg")} = ${RGh}`], si: [`${q("Tk")} = ${U(T, "K")}`],
+        pasi: [`${q("Ui")} = ${fr("3", "2")}${q("niu")}${q("Rg")}${q("Tk")}; &nbsp; ${q("Ui")} = 1,5 × ${nu} × 8,31 × ${T} ≈ ${U(Uv, "J", 0)}`, `Δ${q("Ui")} = ${fr("3", "2")}${q("niu")}${q("Rg")}Δ${q("Tk")}; &nbsp; Δ${q("Ui")} = 1,5 × ${nu} × 8,31 × ${dT} ≈ ${U(dU, "J", 0)}`],
+        r: `${q("Ui")} ≈ ${U(Uv, "J", 0)}; Δ${q("Ui")} ≈ ${U(dU, "J", 0)}` } };
+  };
+  const G = [
+    () => {                                             // încălzirea izobară a gazului monoatomic
+      const nu = alege([1, 2, 3, 4]), dT = alege([25, 50, 80, 100]), L = nu * Rg * dT, Q = 2.5 * L;
+      return { text: X.izobar(U(nu, "mol"), U(dT, "K")),
+        cer: [{ l: q("Lgz"), u: "J", v: L, p: 2 }, { l: q("Qc"), u: "J", v: Q, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("niu")} = ${U(nu, "mol")}`, `Δ${q("Tk")} = ${U(dT, "K")}`, `${q("pg")} = const`], si: [EX.siOk],
+          pasi: [`${q("Lgz")} = ${q("pg")}Δ${q("Vg")} = ${q("niu")}${q("Rg")}Δ${q("Tk")}; &nbsp; ${q("Lgz")} = ${nu} × 8,31 × ${dT} ≈ ${U(L, "J", 1)}`, `Δ${q("Ui")} = ${fr("3", "2")}${q("niu")}${q("Rg")}Δ${q("Tk")} ≈ ${U(1.5 * L, "J", 1)}; &nbsp; ${q("Qc")} = Δ${q("Ui")} + ${q("Lgz")} ≈ ${U(Q, "J", 1)}`],
+          r: `${q("Lgz")} ≈ ${U(L, "J", 1)}; ${q("Qc")} ≈ ${U(Q, "J", 1)}` } };
+    },
+    () => {                                             // principiul întâi la presiune constantă
+      const pk = alege([50, 100, 150, 200]), dVL = alege([2, 3, 4, 5, 6]), dU = alege([300, 500, 800, 1200]), L = pk * dVL, Q = dU + L;
+      return { text: X.lucru(U(pk, "kPa"), U(dVL, "L"), U(dU, "J")),
+        cer: [{ l: q("Lgz"), u: "J", v: L, p: 2 }, { l: q("Qc"), u: "J", v: Q, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("pg")} = ${U(pk, "kPa")}`, `Δ${q("Vg")} = ${U(dVL, "L")}`, `Δ${q("Ui")} = ${U(dU, "J")}`], si: [`${q("pg")} = ${SC(pk * 1000, "Pa")}`, `Δ${q("Vg")} = ${SC(dVL / 1000, "m³")}`],
+          pasi: [`${q("Lgz")} = ${q("pg")}Δ${q("Vg")}; &nbsp; ${q("Lgz")} = ${SC(pk * 1000, "")} × ${SC(dVL / 1000, "")} = ${U(L, "J", 0)}`, `${q("Qc")} = Δ${q("Ui")} + ${q("Lgz")}; &nbsp; ${q("Qc")} = ${dU} + ${L} = ${U(Q, "J", 0)}`],
+          r: `${q("Lgz")} = ${U(L, "J", 0)}; ${q("Qc")} = ${U(Q, "J", 0)}` } };
+    },
+    () => {                                             // randamentul motorului termic
+      const Q1 = alege([2, 4, 5, 8, 10]), e = alege([0.2, 0.25, 0.3, 0.4]), L = Q1 * e, Q2 = Q1 - L;
+      return { text: X.motor(U(Q1, "kJ"), U(Q2, "kJ")),
+        cer: [{ l: q("Lgz"), u: "kJ", v: L, p: 2 }, { l: q("etm"), u: "%", v: e * 100, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("Q1t")} = ${U(Q1, "kJ")}`, `${q("Q2t")} = ${U(Q2, "kJ")}`], si: [EX.siOk],
+          pasi: [`${q("Lgz")} = ${q("Q1t")} − ${q("Q2t")} = ${U(L, "kJ", 2)}`, `${q("etm")} = ${fr(q("Lgz"), q("Q1t"))}; &nbsp; ${q("etm")} = ${fr(nb(L, 2), Q1)} = ${nb(e, 2)} = ${nb(e * 100, 0)}&nbsp;%`],
+          r: `${q("Lgz")} = ${U(L, "kJ", 2)}; ${q("etm")} = ${nb(e * 100, 0)}&nbsp;%` } };
+    },
+    () => {                                             // motorul ideal Carnot
+      const t1 = alege([227, 327, 427, 527]), t2 = alege([7, 27, 47]), T1 = t1 + 273, T2 = t2 + 273, Q1 = alege([2, 5, 8, 10]), e = 1 - T2 / T1, L = e * Q1;
+      return { text: X.carnot(U(t1, "°C"), U(t2, "°C"), U(Q1, "kJ")),
+        cer: [{ l: q("etm"), u: "%", v: e * 100, p: 2 }, { l: q("Lgz"), u: "kJ", v: L, p: 2 }], pct: 4,
+        rez: { seDa: [`${sb("t", "1")} = ${U(t1, "°C")}`, `${sb("t", "2")} = ${U(t2, "°C")}`, `${q("Q1t")} = ${U(Q1, "kJ")}`], si: [`${q("T1t")} = ${U(T1, "K")}`, `${q("T2t")} = ${U(T2, "K")}`],
+          pasi: [`${q("etm")} = 1 − ${fr(q("T2t"), q("T1t"))}; &nbsp; ${q("etm")} = 1 − ${fr(T2, T1)} ≈ ${nb(e, 3)} ≈ ${nb(e * 100, 1)}&nbsp;%`, `${q("Lgz")} = ${q("etm")}${q("Q1t")}; &nbsp; ${q("Lgz")} ≈ ${nb(e, 3)} × ${Q1} ≈ ${U(L, "kJ", 2)}`],
+          r: `${q("etm")} ≈ ${nb(e * 100, 1)}&nbsp;%; ${q("Lgz")} ≈ ${U(L, "kJ", 2)}` } };
+    },
+    () => {                                             // încălzirea unui corp
+      const [s, c] = alege([["apa", 4200], ["al", 920], ["fe", 460], ["cu", 380]]), m = alege([0.5, 1, 2]), t1 = alege([10, 15, 20]), t2 = alege([60, 80, 100]), P = alege([500, 1000, 2000]), Q = m * c * (t2 - t1), tau = Q / P;
+      return { text: X.incalzire(X.subst[s], U(m, "kg"), U(t1, "°C"), U(t2, "°C"), U(c, "J/(kg·K)"), U(P, "W")),
+        cer: [{ l: q("Qc"), u: "kJ", v: Q / 1000, p: 2 }, { l: "τ", u: "s", v: tau, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("m")} = ${U(m, "kg")}`, `${q("cs")} = ${U(c, "J/(kg·K)")}`, `${sb("t", "1")} = ${U(t1, "°C")}; ${sb("t", "2")} = ${U(t2, "°C")}`, `<i>P</i> = ${U(P, "W")}`], si: [`Δ${q("Tk")} = ${U(t2 - t1, "K")}`],
+          pasi: [`${q("Qc")} = ${q("m")}${q("cs")}Δ${q("Tk")}; &nbsp; ${q("Qc")} = ${nb(m)} × ${c} × ${t2 - t1} = ${U(Q, "J", 0)}`, `τ = ${fr(q("Qc"), "<i>P</i>")}; &nbsp; τ = ${fr(nb(Q, 0), P)} ≈ ${U(tau, "s", 1)}`],
+          r: `${q("Qc")} = ${U(Q / 1000, "kJ", 2)}; τ ≈ ${U(tau, "s", 1)}` } };
+    },
+    () => {                                             // arderea combustibilului
+      const m = alege([1, 2, 5, 10]), e = alege([0.2, 0.25, 0.3]), Q1 = m * 46, L = e * Q1;
+      return { text: X.combustibil(U(m, "kg"), U(46, "MJ/kg"), `${nb(e * 100, 0)}&nbsp;%`),
+        cer: [{ l: q("Q1t"), u: "MJ", v: Q1, p: 2 }, { l: q("Lgz"), u: "MJ", v: L, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("m")} = ${U(m, "kg")}`, `${q("qcb")} = ${U(46, "MJ/kg")}`, `${q("etm")} = ${nb(e * 100, 0)}&nbsp;%`], si: [`${q("etm")} = ${nb(e, 2)}`],
+          pasi: [`${q("Q1t")} = ${q("m")}${q("qcb")}; &nbsp; ${q("Q1t")} = ${m} × 46 = ${U(Q1, "MJ", 0)}`, `${q("Lgz")} = ${q("etm")}${q("Q1t")}; &nbsp; ${q("Lgz")} = ${nb(e, 2)} × ${Q1} = ${U(L, "MJ", 1)}`],
+          r: `${q("Q1t")} = ${U(Q1, "MJ", 0)}; ${q("Lgz")} = ${U(L, "MJ", 1)}` } };
+    }
+  ];
+  const GR = [
+    () => {                                             // amestecul a două porțiuni de apă (profilul real)
+      const m1 = alege([0.2, 0.3, 0.4, 0.5]), t1 = alege([10, 15, 20]), m2 = alege([0.1, 0.2, 0.3]), t2 = alege([60, 70, 80, 90]), th = (m1 * t1 + m2 * t2) / (m1 + m2), Qp = m1 * 4200 * (th - t1);
+      return { text: X.amestec(U(m1, "kg"), U(t1, "°C"), U(m2, "kg"), U(t2, "°C")),
+        cer: [{ l: q("th"), u: "°C", v: th, p: 2 }, { l: q("Qc"), u: "kJ", v: Qp / 1000, p: 2 }], pct: 4,
+        rez: { seDa: [`${sb("m", "1")} = ${U(m1, "kg")}; ${sb("t", "1")} = ${U(t1, "°C")}`, `${sb("m", "2")} = ${U(m2, "kg")}; ${sb("t", "2")} = ${U(t2, "°C")}`, `${q("cs")} = ${U(4200, "J/(kg·K)")}`], si: [EX.siOk],
+          pasi: [`${sb("m", "1")}${q("cs")}(${q("th")} − ${sb("t", "1")}) = ${sb("m", "2")}${q("cs")}(${sb("t", "2")} − ${q("th")}) &nbsp;⇒&nbsp; ${q("th")} = ${fr(`${sb("m", "1")}${sb("t", "1")} + ${sb("m", "2")}${sb("t", "2")}`, `${sb("m", "1")} + ${sb("m", "2")}`)} ≈ ${U(th, "°C", 1)}`, `${q("Qc")} = ${sb("m", "1")}${q("cs")}(${q("th")} − ${sb("t", "1")}) ≈ ${U(Qp / 1000, "kJ", 2)}`],
+          r: `${q("th")} ≈ ${U(th, "°C", 1)}; ${q("Qc")} ≈ ${U(Qp / 1000, "kJ", 2)}` } };
+    },
+    () => {                                             // destinderea adiabatică (profilul real)
+      const nu = alege([1, 2, 4, 5]), L = alege([500, 1000, 2000, 3000]), dU = -L, dT = dU / (1.5 * nu * Rg);
+      return { text: X.adiabatic(U(nu, "mol"), U(L, "J")),
+        cer: [{ l: `Δ${q("Ui")}`, u: "J", v: dU, p: 2 }, { l: `Δ${q("Tk")}`, u: "K", v: dT, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("niu")} = ${U(nu, "mol")}`, `${q("Lgz")} = ${U(L, "J")}`, `${q("Qc")} = 0`], si: [EX.siOk],
+          pasi: [`${q("Qc")} = Δ${q("Ui")} + ${q("Lgz")} = 0 &nbsp;⇒&nbsp; Δ${q("Ui")} = −${q("Lgz")} = ${U(dU, "J", 0)}`, `Δ${q("Tk")} = ${fr(`2Δ${q("Ui")}`, `3${q("niu")}${q("Rg")}`)}; &nbsp; Δ${q("Tk")} = ${fr(`2 × (${dU})`, `3 × ${nu} × 8,31`)} ≈ ${U(dT, "K", 1)}`],
+          r: `Δ${q("Ui")} = ${U(dU, "J", 0)}; Δ${q("Tk")} ≈ ${U(dT, "K", 1)}` } };
     }
   ];
   [G0, ...amesteca(real ? G.concat(GR) : G).slice(0, 3)].forEach((g) => { const x = g(); x.cer.forEach((c) => { if (c.u) c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });

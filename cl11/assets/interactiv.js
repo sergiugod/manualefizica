@@ -150,6 +150,27 @@ const Q = IX.Q = {
   r0m:  { s: sb("r", "0"), n: "distanța de echilibru dintre molecule", un: "metru", u: "m", d: "distanța la care forțele de atracție și de respingere dintre două molecule se echilibrează; este de ordinul 10⁻¹⁰ m" },
   Fm:   { s: it("F"), n: "forța intermoleculară", un: "newton", u: "N", d: "rezultanta forțelor de atracție și de respingere dintre două molecule" },
   Epm:  { s: sb("E", "p"), n: "energia potențială de interacțiune a moleculelor", un: "joule", u: "J", d: "este minimă la distanța de echilibru r₀ și tinde la zero la distanțe mari" },
+  /* Capitolul II: bazele termodinamicii */
+  Ui:   { s: it("U"), n: "energia internă", un: "joule", u: "J", d: "suma energiilor cinetice ale moleculelor și a energiilor lor potențiale de interacțiune; pentru gazul ideal monoatomic U = 3νRT/2" },
+  Lgz:  { s: it("L"), n: "lucrul efectuat de gaz", un: "joule", u: "J", d: "la presiune constantă L = pΔV; este pozitiv la destindere și negativ la comprimare" },
+  Lpr:  { s: "<i>L</i>′", n: "lucrul forțelor exterioare", un: "joule", u: "J", d: "lucrul efectuat asupra gazului de corpurile exterioare: L′ = −L" },
+  Qc:   { s: it("Q"), n: "cantitatea de căldură", un: "joule", u: "J", d: "energia transmisă prin schimb de căldură, fără efectuarea de lucru; este pozitivă când corpul primește căldură" },
+  cs:   { s: it("c"), n: "căldura specifică", un: "joule pe kilogram-kelvin", u: "J/(kg·K)", d: "căldura necesară pentru a încălzi 1 kg de substanță cu 1 K; pentru apă c ≈ 4200 J/(kg·K)" },
+  CM:   { s: sb("C", "M"), n: "căldura molară", un: "joule pe mol-kelvin", u: "J/(mol·K)", d: "căldura necesară pentru a încălzi 1 mol de substanță cu 1 K: C_M = cM" },
+  CMV:  { s: sb("C", "MV"), n: "căldura molară la volum constant", un: "joule pe mol-kelvin", u: "J/(mol·K)", d: "pentru gazul ideal monoatomic C_MV = 3R/2 ≈ 12,5 J/(mol·K)" },
+  CMp:  { s: sb("C", "Mp"), n: "căldura molară la presiune constantă", un: "joule pe mol-kelvin", u: "J/(mol·K)", d: "C_Mp = C_MV + R (relația lui Mayer); pentru gazul monoatomic C_Mp = 5R/2" },
+  Cc:   { s: it("C"), n: "capacitatea calorică", un: "joule pe kelvin", u: "J/K", d: "căldura necesară pentru a încălzi corpul cu 1 K: C = mc" },
+  lamT: { s: sb("λ", "t"), n: "căldura latentă specifică de topire", un: "joule pe kilogram", u: "J/kg", d: "căldura necesară pentru a topi 1 kg de substanță la temperatura de topire; pentru gheață λt ≈ 334 kJ/kg" },
+  lamV: { s: sb("λ", "v"), n: "căldura latentă specifică de vaporizare", un: "joule pe kilogram", u: "J/kg", d: "căldura necesară pentru a vaporiza 1 kg de lichid la temperatura de fierbere; pentru apă λv ≈ 2,26 MJ/kg" },
+  th:   { s: it("θ"), n: "temperatura amestecului", un: "grad Celsius", u: "°C", d: "temperatura comună a corpurilor din calorimetru după stabilirea echilibrului termic" },
+  etm:  { s: it("η"), n: "randamentul motorului termic", un: "mărime adimensională", u: "–", d: "raportul dintre lucrul efectuat într-un ciclu și căldura primită de la încălzitor: η = L/Q₁ < 1" },
+  Q1t:  { s: sb("Q", "1"), n: "căldura primită de la încălzitor", un: "joule", u: "J", d: "căldura pe care corpul de lucru o primește într-un ciclu de la încălzitor" },
+  Q2t:  { s: sb("Q", "2"), n: "căldura cedată răcitorului", un: "joule", u: "J", d: "valoarea absolută a căldurii pe care corpul de lucru o cedează răcitorului într-un ciclu" },
+  T1t:  { s: sb("T", "1"), n: "temperatura încălzitorului", un: "kelvin", u: "K", d: "temperatura absolută a sursei calde" },
+  T2t:  { s: sb("T", "2"), n: "temperatura răcitorului", un: "kelvin", u: "K", d: "temperatura absolută a sursei reci; de obicei temperatura mediului" },
+  qcb:  { s: it("q"), n: "puterea calorică a combustibilului", un: "joule pe kilogram", u: "J/kg", d: "căldura degajată la arderea completă a 1 kg de combustibil; benzina: 46 MJ/kg" },
+  gad:  { s: it("γ"), n: "indicele adiabatic", un: "mărime adimensională", u: "–", d: "γ = C_Mp/C_MV; pentru gazul monoatomic γ = 5/3, pentru cel biatomic γ ≈ 1,4" },
+  epf:  { s: it("ε"), n: "coeficientul frigorific", un: "mărime adimensională", u: "–", d: "raportul dintre căldura preluată de la corpul rece și lucrul forțelor exterioare: ε = Q₂/L′" },
   /* Capitolul III: unde electromagnetice și fizica nucleului */
   lam:  { s: it("λ"), n: "lungimea de undă", un: "metru", u: "m", d: "distanța pe care se propagă unda într-o perioadă; distanța dintre două maxime vecine ale undei" },
   nu:   { s: it("ν"), n: "frecvența oscilațiilor", un: "hertz", u: "Hz", d: "numărul de oscilații într-o secundă: ν = 1/T; 1 MHz = 10⁶ Hz" },
@@ -1079,5 +1100,172 @@ F.t1ciclu = () => {
   <g data-k="pv">${sg(b1, b2, "st4")}<path class="st5" style="fill:none;stroke-width:3" d="${hip(600, b3[0], b2[0])}"/>${sg(b3, b4, "st4")}<path class="st5" style="fill:none;stroke-width:3" d="${hip(300, b4[0], b1[0])}"/>
     ${sag(600, 215, 205)}${sag(300, 150, 160)}${et(b1, "1", 10, 18)}${et(b2, "2", 10, 6)}${et(b3, "3", 8, -10)}${et(b4, "4", -22, -8)}</g></svg>`;
 };
+
+
+/* ===================== Capitolul II: bazele termodinamicii ===================== */
+const gaz2 = (x0, y0, x1, y1, n = 10, sd = 7) => { let s = "", r = sd; for (let i = 0; i < n; i++) { r = (r * 9301 + 49297) % 233280; const x = x0 + 10 + (r / 233280) * (x1 - x0 - 20); r = (r * 9301 + 49297) % 233280; const y = y0 + 10 + (r / 233280) * (y1 - y0 - 20); s += mol1(x.toFixed(0), y.toFixed(0), 6); } return s; };
+const hip2 = (x0, y0, k, xa, xb, ymin = 24) => curba1((x) => { const y = y0 - k / (x - x0); return y < ymin ? null : y; }, xa, xb, 2);
+const adi2 = (x0, y0, V1, p1, xa, xb, g = 5 / 3, ymin = 24) => curba1((x) => { const y = y0 - p1 * Math.pow(V1 / (x - x0), g); return y < ymin ? null : y; }, xa, xb, 2);
+
+/* 2.1 Două drumuri între aceleași stări */
+F.t2stari = () => {
+  const x0 = 80, y0 = 250;
+  return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Gazul trece din starea 1 în starea 2 pe două drumuri diferite; stările se află pe izotermele T1 și T2, deci variația energiei interne este aceeași">${def("sa")}
+  ${axe6("sa", x0, y0, 690, 22, "V", "p")}
+  <path class="st2 dash" style="fill:none" d="${hip2(x0, y0, 5500, 105, 680)}"/><path class="st2 dash" style="fill:none" d="${hip2(x0, y0, 70400, 400, 680)}"/>
+  <text class="tx it" x="662" y="232">${si("T", "1", "")}</text><text class="tx it" x="662" y="127">${si("T", "2", "")}</text>
+  <g data-k="a"><path class="st5" style="fill:none;stroke-width:3" d="M190 200 Q 230 60 512 88" marker-end="url(#sar)"/><text class="tx it c5" x="246" y="96">a</text></g>
+  <g data-k="b"><path class="st4" style="fill:none;stroke-width:3" d="M190 200 Q 480 235 516 98" marker-end="url(#sab)"/><text class="tx it c4" x="420" y="230">b</text></g>
+  <g data-k="s1">${pct1(190, 200)}<text class="tx" x="204" y="236">1</text></g>
+  <g data-k="s2">${pct1(520, 90)}<text class="tx" x="530" y="122">2</text></g></svg>`;
+};
+
+/* 2.2 Lucrul gazului la ridicarea pistonului */
+F.t2piston = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Gazul din cilindru ridică pistonul cu Δh; în graficul p(V) lucrul este aria dreptunghiului de sub izobară">${def("pi")}
+  <g data-k="g"><path class="fl-w" d="M120 40 L120 250 L320 250 L320 40" style="fill:none"/><path class="st1" style="fill:none;stroke-width:3" d="M120 40 L120 250 L320 250 L320 40"/>
+    <rect x="122" y="112" width="196" height="136" fill="#7cc4f0" opacity=".35"/>${gaz2(122, 112, 318, 248, 11, 3)}</g>
+  <rect x="122" y="70" width="196" height="16" rx="3" fill="none" class="st2 dash"/>
+  <rect x="122" y="96" width="196" height="16" rx="3" fill="#64748b"/>
+  <g data-k="f">${fv("pi", "r", 220, 96, 220, 34)}<text class="tx it c5" x="236" y="72">F</text></g>
+  <g data-k="dh"><line class="st1" x1="334" y1="78" x2="334" y2="104"/><line class="st1" x1="328" y1="78" x2="340" y2="78"/><line class="st1" x1="328" y1="104" x2="340" y2="104"/><text class="tx" x="344" y="96">Δh</text></g>
+  ${axe6("pi", 440, 250, 700, 26, "V", "p")}
+  <g data-k="gr"><rect x="500" y="130" width="140" height="120" fill="#f59e0b" opacity=".35"/><line class="st5" style="stroke-width:3" x1="500" y1="130" x2="640" y2="130"/>
+    <line class="st2 dash" x1="500" y1="130" x2="500" y2="250"/><line class="st2 dash" x1="640" y1="130" x2="640" y2="250"/>
+    <text class="tx" x="570" y="200" text-anchor="middle">L = pΔV</text><text class="tx it" x="500" y="272" text-anchor="middle">${si("V", "1", "")}</text><text class="tx it" x="640" y="272" text-anchor="middle">${si("V", "2", "")}</text><text class="tx it" x="430" y="137" text-anchor="end">p</text></g></svg>`;
+
+/* 2.2 Lucrul ca arie sub grafic */
+F.t2arie = () => {
+  const f = (x) => 250 - 2.2e4 / (x - 330);
+  let fasie = `<path d="M498 250 L498 ${f(498).toFixed(1)} L512 ${f(512).toFixed(1)} L512 250 Z" fill="#c2410c" opacity=".55"/>`;
+  return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="La presiune constantă lucrul este aria dreptunghiului; la presiune variabilă este aria de sub curbă, egală cu suma ariilor fâșiilor înguste">${def("ar")}
+  ${axe6("ar", 60, 250, 340, 26, "V", "p")}${axe6("ar", 400, 250, 700, 26, "V", "p")}
+  <text class="tx" x="200" y="22" text-anchor="middle">a)</text><text class="tx" x="550" y="22" text-anchor="middle">b)</text>
+  <g data-k="a"><rect x="110" y="100" width="180" height="150" fill="#f59e0b" opacity=".35"/><line class="st5" style="stroke-width:3" x1="110" y1="100" x2="290" y2="100"/><text class="tx" x="200" y="226" text-anchor="middle">L = pΔV</text></g>
+  <g data-k="b"><path d="M450 250 L${curba1(f, 450, 670, 4).slice(1)} L670 250 Z" fill="#f59e0b" opacity=".35"/><path class="st5" style="fill:none;stroke-width:3" d="${curba1(f, 450, 670, 2)}"/></g>
+  <g data-k="f">${fasie}<text class="tx sm" x="505" y="272" text-anchor="middle">ΔV</text></g></svg>`;
+};
+
+/* 2.2 Lucrul depinde de drum */
+F.t2drumuri = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Pe drumul 1a2 gazul se destinde la presiunea mai mare, deci lucrul, aria de sub grafic, este mai mare decât pe drumul 1b2">${def("dr")}
+  ${axe6("dr", 80, 250, 690, 22, "V", "p")}
+  <rect x="150" y="80" width="410" height="170" fill="#f59e0b" opacity=".18"/><rect x="150" y="200" width="410" height="50" fill="#2f86d6" opacity=".25"/>
+  <g data-k="a"><line class="st5" style="stroke-width:3" x1="150" y1="80" x2="552" y2="80" marker-end="url(#drr)"/><line class="st5" style="stroke-width:3" x1="560" y1="80" x2="560" y2="192" marker-end="url(#drr)"/><text class="tx it c5" x="574" y="76">a</text></g>
+  <g data-k="b"><line class="st4" style="stroke-width:3" x1="150" y1="80" x2="150" y2="192" marker-end="url(#drb)"/><line class="st4" style="stroke-width:3" x1="150" y1="200" x2="552" y2="200" marker-end="url(#drb)"/><text class="tx it c4" x="128" y="222">b</text></g>
+  ${pct1(150, 80)}<text class="tx" x="130" y="74">1</text>${pct1(560, 200)}<text class="tx" x="572" y="222">2</text>
+  <text class="tx sm" x="360" y="146" text-anchor="middle">L<tspan dy="5" font-size="10">1a2</tspan><tspan dy="-5"> &gt; L</tspan><tspan dy="5" font-size="10">1b2</tspan></text></svg>`;
+
+/* 2.2 Lucrul pe un ciclu */
+F.t2ciclu = () => {
+  const cic = (x1, x2, ceas, k) => { const c = ceas ? "st5" : "st4", m = ceas ? "cir" : "cib";
+    const ls = ceas ? [[x1, 70, x2 - 8, 70], [x2, 70, x2, 182], [x2, 190, x1 + 8, 190], [x1, 190, x1, 78]] : [[x1, 70, x1, 182], [x1, 190, x2 - 8, 190], [x2, 190, x2, 78], [x2, 70, x1 + 8, 70]];
+    return `<g data-k="${k}"><rect x="${x1}" y="70" width="${x2 - x1}" height="120" fill="${ceas ? "#f59e0b" : "#2f86d6"}" opacity=".3"/>${ls.map(([a, b, c2, d]) => `<line class="${c}" style="stroke-width:3" x1="${a}" y1="${b}" x2="${c2}" y2="${d}" marker-end="url(#${m})"/>`).join("")}</g>`; };
+  return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Ciclul parcurs în sensul acelor de ceasornic are lucrul pozitiv, egal cu aria închisă; parcurs în sens invers are lucrul negativ">${def("ci")}
+  ${axe6("ci", 50, 250, 330, 26, "V", "p")}${axe6("ci", 400, 250, 690, 26, "V", "p")}
+  <text class="tx" x="200" y="22" text-anchor="middle">a)</text><text class="tx" x="550" y="22" text-anchor="middle">b)</text>
+  ${cic(100, 290, true, "a")}${cic(450, 640, false, "b")}
+  <text class="tx" x="195" y="224" text-anchor="middle">L &gt; 0</text><text class="tx" x="545" y="224" text-anchor="middle">L &lt; 0</text></svg>`;
+};
+
+/* 2.3 Schimbul de căldură prin ciocnirile moleculelor */
+F.t2schimb = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Un corp cald introdus într-un lichid rece; moleculele lui, care se mișcă mai repede, transmit energie moleculelor lichidului prin ciocniri">${def("sc")}
+  <g data-k="b"><path class="st1" style="fill:none;stroke-width:3" d="M70 70 L70 260 L470 260 L470 70"/><rect x="72" y="110" width="396" height="148" fill="#7cc4f0" opacity=".45"/>${gaz2(72, 110, 220, 258, 7, 11)}${gaz2(380, 110, 468, 258, 4, 5)}
+    <text class="tx" x="100" y="244">B</text></g>
+  <g data-k="a"><rect x="250" y="90" width="120" height="110" rx="6" fill="#ef4444" opacity=".85"/><text class="tx" x="310" y="232" text-anchor="middle">A</text></g>
+  <g data-k="q"><rect x="520" y="30" width="180" height="120" rx="10" class="fl-w"/><circle cx="575" cy="90" r="14" fill="#ef4444"/><circle cx="640" cy="90" r="12" fill="#2f86d6"/>
+    <line class="st5" style="stroke-width:3" x1="545" y1="112" x2="560" y2="100" marker-end="url(#scr)"/><line class="st4" style="stroke-width:3" x1="655" y1="80" x2="680" y2="62" marker-end="url(#scb)"/>
+    <text class="tx sm" x="610" y="170" text-anchor="middle">ciocnire</text></g>
+  <line class="st2 dash" x1="370" y1="110" x2="520" y2="60"/></svg>`;
+
+/* 2.4 Cum se împarte căldura în transformările simple */
+F.t2bilant = () => {
+  const col = (x, titlu, fu, fl, formula, k, adia) => {
+    const w = 120, x1 = x - w / 2;
+    const bara = adia ? `<rect x="${x1}" y="196" width="${w}" height="18" fill="#f59e0b" opacity=".85"/>`
+      : `${fu ? `<rect x="${x1}" y="196" width="${w * fu}" height="18" fill="#2f86d6" opacity=".75"/>` : ""}${fl ? `<rect x="${x1 + w * fu}" y="196" width="${w * fl}" height="18" fill="#f59e0b" opacity=".85"/>` : ""}`;
+    const q = adia ? `<text class="tx" x="${x}" y="72" text-anchor="middle">Q = 0</text>` : `<line class="st5" style="stroke-width:3" x1="${x}" y1="52" x2="${x}" y2="92" marker-end="url(#bir)"/><text class="tx it c5" x="${x + 12}" y="70">Q</text>`;
+    return `<g data-k="${k}"><text class="tx" x="${x}" y="26" text-anchor="middle">${titlu}</text>${q}<rect x="${x - 50}" y="100" width="100" height="70" rx="8" fill="#7cc4f0" opacity=".45" stroke="#1b2a44" stroke-width="2"/>${bara}<text class="tx" x="${x}" y="244" text-anchor="middle">${formula}</text></g>`; };
+  return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Izocoră: toată căldura mărește energia internă; izotermă: toată căldura devine lucru; izobară: o parte mărește energia internă, restul devine lucru; adiabatică: lucrul se face pe seama energiei interne">${def("bi")}
+  ${col(115, "izocoră", 1, 0, "Q = ΔU", "v")}${col(281, "izotermă", 0, 1, "Q = L", "t")}${col(446, "izobară", 0.6, 0.4, "Q = ΔU + L", "p")}${col(612, "adiabatică", 0, 0, "L = −ΔU", "a", true)}
+  <rect x="200" y="258" width="16" height="12" fill="#2f86d6" opacity=".75"/><text class="tx sm" x="222" y="269">ΔU</text><rect x="300" y="258" width="16" height="12" fill="#f59e0b" opacity=".85"/><text class="tx sm" x="322" y="269">L</text></svg>`;
+};
+
+/* 2.4 și 2.9 Adiabata și izoterma prin aceeași stare */
+const adiaFig = (id, aria, extra) => () => {
+  const x0 = 70, y0 = 250, V1 = 150, p1 = 190;
+  return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="${aria}">${def(id)}
+  ${axe6(id, x0, y0, 696, 22, "V", "p")}
+  <g data-k="t"><path class="st4" style="fill:none;stroke-width:3" d="${hip2(x0, y0, V1 * p1, 196, 680)}"/><text class="tx sm c4" x="628" y="190">pV = const</text></g>
+  <g data-k="a"><path class="st5" style="fill:none;stroke-width:3" d="${adi2(x0, y0, V1, p1, 206, 680)}"/><text class="tx sm c5" x="628" y="244">${"pV<tspan dy=\"-6\" font-size=\"11\">γ</tspan><tspan dy=\"6\"> = const</tspan>"}</text></g>
+  <g data-k="s">${pct1(x0 + V1, y0 - p1)}<text class="tx" x="236" y="48">1</text></g>${extra || ""}</svg>`;
+};
+F.t2adiabata = adiaFig("ad", "Adiabata și izoterma care trec prin aceeași stare: la destindere presiunea scade mai repede pe adiabată");
+F.t2poisson = adiaFig("po", "Ecuația lui Poisson: când volumul se dublează, pe izotermă presiunea scade de 2 ori, iar pe adiabată de 2 la puterea gama ori",
+  `<line class="st2 dash" x1="220" y1="60" x2="220" y2="250"/><line class="st2 dash" x1="370" y1="155" x2="370" y2="250"/>${pct1(370, 155)}${pct1(370, 190)}
+  <text class="tx it" x="220" y="272" text-anchor="middle">${si("V", "1", "")}</text><text class="tx it" x="370" y="272" text-anchor="middle">${"2<tspan>V</tspan>"}<tspan dy="6" font-size="15">1</tspan></text>`);
+
+/* 2.5 Calorimetrul și vasul Dewar */
+F.t2calorimetru = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Calorimetrul: vasul interior cu apă pe suporturi termoizolante în vasul exterior, capacul, termometrul și agitatorul; alături, vasul Dewar cu pereți dubli și vid între ei">${def("ca")}
+  <g data-k="v2"><path class="st1" style="fill:#e2e8f0;stroke-width:3" d="M70 92 L70 262 L330 262 L330 92 Z"/></g>
+  <rect x="136" y="244" width="14" height="16" fill="#9a6b3f"/><rect x="250" y="244" width="14" height="16" fill="#9a6b3f"/>
+  <g data-k="v1"><path class="st1" style="fill:#f8fafc;stroke-width:2.5" d="M120 100 L120 244 L280 244 L280 100"/><rect x="122" y="140" width="156" height="102" fill="#7cc4f0" opacity=".6"/></g>
+  <rect x="62" y="80" width="276" height="16" rx="4" fill="#64748b"/>
+  <g data-k="a"><line class="st1" style="stroke-width:3" x1="173" y1="18" x2="173" y2="226"/><rect x="146" y="224" width="56" height="6" rx="3" fill="#334155"/></g>
+  <g data-k="t"><rect x="284" y="20" width="12" height="190" rx="6" fill="#f8fafc" class="st1"/><circle cx="290" cy="214" r="10" fill="#ef4444"/><rect x="287" y="120" width="6" height="92" fill="#ef4444"/></g>
+  <g data-k="d"><path d="M480 34 L480 248 Q480 262 494 262 L626 262 Q640 262 640 248 L640 34" fill="none" stroke="#94a3b8" stroke-width="10"/>
+    <path d="M500 34 L500 236 Q500 244 508 244 L612 244 Q620 244 620 236 L620 34" fill="none" stroke="#94a3b8" stroke-width="6"/>
+    <rect x="503" y="150" width="114" height="91" fill="#ef4444" opacity=".35"/><text class="tx sm" x="560" y="276" text-anchor="middle">vasul Dewar</text><text class="tx sm" x="660" y="120">vid</text><line class="st2" x1="656" y1="116" x2="632" y2="116"/></g></svg>`;
+
+/* 2.6 Schema motorului termic */
+F.t2motor = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Schema motorului termic: corpul de lucru primește căldura Q1 de la încălzitor, efectuează lucrul L și cedează căldura Q2 răcitorului">${def("mo")}
+  <g data-k="i"><rect x="160" y="14" width="400" height="46" rx="8" fill="#ef4444" opacity=".8"/><text class="tx" x="175" y="44">încălzitor, ${"T₁"}</text></g>
+  <g data-k="c"><rect x="200" y="108" width="320" height="64" rx="32" fill="#7cc4f0" opacity=".6" stroke="#1b2a44" stroke-width="2"/><text class="tx" x="218" y="146">corp de lucru</text></g>
+  <g data-k="r"><rect x="160" y="220" width="400" height="46" rx="8" fill="#2f86d6" opacity=".8"/><text class="tx" x="175" y="250">răcitor, ${"T₂"}</text></g>
+  <line class="st5" style="stroke-width:4" x1="360" y1="62" x2="360" y2="102" marker-end="url(#mor)"/><text class="tx it c5" x="378" y="90">${si("Q", "1", "c5")}</text>
+  <line class="st4" style="stroke-width:4" x1="360" y1="174" x2="360" y2="214" marker-end="url(#mob)"/><text class="tx it c4" x="378" y="200">${si("Q", "2", "c4")}</text>
+  <g data-k="l"><line class="st1" style="stroke-width:4" x1="522" y1="140" x2="582" y2="140" marker-end="url(#mok)"/><text class="tx" x="640" y="190" text-anchor="middle">${"L = Q₁ − Q₂"}</text></g></svg>`;
+
+/* 2.7 Ciclul Carnot */
+F.t2carnot = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Ciclul Carnot: destindere izotermă la T1, destindere adiabatică, comprimare izotermă la T2 și comprimare adiabatică">${def("cn")}
+  ${axe6("cn", 70, 250, 696, 22, "V", "p")}
+  <g data-k="l"><path d="M170 50 Q 220 110 340 125 Q 420 200 610 215 Q 380 212 280 180 Q 200 170 170 50 Z" fill="#f59e0b" opacity=".3"/></g>
+  <g data-k="a"><path class="st5" style="fill:none;stroke-width:3" d="M170 50 Q 220 110 334 124" marker-end="url(#cnr)"/><text class="tx it c5" x="232" y="72">${si("T", "1", "c5")}</text></g>
+  <g data-k="b"><path class="st1" style="fill:none;stroke-width:3" d="M340 125 Q 420 200 602 214" marker-end="url(#cnk)"/></g>
+  <g data-k="c"><path class="st4" style="fill:none;stroke-width:3" d="M610 215 Q 380 212 288 182" marker-end="url(#cnb)"/><text class="tx it c4" x="520" y="240">${si("T", "2", "c4")}</text></g>
+  <g data-k="d"><path class="st1" style="fill:none;stroke-width:3" d="M280 180 Q 200 170 171 58" marker-end="url(#cnk)"/></g>
+  ${pct1(170, 50)}<text class="tx" x="152" y="46" text-anchor="end">1</text>${pct1(340, 125)}<text class="tx" x="350" y="114">2</text>${pct1(610, 215)}<text class="tx" x="622" y="210">3</text>${pct1(280, 180)}<text class="tx" x="262" y="204" text-anchor="end">4</text>
+  <line class="st5" style="stroke-width:3" x1="360" y1="52" x2="290" y2="96" marker-end="url(#cnr)"/><text class="tx it c5" x="366" y="52">${si("Q", "1", "c5")}</text>
+  <line class="st4" style="stroke-width:3" x1="440" y1="210" x2="440" y2="246" marker-end="url(#cnb)"/><text class="tx it c4" x="452" y="246">${si("Q", "2", "c4")}</text></svg>`;
+
+/* 2.8 Efectul de seră */
+F.t2sera = () => {
+  const val = (x1, y1, x2, y2) => { const n = 8, dx = (x2 - x1) / n, dy = (y2 - y1) / n, L = Math.hypot(dx, dy), ox = -dy / L * 6, oy = dx / L * 6; let d = `M${x1} ${y1}`; for (let i = 1; i <= n; i++) d += ` Q ${(x1 + dx * (i - 0.5) + (i % 2 ? ox : -ox)).toFixed(1)} ${(y1 + dy * (i - 0.5) + (i % 2 ? oy : -oy)).toFixed(1)} ${(x1 + dx * i).toFixed(1)} ${(y1 + dy * i).toFixed(1)}`; return d; };
+  return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Efectul de seră: lumina Soarelui trece prin atmosferă și încălzește Pământul; o parte din radiația infraroșie a Pământului este reținută de gazele cu efect de seră și întoarsă spre suprafață, iar o parte pleacă în spațiu">${def("se")}
+  <g data-k="p"><rect x="0" y="215" width="720" height="65" fill="#65a30d" opacity=".55"/><text class="tx" x="700" y="268" text-anchor="end">Pământul</text></g>
+  <g data-k="g"><rect x="0" y="90" width="720" height="50" fill="#94a3b8" opacity=".35"/><text class="tx sm" x="560" y="120" text-anchor="middle">${"CO₂, H₂O, CH₄"}</text></g>
+  <g data-k="s"><circle cx="50" cy="40" r="28" fill="#f59e0b"/><line style="stroke:#f59e0b;stroke-width:4" x1="86" y1="56" x2="224" y2="206" marker-end="url(#sek)"/><line style="stroke:#f59e0b;stroke-width:4" x1="96" y1="44" x2="300" y2="206" marker-end="url(#sek)"/>
+    <text class="tx" x="50" y="96" text-anchor="middle">Soarele</text></g>
+  <path class="st5" style="fill:none;stroke-width:3" d="${val(330, 212, 380, 146)}"/><line class="st5" style="stroke-width:3" x1="384" y1="140" x2="420" y2="200" marker-end="url(#ser)"/>
+  <path class="st5" style="fill:none;stroke-width:3" d="${val(440, 212, 480, 146)}"/><line class="st5" style="stroke-width:3" x1="484" y1="140" x2="512" y2="200" marker-end="url(#ser)"/>
+  <g data-k="o"><path class="st5" style="fill:none;stroke-width:3" d="${val(520, 212, 600, 30)}"/><line class="st5" style="stroke-width:3" x1="600" y1="30" x2="606" y2="18" marker-end="url(#ser)"/></g></svg>`;
+};
+
+/* 2.10 Schema mașinii frigorifice */
+F.t2frigider = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Schema mașinii frigorifice: agentul preia căldura Q2 de la corpul rece, primește lucrul L′ al compresorului și cedează căldura Q1 corpului cald">${def("fr")}
+  <g data-k="c"><rect x="160" y="14" width="400" height="46" rx="8" fill="#ef4444" opacity=".8"/><text class="tx" x="175" y="44">corp cald, ${"T₁"}</text></g>
+  <g data-k="a"><rect x="200" y="108" width="320" height="64" rx="32" fill="#7cc4f0" opacity=".6" stroke="#1b2a44" stroke-width="2"/><text class="tx" x="218" y="146">agent frigorific</text></g>
+  <g data-k="r"><rect x="160" y="220" width="400" height="46" rx="8" fill="#2f86d6" opacity=".8"/><text class="tx" x="175" y="250">corp rece, ${"T₂"}</text></g>
+  <line class="st5" style="stroke-width:4" x1="360" y1="106" x2="360" y2="66" marker-end="url(#frr)"/><text class="tx it c5" x="378" y="92">${si("Q", "1", "c5")}</text>
+  <line class="st4" style="stroke-width:4" x1="360" y1="218" x2="360" y2="178" marker-end="url(#frb)"/><text class="tx it c4" x="378" y="204">${si("Q", "2", "c4")}</text>
+  <g data-k="l"><line class="st1" style="stroke-width:4" x1="60" y1="140" x2="192" y2="140" marker-end="url(#frk)"/><text class="tx it" x="62" y="124">L′</text></g>
+  <text class="tx" x="640" y="146" text-anchor="middle">${"Q₁ = Q₂ + L′"}</text></svg>`;
+
+/* 2.11 Sensul natural al schimbului de căldură */
+F.t2ireversibil = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Căldura trece de la sine de la corpul cald la corpul rece; de la corpul rece la cel cald trece numai într-o mașină frigorifică, cu ajutorul lucrului exterior">${def("ir")}
+  <g data-k="c"><rect x="60" y="60" width="140" height="110" rx="10" fill="#ef4444" opacity=".8"/><text class="tx" x="130" y="88" text-anchor="middle">${"T₁"}</text><text class="tx" x="130" y="152" text-anchor="middle">cald</text></g>
+  <g data-k="r"><rect x="520" y="60" width="140" height="110" rx="10" fill="#2f86d6" opacity=".8"/><text class="tx" x="590" y="88" text-anchor="middle">${"T₂"}</text><text class="tx" x="590" y="152" text-anchor="middle">rece</text></g>
+  <g data-k="n"><line class="st5" style="stroke-width:4" x1="210" y1="80" x2="510" y2="80" marker-end="url(#irr)"/><text class="tx sm" x="360" y="118" text-anchor="middle">de la sine</text></g>
+  <g data-k="i"><line class="st4 dash" style="stroke-width:3" x1="590" y1="174" x2="590" y2="207"/><line class="st4 dash" style="stroke-width:3" x1="590" y1="207" x2="420" y2="207"/><rect x="300" y="186" width="120" height="44" rx="8" fill="#7cc4f0" opacity=".6" stroke="#1b2a44" stroke-width="2"/>
+    <line class="st4 dash" style="stroke-width:3" x1="300" y1="207" x2="130" y2="207"/><line class="st4" style="stroke-width:3" x1="130" y1="207" x2="130" y2="180" marker-end="url(#irb)"/>
+    <line class="st1" style="stroke-width:3" x1="360" y1="262" x2="360" y2="236" marker-end="url(#irk)"/><text class="tx it" x="372" y="262">L′</text></g></svg>`;
 
 })();

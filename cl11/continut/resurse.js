@@ -1,4 +1,4 @@
-/* Resurse externe pentru temele capitolelor I, IV, V și VI (clasa a XI-a).
+/* Resurse externe pentru temele capitolelor I, II, IV, V și VI (clasa a XI-a).
    video  – lecții video de pe educatieonline.md: [titlu, pagina, id YouTube]
    phet   – simulări PhET (se deschid într-o filă nouă)
    fise   – fișa interactivă de pe educatieinteractiva.md
@@ -89,6 +89,105 @@
       jocuri: [
         ["sens", "potrivire-text-imagine", "Potrivește textul cu imaginea: un proces în alt sistem de coordonate", EI + "potrivire-text-imagine/8440"],
         ["reflectie", "potrivire-text-imagine", "Potrivește textul cu imaginea: ciclul în alte coordonate", EI + "potrivire-text-imagine/8441"]
+      ]
+    },
+    "2-1": {
+      video: [],
+      phet: [
+        ["Proprietățile gazelor (Gas Properties)", PH + "en/simulations/gas-properties", "Încălzește gazul și urmărește cum crește viteza moleculelor, deci energia lor cinetică și energia internă a gazului."]
+      ],
+      fise: [],
+      jocuri: [
+        ["evocare", "adevarat-fals", "Adevărat sau fals: energia internă", EI + "adevarat-fals/4497"],
+        ["reflectie", "text-lacunar", "Completează textul: energia internă", EI + "text-lacunar/9824"]
+      ]
+    },
+    "2-2": {
+      video: [],
+      phet: [
+        ["Proprietățile gazelor (Gas Properties)", PH + "en/simulations/gas-properties", "Mută peretele din stânga al vasului: când gazul împinge peretele, el efectuează lucru și se răcește."]
+      ],
+      fise: [],
+      jocuri: [
+        ["evocare", "adevarat-fals", "Adevărat sau fals: lucrul în procesele termodinamice", EI + "adevarat-fals/4498"],
+        ["reflectie", "text-lacunar", "Completează textul: lucrul în procesele termodinamice", EI + "text-lacunar/9829"]
+      ]
+    },
+    "2-3": {
+      video: [],
+      phet: [
+        ["Forme și transformări ale energiei (Energy Forms and Changes)", PH + "en/simulations/energy-forms-and-changes", "Încălzește pe rând apa și uleiul pe același încălzitor și compară cât de repede crește temperatura lor."]
+      ],
+      fise: [],
+      jocuri: [
+        ["evocare", "adevarat-fals", "Adevărat sau fals: cantitatea de căldură și coeficienții calorici", EI + "adevarat-fals/4499"],
+        ["sens", "potrivire-text-imagine", "Potrivește textul cu imaginea: cantitatea de căldură", EI + "potrivire-text-imagine/8443"],
+        ["reflectie", "alegere-multipla", "Alege răspunsul corect: cantitatea de căldură, coeficienții calorici, calorimetria", EI + "alegere-multipla/9974"]
+      ]
+    },
+    "2-4": {
+      video: [],
+      phet: [
+        ["Proprietățile gazelor (Gas Properties)", PH + "en/simulations/gas-properties", "Ține constant pe rând volumul, temperatura și presiunea și încălzește gazul: urmărește unde se duce căldura primită."]
+      ],
+      fise: [],
+      jocuri: [
+        ["sens", "potrivire-text-imagine", "Potrivește textul cu imaginea: principiul întâi al termodinamicii", EI + "potrivire-text-imagine/8444"],
+        ["reflectie", "cursa-cai", "Cursa cailor: principiul întâi al termodinamicii, rezolvarea problemelor", EI + "cursa-cai/8826"]
+      ]
+    },
+    "2-5": {
+      video: [],
+      phet: [
+        ["Forme și transformări ale energiei (Energy Forms and Changes)", PH + "en/simulations/energy-forms-and-changes", "Pune blocul de fier fierbinte în apă și urmărește cum se egalează temperaturile."]
+      ],
+      fise: [],
+      jocuri: [
+        ["sens", "alegere-multipla", "Alege răspunsul corect: calorimetria, rezolvarea problemelor", EI + "alegere-multipla/9975"],
+        ["reflectie", "text-liber", "Scrie răspunsul: calorimetria, rezolvarea problemelor", EI + "text-liber/7815"]
+      ]
+    },
+    "2-6": {
+      video: [],
+      phet: [],
+      fise: [],
+      jocuri: [
+        ["evocare", "potrivire-text-imagine", "Potrivește textul cu imaginea: motoarele termice", EI + "potrivire-text-imagine/8447"],
+        ["sens", "memoreaza-perechi", "Memorează perechile: motoarele termice și randamentul", EI + "memoreaza-perechi/7668"],
+        ["reflectie", "millionar", "Joc de tip „Milionarul”: motoarele termice, randamentul", EI + "millionar/8718"]
+      ]
+    },
+    "2-7": { video: [], phet: [], fise: [], jocuri: [] },
+    "2-8": {
+      video: [],
+      phet: [
+        ["Efectul de seră (Greenhouse Effect)", PH + "en/simulations/greenhouse-effect", "Mărește concentrația gazelor cu efect de seră și urmărește cum crește temperatura suprafeței Pământului."]
+      ],
+      fise: [],
+      jocuri: [
+        ["evocare", "adevarat-fals", "Adevărat sau fals: poluarea mediului", EI + "adevarat-fals/4514"],
+        ["sens", "potrivire-text-imagine", "Potrivește textul cu imaginea: poluarea mediului", EI + "potrivire-text-imagine/8448"],
+        ["reflectie", "text-lacunar", "Completează textul: poluarea mediului", EI + "text-lacunar/9839"]
+      ]
+    },
+    "2-9": {
+      video: [],
+      phet: [],
+      fise: [],
+      jocuri: [
+        ["sens", "text-lacunar", "Completează textul: transformarea adiabatică", EI + "text-lacunar/9835"],
+        ["reflectie", "alegere-multipla", "Alege răspunsul corect: transformarea adiabatică", EI + "alegere-multipla/9976"]
+      ]
+    },
+    "2-10": { video: [], phet: [], fise: [], jocuri: [] },
+    "2-11": { video: [], phet: [], fise: [], jocuri: [] },
+    "c2": {
+      video: [],
+      phet: [],
+      fise: [],
+      jocuri: [
+        ["evocare", "potrivire-text-imagine", "Potrivește textul cu imaginea: bazele termodinamicii", EI + "potrivire-text-imagine/8231"],
+        ["reflectie", "alegere-multipla", "Alege răspunsul corect: bazele termodinamicii, sistematizare", EI + "alegere-multipla/9249"]
       ]
     },
     "4-1": {

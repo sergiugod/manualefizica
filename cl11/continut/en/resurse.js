@@ -1,4 +1,4 @@
-/* Online resources for each topic of Chapters IV, V and VI (English version).
+/* Online resources for each topic of Chapters I, II, IV, V and VI (English version).
    The videos, worksheets and games come from educatieonline.md and educatieinteractiva.md and are in Romanian. */
 window.RESURSE = {
  "1-1": {
@@ -210,6 +210,249 @@ window.RESURSE = {
     "adevarat-fals",
     "True or false: chapter review",
     "https://educatieinteractiva.md/adevarat-fals/4489"
+   ]
+  ]
+ },
+"2-1": {
+  "video": [],
+  "phet": [
+   [
+    "Gas Properties",
+    "https://phet.colorado.edu/en/simulations/gas-properties",
+    "Heat the gas and watch the speed of the molecules grow, and with it their kinetic energy and the internal energy of the gas."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "True or false: internal energy",
+    "https://educatieinteractiva.md/adevarat-fals/4497"
+   ],
+   [
+    "reflectie",
+    "text-lacunar",
+    "Complete the text: internal energy",
+    "https://educatieinteractiva.md/text-lacunar/9824"
+   ]
+  ]
+ },
+ "2-2": {
+  "video": [],
+  "phet": [
+   [
+    "Gas Properties",
+    "https://phet.colorado.edu/en/simulations/gas-properties",
+    "Move the left wall of the container: when the gas pushes the wall, it does work and cools down."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "True or false: work in thermodynamic processes",
+    "https://educatieinteractiva.md/adevarat-fals/4498"
+   ],
+   [
+    "reflectie",
+    "text-lacunar",
+    "Complete the text: work in thermodynamic processes",
+    "https://educatieinteractiva.md/text-lacunar/9829"
+   ]
+  ]
+ },
+ "2-3": {
+  "video": [],
+  "phet": [
+   [
+    "Energy Forms and Changes",
+    "https://phet.colorado.edu/en/simulations/energy-forms-and-changes",
+    "Heat water and then oil on the same heater and compare how fast their temperature rises."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "True or false: quantity of heat and heat capacities",
+    "https://educatieinteractiva.md/adevarat-fals/4499"
+   ],
+   [
+    "sens",
+    "potrivire-text-imagine",
+    "Match the text and the picture: quantity of heat",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8443"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Choose the right answer: quantity of heat, heat capacities, calorimetry",
+    "https://educatieinteractiva.md/alegere-multipla/9974"
+   ]
+  ]
+ },
+ "2-4": {
+  "video": [],
+  "phet": [
+   [
+    "Gas Properties",
+    "https://phet.colorado.edu/en/simulations/gas-properties",
+    "Hold the volume, the temperature and the pressure constant in turn and heat the gas: watch where the heat received goes."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "sens",
+    "potrivire-text-imagine",
+    "Match the text and the picture: the first law of thermodynamics",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8444"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "Horse race: the first law of thermodynamics, solving problems",
+    "https://educatieinteractiva.md/cursa-cai/8826"
+   ]
+  ]
+ },
+ "2-5": {
+  "video": [],
+  "phet": [
+   [
+    "Energy Forms and Changes",
+    "https://phet.colorado.edu/en/simulations/energy-forms-and-changes",
+    "Put the hot iron block into the water and watch the temperatures even out."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "sens",
+    "alegere-multipla",
+    "Choose the right answer: calorimetry, solving problems",
+    "https://educatieinteractiva.md/alegere-multipla/9975"
+   ],
+   [
+    "reflectie",
+    "text-liber",
+    "Write the answer: calorimetry, solving problems",
+    "https://educatieinteractiva.md/text-liber/7815"
+   ]
+  ]
+ },
+ "2-6": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "potrivire-text-imagine",
+    "Match the text and the picture: heat engines",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8447"
+   ],
+   [
+    "sens",
+    "memoreaza-perechi",
+    "Memory pairs: heat engines and efficiency",
+    "https://educatieinteractiva.md/memoreaza-perechi/7668"
+   ],
+   [
+    "reflectie",
+    "millionar",
+    "“Millionaire” game: heat engines, efficiency",
+    "https://educatieinteractiva.md/millionar/8718"
+   ]
+  ]
+ },
+ "2-7": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": []
+ },
+ "2-8": {
+  "video": [],
+  "phet": [
+   [
+    "Greenhouse Effect",
+    "https://phet.colorado.edu/en/simulations/greenhouse-effect",
+    "Raise the concentration of greenhouse gases and watch the temperature of the Earth's surface rise."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "True or false: pollution of the environment",
+    "https://educatieinteractiva.md/adevarat-fals/4514"
+   ],
+   [
+    "sens",
+    "potrivire-text-imagine",
+    "Match the text and the picture: pollution of the environment",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8448"
+   ],
+   [
+    "reflectie",
+    "text-lacunar",
+    "Complete the text: pollution of the environment",
+    "https://educatieinteractiva.md/text-lacunar/9839"
+   ]
+  ]
+ },
+ "2-9": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "sens",
+    "text-lacunar",
+    "Complete the text: the adiabatic process",
+    "https://educatieinteractiva.md/text-lacunar/9835"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Choose the right answer: the adiabatic process",
+    "https://educatieinteractiva.md/alegere-multipla/9976"
+   ]
+  ]
+ },
+ "2-10": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": []
+ },
+ "2-11": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": []
+ },
+ "c2": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "potrivire-text-imagine",
+    "Match the text and the picture: foundations of thermodynamics",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8231"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Choose the right answer: foundations of thermodynamics, review",
+    "https://educatieinteractiva.md/alegere-multipla/9249"
    ]
   ]
  },

@@ -1,4 +1,4 @@
-/* Онлайн-ресурсы для каждой темы глав I, IV, V и VI (русская версия).
+/* Онлайн-ресурсы для каждой темы глав I, II, IV, V и VI (русская версия).
    Видео, рабочие листы и игры взяты с educatieonline.md и educatieinteractiva.md и даны на румынском языке. */
 window.RESURSE = {
  "1-1": {
@@ -210,6 +210,249 @@ window.RESURSE = {
     "adevarat-fals",
     "Верно или неверно: обобщение главы",
     "https://educatieinteractiva.md/adevarat-fals/4489"
+   ]
+  ]
+ },
+"2-1": {
+  "video": [],
+  "phet": [
+   [
+    "Свойства газов (Gas Properties)",
+    "https://phet.colorado.edu/ru/simulations/gas-properties",
+    "Нагревай газ и следи, как растёт скорость молекул, а значит, их кинетическая энергия и внутренняя энергия газа."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "Верно или неверно: внутренняя энергия",
+    "https://educatieinteractiva.md/adevarat-fals/4497"
+   ],
+   [
+    "reflectie",
+    "text-lacunar",
+    "Дополни текст: внутренняя энергия",
+    "https://educatieinteractiva.md/text-lacunar/9824"
+   ]
+  ]
+ },
+ "2-2": {
+  "video": [],
+  "phet": [
+   [
+    "Свойства газов (Gas Properties)",
+    "https://phet.colorado.edu/ru/simulations/gas-properties",
+    "Двигай левую стенку сосуда: когда газ толкает стенку, он совершает работу и охлаждается."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "Верно или неверно: работа в термодинамических процессах",
+    "https://educatieinteractiva.md/adevarat-fals/4498"
+   ],
+   [
+    "reflectie",
+    "text-lacunar",
+    "Дополни текст: работа в термодинамических процессах",
+    "https://educatieinteractiva.md/text-lacunar/9829"
+   ]
+  ]
+ },
+ "2-3": {
+  "video": [],
+  "phet": [
+   [
+    "Формы и изменения энергии (Energy Forms and Changes)",
+    "https://phet.colorado.edu/ru/simulations/energy-forms-and-changes",
+    "Нагревай по очереди воду и масло на одном и том же нагревателе и сравни, как быстро растёт их температура."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "Верно или неверно: количество теплоты и тепловые коэффициенты",
+    "https://educatieinteractiva.md/adevarat-fals/4499"
+   ],
+   [
+    "sens",
+    "potrivire-text-imagine",
+    "Сопоставь текст и изображение: количество теплоты",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8443"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Выбери верный ответ: количество теплоты, тепловые коэффициенты, калориметрия",
+    "https://educatieinteractiva.md/alegere-multipla/9974"
+   ]
+  ]
+ },
+ "2-4": {
+  "video": [],
+  "phet": [
+   [
+    "Свойства газов (Gas Properties)",
+    "https://phet.colorado.edu/ru/simulations/gas-properties",
+    "Поочерёдно держи постоянными объём, температуру и давление и нагревай газ: следи, куда идёт полученная теплота."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "sens",
+    "potrivire-text-imagine",
+    "Сопоставь текст и изображение: первый закон термодинамики",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8444"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "Скачки: первый закон термодинамики, решение задач",
+    "https://educatieinteractiva.md/cursa-cai/8826"
+   ]
+  ]
+ },
+ "2-5": {
+  "video": [],
+  "phet": [
+   [
+    "Формы и изменения энергии (Energy Forms and Changes)",
+    "https://phet.colorado.edu/ru/simulations/energy-forms-and-changes",
+    "Помести горячий железный брусок в воду и следи, как выравниваются температуры."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "sens",
+    "alegere-multipla",
+    "Выбери верный ответ: калориметрия, решение задач",
+    "https://educatieinteractiva.md/alegere-multipla/9975"
+   ],
+   [
+    "reflectie",
+    "text-liber",
+    "Напиши ответ: калориметрия, решение задач",
+    "https://educatieinteractiva.md/text-liber/7815"
+   ]
+  ]
+ },
+ "2-6": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "potrivire-text-imagine",
+    "Сопоставь текст и изображение: тепловые двигатели",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8447"
+   ],
+   [
+    "sens",
+    "memoreaza-perechi",
+    "Запомни пары: тепловые двигатели и КПД",
+    "https://educatieinteractiva.md/memoreaza-perechi/7668"
+   ],
+   [
+    "reflectie",
+    "millionar",
+    "Игра «Миллионер»: тепловые двигатели, КПД",
+    "https://educatieinteractiva.md/millionar/8718"
+   ]
+  ]
+ },
+ "2-7": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": []
+ },
+ "2-8": {
+  "video": [],
+  "phet": [
+   [
+    "Парниковый эффект (Greenhouse Effect)",
+    "https://phet.colorado.edu/ru/simulations/greenhouse-effect",
+    "Увеличивай концентрацию парниковых газов и следи, как растёт температура поверхности Земли."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "Верно или неверно: загрязнение окружающей среды",
+    "https://educatieinteractiva.md/adevarat-fals/4514"
+   ],
+   [
+    "sens",
+    "potrivire-text-imagine",
+    "Сопоставь текст и изображение: загрязнение окружающей среды",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8448"
+   ],
+   [
+    "reflectie",
+    "text-lacunar",
+    "Дополни текст: загрязнение окружающей среды",
+    "https://educatieinteractiva.md/text-lacunar/9839"
+   ]
+  ]
+ },
+ "2-9": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "sens",
+    "text-lacunar",
+    "Дополни текст: адиабатный процесс",
+    "https://educatieinteractiva.md/text-lacunar/9835"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Выбери верный ответ: адиабатный процесс",
+    "https://educatieinteractiva.md/alegere-multipla/9976"
+   ]
+  ]
+ },
+ "2-10": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": []
+ },
+ "2-11": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": []
+ },
+ "c2": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "potrivire-text-imagine",
+    "Сопоставь текст и изображение: основы термодинамики",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8231"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Выбери верный ответ: основы термодинамики, обобщение",
+    "https://educatieinteractiva.md/alegere-multipla/9249"
    ]
   ]
  },

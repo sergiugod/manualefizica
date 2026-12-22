@@ -27,16 +27,25 @@ window.MANUAL = {
         { id: "c1-evaluare-r", titlu: "Summative assessment. Science profile", p: 42, profil: "real" },
         { id: "c1-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 43, profil: "uman" }
       ] },
-    { nr: "II", id: "c2", titlu: "Foundations of thermodynamics", gata: false,
+    { nr: "II", id: "c2", titlu: "Foundations of thermodynamics", gata: true,
       teme: [
-        { nr: "2.1", titlu: "Internal energy of an ideal gas", p: 47 },
-        { nr: "2.2", titlu: "Work done by a gas in thermodynamic processes", p: 50 },
-        { nr: "2.3", titlu: "Quantity of heat. Heat coefficients", p: 54 },
-        { nr: "2.4", titlu: "The first law of thermodynamics and its use in different processes", p: 57 },
-        { nr: "2.5", titlu: "Calorimetry. The calorimetric equation", p: 65, real: true },
-        { nr: "2.6", titlu: "Heat engines. Efficiency", p: 70 },
-        { nr: "2.7", titlu: "The Carnot cycle. The maximum efficiency", p: 75 },
-        { nr: "2.8", titlu: "Heat engines and the environment", p: 78 }
+        { id: "2-1", nr: "2.1", titlu: "The internal energy of an ideal gas", p: 47 },
+        { id: "2-2", nr: "2.2", titlu: "The work of a gas in thermodynamic processes", p: 50 },
+        { id: "2-3", nr: "2.3", titlu: "Quantity of heat. Heat capacities", p: 54 },
+        { id: "2-4", nr: "2.4", titlu: "The first law of thermodynamics and its use in different processes", p: 57 },
+        { id: "2-5", nr: "2.5", titlu: "Calorimetry. The heat balance equation", p: 65, real: true },
+        { id: "2-6", nr: "2.6", titlu: "Heat engines. Efficiency", p: 70 },
+        { id: "2-7", nr: "2.7", titlu: "The Carnot cycle. The largest possible efficiency", p: 75 },
+        { id: "2-8", nr: "2.8", titlu: "Heat engines and environmental protection", p: 78 },
+        { id: "2-9", nr: "2.9", titlu: "Poisson's equation for the adiabatic process", p: 83, ext: true },
+        { id: "2-10", nr: "2.10", titlu: "Refrigerators", p: 84, ext: true },
+        { id: "2-11", nr: "2.11", titlu: "The second law of thermodynamics", p: 86, ext: true }
+      ],
+      extra: [
+        { id: "c2-lab1", titlu: "Laboratory work. Determining the specific latent heat of fusion of ice", p: 69, profil: "real" },
+        { id: "c2-rezumat", titlu: "Summary of chapter II" },
+        { id: "c2-evaluare-r", titlu: "Summative assessment. Science profile", p: 81, profil: "real" },
+        { id: "c2-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 82, profil: "uman" }
       ] },
     { nr: "III", id: "c3", titlu: "Liquids and solids. Phase changes", gata: false, real: true,
       teme: [

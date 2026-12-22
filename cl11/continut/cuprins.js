@@ -49,14 +49,20 @@ window.MANUAL = {
         { id: "c2-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 81, profil: "real" },
         { id: "c2-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 82, profil: "uman" }
       ] },
-    { nr: "III", id: "c3", titlu: "Lichide și solide. Transformări de fază", gata: false, real: true,
+    { nr: "III", id: "c3", titlu: "Lichide și solide. Transformări de fază", gata: true, real: true,
       teme: [
-        { nr: "3.1", titlu: "Structura și proprietățile generale ale lichidelor", p: 91, real: true },
-        { nr: "3.2", titlu: "Fenomene superficiale", p: 92, real: true },
-        { nr: "3.3", titlu: "Structura și proprietățile generale ale solidelor", p: 101, real: true },
-        { nr: "3.4", titlu: "Deformarea corpurilor solide. Legea lui Hooke", p: 106, real: true },
-        { nr: "3.5", titlu: "Dilatarea solidelor și a lichidelor", p: 109, real: true },
-        { nr: "3.6", titlu: "Vaporizarea și condensarea", p: 114, real: true }
+        { id: "3-1", nr: "3.1", titlu: "Structura și proprietățile generale ale lichidelor", p: 91, real: true },
+        { id: "3-2", nr: "3.2", titlu: "Fenomene superficiale", p: 92, real: true },
+        { id: "3-3", nr: "3.3", titlu: "Structura și proprietățile generale ale solidelor", p: 101, real: true },
+        { id: "3-4", nr: "3.4", titlu: "Deformarea corpurilor solide. Legea lui Hooke", p: 106, real: true },
+        { id: "3-5", nr: "3.5", titlu: "Dilatarea solidelor și a lichidelor", p: 109, real: true },
+        { id: "3-6", nr: "3.6", titlu: "Vaporizarea și condensarea", p: 114, real: true },
+        { id: "3-7", nr: "3.7", titlu: "Topirea, solidificarea și sublimarea", p: 125, real: true, ext: true }
+      ],
+      extra: [
+        { id: "c3-lab1", titlu: "Lucrare de laborator. Determinarea coeficientului tensiunii superficiale a apei", p: 96, profil: "real" },
+        { id: "c3-rezumat", titlu: "Rezumatul capitolului III", profil: "real" },
+        { id: "c3-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 124, profil: "real" }
       ] },
     { nr: "IV", id: "c4", titlu: "Electrostatica", gata: true,
       teme: [

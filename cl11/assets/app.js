@@ -110,7 +110,7 @@ function porneste(el, nume, extra) {      // pornește o simulare din sims.js
 const CAP = {
   c1: { k: "#d97706", g: "linear-gradient(140deg,#f59e0b,#d97706)", arta: ["sistem", "brown", "molecule", "presiune", "temperatura", "viteze", "izoprocese", "grafice"], extra: ["lab", "lab", "lab", "rezumat", "evaluare", "evaluare"] },
   c2: { k: "#f06d1a", g: "linear-gradient(140deg,#f59e0b,#f06d1a)", arta: ["energie", "lucru", "caldura", "principiu", "calorimetru", "motor", "carnot", "mediu", "poisson", "frigider", "principiu2"], extra: ["lab", "rezumat", "evaluare", "evaluare"] },
-  c3: { k: "#0d9488", g: "linear-gradient(140deg,#22c55e,#0d9488)", arta: ["rezumat"], extra: ["rezumat", "evaluare"] },
+  c3: { k: "#0d9488", g: "linear-gradient(140deg,#22c55e,#0d9488)", arta: ["lichid", "superficial", "cristal", "hooke", "dilatare", "vapori", "topire"], extra: ["lab", "rezumat", "evaluare"] },
   c4: { k: "#1d5fd0", g: "linear-gradient(140deg,#16b0d4,#1d5fd0)", arta: ["coulomb", "campe", "potential", "conductor", "dielectric", "condensator", "energiec", "echipot", "sferac", "particula"], extra: ["lab", "rezumat", "evaluare", "evaluare"] },
   c5: { k: "#16a34a", g: "linear-gradient(140deg,#22c55e,#16a34a)", arta: ["curent", "ohm", "multimetru", "kirchhoff", "sunt", "precizie"], extra: ["rezumat", "evaluare"] },
   c6: { k: "#0e7490", g: "linear-gradient(140deg,#06b6d4,#0e7490)", arta: ["metale", "semicond", "electrolit", "gaze", "vid", "teorieE", "tranzistor", "faraday", "descarcare"], extra: ["rezumat", "evaluare", "evaluare"] }
@@ -965,37 +965,42 @@ const EX_RO = {
   /* Capitolul III */
   C3: {
     COMP: [
-      ["Câmpul electromagnetic care se propagă în spațiu se numește ___ electromagnetică.", ["undă", "unda"]],
-      ["Radiația cu lungimea de undă mai mică decât a luminii violete se numește radiație ___ .", ["ultravioletă", "ultravioleta", "UV"]],
-      ["Nucleul de uraniu-235 fisionează eficient sub acțiunea neutronilor ___ .", ["lenți", "lenti"]],
-      ["Particulele care formează nucleul atomic se numesc ___ .", ["nucleoni"]],
-      ["Atomii aceluiași element cu număr diferit de neutroni se numesc ___ .", ["izotopi"]],
-      ["Radiația α este un flux de nuclee de ___ .", ["heliu"]],
-      ["Unirea nucleelor ușoare într-un nucleu mai greu se numește ___ .", ["fuziune", "fuziunea", "reacție termonucleară"]],
-      ["Instrumentul care măsoară doza de radiație se numește ___ .", ["dozimetru", "dozimetrul"]],
-      ["Unitatea de măsură a frecvenței în SI este ___ .", ["hertz", "hertzul", "Hz"]]
+      ["Forțele de atracție dintre moleculele aceluiași mediu se numesc forțe de ___ .", ["coeziune"]],
+      ["Forțele de atracție dintre moleculele unor medii diferite se numesc forțe de ___ .", ["adeziune"]],
+      ["Proprietatea cristalelor de a avea proprietăți diferite în direcții diferite se numește ___ .", ["anizotropie", "anizotropia"]],
+      ["Deformarea care dispare după încetarea acțiunii forței se numește deformare ___ .", ["elastică", "elastica"]],
+      ["Coeficientul de proporționalitate din legea lui Hooke σ = Eε se numește modulul lui ___ .", ["Young"]],
+      ["Apa are densitatea maximă la temperatura de ___ °C.", ["4", "patru"]],
+      ["Vaporii aflați în echilibru dinamic cu lichidul lor se numesc vapori ___ .", ["saturanți", "saturanti"]],
+      ["Temperatura la care vaporii de apă din aer devin saturanți se numește punct de ___ .", ["rouă", "roua"]],
+      ["Trecerea substanței din stare solidă direct în stare gazoasă se numește ___ .", ["sublimare", "sublimarea"]],
+      ["Corpurile solide fără ordine la distanță în așezarea particulelor se numesc corpuri ___ .", ["amorfe"]]
     ],
     AF: [
-      ["Undele electromagnetice sunt unde transversale.", true],
-      ["Undele electromagnetice nu se pot propaga în vid.", false],
-      ["În vid toate undele electromagnetice au aceeași viteză.", true],
-      ["Razele gama au lungimea de undă mai mare decât undele radio.", false],
-      ["Undele radio cu lungimea mai mică de 10 m trec prin ionosferă.", true],
-      ["Neutronul are sarcină electrică pozitivă.", false],
-      ["La dezintegrarea β numărul de masă al nucleului nu se schimbă.", true],
-      ["La dezintegrarea α numărul de ordine al nucleului crește cu 2.", false],
-      ["Barele de control ale reactorului absorb neutronii.", true],
-      ["Energia ce revine unui nucleon este mai mare la fuziune decât la fisiune.", true]
+      ["Lichidele au volum propriu, dar nu au formă proprie.", true],
+      ["Lichidele sunt anizotrope.", false],
+      ["Forța de tensiune superficială nu depinde de aria suprafeței libere.", true],
+      ["Într-un tub capilar mai subțire apa urcă mai sus.", true],
+      ["Mercurul udă sticla.", false],
+      ["Policristalele sunt izotrope.", true],
+      ["Corpurile amorfe au temperatură de topire bine determinată.", false],
+      ["Coeficientul dilatării în volum este de trei ori mai mare decât cel liniar.", true],
+      ["Presiunea vaporilor saturanți crește la comprimarea lor izotermă.", false],
+      ["La munte apa fierbe la o temperatură mai joasă decât la nivelul mării.", true],
+      ["În timpul fierberii temperatura lichidului crește.", false]
     ],
-    UNIT: { lam: "Lungimea de undă", nu: "Frecvența", D: "Doza de radiație absorbită", Ab: "Doza biologică efectivă", c: "Viteza luminii", Tu: "Perioada" },
-    statie: (l) => `O stație de emisie funcționează pe lungimea de undă de ${l}. Determină frecvența și perioada oscilațiilor din undă.`,
-    frecv: (f) => `Un post de radio emite pe frecvența de ${f}. Determină lungimea de undă și perioada oscilațiilor din undă.`,
-    semnal: (r) => `Un semnal radio este trimis spre o sondă spațială aflată la ${r} de Pământ. În cât timp ajunge semnalul la sondă?`,
-    nucleu: (x) => `Determină numărul de nucleoni, de protoni și de neutroni din nucleul ${x}.`,
-    dezint: (x, a, b) => `Nucleul ${x} suferă ${a} dezintegrări α și ${b} dezintegrări β. Determină numărul de ordine și numărul de masă al nucleului obținut.`,
-    doza: (m, E, k) => `Un om cu masa de ${m} a absorbit energia de ${E} din radiație cu factorul de calitate k = ${k}. Determină doza absorbită și doza biologică efectivă.`,
-    rNuc: "nucleoni", rPro: "protoni", rNeu: "neutroni",
-    pasA: (a, b) => `după ${a} dezintegrări α și ${b} dezintegrări β:`
+    UNIT: { sgs: "Coeficientul tensiunii superficiale", Fs3: "Forța de tensiune superficială", smc: "Tensiunea mecanică", Ey: "Modulul lui Young", alL: "Coeficientul dilatării liniare", rha: "Umiditatea absolută", lamV: "Căldura latentă specifică de vaporizare", hc: "Înălțimea în tubul capilar" },
+    lich: { apa: "apă", alcool: "alcool", petrol: "petrol" },
+    mat: { otel: "oțel", cupru: "cupru", aluminiu: "aluminiu", zinc: "zinc" },
+    capilar: (s, r, sg, ro) => `Un tub capilar de sticlă cu raza de ${r} este introdus în ${s} (σ = ${sg}, ρ = ${ro}). Determină înălțimea la care urcă lichidul în tub și forța de tensiune superficială care acționează pe conturul meniscului (g = 9,8&nbsp;m/s²).`,
+    cadru: (l, sg, dx) => `Pe un cadru cu latura mobilă de ${l} s-a format o peliculă de săpun (σ = ${sg}). Latura este deplasată cu ${dx}, iar aria peliculei crește. Determină forța cu care pelicula acționează asupra laturii și lucrul efectuat împotriva forțelor de tensiune superficială.`,
+    hooke: (s, l, d, F, E) => `Un fir de ${s} cu lungimea de ${l} și diametrul de ${d} este întins cu forța de ${F} (E = ${E}). Determină tensiunea mecanică din fir și alungirea lui.`,
+    dilat: (s, l, a, dt) => `O bară de ${s} (α = ${a}) are lungimea de ${l} și se încălzește cu ${dt}. Determină alungirea barei și cu câte procente crește volumul ei.`,
+    umid: (t, f, rs, V) => `Într-o încăpere cu volumul de ${V} temperatura este de ${t}, iar umiditatea relativă de ${f} (ρs = ${rs}). Determină umiditatea absolută și masa vaporilor de apă din încăpere.`,
+    vapor: (m, t) => `Ce cantitate de căldură este necesară pentru a încălzi ${m} de apă de la ${t} până la fierbere și pentru a o vaporiza complet? (c = 4200&nbsp;J/(kg·K), λv = 2,26·10⁶&nbsp;J/kg.) Determină căldura de încălzire și căldura totală.`,
+    pel: "Pelicula are două suprafețe",
+    siG: "păstrăm masa în grame",
+    topire: (m, P) => `Pentru a topi ${m} de gheață la 0&nbsp;°C se folosește un încălzitor cu puterea de ${P} (λt = 3,3·10⁵&nbsp;J/kg). Determină căldura necesară și timpul topirii (pierderile se neglijează).`
   }
 };
 const EX = Object.assign({}, EX_RO, (window.I18N && window.I18N.exersare) || {});
@@ -1506,68 +1511,73 @@ function genereazaExersare2() {
 }
 function genereazaExersare3() {
   const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8), X = EX.C3;
-  const nuc = (A, Z, S) => `<span class="nuc"><span><sup>${A}</sup><sub>${Z}</sub></span>${S}</span>`;
-  const UNIT = [["lam", "m"], ["nu", "Hz"], ["D", "Gy"], ["Ab", "Sv"], ["c", "m/s"], ["Tu", "s"]].map(([k, u]) => [`${X.UNIT[k]} ${q(k)}`, un(u)]);
+  const UNIT = [["sgs", "N/m"], ["Fs3", "N"], ["smc", "Pa"], ["Ey", "Pa"], ["alL", "K⁻¹"], ["rha", "kg/m³"], ["lamV", "J/kg"], ["hc", "m"]].map(([k, u]) => [`${X.UNIT[k]} ${q(k)}`, un(u)]);
   const itemi = [];
   itemi.push({ id: id(), pct: 3, tip: "multicomp", text: EX.tComp, rand: amesteca(X.COMP).slice(0, 3).map(([text, c]) => ({ text, c })) });
   const u4 = amesteca(UNIT).slice(0, 4), dr = amesteca(u4.map((x) => x[1]));
   itemi.push({ id: id(), pct: 4, tip: "pot", text: EX.tPot, st: u4.map((x) => x[0]), dr, c: u4.map((x) => dr.indexOf(x[1])) });
   itemi.push({ id: id(), pct: 3, tip: "multiaf", text: EX.tAf, rand: amesteca(X.AF).slice(0, 3).map(([text, c]) => ({ text, c })) });
-  const Ch = `3${sp(8)}&nbsp;${un("m/s")}`, ex = (c) => Object.assign(c, { tol: 1e-6 });
-  const cer = (l, x, u, p) => { const [m, e] = pw(x); return { l, u: `${sp(e)} ${u}`, v: m, p }; };
-  const NUC = [["Be", 4, 9], ["O", 8, 17], ["Na", 11, 23], ["Al", 13, 27], ["Fe", 26, 56], ["Cu", 29, 64], ["Ag", 47, 108], ["Au", 79, 197], ["Po", 84, 210], ["Ra", 88, 226], ["U", 92, 235], ["U", 92, 238]];
+  const G0 = () => {                                    // tubul capilar (formula lui Jurin)
+    const [s, sg, ro] = alege([["apa", 0.073, 1000], ["alcool", 0.022, 790], ["petrol", 0.021, 800]]), r = alege([0.2, 0.25, 0.4, 0.5]), rm = r / 1000;
+    const h = 2 * sg / (ro * 9.8 * rm), F = 2 * Math.PI * rm * sg;
+    return { text: X.capilar(X.lich[s], U(r, "mm"), U(sg, "N/m"), U(ro, "kg/m³")),
+      cer: [{ l: q("hc"), u: "cm", v: h * 100, p: 1.5 }, { l: q("Fs3"), u: "mN", v: F * 1000, p: 1.5 }], pct: 3,
+      rez: { seDa: [`${q("rc")} = ${U(r, "mm")}`, `${q("sgs")} = ${U(sg, "N/m")}`, `${q("rhl")} = ${U(ro, "kg/m³")}`], si: [`${q("rc")} = ${SC(rm, "m")}`],
+        pasi: [`${q("hc")} = ${fr(`2${q("sgs")}`, `${q("rhl")}${q("g")}${q("rc")}`)}; &nbsp; ${q("hc")} = ${fr(`2 × ${nb(sg)}`, `${ro} × 9,8 × ${SC(rm, "")}`)} ≈ ${U(h, "m", 4)}`, `${q("Fs3")} = 2π${q("rc")}${q("sgs")}; &nbsp; ${q("Fs3")} = 2 × 3,14 × ${SC(rm, "")} × ${nb(sg)} ≈ ${SC(F, "N")}`],
+        r: `${q("hc")} ≈ ${U(h * 100, "cm", 2)}; ${q("Fs3")} ≈ ${U(F * 1000, "mN", 3)}` } };
+  };
   const G = [
-    () => {                                             // stația de emisie: λ → ν, T
-      const l = alege([150, 200, 250, 300, 400, 500, 600]), nu = 3e8 / l, T = 1 / nu;
-      return { text: X.statie(U(l, "m")), pct: 4,
-        cer: [{ l: q("nu"), u: un("MHz"), v: nu / 1e6, p: 2 }, cer(q("Tu"), T, un("s"), 2)],
-        rez: { seDa: [`${q("lam")} = ${U(l, "m")}`, `${q("c")} = ${Ch}`], si: [EX.siOk],
-          pasi: [`${q("nu")} = ${fr(q("c"), q("lam"))}; &nbsp; ${q("nu")} = ${fr(`3${sp(8)}`, nb(l))} = ${SC(nu, "Hz")} = ${U(nu / 1e6, "MHz")}`, `${q("Tu")} = ${fr("1", q("nu"))}; &nbsp; ${q("Tu")} = ${fr("1", SC(nu, "Hz").replace(/&nbsp;.*$/, ""))} ≈ ${SC(T, "s")}`],
-          r: `${q("nu")} = ${U(nu / 1e6, "MHz")}; ${q("Tu")} ≈ ${SC(T, "s")}` } };
+    () => {                                             // pelicula pe cadru
+      const l = alege([4, 5, 6, 8]), sg = alege([0.03, 0.04, 0.045]), dx = alege([2, 3, 4]), F = 2 * sg * l / 100, L = F * dx / 100;
+      return { text: X.cadru(U(l, "cm"), U(sg, "N/m"), U(dx, "cm")),
+        cer: [{ l: "<i>F</i>", u: "mN", v: F * 1000, p: 2 }, { l: "<i>L</i>", u: "mJ", v: L * 1000, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("lcn")} = ${U(l, "cm")}`, `${q("sgs")} = ${U(sg, "N/m")}`, `Δ<i>x</i> = ${U(dx, "cm")}`], si: [`${q("lcn")} = ${U(l / 100, "m", 2)}; Δ<i>x</i> = ${U(dx / 100, "m", 2)}`],
+          pasi: [`${X.pel}: <i>F</i> = 2${q("sgs")}${q("lcn")}; &nbsp; <i>F</i> = 2 × ${nb(sg)} × ${nb(l / 100, 2)} = ${SC(F, "N")}`, `<i>L</i> = <i>F</i>Δ<i>x</i>; &nbsp; <i>L</i> = ${SC(F, "")} × ${nb(dx / 100, 2)} = ${SC(L, "J")}`],
+          r: `<i>F</i> = ${U(F * 1000, "mN", 2)}; <i>L</i> = ${U(L * 1000, "mJ", 3)}` } };
     },
-    () => {                                             // post de radio: ν → λ, T
-      const f = alege([60, 75, 90, 100, 120, 150]), nu = f * 1e6, l = 3e8 / nu, T = 1 / nu;
-      return { text: X.frecv(U(f, "MHz")), pct: 4,
-        cer: [{ l: q("lam"), u: un("m"), v: l, p: 2 }, cer(q("Tu"), T, un("s"), 2)],
-        rez: { seDa: [`${q("nu")} = ${U(f, "MHz")}`, `${q("c")} = ${Ch}`], si: [`${q("nu")} = ${SC(nu, "Hz")}`],
-          pasi: [`${q("lam")} = ${fr(q("c"), q("nu"))}; &nbsp; ${q("lam")} = ${fr(`3${sp(8)}`, SC(nu, "Hz").replace(/&nbsp;.*$/, ""))} = ${U(l, "m")}`, `${q("Tu")} = ${fr("1", q("nu"))} ≈ ${SC(T, "s")}`],
-          r: `${q("lam")} = ${U(l, "m")}; ${q("Tu")} ≈ ${SC(T, "s")}` } };
+    () => {                                             // legea lui Hooke
+      const [s, E] = alege([["otel", 2e11], ["cupru", 1.2e11], ["aluminiu", 7e10]]), l = alege([1, 2, 3, 4]), d = alege([0.5, 1, 1.5, 2]), F = alege([20, 40, 50, 80]);
+      const S0 = Math.PI * (d / 1000) ** 2 / 4, sg = F / S0, dl = sg * l / E;
+      return { text: X.hooke(X.mat[s], U(l, "m"), U(d, "mm"), U(F, "N"), SC(E, "Pa")),
+        cer: [{ l: q("smc"), u: "MPa", v: sg / 1e6, p: 2 }, { l: q("dl"), u: "mm", v: dl * 1000, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("l0")} = ${U(l, "m")}`, `<i>d</i> = ${U(d, "mm")}`, `${q("Fd")} = ${U(F, "N")}`, `${q("Ey")} = ${SC(E, "Pa")}`], si: [`<i>d</i> = ${SC(d / 1000, "m")}`],
+          pasi: [`${q("Sec")} = ${fr("π<i>d</i><sup>2</sup>", "4")} ≈ ${SC(S0, "m²")}; &nbsp; ${q("smc")} = ${fr(q("Fd"), q("Sec"))} ≈ ${SC(sg, "Pa")}`, `${q("dl")} = ${fr(`${q("smc")}${q("l0")}`, q("Ey"))}; &nbsp; ${q("dl")} ≈ ${SC(dl, "m")}`],
+          r: `${q("smc")} ≈ ${U(sg / 1e6, "MPa", 1)}; ${q("dl")} ≈ ${U(dl * 1000, "mm", 3)}` } };
     },
-    () => {                                             // timpul de propagare a semnalului
-      const r = alege([384, 1500, 9000, 45000, 78000]) * 1000, t = r / 3e5;
-      return { text: X.semnal(U(r, "km")), pct: 3,
-        cer: [{ l: q("t"), u: un("s"), v: t, p: 3 }],
-        rez: { seDa: [`${q("r")} = ${U(r, "km")}`, `${q("c")} = ${U(300000, "km/s")}`], si: [EX.siOk],
-          pasi: [`${q("t")} = ${fr(q("r"), q("c"))}; &nbsp; ${q("t")} = ${fr(U(r, "km"), U(300000, "km/s"))} = ${U(t, "s")}`],
-          r: `${q("t")} = ${U(t, "s")}` } };
+    () => {                                             // dilatarea termică
+      const [s, a] = alege([["otel", 1.2e-5], ["cupru", 1.7e-5], ["aluminiu", 2.4e-5], ["zinc", 2.6e-5]]), l = alege([2, 5, 10, 12.5]), dt = alege([20, 40, 50, 80]), dl = l * a * dt, dv = 3 * a * dt * 100;
+      return { text: X.dilat(X.mat[s], U(l, "m"), SC(a, "K⁻¹", 1), U(dt, "K")),
+        cer: [{ l: "Δ<i>l</i>", u: "mm", v: dl * 1000, p: 2 }, { l: "Δ<i>V</i>/<i>V</i>", u: "%", v: dv, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("l0")} = ${U(l, "m")}`, `${q("alL")} = ${SC(a, "K⁻¹", 1)}`, `Δ<i>T</i> = ${U(dt, "K")}`], si: [EX.siOk],
+          pasi: [`Δ<i>l</i> = ${q("l0")}${q("alL")}Δ<i>T</i>; &nbsp; Δ<i>l</i> = ${nb(l)} × ${SC(a, "", 1)} × ${dt} = ${SC(dl, "m")}`, `${fr("Δ<i>V</i>", "<i>V</i>")} = ${q("beV")}Δ<i>T</i> = 3${q("alL")}Δ<i>T</i>; &nbsp; ${fr("Δ<i>V</i>", "<i>V</i>")} = ${SC(3 * a * dt, "", 2)} = ${nb(dv, 3)}&nbsp;%`],
+          r: `Δ<i>l</i> ≈ ${U(dl * 1000, "mm", 2)}; Δ<i>V</i>/<i>V</i> ≈ ${nb(dv, 3)}&nbsp;%` } };
     },
-    () => {                                             // compoziția nucleului
-      const [S, Z, A] = alege(NUC), N = A - Z;
-      return { text: X.nucleu(nuc(A, Z, S)), pct: 3,
-        cer: [ex({ l: q("A"), u: "", v: A, p: 1 }), ex({ l: q("Z"), u: "", v: Z, p: 1 }), ex({ l: q("Nn"), u: "", v: N, p: 1 })],
-        rez: { seDa: [`${q("A")} = ${A}`, `${q("Z")} = ${Z}`], si: [EX.siOk],
-          pasi: [`${X.rNuc}: ${q("A")} = ${A}; ${X.rPro}: ${q("Z")} = ${Z}`, `${X.rNeu}: ${q("Nn")} = ${q("A")} − ${q("Z")} = ${A} − ${Z} = ${N}`],
-          r: `${A}; ${Z}; ${N}` } };
+    () => {                                             // umiditatea aerului
+      const [t, rs] = alege([[10, 9.4], [14, 12.0], [16, 13.6], [18, 15.4], [20, 17.3], [22, 19.4], [25, 23.0]]), f = alege([40, 50, 60, 70]), V = alege([30, 50, 60, 80]), ra = rs * f / 100, m = ra * V;
+      return { text: X.umid(U(t, "°C"), `${f}&nbsp;%`, U(rs, "g/m³"), U(V, "m³")),
+        cer: [{ l: q("rha"), u: "g/m³", v: ra, p: 2 }, { l: q("m"), u: "g", v: m, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("tg")} = ${U(t, "°C")}`, `${q("phiu")} = ${f}&nbsp;%`, `${q("rhs")} = ${U(rs, "g/m³")}`, `<i>V</i> = ${U(V, "m³")}`], si: [X.siG],
+          pasi: [`${q("rha")} = ${fr(`${q("phiu")}${q("rhs")}`, "100&nbsp;%")}; &nbsp; ${q("rha")} = ${nb(f / 100, 2)} × ${nb(rs)} = ${U(ra, "g/m³", 2)}`, `${q("m")} = ${q("rha")}<i>V</i>; &nbsp; ${q("m")} = ${nb(ra, 2)} × ${V} = ${U(m, "g", 1)}`],
+          r: `${q("rha")} = ${U(ra, "g/m³", 2)}; ${q("m")} ≈ ${U(m, "g", 1)}` } };
     },
-    () => {                                             // dezintegrări α și β
-      const [S, Z, A] = alege([["U", 92, 238], ["Th", 90, 232], ["Ra", 88, 226], ["Rn", 86, 222], ["Bi", 83, 214], ["Tl", 81, 210]]), a = alege([1, 2, 3]), b = alege([1, 2, 3]);
-      const Z2 = Z - 2 * a + b, A2 = A - 4 * a;
-      return { text: X.dezint(nuc(A, Z, S), a, b), pct: 4,
-        cer: [ex({ l: q("Z"), u: "", v: Z2, p: 2 }), ex({ l: q("A"), u: "", v: A2, p: 2 })],
-        rez: { seDa: [`${nuc(A, Z, S)}`, `${a} α, ${b} β`], si: [EX.siOk],
-          pasi: [`${X.pasA(a, b)} ${q("Z")}′ = ${Z} − 2 × ${a} + ${b} = ${Z2}`, `${q("A")}′ = ${A} − 4 × ${a} = ${A2}`],
-          r: `${q("Z")}′ = ${Z2}; ${q("A")}′ = ${A2}` } };
+    () => {                                             // încălzirea și vaporizarea apei
+      const m = alege([0.2, 0.5, 1, 2]), t = alege([10, 20, 25]), Q1 = m * 4200 * (100 - t), Q = Q1 + 2.26e6 * m;
+      return { text: X.vapor(U(m, "kg"), U(t, "°C")),
+        cer: [{ l: sb("Q", "1"), u: "kJ", v: Q1 / 1000, p: 2 }, { l: q("Qc"), u: "MJ", v: Q / 1e6, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("m")} = ${U(m, "kg")}`, `${sb("t", "1")} = ${U(t, "°C")}; ${sb("t", "2")} = 100&nbsp;°C`], si: [EX.siOk],
+          pasi: [`${sb("Q", "1")} = ${q("m")}<i>c</i>(${sb("t", "2")} − ${sb("t", "1")}); &nbsp; ${sb("Q", "1")} = ${nb(m)} × 4200 × ${100 - t} = ${U(Q1, "J", 0)}`, `${q("Qc")} = ${sb("Q", "1")} + ${q("lamV")}${q("m")}; &nbsp; ${q("Qc")} = ${nb(Q1, 0)} + 2,26${sp(6)} × ${nb(m)} = ${SC(Q, "J", 3)}`],
+          r: `${sb("Q", "1")} = ${U(Q1 / 1000, "kJ", 1)}; ${q("Qc")} ≈ ${U(Q / 1e6, "MJ", 3)}` } };
     },
-    () => {                                             // doza absorbită și doza biologică efectivă
-      const m = alege([50, 60, 70, 80]), Dm = alege([1, 2, 4, 5]) / 10000, E = Dm * m, k = alege([1, 1, 10, 20]), A = k * Dm;
-      return { text: X.doza(U(m, "kg"), U(E, "J", 4), k), pct: 4,
-        cer: [cer(q("D"), Dm, un("Gy"), 2), { l: q("Ab"), u: un("mSv"), v: A * 1000, p: 2 }],
-        rez: { seDa: [`${q("m")} = ${U(m, "kg")}`, `${q("Eab")} = ${U(E, "J", 4)}`, `${q("kf")} = ${k}`], si: [EX.siOk],
-          pasi: [`${q("D")} = ${fr(q("Eab"), q("m"))}; &nbsp; ${q("D")} = ${fr(U(E, "J", 4), U(m, "kg"))} = ${SC(Dm, "Gy")}`, `${q("Ab")} = ${q("kf")}${q("D")} = ${k} × ${SC(Dm, "Sv")} = ${U(A * 1000, "mSv", 2)}`],
-          r: `${q("D")} = ${SC(Dm, "Gy")}; ${q("Ab")} = ${U(A * 1000, "mSv", 2)}` } };
+    () => {                                             // topirea gheții
+      const m = alege([0.5, 1, 2, 3]), P = alege([500, 1000, 1500, 2000]), Q = 3.3e5 * m, tau = Q / P;
+      return { text: X.topire(U(m, "kg"), U(P, "W")),
+        cer: [{ l: q("Qc"), u: "kJ", v: Q / 1000, p: 2 }, { l: "τ", u: "s", v: tau, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("m")} = ${U(m, "kg")}`, `${q("lamT")} = 3,3${sp(5)}&nbsp;${un("J/kg")}`, `<i>P</i> = ${U(P, "W")}`], si: [EX.siOk],
+          pasi: [`${q("Qc")} = ${q("lamT")}${q("m")}; &nbsp; ${q("Qc")} = 3,3${sp(5)} × ${nb(m)} = ${SC(Q, "J")}`, `τ = ${fr(q("Qc"), "<i>P</i>")}; &nbsp; τ = ${fr(SC(Q, ""), P)} = ${U(tau, "s", 0)}`],
+          r: `${q("Qc")} = ${U(Q / 1000, "kJ", 0)}; τ = ${U(tau, "s", 0)}` } };
     }
   ];
-  amesteca(G).slice(0, 4).forEach((g) => { const x = g(); x.cer.forEach((c) => { if (c.u) c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });
+  [G0, ...amesteca(G).slice(0, 3)].forEach((g) => { const x = g(); x.cer.forEach((c) => { if (c.u) c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });
   return itemi;
 }
 function exersare(h, p) {

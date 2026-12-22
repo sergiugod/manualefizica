@@ -699,7 +699,7 @@ P["c4-rezumat"] = {
 const cauza = (a1, a2, c1, c2, rel) => [
   { text: `Утверждение 1: ${a1}`, c: c1 }, { text: `Утверждение 2: ${a2}`, c: c2 }, { text: "Между утверждениями есть причинно-следственная связь (A = да, F = нет).", c: rel }];
 P["c4-evaluare-r"] = {
-  tip: "evaluare", cap: "c4", profil: "real", titlu: "Итоговая оценка · Глава IV · Реальный профиль", timp: 45,
+  tip: "evaluare", cap: "c4", profil: "real", titlu: "Итоговое оценивание · Глава IV · Реальный профиль", timp: 45,
   itemi: [
     { id: "e1", pct: 3, tip: "multicomp", text: "Дополни утверждения так, чтобы они были верными.",
       rand: [
@@ -733,7 +733,7 @@ P["c4-evaluare-r"] = {
 
 /* ===================== Evaluarea sumativă: profilul umanist ===================== */
 P["c4-evaluare-u"] = {
-  tip: "evaluare", cap: "c4", profil: "uman", titlu: "Итоговая оценка · Глава IV · Гуманитарный профиль", timp: 45,
+  tip: "evaluare", cap: "c4", profil: "uman", titlu: "Итоговое оценивание · Глава IV · Гуманитарный профиль", timp: 45,
   itemi: [
     { id: "e1", pct: 3, tip: "multicomp", text: "Дополни утверждения так, чтобы они были верными.",
       rand: [

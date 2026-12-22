@@ -47,14 +47,20 @@ window.MANUAL = {
         { id: "c2-evaluare-r", titlu: "Summative assessment. Science profile", p: 81, profil: "real" },
         { id: "c2-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 82, profil: "uman" }
       ] },
-    { nr: "III", id: "c3", titlu: "Liquids and solids. Phase changes", gata: false, real: true,
+    { nr: "III", id: "c3", titlu: "Liquids and solids. Phase changes", gata: true, real: true,
       teme: [
-        { nr: "3.1", titlu: "Structure and general properties of liquids", p: 91, real: true },
-        { nr: "3.2", titlu: "Surface phenomena", p: 92, real: true },
-        { nr: "3.3", titlu: "Structure and general properties of solids", p: 101, real: true },
-        { nr: "3.4", titlu: "Deformation of solids. Hooke's law", p: 106, real: true },
-        { nr: "3.5", titlu: "Thermal expansion of solids and liquids", p: 109, real: true },
-        { nr: "3.6", titlu: "Evaporation and condensation", p: 114, real: true }
+        { id: "3-1", nr: "3.1", titlu: "Structure and general properties of liquids", p: 91, real: true },
+        { id: "3-2", nr: "3.2", titlu: "Surface phenomena", p: 92, real: true },
+        { id: "3-3", nr: "3.3", titlu: "Structure and general properties of solids", p: 101, real: true },
+        { id: "3-4", nr: "3.4", titlu: "Deformation of solids. Hooke's law", p: 106, real: true },
+        { id: "3-5", nr: "3.5", titlu: "Thermal expansion of solids and liquids", p: 109, real: true },
+        { id: "3-6", nr: "3.6", titlu: "Evaporation and condensation", p: 114, real: true },
+        { id: "3-7", nr: "3.7", titlu: "Melting, solidification and sublimation", p: 125, real: true, ext: true }
+      ],
+      extra: [
+        { id: "c3-lab1", titlu: "Laboratory work. Determining the surface tension coefficient of water", p: 96, profil: "real" },
+        { id: "c3-rezumat", titlu: "Summary of Chapter III", profil: "real" },
+        { id: "c3-evaluare-r", titlu: "Summative assessment. Science profile", p: 124, profil: "real" }
       ] },
     { nr: "IV", id: "c4", titlu: "Electrostatics", gata: true,
       teme: [
@@ -105,7 +111,7 @@ window.MANUAL = {
       ],
       extra: [
         { id: "c6-rezumat", titlu: "Summary of chapter VI" },
-        { id: "c6-evaluare-r", titlu: "Summative assessment. Real profile", p: 244, profil: "real" },
+        { id: "c6-evaluare-r", titlu: "Summative assessment. Science profile", p: 244, profil: "real" },
         { id: "c6-evaluare-u", titlu: "Summative assessment. Humanities profile", profil: "uman" }
       ] }
   ],

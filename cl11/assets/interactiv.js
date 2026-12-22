@@ -171,6 +171,34 @@ const Q = IX.Q = {
   qcb:  { s: it("q"), n: "puterea calorică a combustibilului", un: "joule pe kilogram", u: "J/kg", d: "căldura degajată la arderea completă a 1 kg de combustibil; benzina: 46 MJ/kg" },
   gad:  { s: it("γ"), n: "indicele adiabatic", un: "mărime adimensională", u: "–", d: "γ = C_Mp/C_MV; pentru gazul monoatomic γ = 5/3, pentru cel biatomic γ ≈ 1,4" },
   epf:  { s: it("ε"), n: "coeficientul frigorific", un: "mărime adimensională", u: "–", d: "raportul dintre căldura preluată de la corpul rece și lucrul forțelor exterioare: ε = Q₂/L′" },
+  /* Capitolul III: lichide și solide, transformări de fază */
+  sgs:  { s: it("σ"), n: "coeficientul tensiunii superficiale", un: "newton pe metru", u: "N/m", d: "forța superficială care acționează pe o unitate de lungime a conturului: σ = Fs/l; pentru apă la 20 °C σ ≈ 0,073 N/m" },
+  Fs3:  { s: sb("F", "s"), n: "forța de tensiune superficială", un: "newton", u: "N", d: "forța orientată de-a lungul suprafeței libere, perpendicular pe conturul ei: Fs = σl" },
+  lcn:  { s: it("l"), n: "lungimea conturului suprafeței libere", un: "metru", u: "m", d: "lungimea liniei care mărginește suprafața liberă a lichidului" },
+  Ls3:  { s: sb("L", "s"), n: "lucrul forțelor de tensiune superficială", un: "joule", u: "J", d: "Ls = −σΔS: este pozitiv când suprafața liberă se micșorează" },
+  Eps3: { s: sb("E", "ps"), n: "energia potențială a stratului superficial", un: "joule", u: "J", d: "surplusul de energie potențială al moleculelor din stratul superficial: ΔEps = σΔS" },
+  Ss:   { s: it("S"), n: "aria suprafeței libere", un: "metru pătrat", u: "m²", d: "aria suprafeței de separație dintre lichid și alt mediu" },
+  hc:   { s: it("h"), n: "înălțimea ascensiunii capilare", un: "metru", u: "m", d: "înălțimea la care urcă (coboară) lichidul într-un tub capilar: h = 2σ/(ρgr)" },
+  rc:   { s: it("r"), n: "raza tubului capilar", un: "metru", u: "m", d: "raza interioară a tubului; tuburile cu diametrul de cel mult 1 mm se numesc capilare" },
+  rhl:  { s: it("ρ"), n: "densitatea", un: "kilogram pe metru cub", u: "kg/m³", d: "masa unității de volum a substanței: ρ = m/V" },
+  smc:  { s: it("σ"), n: "tensiunea mecanică", un: "pascal", u: "Pa", d: "forța deformatoare care acționează pe unitatea de arie a secțiunii transversale: σ = F/S" },
+  epl:  { s: it("ε"), n: "alungirea relativă", un: "mărime adimensională", u: "–", d: "raportul dintre alungirea absolută și lungimea inițială: ε = Δl/l₀" },
+  Ey:   { s: it("E"), n: "modulul lui Young", un: "pascal", u: "Pa", d: "tensiunea mecanică ce ar produce o alungire relativă egală cu 1; pentru oțel E ≈ 2·10¹¹ Pa" },
+  dl:   { s: "Δ<i>l</i>", n: "alungirea absolută", un: "metru", u: "m", d: "diferența dintre lungimea corpului deformat și lungimea lui inițială: Δl = l − l₀" },
+  l0:   { s: sb("l", "0"), n: "lungimea inițială", un: "metru", u: "m", d: "lungimea corpului nedeformat sau lungimea lui la 0 °C" },
+  Fd:   { s: it("F"), n: "forța deformatoare", un: "newton", u: "N", d: "forța exterioară care produce deformarea corpului" },
+  Sec:  { s: it("S"), n: "aria secțiunii transversale", un: "metru pătrat", u: "m²", d: "aria secțiunii corpului perpendiculare pe direcția forței deformatoare" },
+  sgr:  { s: sb("σ", "r"), n: "rezistența de rupere", un: "pascal", u: "Pa", d: "tensiunea mecanică la care corpul deformat se rupe" },
+  alL:  { s: it("α"), n: "coeficientul dilatării termice liniare", un: "kelvin la puterea minus unu", u: "K⁻¹", d: "arată cu ce parte din lungimea la 0 °C se alungește corpul la încălzirea cu 1 K; pentru oțel α ≈ 1,2·10⁻⁵ K⁻¹" },
+  beV:  { s: it("β"), n: "coeficientul dilatării termice în volum", un: "kelvin la puterea minus unu", u: "K⁻¹", d: "arată cu ce parte din volumul la 0 °C variază volumul la încălzirea cu 1 K; pentru solide β = 3α" },
+  V0d:  { s: sb("V", "0"), n: "volumul la 0 °C", un: "metru cub", u: "m³", d: "volumul corpului la temperatura de 0 °C" },
+  rha:  { s: sb("ρ", "a"), n: "umiditatea absolută", un: "kilogram pe metru cub", u: "kg/m³", d: "densitatea vaporilor de apă din aer" },
+  rhs:  { s: sb("ρ", "s"), n: "densitatea vaporilor saturanți", un: "kilogram pe metru cub", u: "kg/m³", d: "densitatea maximă a vaporilor la temperatura dată; pentru apă la 20 °C ρs ≈ 17,3 g/m³" },
+  phiu: { s: it("φ"), n: "umiditatea relativă", un: "procent", u: "%", d: "φ = ρa/ρs · 100% = pa/ps · 100%" },
+  pv:   { s: sb("p", "a"), n: "presiunea vaporilor de apă din aer", un: "pascal", u: "Pa", d: "presiunea parțială a vaporilor de apă din atmosferă" },
+  psat: { s: sb("p", "s"), n: "presiunea vaporilor saturanți", un: "pascal", u: "Pa", d: "presiunea vaporilor aflați în echilibru dinamic cu lichidul; depinde numai de natura lichidului și de temperatură" },
+  trs:  { s: sb("t", "r"), n: "punctul de rouă", un: "grad Celsius", u: "°C", d: "temperatura la care, prin răcirea aerului la presiune constantă, vaporii de apă devin saturanți" },
+  lamS: { s: sb("λ", "s"), n: "căldura latentă specifică de sublimare", un: "joule pe kilogram", u: "J/kg", d: "căldura necesară pentru a trece 1 kg de substanță din stare solidă direct în stare gazoasă: λs = λt + λv" },
   /* Capitolul III: unde electromagnetice și fizica nucleului */
   lam:  { s: it("λ"), n: "lungimea de undă", un: "metru", u: "m", d: "distanța pe care se propagă unda într-o perioadă; distanța dintre două maxime vecine ale undei" },
   nu:   { s: it("ν"), n: "frecvența oscilațiilor", un: "hertz", u: "Hz", d: "numărul de oscilații într-o secundă: ν = 1/T; 1 MHz = 10⁶ Hz" },
@@ -1267,5 +1295,166 @@ F.t2ireversibil = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria
   <g data-k="i"><line class="st4 dash" style="stroke-width:3" x1="590" y1="174" x2="590" y2="207"/><line class="st4 dash" style="stroke-width:3" x1="590" y1="207" x2="420" y2="207"/><rect x="300" y="186" width="120" height="44" rx="8" fill="#7cc4f0" opacity=".6" stroke="#1b2a44" stroke-width="2"/>
     <line class="st4 dash" style="stroke-width:3" x1="300" y1="207" x2="130" y2="207"/><line class="st4" style="stroke-width:3" x1="130" y1="207" x2="130" y2="180" marker-end="url(#irb)"/>
     <line class="st1" style="stroke-width:3" x1="360" y1="262" x2="360" y2="236" marker-end="url(#irk)"/><text class="tx it" x="372" y="262">L′</text></g></svg>`;
+
+/* ===================== Capitolul III: lichide și solide ===================== */
+const rnd3 = (s) => { let r = s; return () => { r = (r * 9301 + 49297) % 233280; return r / 233280; }; };
+const hex3 = (cx, cy, R, f) => { let d = ""; for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i + Math.PI / 6; const [x, y] = f(cx + R * Math.cos(a), cy + R * Math.sin(a)); d += `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)} `; } return d + "Z"; };
+
+/* 3.1 Cristal, lichid, gaz */
+F.t3ordine = () => {
+  const r = rnd3(11); let cr = "", li = "", gz = "";
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) cr += mol1(46 + 32 * i, 70 + 32 * j, 11);
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) {
+    const ord = Math.abs(i - 2.5) < 1.6 && Math.abs(j - 1.5) < 1.6;
+    const dx = ord ? 0 : (r() - 0.5) * 12, dy = ord ? 0 : (r() - 0.5) * 12;
+    li += mol1((278 + 32 * i + dx).toFixed(0), (70 + 32 * j + dy + (j % 2 && !ord ? 6 : 0)).toFixed(0), 11);
+  }
+  for (let k = 0; k < 9; k++) gz += mol1((506 + r() * 176).toFixed(0), (66 + r() * 176).toFixed(0), 11);
+  return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="În cristal moleculele formează o rețea regulată, în lichid sunt la fel de apropiate, dar ordonate doar local, iar în gaz sunt rare și așezate dezordonat">
+  <g data-k="s"><rect class="fl-w" x="24" y="48" width="208" height="200" rx="12"/>${cr}</g>
+  <g data-k="l"><rect class="fl-w" x="256" y="48" width="208" height="200" rx="12"/>${li}</g>
+  <g data-k="o"><circle class="st5 dash" style="fill:none" cx="360" cy="118" r="58"/></g>
+  <g data-k="g"><rect class="fl-w" x="488" y="48" width="208" height="200" rx="12"/>${gz}</g>
+  <text class="tx" x="128" y="272" text-anchor="middle">cristal</text><text class="tx" x="360" y="272" text-anchor="middle">lichid</text><text class="tx" x="592" y="272" text-anchor="middle">gaz</text></svg>`;
+};
+
+/* 3.2 Stratul superficial */
+F.t3strat = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Molecula D din interiorul lichidului este atrasă la fel în toate direcțiile; moleculele B și C din stratul superficial sunt atrase spre interior">${def("ss")}
+  <rect x="30" y="100" width="580" height="170" fill="#7cc4f0" opacity=".35"/>
+  <line class="st1" style="stroke-width:2" x1="30" y1="100" x2="610" y2="100"/>
+  <g data-k="st"><line class="st2 dash" x1="30" y1="140" x2="610" y2="140"/><line class="st1" style="stroke-width:2" x1="630" y1="100" x2="630" y2="140"/><line class="st1" style="stroke-width:2" x1="622" y1="100" x2="638" y2="100"/><line class="st1" style="stroke-width:2" x1="622" y1="140" x2="638" y2="140"/><text class="tx it" x="644" y="128">${si("r", "m", "")}</text></g>
+  <text class="tx sm" x="40" y="62">gaz</text><text class="tx sm" x="40" y="258">lichid</text>
+  <g data-k="d"><circle class="st2 dash" style="fill:none" cx="200" cy="205" r="44"/>${mol1(200, 205, 9)}
+    ${fv("ss", "b", 200, 205, 200, 167)}${fv("ss", "b", 200, 205, 200, 243)}${fv("ss", "b", 200, 205, 162, 205)}${fv("ss", "b", 200, 205, 238, 205)}<text class="tx" x="214" y="226">D</text></g>
+  <g data-k="b"><path class="st2 dash" style="fill:none" d="M336 100 A44 44 0 0 0 424 100"/><path class="st2 dash" style="fill:none;opacity:.5" d="M336 100 A44 44 0 0 1 424 100"/>${mol1(380, 100, 9)}
+    ${fv("ss", "r", 380, 100, 380, 172)}${fv("ss", "b", 380, 100, 380, 76)}<text class="tx it c5" x="392" y="168">${si("F", "i", "c5")}</text><text class="tx it c4" x="392" y="80">${si("F", "a", "c4")}</text><text class="tx" x="348" y="90">B</text></g>
+  <g data-k="c"><circle class="st2 dash" style="fill:none" cx="520" cy="122" r="44"/>${mol1(520, 122, 9)}${fv("ss", "r", 520, 122, 520, 166)}<text class="tx it c5" x="532" y="168">${si("F", "i", "c5")}</text><text class="tx" x="490" y="128">C</text></g></svg>`;
+
+/* 3.2 Pelicula pe cadru */
+F.t3cadru = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Pelicula de lichid de pe cadru trage latura mobilă de lungime l spre ea; pentru echilibru se aplică forța F în sens opus">${def("cd")}
+  <g data-k="p"><rect x="120" y="62" width="350" height="156" fill="#7cc4f0" opacity=".35"/></g>
+  <path class="st1" style="fill:none;stroke-width:4" d="M560 60 L120 60 L120 220 L560 220"/>
+  <line class="st2 dash" x1="430" y1="52" x2="430" y2="228"/>
+  <g data-k="l"><rect x="466" y="50" width="8" height="180" rx="3" class="fl-k"/><text class="tx it" x="482" y="88">l</text></g>
+  <g data-k="f">${fv("cd", "r", 470, 112, 400, 112)}${fv("cd", "r", 470, 170, 400, 170)}<text class="tx it c5" x="404" y="102">${si("F", "s", "c5")}</text><text class="tx it c5" x="404" y="160">${si("F", "s", "c5")}</text>
+    ${fv("cd", "b", 474, 141, 560, 141)}<text class="tx it c4" x="566" y="148">F = 2${si("F", "s", "c4")}</text></g>
+  <g data-k="x"><line class="st1" style="stroke-width:2" x1="430" y1="246" x2="470" y2="246"/><line class="st1" style="stroke-width:2" x1="430" y1="238" x2="430" y2="254"/><line class="st1" style="stroke-width:2" x1="470" y1="238" x2="470" y2="254"/><text class="tx" x="450" y="274" text-anchor="middle">Δx</text></g></svg>`;
+
+/* 3.2 Menisc concav și convex */
+F.t3menisc = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Lângă perete forța de adeziune Fa și forța de coeziune Fc dau o rezultantă F; dacă Fa este mai mare, meniscul este concav, dacă este mai mică, meniscul este convex">${def("mn")}
+  <rect x="40" y="30" width="14" height="210" fill="#cbd5e1" stroke="#1b2a44" stroke-width="2"/>
+  <path d="M54 40 Q 80 150 200 150 L320 150 L320 240 L54 240 Z" fill="#7cc4f0" opacity=".4"/><path class="st1" style="fill:none;stroke-width:2" d="M54 40 Q 80 150 200 150 L320 150"/>
+  ${mol1(111, 128, 8)}
+  <g data-k="fa1">${fv("mn", "b", 111, 128, 60, 128)}<text class="tx it c4" x="62" y="154">${si("F", "a", "c4")}</text></g>
+  <g data-k="fc1">${fv("mn", "r", 111, 128, 146, 163)}<text class="tx it c5" x="150" y="184">${si("F", "c", "c5")}</text></g>
+  ${fv("mn", "k", 111, 128, 86, 168)}<text class="tx it" x="72" y="194">F</text>
+  <rect x="400" y="30" width="14" height="210" fill="#cbd5e1" stroke="#1b2a44" stroke-width="2"/>
+  <path d="M414 150 Q 432 112 520 110 L680 110 L680 240 L414 240 Z" fill="#9ca3af" opacity=".55"/><path class="st1" style="fill:none;stroke-width:2" d="M414 150 Q 432 112 520 110 L680 110"/>
+  ${mol1(442, 126, 8)}
+  <g data-k="fa2">${fv("mn", "b", 442, 126, 424, 126)}<text class="tx it c4" x="420" y="104">${si("F", "a", "c4")}</text></g>
+  <g data-k="fc2">${fv("mn", "r", 442, 126, 476, 160)}<text class="tx it c5" x="482" y="170">${si("F", "c", "c5")}</text></g>
+  ${fv("mn", "k", 442, 126, 458, 164)}<text class="tx it" x="440" y="192">F</text>
+  <g data-k="a"><text class="tx" x="180" y="270" text-anchor="middle">a) ${si("F", "a", "")} &gt; ${si("F", "c", "")}: menisc concav</text></g>
+  <g data-k="b"><text class="tx" x="545" y="270" text-anchor="middle">b) ${si("F", "a", "")} &lt; ${si("F", "c", "")}: menisc convex</text></g></svg>`;
+
+/* 3.2 Tubul capilar */
+F.t3capilar = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Apa urcă într-un tub capilar de sticlă cu înălțimea h, iar mercurul coboară sub nivelul din vas">${def("cp")}
+  <g data-k="a"><path d="M40 196 L320 196 L320 250 L40 250 Z" fill="#7cc4f0" opacity=".4"/><path class="st1" style="fill:none;stroke-width:3" d="M40 150 L40 250 L320 250 L320 150"/>
+    <path d="M171 96 Q 180 112 189 96 L189 196 L171 196 Z" fill="#7cc4f0" opacity=".55"/>
+    <line class="st1" style="stroke-width:2" x1="168" y1="40" x2="168" y2="236"/><line class="st1" style="stroke-width:2" x1="192" y1="40" x2="192" y2="236"/></g>
+  <g data-k="h"><line class="st5" style="stroke-width:2" x1="214" y1="104" x2="214" y2="196"/><line class="st5" style="stroke-width:2" x1="206" y1="104" x2="222" y2="104"/><line class="st5" style="stroke-width:2" x1="206" y1="196" x2="222" y2="196"/><text class="tx it c5" x="226" y="156">h</text></g>
+  <g data-k="b"><path d="M400 150 L680 150 L680 250 L400 250 Z" fill="#9ca3af" opacity=".6"/><path class="st1" style="fill:none;stroke-width:3" d="M400 110 L400 250 L680 250 L680 110"/>
+    <rect x="532" y="150" width="16" height="50" fill="#ffffff"/><path d="M531 210 Q 540 192 549 210 L549 250 L531 250 Z" fill="#9ca3af"/>
+    <line class="st1" style="stroke-width:2" x1="528" y1="40" x2="528" y2="236"/><line class="st1" style="stroke-width:2" x1="552" y1="40" x2="552" y2="236"/>
+    <line class="st5" style="stroke-width:2" x1="572" y1="150" x2="572" y2="200"/><line class="st5" style="stroke-width:2" x1="564" y1="150" x2="580" y2="150"/><line class="st5" style="stroke-width:2" x1="564" y1="200" x2="580" y2="200"/><text class="tx it c5" x="584" y="182">h</text></g>
+  <text class="tx" x="180" y="274" text-anchor="middle">a) apă, tub de sticlă</text><text class="tx" x="540" y="274" text-anchor="middle">b) mercur, tub de sticlă</text></svg>`;
+
+/* 3.3 Celula elementară NaCl */
+F.t3retea = () => {
+  const P = (i, j, k) => [200 + 80 * i + 40 * k, 240 - 80 * j - 30 * k];
+  let lin = "", ion = [];
+  for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) {
+    const seg = (p, q) => { lin += `<line class="st2" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`; };
+    seg(P(0, a, b), P(2, a, b)); seg(P(a, 0, b), P(a, 2, b)); seg(P(a, b, 0), P(a, b, 2));
+  }
+  for (let k = 2; k >= 0; k--) for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) ion.push([P(i, j, k), (i + j + k) % 2 === 0]);
+  const ioni = ion.map(([p, cl]) => cl ? `<circle cx="${p[0]}" cy="${p[1]}" r="15" fill="#16a34a" stroke="#1b2a44" stroke-width="1.5"/>` : `<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#f59e0b" stroke="#1b2a44" stroke-width="1.5"/>`);
+  return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Celula elementară cubică a clorurii de sodiu: ionii mari de clor și ionii mici de sodiu se alternează în noduri">${lin}
+  <g data-k="cl">${ioni.filter((_, n) => ion[n][1]).join("")}<circle cx="540" cy="110" r="15" fill="#16a34a" stroke="#1b2a44" stroke-width="1.5"/><text class="tx" x="566" y="116">Cl⁻ (clor)</text></g>
+  <g data-k="na">${ioni.filter((_, n) => !ion[n][1]).join("")}<circle cx="540" cy="160" r="8" fill="#f59e0b" stroke="#1b2a44" stroke-width="1.5"/><text class="tx" x="566" y="166">Na⁺ (sodiu)</text></g>
+  <g data-k="a"><line class="st5" style="stroke-width:2" x1="200" y1="266" x2="360" y2="266"/><line class="st5" style="stroke-width:2" x1="200" y1="258" x2="200" y2="274"/><line class="st5" style="stroke-width:2" x1="360" y1="258" x2="360" y2="274"/><text class="tx it c5" x="280" y="260" text-anchor="middle">a</text></g></svg>`;
+};
+
+/* 3.3 Cuarț cristalin și sticlă de cuarț */
+F.t3amorf = () => {
+  const R = 22, dx = R * Math.sqrt(3), dy = R * 1.5;
+  const noise = (x, y) => { const h = Math.sin(Math.round(x) * 12.9898 + Math.round(y) * 78.233) * 43758.5453; return h - Math.floor(h) - 0.5; };
+  let a = "", b = "", va = new Set(), vb = new Set();
+  for (let row = 0; row < 5; row++) for (let col = 0; col < 6; col++) {
+    const cx = 52 + col * dx + (row % 2 ? dx / 2 : 0), cy = 58 + row * dy;
+    a += `<path class="st1" style="fill:none;stroke-width:2" d="${hex3(cx, cy, R, (x, y) => { va.add(x.toFixed(0) + "," + y.toFixed(0)); return [x, y]; })}"/>`;
+    const f = (x, y) => { const k = (x + 360).toFixed(0) + "," + y.toFixed(0); const p = [x + 360 + noise(x, y) * 16, y + noise(y, x) * 16]; vb.add(p[0].toFixed(0) + "," + p[1].toFixed(0)); return p; };
+    b += `<path class="st1" style="fill:none;stroke-width:2" d="${hex3(cx, cy, R, f)}"/>`;
+  }
+  const at = (s) => [...s].map((k) => { const [x, y] = k.split(","); return mol1(x, y, 5, "#2563eb"); }).join("");
+  return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="În cuarțul cristalin inelele de atomi se repetă regulat, iar în sticla de cuarț inelele sunt deformate și ordinea se păstrează doar local">
+  <g data-k="a">${a}${at(va)}</g><g data-k="b">${b}${at(vb)}</g>
+  <text class="tx" x="180" y="270" text-anchor="middle">a) cuarț cristalin</text><text class="tx" x="540" y="270" text-anchor="middle">b) sticlă de cuarț (amorfă)</text></svg>`;
+};
+
+/* 3.4 Diagrama alungirilor */
+F.t3diagrama = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Diagrama alungirilor: pe porțiunea OA tensiunea este proporțională cu alungirea, B este limita de elasticitate, urmează curgerea, maximul este rezistența de rupere, iar în E bara se rupe">${def("dg")}
+  ${axe6("dg", 70, 250, 690, 24, "ε", "σ")}
+  <g data-k="oa"><line class="st4" style="stroke-width:3" x1="70" y1="250" x2="190" y2="112"/><text class="tx" x="198" y="130">A</text></g>
+  <g data-k="b"><path class="st4" style="fill:none;stroke-width:3" d="M190 112 Q 202 98 222 96"/>${pct1(222, 96)}<text class="tx" x="216" y="86">B</text><line class="st2 dash" x1="70" y1="96" x2="222" y2="96"/><text class="tx it" x="24" y="102">${si("σ", "e", "")}</text></g>
+  <g data-k="cd"><path class="st4" style="fill:none;stroke-width:3" d="M222 96 Q 260 88 300 92 L 380 94"/><text class="tx" x="296" y="82">C</text><text class="tx" x="376" y="84">D</text></g>
+  <g data-k="r"><path class="st4" style="fill:none;stroke-width:3" d="M380 94 Q 470 50 560 58 Q 610 62 640 82"/>${pct1(560, 58)}<line class="st2 dash" x1="70" y1="58" x2="560" y2="58"/><text class="tx it" x="24" y="64">${si("σ", "r", "")}</text>
+    <path class="st5" style="stroke-width:3" d="M632 74 L648 90 M648 74 L632 90"/><text class="tx" x="654" y="78">E</text></g>
+  <text class="tx" x="56" y="270">O</text></svg>`;
+
+/* 3.5 Anomalia apei */
+F.t3anomalie = () => {
+  const X = (t) => 100 + 54 * t, Y = (r) => 250 - (r - 999.65) / 0.35 * 190, rho = (t) => 999.972 - 0.00797 * (t - 4) ** 2;
+  const c = curba1((x) => Y(rho((x - 100) / 54)), 100, 640, 4);
+  const tic = [0, 2, 4, 6, 8, 10].map((t) => `<line class="st1" style="stroke-width:2" x1="${X(t)}" y1="250" x2="${X(t)}" y2="256"/><text class="tx sm" x="${X(t)}" y="272" text-anchor="middle">${t}</text>`).join("");
+  const tiy = [999.7, 999.8, 999.9].map((r) => `<line class="st1" style="stroke-width:2" x1="74" y1="${Y(r).toFixed(1)}" x2="80" y2="${Y(r).toFixed(1)}"/><text class="tx sm" x="70" y="${(Y(r) + 5).toFixed(1)}" text-anchor="end">${String(r).replace(".", ",")}</text>`).join("");
+  return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Graficul densității apei între 0 și 10 grade Celsius: densitatea crește până la 4 grade, apoi scade">${def("an")}
+  ${axe6("an", 80, 250, 690, 24, "t, °C", "ρ, kg/m³")}${tic}${tiy}
+  <g data-k="a"><path class="st4" style="fill:none;stroke-width:3" d="${curba1((x) => Y(rho((x - 100) / 54)), 100, X(4), 4)}"/></g>
+  <g data-k="b"><path class="st5" style="fill:none;stroke-width:3" d="${curba1((x) => Y(rho((x - 100) / 54)), X(4), 640, 4)}"/></g>
+  <g data-k="m">${pct1(X(4), Y(rho(4)).toFixed(1))}<line class="st2 dash" x1="${X(4)}" y1="${Y(rho(4)).toFixed(1)}" x2="${X(4)}" y2="250"/><text class="tx" x="${X(4) + 12}" y="${(Y(rho(4)) - 10).toFixed(1)}">1000 kg/m³</text></g></svg>`;
+};
+
+/* 3.6 Vaporii saturanți la comprimare */
+F.t3saturat = () => {
+  const vap = (x0, y0, x1, y1, n, sd) => { const r = rnd3(sd); let s = ""; for (let k = 0; k < n; k++) s += mol1((x0 + 8 + r() * (x1 - x0 - 16)).toFixed(0), (y0 + 8 + r() * (y1 - y0 - 16)).toFixed(0), 5, "#2563eb"); return s; };
+  return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="La coborârea pistonului volumul vaporilor saturanți scade, o parte din ei condensează, iar presiunea rămâne aceeași">${def("sv")}
+  <g data-k="a"><path class="st1" style="fill:none;stroke-width:3" d="M60 40 L60 250 L240 250 L240 40"/><rect x="62" y="200" width="176" height="48" fill="#7cc4f0" opacity=".5"/>${vap(62, 112, 238, 200, 12, 5)}
+    <rect x="62" y="100" width="176" height="12" rx="3" fill="#64748b"/><rect x="144" y="40" width="12" height="60" fill="#64748b"/></g>
+  <g data-k="b"><path class="st1" style="fill:none;stroke-width:3" d="M330 40 L330 250 L510 250 L510 40"/><rect x="332" y="194" width="176" height="54" fill="#7cc4f0" opacity=".5"/>${vap(332, 162, 508, 194, 6, 9)}
+    <rect x="332" y="150" width="176" height="12" rx="3" fill="#64748b"/><rect x="414" y="40" width="12" height="110" fill="#64748b"/>${fv("sv", "r", 470, 70, 470, 140)}</g>
+  <g data-k="m"><circle cx="620" cy="130" r="46" fill="#fff" stroke="#1b2a44" stroke-width="3"/><path class="st2" style="fill:none" d="M588 150 A36 36 0 1 1 652 150"/><line class="st5" style="stroke-width:3" x1="620" y1="130" x2="640" y2="102"/>${pct1(620, 130)}
+    <text class="tx it" x="620" y="206" text-anchor="middle">${si("p", "s", "")}= const</text></g>
+  <text class="tx" x="150" y="272" text-anchor="middle">a)</text><text class="tx" x="420" y="272" text-anchor="middle">b)</text></svg>`;
+};
+
+/* 3.7 Încălzirea gheții până la vapori */
+F.t3incalzire = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Graficul temperaturii: gheața se încălzește până la 0 grade, se topește la temperatură constantă, apa se încălzește până la 100 de grade și fierbe la temperatură constantă">${def("ic")}
+  ${axe6("ic", 70, 250, 690, 24, "τ", "t, °C")}
+  <line class="st2 dash" x1="70" y1="190" x2="260" y2="190"/><text class="tx sm" x="62" y="195" text-anchor="end">0</text>
+  <line class="st2 dash" x1="70" y1="70" x2="380" y2="70"/><text class="tx sm" x="62" y="75" text-anchor="end">100</text>
+  <g data-k="ab"><line class="st4" style="stroke-width:3" x1="80" y1="232" x2="150" y2="190"/><text class="tx" x="84" y="226" text-anchor="end">A</text></g>
+  <g data-k="bc"><line class="st5" style="stroke-width:3" x1="150" y1="190" x2="260" y2="190"/><text class="tx" x="146" y="180">B</text></g>
+  <g data-k="cd"><line class="st4" style="stroke-width:3" x1="260" y1="190" x2="380" y2="70"/><text class="tx" x="266" y="210">C</text></g>
+  <g data-k="de"><line class="st5" style="stroke-width:3" x1="380" y1="70" x2="640" y2="70"/><text class="tx" x="372" y="60">D</text><text class="tx" x="636" y="60">E</text></g></svg>`;
+
+/* 3.7 Diagrama de stare a apei */
+F.t3faze = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Diagrama de stare: curbele de topire, vaporizare și sublimare separă regiunile solidului, lichidului și gazului și se întâlnesc în punctul triplu; curba de vaporizare se termină în punctul critic">${def("fz")}
+  ${axe6("fz", 70, 250, 690, 24, "T", "p")}
+  <g data-k="c3"><path class="st4" style="fill:none;stroke-width:3" d="M90 246 Q 200 236 270 185"/></g>
+  <path class="st5" style="fill:none;stroke-width:3" d="M270 185 Q 450 140 605 56"/>
+  <g data-k="c1"><path class="st1" style="fill:none;stroke-width:3" d="M270 185 Q 255 110 232 30"/></g>
+  <g data-k="t">${pct1(270, 185)}</g><g data-k="k">${pct1(605, 56)}<text class="tx" x="616" y="50">K</text></g>
+  <text class="tx" x="130" y="120">solid</text><text class="tx" x="380" y="110">lichid</text><text class="tx" x="470" y="220">gaz</text></svg>`;
 
 })();

@@ -1,4 +1,4 @@
-/* Online resources for each topic of Chapters I, II, IV, V and VI (English version).
+/* Online resources for each topic of Chapters I–VI (English version).
    The videos, worksheets and games come from educatieonline.md and educatieinteractiva.md and are in Romanian. */
 window.RESURSE = {
  "1-1": {
@@ -453,6 +453,149 @@ window.RESURSE = {
     "alegere-multipla",
     "Choose the right answer: foundations of thermodynamics, review",
     "https://educatieinteractiva.md/alegere-multipla/9249"
+   ]
+  ]
+ },
+ "3-1": {
+  "video": [],
+  "phet": [
+   [
+    "States of Matter",
+    "https://phet.colorado.edu/en/simulations/states-of-matter",
+    "Choose the “States” tab: cool and heat the substance and compare how the molecules are arranged in a solid, a liquid and a gas."
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "3-2": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "True or false: surface phenomena",
+    "https://educatieinteractiva.md/adevarat-fals/4547"
+   ],
+   [
+    "sens",
+    "text-lacunar",
+    "Complete the text: surface phenomena",
+    "https://educatieinteractiva.md/text-lacunar/9861"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "Horse race: capillarity problems",
+    "https://educatieinteractiva.md/cursa-cai/8858"
+   ]
+  ]
+ },
+ "3-3": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "sens",
+    "audio-perechi",
+    "Pairs: crystalline and amorphous bodies",
+    "https://educatieinteractiva.md/audio-perechi/8650"
+   ],
+   [
+    "reflectie",
+    "text-lacunar",
+    "Complete the text: crystalline and amorphous bodies",
+    "https://educatieinteractiva.md/text-lacunar/9980"
+   ]
+  ]
+ },
+ "3-4": {
+  "video": [],
+  "phet": [
+   [
+    "Hooke's Law",
+    "https://phet.colorado.edu/en/simulations/hookes-law",
+    "Increase the applied force and watch the extension: a spring with twice the stiffness stretches half as much."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "sens",
+    "alegere-multipla",
+    "Choose the correct answer: deformation and Hooke's law",
+    "https://educatieinteractiva.md/alegere-multipla/10128"
+   ],
+   [
+    "reflectie",
+    "text-lacunar",
+    "Complete the text: deformation of solids",
+    "https://educatieinteractiva.md/text-lacunar/9986"
+   ]
+  ]
+ },
+ "3-5": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "True or false: thermal expansion of liquids",
+    "https://educatieinteractiva.md/adevarat-fals/4696"
+   ],
+   [
+    "reflectie",
+    "text-lacunar",
+    "Complete the text: thermal expansion of liquids",
+    "https://educatieinteractiva.md/text-lacunar/9943"
+   ]
+  ]
+ },
+ "3-6": {
+  "video": [],
+  "phet": [
+   [
+    "States of Matter",
+    "https://phet.colorado.edu/en/simulations/states-of-matter",
+    "Choose the “Phase Changes” tab: heat the water in the closed container and watch the vapour pressure rise; then compress the container."
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "3-7": {
+  "video": [],
+  "phet": [
+   [
+    "States of Matter",
+    "https://phet.colorado.edu/en/simulations/states-of-matter",
+    "In the “Phase Changes” tab, watch the point on the phase diagram as you heat the ice: melting, then vaporization."
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "c3": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "audio-perechi",
+    "Pairs: crystalline and amorphous bodies",
+    "https://educatieinteractiva.md/audio-perechi/8650"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Choose the correct answer: deformation and Hooke's law",
+    "https://educatieinteractiva.md/alegere-multipla/10128"
    ]
   ]
  },

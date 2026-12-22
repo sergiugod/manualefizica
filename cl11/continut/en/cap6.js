@@ -60,7 +60,7 @@ T["6-1"] = {
     { t: "p", real: true, h: `The applications are many: transmitting energy without losses, very strong and compact electromagnets, and trains on a "magnetic cushion" that can reach 500&nbsp;km/h. They need expensive liquid helium, however. In 1986 Johannes Bednorz and Karl Müller obtained a superconducting ceramic at 35&nbsp;K, and later materials were obtained with ${q("Tcr")} = 98&nbsp;K, which can be cooled with liquid nitrogen, which is much cheaper.` },
     { t: "ist", titlu: "Vsevolod Moscalenco (1928–2018)", h: "Member of the Academy of Sciences of Moldova. Under his leadership research was done in the theory of superconductivity, and a model of a superconductor valid at both low and high temperatures was developed." },
     { t: "ext", titlu: "For the curious", h: "The experiment in which a magnet floats above a superconducting dish is called \"Mahomet's coffin\" in the textbook. The theory of superconductivity was worked out in 1957 by John Bardeen, Leon Cooper and John Schrieffer and, independently, by Nikolai Bogoliubov. It shows that superconductivity is the laws of quantum physics showing on a large scale." },
-    { t: "ret", titlu: "Remember", h: `<p>In metals the free carriers are electrons (the Tolman–Stewart experiment); the current does not carry matter.</p><p>${q("rho")} = ${q("rho0")}(1 + ${q("alT")}${q("tc")}) and ${q("Rr")} = ${q("R0t")}(1 + ${q("alT")}${q("tc")}); for metals α ≈ 0.004&nbsp;K⁻¹. Real profile: below the critical temperature the resistance of a superconductor is zero.</p>` },
+    { t: "ret", titlu: "Remember", h: `<p>In metals the free carriers are electrons (the Tolman–Stewart experiment); the current does not carry matter.</p><p>${q("rho")} = ${q("rho0")}(1 + ${q("alT")}${q("tc")}) and ${q("Rr")} = ${q("R0t")}(1 + ${q("alT")}${q("tc")}); for metals α ≈ 0.004&nbsp;K⁻¹. Science profile: below the critical temperature the resistance of a superconductor is zero.</p>` },
     { t: "marimi", lista: ["rho", "rho0", "alT", "tc", "Rr", "R0t", "Tcr"] },
     { t: "concepte", lista: ["free electrons", "electron gas", "Tolman–Stewart experiment", "temperature coefficient of resistivity", "resistance thermometer", "constantan", "superconductivity", "critical temperature"] }
   ],
@@ -146,7 +146,7 @@ T["6-2"] = {
     { t: "def", real: true, titlu: "The semiconductor diode", h: `<p>The p–n junction lets current through <b>in one direction only</b>: it rectifies and is called a <b>semiconductor diode</b>.</p><p>Four diodes joined in a bridge turn alternating current into current of one direction through the load (a rectifier).</p>` },
     { t: "sim", real: true, nume: "dioda" },
     { t: "ext", titlu: "For the curious", h: "A diode is made from a plate of n-type silicon or germanium with indium melted onto one face. The indium atoms enter the plate by diffusion and turn one region into a p-type semiconductor. The junction obtained this way is sealed in a metal or plastic case." },
-    { t: "ret", titlu: "Remember", h: `<p>Semiconductors have a resistivity between that of conductors and that of insulators; it decreases when heated and when lit. The thermistor and the photoresistor use these properties.</p><p>Real profile: the carriers are conduction electrons and holes; donors give n-type, acceptors p-type; the p–n junction (the diode) conducts current in one direction.</p>` },
+    { t: "ret", titlu: "Remember", h: `<p>Semiconductors have a resistivity between that of conductors and that of insulators; it decreases when heated and when lit. The thermistor and the photoresistor use these properties.</p><p>Science profile: the carriers are conduction electrons and holes; donors give n-type, acceptors p-type; the p–n junction (the diode) conducts current in one direction.</p>` },
     { t: "concepte", lista: ["semiconductors", "thermistor", "photoresistor", "conduction electrons", "hole", "intrinsic conduction", "donors", "acceptors", "majority carriers", "extrinsic conduction", "depletion layer", "p–n junction", "semiconductor diode"] }
   ],
   intrebari: [
@@ -352,7 +352,7 @@ T["6-5"] = {
     { t: "def", real: true, titlu: "The cathode-ray tube", h: `<p>The filament, cathode, control electrode and anodes form the <b>electron gun</b>, which produces a narrow beam of fast electrons. Two pairs of <b>deflection plates</b> move the beam up and down and sideways, and a bright spot appears on the fluorescent <b>screen</b>.</p><p>Sweeping across the screen with different brightness, the spot draws the picture: this is how television picture tubes, old monitors and oscilloscopes worked. Colour tubes have three electron guns, for red, green and blue.</p>` },
     { t: "sim", real: true, nume: "tubCatodic" },
     { t: "ist", titlu: "Thomas Alva Edison (1847–1931)", h: "American inventor. He improved the incandescent lamp and built the phonograph and the first power stations. Studying the darkening of bulbs, he observed electric current in a vacuum, later called the Edison effect." },
-    { t: "ret", titlu: "Remember", h: `<p>In a vacuum the charge carriers are electrons given off by the heated cathode (thermionic emission). The vacuum diode conducts in one direction; its current does not obey Ohm's law and reaches saturation. The triode amplifies signals.</p><p>Real profile: the cathode-ray tube has the electron gun, the deflection plates and the fluorescent screen.</p>` },
+    { t: "ret", titlu: "Remember", h: `<p>In a vacuum the charge carriers are electrons given off by the heated cathode (thermionic emission). The vacuum diode conducts in one direction; its current does not obey Ohm's law and reaches saturation. The triode amplifies signals.</p><p>Science profile: the cathode-ray tube has the electron gun, the deflection plates and the fluorescent screen.</p>` },
     { t: "marimi", lista: ["Lex", "Isat", "U", "I", "e", "me"] },
     { t: "concepte", lista: ["work function", "thermionic emission", "electron cloud", "vacuum diode", "saturation", "triode", "grid", "cathode rays", "electron gun", "deflection plates"] }
   ],
@@ -657,7 +657,7 @@ P["c6-rezumat"] = {
     "I can explain electrolysis and its uses: obtaining and purifying metals, electroplating.",
     "I can tell a non-self-sustained discharge from a self-sustained one and name the kinds of self-sustained discharge.",
     "I can explain thermionic emission and how the vacuum diode works.",
-    "Real profile: I can explain intrinsic and extrinsic conduction, the p–n junction and the cathode-ray tube.",
+    "Science profile: I can explain intrinsic and extrinsic conduction, the p–n junction and the cathode-ray tube.",
     "Extension: I can apply Faraday's laws and the formulas of the electron theory of metals."
   ],
   exemple: [
@@ -680,7 +680,7 @@ P["c6-rezumat"] = {
 const cauza = (a1, a2, c1, c2, rel) => [
   { text: `Statement 1: ${a1}`, c: c1 }, { text: `Statement 2: ${a2}`, c: c2 }, { text: "There is a cause–effect link between the statements (T = yes, F = no).", c: rel }];
 P["c6-evaluare-r"] = {
-  tip: "evaluare", cap: "c6", profil: "real", titlu: "Summative assessment · Chapter VI · Real profile", timp: 45,
+  tip: "evaluare", cap: "c6", profil: "real", titlu: "Summative assessment · Chapter VI · Science profile", timp: 45,
   itemi: [
     { id: "e1", pct: 3, tip: "multicomp", text: "Complete the statements so that they are correct.",
       rand: [

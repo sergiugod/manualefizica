@@ -1,4 +1,4 @@
-/* Онлайн-ресурсы для каждой темы глав I, II, IV, V и VI (русская версия).
+/* Онлайн-ресурсы для каждой темы глав I–VI (русская версия).
    Видео, рабочие листы и игры взяты с educatieonline.md и educatieinteractiva.md и даны на румынском языке. */
 window.RESURSE = {
  "1-1": {
@@ -453,6 +453,149 @@ window.RESURSE = {
     "alegere-multipla",
     "Выбери верный ответ: основы термодинамики, обобщение",
     "https://educatieinteractiva.md/alegere-multipla/9249"
+   ]
+  ]
+ },
+ "3-1": {
+  "video": [],
+  "phet": [
+   [
+    "Состояния вещества (States of Matter)",
+    "https://phet.colorado.edu/ru/simulations/states-of-matter",
+    "Выбери вкладку «States»: охлаждай и нагревай вещество и сравни расположение молекул в твёрдом теле, жидкости и газе."
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "3-2": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "Верно или неверно: поверхностные явления",
+    "https://educatieinteractiva.md/adevarat-fals/4547"
+   ],
+   [
+    "sens",
+    "text-lacunar",
+    "Дополни текст: поверхностные явления",
+    "https://educatieinteractiva.md/text-lacunar/9861"
+   ],
+   [
+    "reflectie",
+    "cursa-cai",
+    "Скачки: задачи о капиллярности",
+    "https://educatieinteractiva.md/cursa-cai/8858"
+   ]
+  ]
+ },
+ "3-3": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "sens",
+    "audio-perechi",
+    "Пары: кристаллические и аморфные тела",
+    "https://educatieinteractiva.md/audio-perechi/8650"
+   ],
+   [
+    "reflectie",
+    "text-lacunar",
+    "Дополни текст: кристаллические и аморфные тела",
+    "https://educatieinteractiva.md/text-lacunar/9980"
+   ]
+  ]
+ },
+ "3-4": {
+  "video": [],
+  "phet": [
+   [
+    "Закон Гука (Hooke's Law)",
+    "https://phet.colorado.edu/ru/simulations/hookes-law",
+    "Увеличивай приложенную силу и следи за удлинением: у пружины с вдвое большей жёсткостью удлинение вдвое меньше."
+   ]
+  ],
+  "fise": [],
+  "jocuri": [
+   [
+    "sens",
+    "alegere-multipla",
+    "Выбери верный ответ: деформация и закон Гука",
+    "https://educatieinteractiva.md/alegere-multipla/10128"
+   ],
+   [
+    "reflectie",
+    "text-lacunar",
+    "Дополни текст: деформация твёрдых тел",
+    "https://educatieinteractiva.md/text-lacunar/9986"
+   ]
+  ]
+ },
+ "3-5": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "adevarat-fals",
+    "Верно или неверно: тепловое расширение жидкостей",
+    "https://educatieinteractiva.md/adevarat-fals/4696"
+   ],
+   [
+    "reflectie",
+    "text-lacunar",
+    "Дополни текст: тепловое расширение жидкостей",
+    "https://educatieinteractiva.md/text-lacunar/9943"
+   ]
+  ]
+ },
+ "3-6": {
+  "video": [],
+  "phet": [
+   [
+    "Состояния вещества (States of Matter)",
+    "https://phet.colorado.edu/ru/simulations/states-of-matter",
+    "Выбери вкладку «Phase Changes»: нагревай воду в закрытом сосуде и следи, как растёт давление пара; затем сожми сосуд."
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "3-7": {
+  "video": [],
+  "phet": [
+   [
+    "Состояния вещества (States of Matter)",
+    "https://phet.colorado.edu/ru/simulations/states-of-matter",
+    "Во вкладке «Phase Changes» следи за точкой на диаграмме состояний, когда нагреваешь лёд: плавление, затем парообразование."
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "c3": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "audio-perechi",
+    "Пары: кристаллические и аморфные тела",
+    "https://educatieinteractiva.md/audio-perechi/8650"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Выбери верный ответ: деформация и закон Гука",
+    "https://educatieinteractiva.md/alegere-multipla/10128"
    ]
   ]
  },

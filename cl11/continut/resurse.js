@@ -1,4 +1,4 @@
-/* Resurse externe pentru temele capitolelor I, II, IV, V și VI (clasa a XI-a).
+/* Resurse externe pentru temele capitolelor I–VI (clasa a XI-a).
    video  – lecții video de pe educatieonline.md: [titlu, pagina, id YouTube]
    phet   – simulări PhET (se deschid într-o filă nouă)
    fise   – fișa interactivă de pe educatieinteractiva.md
@@ -188,6 +188,78 @@
       jocuri: [
         ["evocare", "potrivire-text-imagine", "Potrivește textul cu imaginea: bazele termodinamicii", EI + "potrivire-text-imagine/8231"],
         ["reflectie", "alegere-multipla", "Alege răspunsul corect: bazele termodinamicii, sistematizare", EI + "alegere-multipla/9249"]
+      ]
+    },
+    "3-1": {
+      video: [],
+      phet: [
+        ["Stările materiei (States of Matter)", PH + "en/simulations/states-of-matter", "Alege fila „States”: răcește și încălzește substanța și compară așezarea moleculelor în solid, lichid și gaz."]
+      ],
+      fise: [],
+      jocuri: []
+    },
+    "3-2": {
+      video: [],
+      phet: [],
+      fise: [],
+      jocuri: [
+        ["evocare", "adevarat-fals", "Adevărat sau fals: fenomene superficiale", EI + "adevarat-fals/4547"],
+        ["sens", "text-lacunar", "Completează textul: fenomene superficiale", EI + "text-lacunar/9861"],
+        ["reflectie", "cursa-cai", "Cursa cailor: probleme despre capilaritate", EI + "cursa-cai/8858"]
+      ]
+    },
+    "3-3": {
+      video: [],
+      phet: [],
+      fise: [],
+      jocuri: [
+        ["sens", "audio-perechi", "Perechi: corpuri cristaline și amorfe", EI + "audio-perechi/8650"],
+        ["reflectie", "text-lacunar", "Completează textul: corpuri cristaline și amorfe", EI + "text-lacunar/9980"]
+      ]
+    },
+    "3-4": {
+      video: [],
+      phet: [
+        ["Legea lui Hooke (Hooke's Law)", PH + "en/simulations/hookes-law", "Mărește forța aplicată și urmărește alungirea: la un resort cu constanta de elasticitate dublă alungirea este de două ori mai mică."]
+      ],
+      fise: [],
+      jocuri: [
+        ["sens", "alegere-multipla", "Alege răspunsul corect: deformarea și legea lui Hooke", EI + "alegere-multipla/10128"],
+        ["reflectie", "text-lacunar", "Completează textul: deformarea corpurilor solide", EI + "text-lacunar/9986"]
+      ]
+    },
+    "3-5": {
+      video: [],
+      phet: [],
+      fise: [],
+      jocuri: [
+        ["evocare", "adevarat-fals", "Adevărat sau fals: dilatarea lichidelor", EI + "adevarat-fals/4696"],
+        ["reflectie", "text-lacunar", "Completează textul: dilatarea lichidelor", EI + "text-lacunar/9943"]
+      ]
+    },
+    "3-6": {
+      video: [],
+      phet: [
+        ["Stările materiei (States of Matter)", PH + "en/simulations/states-of-matter", "Alege fila „Phase Changes”: încălzește apa în vasul închis și urmărește cum crește presiunea vaporilor; apoi comprimă vasul."]
+      ],
+      fise: [],
+      jocuri: []
+    },
+    "3-7": {
+      video: [],
+      phet: [
+        ["Stările materiei (States of Matter)", PH + "en/simulations/states-of-matter", "În fila „Phase Changes” urmărește punctul pe diagrama de stare când încălzești gheața: topire, apoi vaporizare."]
+      ],
+      fise: [],
+      jocuri: []
+    },
+    "c3": {
+      video: [],
+      phet: [],
+      fise: [],
+      jocuri: [
+        ["evocare", "audio-perechi", "Perechi: corpuri cristaline și amorfe", EI + "audio-perechi/8650"],
+        ["reflectie", "alegere-multipla", "Alege răspunsul corect: deformarea și legea lui Hooke", EI + "alegere-multipla/10128"]
       ]
     },
     "4-1": {

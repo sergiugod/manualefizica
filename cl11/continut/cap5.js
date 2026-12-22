@@ -1,0 +1,566 @@
+/* Capitolul V. Electrocinetica (clasa a XI-a, profil real și profil umanist)
+   Text, întrebări și probleme originale, redactate pe baza informației din manual (M. Marinciuc, S. Rusu, 2020).
+   Temele 5.1–5.3 sunt comune ambelor profiluri; temele 5.4–5.6 sunt de extindere (e).
+   Lucrarea de laborator 1 este pentru ambele profiluri, lucrarea 2 (în manual: *) doar pentru profilul real. */
+(() => {
+const T = window.MANUAL.teme, P = window.MANUAL.pagini, IX = window.IX, q = IX.q, fr = IX.fr, rad = IX.rad;
+const p10 = (e) => `·10<sup>${e < 0 ? "−" + -e : e}</sup>`;
+const s = (m, e, u) => `${m}${p10(e)}${u ? "&nbsp;" + u : ""}`;
+const U = (e, u) => `${p10(e)} ${u}`;
+const EL = s("1,6", -19, "C");
+const sb = (a, b) => `<i>${a}</i><sub>${b}</sub>`;
+const O = "&nbsp;Ω";
+
+/* ===================== 5.1 ===================== */
+T["5-1"] = {
+  intro: "Apeși întrerupătorul și becul se aprinde în aceeași clipă, deși electronii din fire înaintează cu fracțiuni de milimetru pe secundă. Afli ce este curentul electric, cum se măsoară intensitatea lui și de ce un circuit are nevoie de o sursă în care acționează forțe de altă natură decât cele electrice.",
+  invata: [
+    { t: "p", h: `În conductoare există particule încărcate care se pot deplasa liber: <b>electronii liberi</b> în metale, <b>ionii</b> în soluțiile de electroliți, ionii și electronii în gaze. În lipsa câmpului electric ele se mișcă haotic, iar prin orice secțiune trec în medie tot atâtea particule într-un sens cât și în sens opus. Când în conductor apare un câmp electric, peste mișcarea haotică se suprapune o deplasare dirijată.` },
+    { t: "def", titlu: "Curentul electric", h: `<p><b>Curentul electric</b> este mișcarea ordonată (dirijată) a particulelor purtătoare de sarcină electrică.</p><p>Ca <b>sens al curentului</b> se consideră sensul mișcării particulelor încărcate <b>pozitiv</b>, adică sensul vectorului intensității câmpului electric. În metale electronii se mișcă în sens opus sensului curentului.</p>` },
+    { t: "fig", id: "curentFir", cap: "Curentul electric într-un conductor metalic.",
+      pts: [
+        { x: 23.6, y: 19.3, t: "Câmpul electric", d: "Câmpul din conductor este orientat de la capătul cu potențial mai mare (φ₁) spre capătul cu potențial mai mic (φ₂).", k: ["e"] },
+        { x: 12.5, y: 71, t: "Electronii liberi", d: "Electronii au sarcină negativă, deci câmpul îi împinge în sens opus vectorului E. Pe lângă această deplasare lentă, ei continuă să se miște haotic.", k: ["el"] },
+        { x: 54.9, y: 29.6, t: "Secțiunea transversală", d: "Numărăm sarcina Δq care trece prin această secțiune în intervalul de timp Δt.", k: ["s"] },
+        { x: 23.6, y: 80.7, t: "Sensul curentului", d: "Sensul convențional al curentului coincide cu sensul câmpului, adică este opus sensului de mișcare a electronilor.", k: ["i"] }
+      ] },
+    { t: "def", titlu: "Intensitatea curentului electric", h: `<p><b>Intensitatea curentului</b> ${q("I")} este mărimea fizică egală cu raportul dintre sarcina ${q("Dq")} care trece prin secțiunea transversală a conductorului și intervalul de timp ${q("Dt")} în care trece această sarcină.</p><p>Unitatea în SI este <b>amperul</b> (A), una dintre unitățile fundamentale. 1&nbsp;A = 1&nbsp;C/s.</p><p>Curentul a cărui intensitate și sens nu se schimbă în timp se numește <b>curent staționar</b> (continuu).</p>` },
+    { t: "fbox", titlu: "intensității curentului", f: `${q("I")} = ${fr(q("Dq"), q("Dt"))}`, q: ["I", "Dq", "Dt"], forme: { Dq: `${q("Dq")} = ${q("I")} · ${q("Dt")}`, Dt: `${q("Dt")} = ${fr(q("Dq"), q("I"))}` }, nota: "Pentru curentul continuu formula este adevărată pentru orice interval de timp: sarcina transportată este q = It." },
+    { t: "sim", nume: "curent" },
+    { t: "stop", q: "Prin secțiunea unui conductor trec 30&nbsp;C de sarcină într-un minut. Care este intensitatea curentului?",
+      opt: ["30&nbsp;A", "2&nbsp;A", "0,5&nbsp;A", "1800&nbsp;A"], c: 2,
+      ex: "Un minut are 60&nbsp;s: I = 30&nbsp;C : 60&nbsp;s = 0,5&nbsp;A.",
+      indiciu: "Transformă minutul în secunde și împarte sarcina la timp." },
+    { t: "p", h: `Sarcina electrică nu se acumulează în conductoare. De aceea, în punctul în care se unesc trei sau mai multe conductoare, numit <span class="gl" data-d="Punctul în care sunt legate cel puțin trei conductoare.">nod</span>, sarcina care intră într-o secundă este egală cu sarcina care iese: suma intensităților curenților care intră în nod este egală cu suma intensităților curenților care ies din nod. De exemplu, ${q("I1")} = ${q("I2")} + ${sb("I", "3")}.` },
+    { t: "p", h: `De ce nu ajunge doar un câmp electrostatic? Dacă unim cu un fir două corpuri încărcate, curentul trece doar o clipă: sarcinile se redistribuie, potențialele se egalează și curentul încetează. Ca să existe curent de durată, trebuie un dispozitiv care să mute fără încetare sarcinile pozitive spre polul cu potențial mai mare, <b>împotriva</b> forțelor coulombiene. Acest dispozitiv este <b>sursa de curent</b>, iar forțele de natură neelectrică din ea se numesc <span class="gl" data-d="Forțe de natură neelectrică (chimică, magnetică, a luminii etc.) care acționează în sursă și separă sarcinile.">forțe secundare</span>.` },
+    { t: "fig", id: "circuitSursa", cap: "Circuitul electric închis și forțele din interiorul sursei.",
+      pts: [
+        { x: 12.5, y: 68.3, t: "Sursa de curent", d: "Placa lungă este borna pozitivă, iar placa scurtă și groasă este borna negativă.", k: ["sursa"] },
+        { x: 41.7, y: 87.3, t: "Circuitul exterior", d: "În exteriorul sursei sarcinile pozitive se mișcă sub acțiunea câmpului de la borna pozitivă spre cea negativă.", k: ["iext"] },
+        { x: 27.8, y: 33.3, t: "Consumatorul", d: "Rezistorul R transformă energia curentului în alte forme de energie, de exemplu în căldură.", k: ["r"] },
+        { x: 92, y: 37.3, t: "Forța secundară", d: "În interiorul sursei forța secundară mută sarcina pozitivă de la borna negativă spre cea pozitivă, împotriva câmpului.", k: ["fsec"] },
+        { x: 92, y: 68.3, t: "Forța coulombiană", d: "Câmpul dintre borne acționează asupra sarcinii pozitive spre borna negativă. Forța secundară trebuie să o învingă.", k: ["fc"] }
+      ] },
+    { t: "def", titlu: "Condițiile de existență a curentului electric", h: `<p>1) Să existe <b>purtători liberi</b> de sarcină electrică.</p><p>2) Să existe un <b>câmp electric</b> în conductor, adică o tensiune între capetele lui.</p><p>3) Circuitul să fie <b>închis</b> și să conțină o <b>sursă</b> în care acționează forțe secundare.</p>` },
+    { t: "def", titlu: "Tensiunea electromotoare", h: `<p><b>Tensiunea electromotoare</b> ${q("emf")} a sursei este mărimea fizică egală cu raportul dintre lucrul ${q("Lsec")} efectuat de forțele secundare la deplasarea sarcinii pozitive ${q("q")} în interiorul sursei și această sarcină.</p><p>Unitatea în SI este <b>voltul</b> (V). O sursă de 1,5&nbsp;V efectuează un lucru de 1,5&nbsp;J pentru fiecare coulomb de sarcină dus de la borna negativă la cea pozitivă.</p>` },
+    { t: "fbox", titlu: "tensiunii electromotoare", f: `${q("emf")} = ${fr(q("Lsec"), q("q"))}`, q: ["emf", "Lsec", "q"], forme: { Lsec: `${q("Lsec")} = ${q("emf")} · ${q("q")}`, q: `${q("q")} = ${fr(q("Lsec"), q("emf"))}` }, nota: "Tensiunea electromotoare caracterizează sursa și nu depinde de consumatorul conectat la ea." },
+    { t: "exemplu", enunt: "O baterie cu tensiunea electromotoare de 4,5&nbsp;V alimentează un bec prin care trece un curent de 0,2&nbsp;A. Ce lucru efectuează forțele secundare în 2 minute?",
+      seDa: [`${q("emf")} = 4,5&nbsp;V`, `${q("I")} = 0,2&nbsp;A`, `${q("t")} = 2&nbsp;min`], si: [`${q("t")} = 120&nbsp;s`],
+      pasi: [`Sarcina transportată: ${q("q")} = ${q("I")}${q("t")} = 0,2&nbsp;A × 120&nbsp;s = 24&nbsp;C`, `${q("Lsec")} = ${q("emf")}${q("q")} = 4,5&nbsp;V × 24&nbsp;C = 108&nbsp;J`], r: `${q("Lsec")} = 108&nbsp;J` },
+    { t: "ist", titlu: "André-Marie Ampère (1775–1836)", h: "Fizician și matematician francez. A studiat interacțiunea conductoarelor parcurse de curent și a introdus noțiunile de curent electric și de tensiune. Unitatea intensității curentului poartă numele lui." },
+    { t: "ext", titlu: "Pentru curioși", h: "Într-un fir de cupru prin care trece un curent de câțiva amperi, electronii înaintează cu viteze de ordinul zecimilor de milimetru pe secundă. Becul se aprinde totuși imediat, pentru că în toată lungimea firului câmpul electric se stabilește cu o viteză apropiată de viteza luminii și pune în mișcare, aproape simultan, electronii din tot circuitul." },
+    { t: "ret", titlu: "Reține", h: `<p>Curentul electric este mișcarea ordonată a purtătorilor de sarcină; sensul lui este sensul mișcării sarcinilor pozitive. ${q("I")} = ${fr(q("Dq"), q("Dt"))}, în amperi.</p><p>Curentul de durată există doar într-un circuit închis cu sursă. Tensiunea electromotoare a sursei: ${q("emf")} = ${fr(q("Lsec"), q("q"))}, în volți.</p>` },
+    { t: "marimi", lista: ["I", "Dq", "Dt", "q", "emf", "Lsec"] },
+    { t: "concepte", lista: ["curentul electric", "sensul curentului", "intensitatea curentului", "curent staționar", "nod", "sursa de curent", "forțe secundare", "tensiunea electromotoare"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "Ce se numește curent electric?", opt: ["Mișcarea haotică a electronilor", "Mișcarea ordonată a particulelor încărcate", "Orice deplasare a unui corp încărcat", "Propagarea câmpului electric"], c: 1, ex: "Curentul electric este mișcarea ordonată (dirijată) a purtătorilor de sarcină." },
+    { id: "q2", tip: "af", text: "În metale sensul convențional al curentului coincide cu sensul mișcării electronilor.", c: false, ex: "Fals. Sensul curentului este sensul mișcării sarcinilor pozitive; electronii se mișcă în sens opus." },
+    { id: "q3", tip: "unic", text: "Cu ce este egal un amper?", opt: ["1&nbsp;C·s", "1&nbsp;C/s", "1&nbsp;J/C", "1&nbsp;V/s"], c: 1, ex: "I = Δq/Δt, deci 1&nbsp;A = 1&nbsp;C/1&nbsp;s." },
+    { id: "q4", tip: "mult", text: "Care sunt condițiile de existență a curentului electric de durată?", opt: ["Existența purtătorilor liberi de sarcină", "Existența câmpului electric în conductor", "Circuitul este închis și conține o sursă", "Conductorul este din cupru"], c: [0, 1, 2], ex: "Materialul conductorului nu contează, important este să aibă purtători liberi." },
+    { id: "q5", tip: "comp", text: "Prin secțiunea unui conductor trec 12&nbsp;C în 4&nbsp;s. Intensitatea curentului: I = ___ A.", num: true, c: [3], ex: "I = 12&nbsp;C : 4&nbsp;s = 3&nbsp;A." },
+    { id: "q6", tip: "unic", text: "Ce forțe mută sarcinile pozitive în interiorul sursei de la borna negativă spre cea pozitivă?", opt: ["Forțele coulombiene", "Forțele secundare, de natură neelectrică", "Forțele de greutate", "Forțele elastice"], c: 1, ex: "Forțele coulombiene împing sarcina pozitivă spre borna negativă; doar forțele secundare o pot duce înapoi." },
+    { id: "q7", tip: "af", text: "Tensiunea electromotoare se măsoară în volți.", c: true, ex: "Adevărat: ℰ = Lsec/q, iar 1&nbsp;J/C = 1&nbsp;V." },
+    { id: "q8", tip: "unic", text: "Într-un nod intră doi curenți, de 5&nbsp;A și de 2&nbsp;A, iar printr-un al treilea conductor curentul iese. Ce intensitate are curentul care iese?", opt: ["3&nbsp;A", "7&nbsp;A", "2,5&nbsp;A", "10&nbsp;A"], c: 1, ex: "Sarcina nu se acumulează în nod: 5&nbsp;A + 2&nbsp;A = 7&nbsp;A." },
+    { id: "q9", tip: "pot", text: "Potrivește mărimea cu unitatea ei în SI.", st: ["Intensitatea curentului", "Sarcina electrică", "Tensiunea electromotoare", "Lucrul forțelor secundare"], dr: ["J", "A", "V", "C"], c: [1, 3, 2, 0], ex: "[I] = A; [q] = C; [ℰ] = V; [Lsec] = J." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: "Prin filamentul unui bec trece un curent de 0,4&nbsp;A. Ce sarcină trece prin secțiunea filamentului în 5 minute?",
+      cer: [{ l: q("Dq"), u: "C", v: 120 }], indiciu: "Transformă minutele în secunde: Δq = IΔt.",
+      rez: { seDa: [`${q("I")} = 0,4&nbsp;A`, `${q("Dt")} = 5&nbsp;min`], si: [`${q("Dt")} = 300&nbsp;s`], pasi: [`${q("Dq")} = ${q("I")}${q("Dt")} = 0,4&nbsp;A × 300&nbsp;s = 120&nbsp;C`], r: `${q("Dq")} = 120&nbsp;C` } },
+    { id: "p2", nivel: 1, text: `Prin secțiunea unui conductor trec ${s("3,75", 19)} electroni în 2&nbsp;s. Determină intensitatea curentului.`,
+      cer: [{ l: q("I"), u: "A", v: 3 }], indiciu: "Sarcina este numărul de electroni înmulțit cu sarcina elementară.",
+      rez: { seDa: [`N = ${s("3,75", 19)}`, `${q("Dt")} = 2&nbsp;s`, `${q("e")} = ${EL}`], si: ["datele sunt în SI"], pasi: [`${q("Dq")} = N${q("e")} = 3,75${p10(19)} × 1,6${p10(-19)}&nbsp;C = 6&nbsp;C`, `${q("I")} = ${fr(q("Dq"), q("Dt"))} = ${fr("6&nbsp;C", "2&nbsp;s")} = 3&nbsp;A`], r: `${q("I")} = 3&nbsp;A` } },
+    { id: "p3", nivel: 2, text: "Forțele secundare dintr-un acumulator cu tensiunea electromotoare de 12&nbsp;V au efectuat un lucru de 7,2&nbsp;kJ. Ce sarcină a trecut prin acumulator și cât a durat procesul, dacă intensitatea curentului a fost de 2&nbsp;A?",
+      cer: [{ l: q("q"), u: "C", v: 600 }, { l: q("t"), u: "s", v: 300 }], indiciu: "Din ℰ = Lsec/q afli sarcina, apoi t = q/I.",
+      rez: { seDa: [`${q("emf")} = 12&nbsp;V`, `${q("Lsec")} = 7,2&nbsp;kJ`, `${q("I")} = 2&nbsp;A`], si: [`${q("Lsec")} = 7200&nbsp;J`], pasi: [`${q("q")} = ${fr(q("Lsec"), q("emf"))} = ${fr("7200&nbsp;J", "12&nbsp;V")} = 600&nbsp;C`, `${q("t")} = ${fr(q("q"), q("I"))} = ${fr("600&nbsp;C", "2&nbsp;A")} = 300&nbsp;s`], r: `${q("q")} = 600&nbsp;C; ${q("t")} = 300&nbsp;s = 5&nbsp;min` } },
+    { id: "p4", nivel: 2, text: "Intensitatea curentului printr-un conductor crește uniform de la 0 la 4&nbsp;A în 10&nbsp;s. Ce sarcină trece prin secțiunea conductorului în acest timp?",
+      cer: [{ l: q("Dq"), u: "C", v: 20 }], indiciu: "Sarcina este aria de sub graficul I(t); aici graficul este un triunghi.",
+      rez: { seDa: [`${sb("I", "0")} = 0`, `${q("I")} = 4&nbsp;A`, `${q("Dt")} = 10&nbsp;s`], si: ["datele sunt în SI"], pasi: ["Graficul I(t) este o dreaptă care pornește din origine, iar sarcina este aria triunghiului de sub grafic.", `${q("Dq")} = ${fr(`${q("I")}${q("Dt")}`, "2")} = ${fr("4&nbsp;A × 10&nbsp;s", "2")} = 20&nbsp;C`], r: `${q("Dq")} = 20&nbsp;C` } },
+    { id: "p5", nivel: 2, text: "Câți electroni trec printr-o secțiune a conductorului în 1&nbsp;min, dacă intensitatea curentului este de 1,6&nbsp;mA?",
+      cer: [{ l: "N", u: U(17, ""), v: 6 }], indiciu: "Calculează sarcina, apoi împarte-o la sarcina elementară.",
+      rez: { seDa: [`${q("I")} = 1,6&nbsp;mA`, `${q("Dt")} = 1&nbsp;min`, `${q("e")} = ${EL}`], si: [`${q("I")} = ${s("1,6", -3, "A")}`, `${q("Dt")} = 60&nbsp;s`], pasi: [`${q("Dq")} = ${q("I")}${q("Dt")} = 1,6${p10(-3)} × 60&nbsp;C = 0,096&nbsp;C`, `N = ${fr(q("Dq"), q("e"))} = ${fr("0,096&nbsp;C", `1,6${p10(-19)}&nbsp;C`)} = ${s("6", 17)}`], r: `N = ${s("6", 17)} electroni` } },
+    { id: "p6", nivel: 3, text: "Un acumulator cu tensiunea electromotoare de 12&nbsp;V debitează un curent de 2&nbsp;A timp de 30&nbsp;min. Determină lucrul forțelor secundare și numărul de electroni care au trecut prin acumulator.",
+      cer: [{ l: q("Lsec"), u: U(4, "J"), v: 4.32 }, { l: "N", u: U(22, ""), v: 2.25 }], indiciu: "q = It; Lsec = ℰq; N = q/e.",
+      rez: { seDa: [`${q("emf")} = 12&nbsp;V`, `${q("I")} = 2&nbsp;A`, `${q("t")} = 30&nbsp;min`], si: [`${q("t")} = 1800&nbsp;s`], pasi: [`${q("q")} = ${q("I")}${q("t")} = 2&nbsp;A × 1800&nbsp;s = 3600&nbsp;C`, `${q("Lsec")} = ${q("emf")}${q("q")} = 12&nbsp;V × 3600&nbsp;C = 43&nbsp;200&nbsp;J = ${s("4,32", 4, "J")}`, `N = ${fr(q("q"), q("e"))} = ${fr("3600", `1,6${p10(-19)}`)} = ${s("2,25", 22)}`], r: `${q("Lsec")} = 43,2&nbsp;kJ; N = ${s("2,25", 22)}` } }
+  ]
+};
+
+/* ===================== 5.2 ===================== */
+T["5-2"] = {
+  intro: "De ce firul spiralei unui reșou se înroșește, iar firele de cupru care îl alimentează rămân reci? Cum alegi un bec, o siguranță sau o baterie? Răspunsurile le dau legile curentului continuu: legea lui Ohm pentru o porțiune de circuit și pentru circuitul întreg și legea lui Joule.",
+  invata: [
+    { t: "p", h: `<b>a. Legea lui Ohm pentru o porțiune omogenă de circuit.</b> O porțiune de circuit fără surse se numește <span class="gl" data-d="Porțiune de circuit în care nu acționează forțe secundare, adică nu conține surse.">omogenă</span>. Experiența arată că intensitatea curentului printr-un conductor metalic este direct proporțională cu tensiunea dintre capetele lui. Coeficientul de proporționalitate depinde de conductor.` },
+    { t: "def", titlu: "Legea lui Ohm pentru o porțiune de circuit", h: `<p>Intensitatea curentului într-o porțiune omogenă de circuit este <b>direct proporțională cu tensiunea</b> aplicată la capetele ei și <b>invers proporțională cu rezistența</b> porțiunii.</p><p><b>Rezistența electrică</b> ${q("Rr")} caracterizează opoziția conductorului la trecerea curentului. Unitatea ei în SI este <b>ohmul</b> (Ω): 1&nbsp;Ω = 1&nbsp;V/A.</p>` },
+    { t: "fbox", titlu: "legii lui Ohm pentru o porțiune de circuit", f: `${q("I")} = ${fr(q("U"), q("Rr"))}`, q: ["I", "U", "Rr"], forme: { U: `${q("U")} = ${q("I")} · ${q("Rr")}`, Rr: `${q("Rr")} = ${fr(q("U"), q("I"))}` }, nota: "Rezistența conductorului nu depinde nici de tensiune, nici de intensitate: dacă tensiunea crește de câteva ori, crește la fel și intensitatea." },
+    { t: "fig", id: "graficIU", cap: "Graficul I(U), caracteristica curent-tensiune a doi conductori.",
+      pts: [
+        { x: 44.4, y: 27.3, t: "Conductorul R₁", d: "Dreapta mai înclinată: la aceeași tensiune curentul este mai mare, deci rezistența este mai mică.", k: ["r1"] },
+        { x: 72.2, y: 68.3, t: "Conductorul R₂", d: "Dreapta mai puțin înclinată corespunde rezistenței mai mari: R₂ > R₁.", k: ["r2"] },
+        { x: 46.5, y: 46.7, t: "Un punct de pe grafic", d: "Raportul dintre tensiune și intensitate în orice punct al dreptei dă rezistența: R = U/I.", k: ["pt"] }
+      ] },
+    { t: "def", titlu: "Rezistivitatea", h: `<p>Rezistența unui conductor omogen cu secțiune constantă este direct proporțională cu lungimea ${q("lf")} și invers proporțională cu aria secțiunii transversale ${q("Sf")}. Coeficientul ${q("rho")} se numește <b>rezistivitate</b>: el caracterizează substanța și depinde de temperatură.</p><p>Unitatea rezistivității în SI este <b>ohm-metrul</b> (Ω·m).</p>` },
+    { t: "fbox", titlu: "rezistenței conductorului", f: `${q("Rr")} = ${q("rho")} · ${fr(q("lf"), q("Sf"))}`, q: ["Rr", "rho", "lf", "Sf"], forme: { rho: `${q("rho")} = ${fr(`${q("Rr")} · ${q("Sf")}`, q("lf"))}`, lf: `${q("lf")} = ${fr(`${q("Rr")} · ${q("Sf")}`, q("rho"))}`, Sf: `${q("Sf")} = ${fr(`${q("rho")} · ${q("lf")}`, q("Rr"))}` }, nota: `Rezistivitatea la 20&nbsp;°C: argint 1,6${p10(-8)}, cupru 1,7${p10(-8)}, aluminiu 2,8${p10(-8)}, fier 1,0${p10(-7)}, nichelină 4,2${p10(-7)}, nicrom 1,1${p10(-6)}&nbsp;Ω·m.` },
+    { t: "fig", id: "rezFir", cap: "Mărimile de care depinde rezistența unui fir.",
+      pts: [
+        { x: 31.9, y: 48.1, t: "Substanța firului", d: "Rezistivitatea ρ arată cât de bine conduce substanța: cuprul are ρ mică, nicromul are ρ de aproape 65 de ori mai mare.", k: ["rho"] },
+        { x: 34.7, y: 80, t: "Lungimea", d: "Un fir de două ori mai lung are rezistența de două ori mai mare.", k: ["l"] },
+        { x: 88, y: 36, t: "Aria secțiunii", d: "Un fir mai gros are rezistența mai mică: dacă aria secțiunii se dublează, rezistența se înjumătățește.", k: ["s"] }
+      ] },
+    { t: "sim", nume: "ohm" },
+    { t: "stop", q: "Un fir de cupru este întins la dublul lungimii, iar volumul lui rămâne același. Cum se schimbă rezistența firului?",
+      opt: ["Crește de 2 ori", "Crește de 4 ori", "Nu se schimbă", "Scade de 2 ori"], c: 1,
+      ex: "Lungimea crește de 2 ori, iar aria secțiunii scade de 2 ori, ca volumul să rămână același: R = ρl/S crește de 2 · 2 = 4 ori.",
+      indiciu: "Volumul firului este V = lS: dacă l se dublează, ce se întâmplă cu S?" },
+    { t: "p", h: `Elementul de circuit cu o rezistență cunoscută se numește <b>rezistor</b>. Rezistoarele pot fi legate în <b>serie</b> (unul după altul, fără ramificații) sau în <b>paralel</b> (între aceleași două noduri). O grupare poate fi înlocuită cu un singur rezistor, cu <b>rezistența echivalentă</b>.` },
+    { t: "fig", id: "grupariR", cap: "Gruparea rezistoarelor: a) în serie; b) în paralel.",
+      pts: [
+        { x: 46, y: 23.3, t: "Gruparea în serie", d: "Prin toate rezistoarele trece același curent, iar tensiunile se adună. Rezistența echivalentă este mai mare decât cea mai mare dintre rezistențe.", k: ["s"] },
+        { x: 95.8, y: 26.7, t: "Gruparea în paralel", d: "Toate rezistoarele au aceeași tensiune, iar curentul se împarte între ramuri. Rezistența echivalentă este mai mică decât cea mai mică dintre rezistențe.", k: ["p"] }
+      ] },
+    { t: "fbox", titlu: "grupării în serie", f: `${q("Rsr")} = ${q("R1")} + ${q("R2")} + ${sb("R", "3")}`, q: ["Rsr", "R1", "R2"], nota: "Pentru n rezistoare identice, de câte R: Rs = nR." },
+    { t: "fbox", titlu: "grupării în paralel", f: `${fr("1", q("Rpl"))} = ${fr("1", q("R1"))} + ${fr("1", q("R2"))} + ${fr("1", sb("R", "3"))}`, q: ["Rpl", "R1", "R2"], nota: `Pentru două rezistoare: ${q("Rpl")} = ${fr(`${q("R1")}${q("R2")}`, `${q("R1")} + ${q("R2")}`)}. Pentru n rezistoare identice: Rp = R/n. Curenții se împart invers proporțional cu rezistențele: I₁/I₂ = R₂/R₁.` },
+    { t: "sim", nume: "grupareR" },
+    { t: "exemplu", enunt: "Rezistorul R₁ = 2&nbsp;Ω este legat în serie cu o grupare în paralel a rezistoarelor R₂ = 6&nbsp;Ω și R₃ = 3&nbsp;Ω. La capetele întregii grupări se aplică tensiunea de 12&nbsp;V. Determină rezistența echivalentă și intensitățile curenților prin fiecare rezistor.",
+      seDa: [`${q("R1")} = 2${O}`, `${q("R2")} = 6${O}`, `${sb("R", "3")} = 3${O}`, `${q("U")} = 12&nbsp;V`], si: ["datele sunt în SI"],
+      pasi: [`${sb("R", "23")} = ${fr("6 × 3", "6 + 3")}${O} = 2${O}; &nbsp; ${sb("R", "e")} = ${q("R1")} + ${sb("R", "23")} = 4${O}`, `${q("I")} = ${fr(q("U"), sb("R", "e"))} = ${fr("12&nbsp;V", `4${O}`)} = 3&nbsp;A (curentul prin R₁)`, `Tensiunea pe gruparea în paralel: ${sb("U", "23")} = ${q("I")}${sb("R", "23")} = 3 × 2 = 6&nbsp;V`, `${q("I2")} = ${fr("6&nbsp;V", `6${O}`)} = 1&nbsp;A; &nbsp; ${sb("I", "3")} = ${fr("6&nbsp;V", `3${O}`)} = 2&nbsp;A`],
+      r: `${sb("R", "e")} = 4${O}; ${q("I1")} = 3&nbsp;A; ${q("I2")} = 1&nbsp;A; ${sb("I", "3")} = 2&nbsp;A` },
+    { t: "ist", titlu: "Georg Simon Ohm (1789–1854)", h: "Fizician german. În 1826 a stabilit legătura dintre intensitatea curentului, tensiune și rezistența conductorului și a introdus noțiunile de rezistență și de tensiune electromotoare. A comparat curentul electric cu curgerea apei prin țevi și cu propagarea căldurii. Unitatea rezistenței îi poartă numele." },
+    { t: "p", h: `<b>b. Lucrul și puterea curentului.</b> Când prin porțiunea de circuit cu tensiunea ${q("U")} trece sarcina ${q("q")} = ${q("I")}${q("t")}, câmpul efectuează lucrul ${q("Lc")} = ${q("q")}${q("U")}. Acest lucru arată câtă energie electrică s-a transformat în alte forme: mecanică, chimică, internă.` },
+    { t: "fbox", titlu: "lucrului curentului electric", f: `${q("Lc")} = ${q("I")} · ${q("U")} · ${q("t")}`, q: ["Lc", "I", "U", "t"], forme: { t: `${q("t")} = ${fr(q("Lc"), `${q("I")}${q("U")}`)}` }, nota: "Pentru un rezistor (unde energia se transformă doar în căldură) se poate scrie și L = I²Rt = U²t/R." },
+    { t: "fbox", titlu: "puterii curentului electric", f: `${q("P")} = ${fr(q("Lc"), q("t"))} = ${q("I")} · ${q("U")}`, q: ["P", "I", "U"], forme: { I: `${q("I")} = ${fr(q("P"), q("U"))}` }, nota: `Pentru un rezistor: P = I²R = U²/R. Unitatea puterii este wattul (W). Energia consumată se măsoară adesea în kilowatt-oră: 1&nbsp;kW·h = 3,6${p10(6)}&nbsp;J.` },
+    { t: "def", titlu: "Legea lui Joule", h: `<p>Cantitatea de căldură ${q("Qj")} degajată într-un conductor parcurs de curent este egală cu produsul dintre pătratul intensității curentului, rezistența conductorului și timpul.</p><p>Legea a fost stabilită independent de James Prescott Joule (1841) și Emil Lenz (1842), de aceea se numește și legea Joule–Lenz.</p>` },
+    { t: "fbox", titlu: "legii lui Joule", f: `${q("Qj")} = ${q("I")}<sup>2</sup> · ${q("Rr")} · ${q("t")}`, q: ["Qj", "I", "Rr", "t"], forme: { t: `${q("t")} = ${fr(q("Qj"), `${q("I")}<sup>2</sup>${q("Rr")}`)}` }, nota: "La legarea în serie mai multă căldură se degajă în rezistorul cu rezistența mai mare; la legarea în paralel, în cel cu rezistența mai mică (Q = U²t/R)." },
+    { t: "p", h: `<b>c. Legea lui Ohm pentru circuitul întreg.</b> Circuitul simplu este format din <b>porțiunea exterioară</b> (consumatorul cu rezistența ${q("Rr")}) și <b>porțiunea interioară</b> (sursa cu rezistența ${q("rin")}). Lucrul forțelor secundare ${q("Lsec")} = ${q("emf")}${q("I")}${q("t")} se transformă în căldură în ambele porțiuni: ${q("emf")}${q("I")}${q("t")} = ${q("I")}<sup>2</sup>${q("Rr")}${q("t")} + ${q("I")}<sup>2</sup>${q("rin")}${q("t")}. Simplificând prin ${q("I")}${q("t")}, obținem ${q("emf")} = ${q("I")}(${q("Rr")} + ${q("rin")}).` },
+    { t: "def", titlu: "Legea lui Ohm pentru circuitul întreg", h: `<p>Intensitatea curentului într-un circuit simplu este egală cu raportul dintre tensiunea electromotoare a sursei și rezistența totală a circuitului, adică suma rezistențelor exterioară și interioară.</p><p>Tensiunea electromotoare este egală cu suma tensiunilor pe porțiunea exterioară și pe cea interioară: ${q("emf")} = ${q("U")} + ${q("ui")}, unde ${q("U")} = ${q("I")}${q("Rr")} și ${q("ui")} = ${q("I")}${q("rin")}.</p>` },
+    { t: "fbox", titlu: "legii lui Ohm pentru circuitul întreg", f: `${q("I")} = ${fr(q("emf"), `${q("Rr")} + ${q("rin")}`)}`, q: ["I", "emf", "Rr", "rin"], forme: { emf: `${q("emf")} = ${q("I")}(${q("Rr")} + ${q("rin")})`, rin: `${q("rin")} = ${fr(q("emf"), q("I"))} − ${q("Rr")}` }, nota: "Tensiunea la bornele sursei: U = ℰ − Ir. Ea este mai mică decât ℰ și se apropie de ℰ când curentul este mic (R ≫ r)." },
+    { t: "fig", id: "circuitIntreg", cap: "Circuitul întreg: sursa (ℰ, r), consumatorul R, voltmetrul și ampermetrul.",
+      pts: [
+        { x: 30, y: 93, t: "Sursa", d: "Sursa are tensiunea electromotoare ℰ și rezistența interioară r. Pe porțiunea interioară tensiunea este u = Ir.", k: ["sursa"] },
+        { x: 52.8, y: 53.3, t: "Voltmetrul", d: "Legat în paralel cu R, el măsoară tensiunea pe porțiunea exterioară U = IR.", k: ["v", "r"] },
+        { x: 85, y: 50, t: "Ampermetrul", d: "Legat în serie, el măsoară intensitatea curentului, aceeași în tot circuitul neramificat.", k: ["a"] },
+        { x: 9, y: 62, t: "Legea lui Ohm", d: "Curentul este determinat de tensiunea electromotoare și de rezistența totală a circuitului, R + r.", k: ["f", "i"] }
+      ] },
+    { t: "def", titlu: "Scurtcircuitul", h: `<p>Dacă bornele sursei sunt unite printr-un conductor cu rezistența foarte mică (${q("Rr")} → 0), curentul devine maxim: ${q("Isc")} = ${fr(q("emf"), q("rin"))}. Aceasta este <b>intensitatea curentului de scurtcircuit</b>.</p><p>La sursele cu rezistența interioară mică (acumulatoare, rețeaua electrică) scurtcircuitul este periculos: firele se încălzesc puternic și pot provoca incendii. De aceea în circuite se montează <b>siguranțe</b> și <b>întrerupătoare automate</b>.</p>` },
+    { t: "fig", id: "graficUIs", cap: "Tensiunea la bornele sursei în funcție de intensitatea curentului.",
+      pts: [
+        { x: 16.2, y: 20.5, t: "Tensiunea electromotoare", d: "Când curentul este nul (circuit deschis), tensiunea la borne este egală cu ℰ.", k: ["em"] },
+        { x: 43, y: 60, t: "Panta dreptei", d: "Cu cât rezistența interioară este mai mare, cu atât tensiunea la borne scade mai repede: r = (U₁ − U₂)/(I₂ − I₁).", k: ["lin"] },
+        { x: 84, y: 73, t: "Scurtcircuitul", d: "Când U = 0, curentul este cel de scurtcircuit: Isc = ℰ/r.", k: ["sc"] }
+      ] },
+    { t: "sim", nume: "circuitIntreg" },
+    { t: "p", h: `<b>Puterea și randamentul.</b> Puterea dezvoltată în circuitul exterior este ${q("P")} = ${q("I")}<sup>2</sup>${q("Rr")} = ${fr(`${q("emf")}<sup>2</sup>${q("Rr")}`, `(${q("Rr")} + ${q("rin")})<sup>2</sup>`)}. Ea este maximă când rezistența exterioară este egală cu cea interioară (${q("Rr")} = ${q("rin")}): ${q("Pmax")} = ${fr(`${q("emf")}<sup>2</sup>`, `4${q("rin")}`)}. <b>Randamentul</b> circuitului este raportul dintre puterea utilă din exterior și puterea totală a sursei: ${q("eta")} = ${fr(q("Rr"), `${q("Rr")} + ${q("rin")}`)}.` },
+    { t: "fig", id: "graficP", cap: "Puterea din circuitul exterior și randamentul în funcție de rezistența exterioară.",
+      pts: [
+        { x: 23.4, y: 9.3, t: "Puterea maximă", d: "Se atinge pentru R = r. În acest caz randamentul este de doar 50 %: jumătate din energie se pierde în sursă.", k: ["max"] },
+        { x: 69.4, y: 65, t: "Puterea utilă", d: "La R mare curentul este mic, iar puterea scade din nou.", k: ["p"] },
+        { x: 77.8, y: 38.3, t: "Randamentul", d: "Crește odată cu R și se apropie de 100 % când R ≫ r. De aceea consumatorii au rezistența mult mai mare decât sursa.", k: ["eta"] }
+      ] },
+    { t: "exemplu", enunt: "O sursă cu ℰ = 12&nbsp;V și r = 1&nbsp;Ω alimentează un rezistor de 5&nbsp;Ω. Determină intensitatea curentului, tensiunea la bornele sursei, puterea din rezistor și randamentul circuitului.",
+      seDa: [`${q("emf")} = 12&nbsp;V`, `${q("rin")} = 1${O}`, `${q("Rr")} = 5${O}`], si: ["datele sunt în SI"],
+      pasi: [`${q("I")} = ${fr(q("emf"), `${q("Rr")} + ${q("rin")}`)} = ${fr("12&nbsp;V", `6${O}`)} = 2&nbsp;A`, `${q("U")} = ${q("I")}${q("Rr")} = 2 × 5 = 10&nbsp;V (verificare: ℰ − Ir = 12 − 2 = 10&nbsp;V)`, `${q("P")} = ${q("I")}${q("U")} = 2 × 10 = 20&nbsp;W`, `${q("eta")} = ${fr(q("Rr"), `${q("Rr")} + ${q("rin")}`)} = ${fr("5", "6")} ≈ 0,833 = 83,3&nbsp;%`],
+      r: `${q("I")} = 2&nbsp;A; ${q("U")} = 10&nbsp;V; ${q("P")} = 20&nbsp;W; ${q("eta")} ≈ 83,3&nbsp;%` },
+    { t: "ext", titlu: "Pentru curioși", h: "Acumulatorul unui automobil are rezistența interioară de numai câteva sutimi de ohm. La pornirea motorului el dă un curent de 150–200&nbsp;A, iar tensiunea la borne scade vizibil: de aceea farurile se întunecă o clipă când pornește demarorul." },
+    { t: "ret", titlu: "Reține", h: `<p>${q("I")} = ${fr(q("U"), q("Rr"))}; ${q("Rr")} = ${q("rho")}${fr(q("lf"), q("Sf"))}. În serie: ${q("Rsr")} = ${q("R1")} + ${q("R2")} + …; în paralel: 1/${q("Rpl")} = 1/${q("R1")} + 1/${q("R2")} + …</p><p>${q("Lc")} = ${q("I")}${q("U")}${q("t")}; ${q("P")} = ${q("I")}${q("U")}; ${q("Qj")} = ${q("I")}<sup>2</sup>${q("Rr")}${q("t")}.</p><p>${q("I")} = ${fr(q("emf"), `${q("Rr")} + ${q("rin")}`)}; ${q("U")} = ${q("emf")} − ${q("I")}${q("rin")}; ${q("Isc")} = ${fr(q("emf"), q("rin"))}; ${q("Pmax")} = ${fr(`${q("emf")}<sup>2</sup>`, `4${q("rin")}`)}; ${q("eta")} = ${fr(q("Rr"), `${q("Rr")} + ${q("rin")}`)}.</p>` },
+    { t: "marimi", lista: ["I", "U", "Rr", "rho", "lf", "Sf", "Rsr", "Rpl", "Lc", "P", "Qj", "emf", "rin", "ui", "Isc", "Pmax", "eta"] },
+    { t: "concepte", lista: ["porțiune omogenă", "legea lui Ohm pentru o porțiune de circuit", "rezistența electrică", "rezistivitatea", "rezistor", "gruparea în serie", "gruparea în paralel", "rezistența echivalentă", "lucrul curentului", "puterea curentului", "legea lui Joule", "legea lui Ohm pentru circuitul întreg", "rezistența interioară", "scurtcircuit", "randamentul circuitului"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "Tensiunea la capetele unui rezistor a crescut de 3 ori. Cum s-a schimbat intensitatea curentului prin el?", opt: ["A crescut de 3 ori", "A scăzut de 3 ori", "A crescut de 9 ori", "Nu s-a schimbat"], c: 0, ex: "Rezistența rămâne aceeași, iar I = U/R crește proporțional cu U." },
+    { id: "q2", tip: "af", text: "Rezistența unui conductor depinde de tensiunea aplicată la capetele lui.", c: false, ex: "Fals. Rezistența depinde de substanță, de dimensiunile conductorului și de temperatură: R = ρl/S." },
+    { id: "q3", tip: "unic", text: "Un fir cu rezistența R este tăiat în două jumătăți egale, care sunt legate apoi în paralel. Care este rezistența grupării?", opt: ["R/2", "R/4", "2R", "R"], c: 1, ex: "Fiecare jumătate are R/2, iar două rezistențe egale în paralel dau (R/2)/2 = R/4." },
+    { id: "q4", tip: "mult", text: "Ce este adevărat pentru gruparea în serie a rezistoarelor?", opt: ["Intensitatea curentului este aceeași prin toate rezistoarele", "Tensiunile pe rezistoare se adună", "Rezistența echivalentă este mai mare decât fiecare rezistență", "Tensiunea este aceeași pe toate rezistoarele"], c: [0, 1, 2], ex: "Tensiunea este aceeași la gruparea în paralel, nu în serie." },
+    { id: "q5", tip: "comp", text: "Trei rezistoare de câte 6&nbsp;Ω legate în paralel au rezistența echivalentă de ___ Ω.", num: true, c: [2], ex: "Pentru n rezistoare identice în paralel: Rp = R/n = 6/3 = 2&nbsp;Ω." },
+    { id: "q6", tip: "unic", text: "Cu câți jouli este egal 1&nbsp;kW·h?", opt: ["1000&nbsp;J", "3600&nbsp;J", s("3,6", 6, "J"), s("3,6", 5, "J")], c: 2, ex: `1&nbsp;kW·h = 1000&nbsp;W × 3600&nbsp;s = 3,6${p10(6)}&nbsp;J.` },
+    { id: "q7", tip: "unic", text: "Când este maximă puterea dezvoltată de sursă în circuitul exterior?", opt: ["Când R = 0", "Când R = r", "Când R este foarte mare", "Puterea nu depinde de R"], c: 1, ex: "Pmax = ℰ²/(4r) se atinge pentru R = r; randamentul este atunci 50 %." },
+    { id: "q8", tip: "af", text: "Intensitatea curentului de scurtcircuit se calculează cu formula Isc = ℰ/r.", c: true, ex: "Adevărat: la scurtcircuit R ≈ 0, deci I = ℰ/(0 + r)." },
+    { id: "q9", tip: "pot", text: "Potrivește legea cu formula ei.", st: ["Legea lui Ohm pentru o porțiune de circuit", "Legea lui Joule", "Legea lui Ohm pentru circuitul întreg", "Rezistența conductorului"], dr: ["R = ρl/S", "I = ℰ/(R + r)", "I = U/R", "Q = I²Rt"], c: [2, 3, 1, 0], ex: "Fiecare formulă exprimă una dintre legile studiate în această temă." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: "La capetele unui rezistor de 20&nbsp;Ω tensiunea este de 4,8&nbsp;V. Determină intensitatea curentului prin rezistor.",
+      cer: [{ l: q("I"), u: "A", v: 0.24 }], indiciu: "Aplică legea lui Ohm pentru o porțiune de circuit.",
+      rez: { seDa: [`${q("Rr")} = 20${O}`, `${q("U")} = 4,8&nbsp;V`], si: ["datele sunt în SI"], pasi: [`${q("I")} = ${fr(q("U"), q("Rr"))} = ${fr("4,8&nbsp;V", `20${O}`)} = 0,24&nbsp;A`], r: `${q("I")} = 0,24&nbsp;A` } },
+    { id: "p2", nivel: 1, text: "Determină rezistența unui fir de cupru cu lungimea de 50&nbsp;m și aria secțiunii de 1&nbsp;mm² (ρ = 1,7·10⁻⁸&nbsp;Ω·m).",
+      cer: [{ l: q("Rr"), u: "Ω", v: 0.85 }], indiciu: "Transformă milimetrii pătrați în metri pătrați: 1&nbsp;mm² = 10⁻⁶&nbsp;m².",
+      rez: { seDa: [`${q("lf")} = 50&nbsp;m`, `${q("Sf")} = 1&nbsp;mm²`, `${q("rho")} = ${s("1,7", -8, "Ω·m")}`], si: [`${q("Sf")} = ${s("1", -6, "m²")}`], pasi: [`${q("Rr")} = ${q("rho")}${fr(q("lf"), q("Sf"))} = 1,7${p10(-8)} × ${fr("50", `10<sup>−6</sup>`)}${O} = 0,85${O}`], r: `${q("Rr")} = 0,85${O}` } },
+    { id: "p3", nivel: 2, text: "Rezistoarele de 6&nbsp;Ω și 12&nbsp;Ω sunt legate în paralel și conectate la tensiunea de 12&nbsp;V. Determină rezistența echivalentă, intensitatea curentului total și curentul prin rezistorul de 6&nbsp;Ω.",
+      cer: [{ l: q("Rpl"), u: "Ω", v: 4 }, { l: q("I"), u: "A", v: 3 }, { l: q("I1"), u: "A", v: 2 }], indiciu: "Pentru două rezistoare în paralel: Rp = R₁R₂/(R₁ + R₂). Tensiunea este aceeași pe ambele.",
+      rez: { seDa: [`${q("R1")} = 6${O}`, `${q("R2")} = 12${O}`, `${q("U")} = 12&nbsp;V`], si: ["datele sunt în SI"], pasi: [`${q("Rpl")} = ${fr(`${q("R1")}${q("R2")}`, `${q("R1")} + ${q("R2")}`)} = ${fr("6 × 12", "18")}${O} = 4${O}`, `${q("I")} = ${fr(q("U"), q("Rpl"))} = ${fr("12", "4")}&nbsp;A = 3&nbsp;A`, `${q("I1")} = ${fr(q("U"), q("R1"))} = ${fr("12", "6")}&nbsp;A = 2&nbsp;A (iar prin al doilea: 1&nbsp;A)`], r: `${q("Rpl")} = 4${O}; ${q("I")} = 3&nbsp;A; ${q("I1")} = 2&nbsp;A` } },
+    { id: "p4", nivel: 2, text: "Un reșou are puterea de 1100&nbsp;W la tensiunea de 220&nbsp;V. Determină intensitatea curentului, rezistența spiralei și cantitatea de căldură degajată în 10&nbsp;min.",
+      cer: [{ l: q("I"), u: "A", v: 5 }, { l: q("Rr"), u: "Ω", v: 44 }, { l: q("Qj"), u: "kJ", v: 660 }], indiciu: "I = P/U; R = U/I; Q = Pt.",
+      rez: { seDa: [`${q("P")} = 1100&nbsp;W`, `${q("U")} = 220&nbsp;V`, `${q("t")} = 10&nbsp;min`], si: [`${q("t")} = 600&nbsp;s`], pasi: [`${q("I")} = ${fr(q("P"), q("U"))} = ${fr("1100", "220")}&nbsp;A = 5&nbsp;A`, `${q("Rr")} = ${fr(q("U"), q("I"))} = ${fr("220", "5")}${O} = 44${O}`, `${q("Qj")} = ${q("I")}<sup>2</sup>${q("Rr")}${q("t")} = 25 × 44 × 600&nbsp;J = 660&nbsp;000&nbsp;J = 660&nbsp;kJ`], r: `${q("I")} = 5&nbsp;A; ${q("Rr")} = 44${O}; ${q("Qj")} = 660&nbsp;kJ` } },
+    { id: "p5", nivel: 2, text: "O sursă cu tensiunea electromotoare de 4,5&nbsp;V și rezistența interioară de 0,5&nbsp;Ω alimentează un bec cu rezistența de 8,5&nbsp;Ω. Determină intensitatea curentului și tensiunea la bornele sursei.",
+      cer: [{ l: q("I"), u: "A", v: 0.5 }, { l: q("U"), u: "V", v: 4.25 }], indiciu: "Aplică legea lui Ohm pentru circuitul întreg, apoi U = IR.",
+      rez: { seDa: [`${q("emf")} = 4,5&nbsp;V`, `${q("rin")} = 0,5${O}`, `${q("Rr")} = 8,5${O}`], si: ["datele sunt în SI"], pasi: [`${q("I")} = ${fr(q("emf"), `${q("Rr")} + ${q("rin")}`)} = ${fr("4,5", "8,5 + 0,5")}&nbsp;A = 0,5&nbsp;A`, `${q("U")} = ${q("I")}${q("Rr")} = 0,5 × 8,5 = 4,25&nbsp;V`], r: `${q("I")} = 0,5&nbsp;A; ${q("U")} = 4,25&nbsp;V` } },
+    { id: "p6", nivel: 3, text: "Când la o sursă este conectat un rezistor de 4&nbsp;Ω, curentul este de 1&nbsp;A, iar când rezistorul este înlocuit cu unul de 9&nbsp;Ω, curentul devine 0,5&nbsp;A. Determină tensiunea electromotoare, rezistența interioară și intensitatea curentului de scurtcircuit.",
+      cer: [{ l: q("emf"), u: "V", v: 5 }, { l: q("rin"), u: "Ω", v: 1 }, { l: q("Isc"), u: "A", v: 5 }], indiciu: "Scrie legea lui Ohm pentru circuitul întreg în ambele cazuri și egalează expresiile lui ℰ.",
+      rez: { seDa: [`${q("R1")} = 4${O}; ${q("I1")} = 1&nbsp;A`, `${q("R2")} = 9${O}; ${q("I2")} = 0,5&nbsp;A`], si: ["datele sunt în SI"], pasi: [`${q("emf")} = ${q("I1")}(${q("R1")} + ${q("rin")}) = ${q("I2")}(${q("R2")} + ${q("rin")})`, `1 × (4 + r) = 0,5 × (9 + r) ⇒ 4 + r = 4,5 + 0,5r ⇒ 0,5r = 0,5 ⇒ ${q("rin")} = 1${O}`, `${q("emf")} = 1 × (4 + 1) = 5&nbsp;V; &nbsp; ${q("Isc")} = ${fr(q("emf"), q("rin"))} = 5&nbsp;A`], r: `${q("emf")} = 5&nbsp;V; ${q("rin")} = 1${O}; ${q("Isc")} = 5&nbsp;A` } }
+  ]
+};
+
+/* ===================== 5.3 ===================== */
+T["5-3"] = {
+  intro: "Cântarul din magazin, termometrul din farmacie, cronometrul de la ora de sport: tot mai multe aparate de măsurat afișează direct cifrele. La fizică cel mai des folosit este multimetrul digital. Afli ce avantaje au aparatele digitale și ce reguli trebuie să respecți ca să măsori corect și fără să strici aparatul.",
+  invata: [
+    { t: "p", h: `Aparatele <b>digitale</b> transformă automat valoarea măsurată, care se schimbă continuu, într-un număr afișat pe ecran. Rezultatul ajunge în memoria aparatului, iar un bloc electronic stabilește ce cifră și în ce loc trebuie aprinsă pe ecran.` },
+    { t: "def", titlu: "Avantajele aparatelor digitale", h: `<p>1) <b>Citirea este obiectivă și comodă</b>: aparatul nu are scală, deci dispar erorile de citire și de paralaxă.</p><p>2) <b>Precizia este mare</b> și crește cu numărul de cifre afișate.</p><p>3) <b>Măsurarea este rapidă</b>, până la sute de măsurări pe secundă.</p><p>4) Rezultatele se pot <b>transmite la distanță</b> și la calculator, unde se prelucrează cu programe speciale.</p>` },
+    { t: "p", h: `<b>Multimetrul</b> digital măsoară tensiunea și intensitatea curentului continuu și alternativ, rezistența, uneori și capacitatea; poate testa diodele și semnalizează sonor un circuit întreg. Cu un <b>comutator rotativ</b> alegi mărimea măsurată și <b>domeniul</b> (diapazonul), adică valoarea maximă pe care o poate măsura aparatul în poziția dată.` },
+    { t: "fig", id: "multimetru11", cap: "Multimetrul digital și legarea lui în circuit.",
+      pts: [
+        { x: 6, y: 16.7, t: "Ecranul", d: "Afișează valoarea măsurată. Cifra „1” în stânga arată că valoarea depășește domeniul ales, iar semnul „−” arată că sondele sunt legate invers.", k: ["ecr"] },
+        { x: 6, y: 51.2, t: "Comutatorul", d: "Alege mărimea (V⎓ tensiune continuă, V~ tensiune alternativă, A⎓ intensitate, Ω rezistență) și domeniul de măsurare. OFF oprește aparatul.", k: ["com"] },
+        { x: 6, y: 87.1, t: "Bornele", d: "Sonda neagră intră în borna COM, cea roșie în borna VΩmA. Pentru curenți mari sonda roșie se mută în borna 10A.", k: ["borne"] },
+        { x: 54, y: 50, t: "Ca ampermetru", d: "Multimetrul se leagă în serie, după ce circuitul a fost întrerupt în acel loc.", k: ["a"] },
+        { x: 92, y: 14, t: "Ca voltmetru", d: "Multimetrul se leagă în paralel cu porțiunea de circuit pe care măsori tensiunea.", k: ["v"] }
+      ] },
+    { t: "def", titlu: "Regulile de măsurare a tensiunii", h: `<p>1) Alege sectorul tensiunii continue (V⎓) sau alternative (V~).</p><p>2) Dacă nu știi cât de mare este tensiunea, începe cu <b>domeniul cel mai mare</b> și coboară apoi spre cel potrivit.</p><p>3) Leagă sondele <b>în paralel</b> cu porțiunea de circuit. La tensiunea continuă respectă polaritatea: altfel pe ecran apare semnul minus.</p><p><b>Nu atinge părțile metalice ale sondelor</b> și verifică dacă izolația lor nu este deteriorată.</p>` },
+    { t: "def", titlu: "Regulile de măsurare a intensității curentului", h: `<p>1) Alege sectorul A⎓ sau A~ și domeniul cel mai mare, dacă nu știi valoarea curentului.</p><p>2) Întrerupe circuitul și leagă multimetrul <b>în serie</b> cu consumatorul.</p><p><b>Nu lega niciodată multimetrul în regim de ampermetru direct la bornele bateriei sau la priză</b>: rezistența lui este foarte mică și se produce un scurtcircuit.</p>` },
+    { t: "def", titlu: "Regulile de măsurare a rezistenței", h: `<p>1) Alege sectorul Ω și domeniul în care se află valoarea aproximativă a rezistenței; dacă ecranul arată „1”, treci la un domeniu mai mare.</p><p>2) <b>Deconectează sursa</b> circuitului și desfă un capăt al rezistorului, ca celelalte elemente să nu influențeze rezultatul.</p><p>3) Nu atinge concomitent cu degetele ambele sonde și capetele rezistorului: aparatul ar măsura gruparea în paralel a rezistorului cu corpul tău.</p>` },
+    { t: "sim", nume: "multimetru" },
+    { t: "stop", q: "Vrei să măsori tensiunea unei baterii pe care scrie 1,5&nbsp;V. Multimetrul are domeniile 200&nbsp;mV, 2&nbsp;V, 20&nbsp;V și 200&nbsp;V. Ce domeniu alegi?",
+      opt: ["200&nbsp;mV", "2&nbsp;V", "20&nbsp;V", "200&nbsp;V"], c: 1,
+      ex: "Domeniul de 2&nbsp;V cuprinde valoarea de 1,5&nbsp;V și dă cele mai multe cifre după virgulă, adică precizia cea mai mare.",
+      indiciu: "Alege cel mai mic domeniu care este totuși mai mare decât valoarea măsurată." },
+    { t: "p", h: `<b>Rezoluția</b> unui aparat digital este cea mai mică schimbare a valorii pe care o poate arăta: o unitate a ultimei cifre. De exemplu, pe domeniul de 20&nbsp;V un multimetru cu patru cifre arată 12,48&nbsp;V, iar rezoluția este 0,01&nbsp;V. Producătorul indică eroarea aparatului sub forma ±(a&nbsp;% din valoarea citită + n unități ale ultimei cifre).` },
+    { t: "exemplu", enunt: "Pe domeniul de 20&nbsp;V multimetrul afișează 12,48&nbsp;V. În instrucțiunea lui scrie că eroarea este ±(0,5&nbsp;% + 2 cifre). Determină eroarea absolută a măsurării și scrie rezultatul.",
+      seDa: ["U = 12,48&nbsp;V", "a = 0,5&nbsp;%", "n = 2; rezoluția 0,01&nbsp;V"], si: ["datele sunt în SI"],
+      pasi: ["Partea procentuală: 0,005 × 12,48&nbsp;V ≈ 0,062&nbsp;V", "Cele 2 unități ale ultimei cifre: 2 × 0,01&nbsp;V = 0,02&nbsp;V", "ΔU ≈ 0,062 + 0,02 ≈ 0,08&nbsp;V"], r: "U = (12,48 ± 0,08)&nbsp;V" },
+    { t: "ext", titlu: "Pentru curioși", h: "Multimetrele obișnuite din școală au trei cifre și jumătate: pot afișa cel mult 1999 de unități, de aceea domeniile lor sunt 200&nbsp;mV, 2&nbsp;V, 20&nbsp;V, 200&nbsp;V. Rezistența interioară a unui multimetru în regim de voltmetru este de circa 10&nbsp;MΩ, iar în regim de ampermetru de câțiva ohmi sau chiar mai puțin, pe domeniile mari." },
+    { t: "ret", titlu: "Reține", h: "<p>Ampermetrul se leagă în serie, voltmetrul în paralel. Începe cu domeniul cel mai mare, apoi alege-l pe cel mai mic care cuprinde valoarea. Rezistența se măsoară cu sursa deconectată.</p><p>Sonda neagră în COM, cea roșie în VΩmA (sau în 10A pentru curenți mari). „1” pe ecran înseamnă depășirea domeniului, „−” înseamnă polaritate inversă.</p>" },
+    { t: "marimi", lista: ["U", "I", "Rr", "RA", "RV"] },
+    { t: "concepte", lista: ["aparat digital", "multimetru", "comutator rotativ", "domeniul de măsurare", "borna COM", "rezoluția"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "În ce bornă a multimetrului se introduce sonda neagră?", opt: ["10A", "COM", "VΩmA", "În oricare"], c: 1, ex: "Sonda neagră se pune întotdeauna în borna comună COM." },
+    { id: "q2", tip: "af", text: "La măsurarea intensității curentului multimetrul se leagă în paralel cu consumatorul.", c: false, ex: "Fals. Ca ampermetru, multimetrul se leagă în serie; legat în paralel ar scurtcircuita consumatorul." },
+    { id: "q3", tip: "unic", text: "Nu știi cât de mare este tensiunea pe care o măsori. Ce domeniu alegi la început?", opt: ["Cel mai mic", "Pe cel din mijloc", "Cel mai mare", "Nu contează"], c: 2, ex: "Începi cu domeniul cel mai mare, ca să nu suprasolicitezi aparatul, apoi cobori la cel potrivit." },
+    { id: "q4", tip: "unic", text: "Ecranul multimetrului arată doar cifra „1” în stânga. Ce înseamnă aceasta?", opt: ["Valoarea măsurată este 1", "Valoarea depășește domeniul ales", "Bateria multimetrului este descărcată", "Sondele sunt legate invers"], c: 1, ex: "Trebuie trecut la un domeniu mai mare." },
+    { id: "q5", tip: "af", text: "Rezistența unui rezistor din circuit se măsoară după ce sursa a fost deconectată.", c: true, ex: "Adevărat. Altfel curentul sursei falsifică rezultatul și poate strica aparatul." },
+    { id: "q6", tip: "mult", text: "Care sunt avantajele aparatelor de măsurat digitale?", opt: ["Citire obiectivă, fără erori de citire de pe scală", "Precizie mare", "Viteză mare și transmiterea datelor la calculator", "Nu au nevoie de alimentare"], c: [0, 1, 2], ex: "Aparatele digitale au nevoie de o sursă de alimentare, de obicei o baterie." },
+    { id: "q7", tip: "unic", text: "La măsurarea unei tensiuni continue ecranul arată „−4,52”. Ce s-a întâmplat?", opt: ["Tensiunea este alternativă", "Sondele sunt legate invers", "Domeniul este prea mic", "Rezistorul este ars"], c: 1, ex: "Valoarea este corectă, doar polaritatea sondelor este inversă: tensiunea este 4,52&nbsp;V." },
+    { id: "q8", tip: "comp", text: "Voltmetrul se leagă în ___ cu porțiunea de circuit pe care măsori tensiunea.", c: ["paralel"], ex: "În paralel: voltmetrul are aceeași tensiune ca porțiunea studiată." },
+    { id: "q9", tip: "pot", text: "Potrivește mărimea măsurată cu semnul de pe comutatorul multimetrului.", st: ["Tensiunea continuă", "Tensiunea alternativă", "Intensitatea curentului continuu", "Rezistența"], dr: ["Ω", "A⎓", "V~", "V⎓"], c: [3, 2, 1, 0], ex: "Linia dreaptă (⎓) înseamnă curent continuu, unda (~) curent alternativ." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: "Pe domeniul de 2&nbsp;V multimetrul afișează 1,523. Care este rezoluția aparatului pe acest domeniu, în milivolți?",
+      cer: [{ l: "rezoluția", u: "mV", v: 1 }], indiciu: "Rezoluția este o unitate a ultimei cifre afișate.",
+      rez: { seDa: ["U = 1,523&nbsp;V"], si: ["1&nbsp;mV = 0,001&nbsp;V"], pasi: ["Ultima cifră reprezintă miimile de volt, deci cea mai mică schimbare afișată este 0,001&nbsp;V = 1&nbsp;mV."], r: "Rezoluția este 1&nbsp;mV" } },
+    { id: "p2", nivel: 1, text: "Pe domeniul de 200&nbsp;mA multimetrul afișează 45,6. Scrie intensitatea curentului în amperi.",
+      cer: [{ l: q("I"), u: "A", v: 0.0456 }], indiciu: "1&nbsp;mA = 0,001&nbsp;A.",
+      rez: { seDa: [`${q("I")} = 45,6&nbsp;mA`], si: [`${q("I")} = 45,6 × 0,001&nbsp;A`], pasi: [`${q("I")} = 0,0456&nbsp;A`], r: `${q("I")} = 0,0456&nbsp;A` } },
+    { id: "p3", nivel: 2, text: "Pe un rezistor de 150&nbsp;Ω voltmetrul arată 4,50&nbsp;V. Ce curent trece prin rezistor, în miliamperi, și care este cel mai potrivit dintre domeniile 20&nbsp;mA, 200&nbsp;mA și 10&nbsp;A pentru a-l măsura?",
+      cer: [{ l: q("I"), u: "mA", v: 30 }], indiciu: "I = U/R; alege cel mai mic domeniu care cuprinde valoarea.",
+      rez: { seDa: [`${q("Rr")} = 150${O}`, `${q("U")} = 4,5&nbsp;V`], si: ["datele sunt în SI"], pasi: [`${q("I")} = ${fr(q("U"), q("Rr"))} = ${fr("4,5", "150")}&nbsp;A = 0,03&nbsp;A = 30&nbsp;mA`, "Domeniul de 20&nbsp;mA este depășit, deci se alege domeniul de 200&nbsp;mA."], r: `${q("I")} = 30&nbsp;mA; domeniul de 200&nbsp;mA` } },
+    { id: "p4", nivel: 2, text: "Pe domeniul de 20&nbsp;V multimetrul arată 9,36&nbsp;V. Eroarea aparatului este ±(0,8&nbsp;% + 3 cifre). Determină eroarea absolută a măsurării.",
+      cer: [{ l: "ΔU", u: "V", v: 0.105, tol: 0.06 }], indiciu: "Adună partea procentuală din valoarea citită cu 3 unități ale ultimei cifre (0,01&nbsp;V).",
+      rez: { seDa: ["U = 9,36&nbsp;V", "a = 0,8&nbsp;%; n = 3"], si: ["rezoluția: 0,01&nbsp;V"], pasi: ["0,008 × 9,36&nbsp;V ≈ 0,075&nbsp;V", "3 × 0,01&nbsp;V = 0,03&nbsp;V", "ΔU ≈ 0,075 + 0,03 ≈ 0,105&nbsp;V ≈ 0,1&nbsp;V"], r: "U = (9,36 ± 0,11)&nbsp;V" } },
+    { id: "p5", nivel: 2, text: "Pe domeniul de 2&nbsp;kΩ multimetrul arată 0,470 la măsurarea unui rezistor. Ce rezistență are acesta și ce curent va trece prin el la tensiunea de 9&nbsp;V?",
+      cer: [{ l: q("Rr"), u: "Ω", v: 470 }, { l: q("I"), u: "mA", v: 19.15, tol: 0.02 }], indiciu: "Pe domeniul de 2&nbsp;kΩ valoarea afișată este în kiloohmi.",
+      rez: { seDa: [`${q("Rr")} = 0,470&nbsp;kΩ`, `${q("U")} = 9&nbsp;V`], si: [`${q("Rr")} = 470${O}`], pasi: [`${q("I")} = ${fr(q("U"), q("Rr"))} = ${fr("9", "470")}&nbsp;A ≈ 0,0191&nbsp;A ≈ 19,1&nbsp;mA`], r: `${q("Rr")} = 470${O}; ${q("I")} ≈ 19,1&nbsp;mA` } },
+    { id: "p6", nivel: 3, text: "Un elev măsoară un rezistor de 47&nbsp;kΩ ținând cu degetele ambele sonde lipite de capetele lui. Rezistența corpului dintre mâini este de circa 100&nbsp;kΩ. Ce valoare arată multimetrul?",
+      cer: [{ l: q("Rr") + "′", u: "kΩ", v: 31.97, tol: 0.02 }], indiciu: "Rezistorul și corpul formează o grupare în paralel.",
+      rez: { seDa: [`${q("Rr")} = 47&nbsp;kΩ`, `${sb("R", "c")} = 100&nbsp;kΩ`], si: ["rezistențele se pot lăsa în kΩ"], pasi: [`${q("Rr")}′ = ${fr(`${q("Rr")}${sb("R", "c")}`, `${q("Rr")} + ${sb("R", "c")}`)} = ${fr("47 × 100", "147")}&nbsp;kΩ ≈ 32&nbsp;kΩ`, "Aparatul arată cu aproape o treime mai puțin decât rezistența reală."], r: `${q("Rr")}′ ≈ 32&nbsp;kΩ` } }
+  ]
+};
+
+/* ===================== 5.4 (e) ===================== */
+T["5-4"] = {
+  intro: "Instalația electrică a unei clădiri sau circuitul unui telefon nu este un simplu inel: conductoarele se ramifică, iar uneori în ramuri diferite sunt mai multe surse. Cu două reguli simple, teoremele lui Kirchhoff, se pot calcula curenții din orice circuit ramificat.",
+  invata: [
+    { t: "def", titlu: "Elementele unui circuit ramificat", h: `<p><b>Nodul</b> este punctul în care se unesc cel puțin trei conductoare. <b>Ramura</b> este porțiunea de circuit dintre două noduri vecine; prin toate elementele unei ramuri trece același curent. <b>Ochiul de rețea</b> este orice contur închis format din ramuri.</p><p>Porțiunea de circuit care conține o sursă se numește <b>neomogenă</b>. Pentru ea legea lui Ohm generalizată este ${q("I")}(${q("Rr")} + ${q("rin")}) = φ<sub>A</sub> − φ<sub>B</sub> + ${q("emf")}.</p>` },
+    { t: "fig", id: "kirchhoff", cap: "Circuit ramificat cu două surse: două noduri, trei ramuri, două ochiuri distincte.",
+      pts: [
+        { x: 54.9, y: 13.3, t: "Nodul A", d: "În nodul A intră curenții I₁ și I₃ și iese curentul I₂: I₁ + I₃ = I₂. Ecuația pentru nodul B este aceeași, deci nu aduce informație nouă.", k: ["nod"] },
+        { x: 20.8, y: 90, t: "Ramurile", d: "Sunt trei ramuri între nodurile A și B: cu sursa ℰ₁ și rezistorul R₁, cu rezistorul R₂ și cu sursa ℰ₂ și rezistorul R₃.", k: ["ram"] },
+        { x: 33.3, y: 70, t: "Ochiurile", d: "Ochiurile I și II sunt parcurse în sensul acelor de ceasornic. Sensul de parcurgere se alege arbitrar, dar se păstrează în tot ochiul.", k: ["och"] },
+        { x: 94, y: 28, t: "Sensurile curenților", d: "Sensurile curenților se aleg la început arbitrar. Dacă din calcul o intensitate iese negativă, curentul real are sens opus.", k: ["i"] }
+      ] },
+    { t: "def", titlu: "Prima teoremă a lui Kirchhoff", h: `<p><b>Suma algebrică a intensităților curenților care se întâlnesc într-un nod este nulă</b>: Σ${q("I")} = 0. Curenții care intră în nod se iau cu semnul plus, cei care ies, cu semnul minus.</p><p>Teorema exprimă legea conservării sarcinii electrice. Pentru un circuit cu n noduri ea dă n − 1 ecuații independente.</p>` },
+    { t: "def", titlu: "A doua teoremă a lui Kirchhoff", h: `<p><b>Pentru orice ochi de rețea, suma algebrică a produselor dintre intensitățile curenților și rezistențele ramurilor este egală cu suma algebrică a tensiunilor electromotoare</b> din acest ochi: Σ${q("I")}${q("Rr")} = Σ${q("emf")}.</p><p>Produsul IR se ia cu plus dacă sensul curentului coincide cu sensul de parcurgere a ochiului. ℰ se ia cu plus dacă, la parcurgere, treci prin sursă de la borna negativă la cea pozitivă. Teorema exprimă legea conservării energiei.</p>` },
+    { t: "sim", nume: "kirchhoff" },
+    { t: "exemplu", enunt: "În circuitul din figură ℰ₁ = 12&nbsp;V, ℰ₂ = 6&nbsp;V, R₁ = 2&nbsp;Ω, R₂ = 4&nbsp;Ω, R₃ = 2&nbsp;Ω (rezistențele interioare sunt incluse în R₁ și R₃). Determină intensitățile curenților.",
+      seDa: [`${sb("ℰ", "1")} = 12&nbsp;V; ${sb("ℰ", "2")} = 6&nbsp;V`, `${q("R1")} = 2${O}; ${q("R2")} = 4${O}; ${sb("R", "3")} = 2${O}`], si: ["datele sunt în SI"],
+      pasi: [`Nodul A: ${q("I1")} + ${sb("I", "3")} = ${q("I2")}`, `Ochiul I: ${q("I1")}${q("R1")} + ${q("I2")}${q("R2")} = ${sb("ℰ", "1")} ⇒ 2${q("I1")} + 4${q("I2")} = 12`, `Ochiul II: ${sb("I", "3")}${sb("R", "3")} + ${q("I2")}${q("R2")} = ${sb("ℰ", "2")} ⇒ 2${sb("I", "3")} + 4${q("I2")} = 6`, `Înlocuind ${q("I2")}: 3${q("I1")} + 2${sb("I", "3")} = 6 și 2${q("I1")} + 3${sb("I", "3")} = 3 ⇒ ${q("I1")} = 2,4&nbsp;A; ${sb("I", "3")} = −0,6&nbsp;A; ${q("I2")} = 1,8&nbsp;A`, "Semnul minus arată că prin ramura a treia curentul circulă de sus în jos: sursa ℰ₂ se încarcă."],
+      r: `${q("I1")} = 2,4&nbsp;A; ${q("I2")} = 1,8&nbsp;A; ${sb("I", "3")} = 0,6&nbsp;A, în sens opus celui ales` },
+    { t: "p", h: `<b>Gruparea surselor.</b> Din teoremele lui Kirchhoff rezultă cum se comportă mai multe surse identice (${q("emf")}, ${q("rin")}) legate împreună la un consumator ${q("Rr")}.` },
+    { t: "fig", id: "surseG", cap: "Surse identice grupate: a) în serie; b) în paralel.",
+      pts: [
+        { x: 25.7, y: 20, t: "În serie", d: "n surse identice în serie se comportă ca o sursă cu ℰ de n ori mai mare și cu r de n ori mai mare. Așa se obțin tensiuni mai mari, de exemplu bateria de 4,5&nbsp;V din trei elemente.", k: ["s"] },
+        { x: 94.4, y: 42, t: "În paralel", d: "m surse identice în paralel au aceeași ℰ, iar rezistența interioară scade de m ori. Curentul de scurtcircuit crește de m ori, deci scurtcircuitul este și mai periculos.", k: ["p"] }
+      ] },
+    { t: "fbox", titlu: "curentului la gruparea surselor", f: `${q("I")} = ${fr(`n${q("emf")}`, `${q("Rr")} + n${q("rin")}`)} &nbsp;(serie); &nbsp; ${q("I")} = ${fr(q("emf"), `${q("Rr")} + ${q("rin")}/m`)} &nbsp;(paralel)`, q: ["I", "emf", "Rr", "rin"], nota: "În ambele cazuri curentul prin același consumator este mai mare decât cu o singură sursă." },
+    { t: "ret", titlu: "Reține", h: `<p>Nodul: Σ${q("I")} = 0 (conservarea sarcinii). Ochiul: Σ${q("I")}${q("Rr")} = Σ${q("emf")} (conservarea energiei). Sensurile se aleg arbitrar; o intensitate negativă arată sensul real opus.</p><p>Surse identice în serie: n${q("emf")}, n${q("rin")}; în paralel: ${q("emf")}, ${q("rin")}/m.</p>` },
+    { t: "marimi", lista: ["I", "emf", "Rr", "rin"] },
+    { t: "concepte", lista: ["nod", "ramură", "ochi de rețea", "porțiune neomogenă", "prima teoremă a lui Kirchhoff", "a doua teoremă a lui Kirchhoff", "gruparea surselor"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "Ce se numește nod al unui circuit?", opt: ["Orice punct al unui conductor", "Punctul în care se unesc cel puțin trei conductoare", "Borna pozitivă a sursei", "Locul în care se află un rezistor"], c: 1, ex: "Nodul unește cel puțin trei conductoare; între două noduri vecine se află o ramură." },
+    { id: "q2", tip: "af", text: "Prima teoremă a lui Kirchhoff exprimă legea conservării sarcinii electrice.", c: true, ex: "Adevărat: sarcina nu se acumulează în nod." },
+    { id: "q3", tip: "unic", text: "Din ce lege fundamentală rezultă a doua teoremă a lui Kirchhoff?", opt: ["Conservarea sarcinii", "Conservarea energiei", "Legea lui Coulomb", "Conservarea masei"], c: 1, ex: "Ea pornește de la legea lui Ohm pentru porțiunea neomogenă, stabilită din legea conservării energiei." },
+    { id: "q4", tip: "unic", text: "Un circuit are 4 noduri. Câte ecuații independente se pot scrie cu prima teoremă a lui Kirchhoff?", opt: ["4", "3", "5", "2"], c: 1, ex: "Numărul de ecuații independente este cu unu mai mic decât numărul nodurilor." },
+    { id: "q5", tip: "unic", text: "Ce tensiune electromotoare și ce rezistență interioară are o baterie din n surse identice legate în serie?", opt: ["ℰ și r", "nℰ și nr", "nℰ și r/n", "ℰ și r/n"], c: 1, ex: "La gruparea în serie se adună atât tensiunile electromotoare, cât și rezistențele interioare." },
+    { id: "q6", tip: "af", text: "La gruparea în paralel a surselor identice, tensiunea electromotoare a grupării crește.", c: false, ex: "Fals. ℰ rămâne aceeași; scade doar rezistența interioară, de m ori." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: "Într-un nod se întâlnesc patru conductoare. Prin două dintre ele intră curenți de 3&nbsp;A și 1&nbsp;A, prin al treilea iese un curent de 2,5&nbsp;A. Ce curent circulă prin al patrulea conductor și în ce sens?",
+      cer: [{ l: sb("I", "4"), u: "A", v: 1.5 }], indiciu: "Suma curenților care intră este egală cu suma celor care ies.",
+      rez: { seDa: [`${q("I1")} = 3&nbsp;A (intră); ${q("I2")} = 1&nbsp;A (intră)`, `${sb("I", "3")} = 2,5&nbsp;A (iese)`], si: ["datele sunt în SI"], pasi: [`${q("I1")} + ${q("I2")} − ${sb("I", "3")} − ${sb("I", "4")} = 0 ⇒ ${sb("I", "4")} = 3 + 1 − 2,5 = 1,5&nbsp;A`, "Valoarea este pozitivă, deci curentul iese din nod."], r: `${sb("I", "4")} = 1,5&nbsp;A, iese din nod` } },
+    { id: "p2", nivel: 2, text: "Trei elemente galvanice identice, cu ℰ = 1,5&nbsp;V și r = 0,5&nbsp;Ω, sunt legate în serie la un rezistor de 3&nbsp;Ω. Determină intensitatea curentului.",
+      cer: [{ l: q("I"), u: "A", v: 1 }], indiciu: "Gruparea are 3ℰ și 3r.",
+      rez: { seDa: ["n = 3", `${q("emf")} = 1,5&nbsp;V; ${q("rin")} = 0,5${O}`, `${q("Rr")} = 3${O}`], si: ["datele sunt în SI"], pasi: [`${q("I")} = ${fr(`n${q("emf")}`, `${q("Rr")} + n${q("rin")}`)} = ${fr("4,5", "3 + 1,5")}&nbsp;A = 1&nbsp;A`], r: `${q("I")} = 1&nbsp;A` } },
+    { id: "p3", nivel: 2, text: "Aceleași trei elemente (ℰ = 1,5&nbsp;V, r = 0,5&nbsp;Ω) sunt legate în paralel la același rezistor de 3&nbsp;Ω. Determină intensitatea curentului prin rezistor.",
+      cer: [{ l: q("I"), u: "A", v: 0.4737, tol: 0.02 }], indiciu: "Gruparea are ℰ și r/3.",
+      rez: { seDa: ["m = 3", `${q("emf")} = 1,5&nbsp;V; ${q("rin")} = 0,5${O}`, `${q("Rr")} = 3${O}`], si: ["datele sunt în SI"], pasi: [`${q("I")} = ${fr(q("emf"), `${q("Rr")} + ${q("rin")}/m`)} = ${fr("1,5", "3 + 0,167")}&nbsp;A ≈ 0,47&nbsp;A`, "Pentru un rezistor mare față de r, gruparea în serie dă un curent mai mare decât gruparea în paralel."], r: `${q("I")} ≈ 0,47&nbsp;A` } },
+    { id: "p4", nivel: 3, text: "În circuitul din figura temei ℰ₁ = 10&nbsp;V, ℰ₂ = 4&nbsp;V, R₁ = 1&nbsp;Ω, R₂ = 2&nbsp;Ω, R₃ = 2&nbsp;Ω, iar sensurile curenților sunt cele din figură. Determină intensitățile I₁, I₂ și I₃, cu semnele lor.",
+      cer: [{ l: q("I1"), u: "A", v: 4 }, { l: q("I2"), u: "A", v: 3 }, { l: sb("I", "3"), u: "A", v: -1 }], indiciu: "Scrie ecuația nodului A și ecuațiile celor două ochiuri, ca în exemplul rezolvat.",
+      rez: { seDa: [`${sb("ℰ", "1")} = 10&nbsp;V; ${sb("ℰ", "2")} = 4&nbsp;V`, `${q("R1")} = 1${O}; ${q("R2")} = 2${O}; ${sb("R", "3")} = 2${O}`], si: ["datele sunt în SI"], pasi: [`${q("I2")} = ${q("I1")} + ${sb("I", "3")}`, `Ochiul I: ${q("I1")} + 2${q("I2")} = 10 ⇒ 3${q("I1")} + 2${sb("I", "3")} = 10`, `Ochiul II: 2${sb("I", "3")} + 2${q("I2")} = 4 ⇒ 2${q("I1")} + 4${sb("I", "3")} = 4`, `Din a doua: ${q("I1")} = 2 − 2${sb("I", "3")}; în prima: 6 − 6${sb("I", "3")} + 2${sb("I", "3")} = 10 ⇒ ${sb("I", "3")} = −1&nbsp;A; ${q("I1")} = 4&nbsp;A; ${q("I2")} = 3&nbsp;A`], r: `${q("I1")} = 4&nbsp;A; ${q("I2")} = 3&nbsp;A; ${sb("I", "3")} = −1&nbsp;A (curentul real are sens opus)` } }
+  ]
+};
+
+/* ===================== 5.5 (e) ===================== */
+T["5-5"] = {
+  intro: "Ampermetrul și voltmetrul nu sunt spectatori: legate în circuit, ele schimbă puțin curentul pe care îl măsoară. Afli ce rezistență trebuie să aibă aparatele ca să influențeze cât mai puțin circuitul și cum le poți lărgi domeniul de măsurare cu un rezistor potrivit.",
+  invata: [
+    { t: "p", h: `<b>Ampermetrul</b> se leagă în serie, deci rezistența lui ${q("RA")} se adaugă la rezistența circuitului și micșorează puțin curentul. De aceea ampermetrele au rezistența foarte mică: zecimi, sutimi sau chiar miimi de ohm (${q("RA")} ≪ ${q("Rr")}). <b>Voltmetrul</b> se leagă în paralel și micșorează rezistența porțiunii: ${q("Rr")}′ = ${fr(`${q("Rr")}${q("RV")}`, `${q("Rr")} + ${q("RV")}`)}. Ca influența să fie mică, rezistența lui trebuie să fie foarte mare (${q("RV")} ≫ ${q("Rr")}).` },
+    { t: "def", titlu: "Șuntul ampermetrului", h: `<p><b>Șuntul</b> este un rezistor legat <b>în paralel</b> cu ampermetrul, prin care trece o parte din curent. Așa ampermetrul cu limita ${q("Im")} poate măsura curenți de ${q("nf")} ori mai mari: ${q("I")} = ${q("nf")}${q("Im")}.</p><p>Ampermetrul și șuntul au aceeași tensiune: ${sb("I", "A")}${q("RA")} = ${sb("I", "ș")}${q("Rsh")}, iar ${sb("I", "ș")} = ${q("I")} − ${sb("I", "A")} = (${q("nf")} − 1)${q("Im")}.</p>` },
+    { t: "fbox", titlu: "rezistenței șuntului", f: `${q("Rsh")} = ${fr(q("RA"), `${q("nf")} − 1`)}`, q: ["Rsh", "RA", "nf"], forme: { nf: `${q("nf")} = 1 + ${fr(q("RA"), q("Rsh"))}` }, nota: "Cu șunt, unei diviziuni a scalei îi revine un curent de n ori mai mare." },
+    { t: "def", titlu: "Rezistența adițională a voltmetrului", h: `<p><b>Rezistența adițională</b> se leagă <b>în serie</b> cu voltmetrul. Pe ea „cade” o parte din tensiune, iar voltmetrul cu limita ${q("Um")} poate măsura tensiuni de ${q("nf")} ori mai mari: ${q("U")} = ${q("nf")}${q("Um")}.</p><p>Prin voltmetru și prin rezistența adițională trece același curent: ${fr(q("Um"), q("RV"))} = ${fr(`${q("U")} − ${q("Um")}`, q("Rad"))}.</p>` },
+    { t: "fbox", titlu: "rezistenței adiționale", f: `${q("Rad")} = ${q("RV")}(${q("nf")} − 1)`, q: ["Rad", "RV", "nf"], forme: { nf: `${q("nf")} = 1 + ${fr(q("Rad"), q("RV"))}` }, nota: "Voltmetrul cu rezistență adițională influențează circuitul și mai puțin, pentru că rezistența lui totală crește." },
+    { t: "fig", id: "suntAd", cap: "a) Ampermetrul cu șunt; b) voltmetrul cu rezistență adițională.",
+      pts: [
+        { x: 35.9, y: 25, t: "Ampermetrul", d: "Prin ampermetru trece doar curentul IA, care nu depășește limita lui Im.", k: ["a"] },
+        { x: 46, y: 85, t: "Șuntul", d: "Rezistorul cu rezistență mică, în paralel cu ampermetrul, preia restul curentului: Iș = I − IA.", k: ["s"] },
+        { x: 60, y: 30, t: "Rezistența adițională", d: "Legată în serie cu voltmetrul, preia o parte din tensiunea măsurată.", k: ["ad"] },
+        { x: 95, y: 38, t: "Voltmetrul", d: "Pe voltmetru rămâne doar tensiunea Um; tensiunea totală măsurată este U = nUm.", k: ["v"] }
+      ] },
+    { t: "sim", nume: "sunt" },
+    { t: "exemplu", enunt: "Un ampermetru are limita de 1&nbsp;A și rezistența de 0,05&nbsp;Ω. Ce rezistor trebuie legat și cum, ca aparatul să măsoare a) curenți de până la 5&nbsp;A; b) tensiuni de până la 100&nbsp;V?",
+      seDa: [`${q("Im")} = 1&nbsp;A`, `${q("RA")} = 0,05${O}`, `${q("I")} = 5&nbsp;A; ${q("U")} = 100&nbsp;V`], si: ["datele sunt în SI"],
+      pasi: [`a) ${q("nf")} = ${fr("5", "1")} = 5; șuntul, în paralel: ${q("Rsh")} = ${fr("0,05", "5 − 1")}${O} = 0,0125${O}`, `b) Tensiunea maximă pe ampermetru: ${q("Um")} = ${q("Im")}${q("RA")} = 1 × 0,05 = 0,05&nbsp;V; ${q("nf")} = ${fr("100", "0,05")} = 2000`, `Rezistența adițională, în serie: ${q("Rad")} = ${q("RA")}(${q("nf")} − 1) = 0,05 × 1999 ≈ 99,95${O}`],
+      r: `a) ${q("Rsh")} = 0,0125${O}, în paralel; b) ${q("Rad")} ≈ 100${O}, în serie` },
+    { t: "p", h: `<b>Potențiometrul</b> (divizorul de tensiune) este un reostat legat altfel: sursa se leagă la capetele bobinei, iar consumatorul între un capăt și cursor. Mutând cursorul, tensiunea pe consumator se schimbă lin de la zero până la tensiunea sursei. Potențiometrele reglează volumul sunetului, luminozitatea ecranului, aprinderea treptată a luminii.` },
+    { t: "ret", titlu: "Reține", h: `<p>Ampermetrul: în serie, ${q("RA")} cât mai mică. Voltmetrul: în paralel, ${q("RV")} cât mai mare.</p><p>Șuntul (în paralel cu ampermetrul): ${q("Rsh")} = ${q("RA")}/(${q("nf")} − 1). Rezistența adițională (în serie cu voltmetrul): ${q("Rad")} = ${q("RV")}(${q("nf")} − 1).</p>` },
+    { t: "marimi", lista: ["RA", "RV", "Rsh", "Rad", "nf", "Im", "Um"] },
+    { t: "concepte", lista: ["rezistența ampermetrului", "rezistența voltmetrului", "șunt", "rezistență adițională", "potențiometru"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "Ce rezistență trebuie să aibă un ampermetru bun?", opt: ["Cât mai mare", "Cât mai mică", "Egală cu a consumatorului", "Nu contează"], c: 1, ex: "Ampermetrul se leagă în serie; cu cât RA este mai mică, cu atât schimbă mai puțin curentul." },
+    { id: "q2", tip: "unic", text: "Cum se leagă șuntul?", opt: ["În serie cu ampermetrul", "În paralel cu ampermetrul", "În serie cu voltmetrul", "În paralel cu sursa"], c: 1, ex: "Șuntul preia o parte din curent, deci se leagă în paralel cu ampermetrul." },
+    { id: "q3", tip: "af", text: "Rezistența adițională se leagă în serie cu voltmetrul.", c: true, ex: "Adevărat: pe ea cade o parte din tensiunea măsurată." },
+    { id: "q4", tip: "comp", text: "Pentru a lărgi domeniul unui voltmetru de 10 ori, rezistența adițională trebuie să fie de ___ ori mai mare decât rezistența voltmetrului.", num: true, c: [9], ex: "Rad = RV(n − 1) = 9RV." },
+    { id: "q5", tip: "unic", text: "La ce se folosește potențiometrul?", opt: ["Pentru măsurarea potențialului", "Pentru reglarea lină a tensiunii pe consumator", "Pentru mărirea tensiunii electromotoare", "Pentru protecția la scurtcircuit"], c: 1, ex: "Potențiometrul este un divizor de tensiune: dă pe consumator o parte reglabilă din tensiunea sursei." },
+    { id: "q6", tip: "af", text: "Un voltmetru cu rezistența mult mai mare decât rezistența porțiunii măsurate schimbă foarte puțin curentul din circuit.", c: true, ex: "Adevărat: atunci R′ = RRV/(R + RV) ≈ R." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: "De câte ori trebuie să fie mai mică rezistența șuntului decât cea a ampermetrului, ca domeniul de măsurare să crească de 15 ori?",
+      cer: [{ l: `${q("RA")}/${q("Rsh")}`, u: "", v: 14 }], indiciu: "Rș = RA/(n − 1).",
+      rez: { seDa: [`${q("nf")} = 15`], si: ["mărime fără unitate"], pasi: [`${fr(q("RA"), q("Rsh"))} = ${q("nf")} − 1 = 14`], r: "De 14 ori" } },
+    { id: "p2", nivel: 2, text: "Un ampermetru cu limita de 1,5&nbsp;A are rezistența de 0,07&nbsp;Ω. Ce șunt îi trebuie, ca să măsoare curenți de până la 12&nbsp;A?",
+      cer: [{ l: q("Rsh"), u: "Ω", v: 0.01 }], indiciu: "Calculează întâi n = I/Im.",
+      rez: { seDa: [`${q("Im")} = 1,5&nbsp;A`, `${q("RA")} = 0,07${O}`, `${q("I")} = 12&nbsp;A`], si: ["datele sunt în SI"], pasi: [`${q("nf")} = ${fr("12", "1,5")} = 8`, `${q("Rsh")} = ${fr(q("RA"), `${q("nf")} − 1`)} = ${fr("0,07", "7")}${O} = 0,01${O}`], r: `${q("Rsh")} = 0,01${O}` } },
+    { id: "p3", nivel: 2, text: "Un voltmetru cu rezistența de 2&nbsp;kΩ măsoară tensiuni de până la 10&nbsp;V. Ce rezistență adițională îi trebuie, ca să măsoare tensiuni de până la 150&nbsp;V?",
+      cer: [{ l: q("Rad"), u: "kΩ", v: 28 }], indiciu: "n = 150/10; Rad = RV(n − 1).",
+      rez: { seDa: [`${q("RV")} = 2&nbsp;kΩ`, `${q("Um")} = 10&nbsp;V`, `${q("U")} = 150&nbsp;V`], si: [`${q("RV")} = 2000${O}`], pasi: [`${q("nf")} = ${fr("150", "10")} = 15`, `${q("Rad")} = ${q("RV")}(${q("nf")} − 1) = 2000 × 14${O} = 28&nbsp;000${O} = 28&nbsp;kΩ`], r: `${q("Rad")} = 28&nbsp;kΩ` } },
+    { id: "p4", nivel: 3, text: "Două rezistoare de câte 1&nbsp;kΩ sunt legate în serie la tensiunea de 12&nbsp;V. Pe unul dintre ele se măsoară tensiunea cu un voltmetru cu rezistența de 1&nbsp;kΩ. Ce arată voltmetrul și cât ar fi tensiunea reală fără voltmetru?",
+      cer: [{ l: `${q("U")}′`, u: "V", v: 4 }, { l: q("U"), u: "V", v: 6 }], indiciu: "Voltmetrul și rezistorul formează o grupare în paralel de 500&nbsp;Ω.",
+      rez: { seDa: [`${q("R1")} = ${q("R2")} = 1000${O}`, `${q("RV")} = 1000${O}`, `U<sub>tot</sub> = 12&nbsp;V`], si: ["datele sunt în SI"], pasi: ["Fără voltmetru tensiunea se împarte egal: U = 6&nbsp;V.", `Cu voltmetru: ${q("Rr")}′ = ${fr("1000 × 1000", "2000")}${O} = 500${O}; ${q("I")} = ${fr("12", "1000 + 500")}&nbsp;A = 0,008&nbsp;A`, `${q("U")}′ = ${q("I")}${q("Rr")}′ = 0,008 × 500 = 4&nbsp;V. Voltmetrul cu rezistență prea mică „arată” cu o treime mai puțin.`], r: `${q("U")}′ = 4&nbsp;V; ${q("U")} = 6&nbsp;V` } }
+  ]
+};
+
+/* ===================== 5.6 (e) ===================== */
+T["5-6"] = {
+  intro: "Pe scala unui ampermetru de laborator vezi, pe lângă cifre, câteva semne mici și un număr, de exemplu 2,5. Ele spun cum funcționează aparatul, cum trebuie așezat și cât de mult te poți baza pe indicația lui. Afli ce înseamnă clasa de precizie și cum alegi domeniul ca eroarea să fie cât mai mică.",
+  invata: [
+    { t: "p", h: `Stabilirea legăturii dintre mărimea măsurată și indicația aparatului se numește <b>etalonare</b>. În aparatele analogice mărimea măsurată produce un cuplu de forțe care rotește acul, iar un resort spiral îl echilibrează. Unghiul de deviație depinde de valoarea mărimii, iar pe scală se citește această valoare.` },
+    { t: "def", titlu: "Sensibilitatea și valoarea diviziunii", h: `<p><b>Sensibilitatea</b> ${q("sens")} este raportul dintre creșterea deviației acului Δα (în diviziuni) și creșterea mărimii măsurate ΔX: ${q("sens")} = Δα/ΔX.</p><p><b>Valoarea unei diviziuni</b> ${q("cdiv")} = 1/${q("sens")} arată ce valoare a mărimii revine unei diviziuni.</p>` },
+    { t: "def", titlu: "Clasificarea aparatelor electrice de măsurat", h: `<p>după <b>mărimea măsurată</b>: ampermetre, voltmetre, ohmmetre, wattmetre; după <b>natura curentului</b>: de curent continuu (⎓), alternativ (~) sau pentru ambele; după <b>principiul de funcționare</b>: magnetoelectrice, electromagnetice, electrodinamice, termice; după <b>clasa de precizie</b>: 0,1; 0,2; 0,5; 1,0; 1,5; 2,5; 4,0.</p><p>Pe scală se mai indică poziția de lucru a aparatului (verticală, orizontală, înclinată) și tensiunea de încercare a izolației.</p>` },
+    { t: "def", titlu: "Erorile aparatelor de măsurat", h: `<p><b>Eroarea absolută</b> este modulul diferenței dintre valoarea citită ${sb("X", "")} și valoarea adevărată ${sb("X", "0")}: ${q("DX")} = |X − X₀|.</p><p>Raportul dintre eroarea absolută și calibrul scalei ${q("Xm")} (valoarea maximă a domeniului), exprimat în procente, este <b>clasa de precizie</b> ${q("epsK")}. Ea se scrie pe scala aparatului.</p>` },
+    { t: "fbox", titlu: "erorii absolute a aparatului", f: `${q("DX")} = ${q("epsK")} · ${q("Xm")}`, q: ["DX", "epsK", "Xm"], forme: { epsK: `${q("epsK")} = ${fr(q("DX"), q("Xm"))}` }, nota: "Eroarea absolută nu depinde de poziția acului. Eroarea relativă a citirii, ΔX/X, este cu atât mai mică cu cât acul deviază mai mult: alege domeniul la care acul ajunge cât mai aproape de capătul scalei." },
+    { t: "sim", nume: "clasaPrecizie" },
+    { t: "stop", q: "Un voltmetru de clasa 2 are domeniile 3&nbsp;V și 45&nbsp;V. Măsori o tensiune de aproximativ 2,4&nbsp;V. Ce eroare absolută are măsurarea pe domeniul de 45&nbsp;V?",
+      opt: ["0,06&nbsp;V", "0,9&nbsp;V", "0,048&nbsp;V", "2&nbsp;V"], c: 1,
+      ex: "ΔU = 0,02 × 45&nbsp;V = 0,9&nbsp;V, adică mai mult de o treime din valoarea măsurată. Pe domeniul de 3&nbsp;V eroarea ar fi doar 0,02 × 3 = 0,06&nbsp;V.",
+      indiciu: "Înmulțește clasa de precizie (în fracție zecimală) cu calibrul domeniului." },
+    { t: "p", h: `Dacă pe scală nu este indicată clasa de precizie, eroarea absolută a citirii se ia egală cu <b>jumătate din valoarea celei mai mici diviziuni</b>. De exemplu, un miliampermetru de 100&nbsp;mA cu 50 de diviziuni are diviziunea de 2&nbsp;mA, deci eroarea citirii este 1&nbsp;mA.` },
+    { t: "exemplu", enunt: "Un voltmetru de clasa 1,5 are domeniul de 10&nbsp;V și arată 6,0&nbsp;V. Determină eroarea absolută și eroarea relativă a acestei măsurări.",
+      seDa: [`${q("epsK")} = 1,5&nbsp;%`, `${q("Xm")} = 10&nbsp;V`, "U = 6,0&nbsp;V"], si: [`${q("epsK")} = 0,015`],
+      pasi: [`ΔU = ${q("epsK")}${q("Xm")} = 0,015 × 10&nbsp;V = 0,15&nbsp;V`, `Eroarea relativă a citirii: ${fr("ΔU", "U")} = ${fr("0,15", "6,0")} = 0,025 = 2,5&nbsp;%`], r: "U = (6,00 ± 0,15)&nbsp;V; eroarea relativă 2,5&nbsp;%" },
+    { t: "ret", titlu: "Reține", h: `<p>${q("sens")} = Δα/ΔX; ${q("cdiv")} = 1/${q("sens")}. Clasa de precizie: ${q("epsK")} = ${q("DX")}/${q("Xm")}, deci ${q("DX")} = ${q("epsK")}${q("Xm")}.</p><p>Alege domeniul la care acul deviază cât mai mult. Fără clasă indicată, eroarea este jumătate din cea mai mică diviziune.</p>` },
+    { t: "marimi", lista: ["sens", "cdiv", "DX", "Xm", "epsK"] },
+    { t: "concepte", lista: ["etalonare", "sensibilitatea aparatului", "valoarea unei diviziuni", "clasa de precizie", "eroarea absolută", "calibrul scalei"] }
+  ],
+  intrebari: [
+    { id: "q1", tip: "unic", text: "Ce înseamnă inscripția 1,5 pe scala unui ampermetru?", opt: ["Aparatul măsoară cel mult 1,5&nbsp;A", "Eroarea absolută este 1,5&nbsp;% din calibrul scalei", "Eroarea relativă a oricărei citiri este 1,5&nbsp;%", "Aparatul are 1,5 diviziuni pe amper"], c: 1, ex: "Clasa de precizie este eroarea absolută raportată la calibrul scalei, în procente." },
+    { id: "q2", tip: "af", text: "Eroarea absolută a unui aparat analogic depinde de poziția acului pe scală.", c: false, ex: "Fals. ΔX = εXmax este aceeași în orice punct al scalei; se schimbă doar eroarea relativă a citirii." },
+    { id: "q3", tip: "unic", text: "Cum alegi domeniul aparatului ca eroarea relativă a măsurării să fie cât mai mică?", opt: ["Domeniul cel mai mare", "Domeniul la care acul deviază cel mai mult, fără să iasă din scală", "Orice domeniu", "Domeniul cel mai mic, chiar dacă acul iese din scală"], c: 1, ex: "Eroarea absolută este proporțională cu calibrul, deci un calibru mic, dar suficient, dă eroarea cea mai mică." },
+    { id: "q4", tip: "unic", text: "Pe scală nu este scrisă clasa de precizie. Ce eroare absolută iei?", opt: ["O diviziune întreagă", "Jumătate din cea mai mică diviziune", "Zero", "10&nbsp;% din valoarea citită"], c: 1, ex: "Fără clasă indicată, eroarea citirii se ia egală cu jumătate din valoarea celei mai mici diviziuni." },
+    { id: "q5", tip: "mult", text: "După ce criterii se clasifică aparatele electrice de măsurat?", opt: ["Mărimea măsurată", "Natura curentului", "Principiul de funcționare", "Clasa de precizie", "Culoarea carcasei"], c: [0, 1, 2, 3], ex: "Culoarea carcasei nu este un criteriu de clasificare." },
+    { id: "q6", tip: "unic", text: "Acul unui miliampermetru deviază cu 40 de diviziuni când curentul crește cu 20&nbsp;mA. Care este sensibilitatea lui?", opt: ["0,5&nbsp;div/mA", "2&nbsp;div/mA", "20&nbsp;div/mA", "800&nbsp;div/mA"], c: 1, ex: "S = Δα/ΔI = 40 div : 20 mA = 2 div/mA; valoarea diviziunii este 0,5 mA." }
+  ],
+  probleme: [
+    { id: "p1", nivel: 1, text: "Un ampermetru de clasa 2,5 are calibrul de 2&nbsp;A. Determină eroarea absolută a măsurărilor făcute cu el.",
+      cer: [{ l: "ΔI", u: "A", v: 0.05 }], indiciu: "ΔI = εImax.",
+      rez: { seDa: [`${q("epsK")} = 2,5&nbsp;%`, `${q("Xm")} = 2&nbsp;A`], si: [`${q("epsK")} = 0,025`], pasi: ["ΔI = 0,025 × 2&nbsp;A = 0,05&nbsp;A"], r: "ΔI = 0,05&nbsp;A" } },
+    { id: "p2", nivel: 2, text: "Un miliampermetru fără clasă de precizie indicată are calibrul de 100&nbsp;mA și 50 de diviziuni. Determină eroarea absolută a citirii.",
+      cer: [{ l: "ΔI", u: "mA", v: 1 }], indiciu: "Calculează valoarea unei diviziuni și ia jumătate din ea.",
+      rez: { seDa: [`${q("Xm")} = 100&nbsp;mA`, "N = 50 de diviziuni"], si: ["rezultatul se poate lăsa în mA"], pasi: [`${q("cdiv")} = ${fr("100&nbsp;mA", "50")} = 2&nbsp;mA/div`, "ΔI = 0,5 × 2&nbsp;mA = 1&nbsp;mA"], r: "ΔI = 1&nbsp;mA" } },
+    { id: "p3", nivel: 2, text: "Un voltmetru de clasa 1,5 are domeniile 3&nbsp;V și 30&nbsp;V. Cu el se măsoară o tensiune de 2,4&nbsp;V. Determină eroarea absolută pe fiecare domeniu.",
+      cer: [{ l: "ΔU (3 V)", u: "V", v: 0.045 }, { l: "ΔU (30 V)", u: "V", v: 0.45 }], indiciu: "ΔU = εUmax pentru fiecare domeniu.",
+      rez: { seDa: [`${q("epsK")} = 1,5&nbsp;%`, "domeniile: 3&nbsp;V și 30&nbsp;V", "U = 2,4&nbsp;V"], si: [`${q("epsK")} = 0,015`], pasi: ["Domeniul de 3&nbsp;V: ΔU = 0,015 × 3 = 0,045&nbsp;V (eroare relativă ≈ 1,9&nbsp;%)", "Domeniul de 30&nbsp;V: ΔU = 0,015 × 30 = 0,45&nbsp;V (eroare relativă ≈ 19&nbsp;%)"], r: "0,045&nbsp;V și 0,45&nbsp;V; domeniul de 3&nbsp;V este cel potrivit" } },
+    { id: "p4", nivel: 3, text: "Acul unui miliampermetru deviază cu 40 de diviziuni când intensitatea curentului crește cu 20&nbsp;mA. Determină sensibilitatea aparatului și valoarea unei diviziuni. Ce curent arată acul deviat cu 75 de diviziuni?",
+      cer: [{ l: q("sens"), u: "div/mA", v: 2 }, { l: q("cdiv"), u: "mA", v: 0.5 }, { l: q("I"), u: "mA", v: 37.5 }], indiciu: "S = Δα/ΔI; C = 1/S; I = C · n.",
+      rez: { seDa: ["Δα = 40 div", "ΔI = 20&nbsp;mA", "n = 75 div"], si: ["mărimile se pot lăsa în mA"], pasi: [`${q("sens")} = ${fr("Δα", "ΔI")} = ${fr("40 div", "20 mA")} = 2&nbsp;div/mA`, `${q("cdiv")} = ${fr("1", q("sens"))} = 0,5&nbsp;mA/div`, `${q("I")} = ${q("cdiv")} · n = 0,5 × 75 = 37,5&nbsp;mA`], r: `${q("sens")} = 2&nbsp;div/mA; ${q("cdiv")} = 0,5&nbsp;mA/div; ${q("I")} = 37,5&nbsp;mA` } }
+  ]
+};
+
+/* ===================== Lucrarea de laborator 1 (ambele profiluri) ===================== */
+P["c5-lab1"] = {
+  tip: "lab", cap: "c5", lab: "labTEM", titlu: "Lucrarea de laborator 1. Determinarea tensiunii electromotoare și a rezistenței interioare a unei surse",
+  scop: "Studiul experimental al legii lui Ohm pentru circuitul întreg și determinarea tensiunii electromotoare și a rezistenței interioare a unei surse.",
+  teorie: `<p>Un voltmetru legat direct la bornele sursei arată ${sb("U", "V")} = ${fr(`${q("emf")}${q("RV")}`, `${q("RV")} + ${q("rin")}`)}. Rezistența voltmetrului este mult mai mare decât rezistența interioară a sursei (${q("RV")} ≫ ${q("rin")}), deci indicația lui este practic egală cu tensiunea electromotoare: ${sb("U", "V")} ≈ ${q("emf")}. Notăm această valoare cu ${sb("ℰ", "0")}.</p>
+    <p>Când sursa alimentează un reostat, tensiunea la borne este ${q("U")} = ${q("emf")} − ${q("I")}${q("rin")}. Graficul U(I) este o dreaptă: ea taie axa tensiunii în punctul ${q("emf")} și axa intensității în punctul ${q("Isc")}. Pentru două puncte ale dreptei:</p>
+    <p style="text-align:center">${q("rin")} = ${fr(`${sb("U", "1")} − ${sb("U", "2")}`, `${sb("I", "2")} − ${sb("I", "1")}`)}</p>
+    <p><b>Aparate și materiale:</b> sursă de tensiune, reostat, ampermetru, voltmetru, întrerupător, fire de conexiune.</p>
+    <p><b>Întrebări:</b> 1. Ce afirmă legea lui Ohm pentru o porțiune de circuit și pentru circuitul întreg? 2. Ce rezistență trebuie să aibă voltmetrul și de ce? 3. De ce se evită pozițiile reostatului cu rezistență foarte mică?</p>`
+};
+
+/* ===================== Lucrarea de laborator 2 (profilul real) ===================== */
+P["c5-lab2"] = {
+  tip: "lab", cap: "c5", profil: "real", lab: "labRezistivitate", titlu: "Lucrarea de laborator 2. Determinarea rezistivității unui conductor",
+  scop: "Determinarea experimentală a rezistivității unui conductor metalic cu ajutorul ampermetrului și al voltmetrului.",
+  teorie: `<p>Folosim un <b>potențiometru cu fir</b>: un fir metalic întins pe o riglă gradată și un contact C care alunecă de-a lungul lui. Mutând contactul, schimbăm lungimea ${q("lf")} a porțiunii de fir prin care trece curentul. Reostatul reglează intensitatea curentului.</p>
+    <p>Din ${q("Rr")} = ${q("rho")}${fr(q("lf"), q("Sf"))}, ${q("Rr")} = ${fr(q("U"), q("I"))} și ${q("Sf")} = ${fr(`π${q("df")}<sup>2</sup>`, "4")} rezultă:</p>
+    <p style="text-align:center">${q("rho")} = ${fr(`π${q("U")}${q("df")}<sup>2</sup>`, `4${q("I")}${q("lf")}`)}</p>
+    <p><b>Erorile.</b> Eroarea relativă se estimează cu formula <i>ε</i> = Δ<i>U</i>/<i>U</i> + Δ<i>I</i>/<i>I</i> + Δ<i>l</i>/<i>l</i> + 2Δ<i>d</i>/<i>d</i> + Δπ/π, iar eroarea absolută Δρ = <i>ε</i>ρ. Rezultatul se scrie ρ = (ρ ± Δρ)&nbsp;Ω·m.</p>
+    <p><b>Aparate și materiale:</b> sursă de tensiune, reostat, ampermetru, voltmetru, potențiometru cu fir, micrometru (sau șubler), întrerupător, fire de conexiune.</p>
+    <p><b>Întrebări:</b> 1. Cum depinde rezistența unui conductor de dimensiunile lui și de substanță? 2. Ce este rezistivitatea și care este unitatea ei? 3. Care măsurare introduce cea mai mare eroare?</p>`
+};
+
+/* ===================== Rezumat ===================== */
+P["c5-rezumat"] = {
+  tip: "rezumat", cap: "c5", titlu: "Rezumatul capitolului V",
+  cartonase: [
+    ["Curentul electric", `Mișcarea ordonată a purtătorilor de sarcină; sensul lui este sensul mișcării sarcinilor pozitive. ${q("I")} = ${fr(q("Dq"), q("Dt"))}, în amperi.`],
+    ["Sursa de curent", `În sursă forțele secundare mută sarcinile pozitive spre borna pozitivă. ${q("emf")} = ${fr(q("Lsec"), q("q"))}, în volți.`],
+    ["Legea lui Ohm pentru o porțiune", `${q("I")} = ${fr(q("U"), q("Rr"))}; rezistența ${q("Rr")} = ${q("rho")}${fr(q("lf"), q("Sf"))} nu depinde de U și de I.`],
+    ["Gruparea rezistoarelor", `În serie: același curent, ${q("Rsr")} = ${q("R1")} + ${q("R2")} + … În paralel: aceeași tensiune, 1/${q("Rpl")} = 1/${q("R1")} + 1/${q("R2")} + …`],
+    ["Lucrul, puterea, legea lui Joule", `${q("Lc")} = ${q("I")}${q("U")}${q("t")}; ${q("P")} = ${q("I")}${q("U")}; ${q("Qj")} = ${q("I")}<sup>2</sup>${q("Rr")}${q("t")}; 1&nbsp;kW·h = 3,6${p10(6)}&nbsp;J.`],
+    ["Circuitul întreg", `${q("I")} = ${fr(q("emf"), `${q("Rr")} + ${q("rin")}`)}; ${q("U")} = ${q("emf")} − ${q("I")}${q("rin")}; la scurtcircuit ${q("Isc")} = ${fr(q("emf"), q("rin"))}.`],
+    ["Puterea și randamentul", `${q("Pmax")} = ${fr(`${q("emf")}<sup>2</sup>`, `4${q("rin")}`)} pentru ${q("Rr")} = ${q("rin")}; ${q("eta")} = ${fr(q("Rr"), `${q("Rr")} + ${q("rin")}`)}.`],
+    ["Multimetrul", "Ampermetrul în serie, voltmetrul în paralel; se începe cu domeniul cel mai mare; rezistența se măsoară cu sursa deconectată. „1” înseamnă depășirea domeniului."],
+    ["Extindere: Kirchhoff", `Nodul: Σ${q("I")} = 0. Ochiul: Σ${q("I")}${q("Rr")} = Σ${q("emf")}. Surse în serie: n${q("emf")}, n${q("rin")}; în paralel: ${q("emf")}, ${q("rin")}/m.`],
+    ["Extindere: aparatele", `Șuntul: ${q("Rsh")} = ${q("RA")}/(n − 1); rezistența adițională: ${q("Rad")} = ${q("RV")}(n − 1). Clasa de precizie: ${q("DX")} = ${q("epsK")}${q("Xm")}.`]
+  ],
+  formule: [
+    ["Intensitatea curentului", `${q("I")} = ${fr(q("Dq"), q("Dt"))}`, "A"],
+    ["Tensiunea electromotoare", `${q("emf")} = ${fr(q("Lsec"), q("q"))}`, "V"],
+    ["Legea lui Ohm (porțiune)", `${q("I")} = ${fr(q("U"), q("Rr"))}`, "A"],
+    ["Rezistența conductorului", `${q("Rr")} = ${q("rho")}${fr(q("lf"), q("Sf"))}`, "Ω"],
+    ["Gruparea în serie", `${q("Rsr")} = ${q("R1")} + ${q("R2")}`, "Ω"],
+    ["Gruparea în paralel", `${fr("1", q("Rpl"))} = ${fr("1", q("R1"))} + ${fr("1", q("R2"))}`, "Ω"],
+    ["Lucrul curentului", `${q("Lc")} = ${q("I")}${q("U")}${q("t")}`, "J"],
+    ["Puterea curentului", `${q("P")} = ${q("I")}${q("U")}`, "W"],
+    ["Legea lui Joule", `${q("Qj")} = ${q("I")}<sup>2</sup>${q("Rr")}${q("t")}`, "J"],
+    ["Legea lui Ohm (circuit întreg)", `${q("I")} = ${fr(q("emf"), `${q("Rr")} + ${q("rin")}`)}`, "A"],
+    ["Tensiunea la bornele sursei", `${q("U")} = ${q("emf")} − ${q("I")}${q("rin")}`, "V"],
+    ["Curentul de scurtcircuit", `${q("Isc")} = ${fr(q("emf"), q("rin"))}`, "A"],
+    ["Puterea maximă", `${q("Pmax")} = ${fr(`${q("emf")}<sup>2</sup>`, `4${q("rin")}`)}`, "W"],
+    ["Randamentul", `${q("eta")} = ${fr(q("Rr"), `${q("Rr")} + ${q("rin")}`)}`, "–"]
+  ],
+  obiective: [
+    "Pot explica ce este curentul electric, care sunt condițiile lui de existență și ce rol are sursa.",
+    "Pot calcula intensitatea curentului, sarcina transportată și lucrul forțelor secundare.",
+    "Pot aplica legea lui Ohm pentru o porțiune de circuit și pot calcula rezistența unui conductor.",
+    "Pot calcula rezistența echivalentă a grupărilor de rezistoare și curenții din ele.",
+    "Pot calcula lucrul și puterea curentului și căldura degajată după legea lui Joule.",
+    "Pot aplica legea lui Ohm pentru circuitul întreg și pot calcula randamentul și puterea maximă.",
+    "Pot măsura corect tensiunea, intensitatea și rezistența cu multimetrul digital.",
+    "Pot determina experimental tensiunea electromotoare și rezistența interioară a unei surse.",
+    "Profilul real: pot determina experimental rezistivitatea unui conductor și pot estima erorile."
+  ],
+  exemple: [
+    { niv: "usor", text: "La capetele unui rezistor de 40&nbsp;Ω tensiunea este de 10&nbsp;V. Ce curent trece prin el și ce sarcină trece prin secțiunea lui în 2&nbsp;min?",
+      rez: { seDa: [`${q("Rr")} = 40${O}`, `${q("U")} = 10&nbsp;V`, `${q("t")} = 2&nbsp;min`], si: [`${q("t")} = 120&nbsp;s`], pasi: [`${q("I")} = ${fr(q("U"), q("Rr"))} = ${fr("10", "40")}&nbsp;A = 0,25&nbsp;A`, `${q("q")} = ${q("I")}${q("t")} = 0,25 × 120&nbsp;C = 30&nbsp;C`], r: `${q("I")} = 0,25&nbsp;A; ${q("q")} = 30&nbsp;C` } },
+    { niv: "usor", text: "Prin becul unei lămpi de birou, alimentate la 220&nbsp;V, trece un curent de 0,5&nbsp;A. Determină puterea becului și energia consumată în 3&nbsp;h, în kilowatt-oră.",
+      rez: { seDa: [`${q("U")} = 220&nbsp;V`, `${q("I")} = 0,5&nbsp;A`, `${q("t")} = 3&nbsp;h`], si: ["energia se cere în kW·h, deci timpul rămâne în ore"], pasi: [`${q("P")} = ${q("I")}${q("U")} = 0,5 × 220 = 110&nbsp;W = 0,11&nbsp;kW`, `W = ${q("P")}${q("t")} = 0,11&nbsp;kW × 3&nbsp;h = 0,33&nbsp;kW·h`], r: `${q("P")} = 110&nbsp;W; W = 0,33&nbsp;kW·h` } },
+    { niv: "mediu", text: "Spirala unui încălzitor este făcută dintr-un fir de nicrom (ρ = 1,1·10⁻⁶&nbsp;Ω·m) cu lungimea de 2&nbsp;m și aria secțiunii de 0,5&nbsp;mm². Determină rezistența spiralei și curentul prin ea la tensiunea de 4,4&nbsp;V.",
+      rez: { seDa: [`${q("rho")} = ${s("1,1", -6, "Ω·m")}`, `${q("lf")} = 2&nbsp;m`, `${q("Sf")} = 0,5&nbsp;mm²`, `${q("U")} = 4,4&nbsp;V`], si: [`${q("Sf")} = ${s("5", -7, "m²")}`], pasi: [`${q("Rr")} = ${q("rho")}${fr(q("lf"), q("Sf"))} = ${fr(`1,1${p10(-6)} × 2`, `5${p10(-7)}`)}${O} = 4,4${O}`, `${q("I")} = ${fr(q("U"), q("Rr"))} = ${fr("4,4", "4,4")}&nbsp;A = 1&nbsp;A`], r: `${q("Rr")} = 4,4${O}; ${q("I")} = 1&nbsp;A` } },
+    { niv: "mediu", text: "O sursă cu ℰ = 6&nbsp;V și r = 0,5&nbsp;Ω alimentează un rezistor de 2,5&nbsp;Ω. Determină curentul, tensiunea la bornele sursei și randamentul circuitului.",
+      rez: { seDa: [`${q("emf")} = 6&nbsp;V`, `${q("rin")} = 0,5${O}`, `${q("Rr")} = 2,5${O}`], si: ["datele sunt în SI"], pasi: [`${q("I")} = ${fr(q("emf"), `${q("Rr")} + ${q("rin")}`)} = ${fr("6", "3")}&nbsp;A = 2&nbsp;A`, `${q("U")} = ${q("I")}${q("Rr")} = 2 × 2,5 = 5&nbsp;V`, `${q("eta")} = ${fr("2,5", "3")} ≈ 83,3&nbsp;%`], r: `${q("I")} = 2&nbsp;A; ${q("U")} = 5&nbsp;V; ${q("eta")} ≈ 83,3&nbsp;%` } },
+    { niv: "avansat", text: "Rezistorul R₁ = 3&nbsp;Ω este legat în serie cu două rezistoare de câte 6&nbsp;Ω legate în paralel. Gruparea este conectată la 18&nbsp;V. Determină curentul prin fiecare rezistor și puterea totală.",
+      rez: { seDa: [`${q("R1")} = 3${O}`, `${q("R2")} = ${sb("R", "3")} = 6${O}`, `${q("U")} = 18&nbsp;V`], si: ["datele sunt în SI"], pasi: [`${sb("R", "23")} = ${fr("6", "2")}${O} = 3${O}; ${sb("R", "e")} = 3 + 3 = 6${O}`, `${q("I1")} = ${fr("18", "6")}&nbsp;A = 3&nbsp;A; prin ramurile egale curentul se împarte în jumătate: ${q("I2")} = ${sb("I", "3")} = 1,5&nbsp;A`, `${q("P")} = ${q("U")}${q("I")} = 18 × 3 = 54&nbsp;W`], r: `${q("I1")} = 3&nbsp;A; ${q("I2")} = ${sb("I", "3")} = 1,5&nbsp;A; ${q("P")} = 54&nbsp;W` } },
+    { niv: "avansat", text: "O sursă are ℰ = 12&nbsp;V și r = 2&nbsp;Ω. Ce rezistență exterioară dă puterea maximă și cât este aceasta? Ce putere și ce randament se obțin cu un rezistor de 6&nbsp;Ω?",
+      rez: { seDa: [`${q("emf")} = 12&nbsp;V`, `${q("rin")} = 2${O}`, `${q("Rr")} = 6${O}`], si: ["datele sunt în SI"], pasi: [`Puterea este maximă pentru ${q("Rr")} = ${q("rin")} = 2${O}: ${q("Pmax")} = ${fr("12<sup>2</sup>", "4 × 2")}&nbsp;W = 18&nbsp;W`, `Cu 6${O}: ${q("I")} = ${fr("12", "6 + 2")}&nbsp;A = 1,5&nbsp;A; ${q("P")} = ${q("I")}<sup>2</sup>${q("Rr")} = 2,25 × 6 = 13,5&nbsp;W`, `${q("eta")} = ${fr("6", "8")} = 75&nbsp;%`], r: `${q("Pmax")} = 18&nbsp;W la 2${O}; cu 6${O}: ${q("P")} = 13,5&nbsp;W, ${q("eta")} = 75&nbsp;%` } }
+  ]
+};
+
+/* ===================== Evaluarea sumativă: profilul real ===================== */
+const cauza = (a1, a2, c1, c2, rel) => [
+  { text: `Afirmația 1: ${a1}`, c: c1 }, { text: `Afirmația 2: ${a2}`, c: c2 }, { text: "Între afirmații există relația cauză–efect (A = da, F = nu).", c: rel }];
+P["c5-evaluare-r"] = {
+  tip: "evaluare", cap: "c5", profil: "real", titlu: "Evaluare sumativă · Capitolul V · Profil real", timp: 45,
+  itemi: [
+    { id: "e1", pct: 3, tip: "multicomp", text: "Completează afirmațiile, astfel încât să fie corecte.",
+      rand: [
+        { text: "Dacă lungimea unui fir se triplează, rezistența lui crește de ___ ori.", c: ["3", "trei"] },
+        { text: "Forțele de natură neelectrică care acționează în sursă se numesc forțe ___ .", c: ["secundare"] },
+        { text: "La gruparea în ___ a rezistoarelor tensiunea este aceeași pe toate rezistoarele.", c: ["paralel"] }
+      ] },
+    { id: "e2", pct: 4, tip: "pot", text: "Potrivește fiecare mărime fizică cu unitatea ei în SI.",
+      st: ["Rezistivitatea", "Tensiunea electromotoare", "Puterea curentului", "Sarcina electrică"], dr: ["A·s", "W", "Ω·m", "V"], c: [2, 3, 1, 0] },
+    { id: "e3", pct: 3, tip: "multiaf", text: "Stabilește dacă afirmațiile sunt adevărate (A) sau false (F).",
+      rand: [
+        { text: "Intensitatea curentului de scurtcircuit este egală cu raportul dintre tensiunea electromotoare și rezistența interioară.", c: true },
+        { text: "La gruparea în serie rezistența echivalentă este mai mică decât cea mai mică dintre rezistențe.", c: false },
+        { text: "Puterea dezvoltată de sursă în circuitul exterior este maximă când rezistența exterioară este egală cu cea interioară.", c: true }
+      ] },
+    { id: "e4", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
+      rand: cauza("Ampermetrul se leagă în serie cu consumatorul,", "prin elementele legate în serie trece același curent.", true, true, true) },
+    { id: "e5", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
+      rand: cauza("Rezistența unui conductor metalic crește când crește tensiunea dintre capetele lui,", "rezistența este egală cu raportul dintre tensiune și intensitatea curentului.", false, true, false) },
+    { id: "e6", pct: 3, tip: "prob", text: "Printr-un conductor cu rezistența de 15&nbsp;Ω trece un curent de 0,8&nbsp;A. Determină: a) tensiunea dintre capetele conductorului; b) sarcina care trece prin secțiunea lui în 50&nbsp;s.",
+      cer: [{ l: q("U"), u: "V", v: 12, p: 1.5 }, { l: q("q"), u: "C", v: 40, p: 1.5 }],
+      rez: { seDa: [`${q("Rr")} = 15${O}`, `${q("I")} = 0,8&nbsp;A`, `${q("t")} = 50&nbsp;s`], si: ["datele sunt în SI"], pasi: [`a) ${q("U")} = ${q("I")}${q("Rr")} = 0,8 × 15 = 12&nbsp;V`, `b) ${q("q")} = ${q("I")}${q("t")} = 0,8 × 50 = 40&nbsp;C`], r: `${q("U")} = 12&nbsp;V; ${q("q")} = 40&nbsp;C` } },
+    { id: "e7", pct: 3, tip: "prob", text: "Rezistorul R₁ = 4&nbsp;Ω este legat în serie cu gruparea în paralel a rezistoarelor R₂ = 12&nbsp;Ω și R₃ = 6&nbsp;Ω. Prin R₁ trece un curent de 2&nbsp;A. Determină: a) rezistența echivalentă; b) curentul prin R₃; c) tensiunea aplicată grupării.",
+      cer: [{ l: sb("R", "e"), u: "Ω", v: 8, p: 1 }, { l: sb("I", "3"), u: "A", v: 1.333, p: 1 }, { l: q("U"), u: "V", v: 16, p: 1 }],
+      rez: { seDa: [`${q("R1")} = 4${O}; ${q("R2")} = 12${O}; ${sb("R", "3")} = 6${O}`, `${q("I1")} = 2&nbsp;A`], si: ["datele sunt în SI"], pasi: [`a) ${sb("R", "23")} = ${fr("12 × 6", "18")}${O} = 4${O}; ${sb("R", "e")} = 4 + 4 = 8${O}`, `b) ${sb("U", "23")} = ${q("I1")}${sb("R", "23")} = 2 × 4 = 8&nbsp;V; ${sb("I", "3")} = ${fr("8", "6")}&nbsp;A ≈ 1,33&nbsp;A`, `c) ${q("U")} = ${q("I1")}${sb("R", "e")} = 2 × 8 = 16&nbsp;V`], r: `${sb("R", "e")} = 8${O}; ${sb("I", "3")} ≈ 1,33&nbsp;A; ${q("U")} = 16&nbsp;V` } },
+    { id: "e8", pct: 3, tip: "prob", text: "Când la o sursă se conectează un rezistor de 1&nbsp;Ω, în el se dezvoltă puterea de 16&nbsp;W. Dacă rezistorul este înlocuit cu unul de 4&nbsp;Ω, puterea rămâne tot 16&nbsp;W. Determină: a) tensiunea electromotoare a sursei; b) rezistența ei interioară; c) randamentul circuitului în al doilea caz.",
+      cer: [{ l: q("emf"), u: "V", v: 12, p: 1 }, { l: q("rin"), u: "Ω", v: 2, p: 1 }, { l: q("eta"), u: "%", v: 66.67, p: 1 }],
+      rez: { seDa: [`${q("R1")} = 1${O}; ${sb("P", "1")} = 16&nbsp;W`, `${q("R2")} = 4${O}; ${sb("P", "2")} = 16&nbsp;W`], si: ["datele sunt în SI"], pasi: [`Din P = I²R: ${q("I1")} = ${rad(fr("16", "1"))} = 4&nbsp;A; ${q("I2")} = ${rad(fr("16", "4"))} = 2&nbsp;A`, `${q("emf")} = ${q("I1")}(${q("R1")} + ${q("rin")}) = ${q("I2")}(${q("R2")} + ${q("rin")}) ⇒ 4 + 4r = 8 + 2r ⇒ ${q("rin")} = 2${O}; ${q("emf")} = 4 × 3 = 12&nbsp;V`, `${q("eta")} = ${fr(q("R2"), `${q("R2")} + ${q("rin")}`)} = ${fr("4", "6")} ≈ 66,7&nbsp;%`], r: `${q("emf")} = 12&nbsp;V; ${q("rin")} = 2${O}; ${q("eta")} ≈ 66,7&nbsp;%` } }
+  ]
+};
+
+/* ===================== Evaluarea sumativă: profilul umanist ===================== */
+P["c5-evaluare-u"] = {
+  tip: "evaluare", cap: "c5", profil: "uman", titlu: "Evaluare sumativă · Capitolul V · Profil umanist", timp: 45,
+  itemi: [
+    { id: "e1", pct: 3, tip: "multicomp", text: "Completează afirmațiile, astfel încât să fie corecte.",
+      rand: [
+        { text: "Curentul electric este mișcarea ___ a particulelor încărcate.", c: ["ordonată", "ordonata", "dirijată", "dirijata"] },
+        { text: "Unitatea rezistenței electrice în SI este ___ .", c: ["ohmul", "ohm", "Ω"] },
+        { text: "La gruparea în ___ a rezistoarelor prin toate rezistoarele trece același curent.", c: ["serie"] }
+      ] },
+    { id: "e2", pct: 4, tip: "pot", text: "Potrivește fiecare mărime fizică cu unitatea ei în SI.",
+      st: ["Rezistența electrică", "Intensitatea curentului", "Lucrul curentului", "Tensiunea electrică"], dr: ["V", "J", "Ω", "A"], c: [2, 3, 1, 0] },
+    { id: "e3", pct: 3, tip: "multiaf", text: "Stabilește dacă afirmațiile sunt adevărate (A) sau false (F).",
+      rand: [
+        { text: "În metale purtătorii liberi de sarcină electrică sunt electronii.", c: true },
+        { text: "Rezistența unui fir nu depinde de lungimea lui.", c: false },
+        { text: "Ampermetrul se leagă în paralel cu consumatorul.", c: false }
+      ] },
+    { id: "e4", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
+      rand: cauza("Un fir mai gros, din același material și de aceeași lungime, are rezistența mai mică,", "rezistența conductorului este invers proporțională cu aria secțiunii lui.", true, true, true) },
+    { id: "e5", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
+      rand: cauza("La gruparea în paralel prin rezistorul cu rezistența mai mare trece un curent mai mare,", "tensiunea pe rezistoarele legate în paralel este aceeași.", false, true, false) },
+    { id: "e6", pct: 3, tip: "prob", text: "Prin secțiunea unui conductor trec 36&nbsp;C de sarcină în 2&nbsp;min. Determină: a) intensitatea curentului; b) în cât timp trece prin secțiune sarcina de 90&nbsp;C.",
+      cer: [{ l: q("I"), u: "A", v: 0.3, p: 1.5 }, { l: q("t"), u: "s", v: 300, p: 1.5 }],
+      rez: { seDa: [`${q("q")} = 36&nbsp;C`, `${q("t")} = 2&nbsp;min`, `${q("q")}′ = 90&nbsp;C`], si: [`${q("t")} = 120&nbsp;s`], pasi: [`a) ${q("I")} = ${fr(q("q"), q("t"))} = ${fr("36", "120")}&nbsp;A = 0,3&nbsp;A`, `b) ${q("t")}′ = ${fr(`${q("q")}′`, q("I"))} = ${fr("90", "0,3")}&nbsp;s = 300&nbsp;s`], r: `${q("I")} = 0,3&nbsp;A; ${q("t")}′ = 300&nbsp;s = 5&nbsp;min` } },
+    { id: "e7", pct: 3, tip: "prob", text: "Rezistoarele R₁ = 6&nbsp;Ω și R₂ = 3&nbsp;Ω sunt legate în paralel, iar gruparea lor este legată în serie cu R₃ = 4&nbsp;Ω. Prin R₃ trece un curent de 1,5&nbsp;A. Determină: a) rezistența echivalentă a circuitului; b) curentul prin R₂.",
+      cer: [{ l: sb("R", "e"), u: "Ω", v: 6, p: 1.5 }, { l: q("I2"), u: "A", v: 1, p: 1.5 }],
+      rez: { seDa: [`${q("R1")} = 6${O}; ${q("R2")} = 3${O}; ${sb("R", "3")} = 4${O}`, `${sb("I", "3")} = 1,5&nbsp;A`], si: ["datele sunt în SI"], pasi: [`a) ${sb("R", "12")} = ${fr("6 × 3", "9")}${O} = 2${O}; ${sb("R", "e")} = 2 + 4 = 6${O}`, `b) ${sb("U", "12")} = ${sb("I", "3")}${sb("R", "12")} = 1,5 × 2 = 3&nbsp;V; ${q("I2")} = ${fr("3", "3")}&nbsp;A = 1&nbsp;A`], r: `${sb("R", "e")} = 6${O}; ${q("I2")} = 1&nbsp;A` } },
+    { id: "e8", pct: 3, tip: "prob", text: "La bornele unei surse cu tensiunea electromotoare de 9&nbsp;V și rezistența interioară de 0,5&nbsp;Ω este conectat un consumator de 17,5&nbsp;Ω. Determină: a) intensitatea curentului; b) căldura degajată în consumator în 5&nbsp;min.",
+      cer: [{ l: q("I"), u: "A", v: 0.5, p: 1.5 }, { l: q("Qj"), u: "J", v: 1312.5, p: 1.5 }],
+      rez: { seDa: [`${q("emf")} = 9&nbsp;V`, `${q("rin")} = 0,5${O}`, `${q("Rr")} = 17,5${O}`, `${q("t")} = 5&nbsp;min`], si: [`${q("t")} = 300&nbsp;s`], pasi: [`a) ${q("I")} = ${fr(q("emf"), `${q("Rr")} + ${q("rin")}`)} = ${fr("9", "18")}&nbsp;A = 0,5&nbsp;A`, `b) ${q("Qj")} = ${q("I")}<sup>2</sup>${q("Rr")}${q("t")} = 0,25 × 17,5 × 300&nbsp;J = 1312,5&nbsp;J`], r: `${q("I")} = 0,5&nbsp;A; ${q("Qj")} ≈ 1,31&nbsp;kJ` } }
+  ]
+};
+})();

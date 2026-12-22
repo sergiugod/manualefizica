@@ -1171,7 +1171,7 @@ I.exersare.C4 = {
   motor: (u, i, pu) => `Электродвигатель подключён к напряжению ${u}, сила тока в нём ${i}. Полезная мощность ${pu}. Определи потребляемую мощность и КПД двигателя в процентах.`
 };
 }
-I.adauga({"Deschide clasa a XI-a": "Открыть 11 класс", "Electrostatica: sarcini, câmp electric, potențial, condensatoare. Profil real și profil umanist, fiecare cu temele și evaluarea lui": "Электростатика: заряды, электрическое поле, потенциал, конденсаторы. Реальный и гуманитарный профили, у каждого свои темы и итоговая работа"});
+I.adauga({"Electrostatica și electrocinetica: câmp electric, condensatoare, curent continuu, legile lui Ohm, circuite. Profil real și profil umanist, fiecare cu temele și evaluarea lui": "Электростатика и электрокинетика: электрическое поле, конденсаторы, постоянный ток, законы Ома, цепи. Реальный и гуманитарный профили, у каждого свои темы и итоговая работа", "Deschide clasa a XI-a": "Открыть 11 класс", "Electrostatica: sarcini, câmp electric, potențial, condensatoare. Profil real și profil umanist, fiecare cu temele și evaluarea lui": "Электростатика: заряды, электрическое поле, потенциал, конденсаторы. Реальный и гуманитарный профили, у каждого свои темы и итоговая работа"});
 /* Textele scrise deja în pagină se traduc din nou, acum că dicționarul e încărcat. */
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();

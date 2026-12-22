@@ -59,11 +59,21 @@ window.MANUAL = {
         { id: "c4-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 172, profil: "real" },
         { id: "c4-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 173, profil: "uman" }
       ] },
-    { nr: "V", id: "c5", titlu: "Electrocinetica", gata: false,
+    { nr: "V", id: "c5", titlu: "Electrocinetica", gata: true,
       teme: [
-        { nr: "5.1", titlu: "Curentul electric. Noțiuni fundamentale", p: 182 },
-        { nr: "5.2", titlu: "Legile curentului electric staționar", p: 186 },
-        { nr: "5.3", titlu: "Instrumente de măsurat digitale, reguli de utilizare", p: 199 }
+        { id: "5-1", nr: "5.1", titlu: "Curentul electric. Noțiuni fundamentale", p: 182 },
+        { id: "5-2", nr: "5.2", titlu: "Legile curentului electric staționar", p: 186 },
+        { id: "5-3", nr: "5.3", titlu: "Instrumente de măsurat digitale, reguli de utilizare", p: 199 },
+        { id: "5-4", nr: "5.4", titlu: "Circuite electrice ramificate. Teoremele lui Kirchhoff", p: 208, ext: true },
+        { id: "5-5", nr: "5.5", titlu: "Măsurarea intensității curentului și a tensiunii", p: 214, ext: true },
+        { id: "5-6", nr: "5.6", titlu: "Aparate electrice de măsurat", p: 217, ext: true }
+      ],
+      extra: [
+        { id: "c5-lab1", titlu: "Lucrarea de laborator 1. Determinarea tensiunii electromotoare și a rezistenței interioare a unei surse", p: 201 },
+        { id: "c5-lab2", titlu: "Lucrarea de laborator 2. Determinarea rezistivității unui conductor", p: 203, profil: "real" },
+        { id: "c5-rezumat", titlu: "Rezumatul capitolului V" },
+        { id: "c5-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 205, profil: "real" },
+        { id: "c5-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 206, profil: "uman" }
       ] },
     { nr: "VI", id: "c6", titlu: "Curentul electric în diferite medii", gata: false,
       teme: [

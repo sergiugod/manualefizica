@@ -57,11 +57,21 @@ window.MANUAL = {
         { id: "c4-evaluare-r", titlu: "Summative assessment. Science profile", p: 172, profil: "real" },
         { id: "c4-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 173, profil: "uman" }
       ] },
-    { nr: "V", id: "c5", titlu: "Electrokinetics", gata: false,
+    { nr: "V", id: "c5", titlu: "Electrokinetics", gata: true,
       teme: [
-        { nr: "5.1", titlu: "Electric current. Basic ideas", p: 182 },
-        { nr: "5.2", titlu: "Laws of steady electric current", p: 186 },
-        { nr: "5.3", titlu: "Digital measuring instruments, rules of use", p: 199 }
+        { id: "5-1", nr: "5.1", titlu: "Electric current. Basic ideas", p: 182 },
+        { id: "5-2", nr: "5.2", titlu: "Laws of steady electric current", p: 186 },
+        { id: "5-3", nr: "5.3", titlu: "Digital measuring instruments, rules of use", p: 199 },
+        { id: "5-4", nr: "5.4", titlu: "Branched electric circuits. Kirchhoff's rules", p: 208, ext: true },
+        { id: "5-5", nr: "5.5", titlu: "Measuring current and voltage", p: 214, ext: true },
+        { id: "5-6", nr: "5.6", titlu: "Electrical measuring instruments", p: 217, ext: true }
+      ],
+      extra: [
+        { id: "c5-lab1", titlu: "Laboratory work 1. Determining the emf and the internal resistance of a source", p: 201 },
+        { id: "c5-lab2", titlu: "Laboratory work 2. Determining the resistivity of a conductor", p: 203, profil: "real" },
+        { id: "c5-rezumat", titlu: "Summary of chapter V" },
+        { id: "c5-evaluare-r", titlu: "Summative assessment. Science profile", p: 205, profil: "real" },
+        { id: "c5-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 206, profil: "uman" }
       ] },
     { nr: "VI", id: "c6", titlu: "Electric current in different media", gata: false,
       teme: [

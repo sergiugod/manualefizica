@@ -1,4 +1,4 @@
-/* Online resources for each topic of Chapter IV (English version).
+/* Online resources for each topic of Chapters IV and V (English version).
    The videos, worksheets and games come from educatieonline.md and educatieinteractiva.md and are in Romanian. */
 window.RESURSE = {
  "4-1": {
@@ -328,6 +328,264 @@ window.RESURSE = {
     "alegere-multipla",
     "Choose the correct answer",
     "https://educatieinteractiva.md/alegere-multipla/9421"
+   ]
+  ]
+ },
+ "5-1": {
+  "video": [
+   [
+    "The electric field. Direct current. Current intensity",
+    "https://www.youtube.com/watch?v=xluGzkKLHU8",
+    "xluGzkKLHU8"
+   ],
+   [
+    "Voltage",
+    "https://www.youtube.com/watch?v=7CdRlalllAI",
+    "7CdRlalllAI"
+   ],
+   [
+    "Electric current. Solving problems",
+    "https://www.youtube.com/watch?v=ROorCduMAQ4",
+    "ROorCduMAQ4"
+   ]
+  ],
+  "phet": [
+   [
+    "Circuit Construction Kit: DC",
+    "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc",
+    "Turn on the electron view: they move opposite to the conventional direction of the current."
+   ]
+  ],
+  "fise": [
+   [
+    "V.1 Electric current and direct-current circuits",
+    "https://educatieinteractiva.md/page/293"
+   ],
+   [
+    "V.2 Electric current. Voltage",
+    "https://educatieinteractiva.md/page/294"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Fill in the gaps: electric current",
+    "https://educatieinteractiva.md/text-lacunar/9584"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Find the matching pair: the electric circuit",
+    "https://educatieinteractiva.md/potriveste-perechi/9674"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Find the matching pair: current and voltage",
+    "https://educatieinteractiva.md/potriveste-perechi/9672"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Find the matching pair",
+    "https://educatieinteractiva.md/memoreaza-perechi/7599"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Choose the correct answer",
+    "https://educatieinteractiva.md/alegere-multipla/9661"
+   ]
+  ]
+ },
+ "5-2": {
+  "video": [
+   [
+    "Ohm's law for a section of a circuit",
+    "https://www.youtube.com/watch?v=47UJT7IDxCM",
+    "47UJT7IDxCM"
+   ],
+   [
+    "Electric resistance. Rheostats",
+    "https://www.youtube.com/watch?v=wuZdp-IgcZk",
+    "wuZdp-IgcZk"
+   ],
+   [
+    "Series connection of conductors",
+    "https://www.youtube.com/watch?v=tcnBKKWpUS0",
+    "tcnBKKWpUS0"
+   ],
+   [
+    "Parallel connection of conductors",
+    "https://www.youtube.com/watch?v=YFx-o6NU6rw",
+    "YFx-o6NU6rw"
+   ],
+   [
+    "Work and power of an electric current",
+    "https://www.youtube.com/watch?v=Zq_6Q2pVTgE",
+    "Zq_6Q2pVTgE"
+   ],
+   [
+    "Joule's law. Applications",
+    "https://www.youtube.com/watch?v=LbVu37wEY4Q",
+    "LbVu37wEY4Q"
+   ]
+  ],
+  "phet": [
+   [
+    "Ohm's Law",
+    "https://phet.colorado.edu/en/simulations/ohms-law",
+    "Change the voltage and the resistance and watch how the current changes."
+   ],
+   [
+    "Resistance in a Wire",
+    "https://phet.colorado.edu/en/simulations/resistance-in-a-wire",
+    "Change the resistivity, the length and the cross-sectional area and watch how the resistance changes."
+   ],
+   [
+    "Circuit Construction Kit: DC",
+    "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc",
+    "Give the battery an internal resistance and watch the terminal voltage drop as the current grows."
+   ]
+  ],
+  "fise": [
+   [
+    "V.4 Ohm's law for a section of a circuit",
+    "https://educatieinteractiva.md/page/295"
+   ],
+   [
+    "V.6 Connecting conductors",
+    "https://educatieinteractiva.md/page/296"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "completeaza-tabel",
+    "Fill in the table: Ohm's law",
+    "https://educatieinteractiva.md/completeaza-tabel/8432"
+   ],
+   [
+    "evocare",
+    "adevarat-fals",
+    "True or false: connecting conductors",
+    "https://educatieinteractiva.md/adevarat-fals/3990"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Find the matching pair: Ohm's law",
+    "https://educatieinteractiva.md/potriveste-perechi/9666"
+   ],
+   [
+    "sens",
+    "text-liber",
+    "Complete the sentences: connecting conductors",
+    "https://educatieinteractiva.md/text-liber/7759"
+   ],
+   [
+    "reflectie",
+    "text-liber",
+    "Complete the sentences: Ohm's law",
+    "https://educatieinteractiva.md/text-liber/7773"
+   ],
+   [
+    "reflectie",
+    "potrivire-text-imagine",
+    "Match the diagram with the description",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8361"
+   ]
+  ]
+ },
+ "5-3": {
+  "video": [],
+  "phet": [
+   [
+    "Circuit Construction Kit: DC, Virtual Lab",
+    "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc-virtual-lab",
+    "Connect the ammeter in series and the voltmeter in parallel with the bulb and read the values."
+   ]
+  ],
+  "fise": [
+   [
+    "Measuring instruments: ammeter, voltmeter, multimeter",
+    "https://educatieinteractiva.md/fisa-interactiva/589"
+   ]
+  ],
+  "jocuri": [
+   [
+    "sens",
+    "text-lacunar",
+    "Fill in the gaps: measuring instruments",
+    "https://educatieinteractiva.md/text-lacunar/12837"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Find the matching pair: measuring instruments",
+    "https://educatieinteractiva.md/memoreaza-perechi/8390"
+   ]
+  ]
+ },
+ "5-4": {
+  "video": [],
+  "phet": [
+   [
+    "Circuit Construction Kit: DC, Virtual Lab",
+    "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc-virtual-lab",
+    "Build a circuit with two sources and three resistors and check with the ammeter that the sum of the currents at a junction is zero."
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "5-5": {
+  "video": [],
+  "phet": [
+   [
+    "Circuit Construction Kit: DC",
+    "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc",
+    "Connect a resistor in parallel with the ammeter and see how the current divides between the branches."
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "5-6": {
+  "video": [],
+  "phet": [
+   [
+    "Circuit Construction Kit: DC, Virtual Lab",
+    "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc-virtual-lab",
+    "Measure the same voltage with the voltmeter connected in parallel and compare it with the calculated value."
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "c5": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "completeaza-tabel",
+    "Fill in the tables: quantities of electric current",
+    "https://educatieinteractiva.md/completeaza-tabel/10145"
+   ],
+   [
+    "sens",
+    "alegere-multipla",
+    "Choose the correct answer",
+    "https://educatieinteractiva.md/alegere-multipla/9661"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "True or false: connecting conductors",
+    "https://educatieinteractiva.md/adevarat-fals/3990"
    ]
   ]
  }

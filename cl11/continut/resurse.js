@@ -1,4 +1,4 @@
-/* Resurse externe pentru temele capitolului IV „Electrostatica” (clasa a XI-a).
+/* Resurse externe pentru temele capitolelor IV „Electrostatica” și V „Electrocinetica” (clasa a XI-a).
    video  – lecții video de pe educatieonline.md: [titlu, pagina, id YouTube]
    phet   – simulări PhET (se deschid într-o filă nouă)
    fise   – fișa interactivă de pe educatieinteractiva.md
@@ -142,6 +142,101 @@
         ["evocare", "completeaza-tabel", "Completează tabelul: unitățile de măsură", EI + "completeaza-tabel/8300"],
         ["sens", "audio-perechi", "Ascultă și alege perechea potrivită", EI + "audio-perechi/8611"],
         ["reflectie", "alegere-multipla", "Alege răspunsul corect", EI + "alegere-multipla/9421"]
+      ]
+    },
+    "5-1": {
+      video: [
+        ["Câmpul electric. Curentul electric continuu. Intensitatea curentului", YT + "xluGzkKLHU8", "xluGzkKLHU8"],
+        ["Tensiunea electrică", YT + "7CdRlalllAI", "7CdRlalllAI"],
+        ["Intensitatea curentului electric. Rezolvarea problemelor", YT + "ROorCduMAQ4", "ROorCduMAQ4"]
+      ],
+      phet: [
+        ["Kit de construcție a circuitelor (CC)", PH + "en/simulations/circuit-construction-kit-dc", "Pornește afișarea electronilor: ei se mișcă în sens opus sensului convențional al curentului."]
+      ],
+      fise: [
+        ["V.1 Curentul electric și circuitele de curent continuu", EI + "page/293"],
+        ["V.2 Intensitatea curentului electric. Tensiunea electrică", EI + "page/294"]
+      ],
+      jocuri: [
+        ["evocare", "text-lacunar", "Completează spațiile libere: curentul electric", EI + "text-lacunar/9584"],
+        ["sens", "potriveste-perechi", "Găsește perechea potrivită: circuitul electric", EI + "potriveste-perechi/9674"],
+        ["sens", "potriveste-perechi", "Găsește perechea potrivită: intensitatea și tensiunea", EI + "potriveste-perechi/9672"],
+        ["reflectie", "memoreaza-perechi", "Găsește perechea potrivită", EI + "memoreaza-perechi/7599"],
+        ["reflectie", "alegere-multipla", "Alege răspunsul corect", EI + "alegere-multipla/9661"]
+      ]
+    },
+    "5-2": {
+      video: [
+        ["Legea lui Ohm pentru o porțiune de circuit", YT + "47UJT7IDxCM", "47UJT7IDxCM"],
+        ["Rezistența electrică. Reostate", YT + "wuZdp-IgcZk", "wuZdp-IgcZk"],
+        ["Conexiunea în serie a conductoarelor", YT + "tcnBKKWpUS0", "tcnBKKWpUS0"],
+        ["Conexiunea în paralel a conductoarelor", YT + "YFx-o6NU6rw", "YFx-o6NU6rw"],
+        ["Lucrul și puterea curentului electric", YT + "Zq_6Q2pVTgE", "Zq_6Q2pVTgE"],
+        ["Legea lui Joule. Aplicații", YT + "LbVu37wEY4Q", "LbVu37wEY4Q"]
+      ],
+      phet: [
+        ["Legea lui Ohm", PH + "en/simulations/ohms-law", "Schimbă tensiunea și rezistența și urmărește cum se schimbă intensitatea curentului."],
+        ["Rezistența unui fir", PH + "en/simulations/resistance-in-a-wire", "Schimbă rezistivitatea, lungimea și aria secțiunii și urmărește cum se schimbă rezistența."],
+        ["Kit de construcție a circuitelor (CC)", PH + "en/simulations/circuit-construction-kit-dc", "Dă bateriei o rezistență interioară și urmărește cum scade tensiunea la borne când crește curentul."]
+      ],
+      fise: [
+        ["V.4 Legea lui Ohm pentru o porțiune de circuit", EI + "page/295"],
+        ["V.6 Gruparea conductoarelor", EI + "page/296"]
+      ],
+      jocuri: [
+        ["evocare", "completeaza-tabel", "Completează tabelul: legea lui Ohm", EI + "completeaza-tabel/8432"],
+        ["evocare", "adevarat-fals", "Adevărat sau fals: gruparea conductoarelor", EI + "adevarat-fals/3990"],
+        ["sens", "potriveste-perechi", "Găsește perechea potrivită: legea lui Ohm", EI + "potriveste-perechi/9666"],
+        ["sens", "text-liber", "Completează propozițiile: gruparea conductoarelor", EI + "text-liber/7759"],
+        ["reflectie", "text-liber", "Completează propozițiile: legea lui Ohm", EI + "text-liber/7773"],
+        ["reflectie", "potrivire-text-imagine", "Potrivește schema cu descrierea", EI + "potrivire-text-imagine/8361"]
+      ]
+    },
+    "5-3": {
+      video: [],
+      phet: [
+        ["Kit de construcție a circuitelor (CC): laborator virtual", PH + "en/simulations/circuit-construction-kit-dc-virtual-lab", "Conectează ampermetrul în serie și voltmetrul în paralel cu becul și citește indicațiile."]
+      ],
+      fise: [
+        ["Instrumente de măsurat: ampermetru, voltmetru, multimetru", EI + "fisa-interactiva/589"]
+      ],
+      jocuri: [
+        ["sens", "text-lacunar", "Completează spațiile libere: aparatele de măsură", EI + "text-lacunar/12837"],
+        ["reflectie", "memoreaza-perechi", "Găsește perechea potrivită: aparatele de măsură", EI + "memoreaza-perechi/8390"]
+      ]
+    },
+    "5-4": {
+      video: [],
+      phet: [
+        ["Kit de construcție a circuitelor (CC): laborator virtual", PH + "en/simulations/circuit-construction-kit-dc-virtual-lab", "Construiește un circuit cu două surse și trei rezistoare și verifică cu ampermetrul că suma curenților din nod este zero."]
+      ],
+      fise: [],
+      jocuri: []
+    },
+    "5-5": {
+      video: [],
+      phet: [
+        ["Kit de construcție a circuitelor (CC)", PH + "en/simulations/circuit-construction-kit-dc", "Leagă un rezistor în paralel cu ampermetrul și observă cum se împarte curentul între ramuri."]
+      ],
+      fise: [],
+      jocuri: []
+    },
+    "5-6": {
+      video: [],
+      phet: [
+        ["Kit de construcție a circuitelor (CC): laborator virtual", PH + "en/simulations/circuit-construction-kit-dc-virtual-lab", "Măsoară aceeași tensiune cu voltmetrul legat în paralel și compară cu valoarea calculată."]
+      ],
+      fise: [],
+      jocuri: []
+    },
+    "c5": {
+      video: [],
+      phet: [],
+      fise: [],
+      jocuri: [
+        ["evocare", "completeaza-tabel", "Completează tabelele: mărimile curentului electric", EI + "completeaza-tabel/10145"],
+        ["sens", "alegere-multipla", "Alege răspunsul corect", EI + "alegere-multipla/9661"],
+        ["reflectie", "adevarat-fals", "Adevărat sau fals: gruparea conductoarelor", EI + "adevarat-fals/3990"]
       ]
     }
   };

@@ -112,7 +112,7 @@ const CAP = {
   c2: { k: "#f06d1a", g: "linear-gradient(140deg,#f59e0b,#f06d1a)", arta: ["rezumat"], extra: ["rezumat", "evaluare"] },
   c3: { k: "#0d9488", g: "linear-gradient(140deg,#22c55e,#0d9488)", arta: ["rezumat"], extra: ["rezumat", "evaluare"] },
   c4: { k: "#1d5fd0", g: "linear-gradient(140deg,#16b0d4,#1d5fd0)", arta: ["coulomb", "campe", "potential", "conductor", "dielectric", "condensator", "energiec", "echipot", "sferac", "particula"], extra: ["lab", "rezumat", "evaluare", "evaluare"] },
-  c5: { k: "#16a34a", g: "linear-gradient(140deg,#22c55e,#16a34a)", arta: ["rezumat"], extra: ["rezumat", "evaluare"] },
+  c5: { k: "#16a34a", g: "linear-gradient(140deg,#22c55e,#16a34a)", arta: ["curent", "ohm", "multimetru", "kirchhoff", "sunt", "precizie"], extra: ["rezumat", "evaluare"] },
   c6: { k: "#0e7490", g: "linear-gradient(140deg,#06b6d4,#0e7490)", arta: ["rezumat"], extra: ["rezumat", "evaluare"] }
 };
 /* Capitolul din care face parte o pagină (rezumat, evaluare, lucrare) și pagina din manual */
@@ -844,6 +844,42 @@ const EX_RO = {
     grupare: (C1, C2, U) => `Două condensatoare de ${C1} și ${C2} sunt legate a) în paralel, b) în serie, la o sursă de ${U}. Determină capacitatea grupării și sarcina totală în fiecare caz.`,
     sfera: (R, q) => `O sferă metalică cu raza de ${R} are sarcina de ${q} și se află în aer. Determină potențialul sferei și intensitatea câmpului lângă suprafața ei.`
   },
+  /* Clasa a XI-a, capitolul V */
+  C5: {
+    COMP: [
+      ["Mișcarea ordonată a particulelor încărcate se numește curent ___ .", ["electric"]],
+      ["Unitatea intensității curentului electric în SI este ___ .", ["amperul", "amper", "A"]],
+      ["Unitatea rezistenței electrice în SI este ___ .", ["ohmul", "ohm", "Ω"]],
+      ["Sensul convențional al curentului este sensul mișcării particulelor cu sarcină ___ .", ["pozitivă", "pozitiva"]],
+      ["La gruparea rezistoarelor în serie prin toate trece același ___ .", ["curent"]],
+      ["La gruparea rezistoarelor în paralel toate au aceeași ___ .", ["tensiune", "tensiunea"]],
+      ["Instrumentul care măsoară intensitatea curentului se numește ___ .", ["ampermetru", "ampermetrul"]],
+      ["Voltmetrul se conectează în circuit în ___ cu consumatorul.", ["paralel"]],
+      ["Forțele care separă sarcinile în interiorul sursei se numesc forțe ___ .", ["secundare", "străine", "straine"], true],
+      ["Curentul care apare când rezistența exterioară este aproape nulă se numește curent de ___ .", ["scurtcircuit"], true]
+    ],
+    AF: [
+      ["Intensitatea curentului printr-un conductor este direct proporțională cu tensiunea la capetele lui.", true],
+      ["Rezistența unui fir crește când aria secțiunii lui crește.", false],
+      ["Rezistența grupării în serie este mai mare decât cea mai mare dintre rezistențe.", true],
+      ["Rezistența grupării în paralel este mai mare decât cea mai mică dintre rezistențe.", false],
+      ["Ampermetrul se conectează în serie cu consumatorul.", true],
+      ["Cantitatea de căldură degajată de curent este proporțională cu pătratul intensității lui.", true],
+      ["Tensiunea la bornele sursei este mai mare decât tensiunea ei electromotoare când sursa debitează curent.", false],
+      ["Rezistivitatea metalelor crește odată cu temperatura.", true],
+      ["Puterea în circuitul exterior este maximă când rezistența exterioară este egală cu rezistența interioară a sursei.", true, true],
+      ["Randamentul sursei crește când rezistența exterioară scade.", false, true]
+    ],
+    UNIT: { I: "Intensitatea curentului", Rr: "Rezistența electrică", rho: "Rezistivitatea", emf: "Tensiunea electromotoare", P: "Puterea curentului", Qj: "Cantitatea de căldură", Dq: "Sarcina electrică" },
+    ohm: (q, t, U) => `Prin secțiunea unui conductor trece sarcina de ${q} în ${t}. Tensiunea la capetele conductorului este de ${U}. Determină intensitatea curentului și rezistența conductorului.`,
+    fir: (m, l, S, rho, U) => `Un fir de ${m} (ρ = ${rho}) are lungimea de ${l} și aria secțiunii de ${S}. Firul este conectat la tensiunea de ${U}. Determină rezistența firului și intensitatea curentului prin el.`,
+    grupare: (R1, R2, U) => `Două rezistoare de ${R1} și ${R2} sunt conectate a) în serie, b) în paralel, la tensiunea de ${U}. Determină rezistența grupării și intensitatea curentului total în fiecare caz.`,
+    joule: (P, U, t) => `Un fierbător electric cu puterea de ${P} funcționează la tensiunea de ${U} timp de ${t}. Determină intensitatea curentului și cantitatea de căldură degajată.`,
+    intreg: (e, r, R) => `O sursă cu tensiunea electromotoare de ${e} și rezistența interioară de ${r} alimentează un rezistor de ${R}. Determină intensitatea curentului și tensiunea la bornele sursei.`,
+    randament: (e, r, R) => `O sursă cu tensiunea electromotoare de ${e} și rezistența interioară de ${r} alimentează un rezistor de ${R}. Determină randamentul circuitului și puterea maximă pe care sursa o poate da circuitului exterior.`,
+    doua: (I1, U1, I2, U2) => `Când prin sursă trece curentul de ${I1}, tensiunea la bornele ei este de ${U1}, iar la curentul de ${I2} tensiunea este de ${U2}. Determină tensiunea electromotoare și rezistența interioară a sursei.`,
+    mat: { cu: "cupru", al: "aluminiu", ni: "nichelină" }
+  },
   /* Capitolul III */
   C3: {
     COMP: [
@@ -889,6 +925,7 @@ const sp = (e) => `·10<sup>${e < 0 ? "−" + -e : e}</sup>`;
 const SC = (x, u, d = 2) => { const [m, e] = pw(x); return `${nb(m, d)}${sp(e)}&nbsp;${un(u)}`; };
 const SCm = (m, e, u) => `${nb(m, 2)}${sp(e)}&nbsp;${un(u)}`;
 function genereazaExersare(h) {
+  if (capPag(h).id === "c5") return genereazaExersare5();
   if (capPag(h).id === "c4") return genereazaExersare4();
   if (capPag(h).id === "c3") return genereazaExersare3();
   if (capPag(h).id === "c1") return genereazaExersare1();
@@ -1051,6 +1088,80 @@ function genereazaExersare4() {
         rez: { seDa: [`${q("Rs")} = ${U(Rc, "cm")}`, `${q("q")} = ${U(qn, "nC")}`], si: [`${q("Rs")} = ${U(R, "m")}; ${q("q")} = ${SCm(qn, -9, "C")}`],
           pasi: [`${q("phi")} = ${q("kc")}${fr(q("q"), q("Rs"))}; &nbsp; ${q("phi")} = ${fr(`9${sp(9)} × ${qn}${sp(-9)}`, nb(R))} = ${U(P2, "V", 1)}`, `${q("E")} = ${q("kc")}${fr(q("q"), `${q("Rs")}<sup>2</sup>`)} = ${fr(q("phi"), q("Rs"))} ≈ ${SC(E, "V/m")}`],
           r: `${q("phi")} = ${U(P2, "V", 1)}; ${q("E")} ≈ ${SC(E, "V/m")}` } };
+    }
+  ];
+  [G0, ...amesteca(real ? G.concat(GR) : G).slice(0, 3)].forEach((g) => { const x = g(); x.cer.forEach((c) => { c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });
+  return itemi;
+}
+/* Exersarea pentru capitolul V „Electrocinetica” (clasa a XI-a): itemi pe profilul ales */
+function genereazaExersare5() {
+  const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8), X = EX.C5, real = PROFIL === "real";
+  const ok = (e) => real || !e[2];
+  const UNIT = [["I", "A"], ["Rr", "Ω"], ["rho", "Ω·m"], ["emf", "V"], ["P", "W"], ["Qj", "J"], ["Dq", "C"]].map(([k, u]) => [`${X.UNIT[k]} ${q(k)}`, un(u)]);
+  const itemi = [], r2 = (x) => Math.round(x * 100) / 100;
+  itemi.push({ id: id(), pct: 3, tip: "multicomp", text: EX.tComp, rand: amesteca(X.COMP.filter(ok)).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const u4 = amesteca(UNIT).slice(0, 4), dr = amesteca(u4.map((x) => x[1]));
+  itemi.push({ id: id(), pct: 4, tip: "pot", text: EX.tPot, st: u4.map((x) => x[0]), dr, c: u4.map((x) => dr.indexOf(x[1])) });
+  itemi.push({ id: id(), pct: 3, tip: "multiaf", text: EX.tAf, rand: amesteca(X.AF.filter(ok)).slice(0, 3).map(([text, c]) => ({ text, c })) });
+  const G0 = () => {                                    // legea lui Ohm pentru o porțiune de circuit
+    const I = alege([0.2, 0.5, 1, 1.5, 2]), t = alege([10, 20, 30, 60]), Uv = alege([6, 12, 24, 36]), Dq = r2(I * t), R = Uv / I;
+    return { text: X.ohm(U(Dq, "C"), U(t, "s"), U(Uv, "V")),
+      cer: [{ l: q("I"), u: "A", v: I, p: 1.5 }, { l: q("Rr"), u: "Ω", v: R, p: 1.5 }], pct: 3,
+      rez: { seDa: [`${q("Dq")} = ${U(Dq, "C")}`, `${q("Dt")} = ${U(t, "s")}`, `${q("U")} = ${U(Uv, "V")}`], si: [EX.siOk],
+        pasi: [`${q("I")} = ${fr(q("Dq"), q("Dt"))}; &nbsp; ${q("I")} = ${fr(U(Dq, "C"), U(t, "s"))} = ${U(I, "A")}`, `${q("Rr")} = ${fr(q("U"), q("I"))}; &nbsp; ${q("Rr")} = ${fr(U(Uv, "V"), U(I, "A"))} = ${U(R, "Ω")}`],
+        r: `${q("I")} = ${U(I, "A")}; ${q("Rr")} = ${U(R, "Ω")}` } };
+  };
+  const G = [
+    () => {                                             // rezistența firului și curentul
+      const [m, rho] = alege([["cu", 1.7e-8], ["al", 2.8e-8], ["ni", 4.2e-7]]), l = alege([10, 20, 50, 100]), Smm = alege([0.5, 1, 2]), Uv = alege([2, 4.5, 6, 12]);
+      const R = rho * l / (Smm * 1e-6), I = Uv / R;
+      return { text: X.fir(X.mat[m], U(l, "m"), U(Smm, "mm²"), SC(rho, "Ω·m"), U(Uv, "V")),
+        cer: [{ l: q("Rr"), u: "Ω", v: R, p: 2 }, { l: q("I"), u: "A", v: I, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("rho")} = ${SC(rho, "Ω·m")}`, `${q("lf")} = ${U(l, "m")}`, `${q("Sf")} = ${U(Smm, "mm²")}`, `${q("U")} = ${U(Uv, "V")}`], si: [`${q("Sf")} = ${SCm(Smm, -6, "m²")}`],
+          pasi: [`${q("Rr")} = ${q("rho")}${fr(q("lf"), q("Sf"))}; &nbsp; ${q("Rr")} = ${fr(`${nb(pw(rho)[0], 2)}${sp(pw(rho)[1])} × ${l}`, `${nb(Smm)}${sp(-6)}`)} ≈ ${U(R, "Ω", 3)}`, `${q("I")} = ${fr(q("U"), q("Rr"))}; &nbsp; ${q("I")} = ${fr(U(Uv, "V"), U(R, "Ω", 3))} ≈ ${U(I, "A", 3)}`],
+          r: `${q("Rr")} ≈ ${U(R, "Ω", 3)}; ${q("I")} ≈ ${U(I, "A", 3)}` } };
+    },
+    () => {                                             // gruparea în serie și în paralel
+      const [a, b] = alege([[3, 6], [4, 12], [6, 12], [10, 15], [20, 30], [2, 8]]), Uv = alege([6, 12, 24]), Rs = a + b, Rp = a * b / (a + b);
+      return { text: X.grupare(U(a, "Ω"), U(b, "Ω"), U(Uv, "V")),
+        cer: [{ l: `a) ${q("Rsr")}`, u: "Ω", v: Rs, p: 1 }, { l: `a) ${q("I")}`, u: "A", v: Uv / Rs, p: 1 }, { l: `b) ${q("Rpl")}`, u: "Ω", v: Rp, p: 1 }, { l: `b) ${q("I")}`, u: "A", v: Uv / Rp, p: 1 }], pct: 4,
+        rez: { seDa: [`${q("R1")} = ${U(a, "Ω")}`, `${q("R2")} = ${U(b, "Ω")}`, `${q("U")} = ${U(Uv, "V")}`], si: [EX.siOk],
+          pasi: [`a) ${q("Rsr")} = ${q("R1")} + ${q("R2")} = ${U(Rs, "Ω")}; &nbsp; ${q("I")} = ${fr(q("U"), q("Rsr"))} = ${fr(Uv, Rs)} ≈ ${U(Uv / Rs, "A", 3)}`, `b) ${q("Rpl")} = ${fr(`${q("R1")}${q("R2")}`, `${q("R1")} + ${q("R2")}`)} = ${fr(`${a} × ${b}`, String(a + b))} = ${U(Rp, "Ω", 3)}; &nbsp; ${q("I")} = ${fr(q("U"), q("Rpl"))} ≈ ${U(Uv / Rp, "A", 3)}`],
+          r: `a) ${U(Rs, "Ω")}, ${U(Uv / Rs, "A", 3)}; b) ${U(Rp, "Ω", 3)}, ${U(Uv / Rp, "A", 3)}` } };
+    },
+    () => {                                             // puterea și legea Joule–Lenz
+      const P = alege([1100, 1500, 2000, 2200]), Uv = 220, tm = alege([2, 3, 5, 10]), t = tm * 60, I = P / Uv, Q = P * t;
+      return { text: X.joule(U(P, "W"), U(Uv, "V"), U(tm, "min")),
+        cer: [{ l: q("I"), u: "A", v: I, p: 2 }, { l: q("Qj"), u: "kJ", v: Q / 1000, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("P")} = ${U(P, "W")}`, `${q("U")} = ${U(Uv, "V")}`, `${q("t")} = ${U(tm, "min")}`], si: [`${q("t")} = ${U(t, "s")}`],
+          pasi: [`${q("P")} = ${q("I")}${q("U")} &nbsp;⇒&nbsp; ${q("I")} = ${fr(q("P"), q("U"))} = ${fr(U(P, "W"), U(Uv, "V"))} ≈ ${U(I, "A", 2)}`, `${q("Qj")} = ${q("P")}${q("t")}; &nbsp; ${q("Qj")} = ${P} × ${t} = ${U(Q, "J")} = ${U(Q / 1000, "kJ")}`],
+          r: `${q("I")} ≈ ${U(I, "A", 2)}; ${q("Qj")} = ${U(Q / 1000, "kJ")}` } };
+    },
+    () => {                                             // legea lui Ohm pentru circuitul întreg
+      const e = alege([4.5, 6, 9, 12]), r = alege([0.5, 1, 1.5, 2]), R = alege([4, 5, 7, 10]), I = e / (R + r), Ub = I * R;
+      return { text: X.intreg(U(e, "V"), U(r, "Ω"), U(R, "Ω")),
+        cer: [{ l: q("I"), u: "A", v: I, p: 2 }, { l: q("U"), u: "V", v: Ub, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("emf")} = ${U(e, "V")}`, `${q("rin")} = ${U(r, "Ω")}`, `${q("Rr")} = ${U(R, "Ω")}`], si: [EX.siOk],
+          pasi: [`${q("I")} = ${fr(q("emf"), `${q("Rr")} + ${q("rin")}`)}; &nbsp; ${q("I")} = ${fr(U(e, "V"), U(R + r, "Ω"))} ≈ ${U(I, "A", 3)}`, `${q("U")} = ${q("I")}${q("Rr")}; &nbsp; ${q("U")} ≈ ${nb(I, 3)} × ${R} ≈ ${U(Ub, "V", 3)}`],
+          r: `${q("I")} ≈ ${U(I, "A", 3)}; ${q("U")} ≈ ${U(Ub, "V", 3)}` } };
+    }
+  ];
+  const GR = [
+    () => {                                             // randamentul și puterea maximă (profilul real)
+      const e = alege([6, 9, 12, 24]), r = alege([1, 2, 3]), R = alege([4, 6, 9, 12]), eta = R / (R + r) * 100, Pm = e * e / (4 * r);
+      return { text: X.randament(U(e, "V"), U(r, "Ω"), U(R, "Ω")),
+        cer: [{ l: q("eta"), u: "%", v: eta, p: 2 }, { l: q("Pmax"), u: "W", v: Pm, p: 2 }], pct: 4,
+        rez: { seDa: [`${q("emf")} = ${U(e, "V")}`, `${q("rin")} = ${U(r, "Ω")}`, `${q("Rr")} = ${U(R, "Ω")}`], si: [EX.siOk],
+          pasi: [`${q("eta")} = ${fr(q("Rr"), `${q("Rr")} + ${q("rin")}`)}; &nbsp; ${q("eta")} = ${fr(R, R + r)} ≈ ${nb(eta, 2)}&nbsp;%`, `${q("Pmax")} = ${fr(`${q("emf")}<sup>2</sup>`, `4${q("rin")}`)}; &nbsp; ${q("Pmax")} = ${fr(`${nb(e)}<sup>2</sup>`, `4 × ${r}`)} = ${U(Pm, "W", 2)}`],
+          r: `${q("eta")} ≈ ${nb(eta, 2)}&nbsp;%; ${q("Pmax")} = ${U(Pm, "W", 2)}` } };
+    },
+    () => {                                             // ℰ și r din două măsurări (profilul real)
+      const e = alege([4.5, 6, 9, 12]), r = alege([0.5, 1, 1.5, 2]), I1 = alege([0.5, 1]), I2 = I1 + alege([1, 1.5, 2]), U1 = r2(e - I1 * r), U2 = r2(e - I2 * r);
+      return { text: X.doua(U(I1, "A"), U(U1, "V"), U(I2, "A"), U(U2, "V")),
+        cer: [{ l: q("emf"), u: "V", v: e, p: 2 }, { l: q("rin"), u: "Ω", v: r, p: 2 }], pct: 4,
+        rez: { seDa: [`${sb("I", "1")} = ${U(I1, "A")}; ${sb("U", "1")} = ${U(U1, "V")}`, `${sb("I", "2")} = ${U(I2, "A")}; ${sb("U", "2")} = ${U(U2, "V")}`], si: [EX.siOk],
+          pasi: [`${q("emf")} = ${sb("U", "1")} + ${sb("I", "1")}${q("rin")}; &nbsp; ${q("emf")} = ${sb("U", "2")} + ${sb("I", "2")}${q("rin")}`, `${q("rin")} = ${fr(`${sb("U", "1")} − ${sb("U", "2")}`, `${sb("I", "2")} − ${sb("I", "1")}`)} = ${fr(nb(r2(U1 - U2)), nb(r2(I2 - I1)))} = ${U(r, "Ω")}`, `${q("emf")} = ${nb(U1)} + ${nb(I1)} × ${nb(r)} = ${U(e, "V")}`],
+          r: `${q("emf")} = ${U(e, "V")}; ${q("rin")} = ${U(r, "Ω")}` } };
     }
   ];
   [G0, ...amesteca(real ? G.concat(GR) : G).slice(0, 3)].forEach((g) => { const x = g(); x.cer.forEach((c) => { c.u = un(c.u); }); itemi.push({ id: id(), tip: "prob", ...x }); });

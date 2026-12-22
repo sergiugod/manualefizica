@@ -70,6 +70,40 @@ const Q = IX.Q = {
   Rs:   { s: it("R"), n: "raza sferei conductoare", un: "metru", u: "m", d: "raza sferei metalice izolate" },
   a:    { s: it("a"), n: "accelerația particulei", un: "metru pe secundă la pătrat", u: "m/s²", d: "accelerația primită de particula încărcată în câmp: a = qE/m" },
   v0:   { s: sb("v", "0"), n: "viteza inițială", un: "metru pe secundă", u: "m/s", d: "viteza particulei la intrarea în câmp" },
+  /* Capitolul V: electrocinetica */
+  Dq:   { s: "Δ" + it("q"), n: "sarcina transportată prin secțiune", un: "coulomb", u: "C", d: "sarcina electrică ce trece prin secțiunea transversală a conductorului în intervalul de timp Δt" },
+  Dt:   { s: "Δ" + it("t"), n: "intervalul de timp", un: "secundă", u: "s", d: "durata în care se numără sarcina care trece prin secțiunea conductorului" },
+  emf:  { s: it("ℰ"), n: "tensiunea electromotoare a sursei", un: "volt", u: "V", d: "lucrul forțelor secundare la deplasarea sarcinii pozitive de 1 C în interiorul sursei: ℰ = Lsec/q" },
+  Lsec: { s: sb("L", "sec"), n: "lucrul forțelor secundare", un: "joule", u: "J", d: "lucrul efectuat de forțele de natură neelectrică din sursă la deplasarea sarcinilor de la borna negativă la cea pozitivă" },
+  Rr:   { s: it("R"), n: "rezistența electrică", un: "ohm", u: "Ω", d: "mărimea care caracterizează opoziția conductorului la trecerea curentului: R = U/I" },
+  R1:   { s: sb("R", "1"), n: "rezistența primului rezistor", un: "ohm", u: "Ω", d: "rezistența unuia dintre rezistoarele grupării" },
+  R2:   { s: sb("R", "2"), n: "rezistența celui de-al doilea rezistor", un: "ohm", u: "Ω", d: "rezistența celuilalt rezistor din grupare" },
+  Rsr:  { s: sb("R", "s"), n: "rezistența grupării în serie", un: "ohm", u: "Ω", d: "Rs = R₁ + R₂ + …; intensitatea curentului este aceeași prin toate rezistoarele" },
+  Rpl:  { s: sb("R", "p"), n: "rezistența grupării în paralel", un: "ohm", u: "Ω", d: "1/Rp = 1/R₁ + 1/R₂ + …; tensiunea este aceeași la toate rezistoarele" },
+  rho:  { s: it("ρ"), n: "rezistivitatea substanței", un: "ohm-metru", u: "Ω·m", d: "rezistența unui conductor din substanța dată cu lungimea de 1 m și aria secțiunii de 1 m²; depinde de substanță și de temperatură" },
+  lf:   { s: it("l"), n: "lungimea conductorului", un: "metru", u: "m", d: "lungimea firului prin care trece curentul" },
+  Sf:   { s: it("S"), n: "aria secțiunii transversale a conductorului", un: "metru pătrat", u: "m²", d: "aria secțiunii firului; pentru un fir rotund S = πd²/4" },
+  df:   { s: it("d"), n: "diametrul firului", un: "metru", u: "m", d: "diametrul secțiunii firului, măsurat cu șublerul sau cu micrometrul" },
+  rin:  { s: it("r"), n: "rezistența interioară a sursei", un: "ohm", u: "Ω", d: "rezistența părții interioare a circuitului, adică a sursei însăși" },
+  ui:   { s: it("u"), n: "tensiunea pe porțiunea interioară", un: "volt", u: "V", d: "u = Ir; partea din tensiunea electromotoare care „se pierde” în interiorul sursei" },
+  Lc:   { s: it("L"), n: "lucrul curentului electric", un: "joule", u: "J", d: "L = IUt; energia electrică transformată în alte forme de energie pe porțiunea de circuit" },
+  P:    { s: it("P"), n: "puterea curentului electric", un: "watt", u: "W", d: "lucrul curentului efectuat într-o secundă: P = IU" },
+  Qj:   { s: it("Q"), n: "cantitatea de căldură degajată", un: "joule", u: "J", d: "căldura degajată în conductor la trecerea curentului: Q = I²Rt (legea lui Joule)" },
+  Isc:  { s: sb("I", "sc"), n: "intensitatea curentului de scurtcircuit", un: "amper", u: "A", d: "intensitatea maximă pe care o poate da sursa, când rezistența exterioară este nulă: Isc = ℰ/r" },
+  eta:  { s: it("η"), n: "randamentul circuitului", un: "mărime adimensională", u: "–", d: "raportul dintre puterea utilă din circuitul exterior și puterea totală a sursei: η = R/(R + r); se exprimă și în procente" },
+  Pmax: { s: sb("P", "max"), n: "puterea maximă în circuitul exterior", un: "watt", u: "W", d: "puterea cea mai mare pe care o poate da sursa în circuitul exterior, atinsă când R = r: Pmax = ℰ²/(4r)" },
+  RA:   { s: sb("R", "A"), n: "rezistența ampermetrului", un: "ohm", u: "Ω", d: "rezistența interioară a ampermetrului; trebuie să fie cât mai mică" },
+  RV:   { s: sb("R", "V"), n: "rezistența voltmetrului", un: "ohm", u: "Ω", d: "rezistența interioară a voltmetrului; trebuie să fie cât mai mare" },
+  Rsh:  { s: sb("R", "ș"), n: "rezistența șuntului", un: "ohm", u: "Ω", d: "rezistorul legat în paralel cu ampermetrul ca să-i mărească domeniul de măsurare: Rș = RA/(n − 1)" },
+  Rad:  { s: sb("R", "ad"), n: "rezistența adițională", un: "ohm", u: "Ω", d: "rezistorul legat în serie cu voltmetrul ca să-i mărească domeniul de măsurare: Rad = RV(n − 1)" },
+  Im:   { s: sb("I", "m"), n: "limita superioară a ampermetrului", un: "amper", u: "A", d: "intensitatea maximă pe care o poate măsura ampermetrul fără șunt" },
+  Um:   { s: sb("U", "m"), n: "limita superioară a voltmetrului", un: "volt", u: "V", d: "tensiunea maximă pe care o poate măsura voltmetrul fără rezistență adițională" },
+  Xm:   { s: sb("X", "max"), n: "calibrul scalei", un: "unitatea mărimii măsurate", u: "–", d: "valoarea maximă pe care o poate măsura aparatul pe domeniul ales" },
+  DX:   { s: "Δ" + it("X"), n: "eroarea absolută a aparatului", un: "unitatea mărimii măsurate", u: "–", d: "ΔX = |X − X₀|; pentru un aparat cu clasa de precizie ε: ΔX = εXmax" },
+  epsK: { s: it("ε"), n: "clasa de precizie (eroarea relativă redusă)", un: "mărime adimensională", u: "%", d: "raportul dintre eroarea absolută și calibrul scalei, exprimat în procente; se scrie pe scala aparatului" },
+  sens: { s: it("S"), n: "sensibilitatea aparatului", un: "diviziuni pe unitatea mărimii", u: "div/A, div/V", d: "S = Δα/ΔX: cu câte diviziuni deviază acul când mărimea măsurată crește cu o unitate" },
+  cdiv: { s: it("C"), n: "valoarea unei diviziuni", un: "unitatea mărimii pe diviziune", u: "A/div, V/div", d: "C = 1/S: ce valoare a mărimii revine unei diviziuni a scalei" },
+  nf:   { s: it("n"), n: "de câte ori crește domeniul de măsurare", un: "mărime adimensională", u: "–", d: "raportul dintre valoarea maximă nouă și cea veche măsurată de aparat" },
   /* Capitolul III: unde electromagnetice și fizica nucleului */
   lam:  { s: it("λ"), n: "lungimea de undă", un: "metru", u: "m", d: "distanța pe care se propagă unda într-o perioadă; distanța dintre două maxime vecine ale undei" },
   nu:   { s: it("ν"), n: "frecvența oscilațiilor", un: "hertz", u: "Hz", d: "numărul de oscilații într-o secundă: ν = 1/T; 1 MHz = 10⁶ Hz" },
@@ -505,4 +539,149 @@ F.deviere = () => {
   <g data-k="y"><line class="st2 dash" x1="560" y1="150" x2="680" y2="150"/><line class="st1" style="stroke-width:1.5" x1="572" y1="150" x2="572" y2="92"/><text class="tx it" x="582" y="128">y</text></g>
   <g data-k="l"><line class="st1" style="stroke-width:1.5" x1="200" y1="264" x2="560" y2="264"/><text class="tx it" x="575" y="270">l</text></g></svg>`;
 };
+/* ===== Desenele capitolului V „Electrocinetica” =====
+   Curentul (sensul convențional) este roșu, electronii și câmpul sunt albaștri. */
+const rz5 = (x, y, w = 60, h = 22) => `<rect x="${x}" y="${y - h / 2}" width="${w}" height="${h}" rx="2" class="fl-w" style="stroke:var(--s1);stroke-width:3"/>`;
+const rzV5 = (x, y, w = 22, h = 50) => `<rect x="${x - w / 2}" y="${y}" width="${w}" height="${h}" rx="2" class="fl-w" style="stroke:var(--s1);stroke-width:3"/>`;
+/* sursa pe un fir vertical: placa lungă (+) sus, placa scurtă (−) jos */
+const batV5 = (x, y) => `<line class="st1" x1="${x - 24}" y1="${y}" x2="${x + 24}" y2="${y}"/><line class="st1" style="stroke-width:7" x1="${x - 12}" y1="${y + 16}" x2="${x + 12}" y2="${y + 16}"/>`;
+/* sursa pe un fir orizontal: placa lungă (+) în stânga, placa scurtă (−) în dreapta */
+const batH5 = (x, y) => `<line class="st1" x1="${x}" y1="${y - 24}" x2="${x}" y2="${y + 24}"/><line class="st1" style="stroke-width:7" x1="${x + 16}" y1="${y - 12}" x2="${x + 16}" y2="${y + 12}"/>`;
+const ap5 = (x, y, l) => `<circle cx="${x}" cy="${y}" r="17" class="fl-w" style="stroke:var(--s1);stroke-width:3"/><text class="tx" x="${x}" y="${y + 6}" text-anchor="middle" style="font-weight:800">${l}</text>`;
+const fir5 = (pts) => `<polyline class="st1" style="stroke-width:2.5" points="${pts}"/>`;
+const el5 = (x, y) => `<circle cx="${x}" cy="${y}" r="8" fill="#2f6fd6"/><text class="tx" x="${x}" y="${y + 5}" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:900">−</text>`;
+
+/* 5.1 Curentul într-un conductor */
+F.curentFir = () => {
+  let e = ""; [[110, 118], [190, 152], [260, 118], [330, 152], [410, 152], [480, 118], [550, 152], [620, 118]].forEach(([x, y]) => (e += el5(x, y)));
+  return `<svg viewBox="0 0 720 270" class="ilus" role="img" aria-label="Electronii liberi se mișcă împotriva câmpului, iar curentul are sensul câmpului">${def("cf")}
+  <g data-k="cond"><rect x="60" y="95" width="600" height="80" rx="40" class="fl-w"/><text class="tx it" x="20" y="142">${si("φ", "1", "")}</text><text class="tx it" x="672" y="142">${si("φ", "2", "")}</text></g>
+  <g data-k="el">${e}${fv("cf", "b", 178, 152, 146, 152)}${fv("cf", "b", 398, 152, 366, 152)}${fv("cf", "b", 608, 118, 576, 118)}</g>
+  <g data-k="s"><ellipse cx="360" cy="135" rx="16" ry="40" class="st2 dash" style="stroke-width:2.5"/><text class="tx it" x="360" y="86" text-anchor="middle">S</text></g>
+  <g data-k="e">${lc("cf", 200, 50, 520, 50)}<text class="tx it" x="536" y="57" style="fill:var(--c4)">E</text></g>
+  <g data-k="i">${fv("cf", "r", 200, 220, 520, 220)}<text class="tx it" x="536" y="227" style="fill:var(--c5)">I</text></g></svg>`;
+};
+
+/* 5.1 Sursa și forțele secundare */
+F.circuitSursa = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Circuitul închis cu sursă și consumator; în interiorul sursei forța secundară mută sarcina pozitivă spre borna pozitivă">${def("cs")}
+  <g data-k="sursa">${fir5("50,70 50,140")}${batV5(50, 140)}${fir5("50,156 50,240")}<text class="tx" x="84" y="138">+</text><text class="tx" x="84" y="168">−</text><circle cx="50" cy="148" r="34" class="st2 dash"/></g>
+  <g data-k="r">${fir5("50,70 150,70")}${rz5(150, 70, 100)}${fir5("250,70 350,70 350,240 50,240")}<text class="tx it" x="200" y="46" text-anchor="middle">R</text></g>
+  <g data-k="iext">${fv("cs", "r", 76, 70, 132, 70)}${fv("cs", "r", 350, 130, 350, 190)}${fv("cs", "r", 260, 240, 180, 240)}<text class="tx it" x="98" y="56" text-anchor="middle" style="fill:var(--c5)">I</text></g>
+  <line class="st2 dash ghost" x1="84" y1="148" x2="430" y2="155"/>
+  <g data-k="in"><rect x="430" y="50" width="260" height="210" rx="14" class="st2 dash"/>
+    <line x1="470" y1="80" x2="650" y2="80" style="stroke:#d9473a;stroke-width:8"/><line x1="470" y1="230" x2="650" y2="230" style="stroke:#2f6fd6;stroke-width:8"/>
+    <text class="tx" x="452" y="88" text-anchor="middle">+</text><text class="tx" x="452" y="238" text-anchor="middle">−</text>
+    <circle cx="560" cy="155" r="13" fill="#d9473a"/><text class="tx" x="560" y="162" text-anchor="middle" style="fill:#fff;font-weight:900">+</text>
+    <text class="tx sm" x="560" y="285" text-anchor="middle">în interiorul sursei</text></g>
+  <g data-k="fsec">${fv("cs", "r", 560, 140, 560, 96)}<text class="tx it" x="574" y="114">${si("F", "sec")}</text></g>
+  <g data-k="fc">${fv("cs", "k", 560, 170, 560, 214)}<text class="tx it" x="574" y="206">${si("F", "C", "")}</text></g></svg>`;
+
+/* 5.2 Rezistența conductorului: l, S, ρ */
+F.rezFir = () => `<svg viewBox="0 0 720 250" class="ilus" role="img" aria-label="Un fir cu lungimea l, aria secțiunii S, din substanța cu rezistivitatea ρ">
+  <g data-k="rho"><rect x="120" y="100" width="440" height="50" rx="25" class="fl-w"/><text class="tx it" x="340" y="133" text-anchor="middle">ρ</text></g>
+  <g data-k="s"><ellipse cx="560" cy="125" rx="12" ry="25" class="fl-w" style="stroke-width:2.5"/><line class="st2" x1="574" y1="125" x2="606" y2="125"/><text class="tx it" x="614" y="132">S</text></g>
+  <g data-k="l"><line class="st1" style="stroke-width:1.5" x1="120" y1="185" x2="560" y2="185"/><line class="st1" style="stroke-width:1.5" x1="120" y1="176" x2="120" y2="194"/><line class="st1" style="stroke-width:1.5" x1="560" y1="176" x2="560" y2="194"/><text class="tx it" x="340" y="214" text-anchor="middle">l</text></g>
+  <text class="tx" x="340" y="60" text-anchor="middle">R = ρ · l / S</text></svg>`;
+
+/* 5.2 Graficul I(U) pentru doi conductori */
+F.graficIU = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Graficele intensității în funcție de tensiune pentru doi conductori: dreapta mai înclinată corespunde rezistenței mai mici">${def("gi")}
+  <line class="st1" style="stroke-width:2" x1="80" y1="250" x2="650" y2="250" marker-end="url(#gik)"/><line class="st1" style="stroke-width:2" x1="80" y1="250" x2="80" y2="30" marker-end="url(#gik)"/>
+  <text class="tx" x="640" y="276">U, V</text><text class="tx" x="94" y="38">I, A</text>
+  <g data-k="r1"><line class="st5" x1="80" y1="250" x2="420" y2="60"/><text class="tx it" x="432" y="60">${si("R", "1")}</text></g>
+  <g data-k="r2"><line class="st4" x1="80" y1="250" x2="620" y2="170"/><text class="tx it" x="630" y="168">${si("R", "2", "c4")}</text></g>
+  <g data-k="pt"><line class="st2 dash" x1="300" y1="127" x2="300" y2="250"/><line class="st2 dash" x1="300" y1="127" x2="80" y2="127"/><circle cx="300" cy="127" r="6" class="fl-k"/><text class="tx it" x="300" y="276" text-anchor="middle">U</text><text class="tx it" x="62" y="134" text-anchor="end">I</text></g></svg>`;
+
+/* 5.2 Gruparea rezistoarelor */
+F.grupariR = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Rezistoare grupate în serie și în paralel">${def("gr")}
+  <text class="tx sm" x="30" y="30">a)</text><text class="tx sm" x="390" y="30">b)</text>
+  <g data-k="s">${fir5("30,110 70,110")}${rz5(70, 110)}${fir5("130,110 150,110")}${rz5(150, 110)}${fir5("210,110 230,110")}${rz5(230, 110)}${fir5("290,110 330,110")}
+    <text class="tx it" x="100" y="90" text-anchor="middle">${si("R", "1", "")}</text><text class="tx it" x="180" y="90" text-anchor="middle">${si("R", "2", "")}</text><text class="tx it" x="260" y="90" text-anchor="middle">${si("R", "3", "")}</text>
+    ${fv("gr", "r", 36, 140, 86, 140)}<text class="tx it" x="100" y="147" style="fill:var(--c5)">I</text>
+    <text class="tx sm" x="190" y="200" text-anchor="middle">aceeași intensitate I</text><text class="tx sm" x="190" y="228" text-anchor="middle">U = U₁ + U₂ + U₃</text><text class="tx sm" x="190" y="256" text-anchor="middle">Rₛ = R₁ + R₂ + R₃</text></g>
+  <g data-k="p">${fir5("390,120 420,120")}${fir5("420,70 420,170")}${fir5("660,70 660,170")}${fir5("660,120 690,120")}
+    ${fir5("420,70 510,70")}${rz5(510, 70)}${fir5("570,70 660,70")}${fir5("420,120 510,120")}${rz5(510, 120)}${fir5("570,120 660,120")}${fir5("420,170 510,170")}${rz5(510, 170)}${fir5("570,170 660,170")}
+    <circle cx="420" cy="120" r="5" class="fl-k"/><circle cx="660" cy="120" r="5" class="fl-k"/>
+    <text class="tx it" x="584" y="54">${si("R", "1", "")}</text><text class="tx it" x="584" y="104">${si("R", "2", "")}</text><text class="tx it" x="584" y="154">${si("R", "3", "")}</text>
+    <text class="tx sm" x="540" y="214" text-anchor="middle">aceeași tensiune U</text><text class="tx sm" x="540" y="242" text-anchor="middle">I = I₁ + I₂ + I₃</text><text class="tx sm" x="540" y="270" text-anchor="middle">1/Rₚ = 1/R₁ + 1/R₂ + 1/R₃</text></g></svg>`;
+
+/* 5.2 Circuitul întreg: sursa cu ℰ și r, rezistorul R, voltmetrul și ampermetrul */
+F.circuitIntreg = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Circuitul întreg: sursa cu tensiunea electromotoare și rezistența interioară, rezistorul exterior, voltmetrul și ampermetrul">${def("ci")}
+  <g data-k="sursa"><rect x="280" y="196" width="140" height="68" rx="10" class="st2 dash"/>${fir5("120,230 320,230")}${batH5(320, 230)}${fir5("336,230 360,230")}${rz5(360, 230, 40, 20)}${fir5("400,230 560,230")}
+    <text class="tx it" x="328" y="288" text-anchor="middle">ℰ</text><text class="tx it" x="380" y="288" text-anchor="middle">r</text><text class="tx sm" x="306" y="214">+</text><text class="tx sm" x="344" y="214">−</text></g>
+  <g data-k="r">${fir5("120,230 120,70 290,70")}${rz5(290, 70, 100)}${fir5("390,70 560,70 560,133")}${fir5("560,167 560,230")}<text class="tx it" x="340" y="46" text-anchor="middle">R</text></g>
+  <g data-k="v">${fir5("250,70 250,130 323,130")}${fir5("357,130 430,130 430,70")}${ap5(340, 130, "V")}<circle cx="250" cy="70" r="4" class="fl-k"/><circle cx="430" cy="70" r="4" class="fl-k"/><text class="tx sm" x="452" y="135">U = IR</text></g>
+  <g data-k="a">${ap5(560, 150, "A")}</g>
+  <g data-k="i">${fv("ci", "r", 250, 230, 180, 230)}${fv("ci", "r", 120, 190, 120, 120)}${fv("ci", "r", 150, 70, 215, 70)}<text class="tx it" x="182" y="216" style="fill:var(--c5)">I</text></g>
+  <text class="tx sm" x="470" y="262">u = Ir</text>
+  <g data-k="f"><text class="tx" x="220" y="185" text-anchor="middle">I = ℰ / (R + r)</text></g></svg>`;
+
+/* 5.2 și lucrarea 1: graficul U(I) pentru o sursă */
+F.graficUIs = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Tensiunea la bornele sursei scade liniar cu intensitatea curentului: dreapta taie axa U în ℰ și axa I în intensitatea de scurtcircuit">${def("gu")}
+  <line class="st1" style="stroke-width:2" x1="80" y1="250" x2="660" y2="250" marker-end="url(#guk)"/><line class="st1" style="stroke-width:2" x1="80" y1="250" x2="80" y2="30" marker-end="url(#guk)"/>
+  <text class="tx" x="650" y="276">I, A</text><text class="tx" x="94" y="38">U, V</text>
+  <g data-k="em"><line class="st5 dash" x1="80" y1="70" x2="160" y2="100"/><circle cx="80" cy="70" r="6" class="fl-k"/><text class="tx it" x="64" y="77" text-anchor="end">ℰ</text></g>
+  <g data-k="lin"><line class="st5" x1="160" y1="100" x2="480" y2="220"/>
+    <line class="st2 dash" x1="200" y1="115" x2="200" y2="250"/><line class="st2 dash" x1="200" y1="115" x2="80" y2="115"/><circle cx="200" cy="115" r="5" class="fl-k"/>
+    <line class="st2 dash" x1="400" y1="190" x2="400" y2="250"/><line class="st2 dash" x1="400" y1="190" x2="80" y2="190"/><circle cx="400" cy="190" r="5" class="fl-k"/>
+    <text class="tx it" x="64" y="122" text-anchor="end">${si("U", "1", "")}</text><text class="tx it" x="64" y="197" text-anchor="end">${si("U", "2", "")}</text>
+    <text class="tx it" x="196" y="276" text-anchor="middle">${si("I", "1", "")}</text><text class="tx it" x="396" y="276" text-anchor="middle">${si("I", "2", "")}</text>
+    <text class="tx sm" x="430" y="120">r = (U₁ − U₂) / (I₂ − I₁)</text></g>
+  <g data-k="sc"><line class="st5 dash" x1="480" y1="220" x2="560" y2="250"/><circle cx="560" cy="250" r="6" class="fl-k"/><text class="tx it" x="560" y="284" text-anchor="middle">${si("I", "sc", "")}</text></g></svg>`;
+
+/* 5.2 Puterea în circuitul exterior și randamentul în funcție de R */
+F.graficP = () => {
+  let p = "", e = "";
+  for (let i = 0; i <= 96; i++) { const R = i / 10, x = 80 + R * 60, yP = 250 - 180 * 4 * R / ((R + 1) * (R + 1)), yE = 250 - 180 * R / (R + 1); p += `${i ? " L" : "M"}${x.toFixed(1)} ${yP.toFixed(1)}`; e += `${i ? " L" : "M"}${x.toFixed(1)} ${yE.toFixed(1)}`; }
+  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Puterea din circuitul exterior este maximă când rezistența exterioară este egală cu rezistența interioară; randamentul crește cu rezistența exterioară">${def("gp")}
+  <line class="st1" style="stroke-width:2" x1="80" y1="250" x2="680" y2="250" marker-end="url(#gpk)"/><line class="st1" style="stroke-width:2" x1="80" y1="250" x2="80" y2="30" marker-end="url(#gpk)"/>
+  <text class="tx it" x="684" y="276" text-anchor="end">R</text><text class="tx" x="94" y="38">P, η</text>
+  <g data-k="p"><path class="st5" style="fill:none" d="${p}"/><text class="tx it" x="640" y="196" style="fill:var(--c5)">P</text></g>
+  <g data-k="eta"><path class="st4" style="fill:none" d="${e}"/><text class="tx it" x="640" y="80" style="fill:var(--c4)">η</text></g>
+  <g data-k="max"><line class="st2 dash" x1="140" y1="70" x2="140" y2="250"/><line class="st2 dash" x1="140" y1="70" x2="80" y2="70"/><circle cx="140" cy="70" r="6" class="fl-k"/><text class="tx it" x="140" y="276" text-anchor="middle">r</text><text class="tx it" x="64" y="77" text-anchor="end">${si("P", "max", "")}</text><text class="tx sm" x="160" y="62">η = 50 %</text></g></svg>`;
+};
+
+/* 5.3 Multimetrul digital și legarea lui în circuit */
+F.multimetru11 = () => `<svg viewBox="0 0 640 420" class="ilus" role="img" aria-label="Multimetrul digital: ecranul, comutatorul și bornele; ampermetrul se leagă în serie, iar voltmetrul în paralel">${def("mm")}
+  <rect x="60" y="10" width="240" height="400" rx="26" style="fill:#f59e0b"/><rect x="72" y="22" width="216" height="376" rx="20" style="fill:#1f2937"/>
+  <g data-k="ecr"><rect x="90" y="34" width="180" height="70" rx="6" style="fill:#c7d9c0"/><text x="180" y="84" text-anchor="middle" style="font:700 38px 'Courier New',monospace;fill:#1f2937">4.52</text></g>
+  <g data-k="com"><circle cx="180" cy="215" r="56" style="fill:#374151;stroke:#9ca3af;stroke-width:3"/><rect x="174" y="161" width="12" height="60" rx="4" style="fill:#e5e7eb" transform="rotate(45 180 215)"/>
+    <text x="180" y="146" text-anchor="middle" style="font:600 13px Inter,sans-serif;fill:#e5e7eb">OFF</text><text x="248" y="168" style="font:700 14px Inter,sans-serif;fill:#e5e7eb">V⎓</text><text x="252" y="226" style="font:700 14px Inter,sans-serif;fill:#e5e7eb">V~</text>
+    <text x="242" y="286" style="font:700 14px Inter,sans-serif;fill:#e5e7eb">A⎓</text><text x="98" y="286" style="font:700 16px Inter,sans-serif;fill:#facc15">Ω</text></g>
+  <g data-k="borne"><circle cx="110" cy="366" r="12" style="fill:#4b5563;stroke:#e5e7eb;stroke-width:2"/><circle cx="170" cy="366" r="12" style="fill:#111827;stroke:#e5e7eb;stroke-width:2"/><circle cx="240" cy="366" r="12" style="fill:#b91c1c;stroke:#e5e7eb;stroke-width:2"/>
+    <text x="110" y="342" text-anchor="middle" style="font:600 12px Inter,sans-serif;fill:#e5e7eb">10A</text><text x="170" y="342" text-anchor="middle" style="font:600 12px Inter,sans-serif;fill:#e5e7eb">COM</text><text x="240" y="342" text-anchor="middle" style="font:600 12px Inter,sans-serif;fill:#e5e7eb">VΩmA</text></g>
+  <g data-k="v">${fir5("430,150 430,90 473,90")}${fir5("507,90 550,90 550,150")}${ap5(490, 90, "V")}<circle cx="430" cy="150" r="4" class="fl-k"/><circle cx="550" cy="150" r="4" class="fl-k"/><text class="tx sm" x="490" y="40" text-anchor="middle">voltmetrul: în paralel</text></g>
+  <g data-k="a">${fir5("380,150 450,150")}${rz5(450, 150, 80)}${fir5("530,150 600,150 600,310 506,310")}${batH5(490, 310)}${fir5("490,310 380,310 380,247")}${fir5("380,213 380,150")}${ap5(380, 230, "A")}<text class="tx it" x="490" y="128" text-anchor="middle">R</text><text class="tx sm" x="490" y="372" text-anchor="middle">ampermetrul: în serie</text></g></svg>`;
+
+/* 5.4 (e) Circuit ramificat: noduri, ramuri, ochiuri */
+F.kirchhoff = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Circuit ramificat cu două surse: nodurile A și B, trei ramuri și două ochiuri parcurse în sensul acelor de ceasornic">${def("kf")}
+  <g data-k="ram">${fir5("120,60 600,60")}${fir5("120,240 600,240")}${fir5("120,60 120,110")}${batV5(120, 110)}${fir5("120,126 120,160")}${rzV5(120, 160)}${fir5("120,210 120,240")}
+    ${fir5("360,60 360,125")}${rzV5(360, 125)}${fir5("360,175 360,240")}
+    ${fir5("600,60 600,110")}${batV5(600, 110)}${fir5("600,126 600,160")}${rzV5(600, 160)}${fir5("600,210 600,240")}
+    <text class="tx it" x="90" y="122" text-anchor="end">${si("ℰ", "1", "")}</text><text class="tx it" x="90" y="192" text-anchor="end">${si("R", "1", "")}</text><text class="tx it" x="384" y="156">${si("R", "2", "")}</text>
+    <text class="tx it" x="630" y="122">${si("ℰ", "2", "")}</text><text class="tx it" x="630" y="192">${si("R", "3", "")}</text></g>
+  <g data-k="nod"><circle cx="360" cy="60" r="6" class="fl-k"/><circle cx="360" cy="240" r="6" class="fl-k"/><text class="tx" x="348" y="46" text-anchor="end">A</text><text class="tx" x="348" y="270" text-anchor="end">B</text></g>
+  <g data-k="i">${fv("kf", "r", 170, 60, 230, 60)}${fv("kf", "r", 550, 60, 490, 60)}${fv("kf", "r", 360, 80, 360, 116)}
+    <text class="tx it" x="200" y="46" text-anchor="middle">${si("I", "1")}</text><text class="tx it" x="520" y="46" text-anchor="middle">${si("I", "3")}</text><text class="tx it" x="320" y="104" text-anchor="middle">${si("I", "2")}</text></g>
+  <g data-k="och"><path class="st4" style="fill:none;stroke-width:2" d="M200 150 A40 40 0 1 1 240 190" marker-end="url(#kfb)"/><text class="tx" x="240" y="156" text-anchor="middle" style="fill:var(--c4)">I</text>
+    <path class="st4" style="fill:none;stroke-width:2" d="M440 150 A40 40 0 1 1 480 190" marker-end="url(#kfb)"/><text class="tx" x="480" y="156" text-anchor="middle" style="fill:var(--c4)">II</text></g></svg>`;
+
+/* 5.4 (e) Gruparea surselor identice */
+F.surseG = () => `<svg viewBox="0 0 720 270" class="ilus" role="img" aria-label="Surse identice grupate în serie și în paralel">
+  <text class="tx sm" x="30" y="30">a)</text><text class="tx sm" x="400" y="30">b)</text>
+  <g data-k="s">${fir5("40,90 90,90")}${batH5(90, 90)}${fir5("106,90 160,90")}${batH5(160, 90)}${fir5("176,90 230,90")}${batH5(230, 90)}${fir5("246,90 300,90 300,170 210,170")}${rz5(150, 170)}${fir5("150,170 40,170 40,90")}
+    <text class="tx it" x="180" y="205" text-anchor="middle">R</text><text class="tx sm" x="170" y="240" text-anchor="middle">ℰₛ = nℰ;  rₛ = nr</text></g>
+  <g data-k="p">${fir5("430,60 430,170")}${fir5("640,60 640,170")}
+    ${fir5("430,60 520,60")}${batH5(520, 60)}${fir5("536,60 640,60")}${fir5("430,115 520,115")}${batH5(520, 115)}${fir5("536,115 640,115")}${fir5("430,170 520,170")}${batH5(520, 170)}${fir5("536,170 640,170")}
+    ${fir5("430,170 430,215 500,215")}${rz5(500, 215)}${fir5("560,215 640,215 640,170")}<text class="tx it" x="580" y="244">R</text><text class="tx sm" x="535" y="264" text-anchor="middle">ℰₚ = ℰ;  rₚ = r/m</text></g></svg>`;
+
+/* 5.5 (e) Șuntul ampermetrului și rezistența adițională a voltmetrului */
+F.suntAd = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Șuntul se leagă în paralel cu ampermetrul, iar rezistența adițională în serie cu voltmetrul">${def("sa")}
+  <text class="tx sm" x="20" y="30">a)</text><text class="tx sm" x="400" y="30">b)</text>
+  <g data-k="a">${fir5("30,140 90,140")}${fir5("90,90 90,190")}${fir5("270,90 270,190")}${fir5("270,140 330,140")}${fir5("90,90 163,90")}${fir5("197,90 270,90")}${ap5(180, 90, "A")}
+    <circle cx="90" cy="140" r="5" class="fl-k"/><circle cx="270" cy="140" r="5" class="fl-k"/>${fv("sa", "r", 34, 158, 72, 158)}<text class="tx it" x="44" y="186" style="fill:var(--c5)">I</text>
+    <text class="tx it" x="230" y="70" text-anchor="middle">${si("I", "A")}</text></g>
+  <g data-k="s">${fir5("90,190 150,190")}${rz5(150, 190)}${fir5("210,190 270,190")}<text class="tx it" x="180" y="232" text-anchor="middle">${si("R", "ș", "")}</text><text class="tx it" x="230" y="176" text-anchor="middle">${si("I", "ș")}</text></g>
+  <g data-k="ad">${fir5("420,140 460,140")}${rz5(460, 140, 80)}${fir5("540,140 593,140")}<text class="tx it" x="500" y="116" text-anchor="middle">${si("R", "ad", "")}</text><circle cx="420" cy="140" r="5" class="fl-k"/><circle cx="690" cy="140" r="5" class="fl-k"/></g>
+  <g data-k="v">${ap5(610, 140, "V")}${fir5("627,140 690,140")}<line class="st1" style="stroke-width:1.5" x1="420" y1="190" x2="690" y2="190"/><line class="st1" style="stroke-width:1.5" x1="420" y1="181" x2="420" y2="199"/><line class="st1" style="stroke-width:1.5" x1="690" y1="181" x2="690" y2="199"/><text class="tx it" x="555" y="218" text-anchor="middle">U</text></g></svg>`;
+
 })();

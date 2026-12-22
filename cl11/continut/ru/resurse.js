@@ -1,4 +1,4 @@
-/* Онлайн-ресурсы для каждой темы главы IV (русская версия).
+/* Онлайн-ресурсы для каждой темы глав IV и V (русская версия).
    Видео, рабочие листы и игры взяты с educatieonline.md и educatieinteractiva.md и даны на румынском языке. */
 window.RESURSE = {
  "4-1": {
@@ -328,6 +328,264 @@ window.RESURSE = {
     "alegere-multipla",
     "Выбери правильный ответ",
     "https://educatieinteractiva.md/alegere-multipla/9421"
+   ]
+  ]
+ },
+ "5-1": {
+  "video": [
+   [
+    "Электрическое поле. Постоянный ток. Сила тока",
+    "https://www.youtube.com/watch?v=xluGzkKLHU8",
+    "xluGzkKLHU8"
+   ],
+   [
+    "Электрическое напряжение",
+    "https://www.youtube.com/watch?v=7CdRlalllAI",
+    "7CdRlalllAI"
+   ],
+   [
+    "Сила тока. Решение задач",
+    "https://www.youtube.com/watch?v=ROorCduMAQ4",
+    "ROorCduMAQ4"
+   ]
+  ],
+  "phet": [
+   [
+    "Конструктор электрических цепей (постоянный ток)",
+    "https://phet.colorado.edu/ru/simulations/circuit-construction-kit-dc",
+    "Включи показ электронов: они движутся противоположно условному направлению тока."
+   ]
+  ],
+  "fise": [
+   [
+    "V.1 Электрический ток и цепи постоянного тока",
+    "https://educatieinteractiva.md/page/293"
+   ],
+   [
+    "V.2 Сила тока. Напряжение",
+    "https://educatieinteractiva.md/page/294"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "text-lacunar",
+    "Заполни пропуски: электрический ток",
+    "https://educatieinteractiva.md/text-lacunar/9584"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Найди пару: электрическая цепь",
+    "https://educatieinteractiva.md/potriveste-perechi/9674"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Найди пару: сила тока и напряжение",
+    "https://educatieinteractiva.md/potriveste-perechi/9672"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Найди пару",
+    "https://educatieinteractiva.md/memoreaza-perechi/7599"
+   ],
+   [
+    "reflectie",
+    "alegere-multipla",
+    "Выбери правильный ответ",
+    "https://educatieinteractiva.md/alegere-multipla/9661"
+   ]
+  ]
+ },
+ "5-2": {
+  "video": [
+   [
+    "Закон Ома для участка цепи",
+    "https://www.youtube.com/watch?v=47UJT7IDxCM",
+    "47UJT7IDxCM"
+   ],
+   [
+    "Электрическое сопротивление. Реостаты",
+    "https://www.youtube.com/watch?v=wuZdp-IgcZk",
+    "wuZdp-IgcZk"
+   ],
+   [
+    "Последовательное соединение проводников",
+    "https://www.youtube.com/watch?v=tcnBKKWpUS0",
+    "tcnBKKWpUS0"
+   ],
+   [
+    "Параллельное соединение проводников",
+    "https://www.youtube.com/watch?v=YFx-o6NU6rw",
+    "YFx-o6NU6rw"
+   ],
+   [
+    "Работа и мощность электрического тока",
+    "https://www.youtube.com/watch?v=Zq_6Q2pVTgE",
+    "Zq_6Q2pVTgE"
+   ],
+   [
+    "Закон Джоуля. Применения",
+    "https://www.youtube.com/watch?v=LbVu37wEY4Q",
+    "LbVu37wEY4Q"
+   ]
+  ],
+  "phet": [
+   [
+    "Закон Ома",
+    "https://phet.colorado.edu/ru/simulations/ohms-law",
+    "Меняй напряжение и сопротивление и следи, как меняется сила тока."
+   ],
+   [
+    "Сопротивление провода",
+    "https://phet.colorado.edu/ru/simulations/resistance-in-a-wire",
+    "Меняй удельное сопротивление, длину и площадь сечения и следи, как меняется сопротивление."
+   ],
+   [
+    "Конструктор электрических цепей (постоянный ток)",
+    "https://phet.colorado.edu/ru/simulations/circuit-construction-kit-dc",
+    "Задай батарее внутреннее сопротивление и следи, как падает напряжение на полюсах при росте тока."
+   ]
+  ],
+  "fise": [
+   [
+    "V.4 Закон Ома для участка цепи",
+    "https://educatieinteractiva.md/page/295"
+   ],
+   [
+    "V.6 Соединение проводников",
+    "https://educatieinteractiva.md/page/296"
+   ]
+  ],
+  "jocuri": [
+   [
+    "evocare",
+    "completeaza-tabel",
+    "Заполни таблицу: закон Ома",
+    "https://educatieinteractiva.md/completeaza-tabel/8432"
+   ],
+   [
+    "evocare",
+    "adevarat-fals",
+    "Верно или неверно: соединение проводников",
+    "https://educatieinteractiva.md/adevarat-fals/3990"
+   ],
+   [
+    "sens",
+    "potriveste-perechi",
+    "Найди пару: закон Ома",
+    "https://educatieinteractiva.md/potriveste-perechi/9666"
+   ],
+   [
+    "sens",
+    "text-liber",
+    "Дополни предложения: соединение проводников",
+    "https://educatieinteractiva.md/text-liber/7759"
+   ],
+   [
+    "reflectie",
+    "text-liber",
+    "Дополни предложения: закон Ома",
+    "https://educatieinteractiva.md/text-liber/7773"
+   ],
+   [
+    "reflectie",
+    "potrivire-text-imagine",
+    "Сопоставь схему с описанием",
+    "https://educatieinteractiva.md/potrivire-text-imagine/8361"
+   ]
+  ]
+ },
+ "5-3": {
+  "video": [],
+  "phet": [
+   [
+    "Конструктор электрических цепей (постоянный ток): виртуальная лаборатория",
+    "https://phet.colorado.edu/ru/simulations/circuit-construction-kit-dc-virtual-lab",
+    "Подключи амперметр последовательно, а вольтметр параллельно лампочке и сними показания."
+   ]
+  ],
+  "fise": [
+   [
+    "Измерительные приборы: амперметр, вольтметр, мультиметр",
+    "https://educatieinteractiva.md/fisa-interactiva/589"
+   ]
+  ],
+  "jocuri": [
+   [
+    "sens",
+    "text-lacunar",
+    "Заполни пропуски: измерительные приборы",
+    "https://educatieinteractiva.md/text-lacunar/12837"
+   ],
+   [
+    "reflectie",
+    "memoreaza-perechi",
+    "Найди пару: измерительные приборы",
+    "https://educatieinteractiva.md/memoreaza-perechi/8390"
+   ]
+  ]
+ },
+ "5-4": {
+  "video": [],
+  "phet": [
+   [
+    "Конструктор электрических цепей (постоянный ток): виртуальная лаборатория",
+    "https://phet.colorado.edu/ru/simulations/circuit-construction-kit-dc-virtual-lab",
+    "Собери цепь с двумя источниками и тремя резисторами и проверь амперметром, что сумма токов в узле равна нулю."
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "5-5": {
+  "video": [],
+  "phet": [
+   [
+    "Конструктор электрических цепей (постоянный ток)",
+    "https://phet.colorado.edu/ru/simulations/circuit-construction-kit-dc",
+    "Подключи резистор параллельно амперметру и посмотри, как ток делится между ветвями."
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "5-6": {
+  "video": [],
+  "phet": [
+   [
+    "Конструктор электрических цепей (постоянный ток): виртуальная лаборатория",
+    "https://phet.colorado.edu/ru/simulations/circuit-construction-kit-dc-virtual-lab",
+    "Измерь то же напряжение вольтметром, подключённым параллельно, и сравни с вычисленным значением."
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "c5": {
+  "video": [],
+  "phet": [],
+  "fise": [],
+  "jocuri": [
+   [
+    "evocare",
+    "completeaza-tabel",
+    "Заполни таблицы: величины электрического тока",
+    "https://educatieinteractiva.md/completeaza-tabel/10145"
+   ],
+   [
+    "sens",
+    "alegere-multipla",
+    "Выбери правильный ответ",
+    "https://educatieinteractiva.md/alegere-multipla/9661"
+   ],
+   [
+    "reflectie",
+    "adevarat-fals",
+    "Верно или неверно: соединение проводников",
+    "https://educatieinteractiva.md/adevarat-fals/3990"
    ]
   ]
  }

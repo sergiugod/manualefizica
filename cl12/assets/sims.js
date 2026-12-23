@@ -3468,8 +3468,8 @@ S.autoind = (el) => {
   return bucla(P.c, (dt) => {
     const L = +g("L").value; g("L").nextElementSibling.textContent = fx(L, 1);
     const h = dt / LENT; timp += dt;
-    if (inchis) { const di = (EM - i1 * R) / L * h; ea = L * di / h; i1 += di; i2 = I0; }                       // ramura cu bobina crește treptat
-    else { const di = (-i1 * 2 * R) / L * h; ea = L * di / h; i1 += di; i2 = -i1; }                             // după deschidere: bucla bobină–becuri
+    if (inchis) { ea = EM - i1 * R; i1 += ea / L * h; i2 = I0; }                                                           // ramura cu bobina crește treptat
+    else { ea = -i1 * 2 * R; i1 += ea / L * h; i2 = -i1; }                                                               // după deschidere: bucla bobină–becuri
     if (Math.abs(i1) < 1e-4) i1 = 0; if (!inchis && Math.abs(i2) < 1e-4) i2 = 0;
     istoric.push([i1, i2]); if (istoric.length > 360) istoric.shift();
     const x = P.x; x.clearRect(0, 0, 640, 300);

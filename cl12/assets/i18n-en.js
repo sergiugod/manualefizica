@@ -3292,7 +3292,10 @@ I.adauga({
 "slab (departe de poli)":"weak (far from the poles)",
 "Un proton intră perpendicular pe liniile câmpului magnetic omogen și descrie un arc de cerc; forța Lorentz este îndreptată mereu spre centrul cercului":"A proton enters perpendicular to the lines of a uniform magnetic field and describes an arc of a circle; the Lorentz force always points towards the centre of the circle",
 "asupra sarcinilor +":"on the + charges",
-"T.e.m. ℰi = Blυ":"Emf ℰi = Blυ"
+"T.e.m. ℰi = Blυ":"Emf ℰi = Blυ",
+"B₀, T":"B₀, T",
+"L, H":"L, H",
+"L, mH":"L, mH"
 }, [
 ]);
 Object.assign(I.marimi, {

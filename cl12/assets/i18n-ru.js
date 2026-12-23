@@ -3324,7 +3324,10 @@ I.adauga({
 "slab (departe de poli)":"слабое (далеко от полюсов)",
 "Un proton intră perpendicular pe liniile câmpului magnetic omogen și descrie un arc de cerc; forța Lorentz este îndreptată mereu spre centrul cercului":"Протон влетает перпендикулярно линиям однородного магнитного поля и описывает дугу окружности; сила Лоренца всегда направлена к центру окружности",
 "asupra sarcinilor +":"на заряды +",
-"T.e.m. ℰi = Blυ":"ЭДС ℰi = Blυ"
+"T.e.m. ℰi = Blυ":"ЭДС ℰi = Blυ",
+"B₀, T":"B₀, Тл",
+"L, H":"L, Гн",
+"L, mH":"L, мГн"
 }, [
   [/^(?![\s\S]*[ăâîșțşţĂÂÎȘȚŞŢ])(?=[\s\S]*[\d⁰¹²³⁴⁵⁶⁷⁸⁹][\s  ]?(?:mWb|Wb|mH|H|μT|mT|T|kHz|MHz|Hz|Ω|mA|A|kV|mV|V|mN|N|m\/s|cm²|cm|m²|mm|m|ms|μs|ns|s|mJ|J|μC|mC|C|kg|u)(?![\p{L}\/]))[\s\S]*$/u, (m) => { const r = m.replace(/([\d⁰¹²³⁴⁵⁶⁷⁸⁹][\s  ]?)(mWb|Wb|mH|H|μT|mT|T|kHz|MHz|Hz|Ω|mA|A|kV|mV|V|mN|N|m\/s|cm²|cm|m²|mm|m|ms|μs|ns|s|mJ|J|μC|mC|C|kg|u)(?![\p{L}\/])/gu, (x, a, u) => a + U12[u]); return /[A-Za-z]{3,}/.test(r.replace(/sin|cos/g, "")) ? null : r; }]
 ]);

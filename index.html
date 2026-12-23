@@ -44,6 +44,23 @@
   .fl img{width:64px;height:64px;border-radius:16px;background:#fff;padding:6px}
   .fl div{flex:1 1 260px}.fl h3{margin:0;font-size:21px;font-weight:900}.fl p{margin:4px 0 0;color:#c9d8f6}
 </style>
+<!-- Statistici de vizitare (GoatCounter, fără cookie): fiecare pagină și fiecare temă (#) se numără separat -->
+<script>
+window.goatcounter = { no_onload: true };
+(function () {
+  var ultim = "";
+  function numara() {
+    var gc = window.goatcounter, cale = location.pathname + (location.hash.length > 1 ? location.hash : "");
+    if (cale === ultim || !gc || !gc.count) return;
+    ultim = cale; gc.count({ path: cale });
+  }
+  window.addEventListener("hashchange", numara);
+  var s = document.createElement("script");
+  s.async = true; s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://sergiugod.goatcounter.com/count");
+  s.onload = numara; document.head.appendChild(s);
+})();
+</script>
 </head>
 <body>
 <header class="top">

@@ -434,8 +434,8 @@ dialog .db p{margin:0 0 10px}
 .opt-b.ok{border-color:var(--ok);background:var(--okbg)}.opt-b.bad{border-color:var(--bad);background:var(--badbg)}
 .sq-r{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
 /* definiții cu autoverificare */
-.box.def.ascuns b{color:transparent;background:color-mix(in srgb,var(--blue) 22%,transparent);border-radius:6px;cursor:pointer;user-select:none}
-.box.def.ascuns b.vz{color:inherit;background:color-mix(in srgb,var(--ok) 18%,transparent);cursor:default}
+.box.ascuns b{color:transparent;background:color-mix(in srgb,var(--blue) 22%,transparent);border-radius:6px;cursor:pointer;user-select:none}
+.box.ascuns b.vz{color:inherit;background:color-mix(in srgb,var(--ok) 18%,transparent);cursor:default}
 .box.def p{margin:.3em 0}
 table.mt td:nth-child(2){font:400 20px 'Times New Roman',serif}
 /* simularea: pendulul și graficul alături, fără text suprapus */

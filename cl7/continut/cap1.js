@@ -385,7 +385,7 @@ T["1-6"] = {
       pasi: [`${v1} = ${fr(d1, t1)} = ${fr("60&nbsp;m", "12&nbsp;s")} = 5&nbsp;m/s`, `Al doilea mobil se mișcă doar 12&nbsp;s − 8&nbsp;s = 4&nbsp;s: ${d2} = ${v1} · 4&nbsp;s = 5&nbsp;m/s × 4&nbsp;s = 20&nbsp;m`, "Graficul lui pornește din punctul (8&nbsp;s; 0) și este paralel cu graficul primului mobil."],
       r: `${v1} = 5&nbsp;m/s; ${d2} = 20&nbsp;m` },
     { t: "exp", titlu: "Experimentează acasă", h: "Cere cuiva să cronometreze cât timp mergi pe lângă un gard cu stâlpi la distanțe egale. Notează momentul în care treci pe lângă fiecare stâlp. Fă un tabel și construiește graficul distanței pe o foaie cu pătrățele. Este graficul o dreaptă?" },
-    { t: "ret", titlu: "Reține", h: "<p>Pentru a construi graficul alegem axele, scările și desenăm punctele din tabel.</p><p>Graficul distanței în mișcarea uniformă este o dreaptă, iar înclinarea graficului arată viteza: cu cât este mai înclinat, cu atât viteza este mai mare.</p><p>Graficul vitezei în mișcarea uniformă este o dreaptă paralelă cu axa timpului.</p>" },
+    { t: "ret", titlu: "Reține", h: "<p>Pentru a construi graficul alegem axele, scările și desenăm punctele din tabel.</p><p>Graficul distanței în mișcarea uniformă este o <b>dreaptă</b>, iar <b>înclinarea</b> graficului arată <b>viteza</b>: cu cât este mai înclinat, cu atât viteza este mai mare.</p><p>Graficul vitezei în mișcarea uniformă este o dreaptă <b>paralelă cu axa timpului</b>.</p>" },
     { t: "marimi", lista: ["dp", "t", "v"] },
     { t: "concepte", lista: ["graficul distanței", "graficul vitezei", "axa timpului", "scara axei", "înclinarea graficului"] }
   ],

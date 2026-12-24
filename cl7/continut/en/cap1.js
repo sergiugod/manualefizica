@@ -385,7 +385,7 @@ T["1-6"] = {
       pasi: [`${v1} = ${fr(d1, t1)} = ${fr("60&nbsp;m", "12&nbsp;s")} = 5&nbsp;m/s`, `The second object moves for only 12&nbsp;s − 8&nbsp;s = 4&nbsp;s: ${d2} = ${v1} · 4&nbsp;s = 5&nbsp;m/s × 4&nbsp;s = 20&nbsp;m`, "Its graph starts at the point (8&nbsp;s; 0) and is parallel to the graph of the first object."],
       r: `${v1} = 5&nbsp;m/s; ${d2} = 20&nbsp;m` },
     { t: "exp", titlu: "Try it at home", h: "Ask someone to time you as you walk along a fence with posts at equal distances. Note the moment you pass each post. Make a table and draw the distance–time graph on squared paper. Is the graph a straight line?" },
-    { t: "ret", titlu: "Remember", h: "<p>To draw the graph, we choose the axes and the scales and plot the points from the table.</p><p>The distance–time graph of uniform motion is a straight line, and the steepness of the graph shows the speed: the steeper it is, the greater the speed.</p><p>The speed–time graph of uniform motion is a straight line parallel to the time axis.</p>" },
+    { t: "ret", titlu: "Remember", h: "<p>To draw the graph, we choose the axes and the scales and plot the points from the table.</p><p>The distance–time graph of uniform motion is a <b>straight line</b>, and the <b>steepness</b> of the graph shows the <b>speed</b>: the steeper it is, the greater the speed.</p><p>The speed–time graph of uniform motion is a straight line <b>parallel to the time axis</b>.</p>" },
     { t: "marimi", lista: ["dp", "t", "v"] },
     { t: "concepte", lista: ["distance–time graph", "speed–time graph", "time axis", "scale of an axis", "steepness of the graph"] }
   ],

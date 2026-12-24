@@ -393,7 +393,7 @@ function leagaBlocuri(rad) {
     if (b.t === "fbox") IX.leagaFbox(el, b);
     else if (b.t === "fig") IX.leagaFig(el, b);
     else if (b.t === "stop") IX.leagaStop(el, b);
-    else if (b.t === "def") IX.leagaDef(el);
+    else if (b.t === "def" || b.t === "ret") IX.leagaDef(el);
     else if (b.t === "concepte") IX.leagaConcepte(el, el.closest(".col-t") || rad);
   });
 }
@@ -407,7 +407,7 @@ function bloc(b) {
   switch (b.t) {
     case "p": return `<div class="card"><p class="txt">${b.h}</p></div>`;
     case "def": case "ret": case "ist": case "exp": case "ext":
-      return `<div class="box ${b.t}"${b.t === "def" ? ` data-b="${reg(b)}"` : ""}><h4>${titluBox(b)}</h4>${b.h}</div>`;
+      return `<div class="box ${b.t}"${b.t === "def" || b.t === "ret" ? ` data-b="${reg(b)}"` : ""}><h4>${titluBox(b)}</h4>${b.h}</div>`;
     case "formula": return `<div class="formula">${b.h}</div>`;
     case "sim": return `<div class="sim-mount" data-sim="${b.nume}"></div>`;
     case "fbox": return `<div data-b="${reg(b)}">${IX.fbox(b)}</div>`;

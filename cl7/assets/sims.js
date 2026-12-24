@@ -1326,6 +1326,7 @@ S.relativ = (el) => {
     x.save(); x.fillStyle = "rgba(5,10,20,.35)"; x.beginPath(); x.ellipse(X(xb + LB / 2), SOL - 1, LB * PX / 2, 4, 0, 0, PI2); x.fill(); x.restore();
     lateral(x, "elev", px + 9, SOL - 6, 18);                       // pasagerul se vede prin geamuri
     lateral(x, "autobuz", fata, SOL, bw);
+    x.save(); x.beginPath(); x.rect(fata - bw, SOL - bw * 262 / 1234, bw, bw * 132 / 1234); x.clip(); x.globalAlpha = 0.75; lateral(x, "elev", px + 9, SOL - 6, 18); x.restore();   // rămâne vizibil și în dreptul stâlpilor
     [361, 921].forEach((cx) => roata(x, "autobuz", fata, SOL, bw, cx, 272, 50, V * t / 0.5));
     const ys = SOL - bw * 327 / 1234 - 6;                              // semnul de deasupra pasagerului
     x.fillStyle = C.acc; x.strokeStyle = "rgba(5,14,40,.8)"; x.lineWidth = 2; x.beginPath(); x.moveTo(px - 7, ys - 10); x.lineTo(px + 7, ys - 10); x.lineTo(px, ys); x.closePath(); x.stroke(); x.fill();

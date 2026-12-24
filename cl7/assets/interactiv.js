@@ -54,8 +54,8 @@ const Q = IX.Q = {
   L:    { s: it("L"), n: "lucrul mecanic", un: "joule", u: "J", d: "mărimea fizică egală cu produsul dintre forța care deplasează corpul pe direcția și în sensul ei și distanța parcursă" },
   d:    { s: it("d"), n: "distanța parcursă", un: "metru", u: "m", d: "lungimea drumului parcurs de corp pe direcția forței" },
   t:    { s: it("t"), n: "timpul", un: "secundă", u: "s", d: "intervalul de timp în care s-a efectuat lucrul mecanic sau s-a produs mișcarea" },
-  v:    { s: it("v"), n: "viteza", un: "metru pe secundă", u: "m/s", d: "distanța parcursă de corp într-o unitate de timp: v = d : t" },
-  vm:   { s: sb("v", "med"), n: "viteza medie", un: "metru pe secundă", u: "m/s", d: "raportul dintre distanța totală parcursă de corp și intervalul de timp total" },
+  v:    { s: `<span class='mi'>𝓋</span>`, n: "viteza", un: "metru pe secundă", u: "m/s", d: "distanța parcursă de corp într-o unitate de timp: 𝓋 = d : t" },
+  vm:   { s: `<span class='mi'>𝓋</span><sub>med</sub>`, n: "viteza medie", un: "metru pe secundă", u: "m/s", d: "raportul dintre distanța totală parcursă de corp și intervalul de timp total" },
   dp:   { s: it("d"), n: "drumul parcurs (distanța parcursă)", un: "metru", u: "m", d: "lungimea traiectoriei descrise de corp" },
   Pu:   { s: it("P"), n: "puterea mecanică", un: "watt", u: "W", d: "mărimea fizică egală cu raportul dintre lucrul mecanic și timpul în care a fost efectuat; arată cât de repede se efectuează lucrul" },
   Ec:   { s: sb("E", "c"), n: "energia cinetică", un: "joule", u: "J", d: "energia pe care o are corpul datorită mișcării sale; crește cu masa și cu viteza corpului" },
@@ -518,7 +518,7 @@ F.frecare = () => `<svg viewBox="0 0 720 290" class="ilus" role="img" aria-label
   <clipPath id="frz"><circle cx="110" cy="96" r="58"/></clipPath>
   ${sol(30, 700, 200)}<rect class="fl-y" x="220" y="130" width="140" height="70" rx="5"/>
   <line class="st1" x1="360" y1="182" x2="480" y2="182"/><rect class="fl-w" x="480" y="168" width="150" height="28" rx="8"/><path class="st2" d="${hzig(182, 490, 620, 7, 7)}"/><line class="st1" x1="630" y1="182" x2="650" y2="182"/><circle class="st1" cx="662" cy="182" r="12"/>
-  <g data-k="v"><line class="st2 dash" x1="236" y1="112" x2="336" y2="112" marker-end="url(#frk)"/><text class="tx sm" x="286" y="102" text-anchor="middle">v = const.</text></g>
+  <g data-k="v"><line class="st2 dash" x1="236" y1="112" x2="336" y2="112" marker-end="url(#frk)"/><text class="tx sm" x="286" y="102" text-anchor="middle">𝓋 = const.</text></g>
   <g data-k="Ft">${fv("fr", "r", 360, 182, 460, 182)}<text class="tx it" x="440" y="160">${si("F", "t")}</text></g>
   <g data-k="Ff">${fv("fr", "b", 290, 197, 190, 197)}<text class="tx it" x="186" y="190" text-anchor="end">${si("F", "f", "c4")}</text></g>
   <g data-k="asp"><line class="st2 dash ghost" x1="160" y1="132" x2="226" y2="196"/><circle class="fl-c" cx="110" cy="96" r="58"/>
@@ -748,12 +748,12 @@ F.lucru = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="
   <g data-k="corp"><rect class="fl-y" x="420" y="130" width="110" height="70" rx="4"/></g>
   <g data-k="forta">${fv("lu", "r", 530, 165, 610, 165)}<text class="tx it c5" x="572" y="152" text-anchor="middle">F</text></g>
   <g data-k="dist">${cota(135, 475, 245, "d")}</g>
-  <g data-k="viteza">${fv("lu", "b", 475, 108, 535, 108)}<text class="tx it c4" x="505" y="96" text-anchor="middle">v</text></g></svg>`;
+  <g data-k="viteza">${fv("lu", "b", 475, 108, 535, 108)}<text class="tx it c4" x="505" y="96" text-anchor="middle"><tspan class="mi">𝓋</tspan></text></g></svg>`;
 
 /* 4.1 Semnul lucrului mecanic: forța în sensul mișcării, perpendiculară, opusă */
 F.semnLucru = () => {
   const panou = (x, k, forta, et) => `<g data-k="${k}">${solH(x - 100, x + 100, 210)}<rect class="fl-y" x="${x - 45}" y="150" width="90" height="60" rx="4"/>
-    ${fv("sl", "b", x, 120, x + 60, 120)}<text class="tx it c4" x="${x + 70}" y="126">v</text>${forta}<text class="tx" x="${x}" y="290" text-anchor="middle">${et}</text></g>`;
+    ${fv("sl", "b", x, 120, x + 60, 120)}<text class="tx it c4" x="${x + 70}" y="126"><tspan class="mi">𝓋</tspan></text>${forta}<text class="tx" x="${x}" y="290" text-anchor="middle">${et}</text></g>`;
   return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Forța în sensul mișcării efectuează lucru pozitiv, forța perpendiculară nu efectuează lucru, forța de frecare efectuează lucru negativ">${def("sl")}
   ${panou(120, "poz", `${fv("sl", "r", 165, 180, 225, 180)}${lbl(190, 168, "F", "t")}`, "L &gt; 0")}
   ${panou(360, "zero", `${fv("sl", "r", 360, 180, 360, 250)}${lbl(372, 248, "G", "")}`, "L = 0")}
@@ -763,9 +763,9 @@ F.semnLucru = () => {
 /* 4.1 Lucrul forței de greutate la urcare și la coborâre */
 F.lucruG = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="La urcare forța de greutate efectuează lucru negativ, la coborâre lucru pozitiv">${def("lg")}
   ${solH(40, 680, 270)}
-  <g data-k="urca"><circle class="fl-y" cx="200" cy="120" r="20"/>${fv("lg", "b", 200, 100, 200, 46)}<text class="tx it c4" x="214" y="62">v</text>
+  <g data-k="urca"><circle class="fl-y" cx="200" cy="120" r="20"/>${fv("lg", "b", 200, 100, 200, 46)}<text class="tx it c4" x="214" y="62"><tspan class="mi">𝓋</tspan></text>
     ${fv("lg", "r", 200, 120, 200, 176)}${lbl(212, 172, "G", "")}${cotaV(110, 120, 270, "h")}<text class="tx sm" x="200" y="22" text-anchor="middle">urcare: L = −G · h</text></g>
-  <g data-k="coboara"><circle class="fl-y" cx="520" cy="120" r="20"/>${fv("lg", "b", 520, 140, 520, 194)}<text class="tx it c4" x="534" y="196">v</text>
+  <g data-k="coboara"><circle class="fl-y" cx="520" cy="120" r="20"/>${fv("lg", "b", 520, 140, 520, 194)}<text class="tx it c4" x="534" y="196"><tspan class="mi">𝓋</tspan></text>
     ${fv("lg", "r", 520, 120, 520, 176)}${lbl(490, 172, "G", "", "end")}${cotaV(610, 120, 270, "h")}<text class="tx sm" x="520" y="22" text-anchor="middle">coborâre: L = G · h</text></g></svg>`;
 
 /* 4.2 Același lucru, timpi diferiți */
@@ -1024,7 +1024,7 @@ F.graficV = () => {
   const ox = [0, 1, 2, 3, 4, 5].map((t) => `<line class="st2" x1="${X(t)}" y1="${O[1]}" x2="${X(t)}" y2="${O[1] + 6}"/><text class="tx sm" x="${X(t)}" y="${O[1] + 24}" text-anchor="middle">${t}</text>`).join("");
   const oy = [1, 2, 3, 4, 5].map((v) => `<line class="st2" x1="${O[0] - 6}" y1="${Y(v)}" x2="${O[0]}" y2="${Y(v)}"/><text class="tx sm" x="${O[0] - 10}" y="${Y(v) + 5}" text-anchor="end">${v}</text>`).join("");
   return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Graficul vitezei în mișcarea uniformă este o dreaptă paralelă cu axa timpului">${def("gd")}
-  ${axe1(O, 640, 20, "t, s", "v, m/s")}${ox}${oy}
+  ${axe1(O, 640, 20, "t, s", "<tspan class='mi'>𝓋</tspan>, m/s")}${ox}${oy}
   <g data-k="arie"><rect class="fl-a" x="${X(0)}" y="${Y(4)}" width="${X(5) - X(0)}" height="${O[1] - Y(4)}"/><text class="tx sm c4" x="${(X(0) + X(5)) / 2}" y="${(Y(4) + O[1]) / 2 + 5}" text-anchor="middle">d = 4 m/s × 5 s = 20 m</text></g>
   <g data-k="v"><line class="st5" x1="${X(0)}" y1="${Y(4)}" x2="${X(5.6)}" y2="${Y(4)}"/></g></svg>`;
 };

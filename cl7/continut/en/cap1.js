@@ -5,7 +5,7 @@
 const T = window.MANUAL.teme, P = window.MANUAL.pagini, IX = window.IX, q = IX.q, fr = IX.fr;
 const [d, t, v, vm] = ["dp", "t", "v", "vm"].map((k) => q(k));
 const d1 = q("dp", "<i>d</i><sub>1</sub>"), d2 = q("dp", "<i>d</i><sub>2</sub>"), t1 = q("t", "<i>t</i><sub>1</sub>"), t2 = q("t", "<i>t</i><sub>2</sub>");
-const v1 = q("v", "<i>v</i><sub>1</sub>"), v2 = q("v", "<i>v</i><sub>2</sub>"), dtot = q("dp", "<i>d</i><sub>tot</sub>"), ttot = q("t", "<i>t</i><sub>tot</sub>");
+const v1 = q("v", "<span class='mi'>𝓋</span><sub>1</sub>"), v2 = q("v", "<span class='mi'>𝓋</span><sub>2</sub>"), dtot = q("dp", "<i>d</i><sub>tot</sub>"), ttot = q("t", "<i>t</i><sub>tot</sub>");
 
 /* ===================== 1.1 ===================== */
 T["1-1"] = {
@@ -353,7 +353,7 @@ T["1-4"] = {
     { t: "def", titlu: "Speed", h: `<p>The physical quantity that describes how fast an object moves is called <b>speed</b> and is written ${v}.</p><p>In uniform motion the speed equals the distance travelled divided by the time interval in which it was travelled. In uniform motion the speed is constant.</p>` },
     { t: "fbox", titlu: "speed in uniform motion", f: `${v} = ${fr(d, t)}`, q: ["v", "dp", "t"],
       forme: { dp: `${d} = ${v} · ${t}`, t: `${t} = ${fr(d, v)}` },
-      nota: "Speed shows what distance the object covers in a unit of time. The relation d = v · t shows how the distance travelled depends on time." },
+      nota: "Speed shows what distance the object covers in a unit of time. The relation d = 𝓋 · t shows how the distance travelled depends on time." },
     { t: "def", titlu: "The unit of speed", h: `<p>The SI unit of speed is the <b>metre per second</b>: [${v}]<sub>SI</sub> = ${fr("m", "s")}.</p><p>1&nbsp;m/s is the speed of an object that covers 1&nbsp;m in 1&nbsp;s. The kilometre per hour is also used: 1&nbsp;km/h = ${fr("1000&nbsp;m", "3600&nbsp;s")} = ${fr("1", "3.6")}&nbsp;m/s, and 1&nbsp;m/s = 3.6&nbsp;km/h.</p>` },
     { t: "stop", q: "A car travels at 72&nbsp;km/h. What is its speed in m/s?",
       opt: ["7.2&nbsp;m/s", "20&nbsp;m/s", "36&nbsp;m/s", "259.2&nbsp;m/s"], c: 1,
@@ -397,7 +397,7 @@ T["1-4"] = {
     { t: "fig", id: "foto-curte", foto: "img/t14-curte.webp", alt: "Measuring speed in the school yard: the distance, the time and the calculation.", cap: "Measuring speed in the school yard: the distance, the time and the calculation. The picture is not to scale. Move the mouse over the numbers or tap them.",
       pts: [
         { x: 50, y: 48, t: "The course", d: "Lay out the tape measure and mark the start and the finish, 20&nbsp;m apart.", k: ["traseu"] },
-        { x: 57.5, y: 63, t: "The stopwatch", d: "Start it at the start and stop it at the finish. For example, when walking: t = 16&nbsp;s, so v = 20&nbsp;m : 16&nbsp;s = 1.25&nbsp;m/s = 4.5&nbsp;km/h.", k: ["crono"] },
+        { x: 57.5, y: 63, t: "The stopwatch", d: "Start it at the start and stop it at the finish. For example, when walking: t = 16&nbsp;s, so 𝓋 = 20&nbsp;m : 16&nbsp;s = 1.25&nbsp;m/s = 4.5&nbsp;km/h.", k: ["crono"] },
         { x: 25, y: 20, t: "The bicycle", d: "Repeat the measurement running and on the bicycle. On the same course, a shorter time means a greater speed.", k: ["bici"] }
       ] },
     { t: "ret", titlu: "Remember", h: `<p>In <b>uniform motion</b> the object covers equal distances in equal time intervals, and the speed is constant: ${v} = ${fr(d, t)}, so ${d} = ${v} · ${t}.</p><p>The SI unit of speed is m/s; 1&nbsp;m/s = 3.6&nbsp;km/h.</p><p>For non-uniform motion we use the <b>average speed</b>: ${vm} = ${fr(dtot, ttot)}.</p>` },
@@ -414,10 +414,10 @@ T["1-4"] = {
     { id: "q5", tip: "comp", text: "10&nbsp;m/s = ___ km/h.", num: true, c: [36], ex: "Multiply by 3.6: 10 × 3.6 = 36&nbsp;km/h." },
     { id: "q6", tip: "pot", text: "Match each moving object with its approximate speed.",
       st: ["the pedestrian", "the cyclist", "the car on the motorway", "the passenger aircraft"], dr: ["1.5&nbsp;m/s", "5&nbsp;m/s", "30&nbsp;m/s", "250&nbsp;m/s"], c: [0, 1, 2, 3] },
-    { id: "q7", tip: "comp", text: "A pedestrian walks uniformly at 1.5&nbsp;m/s. In 2&nbsp;min he covers ___ m.", num: true, c: [180], ex: "d = v · t = 1.5&nbsp;m/s × 120&nbsp;s = 180&nbsp;m." },
+    { id: "q7", tip: "comp", text: "A pedestrian walks uniformly at 1.5&nbsp;m/s. In 2&nbsp;min he covers ___ m.", num: true, c: [180], ex: "d = 𝓋 · t = 1.5&nbsp;m/s × 120&nbsp;s = 180&nbsp;m." },
     { id: "q8", tip: "unic", text: "A car drove for 1&nbsp;h at 60&nbsp;km/h and then for 1&nbsp;h at 80&nbsp;km/h. What is its average speed?",
       opt: ["60&nbsp;km/h", "70&nbsp;km/h", "80&nbsp;km/h", "140&nbsp;km/h"], c: 1,
-      ex: "d<sub>tot</sub> = 60&nbsp;km + 80&nbsp;km = 140&nbsp;km; t<sub>tot</sub> = 2&nbsp;h; v<sub>med</sub> = 140&nbsp;km : 2&nbsp;h = 70&nbsp;km/h." },
+      ex: "d<sub>tot</sub> = 60&nbsp;km + 80&nbsp;km = 140&nbsp;km; t<sub>tot</sub> = 2&nbsp;h; 𝓋<sub>med</sub> = 140&nbsp;km : 2&nbsp;h = 70&nbsp;km/h." },
     { id: "q9", tip: "mult", text: "Tick the motions that can be treated as roughly uniform.",
       opt: ["an aircraft flying at its set height", "a ball coming to a stop on the grass", "a train on a straight stretch between stations", "a car braking at the traffic lights", "the tip of a clock hand"], c: [0, 2, 4],
       ex: "The ball that stops and the braking car change their speed, so they move non-uniformly." }
@@ -429,7 +429,7 @@ T["1-4"] = {
       rez: { seDa: [`${d} = 1.2&nbsp;km`, `${t} = 4&nbsp;min`], si: [`${d} = 1200&nbsp;m`, `${t} = 240&nbsp;s`], pasi: [`${v} = ${fr(d, t)} = ${fr("1200&nbsp;m", "240&nbsp;s")} = 5&nbsp;m/s`], r: `${v} = 5&nbsp;m/s` } },
     { id: "p2", nivel: 1, text: "Knowing that the speed of a car is 25&nbsp;m/s, find the time it takes to cover 60&nbsp;km. Give the result in seconds and in minutes.",
       cer: [{ l: t, u: "s", v: 2400 }],
-      indiciu: "From d = v · t it follows that t = d : v.",
+      indiciu: "From d = 𝓋 · t it follows that t = d : 𝓋.",
       rez: { seDa: [`${v} = 25&nbsp;m/s`, `${d} = 60&nbsp;km`], si: [`${d} = 60&nbsp;000&nbsp;m`], pasi: [`${t} = ${fr(d, v)} = ${fr("60&nbsp;000&nbsp;m", "25&nbsp;m/s")} = 2400&nbsp;s = 40&nbsp;min`], r: `${t} = 2400&nbsp;s = 40&nbsp;min` } },
     { id: "p3", nivel: 2, text: "A train moves uniformly at 54&nbsp;km/h. What distance does it cover in 10&nbsp;min?",
       cer: [{ l: d, u: "m", v: 9000 }],
@@ -454,9 +454,9 @@ T["1-4"] = {
 T["1-6"] = {
   intro: "A table of times and distances is hard to read. A drawing where each moment of time has a point shows at a glance how a body moves. You will learn how to draw a distance–time graph and how to read the distance, the time and the speed from it.",
   invata: [
-    { t: "p", h: "A cyclist moves uniformly at 5&nbsp;m/s. At the start he is next to the reference body. The distance travelled is worked out with d = v · t: after 1&nbsp;s it is 5&nbsp;m, after 2&nbsp;s it is 10&nbsp;m and so on, up to 30&nbsp;m after 6&nbsp;s." },
+    { t: "p", h: "A cyclist moves uniformly at 5&nbsp;m/s. At the start he is next to the reference body. The distance travelled is worked out with d = 𝓋 · t: after 1&nbsp;s it is 5&nbsp;m, after 2&nbsp;s it is 10&nbsp;m and so on, up to 30&nbsp;m after 6&nbsp;s." },
     { t: "p", h: "<b>How we draw the graph.</b> We draw two perpendicular axes, like two rulers with a common zero. Time goes on the horizontal axis and distance on the vertical axis. For each axis we choose a suitable scale from the largest value in the table: here 1&nbsp;cm for 1&nbsp;s and 1&nbsp;cm for 5&nbsp;m. For each pair of values in the table we draw a point where the two dashed lines cross." },
-    { t: "fig", id: "graficD", cap: "Distance–time graph of the cyclist (v = 5 m/s). Use the arrows.", pasi: [
+    { t: "fig", id: "graficD", cap: "Distance–time graph of the cyclist (𝓋 = 5 m/s). Use the arrows.", pasi: [
         { t: "Each pair in the table (time, distance) gives a point: (0; 0), (1&nbsp;s; 5&nbsp;m), …, (6&nbsp;s; 30&nbsp;m).", on: ["pct"], ascunde: ["dr", "A", "B"] },
         { t: "All the points lie on a straight line. <b>The distance–time graph of uniform motion is a straight line.</b>", on: ["pct", "dr"], ascunde: ["A", "B"] },
         { t: "The distance at a given moment: from t = 4.5&nbsp;s we go up to the graph (point A) and read d = 22.5&nbsp;m on the distance axis.", on: ["pct", "dr", "A"], ascunde: ["B"] },
@@ -469,10 +469,10 @@ T["1-6"] = {
       indiciu: "Choose a moment of time and compare the distances of the two objects." },
     { t: "sim", nume: "grafic" },
     { t: "p", h: "<b>The speed–time graph.</b> In uniform motion the speed does not change. If time goes on the horizontal axis and speed on the vertical axis, the graph is a straight line parallel to the time axis." },
-    { t: "fig", id: "graficV", cap: "Speed–time graph of uniform motion (v = 4 m/s). Tap the numbers.",
+    { t: "fig", id: "graficV", cap: "Speed–time graph of uniform motion (𝓋 = 4 m/s). Tap the numbers.",
       pts: [
         { x: 85, y: 30, t: "The speed–time graph", d: "The line is parallel to the time axis: at any moment the speed is the same, 4&nbsp;m/s.", k: ["v"] },
-        { x: 50, y: 70, t: "The distance travelled", d: "The area of the rectangle under the graph is the product v · t = 4&nbsp;m/s × 5&nbsp;s = 20&nbsp;m, that is, the distance travelled in 5&nbsp;s.", k: ["arie"] }
+        { x: 50, y: 70, t: "The distance travelled", d: "The area of the rectangle under the graph is the product 𝓋 · t = 4&nbsp;m/s × 5&nbsp;s = 20&nbsp;m, that is, the distance travelled in 5&nbsp;s.", k: ["arie"] }
       ] },
     { t: "exemplu", enunt: "The distance–time graph of an object passes through the point (12&nbsp;s; 60&nbsp;m). A second object starts from the same place 8&nbsp;s later, at the same speed. Find the speed of the first object and the distance covered by the second by the moment t = 12&nbsp;s.",
       seDa: [`${t1} = 12&nbsp;s`, `${d1} = 60&nbsp;m`, "Δt = 8&nbsp;s"], si: ["the data are in SI units"],
@@ -489,12 +489,12 @@ T["1-6"] = {
       ex: "The distance grows by the same amount every second, so the points lie on a straight line." },
     { id: "q2", tip: "af", text: "The speed–time graph of uniform motion is a straight line parallel to the time axis.", c: true, ex: "True. The speed has the same value at every moment." },
     { id: "q3", tip: "af", text: "The scales on the two axes must always be the same.", c: false, ex: "False. The scales are chosen separately for each axis, from the largest values in the table." },
-    { id: "q4", tip: "comp", text: "The distance–time graph of an object passes through the point (4&nbsp;s; 20&nbsp;m). The speed of the object is ___ m/s.", num: true, c: [5], ex: "v = d : t = 20&nbsp;m : 4&nbsp;s = 5&nbsp;m/s." },
-    { id: "q5", tip: "comp", text: "The speed–time graph of an object is a straight line parallel to the time axis at 8&nbsp;m/s. In 5&nbsp;s it covers ___ m.", num: true, c: [40], ex: "d = v · t = 8&nbsp;m/s × 5&nbsp;s = 40&nbsp;m." },
+    { id: "q4", tip: "comp", text: "The distance–time graph of an object passes through the point (4&nbsp;s; 20&nbsp;m). The speed of the object is ___ m/s.", num: true, c: [5], ex: "𝓋 = d : t = 20&nbsp;m : 4&nbsp;s = 5&nbsp;m/s." },
+    { id: "q5", tip: "comp", text: "The speed–time graph of an object is a straight line parallel to the time axis at 8&nbsp;m/s. In 5&nbsp;s it covers ___ m.", num: true, c: [40], ex: "d = 𝓋 · t = 8&nbsp;m/s × 5&nbsp;s = 40&nbsp;m." },
     { id: "q6", tip: "unic", text: "What does the crossing point of the distance–time graphs of two objects mean, if they start from the same place and move in the same direction?",
       opt: ["the objects have the same speed", "the objects meet: at that moment they are in the same place", "the objects stop", "one of the objects turns back"], c: 1,
       ex: "At the crossing point both objects have covered the same distance at the same moment, so they are in the same place." },
-    { id: "q7", tip: "pot", text: "The cyclist has v = 5&nbsp;m/s. Match each moment with the distance read from the graph.",
+    { id: "q7", tip: "pot", text: "The cyclist has 𝓋 = 5&nbsp;m/s. Match each moment with the distance read from the graph.",
       st: ["t = 1.5&nbsp;s", "t = 3&nbsp;s", "t = 4.5&nbsp;s", "t = 5.5&nbsp;s"], dr: ["7.5&nbsp;m", "15&nbsp;m", "22.5&nbsp;m", "27.5&nbsp;m"], c: [0, 1, 2, 3] },
     { id: "q8", tip: "mult", text: "Tick the steps needed to draw the distance–time graph.",
       opt: ["we draw two perpendicular axes", "we choose a scale for each axis", "we plot the points from the table", "we join the points", "we measure the mass of the object"], c: [0, 1, 2, 3],
@@ -506,7 +506,7 @@ T["1-6"] = {
   probleme: [
     { id: "p1", nivel: 1, text: "A pedestrian walks uniformly at 2&nbsp;m/s. Fill in the table of distances for t = 0, 1, 2, 3 and 4&nbsp;s. What distance has he covered after 4&nbsp;s?",
       cer: [{ l: d, u: "m", v: 8 }],
-      indiciu: "d = v · t for each moment.",
+      indiciu: "d = 𝓋 · t for each moment.",
       rez: { seDa: [`${v} = 2&nbsp;m/s`], si: ["the data are in SI units"], pasi: ["t = 0; 1; 2; 3; 4&nbsp;s → d = 0; 2; 4; 6; 8&nbsp;m", `${d} = ${v} · ${t} = 2&nbsp;m/s × 4&nbsp;s = 8&nbsp;m`], r: `${d} = 8&nbsp;m` } },
     { id: "p2", nivel: 1, text: "The distance–time graph of a pedestrian passes through the point (3&nbsp;s; 6&nbsp;m). Find the speed of the pedestrian.",
       cer: [{ l: v, u: "m/s", v: 2 }],
@@ -555,7 +555,7 @@ P["c1-rezumat"] = {
     ["The path (trajectory)", "The line traced out by the body as it moves. The motion can be straight-line or curvilinear (for example, circular)."],
     [`Distance travelled ${d}`, "The length of the path. It is measured in metres."],
     ["Uniform motion", "The object covers equal distances in any equal time intervals. The speed is constant."],
-    [`Speed ${v}`, "The quantity that describes how fast an object moves: v = d : t. The SI unit is m/s; 1&nbsp;m/s = 3.6&nbsp;km/h."],
+    [`Speed ${v}`, "The quantity that describes how fast an object moves: 𝓋 = d : t. The SI unit is m/s; 1&nbsp;m/s = 3.6&nbsp;km/h."],
     [`Average speed ${vm}`, "The total distance travelled divided by the total time."],
     ["Distance–time graph", "In uniform motion it is a straight line; the steeper it is, the greater the speed. The speed–time graph is a straight line parallel to the time axis."]
   ],

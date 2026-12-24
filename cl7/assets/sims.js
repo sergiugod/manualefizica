@@ -244,7 +244,7 @@ S.arta = (c, tip, k) => {
     linie(x, 40, 150, 280, 40, or, 4); disc(x, 40, 150, 6, alb); disc(x, 280, 40, 6, alb);
   } else if (tip === "viteza") {
     for (let i = 0; i < 6; i++) disc(x, 50 + i * 44, 120, 6, ve);
-    cutieR(x, 250, 70, 50, 28, 6, or, null); text(x, "v = d : t", 50, 60, cy, "left", "italic 700 20px 'Times New Roman', serif");
+    cutieR(x, 250, 70, 50, 28, 6, or, null); text(x, "𝓋 = d : t", 50, 60, cy, "left", "italic 700 20px 'Times New Roman', serif");
   } else if (tip === "vitezalab") {
     x.strokeStyle = alb; x.lineWidth = 4; x.beginPath(); x.moveTo(40, 70); x.lineTo(280, 140); x.stroke(); disc(x, 70, 70, 10, or);
     x.strokeStyle = cy; x.lineWidth = 3; x.beginPath(); x.arc(250, 60, 22, 0, Math.PI * 2); x.stroke(); linie(x, 250, 60, 250, 44, cy, 3);
@@ -1062,7 +1062,7 @@ S.energie = (el) => {
     if (h > 0) { linie(x, X1, yp, X2, yp, C.muted, 3); linie(x, 380, yp, 380, Y0, C.muted, 1, true); text(x, "h = " + fmt(h, 0) + " m", 386, (yp + Y0) / 2 + 5, C.muted); }
     const lat = 16 + m * 4, bx = X1 + 20 + poz;
     cutieR(x, bx - lat / 2, yp - lat, lat, lat, 4, BRUN, null);
-    if (v > 0) { sageata(x, bx, yp - lat - 10, bx + 12 + v * 5, yp - lat - 10, C.sky, 3); text(x, "v", bx + 16 + v * 5, yp - lat - 6, C.sky); }
+    if (v > 0) { sageata(x, bx, yp - lat - 10, bx + 12 + v * 5, yp - lat - 10, C.sky, 3); text(x, "𝓋", bx + 16 + v * 5, yp - lat - 6, C.sky); }
     // barele: aceeași scară pentru toate trei
     const Y = 250, Kb = 200 / 750, bar = (bx2, val, col, et) => {
       x.fillStyle = col; x.fillRect(bx2, Y - val * Kb, 46, val * Kb);

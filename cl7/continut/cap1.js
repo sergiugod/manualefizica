@@ -5,7 +5,7 @@
 const T = window.MANUAL.teme, P = window.MANUAL.pagini, IX = window.IX, q = IX.q, fr = IX.fr;
 const [d, t, v, vm] = ["dp", "t", "v", "vm"].map((k) => q(k));
 const d1 = q("dp", "<i>d</i><sub>1</sub>"), d2 = q("dp", "<i>d</i><sub>2</sub>"), t1 = q("t", "<i>t</i><sub>1</sub>"), t2 = q("t", "<i>t</i><sub>2</sub>");
-const v1 = q("v", "<i>v</i><sub>1</sub>"), v2 = q("v", "<i>v</i><sub>2</sub>"), dtot = q("dp", "<i>d</i><sub>tot</sub>"), ttot = q("t", "<i>t</i><sub>tot</sub>");
+const v1 = q("v", "<span class='mi'>𝓋</span><sub>1</sub>"), v2 = q("v", "<span class='mi'>𝓋</span><sub>2</sub>"), dtot = q("dp", "<i>d</i><sub>tot</sub>"), ttot = q("t", "<i>t</i><sub>tot</sub>");
 
 /* ===================== 1.1 ===================== */
 T["1-1"] = {
@@ -353,7 +353,7 @@ T["1-4"] = {
     { t: "def", titlu: "Viteza", h: `<p>Mărimea fizică ce caracterizează rapiditatea mișcării mobilului se numește <b>viteză</b> și se notează ${v}.</p><p>În mișcarea uniformă viteza este egală cu raportul dintre distanța parcursă și intervalul de timp în care a fost parcursă. În mișcarea uniformă viteza este constantă.</p>` },
     { t: "fbox", titlu: "vitezei în mișcarea uniformă", f: `${v} = ${fr(d, t)}`, q: ["v", "dp", "t"],
       forme: { dp: `${d} = ${v} · ${t}`, t: `${t} = ${fr(d, v)}` },
-      nota: "Viteza arată ce distanță parcurge mobilul într-o unitate de timp. Relația d = v · t exprimă dependența distanței parcurse de timp." },
+      nota: "Viteza arată ce distanță parcurge mobilul într-o unitate de timp. Relația d = 𝓋 · t exprimă dependența distanței parcurse de timp." },
     { t: "def", titlu: "Unitatea vitezei", h: `<p>Unitatea vitezei în SI este <b>metrul pe secundă</b>: [${v}]<sub>SI</sub> = ${fr("m", "s")}.</p><p>1&nbsp;m/s este viteza mobilului care parcurge 1&nbsp;m în 1&nbsp;s. Se folosește și kilometrul pe oră: 1&nbsp;km/h = ${fr("1000&nbsp;m", "3600&nbsp;s")} = ${fr("1", "3,6")}&nbsp;m/s, iar 1&nbsp;m/s = 3,6&nbsp;km/h.</p>` },
     { t: "stop", q: "Un automobil merge cu viteza de 72&nbsp;km/h. Cât este viteza lui în m/s?",
       opt: ["7,2&nbsp;m/s", "20&nbsp;m/s", "36&nbsp;m/s", "259,2&nbsp;m/s"], c: 1,
@@ -397,7 +397,7 @@ T["1-4"] = {
     { t: "fig", id: "foto-curte", foto: "img/t14-curte.webp", alt: "Măsurarea vitezei în curte: distanța, timpul și calculul.", cap: "Măsurarea vitezei în curte: distanța, timpul și calculul. Imaginea nu este la scară. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
         { x: 50, y: 48, t: "Traseul", d: "Întinde ruleta și marchează startul și sosirea, la 20&nbsp;m distanță.", k: ["traseu"] },
-        { x: 57.5, y: 63, t: "Cronometrul", d: "Pornește-l la start și oprește-l la sosire. De exemplu, la mers: t = 16&nbsp;s, deci v = 20&nbsp;m : 16&nbsp;s = 1,25&nbsp;m/s = 4,5&nbsp;km/h.", k: ["crono"] },
+        { x: 57.5, y: 63, t: "Cronometrul", d: "Pornește-l la start și oprește-l la sosire. De exemplu, la mers: t = 16&nbsp;s, deci 𝓋 = 20&nbsp;m : 16&nbsp;s = 1,25&nbsp;m/s = 4,5&nbsp;km/h.", k: ["crono"] },
         { x: 25, y: 20, t: "Bicicleta", d: "Repetă măsurarea alergând și pe bicicletă. Pe același traseu, un timp mai mic înseamnă o viteză mai mare.", k: ["bici"] }
       ] },
     { t: "ret", titlu: "Reține", h: `<p>În <b>mișcarea uniformă</b> mobilul parcurge distanțe egale în intervale de timp egale, iar viteza este constantă: ${v} = ${fr(d, t)}, de unde ${d} = ${v} · ${t}.</p><p>Unitatea vitezei în SI este m/s; 1&nbsp;m/s = 3,6&nbsp;km/h.</p><p>În mișcarea neuniformă se folosește <b>viteza medie</b>: ${vm} = ${fr(dtot, ttot)}.</p>` },
@@ -414,10 +414,10 @@ T["1-4"] = {
     { id: "q5", tip: "comp", text: "10&nbsp;m/s = ___ km/h.", num: true, c: [36], ex: "Înmulțim cu 3,6: 10 × 3,6 = 36&nbsp;km/h." },
     { id: "q6", tip: "pot", text: "Potrivește fiecare mobil cu viteza lui aproximativă.",
       st: ["pietonul", "biciclistul", "automobilul pe autostradă", "avionul de pasageri"], dr: ["1,5&nbsp;m/s", "5&nbsp;m/s", "30&nbsp;m/s", "250&nbsp;m/s"], c: [0, 1, 2, 3] },
-    { id: "q7", tip: "comp", text: "Un pieton merge uniform cu 1,5&nbsp;m/s. În 2&nbsp;min el parcurge ___ m.", num: true, c: [180], ex: "d = v · t = 1,5&nbsp;m/s × 120&nbsp;s = 180&nbsp;m." },
+    { id: "q7", tip: "comp", text: "Un pieton merge uniform cu 1,5&nbsp;m/s. În 2&nbsp;min el parcurge ___ m.", num: true, c: [180], ex: "d = 𝓋 · t = 1,5&nbsp;m/s × 120&nbsp;s = 180&nbsp;m." },
     { id: "q8", tip: "unic", text: "Un automobil a mers 1&nbsp;h cu 60&nbsp;km/h și apoi 1&nbsp;h cu 80&nbsp;km/h. Care este viteza lui medie?",
       opt: ["60&nbsp;km/h", "70&nbsp;km/h", "80&nbsp;km/h", "140&nbsp;km/h"], c: 1,
-      ex: "d<sub>tot</sub> = 60&nbsp;km + 80&nbsp;km = 140&nbsp;km; t<sub>tot</sub> = 2&nbsp;h; v<sub>med</sub> = 140&nbsp;km : 2&nbsp;h = 70&nbsp;km/h." },
+      ex: "d<sub>tot</sub> = 60&nbsp;km + 80&nbsp;km = 140&nbsp;km; t<sub>tot</sub> = 2&nbsp;h; 𝓋<sub>med</sub> = 140&nbsp;km : 2&nbsp;h = 70&nbsp;km/h." },
     { id: "q9", tip: "mult", text: "Bifează mișcările care pot fi considerate aproximativ uniforme.",
       opt: ["avionul care zboară la înălțimea stabilită", "mingea care se oprește pe iarbă", "trenul pe o porțiune dreaptă, între gări", "mașina care frânează la semafor", "vârful acului de ceasornic"], c: [0, 2, 4],
       ex: "Mingea care se oprește și mașina care frânează își schimbă viteza, deci se mișcă neuniform." }
@@ -429,7 +429,7 @@ T["1-4"] = {
       rez: { seDa: [`${d} = 1,2&nbsp;km`, `${t} = 4&nbsp;min`], si: [`${d} = 1200&nbsp;m`, `${t} = 240&nbsp;s`], pasi: [`${v} = ${fr(d, t)} = ${fr("1200&nbsp;m", "240&nbsp;s")} = 5&nbsp;m/s`], r: `${v} = 5&nbsp;m/s` } },
     { id: "p2", nivel: 1, text: "Știind că viteza unui automobil este 25&nbsp;m/s, determină timpul în care el parcurge 60&nbsp;km. Exprimă rezultatul în secunde și în minute.",
       cer: [{ l: t, u: "s", v: 2400 }],
-      indiciu: "Din d = v · t rezultă t = d : v.",
+      indiciu: "Din d = 𝓋 · t rezultă t = d : 𝓋.",
       rez: { seDa: [`${v} = 25&nbsp;m/s`, `${d} = 60&nbsp;km`], si: [`${d} = 60&nbsp;000&nbsp;m`], pasi: [`${t} = ${fr(d, v)} = ${fr("60&nbsp;000&nbsp;m", "25&nbsp;m/s")} = 2400&nbsp;s = 40&nbsp;min`], r: `${t} = 2400&nbsp;s = 40&nbsp;min` } },
     { id: "p3", nivel: 2, text: "Un tren merge uniform cu viteza de 54&nbsp;km/h. Ce distanță parcurge în 10&nbsp;min?",
       cer: [{ l: d, u: "m", v: 9000 }],
@@ -454,9 +454,9 @@ T["1-4"] = {
 T["1-6"] = {
   intro: "Un tabel cu timpi și distanțe se citește greu. Un desen în care fiecare moment de timp are un punct arată dintr-o privire cum se mișcă corpul. Afli cum se construiește graficul distanței și cum se citesc din el distanța, timpul și viteza.",
   invata: [
-    { t: "p", h: "Un biciclist se mișcă uniform cu viteza de 5&nbsp;m/s. La momentul inițial el se află lângă corpul de referință. Distanța parcursă se calculează cu d = v · t: după 1&nbsp;s este 5&nbsp;m, după 2&nbsp;s este 10&nbsp;m și așa mai departe, până la 30&nbsp;m după 6&nbsp;s." },
+    { t: "p", h: "Un biciclist se mișcă uniform cu viteza de 5&nbsp;m/s. La momentul inițial el se află lângă corpul de referință. Distanța parcursă se calculează cu d = 𝓋 · t: după 1&nbsp;s este 5&nbsp;m, după 2&nbsp;s este 10&nbsp;m și așa mai departe, până la 30&nbsp;m după 6&nbsp;s." },
     { t: "p", h: "<b>Cum construim graficul.</b> Trasăm două axe perpendiculare, ca două rigle cu zeroul comun. Pe axa orizontală notăm timpul, pe axa verticală distanța. Alegem pentru fiecare axă o scară potrivită, după valoarea cea mai mare din tabel: aici 1&nbsp;cm pentru 1&nbsp;s și 1&nbsp;cm pentru 5&nbsp;m. Pentru fiecare pereche de valori din tabel desenăm un punct la intersecția celor două linii punctate." },
-    { t: "fig", id: "graficD", cap: "Graficul distanței parcurse de biciclist (v = 5 m/s). Folosește săgețile.", pasi: [
+    { t: "fig", id: "graficD", cap: "Graficul distanței parcurse de biciclist (𝓋 = 5 m/s). Folosește săgețile.", pasi: [
         { t: "Fiecare pereche din tabel (timp, distanță) dă un punct: (0; 0), (1&nbsp;s; 5&nbsp;m), …, (6&nbsp;s; 30&nbsp;m).", on: ["pct"], ascunde: ["dr", "A", "B"] },
         { t: "Toate punctele se află pe o dreaptă. <b>Graficul distanței în mișcarea uniformă este o linie dreaptă.</b>", on: ["pct", "dr"], ascunde: ["A", "B"] },
         { t: "Distanța la un moment dat: de la t = 4,5&nbsp;s urcăm până la grafic (punctul A) și citim pe axa distanței d = 22,5&nbsp;m.", on: ["pct", "dr", "A"], ascunde: ["B"] },
@@ -469,10 +469,10 @@ T["1-6"] = {
       indiciu: "Alege un moment de timp și compară distanțele celor două mobile." },
     { t: "sim", nume: "grafic" },
     { t: "p", h: "<b>Graficul vitezei.</b> În mișcarea uniformă viteza nu se schimbă. Dacă pe axa orizontală notăm timpul și pe cea verticală viteza, graficul este o linie dreaptă paralelă cu axa timpului." },
-    { t: "fig", id: "graficV", cap: "Graficul vitezei în mișcarea uniformă (v = 4 m/s). Apasă pe numere.",
+    { t: "fig", id: "graficV", cap: "Graficul vitezei în mișcarea uniformă (𝓋 = 4 m/s). Apasă pe numere.",
       pts: [
         { x: 85, y: 30, t: "Graficul vitezei", d: "Linia este paralelă cu axa timpului: la orice moment viteza este aceeași, 4&nbsp;m/s.", k: ["v"] },
-        { x: 50, y: 70, t: "Distanța parcursă", d: "Aria dreptunghiului de sub grafic este produsul v · t = 4&nbsp;m/s × 5&nbsp;s = 20&nbsp;m, adică distanța parcursă în 5&nbsp;s.", k: ["arie"] }
+        { x: 50, y: 70, t: "Distanța parcursă", d: "Aria dreptunghiului de sub grafic este produsul 𝓋 · t = 4&nbsp;m/s × 5&nbsp;s = 20&nbsp;m, adică distanța parcursă în 5&nbsp;s.", k: ["arie"] }
       ] },
     { t: "exemplu", enunt: "Graficul distanței unui mobil trece prin punctul (12&nbsp;s; 60&nbsp;m). Al doilea mobil pornește din același loc cu 8&nbsp;s mai târziu, cu aceeași viteză. Determină viteza primului mobil și distanța parcursă de al doilea până la momentul t = 12&nbsp;s.",
       seDa: [`${t1} = 12&nbsp;s`, `${d1} = 60&nbsp;m`, "Δt = 8&nbsp;s"], si: ["datele sunt în SI"],
@@ -489,12 +489,12 @@ T["1-6"] = {
       ex: "Distanța crește la fel în fiecare secundă, deci punctele se află pe o dreaptă." },
     { id: "q2", tip: "af", text: "Graficul vitezei în mișcarea uniformă este o dreaptă paralelă cu axa timpului.", c: true, ex: "Adevărat. Viteza are aceeași valoare la orice moment." },
     { id: "q3", tip: "af", text: "Scările pe cele două axe trebuie să fie întotdeauna aceleași.", c: false, ex: "Fals. Scările se aleg independent pentru fiecare axă, după valorile cele mai mari din tabel." },
-    { id: "q4", tip: "comp", text: "Graficul distanței unui mobil trece prin punctul (4&nbsp;s; 20&nbsp;m). Viteza mobilului este ___ m/s.", num: true, c: [5], ex: "v = d : t = 20&nbsp;m : 4&nbsp;s = 5&nbsp;m/s." },
-    { id: "q5", tip: "comp", text: "Graficul vitezei unui mobil este o dreaptă paralelă cu axa timpului, la 8&nbsp;m/s. În 5&nbsp;s el parcurge ___ m.", num: true, c: [40], ex: "d = v · t = 8&nbsp;m/s × 5&nbsp;s = 40&nbsp;m." },
+    { id: "q4", tip: "comp", text: "Graficul distanței unui mobil trece prin punctul (4&nbsp;s; 20&nbsp;m). Viteza mobilului este ___ m/s.", num: true, c: [5], ex: "𝓋 = d : t = 20&nbsp;m : 4&nbsp;s = 5&nbsp;m/s." },
+    { id: "q5", tip: "comp", text: "Graficul vitezei unui mobil este o dreaptă paralelă cu axa timpului, la 8&nbsp;m/s. În 5&nbsp;s el parcurge ___ m.", num: true, c: [40], ex: "d = 𝓋 · t = 8&nbsp;m/s × 5&nbsp;s = 40&nbsp;m." },
     { id: "q6", tip: "unic", text: "Ce înseamnă punctul de intersecție a graficelor distanței a două mobile care pornesc din același loc și merg în același sens?",
       opt: ["mobilele au aceeași viteză", "mobilele se întâlnesc: în acel moment sunt în același loc", "mobilele se opresc", "unul dintre mobile se întoarce"], c: 1,
       ex: "În punctul de intersecție ambele mobile au parcurs aceeași distanță în același moment, deci sunt în același loc." },
-    { id: "q7", tip: "pot", text: "Biciclistul are v = 5&nbsp;m/s. Potrivește fiecare moment cu distanța citită pe grafic.",
+    { id: "q7", tip: "pot", text: "Biciclistul are 𝓋 = 5&nbsp;m/s. Potrivește fiecare moment cu distanța citită pe grafic.",
       st: ["t = 1,5&nbsp;s", "t = 3&nbsp;s", "t = 4,5&nbsp;s", "t = 5,5&nbsp;s"], dr: ["7,5&nbsp;m", "15&nbsp;m", "22,5&nbsp;m", "27,5&nbsp;m"], c: [0, 1, 2, 3] },
     { id: "q8", tip: "mult", text: "Bifează pașii necesari pentru a construi graficul distanței.",
       opt: ["trasăm două axe perpendiculare", "alegem o scară pentru fiecare axă", "desenăm punctele din tabel", "unim punctele", "măsurăm masa mobilului"], c: [0, 1, 2, 3],
@@ -506,7 +506,7 @@ T["1-6"] = {
   probleme: [
     { id: "p1", nivel: 1, text: "Un pieton merge uniform cu 2&nbsp;m/s. Completează tabelul distanțelor pentru t = 0, 1, 2, 3 și 4&nbsp;s. Ce distanță a parcurs după 4&nbsp;s?",
       cer: [{ l: d, u: "m", v: 8 }],
-      indiciu: "d = v · t pentru fiecare moment.",
+      indiciu: "d = 𝓋 · t pentru fiecare moment.",
       rez: { seDa: [`${v} = 2&nbsp;m/s`], si: ["datele sunt în SI"], pasi: ["t = 0; 1; 2; 3; 4&nbsp;s → d = 0; 2; 4; 6; 8&nbsp;m", `${d} = ${v} · ${t} = 2&nbsp;m/s × 4&nbsp;s = 8&nbsp;m`], r: `${d} = 8&nbsp;m` } },
     { id: "p2", nivel: 1, text: "Graficul distanței unui pieton trece prin punctul (3&nbsp;s; 6&nbsp;m). Determină viteza pietonului.",
       cer: [{ l: v, u: "m/s", v: 2 }],
@@ -555,7 +555,7 @@ P["c1-rezumat"] = {
     ["Traiectoria", "Linia descrisă de corp în timpul mișcării. Mișcarea poate fi rectilinie sau curbilinie (de exemplu, circulară)."],
     [`Drumul parcurs ${d}`, "Lungimea traiectoriei. Se măsoară în metri."],
     ["Mișcarea uniformă", "Mobilul parcurge distanțe egale în orice intervale de timp egale. Viteza este constantă."],
-    [`Viteza ${v}`, "Mărimea care caracterizează rapiditatea mișcării: v = d : t. Unitatea în SI este m/s; 1&nbsp;m/s = 3,6&nbsp;km/h."],
+    [`Viteza ${v}`, "Mărimea care caracterizează rapiditatea mișcării: 𝓋 = d : t. Unitatea în SI este m/s; 1&nbsp;m/s = 3,6&nbsp;km/h."],
     [`Viteza medie ${vm}`, "Raportul dintre distanța totală parcursă și timpul total."],
     ["Graficul distanței", "În mișcarea uniformă este o dreaptă; cu cât e mai înclinată, cu atât viteza este mai mare. Graficul vitezei este o dreaptă paralelă cu axa timpului."]
   ],

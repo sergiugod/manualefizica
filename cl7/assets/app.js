@@ -1057,7 +1057,7 @@ function genereazaExersare4() {
   itemi.push({ id: id(), pct: 3, tip: "multiaf", text: EX.tAf, rand: amesteca(X.AF).slice(0, 3).map(([text, c]) => ({ text, c })) });
   const g10 = `10&nbsp;${un("N/kg")}`, rnd = (x) => Math.round(x * 1e6) / 1e6;
   const g = q("g"), m = q("m"), h = q("h"), t = q("t"), d = q("d"), v = q("v"), L = q("L"), Pu = q("Pu"), G = q("G"), Ec = q("Ec"), Ep = q("Ep"), Ft = q("Ft"), Ff = q("Ff");
-  const Lf = q("L", "<i>L</i><sub>f</sub>"), Lt = q("L", "<i>L</i><sub>t</sub>"), v2 = q("v", "<i>v</i><sub>2</sub>"), Ec2 = q("Ec", "<i>E</i><sub>c2</sub>");
+  const Lf = q("L", "<i>L</i><sub>f</sub>"), Lt = q("L", "<i>L</i><sub>t</sub>"), v2 = q("v", "<span class='mi'>𝓋</span><sub>2</sub>"), Ec2 = q("Ec", "<i>E</i><sub>c2</sub>");
   const G0 = () => {                                    // lucrul forței de tracțiune și al forței de frecare
     const F = alege([20, 40, 50, 80, 120, 150]), dv = alege([3, 5, 8, 12, 15, 20]), Lv = F * dv;
     return { text: X.lucru(alege(X.corpuri), U(F, "N"), U(dv, "m")),
@@ -1138,7 +1138,7 @@ function genereazaExersare1() {
   itemi.push({ id: id(), pct: 3, tip: "multiaf", text: EX.tAf, rand: amesteca(X.AF).slice(0, 3).map(([text, c]) => ({ text, c })) });
   const rnd = (x) => Math.round(x * 1e6) / 1e6;
   const d = q("dp"), t = q("t"), v = q("v"), vm = q("vm");
-  const d1 = q("dp", "<i>d</i><sub>1</sub>"), d2 = q("dp", "<i>d</i><sub>2</sub>"), t1 = q("t", "<i>t</i><sub>1</sub>"), t2 = q("t", "<i>t</i><sub>2</sub>"), v1 = q("v", "<i>v</i><sub>1</sub>"), v2 = q("v", "<i>v</i><sub>2</sub>");
+  const d1 = q("dp", "<i>d</i><sub>1</sub>"), d2 = q("dp", "<i>d</i><sub>2</sub>"), t1 = q("t", "<i>t</i><sub>1</sub>"), t2 = q("t", "<i>t</i><sub>2</sub>"), v1 = q("v", "<span class='mi'>𝓋</span><sub>1</sub>"), v2 = q("v", "<span class='mi'>𝓋</span><sub>2</sub>");
   const dt = q("dp", "<i>d</i><sub>tot</sub>"), tt = q("t", "<i>t</i><sub>tot</sub>");
   const G0 = () => {                                    // viteza din distanță și timp: d (km), t (min) → v
     const [dv, tv] = alege([[1.2, 4], [3, 10], [1.8, 6], [2.4, 8], [4.5, 15], [3.6, 12], [6, 20]]), vv = rnd(dv * 1000 / (tv * 60)), kv = rnd(vv * 3.6);

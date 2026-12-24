@@ -7,7 +7,7 @@ const T = window.MANUAL.teme, P = window.MANUAL.pagini, IX = window.IX, q = IX.q
 const [L, F, d, t, v, Pu, Ec, Ep, E, G, m, g, h, Ft, Ff] = ["L", "F", "d", "t", "v", "Pu", "Ec", "Ep", "E", "G", "m", "g", "h", "Ft", "Ff"].map((k) => q(k));
 const L1 = q("L", "<i>L</i><sub>1</sub>"), L2 = q("L", "<i>L</i><sub>2</sub>"), Lt = q("L", "<i>L</i><sub>t</sub>"), Lf = q("L", "<i>L</i><sub>f</sub>"), LG = q("L", "<i>L</i><sub>G</sub>");
 const P1 = q("Pu", "<i>P</i><sub>1</sub>"), P2 = q("Pu", "<i>P</i><sub>2</sub>");
-const h0 = q("h", "<i>h</i><sub>0</sub>"), h1 = q("h", "<i>h</i><sub>1</sub>"), v1 = q("v", "<i>v</i><sub>1</sub>"), v0 = q("v", "<i>v</i><sub>0</sub>");
+const h0 = q("h", "<i>h</i><sub>0</sub>"), h1 = q("h", "<i>h</i><sub>1</sub>"), v1 = q("v", "<span class='mi'>𝓋</span><sub>1</sub>"), v0 = q("v", "<span class='mi'>𝓋</span><sub>0</sub>");
 const Ec1 = q("Ec", "<i>E</i><sub>c1</sub>"), Ep1 = q("Ep", "<i>E</i><sub>p1</sub>"), Ec2 = q("Ec", "<i>E</i><sub>c2</sub>"), Ep2 = q("Ep", "<i>E</i><sub>p2</sub>");
 const g10 = `${g} = 10&nbsp;N/kg`;
 const v2 = `${v}<sup>2</sup>`;
@@ -155,7 +155,7 @@ T["4-2"] = {
       st: ["mechanical work", "mechanical power", "time", "speed"], dr: ["J", "W", "s", "m/s"], c: [0, 1, 2, 3] },
     { id: "q8", tip: "mult", text: "Tick the correct statements.",
       opt: ["for the same power, a greater traction force means a smaller speed", "going uphill, the driver reduces speed to increase the traction force", "power is measured in joules", "1&nbsp;hp ≈ 736&nbsp;W", "power does not depend on time"], c: [0, 1, 3],
-      ex: "P = F · v: for the same power, force and speed are inversely proportional. Power is measured in watts and depends on the time in which the work is done." },
+      ex: "P = F · 𝓋: for the same power, force and speed are inversely proportional. Power is measured in watts and depends on the time in which the work is done." },
     { id: "q9", tip: "comp", text: "An engine of 1&nbsp;kW runs for 10&nbsp;min. The work done is ___ kJ", num: true, c: [600], ex: "L = P · t = 1000&nbsp;W × 600&nbsp;s = 600&nbsp;000&nbsp;J = 600&nbsp;kJ." }
   ],
   probleme: [
@@ -177,7 +177,7 @@ T["4-2"] = {
       rez: { seDa: [`${m} = 12&nbsp;kg`, `${h} = 10&nbsp;m`, `${t} = 15&nbsp;s`, g10], si: ["the data are in SI"], pasi: [`${G} = ${m} · ${g} = 12&nbsp;kg × 10&nbsp;N/kg = 120&nbsp;N`, `${L} = ${G} · ${h} = 120&nbsp;N × 10&nbsp;m = 1200&nbsp;J`, `${Pu} = ${fr(L, t)} = ${fr("1200&nbsp;J", "15&nbsp;s")} = 80&nbsp;W`], r: `${L} = 1200&nbsp;J; ${Pu} = 80&nbsp;W` } },
     { id: "p5", nivel: 2, text: "A car moves uniformly at 90&nbsp;km/h, and the engine develops a power of 60&nbsp;kW. Find the traction force of the engine.",
       cer: [{ l: F, u: "N", v: 2400 }],
-      indiciu: "Convert the speed to m/s and use P = F · v.",
+      indiciu: "Convert the speed to m/s and use P = F · 𝓋.",
       rez: { seDa: [`${v} = 90&nbsp;km/h`, `${Pu} = 60&nbsp;kW`], si: [`${v} = 25&nbsp;m/s`, `${Pu} = 60&nbsp;000&nbsp;W`], pasi: [`${F} = ${fr(Pu, v)}; &nbsp; ${F} = ${fr("60&nbsp;000&nbsp;W", "25&nbsp;m/s")} = 2400&nbsp;N`], r: `${F} = 2400&nbsp;N` } },
     { id: "p6", nivel: 3, text: "A crane evenly lifts a 600&nbsp;kg beam to a height of 18&nbsp;m in 45&nbsp;s. Another crane lifts the same beam to the same height in 1&nbsp;min 30&nbsp;s. Find the powers of the cranes and how many times more powerful the first one is. (g = 10&nbsp;N/kg)",
       cer: [{ l: P1, u: "W", v: 2400 }, { l: P2, u: "W", v: 1200 }, { l: `${fr(P1, P2)}`, u: "", v: 2 }],
@@ -237,7 +237,7 @@ T["4-3"] = {
   intrebari: [
     { id: "q1", tip: "unic", text: "What is the energy that a body has because of its motion called?",
       opt: ["potential energy", "kinetic energy", "mechanical power", "mechanical work"], c: 1, ex: "The energy of motion is called kinetic energy." },
-    { id: "q2", tip: "af", text: "The kinetic energy of a body depends on its mass and its speed.", c: true, ex: "True: E<sub>c</sub> = m · v² : 2." },
+    { id: "q2", tip: "af", text: "The kinetic energy of a body depends on its mass and its speed.", c: true, ex: "True: E<sub>c</sub> = m · 𝓋² : 2." },
     { id: "q3", tip: "af", text: "A book lying motionless on a shelf has kinetic energy.", c: false, ex: "False. The book does not move, so its kinetic energy is zero. It has potential energy relative to the floor." },
     { id: "q4", tip: "unic", text: "The speed of a body has doubled. How has its kinetic energy changed?",
       opt: ["it doubled", "it increased 4 times", "it stayed the same", "it decreased 2 times"], c: 1, ex: "The speed is squared in the formula: 2² = 4." },
@@ -271,11 +271,11 @@ T["4-3"] = {
       rez: { seDa: [`${m} = 40&nbsp;g`, `${Ep} = 30&nbsp;J`, g10], si: [`${m} = 0.04&nbsp;kg`], pasi: [`${h} = ${fr(Ep, `${m} · ${g}`)} = ${fr("30&nbsp;J", "0.04&nbsp;kg × 10&nbsp;N/kg")} = 75&nbsp;m`], r: `${h} = 75&nbsp;m` } },
     { id: "p5", nivel: 2, text: "The kinetic energy of a car travelling at 72&nbsp;km/h is 240&nbsp;kJ. Find the mass of the car.",
       cer: [{ l: m, u: "kg", v: 1200 }],
-      indiciu: "Express the mass from the formula for kinetic energy: m = 2 · E<sub>c</sub> : v².",
+      indiciu: "Express the mass from the formula for kinetic energy: m = 2 · E<sub>c</sub> : 𝓋².",
       rez: { seDa: [`${Ec} = 240&nbsp;kJ`, `${v} = 72&nbsp;km/h`], si: [`${Ec} = 240&nbsp;000&nbsp;J`, `${v} = 20&nbsp;m/s`], pasi: [`${m} = ${fr(`2 · ${Ec}`, v2)} = ${fr("2 × 240&nbsp;000&nbsp;J", "(20&nbsp;m/s)²")} = ${fr("480&nbsp;000", "400")}&nbsp;kg = 1200&nbsp;kg`], r: `${m} = 1200&nbsp;kg` } },
     { id: "p6", nivel: 3, text: "A pupil with a mass of 50&nbsp;kg climbs a rope evenly at 0.4&nbsp;m/s for 12&nbsp;s. Find the kinetic energy of the pupil and by how much the potential energy of the pupil–Earth system increased. (g = 10&nbsp;N/kg)",
       cer: [{ l: Ec, u: "J", v: 4 }, { l: `Δ${Ep}`, u: "J", v: 2400 }],
-      indiciu: "The height climbed is h = v · t. The kinetic energy stays the same, because the speed is constant.",
+      indiciu: "The height climbed is h = 𝓋 · t. The kinetic energy stays the same, because the speed is constant.",
       rez: { seDa: [`${m} = 50&nbsp;kg`, `${v} = 0.4&nbsp;m/s`, `${t} = 12&nbsp;s`, g10], si: ["the data are in SI"],
         pasi: [`${Ec} = ${fr(`${m} · ${v2}`, "2")} = ${fr("50&nbsp;kg × (0.4&nbsp;m/s)²", "2")} = 4&nbsp;J`, `${h} = ${v} · ${t} = 0.4&nbsp;m/s × 12&nbsp;s = 4.8&nbsp;m`, `Δ${Ep} = ${m} · ${g} · ${h} = 50&nbsp;kg × 10&nbsp;N/kg × 4.8&nbsp;m = 2400&nbsp;J`],
         r: `${Ec} = 4&nbsp;J; Δ${Ep} = 2.4&nbsp;kJ` } }
@@ -335,7 +335,7 @@ T["4-4"] = {
       opt: ["water falls in a waterfall", "a ball thrown upward is rising", "a sledge slides down a hill", "an arrow shot upward is rising", "an apple falls from a tree"], c: [0, 2, 4],
       ex: "Potential energy decreases and kinetic energy increases when the body comes down. When the body goes up, the reverse transformation takes place." },
     { id: "q6", tip: "comp", text: "The mechanical energy of a body is 50&nbsp;J and its potential energy is 20&nbsp;J. E<sub>c</sub> = ___ J", num: true, c: [30], ex: "E<sub>c</sub> = E − E<sub>p</sub> = 50&nbsp;J − 20&nbsp;J = 30&nbsp;J." },
-    { id: "q7", tip: "comp", text: "A body falls freely, without friction, from a height of 5&nbsp;m. Its speed at the ground is ___ m/s (g = 10&nbsp;N/kg)", num: true, c: [10], ex: "v = √(2 · g · h) = √(2 × 10 × 5) = √100 = 10&nbsp;m/s." },
+    { id: "q7", tip: "comp", text: "A body falls freely, without friction, from a height of 5&nbsp;m. Its speed at the ground is ___ m/s (g = 10&nbsp;N/kg)", num: true, c: [10], ex: "𝓋 = √(2 · g · h) = √(2 × 10 × 5) = √100 = 10&nbsp;m/s." },
     { id: "q8", tip: "pot", text: "Match each position with the energies of the body.",
       st: ["the swing at its highest point", "the swing at its lowest point", "the ball at the moment it is thrown upward", "the ball at the top of its path"], dr: ["E<sub>p</sub> maximum, E<sub>c</sub> zero", "E<sub>c</sub> maximum, E<sub>p</sub> minimum"], c: [0, 1, 1, 0] },
     { id: "q9", tip: "unic", text: "A body falls without friction from a height of 2.4&nbsp;m. At what height is its kinetic energy 3 times greater than its potential energy?",
@@ -353,11 +353,11 @@ T["4-4"] = {
       rez: { seDa: [`${Ep} = 30&nbsp;J`, `${Ec} = 50&nbsp;J`], si: ["the data are in SI"], pasi: [`${E} = ${Ec} + ${Ep} = 50&nbsp;J + 30&nbsp;J = 80&nbsp;J`, `At the ground ${Ep} = 0, so ${Ec} = ${E} = 80&nbsp;J`], r: `${E} = 80&nbsp;J; ${Ec} = 80&nbsp;J` } },
     { id: "p3", nivel: 2, text: "An apple falls from a tree from a height of 1.25&nbsp;m. At what speed does the apple reach the ground? Air resistance is neglected. (g = 10&nbsp;N/kg)",
       cer: [{ l: v, u: "m/s", v: 5 }],
-      indiciu: "Use v = √(2 · g · h).",
+      indiciu: "Use 𝓋 = √(2 · g · h).",
       rez: { seDa: [`${h} = 1.25&nbsp;m`, g10], si: ["the data are in SI"], pasi: [`${m} · ${g} · ${h} = ${fr(`${m} · ${v2}`, "2")}, so ${v} = ${rad(`2 · ${g} · ${h}`)}`, `${v} = ${rad("2 × 10 × 1.25")}&nbsp;m/s = ${rad("25")}&nbsp;m/s = 5&nbsp;m/s`], r: `${v} = 5&nbsp;m/s` } },
     { id: "p4", nivel: 2, text: "A ball is thrown vertically upward at 12&nbsp;m/s. To what height does it rise if air resistance is neglected? (g = 10&nbsp;N/kg)",
       cer: [{ l: h, u: "m", v: 7.2 }],
-      indiciu: "The kinetic energy at the bottom becomes potential energy at the top: h = v² : (2 · g).",
+      indiciu: "The kinetic energy at the bottom becomes potential energy at the top: h = 𝓋² : (2 · g).",
       rez: { seDa: [`${v} = 12&nbsp;m/s`, g10], si: ["the data are in SI"], pasi: [`${fr(`${m} · ${v2}`, "2")} = ${m} · ${g} · ${h}, so ${h} = ${fr(v2, `2 · ${g}`)}`, `${h} = ${fr("(12&nbsp;m/s)²", "2 × 10&nbsp;N/kg")} = ${fr("144", "20")}&nbsp;m = 7.2&nbsp;m`], r: `${h} = 7.2&nbsp;m` } },
     { id: "p5", nivel: 2, text: "An arrow with a mass of 50&nbsp;g is shot vertically upward at 30&nbsp;m/s. Find its kinetic energy at launch, its potential energy at the highest point and its maximum height. Air resistance is neglected. (g = 10&nbsp;N/kg)",
       cer: [{ l: Ec, u: "J", v: 22.5 }, { l: Ep, u: "J", v: 22.5 }, { l: h, u: "m", v: 45 }],
@@ -382,10 +382,10 @@ P["c4-rezumat"] = {
     [`Mechanical work ${L}`, "The product of a constant force and the distance travelled by the body in its direction: L = F · d. It is measured in joules: 1&nbsp;J = 1&nbsp;N · m."],
     ["Sign of the work", "Positive when the force points in the direction of motion, zero when the force is perpendicular to the motion or the body stays in place, negative when the force is opposite to the motion."],
     [`Mechanical power ${Pu}`, "The ratio of the mechanical work to the time in which it was done: P = L : t. It is measured in watts: 1&nbsp;W = 1&nbsp;J/s."],
-    ["Power and speed", "In uniform motion P = F · v. For the same power, the traction force and the speed are inversely proportional."],
+    ["Power and speed", "In uniform motion P = F · 𝓋. For the same power, the traction force and the speed are inversely proportional."],
     ["Kilowatt-hour", "A practical unit of work and energy: 1&nbsp;kW · h = 3.6&nbsp;MJ."],
     ["Mechanical energy", "The ability of a body to do mechanical work. It is measured in joules. E = E<sub>c</sub> + E<sub>p</sub>."],
-    [`Kinetic energy ${Ec}`, "The energy of motion: E<sub>c</sub> = m · v² : 2. It grows with the mass and, above all, with the speed."],
+    [`Kinetic energy ${Ec}`, "The energy of motion: E<sub>c</sub> = m · 𝓋² : 2. It grows with the mass and, above all, with the speed."],
     [`Potential energy ${Ep}`, "The energy of position of the body–Earth system: E<sub>p</sub> = m · g · h."],
     ["Energy transformation", "Coming down, potential energy turns into kinetic energy; going up, kinetic energy turns into potential energy."],
     ["Law of conservation of mechanical energy", "In an isolated system without friction, mechanical energy stays constant: E<sub>c</sub> + E<sub>p</sub> = const."]
@@ -404,7 +404,7 @@ P["c4-rezumat"] = {
     "I can explain when a force does mechanical work and I can calculate the work.",
     "I can tell whether the work of a force is positive, zero or negative.",
     "I can calculate mechanical power and compare the powers of two machines.",
-    "I can use the relation P = F · v in uniform motion.",
+    "I can use the relation P = F · 𝓋 in uniform motion.",
     "I can calculate the kinetic and the potential energy of a body.",
     "I can describe transformations of mechanical energy in examples from everyday life.",
     "I can apply the law of conservation of mechanical energy to falling and thrown bodies."

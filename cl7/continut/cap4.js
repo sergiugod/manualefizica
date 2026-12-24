@@ -7,7 +7,7 @@ const T = window.MANUAL.teme, P = window.MANUAL.pagini, IX = window.IX, q = IX.q
 const [L, F, d, t, v, Pu, Ec, Ep, E, G, m, g, h, Ft, Ff] = ["L", "F", "d", "t", "v", "Pu", "Ec", "Ep", "E", "G", "m", "g", "h", "Ft", "Ff"].map((k) => q(k));
 const L1 = q("L", "<i>L</i><sub>1</sub>"), L2 = q("L", "<i>L</i><sub>2</sub>"), Lt = q("L", "<i>L</i><sub>t</sub>"), Lf = q("L", "<i>L</i><sub>f</sub>"), LG = q("L", "<i>L</i><sub>G</sub>");
 const P1 = q("Pu", "<i>P</i><sub>1</sub>"), P2 = q("Pu", "<i>P</i><sub>2</sub>");
-const h0 = q("h", "<i>h</i><sub>0</sub>"), h1 = q("h", "<i>h</i><sub>1</sub>"), v1 = q("v", "<i>v</i><sub>1</sub>"), v0 = q("v", "<i>v</i><sub>0</sub>");
+const h0 = q("h", "<i>h</i><sub>0</sub>"), h1 = q("h", "<i>h</i><sub>1</sub>"), v1 = q("v", "<span class='mi'>𝓋</span><sub>1</sub>"), v0 = q("v", "<span class='mi'>𝓋</span><sub>0</sub>");
 const Ec1 = q("Ec", "<i>E</i><sub>c1</sub>"), Ep1 = q("Ep", "<i>E</i><sub>p1</sub>"), Ec2 = q("Ec", "<i>E</i><sub>c2</sub>"), Ep2 = q("Ep", "<i>E</i><sub>p2</sub>");
 const g10 = `${g} = 10&nbsp;N/kg`;
 const v2 = `${v}<sup>2</sup>`;
@@ -155,7 +155,7 @@ T["4-2"] = {
       st: ["lucrul mecanic", "puterea mecanică", "timpul", "viteza"], dr: ["J", "W", "s", "m/s"], c: [0, 1, 2, 3] },
     { id: "q8", tip: "mult", text: "Bifează afirmațiile corecte.",
       opt: ["la aceeași putere, o forță de tracțiune mai mare înseamnă o viteză mai mică", "la urcuș șoferul micșorează viteza ca să mărească forța de tracțiune", "puterea se măsoară în jouli", "1&nbsp;CP ≈ 736&nbsp;W", "puterea nu depinde de timp"], c: [0, 1, 3],
-      ex: "P = F · v: la aceeași putere forța și viteza sunt invers proporționale. Puterea se măsoară în wați și depinde de timpul în care se efectuează lucrul." },
+      ex: "P = F · 𝓋: la aceeași putere forța și viteza sunt invers proporționale. Puterea se măsoară în wați și depinde de timpul în care se efectuează lucrul." },
     { id: "q9", tip: "comp", text: "Un motor de 1&nbsp;kW funcționează 10&nbsp;min. Lucrul efectuat este ___ kJ", num: true, c: [600], ex: "L = P · t = 1000&nbsp;W × 600&nbsp;s = 600&nbsp;000&nbsp;J = 600&nbsp;kJ." }
   ],
   probleme: [
@@ -177,7 +177,7 @@ T["4-2"] = {
       rez: { seDa: [`${m} = 12&nbsp;kg`, `${h} = 10&nbsp;m`, `${t} = 15&nbsp;s`, g10], si: ["datele sunt în SI"], pasi: [`${G} = ${m} · ${g} = 12&nbsp;kg × 10&nbsp;N/kg = 120&nbsp;N`, `${L} = ${G} · ${h} = 120&nbsp;N × 10&nbsp;m = 1200&nbsp;J`, `${Pu} = ${fr(L, t)} = ${fr("1200&nbsp;J", "15&nbsp;s")} = 80&nbsp;W`], r: `${L} = 1200&nbsp;J; ${Pu} = 80&nbsp;W` } },
     { id: "p5", nivel: 2, text: "Un autoturism se deplasează uniform cu viteza de 90&nbsp;km/h, iar motorul dezvoltă puterea de 60&nbsp;kW. Determină forța de tracțiune a motorului.",
       cer: [{ l: F, u: "N", v: 2400 }],
-      indiciu: "Transformă viteza în m/s și folosește P = F · v.",
+      indiciu: "Transformă viteza în m/s și folosește P = F · 𝓋.",
       rez: { seDa: [`${v} = 90&nbsp;km/h`, `${Pu} = 60&nbsp;kW`], si: [`${v} = 25&nbsp;m/s`, `${Pu} = 60&nbsp;000&nbsp;W`], pasi: [`${F} = ${fr(Pu, v)}; &nbsp; ${F} = ${fr("60&nbsp;000&nbsp;W", "25&nbsp;m/s")} = 2400&nbsp;N`], r: `${F} = 2400&nbsp;N` } },
     { id: "p6", nivel: 3, text: "O macara ridică uniform o grindă de 600&nbsp;kg la înălțimea de 18&nbsp;m în 45&nbsp;s. Altă macara ridică aceeași grindă la aceeași înălțime în 1&nbsp;min 30&nbsp;s. Determină puterile macaralelor și de câte ori prima este mai puternică. (g = 10&nbsp;N/kg)",
       cer: [{ l: P1, u: "W", v: 2400 }, { l: P2, u: "W", v: 1200 }, { l: `${fr(P1, P2)}`, u: "", v: 2 }],
@@ -237,7 +237,7 @@ T["4-3"] = {
   intrebari: [
     { id: "q1", tip: "unic", text: "Cum se numește energia pe care o are un corp datorită mișcării sale?",
       opt: ["energie potențială", "energie cinetică", "putere mecanică", "lucru mecanic"], c: 1, ex: "Energia de mișcare se numește energie cinetică." },
-    { id: "q2", tip: "af", text: "Energia cinetică a unui corp depinde de masa și de viteza lui.", c: true, ex: "Adevărat: E<sub>c</sub> = m · v² : 2." },
+    { id: "q2", tip: "af", text: "Energia cinetică a unui corp depinde de masa și de viteza lui.", c: true, ex: "Adevărat: E<sub>c</sub> = m · 𝓋² : 2." },
     { id: "q3", tip: "af", text: "O carte care stă nemișcată pe raft are energie cinetică.", c: false, ex: "Fals. Cartea nu se mișcă, deci energia ei cinetică este zero. Ea are energie potențială față de podea." },
     { id: "q4", tip: "unic", text: "Viteza unui corp s-a dublat. Cum s-a schimbat energia lui cinetică?",
       opt: ["s-a dublat", "a crescut de 4 ori", "a rămas aceeași", "a scăzut de 2 ori"], c: 1, ex: "Viteza este la pătrat în formulă: 2² = 4." },
@@ -271,11 +271,11 @@ T["4-3"] = {
       rez: { seDa: [`${m} = 40&nbsp;g`, `${Ep} = 30&nbsp;J`, g10], si: [`${m} = 0,04&nbsp;kg`], pasi: [`${h} = ${fr(Ep, `${m} · ${g}`)} = ${fr("30&nbsp;J", "0,04&nbsp;kg × 10&nbsp;N/kg")} = 75&nbsp;m`], r: `${h} = 75&nbsp;m` } },
     { id: "p5", nivel: 2, text: "Energia cinetică a unui autoturism care merge cu 72&nbsp;km/h este 240&nbsp;kJ. Determină masa autoturismului.",
       cer: [{ l: m, u: "kg", v: 1200 }],
-      indiciu: "Exprimă masa din formula energiei cinetice: m = 2 · E<sub>c</sub> : v².",
+      indiciu: "Exprimă masa din formula energiei cinetice: m = 2 · E<sub>c</sub> : 𝓋².",
       rez: { seDa: [`${Ec} = 240&nbsp;kJ`, `${v} = 72&nbsp;km/h`], si: [`${Ec} = 240&nbsp;000&nbsp;J`, `${v} = 20&nbsp;m/s`], pasi: [`${m} = ${fr(`2 · ${Ec}`, v2)} = ${fr("2 × 240&nbsp;000&nbsp;J", "(20&nbsp;m/s)²")} = ${fr("480&nbsp;000", "400")}&nbsp;kg = 1200&nbsp;kg`], r: `${m} = 1200&nbsp;kg` } },
     { id: "p6", nivel: 3, text: "Un elev cu masa de 50&nbsp;kg se cațără uniform pe o frânghie cu viteza de 0,4&nbsp;m/s timp de 12&nbsp;s. Determină energia cinetică a elevului și cu cât a crescut energia potențială a sistemului elev–Pământ. (g = 10&nbsp;N/kg)",
       cer: [{ l: Ec, u: "J", v: 4 }, { l: `Δ${Ep}`, u: "J", v: 2400 }],
-      indiciu: "Înălțimea urcată este h = v · t. Energia cinetică rămâne aceeași, pentru că viteza este constantă.",
+      indiciu: "Înălțimea urcată este h = 𝓋 · t. Energia cinetică rămâne aceeași, pentru că viteza este constantă.",
       rez: { seDa: [`${m} = 50&nbsp;kg`, `${v} = 0,4&nbsp;m/s`, `${t} = 12&nbsp;s`, g10], si: ["datele sunt în SI"],
         pasi: [`${Ec} = ${fr(`${m} · ${v2}`, "2")} = ${fr("50&nbsp;kg × (0,4&nbsp;m/s)²", "2")} = 4&nbsp;J`, `${h} = ${v} · ${t} = 0,4&nbsp;m/s × 12&nbsp;s = 4,8&nbsp;m`, `Δ${Ep} = ${m} · ${g} · ${h} = 50&nbsp;kg × 10&nbsp;N/kg × 4,8&nbsp;m = 2400&nbsp;J`],
         r: `${Ec} = 4&nbsp;J; Δ${Ep} = 2,4&nbsp;kJ` } }
@@ -335,7 +335,7 @@ T["4-4"] = {
       opt: ["apa cade într-o cascadă", "mingea aruncată în sus urcă", "sania coboară de pe deal", "săgeata lansată în sus urcă", "mărul cade din copac"], c: [0, 2, 4],
       ex: "Energia potențială scade și energia cinetică crește când corpul coboară. Când corpul urcă, are loc transformarea inversă." },
     { id: "q6", tip: "comp", text: "Energia mecanică a unui corp este 50&nbsp;J, iar energia lui potențială este 20&nbsp;J. E<sub>c</sub> = ___ J", num: true, c: [30], ex: "E<sub>c</sub> = E − E<sub>p</sub> = 50&nbsp;J − 20&nbsp;J = 30&nbsp;J." },
-    { id: "q7", tip: "comp", text: "Un corp cade liber, fără frecare, de la înălțimea de 5&nbsp;m. Viteza lui la sol este ___ m/s (g = 10&nbsp;N/kg)", num: true, c: [10], ex: "v = √(2 · g · h) = √(2 × 10 × 5) = √100 = 10&nbsp;m/s." },
+    { id: "q7", tip: "comp", text: "Un corp cade liber, fără frecare, de la înălțimea de 5&nbsp;m. Viteza lui la sol este ___ m/s (g = 10&nbsp;N/kg)", num: true, c: [10], ex: "𝓋 = √(2 · g · h) = √(2 × 10 × 5) = √100 = 10&nbsp;m/s." },
     { id: "q8", tip: "pot", text: "Potrivește fiecare poziție cu energiile corpului.",
       st: ["leagănul în punctul cel mai înalt", "leagănul în punctul cel mai de jos", "mingea în momentul aruncării în sus", "mingea în vârful traiectoriei"], dr: ["E<sub>p</sub> maximă, E<sub>c</sub> zero", "E<sub>c</sub> maximă, E<sub>p</sub> minimă"], c: [0, 1, 1, 0] },
     { id: "q9", tip: "unic", text: "Un corp cade fără frecare de la înălțimea de 2,4&nbsp;m. La ce înălțime energia lui cinetică este de 3 ori mai mare decât cea potențială?",
@@ -353,11 +353,11 @@ T["4-4"] = {
       rez: { seDa: [`${Ep} = 30&nbsp;J`, `${Ec} = 50&nbsp;J`], si: ["datele sunt în SI"], pasi: [`${E} = ${Ec} + ${Ep} = 50&nbsp;J + 30&nbsp;J = 80&nbsp;J`, `La sol ${Ep} = 0, deci ${Ec} = ${E} = 80&nbsp;J`], r: `${E} = 80&nbsp;J; ${Ec} = 80&nbsp;J` } },
     { id: "p3", nivel: 2, text: "Un măr cade din copac de la înălțimea de 1,25&nbsp;m. Cu ce viteză atinge mărul solul? Rezistența aerului se neglijează. (g = 10&nbsp;N/kg)",
       cer: [{ l: v, u: "m/s", v: 5 }],
-      indiciu: "Folosește v = √(2 · g · h).",
+      indiciu: "Folosește 𝓋 = √(2 · g · h).",
       rez: { seDa: [`${h} = 1,25&nbsp;m`, g10], si: ["datele sunt în SI"], pasi: [`${m} · ${g} · ${h} = ${fr(`${m} · ${v2}`, "2")}, deci ${v} = ${rad(`2 · ${g} · ${h}`)}`, `${v} = ${rad("2 × 10 × 1,25")}&nbsp;m/s = ${rad("25")}&nbsp;m/s = 5&nbsp;m/s`], r: `${v} = 5&nbsp;m/s` } },
     { id: "p4", nivel: 2, text: "O minge este aruncată vertical în sus cu viteza de 12&nbsp;m/s. Până la ce înălțime urcă, dacă rezistența aerului se neglijează? (g = 10&nbsp;N/kg)",
       cer: [{ l: h, u: "m", v: 7.2 }],
-      indiciu: "Energia cinetică de jos devine energie potențială sus: h = v² : (2 · g).",
+      indiciu: "Energia cinetică de jos devine energie potențială sus: h = 𝓋² : (2 · g).",
       rez: { seDa: [`${v} = 12&nbsp;m/s`, g10], si: ["datele sunt în SI"], pasi: [`${fr(`${m} · ${v2}`, "2")} = ${m} · ${g} · ${h}, deci ${h} = ${fr(v2, `2 · ${g}`)}`, `${h} = ${fr("(12&nbsp;m/s)²", "2 × 10&nbsp;N/kg")} = ${fr("144", "20")}&nbsp;m = 7,2&nbsp;m`], r: `${h} = 7,2&nbsp;m` } },
     { id: "p5", nivel: 2, text: "O săgeată cu masa de 50&nbsp;g este lansată vertical în sus cu viteza de 30&nbsp;m/s. Determină energia ei cinetică la lansare, energia potențială în punctul cel mai înalt și înălțimea maximă. Rezistența aerului se neglijează. (g = 10&nbsp;N/kg)",
       cer: [{ l: Ec, u: "J", v: 22.5 }, { l: Ep, u: "J", v: 22.5 }, { l: h, u: "m", v: 45 }],
@@ -382,10 +382,10 @@ P["c4-rezumat"] = {
     [`Lucrul mecanic ${L}`, "Produsul dintre forța constantă și distanța parcursă de corp pe direcția și în sensul ei: L = F · d. Se măsoară în jouli: 1&nbsp;J = 1&nbsp;N · m."],
     ["Semnul lucrului", "Pozitiv când forța are sensul mișcării, nul când forța este perpendiculară pe mișcare sau corpul stă pe loc, negativ când forța este opusă mișcării."],
     [`Puterea mecanică ${Pu}`, "Raportul dintre lucrul mecanic și timpul în care a fost efectuat: P = L : t. Se măsoară în wați: 1&nbsp;W = 1&nbsp;J/s."],
-    ["Puterea și viteza", "La mișcarea uniformă P = F · v. La aceeași putere, forța de tracțiune și viteza sunt invers proporționale."],
+    ["Puterea și viteza", "La mișcarea uniformă P = F · 𝓋. La aceeași putere, forța de tracțiune și viteza sunt invers proporționale."],
     ["Kilowatt-ora", "Unitate practică pentru lucru și energie: 1&nbsp;kW · h = 3,6&nbsp;MJ."],
     ["Energia mecanică", "Proprietatea corpului de a efectua lucru mecanic. Se măsoară în jouli. E = E<sub>c</sub> + E<sub>p</sub>."],
-    [`Energia cinetică ${Ec}`, "Energia de mișcare: E<sub>c</sub> = m · v² : 2. Crește cu masa și, mai ales, cu viteza."],
+    [`Energia cinetică ${Ec}`, "Energia de mișcare: E<sub>c</sub> = m · 𝓋² : 2. Crește cu masa și, mai ales, cu viteza."],
     [`Energia potențială ${Ep}`, "Energia de poziție a sistemului corp–Pământ: E<sub>p</sub> = m · g · h."],
     ["Transformarea energiei", "La coborâre energia potențială trece în energie cinetică, la urcare energia cinetică trece în energie potențială."],
     ["Legea conservării energiei mecanice", "Într-un sistem izolat, fără frecare, energia mecanică rămâne constantă: E<sub>c</sub> + E<sub>p</sub> = const."]
@@ -404,7 +404,7 @@ P["c4-rezumat"] = {
     "Pot explica în ce condiții o forță efectuează lucru mecanic și pot calcula lucrul.",
     "Pot stabili dacă lucrul unei forțe este pozitiv, nul sau negativ.",
     "Pot calcula puterea mecanică și pot compara puterile a două mașini.",
-    "Pot folosi relația P = F · v la mișcarea uniformă.",
+    "Pot folosi relația P = F · 𝓋 la mișcarea uniformă.",
     "Pot calcula energia cinetică și energia potențială a unui corp.",
     "Pot descrie transformările energiei mecanice în exemple din viață.",
     "Pot aplica legea conservării energiei mecanice la căderea și la aruncarea corpurilor."

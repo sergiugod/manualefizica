@@ -368,6 +368,22 @@ const sol = (x1, x2, y) => { let h = `<line class="st1" x1="${x1}" y1="${y}" x2=
 
 /* 2.2 Compunerea forțelor coliniare, pas cu pas */
 
+/* 2.8 Eroarea absolută: cele trei măsurări pe o axă desenată pe foaie */
+F.eroare = () => {
+  const X = (r) => 250 + (r - 2660) * 9, Y = 440, ro = "ρ, " + LB("kg/m³", "кг/м³", "kg/m³"); let g = "";
+  for (let r = 2660; r <= 2750; r += 5) g += lC(X(r), Y, X(r), Y + (r % 10 ? 9 : 18), Cr, r % 10 ? 2 : 3); for (let r = 2660; r <= 2750; r += 20) g += tC(X(r), Y + 48, r);
+  const m = (r, h) => `<path d="M${X(r)} ${Y - 14} V ${h}" stroke="#d2500f" stroke-width="3" stroke-dasharray="7 6"/><circle cx="${X(r)}" cy="${Y}" r="12" fill="#d2500f" stroke="#fff" stroke-width="3"/>${tC(X(r), h - 12, r, "middle", "font-size:28px;font-weight:800;fill:#b23f06")}`;
+  return `<svg viewBox="0 0 1344 756" class="peste" role="img" aria-label="Trei valori măsurate, valoarea medie și intervalul rezultatului pe o axă">${foaie("fer", `
+  <g data-k="int"><rect x="${X(2683)}" y="${Y - 66}" width="${X(2737) - X(2683)}" height="66" fill="#38bdf8" fill-opacity=".28"/><rect class="inel" x="${X(2683)}" y="${Y - 66}" width="${X(2737) - X(2683)}" height="66" style="stroke:#1d5fd0"/>
+    <path d="M${X(2683)} ${Y + 84} H ${X(2737)} M${X(2683)} ${Y + 70} V ${Y + 98} M${X(2737)} ${Y + 70} V ${Y + 98} M${X(2710)} ${Y + 74} V ${Y + 94}" stroke="#1d5fd0" stroke-width="5"/>${tC(X(2696.5), Y + 126, "27")}${tC(X(2723.5), Y + 126, "27")}${tC(X(2710), Y + 178, `${LB("de la 2683 la 2737", "от 2683 до 2737", "from 2683 to 2737")}`, "middle", "font-size:28px;font-weight:800;fill:#1d5fd0")}</g>
+  ${lC(200, Y, 1130, Y, Cr, 4, 'marker-end="url(#fer)"')}${g}${tI(1150, 380, ro, "end")}
+  <g data-k="mas">${m(2670, 330)}${m(2720, 330)}${m(2740, 330)}</g>
+  <g data-k="med"><path d="M${X(2710)} ${Y + 26} V 250" stroke="#15803d" stroke-width="6"/>${tC(X(2710), 232, `${LB("media", "среднее", "mean")}: 2710`, "middle", "font-size:32px;font-weight:800;fill:#15803d")}</g>`)}</svg>`;
+};
+F["foto-banca"] = () => peste("fba2", `<g data-k="z"><circle class="inel" cx="192" cy="534" r="52" style="stroke:#ffb020"/></g><g data-k="p"><path class="inel" d="M206 545 L 1112 636" style="stroke:#ffb020;stroke-width:9;stroke-linecap:round"/>${sg("fba2", "M206 590 L 1112 684", "c5", "2")}${et(520, 684, LB("lungimea băncii", "длина парты", "length of the desk"))}</g><g data-k="c"><circle class="inel" cx="1112" cy="636" r="52" style="stroke:#ffb020"/></g>`);
+F["foto-cadere"] = () => peste("fca", `<g data-k="s"><path d="M740 186 H 880" stroke="#fff" stroke-width="4" stroke-dasharray="10 8"/><circle class="inel" cx="796" cy="186" r="50" style="stroke:#ffb020"/></g>${sg("fca", "M796 470 V 640", "c6")}
+  <g data-k="j"><path d="M700 706 H 900" stroke="#ffb020" stroke-width="7" stroke-linecap="round"/></g><g data-k="c"><text x="1062" y="466" text-anchor="middle" fill="#14202e" style="font:800 34px 'JetBrains Mono',monospace">${zec("0.39")}</text><circle class="inel" cx="1062" cy="455" r="112" style="stroke:#ffb020"/></g>`);
+
 /* 2.6 Forța de frecare */
 const ind = (F, n) => `${F}<tspan dy="8" font-size="70%">${n}</tspan>`;
 F.frecare = () => peste("ffc", `<g data-k="Ft">${sg("ffc", "M586 409 H 776", "c5")}${et(700, 356, ind("F", "t"))}<circle cx="586" cy="409" r="8" fill="#fff" stroke="#0a1a44" stroke-width="3"/></g>
@@ -434,17 +450,6 @@ F["foto-barza"] = () => peste("fba", `<g data-k="g">${sg("fba", "M712 400 v 230"
 /* 2.6 Frecarea de alunecare și frecarea de rostogolire */
 
 /* 2.8 Valoarea medie și eroarea absolută medie */
-F.eroare = () => {
-  const X = (v) => (60 + (v - 2650) * 600 / 110).toFixed(1);
-  let t = "";
-  for (let v = 2650; v <= 2760; v += 10) t += `<line class="st1" style="stroke-width:${v % 20 ? 1.5 : 2.5}" x1="${X(v)}" y1="${v % 20 ? 124 : 120}" x2="${X(v)}" y2="${v % 20 ? 136 : 140}"/>${v % 20 ? "" : `<text class="tx sm" x="${X(v)}" y="160" text-anchor="middle">${v}</text>`}`;
-  return `<svg viewBox="0 0 720 230" class="ilus" role="img" aria-label="Trei măsurări ale densității, valoarea medie și intervalul în care se află valoarea adevărată">
-  <g data-k="int"><rect class="fl-g" x="${X(2683)}" y="112" width="${(X(2737) - X(2683)).toFixed(1)}" height="36" rx="4"/><text class="tx c5" x="${X(2710)}" y="196" text-anchor="middle">ρ = (2710 ± 27) kg/m³</text></g>
-  <line class="st1" x1="40" y1="130" x2="690" y2="130"/>${t}<text class="tx sm" x="690" y="160" text-anchor="end">kg/m³</text>
-  <g data-k="mas"><circle class="fl-k" cx="${X(2670)}" cy="104" r="7"/><circle class="fl-k" cx="${X(2720)}" cy="104" r="7"/><circle class="fl-k" cx="${X(2740)}" cy="104" r="7"/>
-    <text class="tx it" x="${X(2670)}" y="88" text-anchor="middle">${si("X", "1", "")}</text><text class="tx it" x="${X(2720)}" y="88" text-anchor="middle">${si("X", "2", "")}</text><text class="tx it" x="${X(2740)}" y="88" text-anchor="middle">${si("X", "3", "")}</text></g>
-  <g data-k="med"><line class="st5" style="stroke-width:3" x1="${X(2710)}" y1="56" x2="${X(2710)}" y2="146"/><text class="tx it c5" x="${X(2710)}" y="44" text-anchor="middle">${si("X", "med")}= 2710</text></g></svg>`;
-};
 
 /* ===== Desenele capitolului 3 „Statica fluidelor” (clasa a VII-a) ===== */
 /* apă și mercur; forțele de presiune pornesc din punctul de aplicație, perpendicular pe suprafață */

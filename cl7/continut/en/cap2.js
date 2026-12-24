@@ -593,17 +593,23 @@ T["2-8"] = {
   intro: "Two classmates measure the same desk and get slightly different results. Who is right? No measurement is perfectly exact. You will find out how to calculate the mean value of several measurements and how far we can rely on it.",
   invata: [
     { t: "p", h: "Every measurement has some <b>error</b>: the instrument's division has a certain size, the eye does not read perfectly, the body is not perfectly regular, conditions change. That is why a quantity is measured several times and the results are processed." },
+    { t: "fig", id: "foto-banca", foto: "img/t28-banca.webp", alt: "Two classmates measure the length of the same desk.", cap: "Two classmates measure the length of the same desk. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 10, y: 62, t: "The end of the tape", d: "If zero is not exactly at the edge of the desk, the whole measurement is wrong.", k: ["z"] },
+        { x: 67, y: 95, t: "The tape", d: "It must be stretched and parallel to the edge. If it lies at an angle, it shows a greater length.", k: ["p"] },
+        { x: 85, y: 93, t: "The reading", d: "We look perpendicular to the scale. The smallest interval the instrument shows is the value of a division.", k: ["c"] }
+      ] },
     { t: "def", titlu: "The mean value", h: `<p>The <b>mean value</b> ${Xm} is the arithmetic mean of the values obtained in ${nn} repeated measurements. It is the closest to the true value of the quantity.</p>` },
     { t: "fbox", titlu: "mean value", f: `${Xm} = ${fr(`${Xi(1)} + ${Xi(2)} + … + ${Xi("n")}`, nn)}`, q: ["Xm", "X", "n"] },
     { t: "def", titlu: "Absolute error", h: `<p>The <b>absolute error</b> of a measurement ${dX} shows how far the measured value is from the mean value. It is always taken as positive.</p><p>The <b>mean absolute error</b> ${dXm} is the arithmetic mean of the absolute errors.</p>` },
     { t: "fbox", titlu: "absolute error", f: `${dXi("i")} = |${Xm} − ${Xi("i")}|`, q: ["dX", "Xm", "X"] },
     { t: "fbox", titlu: "mean absolute error", f: `${dXm} = ${fr(`${dXi(1)} + ${dXi(2)} + … + ${dXi("n")}`, nn)}`, q: ["dXm", "dX", "n"] },
     { t: "def", titlu: "The result of a measurement", h: `<p>The result is written: <b>${X} = (${Xm} ± ${dXm})</b>, with the unit.</p><p>This means that the true value most likely lies between ${Xm} − ${dXm} and ${Xm} + ${dXm}.</p>` },
-    { t: "fig", id: "eroare", cap: "Three measurements of the density of a body and the interval of the result.",
+    { t: "fig", id: "eroare", foto: "img/t16-foaie.webp", h: 756, cap: "Three measurements of the density of a body and the interval of the result. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 39, y: 37, t: "The measured values", d: "2670, 2720 and 2740&nbsp;kg/m³: three measurements of the same quantity.", k: ["mas"] },
-        { x: 59, y: 22, t: "The mean value", d: "(2670 + 2720 + 2740) : 3 = 2710&nbsp;kg/m³.", k: ["med"] },
-        { x: 75, y: 85, t: "The interval", d: "Absolute errors: 40, 10 and 30. Mean error: 80 : 3 ≈ 27. The true value most likely lies between 2683 and 2737&nbsp;kg/m³.", k: ["int"] }
+        { x: 33, y: 31, t: "The measured values", d: "2670, 2720 and 2740&nbsp;kg/m³: three measurements of the same quantity.", k: ["mas"] },
+        { x: 64.5, y: 27, t: "The mean value", d: "(2670 + 2720 + 2740) : 3 = 2710&nbsp;kg/m³.", k: ["med"] },
+        { x: 70, y: 74, t: "The interval", d: "Absolute errors: 40, 10 and 30. Mean error: 80 : 3 ≈ 27. The true value most likely lies between 2683 and 2737&nbsp;kg/m³.", k: ["int"] }
       ] },
     { t: "sim", nume: "eroare" },
     { t: "stop", q: "Three measurements of the length of a book gave 24.2&nbsp;cm, 24.4&nbsp;cm and 24.3&nbsp;cm. What is the mean value?",
@@ -612,6 +618,12 @@ T["2-8"] = {
       seDa: [`${Xi(1)} = 2670&nbsp;kg/m³`, `${Xi(2)} = 2720&nbsp;kg/m³`, `${Xi(3)} = 2740&nbsp;kg/m³`, `${nn} = 3`], si: ["the data are in SI units"],
       pasi: [`${Xm} = ${fr("2670 + 2720 + 2740", "3")} = 2710&nbsp;kg/m³`, `${dXi(1)} = |2710 − 2670| = 40; &nbsp; ${dXi(2)} = |2710 − 2720| = 10; &nbsp; ${dXi(3)} = |2710 − 2740| = 30`, `${dXm} = ${fr("40 + 10 + 30", "3")} ≈ 27&nbsp;kg/m³`], r: `${q("rho")} = (2710 ± 27)&nbsp;kg/m³` },
     { t: "exp", titlu: "Experiment", h: "Using a stopwatch, measure 5 times how long a ball takes to fall from the height of the table. Calculate the mean value and the mean absolute error. Compare your result with your deskmate's: who measured more precisely?" },
+    { t: "fig", id: "foto-cadere", foto: "img/t28-minge.webp", alt: "The ball falls from table height and the time is measured with a stopwatch.", cap: "The ball falls from table height and the time is measured with a stopwatch. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 59, y: 20, t: "Starting", d: "We start the stopwatch exactly when we let go of the ball.", k: ["s"] },
+        { x: 50, y: 96, t: "Stopping", d: "We stop it when the ball touches the floor.", k: ["j"] },
+        { x: 92, y: 40, t: "The stopwatch", d: "The finger presses a little too early or too late, so every attempt gives a different result. We repeat 5 times and calculate the mean.", k: ["c"] }
+      ] },
     { t: "ret", titlu: "Remember", h: `<p>${Xm} is the mean of the measured values, ${dX} = |${Xm} − ${X}| is the absolute error, and ${dXm} is the mean of the absolute errors.</p><p>The result: ${X} = (${Xm} ± ${dXm}). The smaller ${dXm} is, the more precise the measurement.</p>` },
     { t: "marimi", lista: ["n", "X", "Xm", "dX", "dXm"] },
     { t: "concepte", lista: ["error", "mean value", "absolute error", "mean absolute error", "result of a measurement"] }

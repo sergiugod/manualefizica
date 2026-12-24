@@ -593,17 +593,23 @@ T["2-8"] = {
   intro: "Doi colegi măsoară aceeași bancă și obțin rezultate puțin diferite. Cine are dreptate? Nicio măsurare nu este perfect exactă. Afli cum se calculează valoarea medie a mai multor măsurări și cât de mult ne putem baza pe ea.",
   invata: [
     { t: "p", h: "Orice măsurare are o anumită <b>eroare</b>: instrumentul are o diviziune de o anumită mărime, ochiul nu citește perfect, corpul nu este perfect regulat, condițiile se schimbă. De aceea o mărime se măsoară de mai multe ori, iar rezultatele se prelucrează." },
+    { t: "fig", id: "foto-banca", foto: "img/t28-banca.webp", alt: "Doi colegi măsoară lungimea aceleiași bănci.", cap: "Doi colegi măsoară lungimea aceleiași bănci. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 10, y: 62, t: "Capătul ruletei", d: "Dacă zero nu este așezat exact la marginea băncii, toată măsurarea iese greșită.", k: ["z"] },
+        { x: 67, y: 95, t: "Panglica", d: "Trebuie să fie întinsă și paralelă cu marginea. Dacă stă oblic, arată o lungime mai mare.", k: ["p"] },
+        { x: 85, y: 93, t: "Citirea", d: "Privim perpendicular pe scală. Cel mai mic interval pe care îl arată instrumentul este valoarea diviziunii.", k: ["c"] }
+      ] },
     { t: "def", titlu: "Valoarea medie", h: `<p><b>Valoarea medie</b> ${Xm} este media aritmetică a valorilor obținute la ${nn} măsurări repetate. Ea este cea mai apropiată de valoarea adevărată a mărimii.</p>` },
     { t: "fbox", titlu: "valorii medii", f: `${Xm} = ${fr(`${Xi(1)} + ${Xi(2)} + … + ${Xi("n")}`, nn)}`, q: ["Xm", "X", "n"] },
     { t: "def", titlu: "Eroarea absolută", h: `<p><b>Eroarea absolută</b> a unei măsurări ${dX} arată cu cât se abate valoarea măsurată de la valoarea medie. Ea se ia întotdeauna pozitivă.</p><p><b>Eroarea absolută medie</b> ${dXm} este media aritmetică a erorilor absolute.</p>` },
     { t: "fbox", titlu: "erorii absolute", f: `${dXi("i")} = |${Xm} − ${Xi("i")}|`, q: ["dX", "Xm", "X"] },
     { t: "fbox", titlu: "erorii absolute medii", f: `${dXm} = ${fr(`${dXi(1)} + ${dXi(2)} + … + ${dXi("n")}`, nn)}`, q: ["dXm", "dX", "n"] },
     { t: "def", titlu: "Rezultatul măsurării", h: `<p>Rezultatul se scrie: <b>${X} = (${Xm} ± ${dXm})</b>, cu unitatea de măsură.</p><p>Asta înseamnă că valoarea adevărată se află, cel mai probabil, între ${Xm} − ${dXm} și ${Xm} + ${dXm}.</p>` },
-    { t: "fig", id: "eroare", cap: "Trei măsurări ale densității unui corp și intervalul rezultatului.",
+    { t: "fig", id: "eroare", foto: "img/t16-foaie.webp", h: 756, cap: "Trei măsurări ale densității unui corp și intervalul rezultatului. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 39, y: 37, t: "Valorile măsurate", d: "2670, 2720 și 2740&nbsp;kg/m³: trei măsurări ale aceleiași mărimi.", k: ["mas"] },
-        { x: 59, y: 22, t: "Valoarea medie", d: "(2670 + 2720 + 2740) : 3 = 2710&nbsp;kg/m³.", k: ["med"] },
-        { x: 75, y: 85, t: "Intervalul", d: "Erorile absolute: 40, 10 și 30. Eroarea medie: 80 : 3 ≈ 27. Valoarea adevărată se află, cel mai probabil, între 2683 și 2737&nbsp;kg/m³.", k: ["int"] }
+        { x: 33, y: 31, t: "Valorile măsurate", d: "2670, 2720 și 2740&nbsp;kg/m³: trei măsurări ale aceleiași mărimi.", k: ["mas"] },
+        { x: 64.5, y: 27, t: "Valoarea medie", d: "(2670 + 2720 + 2740) : 3 = 2710&nbsp;kg/m³.", k: ["med"] },
+        { x: 70, y: 74, t: "Intervalul", d: "Erorile absolute: 40, 10 și 30. Eroarea medie: 80 : 3 ≈ 27. Valoarea adevărată se află, cel mai probabil, între 2683 și 2737&nbsp;kg/m³.", k: ["int"] }
       ] },
     { t: "sim", nume: "eroare" },
     { t: "stop", q: "Trei măsurări ale lungimii unei cărți au dat 24,2&nbsp;cm, 24,4&nbsp;cm și 24,3&nbsp;cm. Care este valoarea medie?",
@@ -612,6 +618,12 @@ T["2-8"] = {
       seDa: [`${Xi(1)} = 2670&nbsp;kg/m³`, `${Xi(2)} = 2720&nbsp;kg/m³`, `${Xi(3)} = 2740&nbsp;kg/m³`, `${nn} = 3`], si: ["datele sunt în SI"],
       pasi: [`${Xm} = ${fr("2670 + 2720 + 2740", "3")} = 2710&nbsp;kg/m³`, `${dXi(1)} = |2710 − 2670| = 40; &nbsp; ${dXi(2)} = |2710 − 2720| = 10; &nbsp; ${dXi(3)} = |2710 − 2740| = 30`, `${dXm} = ${fr("40 + 10 + 30", "3")} ≈ 27&nbsp;kg/m³`], r: `${q("rho")} = (2710 ± 27)&nbsp;kg/m³` },
     { t: "exp", titlu: "Experimentează", h: "Măsoară de 5 ori, cu un cronometru, timpul în care cade o minge de la înălțimea mesei. Calculează valoarea medie și eroarea absolută medie. Compară rezultatul tău cu al colegului de bancă: cine a măsurat mai precis?" },
+    { t: "fig", id: "foto-cadere", foto: "img/t28-minge.webp", alt: "Mingea cade de la înălțimea mesei, iar timpul se măsoară cu cronometrul.", cap: "Mingea cade de la înălțimea mesei, iar timpul se măsoară cu cronometrul. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 59, y: 20, t: "Pornirea", d: "Pornim cronometrul exact când dăm drumul mingii.", k: ["s"] },
+        { x: 50, y: 96, t: "Oprirea", d: "Îl oprim când mingea atinge podeaua.", k: ["j"] },
+        { x: 92, y: 40, t: "Cronometrul", d: "Degetul apasă puțin mai devreme sau mai târziu, de aceea fiecare încercare dă alt rezultat. Repetăm de 5 ori și calculăm media.", k: ["c"] }
+      ] },
     { t: "ret", titlu: "Reține", h: `<p>${Xm} este media valorilor măsurate, ${dX} = |${Xm} − ${X}| este eroarea absolută, iar ${dXm} este media erorilor absolute.</p><p>Rezultatul: ${X} = (${Xm} ± ${dXm}). Cu cât ${dXm} este mai mică, cu atât măsurarea este mai precisă.</p>` },
     { t: "marimi", lista: ["n", "X", "Xm", "dX", "dXm"] },
     { t: "concepte", lista: ["eroare", "valoarea medie", "eroarea absolută", "eroarea absolută medie", "rezultatul măsurării"] }

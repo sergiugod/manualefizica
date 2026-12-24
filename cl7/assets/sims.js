@@ -79,7 +79,7 @@ const FOTO = {
   autobuz: "img/s-autobuz.webp", elev: "img/s-elev.webp", tei: "img/s-tei.webp", autoSus: "img/s-auto-sus.webp",
   pieton: "img/s-pieton.webp", bicicleta: "img/s-bicicleta.webp", auto: "img/s-auto.webp", locomotiva: "img/s-locomotiva.webp",
   deformare: "img/s-deformare.webp", lemn: "img/s-lemn.webp", resortSpire: "img/s-resort-spire.webp", resortJos: "img/s-resort-jos.webp",
-  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
+  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", birou: "img/s-birou.webp", creion: "img/s-creion.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -625,7 +625,7 @@ S.frecare = (el) => {
 S.eroare = (el) => {
   const C = culori(), box = cutie(el, "Simulare: măsurări repetate și eroarea absolută");
   indemn(box, "Apasă „Măsoară” de mai multe ori. Fiecare măsurare a lungimii creionului iese puțin altfel.");
-  const P = panza(box, 640, 150, "Un creion așezat pe o riglă și rezultatul ultimei măsurări");
+  const P = panza(box, 640, 240, "Un creion așezat pe o riglă și rezultatul ultimei măsurări");
   const ctl = controale(box, `<label>Instrumentul <select data-k="i"><option value="r">rigla (diviziunea 1 mm)</option><option value="p">panglica (diviziunea 0,5 cm)</option></select></label>
     <button class="btn" data-k="m">Măsoară</button><button class="btn alt" data-k="s">Șterge</button>`);
   const tab = document.createElement("div"); tab.className = "tabwrap"; box.appendChild(tab);
@@ -634,27 +634,30 @@ S.eroare = (el) => {
   const pas = () => ins === "r" ? 0.1 : 0.5, sd = () => ins === "r" ? 0.12 : 0.4;
   const gauss = () => { let s = 0; for (let i = 0; i < 6; i++) s += Math.random(); return (s - 3) / Math.sqrt(0.5); };
   const desen = () => {
-    const x = P.x; x.clearRect(0, 0, 640, 150);
-    const x0 = 40, pc = 35;   // 1 cm = 35 px
-    cutieR(x, x0 - 10, 70, 590, 46, 4, "rgba(255,230,150,.15)", C.line);
-    for (let i = 0; i <= 160; i++) { const xx = x0 + i * pc / 10, h = i % 10 === 0 ? 16 : i % 5 === 0 ? 11 : 6; linie(x, xx, 70, xx, 70 + h, C.muted, 1); if (i % 10 === 0) text(x, String(i / 10), xx, 104, C.muted, "center", "600 11px Inter, sans-serif"); }
-    // creionul
-    const xe = x0 + ADEV * pc;
-    x.fillStyle = "#f2c14e"; x.fillRect(x0, 46, xe - x0 - 26, 16);
-    x.fillStyle = "#e8b987"; x.beginPath(); x.moveTo(xe - 26, 46); x.lineTo(xe, 54); x.lineTo(xe - 26, 62); x.fill();
-    x.fillStyle = "#ff8f80"; x.fillRect(x0, 46, 10, 16);
+    const x = P.x, bg = foto("birou"), le = foto("lemn"), cr = foto("creion"), CR = "#2a1d10"; x.clearRect(0, 0, 640, 240);
+    if (bg) x.drawImage(bg, 0, 0, 640, 240);
+    const x0 = 40, pc = 35, yr = 138, hr = ins === "r" ? 58 : 40;   // 1 cm = 35 px; yr: marginea gradată
+    // rigla de lemn cu diviziuni de 1 mm sau panglica de croitorie cu diviziuni de 0,5 cm
+    x.save(); x.shadowColor = "rgba(30,20,10,.45)"; x.shadowBlur = 8 * DPR; x.shadowOffsetY = 3 * DPR;
+    if (ins === "r") { x.fillStyle = "#d9b27c"; x.fillRect(x0 - 14, yr, 594, hr); x.restore(); if (le) { x.save(); x.beginPath(); x.rect(x0 - 14, yr, 594, hr); x.clip(); x.translate(x0 - 14, yr + hr); x.rotate(-Math.PI / 2); x.drawImage(le, 0, 0, hr, 594); x.restore(); } }
+    else { x.fillStyle = "#f7d64a"; x.fillRect(x0, yr, 600, hr); x.restore(); x.fillStyle = "#b9bfc6"; x.fillRect(x0 - 3, yr - 1, 7, hr + 2); }
+    const pd = ins === "r" ? 1 : 5;
+    for (let i = 0; i <= 160; i += pd) { const xx = x0 + i * pc / 10, h = i % 10 === 0 ? 19 : i % 5 === 0 ? 13 : 7; linie(x, xx, yr, xx, yr + h, CR, i % 10 === 0 ? 1.7 : 1); if (i % 10 === 0) text(x, String(i / 10), xx + (i ? 0 : 6), yr + 33, CR, "center", "700 12.5px Inter, sans-serif"); }
+    text(x, document.documentElement.lang === "ru" ? "см" : "cm", ins === "r" ? 612 : 632, yr + (ins === "r" ? 50 : 33), CR, "right", "700 11px Inter, sans-serif");
+    // creionul, cu guma la zero
+    const L = ADEV * pc, xe = x0 + L; if (cr) { const h = L * cr.naturalHeight / cr.naturalWidth; x.save(); x.shadowColor = "rgba(30,20,10,.5)"; x.shadowBlur = 6 * DPR; x.shadowOffsetY = 3 * DPR; x.drawImage(cr, x0, yr - h - 5, L, h); x.restore(); }
+    linie(x, x0, yr - 52, x0, yr, "rgba(255,255,255,.85)", 1.6, true); linie(x, xe, yr - 52, xe, yr, "rgba(255,255,255,.85)", 1.6, true);
     if (val.length) {
       const u = val[val.length - 1], xu = x0 + u * pc;
-      sageata(x, xu, 20, xu, 66, C.ok, 3);
-      text(x, fx(u, ins === "r" ? 1 : 1) + " cm", xu + 6, 26, C.ok);
+      linie(x, xu, 50, xu, yr - 2, "rgba(5,14,40,.6)", 7); sageata(x, xu, 50, xu, yr - 2, "#d92323", 4);
+      textF(x, fx(u, 1) + " cm", Math.min(590, xu), 38, "#fff", "center", "800 22px Inter, sans-serif");
     }
-    text(x, "cm", 620, 136, C.muted, "right", "600 11px Inter, sans-serif");
   };
   const scrie = () => {
     if (!val.length) { tab.innerHTML = "<p class='small muted'>Încă nu ai nicio măsurare.</p>"; desen(); return; }
     const n = val.length, med = val.reduce((a, b) => a + b, 0) / n, err = val.map((v) => Math.abs(med - v)), em = err.reduce((a, b) => a + b, 0) / n;
     tab.innerHTML = `<table class="tab"><thead><tr><th>Nr.</th><th><i>X</i>, cm</th><th>Δ<i>X</i>, cm</th></tr></thead><tbody>${val.map((v, i) => `<tr><td>${i + 1}</td><td>${fx(v, 1)}</td><td>${fx(err[i], 2)}</td></tr>`).join("")}</tbody></table>
-      <p class="small"><i>X</i><sub>med</sub> = ${fx(med, 2)} cm; &nbsp; Δ<i>X</i><sub>med</sub> = ${fx(em, 2)} cm; &nbsp; <b><i>X</i> = (${fx(med, 2)} ± ${fx(em, 2)}) cm</b></p>`;
+      <p class="small"><i>X</i><sub>med</sub> = ${fx(med, 2)} cm; &nbsp; Δ<i>X</i><sub>med</sub> = ${fx(em, 2)} cm; &nbsp; <b><i>X</i> = (${fx(med, 2)} ± ${fx(em, 2)}) ${document.documentElement.lang === "ru" ? "см" : "cm"}</b></p>`;
     desen();
   };
   ctl.querySelector('[data-k="i"]').onchange = (e) => { ins = e.target.value; val = []; scrie(); };
@@ -663,6 +666,7 @@ S.eroare = (el) => {
     val.push(Math.round((ADEV + gauss() * sd()) / pas()) * pas()); scrie();
   };
   ctl.querySelector('[data-k="s"]').onclick = () => { val = []; scrie(); };
+  ["birou", "lemn", "creion"].forEach((k) => { if (!foto(k)) _foto[k].addEventListener("load", desen); });
   scrie();
   return null;
 };

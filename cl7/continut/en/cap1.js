@@ -374,7 +374,7 @@ T["1-4"] = {
         { x: 15, y: 58, t: "Through the town", d: "10&nbsp;km in 20&nbsp;min: the average speed on this section is 30&nbsp;km/h.", k: ["a"] },
         { x: 46, y: 44, t: "On the open road", d: "32&nbsp;km in 24&nbsp;min: the average speed on this section is 80&nbsp;km/h.", k: ["b"] },
         { x: 76, y: 57, t: "Through the village, with a stop", d: "6&nbsp;km in 16&nbsp;min, including the stop: the average speed on this section is 22.5&nbsp;km/h.", k: ["c"] },
-        { x: 46, y: 85, t: "The average speed for the whole journey", d: "Total distance: 10 + 32 + 6 = 48&nbsp;km. Total time: 20 + 24 + 16 = 60&nbsp;min = 1&nbsp;h. The average speed is 48&nbsp;km : 1&nbsp;h = 48&nbsp;km/h. It is not the arithmetic mean of the three speeds, which would be about 44&nbsp;km/h.", k: ["med"] }
+        { x: 46, y: 83, t: "The average speed for the whole journey", d: "Total distance: 10 + 32 + 6 = 48&nbsp;km. Total time: 20 + 24 + 16 = 60&nbsp;min = 1&nbsp;h. The average speed is 48&nbsp;km : 1&nbsp;h = 48&nbsp;km/h. It is not the arithmetic mean of the three speeds, which would be about 44&nbsp;km/h.", k: ["med"] }
       ] },
     { t: "exemplu", enunt: "A cyclist covered 63&nbsp;km between two villages in 1&nbsp;h 15&nbsp;min. Find his average speed in km/h and in m/s.",
       seDa: [`${dtot} = 63&nbsp;km`, `${ttot} = 1&nbsp;h 15&nbsp;min`], si: [`${ttot} = 1.25&nbsp;h = 4500&nbsp;s`, `${dtot} = 63&nbsp;000&nbsp;m`],
@@ -383,8 +383,8 @@ T["1-4"] = {
     { t: "ext", titlu: "Find out more: stopping distance", h: "Speed is measured with a <b>speedometer</b>. The distance a car needs to stop grows a lot with speed: on dry asphalt it is about 44&nbsp;m at 60&nbsp;km/h and about 86&nbsp;m at 90&nbsp;km/h. It grows even more in rain, fog or ice and when the driver is tired or not paying attention. That is why the speed limit in towns is 50&nbsp;km/h. Before you cross the street, even at a pedestrian crossing, make sure the cars are far enough away. A train needs about 1&nbsp;km to stop." },
     { t: "fig", id: "foto-vitezometru", foto: "img/t14-vitezometru.webp", alt: "The speedometer shows the speed of the car at a given moment.", cap: "The speedometer shows the speed of the car at a given moment. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 37.5, y: 42, t: "The needle shows 50&nbsp;km/h", d: "It is the maximum speed allowed in towns and villages. In SI: 50 : 3.6 ≈ 13.9&nbsp;m/s.", k: ["ac"] },
-        { x: 50, y: 70, t: "The unit: km/h", d: "The speedometer is graduated in kilometres per hour. To get the speed in m/s, divide by 3.6.", k: ["unit"] },
+        { x: 28, y: 40, t: "The needle shows 50&nbsp;km/h", d: "It is the maximum speed allowed in towns and villages. In SI: 50 : 3.6 ≈ 13.9&nbsp;m/s.", k: ["ac"] },
+        { x: 50, y: 77, t: "The unit: km/h", d: "The speedometer is graduated in kilometres per hour. To get the speed in m/s, divide by 3.6.", k: ["unit"] },
         { x: 66, y: 83, t: "The scale of the instrument", d: "Between two neighbouring numbers there are 20&nbsp;km/h and 4 divisions, so one division is 5&nbsp;km/h.", k: ["scara"] }
       ] },
     { t: "fig", id: "foto-oprire", foto: "img/t14-strada.webp", alt: "The stopping distance on dry asphalt at 60 km/h and at 90 km/h. The distances are to scale, the cars are enlarged.", cap: "The stopping distance on dry asphalt at 60&nbsp;km/h and at 90&nbsp;km/h. The distances are to scale, the cars are enlarged. Move the mouse over the numbers or tap them.",

@@ -374,7 +374,7 @@ T["1-4"] = {
         { x: 15, y: 58, t: "Prin oraș", d: "10&nbsp;km în 20&nbsp;min: viteza medie pe această porțiune este de 30&nbsp;km/h.", k: ["a"] },
         { x: 46, y: 44, t: "Pe drumul liber", d: "32&nbsp;km în 24&nbsp;min: viteza medie pe această porțiune este de 80&nbsp;km/h.", k: ["b"] },
         { x: 76, y: 57, t: "Prin sat, cu o oprire", d: "6&nbsp;km în 16&nbsp;min, cu tot cu oprirea: viteza medie pe această porțiune este de 22,5&nbsp;km/h.", k: ["c"] },
-        { x: 46, y: 85, t: "Viteza medie pe tot drumul", d: "Distanța totală: 10 + 32 + 6 = 48&nbsp;km. Timpul total: 20 + 24 + 16 = 60&nbsp;min = 1&nbsp;h. Viteza medie este 48&nbsp;km : 1&nbsp;h = 48&nbsp;km/h. Ea nu este media aritmetică a celor trei viteze, care ar da circa 44&nbsp;km/h.", k: ["med"] }
+        { x: 46, y: 83, t: "Viteza medie pe tot drumul", d: "Distanța totală: 10 + 32 + 6 = 48&nbsp;km. Timpul total: 20 + 24 + 16 = 60&nbsp;min = 1&nbsp;h. Viteza medie este 48&nbsp;km : 1&nbsp;h = 48&nbsp;km/h. Ea nu este media aritmetică a celor trei viteze, care ar da circa 44&nbsp;km/h.", k: ["med"] }
       ] },
     { t: "exemplu", enunt: "Un biciclist a parcurs 63&nbsp;km între două localități în 1&nbsp;h 15&nbsp;min. Determină viteza lui medie, în km/h și în m/s.",
       seDa: [`${dtot} = 63&nbsp;km`, `${ttot} = 1&nbsp;h 15&nbsp;min`], si: [`${ttot} = 1,25&nbsp;h = 4500&nbsp;s`, `${dtot} = 63&nbsp;000&nbsp;m`],
@@ -383,8 +383,8 @@ T["1-4"] = {
     { t: "ext", titlu: "Află mai mult: distanța de oprire", h: "Viteza se măsoară cu <b>vitezometrul</b>. Distanța în care se oprește un automobil crește mult cu viteza: pe asfalt uscat, la 60&nbsp;km/h ea este de circa 44&nbsp;m, iar la 90&nbsp;km/h de circa 86&nbsp;m. Ea crește și mai mult pe ploaie, ceață sau polei și când șoferul este obosit sau neatent. De aceea în localități viteza este limitată la 50&nbsp;km/h. Înainte de a traversa strada, chiar și pe trecerea de pietoni, convinge-te că mașinile sunt destul de departe. Un tren are nevoie de circa 1&nbsp;km ca să se oprească." },
     { t: "fig", id: "foto-vitezometru", foto: "img/t14-vitezometru.webp", alt: "Vitezometrul arată viteza automobilului la un moment dat.", cap: "Vitezometrul arată viteza automobilului la un moment dat. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 37.5, y: 42, t: "Acul arată 50&nbsp;km/h", d: "Este viteza maximă admisă în localități. În SI: 50 : 3,6 ≈ 13,9&nbsp;m/s.", k: ["ac"] },
-        { x: 50, y: 70, t: "Unitatea: km/h", d: "Vitezometrul este gradat în kilometri pe oră. Ca să obții viteza în m/s, împarți la 3,6.", k: ["unit"] },
+        { x: 28, y: 40, t: "Acul arată 50&nbsp;km/h", d: "Este viteza maximă admisă în localități. În SI: 50 : 3,6 ≈ 13,9&nbsp;m/s.", k: ["ac"] },
+        { x: 50, y: 77, t: "Unitatea: km/h", d: "Vitezometrul este gradat în kilometri pe oră. Ca să obții viteza în m/s, împarți la 3,6.", k: ["unit"] },
         { x: 66, y: 83, t: "Scara aparatului", d: "Între două cifre vecine sunt 20&nbsp;km/h și 4 diviziuni, deci o diviziune are 5&nbsp;km/h.", k: ["scara"] }
       ] },
     { t: "fig", id: "foto-oprire", foto: "img/t14-strada.webp", alt: "Distanța de oprire pe asfalt uscat, la 60 km/h și la 90 km/h. Distanțele sunt la scară, automobilele sunt mărite.", cap: "Distanța de oprire pe asfalt uscat, la 60&nbsp;km/h și la 90&nbsp;km/h. Distanțele sunt la scară, automobilele sunt mărite. Treci cu mouse-ul peste numere sau atinge-le.",

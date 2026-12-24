@@ -13,21 +13,21 @@ T["2-1"] = {
   intro: "Împingi o ușă, un magnet atrage un cui, un măr cade din copac. De fiecare dată un corp acționează asupra altui corp. Afli cum pot interacționa corpurile, ce efecte are interacțiunea și cu ce instrument o măsurăm.",
   invata: [
     { t: "p", h: `Când împingi un perete cu palma, simți că și peretele îți apasă palma. Când doi patinatori se împing unul pe altul, se depărtează amândoi. Acțiunea unui corp asupra altuia este întotdeauna <b>reciprocă</b>: dacă un corp acționează asupra altuia, și al doilea acționează asupra primului. O astfel de acțiune reciprocă se numește <span class="gl" data-d="Acțiunea reciprocă a două corpuri: fiecare acționează asupra celuilalt.">interacțiune</span>.` },
-    { t: "fig", id: "interactiuni", cap: "Corpurile interacționează prin contact sau la distanță.",
+    { t: "fig", id: "interactiuni", foto: "img/t21-interactiuni.webp", h: 500, cap: "Corpurile interacționează prin contact sau la distanță. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 17, y: 58, t: "Prin contact", d: "Mâna atinge căruciorul și îl împinge. Interacțiunea are loc doar cât timp corpurile se ating.", k: ["contact"] },
-        { x: 50, y: 58, t: "Magnetul și cuiul", d: "Magnetul atrage cuiul de oțel fără să-l atingă. Interacțiunea se transmite prin câmpul magnetic.", k: ["magnet"] },
-        { x: 83, y: 58, t: "Pământul și mărul", d: "Mărul cade spre Pământ fără ca ceva să-l tragă vizibil. Pământul atrage toate corpurile prin câmpul gravitațional.", k: ["grav"] }
+        { x: 16.4, y: 14, t: "Prin contact", d: "Mâna atinge căruciorul și îl împinge. Interacțiunea are loc doar cât timp corpurile se ating.", k: ["contact"] },
+        { x: 50, y: 14, t: "Magnetul și cuiul", d: "Magnetul atrage cuiul de oțel fără să-l atingă. Interacțiunea se transmite prin câmpul magnetic.", k: ["magnet"] },
+        { x: 92, y: 14, t: "Pământul și mărul", d: "Mărul cade spre Pământ fără ca ceva să-l tragă vizibil. Pământul atrage toate corpurile prin câmpul gravitațional.", k: ["grav"] }
       ] },
     { t: "def", titlu: "Tipuri de interacțiuni", h: "<p><b>Interacțiunea prin contact</b> are loc atunci când corpurile se ating: împingem, tragem, lovim, apăsăm.</p><p><b>Interacțiunea la distanță</b> are loc prin intermediul unui <b>câmp</b>: câmpul gravitațional (Pământul atrage corpurile), câmpul magnetic (magnetul atrage obiectele de fier), câmpul electric (pieptenele electrizat atrage bucățelele de hârtie).</p>" },
     { t: "stop", q: "Care dintre exemple este o interacțiune <b>la distanță</b>?",
       opt: ["Piciorul lovește mingea", "Pământul atrage Luna", "Mâna strânge un burete", "Pensula apasă pe pânză"], c: 1,
       ex: "Pământul și Luna nu se ating: ele interacționează prin câmpul gravitațional. Celelalte exemple au loc prin contact.",
       indiciu: "Caută perechea de corpuri care nu se ating." },
-    { t: "fig", id: "efecte", cap: "Interacțiunea poate schimba viteza corpului sau îl poate deforma.",
+    { t: "fig", id: "efecte", foto: "img/t21-efecte.webp", h: 668, cap: "Interacțiunea poate schimba viteza corpului sau îl poate deforma. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 25, y: 47, t: "Efectul dinamic", d: "Mingea lovită își schimbă viteza: și ca valoare, și ca direcție. Un corp în repaus poate fi pus în mișcare, iar unul în mișcare poate fi oprit sau abătut.", k: ["dinamic"] },
-        { x: 75, y: 60, t: "Efectul static", d: "Corpul așezat pe riglă nu se mișcă, dar rigla se îndoaie. Efectul interacțiunii este deformarea.", k: ["static"] }
+        { x: 25, y: 12, t: "Efectul dinamic", d: "Mingea lovită își schimbă viteza: și ca valoare, și ca direcție. Un corp în repaus poate fi pus în mișcare, iar unul în mișcare poate fi oprit sau abătut.", k: ["dinamic"] },
+        { x: 75, y: 12, t: "Efectul static", d: "Corpul așezat pe riglă nu se mișcă, dar rigla se îndoaie. Efectul interacțiunii este deformarea.", k: ["static"] }
       ] },
     { t: "def", titlu: "Efectele interacțiunii", h: "<p><b>Efectul dinamic</b>: corpul își schimbă viteza (pornește, se oprește, merge mai repede sau mai încet, își schimbă direcția).</p><p><b>Efectul static</b>: corpul se <b>deformează</b>, adică își schimbă forma sau dimensiunile.</p><p>Adesea cele două efecte apar împreună: mingea lovită de rachetă se turtește pentru o clipă și își schimbă direcția.</p>" },
     { t: "fig", id: "deformari", cap: "Deformare elastică și deformare plastică, pas cu pas. Folosește săgețile.", pasi: [
@@ -38,17 +38,23 @@ T["2-1"] = {
     { t: "def", titlu: "Deformarea", h: "<p><b>Deformarea elastică</b> dispare după ce acțiunea încetează: corpul revine la forma inițială (resortul, mingea de cauciuc, rigla de oțel).</p><p><b>Deformarea plastică</b> rămâne și după ce acțiunea încetează (plastilina, lutul, sârma de cupru îndoită).</p>" },
     { t: "sim", nume: "deformare" },
     { t: "exp", titlu: "Experimentează acasă", h: "Ia o riglă de plastic, o bucată de plastilină și un elastic de birou. Îndoaie rigla, apasă plastilina și întinde elasticul, apoi dă-le drumul. Care corp revine la forma inițială? Ce se întâmplă cu elasticul dacă îl întinzi foarte tare și mult timp?" },
+    { t: "fig", id: "foto-acasa", foto: "img/t21-acasa.webp", alt: "Experimentul de acasă: verifică-ți răspunsurile după ce ai încercat.", cap: "Experimentul de acasă: verifică-ți răspunsurile după ce ai încercat. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 27, y: 38, t: "Rigla de plastic", d: "Îndoaie-o ușor, apoi dă-i drumul: revine la forma inițială. Deformarea este elastică. Dacă o îndoi prea tare, se poate rupe.", k: ["rigla"] },
+        { x: 60, y: 20, t: "Plastilina", d: "Rămâne așa cum ai apăsat-o: deformarea este plastică.", k: ["plast"] },
+        { x: 68, y: 68, t: "Elasticul", d: "Întins puțin, revine la forma inițială: deformarea este elastică. Întins foarte tare și mult timp, poate rămâne mai lung sau se poate rupe.", k: ["elastic"] }
+      ] },
     { t: "p", h: `Pentru a compara interacțiunile, avem nevoie de o mărime fizică ce arată cât de intensă este acțiunea unui corp asupra altuia. Această mărime este <span class="gl" data-d="Mărimea fizică vectorială care caracterizează acțiunea unui corp asupra altui corp.">forța</span>.` },
     { t: "def", titlu: "Forța", h: `<p><b>Forța</b> ${q("F")} este mărimea fizică ce caracterizează acțiunea unui corp asupra altui corp. Ea arată cât de intensă este această acțiune.</p><p>Unitatea forței în SI este <b>newtonul</b> (N). Se folosesc și multiplii și submultiplii: 1&nbsp;kN = 1000&nbsp;N, 1&nbsp;mN = 0,001&nbsp;N.</p>` },
     { t: "ist", titlu: "Isaac Newton (1642–1727)", h: "Fizician și matematician englez. A formulat legile mișcării și legea atracției universale, care explică de ce mărul cade pe Pământ și de ce Luna se rotește în jurul Pământului. Unitatea forței poartă numele lui." },
     { t: "p", h: "Forța se măsoară cu <b>dinamometrul</b>. Partea lui principală este un resort. Cu cât forța este mai mare, cu atât resortul se alungește mai mult. Dacă de un resort suspendăm un corp de 1&nbsp;kg, el se alungește, de exemplu, cu 2&nbsp;cm, iar un corp de 2&nbsp;kg îl alungește cu 4&nbsp;cm: <b>alungirea crește de atâtea ori de câte ori crește forța</b>. Pe această proprietate se bazează gradarea scalei." },
-    { t: "fig", id: "dinamometru", cap: "Dinamometrul cu resort. Apasă pe numere ca să afli rolul fiecărei părți.",
+    { t: "fig", id: "dinamometru", foto: "img/t21-dinamometru.webp", h: 756, cap: "Dinamometrul cu resort. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 47.5, y: 8, t: "Inelul", d: "De inel se ține dinamometrul sau se prinde de un suport.", k: ["inel"] },
-        { x: 50, y: 30, t: "Resortul", d: "Se alungește sub acțiunea forței. Alungirea lui crește proporțional cu forța.", k: ["resort"] },
-        { x: 53, y: 49, t: "Acul indicator", d: "Este legat de capătul resortului și arată pe scală valoarea forței.", k: ["ac"] },
-        { x: 59, y: 70, t: "Scala", d: "Este gradată în newtoni. Înainte de măsurare, verifică valoarea unei diviziuni și dacă acul stă la zero.", k: ["scala"] },
-        { x: 44, y: 84, t: "Cârligul", d: "De el se agață corpul sau se trage. Acul arată aici 2&nbsp;N.", k: ["carlig", "corpc"] }
+        { x: 26, y: 13, t: "Inelul", d: "De inel se ține dinamometrul sau se prinde de un suport.", k: ["inel"] },
+        { x: 17, y: 38, t: "Resortul", d: "Se alungește sub acțiunea forței. Alungirea lui crește proporțional cu forța.", k: ["resort"] },
+        { x: 67, y: 38, t: "Acul indicator", d: "Este legat de capătul resortului și arată pe scală valoarea forței.", k: ["ac"] },
+        { x: 80, y: 22, t: "Scala", d: "Este gradată în newtoni. Înainte de măsurare, verifică valoarea unei diviziuni și dacă acul stă la zero.", k: ["scala"] },
+        { x: 17, y: 80, t: "Cârligul", d: "De el se agață corpul sau se trage. Acul arată aici 2&nbsp;N.", k: ["carlig", "corpc"] }
       ] },
     { t: "stop", q: "Între reperele 0 și 1&nbsp;N ale unei scale sunt 5 diviziuni. Care este valoarea unei diviziuni?",
       opt: ["0,5&nbsp;N", "0,2&nbsp;N", "5&nbsp;N", "1&nbsp;N"], c: 1,

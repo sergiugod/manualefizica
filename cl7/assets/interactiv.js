@@ -153,7 +153,7 @@ IX.fig = (b) => {
   const svg = (IX.FIG[b.id] || (() => ""))();
   const pts = (b.pts || []).map((p, j) => `<button type="button" class="hsp" style="left:${p.x}%;top:${p.y}%" data-j="${j}" aria-label="${esc(p.t.replace(/<[^>]+>/g, ""))}">${j + 1}</button>`).join("");
   const pasi = b.pasi ? `<div class="fig-pasi"><button type="button" class="btn alt" data-p="-1" aria-label="Pasul anterior">‹</button><div class="fig-pt" aria-live="polite"></div><button type="button" class="btn primary" data-p="1" aria-label="Pasul următor">›</button></div>` : "";
-  if (b.foto) return `<figure class="fig foto" data-fig="${b.id}"><div class="fig-in"><div class="fcad"><img src="${b.foto}" alt="${esc(b.alt || "")}" width="1344" height="756" loading="lazy">${svg}${pts}</div><div class="hbox" role="status" hidden></div></div>
+  if (b.foto) return `<figure class="fig foto" data-fig="${b.id}"><div class="fig-in"><div class="fcad"><img src="${b.foto}" alt="${esc(b.alt || "")}" width="1344" height="${b.h || 756}" loading="lazy">${svg}${pts}</div><div class="hbox" role="status" hidden></div></div>
     <figcaption><b>${window.I18N ? window.I18N.t(`Fig. ${nrFig}.`) : `Fig. ${nrFig}.`}</b> ${b.cap}</figcaption></figure>`;
   return `<figure class="fig" data-fig="${b.id}"><div class="fig-in">${svg}${pts}</div>
     <figcaption><b>${window.I18N ? window.I18N.t(`Fig. ${nrFig}.`) : `Fig. ${nrFig}.`}</b> ${b.cap}</figcaption>${b.pts ? `<div class="fig-info">${b.indemn || "Apasă pe numere ca să afli ce arată fiecare parte a desenului."}</div>` : ""}${pasi}</figure>`;
@@ -355,67 +355,12 @@ const tavan = (x1, x2, y) => `<rect class="fl-c" x="${x1}" y="${y - 14}" width="
 const sol = (x1, x2, y) => { let h = `<line class="st1" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>`; for (let x = x1 + 10; x < x2; x += 22) h += `<line class="hatch" x1="${x}" y1="${y + 2}" x2="${x - 10}" y2="${y + 14}"/>`; return h; };
 
 /* 2.1 Interacțiuni prin contact și la distanță */
-F.interactiuni = () => `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-label="Mâna împinge căruciorul, magnetul atrage cuiul, Pământul atrage mărul">${def("in")}
-  <line class="st2 dash ghost" x1="240" y1="20" x2="240" y2="240"/><line class="st2 dash ghost" x1="480" y1="20" x2="480" y2="240"/>
-  <g data-k="contact"><text class="tx" x="120" y="34" text-anchor="middle">Mâna și căruciorul</text>${sol(20, 220, 190)}
-    <rect class="fl-w" x="34" y="146" width="76" height="20" rx="9"/><rect class="fl-y" x="110" y="132" width="90" height="44" rx="6"/>
-    <circle class="fl-k" cx="128" cy="181" r="8"/><circle class="fl-k" cx="182" cy="181" r="8"/>${fv("in", "r", 110, 154, 178, 154)}<text class="tx it c5" x="176" y="124" text-anchor="middle">F</text>
-    <text class="tx sm" x="120" y="226" text-anchor="middle">prin contact</text></g>
-  <g data-k="magnet"><text class="tx" x="360" y="34" text-anchor="middle">Magnetul și cuiul</text>
-    <path class="st5" style="stroke-width:20" d="M326 112 H292 A28 28 0 0 0 292 168 H326"/><rect class="mk4" x="320" y="102" width="18" height="20"/><rect class="mk4" x="320" y="158" width="18" height="20"/>
-    <path class="arc" d="M340 112 Q380 112 400 138"/><path class="arc" d="M340 168 Q380 168 400 142"/>
-    <line class="st1" x1="402" y1="140" x2="456" y2="140"/><line class="st1" x1="456" y1="131" x2="456" y2="149"/>
-    ${fv("in", "r", 429, 140, 374, 140)}<text class="tx it c5" x="398" y="168" text-anchor="middle">F</text>
-    <text class="tx sm" x="360" y="226" text-anchor="middle">la distanță</text></g>
-  <g data-k="grav"><text class="tx" x="600" y="34" text-anchor="middle">Pământul și mărul</text>${sol(500, 700, 190)}
-    <line class="st2 dash" x1="600" y1="96" x2="600" y2="182"/><circle class="fl-y" cx="600" cy="78" r="15"/><line class="st1" x1="600" y1="63" x2="604" y2="54"/>
-    ${fv("in", "r", 600, 78, 600, 136)}<text class="tx it c5" x="612" y="128">F</text>
-    <text class="tx sm" x="600" y="226" text-anchor="middle">la distanță</text></g></svg>`;
 
 /* 2.1 Efectele interacțiunii */
-F.efecte = () => `<svg viewBox="0 0 720 270" class="ilus" role="img" aria-label="Efectul dinamic: mingea își schimbă viteza; efectul static: rigla se îndoaie">${def("ef")}
-  <line class="st2 dash ghost" x1="360" y1="20" x2="360" y2="250"/>
-  <g data-k="dinamic"><text class="tx" x="180" y="34" text-anchor="middle">Efect dinamic</text>${sol(20, 340, 200)}
-    <circle class="fl-g" cx="50" cy="184" r="14"/><circle class="fl-g" cx="98" cy="184" r="14"/><circle class="fl-g" cx="146" cy="184" r="14"/><circle class="fl-y" cx="194" cy="184" r="14"/>
-    <path class="st4 dash" d="M210 176 Q250 120 300 76" marker-end="url(#efd)"/><circle class="fl-g" cx="240" cy="140" r="14"/><circle class="fl-g" cx="278" cy="98" r="14"/>
-    ${fv("ef", "r", 194, 184, 226, 152)}<text class="tx it c5" x="212" y="146" text-anchor="end">F</text>
-    <text class="tx sm" x="180" y="236" text-anchor="middle">mingea lovită își schimbă viteza</text></g>
-  <g data-k="static"><text class="tx" x="540" y="34" text-anchor="middle">Efect static</text>
-    <polygon class="fl-k" points="410,172 398,198 422,198"/><polygon class="fl-k" points="670,172 658,198 682,198"/>
-    <line class="st2 dash" x1="400" y1="166" x2="680" y2="166"/><path class="st1" style="stroke-width:7" d="M400 166 Q540 216 680 166"/>
-    <rect class="fl-y" x="518" y="150" width="44" height="34" rx="4"/>${fv("ef", "r", 540, 191, 540, 236)}<text class="tx it c5" x="552" y="230">F</text>
-    <text class="tx sm" x="540" y="104" text-anchor="middle">rigla sub greutate se îndoaie</text></g></svg>`;
 
 /* 2.1 Deformare elastică și plastică, pas cu pas */
-F.deformari = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Resortul revine la forma inițială, plastilina rămâne turtită">${def("de")}
-  ${tavan(30, 330, 30)}<line class="st2 dash ghost" x1="360" y1="20" x2="360" y2="290"/>
-  <g data-k="el1"><path class="st1" d="${zig(80, 30, 120, 7, 12)}"/><circle class="st1" cx="80" cy="128" r="7"/><text class="tx sm" x="80" y="262" text-anchor="middle">în repaus</text></g>
-  <g data-k="el2"><path class="st1" d="${zig(180, 30, 190, 7, 9)}"/><circle class="st1" cx="180" cy="198" r="7"/>${fv("de", "r", 180, 205, 180, 244)}<text class="tx it c5" x="194" y="240">F</text><text class="tx sm" x="180" y="262" text-anchor="middle">întins</text></g>
-  <g data-k="el3"><path class="st1" d="${zig(280, 30, 120, 7, 12)}"/><circle class="st1" cx="280" cy="128" r="7"/><text class="tx sm" x="280" y="262" text-anchor="middle">eliberat</text></g>
-  <text class="tx" x="180" y="292" text-anchor="middle">Deformare elastică</text>
-  ${sol(390, 700, 214)}
-  <g data-k="pl1"><circle class="fl-o" cx="440" cy="180" r="34"/><text class="tx sm" x="440" y="262" text-anchor="middle">bilă</text></g>
-  <g data-k="pl2"><ellipse class="fl-o" cx="545" cy="192" rx="46" ry="22"/>${fv("de", "r", 545, 118, 545, 168)}<text class="tx it c5" x="559" y="146">F</text><text class="tx sm" x="545" y="262" text-anchor="middle">apăsată</text></g>
-  <g data-k="pl3"><ellipse class="fl-o" cx="650" cy="192" rx="46" ry="22"/><text class="tx sm" x="650" y="262" text-anchor="middle">eliberată</text></g>
-  <text class="tx" x="545" y="292" text-anchor="middle">Deformare plastică</text></svg>`;
 
 /* 2.1 Dinamometrul */
-F.dinamometru = () => {
-  let sc = ""; for (let i = 0; i <= 5; i++) { const y = 100 + i * 40; sc += `<line class="st1" style="stroke-width:2" x1="322" y1="${y}" x2="340" y2="${y}"/><text class="tx sm" x="346" y="${y + 5}">${i}</text>`; if (i < 5) sc += `<line class="st2" x1="330" y1="${y + 20}" x2="340" y2="${y + 20}"/>`; }
-  return `<svg viewBox="0 0 600 430" class="ilus" role="img" aria-label="Dinamometrul cu resort: inel, resort, ac indicator, scală și cârlig">${def("di")}
-  <g data-k="inel"><circle class="st1" cx="285" cy="34" r="13"/><line class="st1" x1="285" y1="47" x2="285" y2="62"/></g>
-  <g data-k="corp"><rect class="fl-w" x="240" y="62" width="122" height="270" rx="14"/></g>
-  <g data-k="resort"><path class="st2" style="stroke-width:2.5" d="${zig(285, 76, 180, 8, 14)}"/></g>
-  <g data-k="scala">${sc}<text class="tx sm" x="374" y="78">N</text></g>
-  <g data-k="ac"><line class="st5" style="stroke-width:3" x1="285" y1="180" x2="318" y2="180"/><polygon class="mk5" points="320,180 310,174 310,186"/></g>
-  <g data-k="carlig"><line class="st1" x1="285" y1="180" x2="285" y2="352"/><path class="st1" d="M285 352 v10 a9 9 0 1 1 -10 9"/></g>
-  <g data-k="corpc"><line class="st1" x1="276" y1="372" x2="276" y2="380"/><rect class="fl-y" x="246" y="380" width="60" height="40" rx="5"/><text class="tx sm" x="276" y="405" text-anchor="middle">200 g</text></g>
-  <text class="tx sm" x="200" y="38" text-anchor="end">inel</text><line class="st2 ghost" x1="204" y1="34" x2="268" y2="34"/>
-  <text class="tx sm" x="200" y="132" text-anchor="end">resort</text><line class="st2 ghost" x1="204" y1="128" x2="268" y2="128"/>
-  <text class="tx sm" x="200" y="184" text-anchor="end">ac indicator</text><line class="st2 ghost" x1="204" y1="180" x2="278" y2="180"/>
-  <text class="tx sm" x="200" y="366" text-anchor="end">cârlig</text><line class="st2 ghost" x1="204" y1="362" x2="272" y2="362"/>
-  <text class="tx sm" x="400" y="184">scala, în newtoni</text><line class="st2 ghost" x1="396" y1="180" x2="362" y2="180"/></svg>`;
-};
 
 /* 2.2 Caracteristicile forței */
 F.vector = () => `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-label="Forța reprezentată prin vector: punct de aplicație, dreapta-suport, sens și modul">${def("ve")}
@@ -913,7 +858,7 @@ const casa = (x, y) => `<rect class="fl-c" x="${x - 22}" y="${y - 30}" width="44
 
 /* 1.1 Desenele exacte de peste fotografii (1344 × 756, ca imaginile). Etichetele sunt în limba paginii. */
 const LB = (ro, ru, en) => ({ ru, en }[document.documentElement.lang] || ro);
-const peste = (id, h) => `<svg viewBox="0 0 1344 756" class="peste" aria-hidden="true"><defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>${h}</svg>`;
+const peste = (id, h, H = 756) => `<svg viewBox="0 0 1344 ${H}" class="peste" aria-hidden="true"><defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>${h}</svg>`;
 const sg = (id, d, c = "", cap = "e") => `<path class="umb" d="${d}"/><path class="sg ${c}" d="${d}" ${cap === "2" ? `marker-start="url(#${id})"` : ""} ${cap ? `marker-end="url(#${id})"` : ""}/>`;
 const et = (x, y, t, a = "middle") => `<text class="et" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
 F["foto-autocar"] = () => peste("fa", `<g data-k="volan"><ellipse class="inel" cx="530" cy="190" rx="68" ry="56"/></g><g data-k="usa"><rect class="inel" x="800" y="50" width="185" height="202" rx="14"/></g><g data-k="loc"><rect class="inel" x="284" y="342" width="244" height="324" rx="40"/></g>`);
@@ -974,6 +919,27 @@ F["foto-ceas"] = () => {
 F["foto-stadion"] = () => peste("fd", `<g data-k="tur">${sg("fd", "M670 588 H 898 A 212 212 0 0 0 1110 376")}${sg("fd", "M1110 376 A 212 212 0 0 0 898 164 H 670")}${sg("fd", "M670 164 H 440 A 212 212 0 0 0 228 376")}${sg("fd", "M228 376 A 212 212 0 0 0 440 588 H 670")}${et(670, 228, LB("1 tur = 400 m", "1 круг = 400 м", "1 lap = 400 m"))}</g>
   <g data-k="start"><path d="M898 574 V 646" stroke="#fff" stroke-width="8"/>${et(898, 556, LB("start", "старт", "start"))}<rect class="inel" x="872" y="566" width="52" height="88" rx="12"/></g><g data-k="trei" class="rasp">${et(670, 470, LB("d = 3 × 400 m = 1200 m", "d = 3 × 400 м = 1200 м", "d = 3 × 400 m = 1200 m"))}</g>`);
 F["foto-harta"] = () => peste("fh", `<g data-k="segment">${sg("fh", "M276 319 L 1064 431", "", "2")}</g><g data-k="a">${et(196, 246, "A")}<circle class="inel" cx="252" cy="296" r="38"/></g><g data-k="b">${et(1166, 350, "B")}<circle class="inel" cx="1090" cy="414" r="40"/></g><g data-k="drum"><path class="inel" d="M264 292 C 420 250 420 330 540 290 S 700 380 800 366 S 900 450 1000 440"/></g><g data-k="rigla"><path class="inel" d="M450 566 L 1026 500 L 1042 582 L 464 648 Z"/></g>`);
+
+/* 2.1 Interacțiunile, efectele lor, deformările și dinamometrul: desene exacte peste fotografii */
+F.interactiuni = () => peste("fn1", `<g data-k="contact">${sg("fn1", "M150 190 H 258")}${et(204, 170, "F")}</g><g data-k="magnet">${sg("fn1", "M676 200 L 722 214")}${sg("fn1", "M838 224 L 776 244", "c5")}<path class="inel" d="M668 262 Q 700 214 760 268" style="opacity:0"/></g><g data-k="grav">${sg("fn1", "M1122 324 V 430", "c5")}${et(1160, 398, "G")}</g>`, 500);
+F.efecte = () => peste("fe1", `<g data-k="dinamic">${sg("fe1", "M560 380 L 646 350", "c5")}${et(610, 330, "<tspan class='mi'>𝓋</tspan>")}</g><g data-k="static">${sg("fe1", "M1012 226 V 292")}${et(1042, 266, "F")}<path d="M716 322 H 1304" stroke="#fff" stroke-width="4" stroke-dasharray="12 9"/><path class="inel" d="M716 330 Q 1010 430 1304 330"/></g>`, 668);
+/* Trei momente: la început, sub acțiunea forței, după încetarea acțiunii. Sus resortul, jos plastilina */
+F.deformari = () => {
+  const cap = [LB("la început", "вначале", "at first"), LB("sub acțiunea forței", "под действием силы", "under the force"), LB("după acțiune", "после действия", "afterwards")];
+  const col = [0, 1, 2].map((i) => { const x = i * 452; return `<rect x="${x}" y="0" width="440" height="794" rx="16" fill="var(--card2)" stroke="var(--line)"/><text x="${x + 220}" y="36" text-anchor="middle" fill="var(--ink)" style="font:800 27px Inter,system-ui,sans-serif">${i + 1}. ${cap[i]}</text>
+    <g data-k="el${i + 1}"><image href="img/t21-el${i + 1}.webp" x="${x}" y="52" width="440" height="430"/>${i === 1 ? sg("fdf", `M${x + 290} 390 V 468`) + et(x + 322, 440, "F") : ""}</g><g data-k="pl${i + 1}"><image href="img/t21-pl${i + 1}.webp" x="${x}" y="490" width="440" height="300"/>${i === 1 ? sg("fdf", `M${x + 60} 504 V 582`) + et(x + 92, 552, "F") : ""}</g>`; }).join("");
+  return `<svg viewBox="0 0 1344 796" class="ilus peste" role="img" aria-label="Resortul revine la forma inițială, plastilina rămâne turtită"><defs><marker id="fdf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>${col}
+  <g data-k="el3"><path d="M118 312 H 1122" stroke="#d2500f" stroke-width="3" stroke-dasharray="10 9"/></g></svg>`;
+};
+/* Scala mărită: 0 N la y = 124, câte 127 px pentru 1 N, 5 diviziuni între două numere */
+F.dinamometru = () => {
+  const Y = (n) => 124 + 127 * n; let h = "";
+  for (let i = 0; i <= 20; i++) { const y = Y(i / 5), m = i % 5 === 0; h += `<path d="M${m ? 1056 : 1078} ${y} H1108" stroke="#1b2438" stroke-width="${m ? 4 : 2.5}"/>`; if (m) h += `<path d="M784 ${y} H812" stroke="#1b2438" stroke-width="4"/><text x="838" y="${y + 13}" text-anchor="middle" fill="#1b2438" style="font:800 36px Inter,system-ui,sans-serif">${i / 5}</text>`; }
+  return peste("fd1", `<path d="M246 358 L 640 18 M 340 522 L 640 738" stroke="#1d5fd0" stroke-width="3" stroke-dasharray="10 8"/><rect x="240" y="356" width="104" height="168" fill="none" stroke="#1d5fd0" stroke-width="4" rx="6"/><rect x="640" y="18" width="610" height="720" fill="none" stroke="#1d5fd0" stroke-width="5" rx="10"/>
+  <g data-k="scala">${h}<text x="838" y="94" text-anchor="middle" fill="#1b2438" style="font:800 30px Inter,system-ui,sans-serif">${LB("N", "Н", "N")}</text></g><g data-k="ac"><path d="M896 362 H 1000 L 1044 378 L 1000 394 H 896 Z" fill="#d92323" stroke="#8f1010" stroke-width="2"/><path class="inel" d="M886 352 H 1006 L 1056 378 L 1006 404 H 886 Z"/></g>
+  <g data-k="inel"><circle class="inel" cx="292" cy="105" r="46"/></g><g data-k="resort"><rect class="inel" x="262" y="184" width="60" height="222" rx="20"/></g><g data-k="carlig"><rect class="inel" x="264" y="538" width="58" height="96" rx="20"/></g><g data-k="corpc">${sg("fd1", "M292 662 V 738", "c5")}${et(352, 722, `2 ${LB("N", "Н", "N")}`)}</g>`);
+};
+F["foto-acasa"] = () => peste("fa1", `<g data-k="rigla"><path class="inel" d="M176 516 L 548 142 L 672 178 L 322 576 Z"/></g><g data-k="plast"><circle class="inel" cx="804" cy="245" r="112"/></g><g data-k="elastic"><ellipse class="inel" cx="918" cy="510" rx="212" ry="136"/></g>`);
 
 /* 1.4 Urmele picăturilor pe benzile de hârtie: la intervale egale de timp, distanțe egale (uniformă) sau tot mai mari (neuniformă) */
 F.picaturi = () => {

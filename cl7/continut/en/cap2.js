@@ -13,21 +13,21 @@ T["2-1"] = {
   intro: "You push a door, a magnet attracts a nail, an apple falls from a tree. Each time one body acts on another body. You will find out how bodies can interact, what effects an interaction has and which instrument we use to measure it.",
   invata: [
     { t: "p", h: `When you push a wall with your palm, you feel the wall pressing on your palm too. When two skaters push each other, both move apart. The action of one body on another is always <b>mutual</b>: if one body acts on another, the second one also acts on the first. Such a mutual action is called an <span class="gl" data-d="The mutual action of two bodies: each acts on the other.">interaction</span>.` },
-    { t: "fig", id: "interactiuni", cap: "Bodies interact by contact or at a distance.",
+    { t: "fig", id: "interactiuni", foto: "img/t21-interactiuni.webp", h: 500, cap: "Bodies interact by contact or at a distance. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 17, y: 58, t: "By contact", d: "The hand touches the cart and pushes it. The interaction lasts only while the bodies touch.", k: ["contact"] },
-        { x: 50, y: 58, t: "The magnet and the nail", d: "The magnet attracts the steel nail without touching it. The interaction is transmitted through the magnetic field.", k: ["magnet"] },
-        { x: 83, y: 58, t: "The Earth and the apple", d: "The apple falls towards the Earth although nothing visible pulls it. The Earth attracts all bodies through the gravitational field.", k: ["grav"] }
+        { x: 16.4, y: 14, t: "By contact", d: "The hand touches the cart and pushes it. The interaction lasts only while the bodies touch.", k: ["contact"] },
+        { x: 50, y: 14, t: "The magnet and the nail", d: "The magnet attracts the steel nail without touching it. The interaction is transmitted through the magnetic field.", k: ["magnet"] },
+        { x: 92, y: 14, t: "The Earth and the apple", d: "The apple falls towards the Earth although nothing visible pulls it. The Earth attracts all bodies through the gravitational field.", k: ["grav"] }
       ] },
     { t: "def", titlu: "Types of interactions", h: "<p><b>Contact interaction</b> takes place when bodies touch: we push, pull, hit, press.</p><p><b>Interaction at a distance</b> takes place through a <b>field</b>: the gravitational field (the Earth attracts bodies), the magnetic field (a magnet attracts iron objects), the electric field (a charged comb attracts bits of paper).</p>" },
     { t: "stop", q: "Which example is an interaction <b>at a distance</b>?",
       opt: ["A foot kicks the ball", "The Earth attracts the Moon", "A hand squeezes a sponge", "A brush presses on the canvas"], c: 1,
       ex: "The Earth and the Moon do not touch: they interact through the gravitational field. The other examples are contact interactions.",
       indiciu: "Look for the pair of bodies that do not touch." },
-    { t: "fig", id: "efecte", cap: "An interaction can change the speed of a body or deform it.",
+    { t: "fig", id: "efecte", foto: "img/t21-efecte.webp", h: 668, cap: "An interaction can change the speed of a body or deform it. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 25, y: 47, t: "The dynamic effect", d: "The kicked ball changes its speed: both in value and in direction. A body at rest can be set in motion, and a moving body can be stopped or deflected.", k: ["dinamic"] },
-        { x: 75, y: 60, t: "The static effect", d: "The body placed on the ruler does not move, but the ruler bends. The effect of the interaction is deformation.", k: ["static"] }
+        { x: 25, y: 12, t: "The dynamic effect", d: "The kicked ball changes its speed: both in value and in direction. A body at rest can be set in motion, and a moving body can be stopped or deflected.", k: ["dinamic"] },
+        { x: 75, y: 12, t: "The static effect", d: "The body placed on the ruler does not move, but the ruler bends. The effect of the interaction is deformation.", k: ["static"] }
       ] },
     { t: "def", titlu: "Effects of an interaction", h: "<p><b>Dynamic effect</b>: the body changes its speed (starts, stops, goes faster or slower, changes direction).</p><p><b>Static effect</b>: the body is <b>deformed</b>, that is, it changes its shape or size.</p><p>Often both effects appear together: a ball hit by a racket is flattened for an instant and changes direction.</p>" },
     { t: "fig", id: "deformari", cap: "Elastic and plastic deformation, step by step. Use the arrows.", pasi: [
@@ -38,17 +38,23 @@ T["2-1"] = {
     { t: "def", titlu: "Deformation", h: "<p><b>Elastic deformation</b> disappears once the action stops: the body returns to its initial shape (a spring, a rubber ball, a steel ruler).</p><p><b>Plastic deformation</b> remains after the action stops (plasticine, clay, bent copper wire).</p>" },
     { t: "sim", nume: "deformare" },
     { t: "exp", titlu: "Try it at home", h: "Take a plastic ruler, a piece of plasticine and an office rubber band. Bend the ruler, press the plasticine and stretch the rubber band, then let go. Which body returns to its initial shape? What happens to the rubber band if you stretch it very hard for a long time?" },
+    { t: "fig", id: "foto-acasa", foto: "img/t21-acasa.webp", alt: "The experiment at home: check your answers after you have tried it.", cap: "The experiment at home: check your answers after you have tried it. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 27, y: 38, t: "The plastic ruler", d: "Bend it gently, then let go: it returns to its original shape. The deformation is elastic. If you bend it too much, it may break.", k: ["rigla"] },
+        { x: 60, y: 20, t: "The modelling clay", d: "It stays the way you pressed it: the deformation is plastic.", k: ["plast"] },
+        { x: 68, y: 68, t: "The rubber band", d: "Stretched a little, it returns to its original shape: the deformation is elastic. Stretched very hard and for a long time, it may stay longer or snap.", k: ["elastic"] }
+      ] },
     { t: "p", h: `To compare interactions, we need a physical quantity that shows how intense the action of one body on another is. This quantity is <span class="gl" data-d="The vector physical quantity that describes the action of one body on another.">force</span>.` },
     { t: "def", titlu: "Force", h: `<p><b>Force</b> ${q("F")} is the physical quantity that describes the action of one body on another body. It shows how intense this action is.</p><p>The SI unit of force is the <b>newton</b> (N). Multiples and submultiples are also used: 1&nbsp;kN = 1000&nbsp;N, 1&nbsp;mN = 0.001&nbsp;N.</p>` },
     { t: "ist", titlu: "Isaac Newton (1642–1727)", h: "English physicist and mathematician. He formulated the laws of motion and the law of universal gravitation, which explains why the apple falls to the Earth and why the Moon goes around the Earth. The unit of force is named after him." },
     { t: "p", h: "Force is measured with a <b>dynamometer</b> (spring balance). Its main part is a spring. The greater the force, the more the spring stretches. If we hang a 1&nbsp;kg body from a spring, it stretches, for example, by 2&nbsp;cm, and a 2&nbsp;kg body stretches it by 4&nbsp;cm: <b>the extension increases as many times as the force increases</b>. The scale is graduated on the basis of this property." },
-    { t: "fig", id: "dinamometru", cap: "The spring dynamometer. Tap the numbers to find out what each part does.",
+    { t: "fig", id: "dinamometru", foto: "img/t21-dinamometru.webp", h: 756, cap: "The spring dynamometer. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 47.5, y: 8, t: "The ring", d: "The dynamometer is held by the ring or hung from a stand.", k: ["inel"] },
-        { x: 50, y: 30, t: "The spring", d: "It stretches under the action of the force. Its extension grows in proportion to the force.", k: ["resort"] },
-        { x: 53, y: 49, t: "The pointer", d: "It is attached to the end of the spring and shows the value of the force on the scale.", k: ["ac"] },
-        { x: 59, y: 70, t: "The scale", d: "It is graduated in newtons. Before measuring, check the value of one division and whether the pointer is at zero.", k: ["scala"] },
-        { x: 44, y: 84, t: "The hook", d: "The body is hung from it, or it is pulled. Here the pointer shows 2&nbsp;N.", k: ["carlig", "corpc"] }
+        { x: 26, y: 13, t: "The ring", d: "The dynamometer is held by the ring or hung from a stand.", k: ["inel"] },
+        { x: 17, y: 38, t: "The spring", d: "It stretches under the action of the force. Its extension grows in proportion to the force.", k: ["resort"] },
+        { x: 67, y: 38, t: "The pointer", d: "It is attached to the end of the spring and shows the value of the force on the scale.", k: ["ac"] },
+        { x: 80, y: 22, t: "The scale", d: "It is graduated in newtons. Before measuring, check the value of one division and whether the pointer is at zero.", k: ["scala"] },
+        { x: 17, y: 80, t: "The hook", d: "The body is hung from it, or it is pulled. Here the pointer shows 2&nbsp;N.", k: ["carlig", "corpc"] }
       ] },
     { t: "stop", q: "There are 5 divisions between the marks 0 and 1&nbsp;N on a scale. What is the value of one division?",
       opt: ["0.5&nbsp;N", "0.2&nbsp;N", "5&nbsp;N", "1&nbsp;N"], c: 1,

@@ -95,9 +95,21 @@ const capPag = (h) => M.capitole.find((c) => [...(c.extra || []), ...c.teme.filt
 const xPag = (h) => { const c = capPag(h); return (c.extra || []).find((x) => x.id === h) || c.teme.find((t) => t.pg === h) || {}; };
 const crumbCap = (h) => `Capitolul ${capPag(h).nr}`;
 const primaTema = () => (toateTemele()[0] || { id: "" });
+/* Fotografiile temelor: pe cartonașe, pe casetele capitolelor și în antetul temei.
+   Tema fără fotografie păstrează schița animată. f = formula de pe cartonaș, v = desenul mișcător de deasupra fotografiei */
+const VT = "<i class='mi'>𝓋</i>";
+const ILU = {
+  "1-1": { s: "img/u-1-1.webp" }, "1-2": { s: "img/u-1-2.webp" }, "1-3": { s: "img/u-1-3.webp" },
+  "1-4": { s: "img/u-1-4.webp", f: `${VT} = <i>d</i> : <i>t</i>` }, "1-5": { s: "img/u-1-5.webp" },
+  "1-6": { s: "img/u-1-6.webp", v: '<path class="ax" d="M82 34V136H238"/><path class="gr" pathLength="1" d="M82 136L214 40"/><path class="gr o" pathLength="1" d="M82 136L226 88"/>' },
+  "2-1": { s: "img/u-2-1.webp" }, "2-2": { s: "img/u-2-2.webp", f: "<i>R</i> = <i>F</i><sub>1</sub> + <i>F</i><sub>2</sub>" },
+  "2-8": { s: "img/u-2-8.webp", f: "± Δ<i>X</i>" }, "2-9": { s: "img/u-2-9.webp", f: "<i>k</i> = <i>F</i><sub>el</sub> : Δ<i>l</i>", p: " mij" }
+};
+const ILU_CAP = { c1: "1-2", c2: "2-1" };
+const artTema = (cheie, art, k) => { const i = ILU[cheie]; return i ? `<img class="ph" src="${i.s}" alt="" loading="lazy">${i.v ? `<svg class="phv" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${i.v}</svg>` : ""}${i.f ? `<span class="phf${i.p || ""}">${i.f}</span>` : ""}` : `<canvas data-art="${art}" data-k="${k}" width="320" height="180" aria-hidden="true"></canvas>`; };
 const capInfo = (c) => CAP[c.id] || CAP.c1;
 function bandaSus(o) {               // banda bleumarin de sus a paginilor interioare
-  return `<header class="lhead"><div class="w">
+  return `<header class="lhead">${o.img ? `<img class="lfoto" src="${o.img}" alt="">` : ""}<div class="w">
     <div class="crumb"><a href="../">Acasă</a> / <a href="#">Cuprins</a>${o.crumb ? " / " + o.crumb : ""}</div>
     ${o.nav || ""}
     <h1>${o.h1}</h1>${o.p ? `<p>${o.p}</p>` : ""}
@@ -261,7 +273,7 @@ function paginaAcasa() {
     </div>
     <section class="sec">
       <div class="sh"><div><div class="kick">Cuprins</div><h2>Alege <span>capitolul</span></h2><p>Fiecare temă are explicații, simulări, întrebări cu verificare și probleme rezolvate pas cu pas.</p></div></div>
-      <div class="gsel">${M.capitole.map((c) => `<button class="gc" data-cap="${c.id}" style="background:${capInfo(c).g}"><span class="n">${c.teme.length} teme</span><small>CAPITOLUL</small><strong>${c.nr}</strong><em>${esc(c.titlu)}</em></button>`).join("")}</div>
+      <div class="gsel">${M.capitole.map((c) => `<button class="gc" data-cap="${c.id}" style="background:${capInfo(c).g}">${ILU_CAP[c.id] ? `<img class="gi" src="${ILU[ILU_CAP[c.id]].s}" alt="">` : ""}<span class="n">${c.teme.length} teme</span><small>CAPITOLUL</small><strong>${c.nr}</strong><em>${esc(c.titlu)}</em></button>`).join("")}</div>
     </section>
     ${M.capitole.map(sectiuneCapitol).join("")}
     <section class="sec">
@@ -287,15 +299,15 @@ function sectiuneCapitol(c) {
     const art = ci.arta[j % ci.arta.length];
     if (t.pg && M.pagini[t.pg]) {
       const pg = M.pagini[t.pg], lab = pg.lab && P.lab[pg.lab];
-      return `<a class="lc tema-card" href="#${t.pg}" style="--k:${ci.k}"><div class="art"><canvas data-art="${art}" data-k="${ci.k}" width="320" height="180" aria-hidden="true"></canvas><span class="no"><small>TEMA</small><b>${t.nr}</b></span>${lab && lab.gata ? '<span class="st ok">✓ realizată</span>' : ""}</div>
+      return `<a class="lc tema-card" href="#${t.pg}" style="--k:${ci.k}"><div class="art">${artTema(t.nr.replace(".", "-"), art, ci.k)}<span class="no"><small>TEMA</small><b>${t.nr}</b></span>${lab && lab.gata ? '<span class="st ok">✓ realizată</span>' : ""}</div>
         <div class="cb"><span class="meta">Capitolul ${c.nr} · manual p. ${t.p}</span><h3>${esc(t.titlu)}</h3><p>${esc(pg.desc || "Lucrare de laborator pe FizicaLab")}</p></div></a>`;
     }
     if (c.gata && t.id && M.teme[t.id]) {
       const p = progresTema(t.id), d = M.teme[t.id];
-      return `<a class="lc tema-card" href="#tema-${t.id}" style="--k:${ci.k}"><div class="art"><canvas data-art="${art}" data-k="${ci.k}" width="320" height="180" aria-hidden="true"></canvas><span class="no"><small>TEMA</small><b>${t.nr}</b></span>${p >= 100 ? '<span class="st ok">✓ gata</span>' : p ? `<span class="st">${p}%</span>` : ""}</div>
+      return `<a class="lc tema-card" href="#tema-${t.id}" style="--k:${ci.k}"><div class="art">${artTema(t.nr.replace(".", "-"), art, ci.k)}<span class="no"><small>TEMA</small><b>${t.nr}</b></span>${p >= 100 ? '<span class="st ok">✓ gata</span>' : p ? `<span class="st">${p}%</span>` : ""}</div>
         <div class="cb"><span class="meta">Capitolul ${c.nr} · manual p. ${t.p}</span><h3>${esc(t.titlu)}</h3><p>${d.intrebari.length} întrebări · ${d.probleme.length} probleme${d.lab ? " · laborator" : ""}</p><div class="prg">${bara(p)}<span>${p}%</span></div></div></a>`;
     }
-    return `<div class="lc tema-card off" style="--k:${ci.k}"><div class="art"><canvas data-art="${art}" data-k="${ci.k}" width="320" height="180" aria-hidden="true"></canvas><span class="no"><small>TEMA</small><b>${t.nr}</b></span><span class="st">în pregătire</span></div>
+    return `<div class="lc tema-card off" style="--k:${ci.k}"><div class="art">${artTema(t.nr.replace(".", "-"), art, ci.k)}<span class="no"><small>TEMA</small><b>${t.nr}</b></span><span class="st">în pregătire</span></div>
       <div class="cb"><span class="meta">Capitolul ${c.nr}</span><h3>${esc(t.titlu)}</h3></div></div>`;
   }).join("");
   const extra = (c.extra || []).map((x, j) => {
@@ -319,6 +331,7 @@ function paginaTema(id) {
   const rs = RS()[id];
   const sect = [["s-invata", "Învață", ""], d.lab && ["s-lab", "Laborator", ""], ["s-intrebari", "Întrebări", d.intrebari.length], ["s-probleme", "Probleme", d.probleme.length], rs && rs.jocuri.length && ["s-online", "Jocuri online", rs.jocuri.length]].filter(Boolean);
   view.innerHTML = bandaSus({
+    img: (ILU[id] || {}).s,
     crumb: `Capitolul ${m.cap.nr}. ${esc(m.cap.titlu)}`,
     nav: navSus("tema-" + id),
     h1: `${m.tema.nr}. <span class="gtext">${esc(m.tema.titlu)}</span>`,

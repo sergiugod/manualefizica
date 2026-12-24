@@ -298,26 +298,31 @@ S.hero = (c) => {
   const x = c.getContext("2d"); x.setTransform(DPR, 0, 0, DPR, 0, 0);
   const alb = "rgba(255,255,255,.95)", slab = "rgba(255,255,255,.35)", acc = "#ff8a5c", cy = "#7ee0f5", ve = "#5fe39a";
   let t = 0;
+  const greutate = (cx, y, w, h) => {            // greutatea metalică agățată de resort
+    const g = x.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0); [[0, "#4b5058"], [.28, "#cfd4da"], [.5, "#8f959d"], [1, "#363a41"]].forEach(([p, c]) => g.addColorStop(p, c));
+    x.fillStyle = g; x.beginPath(); x.moveTo(cx - w / 2, y + 6); x.lineTo(cx - w / 2, y + h - 6); x.ellipse(cx, y + h - 6, w / 2, 7, 0, Math.PI, 0, true); x.lineTo(cx + w / 2, y + 6); x.fill();
+    x.fillStyle = "#b9bfc6"; x.beginPath(); x.ellipse(cx, y + 6, w / 2, 7, 0, 0, PI2); x.fill();
+  };
+  const vec = (x1, y1, x2, y2, col) => { linie(x, x1, y1, x2, y2, "rgba(5,14,40,.55)", 8); sageata(x, x1, y1, x2, y2, col, 5); };
   const desen = () => {
     x.clearRect(0, 0, 640, 480);
-    // resortul cu un corp care oscilează
-    const px = 150, py = 40, dl = 150 + 34 * Math.cos(PI2 * t / 1.6) * Math.exp(-0.05 * (t % 12));
-    x.fillStyle = slab; x.fillRect(px - 60, py - 10, 120, 10);
-    resortZ(x, px, py, px, py + dl, alb, 14, 14, 2.5);
-    cutieR(x, px - 28, py + dl, 56, 46, 8, acc, null);
-    sageata(x, px, py + dl, px, py + dl - 50 * dl / 150, ve, 4);
-    sageata(x, px, py + dl + 23, px, py + dl + 73, "#ff8f80", 4);
-    // corpul tras uniform cu dinamometrul
-    const yb = 410, s = (t * 40) % 260, bx = 300 + s;
-    x.strokeStyle = slab; x.lineWidth = 2; x.beginPath(); x.moveTo(290, yb); x.lineTo(640, yb); x.stroke();
-    cutieR(x, bx - 60, yb - 50, 60, 50, 6, "#c58a52", null);
-    linie(x, bx, yb - 25, bx + 18, yb - 25, alb, 2);
-    resortZ(x, bx + 18, yb - 25, bx + 70, yb - 25, cy, 8, 6, 2);
-    cutieR(x, bx + 70, yb - 34, 40, 18, 4, null, slab);
-    sageata(x, bx, yb - 25, bx + 70, yb - 25, "#ffd166", 4);
-    sageata(x, bx - 30, yb - 3, bx - 100, yb - 3, "#ff8f80", 4);
-    x.fillStyle = "rgba(255,255,255,.8)"; x.font = "600 15px Inter, sans-serif";
-    x.fillText("forța elastică", px + 60, py + dl - 26); x.fillText("forța de frecare", 340, 466);
+    const bg = foto("depozit"), sp = foto("resortSpire"), jo = foto("resortJos");
+    x.save(); x.beginPath(); x.roundRect(0, 0, 640, 480, 24); x.clip();
+    if (bg) x.drawImage(bg, 220, 0, 907, 680, 0, 0, 640, 480);
+    x.fillStyle = "rgba(10,26,68,.30)"; x.fillRect(0, 0, 640, 480);
+    // resortul cu o greutate care oscilează în jurul poziției de echilibru
+    const px = 150, py = 84, dl = 130 + 30 * Math.cos(PI2 * t / 1.6) * Math.exp(-0.05 * (t % 12)), y1 = py + dl;
+    const bara = x.createLinearGradient(0, py - 14, 0, py); bara.addColorStop(0, "#e3e7ec"); bara.addColorStop(1, "#6b7280"); x.fillStyle = bara; x.fillRect(0, py - 12, px + 80, 12); x.restore();
+    if (sp) x.drawImage(sp, px - 30, py, 60, dl); if (jo) x.drawImage(jo, px - 30, y1, 60, 29);
+    linie(x, px, y1 + 24, px, y1 + 34, "#555b64", 4); greutate(px, y1 + 30, 58, 56);
+    vec(px, y1 + 30, px, y1 + 30 - 62 * dl / 130, ve);
+    vec(px, y1 + 60, px, y1 + 122, "#ff8f80");
+    // lada trasă uniform pe podea, cu dinamometrul
+    const yb = 432, s = (t * 34) % 230, bx = 330 + s, yf = yb - 24;
+    x.save(); x.fillStyle = "rgba(10,14,24,.45)"; x.beginPath(); x.ellipse(bx - 55, yb - 1, 60, 6, 0, 0, PI2); x.fill(); x.restore();
+    lateral(x, "lada", bx, yb, 110);
+    vec(bx - 10, yf, bx + 66, yf, "#ffd166"); vec(bx - 55, yb - 3, bx - 131, yb - 3, "#ff8f80");
+    textF(x, "forța elastică", px + 44, y1 + 6, "#fff"); textF(x, "forța de frecare", 210, 466, "#fff");
   };
   if (redus()) { t = 0.3; desen(); return null; }
   return bucla(c, (dt) => { t += dt; desen(); });

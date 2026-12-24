@@ -79,7 +79,7 @@ const FOTO = {
   autobuz: "img/s-autobuz.webp", elev: "img/s-elev.webp", tei: "img/s-tei.webp", autoSus: "img/s-auto-sus.webp",
   pieton: "img/s-pieton.webp", bicicleta: "img/s-bicicleta.webp", auto: "img/s-auto.webp", locomotiva: "img/s-locomotiva.webp",
   deformare: "img/s-deformare.webp", lemn: "img/s-lemn.webp", resortSpire: "img/s-resort-spire.webp", resortJos: "img/s-resort-jos.webp",
-  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", munte: "img/s-munte.webp", acvariu: "img/s-acvariu.webp", caramida: "img/s-caramida.webp", nisip: "img/s-nisip.webp", birou: "img/s-birou.webp", creion: "img/s-creion.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
+  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", cilindru: "img/s-cilindru.webp", munte: "img/s-munte.webp", acvariu: "img/s-acvariu.webp", caramida: "img/s-caramida.webp", nisip: "img/s-nisip.webp", birou: "img/s-birou.webp", creion: "img/s-creion.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -822,16 +822,16 @@ S.torricelli = (el) => {
 S.gaz = (el) => {
   const C = culori(), box = cutie(el, "Simulare: presiunea gazului");
   indemn(box, "Trage pistonul ca să micșorezi sau să mărești volumul gazului. Încălzește sau răcește gazul.");
-  const P = panza(box, 640, 260, "Un cilindru cu gaz închis de un piston; moleculele lovesc pereții");
+  const P = panza(box, 640, 300, "Un cilindru cu gaz închis de un piston; moleculele lovesc pereții");
   const ctl = controale(box, `<label>Gazul <select data-k="t"><option value="0.85">rece</option><option value="1" selected>la temperatura camerei</option><option value="1.15">încălzit</option></select></label>`);
   const r = afisaj(box, [["V", "Volumul"], ["n", "Lovituri pe secundă"], ["p", "Presiunea"]]);
-  const X0 = 40, Y1 = 40, Y2 = 220, XMAX = 600;
-  let xp = 600, vt = 1, lov = 0, rata = 0, t0 = 0;
+  const X0 = 50, Y1 = 96, Y2 = 230, XMAX = 570;
+  let xp = 570, vt = 1, lov = 0, rata = 0, t0 = 0;
   const mol = Array.from({ length: 36 }, () => { const a = Math.random() * PI2; return { x: X0 + 20 + Math.random() * 400, y: Y1 + 10 + Math.random() * (Y2 - Y1 - 20), vx: Math.cos(a) * 160, vy: Math.sin(a) * 160, f: 0 }; });
   ctl.querySelector('[data-k="t"]').onchange = (e) => { vt = +e.target.value; };
   tragere(P, { start: (x) => Math.abs(x - xp) < 40, muta: (x) => { xp = Math.max(200, Math.min(XMAX, x)); }, lasa: () => {} });
   return bucla(P.c, (dt, now) => {
-    const x = P.x; x.clearRect(0, 0, 640, 260);
+    const x = P.x; x.clearRect(0, 0, 640, 300);
     for (const m of mol) {
       m.x += m.vx * vt * dt; m.y += m.vy * vt * dt; m.f = Math.max(0, m.f - dt);
       if (m.x < X0 + 6) { m.x = X0 + 6; m.vx = Math.abs(m.vx); lov++; m.f = 0.15; }
@@ -840,10 +840,21 @@ S.gaz = (el) => {
       if (m.y > Y2 - 6) { m.y = Y2 - 6; m.vy = -Math.abs(m.vy); lov++; m.f = 0.15; }
     }
     if (now - t0 > 1000) { rata = lov * 1000 / (now - t0 || 1); lov = 0; t0 = now; }
-    x.fillStyle = "rgba(90,168,255,.08)"; x.fillRect(X0, Y1, xp - X0, Y2 - Y1);
-    linie(x, X0, Y1, 620, Y1, C.ink, 3); linie(x, X0, Y2, 620, Y2, C.ink, 3); linie(x, X0, Y1, X0, Y2, C.ink, 3);
-    cutieR(x, xp, Y1 + 2, 14, Y2 - Y1 - 4, 3, C.acc, null); linie(x, xp + 14, (Y1 + Y2) / 2, 636, (Y1 + Y2) / 2, C.acc, 5);
-    for (const m of mol) disc(x, m.x, m.y, 5, m.f > 0 ? "#ffffff" : C.acc);
+    const bg = foto("cilindru"), M = (Y1 + Y2) / 2, H = Y2 - Y1; if (bg) x.drawImage(bg, 40, 119, 1264, 592.5, 0, 0, 640, 300);
+    // gazul: cu atât mai colorat, cu cât este mai comprimat; tenta depinde de temperatură
+    const c = (XMAX - X0) / (xp - X0), al = Math.min(0.42, 0.09 * c); x.fillStyle = (vt > 1 ? "rgba(255,120,50," : vt < 1 ? "rgba(70,130,255," : "rgba(60,165,225,") + al + ")"; x.fillRect(X0 - 4, Y1, xp - X0 + 4, H);
+    for (const m of mol) { const g = x.createRadialGradient(m.x - 1.5, m.y - 1.5, 0.5, m.x, m.y, 5.5); g.addColorStop(0, "#fff"); g.addColorStop(0.35, m.f > 0 ? "#fff3c4" : "#ffc04d"); g.addColorStop(1, m.f > 0 ? "#f59e0b" : "#b45309"); x.fillStyle = g; x.beginPath(); x.arc(m.x, m.y, 5.5, 0, PI2); x.fill(); }
+    // pistonul metalic cu garnituri, tija și mânerul
+    const mt = x.createLinearGradient(0, Y1, 0, Y2); [[0, "#6b727c"], [.22, "#f3f6f8"], [.55, "#a3abb5"], [1, "#4d545e"]].forEach(([p, q]) => mt.addColorStop(p, q));
+    const tj = x.createLinearGradient(0, M - 6, 0, M + 6); [[0, "#5b626c"], [.35, "#f3f6f8"], [1, "#5b626c"]].forEach(([p, q]) => tj.addColorStop(p, q)); x.fillStyle = tj; x.fillRect(xp + 22, M - 6, 640 - xp, 12);
+    x.save(); x.shadowColor = "rgba(0,0,0,.4)"; x.shadowBlur = 8 * DPR; x.fillStyle = mt; x.beginPath(); x.roundRect(xp, Y1 + 1, 26, H - 2, 4); x.fill(); x.restore(); x.fillStyle = "#1d232b"; x.fillRect(xp + 5, Y1 + 1, 4, H - 2); x.fillRect(xp + 15, Y1 + 1, 4, H - 2);
+    linie(x, xp + 44, M - 13, xp + 44, M + 13, "#f06d1a", 7); 
+    // manometrul fixat pe capătul cilindrului: 0–500 kPa
+    const V0 = (xp - X0) / (XMAX - X0), pg = Math.min(500, 100 / V0 * vt * vt), mx = 112, my = 48, ag = (v) => (-135 + v * 0.54) * Math.PI / 180;
+    x.fillStyle = "#b98a3a"; x.fillRect(mx - 6, my + 30, 12, Y1 - my - 28); x.save(); x.shadowColor = "rgba(0,0,0,.4)"; x.shadowBlur = 8 * DPR; disc(x, mx, my, 42, "#b98a3a"); x.restore(); disc(x, mx, my, 37, "#fbfbf8");
+    for (let v = 0; v <= 500; v += 50) { const s = Math.sin(ag(v)), k = Math.cos(ag(v)), z = v % 100 === 0; linie(x, mx + 35 * s, my - 35 * k, mx + (z ? 28 : 31) * s, my - (z ? 28 : 31) * k, "#1b2438", z ? 1.8 : 1); if (z) text(x, String(v), mx + 20 * s, my - 20 * k + 3, "#1b2438", "center", "700 8.5px Inter, sans-serif"); }
+    linie(x, mx, my, mx + 27 * Math.sin(ag(pg)), my - 27 * Math.cos(ag(pg)), "#d92323", 2.6); disc(x, mx, my, 3.4, "#1b2438"); text(x, document.documentElement.lang === "ru" ? "кПа" : "kPa", mx, my + 29, "#1b2438", "center", "700 9px Inter, sans-serif");
+    textF(x, "p = " + fmt(pg, 0) + " kPa", 172, 42, "#fff", "left", "800 22px Inter, sans-serif"); textF(x, "V = " + fmt(V0 * 100, 0) + " %", 172, 70, "#fff", "left", "700 17px Inter, sans-serif");
     const V = (xp - X0) / (XMAX - X0), pk = 100 / V * vt * vt;
     r.V.textContent = fmt(V * 100, 0) + " %";
     r.n.textContent = rata ? fmt(Math.round(rata), 0) : "—";

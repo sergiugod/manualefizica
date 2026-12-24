@@ -368,6 +368,34 @@ const sol = (x1, x2, y) => { let h = `<line class="st1" x1="${x1}" y1="${y}" x2=
 
 /* 2.2 Compunerea forțelor coliniare, pas cu pas */
 
+/* 3.4 Presiunea în gaze. Legea lui Pascal */
+F.gazP = () => {
+  const M = [[360, 290, 40, 26], [455, 545, -34, -38], [520, 330, 44, -22], [610, 470, -20, 46], [690, 285, 48, 14], [770, 560, 30, -42], [850, 360, -46, 22], [930, 500, 14, -48], [410, 420, -44, 18], [575, 600, 48, -14], [735, 410, -26, -44], [900, 270, -40, 28], [330, 590, 24, -44], [650, 370, 40, 32], [975, 385, 20, 44], [830, 470, 46, 18], [490, 440, 30, -40]];
+  const bila = (x, y, r = 13) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffb020" stroke="#7a4a00" stroke-width="2"/><circle cx="${x - 4}" cy="${y - 4}" r="4" fill="#fff" fill-opacity=".85"/>`;
+  return peste("fgz", `<g data-k="mol">${M.map(([x, y, a, b]) => `<path d="M${x} ${y} l${a} ${b}" stroke="#fff" stroke-opacity=".8" stroke-width="3" marker-end="url(#fgz)"/>${bila(x, y)}`).join("")}<rect class="inel" x="318" y="238" width="708" height="392" rx="16" style="stroke-dasharray:10 9"/></g>
+  <g data-k="lov"><path d="M940 340 L 1031 430 L 950 512" fill="none" stroke="#38d3ff" stroke-width="4" stroke-dasharray="9 7"/>${bila(1031, 430, 15)}${sg("fgz", "M1046 430 h 110", "cV")}</g>
+  <g data-k="pereti">${["M296 340 h -74", "M296 540 h -74", "M500 226 v -74", "M850 226 v -74", "M480 646 v 64", "M860 646 v 64", "M1050 560 h 74"].map((q) => sg("fgz", q, "cV")).join("")}<rect class="inel" x="292" y="222" width="760" height="424" rx="6"/></g>`);
+};
+F.pascal = () => {
+  const C = [1057, 382], D = [[1052, 190], [919, 250], [1185, 249], [1240, 381], [1185, 512], [918, 512], [1052, 570]];
+  const jet = ([x, y]) => { const l = Math.hypot(x - C[0], y - C[1]), u = (x - C[0]) / l, w = (y - C[1]) / l, n = y > 540 ? 62 : 96, q = `M${x} ${y} q ${(u * n * .6).toFixed(0)} ${(w * n * .6).toFixed(0)} ${(u * n).toFixed(0)} ${(w * n + (Math.abs(u) > .3 ? 14 : 0)).toFixed(0)}`; return `<path d="${q}" fill="none" stroke="#5bb8f0" stroke-width="13" stroke-linecap="round" stroke-opacity=".85"/><path d="${q}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-opacity=".9"/>`; };
+  return `<svg viewBox="0 0 1344 756" class="ilus peste" role="img" aria-label="Bila lui Pascal: când pistonul este împins, apa țâșnește din toate găurile"><defs><marker id="fps" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker><clipPath id="fpsc"><rect width="1344" height="756" rx="18"/></clipPath></defs><g clip-path="url(#fpsc)"><image href="img/t34-pascal.webp" width="1344" height="756"/></g>
+  <g data-k="bila"><path d="M586 314 H 806 Q 826 322 838 338 H 872 M586 452 H 800 Q 822 446 836 432 H 872" fill="none" stroke="#5bb8f0" stroke-width="4" stroke-opacity=".8"/><circle cx="1057" cy="382" r="168" fill="#2f8fd6" fill-opacity=".2"/><path d="M586 314 H 806 L 838 338 H 890 V 432 H 838 L 806 452 H 586 Z" fill="#2f8fd6" fill-opacity=".2"/></g>
+  <g data-k="forta">${sg("fps", "M200 262 H 470", "c5")}${et(335, 236, "F")}${sg("fps", "M610 382 H 690", "c6")}${sg("fps", "M720 382 H 800", "c6")}</g><g data-k="jet">${D.map(jet).join("")}</g></svg>`;
+};
+F.manometruM = () => {
+  const X = 1031, Y = 435, p = (r, v) => { const a = (-135 + v * 0.675) * Math.PI / 180; return `${(X + r * Math.sin(a)).toFixed(1)} ${(Y - r * Math.cos(a)).toFixed(1)}`; }; let g = "";
+  for (let v = 0; v <= 400; v += 20) g += `<path d="M${p(128, v)} L${p(v % 100 ? 118 : 108, v)}" stroke="#1b2438" stroke-width="${v % 100 ? 2.4 : 4}"/>`;
+  for (let v = 0; v <= 400; v += 100) { const [a, b] = p(84, v).split(" "); g += `<text x="${a}" y="${+b + 8}" text-anchor="middle" fill="#1b2438" style="font:700 24px Inter,system-ui,sans-serif">${v}</text>`; }
+  return peste("fmm", `<g data-k="rac"><rect class="inel" x="284" y="528" width="100" height="112" rx="12" style="stroke:#d2500f"/></g><g data-k="tub"><path class="inel" d="M139 288 C 128 176 210 72 336 72 C 460 72 532 160 532 258 C 532 368 468 440 392 450" style="stroke:#d2500f;stroke-width:9;stroke-dasharray:14 10"/></g>
+  <g data-k="ac"><path class="inel" d="M318 358 L 365 116" style="stroke:#d2500f;stroke-width:9"/><circle class="inel" cx="334" cy="269" r="50" style="stroke:#d2500f"/></g>
+  <g data-k="scala">${g}<text x="${X}" y="${Y + 104}" text-anchor="middle" fill="#1b2438" style="font:700 22px Inter,system-ui,sans-serif">${LB("kPa", "кПа", "kPa")}</text><path d="M${X} ${Y} L${p(112, 220)}" stroke="#c0261c" stroke-width="6" stroke-linecap="round"/><circle cx="${X}" cy="${Y}" r="12" fill="#1b2438"/><circle class="inel" cx="${X}" cy="${Y}" r="142" style="stroke:#ffb020"/></g>`, 668);
+};
+F["foto-balon"] = () => peste("fbl", `<g data-k="m">${[[300, 420, 330, 508], [440, 420, 420, 540], [250, 560, 296, 574]].map(([a, b, c, d]) => sg("fbl", `M${a} ${b} L${c} ${d}`)).join("")}</g><g data-k="a"><path class="inel" d="M765 610 V 330 Q 772 190 944 176 Q 1114 190 1122 330 V 610" style="stroke:#fff"/></g>
+  <g data-k="f">${[0, 60, 120, 180, 240, 300].map((u) => { const r = u * Math.PI / 180, q = (R) => `${(944 + R * Math.sin(r)).toFixed(0)} ${(432 - R * Math.cos(r)).toFixed(0)}`; return sg("fbl", `M${q(38)} L${q(112)}`, "c5"); }).join("")}</g>${et(402, 730, LB("cu aer", "с воздухом", "with air"))}${et(944, 730, LB("fără aer", "без воздуха", "without air"))}`);
+F["foto-punga"] = () => { const G = [[486, 440, -92, 10], [448, 545, -100, 34], [858, 420, 92, 6], [902, 545, 100, 34], [560, 604, -10, 70], [676, 606, 0, 74], [792, 604, 10, 70]];
+  return peste("fpg", `<g data-k="s">${sg("fpg", "M500 196 L 612 262", "c5")}${sg("fpg", "M850 196 L 738 262", "c5")}</g>${G.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#0a1a44" stroke="#fff" stroke-width="2"/>`).join("")}<g data-k="j"><g class="urma">${G.map(([x, y, a, b]) => { const q = `M${x} ${y} q ${a * .6} ${b * .2} ${a} ${b}`; return `<path d="${q}" fill="none" stroke="#3f9fe0" stroke-width="11" stroke-linecap="round" stroke-opacity=".9"/><path d="${q}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`; }).join("")}</g></g>`); };
+
 /* 3.3 Presiunea atmosferică. Tubul: 0,6 px pe milimetru, coloana de 760 mm */
 const hg = (id) => `<linearGradient id="${id}"><stop offset="0" stop-color="#6d747d"/><stop offset=".3" stop-color="#eef2f5"/><stop offset=".6" stop-color="#a4acb5"/><stop offset="1" stop-color="#5c636c"/></linearGradient>`;
 F.torricelli = () => {
@@ -524,32 +552,10 @@ const lbl = (x, y, a, b, anc = "start", cls = "c5") => `<text class="tx it" x="$
 /* 3.3 Barometrul aneroid */
 
 /* 3.4 Moleculele gazului lovesc pereții */
-F.gazP = () => {
-  const pts = [[260, 90, 30, -14], [330, 170, -24, 22], [420, 120, 28, 10], [300, 220, 20, 18], [480, 200, -26, -18], [380, 70, -30, 12], [450, 245, 26, 0], [240, 160, -30, 6], [360, 210, 10, -28]];
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Moleculele gazului se mișcă haotic și lovesc pereții vasului din toate părțile">${def("gz")}
-  <g data-k="pereti"><rect class="st1" x="200" y="40" width="320" height="230" rx="8"/></g>
-  <g data-k="mol">${pts.map(([x, y, dx, dy]) => `<circle class="fl-y" cx="${x}" cy="${y}" r="9"/><line class="st2" x1="${x}" y1="${y}" x2="${x + dx}" y2="${y + dy}" marker-end="url(#gzk)"/>`).join("")}</g>
-  <g data-k="lov"><circle class="fl-y" cx="508" cy="110" r="9"/>${fv("gz", "r", 520, 110, 556, 110)}${fv("gz", "r", 520, 190, 556, 190)}${fv("gz", "r", 200, 140, 164, 140)}${fv("gz", "r", 360, 40, 360, 8)}${fv("gz", "r", 330, 270, 330, 296)}</g></svg>`;
-};
 
 /* 3.4 Bila lui Pascal */
-F.pascal = () => {
-  const dir = [[0, -1], [-0.7, -0.7], [0, 1], [0.7, -0.7], [1, 0], [-0.7, 0.7], [0.7, 0.7]];
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Apăsând pistonul, apa țâșnește la fel din toate găurile bilei">${def("pc")}
-  <g data-k="bila"><rect class="fl-a" x="150" y="128" width="230" height="44"/><circle class="fl-a" cx="440" cy="150" r="70"/>
-    <path class="st1" d="M150 128 H378 M150 172 H378"/><circle class="st1" cx="440" cy="150" r="70"/>
-    <rect class="fl-k" x="150" y="126" width="22" height="48" rx="3"/><line class="st1" style="stroke-width:6" x1="60" y1="150" x2="150" y2="150"/></g>
-  <g data-k="forta">${fv("pc", "r", 150, 150, 228, 150)}<text class="tx it c5" x="200" y="116" text-anchor="middle">F</text></g>
-  <g data-k="jet">${dir.map(([dx, dy]) => { const x = 440 + dx * 70, y = 150 + dy * 70; return `<line class="st4" style="stroke-width:5;opacity:.85" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x + dx * 60).toFixed(1)}" y2="${(y + dy * 60).toFixed(1)}"/>`; }).join("")}</g></svg>`;
-};
 
 /* 3.4 Manometrul metalic */
-F.manometruM = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Manometrul metalic: tubul curbat, acul indicator și scala">
-  <circle class="fl-c" cx="360" cy="140" r="120"/><circle class="st1" cx="360" cy="140" r="120"/>
-  <g data-k="scala"><path class="st2" d="M268 210 A116 116 0 1 1 452 210"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => { const a = Math.PI * (1.25 - i * 0.1875), x = 360 + 104 * Math.cos(a), y = 140 - 104 * Math.sin(a); return `<line class="st1" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(360 + 92 * Math.cos(a)).toFixed(1)}" y2="${(140 - 92 * Math.sin(a)).toFixed(1)}"/>`; }).join("")}</g>
-  <g data-k="tub"><path class="st4" style="stroke-width:9;fill:none" d="M360 258 V230 Q260 230 260 140 Q260 62 342 60"/></g>
-  <g data-k="ac"><line class="st5" style="stroke-width:4" x1="360" y1="140" x2="420" y2="84"/><circle class="fl-k" cx="360" cy="140" r="7"/><line class="st2" x1="342" y1="60" x2="366" y2="126"/></g>
-  <g data-k="rac"><rect class="fl-k" x="346" y="258" width="28" height="36" rx="3"/></g></svg>`;
 
 /* 3.5 Vase comunicante */
 F.vase = () => `<svg viewBox="0 0 720 270" class="ilus" role="img" aria-label="Tub în formă de U, vase de forme diferite și ceainic: apa este la același nivel">

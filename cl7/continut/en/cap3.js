@@ -317,11 +317,11 @@ T["3-4"] = {
   intro: "An inflated ball is hard, and a soap bubble is round. The molecules of a gas hit the walls from all sides. You will learn why gases exert pressure and how pressure is transmitted in liquids and gases.",
   invata: [
     { t: "p", h: "All bodies, gases included, are made of particles (molecules). The molecules of a gas move at random and collide both with each other and with the walls of the container. At each collision a molecule presses on the wall with a very small force. But there are so many molecules that together they create a considerable pressure. For example, the air in a car tyre has a pressure of about 200&nbsp;kPa." },
-    { t: "fig", id: "gazP", cap: "The gas molecules hit the walls of the container from all sides.",
+    { t: "fig", id: "gazP", foto: "img/t34-vas.webp", h: 756, cap: "The gas molecules hit the walls of the container from all sides. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 50, y: 50, t: "The molecules", d: "They move at random, in all directions, at high speeds.", k: ["mol"] },
-        { x: 82, y: 32, t: "Hitting the wall", d: "When it hits the wall, a molecule acts on it with a very small force, perpendicular to the wall.", k: ["lov"] },
-        { x: 50, y: 92, t: "All the walls", d: "The molecules hit all the walls equally often, so the gas presses equally on each of them.", k: ["pereti"] }
+        { x: 44, y: 24, t: "The molecules", d: "They move at random, in all directions, at high speeds.", k: ["mol"] },
+        { x: 85, y: 45, t: "Hitting the wall", d: "When it hits the wall, a molecule acts on it with a very small force, perpendicular to the wall.", k: ["lov"] },
+        { x: 50, y: 94, t: "All the walls", d: "The molecules hit all the walls equally often, so the gas presses equally on each of them.", k: ["pereti"] }
       ] },
     { t: "def", titlu: "Gas pressure", h: "<p>The pressure of a gas is caused by the <b>collisions of the molecules</b> of the gas with the walls of the container.</p><p>The pressure of a gas increases if we reduce its volume (compress it), put more gas into the same container (pump it in) or heat it.</p>" },
     { t: "sim", nume: "gaz" },
@@ -330,6 +330,12 @@ T["3-4"] = {
       ex: "The volume decreases, the same molecules hit the walls more often, so the pressure rises. You feel the plunger pushing you back.",
       indiciu: "What happens to the number of hits on the wall when the space gets smaller?" },
     { t: "p", h: "A balloon with a little air in it, placed under a glass bell jar, swells up when the air is pumped out from under the bell jar. The balloon becomes round: the gas inside presses equally in all directions. What happens if we press on a liquid or a gas that is enclosed?" },
+    { t: "fig", id: "foto-balon", foto: "img/t34-balon.webp", alt: "The same tied balloon under a bell jar with air and under one from which the air has been pumped out.", cap: "The same tied balloon under a bell jar with air and under one from which the air has been pumped out. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 13, y: 67, t: "There is air under the jar", d: "The outside air presses on the balloon and keeps it small.", k: ["m"] },
+        { x: 63, y: 30, t: "The air has been pumped out", d: "Almost nothing presses from outside. The gas inside swells the balloon although we added no air.", k: ["a"] },
+        { x: 89, y: 48, t: "The round shape", d: "The gas presses equally in all directions, so the balloon becomes round.", k: ["f"] }
+      ] },
     { t: "fig", id: "pascal", cap: "Pascal's ball, step by step. Use the arrows.", pasi: [
         { t: "The ball with holes and the cylinder are full of water. The piston is not being pushed.", on: ["bila"], ascunde: ["forta", "jet"] },
         { t: "We push the piston towards the ball with the force F. The water in front of the piston receives extra pressure.", on: ["forta"], ascunde: ["jet"] },
@@ -337,15 +343,20 @@ T["3-4"] = {
       ] },
     { t: "def", titlu: "Pascal's law", h: "<p>Pressure applied to a liquid or a gas is transmitted <b>equally in all directions</b>.</p>" },
     { t: "p", h: "A solid passes a force on only in the direction in which it acts: if you push on a nail, it goes in only forwards. The particles of liquids and gases can move freely relative to each other, so the transmission of pressure takes place in all directions. Pascal's law explains why soap bubbles and balloons are round and why a bottle full of water can break if you hit its stopper." },
-    { t: "fig", id: "manometruM", cap: "The metal (tube) manometer. Tap the numbers.",
+    { t: "fig", id: "manometruM", foto: "img/t34-manometru.webp", h: 668, cap: "The metal (tube) manometer. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 50, y: 92, t: "The connector", d: "Through it the gas or liquid enters the manometer tube.", k: ["rac"] },
-        { x: 36, y: 47, t: "The curved metal tube", d: "It is a thin tube bent into an arc. When the pressure inside it rises, the tube straightens a little.", k: ["tub"] },
-        { x: 57, y: 33, t: "The pointer", d: "It is linked to the end of the tube and turns when the tube straightens.", k: ["ac"] },
-        { x: 55, y: 13, t: "The scale", d: "It shows the pressure, usually in kilopascals, bars or megapascals.", k: ["scala"] }
+        { x: 33, y: 88, t: "The connector", d: "Through it the gas or liquid enters the manometer tube.", k: ["rac"] },
+        { x: 42, y: 30, t: "The curved metal tube", d: "It is a thin tube bent into an arc. When the pressure inside it rises, the tube straightens a little.", k: ["tub"] },
+        { x: 12, y: 72, t: "The pointer", d: "It is linked to the end of the tube and turns when the tube straightens.", k: ["ac"] },
+        { x: 94, y: 86, t: "The scale", d: "It shows the pressure, usually in kilopascals, bars or megapascals.", k: ["scala"] }
       ] },
     { t: "p", h: "Metal manometers are used to measure the air pressure in tyres, the gas in cylinders and the oil in engines." },
     { t: "exp", titlu: "Experiment", h: "Fill a plastic bag with water and tie it well. Over the sink, make a few holes with a needle in different parts of the bag, then squeeze the bag gently from the top. From which holes does the water spurt? Which law have you checked?" },
+    { t: "fig", id: "foto-punga", foto: "img/t34-punga.webp", alt: "The bag of water, squeezed gently from the top. Answer the question first, then check.", cap: "The bag of water, squeezed gently from the top. Answer the question first, then check. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 37, y: 37, t: "We squeeze the bag", d: "The hands press the water only at the top.", k: ["s"] },
+        { x: 24, y: 78, t: "The holes", d: "Water spurts out of <b>all</b> the holes, perpendicular to the bag: pressure is transmitted equally in all directions. This is Pascal's law.", k: ["j"] }
+      ] },
     { t: "ext", titlu: "For the curious", h: "It is said that Galileo Galilei noticed that an empty bottle does not break if you hit its stopper with a wooden bar. But if the bottle is full of water and stoppered, the same blow smashes it to pieces. The force of the blow creates a large pressure under the stopper, which is transmitted through the water to the whole surface of the bottle." },
     { t: "ret", titlu: "Remember", h: "<p>The pressure of a gas is caused by the collisions of the molecules with the walls of the container. It increases when the gas is compressed, pumped in or heated.</p><p>Pascal's law: pressure applied to a liquid or a gas is transmitted equally in all directions. The pressure of liquids and gases is measured with manometers.</p>" },
     { t: "marimi", lista: ["p", "Fn", "S"] },

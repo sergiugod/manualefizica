@@ -317,11 +317,11 @@ T["3-4"] = {
   intro: "O minge umflată este tare, iar balonul de săpun este rotund. Moleculele gazului lovesc pereții din toate părțile. Afli de ce gazele exercită presiune și cum se transmite presiunea în lichide și gaze.",
   invata: [
     { t: "p", h: "Toate corpurile, inclusiv gazele, sunt alcătuite din particule (molecule). Moleculele gazului se mișcă haotic și se ciocnesc atât între ele, cât și cu pereții vasului. La fiecare ciocnire molecula apasă peretele cu o forță foarte mică. Însă moleculele sunt atât de multe, încât împreună creează o presiune considerabilă. De exemplu, aerul din anvelopa unui autoturism are presiunea de aproximativ 200&nbsp;kPa." },
-    { t: "fig", id: "gazP", cap: "Moleculele gazului lovesc pereții vasului din toate părțile.",
+    { t: "fig", id: "gazP", foto: "img/t34-vas.webp", h: 756, cap: "Moleculele gazului lovesc pereții vasului din toate părțile. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 50, y: 50, t: "Moleculele", d: "Se mișcă haotic, în toate direcțiile, cu viteze mari.", k: ["mol"] },
-        { x: 82, y: 32, t: "Lovitura de perete", d: "Ciocnindu-se de perete, molecula acționează asupra lui cu o forță foarte mică, perpendiculară pe perete.", k: ["lov"] },
-        { x: 50, y: 92, t: "Toți pereții", d: "Moleculele lovesc la fel de des toți pereții, de aceea gazul apasă la fel asupra fiecăruia.", k: ["pereti"] }
+        { x: 44, y: 24, t: "Moleculele", d: "Se mișcă haotic, în toate direcțiile, cu viteze mari.", k: ["mol"] },
+        { x: 85, y: 45, t: "Lovitura de perete", d: "Ciocnindu-se de perete, molecula acționează asupra lui cu o forță foarte mică, perpendiculară pe perete.", k: ["lov"] },
+        { x: 50, y: 94, t: "Toți pereții", d: "Moleculele lovesc la fel de des toți pereții, de aceea gazul apasă la fel asupra fiecăruia.", k: ["pereti"] }
       ] },
     { t: "def", titlu: "Presiunea gazului", h: "<p>Presiunea exercitată de gaz este cauzată de <b>ciocnirile moleculelor</b> acestuia de pereții vasului.</p><p>Presiunea gazului crește dacă: micșorăm volumul lui (îl comprimăm), introducem mai mult gaz în același vas (pompăm) sau îl încălzim.</p>" },
     { t: "sim", nume: "gaz" },
@@ -330,6 +330,12 @@ T["3-4"] = {
       ex: "Volumul scade, aceleași molecule lovesc mai des pereții, deci presiunea crește. Simți cum pistonul te împinge înapoi.",
       indiciu: "Ce se întâmplă cu numărul de lovituri pe perete când spațiul se micșorează?" },
     { t: "p", h: "Un balon cu puțin aer, așezat sub un clopot de sticlă, se umflă când aerul de sub clopot este scos. Balonul ia o formă sferică: gazul din el apasă la fel în toate direcțiile. Ce se întâmplă dacă apăsăm asupra unui lichid sau a unui gaz închis?" },
+    { t: "fig", id: "foto-balon", foto: "img/t34-balon.webp", alt: "Același balon legat, sub clopotul cu aer și sub clopotul din care s-a scos aerul.", cap: "Același balon legat, sub clopotul cu aer și sub clopotul din care s-a scos aerul. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 13, y: 67, t: "Sub clopot este aer", d: "Aerul din afară apasă balonul și îl ține mic.", k: ["m"] },
+        { x: 63, y: 30, t: "Aerul a fost scos", d: "Din afară nu mai apasă aproape nimic. Gazul din balon îl umflă, deși nu am adăugat aer în el.", k: ["a"] },
+        { x: 89, y: 48, t: "Forma rotundă", d: "Gazul apasă la fel în toate direcțiile, de aceea balonul se rotunjește.", k: ["f"] }
+      ] },
     { t: "fig", id: "pascal", cap: "Bila lui Pascal, pas cu pas. Folosește săgețile.", pasi: [
         { t: "Bila cu găuri și cilindrul sunt pline cu apă. Pistonul nu este apăsat.", on: ["bila"], ascunde: ["forta", "jet"] },
         { t: "Împingem pistonul spre bilă cu forța F. Apa din fața pistonului primește o presiune suplimentară.", on: ["forta"], ascunde: ["jet"] },
@@ -337,15 +343,20 @@ T["3-4"] = {
       ] },
     { t: "def", titlu: "Legea lui Pascal", h: "<p>Presiunea exercitată asupra unui lichid sau gaz se transmite <b>la fel în toate direcțiile</b>.</p>" },
     { t: "p", h: "Un corp solid transmite forța doar în direcția în care acționează: apăsând un cui, el pătrunde doar înainte. Particulele lichidelor și gazelor se pot mișca liber unele față de altele, de aceea transmiterea presiunii are loc în toate părțile. Legea lui Pascal explică de ce bulele de săpun și baloanele sunt rotunde și de ce o sticlă plină cu apă se poate sparge când lovim dopul." },
-    { t: "fig", id: "manometruM", cap: "Manometrul metalic (cu tub). Apasă pe numere.",
+    { t: "fig", id: "manometruM", foto: "img/t34-manometru.webp", h: 668, cap: "Manometrul metalic (cu tub). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 50, y: 92, t: "Racordul", d: "Prin el gazul sau lichidul pătrunde în tubul manometrului.", k: ["rac"] },
-        { x: 36, y: 47, t: "Tubul metalic curbat", d: "Este un tub subțire, îndoit în formă de arc. Când presiunea din el crește, tubul se îndreaptă puțin.", k: ["tub"] },
-        { x: 57, y: 33, t: "Acul indicator", d: "Este legat de capătul tubului și se rotește când tubul se îndreaptă.", k: ["ac"] },
-        { x: 55, y: 13, t: "Scala", d: "Arată presiunea, de obicei în kilopascali, bari sau megapascali.", k: ["scala"] }
+        { x: 33, y: 88, t: "Racordul", d: "Prin el gazul sau lichidul pătrunde în tubul manometrului.", k: ["rac"] },
+        { x: 42, y: 30, t: "Tubul metalic curbat", d: "Este un tub subțire, îndoit în formă de arc. Când presiunea din el crește, tubul se îndreaptă puțin.", k: ["tub"] },
+        { x: 12, y: 72, t: "Acul indicator", d: "Este legat de capătul tubului și se rotește când tubul se îndreaptă.", k: ["ac"] },
+        { x: 94, y: 86, t: "Scala", d: "Arată presiunea, de obicei în kilopascali, bari sau megapascali.", k: ["scala"] }
       ] },
     { t: "p", h: "Manometrele metalice se folosesc pentru măsurarea presiunii aerului în anvelope, a gazului în butelii și a uleiului în motoare." },
     { t: "exp", titlu: "Experimentează acasă", h: "Umple cu apă o pungă de plastic și leag-o bine. Deasupra chiuvetei, fă cu un ac câteva găuri în părți diferite ale pungii, apoi strânge ușor punga de sus. Din ce găuri țâșnește apa? Ce lege ai verificat?" },
+    { t: "fig", id: "foto-punga", foto: "img/t34-punga.webp", alt: "Punga cu apă, strânsă ușor de sus. Răspunde mai întâi la întrebare, apoi verifică.", cap: "Punga cu apă, strânsă ușor de sus. Răspunde mai întâi la întrebare, apoi verifică. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 37, y: 37, t: "Strângem punga", d: "Mâinile apasă apa numai în partea de sus.", k: ["s"] },
+        { x: 24, y: 78, t: "Găurile", d: "Apa țâșnește din <b>toate</b> găurile, perpendicular pe pungă: presiunea se transmite la fel în toate direcțiile. Este legea lui Pascal.", k: ["j"] }
+      ] },
     { t: "ext", titlu: "Pentru curioși", h: "Se povestește că Galileo Galilei a observat că o sticlă goală nu se sparge dacă lovești dopul cu o bară de lemn. Dacă însă sticla este plină cu apă și astupată, aceeași lovitură o face țăndări. Forța loviturii creează sub dop o presiune mare, care se transmite prin apă asupra întregii suprafețe a sticlei." },
     { t: "ret", titlu: "Reține", h: "<p>Presiunea gazului este cauzată de ciocnirile moleculelor de pereții vasului. Ea crește la comprimare, la pomparea gazului și la încălzire.</p><p>Legea lui Pascal: presiunea exercitată asupra unui lichid sau gaz se transmite la fel în toate direcțiile. Presiunea lichidelor și a gazelor se măsoară cu manometrele.</p>" },
     { t: "marimi", lista: ["p", "Fn", "S"] },

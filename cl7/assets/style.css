@@ -373,6 +373,7 @@ dialog .db p{margin:0 0 10px}
 .peste .umb{fill:none;stroke:rgba(5,14,40,.6);stroke-width:11;stroke-linecap:round}
 .peste .et{fill:#fff;stroke:rgba(5,14,40,.85);stroke-width:8;stroke-linejoin:round;paint-order:stroke;font:800 32px Inter,system-ui,sans-serif}
 .peste .scr{fill:#1b2438;font:800 44px Inter,system-ui,sans-serif}.peste .scr.mic{font-size:28px}
+.peste .rasp{opacity:0;transition:opacity .2s}.peste .rasp.hl{opacity:1}.peste .urma{opacity:0;transition:opacity .2s}.peste .hl .urma{opacity:1}
 .peste .inel{fill:none;stroke:#fff;stroke-width:5;opacity:0;transition:opacity .2s}
 .peste .hl .inel{opacity:1}.peste .hl .sg{stroke-width:9}
 @media(max-width:640px){.foto .hsp{width:24px;height:24px;font-size:12px}.foto .hbox{position:static;width:auto;max-width:none;margin:8px;box-shadow:none}.foto .fcad>svg{height:auto}.peste .et{font-size:48px}}

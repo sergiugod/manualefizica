@@ -223,17 +223,33 @@ T["1-3"] = {
   invata: [
     { t: "p", h: "The motion of a body can be complicated: wheels turn, doors open, people walk along the carriage. To describe it simply, we make some simplifications. A car 4&nbsp;m long travels 100&nbsp;km: the distance is 25&nbsp;000 times its length. The distance from the Earth to the Sun is about 25&nbsp;000 times the radius of the Earth. In such cases the size of the body can be ignored." },
     { t: "def", titlu: "The point object", h: "<p>A body whose size can be ignored in the given conditions is called a <b>point object</b>.</p><p>The same body can be a point object in one situation and not in another. A ship at sea is a dot on the map, but when it passes under a bridge its height matters.</p>" },
+    { t: "fig", id: "foto-nava", foto: "img/t13-nava.webp", alt: "The same ship can be a point mass in one situation but not in another.", cap: "The same ship can be a point mass in one situation but not in another. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 19, y: 46, t: "A point mass", d: "At sea the ship travels hundreds of kilometres. Compared with this distance, its dimensions can be neglected.", k: ["punct"] },
+        { x: 89, y: 56, t: "The height matters", d: "The ship fits under the bridge only if it is lower than the free space below it. Its height can no longer be neglected.", k: ["inalt"] },
+        { x: 59.5, y: 56, t: "Not a point mass", d: "When the ship passes under the bridge, its dimensions matter, so we cannot replace it with a point.", k: ["corp"] }
+      ] },
     { t: "stop", q: "In which situation can the Earth be treated as a point object?",
       opt: ["when we work out its path around the Sun", "when we measure the height of a mountain", "when we choose the route from school to home", "when we study the flow of water in a river"], c: 0,
       ex: "Compared with the distance to the Sun, about 150 million km, the size of the Earth can be ignored. In the other situations it is exactly the places on its surface that interest us.",
       indiciu: "Compare the size of the Earth with the distances in each situation." },
     { t: "p", h: "Every body moves through space along a line. The tip of a pen leaves on the paper a trace of the line it moved along. A jet aircraft leaves a white trail in the sky." },
-    { t: "def", titlu: "The path (trajectory)", h: "<p>The line that a body traces out as it moves is called its <b>path</b> (trajectory).</p><p>If the path is a straight line, the motion is called <b>rectilinear</b> (straight-line). If the path is a curved line, the motion is called <b>curvilinear</b>.</p><p>The simplest case of curvilinear motion is <b>circular motion</b>: the path is a circle, like that of the tip of a clock hand.</p>" },
-    { t: "fig", id: "traiectorii", cap: "You can get from A to B along different paths. Tap the numbers.",
+    { t: "fig", id: "foto-avion", foto: "img/t13-avion.webp", alt: "The white trail shows the trajectory of the plane.", cap: "The white trail shows the trajectory of the plane. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 26, y: 12, t: "A curved path", d: "The car drives along a winding road. Its distance travelled is the length of this curved line.", k: ["curba"] },
-        { x: 20, y: 92, t: "A straight path", d: "The cyclist rides along a straight track. His distance travelled is the length of the segment AB, less than the car's.", k: ["dreapta"] },
-        { x: 83, y: 22, t: "Circular motion", d: "The tip of the clock hand traces a circle. It is the simplest curvilinear motion.", k: ["cerc"] }
+        { x: 58.7, y: 28, t: "The plane", d: "It is the moving body. Seen from far away, it looks like a point.", k: ["corp"] },
+        { x: 16, y: 50.5, t: "A straight trajectory", d: "The white trail shows the line along which the plane moved. Here it is a straight line, so the motion is rectilinear.", k: ["dara"] }
+      ] },
+    { t: "def", titlu: "The path (trajectory)", h: "<p>The line that a body traces out as it moves is called its <b>path</b> (trajectory).</p><p>If the path is a straight line, the motion is called <b>rectilinear</b> (straight-line). If the path is a curved line, the motion is called <b>curvilinear</b>.</p><p>The simplest case of curvilinear motion is <b>circular motion</b>: the path is a circle, like that of the tip of a clock hand.</p>" },
+    { t: "fig", id: "foto-ceas", foto: "img/t13-ceas.webp", alt: "The tip of the second hand moves along a circle.", cap: "The tip of the second hand moves along a circle. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 42, y: 77, t: "The tip of the second hand", d: "It is the point whose motion we follow.", k: ["varf"] },
+        { x: 53.5, y: 46, t: "The centre of the circle", d: "The distance from the centre to the tip of the hand stays the same. It is the radius of the circle.", k: ["centru"] },
+        { x: 66.5, y: 37, t: "The trajectory: a circle", d: "The tip describes a circle, in the direction of the arrow. It is the simplest curvilinear motion: circular motion.", k: ["cerc"] }
+      ] },
+    { t: "fig", id: "traiectorii", foto: "img/s-camp.webp", cap: "You can get from A to B along different paths. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 27, y: 10, t: "A curved path", d: "The car drives along a winding road. Its distance travelled is the length of this curved line.", k: ["curba"] },
+        { x: 37, y: 65, t: "A straight path", d: "The cyclist rides along a straight track. His distance travelled is the length of the segment AB, less than the car's.", k: ["dreapta"] }
       ] },
     { t: "def", titlu: "The distance travelled", h: `<p>The length of the path is called the <b>distance travelled</b> and is written ${d}.</p><p>The SI unit of distance is the <b>metre</b> (m). The kilometre (1&nbsp;km = 1000&nbsp;m) and the centimetre (1&nbsp;cm = 0.01&nbsp;m) are also used.</p>` },
     { t: "p", h: "To get from A to B, bodies can move along different paths and travel different distances. The shortest way is a straight line." },
@@ -242,7 +258,21 @@ T["1-3"] = {
       opt: ["0&nbsp;m", "400&nbsp;m", "1200&nbsp;m", "3&nbsp;m"], c: 2,
       ex: "The distance travelled is the length of the path: 3 × 400&nbsp;m = 1200&nbsp;m, even though the pupil came back to where he started.",
       indiciu: "The distance travelled does not depend on where the pupil stopped." },
+    { t: "fig", id: "foto-stadion", foto: "img/t13-stadion.webp", alt: "One lap of the stadium in the inside lane: 400 m.", cap: "One lap of the stadium in the inside lane: 400&nbsp;m. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 66.8, y: 84, t: "The start and the finish", d: "The student starts here and also stops here.", k: ["start"] },
+        { x: 50, y: 17, t: "One lap", d: "One lap in the inside lane is 400&nbsp;m long. The arrows show the direction of running.", k: ["tur"] },
+        { x: 50, y: 47, t: "Three laps", d: "The distance travelled is 3 × 400&nbsp;m = 1200&nbsp;m. The straight-line distance between the start and the stopping place, however, is 0&nbsp;m.", k: ["trei"] }
+      ] },
     { t: "exp", titlu: "Try it at home", h: "On a map (or in a map app) choose two towns. Measure the length of the road between them with a thread, then the length of the straight segment between them. Convert both lengths into kilometres using the map scale and compare them." },
+    { t: "fig", id: "foto-harta", foto: "img/t13-harta.webp", alt: "The path measured with the string is longer than the straight segment.", cap: "The path measured with the string is longer than the straight segment. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 15.5, y: 39.5, t: "Town A", d: "The car starts from here.", k: ["a"] },
+        { x: 84.5, y: 53, t: "Town B", d: "The car arrives here.", k: ["b"] },
+        { x: 40, y: 41, t: "The distance travelled", d: "The string follows all the bends of the road. Stretch the string along the ruler: its length is the path on the map.", k: ["drum"] },
+        { x: 60, y: 47, t: "The straight segment", d: "It is the shortest line between A and B, shorter than the path along the road.", k: ["segment"] },
+        { x: 55, y: 76, t: "The ruler", d: "With it you measure the stretched string and the segment, in centimetres. Using the scale of the map, you turn the results into kilometres.", k: ["rigla"] }
+      ] },
     { t: "ret", titlu: "Remember", h: "<p>A <b>point object</b> is a body whose size can be ignored in the given conditions.</p><p>The <b>path</b> is the line traced out by the body; depending on its shape, the motion is straight-line or curvilinear.</p><p>The <b>distance travelled</b> is the length of the path. It is measured in metres.</p>" },
     { t: "marimi", lista: ["dp"] },
     { t: "concepte", lista: ["point object", "path (trajectory)", "straight-line motion", "curvilinear motion", "circular motion", "distance travelled"] }

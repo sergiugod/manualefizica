@@ -953,12 +953,27 @@ F["foto-clasa"] = () => peste("fk", `<g data-k="elev"><rect class="inel" x="846"
 F["foto-sistem"] = () => peste("fy", `<g data-k="ref"><rect class="inel" x="146" y="334" width="190" height="218" rx="22"/></g><g data-k="ruleta">${sg("fy", "M338 402 L 1006 226", "", "2")}</g><g data-k="busola"><ellipse class="inel" cx="588" cy="568" rx="88" ry="78"/></g><g data-k="crono"><ellipse class="inel" cx="937" cy="476" rx="102" ry="100"/></g><g data-k="mobil"><rect class="inel" x="1000" y="144" width="240" height="166" rx="30"/></g>`);
 F["foto-carte"] = () => peste("fb", `<g data-k="radiera"><rect class="inel" x="432" y="282" width="122" height="172" rx="24"/></g><g data-k="cartea"><path class="inel" d="M116 186 L 498 72 L 692 520 L 276 684 Z"/></g><g data-k="masa">${sg("fb", "M740 250 L 960 250")}</g>`);
 
-/* 1.3 Traiectoria rectilinie și curbilinie; drumul parcurs depinde de traiectorie */
-F.traiectorii = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="De la A la B automobilul merge pe un drum curb, iar biciclistul pe un drum drept; acul ceasornicului descrie un cerc">
-  <g data-k="curba"><path class="st4" fill="none" d="M70 230 C 130 60, 260 60, 300 150 S 420 250, 450 90"/><circle class="fl-y" cx="300" cy="150" r="8"/><text class="tx sm c4" x="190" y="70" text-anchor="middle">automobilul</text></g>
-  <g data-k="dreapta"><line class="st5" x1="70" y1="230" x2="450" y2="90"/><circle class="fl-k" cx="260" cy="160" r="7"/><text class="tx sm c5" x="250" y="196" text-anchor="middle">biciclistul</text></g>
-  <circle class="fl-k" cx="70" cy="230" r="6"/><text class="tx it" x="56" y="258">A</text><circle class="fl-k" cx="450" cy="90" r="6"/><text class="tx it" x="462" y="84">B</text>
-  <g data-k="cerc"><circle class="fl-w" cx="600" cy="150" r="76"/><circle class="st2 dash" cx="600" cy="150" r="58" fill="none"/><line class="st1" x1="600" y1="150" x2="641" y2="109"/><circle class="fl-k" cx="641" cy="109" r="5"/><circle class="fl-k" cx="600" cy="150" r="4"/></g></svg>`;
+/* 1.3 De la A la B: automobilul pe drumul cotit, biciclistul pe cărarea dreaptă (drumurile sunt desenate exact, pe fotografia câmpului) */
+F.traiectorii = () => {
+  const cot = "M170 610 C 100 330 250 90 400 120 S 500 330 620 270 S 760 50 900 80 S 1100 160 1174 170", dr = "M170 610 L 1174 170";
+  const col = (d, l) => l.map(([c, g, x = ""]) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${g}" stroke-linecap="round" ${x}/>`).join("");
+  const loc = (x, y, t, dx) => `<circle cx="${x}" cy="${y}" r="17" fill="#0a1a44"/><circle cx="${x}" cy="${y}" r="11" fill="#fff"/><text class="et" x="${x + dx}" y="${y + 14}" text-anchor="middle" style="font-size:42px">${t}</text>`;
+  return peste("ft", `${col(dr, [["rgba(80,60,30,.45)", 28], ["#c9ab7c", 21], ["rgba(150,118,76,.55)", 5, 'stroke-dasharray="3 13"']])}${col(cot, [["rgba(70,60,35,.55)", 58], ["#e9ecef", 48], ["#55595f", 42], ["rgba(255,255,255,.85)", 3, 'stroke-dasharray="18 16" style="stroke-linecap:butt"']])}
+  <g data-k="curba"><path class="sg c5 urma" d="${cot}"/><image href="img/s-auto-sus.webp" x="-48" y="-24" width="96" height="48" transform="translate(620 270) rotate(-26.6)"/></g>
+  <g data-k="dreapta"><path class="sg urma" d="${dr}"/><image href="img/s-ciclist-sus.webp" x="-42" y="-19" width="84" height="33" transform="translate(690 382) rotate(-23.7)"/></g>${loc(170, 610, "A", -46)}${loc(1174, 170, "B", 46)}`);
+};
+F["foto-nava"] = () => peste("fn", `<g data-k="punct"><circle class="inel" cx="336" cy="386" r="44"/></g><g data-k="corp"><rect class="inel" x="700" y="300" width="604" height="240" rx="20"/></g><g data-k="inalt">${sg("fn", "M1093 524 V 322", "", "2")}</g>
+  <g>${et(334, 60, LB("punct material", "материальная точка", "point mass"))}${et(1010, 60, LB("nu este punct material", "не материальная точка", "not a point mass"))}</g>`);
+F["foto-avion"] = () => peste("fp", `<g data-k="dara">${sg("fp", "M40 392 L 742 324")}${et(620, 390, LB("traiectorie rectilinie", "прямолинейная траектория", "straight trajectory"))}</g><g data-k="corp"><ellipse class="inel" cx="791" cy="273" rx="50" ry="30"/></g>`);
+/* Ceasul: centrul (671, 379), vârful secundarului la 178,7 de centru, la 199° de la ora 12 */
+F["foto-ceas"] = () => {
+  const X = 671, Y = 379, R = 178.7, p = (g) => `${(X + R * Math.sin(g * Math.PI / 180)).toFixed(1)} ${(Y - R * Math.cos(g * Math.PI / 180)).toFixed(1)}`;
+  return peste("fo", `<g data-k="cerc">${sg("fo", `M${p(207)} A${R} ${R} 0 0 1 ${p(27)} A${R} ${R} 0 0 1 ${p(192)}`)}</g><g data-k="varf"><circle cx="613" cy="548" r="11" fill="#e0571a" stroke="#fff" stroke-width="3"/><circle class="inel" cx="613" cy="548" r="24" style="stroke:#0a1a44"/></g><g data-k="centru"><circle cx="${X}" cy="${Y}" r="9" fill="#0a1a44" stroke="#fff" stroke-width="3"/><path class="inel" d="M${X} ${Y} L 613 548" style="stroke:#0a1a44;stroke-dasharray:10 8"/></g>`);
+};
+/* Stadionul: turul pe culoarul interior (două semicercuri și două linii drepte), în sens antiorar */
+F["foto-stadion"] = () => peste("fd", `<g data-k="tur">${sg("fd", "M670 588 H 898 A 212 212 0 0 0 1110 376")}${sg("fd", "M1110 376 A 212 212 0 0 0 898 164 H 670")}${sg("fd", "M670 164 H 440 A 212 212 0 0 0 228 376")}${sg("fd", "M228 376 A 212 212 0 0 0 440 588 H 670")}${et(670, 228, LB("1 tur = 400 m", "1 круг = 400 м", "1 lap = 400 m"))}</g>
+  <g data-k="start"><path d="M898 574 V 646" stroke="#fff" stroke-width="8"/>${et(898, 556, LB("start", "старт", "start"))}<rect class="inel" x="872" y="566" width="52" height="88" rx="12"/></g><g data-k="trei" class="rasp">${et(670, 470, LB("d = 3 × 400 m = 1200 m", "d = 3 × 400 м = 1200 м", "d = 3 × 400 m = 1200 m"))}</g>`);
+F["foto-harta"] = () => peste("fh", `<g data-k="segment">${sg("fh", "M276 319 L 1064 431", "", "2")}</g><g data-k="a">${et(196, 246, "A")}<circle class="inel" cx="252" cy="296" r="38"/></g><g data-k="b">${et(1166, 350, "B")}<circle class="inel" cx="1090" cy="414" r="40"/></g><g data-k="drum"><path class="inel" d="M264 292 C 420 250 420 330 540 290 S 700 380 800 366 S 900 450 1000 440"/></g><g data-k="rigla"><path class="inel" d="M450 566 L 1026 500 L 1042 582 L 464 648 Z"/></g>`);
 
 /* 1.4 Urmele picăturilor: la intervale egale de timp, distanțe egale (uniformă) sau diferite (neuniformă) */
 F.picaturi = () => {

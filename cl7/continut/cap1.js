@@ -223,17 +223,33 @@ T["1-3"] = {
   invata: [
     { t: "p", h: "Mișcarea unui corp poate fi complicată: roțile se rotesc, ușile se deschid, oamenii merg prin vagon. Ca s-o descriem ușor, facem unele simplificări. Un automobil lung de 4&nbsp;m parcurge 100&nbsp;km: distanța este de 25&nbsp;000 de ori mai mare decât lungimea lui. Distanța de la Pământ la Soare este de circa 25&nbsp;000 de ori mai mare decât raza Pământului. În asemenea cazuri dimensiunile corpului pot fi neglijate." },
     { t: "def", titlu: "Punctul material", h: "<p>Corpul ale cărui dimensiuni pot fi neglijate în condițiile date se numește <b>punct material</b>.</p><p>Același corp poate fi punct material într-o situație și nu poate fi în alta. Nava de pe mare este un punct pe hartă, dar când trece pe sub un pod îi contează înălțimea.</p>" },
+    { t: "fig", id: "foto-nava", foto: "img/t13-nava.webp", alt: "Aceeași navă poate fi punct material într-o situație și nu poate fi în alta.", cap: "Aceeași navă poate fi punct material într-o situație și nu poate fi în alta. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 19, y: 46, t: "Punct material", d: "Pe mare, nava parcurge sute de kilometri. Față de acest drum, dimensiunile ei pot fi neglijate.", k: ["punct"] },
+        { x: 89, y: 56, t: "Înălțimea contează", d: "Nava încape sub pod numai dacă este mai scundă decât spațiul liber de sub el. Înălțimea ei nu mai poate fi neglijată.", k: ["inalt"] },
+        { x: 59.5, y: 56, t: "Nu este punct material", d: "Când trece pe sub pod, ne interesează dimensiunile navei, deci nu o putem înlocui cu un punct.", k: ["corp"] }
+      ] },
     { t: "stop", q: "În care situație Pământul poate fi considerat punct material?",
       opt: ["când calculăm drumul lui în jurul Soarelui", "când măsurăm înălțimea unui munte", "când alegem traseul de la școală la casă", "când studiem mișcarea apei într-un râu"], c: 0,
       ex: "Față de distanța până la Soare, de circa 150 de milioane de km, dimensiunile Pământului se pot neglija. În celelalte situații ne interesează tocmai locurile de pe suprafața lui.",
       indiciu: "Compară dimensiunile Pământului cu distanțele din fiecare situație." },
     { t: "p", h: "Orice corp se mișcă în spațiu de-a lungul unei linii. Vârful pixului lasă pe foaie urma liniei pe care s-a mișcat. Avionul cu reacție lasă pe cer o dâră albă." },
-    { t: "def", titlu: "Traiectoria", h: "<p>Linia descrisă de corp în timpul mișcării se numește <b>traiectorie</b>.</p><p>Dacă traiectoria este o linie dreaptă, mișcarea se numește <b>rectilinie</b>. Dacă traiectoria este o linie curbă, mișcarea se numește <b>curbilinie</b>.</p><p>Cel mai simplu caz de mișcare curbilinie este <b>mișcarea circulară</b>: traiectoria este un cerc, ca la vârful acului unui ceasornic.</p>" },
-    { t: "fig", id: "traiectorii", cap: "De la A la B se poate ajunge pe traiectorii diferite. Apasă pe numere.",
+    { t: "fig", id: "foto-avion", foto: "img/t13-avion.webp", alt: "Dâra albă arată traiectoria avionului.", cap: "Dâra albă arată traiectoria avionului. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 26, y: 12, t: "Traiectorie curbilinie", d: "Automobilul merge pe un drum cotit. Drumul lui parcurs este lungimea acestei linii curbe.", k: ["curba"] },
-        { x: 20, y: 92, t: "Traiectorie rectilinie", d: "Biciclistul merge pe o cărare dreaptă. Drumul lui parcurs este lungimea segmentului AB, mai mic decât drumul automobilului.", k: ["dreapta"] },
-        { x: 83, y: 22, t: "Mișcarea circulară", d: "Vârful acului ceasornicului descrie un cerc. Este cea mai simplă mișcare curbilinie.", k: ["cerc"] }
+        { x: 58.7, y: 28, t: "Avionul", d: "Este corpul în mișcare. Văzut de la mare distanță, pare un punct.", k: ["corp"] },
+        { x: 16, y: 50.5, t: "Traiectoria rectilinie", d: "Dâra albă arată linia pe care s-a mișcat avionul. Aici ea este o linie dreaptă, deci mișcarea este rectilinie.", k: ["dara"] }
+      ] },
+    { t: "def", titlu: "Traiectoria", h: "<p>Linia descrisă de corp în timpul mișcării se numește <b>traiectorie</b>.</p><p>Dacă traiectoria este o linie dreaptă, mișcarea se numește <b>rectilinie</b>. Dacă traiectoria este o linie curbă, mișcarea se numește <b>curbilinie</b>.</p><p>Cel mai simplu caz de mișcare curbilinie este <b>mișcarea circulară</b>: traiectoria este un cerc, ca la vârful acului unui ceasornic.</p>" },
+    { t: "fig", id: "foto-ceas", foto: "img/t13-ceas.webp", alt: "Vârful secundarului se mișcă pe un cerc.", cap: "Vârful secundarului se mișcă pe un cerc. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 42, y: 77, t: "Vârful secundarului", d: "Este punctul a cărui mișcare o urmărim.", k: ["varf"] },
+        { x: 53.5, y: 46, t: "Centrul cercului", d: "Distanța de la centru până la vârful acului rămâne aceeași. Ea este raza cercului.", k: ["centru"] },
+        { x: 66.5, y: 37, t: "Traiectoria: un cerc", d: "Vârful descrie un cerc, în sensul săgeții. Este cea mai simplă mișcare curbilinie: mișcarea circulară.", k: ["cerc"] }
+      ] },
+    { t: "fig", id: "traiectorii", foto: "img/s-camp.webp", cap: "De la A la B se poate ajunge pe traiectorii diferite. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 27, y: 10, t: "Traiectorie curbilinie", d: "Automobilul merge pe un drum cotit. Drumul lui parcurs este lungimea acestei linii curbe.", k: ["curba"] },
+        { x: 37, y: 65, t: "Traiectorie rectilinie", d: "Biciclistul merge pe o cărare dreaptă. Drumul lui parcurs este lungimea segmentului AB, mai mic decât drumul automobilului.", k: ["dreapta"] }
       ] },
     { t: "def", titlu: "Drumul parcurs", h: `<p>Lungimea traiectoriei se numește <b>drum parcurs</b> (distanță parcursă) și se notează ${d}.</p><p>Unitatea drumului parcurs în SI este <b>metrul</b> (m). Se folosesc și kilometrul (1&nbsp;km = 1000&nbsp;m) și centimetrul (1&nbsp;cm = 0,01&nbsp;m).</p>` },
     { t: "p", h: "Pentru a ajunge din A în B, corpurile se pot deplasa pe traiectorii diferite și parcurg drumuri diferite. Cel mai scurt drum este pe linie dreaptă." },
@@ -242,7 +258,21 @@ T["1-3"] = {
       opt: ["0&nbsp;m", "400&nbsp;m", "1200&nbsp;m", "3&nbsp;m"], c: 2,
       ex: "Drumul parcurs este lungimea traiectoriei: 3 × 400&nbsp;m = 1200&nbsp;m, chiar dacă elevul s-a întors în locul de plecare.",
       indiciu: "Drumul parcurs nu depinde de locul în care s-a oprit elevul." },
+    { t: "fig", id: "foto-stadion", foto: "img/t13-stadion.webp", alt: "Turul stadionului pe culoarul interior: 400 m.", cap: "Turul stadionului pe culoarul interior: 400&nbsp;m. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 66.8, y: 84, t: "Startul și sosirea", d: "Elevul pleacă din acest loc și se oprește tot aici.", k: ["start"] },
+        { x: 50, y: 17, t: "Un tur", d: "Lungimea unui tur pe culoarul interior este de 400&nbsp;m. Săgețile arată sensul alergării.", k: ["tur"] },
+        { x: 50, y: 47, t: "Trei tururi", d: "Drumul parcurs este de 3 × 400&nbsp;m = 1200&nbsp;m. Distanța în linie dreaptă dintre start și locul opririi este însă 0&nbsp;m.", k: ["trei"] }
+      ] },
     { t: "exp", titlu: "Experimentează acasă", h: "Pe o hartă (sau într-o aplicație cu hărți) alege două localități. Măsoară cu o ață lungimea drumului auto dintre ele și apoi lungimea segmentului drept dintre ele. Transformă ambele lungimi în kilometri cu ajutorul scării hărții și compară-le." },
+    { t: "fig", id: "foto-harta", foto: "img/t13-harta.webp", alt: "Drumul măsurat cu ața este mai lung decât segmentul drept.", cap: "Drumul măsurat cu ața este mai lung decât segmentul drept. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 15.5, y: 39.5, t: "Localitatea A", d: "De aici pornește automobilul.", k: ["a"] },
+        { x: 84.5, y: 53, t: "Localitatea B", d: "Aici ajunge automobilul.", k: ["b"] },
+        { x: 40, y: 41, t: "Drumul parcurs", d: "Ața urmează toate curbele șoselei. Întinde ața pe riglă: lungimea ei este drumul de pe hartă.", k: ["drum"] },
+        { x: 60, y: 47, t: "Segmentul drept", d: "Este cea mai scurtă linie dintre A și B, mai scurtă decât drumul pe șosea.", k: ["segment"] },
+        { x: 55, y: 76, t: "Rigla", d: "Cu ea măsori ața întinsă și segmentul, în centimetri. Cu ajutorul scării hărții transformi rezultatele în kilometri.", k: ["rigla"] }
+      ] },
     { t: "ret", titlu: "Reține", h: "<p><b>Punctul material</b> este corpul ale cărui dimensiuni pot fi neglijate în condițiile date.</p><p><b>Traiectoria</b> este linia descrisă de corp; după forma ei, mișcarea este rectilinie sau curbilinie.</p><p><b>Drumul parcurs</b> este lungimea traiectoriei. Se măsoară în metri.</p>" },
     { t: "marimi", lista: ["dp"] },
     { t: "concepte", lista: ["punctul material", "traiectoria", "mișcarea rectilinie", "mișcarea curbilinie", "mișcarea circulară", "drumul parcurs"] }

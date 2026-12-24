@@ -456,6 +456,13 @@ T["1-6"] = {
   invata: [
     { t: "p", h: "A cyclist moves uniformly at 5&nbsp;m/s. At the start he is next to the reference body. The distance travelled is worked out with d = 𝓋 · t: after 1&nbsp;s it is 5&nbsp;m, after 2&nbsp;s it is 10&nbsp;m and so on, up to 30&nbsp;m after 6&nbsp;s." },
     { t: "p", h: "<b>How we draw the graph.</b> We draw two perpendicular axes, like two rulers with a common zero. Time goes on the horizontal axis and distance on the vertical axis. For each axis we choose a suitable scale from the largest value in the table: here 1&nbsp;cm for 1&nbsp;s and 1&nbsp;cm for 5&nbsp;m. For each pair of values in the table we draw a point where the two dashed lines cross." },
+    { t: "fig", id: "foto-rigle", foto: "img/t16-rigle.webp", alt: "The axes of the graph are like two perpendicular rulers with a common zero.", cap: "The axes of the graph are like two perpendicular rulers with a common zero. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 13.5, y: 90, t: "The origin: the common zero", d: "Here t = 0 and d = 0. Both axes start from this point.", k: ["zero"] },
+        { x: 47.7, y: 97, t: "The time axis", d: "It is horizontal. The chosen scale: 1&nbsp;cm on paper for 1&nbsp;s.", k: ["timp"] },
+        { x: 13.5, y: 42, t: "The distance axis", d: "It is vertical. The chosen scale: 1&nbsp;cm on paper for 5&nbsp;m.", k: ["dist"] },
+        { x: 57, y: 36, t: "A point of the graph", d: "From the table: at t = 4&nbsp;s, d = 20&nbsp;m. We draw a line up from 4&nbsp;s and a line across from 20&nbsp;m. The point is where they meet.", k: ["punct"] }
+      ] },
     { t: "fig", id: "graficD", cap: "Distance–time graph of the cyclist (𝓋 = 5 m/s). Use the arrows.", pasi: [
         { t: "Each pair in the table (time, distance) gives a point: (0; 0), (1&nbsp;s; 5&nbsp;m), …, (6&nbsp;s; 30&nbsp;m).", on: ["pct"], ascunde: ["dr", "A", "B"] },
         { t: "All the points lie on a straight line. <b>The distance–time graph of uniform motion is a straight line.</b>", on: ["pct", "dr"], ascunde: ["A", "B"] },
@@ -469,16 +476,22 @@ T["1-6"] = {
       indiciu: "Choose a moment of time and compare the distances of the two objects." },
     { t: "sim", nume: "grafic" },
     { t: "p", h: "<b>The speed–time graph.</b> In uniform motion the speed does not change. If time goes on the horizontal axis and speed on the vertical axis, the graph is a straight line parallel to the time axis." },
-    { t: "fig", id: "graficV", cap: "Speed–time graph of uniform motion (𝓋 = 4 m/s). Tap the numbers.",
+    { t: "fig", id: "graficV", foto: "img/t16-foaie.webp", cap: "Speed–time graph of uniform motion (𝓋 = 4 m/s). Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 85, y: 30, t: "The speed–time graph", d: "The line is parallel to the time axis: at any moment the speed is the same, 4&nbsp;m/s.", k: ["v"] },
-        { x: 50, y: 70, t: "The distance travelled", d: "The area of the rectangle under the graph is the product 𝓋 · t = 4&nbsp;m/s × 5&nbsp;s = 20&nbsp;m, that is, the distance travelled in 5&nbsp;s.", k: ["arie"] }
+        { x: 80, y: 27, t: "The speed–time graph", d: "The line is parallel to the time axis: at any moment the speed is the same, 4&nbsp;m/s.", k: ["v"] },
+        { x: 43, y: 66, t: "The distance travelled", d: "The area of the rectangle under the graph is the product 𝓋 · t = 4&nbsp;m/s × 5&nbsp;s = 20&nbsp;m, that is, the distance travelled in 5&nbsp;s.", k: ["arie"] }
       ] },
     { t: "exemplu", enunt: "The distance–time graph of an object passes through the point (12&nbsp;s; 60&nbsp;m). A second object starts from the same place 8&nbsp;s later, at the same speed. Find the speed of the first object and the distance covered by the second by the moment t = 12&nbsp;s.",
       seDa: [`${t1} = 12&nbsp;s`, `${d1} = 60&nbsp;m`, "Δt = 8&nbsp;s"], si: ["the data are in SI units"],
       pasi: [`${v1} = ${fr(d1, t1)} = ${fr("60&nbsp;m", "12&nbsp;s")} = 5&nbsp;m/s`, `The second object moves for only 12&nbsp;s − 8&nbsp;s = 4&nbsp;s: ${d2} = ${v1} · 4&nbsp;s = 5&nbsp;m/s × 4&nbsp;s = 20&nbsp;m`, "Its graph starts at the point (8&nbsp;s; 0) and is parallel to the graph of the first object."],
       r: `${v1} = 5&nbsp;m/s; ${d2} = 20&nbsp;m` },
     { t: "exp", titlu: "Try it at home", h: "Ask someone to time you as you walk along a fence with posts at equal distances. Note the moment you pass each post. Make a table and draw the distance–time graph on squared paper. Is the graph a straight line?" },
+    { t: "fig", id: "foto-gard", foto: "img/t16-gard.webp", alt: "Walking along a fence with equally spaced posts: an example of measurement.", cap: "Walking along a fence with equally spaced posts: an example of measurement. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 6.7, y: 24, t: "The first post", d: "It is the reference body. Start the stopwatch when you pass it.", k: ["start"] },
+        { x: 28.5, y: 19, t: "Equal distances", d: "The posts are the same distance apart, here 1&nbsp;m. Measure the distance at your own fence with a tape measure.", k: ["dist"] },
+        { x: 60, y: 43, t: "The moment of passing", d: "Write down the time at each post. Here the student passes one post every second, so the motion is uniform and the graph is a straight line. Your points may lie slightly off the line: nobody walks perfectly uniformly.", k: ["elev"] }
+      ] },
     { t: "ret", titlu: "Remember", h: "<p>To draw the graph, we choose the axes and the scales and plot the points from the table.</p><p>The distance–time graph of uniform motion is a <b>straight line</b>, and the <b>steepness</b> of the graph shows the <b>speed</b>: the steeper it is, the greater the speed.</p><p>The speed–time graph of uniform motion is a straight line <b>parallel to the time axis</b>.</p>" },
     { t: "marimi", lista: ["dp", "t", "v"] },
     { t: "concepte", lista: ["distance–time graph", "speed–time graph", "time axis", "scale of an axis", "steepness of the graph"] }

@@ -456,6 +456,13 @@ T["1-6"] = {
   invata: [
     { t: "p", h: "Un biciclist se mișcă uniform cu viteza de 5&nbsp;m/s. La momentul inițial el se află lângă corpul de referință. Distanța parcursă se calculează cu d = 𝓋 · t: după 1&nbsp;s este 5&nbsp;m, după 2&nbsp;s este 10&nbsp;m și așa mai departe, până la 30&nbsp;m după 6&nbsp;s." },
     { t: "p", h: "<b>Cum construim graficul.</b> Trasăm două axe perpendiculare, ca două rigle cu zeroul comun. Pe axa orizontală notăm timpul, pe axa verticală distanța. Alegem pentru fiecare axă o scară potrivită, după valoarea cea mai mare din tabel: aici 1&nbsp;cm pentru 1&nbsp;s și 1&nbsp;cm pentru 5&nbsp;m. Pentru fiecare pereche de valori din tabel desenăm un punct la intersecția celor două linii punctate." },
+    { t: "fig", id: "foto-rigle", foto: "img/t16-rigle.webp", alt: "Axele graficului sunt ca două rigle perpendiculare, cu zeroul comun.", cap: "Axele graficului sunt ca două rigle perpendiculare, cu zeroul comun. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 13.5, y: 90, t: "Originea: zeroul comun", d: "Aici t = 0 și d = 0. Din acest punct pornesc ambele axe.", k: ["zero"] },
+        { x: 47.7, y: 97, t: "Axa timpului", d: "Este orizontală. Scara aleasă: 1&nbsp;cm pe hârtie pentru 1&nbsp;s.", k: ["timp"] },
+        { x: 13.5, y: 42, t: "Axa distanței", d: "Este verticală. Scara aleasă: 1&nbsp;cm pe hârtie pentru 5&nbsp;m.", k: ["dist"] },
+        { x: 57, y: 36, t: "Un punct al graficului", d: "Din tabel: la t = 4&nbsp;s, d = 20&nbsp;m. Ridicăm o linie de la 4&nbsp;s și ducem una de la 20&nbsp;m. Punctul este la intersecția lor.", k: ["punct"] }
+      ] },
     { t: "fig", id: "graficD", cap: "Graficul distanței parcurse de biciclist (𝓋 = 5 m/s). Folosește săgețile.", pasi: [
         { t: "Fiecare pereche din tabel (timp, distanță) dă un punct: (0; 0), (1&nbsp;s; 5&nbsp;m), …, (6&nbsp;s; 30&nbsp;m).", on: ["pct"], ascunde: ["dr", "A", "B"] },
         { t: "Toate punctele se află pe o dreaptă. <b>Graficul distanței în mișcarea uniformă este o linie dreaptă.</b>", on: ["pct", "dr"], ascunde: ["A", "B"] },
@@ -469,16 +476,22 @@ T["1-6"] = {
       indiciu: "Alege un moment de timp și compară distanțele celor două mobile." },
     { t: "sim", nume: "grafic" },
     { t: "p", h: "<b>Graficul vitezei.</b> În mișcarea uniformă viteza nu se schimbă. Dacă pe axa orizontală notăm timpul și pe cea verticală viteza, graficul este o linie dreaptă paralelă cu axa timpului." },
-    { t: "fig", id: "graficV", cap: "Graficul vitezei în mișcarea uniformă (𝓋 = 4 m/s). Apasă pe numere.",
+    { t: "fig", id: "graficV", foto: "img/t16-foaie.webp", cap: "Graficul vitezei în mișcarea uniformă (𝓋 = 4 m/s). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 85, y: 30, t: "Graficul vitezei", d: "Linia este paralelă cu axa timpului: la orice moment viteza este aceeași, 4&nbsp;m/s.", k: ["v"] },
-        { x: 50, y: 70, t: "Distanța parcursă", d: "Aria dreptunghiului de sub grafic este produsul 𝓋 · t = 4&nbsp;m/s × 5&nbsp;s = 20&nbsp;m, adică distanța parcursă în 5&nbsp;s.", k: ["arie"] }
+        { x: 80, y: 27, t: "Graficul vitezei", d: "Linia este paralelă cu axa timpului: la orice moment viteza este aceeași, 4&nbsp;m/s.", k: ["v"] },
+        { x: 43, y: 66, t: "Distanța parcursă", d: "Aria dreptunghiului de sub grafic este produsul 𝓋 · t = 4&nbsp;m/s × 5&nbsp;s = 20&nbsp;m, adică distanța parcursă în 5&nbsp;s.", k: ["arie"] }
       ] },
     { t: "exemplu", enunt: "Graficul distanței unui mobil trece prin punctul (12&nbsp;s; 60&nbsp;m). Al doilea mobil pornește din același loc cu 8&nbsp;s mai târziu, cu aceeași viteză. Determină viteza primului mobil și distanța parcursă de al doilea până la momentul t = 12&nbsp;s.",
       seDa: [`${t1} = 12&nbsp;s`, `${d1} = 60&nbsp;m`, "Δt = 8&nbsp;s"], si: ["datele sunt în SI"],
       pasi: [`${v1} = ${fr(d1, t1)} = ${fr("60&nbsp;m", "12&nbsp;s")} = 5&nbsp;m/s`, `Al doilea mobil se mișcă doar 12&nbsp;s − 8&nbsp;s = 4&nbsp;s: ${d2} = ${v1} · 4&nbsp;s = 5&nbsp;m/s × 4&nbsp;s = 20&nbsp;m`, "Graficul lui pornește din punctul (8&nbsp;s; 0) și este paralel cu graficul primului mobil."],
       r: `${v1} = 5&nbsp;m/s; ${d2} = 20&nbsp;m` },
     { t: "exp", titlu: "Experimentează acasă", h: "Cere cuiva să cronometreze cât timp mergi pe lângă un gard cu stâlpi la distanțe egale. Notează momentul în care treci pe lângă fiecare stâlp. Fă un tabel și construiește graficul distanței pe o foaie cu pătrățele. Este graficul o dreaptă?" },
+    { t: "fig", id: "foto-gard", foto: "img/t16-gard.webp", alt: "Mersul pe lângă un gard cu stâlpi la distanțe egale: exemplu de măsurare.", cap: "Mersul pe lângă un gard cu stâlpi la distanțe egale: exemplu de măsurare. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 6.7, y: 24, t: "Primul stâlp", d: "Este corpul de referință. Pornești cronometrul când treci pe lângă el.", k: ["start"] },
+        { x: 28.5, y: 19, t: "Distanțe egale", d: "Stâlpii sunt la aceeași distanță unul de altul, aici 1&nbsp;m. Măsoară distanța la gardul tău cu ruleta.", k: ["dist"] },
+        { x: 60, y: 43, t: "Momentul trecerii", d: "Notează timpul la fiecare stâlp. Aici elevul trece pe lângă câte un stâlp în fiecare secundă, deci mișcarea este uniformă, iar graficul este o dreaptă. La tine punctele pot fi puțin în afara dreptei: nimeni nu merge perfect uniform.", k: ["elev"] }
+      ] },
     { t: "ret", titlu: "Reține", h: "<p>Pentru a construi graficul alegem axele, scările și desenăm punctele din tabel.</p><p>Graficul distanței în mișcarea uniformă este o <b>dreaptă</b>, iar <b>înclinarea</b> graficului arată <b>viteza</b>: cu cât este mai înclinat, cu atât viteza este mai mare.</p><p>Graficul vitezei în mișcarea uniformă este o dreaptă <b>paralelă cu axa timpului</b>.</p>" },
     { t: "marimi", lista: ["dp", "t", "v"] },
     { t: "concepte", lista: ["graficul distanței", "graficul vitezei", "axa timpului", "scara axei", "înclinarea graficului"] }

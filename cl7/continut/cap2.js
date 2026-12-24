@@ -318,10 +318,10 @@ T["2-4"] = {
   intro: "Orice corp lăsat liber cade spre Pământ. Pământul atrage toate corpurile de lângă el. Afli cum se numește această forță, de ce depinde și prin ce se deosebește ea de ponderea corpului.",
   invata: [
     { t: "p", h: `Toate corpurile se atrag între ele. Forța de atracție este foarte mică între corpuri obișnuite, dar devine mare când unul dintre corpuri are o masă uriașă, ca Pământul. De aceea picăturile de ploaie cad, râurile curg la vale, iar noi stăm pe sol. Atracția exercitată de planete se numește <span class="gl" data-d="Atracția corpurilor de către o planetă, prin intermediul câmpului gravitațional.">atracție gravitațională</span>.` },
-    { t: "fig", id: "greutate", cap: "Forța de greutate este orientată spre centrul Pământului, oriunde s-ar afla corpul.",
+    { t: "fig", id: "greutate", foto: "img/t24-pamant.webp", h: 756, cap: "Forța de greutate este orientată spre centrul Pământului, oriunde s-ar afla corpul. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 50, y: 14, t: "Corpurile de pe Pământ", d: "Oriunde s-ar afla pe glob, corpurile sunt atrase spre centrul planetei. „Jos” înseamnă spre centrul Pământului.", k: ["corpuri", "sageti"] },
-        { x: 50, y: 50, t: "Centrul Pământului", d: "Toate săgețile forței de greutate sunt îndreptate spre el.", k: ["centru"] }
+        { x: 43, y: 8, t: "Corpurile de pe Pământ", d: "Oriunde s-ar afla pe glob, corpurile sunt atrase spre centrul planetei. „Jos” înseamnă spre centrul Pământului.", k: ["corpuri", "sageti"] },
+        { x: 54.5, y: 57, t: "Centrul Pământului", d: "Toate săgețile forței de greutate sunt îndreptate spre el.", k: ["centru"] }
       ] },
     { t: "def", titlu: "Forța de greutate", h: `<p><b>Forța de greutate</b> ${q("G")} este forța cu care Pământul atrage corpul.</p><p>Ea este orientată vertical în jos, spre centrul Pământului, și este aplicată în <b>centrul de greutate</b> al corpului.</p>` },
     { t: "fbox", titlu: "forței de greutate", f: `${q("G")} = ${q("m")} · ${q("g")}`, q: ["G", "m", "g"],
@@ -334,12 +334,18 @@ T["2-4"] = {
       opt: ["Doar masa", "Doar forța de greutate", "Și masa, și forța de greutate", "Nimic"], c: 1,
       ex: "Masa nu depinde de loc. Forța de greutate depinde de g, care pe Lună este mai mic.",
       indiciu: "Care dintre mărimi depinde de planetă?" },
-    { t: "p", h: "Cartea de pe masă este atrasă de Pământ și, la rândul ei, apasă pe masă. Un corp suspendat de un fir îl întinde. Forța cu care corpul acționează asupra suportului sau a firului are un nume aparte." },
-    { t: "fig", id: "greutatePondere", cap: "Forța de greutate și ponderea au aceeași valoare, dar sunt aplicate unor corpuri diferite.",
+    { t: "fig", id: "foto-luna", foto: "img/t24-luna.webp", alt: "Forța de greutate a unui astronaut cu masa de 80&nbsp;kg pe Lună, comparată cu cea de pe Pământ.", cap: "Forța de greutate a unui astronaut cu masa de 80&nbsp;kg pe Lună, comparată cu cea de pe Pământ. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 40, y: 64, t: `Forța de greutate ${q("G")}`, d: "Acționează asupra corpului și este aplicată în centrul lui de greutate.", k: ["G"] },
-        { x: 60, y: 74, t: `Ponderea ${q("P")}`, d: "Acționează asupra mesei și este aplicată la locul de contact. Pentru un corp în repaus pe un suport orizontal, P = G.", k: ["P", "masa"] },
-        { x: 57, y: 30, t: `Reacțiunea normală ${q("N")}`, d: "Masa acționează asupra corpului, în sus. Ea echilibrează forța de greutate: N = G.", k: ["N"] }
+        { x: 27, y: 52, t: "Masa", d: "m = 80&nbsp;kg și pe Pământ, și pe Lună. Masa nu depinde de loc.", k: ["m"] },
+        { x: 60, y: 48, t: "Pe Lună", d: "G = 80&nbsp;kg × 1,6&nbsp;N/kg = 128&nbsp;N.", k: ["l"] },
+        { x: 80, y: 58, t: "Pe Pământ", d: "G = 80&nbsp;kg × 9,8&nbsp;N/kg = 784&nbsp;N, adică de aproximativ 6 ori mai mult decât pe Lună.", k: ["p"] }
+      ] },
+    { t: "p", h: "Cartea de pe masă este atrasă de Pământ și, la rândul ei, apasă pe masă. Un corp suspendat de un fir îl întinde. Forța cu care corpul acționează asupra suportului sau a firului are un nume aparte." },
+    { t: "fig", id: "greutatePondere", foto: "img/t24-carte.webp", h: 756, cap: "Forța de greutate și ponderea au aceeași valoare, dar sunt aplicate unor corpuri diferite. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 41, y: 54, t: `Forța de greutate ${q("G")}`, d: "Acționează asupra corpului și este aplicată în centrul lui de greutate.", k: ["G"] },
+        { x: 60, y: 82, t: `Ponderea ${q("P")}`, d: "Acționează asupra mesei și este aplicată la locul de contact. Pentru un corp în repaus pe un suport orizontal, P = G.", k: ["P", "masa"] },
+        { x: 45, y: 25, t: `Reacțiunea normală ${q("N")}`, d: "Masa acționează asupra corpului, în sus. Ea echilibrează forța de greutate: N = G.", k: ["N"] }
       ] },
     { t: "def", titlu: "Ponderea", h: `<p><b>Ponderea</b> ${q("P")} este forța cu care corpul apasă pe suport sau întinde firul de suspensie. Ea este aplicată <b>suportului</b> sau <b>firului</b>, nu corpului.</p><p>Pentru un corp în repaus pe un suport orizontal sau suspendat de un fir: ${q("P")} = ${q("G")} = ${q("m")} · ${q("g")}.</p>` },
     { t: "stop", q: "Care forță este aplicată <b>mesei</b> pe care stă o carte?",
@@ -349,6 +355,11 @@ T["2-4"] = {
     { t: "exemplu", enunt: "O barză are forța de greutate de 90&nbsp;N. Care este masa ei? (g = 10&nbsp;N/kg)",
       seDa: [`${q("G")} = 90&nbsp;N`, `${q("g")} = 10&nbsp;N/kg`], si: ["datele sunt în SI"],
       pasi: [`${q("G")} = ${q("m")} · ${q("g")}, de unde ${q("m")} = ${fr(q("G"), q("g"))}`, `${q("m")} = ${fr("90&nbsp;N", "10&nbsp;N/kg")} = 9&nbsp;kg`], r: `${q("m")} = 9&nbsp;kg` },
+    { t: "fig", id: "foto-barza", foto: "img/t24-barza.webp", alt: "Forța de greutate a berzei din exemplu.", cap: "Forța de greutate a berzei din exemplu. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 63, y: 44, t: "Centrul de greutate", d: "Aici este aplicată forța de greutate.", k: ["c"] },
+        { x: 47, y: 80, t: "Forța de greutate", d: "Pământul atrage barza vertical în jos cu G = 90&nbsp;N, deci m = 9&nbsp;kg.", k: ["g"] }
+      ] },
     { t: "ext", titlu: "Pentru curioși", h: "Astronauții din stația spațială „plutesc” în cabină. Pământul îi atrage și acolo, deci forța lor de greutate nu este zero. Dar stația și astronauții se mișcă împreună în jurul Pământului, iar astronauții nu apasă pe podea: ponderea lor este zero. Această stare se numește <b>imponderabilitate</b>." },
     { t: "ret", titlu: "Reține", h: `<p>Forța de greutate ${q("G")} = ${q("m")} · ${q("g")} este aplicată corpului și orientată spre centrul planetei. ${q("g")} este intensitatea câmpului gravitațional, în N/kg.</p><p>Ponderea ${q("P")} este aplicată suportului sau firului. Pentru un corp în repaus pe un suport orizontal, ${q("P")} = ${q("G")}.</p>` },
     { t: "marimi", lista: ["G", "m", "g", "P", "N"] },

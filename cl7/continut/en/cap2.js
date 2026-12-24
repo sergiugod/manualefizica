@@ -226,9 +226,9 @@ T["2-3"] = {
     { t: "fig", id: "echilibru", foto: "img/t23-repaus.webp", h: 668, cap: "Bodies at rest: the forces acting on them balance. Move the mouse over the numbers or tap them.",
       pts: [
         { x: 21, y: 40, t: `The tension force ${q("T")}`, d: "The stretched cord pulls the lamp up.", k: ["T", "lampa"] },
-        { x: 21, y: 77, t: `The weight ${q("G")}`, d: "The Earth pulls the lamp down. The lamp is at rest, so T = G.", k: ["G1", "lampa"] },
+        { x: 21, y: 77, t: `The force of gravity ${q("G")}`, d: "The Earth pulls the lamp down. The lamp is at rest, so T = G.", k: ["G1", "lampa"] },
         { x: 71.5, y: 41, t: `The normal reaction ${q("N")}`, d: "The table pushes the book up, perpendicular to the contact surface.", k: ["N", "carte"] },
-        { x: 71.5, y: 76, t: `The weight ${q("G")}`, d: "The Earth pulls the book down. The book is at rest, so N = G.", k: ["G2", "carte"] }
+        { x: 71.5, y: 76, t: `The force of gravity ${q("G")}`, d: "The Earth pulls the book down. The book is at rest, so N = G.", k: ["G2", "carte"] }
       ] },
     { t: "fbox", titlu: "condition of balance (collinear forces)", f: `${q("R")} = 0`, q: ["R"],
       nota: "The sum of the forces in one sense equals the sum of the forces in the opposite sense." },
@@ -318,10 +318,10 @@ T["2-4"] = {
   intro: "Any body left free falls towards the Earth. The Earth attracts all the bodies near it. You will find out what this force is called, what it depends on and how it differs from the weight of a body on its support.",
   invata: [
     { t: "p", h: `All bodies attract one another. The force of attraction between ordinary bodies is very small, but it becomes large when one of the bodies has a huge mass, like the Earth. That is why raindrops fall, rivers flow downhill and we stand on the ground. The attraction exerted by planets is called <span class="gl" data-d="The attraction of bodies by a planet, through the gravitational field.">gravitational attraction</span>.` },
-    { t: "fig", id: "greutate", cap: "The force of gravity points towards the centre of the Earth, wherever the body is.",
+    { t: "fig", id: "greutate", foto: "img/t24-pamant.webp", h: 756, cap: "The force of gravity points towards the centre of the Earth, wherever the body is. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 50, y: 14, t: "Bodies on the Earth", d: "Wherever they are on the globe, bodies are attracted towards the centre of the planet. \"Down\" means towards the centre of the Earth.", k: ["corpuri", "sageti"] },
-        { x: 50, y: 50, t: "The centre of the Earth", d: "All the arrows of the force of gravity point towards it.", k: ["centru"] }
+        { x: 43, y: 8, t: "Bodies on the Earth", d: "Wherever they are on the globe, bodies are attracted towards the centre of the planet. \"Down\" means towards the centre of the Earth.", k: ["corpuri", "sageti"] },
+        { x: 54.5, y: 57, t: "The centre of the Earth", d: "All the arrows of the force of gravity point towards it.", k: ["centru"] }
       ] },
     { t: "def", titlu: "The force of gravity", h: `<p>The <b>force of gravity</b> ${q("G")} is the force with which the Earth attracts a body.</p><p>It points vertically downwards, towards the centre of the Earth, and is applied at the <b>centre of gravity</b> of the body.</p>` },
     { t: "fbox", titlu: "force of gravity", f: `${q("G")} = ${q("m")} · ${q("g")}`, q: ["G", "m", "g"],
@@ -334,12 +334,18 @@ T["2-4"] = {
       opt: ["Only the mass", "Only the force of gravity", "Both the mass and the force of gravity", "Nothing"], c: 1,
       ex: "Mass does not depend on place. The force of gravity depends on g, which is smaller on the Moon.",
       indiciu: "Which of the quantities depends on the planet?" },
-    { t: "p", h: "The book on the table is attracted by the Earth and, in turn, presses on the table. A body hanging from a thread stretches it. The force with which the body acts on the support or the thread has a name of its own." },
-    { t: "fig", id: "greutatePondere", cap: "The force of gravity and the weight have the same value, but they are applied to different bodies.",
+    { t: "fig", id: "foto-luna", foto: "img/t24-luna.webp", alt: "The force of gravity on an 80&nbsp;kg astronaut on the Moon, compared with that on the Earth.", cap: "The force of gravity on an 80&nbsp;kg astronaut on the Moon, compared with that on the Earth. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 40, y: 64, t: `The weight ${q("G")}`, d: "It acts on the body and is applied at its centre of gravity.", k: ["G"] },
-        { x: 60, y: 74, t: `The weight ${q("P")}`, d: "It acts on the table and is applied at the point of contact. For a body at rest on a horizontal support, P = G.", k: ["P", "masa"] },
-        { x: 57, y: 30, t: `The normal reaction ${q("N")}`, d: "The table acts on the body, upwards. It balances the force of gravity: N = G.", k: ["N"] }
+        { x: 27, y: 52, t: "The mass", d: "m = 80&nbsp;kg both on the Earth and on the Moon. Mass does not depend on the place.", k: ["m"] },
+        { x: 60, y: 48, t: "On the Moon", d: "G = 80&nbsp;kg × 1.6&nbsp;N/kg = 128&nbsp;N.", k: ["l"] },
+        { x: 80, y: 58, t: "On the Earth", d: "G = 80&nbsp;kg × 9.8&nbsp;N/kg = 784&nbsp;N, about 6 times more than on the Moon.", k: ["p"] }
+      ] },
+    { t: "p", h: "The book on the table is attracted by the Earth and, in turn, presses on the table. A body hanging from a thread stretches it. The force with which the body acts on the support or the thread has a name of its own." },
+    { t: "fig", id: "greutatePondere", foto: "img/t24-carte.webp", h: 756, cap: "The force of gravity and the weight have the same value, but they are applied to different bodies. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 41, y: 54, t: `The force of gravity ${q("G")}`, d: "It acts on the body and is applied at its centre of gravity.", k: ["G"] },
+        { x: 60, y: 82, t: `The weight ${q("P")}`, d: "It acts on the table and is applied at the point of contact. For a body at rest on a horizontal support, P = G.", k: ["P", "masa"] },
+        { x: 45, y: 25, t: `The normal reaction ${q("N")}`, d: "The table acts on the body, upwards. It balances the force of gravity: N = G.", k: ["N"] }
       ] },
     { t: "def", titlu: "Weight", h: `<p>The <b>weight</b> ${q("P")} is the force with which a body presses on its support or stretches the thread it hangs from. It is applied to the <b>support</b> or the <b>thread</b>, not to the body.</p><p>For a body at rest on a horizontal support or hanging from a thread: ${q("P")} = ${q("G")} = ${q("m")} · ${q("g")}.</p>` },
     { t: "stop", q: "Which force is applied to the <b>table</b> on which a book lies?",
@@ -349,6 +355,11 @@ T["2-4"] = {
     { t: "exemplu", enunt: "The force of gravity on a stork is 90&nbsp;N. What is its mass? (g = 10&nbsp;N/kg)",
       seDa: [`${q("G")} = 90&nbsp;N`, `${q("g")} = 10&nbsp;N/kg`], si: ["the data are in SI units"],
       pasi: [`${q("G")} = ${q("m")} · ${q("g")}, so ${q("m")} = ${fr(q("G"), q("g"))}`, `${q("m")} = ${fr("90&nbsp;N", "10&nbsp;N/kg")} = 9&nbsp;kg`], r: `${q("m")} = 9&nbsp;kg` },
+    { t: "fig", id: "foto-barza", foto: "img/t24-barza.webp", alt: "The force of gravity on the stork in the example.", cap: "The force of gravity on the stork in the example. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 63, y: 44, t: "The centre of gravity", d: "The force of gravity is applied here.", k: ["c"] },
+        { x: 47, y: 80, t: "The force of gravity", d: "The Earth pulls the stork vertically down with G = 90&nbsp;N, so m = 9&nbsp;kg.", k: ["g"] }
+      ] },
     { t: "ext", titlu: "For the curious", h: "Astronauts on a space station \"float\" in the cabin. The Earth attracts them there too, so the force of gravity on them is not zero. But the station and the astronauts move around the Earth together, and the astronauts do not press on the floor: their weight is zero. This state is called <b>weightlessness</b>." },
     { t: "ret", titlu: "Remember", h: `<p>The force of gravity ${q("G")} = ${q("m")} · ${q("g")} is applied to the body and points towards the centre of the planet. ${q("g")} is the gravitational field strength, in N/kg.</p><p>The weight ${q("P")} is applied to the support or the thread. For a body at rest on a horizontal support, ${q("P")} = ${q("G")}.</p>` },
     { t: "marimi", lista: ["G", "m", "g", "P", "N"] },
@@ -626,7 +637,7 @@ P["c2-rezumat"] = {
     ["Characteristics of a force", "Point of application, direction, sense and magnitude."],
     [`Resultant ${q("R")}`, "The force that has the same effect as all the forces together. Same sense: they are added; opposite senses: they are subtracted."],
     ["Balanced forces", `${q("R")} = 0: the body stays at rest or moves in a straight line at constant speed.`],
-    [`The weight ${q("G")}`, `The force with which the Earth attracts a body, towards its centre: ${q("G")} = ${q("m")} · ${q("g")}.`],
+    [`The force of gravity ${q("G")}`, `The force with which the Earth attracts a body, towards its centre: ${q("G")} = ${q("m")} · ${q("g")}.`],
     [`Strength ${q("g")}`, "Gravitational field strength, in N/kg. On the Earth g ≈ 9.8&nbsp;N/kg, on the Moon ≈ 1.6&nbsp;N/kg."],
     [`The weight ${q("P")}`, "The force with which a body presses on its support or stretches the thread. It is applied to the support; at rest P = G."],
     [`Elastic force ${Fel}`, `It appears in elastic deformation, opposite to the deformation: ${Fel} = ${k} · ${dl} (Hooke's law).`],

@@ -368,29 +368,26 @@ const sol = (x1, x2, y) => { let h = `<line class="st1" x1="${x1}" y1="${y}" x2=
 
 /* 2.2 Compunerea forțelor coliniare, pas cu pas */
 
+/* 2.4 Forța de greutate. Corpurile de pe glob nu sunt la scară; fiecare stă cu picioarele spre centrul Pământului */
+F.greutate = () => {
+  const X = 672, Y = 388, R = 250, corp = (u, img, w, h, jos = 0) => `<g transform="rotate(${u} ${X} ${Y})"><g data-k="corpuri"><image href="${img}" x="${X - w / 2}" y="${Y - R - h + jos}" width="${w}" height="${h}"/></g></g>`;
+  const sag = (u, h) => { const r = u * Math.PI / 180, p = (d) => `${(X + d * Math.sin(r)).toFixed(1)} ${(Y - d * Math.cos(r)).toFixed(1)}`; return sg("fgr", `M${p(R + h)} L${p(R + h - 118)}`, "c5") + `<circle cx="${p(R + h).split(" ")[0]}" cy="${p(R + h).split(" ")[1]}" r="6" fill="#fff"/>`; };
+  return peste("fgr", `${corp(0, "img/s-elev.webp", 61, 114, 3)}${corp(78, "img/s-tei.webp", 104, 122, 6)}${corp(160, "img/s-lada.webp", 104, 57, 3)}${corp(-82, "img/s-auto.webp", 130, 60, 4)}
+  <g data-k="sageti">${sag(0, 52)}${sag(78, 56)}${sag(160, 26)}${sag(-82, 24)}${et(698, 240, "G", "start")}</g>
+  <g data-k="centru"><circle cx="${X}" cy="${Y}" r="9" fill="#fff" stroke="#0a1a44" stroke-width="3"/><circle class="inel" cx="${X}" cy="${Y}" r="30"/></g>`);
+};
+F.greutatePondere = () => peste("fgp", `<g data-k="N">${sg("fgp", "M669 392 V 232")}${et(697, 254, "N", "start")}</g>
+  <g data-k="G">${sg("fgp", "M650 338 V 498", "c5")}${et(626, 500, "G", "end")}<circle cx="650" cy="338" r="7" fill="#ffb020" stroke="#fff" stroke-width="3"/></g>
+  <g data-k="P">${sg("fgp", "M700 398 V 558", "cR")}${et(728, 556, "P", "start")}<circle cx="700" cy="398" r="7" fill="#4ade80" stroke="#fff" stroke-width="3"/></g><circle cx="669" cy="392" r="7" fill="#38d3ff" stroke="#fff" stroke-width="3"/><g data-k="masa"></g>`);
+F["foto-luna"] = () => { const u = niu(); return peste("flu", `<g data-k="m">${et(345, 330, LB("m = 80 kg", "m = 80 кг", "m = 80 kg"), "end")}</g><circle cx="515" cy="440" r="7" fill="#fff"/>
+  <g data-k="l">${sg("flu", "M515 440 v 64")}${et(620, 505, `128 ${u}`, "start")}</g><g data-k="p">${sg("flu", "M1010 250 v 392", "c5")}${et(1040, 640, `784 ${u}`, "start")}${et(1040, 282, LB("pe Pământ", "на Земле", "on the Earth"), "start")}</g>`); };
+F["foto-barza"] = () => peste("fba", `<g data-k="g">${sg("fba", "M712 400 v 230", "c5")}${et(740, 628, `G = 90 ${niu()}`, "start")}</g><g data-k="c"><circle cx="712" cy="400" r="9" fill="#d92323" stroke="#fff" stroke-width="4"/><circle class="inel" cx="712" cy="400" r="30" style="stroke:#d92323"/></g>`);
+
 /* 2.3 Echilibrul: forțele care se compensează */
 
 /* 2.4 Forța de greutate, orientată spre centrul Pământului */
-F.greutate = () => {
-  let c = "", s = "";
-  [90, 22, 150, 215, 320].forEach((u) => {
-    const a = u * Math.PI / 180, x = (r) => (300 + r * Math.cos(a)).toFixed(1), y = (r) => (180 - r * Math.sin(a)).toFixed(1);
-    c += `<circle class="fl-y" cx="${x(124)}" cy="${y(124)}" r="11"/>`;
-    s += `<line class="st5 fv" x1="${x(124)}" y1="${y(124)}" x2="${x(72)}" y2="${y(72)}" marker-end="url(#grr)"/><text class="tx it c5" x="${x(150)}" y="${(+y(150) + 7).toFixed(1)}" text-anchor="middle">G</text>`;
-  });
-  return `<svg viewBox="0 0 600 360" class="ilus" role="img" aria-label="Pe Pământ, forța de greutate a corpurilor este orientată spre centrul planetei">${def("gr")}
-  <g data-k="pamant"><circle class="fl-c" cx="300" cy="180" r="112"/><circle class="st2" cx="300" cy="180" r="112"/></g>
-  <g data-k="centru"><circle class="fl-k" cx="300" cy="180" r="5"/><text class="tx sm" x="300" y="206" text-anchor="middle">centrul Pământului</text></g>
-  <g data-k="corpuri">${c}</g><g data-k="sageti">${s}</g></svg>`;
-};
 
 /* 2.4 Greutatea și ponderea */
-F.greutatePondere = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Forța de greutate acționează asupra corpului, ponderea asupra mesei">${def("gp")}
-  <g data-k="masa"><rect class="fl-k" x="160" y="190" width="400" height="12" rx="3"/><line class="st1" x1="190" y1="202" x2="190" y2="290"/><line class="st1" x1="530" y1="202" x2="530" y2="290"/></g>
-  <rect class="fl-y" x="290" y="130" width="140" height="60" rx="5"/><circle class="fl-k" cx="360" cy="160" r="4"/>
-  <g data-k="G">${fv("gp", "r", 360, 160, 360, 250)}<text class="tx it c5" x="348" y="240" text-anchor="end">G</text><text class="tx sm" x="348" y="262" text-anchor="end">asupra corpului</text></g>
-  <g data-k="P">${fv("gp", "k", 400, 190, 400, 280)}<text class="tx it" x="412" y="250">P</text><text class="tx sm" x="412" y="272">asupra mesei</text></g>
-  <g data-k="N">${fv("gp", "b", 320, 190, 320, 100)}<text class="tx it c4" x="308" y="112" text-anchor="end">N</text><text class="tx sm" x="308" y="92" text-anchor="end">asupra corpului</text></g></svg>`;
 
 /* 2.5 Resortul nedeformat și alungit */
 F.resort = () => `<svg viewBox="0 0 620 390" class="ilus" role="img" aria-label="Resortul nedeformat și resortul alungit de corpul suspendat">${def("re")}

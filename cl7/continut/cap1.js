@@ -122,6 +122,13 @@ T["1-2"] = {
   intro: "Pământul se rotește în jurul Soarelui, mașinile merg pe șosele, apa curge în râu. Dar tu, care stai în bancă, te miști sau nu? Afli ce este mișcarea mecanică și de ce răspunsul depinde de corpul de referință ales.",
   invata: [
     { t: "p", h: "În natură găsim multe corpuri care se mișcă: Pământul și celelalte planete se rotesc în jurul Soarelui, Luna se rotește în jurul Pământului, avioanele și păsările zboară, trenurile și mașinile merg, apa curge. Elementul comun este <b>mișcarea</b>." },
+    { t: "fig", id: "foto-vale", foto: "img/t12-vale.webp", alt: "Corpuri în mișcare și în repaus față de malul râului.", cap: "Corpuri în mișcare și în repaus față de malul râului. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 64, y: 47, t: "Trenul", d: "Își schimbă poziția față de pod și față de mal: este în mișcare.", k: ["tren"] },
+        { x: 67, y: 24, t: "Barza", d: "Zboară: poziția ei față de copacii de pe mal se schimbă în timp.", k: ["barza"] },
+        { x: 47, y: 76, t: "Apa râului", d: "Curge: își schimbă poziția față de maluri.", k: ["rau"] },
+        { x: 36.5, y: 57.5, t: "Podul", d: "Nu își schimbă poziția față de mal: este în repaus față de mal. Față de tren însă, podul se mișcă.", k: ["pod"] }
+      ] },
     { t: "def", titlu: "Mișcarea mecanică", h: "<p>Schimbarea în timp a poziției unui corp în raport cu alte corpuri se numește <b>mișcare mecanică</b>.</p><p>Mișcarea mecanică este cel mai simplu tip de mișcare din lumea înconjurătoare.</p>" },
     { t: "def", titlu: "Mișcare și repaus", h: "<p>Cât timp corpul își schimbă poziția față de corpul de referință ales, spunem că el se află în <b>stare de mișcare</b>. Un corp în mișcare, la care nu ținem seama de proprietățile lui, se mai numește <b>mobil</b>.</p><p>Când poziția corpului nu se schimbă față de corpul de referință ales, spunem că el se află în <b>stare de repaus</b>.</p>" },
     { t: "fig", id: "relativ", cap: "Pasagerul stă în repaus față de autobuz, dar se mișcă față de copac. Folosește săgețile.", pasi: [
@@ -135,9 +142,30 @@ T["1-2"] = {
       opt: ["față de bancă", "față de tablă", "față de Soare", "față de colegul de bancă"], c: 2,
       ex: "Împreună cu clasa și cu tot Pământul, te rotești în jurul Soarelui. Față de bancă, tablă și coleg stai în repaus.",
       indiciu: "Gândește-te ce corpuri se mișcă împreună cu tine." },
+    { t: "fig", id: "foto-clasa", foto: "img/t12-clasa.webp", alt: "Același elev, privit față de bancă, de tablă și de Soare.", cap: "Același elev, privit față de bancă, de tablă și de Soare. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 75, y: 59, t: "Elevul", d: "Este corpul a cărui stare o descriem. Răspunsul depinde de corpul de referință ales.", k: ["elev"] },
+        { x: 53, y: 61, t: "Față de bancă: repaus", d: "Distanța dintre elev și bancă nu se schimbă.", k: ["banca"] },
+        { x: 56, y: 36, t: "Față de tablă: repaus", d: "Nici poziția elevului față de tablă nu se schimbă, cât timp el stă pe scaun.", k: ["tabla"] },
+        { x: 15, y: 27, t: "Față de Soare: mișcare", d: "Elevul, banca și tabla se mișcă împreună cu Pământul în jurul Soarelui.", k: ["soare"] }
+      ] },
     { t: "p", h: "Schimbarea poziției are loc într-un anumit <b>interval de timp</b>. De exemplu, un automobil care pleacă din Chișinău spre Hâncești ajunge la kilometrul 8 după 10&nbsp;min. Intervalele de timp se măsoară cu <b>cronometrul</b>, care le măsoară cu mare precizie." },
     { t: "def", titlu: "Sistemul de referință", h: "<p>Ansamblul format din corpul de referință și instrumentele de măsurat distanțe, unghiuri și intervale de timp se numește <b>sistem de referință</b> (SR).</p><p>Sistem de referință = corp de referință + instrumente pentru distanțe și unghiuri (rigla, ruleta, busola) + instrument pentru timp (ceasul, cronometrul).</p>" },
+    { t: "fig", id: "foto-sistem", foto: "img/t12-sistem.webp", alt: "Un sistem de referință: corpul de referință și instrumentele de măsură.", cap: "Un sistem de referință: corpul de referință și instrumentele de măsură. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 17.5, y: 56, t: "Corpul de referință", d: "Cubul de lemn. Față de el stabilim poziția mașinuței.", k: ["ref"] },
+        { x: 49, y: 40, t: "Ruleta", d: "Măsoară distanța de la cub până la mașinuță.", k: ["ruleta"] },
+        { x: 50.5, y: 75, t: "Busola", d: "Arată orientarea: unghiul dintre direcția nord și direcția spre mașinuță.", k: ["busola"] },
+        { x: 76, y: 63, t: "Cronometrul", d: "Măsoară intervalul de timp în care mașinuța își schimbă poziția.", k: ["crono"] },
+        { x: 84, y: 18.5, t: "Mobilul", d: "Mașinuța este corpul a cărui mișcare o studiem. Ea nu face parte din sistemul de referință.", k: ["mobil"] }
+      ] },
     { t: "exp", titlu: "Experimentează acasă", h: "Pune o radieră pe o carte și trage încet cartea pe masă. Radiera se mișcă sau stă în repaus? Răspunde de două ori: o dată față de carte, o dată față de masă." },
+    { t: "fig", id: "foto-carte", foto: "img/t12-carte.webp", alt: "Radiera de pe carte: verifică-ți răspunsul după ce ai făcut experimentul.", cap: "Radiera de pe carte: verifică-ți răspunsul după ce ai făcut experimentul. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 36.7, y: 48, t: "Radiera", d: "Este corpul studiat. Starea ei depinde de corpul de referință ales.", k: ["radiera"] },
+        { x: 20, y: 40, t: "Față de carte: repaus", d: "Radiera rămâne în același loc pe carte, chiar dacă tragi cartea.", k: ["cartea"] },
+        { x: 80, y: 22, t: "Față de masă: mișcare", d: "Distanța dintre radieră și marginea mesei se schimbă în timp.", k: ["masa"] }
+      ] },
     { t: "ret", titlu: "Reține", h: "<p><b>Mișcarea mecanică</b> este schimbarea în timp a poziției unui corp față de alte corpuri.</p><p>Starea de mișcare sau de repaus depinde de corpul de referință ales.</p><p>Sistemul de referință cuprinde corpul de referință și instrumentele pentru măsurarea distanțelor, unghiurilor și intervalelor de timp.</p>" },
     { t: "marimi", lista: ["t"] },
     { t: "concepte", lista: ["mișcarea mecanică", "starea de mișcare", "starea de repaus", "mobilul", "relativitatea mișcării", "intervalul de timp", "cronometrul", "sistemul de referință"] }

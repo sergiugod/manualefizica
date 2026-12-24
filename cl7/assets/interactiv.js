@@ -932,16 +932,26 @@ F["foto-azimut"] = () => {
 };
 F["foto-masa"] = () => peste("fm", `<g data-k="d1">${sg("fm", "M104 456 L 455 456")}${et(290, 512, `d<tspan dy="10" font-size="70%">1</tspan>`)}</g><g data-k="d2">${sg("fm", "M104 453 L 440 403", "c5", "")}${sg("fm", "M592 381 L 648 372", "c5")}<path class="sg c5 prin" d="M440 403 L 592 381"/>${et(320, 398, `d<tspan dy="10" font-size="70%">2</tspan>`)}</g><g data-k="ref"><circle class="inel" cx="92" cy="454" r="20"/></g><g data-k="rigla"><path class="inel" d="M606 552 L 878 334 L 938 364 L 676 592 Z"/></g><g data-k="busola"><circle class="inel" cx="924" cy="518" r="66"/></g>`);
 
-/* 1.2 Mișcarea și repausul sunt relative: autobuzul, pasagerul și copacul la două momente */
+/* 1.2 Mișcarea și repausul sunt relative: autobuzul, pasagerul și copacul la două momente (cu imaginile din simulare) */
 F.relativ = () => {
-  const bus = (x, k) => `<g data-k="${k}"><rect class="fl-c" x="${x}" y="150" width="200" height="74" rx="12"/><rect class="fl-w" x="${x + 16}" y="162" width="40" height="30" rx="4"/><rect class="fl-w" x="${x + 66}" y="162" width="40" height="30" rx="4"/><rect class="fl-w" x="${x + 116}" y="162" width="40" height="30" rx="4"/>
-    <circle class="fl-k" cx="${x + 40}" cy="226" r="14"/><circle class="fl-k" cx="${x + 160}" cy="226" r="14"/><circle class="fl-y" cx="${x + 86}" cy="174" r="9"/><rect class="fl-y" x="${x + 78}" y="183" width="16" height="9" rx="3"/></g>`;
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Pasagerul stă în repaus față de autobuz și se mișcă față de copac">
-  ${solH(20, 700, 242)}<g data-k="copac">${copac(110, 240)}</g>${bus(170, "t1")}${bus(440, "t2")}
-  <g data-k="m1"><text class="tx sm" x="350" y="140" text-anchor="middle">9:00</text></g><g data-k="m2"><text class="tx sm" x="620" y="140" text-anchor="middle">9:01</text></g>
-  <g data-k="fata"><line class="st4 dash" x1="110" y1="276" x2="256" y2="276"/><line class="st4 dash" x1="110" y1="290" x2="526" y2="290"/><text class="tx sm c4" x="640" y="290" text-anchor="middle">față de copac</text></g>
-  <g data-k="bus"><line class="st5 dash" x1="256" y1="110" x2="256" y2="150"/><line class="st5 dash" x1="526" y1="110" x2="526" y2="150"/><text class="tx sm c5" x="390" y="106" text-anchor="middle">același loc în autobuz</text></g></svg>`;
+  const SOL = 484, W = 520, H = W * 327 / 1234, P = 277;                 // autobuzul: lățime, înălțime; locul pasagerului în autobuz
+  const bus = (x, k) => `<g data-k="${k}"><image href="img/s-elev.webp" x="${x + P - 19}" y="${SOL - 84}" width="38" height="72"/><image href="img/s-autobuz.webp" x="${x}" y="${SOL - H}" width="${W}" height="${H}"/></g>`;
+  const x1 = 190, x2 = 796, T0 = 120, p1 = x1 + P, p2 = x2 + P, ys = SOL - H;
+  const ora = (x, t, k) => `<g data-k="${k}"><rect x="${x - 58}" y="${ys - 160}" width="116" height="48" rx="24" fill="rgba(5,14,40,.8)"/><text x="${x}" y="${ys - 125}" text-anchor="middle" fill="#fff" style="font:800 32px Inter,system-ui,sans-serif">${t}</text></g>`;
+  return `<svg viewBox="0 0 1344 576" class="ilus peste" role="img" aria-label="Pasagerul stă în repaus față de autobuz și se mișcă față de copac"><defs><marker id="fr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker><clipPath id="frc"><rect width="1344" height="576" rx="18"/></clipPath></defs>
+  <g clip-path="url(#frc)"><image href="img/s-sosea.webp" width="1344" height="576" preserveAspectRatio="none"/></g>
+  <g data-k="copac"><image href="img/s-tei.webp" x="${T0 - 115}" y="162" width="230" height="270"/>${et(T0, 150, LB("copacul", "дерево", "the tree"))}</g>${bus(x1, "t1")}${bus(x2, "t2")}
+  ${ora(x1 + W / 2, "9:00", "m1")}${ora(x2 + W / 2, "9:01", "m2")}
+  <g data-k="fata"><path class="umb" d="M${T0} 436 V560" style="stroke-width:7"/><path class="sg c5" d="M${T0} 436 V560" style="stroke-width:3"/>${sg("fr", `M${T0} 512 H${p1}`, "c5")}${sg("fr", `M${T0} 550 H${p2}`, "c5")}${et((p1 + p2) / 2, 530, LB("distanța față de copac", "расстояние до дерева", "distance to the tree"))}</g>
+  <g data-k="bus">${sg("fr", `M${p1} ${ys - 62} V${ys + 28}`)}${sg("fr", `M${p2} ${ys - 62} V${ys + 28}`)}${et((p1 + p2) / 2, ys - 66, LB("același loc în autobuz", "то же место в автобусе", "the same seat in the bus"))}</g></svg>`;
 };
+
+/* 1.2 Desenele de peste fotografii */
+F["foto-vale"] = () => peste("fv", `<g data-k="tren">${sg("fv", "M574 356 L 440 356")}<rect class="inel" x="582" y="358" width="548" height="52" rx="14"/></g><g data-k="barza">${sg("fv", "M724 178 L 600 192")}<rect class="inel" x="732" y="66" width="178" height="186" rx="30"/></g>
+  <g data-k="rau">${sg("fv", "M700 560 L 668 690")}</g><g data-k="pod"><rect class="inel" x="396" y="406" width="652" height="116" rx="14"/></g>`);
+F["foto-clasa"] = () => peste("fk", `<g data-k="elev"><rect class="inel" x="846" y="318" width="182" height="380" rx="40"/></g><g data-k="banca"><rect class="inel" x="654" y="456" width="400" height="256" rx="18"/></g><g data-k="tabla"><rect class="inel" x="606" y="174" width="502" height="220" rx="12"/></g><g data-k="soare"><circle class="inel" cx="202" cy="204" r="74"/></g>`);
+F["foto-sistem"] = () => peste("fy", `<g data-k="ref"><rect class="inel" x="146" y="334" width="190" height="218" rx="22"/></g><g data-k="ruleta">${sg("fy", "M338 402 L 1006 226", "", "2")}</g><g data-k="busola"><ellipse class="inel" cx="588" cy="568" rx="88" ry="78"/></g><g data-k="crono"><ellipse class="inel" cx="937" cy="476" rx="102" ry="100"/></g><g data-k="mobil"><rect class="inel" x="1000" y="144" width="240" height="166" rx="30"/></g>`);
+F["foto-carte"] = () => peste("fb", `<g data-k="radiera"><rect class="inel" x="432" y="282" width="122" height="172" rx="24"/></g><g data-k="cartea"><path class="inel" d="M116 186 L 498 72 L 692 520 L 276 684 Z"/></g><g data-k="masa">${sg("fb", "M740 250 L 960 250")}</g>`);
 
 /* 1.3 Traiectoria rectilinie și curbilinie; drumul parcurs depinde de traiectorie */
 F.traiectorii = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="De la A la B automobilul merge pe un drum curb, iar biciclistul pe un drum drept; acul ceasornicului descrie un cerc">

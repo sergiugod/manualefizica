@@ -397,7 +397,7 @@ dialog .db p{margin:0 0 10px}
 .ilus .fv{stroke-width:4;stroke-linecap:round}
 .ilus .drum{stroke:var(--c5);stroke-width:3;fill:none}
 .ilus [data-k]{transition:opacity .25s}
-.ilus .dim{opacity:.08}
+.ilus .dim{opacity:.08}.peste .dim{opacity:0}
 .ilus .hl{filter:drop-shadow(0 0 6px var(--c4))}
 .ilus .hl .st1,.ilus .hl .st2,.ilus .hl.drum{stroke:var(--c4)}
 .ilus .hl .fl-y{fill:var(--c4)}

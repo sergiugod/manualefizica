@@ -122,6 +122,13 @@ T["1-2"] = {
   intro: "The Earth goes round the Sun, cars drive along the roads, water flows in the river. And you, sitting at your desk, are you moving or not? You will learn what mechanical motion is and why the answer depends on the reference body you choose.",
   invata: [
     { t: "p", h: "In nature we see many moving bodies: the Earth and the other planets go round the Sun, the Moon goes round the Earth, aircraft and birds fly, trains and cars travel, water flows. What they have in common is <b>motion</b>." },
+    { t: "fig", id: "foto-vale", foto: "img/t12-vale.webp", alt: "Bodies in motion and at rest relative to the river bank.", cap: "Bodies in motion and at rest relative to the river bank. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 64, y: 47, t: "The train", d: "It changes its position relative to the bridge and the bank: it is in motion.", k: ["tren"] },
+        { x: 67, y: 24, t: "The stork", d: "It is flying: its position relative to the trees on the bank changes in time.", k: ["barza"] },
+        { x: 47, y: 76, t: "The river water", d: "It flows: it changes its position relative to the banks.", k: ["rau"] },
+        { x: 36.5, y: 57.5, t: "The bridge", d: "It does not change its position relative to the bank: it is at rest relative to the bank. Relative to the train, however, the bridge is moving.", k: ["pod"] }
+      ] },
     { t: "def", titlu: "Mechanical motion", h: "<p>The change over time of the position of a body relative to other bodies is called <b>mechanical motion</b>.</p><p>Mechanical motion is the simplest kind of motion in the world around us.</p>" },
     { t: "def", titlu: "Motion and rest", h: "<p>While a body changes its position relative to the chosen reference body, we say it is in a <b>state of motion</b>. A moving body whose other properties we ignore is also called a <b>moving object</b>.</p><p>When the position of a body does not change relative to the chosen reference body, we say it is in a <b>state of rest</b>.</p>" },
     { t: "fig", id: "relativ", cap: "The passenger is at rest relative to the bus but moves relative to the tree. Use the arrows.", pasi: [
@@ -135,9 +142,30 @@ T["1-2"] = {
       opt: ["relative to the desk", "relative to the board", "relative to the Sun", "relative to your desk mate"], c: 2,
       ex: "Together with the classroom and the whole Earth, you go round the Sun. Relative to the desk, the board and your desk mate you are at rest.",
       indiciu: "Think which bodies move together with you." },
+    { t: "fig", id: "foto-clasa", foto: "img/t12-clasa.webp", alt: "The same student, seen relative to the desk, the board and the Sun.", cap: "The same student, seen relative to the desk, the board and the Sun. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 75, y: 59, t: "The student", d: "He is the body whose state we are describing. The answer depends on the chosen reference body.", k: ["elev"] },
+        { x: 53, y: 61, t: "Relative to the desk: at rest", d: "The distance between the student and the desk does not change.", k: ["banca"] },
+        { x: 56, y: 36, t: "Relative to the board: at rest", d: "The student's position relative to the board does not change either, while he is sitting on the chair.", k: ["tabla"] },
+        { x: 15, y: 27, t: "Relative to the Sun: in motion", d: "The student, the desk and the board move together with the Earth around the Sun.", k: ["soare"] }
+      ] },
     { t: "p", h: "The change of position takes place over a certain <b>time interval</b>. For example, a car leaving Chișinău for Hâncești reaches kilometre 8 after 10&nbsp;min. Time intervals are measured with a <b>stopwatch</b>, which measures them very precisely." },
     { t: "def", titlu: "The frame of reference", h: "<p>The reference body together with the instruments for measuring distances, angles and time intervals is called a <b>frame of reference</b>.</p><p>Frame of reference = reference body + instruments for distances and angles (ruler, tape measure, compass) + instrument for time (clock, stopwatch).</p>" },
+    { t: "fig", id: "foto-sistem", foto: "img/t12-sistem.webp", alt: "A reference system: the reference body and the measuring instruments.", cap: "A reference system: the reference body and the measuring instruments. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 17.5, y: 56, t: "The reference body", d: "The wooden cube. We give the position of the toy car relative to it.", k: ["ref"] },
+        { x: 49, y: 40, t: "The tape measure", d: "It measures the distance from the cube to the toy car.", k: ["ruleta"] },
+        { x: 50.5, y: 75, t: "The compass", d: "It shows the direction: the angle between north and the direction of the toy car.", k: ["busola"] },
+        { x: 76, y: 63, t: "The stopwatch", d: "It measures the time interval in which the toy car changes its position.", k: ["crono"] },
+        { x: 84, y: 18.5, t: "The moving body", d: "The toy car is the body whose motion we study. It is not part of the reference system.", k: ["mobil"] }
+      ] },
     { t: "exp", titlu: "Try it at home", h: "Put an eraser on a book and slowly pull the book across the table. Is the eraser moving or at rest? Answer twice: once relative to the book, once relative to the table." },
+    { t: "fig", id: "foto-carte", foto: "img/t12-carte.webp", alt: "The eraser on the book: check your answer after doing the experiment.", cap: "The eraser on the book: check your answer after doing the experiment. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 36.7, y: 48, t: "The eraser", d: "It is the body we study. Its state depends on the chosen reference body.", k: ["radiera"] },
+        { x: 20, y: 40, t: "Relative to the book: at rest", d: "The eraser stays in the same place on the book, even while you pull the book.", k: ["cartea"] },
+        { x: 80, y: 22, t: "Relative to the table: in motion", d: "The distance between the eraser and the edge of the table changes in time.", k: ["masa"] }
+      ] },
     { t: "ret", titlu: "Remember", h: "<p><b>Mechanical motion</b> is the change over time of the position of a body relative to other bodies.</p><p>Whether a body is in motion or at rest depends on the reference body chosen.</p><p>A frame of reference includes the reference body and the instruments for measuring distances, angles and time intervals.</p>" },
     { t: "marimi", lista: ["t"] },
     { t: "concepte", lista: ["mechanical motion", "state of motion", "state of rest", "moving object", "relativity of motion", "time interval", "stopwatch", "frame of reference"] }

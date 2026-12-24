@@ -368,6 +368,27 @@ const sol = (x1, x2, y) => { let h = `<line class="st1" x1="${x1}" y1="${y}" x2=
 
 /* 2.2 Compunerea forțelor coliniare, pas cu pas */
 
+/* 3.2 Presiunea hidrostatică. Jeturile: parabole calculate din adâncimea găurii (v² = 2gh), cu frecarea neglijată */
+F.vasP = () => {
+  const X = 469, S = 146, P0 = 735, jet = (y) => { const D = y - S, f = P0 - y, l = 2 * Math.sqrt(D * f), d = `M${X} ${y} Q ${(X + l / 2).toFixed(0)} ${y} ${(X + l).toFixed(0)} ${P0}`;
+    return `<path d="${d}" fill="none" stroke="#2f8fd6" stroke-opacity=".75" stroke-width="8" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#e6f5ff" stroke-opacity=".85" stroke-width="3"/><ellipse cx="${(X + l).toFixed(0)}" cy="${P0 + 2}" rx="34" ry="8" fill="#bfe3fa" fill-opacity=".8" stroke="#4b9fd8" stroke-width="2"/><circle cx="${X}" cy="${y}" r="5" fill="#0a1a44"/><path class="inel" d="${d}" style="stroke:#fff;stroke-width:3"/>`; };
+  return peste("fvp", `<g data-k="sus">${jet(180)}</g>${jet(244)}<g data-k="jos">${jet(318)}</g>
+  <g data-k="perete">${[180, 222, 264, 306, 348].map((y) => sg("fvp", `M379 ${y} h ${-(14 + (y - S) * 0.62).toFixed(0)}`, "c5")).join("")}</g>
+  <g data-k="fund">${[396, 424, 452].map((x) => sg("fvp", `M${x} 366 v 118`, "cV")).join("")}</g>`);
+};
+F.forme = () => {
+  const N = 300, vas = (k, a, b, c, d, f, cx, rx) => `<g data-k="${k}"><path d="M${a} ${N} L${c} ${f} Q ${(c + d) / 2} ${f + 26} ${d} ${f} L${b} ${N} Z" fill="#2f8fd6" fill-opacity=".36"/><ellipse cx="${(a + b) / 2}" cy="${N}" rx="${(b - a) / 2}" ry="9" fill="#9fd2f3" fill-opacity=".7" stroke="#2f8fd6" stroke-width="2"/>
+    <path class="inel" d="M${c + 8} ${f + 8} H ${d - 8}" style="stroke:#ffb020;stroke-width:12;stroke-linecap:round"/>${sg("ffo", `M${(c + d) / 2} ${f - 62} V ${f + 6}`, "c5")}</g>`;
+  return peste("ffo", `${vas("v1", 169, 472, 174, 468, 646)}${vas("v2", 594, 751, 595, 750, 646)}${vas("v3", 872, 1173, 920, 1120, 646)}
+  <g data-k="nivel"><path d="M96 ${N} H 1260" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"/><path class="inel" d="M96 ${N} H 1260" style="stroke:#ffb020;stroke-width:6"/>${sg("ffo", `M118 ${N} V 654`, "", "2")}${et(96, 490, "h", "end")}</g>${et(672, 736, "p = ρ · g · h")}`);
+};
+F.manometru = () => peste("fmn", `<g data-k="caps"><ellipse class="inel" cx="157" cy="672" rx="88" ry="50" style="stroke:#ffb020"/></g><g data-k="cauciuc"><path class="inel" d="M236 668 C 330 660 420 560 440 400 C 455 250 480 145 560 145 C 600 145 611 170 611 210" style="stroke:#ffb020;stroke-width:16;stroke-opacity:.8"/></g>
+  <g data-k="tub"><path class="inel" d="M611 240 V 540 A 62 62 0 0 0 735 540 V 150" style="stroke:#ffb020;stroke-width:40;stroke-opacity:.35"/></g>
+  <g data-k="den" class="rasp"><rect x="598" y="372" width="27" height="54" fill="#e9e7e4"/><rect x="598" y="424" width="27" height="3" fill="#7d120c"/><rect x="721" y="324" width="27" height="56" fill="#dc2c1a"/><rect x="721" y="322" width="27" height="3" fill="#7d120c"/>
+    <path d="M598 425 H 850 M748 323 H 850" stroke="#d2500f" stroke-width="3" stroke-dasharray="8 6"/>${sg("fmn", "M838 323 V 425", "c5", "2")}${et(862, 422, "h", "start")}</g>`);
+F["foto-baraj"] = () => peste("fbj", `<g data-k="a"><path class="inel" d="M190 300 Q 480 262 730 300" style="stroke:#38d3ff;stroke-width:8"/></g><g data-k="s"><path d="M100 494 L 905 291" stroke="#38d3ff" stroke-width="6" stroke-linecap="round" stroke-opacity=".9"/><path class="inel" d="M100 494 L 905 291" style="stroke:#fff;stroke-width:12;stroke-opacity:.7"/></g>
+  <g data-k="j"><path d="M560 706 L 958 636" stroke="#ffb020" stroke-width="14" stroke-linecap="round"/><path class="inel" d="M560 706 L 958 636" style="stroke:#fff;stroke-width:24;stroke-opacity:.6"/></g>${et(300, 420, LB("presiune mică", "малое давление", "low pressure"))}${et(700, 610, LB("presiune mare", "большое давление", "high pressure"))}`);
+
 /* 3.1 Presiunea solidelor */
 F.apasare = () => peste("fap", `<g data-k="mare"><path d="M74 458 H 594" stroke="#ffb020" stroke-width="7" stroke-linecap="round"/><path class="inel" d="M60 462 H 608" style="stroke-width:16;stroke:#ffb020"/></g>
   <g data-k="mica"><path d="M898 530 L 1046 552 L 1120 530" fill="none" stroke="#ffb020" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="inel" d="M892 534 L 1046 556 L 1126 534" style="stroke-width:16;stroke:#ffb020"/></g>
@@ -471,37 +492,10 @@ const lbl = (x, y, a, b, anc = "start", cls = "c5") => `<text class="tx it" x="$
 /* 3.1 Presiunea micșorată și mărită */
 
 /* 3.2 Jeturile de apă și presiunea pe pereți */
-F.vasP = () => {
-  const jet = (y, L) => `<path class="st4" style="stroke-width:5;fill:none;opacity:.8" d="M380 ${y} Q${380 + L * 0.55} ${y - 4} ${380 + L} 262"/>`;
-  return `<svg viewBox="0 0 720 330" class="ilus" role="img" aria-label="Apa țâșnește mai puternic din găurile de jos; presiunea pe perete crește cu adâncimea">${def("vp")}
-  <line class="st1" x1="220" y1="40" x2="220" y2="250"/><line class="st1" x1="380" y1="40" x2="380" y2="250"/><line class="st1" x1="220" y1="250" x2="380" y2="250"/>
-  ${apa(221, 60, 158, 189)}<line class="st2" x1="221" y1="60" x2="379" y2="60"/>${sol(400, 700, 262)}
-  <g data-k="sus"><circle class="fl-k" cx="380" cy="110" r="4"/>${jet(110, 70)}</g>
-  <g data-k="jos"><circle class="fl-k" cx="380" cy="160" r="4"/>${jet(160, 150)}<circle class="fl-k" cx="380" cy="210" r="4"/>${jet(210, 250)}</g>
-  <g data-k="perete">${fv("vp", "r", 220, 90, 209, 90)}${fv("vp", "r", 220, 130, 195, 130)}${fv("vp", "r", 220, 170, 180, 170)}${fv("vp", "r", 220, 210, 166, 210)}${fv("vp", "r", 220, 244, 154, 244)}
-    <text class="tx sm" x="150" y="56" text-anchor="end">presiunea pe perete</text></g>
-  <g data-k="fund">${fv("vp", "r", 260, 250, 260, 318)}${fv("vp", "r", 300, 250, 300, 318)}${fv("vp", "r", 340, 250, 340, 318)}</g></svg>`;
-};
 
 /* 3.2 Paradoxul hidrostatic */
-F.forme = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Trei vase de forme diferite, cu apa la același nivel, au aceeași presiune la fund">
-  <g data-k="nivel"><line class="st5 dash" x1="40" y1="70" x2="690" y2="70"/><text class="tx sm c5" x="360" y="50" text-anchor="middle">același nivel al apei</text></g>
-  <g data-k="v1"><path class="fl-a" d="M50 70 H200 V240 H50 Z"/><path class="st1" d="M50 40 V240 H200 V40"/></g>
-  <g data-k="v2"><path class="fl-a" d="M340 70 H380 V240 H340 Z"/><path class="st1" d="M340 40 V240 H380 V40"/></g>
-  <g data-k="v3"><path class="fl-a" d="M560 70 H620 L660 240 H520 Z"/><path class="st1" d="M567 40 L520 240 H660 L613 40"/></g>
-  <line class="st2" x1="215" y1="70" x2="215" y2="240"/><text class="tx it" x="223" y="160">h</text>
-  <text class="tx sm" x="125" y="266" text-anchor="middle">p = ρ · g · h</text><text class="tx sm" x="360" y="266" text-anchor="middle">p = ρ · g · h</text><text class="tx sm" x="590" y="266" text-anchor="middle">p = ρ · g · h</text></svg>`;
 
 /* 3.2 Manometrul cu lichid și capsula */
-F.manometru = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Capsula manometrică în apă, legată printr-un tub de cauciuc de manometrul în formă de U">
-  ${apa(31, 120, 158, 149)}<path class="st1" d="M30 90 V270 H190 V90"/>
-  <g data-k="caps"><rect class="fl-w" x="86" y="186" width="48" height="26" rx="5"/><line class="st5" style="stroke-width:4" x1="86" y1="212" x2="134" y2="212"/></g>
-  <g data-k="cauciuc"><path class="st1" style="stroke-width:6;opacity:.7" d="M110 186 V40 H440 V100"/></g>
-  <g data-k="tub"><path class="st1" style="stroke-width:3" d="M430 100 V250 A40 40 0 0 0 510 250 V60"/><path class="st1" style="stroke-width:3" d="M450 100 V250 A20 20 0 0 0 490 250 V60"/>
-    <path class="fl-y" style="opacity:.75" d="M432 160 V250 A38 38 0 0 0 508 250 V120 H490 V250 A20 20 0 0 1 450 250 V160 Z"/></g>
-  <g data-k="den"><line class="st2 dash" x1="420" y1="160" x2="600" y2="160"/><line class="st2 dash" x1="500" y1="120" x2="600" y2="120"/>
-    <line class="st5" x1="590" y1="122" x2="590" y2="158"/><text class="tx it c5" x="602" y="146">h</text></g>
-  <g data-k="scala"><rect class="fl-c" x="540" y="70" width="28" height="200" rx="4"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => `<line class="st2" x1="540" y1="${80 + i * 20}" x2="${i % 2 ? 552 : 560}" y2="${80 + i * 20}"/>`).join("")}</g></svg>`;
 
 /* 3.3 Experimentul lui Torricelli */
 F.torricelli = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Tubul cu mercur cufundat în vas: coloana de 760 mm este ținută de presiunea atmosferică">${def("to")}

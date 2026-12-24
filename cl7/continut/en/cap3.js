@@ -119,37 +119,43 @@ T["3-1"] = {
 T["3-2"] = {
   intro: "Divers feel the water pressing harder and harder on their ears as they go down, and dams are much thicker at the base than at the top. Liquids press on the bottom, on the walls and on any body inside them. You will learn what the pressure in a liquid depends on and how it is measured.",
   invata: [
-    { t: "p", h: "Liquids have weight, so they press on the bottom of the container. Unlike solids, they also press on the side walls. Make a few holes in a plastic bottle at different heights and fill it with water: a jet spurts out of each hole, and the lowest jet reaches the farthest. So pressure increases with depth." },
-    { t: "fig", id: "vasP", cap: "Water presses on the walls of the container. The lower the hole, the stronger the jet.",
+    { t: "p", h: "Liquids have weight, so they press on the bottom of the container. Unlike solids, they also press on the side walls. Make a few holes in a plastic bottle at different heights and fill it with water, leaving the cap off: a jet spurts out of each hole, and the lowest jet is the strongest. So pressure increases with depth." },
+    { t: "fig", id: "vasP", foto: "img/t32-sticla.webp", h: 756, cap: "Water presses on the walls of the container. The lower the hole, the stronger the jet. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 56, y: 30, t: "The top hole", d: "Above it there is a thin layer of water. The pressure is small and the jet falls close to the container.", k: ["sus"] },
-        { x: 56, y: 61, t: "The bottom hole", d: "Above it is the tallest column of water. The pressure is the greatest and the jet reaches the farthest.", k: ["jos"] },
-        { x: 13, y: 50, t: "Pressure on the wall", d: "The pressure forces act perpendicular to the wall. The arrows are longer lower down, where the pressure is greater.", k: ["perete"] },
-        { x: 26, y: 90, t: "The bottom of the container", d: "The whole column of water presses on the bottom. Here the pressure is the greatest.", k: ["fund"] }
+        { x: 39, y: 21, t: "The top hole", d: "Above it there is a thin layer of water. The pressure is small and the jet falls close to the container.", k: ["sus"] },
+        { x: 39, y: 45, t: "The bottom hole", d: "Above it is the tallest column of water. The pressure is the greatest, so the water comes out at the highest speed. The bottle stands high up, on the table, so this jet also reaches the farthest. If the water fell onto the table itself, the lowest jet would not have time to get far.", k: ["jos"] },
+        { x: 16, y: 33, t: "Pressure on the wall", d: "The pressure forces act perpendicular to the wall. The arrows are longer lower down, where the pressure is greater.", k: ["perete"] },
+        { x: 31.5, y: 68, t: "The bottom of the container", d: "The whole column of water presses on the bottom. Here the pressure is the greatest.", k: ["fund"] }
       ] },
     { t: "def", titlu: "Hydrostatic pressure", h: "<p>The pressure exerted by a liquid at rest is called <b>hydrostatic pressure</b>.</p>" },
     { t: "p", h: `Let us calculate the pressure on the bottom of a cylindrical container with base area ${S}, in which the water has a height ${h}. The column of liquid has the volume ${V} = ${S} · ${h} and the mass ${m} = ${rho} · ${V} = ${rho} · ${S} · ${h}. It presses on the bottom with a force equal to its weight: ${Fn} = ${m} · ${g} = ${rho} · ${S} · ${h} · ${g}. Then the pressure is ${p} = ${fr(Fn, S)} = ${fr(`${rho} · ${S} · ${h} · ${g}`, S)}, and the area cancels out.` },
     { t: "fbox", titlu: "hydrostatic pressure", f: `${p} = ${rho} · ${g} · ${h}`, q: ["p", "rho", "g", "h"],
       forme: { h: `${h} = ${fr(p, `${rho} · ${g}`)}`, rho: `${rho} = ${fr(p, `${g} · ${h}`)}` }, nota: "The depth h is measured vertically, from the free surface of the liquid down to the chosen point." },
     { t: "def", titlu: "What hydrostatic pressure depends on", h: "<p>Hydrostatic pressure depends only on the <b>density of the liquid</b> and on the <b>depth</b> (the height of the liquid column). It does not depend on the area of the bottom or on the shape of the container.</p><p>At the same depth, the pressure of a liquid is the same in all directions: down, up and sideways.</p>" },
-    { t: "fig", id: "forme", cap: "The hydrostatic paradox: in containers of different shapes filled with water to the same level, the pressure on the bottom is the same.",
+    { t: "fig", id: "foto-baraj", foto: "img/t32-baraj.webp", alt: "The dam is much thicker at the base than at the top.", cap: "The dam is much thicker at the base than at the top. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 17, y: 62, t: "The wide container", d: "It holds the most water, but the pressure on the bottom is the same as in the other containers, because the depth h is the same.", k: ["v1"] },
-        { x: 50, y: 62, t: "The narrow container", d: "It holds little water. The pressure on the bottom depends only on the height of the column, not on the amount of water.", k: ["v2"] },
-        { x: 82, y: 62, t: "The widening container", d: "Here too the pressure on the bottom is ρ · g · h. The shape of the container does not matter.", k: ["v3"] },
-        { x: 6, y: 25, t: "The same level", d: "The dashed line shows that the water has the same height h in all containers.", k: ["nivel"] }
+        { x: 27, y: 36, t: "The lake", d: "The water presses on the wall of the dam, perpendicular to it.", k: ["a"] },
+        { x: 46, y: 48, t: "The top", d: "The depth is small, so the pressure is low. A thinner wall is enough here.", k: ["s"] },
+        { x: 66, y: 90, t: "The base", d: "The depth is the greatest, so the pressure is also the greatest. That is why the wall is thickest here.", k: ["j"] }
+      ] },
+    { t: "fig", id: "forme", foto: "img/t32-vase.webp", h: 756, cap: "The hydrostatic paradox: in containers of different shapes filled with water to the same level, the pressure on the bottom is the same. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 24, y: 66, t: "The wide container", d: "It holds the most water, but the pressure on the bottom is the same as in the other containers, because the depth h is the same.", k: ["v1"] },
+        { x: 50, y: 66, t: "The narrow container", d: "It holds little water. The pressure on the bottom depends only on the height of the column, not on the amount of water.", k: ["v2"] },
+        { x: 76, y: 66, t: "The widening container", d: "Here too the pressure on the bottom is ρ · g · h. The shape of the container does not matter.", k: ["v3"] },
+        { x: 6, y: 33, t: "The same level", d: "The dashed line shows that the water has the same height h in all containers.", k: ["nivel"] }
       ] },
     { t: "stop", q: "A narrow container and a wide one are filled with water to the same level. In which container is the pressure on the bottom greater?",
       opt: ["in the wide container", "in the narrow container", "the pressure is the same"], c: 2,
       ex: "Hydrostatic pressure p = ρ · g · h depends only on density and depth. Both are the same, so the pressures are equal.",
       indiciu: "Look at the formula p = ρ · g · h. Is the area of the bottom in it?" },
     { t: "p", h: "The pressure inside a liquid is measured with a <b>liquid manometer</b>. It is a U-shaped glass tube half filled with coloured liquid. One end is open, and the other is connected by a rubber tube to a <b>manometer capsule</b> covered with an elastic membrane. When the water presses on the membrane, the coloured liquid goes down in one arm and up in the other." },
-    { t: "fig", id: "manometru", cap: "The liquid manometer and the manometer capsule. Tap the numbers.",
+    { t: "fig", id: "manometru", foto: "img/t32-manometru.webp", h: 756, cap: "The liquid manometer and the manometer capsule. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 15, y: 60, t: "The manometer capsule", d: "It is covered with an elastic membrane. In the water the membrane is pushed inwards, and the air in the tube presses on the coloured liquid.", k: ["caps"] },
-        { x: 40, y: 14, t: "The rubber tube", d: "It connects the capsule to one arm of the manometer. The pressure is passed on through the air inside it.", k: ["cauciuc"] },
-        { x: 70, y: 84, t: "The U-shaped tube", d: "It contains coloured liquid. Without pressure, the levels in the two arms are equal.", k: ["tub"] },
-        { x: 92, y: 50, t: "The level difference h", d: "The difference in level between the arms shows the measured pressure. For water, a difference of 1&nbsp;cm corresponds to a pressure of about 100&nbsp;Pa.", k: ["den"] }
+        { x: 11, y: 79, t: "The manometer capsule", d: "It is covered with an elastic membrane. In the water the membrane is pushed inwards, and the air in the tube presses on the coloured liquid.", k: ["caps"] },
+        { x: 29, y: 38, t: "The rubber tube", d: "It connects the capsule to one arm of the manometer. The pressure is passed on through the air inside it.", k: ["cauciuc"] },
+        { x: 50, y: 55, t: "The U-shaped tube", d: "It contains coloured liquid. Without pressure, the levels in the two arms are equal.", k: ["tub"] },
+        { x: 71, y: 49, t: "The level difference h", d: "The difference in level between the arms shows the measured pressure. For water, a difference of 1&nbsp;cm corresponds to a pressure of about 100&nbsp;Pa.", k: ["den"] }
       ] },
     { t: "sim", nume: "hidro" },
     { t: "exemplu", enunt: "In a container the water is 36&nbsp;cm deep. To what height must oil (ρ = 900&nbsp;kg/m³) be poured into another container so that the pressure on the bottom is the same?",

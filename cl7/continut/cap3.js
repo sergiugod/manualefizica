@@ -119,37 +119,43 @@ T["3-1"] = {
 T["3-2"] = {
   intro: "Scafandrii simt cum apa le apasă tot mai tare pe urechi pe măsură ce coboară, iar barajele sunt mult mai groase la bază decât sus. Lichidele apasă asupra fundului, asupra pereților și asupra oricărui corp din interior. Afli de ce depinde presiunea în lichid și cum se măsoară.",
   invata: [
-    { t: "p", h: "Lichidele au greutate, de aceea apasă asupra fundului vasului. Spre deosebire de solide, ele apasă și asupra pereților laterali. Fă câteva găuri într-o sticlă de plastic, la înălțimi diferite, și umple-o cu apă: din fiecare gaură țâșnește un jet, iar jetul de jos ajunge cel mai departe. Deci presiunea crește odată cu adâncimea." },
-    { t: "fig", id: "vasP", cap: "Apa apasă asupra pereților vasului. Cu cât gaura este mai jos, cu atât jetul este mai puternic.",
+    { t: "p", h: "Lichidele au greutate, de aceea apasă asupra fundului vasului. Spre deosebire de solide, ele apasă și asupra pereților laterali. Fă câteva găuri într-o sticlă de plastic, la înălțimi diferite, și umple-o cu apă, fără să pui capacul: din fiecare gaură țâșnește un jet, iar jetul de jos este cel mai puternic. Deci presiunea crește odată cu adâncimea." },
+    { t: "fig", id: "vasP", foto: "img/t32-sticla.webp", h: 756, cap: "Apa apasă asupra pereților vasului. Cu cât gaura este mai jos, cu atât jetul este mai puternic. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 56, y: 30, t: "Gaura de sus", d: "Deasupra ei se află un strat subțire de apă. Presiunea este mică, iar jetul cade aproape de vas.", k: ["sus"] },
-        { x: 56, y: 61, t: "Gaura de jos", d: "Deasupra ei se află cea mai înaltă coloană de apă. Presiunea este cea mai mare, iar jetul ajunge cel mai departe.", k: ["jos"] },
-        { x: 13, y: 50, t: "Presiunea pe perete", d: "Forțele de presiune acționează perpendicular pe perete. Săgețile sunt mai lungi mai jos, unde presiunea este mai mare.", k: ["perete"] },
-        { x: 26, y: 90, t: "Fundul vasului", d: "Asupra fundului apasă toată coloana de apă. Aici presiunea este cea mai mare.", k: ["fund"] }
+        { x: 39, y: 21, t: "Gaura de sus", d: "Deasupra ei se află un strat subțire de apă. Presiunea este mică, iar jetul cade cel mai aproape de masă.", k: ["sus"] },
+        { x: 39, y: 45, t: "Gaura de jos", d: "Deasupra ei se află cea mai înaltă coloană de apă. Presiunea este cea mai mare, deci apa iese cu viteza cea mai mare. Sticla stă sus, pe masă, de aceea jetul acesta ajunge și cel mai departe. Dacă apa ar cădea chiar pe masă, jetul de jos n-ar avea timp să ajungă departe.", k: ["jos"] },
+        { x: 16, y: 33, t: "Presiunea pe perete", d: "Forțele de presiune acționează perpendicular pe perete. Săgețile sunt mai lungi mai jos, unde presiunea este mai mare.", k: ["perete"] },
+        { x: 31.5, y: 68, t: "Fundul vasului", d: "Asupra fundului apasă toată coloana de apă. Aici presiunea este cea mai mare.", k: ["fund"] }
       ] },
     { t: "def", titlu: "Presiunea hidrostatică", h: "<p>Presiunea exercitată de un lichid aflat în repaus se numește <b>presiune hidrostatică</b>.</p>" },
     { t: "p", h: `Să calculăm presiunea la fundul unui vas cilindric cu aria bazei ${S}, în care apa are înălțimea ${h}. Coloana de lichid are volumul ${V} = ${S} · ${h} și masa ${m} = ${rho} · ${V} = ${rho} · ${S} · ${h}. Ea apasă pe fund cu forța egală cu ponderea ei: ${Fn} = ${m} · ${g} = ${rho} · ${S} · ${h} · ${g}. Atunci presiunea este ${p} = ${fr(Fn, S)} = ${fr(`${rho} · ${S} · ${h} · ${g}`, S)}, iar aria se simplifică.` },
     { t: "fbox", titlu: "presiunii hidrostatice", f: `${p} = ${rho} · ${g} · ${h}`, q: ["p", "rho", "g", "h"],
       forme: { h: `${h} = ${fr(p, `${rho} · ${g}`)}`, rho: `${rho} = ${fr(p, `${g} · ${h}`)}` }, nota: "Adâncimea h se măsoară pe verticală, de la suprafața liberă a lichidului până la punctul ales." },
     { t: "def", titlu: "De ce depinde presiunea hidrostatică", h: "<p>Presiunea hidrostatică depinde numai de <b>densitatea lichidului</b> și de <b>adâncime</b> (înălțimea coloanei de lichid). Ea nu depinde de aria fundului și nici de forma vasului.</p><p>La aceeași adâncime, presiunea lichidului este aceeași în toate direcțiile: în jos, în sus și lateral.</p>" },
-    { t: "fig", id: "forme", cap: "Paradoxul hidrostatic: în vase de forme diferite, umplute cu apă până la același nivel, presiunea la fund este aceeași.",
+    { t: "fig", id: "foto-baraj", foto: "img/t32-baraj.webp", alt: "Barajul este mult mai gros la bază decât sus.", cap: "Barajul este mult mai gros la bază decât sus. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 17, y: 62, t: "Vasul larg", d: "Conține cea mai multă apă, dar presiunea la fund este aceeași ca în celelalte vase, pentru că adâncimea h este aceeași.", k: ["v1"] },
-        { x: 50, y: 62, t: "Vasul îngust", d: "Conține puțină apă. Presiunea la fund depinde doar de înălțimea coloanei, nu de cantitatea de apă.", k: ["v2"] },
-        { x: 82, y: 62, t: "Vasul care se lărgește", d: "Și aici presiunea la fund este ρ · g · h. Forma vasului nu contează.", k: ["v3"] },
-        { x: 6, y: 25, t: "Același nivel", d: "Linia întreruptă arată că apa are aceeași înălțime h în toate vasele.", k: ["nivel"] }
+        { x: 27, y: 36, t: "Lacul", d: "Apa apasă pe peretele barajului, perpendicular pe el.", k: ["a"] },
+        { x: 46, y: 48, t: "Partea de sus", d: "Adâncimea este mică, deci presiunea este mică. Aici ajunge un perete mai subțire.", k: ["s"] },
+        { x: 66, y: 90, t: "Baza", d: "Adâncimea este cea mai mare, deci și presiunea este cea mai mare. De aceea peretele este cel mai gros aici.", k: ["j"] }
+      ] },
+    { t: "fig", id: "forme", foto: "img/t32-vase.webp", h: 756, cap: "Paradoxul hidrostatic: în vase de forme diferite, umplute cu apă până la același nivel, presiunea la fund este aceeași. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 24, y: 66, t: "Vasul larg", d: "Conține cea mai multă apă, dar presiunea la fund este aceeași ca în celelalte vase, pentru că adâncimea h este aceeași.", k: ["v1"] },
+        { x: 50, y: 66, t: "Vasul îngust", d: "Conține puțină apă. Presiunea la fund depinde doar de înălțimea coloanei, nu de cantitatea de apă.", k: ["v2"] },
+        { x: 76, y: 66, t: "Vasul care se lărgește", d: "Și aici presiunea la fund este ρ · g · h. Forma vasului nu contează.", k: ["v3"] },
+        { x: 6, y: 33, t: "Același nivel", d: "Linia întreruptă arată că apa are aceeași înălțime h în toate vasele.", k: ["nivel"] }
       ] },
     { t: "stop", q: "Un vas îngust și unul larg sunt umplute cu apă până la același nivel. În care vas presiunea la fund este mai mare?",
       opt: ["în vasul larg", "în vasul îngust", "presiunea este aceeași"], c: 2,
       ex: "Presiunea hidrostatică p = ρ · g · h depinde doar de densitate și de adâncime. Ambele sunt aceleași, deci presiunile sunt egale.",
       indiciu: "Uită-te la formula p = ρ · g · h. Apare în ea aria fundului?" },
     { t: "p", h: "Presiunea în interiorul lichidului se măsoară cu <b>manometrul cu lichid</b>. El este un tub de sticlă în formă de U, umplut pe jumătate cu lichid colorat. Un capăt este deschis, iar celălalt se leagă printr-un tub de cauciuc de o <b>capsulă manometrică</b>, acoperită cu o membrană elastică. Când apa apasă membrana, lichidul colorat coboară într-o ramură și urcă în cealaltă." },
-    { t: "fig", id: "manometru", cap: "Manometrul cu lichid și capsula manometrică. Apasă pe numere.",
+    { t: "fig", id: "manometru", foto: "img/t32-manometru.webp", h: 756, cap: "Manometrul cu lichid și capsula manometrică. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 15, y: 60, t: "Capsula manometrică", d: "Este acoperită cu o membrană elastică. Cufundată în apă, membrana este apăsată spre interior, iar aerul din tub apasă lichidul colorat.", k: ["caps"] },
-        { x: 40, y: 14, t: "Tubul de cauciuc", d: "Leagă capsula de o ramură a manometrului. Prin aerul din el se transmite presiunea.", k: ["cauciuc"] },
-        { x: 70, y: 84, t: "Tubul în formă de U", d: "Conține lichid colorat. Fără apăsare, nivelurile în cele două ramuri sunt egale.", k: ["tub"] },
-        { x: 92, y: 50, t: "Denivelarea h", d: "Diferența de nivel dintre ramuri arată presiunea măsurată. La apă, 1&nbsp;cm de denivelare corespunde unei presiuni de aproximativ 100&nbsp;Pa.", k: ["den"] }
+        { x: 11, y: 79, t: "Capsula manometrică", d: "Este acoperită cu o membrană elastică. Cufundată în apă, membrana este apăsată spre interior, iar aerul din tub apasă lichidul colorat.", k: ["caps"] },
+        { x: 29, y: 38, t: "Tubul de cauciuc", d: "Leagă capsula de o ramură a manometrului. Prin aerul din el se transmite presiunea.", k: ["cauciuc"] },
+        { x: 50, y: 55, t: "Tubul în formă de U", d: "Conține lichid colorat. Fără apăsare, nivelurile în cele două ramuri sunt egale.", k: ["tub"] },
+        { x: 71, y: 49, t: "Denivelarea h", d: "Diferența de nivel dintre ramuri arată presiunea măsurată. La apă, 1&nbsp;cm de denivelare corespunde unei presiuni de aproximativ 100&nbsp;Pa.", k: ["den"] }
       ] },
     { t: "sim", nume: "hidro" },
     { t: "exemplu", enunt: "Într-un vas apa are adâncimea de 36&nbsp;cm. Până la ce înălțime trebuie turnat ulei (ρ = 900&nbsp;kg/m³) într-un alt vas, pentru ca presiunea la fund să fie aceeași?",

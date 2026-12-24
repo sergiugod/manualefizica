@@ -79,7 +79,7 @@ const FOTO = {
   autobuz: "img/s-autobuz.webp", elev: "img/s-elev.webp", tei: "img/s-tei.webp", autoSus: "img/s-auto-sus.webp",
   pieton: "img/s-pieton.webp", bicicleta: "img/s-bicicleta.webp", auto: "img/s-auto.webp", locomotiva: "img/s-locomotiva.webp",
   deformare: "img/s-deformare.webp", lemn: "img/s-lemn.webp", resortSpire: "img/s-resort-spire.webp", resortJos: "img/s-resort-jos.webp",
-  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", caramida: "img/s-caramida.webp", nisip: "img/s-nisip.webp", birou: "img/s-birou.webp", creion: "img/s-creion.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
+  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", acvariu: "img/s-acvariu.webp", caramida: "img/s-caramida.webp", nisip: "img/s-nisip.webp", birou: "img/s-birou.webp", creion: "img/s-creion.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -717,11 +717,11 @@ S.presiune = (el) => {
 S.hidro = (el) => {
   const C = culori(), box = cutie(el, "Simulare: presiunea în lichid și manometrul");
   indemn(box, "Trage capsula manometrului în orice loc din lichid. Compară indicațiile la aceeași adâncime și la adâncimi diferite.");
-  const P = panza(box, 640, 300, "Un vas cu lichid, capsula manometrului și un manometru cu apă în formă de U");
+  const P = panza(box, 640, 360, "Un vas cu lichid, capsula manometrului și un manometru cu apă în formă de U");
   const ctl = controale(box, `<label>Lichidul <select data-k="l">${optLichid(["1000", "1030", "900", "800"], "1000")}</select></label>`);
   const r = afisaj(box, [["h", "Adâncimea h"], ["p", "Presiunea p"], ["d", "Denivelarea în manometru"]]);
-  const X1 = 40, X2 = 360, YS = 70, YF = 290, K = 5.5;   // vasul; pixeli pe centimetru (40 cm de lichid)
-  let rho = 1000, px = 200, py = 150, prins = false;
+  const X1 = 57, X2 = 326, YS = 112, YF = 316, K = 5.1;   // vasul; pixeli pe centimetru (40 cm de lichid)
+  let rho = 1000, px = 190, py = 190, prins = false;
   ctl.querySelector('[data-k="l"]').onchange = (e) => { rho = +e.target.value; };
   tragere(P, {
     start: (x, y) => { prins = Math.hypot(x - px, y - py) < 40; return prins; },
@@ -730,23 +730,37 @@ S.hidro = (el) => {
   });
   return bucla(P.c, () => {
     const hcm = (py - YS) / K, pPa = rho * 10 * hcm / 100, dcm = pPa / (1000 * 10) * 100, dpx = dcm * K;
-    const x = P.x; x.clearRect(0, 0, 640, 300);
-    x.fillStyle = rho === 900 ? "rgba(255,200,80,.3)" : rho === 800 ? "rgba(200,230,255,.22)" : APA; x.fillRect(X1, YS, X2 - X1, YF - YS);
-    linie(x, X1, 40, X1, YF, C.ink, 3); linie(x, X2, 40, X2, YF, C.ink, 3); linie(x, X1, YF, X2, YF, C.ink, 3);
-    linie(x, X1, py, X2, py, C.line, 1, true);
-    linie(x, X1 + 12, YS, X1 + 12, py, C.acc, 2); text(x, "h", X1 + 18, (YS + py) / 2 + 5, C.acc, "left", "italic 700 18px 'Times New Roman', serif");
-    // furtunul și capsula
-    x.strokeStyle = "rgba(232,240,255,.55)"; x.lineWidth = 5; x.beginPath(); x.moveTo(px, py - 12); x.lineTo(px, 24); x.lineTo(470, 24); x.lineTo(470, 60); x.stroke();
-    cutieR(x, px - 18, py - 12, 36, 22, 5, "#e8f0ff", null); linie(x, px - 18, py + 10, px + 18, py + 10, C.acc, 4);
-    // manometrul în formă de U (cu apă colorată)
-    const A = 470, B = 550, Y0 = 170, sus = Math.min(110, dpx / 2);
-    x.fillStyle = "rgba(255,154,77,.75)";
-    x.fillRect(A - 9, Y0 + sus, 18, 270 - (Y0 + sus)); x.fillRect(B - 9, Y0 - sus, 18, 270 - (Y0 - sus));
-    x.beginPath(); x.arc((A + B) / 2, 270, (B - A) / 2 + 9, 0, Math.PI); x.arc((A + B) / 2, 270, (B - A) / 2 - 9, Math.PI, 0, true); x.fill();
-    x.strokeStyle = C.ink; x.lineWidth = 2;
-    for (const s of [-1, 1]) { x.beginPath(); x.moveTo(A + 9 * s, 60); x.lineTo(A + 9 * s, 270); x.stroke(); x.beginPath(); x.moveTo(B + 9 * s, 30); x.lineTo(B + 9 * s, 270); x.stroke(); }
-    x.beginPath(); x.arc((A + B) / 2, 270, (B - A) / 2 + 9, 0, Math.PI); x.stroke(); x.beginPath(); x.arc((A + B) / 2, 270, (B - A) / 2 - 9, 0, Math.PI); x.stroke();
-    if (sus > 2) { linie(x, A, Y0 + sus, 600, Y0 + sus, C.line, 1, true); linie(x, B, Y0 - sus, 600, Y0 - sus, C.line, 1, true); linie(x, 595, Y0 - sus, 595, Y0 + sus, C.acc, 2); }
+    const x = P.x, bg = foto("acvariu"), ru = document.documentElement.lang === "ru"; x.clearRect(0, 0, 640, 360);
+    if (bg) x.drawImage(bg, 0, 0, 640, 360);
+    // lichidul din acvariu
+    const cl = rho === 900 ? ["rgba(240,190,60,.42)", "rgba(214,150,20,.62)"] : rho === 800 ? ["rgba(214,205,240,.35)", "rgba(180,165,225,.5)"] : rho === 1030 ? ["rgba(60,170,175,.36)", "rgba(15,105,125,.62)"] : ["rgba(80,165,225,.34)", "rgba(20,95,175,.6)"];
+    const g = x.createLinearGradient(0, YS, 0, YF); g.addColorStop(0, cl[0]); g.addColorStop(1, cl[1]); x.fillStyle = g; x.fillRect(X1, YS, X2 - X1, YF - YS);
+    x.fillStyle = "rgba(255,255,255,.5)"; x.fillRect(X1, YS - 1, X2 - X1, 2.5);
+    linie(x, X1, py, X2, py, "rgba(255,255,255,.85)", 1.6, true);
+    // adâncimea h, cu diviziuni din 10 în 10 cm
+    for (let n = 0; n <= 40; n += 10) { linie(x, X1, YS + n * K, X1 + 8, YS + n * K, "#fff", 2); text(x, String(n), X1 + 12, YS + n * K + (n ? 4 : 13), "#fff", "left", "700 11px Inter, sans-serif"); }
+    linie(x, X1 + 44, YS, X1 + 44, py, "rgba(5,14,40,.55)", 6); linie(x, X1 + 44, YS, X1 + 44, py, "#ffb020", 3.4); textF(x, "h", X1 + 52, (YS + py) / 2 + 6, "#ffb020", "left", "italic 700 21px 'Times New Roman', serif");
+    // manometrul: panoul alb, tubul de sticlă în formă de U, lichidul colorat
+    const A = 460, B = 540, Y0 = 172, YC = 278, sus = Math.min(103, dpx / 2), ro = "rgba(221,42,26,.92)";
+    x.save(); x.shadowColor = "rgba(20,20,30,.35)"; x.shadowBlur = 10 * DPR; x.shadowOffsetX = 3 * DPR; x.fillStyle = "#f4f2ee"; x.beginPath(); x.roundRect(412, 26, 206, 312, 6); x.fill(); x.restore();
+    x.fillStyle = "#e3dfd8"; x.fillRect(398, 330, 234, 14);
+    for (let i = -20; i <= 20; i += 2) { const y = Y0 + i * K; linie(x, 494, y, i % 10 ? 500 : 506, y, "#8a93a3", i % 10 ? 1 : 1.6); }
+    // furtunul de cauciuc și capsula
+    x.lineCap = "round"; x.lineJoin = "round"; const furtun = () => { x.beginPath(); x.moveTo(px, py - 16); x.lineTo(px, 62); x.quadraticCurveTo(px, 40, px + 26, 40); x.lineTo(A - 24, 40); x.quadraticCurveTo(A, 40, A, 62); x.stroke(); };
+    x.strokeStyle = "#1c2026"; x.lineWidth = 8; furtun(); x.strokeStyle = "rgba(255,255,255,.22)"; x.lineWidth = 2; furtun();
+    const gm = x.createLinearGradient(px - 24, 0, px + 24, 0); [[0, "#6b727c"], [.3, "#f0f3f6"], [1, "#7d848e"]].forEach(([p, c]) => gm.addColorStop(p, c)); x.fillStyle = gm; x.beginPath(); x.roundRect(px - 24, py - 17, 48, 15, 4); x.fill();
+    const ap = Math.min(7, hcm * 0.17); x.fillStyle = "#e8d9b8"; x.beginPath(); x.moveTo(px - 22, py - 2); x.quadraticCurveTo(px, py + 4 - ap * 1.7, px + 22, py - 2); x.lineTo(px + 22, py - 4); x.lineTo(px - 22, py - 4); x.closePath(); x.fill(); x.strokeStyle = "#7a5c2e"; x.lineWidth = 1.6; x.beginPath(); x.moveTo(px - 22, py - 2); x.quadraticCurveTo(px, py + 4 - ap * 1.7, px + 22, py - 2); x.stroke();
+    if (prins) { x.strokeStyle = "#f06d1a"; x.lineWidth = 2; x.beginPath(); x.arc(px, py - 8, 32, 0, PI2); x.stroke(); }
+    const u = (d, c) => { x.strokeStyle = c; x.lineWidth = d; x.lineCap = "butt"; };
+    u(20, "rgba(150,175,200,.42)"); x.beginPath(); x.moveTo(A, 64); x.lineTo(A, YC); x.arc((A + B) / 2, YC, (B - A) / 2, Math.PI, 0, true); x.lineTo(B, 50); x.stroke();
+    u(14, "#fbfcfd"); x.beginPath(); x.moveTo(A, 64); x.lineTo(A, YC); x.arc((A + B) / 2, YC, (B - A) / 2, Math.PI, 0, true); x.lineTo(B, 50); x.stroke();
+    u(14, ro); x.beginPath(); x.moveTo(A, Y0 + sus); x.lineTo(A, YC); x.arc((A + B) / 2, YC, (B - A) / 2, Math.PI, 0, true); x.lineTo(B, Y0 - sus); x.stroke();
+    x.fillStyle = "#1c2026"; x.fillRect(A - 11, 56, 22, 14);
+    if (sus > 1.5) {
+      linie(x, A + 9, Y0 + sus, 592, Y0 + sus, "#d2500f", 1.6, true); linie(x, B + 9, Y0 - sus, 592, Y0 - sus, "#d2500f", 1.6, true); linie(x, 584, Y0 - sus, 584, Y0 + sus, "#d2500f", 3);
+      x.save(); x.translate(604, Y0); x.rotate(-Math.PI / 2); text(x, fmt(dcm, 1) + (ru ? " см" : " cm"), 0, 5, "#b23f06", "center", "800 15px Inter, sans-serif"); x.restore();
+    }
+    textF(x, "p = " + fmt(Math.round(pPa), 0) + " Pa", 60, 344, "#fff", "left", "800 19px Inter, sans-serif");
     r.h.textContent = fmt(hcm, 1) + " cm";
     r.p.textContent = fmt(Math.round(pPa), 0) + " Pa";
     r.d.textContent = fmt(dcm, 1) + " cm";

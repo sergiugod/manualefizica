@@ -373,7 +373,7 @@ dialog .db p{margin:0 0 10px}
 .hbox{position:absolute;z-index:4;width:max-content;max-width:min(300px,56%);padding:11px 14px;border-radius:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 34px -10px rgba(5,14,40,.6);font-size:14.5px;line-height:1.45}
 .hbox[hidden]{display:none}
 .hbox>b:first-child{display:block;color:var(--blue);font-size:15px;margin-bottom:2px}
-.peste .sg{fill:none;stroke:#38d3ff;stroke-width:6;stroke-linecap:round}.peste .sg.c5{stroke:#ffb020}.peste .sg.c6{stroke:#fff}
+.peste .sg{fill:none;stroke:#38d3ff;stroke-width:6;stroke-linecap:round}.peste .sg.c5{stroke:#ffb020}.peste .sg.c6{stroke:#fff}.peste .sg.cR{stroke:#4ade80}.peste .sg.cV{stroke:#ff6b5e}
 .peste .umb{fill:none;stroke:rgba(5,14,40,.6);stroke-width:11;stroke-linecap:round}
 .peste .et{fill:#fff;stroke:rgba(5,14,40,.85);stroke-width:8;stroke-linejoin:round;paint-order:stroke;font:800 32px Inter,system-ui,sans-serif}
 .peste .scr{fill:#1b2438;font:800 44px Inter,system-ui,sans-serif}.peste .scr.mic{font-size:28px}

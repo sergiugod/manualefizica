@@ -46,7 +46,7 @@ T["2-1"] = {
       ] },
     { t: "p", h: `To compare interactions, we need a physical quantity that shows how intense the action of one body on another is. This quantity is <span class="gl" data-d="The vector physical quantity that describes the action of one body on another.">force</span>.` },
     { t: "def", titlu: "Force", h: `<p><b>Force</b> ${q("F")} is the physical quantity that describes the action of one body on another body. It shows how intense this action is.</p><p>The SI unit of force is the <b>newton</b> (N). Multiples and submultiples are also used: 1&nbsp;kN = 1000&nbsp;N, 1&nbsp;mN = 0.001&nbsp;N.</p>` },
-    { t: "ist", titlu: "Isaac Newton (1642–1727)", h: "English physicist and mathematician. He formulated the laws of motion and the law of universal gravitation, which explains why the apple falls to the Earth and why the Moon goes around the Earth. The unit of force is named after him." },
+    { t: "ist", img: "img/savant-newton.webp", sursa: "Godfrey Kneller, 1689", titlu: "Isaac Newton (1642–1727)", h: "English physicist and mathematician. He formulated the laws of motion and the law of universal gravitation, which explains why the apple falls to the Earth and why the Moon goes around the Earth. The unit of force is named after him." },
     { t: "p", h: "Force is measured with a <b>dynamometer</b> (spring balance). Its main part is a spring. The greater the force, the more the spring stretches. If we hang a 1&nbsp;kg body from a spring, it stretches, for example, by 2&nbsp;cm, and a 2&nbsp;kg body stretches it by 4&nbsp;cm: <b>the extension increases as many times as the force increases</b>. The scale is graduated on the basis of this property." },
     { t: "fig", id: "dinamometru", foto: "img/t21-dinamometru.webp", h: 756, cap: "The spring dynamometer. Move the mouse over the numbers or tap them.",
       pts: [
@@ -117,23 +117,29 @@ T["2-2"] = {
   intro: "The same force can open a door or leave it still: it matters where you push and in which direction. That is why a force is drawn as an arrow. You will learn how to draw a force and how to add forces acting along the same line.",
   invata: [
     { t: "p", h: "Some physical quantities are fully described by a number and a unit: a mass of 3&nbsp;kg, a time of 20&nbsp;s, a volume of 2&nbsp;L. They are called <span class=\"gl\" data-d=\"A physical quantity fully described by its numerical value and unit.\">scalar quantities</span>. For other quantities we must also know where they point. If you only say \"I push with 50&nbsp;N\", we do not know where the body will move. Such quantities are called <span class=\"gl\" data-d=\"A physical quantity that has a value, a direction and a sense; it is drawn as an arrow.\">vector quantities</span>." },
-    { t: "fig", id: "punct", cap: "The same force applied at different places has different effects.",
+    { t: "fig", id: "punct", foto: "img/t22-punct.webp", h: 668, cap: "The same force applied at different places has different effects. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 15, y: 70, t: "Force applied low", d: "The cabinet slides along the floor without tilting.", k: ["jos"] },
-        { x: 64, y: 30, t: "Force applied high", d: "The same force, applied high, tips the cabinet over. The effect of a force depends on the point where it is applied.", k: ["sus"] }
+        { x: 9, y: 92, t: "Force applied low", d: "The cabinet slides along the floor without tilting.", k: ["jos"] },
+        { x: 57, y: 8, t: "Force applied high", d: "The same force, applied high, tips the cabinet over. The effect of a force depends on the point where it is applied.", k: ["sus"] }
       ] },
     { t: "stop", q: "Where should you push a door to open it with the least effort?",
       opt: ["Near the hinges", "At the handle, far from the hinges", "Anywhere, the effect is the same"], c: 1,
       ex: "The effect of a force depends on its point of application. The handle is placed far from the hinges precisely so that the door opens easily.",
       indiciu: "Try it at home: push the door near the hinges, then at the handle." },
-    { t: "def", titlu: "Characteristics of a force", h: "<p>Force is a <b>vector quantity</b>. It has:</p><p>• a <b>point of application</b>: the point of the body that is acted on;<br>• a <b>direction</b>: the line along which the force acts (line of action);<br>• a <b>sense</b>: which way the force points along that line;<br>• a <b>magnitude</b>: the numerical value of the force, with its unit.</p>" },
-    { t: "fig", id: "vector", cap: "A 40&nbsp;N force drawn to scale. Tap the numbers.",
+    { t: "fig", id: "foto-usa", foto: "img/t22-usa.webp", alt: "The door opens most easily when you push at the handle, far from the hinges.", cap: "The door opens most easily when you push at the handle, far from the hinges. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 33, y: 52, t: "Point of application", d: "The arrow starts here. It is the point of the body where the force acts.", k: ["punct"] },
-        { x: 82, y: 50, t: "Direction", d: "The line of action on which the arrow lies. Here the direction is horizontal.", k: ["suport"] },
-        { x: 86, y: 70, t: "Sense", d: "The arrowhead shows the sense of the force: to the right.", k: ["sens"] },
-        { x: 57, y: 72, t: "Magnitude", d: "The length of the arrow at the chosen scale: 4 divisions × 10&nbsp;N = 40&nbsp;N.", k: ["modul"] },
-        { x: 15, y: 30, t: "Scale", d: "It shows how many newtons one division stands for. Without a scale, the length of the arrow says nothing.", k: ["scara"] }
+        { x: 31.5, y: 53, t: "The hinges", d: "The door turns around them.", k: ["bal"] },
+        { x: 42.5, y: 88, t: "Near the hinges", d: "The point of application is near the hinges: you must push with a large force.", k: ["apr"] },
+        { x: 69, y: 80, t: "At the handle", d: "The point of application is far from the hinges: a much smaller force is enough.", k: ["man"] }
+      ] },
+    { t: "def", titlu: "Characteristics of a force", h: "<p>Force is a <b>vector quantity</b>. It has:</p><p>• a <b>point of application</b>: the point of the body that is acted on;<br>• a <b>direction</b>: the line along which the force acts (line of action);<br>• a <b>sense</b>: which way the force points along that line;<br>• a <b>magnitude</b>: the numerical value of the force, with its unit.</p>" },
+    { t: "fig", id: "vector", foto: "img/s-depozit.webp", h: 756, cap: "A 40&nbsp;N force drawn to scale. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 33.8, y: 66, t: "Point of application", d: "The arrow starts here. It is the point of the body where the force acts.", k: ["punct"] },
+        { x: 96, y: 65, t: "Direction", d: "The line of action on which the arrow lies. Here the direction is horizontal.", k: ["suport"] },
+        { x: 78.6, y: 63, t: "Sense", d: "The arrowhead shows the sense of the force: to the right.", k: ["sens"] },
+        { x: 51, y: 84, t: "Magnitude", d: "The length of the arrow at the chosen scale: 4 divisions × 10&nbsp;N = 40&nbsp;N.", k: ["modul"] },
+        { x: 8, y: 27, t: "Scale", d: "It shows how many newtons one division stands for. Without a scale, the length of the arrow says nothing.", k: ["scara"] }
       ] },
     { t: "p", h: "To draw a force, we first choose the <b>scale</b>, for example 1&nbsp;cm for 10&nbsp;N. From the point of application we draw an arrow pointing in the sense of the force, whose length equals the magnitude divided by the scale. A 40&nbsp;N force is drawn as a 4&nbsp;cm arrow. Next to the arrow we write the symbol of the force." },
     { t: "stop", q: "The chosen scale is one division for 5&nbsp;N. The arrow of a force is 6 divisions long. What is the magnitude of the force?",
@@ -144,8 +150,8 @@ T["2-2"] = {
     { t: "fig", id: "colineare", cap: "Adding two collinear forces, step by step. Use the arrows.", pasi: [
         { t: `Acting on the body in the same sense are ${F1} = 50&nbsp;N and ${F2} = 20&nbsp;N.`, on: ["a1", "a2"], ascunde: ["aR", "b1", "b2", "bR"] },
         { t: `Forces in the same sense are added: ${q("R")} = ${F1} + ${F2} = 70&nbsp;N, in the same sense.`, on: ["aR"], ascunde: ["a1", "a2", "b1", "b2", "bR"] },
-        { t: `Now the forces have opposite senses: ${F1} = 50&nbsp;N to the right, ${F2} = 20&nbsp;N to the left.`, on: ["b1", "b2"], ascunde: ["a1", "a2", "bR"] },
-        { t: `The smaller force is subtracted from the larger one: ${q("R")} = ${F1} − ${F2} = 30&nbsp;N. The resultant has the sense of the larger force.`, on: ["bR"], ascunde: ["a1", "a2", "b1", "b2"] }
+        { t: `Now the forces have opposite senses: ${F1} = 50&nbsp;N to the right, ${F2} = 20&nbsp;N to the left.`, on: ["b1", "b2"], ascunde: ["a1", "a2", "aR", "bR"] },
+        { t: `The smaller force is subtracted from the larger one: ${q("R")} = ${F1} − ${F2} = 30&nbsp;N. The resultant has the sense of the larger force.`, on: ["bR"], ascunde: ["a1", "a2", "aR", "b1", "b2"] }
       ] },
     { t: "fbox", titlu: "resultant of forces in the same sense", f: `${q("R")} = ${F1} + ${F2}`, q: ["R", "F"],
       forme: { F: `${F1} = ${q("R")} − ${F2}` }, nota: "The resultant has the same sense as the component forces." },
@@ -155,6 +161,13 @@ T["2-2"] = {
     { t: "exemplu", enunt: "Two horses pull a sledge in the same sense with forces of 400&nbsp;N and 350&nbsp;N. The snow opposes the motion with a force of 150&nbsp;N. Find the resultant force.",
       seDa: [`${F1} = 400&nbsp;N`, `${F2} = 350&nbsp;N`, `${F3} = 150&nbsp;N (opposite sense)`], si: ["the data are in SI units"],
       pasi: ["The horses' forces are added: 400&nbsp;N + 350&nbsp;N = 750&nbsp;N", `The snow's force has the opposite sense, so it is subtracted: ${q("R")} = 750&nbsp;N − 150&nbsp;N = 600&nbsp;N`], r: `${q("R")} = 600&nbsp;N, in the sense in which the horses pull` },
+    { t: "fig", id: "foto-sanie", foto: "img/t22-sanie.webp", alt: "The forces in the example, drawn to scale.", cap: "The forces in the example, drawn to scale. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 43, y: 33, t: "The first horse", d: "It pulls with the force F<sub>1</sub> = 400&nbsp;N, to the right.", k: ["f1"] },
+        { x: 75, y: 34, t: "The second horse", d: "It pulls with the force F<sub>2</sub> = 350&nbsp;N in the same direction. The horses' forces add up: 750&nbsp;N.", k: ["f2"] },
+        { x: 12, y: 68, t: "The snow", d: "It opposes the motion with the force F<sub>3</sub> = 150&nbsp;N, to the left.", k: ["f3"] },
+        { x: 58.5, y: 94, t: "The resultant", d: "R = 750&nbsp;N − 150&nbsp;N = 600&nbsp;N, in the direction in which the horses pull.", k: ["r"] }
+      ] },
     { t: "ret", titlu: "Remember", h: `<p>Force is a vector quantity: it has a point of application, a direction, a sense and a magnitude. It is drawn as an arrow, to scale.</p><p>Resultant of collinear forces: ${q("R")} = ${F1} + ${F2} (same sense) and ${q("R")} = ${F1} − ${F2} (opposite senses, ${F1} > ${F2}).</p>` },
     { t: "marimi", lista: ["F", "R"] },
     { t: "concepte", lista: ["scalar quantities", "vector quantities", "point of application", "direction", "sense", "magnitude", "scale", "collinear forces", "resultant"] }

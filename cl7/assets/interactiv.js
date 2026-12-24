@@ -363,40 +363,10 @@ const sol = (x1, x2, y) => { let h = `<line class="st1" x1="${x1}" y1="${y}" x2=
 /* 2.1 Dinamometrul */
 
 /* 2.2 Caracteristicile forței */
-F.vector = () => `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-label="Forța reprezentată prin vector: punct de aplicație, dreapta-suport, sens și modul">${def("ve")}
-  ${sol(40, 680, 200)}<rect class="fl-w" x="110" y="112" width="130" height="88" rx="6"/>
-  <g data-k="scara"><line class="st1" x1="60" y1="52" x2="150" y2="52"/><line class="st1" x1="60" y1="44" x2="60" y2="60"/><line class="st1" x1="150" y1="44" x2="150" y2="60"/><text class="tx sm" x="105" y="38" text-anchor="middle">10 N</text></g>
-  <g data-k="suport"><line class="st2 dash" x1="40" y1="156" x2="700" y2="156"/><text class="tx sm" x="696" y="146" text-anchor="end">dreapta-suport</text></g>
-  <g data-k="modul"><line class="st5 fv" x1="240" y1="156" x2="584" y2="156"/>
-    <line class="st5" x1="330" y1="164" x2="330" y2="176"/><line class="st5" x1="420" y1="164" x2="420" y2="176"/><line class="st5" x1="510" y1="164" x2="510" y2="176"/><line class="st5" x1="600" y1="164" x2="600" y2="176"/>
-    <text class="tx it c5" x="410" y="134" text-anchor="middle">F = 40 N</text></g>
-  <g data-k="sens"><polygon class="mk5" points="600,156 578,145 578,167"/></g>
-  <g data-k="punct"><circle class="fl-k" cx="240" cy="156" r="7"/></g></svg>`;
 
 /* 2.2 Efectul depinde de punctul de aplicație */
-F.punct = () => `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-label="Forța aplicată jos face corpul să alunece, aplicată sus îl răstoarnă">${def("pu")}
-  ${sol(20, 340, 190)}${sol(380, 700, 190)}<line class="st2 dash ghost" x1="360" y1="20" x2="360" y2="240"/>
-  <g data-k="jos"><rect class="fl-w ghost" x="200" y="70" width="70" height="120" rx="4"/><rect class="fl-w" x="120" y="70" width="70" height="120" rx="4"/>
-    ${fv("pu", "r", 40, 176, 118, 176)}<text class="tx it c5" x="60" y="166">F</text>
-    <line class="st4 dash" x1="130" y1="54" x2="250" y2="54" marker-end="url(#pud)"/>
-    <text class="tx sm" x="180" y="226" text-anchor="middle">forța aplicată jos: corpul alunecă</text></g>
-  <g data-k="sus"><rect class="fl-w ghost" x="480" y="70" width="70" height="120" rx="4" transform="rotate(28 550 190)"/><rect class="fl-w" x="480" y="70" width="70" height="120" rx="4"/>
-    ${fv("pu", "r", 400, 84, 478, 84)}<text class="tx it c5" x="420" y="74">F</text>
-    <path class="st4 dash" d="M560 66 Q616 80 632 128" marker-end="url(#pud)"/>
-    <text class="tx sm" x="540" y="226" text-anchor="middle">forța aplicată sus: corpul se răstoarnă</text></g></svg>`;
 
 /* 2.2 Compunerea forțelor coliniare, pas cu pas */
-F.colineare = () => `<svg viewBox="0 0 720 270" class="ilus" role="img" aria-label="Rezultanta a două forțe coliniare, de același sens și de sensuri opuse">${def("co")}
-  <text class="tx sm" x="700" y="24" text-anchor="end">o diviziune = 10 N</text><line class="st1" x1="670" y1="38" x2="700" y2="38"/><line class="st1" x1="670" y1="32" x2="670" y2="44"/><line class="st1" x1="700" y1="32" x2="700" y2="44"/>
-  <text class="tx" x="20" y="96">Același sens</text><text class="tx" x="20" y="216">Sensuri opuse</text>
-  <line class="st2 dash ghost" x1="200" y1="90" x2="600" y2="90"/><line class="st2 dash ghost" x1="200" y1="210" x2="600" y2="210"/>
-  <rect class="fl-y" x="300" y="70" width="60" height="40" rx="5"/><rect class="fl-y" x="300" y="190" width="60" height="40" rx="5"/>
-  <g data-k="a1">${fv("co", "r", 360, 90, 510, 90)}<text class="tx it" x="440" y="78" text-anchor="middle">${si("F", "1")}= 50 N</text></g>
-  <g data-k="a2">${fv("co", "r", 240, 90, 298, 90)}<text class="tx it" x="268" y="78" text-anchor="middle">${si("F", "2")}= 20 N</text></g>
-  <g data-k="aR">${fv("co", "b", 360, 90, 570, 90)}<text class="tx it c4" x="470" y="54" text-anchor="middle">R = 70 N</text></g>
-  <g data-k="b1">${fv("co", "r", 360, 210, 510, 210)}<text class="tx it" x="440" y="198" text-anchor="middle">${si("F", "1")}= 50 N</text></g>
-  <g data-k="b2">${fv("co", "r", 300, 210, 240, 210)}<text class="tx it" x="268" y="198" text-anchor="middle">${si("F", "2")}= 20 N</text></g>
-  <g data-k="bR">${fv("co", "b", 360, 210, 450, 210)}<text class="tx it c4" x="410" y="174" text-anchor="middle">R = 30 N</text></g></svg>`;
 
 /* 2.3 Echilibrul: forțele care se compensează */
 F.echilibru = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Lampa suspendată și cartea pe masă sunt în echilibru">${def("ec")}
@@ -919,6 +889,35 @@ F["foto-ceas"] = () => {
 F["foto-stadion"] = () => peste("fd", `<g data-k="tur">${sg("fd", "M670 588 H 898 A 212 212 0 0 0 1110 376")}${sg("fd", "M1110 376 A 212 212 0 0 0 898 164 H 670")}${sg("fd", "M670 164 H 440 A 212 212 0 0 0 228 376")}${sg("fd", "M228 376 A 212 212 0 0 0 440 588 H 670")}${et(670, 228, LB("1 tur = 400 m", "1 круг = 400 м", "1 lap = 400 m"))}</g>
   <g data-k="start"><path d="M898 574 V 646" stroke="#fff" stroke-width="8"/>${et(898, 556, LB("start", "старт", "start"))}<rect class="inel" x="872" y="566" width="52" height="88" rx="12"/></g><g data-k="trei" class="rasp">${et(670, 470, LB("d = 3 × 400 m = 1200 m", "d = 3 × 400 м = 1200 м", "d = 3 × 400 m = 1200 m"))}</g>`);
 F["foto-harta"] = () => peste("fh", `<g data-k="segment">${sg("fh", "M276 319 L 1064 431", "", "2")}</g><g data-k="a">${et(196, 246, "A")}<circle class="inel" cx="252" cy="296" r="38"/></g><g data-k="b">${et(1166, 350, "B")}<circle class="inel" cx="1090" cy="414" r="40"/></g><g data-k="drum"><path class="inel" d="M264 292 C 420 250 420 330 540 290 S 700 380 800 366 S 900 450 1000 440"/></g><g data-k="rigla"><path class="inel" d="M450 566 L 1026 500 L 1042 582 L 464 648 Z"/></g>`);
+
+/* 2.2 Forța ca vector: săgețile sunt desenate la scară peste fotografii */
+F.punct = () => peste("fpu", `<g data-k="jos">${sg("fpu", "M243 520 H 400")}${et(420, 532, "F", "start")}<circle cx="243" cy="520" r="8" fill="#38d3ff" stroke="#fff" stroke-width="3"/>${sg("fpu", "M452 600 H 560", "c6")}${et(506, 580, LB("alunecă", "скользит", "slides"))}</g>
+  <g data-k="sus">${sg("fpu", "M950 150 H 1107")}${et(1127, 162, "F", "start")}<circle cx="950" cy="150" r="8" fill="#38d3ff" stroke="#fff" stroke-width="3"/>${sg("fpu", "M1190 110 Q 1290 150 1310 262", "c6")}${et(1330, 320, LB("se răstoarnă", "опрокидывается", "tips over"), "end")}</g>`, 668);
+F["foto-usa"] = () => peste("fus", `<g data-k="bal"><rect class="inel" x="446" y="162" width="36" height="84" rx="10" style="stroke:#d2500f"/><rect class="inel" x="446" y="544" width="36" height="84" rx="10" style="stroke:#d2500f"/></g>
+  <g data-k="apr">${sg("fus", "M466 690 H 524", "c5", "2")}<circle cx="526" cy="605" r="26" fill="rgba(255,176,32,.35)" stroke="#d2500f" stroke-width="5"/><circle cx="526" cy="605" r="7" fill="#d2500f"/>${et(540, 552, LB("forță mare", "большая сила", "large force"), "start")}</g>
+  <g data-k="man">${sg("fus", "M466 726 H 838", "", "2")}<circle cx="842" cy="605" r="42" fill="none" stroke="#1d5fd0" stroke-width="5"/>${et(790, 488, LB("forță mică", "малая сила", "small force"))}</g>`);
+/* Lada: 330 px lățime, pe podeaua depozitului; inelul din dreapta este punctul de aplicație. 10 N = 150 px */
+const lada = (x, w, sol) => `<ellipse cx="${x + w / 2}" cy="${sol - 2}" rx="${w / 2 + 8}" ry="9" fill="rgba(15,20,30,.4)"/><image href="img/s-lada.webp" x="${x}" y="${sol - w * 0.545}" width="${w}" height="${w * 0.545}"/>`;
+F.vector = () => {
+  const X = 455, Y = 562, u = LB("N", "Н", "N");
+  return peste("fve", `${lada(150, 330, 640)}<g data-k="scara">${sg("fve", "M150 270 H 300", "c6", "")}<path d="M150 254 V 286 M300 254 V 286" stroke="#fff" stroke-width="5"/>${et(225, 244, `10 ${u}`)}</g>
+  <g data-k="suport"><path d="M40 ${Y} H 1310" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"/>${et(1310, 632, LB("dreapta-suport", "линия действия", "line of action"), "end")}</g>
+  <g data-k="modul"><path class="umb" d="M${X} ${Y} H ${X + 600}"/><path class="sg c5" d="M${X} ${Y} H ${X + 590}" style="stroke-width:9"/>${[150, 300, 450].map((d) => `<path d="M${X + d} ${Y - 14} V ${Y + 14}" stroke="#fff" stroke-width="5"/>`).join("")}${et(X + 230, 510, `F = 40 ${u}`)}</g>
+  <g data-k="sens"><polygon points="${X + 606},${Y} ${X + 566},${Y - 20} ${X + 566},${Y + 20}" fill="#ffb020" stroke="rgba(5,14,40,.7)" stroke-width="3"/><circle class="inel" cx="${X + 588}" cy="${Y}" r="36"/></g><g data-k="punct"><circle cx="${X}" cy="${Y}" r="10" fill="#d92323" stroke="#fff" stroke-width="4"/><circle class="inel" cx="${X}" cy="${Y}" r="28"/></g>`);
+};
+/* Compunerea forțelor coliniare: 10 N = 80 px */
+F.colineare = () => {
+  const L = 355, D = 633, Y = 452, u = LB("N", "Н", "N"), f = (n) => `F<tspan dy="8" font-size="70%">${n}</tspan><tspan dy="-8">`;
+  const v = (k, x1, n, c, y, t, dx = 0) => `<g data-k="${k}">${sg("fco", `M${x1} ${y} h ${n * 8}`, c)}${et(x1 + n * 4 + dx, y - 22, t)}</g>`;
+  return `<svg viewBox="0 0 1344 560" class="ilus peste" role="img" aria-label="Rezultanta a două forțe coliniare, de același sens și de sensuri opuse"><defs><marker id="fco" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker><clipPath id="fcoc"><rect width="1344" height="560" rx="18"/></clipPath></defs>
+  <g clip-path="url(#fcoc)"><image href="img/s-depozit.webp" y="-130" width="1344" height="756"/></g>${lada(330, 330, 530)}
+  ${sg("fco", "M80 90 H 160", "c6", "")}<path d="M80 76 V 104 M160 76 V 104" stroke="#fff" stroke-width="4"/>${et(120, 62, `10 ${u}`)}
+  ${v("a1", D, 50, "", Y - 62, `${f(1)} = 50 ${u}</tspan>`)}${v("a2", D, 20, "c5", Y + 22, `${f(2)} = 20 ${u}</tspan>`, 60)}${v("aR", D, 70, "cR", Y, `R = 70 ${u}`)}
+  ${v("b1", D, 50, "", Y, `${f(1)} = 50 ${u}</tspan>`)}${v("b2", L, -20, "c5", Y, `${f(2)} = 20 ${u}</tspan>`)}${v("bR", D, 30, "cR", Y, `R = 30 ${u}`, 20)}</svg>`;
+};
+/* Sania: 100 N = 60 px, forțele cailor puse cap la cap */
+F["foto-sanie"] = () => { const u = LB("N", "Н", "N"), f = (n) => `F<tspan dy="8" font-size="70%">${n}</tspan><tspan dy="-8">`; return peste("fsa", `<g data-k="f1">${sg("fsa", "M375 642 h 238")}${et(494, 624, `${f(1)} = 400 ${u}</tspan>`)}</g><g data-k="f2">${sg("fsa", "M617 642 h 208", "c5")}${et(846, 652, `${f(2)} = 350 ${u}</tspan>`, "start")}</g><g data-k="f3">${sg("fsa", "M373 642 h -88", "cV")}${et(262, 652, `${f(3)} = 150 ${u}</tspan>`, "end")}</g>
+  <g data-k="r">${sg("fsa", "M375 708 h 360", "cR")}${et(362, 718, `R = 600 ${u}`, "end")}</g><circle cx="375" cy="642" r="8" fill="#fff" stroke="#0a1a44" stroke-width="3"/>`); };
 
 /* 2.1 Interacțiunile, efectele lor, deformările și dinamometrul: desene exacte peste fotografii */
 F.interactiuni = () => peste("fn1", `<g data-k="contact">${sg("fn1", "M150 190 H 258")}${et(204, 170, "F")}</g><g data-k="magnet">${sg("fn1", "M676 200 L 722 214")}${sg("fn1", "M838 224 L 776 244", "c5")}<path class="inel" d="M668 262 Q 700 214 760 268" style="opacity:0"/></g><g data-k="grav">${sg("fn1", "M1122 324 V 430", "c5")}${et(1160, 398, "G")}</g>`, 500);

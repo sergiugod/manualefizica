@@ -46,7 +46,7 @@ T["2-1"] = {
       ] },
     { t: "p", h: `Pentru a compara interacțiunile, avem nevoie de o mărime fizică ce arată cât de intensă este acțiunea unui corp asupra altuia. Această mărime este <span class="gl" data-d="Mărimea fizică vectorială care caracterizează acțiunea unui corp asupra altui corp.">forța</span>.` },
     { t: "def", titlu: "Forța", h: `<p><b>Forța</b> ${q("F")} este mărimea fizică ce caracterizează acțiunea unui corp asupra altui corp. Ea arată cât de intensă este această acțiune.</p><p>Unitatea forței în SI este <b>newtonul</b> (N). Se folosesc și multiplii și submultiplii: 1&nbsp;kN = 1000&nbsp;N, 1&nbsp;mN = 0,001&nbsp;N.</p>` },
-    { t: "ist", titlu: "Isaac Newton (1642–1727)", h: "Fizician și matematician englez. A formulat legile mișcării și legea atracției universale, care explică de ce mărul cade pe Pământ și de ce Luna se rotește în jurul Pământului. Unitatea forței poartă numele lui." },
+    { t: "ist", img: "img/savant-newton.webp", sursa: "Godfrey Kneller, 1689", titlu: "Isaac Newton (1642–1727)", h: "Fizician și matematician englez. A formulat legile mișcării și legea atracției universale, care explică de ce mărul cade pe Pământ și de ce Luna se rotește în jurul Pământului. Unitatea forței poartă numele lui." },
     { t: "p", h: "Forța se măsoară cu <b>dinamometrul</b>. Partea lui principală este un resort. Cu cât forța este mai mare, cu atât resortul se alungește mai mult. Dacă de un resort suspendăm un corp de 1&nbsp;kg, el se alungește, de exemplu, cu 2&nbsp;cm, iar un corp de 2&nbsp;kg îl alungește cu 4&nbsp;cm: <b>alungirea crește de atâtea ori de câte ori crește forța</b>. Pe această proprietate se bazează gradarea scalei." },
     { t: "fig", id: "dinamometru", foto: "img/t21-dinamometru.webp", h: 756, cap: "Dinamometrul cu resort. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
@@ -117,23 +117,29 @@ T["2-2"] = {
   intro: "Aceeași forță poate deschide ușa sau o poate lăsa nemișcată: contează unde împingi și în ce direcție. De aceea forța se reprezintă printr-o săgeată. Afli cum se desenează o forță și cum se adună forțele care acționează de-a lungul aceleiași drepte.",
   invata: [
     { t: "p", h: "Unele mărimi fizice sunt complet descrise de o valoare numerică și o unitate: masa de 3&nbsp;kg, timpul de 20&nbsp;s, volumul de 2&nbsp;L. Ele se numesc <span class=\"gl\" data-d=\"Mărime fizică descrisă complet de valoarea numerică și unitatea de măsură.\">mărimi scalare</span>. Pentru alte mărimi trebuie să știm și încotro sunt orientate. Spunând doar „împing cu 50&nbsp;N”, nu știm încotro se va mișca corpul. Astfel de mărimi se numesc <span class=\"gl\" data-d=\"Mărime fizică ce are valoare, direcție și sens; se reprezintă printr-o săgeată.\">mărimi vectoriale</span>." },
-    { t: "fig", id: "punct", cap: "Aceeași forță, aplicată în locuri diferite, are efecte diferite.",
+    { t: "fig", id: "punct", foto: "img/t22-punct.webp", h: 668, cap: "Aceeași forță, aplicată în locuri diferite, are efecte diferite. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 15, y: 70, t: "Forța aplicată jos", d: "Dulăpiorul alunecă pe podea fără să se încline.", k: ["jos"] },
-        { x: 64, y: 30, t: "Forța aplicată sus", d: "Aceeași forță, aplicată sus, răstoarnă dulăpiorul. Efectul forței depinde de punctul în care este aplicată.", k: ["sus"] }
+        { x: 9, y: 92, t: "Forța aplicată jos", d: "Dulăpiorul alunecă pe podea fără să se încline.", k: ["jos"] },
+        { x: 57, y: 8, t: "Forța aplicată sus", d: "Aceeași forță, aplicată sus, răstoarnă dulăpiorul. Efectul forței depinde de punctul în care este aplicată.", k: ["sus"] }
       ] },
     { t: "stop", q: "Unde trebuie să împingi o ușă ca să o deschizi cu cel mai mic efort?",
       opt: ["Lângă balamale", "La mâner, departe de balamale", "Oriunde, efectul e același"], c: 1,
       ex: "Efectul forței depinde de punctul de aplicație. Mânerul se pune departe de balamale tocmai ca ușa să se deschidă ușor.",
       indiciu: "Încearcă acasă: împinge ușa lângă balamale, apoi la mâner." },
-    { t: "def", titlu: "Caracteristicile forței", h: "<p>Forța este o <b>mărime vectorială</b>. Ea are:</p><p>• <b>punct de aplicație</b>: punctul corpului asupra căruia se acționează;<br>• <b>direcție</b>: dreapta de-a lungul căreia acționează forța (dreapta-suport);<br>• <b>sens</b>: încotro este orientată forța pe această dreaptă;<br>• <b>modul</b>: valoarea numerică a forței, cu unitatea de măsură.</p>" },
-    { t: "fig", id: "vector", cap: "Forța de 40&nbsp;N reprezentată la scară. Apasă pe numere.",
+    { t: "fig", id: "foto-usa", foto: "img/t22-usa.webp", alt: "Ușa se deschide cel mai ușor când împingi la mâner, departe de balamale.", cap: "Ușa se deschide cel mai ușor când împingi la mâner, departe de balamale. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 33, y: 52, t: "Punctul de aplicație", d: "De aici începe săgeata. Este punctul corpului în care acționează forța.", k: ["punct"] },
-        { x: 82, y: 50, t: "Direcția", d: "Dreapta-suport, pe care se află săgeata. Aici direcția este orizontală.", k: ["suport"] },
-        { x: 86, y: 70, t: "Sensul", d: "Vârful săgeții arată sensul forței: spre dreapta.", k: ["sens"] },
-        { x: 57, y: 72, t: "Modulul", d: "Lungimea săgeții, la scara aleasă: 4 diviziuni × 10&nbsp;N = 40&nbsp;N.", k: ["modul"] },
-        { x: 15, y: 30, t: "Scara", d: "Arată câți newtoni reprezintă o diviziune. Fără scară, lungimea săgeții nu spune nimic.", k: ["scara"] }
+        { x: 31.5, y: 53, t: "Balamalele", d: "Ușa se rotește în jurul lor.", k: ["bal"] },
+        { x: 42.5, y: 88, t: "Aproape de balamale", d: "Punctul de aplicație este aproape de balamale: trebuie să împingi cu o forță mare.", k: ["apr"] },
+        { x: 69, y: 80, t: "La mâner", d: "Punctul de aplicație este departe de balamale: ajunge o forță mult mai mică.", k: ["man"] }
+      ] },
+    { t: "def", titlu: "Caracteristicile forței", h: "<p>Forța este o <b>mărime vectorială</b>. Ea are:</p><p>• <b>punct de aplicație</b>: punctul corpului asupra căruia se acționează;<br>• <b>direcție</b>: dreapta de-a lungul căreia acționează forța (dreapta-suport);<br>• <b>sens</b>: încotro este orientată forța pe această dreaptă;<br>• <b>modul</b>: valoarea numerică a forței, cu unitatea de măsură.</p>" },
+    { t: "fig", id: "vector", foto: "img/s-depozit.webp", h: 756, cap: "Forța de 40&nbsp;N reprezentată la scară. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 33.8, y: 66, t: "Punctul de aplicație", d: "De aici începe săgeata. Este punctul corpului în care acționează forța.", k: ["punct"] },
+        { x: 96, y: 65, t: "Direcția", d: "Dreapta-suport, pe care se află săgeata. Aici direcția este orizontală.", k: ["suport"] },
+        { x: 78.6, y: 63, t: "Sensul", d: "Vârful săgeții arată sensul forței: spre dreapta.", k: ["sens"] },
+        { x: 51, y: 84, t: "Modulul", d: "Lungimea săgeții, la scara aleasă: 4 diviziuni × 10&nbsp;N = 40&nbsp;N.", k: ["modul"] },
+        { x: 8, y: 27, t: "Scara", d: "Arată câți newtoni reprezintă o diviziune. Fără scară, lungimea săgeții nu spune nimic.", k: ["scara"] }
       ] },
     { t: "p", h: "Pentru a reprezenta o forță, alegem mai întâi <b>scara</b>, de exemplu 1&nbsp;cm pentru 10&nbsp;N. Din punctul de aplicație trasăm o săgeată orientată în sensul forței, cu lungimea egală cu modulul împărțit la scară. O forță de 40&nbsp;N se reprezintă printr-o săgeată de 4&nbsp;cm. Lângă săgeată scriem simbolul forței." },
     { t: "stop", q: "Scara aleasă este: o diviziune pentru 5&nbsp;N. Săgeata unei forțe are 6 diviziuni. Care este modulul forței?",
@@ -144,8 +150,8 @@ T["2-2"] = {
     { t: "fig", id: "colineare", cap: "Compunerea a două forțe coliniare, pas cu pas. Folosește săgețile.", pasi: [
         { t: `Asupra corpului acționează în același sens ${F1} = 50&nbsp;N și ${F2} = 20&nbsp;N.`, on: ["a1", "a2"], ascunde: ["aR", "b1", "b2", "bR"] },
         { t: `Forțele de același sens se adună: ${q("R")} = ${F1} + ${F2} = 70&nbsp;N, în același sens.`, on: ["aR"], ascunde: ["a1", "a2", "b1", "b2", "bR"] },
-        { t: `Acum forțele au sensuri opuse: ${F1} = 50&nbsp;N spre dreapta, ${F2} = 20&nbsp;N spre stânga.`, on: ["b1", "b2"], ascunde: ["a1", "a2", "bR"] },
-        { t: `Din forța mai mare se scade forța mai mică: ${q("R")} = ${F1} − ${F2} = 30&nbsp;N. Rezultanta are sensul forței mai mari.`, on: ["bR"], ascunde: ["a1", "a2", "b1", "b2"] }
+        { t: `Acum forțele au sensuri opuse: ${F1} = 50&nbsp;N spre dreapta, ${F2} = 20&nbsp;N spre stânga.`, on: ["b1", "b2"], ascunde: ["a1", "a2", "aR", "bR"] },
+        { t: `Din forța mai mare se scade forța mai mică: ${q("R")} = ${F1} − ${F2} = 30&nbsp;N. Rezultanta are sensul forței mai mari.`, on: ["bR"], ascunde: ["a1", "a2", "aR", "b1", "b2"] }
       ] },
     { t: "fbox", titlu: "rezultantei forțelor de același sens", f: `${q("R")} = ${F1} + ${F2}`, q: ["R", "F"],
       forme: { F: `${F1} = ${q("R")} − ${F2}` }, nota: "Rezultanta are același sens ca forțele componente." },
@@ -155,6 +161,13 @@ T["2-2"] = {
     { t: "exemplu", enunt: "Doi cai trag o sanie în același sens, cu forțele de 400&nbsp;N și 350&nbsp;N. Zăpada se opune mișcării cu o forță de 150&nbsp;N. Determină rezultanta forțelor.",
       seDa: [`${F1} = 400&nbsp;N`, `${F2} = 350&nbsp;N`, `${F3} = 150&nbsp;N (sens opus)`], si: ["datele sunt în SI"],
       pasi: ["Forțele cailor se adună: 400&nbsp;N + 350&nbsp;N = 750&nbsp;N", `Forța zăpezii are sens opus, deci se scade: ${q("R")} = 750&nbsp;N − 150&nbsp;N = 600&nbsp;N`], r: `${q("R")} = 600&nbsp;N, în sensul în care trag caii` },
+    { t: "fig", id: "foto-sanie", foto: "img/t22-sanie.webp", alt: "Forțele din exemplu, reprezentate la scară.", cap: "Forțele din exemplu, reprezentate la scară. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 43, y: 33, t: "Primul cal", d: "Trage cu forța F<sub>1</sub> = 400&nbsp;N, spre dreapta.", k: ["f1"] },
+        { x: 75, y: 34, t: "Al doilea cal", d: "Trage cu forța F<sub>2</sub> = 350&nbsp;N, în același sens. Forțele cailor se adună: 750&nbsp;N.", k: ["f2"] },
+        { x: 12, y: 68, t: "Zăpada", d: "Se opune mișcării cu forța F<sub>3</sub> = 150&nbsp;N, spre stânga.", k: ["f3"] },
+        { x: 58.5, y: 94, t: "Rezultanta", d: "R = 750&nbsp;N − 150&nbsp;N = 600&nbsp;N, în sensul în care trag caii.", k: ["r"] }
+      ] },
     { t: "ret", titlu: "Reține", h: `<p>Forța este o mărime vectorială: are punct de aplicație, direcție, sens și modul. Se reprezintă printr-o săgeată, la scară.</p><p>Rezultanta forțelor coliniare: ${q("R")} = ${F1} + ${F2} (același sens) și ${q("R")} = ${F1} − ${F2} (sensuri opuse, ${F1} > ${F2}).</p>` },
     { t: "marimi", lista: ["F", "R"] },
     { t: "concepte", lista: ["mărimi scalare", "mărimi vectoriale", "punct de aplicație", "direcție", "sens", "modul", "scara", "forțe coliniare", "rezultanta"] }

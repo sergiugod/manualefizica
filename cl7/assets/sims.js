@@ -79,7 +79,7 @@ const FOTO = {
   autobuz: "img/s-autobuz.webp", elev: "img/s-elev.webp", tei: "img/s-tei.webp", autoSus: "img/s-auto-sus.webp",
   pieton: "img/s-pieton.webp", bicicleta: "img/s-bicicleta.webp", auto: "img/s-auto.webp", locomotiva: "img/s-locomotiva.webp",
   deformare: "img/s-deformare.webp", lemn: "img/s-lemn.webp", resortSpire: "img/s-resort-spire.webp", resortJos: "img/s-resort-jos.webp",
-  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp"
+  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -442,19 +442,19 @@ S.dinamometru = (el) => {
 S.forte = (el) => {
   const C = culori(), box = cutie(el, "Simulare: compunerea forțelor coliniare");
   indemn(box, "Trage de vârfurile săgeților ca să schimbi forțele. O diviziune = 10 N.");
-  const P = panza(box, 640, 280, "O ladă trasă de două forțe și rezultanta lor");
+  const P = panza(box, 640, 360, "O ladă trasă de două forțe și rezultanta lor");
   const ctl = controale(box, `<label><input type="radio" name="fs" value="o" checked> Sensuri opuse</label>
     <label><input type="radio" name="fs" value="s"> Același sens</label><button class="btn alt" data-k="r">Reia</button>`);
   const r = afisaj(box, [["a", "F1"], ["b", "F2"], ["R", "Rezultanta R"]]);
   const nota = document.createElement("p"); nota.className = "small muted"; box.appendChild(nota);
   let F1 = 50, F2 = 30, mod = "o", s = 0, v = 0, tras = 0;
-  const PX = 2, BW = 90, CX = 320;
+  const PX = 2, BW = 110, LW = 130, CX = 320, YF = 262;      // BW: distanța dintre inele; LW: lățimea lăzii; YF: linia forțelor; 1 N = 2 px
   const reia = () => { s = 0; v = 0; };
   ctl.querySelectorAll("input").forEach((i) => i.onchange = () => { mod = i.value; reia(); });
   ctl.querySelector('[data-k="r"]').onclick = () => { F1 = 50; F2 = 30; reia(); };
   const varf = () => {
     const c = CX + s;
-    return { a: [c + BW / 2 + F1 * PX, 146], b: [c - BW / 2 - F2 * PX, 146] };
+    return { a: [c + BW / 2 + F1 * PX, YF], b: [c - BW / 2 - F2 * PX, YF] };
   };
   tragere(P, {
     start: (px, py) => { const t = varf(); if (Math.hypot(px - t.a[0], py - t.a[1]) < 26) tras = 1; else if (Math.hypot(px - t.b[0], py - t.b[1]) < 26) tras = 2; else return false; return true; },
@@ -467,22 +467,23 @@ S.forte = (el) => {
   });
   return bucla(P.c, (dt) => {
     const R = mod === "o" ? F1 - F2 : F1 + F2;
-    if (!tras) { v += R * 0.08 * dt * 10; s += v * dt; if (Math.abs(s) > 60) reia(); }
-    const x = P.x; x.clearRect(0, 0, 640, 280);
-    const c = CX + s, yP = 190;
-    linie(x, 10, yP, 630, yP, C.muted, 2);
-    for (let i = -15; i <= 15; i++) linie(x, CX + i * 20, yP + 2, CX + i * 20, yP + (i % 5 ? 6 : 10), C.line, 1);
-    cutieR(x, c - BW / 2, yP - 80, BW, 72, 6, BRUN, null);
-    disc(x, c - 24, yP - 4, 7, C.muted); disc(x, c + 24, yP - 4, 7, C.muted);
-    const t = varf();
-    sageata(x, c + BW / 2, t.a[1], t.a[0], t.a[1], C.sky, 4);
-    text(x, "F1 = " + F1 + " N", t.a[0] - 6, t.a[1] - 12, C.sky, "right");
-    if (mod === "o") sageata(x, c - BW / 2, t.b[1], t.b[0], t.b[1], C.acc, 4); else sageata(x, t.b[0], t.b[1], c - BW / 2 - 2, t.b[1], C.acc, 4);
-    text(x, "F2 = " + F2 + " N", t.b[0] + 6, t.b[1] - 12, C.acc, "left");
-    disc(x, t.a[0], t.a[1], 7, "rgba(255,255,255,.35)"); disc(x, t.b[0], t.b[1], 7, "rgba(255,255,255,.35)");
-    linie(x, c, yP - 44, c, 232, C.line, 1, true); disc(x, c, yP - 44, 4, C.ink);
-    if (R !== 0) { sageata(x, c, 240, c + R * PX, 240, C.ok, 5); text(x, "R = " + Math.abs(R) + " N", c + R * PX / 2, 268, C.ok, "center"); }
-    else text(x, "R = 0", c, 250, C.ok, "center");
+    if (!tras) { v += R * 0.08 * dt * 10; s += v * dt; if (Math.abs(s) > 55) reia(); }
+    const x = P.x, bg = foto("depozit"); x.clearRect(0, 0, 640, 360);
+    if (bg) x.drawImage(bg, 0, 0, 640, 360);
+    const c = CX + s, yP = 292, t = varf();
+    for (let i = -14; i <= 14; i++) linieF(x, CX + i * 20, yP + 12, CX + i * 20, yP + (i % 5 ? 17 : 23), "#fff", 1.6);     // o diviziune = 10 N
+    x.save(); x.fillStyle = "rgba(15,20,30,.4)"; x.beginPath(); x.ellipse(c, yP - 1, LW / 2 + 5, 5, 0, 0, PI2); x.fill(); x.restore();
+    lateral(x, "lada", c + LW / 2, yP, LW);
+    const vec = (x1, x2, y, col, g) => { if (Math.abs(x2 - x1) < 2) return; linie(x, x1, y, x2, y, "rgba(5,14,40,.6)", g + 3); sageata(x, x1, y, x2, y, col, g); };
+    const maner = (p, col) => { x.save(); x.beginPath(); x.arc(p[0], p[1], 10, 0, PI2); x.fillStyle = "rgba(255,255,255,.35)"; x.fill(); x.lineWidth = 2; x.strokeStyle = col; x.stroke(); x.restore(); };
+    vec(c + BW / 2, t.a[0], YF, C.sky, 5); maner(t.a, C.sky);
+    if (mod === "o") vec(c - BW / 2, t.b[0], YF, C.acc, 5); else vec(t.b[0], c - BW / 2 - 2, YF, C.acc, 5);
+    maner(t.b, C.acc);
+    textF(x, "F1 = " + F1 + " N", Math.min(628, Math.max(c + LW / 2 + 92, t.a[0])), YF - 20, C.sky, "right");
+    textF(x, "F2 = " + F2 + " N", Math.max(12, Math.min(c - LW / 2 - 92, t.b[0])), YF - 20, C.acc, "left");
+    if (R !== 0) { vec(c, Math.max(6, Math.min(634, c + R * PX)), 206, C.ok, 6); textF(x, "R = " + Math.abs(R) + " N", Math.max(60, Math.min(580, c + R * PX / 2)), 188, C.ok, "center", "800 17px Inter, sans-serif"); }
+    else textF(x, "R = 0", c, 196, C.ok, "center", "800 17px Inter, sans-serif");
+    disc(x, c, 206, 4.5, "#fff");
     r.a.textContent = F1 + " N"; r.b.textContent = F2 + " N";
     r.R.textContent = Math.abs(R) + " N" + (R > 0 ? " →" : R < 0 ? " ←" : "");
     nota.textContent = R === 0 ? "R = 0: forțele se echilibrează. Viteza lăzii nu se schimbă: ea rămâne în repaus sau se mișcă uniform." :

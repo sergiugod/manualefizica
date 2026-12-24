@@ -359,6 +359,23 @@ dialog .db p{margin:0 0 10px}
 .fig-pasi .btn{min-width:44px;padding:0 12px;font-size:20px}
 .fig-pt{flex:1;padding:10px 14px;border-radius:14px;background:var(--fx);border:1px solid var(--fxb);font-size:15px;min-height:64px}
 .fig-pt small{display:block;font-weight:800;color:var(--blue);font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+/* fotografii cu desen exact deasupra și casete la trecerea cu mouse-ul */
+.foto .fcad>img{display:block;width:100%;height:auto;border-radius:15px}
+.foto .fcad>svg{position:absolute;inset:0;height:100%;pointer-events:none;border-radius:15px}
+.fcad{position:relative}.peste .sg.prin{opacity:.55;stroke-dasharray:4 14}
+.foto .hsp{padding:0;z-index:2}.foto .hsp::after{content:"";position:absolute;inset:-9px;border-radius:50%}
+.foto .hsp.on{z-index:3}
+.foto .hsp:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hbox{position:absolute;z-index:4;width:max-content;max-width:min(300px,56%);padding:11px 14px;border-radius:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 34px -10px rgba(5,14,40,.6);font-size:14.5px;line-height:1.45}
+.hbox[hidden]{display:none}
+.hbox>b:first-child{display:block;color:var(--blue);font-size:15px;margin-bottom:2px}
+.peste .sg{fill:none;stroke:#38d3ff;stroke-width:6;stroke-linecap:round}.peste .sg.c5{stroke:#ffb020}.peste .sg.c6{stroke:#fff}
+.peste .umb{fill:none;stroke:rgba(5,14,40,.6);stroke-width:11;stroke-linecap:round}
+.peste .et{fill:#fff;stroke:rgba(5,14,40,.85);stroke-width:8;stroke-linejoin:round;paint-order:stroke;font:800 32px Inter,system-ui,sans-serif}
+.peste .scr{fill:#1b2438;font:800 44px Inter,system-ui,sans-serif}.peste .scr.mic{font-size:28px}
+.peste .inel{fill:none;stroke:#fff;stroke-width:5;opacity:0;transition:opacity .2s}
+.peste .hl .inel{opacity:1}.peste .hl .sg{stroke-width:9}
+@media(max-width:640px){.foto .hsp{width:24px;height:24px;font-size:12px}.foto .hbox{position:static;width:auto;max-width:none;margin:8px;box-shadow:none}.foto .fcad>svg{height:auto}.peste .et{font-size:48px}}
 /* culorile desenelor: urmează tema zi / noapte */
 .ilus{--s1:#0d1b3d;--s2:#7b8aa8;--k:#4d5d7a;--y:#f59e0b;--c4:#0f8fb3;--c5:#e0571a;--cc:#dce7f5;--cw:#fff}
 :root[data-theme=dark] .ilus{--s1:#e8f0ff;--s2:#8ea3c4;--k:#cfe0ff;--y:#ff9a4d;--c4:#5ad1ef;--c5:#ffb27a;--cc:#1b2c4b;--cw:#0f1c33}

@@ -153,10 +153,52 @@ IX.fig = (b) => {
   const svg = (IX.FIG[b.id] || (() => ""))();
   const pts = (b.pts || []).map((p, j) => `<button type="button" class="hsp" style="left:${p.x}%;top:${p.y}%" data-j="${j}" aria-label="${esc(p.t.replace(/<[^>]+>/g, ""))}">${j + 1}</button>`).join("");
   const pasi = b.pasi ? `<div class="fig-pasi"><button type="button" class="btn alt" data-p="-1" aria-label="Pasul anterior">‹</button><div class="fig-pt" aria-live="polite"></div><button type="button" class="btn primary" data-p="1" aria-label="Pasul următor">›</button></div>` : "";
+  if (b.foto) return `<figure class="fig foto" data-fig="${b.id}"><div class="fig-in"><div class="fcad"><img src="${b.foto}" alt="${esc(b.alt || "")}" width="1344" height="756" loading="lazy">${svg}${pts}</div><div class="hbox" role="status" hidden></div></div>
+    <figcaption><b>${window.I18N ? window.I18N.t(`Fig. ${nrFig}.`) : `Fig. ${nrFig}.`}</b> ${b.cap}</figcaption></figure>`;
   return `<figure class="fig" data-fig="${b.id}"><div class="fig-in">${svg}${pts}</div>
     <figcaption><b>${window.I18N ? window.I18N.t(`Fig. ${nrFig}.`) : `Fig. ${nrFig}.`}</b> ${b.cap}</figcaption>${b.pts ? `<div class="fig-info">${b.indemn || "Apasă pe numere ca să afli ce arată fiecare parte a desenului."}</div>` : ""}${pasi}</figure>`;
 };
+/* Fotografie cu puncte: explicația apare într-o casetă lângă punct, la trecerea cu mouse-ul, la atingere sau cu tasta Tab.
+   Un clic păstrează caseta deschisă; se închide cu încă un clic, cu un clic în afara punctelor sau cu Esc. */
+IX.leagaFoto = (el, b) => {
+  const cadru = el.querySelector(".fig-in"), cas = el.querySelector(".hbox"), hs = [...el.querySelectorAll(".hsp")];
+  let fixat = -1, ceas = 0;
+  const arata = (j) => {
+    clearTimeout(ceas);
+    const p = b.pts[j];
+    cas.innerHTML = `<b>${p.t}</b>${p.d}`; cas.hidden = false;
+    hs.forEach((x, i) => x.classList.toggle("on", i === j));
+    el.querySelectorAll("[data-k]").forEach((g) => g.classList.toggle("hl", (p.k || []).includes(g.dataset.k)));
+    if (getComputedStyle(cas).position !== "absolute") { cas.style.left = cas.style.top = ""; return; }   // ecran îngust: caseta stă sub imagine
+    const W = cadru.clientWidth, H = cadru.clientHeight, w = cas.offsetWidth, h = cas.offsetHeight, px = p.x / 100 * W, py = p.y / 100 * H, m = 8, r = 24;
+    /* locul casetei: dintre pozițiile din jurul punctului se alege cea care acoperă cel mai puțin din desen */
+    const C = cadru.getBoundingClientRect(), ob = [...cadru.querySelectorAll(".hsp, .et, .scr, .hl .sg, .hl .inel")].map((n) => { const q = n.getBoundingClientRect(); return [q.left - C.left, q.top - C.top, q.right - C.left, q.bottom - C.top, n.closest(".hl") ? 3 : 1]; });
+    let bun = null;
+    for (const [x0, y0] of [[px + r, py - h / 2], [px - r - w, py - h / 2], [px - w / 2, py + r], [px - w / 2, py - r - h], [px + r, py + r], [px - r - w, py + r], [px + r, py - r - h], [px - r - w, py - r - h], [m, m], [W - w - m, m], [m, H - h - m], [W - w - m, H - h - m]]) {
+      const x = Math.max(m, Math.min(W - w - m, x0)), y = Math.max(m, Math.min(H - h - m, y0));
+      let c = 0.02 * Math.hypot(x + w / 2 - px, y + h / 2 - py);
+      for (const [a, s, d, j2, g] of ob) { const lx = Math.min(x + w, d) - Math.max(x, a), ly = Math.min(y + h, j2) - Math.max(y, s); if (lx > 0 && ly > 0) c += g * (20 + 100 * lx * ly / Math.max(1, (d - a) * (j2 - s))); }
+      if (x < px + 15 && x + w > px - 15 && y < py + 15 && y + h > py - 15) c += 1e4;      // nu acoperă punctul însuși
+      if (!bun || c < bun[2]) bun = [x, y, c];
+    }
+    cas.style.left = bun[0] + "px"; cas.style.top = bun[1] + "px";
+  };
+  const ascunde = () => { clearTimeout(ceas); fixat = -1; cas.hidden = true; hs.forEach((x) => x.classList.remove("on")); el.querySelectorAll("[data-k]").forEach((g) => g.classList.remove("hl")); };
+  const pleaca = () => { clearTimeout(ceas); ceas = setTimeout(() => fixat >= 0 ? arata(fixat) : ascunde(), 180); };
+  hs.forEach((h, j) => {
+    h.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") arata(j); });
+    h.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") pleaca(); });
+    h.addEventListener("focus", () => { if (h.matches(":focus-visible")) arata(j); });
+    h.addEventListener("blur", () => { if (fixat < 0) pleaca(); });
+    h.onclick = (e) => { e.stopPropagation(); if (fixat === j) ascunde(); else { fixat = j; arata(j); } };
+  });
+  cas.addEventListener("pointerenter", () => clearTimeout(ceas));
+  cas.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") pleaca(); });
+  cadru.addEventListener("click", (e) => { if (!cas.contains(e.target)) ascunde(); });
+  el.addEventListener("keydown", (e) => { if (e.key === "Escape") ascunde(); });
+};
 IX.leagaFig = (el, b) => {
+  if (b.foto) return IX.leagaFoto(el, b);
   const info = el.querySelector(".fig-info");
   el.querySelectorAll(".hsp").forEach((h) => h.onclick = () => {
     const p = b.pts[+h.dataset.j];
@@ -869,20 +911,26 @@ const steag = (x, y, t) => `<rect class="fl-w" x="${x - 34}" y="${y - 30}" width
 const copac = (x, y) => `<rect class="fl-y" x="${x - 4}" y="${y - 26}" width="8" height="26"/><circle class="fl-o" cx="${x}" cy="${y - 38}" r="18"/>`;
 const casa = (x, y) => `<rect class="fl-c" x="${x - 22}" y="${y - 30}" width="44" height="30"/><polygon class="fl-y" points="${x - 28},${y - 30} ${x},${y - 52} ${x + 28},${y - 30}"/>`;
 
-/* 1.1 Poziția corpului: distanța față de corpul de referință și orientarea (azimutul) */
-F.pozitie = () => {
-  const PC = { ru: ["С", "В", "Ю", "З"], en: ["N", "E", "S", "W"] }[document.documentElement.lang] || ["N", "E", "S", "V"];   // punctele cardinale
-  const Cx = 560, Cy = 150, R = 92, A = 120 * Math.PI / 180, Tx = Cx + 0.85 * R * Math.sin(A), Ty = Cy - 0.85 * R * Math.cos(A), r = (v) => v.toFixed(1);
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Poziția unui corp: distanța până la corpul de referință și orientarea față de nord">${def("po")}
-  <line class="st1" x1="30" y1="170" x2="400" y2="170"/><line class="st2 dash" x1="30" y1="170" x2="400" y2="170"/>
-  <g data-k="ref">${casa(60, 166)}<text class="tx sm" x="60" y="196" text-anchor="middle">Chișinău</text></g>
-  <g data-k="dist"><circle class="fl-k" cx="300" cy="170" r="9"/><line class="st2 dash" x1="60" y1="200" x2="60" y2="250"/><line class="st2 dash" x1="300" y1="182" x2="300" y2="250"/>${cota(60, 300, 244, "d = 14 km")}</g>
-  <g data-k="borna">${steag(300, 130, "14 km")}</g>
-  <g data-k="nord"><circle class="fl-w" cx="${Cx}" cy="${Cy}" r="${R}"/><line class="st2 dash" x1="${Cx}" y1="${Cy}" x2="${Cx}" y2="${Cy - R}"/><text class="tx it" x="${Cx}" y="${Cy - R - 10}" text-anchor="middle">${PC[0]}</text>
-    <text class="tx sm" x="${Cx + R + 8}" y="${Cy + 5}">${PC[1]}</text><text class="tx sm" x="${Cx}" y="${Cy + R + 22}" text-anchor="middle">${PC[2]}</text><text class="tx sm" x="${Cx - R - 8}" y="${Cy + 5}" text-anchor="end">${PC[3]}</text></g>
-  <g data-k="unghi"><path class="st4" d="M${Cx} ${Cy - 40} A40 40 0 0 1 ${r(Cx + 40 * Math.sin(A))} ${r(Cy - 40 * Math.cos(A))}" fill="none"/><text class="tx sm" x="${Cx + 36}" y="${Cy - 18}">120°</text>
-    ${fv("po", "b", Cx, Cy, r(Tx), r(Ty))}${copac(r(Tx + 22), r(Ty + 26))}<circle class="fl-k" cx="${Cx}" cy="${Cy}" r="5"/></g></svg>`;
+/* 1.1 Desenele exacte de peste fotografii (1344 × 756, ca imaginile). Etichetele sunt în limba paginii. */
+const LB = (ro, ru, en) => ({ ru, en }[document.documentElement.lang] || ro);
+const peste = (id, h) => `<svg viewBox="0 0 1344 756" class="peste" aria-hidden="true"><defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>${h}</svg>`;
+const sg = (id, d, c = "", cap = "e") => `<path class="umb" d="${d}"/><path class="sg ${c}" d="${d}" ${cap === "2" ? `marker-start="url(#${id})"` : ""} ${cap ? `marker-end="url(#${id})"` : ""}/>`;
+const et = (x, y, t, a = "middle") => `<text class="et" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+F["foto-autocar"] = () => peste("fa", `<g data-k="volan"><ellipse class="inel" cx="530" cy="190" rx="68" ry="56"/></g><g data-k="usa"><rect class="inel" x="800" y="50" width="185" height="202" rx="14"/></g><g data-k="loc"><rect class="inel" x="284" y="342" width="244" height="324" rx="40"/></g>`);
+F["foto-sosea"] = () => { const km = LB("km", "км", "km"); return peste("fs", `<g data-k="ref">${et(236, 252, LB("Chișinău", "Кишинёв", "Chișinău"))}</g>
+  <g data-k="dist">${sg("fs", "M345 262 Q 640 80 798 312", "", "2")}${et(640, 118, `d = 14 ${km}`)}</g><g data-k="masina"><rect class="inel" x="768" y="318" width="70" height="54" rx="10"/></g>
+  <g data-k="borna"><text class="scr" x="1045" y="505" text-anchor="middle">14</text><text class="scr mic" x="1045" y="540" text-anchor="middle">${km}</text></g>`); };
+F["foto-intersectie"] = () => peste("fi", `<g data-k="dir">${sg("fi", "M590 352 Q 330 285 120 182", "c5")}${sg("fi", "M656 480 L 655 690", "c5")}${sg("fi", "M1060 262 L 1290 178", "c5")}
+  ${et(200, 150, LB("Drochia", "Дрокия", "Drochia"))}${et(1200, 150, LB("Edineț", "Единцы", "Edineț"))}${et(690, 690, LB("Râșcani", "Рышканы", "Râșcani"), "start")}</g>
+  <g data-k="dist">${sg("fi", "M700 368 Q 850 335 975 276", "", "2")}${et(850, 392, LB("d = 10 km", "d = 10 км", "d = 10 km"), "start")}</g><g data-k="ref"><circle class="inel" cx="686" cy="378" r="60"/></g><g data-k="masina"><rect class="inel" x="970" y="246" width="56" height="42" rx="10"/></g>`);
+F["foto-cabana"] = () => peste("fc", `<g data-k="ref"><rect class="inel" x="246" y="316" width="140" height="90" rx="14"/></g><g data-k="dist">${sg("fc", "M392 372 L 1118 367")}${et(740, 350, LB("d = 3 km", "d = 3 км", "d = 3 km"))}</g><g data-k="turist"><circle class="inel" cx="1146" cy="367" r="34"/></g>`);
+/* Azimutul: observatorul e în (672, 371), nordul e în sus, iar săgeata spre copac face exact 70° cu nordul */
+F["foto-azimut"] = () => {
+  const X = 672, Y = 371, A = 70 * Math.PI / 180, p = (r, a = A) => `${(X + r * Math.sin(a)).toFixed(1)} ${(Y - r * Math.cos(a)).toFixed(1)}`;
+  return peste("fz", `<g data-k="nord">${sg("fz", `M${p(30, 0)} L ${p(290, 0)}`)}${et(X, 66, LB("N", "С", "N"))}</g><g data-k="copac">${sg("fz", `M${p(30)} L ${p(268)}`, "c5")}<circle class="inel" cx="1030" cy="246" r="138"/></g>
+  <g data-k="unghi">${sg("fz", `M${p(150, 0.03)} A150 150 0 0 1 ${p(150, A - 0.04)}`, "c6")}${et(728, 300, "70°")}</g><g data-k="obs"><circle class="inel" cx="${X}" cy="${Y}" r="36"/></g>`);
 };
+F["foto-masa"] = () => peste("fm", `<g data-k="d1">${sg("fm", "M104 456 L 455 456")}${et(290, 512, `d<tspan dy="10" font-size="70%">1</tspan>`)}</g><g data-k="d2">${sg("fm", "M104 453 L 440 403", "c5", "")}${sg("fm", "M592 381 L 648 372", "c5")}<path class="sg c5 prin" d="M440 403 L 592 381"/>${et(320, 398, `d<tspan dy="10" font-size="70%">2</tspan>`)}</g><g data-k="ref"><circle class="inel" cx="92" cy="454" r="20"/></g><g data-k="rigla"><path class="inel" d="M606 552 L 878 334 L 938 364 L 676 592 Z"/></g><g data-k="busola"><circle class="inel" cx="924" cy="518" r="66"/></g>`);
 
 /* 1.2 Mișcarea și repausul sunt relative: autobuzul, pasagerul și copacul la două momente */
 F.relativ = () => {

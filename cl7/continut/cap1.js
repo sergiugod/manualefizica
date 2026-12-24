@@ -14,25 +14,58 @@ T["1-1"] = {
     { t: "p", h: "Din clasele precedente cunoști multe corpuri: stele și planete, munți și oceane, copaci, oameni, clădiri și mașini. În fizică toate se numesc <b>corpuri fizice</b>. Fiecare corp ocupă în spațiu un anumit loc." },
     { t: "def", titlu: "Poziția corpului", h: "<p>Locul în care se află un corp în spațiu exprimă <b>poziția corpului</b>.</p><p>Poziția unui corp poate fi stabilită numai în raport cu un alt corp.</p>" },
     { t: "def", titlu: "Corpul de referință", h: "<p>Corpul în raport cu care se stabilește poziția altor corpuri se numește <b>corp de referință</b>.</p><p>În autocar corpuri de referință pot fi ușa de la intrare sau volanul; pe șosea, un oraș, o intersecție sau o bornă kilometrică.</p>" },
-    { t: "p", h: "La radio se anunță: „Pe traseul Chișinău–Orhei a avut loc un accident.” Salvatorii nu știu încă unde să meargă. Ei trebuie să afle <b>distanța</b> de la corpul de referință, de exemplu „la kilometrul 14 de la Chișinău”. Această informație o citim pe bornele kilometrice." },
-    { t: "fig", id: "pozitie", cap: "Poziția unui corp: distanța până la corpul de referință și orientarea față de nord. Apasă pe numere.",
+    { t: "fig", id: "foto-autocar", foto: "img/t11-autocar.webp", alt: "Locul din autocar se găsește față de un corp de referință: volanul sau ușa.", cap: "Locul din autocar se găsește față de un corp de referință: volanul sau ușa. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 8, y: 52, t: "Corpul de referință", d: "Orașul Chișinău este corpul de referință. Față de el se măsoară distanța până la locul accidentului.", k: ["ref"] },
-        { x: 44, y: 88, t: "Distanța", d: "Locul se află la distanța de 14&nbsp;km de corpul de referință. Fără distanță, poziția nu poate fi stabilită.", k: ["dist"] },
-        { x: 47, y: 36, t: "Borna kilometrică", d: "Bornele de pe marginea șoselei arată distanța până la oraș. Pe ele citim poziția mașinii pe traseu.", k: ["borna"] },
-        { x: 73, y: 12, t: "Direcția nord", d: "Pe busolă vârful colorat al acului arată nordul. De la direcția nord se măsoară orientarea corpului.", k: ["nord"] },
-        { x: 96, y: 62, t: "Orientarea (azimutul)", d: "Unghiul dintre direcția nord și direcția spre corp, măsurat în sensul acelor de ceasornic, este azimutul. Aici azimutul copacului este 120°.", k: ["unghi"] }
+        { x: 39.4, y: 24, t: "Volanul", d: "Poate fi ales drept corp de referință. Față de volan, toate locurile pasagerilor se află în spate.", k: ["volan"] },
+        { x: 66, y: 27, t: "Ușa de la intrare", d: "Și ușa poate fi corp de referință. De la ea numeri rândurile până la locul tău.", k: ["usa"] },
+        { x: 31, y: 56, t: "Locul căutat", d: "Este în rândul al doilea din față, lângă culoar, pe partea volanului. Fără un corp de referință („din față”, „pe partea volanului”) nu l-ai putea descrie.", k: ["loc"] }
+      ] },
+    { t: "p", h: "La radio se anunță: „Pe traseul Chișinău–Orhei a avut loc un accident.” Salvatorii nu știu încă unde să meargă. Ei trebuie să afle <b>distanța</b> de la corpul de referință, de exemplu „la kilometrul 14 de la Chișinău”. Această informație o citim pe bornele kilometrice." },
+    { t: "fig", id: "foto-sosea", foto: "img/t11-sosea.webp", alt: "Poziția mașinii pe șosea: distanța până la orașul Chișinău, citită pe borna kilometrică.", cap: "Poziția mașinii pe șosea: distanța până la orașul Chișinău, citită pe borna kilometrică. Imaginea nu este la scară. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 14, y: 40, t: "Corpul de referință", d: "Orașul Chișinău este corpul de referință. Față de el se măsoară distanța până la mașină.", k: ["ref"] },
+        { x: 47, y: 28, t: "Distanța", d: "Mașina se află la distanța de 14&nbsp;km de Chișinău. Fără distanță, salvatorii nu știu unde să meargă.", k: ["dist"] },
+        { x: 85, y: 62, t: "Borna kilometrică", d: "Bornele de pe marginea șoselei arată distanța până la oraș. Aici borna arată 14&nbsp;km.", k: ["borna"] },
+        { x: 65.5, y: 45, t: "Mașina", d: "Este corpul a cărui poziție o stabilim. Ea a oprit lângă borna de 14&nbsp;km.", k: ["masina"] }
       ] },
     { t: "p", h: "O mașină s-a defectat „la 10&nbsp;km de intersecție”. Șoferul care vine în ajutor nu știe pe care dintre cele trei drumuri să o ia. Pe lângă distanță, el trebuie să cunoască și <b>orientarea</b> mașinii față de intersecție: spre Drochia, spre Edineț sau spre Râșcani." },
+    { t: "fig", id: "foto-intersectie", foto: "img/t11-intersectie.webp", alt: "Trei drumuri pornesc din aceeași intersecție. Pentru a găsi mașina trebuie cunoscute distanța și orientarea.", cap: "Trei drumuri pornesc din aceeași intersecție. Pentru a găsi mașina trebuie cunoscute distanța și orientarea. Imaginea nu este la scară. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 51, y: 54, t: "Intersecția", d: "Este corpul de referință. De aici pornește șoferul care vine în ajutor.", k: ["ref"] },
+        { x: 62, y: 37, t: "Distanța", d: "Mașina se află la 10&nbsp;km de intersecție. Dar la 10&nbsp;km se poate ajunge pe oricare dintre cele trei drumuri.", k: ["dist"] },
+        { x: 74, y: 27, t: "Mașina defectată", d: "Se află pe drumul spre Edineț. Acum poziția ei este descrisă complet: 10&nbsp;km de intersecție, spre Edineț.", k: ["masina"] },
+        { x: 33, y: 37, t: "Orientarea", d: "Săgețile arată cele trei direcții posibile: spre Drochia, spre Edineț și spre Râșcani.", k: ["dir"] }
+      ] },
     { t: "ret", titlu: "Reține", h: "<p>Pentru determinarea poziției unui corp trebuie să cunoaștem <b>distanța</b> până la corpul de referință și <b>orientarea</b> lui față de corpul de referință.</p>" },
     { t: "stop", q: "Un turist spune: „Mă aflu la 3&nbsp;km de cabană.” Ce informație mai trebuie ca salvatorii să-l găsească repede?",
       opt: ["masa turistului", "orientarea lui față de cabană", "ora la care a plecat", "nicio altă informație"], c: 1,
       ex: "Distanța arată doar cât de departe este turistul. Pe un cerc cu raza de 3&nbsp;km în jurul cabanei sunt nenumărate locuri. Trebuie cunoscută și direcția (orientarea).",
       indiciu: "Gândește-te câte locuri se află la 3&nbsp;km de cabană." },
+    { t: "fig", id: "foto-cabana", foto: "img/t11-cabana.webp", alt: "Poziția turistului față de cabană: distanța și orientarea.", cap: "Poziția turistului față de cabană: distanța și orientarea. Imaginea nu este la scară. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 23.7, y: 38, t: "Cabana", d: "Este corpul de referință. De la ea pornesc salvatorii.", k: ["ref"] },
+        { x: 55, y: 53, t: "Distanța și orientarea", d: "Lungimea săgeții reprezintă distanța de 3&nbsp;km, iar sensul ei arată încotro trebuie să meargă salvatorii.", k: ["dist"] },
+        { x: 85.3, y: 41, t: "Turistul", d: "Este corpul a cărui poziție o căutăm. Poziția lui e cunoscută doar când știm și distanța, și orientarea.", k: ["turist"] }
+      ] },
     { t: "p", h: "În locurile nemarcate (pădure, munți, mare) orientarea se determină cu <b>busola</b>. Busola se așază în locul corpului de referință și se măsoară unghiul dintre direcția nord și direcția spre corpul dorit. Acest unghi se numește <b>azimut</b> și se măsoară în grade de la nord, de la 0° la 360°, în sensul acelor de ceasornic: estul are 90°, sudul 180°, iar vestul 270°." },
+    { t: "fig", id: "foto-azimut", foto: "img/t11-azimut.webp", alt: "Azimutul copacului, văzut de sus: unghiul dintre direcția nord și direcția spre copac.", cap: "Azimutul copacului, văzut de sus: unghiul dintre direcția nord și direcția spre copac. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 46.5, y: 54, t: "Observatorul cu busola", d: "El stă în locul corpului de referință. De aici se măsoară orientarea.", k: ["obs"] },
+        { x: 54.5, y: 13, t: "Direcția nord", d: "Vârful colorat al acului busolei arată nordul. De la nord începe măsurarea unghiului.", k: ["nord"] },
+        { x: 76.6, y: 32.5, t: "Copacul", d: "Este corpul a cărui orientare o determinăm.", k: ["copac"] },
+        { x: 59.5, y: 25, t: "Azimutul", d: "Este unghiul măsurat de la nord, în sensul acelor de ceasornic, până la direcția spre copac. Aici azimutul este de 70°.", k: ["unghi"] }
+      ] },
     { t: "sim", nume: "azimut" },
     { t: "ext", titlu: "Află mai mult", h: "În astronomie poziția unei stele pe bolta cerească se dă prin două unghiuri: azimutul și înălțimea deasupra orizontului (altitudinea). La fel se determină poziția unui avion. Distanța până la avion se măsoară cu radarul." },
     { t: "exp", titlu: "Experimentează acasă", h: "Așază pe masă o sticlă cu apă și o radieră. Alege colțul mesei drept corp de referință. Măsoară cu rigla distanța până la fiecare obiect și, cu o busolă (sau cu aplicația busolă a telefonului), orientarea lor. Repetă, luând drept corp de referință centrul mesei. Ce s-a schimbat?" },
+    { t: "fig", id: "foto-masa", foto: "img/t11-masa.webp", alt: "Experimentul de acasă: poziția sticlei și a radierei față de colțul mesei.", cap: "Experimentul de acasă: poziția sticlei și a radierei față de colțul mesei. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 5.5, y: 53, t: "Colțul mesei", d: "Este corpul de referință. De la el măsori ambele distanțe.", k: ["ref"] },
+        { x: 38.2, y: 31, t: "Sticla cu apă", d: "Măsoară distanța <i>d</i><sub>1</sub> de la colțul mesei până la sticlă și orientarea ei.", k: ["d1"] },
+        { x: 53, y: 41, t: "Radiera", d: "Măsoară distanța <i>d</i><sub>2</sub> de la același colț până la radieră și orientarea ei.", k: ["d2"] },
+        { x: 58, y: 61, t: "Rigla", d: "Cu ea măsori distanțele.", k: ["rigla"] },
+        { x: 76.5, y: 69, t: "Busola", d: "Așaz-o în colțul mesei: cu ea determini orientarea fiecărui obiect față de nord.", k: ["busola"] }
+      ] },
     { t: "ret", titlu: "Reține", h: "<p>Poziția unui corp se stabilește întotdeauna față de un <b>corp de referință</b>.</p><p>Ca s-o descrii complet, spui la ce <b>distanță</b> și în ce <b>direcție</b> (orientare) se află corpul.</p>" },
     { t: "concepte", lista: ["corpul fizic", "poziția corpului", "corpul de referință", "distanța", "orientarea", "azimutul", "busola"] }
   ],

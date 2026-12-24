@@ -14,25 +14,58 @@ T["1-1"] = {
     { t: "p", h: "From earlier grades you know many bodies: stars and planets, mountains and oceans, trees, people, buildings and cars. In physics they are all called <b>physical bodies</b>. Every body takes up a certain place in space." },
     { t: "def", titlu: "The position of a body", h: "<p>The place where a body is in space is the <b>position of the body</b>.</p><p>The position of a body can be given only relative to another body.</p>" },
     { t: "def", titlu: "The reference body", h: "<p>The body relative to which the positions of other bodies are given is called the <b>reference body</b>.</p><p>In a coach the reference body can be the front door or the steering wheel; on a road it can be a town, a crossroads or a kilometre post.</p>" },
-    { t: "p", h: "The radio announces: “There has been an accident on the Chișinău–Orhei road.” The rescuers do not yet know where to go. They need to find out the <b>distance</b> from the reference body, for example “at kilometre 14 from Chișinău”. We read this information on kilometre posts." },
-    { t: "fig", id: "pozitie", cap: "The position of a body: the distance to the reference body and the direction relative to north. Tap the numbers.",
+    { t: "fig", id: "foto-autocar", foto: "img/t11-autocar.webp", alt: "A seat in the coach is found relative to a reference body: the steering wheel or the door.", cap: "A seat in the coach is found relative to a reference body: the steering wheel or the door. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 8, y: 52, t: "The reference body", d: "The city of Chișinău is the reference body. The distance to the place of the accident is measured from it.", k: ["ref"] },
-        { x: 44, y: 88, t: "The distance", d: "The place is 14&nbsp;km from the reference body. Without the distance, the position cannot be given.", k: ["dist"] },
-        { x: 47, y: 36, t: "The kilometre post", d: "The posts along the road show the distance to the city. On them we read the position of the car on the road.", k: ["borna"] },
-        { x: 73, y: 12, t: "The direction north", d: "The coloured end of the compass needle points north. The direction of the body is measured from north.", k: ["nord"] },
-        { x: 96, y: 62, t: "The direction (the bearing)", d: "The angle between north and the direction of the body, measured clockwise, is the bearing (azimuth). Here the bearing of the tree is 120°.", k: ["unghi"] }
+        { x: 39.4, y: 24, t: "The steering wheel", d: "It can be chosen as the reference body. Relative to the wheel, all the passenger seats are behind.", k: ["volan"] },
+        { x: 66, y: 27, t: "The front door", d: "The door can also be the reference body. From it you count the rows to your seat.", k: ["usa"] },
+        { x: 31, y: 56, t: "The seat you are looking for", d: "It is in the second row from the front, next to the aisle, on the steering-wheel side. Without a reference body (“from the front”, “on the wheel side”) you could not describe it.", k: ["loc"] }
+      ] },
+    { t: "p", h: "The radio announces: “There has been an accident on the Chișinău–Orhei road.” The rescuers do not yet know where to go. They need to find out the <b>distance</b> from the reference body, for example “at kilometre 14 from Chișinău”. We read this information on kilometre posts." },
+    { t: "fig", id: "foto-sosea", foto: "img/t11-sosea.webp", alt: "The position of the car on the road: the distance to the city of Chișinău, read on the kilometre post.", cap: "The position of the car on the road: the distance to the city of Chișinău, read on the kilometre post. The picture is not to scale. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 14, y: 40, t: "The reference body", d: "The city of Chișinău is the reference body. The distance to the car is measured from it.", k: ["ref"] },
+        { x: 47, y: 28, t: "The distance", d: "The car is 14&nbsp;km from Chișinău. Without the distance, the rescuers do not know where to go.", k: ["dist"] },
+        { x: 85, y: 62, t: "The kilometre post", d: "The posts along the road show the distance to the city. Here the post shows 14&nbsp;km.", k: ["borna"] },
+        { x: 65.5, y: 45, t: "The car", d: "It is the body whose position we are finding. It has stopped near the 14&nbsp;km post.", k: ["masina"] }
       ] },
     { t: "p", h: "A car has broken down “10&nbsp;km from the crossroads”. The driver coming to help does not know which of the three roads to take. Besides the distance, he must also know the <b>direction</b> of the car from the crossroads: towards Drochia, Edineț or Râșcani." },
+    { t: "fig", id: "foto-intersectie", foto: "img/t11-intersectie.webp", alt: "Three roads leave the same crossroads. To find the car, both the distance and the direction must be known.", cap: "Three roads leave the same crossroads. To find the car, both the distance and the direction must be known. The picture is not to scale. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 51, y: 54, t: "The crossroads", d: "It is the reference body. The driver coming to help starts from here.", k: ["ref"] },
+        { x: 62, y: 37, t: "The distance", d: "The car is 10&nbsp;km from the crossroads. But you can travel 10&nbsp;km along any of the three roads.", k: ["dist"] },
+        { x: 74, y: 27, t: "The broken-down car", d: "It is on the road to Edineț. Now its position is fully described: 10&nbsp;km from the crossroads, towards Edineț.", k: ["masina"] },
+        { x: 33, y: 37, t: "The direction", d: "The arrows show the three possible directions: to Drochia, to Edineț and to Râșcani.", k: ["dir"] }
+      ] },
     { t: "ret", titlu: "Remember", h: "<p>To find the position of a body, we need to know its <b>distance</b> from the reference body and its <b>direction</b> relative to the reference body.</p>" },
     { t: "stop", q: "A hiker says: “I am 3&nbsp;km from the hut.” What other information do the rescuers need to find him quickly?",
       opt: ["the hiker's mass", "his direction from the hut", "the time he set off", "no other information"], c: 1,
       ex: "The distance only shows how far away the hiker is. On a circle of radius 3&nbsp;km around the hut there are countless places. The direction must be known too.",
       indiciu: "Think how many places are 3&nbsp;km from the hut." },
+    { t: "fig", id: "foto-cabana", foto: "img/t11-cabana.webp", alt: "The position of the hiker relative to the hut: the distance and the direction.", cap: "The position of the hiker relative to the hut: the distance and the direction. The picture is not to scale. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 23.7, y: 38, t: "The hut", d: "It is the reference body. The rescuers start from it.", k: ["ref"] },
+        { x: 55, y: 53, t: "The distance and the direction", d: "The length of the arrow stands for the distance of 3&nbsp;km, and the arrow shows which way the rescuers must go.", k: ["dist"] },
+        { x: 85.3, y: 41, t: "The hiker", d: "He is the body whose position we are looking for. It is known only when we know both the distance and the direction.", k: ["turist"] }
+      ] },
     { t: "p", h: "In places without markings (forest, mountains, sea) the direction is found with a <b>compass</b>. The compass is placed where the reference body is, and the angle between north and the direction of the chosen body is measured. This angle is called the <b>bearing</b> (azimuth) and is measured in degrees from north, from 0° to 360°, clockwise: east is 90°, south 180° and west 270°." },
+    { t: "fig", id: "foto-azimut", foto: "img/t11-azimut.webp", alt: "The bearing of the tree, seen from above: the angle between north and the direction of the tree.", cap: "The bearing of the tree, seen from above: the angle between north and the direction of the tree. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 46.5, y: 54, t: "The observer with the compass", d: "He stands where the reference body is. The direction is measured from here.", k: ["obs"] },
+        { x: 54.5, y: 13, t: "The direction north", d: "The coloured end of the compass needle points north. The angle is measured starting from north.", k: ["nord"] },
+        { x: 76.6, y: 32.5, t: "The tree", d: "It is the body whose direction we are finding.", k: ["copac"] },
+        { x: 59.5, y: 25, t: "The bearing (azimuth)", d: "It is the angle measured clockwise from north to the direction of the tree. Here the bearing is 70°.", k: ["unghi"] }
+      ] },
     { t: "sim", nume: "azimut" },
     { t: "ext", titlu: "Find out more", h: "In astronomy the position of a star in the sky is given by two angles: the azimuth and the height above the horizon (altitude). The position of an aircraft is found the same way. The distance to the aircraft is measured by radar." },
     { t: "exp", titlu: "Try it at home", h: "Put a bottle of water and an eraser on the table. Choose a corner of the table as the reference body. Measure the distance to each object with a ruler, and their direction with a compass (or the compass app on a phone). Repeat, taking the centre of the table as the reference body. What has changed?" },
+    { t: "fig", id: "foto-masa", foto: "img/t11-masa.webp", alt: "The experiment at home: the position of the bottle and of the eraser relative to the corner of the table.", cap: "The experiment at home: the position of the bottle and of the eraser relative to the corner of the table. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 5.5, y: 53, t: "The corner of the table", d: "It is the reference body. You measure both distances from it.", k: ["ref"] },
+        { x: 38.2, y: 31, t: "The bottle of water", d: "Measure the distance <i>d</i><sub>1</sub> from the corner of the table to the bottle, and its direction.", k: ["d1"] },
+        { x: 53, y: 41, t: "The eraser", d: "Measure the distance <i>d</i><sub>2</sub> from the same corner to the eraser, and its direction.", k: ["d2"] },
+        { x: 58, y: 61, t: "The ruler", d: "You measure the distances with it.", k: ["rigla"] },
+        { x: 76.5, y: 69, t: "The compass", d: "Place it at the corner of the table: with it you find the direction of each object relative to north.", k: ["busola"] }
+      ] },
     { t: "ret", titlu: "Remember", h: "<p>The position of a body is always given relative to a <b>reference body</b>.</p><p>To describe it fully, you say at what <b>distance</b> and in what <b>direction</b> the body is.</p>" },
     { t: "concepte", lista: ["physical body", "position of a body", "reference body", "distance", "direction", "bearing (azimuth)", "compass"] }
   ],

@@ -103,8 +103,9 @@ const ILU = {
   "1-4": { s: "img/u-1-4.webp", f: `${VT} = <i>d</i> : <i>t</i>` }, "1-5": { s: "img/u-1-5.webp" },
   "1-6": { s: "img/u-1-6.webp", v: '<path class="ax" d="M82 34V136H238"/><path class="gr" pathLength="1" d="M82 136L214 40"/><path class="gr o" pathLength="1" d="M82 136L226 88"/>' },
   "2-1": { s: "img/u-2-1.webp" }, "2-2": { s: "img/u-2-2.webp", f: "<i>R</i> = <i>F</i><sub>1</sub> + <i>F</i><sub>2</sub>" },
-  "2-8": { s: "img/u-2-8.webp", f: "± Δ<i>X</i>" }, "2-9": { s: "img/u-2-9.webp", f: "<i>k</i> = <i>F</i><sub>el</sub> : Δ<i>l</i>", p: " mij" }
+  "2-3": { s: "img/u-2-3.webp", f: "<i>R</i> = 0" }, "2-8": { s: "img/u-2-8.webp", f: "± Δ<i>X</i>" }, "2-9": { s: "img/u-2-9.webp", f: "<i>k</i> = <i>F</i><sub>el</sub> : Δ<i>l</i>", p: " mij" }
 };
+const HERO = "img/t12-vale.webp";          // fotografia de pe prima pagină
 const ILU_CAP = { c1: "1-2", c2: "2-1" };
 const artTema = (cheie, art, k) => { const i = ILU[cheie]; return i ? `<img class="ph" src="${i.s}" alt="" loading="lazy">${i.v ? `<svg class="phv" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${i.v}</svg>` : ""}${i.f ? `<span class="phf${i.p || ""}">${i.f}</span>` : ""}` : `<canvas data-art="${art}" data-k="${k}" width="320" height="180" aria-hidden="true"></canvas>`; };
 const capInfo = (c) => CAP[c.id] || CAP.c1;
@@ -242,7 +243,7 @@ function paginaAcasa() {
   const nrTeme = M.capitole.reduce((s, c) => s + c.teme.length, 0);
   const teme = toateTemele(), medie = teme.length ? Math.round(teme.reduce((s, t) => s + progresTema(t.id), 0) / teme.length) : 0;
   view.innerHTML = `
-  <section class="hero"><div class="w">
+  <section class="hero cu-foto"><img class="hfoto" src="${HERO}" alt=""><div class="hvoal"></div><div class="w">
     <div>
       <span class="pill"><i></i>Manual interactiv · clasa a VII-a</span>
       <h1>Fizica <span class="gtext">clasei a VII-a</span></h1>
@@ -256,13 +257,6 @@ function paginaAcasa() {
         <a class="btn primary" href="#${ult || "tema-" + primaTema().id}">${ult && titluUlt ? "Continuă: " + esc(titluUlt.titlu) : "Începe cu tema " + primaTema().nr} →</a>
         <a class="btn ghost" href="#parcurs">Parcursul meu</a>
       </div>
-    </div>
-    <div class="scene">
-      <canvas id="heroCanvas" width="640" height="480" aria-label="Animație: un corp tras cu un dinamometru, cu forțele care acționează asupra lui"></canvas>
-      <span class="fchip" style="left:0;top:2%"><i style="background:#1d5fd0">G</i><span><small>Forța de greutate</small>G = m · g</span></span>
-      <span class="fchip" style="right:2%;top:4%"><i style="background:#0d9488">F</i><span><small>Forța elastică</small>F<sub>el</sub> = k · Δl</span></span>
-      <span class="fchip" style="right:2%;top:36%"><i style="background:#f06d1a">R</i><span><small>Rezultanta</small>R = F<sub>1</sub> + F<sub>2</sub></span></span>
-      <span class="fchip" style="left:0;bottom:2%"><i style="background:#16a34a">k</i><span><small>Constanta elastică</small>k = F<sub>el</sub> / Δl</span></span>
     </div>
   </div></section>
   <div class="w">
@@ -290,7 +284,6 @@ function paginaAcasa() {
   const n = document.getElementById("nume"), c = document.getElementById("clasa");
   n.oninput = () => { P.nume = n.value; salveaza(); }; c.oninput = () => { P.clasa = c.value; salveaza(); };
   view.querySelectorAll(".gc").forEach((b) => b.onclick = () => document.getElementById("cap-" + b.dataset.cap).scrollIntoView({ behavior: "smooth" }));
-  porneste(document.getElementById("heroCanvas"), "hero");
   view.querySelectorAll("canvas[data-art]").forEach((cv) => { try { window.SIMS.arta(cv, cv.dataset.art, cv.dataset.k); } catch (e) {} });
 }
 function sectiuneCapitol(c) {

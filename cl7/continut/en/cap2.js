@@ -223,12 +223,12 @@ T["2-3"] = {
   invata: [
     { t: "p", h: `In a tug of war the teams pull in opposite senses. If they pull equally hard, the rope stays in place although large forces act on it. The forces have <b>cancelled out</b>: their resultant is zero.` },
     { t: "def", titlu: "Balanced forces", h: `<p>The forces acting on a body <b>balance</b> (cancel out) when their resultant is zero: ${q("R")} = 0.</p><p>In this case the body keeps its state: it stays at <b>rest</b> or moves in a <b>straight line at constant speed</b> (its velocity changes neither in value nor in direction).</p>` },
-    { t: "fig", id: "echilibru", cap: "Bodies at rest: the forces acting on them balance.",
+    { t: "fig", id: "echilibru", foto: "img/t23-repaus.webp", h: 668, cap: "Bodies at rest: the forces acting on them balance. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 21, y: 32, t: `The tension force ${q("T")}`, d: "The stretched cord pulls the lamp up.", k: ["T", "lampa"] },
-        { x: 30, y: 62, t: `The weight ${q("G")}`, d: "The Earth pulls the lamp down. The lamp is at rest, so T = G.", k: ["G1", "lampa"] },
-        { x: 82, y: 40, t: `The normal reaction ${q("N")}`, d: "The table pushes the book up, perpendicular to the contact surface.", k: ["N", "carte"] },
-        { x: 68, y: 70, t: `The weight ${q("G")}`, d: "The Earth pulls the book down. The book is at rest, so N = G.", k: ["G2", "carte"] }
+        { x: 21, y: 40, t: `The tension force ${q("T")}`, d: "The stretched cord pulls the lamp up.", k: ["T", "lampa"] },
+        { x: 21, y: 77, t: `The weight ${q("G")}`, d: "The Earth pulls the lamp down. The lamp is at rest, so T = G.", k: ["G1", "lampa"] },
+        { x: 71.5, y: 41, t: `The normal reaction ${q("N")}`, d: "The table pushes the book up, perpendicular to the contact surface.", k: ["N", "carte"] },
+        { x: 71.5, y: 76, t: `The weight ${q("G")}`, d: "The Earth pulls the book down. The book is at rest, so N = G.", k: ["G2", "carte"] }
       ] },
     { t: "fbox", titlu: "condition of balance (collinear forces)", f: `${q("R")} = 0`, q: ["R"],
       nota: "The sum of the forces in one sense equals the sum of the forces in the opposite sense." },
@@ -236,13 +236,38 @@ T["2-3"] = {
       opt: ["It moves towards the first team", "It stays at rest", "It moves towards the second team"], c: 1,
       ex: "50&nbsp;N + 30&nbsp;N = 80&nbsp;N. The forces balance (R = 0), so the rope stays at rest.",
       indiciu: "Add the forces of the second team and compare them with the force of the first team." },
+    { t: "fig", id: "foto-franghie", foto: "img/t23-franghie.webp", alt: "The rope stays at rest because the forces balance.", cap: "The rope stays at rest because the forces balance. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 15.3, y: 42, t: "The first team", d: "It pulls to the left with 80&nbsp;N.", k: ["f1"] },
+        { x: 76.8, y: 50, t: "The first child", d: "Pulls to the right with 50&nbsp;N.", k: ["f2"] },
+        { x: 91.3, y: 47, t: "The second child", d: "Also pulls to the right, with 30&nbsp;N. Together the children pull with 80&nbsp;N.", k: ["f3"] },
+        { x: 50, y: 73, t: "The ribbon", d: "It marks the middle of the rope. It stays in place: R = 80&nbsp;N − 80&nbsp;N = 0.", k: ["r"] }
+      ] },
     { t: "sim", nume: "forte" },
     { t: "p", h: "Balanced forces do not necessarily mean rest. A car driving along a straight road at constant speed is also in balance: the driving force of the engine is cancelled out by the resistive forces (friction and air resistance). If the driving force becomes larger than the resistance, the car goes faster and faster; if it becomes smaller, the car slows down." },
+    { t: "fig", id: "foto-auto", foto: "img/t23-auto.webp", alt: "The car moves at constant speed: the driving force and the resistive forces balance.", cap: "The car moves at constant speed: the driving force and the resistive forces balance. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 83, y: 74, t: "The driving force", d: "It points in the direction of motion.", k: ["ft"] },
+        { x: 17, y: 74, t: "The resistive forces", d: "Friction and air resistance point opposite to the motion. Together they are equal to the driving force.", k: ["fr"] },
+        { x: 50, y: 14, t: "The speed", d: "The resultant is zero, so the speed <span class='mi'>𝓋</span> does not change.", k: ["v"] }
+      ] },
     { t: "stop", q: "A parachutist descends vertically at constant speed. What can be said about the forces acting on him?",
       opt: ["The weight is larger than the air resistance", "The forces balance", "No force acts on him"], c: 1,
       ex: "Constant speed in a straight line means balance: the weight is cancelled out by the air resistance.",
       indiciu: "The speed does not change. What does the definition of balance say?" },
+    { t: "fig", id: "foto-parasuta", foto: "img/t23-parasuta.webp", alt: "The parachutist comes down at constant speed, so the forces balance.", cap: "The parachutist comes down at constant speed, so the forces balance. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 41, y: 86, t: "The force of gravity", d: "The Earth pulls the parachutist and the parachute down.", k: ["g"] },
+        { x: 41, y: 8, t: "The air resistance force", d: "It points up, opposite to the motion. It has the same magnitude as the force of gravity.", k: ["fr"] },
+        { x: 36, y: 58, t: "The speed", d: "The parachutist is moving down, but the speed <span class='mi'>𝓋</span> stays the same: the body is in balance although it moves.", k: ["v"] }
+      ] },
     { t: "exp", titlu: "Experiment", h: "Hook two dynamometers together and pull them in opposite senses, holding them still. What does each one read? Then try with three dynamometers: two pulled in one sense and one in the opposite sense. Check whether the sum of the readings in one sense equals the reading in the opposite sense." },
+    { t: "fig", id: "foto-dinamometre", foto: "img/t23-dinamometre.webp", alt: "Two dynamometers hooked together and held still.", cap: "Two dynamometers hooked together and held still. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 24.5, y: 35, t: "The first dynamometer", d: "It is pulled to the left. Read what its pointer shows.", k: ["s"] },
+        { x: 75.5, y: 35, t: "The second dynamometer", d: "It is pulled to the right. Compare its reading with the first one.", k: ["d"] },
+        { x: 50, y: 62, t: "The hooks", d: "They stay at rest, so the forces balance: both dynamometers show the same force.", k: ["c"] }
+      ] },
     { t: "ext", titlu: "For the curious", h: "A body can also be in balance under forces that are not collinear: a chandelier hanging from three chains, a bridge hanging from cables. Then too the resultant of all the forces is zero, but how to add them is learnt later." },
     { t: "ret", titlu: "Remember", h: `<p>Forces balance when their resultant is zero: ${q("R")} = 0. Then the body stays at rest or moves in a straight line at constant speed.</p><p>If the resultant is not zero, the velocity of the body changes.</p>` },
     { t: "marimi", lista: ["R", "G", "T", "N"] },

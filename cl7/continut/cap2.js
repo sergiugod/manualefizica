@@ -223,12 +223,12 @@ T["2-3"] = {
   invata: [
     { t: "p", h: `La jocul „trasul frânghiei”, echipele trag în sensuri opuse. Dacă trag la fel de tare, frânghia rămâne pe loc, deși asupra ei acționează forțe mari. Forțele s-au <b>compensat</b>: rezultanta lor este zero.` },
     { t: "def", titlu: "Echilibrul forțelor", h: `<p>Forțele care acționează asupra unui corp se <b>echilibrează</b> (se compensează) atunci când rezultanta lor este zero: ${q("R")} = 0.</p><p>În acest caz corpul își păstrează starea: rămâne în <b>repaus</b> sau se mișcă <b>rectiliniu uniform</b> (viteza lui nu se schimbă nici ca valoare, nici ca direcție).</p>` },
-    { t: "fig", id: "echilibru", cap: "Corpuri în repaus: forțele care acționează asupra lor se echilibrează.",
+    { t: "fig", id: "echilibru", foto: "img/t23-repaus.webp", h: 668, cap: "Corpuri în repaus: forțele care acționează asupra lor se echilibrează. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 21, y: 32, t: `Forța de tensiune ${q("T")}`, d: "Cordonul întins trage lampa în sus.", k: ["T", "lampa"] },
-        { x: 30, y: 62, t: `Forța de greutate ${q("G")}`, d: "Pământul atrage lampa în jos. Lampa stă în repaus, deci T = G.", k: ["G1", "lampa"] },
-        { x: 82, y: 40, t: `Reacțiunea normală ${q("N")}`, d: "Masa apasă cartea în sus, perpendicular pe suprafața de contact.", k: ["N", "carte"] },
-        { x: 68, y: 70, t: `Forța de greutate ${q("G")}`, d: "Pământul atrage cartea în jos. Cartea e în repaus, deci N = G.", k: ["G2", "carte"] }
+        { x: 21, y: 40, t: `Forța de tensiune ${q("T")}`, d: "Cordonul întins trage lampa în sus.", k: ["T", "lampa"] },
+        { x: 21, y: 77, t: `Forța de greutate ${q("G")}`, d: "Pământul atrage lampa în jos. Lampa stă în repaus, deci T = G.", k: ["G1", "lampa"] },
+        { x: 71.5, y: 41, t: `Reacțiunea normală ${q("N")}`, d: "Masa apasă cartea în sus, perpendicular pe suprafața de contact.", k: ["N", "carte"] },
+        { x: 71.5, y: 76, t: `Forța de greutate ${q("G")}`, d: "Pământul atrage cartea în jos. Cartea e în repaus, deci N = G.", k: ["G2", "carte"] }
       ] },
     { t: "fbox", titlu: "condiției de echilibru (forțe coliniare)", f: `${q("R")} = 0`, q: ["R"],
       nota: "Suma forțelor orientate într-un sens este egală cu suma forțelor orientate în sens opus." },
@@ -236,13 +236,38 @@ T["2-3"] = {
       opt: ["Se mișcă spre prima echipă", "Rămâne în repaus", "Se mișcă spre a doua echipă"], c: 1,
       ex: "50&nbsp;N + 30&nbsp;N = 80&nbsp;N. Forțele se echilibrează (R = 0), deci frânghia rămâne în repaus.",
       indiciu: "Adună forțele echipei a doua și compară cu forța primei echipe." },
+    { t: "fig", id: "foto-franghie", foto: "img/t23-franghie.webp", alt: "Frânghia rămâne în repaus, fiindcă forțele se echilibrează.", cap: "Frânghia rămâne în repaus, fiindcă forțele se echilibrează. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 15.3, y: 42, t: "Prima echipă", d: "Trage spre stânga cu 80&nbsp;N.", k: ["f1"] },
+        { x: 76.8, y: 50, t: "Primul copil", d: "Trage spre dreapta cu 50&nbsp;N.", k: ["f2"] },
+        { x: 91.3, y: 47, t: "Al doilea copil", d: "Trage tot spre dreapta, cu 30&nbsp;N. Împreună, copiii trag cu 80&nbsp;N.", k: ["f3"] },
+        { x: 50, y: 73, t: "Panglica", d: "Arată mijlocul frânghiei. Ea stă pe loc: R = 80&nbsp;N − 80&nbsp;N = 0.", k: ["r"] }
+      ] },
     { t: "sim", nume: "forte" },
     { t: "p", h: "Echilibrul forțelor nu înseamnă neapărat repaus. Un automobil care merge pe o șosea dreaptă cu viteză constantă este și el în echilibru: forța de tracțiune a motorului este compensată de forțele de rezistență (frecarea și rezistența aerului). Dacă tracțiunea devine mai mare decât rezistența, automobilul merge tot mai repede; dacă devine mai mică, el încetinește." },
+    { t: "fig", id: "foto-auto", foto: "img/t23-auto.webp", alt: "Automobilul merge cu viteză constantă: tracțiunea și forțele de rezistență se echilibrează.", cap: "Automobilul merge cu viteză constantă: tracțiunea și forțele de rezistență se echilibrează. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 83, y: 74, t: "Forța de tracțiune", d: "Este orientată în sensul mișcării.", k: ["ft"] },
+        { x: 17, y: 74, t: "Forțele de rezistență", d: "Frecarea și rezistența aerului sunt orientate invers mișcării. Împreună sunt egale cu forța de tracțiune.", k: ["fr"] },
+        { x: 50, y: 14, t: "Viteza", d: "Rezultanta este zero, deci viteza <span class='mi'>𝓋</span> nu se schimbă.", k: ["v"] }
+      ] },
     { t: "stop", q: "Un parașutist coboară vertical cu viteză constantă. Ce se poate spune despre forțele care acționează asupra lui?",
       opt: ["Forța de greutate este mai mare decât rezistența aerului", "Forțele se echilibrează", "Asupra lui nu acționează nicio forță"], c: 1,
       ex: "Viteza constantă pe o dreaptă înseamnă echilibru: forța de greutate este compensată de forța de rezistență a aerului.",
       indiciu: "Viteza nu se schimbă. Ce spune definiția echilibrului?" },
+    { t: "fig", id: "foto-parasuta", foto: "img/t23-parasuta.webp", alt: "Parașutistul coboară cu viteză constantă, deci forțele se echilibrează.", cap: "Parașutistul coboară cu viteză constantă, deci forțele se echilibrează. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 41, y: 86, t: "Forța de greutate", d: "Pământul atrage parașutistul și parașuta în jos.", k: ["g"] },
+        { x: 41, y: 8, t: "Forța de rezistență a aerului", d: "Este orientată în sus, invers mișcării. Are același modul ca forța de greutate.", k: ["fr"] },
+        { x: 36, y: 58, t: "Viteza", d: "Parașutistul coboară, dar viteza <span class='mi'>𝓋</span> rămâne aceeași: corpul este în echilibru, deși se mișcă.", k: ["v"] }
+      ] },
     { t: "exp", titlu: "Experimentează", h: "Agață două dinamometre unul de altul și trage de ele în sensuri opuse, ținându-le nemișcate. Ce arată fiecare? Încearcă apoi cu trei dinamometre: două trase într-un sens și unul în sens opus. Verifică dacă suma indicațiilor dintr-un sens este egală cu indicația din sensul opus." },
+    { t: "fig", id: "foto-dinamometre", foto: "img/t23-dinamometre.webp", alt: "Două dinamometre agățate unul de altul și ținute nemișcate.", cap: "Două dinamometre agățate unul de altul și ținute nemișcate. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 24.5, y: 35, t: "Primul dinamometru", d: "Este tras spre stânga. Citește ce arată acul lui.", k: ["s"] },
+        { x: 75.5, y: 35, t: "Al doilea dinamometru", d: "Este tras spre dreapta. Compară indicația lui cu a primului.", k: ["d"] },
+        { x: 50, y: 62, t: "Cârligele", d: "Rămân în repaus, deci forțele se echilibrează: ambele dinamometre arată aceeași forță.", k: ["c"] }
+      ] },
     { t: "ext", titlu: "Pentru curioși", h: "Un corp poate fi în echilibru și sub acțiunea unor forțe care nu sunt coliniare: o lustră atârnată de trei lanțuri, un pod suspendat de cabluri. Și atunci rezultanta tuturor forțelor este zero, dar compunerea lor se învață mai târziu." },
     { t: "ret", titlu: "Reține", h: `<p>Forțele se echilibrează când rezultanta lor este zero: ${q("R")} = 0. Atunci corpul rămâne în repaus sau se mișcă rectiliniu uniform.</p><p>Dacă rezultanta nu este zero, viteza corpului se schimbă.</p>` },
     { t: "marimi", lista: ["R", "G", "T", "N"] },

@@ -369,16 +369,6 @@ const sol = (x1, x2, y) => { let h = `<line class="st1" x1="${x1}" y1="${y}" x2=
 /* 2.2 Compunerea forțelor coliniare, pas cu pas */
 
 /* 2.3 Echilibrul: forțele care se compensează */
-F.echilibru = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Lampa suspendată și cartea pe masă sunt în echilibru">${def("ec")}
-  ${tavan(70, 270, 30)}<line class="st2 dash ghost" x1="360" y1="20" x2="360" y2="290"/>
-  <g data-k="lampa"><line class="st1" x1="170" y1="30" x2="170" y2="120"/><path class="fl-y" d="M138 152 L202 152 L188 120 L152 120 Z"/><circle class="fl-c" cx="170" cy="160" r="8"/></g>
-  <g data-k="T">${fv("ec", "b", 170, 120, 170, 56)}<text class="tx it c4" x="160" y="70" text-anchor="end">T</text></g>
-  <g data-k="G1">${fv("ec", "r", 170, 140, 170, 204)}<text class="tx it c5" x="182" y="202">G</text></g>
-  <text class="tx" x="170" y="256" text-anchor="middle">T = G</text><text class="tx sm" x="170" y="282" text-anchor="middle">lampa în repaus</text>
-  <g data-k="carte"><rect class="fl-k" x="420" y="180" width="240" height="12" rx="3"/><line class="st1" x1="440" y1="192" x2="440" y2="236"/><line class="st1" x1="640" y1="192" x2="640" y2="236"/><rect class="fl-y" x="500" y="148" width="80" height="32" rx="3"/></g>
-  <g data-k="N">${fv("ec", "b", 540, 180, 540, 112)}<text class="tx it c4" x="552" y="124">N</text></g>
-  <g data-k="G2">${fv("ec", "r", 540, 164, 540, 232)}<text class="tx it c5" x="528" y="228" text-anchor="end">G</text></g>
-  <text class="tx" x="540" y="256" text-anchor="middle">N = G</text><text class="tx sm" x="540" y="282" text-anchor="middle">cartea în repaus</text></svg>`;
 
 /* 2.4 Forța de greutate, orientată spre centrul Pământului */
 F.greutate = () => {
@@ -889,6 +879,22 @@ F["foto-ceas"] = () => {
 F["foto-stadion"] = () => peste("fd", `<g data-k="tur">${sg("fd", "M670 588 H 898 A 212 212 0 0 0 1110 376")}${sg("fd", "M1110 376 A 212 212 0 0 0 898 164 H 670")}${sg("fd", "M670 164 H 440 A 212 212 0 0 0 228 376")}${sg("fd", "M228 376 A 212 212 0 0 0 440 588 H 670")}${et(670, 228, LB("1 tur = 400 m", "1 круг = 400 м", "1 lap = 400 m"))}</g>
   <g data-k="start"><path d="M898 574 V 646" stroke="#fff" stroke-width="8"/>${et(898, 556, LB("start", "старт", "start"))}<rect class="inel" x="872" y="566" width="52" height="88" rx="12"/></g><g data-k="trei" class="rasp">${et(670, 470, LB("d = 3 × 400 m = 1200 m", "d = 3 × 400 м = 1200 м", "d = 3 × 400 m = 1200 m"))}</g>`);
 F["foto-harta"] = () => peste("fh", `<g data-k="segment">${sg("fh", "M276 319 L 1064 431", "", "2")}</g><g data-k="a">${et(196, 246, "A")}<circle class="inel" cx="252" cy="296" r="38"/></g><g data-k="b">${et(1166, 350, "B")}<circle class="inel" cx="1090" cy="414" r="40"/></g><g data-k="drum"><path class="inel" d="M264 292 C 420 250 420 330 540 290 S 700 380 800 366 S 900 450 1000 440"/></g><g data-k="rigla"><path class="inel" d="M450 566 L 1026 500 L 1042 582 L 464 648 Z"/></g>`);
+
+/* 2.3 Echilibrul: forțele care se compensează au săgeți de aceeași lungime */
+const niu = () => LB("N", "Н", "N"), fi = (n) => `F<tspan dy="8" font-size="70%">${n}</tspan><tspan dy="-8">`, VM = "<tspan class='mi'>𝓋</tspan>";
+F.echilibru = () => peste("fec", `<g data-k="lampa"></g><g data-k="carte"></g>
+  <g data-k="T">${sg("fec", "M334 338 V 208")}${et(362, 230, "T", "start")}</g><g data-k="G1">${sg("fec", "M334 430 V 560", "c5")}${et(362, 556, "G", "start")}</g><circle cx="334" cy="338" r="6" fill="#fff"/><circle cx="334" cy="430" r="7" fill="#fff"/>
+  <g data-k="N">${sg("fec", "M1003 356 V 226")}${et(1031, 248, "N", "start")}</g><g data-k="G2">${sg("fec", "M1015 336 V 466", "c5")}${et(1043, 470, "G", "start")}</g><circle cx="1003" cy="356" r="6" fill="#fff"/><circle cx="1015" cy="336" r="6" fill="#fff"/>
+  ${et(334, 640, "T = G")}${et(1009, 640, "N = G")}`, 668);
+F["foto-franghie"] = () => peste("ffr", `<path d="M672 105 V 350" stroke="#fff" stroke-width="3" stroke-dasharray="8 8"/>
+  <g data-k="f1">${sg("ffr", "M668 135 h -240", "c5")}${et(548, 112, `80 ${niu()}`)}</g><g data-k="f2">${sg("ffr", "M676 135 h 148")}${et(748, 112, `50 ${niu()}`)}</g><g data-k="f3">${sg("ffr", "M828 135 h 88")}${et(932, 147, `30 ${niu()}`, "start")}</g>
+  <g data-k="r">${et(672, 500, "R = 0")}<circle class="inel" cx="672" cy="400" r="66"/></g>`);
+F["foto-auto"] = () => peste("fau", `<g data-k="ft">${sg("fau", "M1034 470 h 190", "c5")}${et(1042, 440, LB("tracțiune", "тяга", "driving force"), "start")}</g><g data-k="fr">${sg("fau", "M310 470 h -190")}${et(205, 440, LB("rezistență", "сопротивление", "resistance"))}</g>
+  <g data-k="v">${sg("fau", "M560 230 h 224", "c6")}${et(672, 196, `${VM} = const.`)}</g>`);
+F["foto-parasuta"] = () => peste("fpa", `<g data-k="g">${sg("fpa", "M672 612 v 124", "c5")}${et(706, 736, LB("greutatea", "сила тяжести", "force of gravity"), "start")}</g><g data-k="fr">${sg("fpa", "M672 160 v -124")}${et(706, 60, LB("rezistența aerului", "сопротивление воздуха", "air resistance"), "start")}</g>
+  <g data-k="v">${sg("fpa", "M420 360 v 150", "c6")}${et(396, 450, `${VM} = const.`, "end")}</g>`);
+F["foto-dinamometre"] = () => peste("fdi", `<g data-k="s">${sg("fdi", "M560 500 H 330", "c5")}${et(445, 550, `${fi(1)}</tspan>`)}<rect class="inel" x="208" y="334" width="386" height="92" rx="18"/></g><g data-k="d">${sg("fdi", "M784 500 H 1014")}${et(899, 550, `${fi(2)}</tspan>`)}<rect class="inel" x="750" y="334" width="386" height="92" rx="18"/></g>
+  <g data-k="c"><circle class="inel" cx="672" cy="380" r="56"/><g class="urma">${et(672, 300, "F<tspan dy='8' font-size='70%'>1</tspan><tspan dy='-8'> = F</tspan><tspan dy='8' font-size='70%'>2</tspan>")}</g></g>`);
 
 /* 2.2 Forța ca vector: săgețile sunt desenate la scară peste fotografii */
 F.punct = () => peste("fpu", `<g data-k="jos">${sg("fpu", "M243 520 H 400")}${et(420, 532, "F", "start")}<circle cx="243" cy="520" r="8" fill="#38d3ff" stroke="#fff" stroke-width="3"/>${sg("fpu", "M452 600 H 560", "c6")}${et(506, 580, LB("alunecă", "скользит", "slides"))}</g>

@@ -72,6 +72,34 @@ function tragere(P, fn) {
   const gata = () => { if (!activ) return; activ = false; c.classList.remove("tras"); fn.lasa(); };
   c.addEventListener("pointerup", gata); c.addEventListener("pointercancel", gata);
 }
+/* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
+const FOTO = {
+  pajiste: "img/s-pajiste.webp", sosea: "img/s-sosea.webp", camp: "img/s-camp.webp", sina: "img/s-sina.webp",
+  scoala: "img/s-scoala.webp", casa: "img/s-casa.webp", fantana: "img/s-fantana.webp", copacSus: "img/s-copac-sus.webp", pod: "img/s-pod.webp",
+  autobuz: "img/s-autobuz.webp", elev: "img/s-elev.webp", tei: "img/s-tei.webp", autoSus: "img/s-auto-sus.webp",
+  pieton: "img/s-pieton.webp", bicicleta: "img/s-bicicleta.webp", auto: "img/s-auto.webp", locomotiva: "img/s-locomotiva.webp"
+};
+const _foto = {};
+function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
+/* Obiect decupat, cu centrul în (cx, cy), lățimea w și rotit cu unghiul u */
+function obiect(x, k, cx, cy, w, u = 0, umbra = 0) {
+  const i = foto(k); if (!i) return; const h = w * i.naturalHeight / i.naturalWidth;
+  x.save(); x.translate(cx, cy); x.rotate(u); if (umbra) { x.shadowColor = "rgba(8,20,10,.65)"; x.shadowBlur = umbra * DPR; } x.drawImage(i, -w / 2, -h / 2, w, h); x.restore();
+}
+/* Obiect văzut din lateral: xf = partea din față (dreapta), y = nivelul solului */
+function lateral(x, k, xf, y, w) { const i = foto(k); if (!i) return; const h = w * i.naturalHeight / i.naturalWidth; x.drawImage(i, xf - w, y - h, w, h); }
+/* Roata care se învârte: porțiunea rotundă (cx, cy, r) din imagine se desenează rotită */
+function roata(x, k, xf, y, w, cx, cy, r, u) {
+  const i = foto(k); if (!i) return; const s = w / i.naturalWidth, X = xf - w + cx * s, Y = y - i.naturalHeight * s + cy * s;
+  x.save(); x.beginPath(); x.arc(X, Y, r * s, 0, PI2); x.clip(); x.translate(X, Y); x.rotate(u); x.drawImage(i, cx - r, cy - r, 2 * r, 2 * r, -r * s, -r * s, 2 * r * s, 2 * r * s); x.restore();
+}
+/* Text cu contur închis, ușor de citit pe fotografie */
+function textF(x, s, px, py, culoare = "#fff", al = "left", font = "700 14px Inter, system-ui, sans-serif") {
+  if (window.I18N) s = window.I18N.t(s);          // și conturul se scrie în limba paginii
+  x.save(); x.font = font; x.textAlign = al; x.lineJoin = "round"; x.lineWidth = 4; x.strokeStyle = "rgba(5,14,40,.85)"; x.strokeText(s, px, py); x.fillStyle = culoare; x.fillText(s, px, py); x.restore();
+}
+/* Linie cu contur închis */
+function linieF(x, x1, y1, x2, y2, col, g = 3, pct = false) { linie(x, x1, y1, x2, y2, "rgba(5,14,40,.6)", g + 2.5, pct); linie(x, x1, y1, x2, y2, col, g, pct); }
 function indemn(box, t) { const p = document.createElement("p"); p.className = "indemn"; p.textContent = t; box.querySelector("h4").after(p); }
 
 
@@ -1236,12 +1264,12 @@ S.plan = (el) => {
 S.azimut = (el) => {
   const C = culori(), box = cutie(el, "Simulare: azimutul și distanța");
   indemn(box, "Corpul de referință este școala. Alege orientarea (azimutul, măsurat de la nord în sensul acelor de ceasornic) și distanța, ca să ajungi la fântână, la copac, la casă și la pod.");
-  const P = panza(box, 640, 320, "Harta din jurul școlii cu busola și obiectele de găsit");
+  const P = panza(box, 640, 360, "Harta din jurul școlii cu busola și obiectele de găsit");
   const ctl = controale(box, `<label>Azimutul <input type="range" data-k="a" min="0" max="355" step="5" value="0"> <span data-k="av">0°</span></label>
     <label>Distanța <input type="range" data-k="d" min="0" max="160" step="10" value="0"> <span data-k="dv">0 m</span></label>`);
   const r = afisaj(box, [["A", "Orientarea (azimutul)"], ["d", "Distanța de la școală"], ["g", "Ai ajuns la"], ["n", "Obiecte găsite"]]);
-  const O = [320, 168], K = 0.9;   // 1 m pe hartă = 0,9 px
-  const OB = [["fântâna", 60, 120, "#5aa8ff"], ["copacul", 200, 80, "#5fe39a"], ["casa", 300, 140, "#ff9a4d"], ["podul", 140, 160, "#d6b25e"]];
+  const O = [320, 186], K = 1.1;   // 1 m pe hartă = 1,1 px; clădirile sunt desenate mărite
+  const OB = [["fântâna", 60, 120, "fantana", 28, 0], ["copacul", 200, 80, "copacSus", 50, 0], ["casa", 300, 140, "casa", 42, 0], ["podul", 130, 160, "pod", 44, 0.86]];   // nume, azimut, distanță, imagine, lățime, rotire;
   const gasit = new Set();
   let A = 0, D = 0;
   const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
@@ -1249,16 +1277,17 @@ S.azimut = (el) => {
   q("d").oninput = (e) => { D = +e.target.value; q("dv").textContent = D + " m"; };
   const poz = (az, d) => [O[0] + d * K * Math.sin(az * Math.PI / 180), O[1] - d * K * Math.cos(az * Math.PI / 180)];
   return bucla(P.c, () => {
-    const x = P.x; x.clearRect(0, 0, 640, 320);
-    [40, 80, 120, 160].forEach((d) => { x.strokeStyle = C.line; x.lineWidth = 1; x.setLineDash([4, 6]); x.beginPath(); x.arc(O[0], O[1], d * K, 0, PI2); x.stroke(); x.setLineDash([]); });
-    linie(x, O[0], O[1] - 160 * K - 6, O[0], O[1], C.muted, 1, true); text(x, document.documentElement.lang === "ru" ? "С" : "N", O[0], O[1] - 160 * K - 10, C.ink, "center", "700 15px Inter, sans-serif");
-    text(x, "100 m", O[0] + 100 * K * 0.71 + 4, O[1] + 100 * K * 0.71 + 12, C.muted);
-    OB.forEach(([n, az, d, col]) => { const [px, py] = poz(az, d); disc(x, px, py, 9, col); text(x, n, px, py - 14, gasit.has(n) ? C.ok : C.ink, "center"); });
-    cutieR(x, O[0] - 16, O[1] - 12, 32, 24, 4, C.muted, null); text(x, "școala", O[0], O[1] + 28, C.ink, "center");
+    const x = P.x, bg = foto("pajiste"); x.clearRect(0, 0, 640, 360);
+    if (bg) x.drawImage(bg, 0, 0, 640, 360);
+    [40, 80, 120, 160].forEach((d) => { x.strokeStyle = "rgba(255,255,255,.5)"; x.lineWidth = 1.2; x.setLineDash([4, 6]); x.beginPath(); x.arc(O[0], O[1], d * K, 0, PI2); x.stroke(); x.setLineDash([]); textF(x, d + " m", O[0] - d * K, O[1] + 4, "#fff", "center", "700 11px Inter, sans-serif"); });
+    linieF(x, O[0], O[1], O[0], 12, "#fff", 1.5, true); textF(x, document.documentElement.lang === "ru" ? "С" : "N", O[0] + 12, 20, "#fff", "left", "800 17px Inter, sans-serif");
+    OB.forEach(([n, az, d, im, w, u]) => { const [px, py] = poz(az, d); obiect(x, im, px, py, w, u, 7); });
+    obiect(x, "scoala", O[0], O[1], 62, 0, 7); textF(x, "școala", O[0], O[1] + 36, "#fff", "center");
+    OB.forEach(([n, az, d, im, w]) => { const [px, py] = poz(az, d), g = gasit.has(n); if (g) { x.strokeStyle = C.ok; x.lineWidth = 3; x.beginPath(); x.arc(px, py, w * 0.62, 0, PI2); x.stroke(); } textF(x, n, px, n === "copacul" ? py + w * 0.62 + 16 : py - w * 0.62 - 6, g ? C.ok : "#fff", "center"); });
     const [tx, ty] = poz(A, D);
-    if (A > 0) { x.strokeStyle = C.sky; x.lineWidth = 2; x.beginPath(); x.arc(O[0], O[1], 30, -Math.PI / 2, -Math.PI / 2 + A * Math.PI / 180); x.stroke(); }
-    if (D > 0) sageata(x, O[0], O[1], tx, ty, C.acc, 4);
-    disc(x, tx, ty, 5, C.acc);
+    if (A > 0) { [["rgba(5,14,40,.6)", 5.5], [C.sky, 3]].forEach(([c, g]) => { x.strokeStyle = c; x.lineWidth = g; x.beginPath(); x.arc(O[0], O[1], 46, -Math.PI / 2, -Math.PI / 2 + A * Math.PI / 180); x.stroke(); }); }
+    if (D > 0) { linie(x, O[0], O[1], tx, ty, "rgba(5,14,40,.55)", 7); sageata(x, O[0], O[1], tx, ty, C.acc, 4); }
+    disc(x, tx, ty, 6, "#fff"); disc(x, tx, ty, 4.5, C.acc);
     const atins = OB.find(([n, az, d]) => { const [px, py] = poz(az, d); return Math.hypot(px - tx, py - ty) < 8; });
     if (atins) gasit.add(atins[0]);
     r.A.textContent = A + "°"; r.d.textContent = D + " m"; r.g.textContent = atins ? atins[0] : "—"; r.n.textContent = gasit.size + " din 4";
@@ -1269,11 +1298,11 @@ S.azimut = (el) => {
 S.relativ = (el) => {
   const C = culori(), box = cutie(el, "Simulare: corpul de referință");
   indemn(box, "Alege corpul de referință și urmărește pasagerul. Față de copac el se mișcă, iar față de autobuz stă în repaus, dacă nu merge prin autobuz.");
-  const P = panza(box, 640, 240, "Un autobuz cu un pasager trece pe lângă copaci");
+  const P = panza(box, 640, 274, "Un autobuz cu un pasager trece pe lângă copaci");
   const ctl = controale(box, `<label>Corpul de referință <select data-k="ref"><option value="c">copacul</option><option value="a">autobuzul</option></select></label>
     <label><input type="checkbox" data-k="m"> Pasagerul merge prin autobuz</label><button class="btn" data-k="p">Pornește</button><button class="btn alt" data-k="r">Reia</button>`);
   const r = afisaj(box, [["t", "Timpul"], ["c", "Distanța pasagerului până la copac"], ["a", "Distanța pasagerului până la șofer"], ["s", "Starea pasagerului față de corpul de referință"]]);
-  const V = 10, VP = 1, PX = 8, BUS = 180;   // autobuzul: 10 m/s; pasagerul: 1 m/s prin autobuz; 8 px = 1 m
+  const V = 5, VP = 1, PX = 17, LB = 12, SF = 10.4, SOL = 228;   // autobuzul: 5 m/s și 12 m lungime; pasagerul: 1 m/s; șoferul e la 10,4 m de spatele autobuzului; 17 px = 1 m
   let ref = "c", merge = false, mers = false, t = 0;
   const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
   const reia = () => { t = 0; merge = false; };
@@ -1282,23 +1311,29 @@ S.relativ = (el) => {
   q("p").onclick = () => { merge = !merge; };
   q("r").onclick = reia;
   return bucla(P.c, (dt) => {
-    if (merge) { t += dt; if (t >= 6) { t = 6; merge = false; } }
-    const xb = 2 + V * t, xp = 1 + (mers ? VP * t : 0);   // în m: botul autobuzului e la xb + 22,5 m, pasagerul la xp de spatele lui
-    const cam = ref === "c" ? 0 : xb - 8;                  // fereastra în care desenăm se leagă de corpul de referință
-    const X = (m) => 40 + (m - cam) * PX;
-    const x = P.x; x.clearRect(0, 0, 640, 240);
-    podea(x, C, 0, 640, 200);
-    for (let k = -2; k < 12; k++) { const cx = X(k * 20); if (cx < -30 || cx > 670) continue; x.fillStyle = BRUN2; x.fillRect(cx - 4, 160, 8, 40); disc(x, cx, 150, 20, k === 0 ? "#5fe39a" : "rgba(95,227,154,.45)"); }
-    const bx = X(xb);
-    cutieR(x, bx, 130, BUS, 58, 10, "#5aa8ff", null);
-    for (let i = 0; i < 4; i++) cutieR(x, bx + 12 + i * 42, 140, 32, 24, 4, "rgba(255,255,255,.75)", null);
-    disc(x, bx + 30, 192, 11, C.ink); disc(x, bx + 150, 192, 11, C.ink);
-    disc(x, bx + BUS - 14, 150, 7, C.muted);   // șoferul
-    const px = X(xb + xp);
-    disc(x, px, 148, 8, C.acc); cutieR(x, px - 7, 156, 14, 14, 3, C.acc, null);
-    const dc = xb + xp, da = BUS / PX - 1.75 - xp;
-    linie(x, X(0), 222, px, 222, C.sky, 2, true); text(x, fmt(dc, 1) + " m", (X(0) + px) / 2, 236, C.sky, "center");
-    text(x, ref === "c" ? "corpul de referință: copacul" : "corpul de referință: autobuzul", 10, 22, C.ink);
+    if (merge) { t += dt; if (t >= 4) { t = 4; merge = false; } }
+    const xb = 1 + V * t, xp = 2 + (mers ? VP * t : 0);   // în m: spatele autobuzului e la xb de copac, pasagerul la xp de spatele autobuzului
+    const cam = ref === "c" ? 0 : xb - 12;                  // fereastra în care desenăm se leagă de corpul de referință
+    const X = (m) => 40 + (m - cam) * PX, x = P.x, bg = foto("sosea"); x.clearRect(0, 0, 640, 274);
+    /* fundalul: dealurile (departe) trec mai încet decât drumul; imaginea se repetă în oglindă, ca să nu se vadă îmbinarea */
+    if (bg) [[0, 467, 0.12], [467, 173, 1]].forEach(([sy, sh, k]) => {
+      const dep = cam * PX * k, i0 = Math.floor(dep / 640);
+      for (let i = i0; i <= i0 + 1; i++) { x.save(); x.translate(i * 640 - dep, 0); if (i & 1) { x.translate(640, 0); x.scale(-1, 1); } x.drawImage(bg, 0, sy, 1493, sh, 0, sy * 274 / 640, 640.6, sh * 274 / 640 + 0.6); x.restore(); }
+    });
+    for (let k = -3; k < 8; k++) { const cx = X(k * 20); if (cx < -60 || cx > 700) continue; x.save(); x.globalAlpha = k === 0 ? 1 : 0.8; lateral(x, "tei", cx + 58, 206, 118); x.restore(); }
+    const cop = X(0); if (cop > -60 && cop < 700) textF(x, "copacul", Math.max(34, cop), 60, C.ok, "center");
+    const bw = LB * PX * 1234 / 1192, fata = X(xb + LB) + LB * PX * 42 / 1192, px = X(xb + xp);
+    x.save(); x.fillStyle = "rgba(5,10,20,.35)"; x.beginPath(); x.ellipse(X(xb + LB / 2), SOL - 1, LB * PX / 2, 4, 0, 0, PI2); x.fill(); x.restore();
+    lateral(x, "elev", px + 9, SOL - 6, 18);                       // pasagerul se vede prin geamuri
+    lateral(x, "autobuz", fata, SOL, bw);
+    [361, 921].forEach((cx) => roata(x, "autobuz", fata, SOL, bw, cx, 272, 50, V * t / 0.5));
+    const ys = SOL - bw * 327 / 1234 - 6;                              // semnul de deasupra pasagerului
+    x.fillStyle = C.acc; x.strokeStyle = "rgba(5,14,40,.8)"; x.lineWidth = 2; x.beginPath(); x.moveTo(px - 7, ys - 10); x.lineTo(px + 7, ys - 10); x.lineTo(px, ys); x.closePath(); x.stroke(); x.fill();
+    textF(x, "pasagerul", px, ys - 16, C.acc, "center");
+    const dc = xb + xp, da = SF - xp;
+    linieF(x, X(0), 246, px, 246, C.sky, 2.5); linieF(x, X(0), 208, X(0), 252, C.sky, 1.5, true); linieF(x, px, SOL + 2, px, 252, C.sky, 1.5, true);
+    textF(x, fmt(dc, 1) + " m", Math.max(34, Math.min(606, (Math.max(0, X(0)) + px) / 2)), 266, C.sky, "center");
+    textF(x, ref === "c" ? "corpul de referință: copacul" : "corpul de referință: autobuzul", 12, 24, "#fff");
     r.t.textContent = fmt(t, 1) + " s"; r.c.textContent = fmt(dc, 1) + " m"; r.a.textContent = fmt(da, 1) + " m";
     r.s.textContent = t === 0 ? "—" : (ref === "c" ? "mișcare" : (mers ? "mișcare" : "repaus"));
   });
@@ -1308,13 +1343,14 @@ S.relativ = (el) => {
 S.uniform = (el) => {
   const C = culori(), box = cutie(el, "Simulare: viteza");
   indemn(box, "Alege două mobile și apasă „Pornește”. La fiecare secundă rămâne pe drum câte un semn. Compară distanțele dintre semne și vitezele.");
-  const P = panza(box, 640, 240, "Două mobile pe două benzi lasă câte un semn în fiecare secundă");
+  const P = panza(box, 640, 268, "Două mobile pe două benzi lasă câte un semn în fiecare secundă");
   const OP = [["p", "pietonul (1,5 m/s)"], ["b", "biciclistul (5 m/s)"], ["a", "automobilul (12 m/s)"], ["t", "trenul care pleacă din gară"]];
   const sel = (k, v) => `<select data-k="${k}">${OP.map(([a, b]) => `<option value="${a}"${a === v ? " selected" : ""}>${b}</option>`).join("")}</select>`;
   const ctl = controale(box, `<label>Banda 1 ${sel("m1", "b")}</label><label>Banda 2 ${sel("m2", "t")}</label><button class="btn" data-k="p">Pornește</button>`);
   const r = afisaj(box, [["t", "Timpul t"], ["d1", "Distanța d, banda 1"], ["v1", "d : t, banda 1"], ["d2", "Distanța d, banda 2"], ["v2", "d : t, banda 2"]]);
   const DIST = { p: (t) => 1.5 * t, b: (t) => 5 * t, a: (t) => 12 * t, t: (t) => 0.6 * t * t }, COL = { p: "#d6b25e", b: "#5fe39a", a: "#5aa8ff", t: "#ff9a4d" };
-  const M = ["b", "t"], PX = 4.8, X0 = 30;   // 4,8 px = 1 m; banda are 120 m
+  const M = ["b", "t"], PX = 4.3, X0 = 100;   // 4,3 px = 1 m; banda are 120 m; poziția se citește la partea din față a mobilului
+  const IM = { p: ["pieton", 20], b: ["bicicleta", 40], a: ["auto", 64], t: ["locomotiva", 94] };   // mobilele sunt desenate mărite
   let t = 0, merge = false;
   const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
   q("m1").onchange = (e) => { M[0] = e.target.value; t = 0; merge = false; };
@@ -1323,18 +1359,22 @@ S.uniform = (el) => {
   const tmax = () => Math.min(10, ...M.map((m) => { let k = 0; while (k < 10 && DIST[m](k + 0.05) <= 120) k += 0.05; return k; }));
   return bucla(P.c, (dt) => {
     if (merge) { t += dt; const tm = tmax(); if (t >= tm) { t = tm; merge = false; } }
-    const x = P.x; x.clearRect(0, 0, 640, 240);
+    const x = P.x, bg = foto("sosea"), si = foto("sina"); x.clearRect(0, 0, 640, 268);
     [0, 1].forEach((i) => {
-      const y = 70 + i * 100, m = M[i], f = DIST[m];
-      cutieR(x, X0 - 6, y - 22, 120 * PX + 12, 44, 8, "rgba(232,240,255,.07)", C.line);
-      for (let s = 1; s <= Math.floor(t + 1e-6); s++) { const sx = X0 + f(s) * PX; disc(x, sx, y + 14, 4, COL[m]); text(x, s + " s", sx, y + 34, C.muted, "center", "600 11px Inter, sans-serif"); }
-      const mx = X0 + f(t) * PX;
-      cutieR(x, mx - 14, y - 14, 28, 20, 5, COL[m], null);
-      text(x, (i + 1) + "", 10, y + 5, C.ink);
-      const d = f(t);
+      const y0 = i * 122, m = M[i], f = DIST[m], S0 = y0 + 84;            // S0: nivelul solului pe banda i
+      if (bg) {
+        x.drawImage(bg, 0, 320, 1493, 280, 0, y0, 640, 120);
+        if (m === "t") { x.drawImage(bg, 0, 553, 1493, 30, 0, y0 + 74, 640, 24); if (si) x.drawImage(si, 0, y0 + 83, 640, 5); }   // pentru tren: pietriș și șină
+      }
+      const mx = X0 + f(t) * PX, d = f(t);
+      let ult = -99;
+      for (let s = 0; s <= Math.floor(t + 1e-6); s++) { const sx = X0 + f(s) * PX; linieF(x, sx, S0 + 5, sx, S0 + 16, COL[m], 3); if (s && sx - ult >= 24) { textF(x, s + " s", sx, S0 + 31, "#fff", "center", "700 11px Inter, sans-serif"); ult = sx; } }
+      const [im, w] = IM[m]; lateral(x, im, mx, S0 + (m === "t" ? 1 : 3), w);
+      if (m === "a") [59, 345].forEach((cx) => roata(x, "auto", mx, S0 + 3, w, cx, 160, 31, d / 1.6));
+      disc(x, 20, y0 + 20, 12, COL[m]); text(x, String(i + 1), 20, y0 + 25, "#0a1328", "center", "800 14px Inter, sans-serif");
       r["d" + (i + 1)].textContent = fmt(d, 1) + " m"; r["v" + (i + 1)].textContent = t > 0.05 ? fmt(d / t, 1) + " m/s" : "—";
     });
-    for (let k = 0; k <= 120; k += 20) text(x, k + " m", X0 + k * PX, 228, C.muted, "center", "600 11px Inter, sans-serif");
+    for (let k = 0; k <= 120; k += 20) { linie(x, X0 + k * PX, 244, X0 + k * PX, 250, C.muted, 2); text(x, k + " m", X0 + k * PX, 263, C.ink, "center", "600 11.5px Inter, sans-serif"); }
     r.t.textContent = fmt(t, 1) + " s";
   });
 };
@@ -1343,12 +1383,12 @@ S.uniform = (el) => {
 S.grafic = (el) => {
   const C = culori(), box = cutie(el, "Simulare: graficul distanței");
   indemn(box, "Alege viteza mobilului și apasă „Pornește”. Graficul se desenează pe măsură ce mobilul se mișcă. Apoi trage linia punctată pe grafic ca să citești distanța la orice moment.");
-  const P = panza(box, 640, 340, "Un mobil pe drum și graficul distanței parcurse în funcție de timp");
+  const P = panza(box, 640, 392, "Un mobil pe drum și graficul distanței parcurse în funcție de timp");
   const ctl = controale(box, `<label>Viteza mobilului 1 <select data-k="v"><option value="2">2 m/s</option><option value="4">4 m/s</option><option value="5" selected>5 m/s</option><option value="6">6 m/s</option></select></label>
     <label>Mobilul 2 <select data-k="m2"><option value="0">nu este</option><option value="1">aceeași viteză, pornește după 4 s</option><option value="2">viteza 3 m/s, pornește odată cu primul</option></select></label>
     <button class="btn" data-k="p">Pornește</button>`);
   const r = afisaj(box, [["t", "Timpul t"], ["d1", "Distanța mobilului 1"], ["d2", "Distanța mobilului 2"], ["c", "Citire pe grafic"]]);
-  const O = [70, 300], KX = 52, KY = 3.5, TM = 10;   // 1 s = 52 px; 1 m = 3,5 px
+  const O = [70, 352], KX = 52, KY = 3.5, TM = 10;   // 1 s = 52 px; 1 m = 3,5 px
   let v = 5, m2 = 0, t = 0, merge = false, tc = -1;
   const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
   q("v").onchange = (e) => { v = +e.target.value; t = 0; merge = false; tc = -1; };
@@ -1356,16 +1396,17 @@ S.grafic = (el) => {
   q("p").onclick = () => { t = 0; merge = true; tc = -1; };
   const d1 = (s) => v * s, d2 = (s) => m2 === 1 ? Math.max(0, v * (s - 4)) : m2 === 2 ? 3 * s : null;
   const X = (s) => O[0] + s * KX, Y = (d) => O[1] - d * KY;
-  tragere(P, { start: (px, py) => py > 80 && px > O[0] && px < X(TM) + 10, muta: (px) => { tc = Math.max(0, Math.min(t, Math.round((px - O[0]) / KX * 2) / 2)); }, lasa: () => {} });
+  tragere(P, { start: (px, py) => py > 125 && px > O[0] && px < X(TM) + 10, muta: (px) => { tc = Math.max(0, Math.min(t, Math.round((px - O[0]) / KX * 2) / 2)); }, lasa: () => {} });
   return bucla(P.c, (dt) => {
     if (merge) { t += dt; if (t >= TM) { t = TM; merge = false; } }
-    const x = P.x; x.clearRect(0, 0, 640, 340);
-    linie(x, 20, 40, 620, 40, C.muted, 2);
-    const s1 = Math.min(1, d1(t) / 60);
-    cutieR(x, 20 + s1 * 580 - 12, 26, 24, 14, 4, C.acc, null); text(x, "1", 20 + s1 * 580, 22, C.acc, "center");
-    if (m2) { const s2 = Math.min(1, d2(t) / 60); cutieR(x, 20 + s2 * 580 - 12, 46, 24, 14, 4, C.sky, null); text(x, "2", 20 + s2 * 580, 74, C.sky, "center"); }
+    const x = P.x; x.clearRect(0, 0, 640, 392);
+    const bg = foto("sosea"), XD = (d) => 60 + Math.min(60, d) * 9;          // drumul de sus: 9 px = 1 m
+    if (bg) x.drawImage(bg, 0, 330, 1493, 252, 0, 0, 640, 108);
+    if (m2) { lateral(x, "bicicleta", XD(d2(t)), 74, 42); textF(x, "2", Math.max(9, XD(d2(t)) - 52), 70, C.sky, "center", "800 15px Inter, sans-serif"); }
+    lateral(x, "bicicleta", XD(d1(t)), 90, 44); textF(x, "1", Math.max(9, XD(d1(t)) - 54), 86, C.acc, "center", "800 15px Inter, sans-serif");
+    for (let d = 0; d <= 60; d += 10) { linieF(x, XD(d), 92, XD(d), 97, "#fff", 2); textF(x, d + " m", XD(d), 108, "#fff", "center", "700 10.5px Inter, sans-serif"); }
     linie(x, O[0], O[1], X(TM) + 20, O[1], C.ink, 2); linie(x, O[0], O[1], O[0], Y(60) - 12, C.ink, 2);
-    text(x, "t, s", X(TM) + 18, O[1] + 30, C.ink, "right"); text(x, "d, m", O[0] + 8, Y(60) - 2, C.ink);
+    text(x, "t, s", X(TM) + 34, O[1] - 8, C.ink, "right"); text(x, "d, m", O[0] + 8, Y(60) - 2, C.ink);
     for (let s = 0; s <= TM; s += 2) { linie(x, X(s), O[1], X(s), O[1] + 5, C.ink, 1); text(x, String(s), X(s), O[1] + 18, C.muted, "center"); }
     for (let d = 10; d <= 60; d += 10) { linie(x, O[0] - 5, Y(d), O[0], Y(d), C.ink, 1); text(x, String(d), O[0] - 8, Y(d) + 4, C.muted, "right"); linie(x, O[0], Y(d), X(TM), Y(d), C.line, 1); }
     const urma = (f, col) => { x.save(); x.strokeStyle = col; x.lineWidth = 3; x.beginPath(); for (let s = 0; s <= t + 1e-9; s += 0.05) { const d = Math.min(60, f(s)); s ? x.lineTo(X(s), Y(d)) : x.moveTo(X(s), Y(d)); } x.stroke(); x.restore(); };
@@ -1383,10 +1424,10 @@ S.grafic = (el) => {
 S.traiectorie = (el) => {
   const C = culori(), box = cutie(el, "Simulare: traiectoria și drumul parcurs");
   indemn(box, "Alege traiectoria pe care mobilul pleacă din punctul A și apasă „Pornește”. Compară drumul parcurs cu distanța în linie dreaptă de la mobil până la punctul A.");
-  const P = panza(box, 640, 310, "Un mobil pleacă din punctul A pe traiectoria aleasă și lasă o urmă");
+  const P = panza(box, 640, 360, "Un mobil pleacă din punctul A pe traiectoria aleasă și lasă o urmă");
   const ctl = controale(box, `<label>Traiectoria <select data-k="r"><option value="d">pe drumul drept, de la A la B</option><option value="c">pe drumul cotit, de la A la B</option><option value="s">pe semicerc, de la A la B</option><option value="o">un tur pe pista circulară</option></select></label><button class="btn" data-k="p">Pornește</button>`);
   const r = afisaj(box, [["f", "Forma traiectoriei"], ["d", "Drumul parcurs"], ["s", "Distanța în linie dreaptă până la A"]]);
-  const K = 0.9, A = [185, 155], R = 150;                  // 0,9 px = 1 m; AB = 300 m
+  const K = 0.9, A = [185, 178], R = 150;                  // 0,9 px = 1 m; AB = 300 m
   const px = ([mx, my]) => [A[0] + mx * K, A[1] - my * K];
   const DR = {
     d: { L: 300, f: "rectilinie", p: (s) => [s, 0] },
@@ -1401,21 +1442,24 @@ S.traiectorie = (el) => {
   return bucla(P.c, (dt) => {
     const D = DR[ru];
     if (merge) { s += dt * D.L / 5; if (s >= D.L) { s = D.L; merge = false; } }   // fiecare traseu durează 5 s
-    const x = P.x; x.clearRect(0, 0, 640, 310);
-    // traseul întreg, punctat
-    x.save(); x.setLineDash([5, 6]); x.strokeStyle = C.muted; x.lineWidth = 1.5; x.beginPath();
-    for (let u = 0; u <= D.L + 1e-6; u += 2) { const [a, b] = px(D.p(Math.min(u, D.L))); u ? x.lineTo(a, b) : x.moveTo(a, b); } x.stroke(); x.restore();
+    const x = P.x, bg = foto("camp"); x.clearRect(0, 0, 640, 360);
+    if (bg) x.drawImage(bg, 165, 120, 1010, 568, 0, 0, 640, 360);
+    // drumul ales: asfalt, margini albe și linie întreruptă la mijloc
+    x.save(); x.lineJoin = "round"; x.lineCap = "round"; x.beginPath();
+    for (let u = 0; u <= D.L + 1e-6; u += 2) { const [a, b] = px(D.p(Math.min(u, D.L))); u ? x.lineTo(a, b) : x.moveTo(a, b); }
+    [["rgba(70,60,35,.55)", 32], ["#e9ecef", 26], ["#55595f", 23]].forEach(([c, g]) => { x.strokeStyle = c; x.lineWidth = g; x.stroke(); });
+    x.lineCap = "butt"; x.setLineDash([9, 8]); x.strokeStyle = "rgba(255,255,255,.85)"; x.lineWidth = 1.6; x.stroke(); x.restore();
     // segmentul AB, pentru comparație
-    linie(x, A[0], A[1], A[0] + 300 * K, A[1], C.line, 1);
+    if (ru !== "d") linie(x, A[0], A[1], A[0] + 300 * K, A[1], "rgba(255,255,255,.55)", 1.5, true);
     // urma lăsată
     x.save(); x.strokeStyle = C.acc; x.lineWidth = 4; x.lineCap = "round"; x.beginPath();
     for (let u = 0; u <= s + 1e-6; u += 2) { const [a, b] = px(D.p(Math.min(u, s))); u ? x.lineTo(a, b) : x.moveTo(a, b); } x.stroke(); x.restore();
     const [mx, my] = D.p(s), [ax, ay] = px([mx, my]);
-    if (s > 0) linie(x, A[0], A[1], ax, ay, C.sky, 2, true);
-    disc(x, A[0], A[1], 6, C.ink); text(x, "A", A[0] - 14, A[1] + 22, C.ink, "center");
-    disc(x, A[0] + 300 * K, A[1], 6, C.ink); text(x, "B", A[0] + 300 * K + 14, A[1] + 22, C.ink, "center");
-    disc(x, ax, ay, 9, C.acc);
-    text(x, "100 m", 40, 296, C.muted); linie(x, 40, 282, 40 + 100 * K, 282, C.muted, 2);
+    if (s > 0) linieF(x, A[0], A[1], ax, ay, C.sky, 2.5, true);
+    [["A", 0, -1], ["B", 300, 1]].forEach(([n, m, k]) => { const X = A[0] + m * K; disc(x, X, A[1], 7, "#0a1a44"); disc(x, X, A[1], 5, "#fff"); textF(x, n, X + k * 26, A[1] + 6, "#fff", "center", "800 18px Inter, sans-serif"); });
+    const q1 = px(D.p(Math.max(0, s - 7))), q2 = px(D.p(Math.min(D.L, s + 7)));    // direcția de mers
+    obiect(x, "autoSus", ax, ay, 36, Math.atan2(q2[1] - q1[1], q2[0] - q1[0]), 5);
+    textF(x, "100 m", 24 + 50 * K, 334, "#fff", "center"); linieF(x, 24, 342, 24 + 100 * K, 342, "#fff", 3);
     const dist = Math.hypot(mx, my);
     r.f.textContent = D.f; r.d.textContent = fmt(s, 0) + " m"; r.s.textContent = fmt(dist, 0) + " m";
   });

@@ -1228,6 +1228,7 @@ I.adauga({
 "școala":"школа",
 "fântâna":"колодец",
 "copacul":"дерево",
+"pasagerul":"пассажир",
 "casa":"дом",
 "podul":"мост",
 "Simulare: corpul de referință":"Симуляция: тело отсчёта",

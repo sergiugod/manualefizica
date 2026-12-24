@@ -1204,6 +1204,7 @@ I.adauga({
 "școala":"school",
 "fântâna":"the well",
 "copacul":"the tree",
+"pasagerul":"the passenger",
 "casa":"the house",
 "podul":"the bridge",
 "Simulare: corpul de referință":"Simulation: the reference body",

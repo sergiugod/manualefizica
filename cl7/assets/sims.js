@@ -1279,8 +1279,15 @@ S.azimut = (el) => {
   return bucla(P.c, () => {
     const x = P.x, bg = foto("pajiste"); x.clearRect(0, 0, 640, 360);
     if (bg) x.drawImage(bg, 0, 0, 640, 360);
-    [40, 80, 120, 160].forEach((d) => { x.strokeStyle = "rgba(255,255,255,.5)"; x.lineWidth = 1.2; x.setLineDash([4, 6]); x.beginPath(); x.arc(O[0], O[1], d * K, 0, PI2); x.stroke(); x.setLineDash([]); textF(x, d + " m", O[0] - d * K, O[1] + 4, "#fff", "center", "700 11px Inter, sans-serif"); });
-    linieF(x, O[0], O[1], O[0], 12, "#fff", 1.5, true); textF(x, document.documentElement.lang === "ru" ? "С" : "N", O[0] + 12, 20, "#fff", "left", "800 17px Inter, sans-serif");
+    [40, 80, 120, 160].forEach((d) => { x.strokeStyle = "rgba(255,255,255,.5)"; x.lineWidth = 1.2; x.setLineDash([4, 6]); x.beginPath(); x.arc(O[0], O[1], d * K, 0, PI2); x.stroke(); x.setLineDash([]); const [ex, ey] = poz(330, d); textF(x, d + " m", ex, ey + 4, "#fff", "center", "700 11px Inter, sans-serif"); });
+    /* punctele cardinale, cu azimutul fiecăruia: N 0°, E 90°, S 180°, W 270° */
+    const PC = document.documentElement.lang === "ru" ? ["С", "В", "Ю", "З"] : ["N", "E", "S", "W"], R0 = 160 * K;
+    linieF(x, O[0], O[1] + R0 - 4, O[0], O[1] - R0, "#fff", 1.5, true); linieF(x, O[0] - R0, O[1], O[0] + R0, O[1], "#fff", 1.5, true);
+    [[O[0] + 9, 21, "left"], [O[0] + R0 + 9, O[1] + 6, "left"], [O[0] + 9, 352, "left"], [O[0] - R0 - 9, O[1] + 6, "right"]].forEach(([px, py, al], i) => {
+      const g = 90 * i + "°", lit = "800 18px Inter, sans-serif", mic = "700 12px Inter, sans-serif";
+      x.save(); x.font = al === "left" ? lit : mic; const w = x.measureText(al === "left" ? PC[i] : g).width + 5; x.restore();
+      textF(x, PC[i], al === "left" ? px : px - w, py, "#ffd45a", al, lit); textF(x, g, al === "left" ? px + w : px, py, "#fff", al, mic);
+    });
     OB.forEach(([n, az, d, im, w, u]) => { const [px, py] = poz(az, d); obiect(x, im, px, py, w, u, 7); });
     obiect(x, "scoala", O[0], O[1], 62, 0, 7); textF(x, "școala", O[0], O[1] + 36, "#fff", "center");
     OB.forEach(([n, az, d, im, w]) => { const [px, py] = poz(az, d), g = gasit.has(n); if (g) { x.strokeStyle = C.ok; x.lineWidth = 3; x.beginPath(); x.arc(px, py, w * 0.62, 0, PI2); x.stroke(); } textF(x, n, px, n === "copacul" ? py + w * 0.62 + 16 : py - w * 0.62 - 6, g ? C.ok : "#fff", "center"); });

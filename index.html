@@ -40,6 +40,11 @@
   .man.off{opacity:.72}
   .man.off .cl{filter:saturate(.35)}
   .man .bar{margin-top:2px}
+  /* caseta cu fotografie: imaginea sus, insigna clasei peste marginea ei */
+  .man .mf{margin:-20px -20px 0;aspect-ratio:16/9;overflow:hidden;background:#0a1a44}
+  .man .mf img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+  a.man.cu-foto:hover .mf img{transform:scale(1.06)}
+  .man.cu-foto .cl{margin-top:-46px;position:relative;box-shadow:0 0 0 4px var(--card)}
   .fl{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:22px;border-radius:22px;color:#fff;text-decoration:none;background:radial-gradient(600px 200px at 90% -20%,#1e4fb0 0,transparent 60%),linear-gradient(100deg,#0a1a44,#10306c);box-shadow:var(--sh)}
   .fl img{width:64px;height:64px;border-radius:16px;background:#fff;padding:6px}
   .fl div{flex:1 1 260px}.fl h3{margin:0;font-size:21px;font-weight:900}.fl p{margin:4px 0 0;color:#c9d8f6}
@@ -129,7 +134,7 @@ window.goatcounter = { no_onload: true };
 /* Lista manualelor: „gata” are link; celelalte sunt în pregătire */
 var MANUALE = [
   { cl: "VI", niv: "gim", t: "Teorie, simulări și exerciții după manualul clasei. Apare în curând.", g: "linear-gradient(135deg,#22c55e,#0d9488)" },
-  { cl: "VII", niv: "gim", t: "Mișcarea și repausul, interacțiuni, statica fluidelor, lucrul mecanic și energia, echilibrul de rotație", g: "linear-gradient(135deg,#14b8a6,#0284c7)", url: "cl7/", cheie: "fiz7-progres-v1", cap: "1, 2, 3, 4 și 5" },
+  { cl: "VII", niv: "gim", t: "Mișcarea și repausul, interacțiuni, statica fluidelor, lucrul mecanic și energia, echilibrul de rotație", g: "linear-gradient(135deg,#14b8a6,#0284c7)", url: "cl7/", cheie: "fiz7-progres-v1", img: "img/cl7-caseta.webp", cap: "1, 2, 3, 4 și 5" },
   { cl: "VIII", niv: "gim", t: "Oscilații și unde mecanice, fenomene termice, electrocinetica, efectul magnetic al curentului", g: "linear-gradient(135deg,#16b0d4,#1d5fd0)", url: "cl8/", cheie: "fiz8-progres-v1", teme: 23, cap: "I, II, III și IV" },
   { cl: "IX", niv: "gim", t: "Optica geometrică, interacțiuni prin câmpuri, unde electromagnetice, atomul și nucleul, radioactivitatea, fisiunea și fuziunea", g: "linear-gradient(135deg,#3b82f6,#1e3a8a)", url: "cl9/", cheie: "fiz9-progres-v1", cap: "I, II și III" },
   { cl: "X", niv: "lic", t: "Teorie, simulări și exerciții după manualul clasei. Apare în curând.", g: "linear-gradient(135deg,#0ea5e9,#0f766e)" },
@@ -141,10 +146,10 @@ function progres(m) {
 }
 MANUALE.forEach(function (m) {
   var gata = !!m.url, el = document.createElement(gata ? "a" : "div");
-  el.className = "man" + (gata ? "" : " off");
+  el.className = "man" + (gata ? "" : " off") + (m.img ? " cu-foto" : "");
   if (gata) el.href = m.url;
   var p = gata ? progres(m) : 0;
-  el.innerHTML = '<div class="cl" style="--g:' + m.g + '">' + m.cl + '</div><h3>Clasa a ' + m.cl + '-a</h3><p>' + m.t + '</p>' +
+  el.innerHTML = (m.img ? '<div class="mf"><img src="' + m.img + '" alt=""></div>' : '') + '<div class="cl" style="--g:' + m.g + '">' + m.cl + '</div><h3>Clasa a ' + m.cl + '-a</h3><p>' + m.t + '</p>' +
     (gata ? '<span class="st ok">Disponibil · ' + (/ și /.test(m.cap) ? 'Capitolele ' : 'Capitolul ') + m.cap + '</span>' + (p ? '<div class="small muted">Exerciții rezolvate corect: ' + p + '</div>' : '') : '<span class="st pr">În pregătire</span>');
   document.getElementById(m.niv === "gim" ? "g-gim" : "g-lic").appendChild(el);
 });

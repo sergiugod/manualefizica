@@ -411,26 +411,32 @@ T["2-5"] = {
   intro: "A stretched spring pulls back, a squashed ball springs back into shape, a trampoline throws you up. Elastically deformed bodies act with a force that brings them back to their initial shape. You will find out what this force depends on and how to calculate it.",
   invata: [
     { t: "p", h: `When you stretch a spring, you feel it pulling your hand back. The more you stretch it, the harder it pulls. The force that appears when a body is elastically deformed and tends to bring it back to its initial shape is called the <span class="gl" data-d="The force that appears when a body is elastically deformed and points opposite to the deformation.">elastic force</span>.` },
-    { t: "fig", id: "resort", cap: "The undeformed spring and the spring stretched by a hanging body. Tap the numbers.",
+    { t: "fig", id: "foto-trambulina", foto: "img/t25-trambulina.webp", alt: "The deformed trampoline pushes the child up.", cap: "The deformed trampoline pushes the child up. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 21, y: 25, t: `Initial length ${l0}`, d: "The length of the undeformed spring.", k: ["l0"] },
-        { x: 75, y: 18, t: `Length ${q("l")}`, d: "The length of the stretched spring.", k: ["l"] },
-        { x: 80, y: 62, t: `Extension ${dl}`, d: `How much the spring has lengthened: ${dl} = ${q("l")} − ${l0}.`, k: ["dl"] },
-        { x: 52, y: 50, t: `Elastic force ${Fel}`, d: "The spring acts on the body upwards, opposite to the deformation.", k: ["Fel"] },
-        { x: 72, y: 80, t: `Deforming force ${q("Fdef")}`, d: "The body pulls the spring down and deforms it. In balance, the elastic force and the deforming force are equal.", k: ["Fdef"] }
+        { x: 49, y: 70, t: "The deformation", d: "The child presses on the mat and it bends down.", k: ["d"] },
+        { x: 72, y: 50, t: "The elastic force F<sub>el</sub>", d: "The mat acts on the child upwards, opposite to the deformation.", k: ["f"] },
+        { x: 18, y: 92, t: "The springs", d: "They stretch when the mat goes down and pull it back to its initial shape.", k: ["r"] }
+      ] },
+    { t: "fig", id: "resort", foto: "img/t25-resort.webp", h: 657, cap: "The undeformed spring and the spring stretched by a hanging body. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 9.5, y: 39, t: `Initial length ${l0}`, d: "The length of the undeformed spring.", k: ["l0"] },
+        { x: 91, y: 39, t: `Length ${q("l")}`, d: "The length of the stretched spring.", k: ["l"] },
+        { x: 54.5, y: 60, t: `Extension ${dl}`, d: `How much the spring has lengthened: ${dl} = ${q("l")} − ${l0}.`, k: ["dl"] },
+        { x: 62, y: 77, t: `Elastic force ${Fel}`, d: "The spring acts on the body upwards, opposite to the deformation.", k: ["Fel"] },
+        { x: 90, y: 80, t: `Deforming force ${q("Fdef")}`, d: "The body pulls the spring down and deforms it. In balance, the elastic force and the deforming force are equal.", k: ["Fdef"] }
       ] },
     { t: "def", titlu: "The elastic force", h: `<p>The <b>elastic force</b> ${Fel} appears when a body is elastically deformed and points <b>opposite to the deformation</b>.</p><p>When the deformation has stopped (the body is in balance), the elastic force equals the <b>deforming force</b>: ${Fel} = ${q("Fdef")}.</p>` },
     { t: "def", titlu: "Absolute extension", h: `<p>The <b>absolute extension</b> (deformation) ${dl} shows how much the length of the body has changed: ${dl} = |${q("l")} − ${l0}|.</p><p>When stretched, the spring gets longer; when compressed, it gets shorter; the extension is always taken as positive.</p>` },
     { t: "exp", titlu: "Experiment", h: "Hang a spring from a stand and measure its length. Hang 1, 2, 3, 4 bodies of 100&nbsp;g from it in turn and measure the extension each time. Record the data in a table. Do you notice that when the force is twice as large, the extension is twice as large?" },
-    { t: "ist", titlu: "Robert Hooke (1635–1703)", h: "English scientist. He studied the deformation of springs and found that, for elastic deformations, the force is proportional to the extension. He built microscopes and was the first to use the word \"cell\" in biology." },
+    { t: "ist", img: "img/savant-hooke.webp", sursa: "Spring with a weight (reconstruction)", titlu: "Robert Hooke (1635–1703)", h: "English scientist. He studied the deformation of springs and found that, for elastic deformations, the force is proportional to the extension. He built microscopes and was the first to use the word \"cell\" in biology." },
     { t: "fbox", titlu: "Hooke's law", f: `${Fel} = ${k} · ${dl}`, q: ["Fel", "k", "dl"],
       forme: { k: `${k} = ${fr(Fel, dl)}`, dl: `${dl} = ${fr(Fel, k)}` },
       nota: "The law holds only for elastic deformations, that is, ones that are not too large." },
     { t: "def", titlu: "Spring constant", h: `<p>The <b>spring constant</b> (stiffness) ${k} shows what force is needed to deform the spring by one metre. It is measured in <b>newtons per metre</b>: [${k}] = N/m.</p><p>It depends on the material of the spring, the thickness of the wire, the diameter and the number of coils. A "stiff" spring has a large k.</p>` },
-    { t: "fig", id: "graficFel", cap: "The elastic force as a function of extension, for two springs. The graph is a straight line through the origin.",
+    { t: "fig", id: "graficFel", foto: "img/t16-foaie.webp", h: 756, cap: "The elastic force as a function of extension, for two springs. The graph is a straight line through the origin. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 48, y: 27, t: "Spring 1", d: "At 2&nbsp;cm the force is 4&nbsp;N: k = 4&nbsp;N : 0.02&nbsp;m = 200&nbsp;N/m. A steeper line means a stiffer spring.", k: ["A"] },
-        { x: 82, y: 58, t: "Spring 2", d: "At 2&nbsp;cm the force is 2&nbsp;N: k = 2&nbsp;N : 0.02&nbsp;m = 100&nbsp;N/m.", k: ["B"] }
+        { x: 43, y: 26, t: "Spring 1", d: "At 2&nbsp;cm the force is 4&nbsp;N: k = 4&nbsp;N : 0.02&nbsp;m = 200&nbsp;N/m. A steeper line means a stiffer spring.", k: ["A"] },
+        { x: 76, y: 63, t: "Spring 2", d: "At 2&nbsp;cm the force is 2&nbsp;N: k = 2&nbsp;N : 0.02&nbsp;m = 100&nbsp;N/m.", k: ["B"] }
       ] },
     { t: "sim", nume: "resort" },
     { t: "stop", q: `A spring has ${k} = 50&nbsp;N/m and is stretched by 10&nbsp;cm. What elastic force appears?`,
@@ -438,6 +444,11 @@ T["2-5"] = {
       ex: "Δl = 10&nbsp;cm = 0.1&nbsp;m; F<sub>el</sub> = 50&nbsp;N/m × 0.1&nbsp;m = 5&nbsp;N.",
       indiciu: "First convert the extension to metres." },
     { t: "p", h: `The tension in a thread ${q("T")} and the normal reaction of a support ${q("N")} are also elastic forces: the thread stretches very little and the table bends very little under the body. The deformations are so small that we do not notice them, but the forces appear.` },
+    { t: "fig", id: "foto-minge", foto: "img/t25-minge.webp", alt: "The ball flattened on contact with the floor.", cap: "The ball flattened on contact with the floor. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 27, y: 86, t: "The deformation", d: "The ball is flattened a lot, while the floor deforms so little that we do not notice.", k: ["d"] },
+        { x: 61, y: 41, t: "The normal reaction N", d: "It is an elastic force: the floor pushes the ball up, perpendicular to the surface.", k: ["n"] }
+      ] },
     { t: "exemplu", enunt: "A body with a mass of 2&nbsp;kg is hung from a spring with a spring constant of 400&nbsp;N/m. How much does the spring stretch? (g = 10&nbsp;N/kg)",
       seDa: [`${k} = 400&nbsp;N/m`, `${q("m")} = 2&nbsp;kg`, `${q("g")} = 10&nbsp;N/kg`], si: ["the data are in SI units"],
       pasi: [`In balance ${Fel} = ${q("G")} = ${q("m")} · ${q("g")} = 2&nbsp;kg × 10&nbsp;N/kg = 20&nbsp;N`, `${dl} = ${fr(Fel, k)}; &nbsp; ${dl} = ${fr("20&nbsp;N", "400&nbsp;N/m")} = 0.05&nbsp;m = 5&nbsp;cm`], r: `${dl} = 5&nbsp;cm` },

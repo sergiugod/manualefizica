@@ -411,26 +411,32 @@ T["2-5"] = {
   intro: "Un resort întins trage înapoi, o minge turtită se îndreaptă, o trambulină te aruncă în sus. Corpurile deformate elastic acționează cu o forță care le readuce la forma inițială. Afli de ce depinde această forță și cum se calculează.",
   invata: [
     { t: "p", h: `Când întinzi un resort, simți că el trage mâna înapoi. Cu cât îl întinzi mai mult, cu atât trage mai tare. Forța care apare la deformarea elastică a unui corp și tinde să-l readucă la forma inițială se numește <span class="gl" data-d="Forța care apare la deformarea elastică a corpului și este orientată invers deformării.">forța elastică</span>.` },
-    { t: "fig", id: "resort", cap: "Resortul nedeformat și resortul alungit de un corp suspendat. Apasă pe numere.",
+    { t: "fig", id: "foto-trambulina", foto: "img/t25-trambulina.webp", alt: "Trambulina deformată îl împinge pe copil în sus.", cap: "Trambulina deformată îl împinge pe copil în sus. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 21, y: 25, t: `Lungimea inițială ${l0}`, d: "Lungimea resortului nedeformat.", k: ["l0"] },
-        { x: 75, y: 18, t: `Lungimea ${q("l")}`, d: "Lungimea resortului alungit.", k: ["l"] },
-        { x: 80, y: 62, t: `Alungirea ${dl}`, d: `Cu cât s-a lungit resortul: ${dl} = ${q("l")} − ${l0}.`, k: ["dl"] },
-        { x: 52, y: 50, t: `Forța elastică ${Fel}`, d: "Resortul acționează asupra corpului în sus, invers deformării.", k: ["Fel"] },
-        { x: 72, y: 80, t: `Forța deformatoare ${q("Fdef")}`, d: "Corpul trage resortul în jos și îl deformează. În echilibru, forța elastică și forța deformatoare sunt egale.", k: ["Fdef"] }
+        { x: 49, y: 70, t: "Deformarea", d: "Copilul apasă pe pânză, iar ea se curbează în jos.", k: ["d"] },
+        { x: 72, y: 50, t: "Forța elastică F<sub>el</sub>", d: "Pânza acționează asupra copilului în sus, invers deformării.", k: ["f"] },
+        { x: 18, y: 92, t: "Resorturile", d: "Se alungesc când pânza coboară și o trag înapoi la forma inițială.", k: ["r"] }
+      ] },
+    { t: "fig", id: "resort", foto: "img/t25-resort.webp", h: 657, cap: "Resortul nedeformat și resortul alungit de un corp suspendat. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 9.5, y: 39, t: `Lungimea inițială ${l0}`, d: "Lungimea resortului nedeformat.", k: ["l0"] },
+        { x: 91, y: 39, t: `Lungimea ${q("l")}`, d: "Lungimea resortului alungit.", k: ["l"] },
+        { x: 54.5, y: 60, t: `Alungirea ${dl}`, d: `Cu cât s-a lungit resortul: ${dl} = ${q("l")} − ${l0}.`, k: ["dl"] },
+        { x: 62, y: 77, t: `Forța elastică ${Fel}`, d: "Resortul acționează asupra corpului în sus, invers deformării.", k: ["Fel"] },
+        { x: 90, y: 80, t: `Forța deformatoare ${q("Fdef")}`, d: "Corpul trage resortul în jos și îl deformează. În echilibru, forța elastică și forța deformatoare sunt egale.", k: ["Fdef"] }
       ] },
     { t: "def", titlu: "Forța elastică", h: `<p><b>Forța elastică</b> ${Fel} apare la deformarea elastică a corpului și este orientată <b>invers deformării</b>.</p><p>Când deformarea s-a oprit (corpul e în echilibru), forța elastică este egală cu <b>forța deformatoare</b>: ${Fel} = ${q("Fdef")}.</p>` },
     { t: "def", titlu: "Alungirea absolută", h: `<p><b>Alungirea absolută</b> (deformația) ${dl} arată cu cât s-a schimbat lungimea corpului: ${dl} = |${q("l")} − ${l0}|.</p><p>La întindere resortul se lungește, la comprimare se scurtează; alungirea se ia întotdeauna pozitivă.</p>` },
     { t: "exp", titlu: "Experimentează", h: "Suspendă un resort de un stativ și măsoară-i lungimea. Agață de el pe rând 1, 2, 3, 4 corpuri de câte 100&nbsp;g și măsoară de fiecare dată alungirea. Trece datele într-un tabel. Observi că la o forță de două ori mai mare alungirea este de două ori mai mare?" },
-    { t: "ist", titlu: "Robert Hooke (1635–1703)", h: "Om de știință englez. A studiat deformarea resorturilor și a stabilit că, la deformări elastice, forța este proporțională cu alungirea. A construit microscoape și a folosit pentru prima dată cuvântul „celulă” în biologie." },
+    { t: "ist", img: "img/savant-hooke.webp", sursa: "Resort cu greutate (reconstituire)", titlu: "Robert Hooke (1635–1703)", h: "Om de știință englez. A studiat deformarea resorturilor și a stabilit că, la deformări elastice, forța este proporțională cu alungirea. A construit microscoape și a folosit pentru prima dată cuvântul „celulă” în biologie." },
     { t: "fbox", titlu: "legii lui Hooke", f: `${Fel} = ${k} · ${dl}`, q: ["Fel", "k", "dl"],
       forme: { k: `${k} = ${fr(Fel, dl)}`, dl: `${dl} = ${fr(Fel, k)}` },
       nota: "Legea este valabilă doar pentru deformări elastice, adică nu prea mari." },
     { t: "def", titlu: "Constanta elastică", h: `<p><b>Constanta elastică</b> (rigiditatea) ${k} arată ce forță este necesară pentru a deforma resortul cu un metru. Se măsoară în <b>newtoni pe metru</b>: [${k}] = N/m.</p><p>Ea depinde de materialul resortului, de grosimea sârmei, de diametrul și numărul spirelor. Un resort „tare” are k mare.</p>` },
-    { t: "fig", id: "graficFel", cap: "Forța elastică în funcție de alungire, pentru două resorturi. Graficul este o dreaptă care trece prin origine.",
+    { t: "fig", id: "graficFel", foto: "img/t16-foaie.webp", h: 756, cap: "Forța elastică în funcție de alungire, pentru două resorturi. Graficul este o dreaptă care trece prin origine. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 48, y: 27, t: "Resortul 1", d: "La 2&nbsp;cm, forța este 4&nbsp;N: k = 4&nbsp;N : 0,02&nbsp;m = 200&nbsp;N/m. Dreapta mai înclinată înseamnă un resort mai rigid.", k: ["A"] },
-        { x: 82, y: 58, t: "Resortul 2", d: "La 2&nbsp;cm, forța este 2&nbsp;N: k = 2&nbsp;N : 0,02&nbsp;m = 100&nbsp;N/m.", k: ["B"] }
+        { x: 43, y: 26, t: "Resortul 1", d: "La 2&nbsp;cm, forța este 4&nbsp;N: k = 4&nbsp;N : 0,02&nbsp;m = 200&nbsp;N/m. Dreapta mai înclinată înseamnă un resort mai rigid.", k: ["A"] },
+        { x: 76, y: 63, t: "Resortul 2", d: "La 2&nbsp;cm, forța este 2&nbsp;N: k = 2&nbsp;N : 0,02&nbsp;m = 100&nbsp;N/m.", k: ["B"] }
       ] },
     { t: "sim", nume: "resort" },
     { t: "stop", q: `Un resort are ${k} = 50&nbsp;N/m și este întins cu 10&nbsp;cm. Ce forță elastică apare?`,
@@ -438,6 +444,11 @@ T["2-5"] = {
       ex: "Δl = 10&nbsp;cm = 0,1&nbsp;m; F<sub>el</sub> = 50&nbsp;N/m × 0,1&nbsp;m = 5&nbsp;N.",
       indiciu: "Transformă mai întâi alungirea în metri." },
     { t: "p", h: `Forța de tensiune a firului ${q("T")} și forța de reacțiune normală a suportului ${q("N")} sunt tot forțe elastice: firul se alungește foarte puțin, iar masa se îndoaie foarte puțin sub corp. Deformările sunt atât de mici încât nu le observăm, dar forțele apar.` },
+    { t: "fig", id: "foto-minge", foto: "img/t25-minge.webp", alt: "Mingea turtită la contactul cu podeaua.", cap: "Mingea turtită la contactul cu podeaua. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 27, y: 86, t: "Deformarea", d: "Mingea se turtește mult, iar podeaua se deformează atât de puțin, încât nu observăm.", k: ["d"] },
+        { x: 61, y: 41, t: "Reacțiunea normală N", d: "Este o forță elastică: podeaua împinge mingea în sus, perpendicular pe suprafață.", k: ["n"] }
+      ] },
     { t: "exemplu", enunt: "De un resort cu constanta elastică de 400&nbsp;N/m se suspendă un corp cu masa de 2&nbsp;kg. Cu cât se alungește resortul? (g = 10&nbsp;N/kg)",
       seDa: [`${k} = 400&nbsp;N/m`, `${q("m")} = 2&nbsp;kg`, `${q("g")} = 10&nbsp;N/kg`], si: ["datele sunt în SI"],
       pasi: [`În echilibru ${Fel} = ${q("G")} = ${q("m")} · ${q("g")} = 2&nbsp;kg × 10&nbsp;N/kg = 20&nbsp;N`, `${dl} = ${fr(Fel, k)}; &nbsp; ${dl} = ${fr("20&nbsp;N", "400&nbsp;N/m")} = 0,05&nbsp;m = 5&nbsp;cm`], r: `${dl} = 5&nbsp;cm` },

@@ -368,6 +368,28 @@ const sol = (x1, x2, y) => { let h = `<line class="st1" x1="${x1}" y1="${y}" x2=
 
 /* 2.2 Compunerea forțelor coliniare, pas cu pas */
 
+/* 2.5 Forța elastică */
+const fel = (d = 8) => `F<tspan dy="${d}" font-size="70%">el</tspan>`;
+F.resort = () => {
+  const cota = (k, x, y1, y2, c, t, a, dx) => `<g data-k="${k}">${sg("frs", `M${x} ${y1} V ${y2}`, c, "2")}${et(x + dx, (y1 + y2) / 2 + 11, t, a)}</g>`;
+  return peste("frs", `<path d="M250 157 H 900 M250 350 H 1190" stroke="#1d5fd0" stroke-width="3" stroke-dasharray="10 8"/><path d="M900 157 H 1190 M900 441 H 1190" stroke="#d2500f" stroke-width="3" stroke-dasharray="10 8"/>
+  ${cota("l0", 262, 157, 350, "", `l<tspan dy="8" font-size="70%">0</tspan>`, "end", -20)}${cota("l", 1090, 157, 441, "c5", "l", "start", 20)}${cota("dl", 890, 350, 441, "cR", "Δl", "end", -20)}
+  <g data-k="Fel">${sg("frs", "M1000 492 V 382")}${et(976, 484, fel(), "end")}<circle cx="1000" cy="492" r="7" fill="#fff" stroke="#0a1a44" stroke-width="3"/></g>
+  <g data-k="Fdef">${sg("frs", "M1022 455 V 565", "cV")}${et(1046, 520, `F<tspan dy="8" font-size="70%">def</tspan>`, "start")}<circle cx="1022" cy="455" r="7" fill="#fff" stroke="#0a1a44" stroke-width="3"/></g>`, 657);
+};
+F.graficFel = () => {
+  const X = (d) => 270 + d * 160, Y = (f) => 636 - f * 54, cm = LB("cm", "см", "cm"), N = niu(), num = (x, y, t, a) => tC(x, y, t, a);
+  let g = ""; for (let i = 1; i <= 5; i++) g += num(X(i), Y(0) + 32, i); for (let f = 2; f <= 10; f += 2) g += num(X(0) - 14, Y(f) + 8, f, "end");
+  const dr = (k, f, c, t, tx, ty, a) => `<g data-k="${k}"><path d="M${X(0)} ${Y(0)} L${X(5)} ${Y(f)}" stroke="${c}" stroke-width="6" fill="none"/><path class="inel" style="stroke:${c};stroke-dasharray:9 7;stroke-width:3" d="M${X(2)} ${Y(0)} V ${Y(f * .4)} H ${X(0)}"/><circle cx="${X(2)}" cy="${Y(f * .4)}" r="9" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${tx}" y="${ty}" text-anchor="${a}" fill="${c}" style="font:700 28px Inter,system-ui,sans-serif">${t}</text></g>`;
+  return `<svg viewBox="0 0 1344 756" class="peste" role="img" aria-label="Graficul forței elastice în funcție de alungire, pentru două resorturi">${foaie("fgf", `${patr(X(0), X(5), Y(10), Y(0), 80, 54)}
+  <path d="M${X(0)} ${Y(0)} H 1130" stroke="${Cr}" stroke-width="4" marker-end="url(#fgf)"/><path d="M${X(0)} ${Y(0)} V 60" stroke="${Cr}" stroke-width="4" marker-end="url(#fgf)"/>${g}${num(X(0) - 14, Y(0) + 32, 0, "end")}
+  ${tI(1130, 700, `Δl, ${cm}`, "end")}${tI(X(0) + 18, 72, `F<tspan dy="7" font-size="70%">el</tspan><tspan dy="-7" dx="7">, ${N}</tspan>`)}
+  ${dr("A", 10, "#d2500f", LB("resortul 1: k = 200 N/m", "пружина 1: k = 200 Н/м", "spring 1: k = 200 N/m"), 690, 300, "end")}${dr("B", 5, "#1d5fd0", LB("resortul 2: k = 100 N/m", "пружина 2: k = 100 Н/м", "spring 2: k = 100 N/m"), 760, 572, "start")}`)}</svg>`;
+};
+F["foto-trambulina"] = () => peste("ftr", `<g data-k="f">${sg("ftr", "M850 636 V 470")}${et(880, 494, fel(), "start")}<circle cx="850" cy="636" r="8" fill="#fff" stroke="#0a1a44" stroke-width="3"/></g>
+  <g data-k="d"><path class="inel" d="M590 530 Q 850 760 1120 530" style="stroke:#ffb020;stroke-width:7"/>${sg("ftr", "M700 520 V 600", "c5")}</g><g data-k="r"><ellipse class="inel" cx="190" cy="600" rx="150" ry="62"/></g>`);
+F["foto-minge"] = () => peste("fmi", `<g data-k="d"><path d="M452 690 H 896" stroke="#ffb020" stroke-width="7" stroke-linecap="round"/><ellipse class="inel" cx="672" cy="676" rx="250" ry="34"/></g><g data-k="n">${sg("fmi", "M672 672 V 300")}${et(700, 326, "N", "start")}<circle cx="672" cy="672" r="8" fill="#fff" stroke="#0a1a44" stroke-width="3"/></g>`);
+
 /* 2.4 Forța de greutate. Corpurile de pe glob nu sunt la scară; fiecare stă cu picioarele spre centrul Pământului */
 F.greutate = () => {
   const X = 672, Y = 388, R = 250, corp = (u, img, w, h, jos = 0) => `<g transform="rotate(${u} ${X} ${Y})"><g data-k="corpuri"><image href="${img}" x="${X - w / 2}" y="${Y - R - h + jos}" width="${w}" height="${h}"/></g></g>`;
@@ -390,30 +412,8 @@ F["foto-barza"] = () => peste("fba", `<g data-k="g">${sg("fba", "M712 400 v 230"
 /* 2.4 Greutatea și ponderea */
 
 /* 2.5 Resortul nedeformat și alungit */
-F.resort = () => `<svg viewBox="0 0 620 390" class="ilus" role="img" aria-label="Resortul nedeformat și resortul alungit de corpul suspendat">${def("re")}
-  ${tavan(130, 480, 30)}<line class="st2 dash ghost" x1="170" y1="150" x2="500" y2="150"/>
-  <g data-k="l0"><path class="st1" d="${zig(210, 30, 150, 8, 12)}"/><circle class="st1" cx="210" cy="157" r="7"/>
-    <line class="st4" x1="158" y1="32" x2="158" y2="148" marker-start="url(#red)" marker-end="url(#red)"/><text class="tx it c4" x="146" y="98" text-anchor="end">${si("l", "0", "c4")}</text>
-    <text class="tx sm" x="210" y="186" text-anchor="middle">nedeformat</text></g>
-  <g data-k="l"><path class="st1" d="${zig(380, 30, 250, 8, 9)}"/>
-    <line class="st4" x1="444" y1="32" x2="444" y2="248" marker-start="url(#red)" marker-end="url(#red)"/><text class="tx it c4" x="454" y="116">l</text></g>
-  <rect class="fl-y" x="355" y="256" width="50" height="40" rx="5"/><line class="st1" x1="380" y1="250" x2="380" y2="256"/><text class="tx sm" x="380" y="376" text-anchor="middle">alungit</text>
-  <g data-k="dl"><line class="st5" x1="482" y1="152" x2="482" y2="248" marker-start="url(#red)" marker-end="url(#red)"/><text class="tx it c5" x="494" y="206">Δl</text></g>
-  <g data-k="Fel">${fv("re", "b", 372, 256, 372, 192)}<text class="tx it" x="362" y="206" text-anchor="end">${si("F", "el", "c4")}</text></g>
-  <g data-k="Fdef">${fv("re", "r", 388, 250, 388, 314)}<text class="tx it" x="400" y="320">${si("F", "def")}</text></g></svg>`;
 
 /* 2.5 Graficul forței elastice pentru două resorturi */
-F.graficFel = () => {
-  const X = (d) => 70 + d * 90, Y = (f) => 280 - f * 24;
-  let g = "";
-  for (let i = 1; i <= 5; i++) g += `<line class="st2 ghost" x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(10.5)}"/><text class="tx sm" x="${X(i)}" y="302" text-anchor="middle">${i}</text>`;
-  for (let f = 2; f <= 10; f += 2) g += `<line class="st2 ghost" x1="${X(0)}" y1="${Y(f)}" x2="${X(5.3)}" y2="${Y(f)}"/><text class="tx sm" x="58" y="${Y(f) + 5}" text-anchor="end">${f}</text>`;
-  return `<svg viewBox="0 0 600 330" class="ilus" role="img" aria-label="Graficul forței elastice în funcție de alungire, pentru două resorturi">${def("gf")}
-  ${g}<line class="st1" x1="${X(0)}" y1="${Y(0)}" x2="${X(5.5)}" y2="${Y(0)}" marker-end="url(#gfk)"/><line class="st1" x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(11.2)}" marker-end="url(#gfk)"/>
-  <text class="tx sm" x="58" y="302" text-anchor="end">0</text><text class="tx it" x="${X(5.5)}" y="322" text-anchor="end">Δl, cm</text><text class="tx it" x="80" y="20">${si("F", "el", "")}, N</text>
-  <g data-k="A"><line class="st5" style="stroke-width:3.5" x1="${X(0)}" y1="${Y(0)}" x2="${X(5)}" y2="${Y(10)}"/><circle class="mk5" cx="${X(2)}" cy="${Y(4)}" r="5"/><text class="tx c5" x="290" y="120" text-anchor="end">resortul 1: k = 200 N/m</text></g>
-  <g data-k="B"><line class="st4" style="stroke-width:3.5" x1="${X(0)}" y1="${Y(0)}" x2="${X(5)}" y2="${Y(5)}"/><circle class="mk4" cx="${X(2)}" cy="${Y(2)}" r="5"/><text class="tx c4" x="540" y="218" text-anchor="end">resortul 2: k = 100 N/m</text></g></svg>`;
-};
 
 /* 2.6 Forța de frecare la tragerea uniformă cu dinamometrul */
 F.frecare = () => `<svg viewBox="0 0 720 290" class="ilus" role="img" aria-label="Corpul tras uniform cu dinamometrul; forța de frecare se opune mișcării">${def("fr")}

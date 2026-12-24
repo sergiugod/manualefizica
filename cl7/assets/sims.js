@@ -79,7 +79,7 @@ const FOTO = {
   autobuz: "img/s-autobuz.webp", elev: "img/s-elev.webp", tei: "img/s-tei.webp", autoSus: "img/s-auto-sus.webp",
   pieton: "img/s-pieton.webp", bicicleta: "img/s-bicicleta.webp", auto: "img/s-auto.webp", locomotiva: "img/s-locomotiva.webp",
   deformare: "img/s-deformare.webp", lemn: "img/s-lemn.webp", resortSpire: "img/s-resort-spire.webp", resortJos: "img/s-resort-jos.webp",
-  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
+  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -480,7 +480,7 @@ S.forte = (el) => {
 S.resort = (el) => {
   const C = culori(), box = cutie(el, "Simulare: legea lui Hooke");
   indemn(box, "Agață corpuri de câte 50 g sau trage corpul în jos cu cursorul. Urmărește punctul pe grafic.");
-  const P = panza(box, 640, 320, "Un resort de care se agață corpuri și graficul forței elastice în funcție de alungire");
+  const P = panza(box, 640, 400, "Un resort de care se agață corpuri și graficul forței elastice în funcție de alungire");
   const ctl = controale(box, `<label>Resortul <select data-k="k"><option value="50">A</option><option value="100">B</option><option value="200">C</option></select></label>
     <button class="btn" data-k="p">+ corp</button><button class="btn alt" data-k="m">− corp</button><button class="btn alt" data-k="s">Șterge graficul</button>`);
   const r = afisaj(box, [["n", "Corpuri de 50 g"], ["F", "Forța elastică"], ["d", "Alungirea Δl"], ["k", "k = Fel : Δl"]]);
@@ -491,43 +491,53 @@ S.resort = (el) => {
   ctl.querySelector('[data-k="p"]').onclick = () => { n = Math.min(6, n + 1); };
   ctl.querySelector('[data-k="m"]').onclick = () => { n = Math.max(0, n - 1); };
   ctl.querySelector('[data-k="s"]').onclick = () => { pct = []; };
-  const PXCM = 20, X = 170, Y0 = 26, L0 = 100;   // 1 cm = 20 px; lungimea inițială 5 cm
+  const PXCM = 20, X = 176, Y0 = 30, L0 = 100;   // 1 cm = 20 px; lungimea inițială 5 cm
   tragere(P, {
-    start: (px, py) => Math.abs(px - X) < 50 && Math.abs(py - (Y0 + L0 + dl * PXCM + 20)) < 50,
-    muta: (px, py) => { tras = true; v = 0; dl = Math.max(0, Math.min(8, (py - Y0 - L0 - 10) / PXCM)); },
+    start: (px, py) => Math.abs(px - X) < 50 && Math.abs(py - (Y0 + L0 + dl * PXCM + 34)) < 50,
+    muta: (px, py) => { tras = true; v = 0; dl = Math.max(0, Math.min(8, (py - Y0 - L0 - 28) / PXCM)); },
     lasa: () => { tras = false; }
   });
-  const gx = (d) => 400 + d * 28, gy = (f) => 280 - f * 60;   // grafic: Δl 0…8 cm, F 0…4 N
+  const gx = (d) => 362 + d * 29, gy = (f) => 278 - f * 54;   // grafic: Δl 0…8 cm, F 0…4 N
   return bucla(P.c, (dt) => {
     const eq = n * 0.5 / k * 100;   // alungirea de echilibru, în cm
     if (!tras) { v += (-120 * (dl - eq) - 6 * v) * dt; dl += v * dt; if (Math.abs(dl - eq) < 0.003 && Math.abs(v) < 0.02) { dl = eq; v = 0; if (n > 0 && !pct.some((p) => p.k === k && p.n === n)) pct.push({ k, n, d: eq, f: n * 0.5 }); } }
     const Fel = k * dl / 100;
-    const x = P.x; x.clearRect(0, 0, 640, 320);
-    suport(x, C, X - 70, X + 70, Y0);
-    // rigla
-    linie(x, 80, Y0, 80, Y0 + 14 * PXCM, C.line, 1);
-    for (let i = 0; i <= 14; i++) { linie(x, 80, Y0 + i * PXCM, 88, Y0 + i * PXCM, C.muted, 1); if (i % 2 === 0) text(x, String(i), 74, Y0 + i * PXCM + 4, C.muted, "right", "600 11px Inter, sans-serif"); }
-    text(x, "cm", 74, Y0 + 14 * PXCM + 18, C.muted, "right", "600 11px Inter, sans-serif");
+    const x = P.x, bg = foto("masa"), sp = foto("resortSpire"), jo = foto("resortJos"), le = foto("lemn"), CR = "#1b2438"; x.clearRect(0, 0, 640, 400);
+    const KC = { 50: "#d2500f", 100: "#1d5fd0", 200: "#15803d" }, ru = document.documentElement.lang === "ru";
+    if (bg) x.drawImage(bg, 74, 0, 1210, 756, 0, 0, 640, 400);
+    // bara de susținere și rigla: zero la capătul de sus al resortului
+    const gb = x.createLinearGradient(0, Y0 - 14, 0, Y0 - 2); gb.addColorStop(0, "#eef1f4"); gb.addColorStop(1, "#5f6671"); x.fillStyle = gb; x.fillRect(0, Y0 - 14, X + 84, 12);
+    x.save(); x.shadowColor = "rgba(20,20,30,.4)"; x.shadowBlur = 6 * DPR; if (le) x.drawImage(le, 58, Y0 - 8, 44, 14.8 * PXCM); x.restore();
+    for (let i = 0; i <= 28; i++) { const y = Y0 + i * PXCM / 2; linie(x, 102, y, i % 2 ? 95 : 90, y, "#3a2b1a", i % 2 ? 1 : 1.8); if (i % 4 === 0) text(x, String(i / 2), 84, y + 4, "#3a2b1a", "right", "700 12px Inter, sans-serif"); }
+    text(x, ru ? "см" : "cm", 71, Y0 + 13 * PXCM + 4, "#3a2b1a", "center", "700 11px Inter, sans-serif");
     const yl0 = Y0 + L0, ye = yl0 + dl * PXCM;
-    linie(x, 88, yl0, X + 60, yl0, C.line, 1, true);
-    resortZ(x, X, Y0, X, ye, COL[k], 12, 12, 2.5);
-    linie(x, X, ye, X, ye + 10, C.ink, 2);
-    for (let i = 0; i < n; i++) cutieR(x, X - 20, ye + 10 + i * 13, 40, 12, 3, BRUN, BRUN2);
-    if (dl > 0.15) { linie(x, X + 50, yl0, X + 50, ye, C.acc, 2); text(x, "Δl", X + 56, (yl0 + ye) / 2 + 5, C.acc, "left", "italic 700 15px 'Times New Roman', serif"); }
-    if (Fel > 0.05) { const lF = Math.min(80, Fel * 24); sageata(x, X, ye + 10, X, ye + 10 - lF, C.ink, 3); text(x, "Fel", X - 12, ye + 6 - lF, C.ink, "right", "italic 700 15px 'Times New Roman', serif"); }
-    if (n > 0) { const lG = Math.min(80, n * 0.5 * 24), yg = ye + 10 + (n * 13 - 1) / 2; sageata(x, X, yg, X, yg + lG, C.bad, 3); text(x, "G", X + 10, yg + lG - 2, C.bad, "left", "italic 700 15px 'Times New Roman', serif"); }
-    // graficul
-    linie(x, gx(0), gy(0), gx(8.4), gy(0), C.ink, 1.5); linie(x, gx(0), gy(0), gx(0), gy(4.3), C.ink, 1.5);
-    for (let i = 1; i <= 8; i++) { linie(x, gx(i), gy(0), gx(i), gy(0) + 4, C.muted, 1); text(x, String(i), gx(i), gy(0) + 16, C.muted, "center", "600 11px Inter, sans-serif"); }
-    for (let i = 1; i <= 4; i++) { linie(x, gx(0) - 4, gy(i), gx(0), gy(i), C.muted, 1); text(x, String(i), gx(0) - 8, gy(i) + 4, C.muted, "right", "600 11px Inter, sans-serif"); }
-    text(x, "Δl, cm", gx(8.4), gy(0) - 8, C.muted, "right", "600 12px Inter, sans-serif");
-    text(x, "F, N", gx(0) + 8, gy(4.3) + 4, C.muted, "left", "600 12px Inter, sans-serif");
+    linie(x, 102, yl0, X + 74, yl0, "#1d5fd0", 1.6, true); linie(x, 102, ye, X + 74, ye, "#d2500f", 1.6, true);
+    if (sp) x.drawImage(sp, X - 24, Y0 - 2, 48, ye - Y0 + 2); if (jo) x.drawImage(jo, X - 24, ye, 48, 23);
+    disc(x, X, Y0 - 8, 9, KC[k]); text(x, { 50: "A", 100: "B", 200: "C" }[k], X, Y0 - 4, "#fff", "center", "800 11px Inter, sans-serif");
+    // corpurile de câte 50 g: discuri metalice pe un cârlig
+    const yw = ye + 20, HW = 11.5;
+    for (let i = 0; i < n; i++) {
+      const g = x.createLinearGradient(X - 23, 0, X + 23, 0); [[0, "#6d4a12"], [.28, "#f1d58a"], [.55, "#c2933a"], [1, "#5b3c0c"]].forEach(([p, c]) => g.addColorStop(p, c));
+      x.fillStyle = g; x.beginPath(); x.roundRect(X - 23, yw + i * HW, 46, HW - 1, 3); x.fill();
+    }
+    if (dl > 0.15) { sageata(x, X + 60, yl0, X + 60, ye, "#d2500f", 3); text(x, "Δl", X + 68, (yl0 + ye) / 2 + 6, "#b23f06", "left", "italic 700 19px 'Times New Roman', serif"); }
+    const vf = (x1, y1, y2, c) => { linie(x, x1, y1, x1, y2, "rgba(5,14,40,.5)", 7); sageata(x, x1, y1, x1, y2, c, 4.5); };
+    if (Fel > 0.05) { const lF = Math.min(80, Fel * 24); vf(X - 5, yw + 2, yw + 2 - lF, "#38d3ff"); text(x, "Fel", X - 34, yw + 4 - lF / 2, "#0b63a5", "right", "italic 700 17px 'Times New Roman', serif"); }
+    if (n > 0) { const lG = Math.min(80, n * 0.5 * 24), yg = yw + n * HW / 2; vf(X + 5, yg, yg + lG, "#ff6b5e"); text(x, "G", X + 32, Math.min(392, yg + lG), "#c02616", "left", "italic 700 18px 'Times New Roman', serif"); }
+    // graficul, desenat pe o foaie prinsă pe perete
+    x.save(); x.shadowColor = "rgba(20,20,40,.35)"; x.shadowBlur = 10 * DPR; x.shadowOffsetY = 3 * DPR; x.fillStyle = "#fdfdfb"; x.fillRect(326, 16, 300, 300); x.restore();
+    disc(x, 476, 23, 4, "#d92323");
+    for (let i = 1; i <= 8; i++) { linie(x, gx(i), gy(0), gx(i), gy(4.2), "#dfe6f0", 1); text(x, String(i), gx(i), gy(0) + 15, CR, "center", "600 11px Inter, sans-serif"); }
+    for (let i = 1; i <= 4; i++) { linie(x, gx(0), gy(i), gx(8.4), gy(i), "#dfe6f0", 1); text(x, String(i), gx(0) - 8, gy(i) + 4, CR, "right", "600 11px Inter, sans-serif"); }
+    linie(x, gx(0), gy(0), gx(8.7), gy(0), CR, 1.8); linie(x, gx(0), gy(0), gx(0), gy(4.4), CR, 1.8);
+    text(x, "Δl, cm", gx(8.7), gy(0) + 30, CR, "right", "700 12px Inter, sans-serif"); text(x, "F, N", gx(0) + 7, gy(4.4) + 8, CR, "left", "700 12px Inter, sans-serif");
     [50, 100, 200].forEach((kk) => {
       if (!pct.some((p) => p.k === kk)) return;
-      const dm = Math.min(8.4, 430 / kk); linie(x, gx(0), gy(0), gx(dm), gy(kk * dm / 100), COL[kk], 1.5, true);
+      const dm = Math.min(8.4, 420 / kk); linie(x, gx(0), gy(0), gx(dm), gy(kk * dm / 100), KC[kk], 2, true);
+      text(x, { 50: "A", 100: "B", 200: "C" }[kk], gx(dm) + (kk === 50 ? -4 : 7), gy(kk * dm / 100) + (kk === 50 ? -8 : 4), KC[kk], "left", "800 13px Inter, sans-serif");
     });
-    pct.forEach((p) => disc(x, gx(p.d), gy(p.f), 5, COL[p.k]));
-    if (dl <= 8.4 && Fel <= 4.3) { x.strokeStyle = C.ink; x.lineWidth = 2; x.beginPath(); x.arc(gx(dl), gy(Fel), 7, 0, PI2); x.stroke(); }
+    pct.forEach((p) => disc(x, gx(p.d), gy(p.f), 5, KC[p.k]));
+    if (dl <= 8.4 && Fel <= 4.3) { x.strokeStyle = CR; x.lineWidth = 2; x.beginPath(); x.arc(gx(dl), gy(Fel), 7, 0, PI2); x.stroke(); }
     r.n.textContent = String(n);
     r.F.textContent = fmt(Fel, 2) + " N";
     r.d.textContent = fmt(dl, 2) + " cm";

@@ -368,6 +368,15 @@ const sol = (x1, x2, y) => { let h = `<line class="st1" x1="${x1}" y1="${y}" x2=
 
 /* 2.2 Compunerea forțelor coliniare, pas cu pas */
 
+/* 3.1 Presiunea solidelor */
+F.apasare = () => peste("fap", `<g data-k="mare"><path d="M74 458 H 594" stroke="#ffb020" stroke-width="7" stroke-linecap="round"/><path class="inel" d="M60 462 H 608" style="stroke-width:16;stroke:#ffb020"/></g>
+  <g data-k="mica"><path d="M898 530 L 1046 552 L 1120 530" fill="none" stroke="#ffb020" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="inel" d="M892 534 L 1046 556 L 1126 534" style="stroke-width:16;stroke:#ffb020"/></g>
+  <g data-k="forta">${[[334, 462], [1009, 548]].map(([x, y]) => `${sg("fap", `M${x} ${y} v 100`, "")}<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="#0a1a44" stroke-width="3"/>${et(x + 26, y + 92, `F<tspan dy="8" font-size="70%">n</tspan>`, "start")}`).join("")}</g>`, 668);
+F.aria = () => { const L = (d) => `<path d="${d}" fill="none" stroke="#ffb020" stroke-width="7" stroke-linecap="round"/>`, I = (d) => `<path class="inel" d="${d}" style="stroke-width:16;stroke:#ffb020"/>`, g = (k, d) => `<g data-k="${k}">${L(d)}${I(d)}</g>`;
+  return peste("far", `${g("schi", "M44 378 L 392 366")}${g("senile", "M832 374 H 1208")}${g("cutit", "M448 626 L 594 618")}<g data-k="cui"><circle cx="1008" cy="814" r="16" fill="none" stroke="#ffb020" stroke-width="6"/><circle class="inel" cx="1008" cy="814" r="30" style="stroke:#ffb020;stroke-width:9"/></g>
+  ${et(334, 46, LB("arie mare: presiune mică", "большая площадь: малое давление", "large area: low pressure"))}${et(1010, 46, LB("arie mare: presiune mică", "большая площадь: малое давление", "large area: low pressure"))}${et(334, 474, LB("arie mică: presiune mare", "малая площадь: большое давление", "small area: high pressure"))}${et(1010, 474, LB("arie mică: presiune mare", "малая площадь: большое давление", "small area: high pressure"))}`, 848).replace('class="', 'class="mic-et '); };
+F["foto-patine"] = () => peste("fpt", `<g data-k="a">${sg("fpt", "M232 622 H 872", "c5", "2")}${et(560, 666, `a = 30 ${LB("cm", "см", "cm")}`)}</g><g data-k="f">${sg("fpt", "M760 420 V 566")}${et(784, 470, `270 ${niu()}`, "start")}</g><g data-k="b"><circle class="inel" cx="250" cy="548" r="44" style="stroke:#d2500f"/>${et(116, 540, `b = 4 ${LB("mm", "мм", "mm")}`)}</g>`);
+
 /* 2.8 Eroarea absolută: cele trei măsurări pe o axă desenată pe foaie */
 F.eroare = () => {
   const X = (r) => 250 + (r - 2660) * 9, Y = 440, ro = "ρ, " + LB("kg/m³", "кг/м³", "kg/m³"); let g = "";
@@ -458,28 +467,8 @@ const nisip = (x1, x2, y, h = 50) => `<rect class="fl-g" x="${x1}" y="${y}" widt
 const lbl = (x, y, a, b, anc = "start", cls = "c5") => `<text class="tx it" x="${x}" y="${y}" text-anchor="${anc}">${si(a, b, cls)}</text>`;
 
 /* 3.1 Aceeași cărămidă pe fața mare și pe fața mică */
-F.apasare = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Cărămida culcată lasă o urmă mică în nisip, cărămida în picioare se afundă mai mult">${def("ap")}
-  ${nisip(20, 700, 210, 70)}<line class="st2" x1="20" y1="210" x2="700" y2="210"/>
-  <g data-k="mare"><rect class="fl-y" x="70" y="164" width="220" height="52" rx="3"/><text class="tx sm" x="180" y="150" text-anchor="middle">fața mare, urmă mică</text></g>
-  <g data-k="mica"><rect class="fl-y" x="525" y="40" width="52" height="198" rx="3"/><text class="tx sm" x="600" y="70">fața mică,</text><text class="tx sm" x="600" y="88">urmă adâncă</text></g>
-  <g data-k="forta">${fv("ap", "r", 180, 216, 180, 262)}${lbl(192, 258, "F", "n")}${fv("ap", "r", 551, 238, 551, 284)}${lbl(563, 280, "F", "n")}</g></svg>`;
 
 /* 3.1 Presiunea micșorată și mărită */
-F.aria = () => `<svg viewBox="0 0 720 250" class="ilus" role="img" aria-label="Schiurile și șenilele micșorează presiunea, lama cuțitului și vârful cuiului o măresc">
-  <line class="st2 dash ghost" x1="180" y1="20" x2="180" y2="230"/><line class="st2 dash ghost" x1="360" y1="20" x2="360" y2="230"/><line class="st2 dash ghost" x1="540" y1="20" x2="540" y2="230"/>
-  <g data-k="schi"><text class="tx" x="90" y="30" text-anchor="middle">Schiurile</text>${nisip(10, 170, 176, 26)}
-    <rect class="fl-k" x="70" y="136" width="34" height="30" rx="6"/><path class="fl-w" d="M14 166 H156 Q168 166 170 158 L172 166 Q168 176 156 176 H14 Z"/>
-    <text class="tx sm c4" x="90" y="222" text-anchor="middle">presiune mică</text></g>
-  <g data-k="senile"><text class="tx" x="270" y="30" text-anchor="middle">Șenilele</text>${nisip(190, 350, 176, 26)}
-    <rect class="fl-y" x="214" y="98" width="100" height="44" rx="5"/><rect class="fl-y" x="232" y="74" width="44" height="28" rx="4"/>
-    <rect class="st1" x="202" y="142" width="132" height="34" rx="17"/><circle class="fl-k" cx="220" cy="159" r="9"/><circle class="fl-k" cx="252" cy="159" r="7"/><circle class="fl-k" cx="284" cy="159" r="7"/><circle class="fl-k" cx="316" cy="159" r="9"/>
-    <text class="tx sm c4" x="270" y="222" text-anchor="middle">presiune mică</text></g>
-  <g data-k="cutit"><text class="tx" x="450" y="30" text-anchor="middle">Lama cuțitului</text>
-    <rect class="fl-g" x="390" y="112" width="120" height="70" rx="10"/><rect class="fl-k" x="484" y="88" width="56" height="16" rx="5"/><path class="fl-w" d="M380 112 L484 112 L484 86 L394 96 Z"/>
-    <text class="tx sm c5" x="450" y="222" text-anchor="middle">presiune mare</text></g>
-  <g data-k="cui"><text class="tx" x="630" y="30" text-anchor="middle">Vârful cuiului</text>${nisip(560, 700, 150, 46)}
-    <rect class="fl-k" x="606" y="62" width="48" height="8" rx="3"/><line class="st1" style="stroke-width:6" x1="630" y1="70" x2="630" y2="150"/><path class="fl-k" d="M627 150 H633 L630 166 Z"/>
-    <text class="tx sm c5" x="630" y="222" text-anchor="middle">presiune mare</text></g></svg>`;
 
 /* 3.2 Jeturile de apă și presiunea pe pereți */
 F.vasP = () => {

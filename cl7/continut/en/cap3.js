@@ -17,11 +17,11 @@ T["3-1"] = {
   intro: "Why do you sink into the snow when you walk in boots but not when you are on skis? You press on the snow with the same force, but it is spread over different areas. You will learn what pressure is, how to calculate it and how we can increase or decrease it.",
   invata: [
     { t: "p", h: "Place a brick on sand, first on its largest face, then on its smallest face. Each time the brick presses with the same force, equal to its weight. Yet the mark left by the small face is much deeper. The result of a force depends not only on its value but also on the <b>surface area</b> it acts on: the smaller the area, the stronger the effect." },
-    { t: "fig", id: "apasare", cap: "The same brick, placed on different faces, presses on the sand with the same force but leaves different marks.",
+    { t: "fig", id: "apasare", foto: "img/t31-apasare.webp", h: 668, cap: "The same brick, placed on different faces, presses on the sand with the same force but leaves different marks. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 25, y: 62, t: "The large face", d: "The pressing force is spread over a large area. Each part of the sand gets a small force, so the mark is shallow.", k: ["mare"] },
-        { x: 74, y: 16, t: "The small face", d: "The same force is spread over an area several times smaller. The pressure is greater and the brick sinks deeper.", k: ["mica"] },
-        { x: 34, y: 84, t: "The normal force", d: "The force with which the brick presses on the sand is applied to the sand, on the contact surface, and is directed perpendicular to that surface. For a body resting on a horizontal support it equals the weight of the body.", k: ["forta"] }
+        { x: 24.8, y: 47, t: "The large face", d: "The pressing force is spread over a large area. Each part of the sand gets a small force, so the mark is shallow.", k: ["mare"] },
+        { x: 75, y: 20, t: "The small face", d: "The same force is spread over an area several times smaller. The pressure is greater and the brick sinks deeper.", k: ["mica"] },
+        { x: 38, y: 85, t: "The normal force", d: "The force with which the brick presses on the sand is applied to the sand, on the contact surface, and is directed perpendicular to that surface. For a body resting on a horizontal support it equals the weight of the body.", k: ["forta"] }
       ] },
     { t: "p", h: `To describe the effect of a force acting perpendicular to a surface we use a new physical quantity, <span class="gl" data-d="The physical quantity equal to the ratio of the force acting perpendicular to a surface to the area of that surface.">pressure</span>.` },
     { t: "def", titlu: "Pressure", h: `<p><b>Pressure</b> ${p} is the scalar physical quantity equal to the ratio of the force acting perpendicular to a surface to the area of that surface.</p><p>The force acting perpendicular to the surface is called the <b>normal force</b> ${Fn}.</p>` },
@@ -34,12 +34,12 @@ T["3-1"] = {
       ex: "1&nbsp;kPa = 1000&nbsp;Pa, so 2.5&nbsp;kPa = 2.5 × 1000&nbsp;Pa = 2500&nbsp;Pa.",
       indiciu: "The prefix “kilo” means 1000 times more." },
     { t: "p", h: "The pressure formula shows that pressure can be changed in two ways: by changing the pressing force or by changing the contact area. Both ways are used in technology and in nature." },
-    { t: "fig", id: "aria", cap: "Sometimes pressure has to be decreased, sometimes increased. Tap the numbers.",
+    { t: "fig", id: "aria", foto: "img/t31-aria.webp", h: 848, cap: "Sometimes pressure has to be decreased, sometimes increased. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 13, y: 22, t: "Skis", d: "They have a large area. The skier's weight is spread over a large surface, the pressure on the snow is small and the skier does not sink.", k: ["schi"] },
-        { x: 38, y: 22, t: "Tractor tracks", d: "Tracks increase the contact area with the ground. A heavy tractor can move on soft ground without getting stuck.", k: ["senile"] },
-        { x: 63, y: 22, t: "The knife blade", d: "The sharp edge has a very small area. With a small force we produce a very large pressure that cuts the material.", k: ["cutit"] },
-        { x: 87, y: 22, t: "The nail tip", d: "The tip has an area hundreds of times smaller than the nail head. The pressure under the tip is very large and the nail goes into wood easily.", k: ["cui"] }
+        { x: 5, y: 42, t: "Skis", d: "They have a large area. The skier's weight is spread over a large surface, the pressure on the snow is small and the skier does not sink.", k: ["schi"] },
+        { x: 94.5, y: 42, t: "Tractor tracks", d: "Tracks increase the contact area with the ground. A heavy tractor can move on soft ground without getting stuck.", k: ["senile"] },
+        { x: 5, y: 68, t: "The knife blade", d: "The sharp edge has a very small area. With a small force we produce a very large pressure that cuts the material.", k: ["cutit"] },
+        { x: 94.5, y: 68, t: "The nail tip", d: "The tip has an area hundreds of times smaller than the nail head. The pressure under the tip is very large and the nail goes into wood easily.", k: ["cui"] }
       ] },
     { t: "def", titlu: "Increasing and decreasing pressure", h: "<p>To <b>decrease pressure</b>, we increase the contact area: skis, wide wheels on lorries, tracks, sleepers under rails, wide foundations of buildings, wide backpack straps.</p><p>To <b>increase pressure</b>, we decrease the contact area: we sharpen knives, scissors, needles and drills; animals have sharp fangs and claws.</p>" },
     { t: "sim", nume: "presiune" },
@@ -51,6 +51,12 @@ T["3-1"] = {
       seDa: [`${m} = 54&nbsp;kg`, "blade length a = 30&nbsp;cm", "blade width b = 4&nbsp;mm", "2 skates", g10], si: ["a = 0.3&nbsp;m", "b = 0.004&nbsp;m"],
       pasi: [`Contact area: ${S} = 2 · a · b = 2 × 0.3&nbsp;m × 0.004&nbsp;m = 0.0024&nbsp;m²`, `The pressing force equals the weight: ${Fn} = ${m} · ${g} = 54&nbsp;kg × 10&nbsp;N/kg = 540&nbsp;N`, `${p} = ${fr(Fn, S)} = ${fr("540&nbsp;N", "0.0024&nbsp;m²")} = 225&nbsp;000&nbsp;Pa = 225&nbsp;kPa`],
       r: `${p} = 225&nbsp;kPa` },
+    { t: "fig", id: "foto-patine", foto: "img/t31-patine.webp", alt: "The skates in the example: the whole weight presses on two narrow blades.", cap: "The skates in the example: the whole weight presses on two narrow blades. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 55, y: 88, t: "The length of the blade", d: "a = 30&nbsp;cm = 0.3&nbsp;m.", k: ["a"] },
+        { x: 72, y: 62, t: "The pressing force", d: "Each skate takes half of the 540&nbsp;N, that is 270&nbsp;N.", k: ["f"] },
+        { x: 9, y: 60, t: "The width of the blade", d: "b is only 4&nbsp;mm. The two blades touch the ice over 0.0024&nbsp;m², so the pressure is high: 225&nbsp;kPa.", k: ["b"] }
+      ] },
     { t: "exp", titlu: "Experiment", h: "Hold a sharpened pencil between the thumbs of both hands and press it gently from both ends. The forces you press with are equal, but which thumb feels it more? Explain why. Then put a book on a piece of dough or modelling clay: once lying flat, once standing up. Compare the marks." },
     { t: "ret", titlu: "Remember", h: `<p>Pressure shows how large the force acting perpendicular on each unit of area is: ${p} = ${fr(Fn, S)}; [${p}] = Pa = N/m².</p><p>For the same force, the smaller the contact area, the greater the pressure.</p>` },
     { t: "marimi", lista: ["p", "Fn", "S"] },

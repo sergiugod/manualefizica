@@ -17,11 +17,11 @@ T["3-1"] = {
   intro: "De ce te afunzi în zăpadă când mergi în ghete, dar nu și când mergi pe schiuri? Apeși pe zăpadă cu aceeași forță, dar aceasta se distribuie pe arii diferite. Afli ce este presiunea, cum se calculează și cum o putem mări sau micșora.",
   invata: [
     { t: "p", h: "Așază o cărămidă pe nisip, mai întâi pe fața cea mai mare, apoi pe fața cea mai mică. Cărămida apasă de fiecare dată cu aceeași forță, egală cu ponderea ei. Totuși, urma lăsată pe fața mică este mult mai adâncă. Rezultatul acțiunii unei forțe nu depinde numai de valoarea ei, ci și de <b>aria suprafeței</b> asupra căreia acționează: cu cât aria este mai mică, cu atât efectul este mai pronunțat." },
-    { t: "fig", id: "apasare", cap: "Aceeași cărămidă, așezată pe fețe diferite, apasă nisipul cu aceeași forță, dar lasă urme diferite.",
+    { t: "fig", id: "apasare", foto: "img/t31-apasare.webp", h: 668, cap: "Aceeași cărămidă, așezată pe fețe diferite, apasă nisipul cu aceeași forță, dar lasă urme diferite. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 25, y: 62, t: "Fața mare", d: "Forța de apăsare se distribuie pe o arie mare. Fiecărei porțiuni de nisip îi revine o forță mică, de aceea urma este puțin adâncă.", k: ["mare"] },
-        { x: 74, y: 16, t: "Fața mică", d: "Aceeași forță se distribuie pe o arie de câteva ori mai mică. Presiunea este mai mare, iar cărămida se afundă mai mult.", k: ["mica"] },
-        { x: 34, y: 84, t: "Forța de apăsare normală", d: "Forța cu care cărămida apasă pe nisip este aplicată nisipului, pe suprafața de contact, și este orientată perpendicular pe această suprafață. Pentru un corp așezat pe un suport orizontal ea este egală cu ponderea corpului.", k: ["forta"] }
+        { x: 24.8, y: 47, t: "Fața mare", d: "Forța de apăsare se distribuie pe o arie mare. Fiecărei porțiuni de nisip îi revine o forță mică, de aceea urma este puțin adâncă.", k: ["mare"] },
+        { x: 75, y: 20, t: "Fața mică", d: "Aceeași forță se distribuie pe o arie de câteva ori mai mică. Presiunea este mai mare, iar cărămida se afundă mai mult.", k: ["mica"] },
+        { x: 38, y: 85, t: "Forța de apăsare normală", d: "Forța cu care cărămida apasă pe nisip este aplicată nisipului, pe suprafața de contact, și este orientată perpendicular pe această suprafață. Pentru un corp așezat pe un suport orizontal ea este egală cu ponderea corpului.", k: ["forta"] }
       ] },
     { t: "p", h: `Pentru a caracteriza efectul unei forțe care acționează perpendicular pe o suprafață se folosește o mărime fizică nouă, <span class="gl" data-d="Mărimea fizică egală cu raportul dintre forța care acționează perpendicular pe suprafață și aria acestei suprafețe.">presiunea</span>.` },
     { t: "def", titlu: "Presiunea", h: `<p><b>Presiunea</b> ${p} este mărimea fizică scalară egală cu raportul dintre valoarea forței ce acționează perpendicular pe suprafață și aria acestei suprafețe.</p><p>Forța care acționează perpendicular pe suprafață se numește <b>forță de apăsare normală</b> ${Fn}.</p>` },
@@ -34,12 +34,12 @@ T["3-1"] = {
       ex: "1&nbsp;kPa = 1000&nbsp;Pa, deci 2,5&nbsp;kPa = 2,5 × 1000&nbsp;Pa = 2500&nbsp;Pa.",
       indiciu: "Prefixul „kilo” înseamnă de 1000 de ori mai mult." },
     { t: "p", h: "Din formula presiunii se vede că presiunea se poate schimba în două moduri: schimbând forța de apăsare sau schimbând aria suprafeței de contact. În tehnică și în natură se folosesc ambele căi." },
-    { t: "fig", id: "aria", cap: "Uneori presiunea trebuie micșorată, alteori mărită. Apasă pe numere.",
+    { t: "fig", id: "aria", foto: "img/t31-aria.webp", h: 848, cap: "Uneori presiunea trebuie micșorată, alteori mărită. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 13, y: 22, t: "Schiurile", d: "Au o arie mare. Greutatea schiorului se distribuie pe o suprafață mare, presiunea pe zăpadă este mică și schiorul nu se afundă.", k: ["schi"] },
-        { x: 38, y: 22, t: "Șenilele tractorului", d: "Șenilele măresc aria de contact cu solul. Tractorul greu poate merge pe teren moale fără să se împotmolească.", k: ["senile"] },
-        { x: 63, y: 22, t: "Lama cuțitului", d: "Muchia ascuțită are o arie foarte mică. Cu o forță mică obținem o presiune foarte mare, care taie materialul.", k: ["cutit"] },
-        { x: 87, y: 22, t: "Vârful cuiului", d: "Vârful are o arie de sute de ori mai mică decât capul cuiului. Presiunea sub vârf este foarte mare, iar cuiul pătrunde ușor în lemn.", k: ["cui"] }
+        { x: 5, y: 42, t: "Schiurile", d: "Au o arie mare. Greutatea schiorului se distribuie pe o suprafață mare, presiunea pe zăpadă este mică și schiorul nu se afundă.", k: ["schi"] },
+        { x: 94.5, y: 42, t: "Șenilele tractorului", d: "Șenilele măresc aria de contact cu solul. Tractorul greu poate merge pe teren moale fără să se împotmolească.", k: ["senile"] },
+        { x: 5, y: 68, t: "Lama cuțitului", d: "Muchia ascuțită are o arie foarte mică. Cu o forță mică obținem o presiune foarte mare, care taie materialul.", k: ["cutit"] },
+        { x: 94.5, y: 68, t: "Vârful cuiului", d: "Vârful are o arie de sute de ori mai mică decât capul cuiului. Presiunea sub vârf este foarte mare, iar cuiul pătrunde ușor în lemn.", k: ["cui"] }
       ] },
     { t: "def", titlu: "Mărirea și micșorarea presiunii", h: "<p>Pentru <b>a micșora presiunea</b>, mărim aria suprafeței de contact: schiuri, roți late la camioane, șenile, traverse sub șinele de cale ferată, fundații late la clădiri, bretele late la rucsac.</p><p>Pentru <b>a mări presiunea</b>, micșorăm aria suprafeței de contact: ascuțim cuțitele, foarfecele, acele, burghiele; animalele au colți și gheare ascuțite.</p>" },
     { t: "sim", nume: "presiune" },
@@ -51,6 +51,12 @@ T["3-1"] = {
       seDa: [`${m} = 54&nbsp;kg`, "lungimea lamei a = 30&nbsp;cm", "lățimea lamei b = 4&nbsp;mm", "2 patine", g10], si: ["a = 0,3&nbsp;m", "b = 0,004&nbsp;m"],
       pasi: [`Aria de contact: ${S} = 2 · a · b = 2 × 0,3&nbsp;m × 0,004&nbsp;m = 0,0024&nbsp;m²`, `Forța de apăsare este egală cu ponderea: ${Fn} = ${m} · ${g} = 54&nbsp;kg × 10&nbsp;N/kg = 540&nbsp;N`, `${p} = ${fr(Fn, S)} = ${fr("540&nbsp;N", "0,0024&nbsp;m²")} = 225&nbsp;000&nbsp;Pa = 225&nbsp;kPa`],
       r: `${p} = 225&nbsp;kPa` },
+    { t: "fig", id: "foto-patine", foto: "img/t31-patine.webp", alt: "Patinele din exemplu: toată greutatea apasă pe două lame înguste.", cap: "Patinele din exemplu: toată greutatea apasă pe două lame înguste. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 55, y: 88, t: "Lungimea lamei", d: "a = 30&nbsp;cm = 0,3&nbsp;m.", k: ["a"] },
+        { x: 72, y: 62, t: "Forța de apăsare", d: "Fiecare patină preia jumătate din cei 540&nbsp;N, adică 270&nbsp;N.", k: ["f"] },
+        { x: 9, y: 60, t: "Lățimea lamei", d: "b este de numai 4&nbsp;mm. Cele două lame ating gheața pe 0,0024&nbsp;m², deci presiunea este mare: 225&nbsp;kPa.", k: ["b"] }
+      ] },
     { t: "exp", titlu: "Experimentează acasă", h: "Ține un creion ascuțit între degetele mari ale celor două mâini și apasă ușor cu ambele degete spre el. Forțele cu care apeși sunt egale, dar ce deget simți mai tare? Explică de ce. Apoi pune o carte pe o bucată de aluat sau de plastilină: o dată culcată, o dată în picioare. Compară urmele." },
     { t: "ret", titlu: "Reține", h: `<p>Presiunea arată cât de mare este forța care acționează perpendicular pe fiecare unitate de arie: ${p} = ${fr(Fn, S)}; [${p}] = Pa = N/m².</p><p>La aceeași forță, presiunea este cu atât mai mare cu cât aria suprafeței de contact este mai mică.</p>` },
     { t: "marimi", lista: ["p", "Fn", "S"] },

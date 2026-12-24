@@ -79,7 +79,7 @@ const FOTO = {
   autobuz: "img/s-autobuz.webp", elev: "img/s-elev.webp", tei: "img/s-tei.webp", autoSus: "img/s-auto-sus.webp",
   pieton: "img/s-pieton.webp", bicicleta: "img/s-bicicleta.webp", auto: "img/s-auto.webp", locomotiva: "img/s-locomotiva.webp",
   deformare: "img/s-deformare.webp", lemn: "img/s-lemn.webp", resortSpire: "img/s-resort-spire.webp", resortJos: "img/s-resort-jos.webp",
-  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", birou: "img/s-birou.webp", creion: "img/s-creion.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
+  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", caramida: "img/s-caramida.webp", nisip: "img/s-nisip.webp", birou: "img/s-birou.webp", creion: "img/s-creion.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -680,7 +680,7 @@ const optLichid = (lista, sel) => lista.map((r) => `<option value="${r}"${r === 
 S.presiune = (el) => {
   const C = culori(), box = cutie(el, "Simulare: presiunea unei cărămizi pe nisip");
   indemn(box, "Alege fața pe care stă cărămida și masa ei. Urmărește cât de adânc se afundă în nisip.");
-  const P = panza(box, 640, 320, "O cărămidă așezată pe nisip pe fețe diferite");
+  const P = panza(box, 640, 360, "O cărămidă așezată pe nisip pe fețe diferite");
   const ctl = controale(box, `<label>Fața de sprijin <select data-k="f"><option value="0">fața mare (25 cm × 12 cm)</option><option value="1">fața laterală (25 cm × 6,5 cm)</option><option value="2">fața mică (12 cm × 6,5 cm)</option></select></label>
     <label>Masa <input type="range" data-k="m" min="1" max="10" step="0.5" value="3.5"> <span data-k="mv">3,5 kg</span></label>`);
   const r = afisaj(box, [["F", "Forța de apăsare Fn"], ["S", "Aria S"], ["p", "Presiunea p"]]);
@@ -688,20 +688,25 @@ S.presiune = (el) => {
   let f = 0, m = 3.5, d = 0;
   ctl.querySelector('[data-k="f"]').onchange = (e) => { f = +e.target.value; };
   ctl.querySelector('[data-k="m"]').oninput = (e) => { m = +e.target.value; ctl.querySelector('[data-k="mv"]').textContent = fmt(m, 1) + " kg"; };
-  const Y = 190, K = 6;            // nivelul nisipului; pixeli pe centimetru
+  const Y = 246, K = 6;            // nivelul nisipului; pixeli pe centimetru; d este adâncimea urmei, în cm
+  ["caramida", "nisip"].forEach(foto);
   return bucla(P.c, (dt) => {
-    const [w, h, S0] = FETE[f], F = m * 10, p = F / S0, tinta = Math.min(60, p / 200);
+    const [w, h, S0] = FETE[f], F = m * 10, p = F / S0, tinta = Math.min(6, p / 2000);
     d += (tinta - d) * Math.min(1, dt * 4);
-    const x = P.x; x.clearRect(0, 0, 640, 320);
-    x.fillStyle = "#c9a46a"; x.globalAlpha = 0.45; x.fillRect(0, Y, 640, 130); x.globalAlpha = 1;
-    linie(x, 0, Y, 640, Y, "#c9a46a", 2);
-    const W = w * K, H = h * K, X0 = 320 - W / 2, yb = Y + d;
-    x.fillStyle = "#0f1f3d"; x.fillRect(X0 - 2, Y, W + 4, d);               // groapa lăsată în nisip
-    cutieR(x, X0, yb - H, W, H, 4, "#c0603a", null);
-    for (let i = 1; i < 3; i++) linie(x, X0 + 4, yb - H * i / 3, X0 + W - 4, yb - H * i / 3, "rgba(0,0,0,.18)", 1);
-    const L = Math.min(50, 8 + F * 0.42);
-    sageata(x, 320, yb, 320, yb + L, C.acc, 4); text(x, "Fn", 332, yb + L - 6, C.acc);
-    text(x, "adâncimea urmei: " + fmt(d / 10, 1) + " cm", 20, 30, C.ink);
+    const x = P.x, bg = foto("nisip"), cr = foto("caramida"); x.clearRect(0, 0, 640, 360);
+    if (bg) x.drawImage(bg, 0, 0, 640, 360);
+    const W = w * K, H = h * K, X0 = 320 - W / 2, yb = Y + d * K;
+    const caramida = () => { if (!cr) return; x.save(); x.translate(320, yb - H / 2); if (h > w) { x.rotate(-Math.PI / 2); x.drawImage(cr, -H / 2, -W / 2, H, W); } else x.drawImage(cr, -W / 2, -H / 2, W, H); x.restore(); };
+    x.save(); x.globalAlpha = 0.55; x.filter = "blur(5px)"; x.fillStyle = "#6b4a22"; x.beginPath(); x.ellipse(332, Y + 3, W / 2 + 22, 9, 0, 0, PI2); x.fill(); x.restore();
+    x.save(); x.beginPath(); x.rect(0, 0, 640, Y + 2); x.clip(); caramida(); x.restore();
+    x.save(); x.beginPath(); x.rect(0, Y + 2, 640, 120); x.clip(); x.globalAlpha = 0.34; caramida(); x.restore();             // partea îngropată, văzută prin nisip
+    if (d > 0.15) { x.save(); x.setLineDash([6, 5]); x.lineWidth = 2; x.strokeStyle = "#fff"; x.strokeRect(X0, Y + 2, W, d * K - 2); x.restore(); }
+    // nisipul ridicat pe margini
+    const m0 = Math.min(13, 2 + d * 2.6); [-1, 1].forEach((s) => { const cx = 320 + s * (W / 2 + 9), g = x.createLinearGradient(0, Y - m0, 0, Y + 7); g.addColorStop(0, "#e6cb98"); g.addColorStop(1, "#c39f67"); x.fillStyle = g; x.beginPath(); x.moveTo(cx - 24, Y + 6); x.quadraticCurveTo(cx - 8, Y - m0, cx, Y - m0); x.quadraticCurveTo(cx + 8, Y - m0, cx + 24, Y + 6); x.closePath(); x.fill(); });
+    if (d > 0.3) { const xm = X0 - 46; linie(x, xm - 8, Y, X0 - 6, Y, "#fff", 1.6, true); linie(x, xm - 8, yb, X0 - 4, yb, "#fff", 1.6, true); linie(x, xm, Y, xm, yb, "#d2500f", 4); }
+    const L = Math.min(52, 14 + F * 0.38);
+    linie(x, 320, yb, 320, yb + L, "rgba(5,14,40,.6)", 8); sageata(x, 320, yb, 320, yb + L, "#38d3ff", 5); disc(x, 320, yb, 4.5, "#fff"); textF(x, "Fn = " + fmt(F, 0) + " N", 336, yb + L - 2, "#fff", "left", "800 16px Inter, sans-serif");
+    textF(x, "adâncimea urmei: " + fmt(d, 1) + " cm", 20, 34, "#fff", "left", "700 17px Inter, sans-serif"); textF(x, "p = " + fmt(Math.round(p), 0) + " Pa", 20, 64, "#ffb020", "left", "800 20px Inter, sans-serif");
     r.F.textContent = fmt(F, 0) + " N";
     r.S.textContent = fmt(S0, 5) + " m²";
     r.p.textContent = fmt(Math.round(p), 0) + " Pa";

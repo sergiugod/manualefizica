@@ -257,7 +257,7 @@ T["3-3"] = {
       opt: ["0,76&nbsp;m", "7,6&nbsp;m", "aproximativ 10&nbsp;m", "100&nbsp;m"], c: 2,
       ex: "Apa are densitatea de 13,6 ori mai mică decât mercurul, deci coloana ar fi de 13,6 ori mai înaltă: 0,76&nbsp;m × 13,6 ≈ 10,3&nbsp;m.",
       indiciu: "Densitatea mercurului este de 13,6 ori mai mare decât a apei." },
-    { t: "ext", titlu: "Pentru curioși", h: "În 1654, primarul orașului Magdeburg, Otto von Guericke, a unit două emisfere de cupru și a scos aerul dintre ele. Două atelaje de câte opt cai nu au reușit să le despartă: presiunea atmosferică apăsa emisferele una spre alta. Când s-a lăsat aerul înăuntru, emisferele s-au desfăcut singure." },
+    { t: "ext", titlu: "Pentru curioși", h: "La mijlocul secolului al XVII-lea, primarul orașului Magdeburg, Otto von Guericke, a unit două emisfere de cupru și a scos aerul dintre ele. Două atelaje de câte opt cai nu au reușit să le despartă: presiunea atmosferică apăsa emisferele una spre alta. Când s-a lăsat aerul înăuntru, emisferele s-au desfăcut singure." },
     { t: "fig", id: "foto-magdeburg", foto: "img/t33-magdeburg.webp", alt: "Emisferele de Magdeburg (reconstituire simplificată).", cap: "Emisferele de Magdeburg (reconstituire simplificată). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
         { x: 50, y: 76, t: "Interiorul sferei", d: "Aerul a fost scos, deci din interior aproape nimic nu mai apasă pe emisfere.", k: ["v"] },

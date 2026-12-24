@@ -257,7 +257,7 @@ T["3-3"] = {
       opt: ["0.76&nbsp;m", "7.6&nbsp;m", "about 10&nbsp;m", "100&nbsp;m"], c: 2,
       ex: "Water is 13.6 times less dense than mercury, so the column would be 13.6 times taller: 0.76&nbsp;m × 13.6 ≈ 10.3&nbsp;m.",
       indiciu: "Mercury is 13.6 times denser than water." },
-    { t: "ext", titlu: "For the curious", h: "In 1654 the mayor of Magdeburg, Otto von Guericke, joined two copper hemispheres and pumped the air out from between them. Two teams of eight horses each could not pull them apart: atmospheric pressure pressed the hemispheres together. When air was let back in, the hemispheres came apart by themselves." },
+    { t: "ext", titlu: "For the curious", h: "In the middle of the 17th century the mayor of Magdeburg, Otto von Guericke, joined two copper hemispheres and pumped the air out from between them. Two teams of eight horses each could not pull them apart: atmospheric pressure pressed the hemispheres together. When air was let back in, the hemispheres came apart by themselves." },
     { t: "fig", id: "foto-magdeburg", foto: "img/t33-magdeburg.webp", alt: "The Magdeburg hemispheres (simplified reconstruction).", cap: "The Magdeburg hemispheres (simplified reconstruction). Move the mouse over the numbers or tap them.",
       pts: [
         { x: 50, y: 76, t: "Inside the sphere", d: "The air has been pumped out, so almost nothing presses on the hemispheres from inside.", k: ["v"] },

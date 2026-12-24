@@ -198,6 +198,7 @@ a.chip:hover{background:rgba(255,255,255,.16)}
 .box.def{background:var(--fx);border-color:var(--fxb)}.box.def h4 .lbl{background:var(--blue)}
 .box.ret{background:var(--fxo);border-color:var(--fxob)}.box.ret h4 .lbl{background:var(--orange)}
 .box.exp{background:var(--fxt);border-color:var(--fxtb)}.box.exp h4 .lbl{background:var(--teal)}
+.savant{display:flex;gap:18px;align-items:flex-start}.savant figure{margin:0;flex:0 0 150px}.savant img{display:block;width:150px;height:190px;object-fit:cover;object-position:50% 18%;border-radius:14px;box-shadow:0 8px 20px -10px rgba(5,14,40,.6)}.savant figcaption{margin-top:6px;font-size:11.5px;line-height:1.35;color:var(--mut)}@media(max-width:520px){.savant{flex-direction:column;align-items:center}.savant>div{align-self:stretch}}
 .box.ist{background:var(--card2)}.box.ist h4 .lbl{background:#64748b}
 .box.ext{border-style:dashed;border-width:2px}.box.ext h4 .lbl{background:var(--green)}
 .formula{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:center;border-radius:14px;padding:12px 18px;background:var(--fx);border:1.5px solid var(--fxb);box-shadow:inset 0 -3px 0 var(--fxb);font:500 22px 'Times New Roman',serif;overflow-x:auto}

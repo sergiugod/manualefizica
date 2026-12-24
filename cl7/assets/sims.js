@@ -77,7 +77,9 @@ const FOTO = {
   pajiste: "img/s-pajiste.webp", sosea: "img/s-sosea.webp", camp: "img/s-camp.webp", sina: "img/s-sina.webp",
   scoala: "img/s-scoala.webp", casa: "img/s-casa.webp", fantana: "img/s-fantana.webp", copacSus: "img/s-copac-sus.webp", pod: "img/s-pod.webp",
   autobuz: "img/s-autobuz.webp", elev: "img/s-elev.webp", tei: "img/s-tei.webp", autoSus: "img/s-auto-sus.webp",
-  pieton: "img/s-pieton.webp", bicicleta: "img/s-bicicleta.webp", auto: "img/s-auto.webp", locomotiva: "img/s-locomotiva.webp"
+  pieton: "img/s-pieton.webp", bicicleta: "img/s-bicicleta.webp", auto: "img/s-auto.webp", locomotiva: "img/s-locomotiva.webp",
+  deformare: "img/s-deformare.webp", lemn: "img/s-lemn.webp", resortSpire: "img/s-resort-spire.webp", resortJos: "img/s-resort-jos.webp",
+  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -325,47 +327,57 @@ S.hero = (c) => {
 S.deformare = (el) => {
   const C = culori(), box = cutie(el, "Simulare: deformarea elastică și deformarea plastică");
   indemn(box, "Trage de capătul resortului sau apasă bila de plastilină de sus, apoi dă drumul.");
-  const P = panza(box, 640, 250, "Un resort și o bilă de plastilină care pot fi deformate cu cursorul");
+  const P = panza(box, 640, 360, "Un resort și o bilă de plastilină care pot fi deformate cu cursorul");
   const r = afisaj(box, [["c", "Corpul"], ["d", "Deformarea"], ["f", "Forma revine?"]]);
   const ctl = controale(box, `<button class="btn alt" data-k="r">Reia</button>`);
-  const X0 = 40, L0 = 170, Y = 120, MASA = 210;
-  let ext = 0, v = 0, tR = false, h = 84, tP = false, hStart = 84, ultim = "";
-  const reia = () => { ext = 0; v = 0; h = 84; ultim = ""; };
+  const XR = 110, Y0 = 92, L0 = 90, CM = 20;                 // resortul: axa, începutul spirelor, lungimea nedeformată; 20 px = 1 cm
+  const XP = 470, JOS = 326, SM = 0.6;                       // plastilina: axa și nivelul mesei; SM – scara mâinii
+  let ext = 0, v = 0, tR = false, dy = 0, q = 0, tP = false, my = 0, ultim = "";     // q: cât de turtită e plastilina (0–1); my: cât a coborât mâna
+  const reia = () => { ext = 0; v = 0; q = 0; my = 0; ultim = ""; };
   ctl.querySelector('[data-k="r"]').onclick = reia;
+  const sus = (k) => JOS - (131 - 14 * k) + 8 + 34 * k;      // unde ajung vârfurile degetelor pe plastilină
+  const lib = 118;                                           // vârfurile degetelor când mâna e ridicată
   tragere(P, {
     start: (px, py) => {
-      if (px < 330 && Math.abs(px - (X0 + L0 + ext)) < 40 && Math.abs(py - Y) < 45) { tR = true; ultim = "r"; return true; }
-      if (px > 360 && py < MASA) { tP = true; hStart = h; ultim = "p"; return true; }
-      return false;
+      if (px < 318) { if (Math.abs(px - XR) > 60 || Math.abs(py - (Y0 + L0 + ext + 40)) > 60) return false; tR = true; dy = py - ext; ultim = "r"; return true; }
+      tP = true; dy = py - my; ultim = "p"; return true;
     },
     muta: (px, py) => {
-      if (tR) { ext = Math.max(-70, Math.min(110, px - X0 - L0)); v = 0; }
-      if (tP) h = Math.max(26, Math.min(hStart, MASA - py));
+      if (tR) { ext = Math.max(0, Math.min(100, py - dy)); v = 0; }
+      if (tP) { my = Math.max(0, Math.min(sus(1) - lib, py - dy)); while (q < 1 && lib + my > sus(q)) q = Math.min(1, q + 0.01); }   // plastilina se turtește și nu mai revine
     },
     lasa: () => { tR = false; tP = false; }
   });
   return bucla(P.c, (dt) => {
     if (!tR) { v += (-90 * ext - 2.2 * v) * dt; ext += v * dt; if (Math.abs(ext) < 0.05 && Math.abs(v) < 0.5) { ext = 0; v = 0; } }
-    const x = P.x; x.clearRect(0, 0, 640, 250);
-    // peretele și resortul
-    x.fillStyle = C.muted; x.fillRect(X0 - 14, Y - 50, 14, 100);
-    const xe = X0 + L0 + ext;
-    resortZ(x, X0, Y, xe, Y, C.sky, 14, 14, 2.5);
-    disc(x, xe + 8, Y, 10, C.acc);
-    linie(x, X0 + L0 + 8, Y + 40, X0 + L0 + 8, Y + 58, C.line, 1, true);
-    if (Math.abs(ext) > 1) text(x, "Δl = " + fx(Math.abs(ext) / 20, 1) + " cm", X0, 36, C.ink);
-    if (tR && ext > 4) sageata(x, xe + 18, Y, xe + 68, Y, C.ok, 4);
-    if (tR && ext < -4) sageata(x, xe + 68, Y, xe + 18, Y, C.ok, 4);
-    text(x, "resort", X0 + L0 / 2, 200, C.muted, "center");
-    // masa și plastilina
-    linie(x, 360, MASA, 600, MASA, C.muted, 2);
-    const w = 84 * 84 / h;
-    x.fillStyle = "#e0a35a"; x.beginPath(); x.ellipse(480, MASA - h / 2, w / 2, h / 2, 0, 0, PI2); x.fill();
-    if (tP) sageata(x, 480, MASA - h - 50, 480, MASA - h - 4, C.ok, 4);
-    text(x, "plastilină", 480, 240, C.muted, "center");
+    if (!tP) my = Math.max(0, my - 260 * dt);
+    const x = P.x, bg = foto("deformare"); x.clearRect(0, 0, 640, 360);
+    if (bg) x.drawImage(bg, 0, 0, 640, 360);
+    // rigla: zero la capătul resortului nedeformat
+    const le = foto("lemn"), yz = Y0 + L0; x.save(); x.shadowColor = "rgba(20,20,30,.4)"; x.shadowBlur = 6 * DPR; if (le) x.drawImage(le, 196, 70, 44, 270); x.restore();
+    for (let i = -8; i <= 14; i++) { const y = yz + i * CM / 2; linie(x, 196, y, i % 2 ? 205 : 212, y, "#3a2b1a", i % 2 ? 1.2 : 2); if (i % 2 === 0 && i >= 0) text(x, String(i / 2), 226, y + 5, "#3a2b1a", "center", "700 13px Inter, sans-serif"); }
+    text(x, document.documentElement.lang === "ru" ? "см" : "cm", 218, 88, "#3a2b1a", "center", "700 12px Inter, sans-serif");
+    // resortul: spirele se depărtează, sârma rămâne la fel de groasă pe orizontală
+    const L = L0 + ext, ye = Y0 + L, sp = foto("resortSpire"), jo = foto("resortJos");
+    if (sp) x.drawImage(sp, XR - 30, Y0, 60, L); if (jo) x.drawImage(jo, XR - 30, ye, 60, 29);
+    x.save(); x.lineWidth = 6; x.strokeStyle = "#8f1010"; x.beginPath(); x.arc(XR, ye + 40, 13, 0, PI2); x.stroke(); x.lineWidth = 3.4; x.strokeStyle = "#ef4444"; x.stroke(); x.restore();   // inelul de care tragem
+    linie(x, XR + 16, ye, 196, ye, "#d92323", 2.5); x.fillStyle = "#d92323"; x.beginPath(); x.moveTo(198, ye); x.lineTo(188, ye - 5); x.lineTo(188, ye + 5); x.fill();
+    if (tR && ext > 3) { linie(x, XR, ye + 56, XR, Math.min(352, ye + 92), "rgba(5,14,40,.55)", 7); sageata(x, XR, ye + 56, XR, Math.min(352, ye + 92), C.sky, 4); textF(x, "F", XR + 14, Math.min(346, ye + 84), "#fff", "left", "italic 700 18px 'Times New Roman', serif"); }
+    textF(x, "Δl = " + fx(Math.max(0, ext) / CM, 1) + " cm", 16, 62, "#fff");
+    textF(x, "resort", 44, 346, "#fff", "center");
+    // plastilina: de la bilă la disc, treptat
+    x.save(); x.beginPath(); x.rect(322, 0, 318, 360); x.clip();
+    const w = 131 + 57 * q, h = 131 - 14 * q, bi = foto("plastBila"), di = foto("plastDisc"), k = Math.max(0, Math.min(1, (q - 0.25) / 0.5));
+    x.save(); x.shadowColor = "rgba(20,25,40,.75)"; x.shadowBlur = 16 * DPR; x.shadowOffsetX = 8 * DPR; x.fillStyle = "rgba(30,40,70,.5)"; x.beginPath(); x.ellipse(XP, JOS - 12, w / 2 - 14, 9, 0, 0, PI2); x.fill(); x.restore();
+    if (bi && k < 1) x.drawImage(bi, XP - w / 2, JOS - h, w, h);
+    if (di && k > 0) { x.globalAlpha = k; x.drawImage(di, XP - w / 2, JOS - h, w, h); x.globalAlpha = 1; }
+    const ma = foto("mana"), yd = lib + my; if (ma) x.drawImage(ma, XP - 62, yd - 448 * SM, ma.naturalWidth * SM, ma.naturalHeight * SM);
+    if (tP) { linie(x, 352, yd - 50, 352, yd - 8, "rgba(5,14,40,.55)", 7); sageata(x, 352, yd - 50, 352, yd - 8, C.sky, 4); textF(x, "F", 362, yd - 26, "#fff", "left", "italic 700 18px 'Times New Roman', serif"); }
+    x.restore();
+    textF(x, "plastilină", 600, 350, "#fff", "right");
     // afișajul
     if (ultim === "r") { r.c.textContent = "resort"; r.d.textContent = "elastică"; r.f.textContent = tR ? "—" : "da"; }
-    else if (ultim === "p") { r.c.textContent = "plastilină"; r.d.textContent = h < 83 ? "plastică" : "—"; r.f.textContent = h < 83 && !tP ? "nu" : "—"; }
+    else if (ultim === "p") { r.c.textContent = "plastilină"; r.d.textContent = q > 0.02 ? "plastică" : "—"; r.f.textContent = q > 0.02 && !tP ? "nu" : "—"; }
     else { r.c.textContent = "—"; r.d.textContent = "—"; r.f.textContent = "—"; }
   });
 };

@@ -407,7 +407,7 @@ function bloc(b) {
   switch (b.t) {
     case "p": return `<div class="card"><p class="txt">${b.h}</p></div>`;
     case "def": case "ret": case "ist": case "exp": case "ext":
-      return `<div class="box ${b.t}"${b.t === "def" || b.t === "ret" ? ` data-b="${reg(b)}"` : ""}><h4>${titluBox(b)}</h4>${b.h}</div>`;
+      return `<div class="box ${b.t}"${b.t === "def" || b.t === "ret" ? ` data-b="${reg(b)}"` : ""}><h4>${titluBox(b)}</h4>${b.img ? `<div class="savant"><figure><img src="${b.img}" alt="${esc(b.titlu)}" loading="lazy"><figcaption>${b.sursa || ""}</figcaption></figure><div>${b.h}</div></div>` : b.h}</div>`;
     case "formula": return `<div class="formula">${b.h}</div>`;
     case "sim": return `<div class="sim-mount" data-sim="${b.nume}"></div>`;
     case "fbox": return `<div data-b="${reg(b)}">${IX.fbox(b)}</div>`;

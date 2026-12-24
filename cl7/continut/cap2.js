@@ -428,7 +428,7 @@ T["2-5"] = {
     { t: "def", titlu: "Forța elastică", h: `<p><b>Forța elastică</b> ${Fel} apare la deformarea elastică a corpului și este orientată <b>invers deformării</b>.</p><p>Când deformarea s-a oprit (corpul e în echilibru), forța elastică este egală cu <b>forța deformatoare</b>: ${Fel} = ${q("Fdef")}.</p>` },
     { t: "def", titlu: "Alungirea absolută", h: `<p><b>Alungirea absolută</b> (deformația) ${dl} arată cu cât s-a schimbat lungimea corpului: ${dl} = |${q("l")} − ${l0}|.</p><p>La întindere resortul se lungește, la comprimare se scurtează; alungirea se ia întotdeauna pozitivă.</p>` },
     { t: "exp", titlu: "Experimentează", h: "Suspendă un resort de un stativ și măsoară-i lungimea. Agață de el pe rând 1, 2, 3, 4 corpuri de câte 100&nbsp;g și măsoară de fiecare dată alungirea. Trece datele într-un tabel. Observi că la o forță de două ori mai mare alungirea este de două ori mai mare?" },
-    { t: "ist", img: "img/savant-hooke.webp", sursa: "Resort cu greutate (reconstituire)", titlu: "Robert Hooke (1635–1703)", h: "Om de știință englez. A studiat deformarea resorturilor și a stabilit că, la deformări elastice, forța este proporțională cu alungirea. A construit microscoape și a folosit pentru prima dată cuvântul „celulă” în biologie." },
+    { t: "ist", img: "img/savant-hooke.webp", sursa: "Mary Beale, „Portretul unui matematician”, cca 1680. Posibil Robert Hooke; identificarea este contestată.", titlu: "Robert Hooke (1635–1703)", h: "Om de știință englez. A studiat deformarea resorturilor și a stabilit că, la deformări elastice, forța este proporțională cu alungirea. A construit microscoape și a folosit pentru prima dată cuvântul „celulă” în biologie." },
     { t: "fbox", titlu: "legii lui Hooke", f: `${Fel} = ${k} · ${dl}`, q: ["Fel", "k", "dl"],
       forme: { k: `${k} = ${fr(Fel, dl)}`, dl: `${dl} = ${fr(Fel, k)}` },
       nota: "Legea este valabilă doar pentru deformări elastice, adică nu prea mari." },
@@ -505,14 +505,19 @@ T["2-6"] = {
   intro: "O carte împinsă pe masă se oprește singură, sania urcă greu pe asfalt, iar pe gheață alunecăm ușor. Peste tot apare o forță care se opune mișcării. Afli de unde vine forța de frecare, cum se măsoară și cum o putem micșora sau mări.",
   invata: [
     { t: "p", h: `Dacă împingi o carte pe masă și îi dai drumul, ea încetinește și se oprește. Ceva acționează asupra ei în sens opus mișcării. Această forță apare la contactul a două corpuri și se numește <span class="gl" data-d="Forța care apare la contactul a două corpuri și se opune mișcării lor una față de alta.">forța de frecare</span>.` },
-    { t: "fig", id: "frecare", cap: "Corpul este tras uniform cu dinamometrul. Apasă pe numere.",
+    { t: "fig", id: "frecare", foto: "img/t26-corp.webp", h: 756, cap: "Corpul este tras uniform cu dinamometrul. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 66, y: 44, t: `Forța de tracțiune ${Ft}`, d: "Forța cu care dinamometrul trage corpul. Valoarea ei se citește pe scală.", k: ["Ft"] },
-        { x: 30, y: 74, t: `Forța de frecare ${Ff}`, d: "Acționează de-a lungul suprafeței de contact, în sens opus mișcării.", k: ["Ff"] },
-        { x: 40, y: 32, t: "Viteza constantă", d: "Corpul se mișcă uniform, deci forțele se echilibrează: forța de frecare este egală cu indicația dinamometrului.", k: ["v"] },
-        { x: 15, y: 18, t: "Asperitățile", d: "Privite la microscop, suprafețele „netede” au mici ridicături care se agață unele de altele.", k: ["asp"] }
+        { x: 60, y: 40, t: `Forța de tracțiune ${Ft}`, d: "Forța cu care dinamometrul trage corpul. Valoarea ei se citește pe scală.", k: ["Ft"] },
+        { x: 8, y: 59, t: `Forța de frecare ${Ff}`, d: "Acționează de-a lungul suprafeței de contact, în sens opus mișcării.", k: ["Ff"] },
+        { x: 33, y: 17, t: "Viteza constantă", d: "Corpul se mișcă uniform, deci forțele se echilibrează: forța de frecare este egală cu indicația dinamometrului.", k: ["v"] },
+        { x: 37, y: 78, t: "Asperitățile", d: "Privite la microscop, suprafețele „netede” au mici ridicături care se agață unele de altele.", k: ["asp"] }
       ] },
     { t: "def", titlu: "Forța de frecare", h: `<p><b>Forța de frecare</b> ${Ff} apare la contactul a două corpuri, este orientată de-a lungul suprafeței de contact și se opune mișcării (sau tendinței de mișcare) a corpului.</p><p>Cauzele frecării: <b>asperitățile</b> suprafețelor, care se agață unele de altele, și <b>atracția moleculelor</b>, importantă la suprafețele foarte netede.</p>` },
+    { t: "fig", id: "foto-asperitati", foto: "img/t26-asperitati.webp", alt: "Două suprafețe în contact, mărite foarte mult.", cap: "Două suprafețe în contact, mărite foarte mult. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 51, y: 41, t: "Asperitățile", d: "Vârfurile unei suprafețe intră între vârfurile celeilalte și se agață când corpurile alunecă.", k: ["a"] },
+        { x: 13.5, y: 66, t: "Contactul", d: "Corpurile se ating doar în câteva locuri. În rest, între ele rămân goluri.", k: ["g"] }
+      ] },
     { t: "p", h: `Pentru a măsura forța de frecare, tragem corpul cu dinamometrul astfel încât să se miște <b>uniform</b>. Atunci forța de tracțiune și forța de frecare se echilibrează: ${Ff} = ${Ft}, iar dinamometrul arată chiar forța de frecare.` },
     { t: "sim", nume: "frecare" },
     { t: "stop", q: "O ladă este trasă uniform pe podea cu un dinamometru care arată 12&nbsp;N. Cât este forța de frecare?",
@@ -522,17 +527,23 @@ T["2-6"] = {
     { t: "fbox", titlu: "forței de frecare de alunecare", f: `${Ff} = ${mu} · ${q("N")}`, q: ["Ff", "mu", "N"],
       forme: { mu: `${mu} = ${fr(Ff, q("N"))}`, N: `${q("N")} = ${fr(Ff, mu)}` },
       nota: `Pe o suprafață orizontală ${q("N")} = ${q("G")}. Frecarea se exprimă adesea în procente din greutate: „frecarea este 40&nbsp;%” înseamnă ${mu} = 0,4.` },
-    { t: "fig", id: "rostogolire", cap: "Același corp, tras prin alunecare și pe role.",
+    { t: "fig", id: "rostogolire", foto: "img/s-depozit.webp", h: 756, cap: "Același corp, tras prin alunecare și pe role. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 25, y: 45, t: "Frecarea de alunecare", d: "Corpul alunecă pe suprafață; asperitățile se agață pe toată lungimea mișcării.", k: ["alun"] },
-        { x: 74, y: 40, t: "Frecarea de rostogolire", d: "Corpul este așezat pe role. Frecarea de rostogolire este de zeci de ori mai mică decât cea de alunecare.", k: ["rost"] }
+        { x: 23.5, y: 38, t: "Frecarea de alunecare", d: "Corpul alunecă pe suprafață; asperitățile se agață pe toată lungimea mișcării.", k: ["alun"] },
+        { x: 73.5, y: 32, t: "Frecarea de rostogolire", d: "Corpul este așezat pe role. Frecarea de rostogolire este de zeci de ori mai mică decât cea de alunecare.", k: ["rost"] }
       ] },
     { t: "def", titlu: "Tipuri de frecare", h: "<p><b>Frecarea de repaus</b> împiedică un corp să pornească: dulapul nu se mișcă dacă îl împingi slab.</p><p><b>Frecarea de alunecare</b> apare când un corp alunecă pe altul.</p><p><b>Frecarea de rostogolire</b> apare când un corp se rostogolește pe altul; ea este mult mai mică decât frecarea de alunecare.</p>" },
     { t: "p", h: "Frecarea poate fi <b>utilă</b>: datorită ei mergem fără să alunecăm, roțile automobilului nu patinează, cuiul stă în perete, nodul nu se desface. Ea poate fi și <b>dăunătoare</b>: piesele mașinilor se uzează și se încălzesc. Frecarea se <b>micșorează</b> cu lubrifianți (ulei, unsoare), rulmenți și roți. Se <b>mărește</b> presărând nisip pe gheață, cu lanțuri pe roți, cu profilul anvelopelor și al tălpilor." },
     { t: "stop", q: "Care măsură <b>mărește</b> frecarea?",
       opt: ["Ungerea balamalelor cu ulei", "Montarea rulmenților", "Presărarea nisipului pe gheață", "Lustruirea suprafeței"], c: 2,
       ex: "Nisipul face suprafața mai aspră și împiedică alunecarea. Celelalte măsuri micșorează frecarea." },
-    { t: "ist", titlu: "Leonardo da Vinci (1452–1519)", h: "Pictor, inginer și om de știință italian. A studiat frecarea cu blocuri de lemn trase cu greutăți și a observat că ea nu depinde de aria suprafeței de contact, ci de forța cu care corpul apasă pe suprafață." },
+    { t: "fig", id: "foto-utila", foto: "img/t26-utila.webp", h: 668, alt: "Frecare mărită intenționat și frecare micșorată intenționat.", cap: "Frecare mărită intenționat și frecare micșorată intenționat. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 40, y: 86, t: "Nisipul pe gheață", d: "Face suprafața mai aspră, deci <b>mărește</b> frecarea și nu mai alunecăm.", k: ["n"] },
+        { x: 6, y: 86, t: "Talpa cu profil", d: "Cauciucul cu crestături se agață de suprafață și <b>mărește</b> frecarea.", k: ["t"] },
+        { x: 75, y: 50, t: "Rulmentul uns", d: "Bilele înlocuiesc alunecarea cu rostogolirea, iar uleiul <b>micșorează</b> și mai mult frecarea.", k: ["b"] }
+      ] },
+    { t: "ist", img: "img/savant-leonardo.webp", sursa: "Francesco Melzi, cca 1515", titlu: "Leonardo da Vinci (1452–1519)", h: "Pictor, inginer și om de știință italian. A studiat frecarea cu blocuri de lemn trase cu greutăți și a observat că ea nu depinde de aria suprafeței de contact, ci de forța cu care corpul apasă pe suprafață." },
     { t: "ret", titlu: "Reține", h: `<p>Forța de frecare ${Ff} se opune mișcării. Ea se măsoară cu dinamometrul, trăgând corpul uniform: atunci ${Ff} = ${Ft}.</p><p>${Ff} = ${mu} · ${q("N")}; ea depinde de natura suprafețelor și de forța de apăsare, nu de aria de contact. Frecarea de rostogolire este mult mai mică decât cea de alunecare.</p>` },
     { t: "marimi", lista: ["Ff", "Ft", "N", "mu"] },
     { t: "concepte", lista: ["forța de frecare", "asperitățile", "frecarea de repaus", "frecarea de alunecare", "frecarea de rostogolire", "lubrifianți", "rulmenți"] }

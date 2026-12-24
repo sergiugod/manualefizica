@@ -428,7 +428,7 @@ T["2-5"] = {
     { t: "def", titlu: "The elastic force", h: `<p>The <b>elastic force</b> ${Fel} appears when a body is elastically deformed and points <b>opposite to the deformation</b>.</p><p>When the deformation has stopped (the body is in balance), the elastic force equals the <b>deforming force</b>: ${Fel} = ${q("Fdef")}.</p>` },
     { t: "def", titlu: "Absolute extension", h: `<p>The <b>absolute extension</b> (deformation) ${dl} shows how much the length of the body has changed: ${dl} = |${q("l")} − ${l0}|.</p><p>When stretched, the spring gets longer; when compressed, it gets shorter; the extension is always taken as positive.</p>` },
     { t: "exp", titlu: "Experiment", h: "Hang a spring from a stand and measure its length. Hang 1, 2, 3, 4 bodies of 100&nbsp;g from it in turn and measure the extension each time. Record the data in a table. Do you notice that when the force is twice as large, the extension is twice as large?" },
-    { t: "ist", img: "img/savant-hooke.webp", sursa: "Spring with a weight (reconstruction)", titlu: "Robert Hooke (1635–1703)", h: "English scientist. He studied the deformation of springs and found that, for elastic deformations, the force is proportional to the extension. He built microscopes and was the first to use the word \"cell\" in biology." },
+    { t: "ist", img: "img/savant-hooke.webp", sursa: "Mary Beale, “Portrait of a Mathematician”, c. 1680. Possibly Robert Hooke; the identification is disputed.", titlu: "Robert Hooke (1635–1703)", h: "English scientist. He studied the deformation of springs and found that, for elastic deformations, the force is proportional to the extension. He built microscopes and was the first to use the word \"cell\" in biology." },
     { t: "fbox", titlu: "Hooke's law", f: `${Fel} = ${k} · ${dl}`, q: ["Fel", "k", "dl"],
       forme: { k: `${k} = ${fr(Fel, dl)}`, dl: `${dl} = ${fr(Fel, k)}` },
       nota: "The law holds only for elastic deformations, that is, ones that are not too large." },
@@ -505,14 +505,19 @@ T["2-6"] = {
   intro: "A book pushed along a table stops by itself, a sledge moves with difficulty on asphalt, and on ice we slide easily. Everywhere a force appears that opposes motion. You will find out where the friction force comes from, how it is measured and how we can reduce or increase it.",
   invata: [
     { t: "p", h: `If you push a book along the table and let it go, it slows down and stops. Something acts on it opposite to the motion. This force appears where two bodies touch and is called the <span class="gl" data-d="The force that appears where two bodies touch and opposes their motion relative to each other.">friction force</span>.` },
-    { t: "fig", id: "frecare", cap: "The body is pulled at constant speed with the dynamometer. Tap the numbers.",
+    { t: "fig", id: "frecare", foto: "img/t26-corp.webp", h: 756, cap: "The body is pulled at constant speed with the dynamometer. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 66, y: 44, t: `Pulling force ${Ft}`, d: "The force with which the dynamometer pulls the body. Its value is read on the scale.", k: ["Ft"] },
-        { x: 30, y: 74, t: `Friction force ${Ff}`, d: "It acts along the contact surface, opposite to the motion.", k: ["Ff"] },
-        { x: 40, y: 32, t: "Constant speed", d: "The body moves at constant speed, so the forces balance: the friction force equals the reading of the dynamometer.", k: ["v"] },
-        { x: 15, y: 18, t: "Rough spots", d: "Seen under a microscope, \"smooth\" surfaces have tiny bumps that catch on one another.", k: ["asp"] }
+        { x: 60, y: 40, t: `Pulling force ${Ft}`, d: "The force with which the dynamometer pulls the body. Its value is read on the scale.", k: ["Ft"] },
+        { x: 8, y: 59, t: `Friction force ${Ff}`, d: "It acts along the contact surface, opposite to the motion.", k: ["Ff"] },
+        { x: 33, y: 17, t: "Constant speed", d: "The body moves at constant speed, so the forces balance: the friction force equals the reading of the dynamometer.", k: ["v"] },
+        { x: 37, y: 78, t: "Rough spots", d: "Seen under a microscope, \"smooth\" surfaces have tiny bumps that catch on one another.", k: ["asp"] }
       ] },
     { t: "def", titlu: "The friction force", h: `<p>The <b>friction force</b> ${Ff} appears where two bodies touch, points along the contact surface and opposes the motion (or the tendency to move) of the body.</p><p>Causes of friction: the <b>rough spots</b> of the surfaces, which catch on one another, and the <b>attraction of molecules</b>, which matters for very smooth surfaces.</p>` },
+    { t: "fig", id: "foto-asperitati", foto: "img/t26-asperitati.webp", alt: "Two surfaces in contact, highly magnified.", cap: "Two surfaces in contact, highly magnified. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 51, y: 41, t: "The asperities", d: "The peaks of one surface fit between the peaks of the other and catch when the bodies slide.", k: ["a"] },
+        { x: 13.5, y: 66, t: "The contact", d: "The bodies touch only in a few places. Elsewhere, gaps remain between them.", k: ["g"] }
+      ] },
     { t: "p", h: `To measure the friction force, we pull the body with the dynamometer so that it moves at <b>constant speed</b>. Then the pulling force and the friction force balance: ${Ff} = ${Ft}, and the dynamometer shows the friction force itself.` },
     { t: "sim", nume: "frecare" },
     { t: "stop", q: "A crate is pulled across the floor at constant speed with a dynamometer that reads 12&nbsp;N. What is the friction force?",
@@ -522,17 +527,23 @@ T["2-6"] = {
     { t: "fbox", titlu: "sliding friction force", f: `${Ff} = ${mu} · ${q("N")}`, q: ["Ff", "mu", "N"],
       forme: { mu: `${mu} = ${fr(Ff, q("N"))}`, N: `${q("N")} = ${fr(Ff, mu)}` },
       nota: `On a horizontal surface ${q("N")} = ${q("G")}. Friction is often given as a percentage of the weight: "friction is 40&nbsp;%" means ${mu} = 0.4.` },
-    { t: "fig", id: "rostogolire", cap: "The same body, pulled sliding and on rollers.",
+    { t: "fig", id: "rostogolire", foto: "img/s-depozit.webp", h: 756, cap: "The same body, pulled sliding and on rollers. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 25, y: 45, t: "Sliding friction", d: "The body slides on the surface; the rough spots catch along the whole path.", k: ["alun"] },
-        { x: 74, y: 40, t: "Rolling friction", d: "The body is placed on rollers. Rolling friction is tens of times smaller than sliding friction.", k: ["rost"] }
+        { x: 23.5, y: 38, t: "Sliding friction", d: "The body slides on the surface; the rough spots catch along the whole path.", k: ["alun"] },
+        { x: 73.5, y: 32, t: "Rolling friction", d: "The body is placed on rollers. Rolling friction is tens of times smaller than sliding friction.", k: ["rost"] }
       ] },
     { t: "def", titlu: "Kinds of friction", h: "<p><b>Static friction</b> stops a body from starting to move: the wardrobe does not move if you push it gently.</p><p><b>Sliding friction</b> appears when one body slides on another.</p><p><b>Rolling friction</b> appears when one body rolls on another; it is much smaller than sliding friction.</p>" },
     { t: "p", h: "Friction can be <b>useful</b>: thanks to it we walk without slipping, car wheels do not spin, a nail stays in the wall, a knot does not come undone. It can also be <b>harmful</b>: machine parts wear out and heat up. Friction is <b>reduced</b> with lubricants (oil, grease), ball bearings and wheels. It is <b>increased</b> by sprinkling sand on ice, with chains on wheels, and with the tread of tyres and soles." },
     { t: "stop", q: "Which measure <b>increases</b> friction?",
       opt: ["Oiling the hinges", "Fitting ball bearings", "Sprinkling sand on ice", "Polishing the surface"], c: 2,
       ex: "Sand makes the surface rougher and stops slipping. The other measures reduce friction." },
-    { t: "ist", titlu: "Leonardo da Vinci (1452–1519)", h: "Italian painter, engineer and scientist. He studied friction with wooden blocks pulled by weights and noticed that it does not depend on the area of contact but on the force with which the body presses on the surface." },
+    { t: "fig", id: "foto-utila", foto: "img/t26-utila.webp", h: 668, alt: "Friction increased on purpose and friction reduced on purpose.", cap: "Friction increased on purpose and friction reduced on purpose. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 40, y: 86, t: "Sand on ice", d: "It makes the surface rougher, so it <b>increases</b> friction and we do not slip.", k: ["n"] },
+        { x: 6, y: 86, t: "The grooved sole", d: "The rubber tread grips the surface and <b>increases</b> friction.", k: ["t"] },
+        { x: 75, y: 50, t: "The oiled ball bearing", d: "The balls replace sliding with rolling, and the oil <b>reduces</b> friction even more.", k: ["b"] }
+      ] },
+    { t: "ist", img: "img/savant-leonardo.webp", sursa: "Francesco Melzi, c. 1515", titlu: "Leonardo da Vinci (1452–1519)", h: "Italian painter, engineer and scientist. He studied friction with wooden blocks pulled by weights and noticed that it does not depend on the area of contact but on the force with which the body presses on the surface." },
     { t: "ret", titlu: "Remember", h: `<p>The friction force ${Ff} opposes motion. It is measured with a dynamometer by pulling the body at constant speed: then ${Ff} = ${Ft}.</p><p>${Ff} = ${mu} · ${q("N")}; it depends on the kind of surfaces and the pressing force, not on the area of contact. Rolling friction is much smaller than sliding friction.</p>` },
     { t: "marimi", lista: ["Ff", "Ft", "N", "mu"] },
     { t: "concepte", lista: ["friction force", "rough spots", "static friction", "sliding friction", "rolling friction", "lubricants", "ball bearings"] }

@@ -79,7 +79,7 @@ const FOTO = {
   autobuz: "img/s-autobuz.webp", elev: "img/s-elev.webp", tei: "img/s-tei.webp", autoSus: "img/s-auto-sus.webp",
   pieton: "img/s-pieton.webp", bicicleta: "img/s-bicicleta.webp", auto: "img/s-auto.webp", locomotiva: "img/s-locomotiva.webp",
   deformare: "img/s-deformare.webp", lemn: "img/s-lemn.webp", resortSpire: "img/s-resort-spire.webp", resortJos: "img/s-resort-jos.webp",
-  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
+  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -549,20 +549,21 @@ S.resort = (el) => {
 S.frecare = (el) => {
   const C = culori(), box = cutie(el, "Simulare: forța de frecare");
   indemn(box, "Trage mânerul dinamometrului spre dreapta. Corpul pornește doar când forța de tracțiune devine destul de mare.");
-  const P = panza(box, 640, 240, "Un corp tras cu dinamometrul pe o suprafață orizontală");
+  const P = panza(box, 640, 300, "Un corp tras cu dinamometrul pe o suprafață orizontală");
   const ctl = controale(box, `<label>Suprafața <select data-k="s"><option value="0.3">lemn pe lemn</option><option value="0.6">șmirghel</option><option value="0.05">gheață</option><option value="0.02">pe role</option></select></label>
     <label>Masa <select data-k="m"><option value="0.5">0,5 kg</option><option value="1" selected>1 kg</option><option value="2">2 kg</option></select></label>
     <button class="btn alt" data-k="r">Reia</button>`);
   const r = afisaj(box, [["G", "Greutatea G"], ["T", "Dinamometrul arată"], ["F", "Forța de frecare"], ["p", "Frecarea, din G"]]);
   const nota = document.createElement("p"); nota.className = "small muted"; box.appendChild(nota);
-  const Y = 180, BW = 90, BH = 56, LF = 110, KD = 0.15;   // KD: newtoni pe pixel de întindere a resortului dinamometrului
-  let mu = 0.3, m = 1, bx = 130, hx = 130 + BW + LF, merge = false, tras = false;
-  const reia = () => { bx = 130; hx = 130 + BW + LF; merge = false; };
+  const Y = 266, BW = 110, BH = 57, LF = 160, KD = 0.2, X0 = 95;   // KD: newtoni pe pixel de întindere a resortului (1 N = 5 px)
+  ["bloc", "smirghel", "gheata", "masa", "resortSpire"].forEach(foto);
+  let mu = 0.3, m = 1, bx = X0, hx = X0 + BW + LF, merge = false, tras = false;
+  const reia = () => { bx = X0; hx = X0 + BW + LF; merge = false; };
   ctl.querySelector('[data-k="s"]').onchange = (e) => { mu = +e.target.value; reia(); };
   ctl.querySelector('[data-k="m"]').onchange = (e) => { m = +e.target.value; reia(); };
   ctl.querySelector('[data-k="r"]').onclick = reia;
   tragere(P, {
-    start: (px, py) => px > bx + BW + 30 && Math.abs(py - (Y - BH / 2)) < 50,
+    start: (px, py) => px > bx + BW + 30 && Math.abs(py - (Y - BH / 2)) < 60,
     muta: (px) => { tras = true; hx = Math.max(bx + BW + LF, Math.min(625, px)); },
     lasa: () => { tras = false; hx = bx + BW + LF; }
   });
@@ -575,29 +576,42 @@ S.frecare = (el) => {
       else merge = false;
     }
     const capat = bx > 640 - BW - LF - 30;
-    const x = P.x; x.clearRect(0, 0, 640, 240);
-    const role = mu < 0.03;
-    // suprafața
-    const cul = mu >= 0.6 ? "#8b7a5a" : mu <= 0.05 && !role ? "#bfe6ff" : C.muted;
-    x.fillStyle = cul; x.globalAlpha = 0.35; x.fillRect(0, Y, 640, 24); x.globalAlpha = 1;
-    linie(x, 0, Y, 640, Y, cul, 2);
-    const yb = role ? Y - 14 : Y;
-    if (role) for (let i = 0; i < 3; i++) disc(x, bx + 18 + i * 27, Y - 7, 7, C.muted);
-    cutieR(x, bx, yb - BH, BW, BH, 6, BRUN, null);
-    if (m >= 2) cutieR(x, bx + 18, yb - BH - 22, 54, 22, 4, BRUN2, null);
-    // dinamometrul: tija, resortul, carcasa și mânerul
-    const yd = yb - BH / 2, xs = bx + BW;
-    linie(x, xs, yd, xs + 20, yd, C.ink, 2);
-    resortZ(x, xs + 20, yd, hx - 40, yd, C.sky, 8, 6, 2);
-    cutieR(x, xs + 14, yd - 12, hx - 40 - xs - 4, 24, 6, null, C.line);
-    linie(x, hx - 40, yd, hx, yd, C.ink, 3);
-    cutieR(x, hx - 4, yd - 16, 14, 32, 5, C.acc, null);
+    const x = P.x, role = mu < 0.03, bg = foto("masa"), bl = foto("bloc"), tx = foto(mu >= 0.6 ? "smirghel" : "gheata"); x.clearRect(0, 0, 640, 300);
+    if (bg) x.drawImage(bg, 0, -60, 640, 360);
+    // foaia de șmirghel sau placa de gheață, așezată pe masă
+    if (tx && (mu >= 0.6 || (mu <= 0.05 && !role))) {
+      const g = mu >= 0.6 ? 3 : 9; x.save(); x.beginPath(); x.moveTo(14, 249); x.lineTo(626, 249); x.lineTo(640, 280); x.lineTo(0, 280); x.closePath(); x.clip(); x.drawImage(tx, 0, 0, 896, 300, 0, 240, 640, 44); x.restore();
+      x.fillStyle = mu >= 0.6 ? "#5b3d22" : "rgba(150,185,215,.95)"; x.fillRect(0, 280, 640, g);
+    }
+    const yb = role ? Y - 16 : Y, yd = yb - BH * 0.5, xs = bx + BW, xc = hx - 12, x0 = xc - 110;       // x0–xc: tubul dinamometrului
+    x.fillStyle = "rgba(25,20,15,.35)"; x.beginPath(); x.ellipse(bx + BW / 2, Y + 1, BW / 2 + 4, 4, 0, 0, PI2); x.fill();
+    if (role) for (let i = 0; i < 3; i++) {
+      const rx = bx + 20 + i * 35, un = bx / 8; const g = x.createRadialGradient(rx - 2, Y - 11, 1, rx, Y - 8, 8); g.addColorStop(0, "#f2f5f8"); g.addColorStop(1, "#6f7883"); x.fillStyle = g; x.beginPath(); x.arc(rx, Y - 8, 8, 0, PI2); x.fill();
+      linie(x, rx - 6 * Math.cos(un), Y - 8 - 6 * Math.sin(un), rx + 6 * Math.cos(un), Y - 8 + 6 * Math.sin(un), "#4b535e", 1.6);
+    }
+    if (bl) x.drawImage(bl, bx, yb - BH, BW * bl.naturalWidth / (bl.naturalWidth * 0.893), BH);
+    // greutățile de 0,5 kg așezate pe bloc
+    for (let i = 0; i < Math.round(m / 0.5) - 1; i++) {
+      const g = x.createLinearGradient(bx + 28, 0, bx + 82, 0); [[0, "#6d4a12"], [.28, "#f1d58a"], [.55, "#c2933a"], [1, "#5b3c0c"]].forEach(([p, c]) => g.addColorStop(p, c));
+      x.fillStyle = g; x.beginPath(); x.roundRect(bx + 28, yb - BH - 13 - i * 15, 54, 14, 3); x.fill(); text(x, document.documentElement.lang === "ru" ? "0,5 кг" : "0,5 kg", bx + 55, yb - BH - 2.5 - i * 15, "#3b2708", "center", "800 10px Inter, sans-serif");
+    }
+    // dinamometrul: tija prinsă de cârlig, resortul și acul în tubul transparent, inelul de care tragem
+    const xa = xc - 18 - Math.max(0, F) / KD;
+    x.fillStyle = "rgba(255,255,255,.78)"; x.beginPath(); x.roundRect(x0, yd - 13, 110, 26, 6); x.fill();
+    linie(x, xs + 12, yd, xa, yd, "#7b828c", 3.4); x.strokeStyle = "#7b828c"; x.lineWidth = 3; x.beginPath(); x.arc(xs + 13, yd, 5, 0, PI2); x.stroke();
+    const sp = foto("resortSpire"); if (sp) { x.save(); x.translate(xa, yd); x.rotate(-Math.PI / 2); x.drawImage(sp, -12, 0, 24, xc - 4 - xa); x.restore(); }
+    for (let n = 0; n <= 16; n++) { const px = xc - 18 - n * 5; linie(x, px, yd - 13, px, yd - (n % 5 ? 9 : 5), "#1b2438", n % 5 ? 1 : 1.8); if (n % 5 === 0) textF(x, String(n), px, yd - 18, "#fff", "center", "800 12px Inter, sans-serif"); }
+    x.fillStyle = "#e02424"; x.fillRect(xa - 1.5, yd - 11, 3, 22);
+    x.strokeStyle = "rgba(90,100,115,.9)"; x.lineWidth = 1.6; x.beginPath(); x.roundRect(x0, yd - 13, 110, 26, 6); x.stroke(); x.fillStyle = "#c9ced5"; x.fillRect(x0 - 3, yd - 15, 7, 30); x.fillRect(xc - 4, yd - 15, 7, 30);
+    linie(x, xc + 3, yd, xc + 8, yd, "#7b828c", 5); x.strokeStyle = tras ? "#f06d1a" : "#1d5fd0"; x.lineWidth = 5; x.beginPath(); x.arc(xc + 21, yd, 13, 0, PI2); x.stroke();
     // forțele
-    const L = (f) => Math.min(120, f * 8);
-    if (F > 0.05) sageata(x, xs, yd, xs + L(F), yd, C.ok, 4);
-    if (F > 0.05) sageata(x, bx + BW / 2, yb - 3, bx + BW / 2 - L(F), yb - 3, C.bad, 4);
-    if (F > 0.05) { text(x, "Ft", xs + L(F) - 4, yd - 18, C.ok, "right"); text(x, "Ff", bx + BW / 2 - L(F) - 6, yb - 8, C.bad, "right"); }
-    if (capat) text(x, "Apasă „Reia” ca să tragi din nou.", 320, 30, C.ink, "center");
+    const L = (f) => Math.min(125, f * 8), vf = (x1, x2, y, c) => { linie(x, x1, y, x2, y, "rgba(5,14,40,.55)", 8); sageata(x, x1, y, x2, y, c, 5); };
+    if (F > 0.05) {
+      vf(xs, xs + Math.max(10, L(F)), yd, "#ffb020"); vf(bx + BW / 2, bx + BW / 2 - Math.max(10, L(F)), yb - 3, "#ff6b5e");
+      textF(x, "Ft = " + fmt(F, 1) + " N", xs + 14, yd + 36, "#ffb020", "left", "800 15px Inter, sans-serif"); textF(x, "Ff = " + fmt(F, 1) + " N", bx - 8, yb - 14, "#ff9d92", "right", "800 15px Inter, sans-serif");
+    }
+    if (merge && tras) { vf(bx + BW / 2 - 30, bx + BW / 2 + 40, yb - BH - 66, "#fff"); textF(x, "𝓋", bx + BW / 2 + 4, yb - BH - 78, "#fff", "center", "700 20px 'Fiz Viteza', serif"); }
+    if (capat) textF(x, "Apasă „Reia” ca să tragi din nou.", 320, 40, "#fff", "center", "700 17px Inter, sans-serif");
     r.G.textContent = fmt(G, 0) + " N";
     r.T.textContent = fmt(F, 2) + " N";
     r.F.textContent = fmt(F, 2) + " N";

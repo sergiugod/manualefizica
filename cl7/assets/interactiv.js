@@ -368,6 +368,20 @@ const sol = (x1, x2, y) => { let h = `<line class="st1" x1="${x1}" y1="${y}" x2=
 
 /* 2.2 Compunerea forțelor coliniare, pas cu pas */
 
+/* 2.6 Forța de frecare */
+const ind = (F, n) => `${F}<tspan dy="8" font-size="70%">${n}</tspan>`;
+F.frecare = () => peste("ffc", `<g data-k="Ft">${sg("ffc", "M586 409 H 776", "c5")}${et(700, 356, ind("F", "t"))}<circle cx="586" cy="409" r="8" fill="#fff" stroke="#0a1a44" stroke-width="3"/></g>
+  <g data-k="Ff">${sg("ffc", "M380 512 H 190", "cV")}${et(174, 560, ind("F", "f"), "start")}<circle cx="380" cy="512" r="8" fill="#fff" stroke="#0a1a44" stroke-width="3"/></g>
+  <g data-k="v">${sg("ffc", "M290 262 H 470", "c6")}${et(380, 236, VM)}</g><g data-k="asp"><path d="M176 518 H 584" stroke="#ffb020" stroke-width="6" stroke-dasharray="4 11" stroke-linecap="round"/><ellipse class="inel" cx="380" cy="518" rx="226" ry="28"/></g>`);
+/* Aceeași ladă; săgeata frecării de rostogolire este doar mai scurtă, nu la scară */
+F.rostogolire = () => peste("frr", `${lada(150, 330, 640)}${lada(820, 330, 594)}${[880, 985, 1090].map((x) => `<ellipse cx="${x}" cy="641" rx="26" ry="5" fill="rgba(15,20,30,.4)"/><circle cx="${x}" cy="617" r="23" fill="#8f98a3" stroke="#4b535e" stroke-width="3"/><circle cx="${x}" cy="617" r="15" fill="#c9d0d8"/><circle cx="${x}" cy="617" r="4" fill="#4b535e"/>`).join("")}
+  <g data-k="alun">${sg("frr", "M315 634 H 85", "cV")}${et(66, 598, ind("F", "f"), "start")}${et(315, 712, LB("alunecare", "скольжение", "sliding"))}</g>
+  <g data-k="rost">${sg("frr", "M842 640 H 806", "cV")}${et(794, 598, ind("F", "f"), "end")}${et(985, 712, LB("rostogolire", "качение", "rolling"))}</g>
+  ${sg("frr", "M255 392 H 385", "c6")}${et(320, 366, VM)}${sg("frr", "M920 340 H 1050", "c6")}${et(985, 314, VM)}`);
+F["foto-asperitati"] = () => peste("fas", `<g data-k="a">${sg("fas", "M560 130 H 790", "c6")}${[[330, 384], [555, 398], [694, 384], [1000, 384]].map(([x, y]) => `<ellipse class="inel" cx="${x}" cy="${y}" rx="60" ry="42" style="stroke:#ffb020"/>`).join("")}</g><g data-k="g">${[[90, 392], [450, 386], [920, 386]].map(([x, y]) => `<ellipse class="inel" cx="${x}" cy="${y}" rx="${x < 100 ? 80 : 62}" ry="26"/>`).join("")}</g>`);
+F["foto-utila"] = () => peste("fut", `<g data-k="n"><ellipse class="inel" cx="500" cy="490" rx="105" ry="64" style="stroke:#ffb020"/></g><g data-k="t"><path class="inel" d="M55 385 Q 190 455 330 400 T 575 280" style="stroke:#ffb020;stroke-width:8"/></g>
+  <g data-k="b"><ellipse class="inel" cx="1010" cy="300" rx="236" ry="180"/></g>${et(334, 640, LB("frecare mărită", "трение увеличено", "more friction"))}${et(1010, 640, LB("frecare micșorată", "трение уменьшено", "less friction"))}`, 668);
+
 /* 2.5 Forța elastică */
 const fel = (d = 8) => `F<tspan dy="${d}" font-size="70%">el</tspan>`;
 F.resort = () => {
@@ -416,28 +430,8 @@ F["foto-barza"] = () => peste("fba", `<g data-k="g">${sg("fba", "M712 400 v 230"
 /* 2.5 Graficul forței elastice pentru două resorturi */
 
 /* 2.6 Forța de frecare la tragerea uniformă cu dinamometrul */
-F.frecare = () => `<svg viewBox="0 0 720 290" class="ilus" role="img" aria-label="Corpul tras uniform cu dinamometrul; forța de frecare se opune mișcării">${def("fr")}
-  <clipPath id="frz"><circle cx="110" cy="96" r="58"/></clipPath>
-  ${sol(30, 700, 200)}<rect class="fl-y" x="220" y="130" width="140" height="70" rx="5"/>
-  <line class="st1" x1="360" y1="182" x2="480" y2="182"/><rect class="fl-w" x="480" y="168" width="150" height="28" rx="8"/><path class="st2" d="${hzig(182, 490, 620, 7, 7)}"/><line class="st1" x1="630" y1="182" x2="650" y2="182"/><circle class="st1" cx="662" cy="182" r="12"/>
-  <g data-k="v"><line class="st2 dash" x1="236" y1="112" x2="336" y2="112" marker-end="url(#frk)"/><text class="tx sm" x="286" y="102" text-anchor="middle">𝓋 = const.</text></g>
-  <g data-k="Ft">${fv("fr", "r", 360, 182, 460, 182)}<text class="tx it" x="440" y="160">${si("F", "t")}</text></g>
-  <g data-k="Ff">${fv("fr", "b", 290, 197, 190, 197)}<text class="tx it" x="186" y="190" text-anchor="end">${si("F", "f", "c4")}</text></g>
-  <g data-k="asp"><line class="st2 dash ghost" x1="160" y1="132" x2="226" y2="196"/><circle class="fl-c" cx="110" cy="96" r="58"/>
-    <g clip-path="url(#frz)"><path class="fl-y" d="M40 40 H180 V92 L168 104 L156 90 L144 106 L132 92 L120 106 L108 90 L96 104 L84 92 L72 106 L60 90 L48 104 L40 96 Z"/>
-    <path class="fl-k" d="M40 160 H180 V104 L170 112 L158 100 L146 114 L134 100 L122 114 L110 100 L98 114 L86 100 L74 114 L62 100 L50 112 L40 104 Z"/></g>
-    <circle class="st2" cx="110" cy="96" r="58"/><text class="tx sm" x="110" y="176" text-anchor="middle">asperitățile</text></g></svg>`;
 
 /* 2.6 Frecarea de alunecare și frecarea de rostogolire */
-F.rostogolire = () => `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-label="Frecarea de rostogolire este mult mai mică decât frecarea de alunecare">${def("ro")}
-  ${sol(20, 700, 190)}<line class="st2 dash ghost" x1="360" y1="20" x2="360" y2="240"/>
-  <g data-k="alun"><rect class="fl-y" x="100" y="110" width="120" height="80" rx="5"/>${fv("ro", "b", 180, 187, 84, 187)}<text class="tx it" x="80" y="180" text-anchor="end">${si("F", "f", "c4")}</text>
-    ${fv("ro", "r", 220, 150, 316, 150)}<text class="tx it" x="268" y="138">${si("F", "t")}</text>
-    <text class="tx sm" x="180" y="232" text-anchor="middle">alunecare: frecare mare</text></g>
-  <g data-k="rost"><rect class="fl-y" x="460" y="100" width="120" height="66" rx="5"/><circle class="fl-w" cx="482" cy="178" r="11"/><circle class="fl-w" cx="520" cy="178" r="11"/><circle class="fl-w" cx="558" cy="178" r="11"/>
-    ${fv("ro", "b", 530, 164, 500, 164)}<text class="tx it" x="452" y="158" text-anchor="end">${si("F", "f", "c4")}</text>
-    ${fv("ro", "r", 580, 133, 610, 133)}<text class="tx it" x="618" y="139">${si("F", "t")}</text>
-    <text class="tx sm" x="540" y="232" text-anchor="middle">rostogolire: frecare mică</text></g></svg>`;
 
 /* 2.8 Valoarea medie și eroarea absolută medie */
 F.eroare = () => {

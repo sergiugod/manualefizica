@@ -27,7 +27,7 @@
   .hub-hero .ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,20,54,.97) 0%,rgba(10,26,68,.9) 34%,rgba(12,32,80,.45) 62%,rgba(12,32,80,.15) 100%),linear-gradient(0deg,rgba(8,20,54,.65),transparent 40%)}
   .hub-hero .w{grid-template-columns:minmax(0,560px) 1fr}
   @media(max-width:980px){.hub-hero .w{grid-template-columns:1fr}.hub-hero .ov{background:linear-gradient(180deg,rgba(8,20,54,.92),rgba(10,26,68,.85))}}
-  .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr));gap:16px}
   .man{position:relative;display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);color:var(--ink);text-decoration:none;overflow:hidden;min-height:210px;transition:transform .15s,box-shadow .15s}
   a.man:hover{transform:translateY(-3px);box-shadow:0 18px 34px -18px rgba(13,27,61,.55)}
   a.man:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
@@ -44,7 +44,7 @@
   .man .mf{margin:-20px -20px 0;aspect-ratio:16/9;overflow:hidden;background:#0a1a44}
   .man .mf img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
   a.man.cu-foto:hover .mf img{transform:scale(1.06)}
-  .man.cu-foto .cl{margin-top:-46px;position:relative;box-shadow:0 0 0 4px var(--card)}
+  .man.cu-foto .cl{width:54px;height:54px;border-radius:15px;font-size:21px;margin-top:-34px;position:relative;box-shadow:0 0 0 4px var(--card)}
   .fl{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:22px;border-radius:22px;color:#fff;text-decoration:none;background:radial-gradient(600px 200px at 90% -20%,#1e4fb0 0,transparent 60%),linear-gradient(100deg,#0a1a44,#10306c);box-shadow:var(--sh)}
   .fl img{width:64px;height:64px;border-radius:16px;background:#fff;padding:6px}
   .fl div{flex:1 1 260px}.fl h3{margin:0;font-size:21px;font-weight:900}.fl p{margin:4px 0 0;color:#c9d8f6}
@@ -134,12 +134,12 @@ window.goatcounter = { no_onload: true };
 /* Lista manualelor: „gata” are link; celelalte sunt în pregătire */
 var MANUALE = [
   { cl: "VI", niv: "gim", t: "Teorie, simulări și exerciții după manualul clasei. Apare în curând.", g: "linear-gradient(135deg,#22c55e,#0d9488)" },
-  { cl: "VII", niv: "gim", t: "Mișcarea și repausul, interacțiuni, statica fluidelor, lucrul mecanic și energia, echilibrul de rotație", g: "linear-gradient(135deg,#14b8a6,#0284c7)", url: "cl7/", cheie: "fiz7-progres-v1", img: "img/cl7-caseta.webp", cap: "1, 2, 3, 4 și 5" },
-  { cl: "VIII", niv: "gim", t: "Oscilații și unde mecanice, fenomene termice, electrocinetica, efectul magnetic al curentului", g: "linear-gradient(135deg,#16b0d4,#1d5fd0)", url: "cl8/", cheie: "fiz8-progres-v1", teme: 23, cap: "I, II, III și IV" },
-  { cl: "IX", niv: "gim", t: "Optica geometrică, interacțiuni prin câmpuri, unde electromagnetice, atomul și nucleul, radioactivitatea, fisiunea și fuziunea", g: "linear-gradient(135deg,#3b82f6,#1e3a8a)", url: "cl9/", cheie: "fiz9-progres-v1", cap: "I, II și III" },
+  { cl: "VII", niv: "gim", t: "Mișcarea și repausul, interacțiuni, statica fluidelor, lucrul mecanic și energia, echilibrul de rotație", g: "linear-gradient(135deg,#14b8a6,#0284c7)", url: "cl7/", cheie: "fiz7-progres-v1", img: "img/clasa-7.webp", cap: "1, 2, 3, 4 și 5" },
+  { cl: "VIII", niv: "gim", t: "Oscilații și unde mecanice, fenomene termice, electrocinetica, efectul magnetic al curentului", g: "linear-gradient(135deg,#16b0d4,#1d5fd0)", url: "cl8/", cheie: "fiz8-progres-v1", img: "img/clasa-8.webp", teme: 23, cap: "I, II, III și IV" },
+  { cl: "IX", niv: "gim", t: "Optica geometrică, interacțiuni prin câmpuri, unde electromagnetice, atomul și nucleul, radioactivitatea, fisiunea și fuziunea", g: "linear-gradient(135deg,#3b82f6,#1e3a8a)", url: "cl9/", cheie: "fiz9-progres-v1", img: "img/clasa-9.webp", cap: "I, II și III" },
   { cl: "X", niv: "lic", t: "Teorie, simulări și exerciții după manualul clasei. Apare în curând.", g: "linear-gradient(135deg,#0ea5e9,#0f766e)" },
-  { cl: "XI", niv: "lic", t: "Gazul ideal, termodinamica, lichidele și solidele, electrostatica, electrocinetica, curentul în diferite medii; profil real și umanist", g: "linear-gradient(135deg,#f59e0b,#ea580c)", url: "cl11/", cheie: "fiz11-progres-v1", cap: "I, II, III, IV, V și VI" },
-  { cl: "XII", niv: "lic", t: "Electromagnetismul: câmpul magnetic, forța Lorentz, inducția electromagnetică, autoinducția; profil real și umanist", g: "linear-gradient(135deg,#1d5fd0,#0b1d4a)", url: "cl12/", cheie: "fiz12-progres-v1", cap: "1" }
+  { cl: "XI", niv: "lic", t: "Gazul ideal, termodinamica, lichidele și solidele, electrostatica, electrocinetica, curentul în diferite medii; profil real și umanist", g: "linear-gradient(135deg,#f59e0b,#ea580c)", url: "cl11/", cheie: "fiz11-progres-v1", img: "img/clasa-11.webp", cap: "I, II, III, IV, V și VI" },
+  { cl: "XII", niv: "lic", t: "Electromagnetismul: câmpul magnetic, forța Lorentz, inducția electromagnetică, autoinducția; profil real și umanist", g: "linear-gradient(135deg,#1d5fd0,#0b1d4a)", url: "cl12/", cheie: "fiz12-progres-v1", img: "img/clasa-12.webp", cap: "1" }
 ];
 function progres(m) {
   try { var p = JSON.parse(localStorage.getItem(m.cheie) || "{}"), n = 0, it = p.itemi || {}; for (var k in it) if (it[k] && it[k].ok) n++; return n; } catch (e) { return 0; }

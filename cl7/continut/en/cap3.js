@@ -411,11 +411,11 @@ T["3-5"] = {
   invata: [
     { t: "p", h: "Liquids have no shape of their own: they take the shape of the container they are poured into. It is interesting to see how a liquid settles in containers that are joined together, for example in the body of a kettle and in its spout." },
     { t: "def", titlu: "Communicating vessels", h: "<p>Containers joined together at the bottom, so that the liquid can pass from one to another, are called <b>communicating vessels</b>.</p>" },
-    { t: "fig", id: "vase", cap: "Communicating vessels. Tap the numbers.",
+    { t: "fig", id: "vase", foto: "img/t35-vase.webp", h: 632, cap: "Communicating vessels. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 15, y: 30, t: "The U-shaped tube", d: "However much we tilt the tube, the water settles at the same level in both arms.", k: ["u"] },
-        { x: 45, y: 18, t: "Containers of different shapes", d: "Even if the containers are wide, narrow or slanted, the water reaches the same level in all of them.", k: ["forme"] },
-        { x: 77, y: 16, t: "The kettle", d: "The body of the kettle and its spout form communicating vessels. The kettle can be filled only up to the level of the spout.", k: ["ceai"] }
+        { x: 72.5, y: 82, t: "The U-shaped tube", d: "However much we tilt the tube, the water settles at the same level in both arms.", k: ["u"] },
+        { x: 21, y: 32, t: "Containers of different shapes", d: "Even if the containers are wide, narrow or slanted, the water reaches the same level in all of them.", k: ["forme"] },
+        { x: 93, y: 46, t: "The kettle", d: "The body of the kettle and its spout form communicating vessels. The kettle can be filled only up to the level of the spout.", k: ["ceai"] }
       ] },
     { t: "def", titlu: "The law of communicating vessels", h: "<p>In communicating vessels containing the same liquid at rest, the free surfaces of the liquid are <b>at the same level</b>.</p>" },
     { t: "p", h: "Why? Imagine a thin layer of liquid right where the vessels join. From the left it is pressed by the column in the first vessel, with the pressure ρ · g · h<sub>1</sub>, and from the right by the column in the second vessel, with ρ · g · h<sub>2</sub>. If the levels were different, the pressures would be different, and the liquid would flow towards the side with the lower pressure until the levels became equal." },
@@ -424,14 +424,20 @@ T["3-5"] = {
       ex: "The kettle and its spout are communicating vessels. When the water reaches the level of the spout, it starts to pour out.",
       indiciu: "Apply the law of communicating vessels." },
     { t: "p", h: "The water supply of towns and villages is based on the law of communicating vessels: water is pumped into a <b>water tower</b> or into a tank on high ground and flows through pipes into homes, at heights lower than the water level in the tower. River locks, fountains, artesian wells and the glass gauge that shows the water level in a boiler work by the same law." },
+    { t: "fig", id: "foto-turn", foto: "img/t35-turn.webp", alt: "Water supply from a water tower: the tank and the pipes are communicating vessels.", cap: "Water supply from a water tower: the tank and the pipes are communicating vessels. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 31, y: 17, t: "The tank", d: "Water is pumped into the tank of the tower, higher than all the houses.", k: ["t"] },
+        { x: 47, y: 90, t: "The pipe", d: "It runs underground and connects the tower to every house.", k: ["c"] },
+        { x: 84, y: 63, t: "The tap in the house", d: "It is lower than the water in the tank by h. The pressure at the tap is p = ρ · g · h, so the water flows without another pump.", k: ["h"] }
+      ] },
     { t: "ext", titlu: "For the curious", h: "The law of communicating vessels holds only for the same liquid. If we pour water into a U-tube and add oil to one arm, the levels are no longer equal. The pressures of the columns above the boundary level are equal: ρ<sub>1</sub> · h<sub>1</sub> = ρ<sub>2</sub> · h<sub>2</sub>. Oil, being lighter, forms a taller column than water." },
     { t: "p", h: `Pascal's law is the basis of hydraulic machines. The simplest one is the <b>hydraulic press</b>. It has two cylinders of different diameters, joined together, filled with oil and closed by pistons. We push the small piston, with area ${S1}, with the force ${F1}. Under it there is the pressure ${p} = ${fr(F1, S1)}. By Pascal's law, this pressure is passed on unchanged to the large piston, with area ${S2}, which is pushed upwards with the force ${F2} = ${p} · ${S2}.` },
-    { t: "fig", id: "presa", cap: "The hydraulic press. Tap the numbers.",
+    { t: "fig", id: "presa", foto: "img/s-depozit.webp", h: 756, cap: "The hydraulic press. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 16, y: 26, t: "The small piston", d: "We act on it with a small force F<sub>1</sub>, pointing downwards.", k: ["mic"] },
-        { x: 71, y: 16, t: "The large piston", d: "The oil pushes it upwards with the force F<sub>2</sub>, which is as many times greater than F<sub>1</sub> as its area is greater.", k: ["mare"] },
-        { x: 46, y: 80, t: "The oil", d: "It passes the pressure on from the small piston to the large one, equally in all directions.", k: ["ulei"] },
-        { x: 86, y: 40, t: "The body being pressed", d: "The large piston lifts or presses the body placed on it: a car, a bale of hay, a metal part.", k: ["corp"] }
+        { x: 8, y: 50, t: "The small piston", d: "We act on it with a small force F<sub>1</sub>, pointing downwards.", k: ["mic"] },
+        { x: 86, y: 56, t: "The large piston", d: "The oil pushes it upwards with the force F<sub>2</sub>, which is as many times greater than F<sub>1</sub> as its area is greater.", k: ["mare"] },
+        { x: 41, y: 86, t: "The oil", d: "It passes the pressure on from the small piston to the large one, equally in all directions.", k: ["ulei"] },
+        { x: 47, y: 40, t: "The body being pressed", d: "The large piston lifts or presses the body placed on it: a car, a bale of hay, a metal part.", k: ["corp"] }
       ] },
     { t: "fbox", titlu: "the hydraulic press", f: `${fr(F2, F1)} = ${fr(S2, S1)}`, q: ["F", "S"],
       forme: { F: `${F2} = ${F1} · ${fr(S2, S1)}`, S: `${S2} = ${S1} · ${fr(F2, F1)}` },
@@ -441,14 +447,20 @@ T["3-5"] = {
     { t: "exemplu", enunt: "The pistons of a hydraulic press have areas of 4&nbsp;cm² and 200&nbsp;cm². A force of 150&nbsp;N acts on the small piston. What force acts on the large piston?",
       seDa: [`${S1} = 4&nbsp;cm²`, `${S2} = 200&nbsp;cm²`, `${F1} = 150&nbsp;N`], si: ["The areas can be compared directly, in the same units (cm²)."],
       pasi: [`${fr(S2, S1)} = ${fr("200&nbsp;cm²", "4&nbsp;cm²")} = 50`, `${F2} = ${F1} · ${fr(S2, S1)} = 150&nbsp;N × 50 = 7500&nbsp;N`], r: `${F2} = 7500&nbsp;N` },
-    { t: "fig", id: "frana", cap: "A car's hydraulic brake. Tap the numbers.",
+    { t: "fig", id: "frana", foto: "img/t35-frana.webp", h: 560, cap: "A car's hydraulic brake. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 10, y: 30, t: "The brake pedal", d: "The driver presses the pedal with their foot, with a fairly small force.", k: ["pedala"] },
-        { x: 30, y: 50, t: "The master cylinder", d: "Its piston pushes the brake fluid into the pipes.", k: ["princ"] },
-        { x: 56, y: 24, t: "The pipe with brake fluid", d: "Through the fluid the pressure is passed on equally to all the wheels.", k: ["conducta"] },
-        { x: 86, y: 38, t: "The wheel cylinder and the pads", d: "The larger pistons of the wheel cylinders press the brake pads hard against the disc fixed to the wheel.", k: ["roata"] }
+        { x: 37, y: 64, t: "The brake pedal", d: "The driver presses the pedal with their foot, with a fairly small force.", k: ["pedala"] },
+        { x: 43, y: 29, t: "The master cylinder", d: "Its piston pushes the brake fluid into the pipes.", k: ["princ"] },
+        { x: 73, y: 24, t: "The pipe with brake fluid", d: "Through the fluid the pressure is passed on equally to all the wheels.", k: ["conducta"] },
+        { x: 94, y: 70, t: "The wheel cylinder and the pads", d: "The larger pistons of the wheel cylinders press the brake pads hard against the disc fixed to the wheel.", k: ["roata"] }
       ] },
     { t: "exp", titlu: "Experiment", h: "Take two syringes without needles, a small one and a large one, and join them with a thin tube. Fill the system with water, with no air bubbles. Push the plunger of the small syringe and hold the plunger of the large syringe with your other hand. Then the other way round. In which case is it easier to hold? How do the plungers move?" },
+    { t: "fig", id: "foto-seringi", foto: "img/t35-seringi.webp", alt: "Two joined syringes full of water. Try it first, then compare with the answer.", cap: "Two joined syringes full of water. Try it first, then compare with the answer. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 19, y: 35, t: "The small syringe", d: "Its piston has a small area, so the same pressure pushes it with a <b>small</b> force. It is easy to hold, but it moves a long way.", k: ["m"] },
+        { x: 80, y: 30, t: "The large syringe", d: "Its piston has a large area, so the force is <b>large</b>: it is harder to hold. In return, it moves only a little.", k: ["g"] },
+        { x: 48, y: 60, t: "The tube", d: "Through the water the pressure is transmitted equally to both syringes, by Pascal's law.", k: ["t"] }
+      ] },
     { t: "ret", titlu: "Remember", h: `<p>In communicating vessels with the same liquid at rest, the free surfaces are at the same level.</p><p>The hydraulic press is based on Pascal's law: ${fr(F2, F1)} = ${fr(S2, S1)}. The gain in force is as many times as the area of the large piston is greater than that of the small one.</p>` },
     { t: "marimi", lista: ["p", "F", "S"] },
     { t: "concepte", lista: ["communicating vessels", "law of communicating vessels", "water tower", "hydraulic press", "gain in force", "hydraulic brake"] }

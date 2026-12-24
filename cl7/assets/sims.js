@@ -79,7 +79,7 @@ const FOTO = {
   autobuz: "img/s-autobuz.webp", elev: "img/s-elev.webp", tei: "img/s-tei.webp", autoSus: "img/s-auto-sus.webp",
   pieton: "img/s-pieton.webp", bicicleta: "img/s-bicicleta.webp", auto: "img/s-auto.webp", locomotiva: "img/s-locomotiva.webp",
   deformare: "img/s-deformare.webp", lemn: "img/s-lemn.webp", resortSpire: "img/s-resort-spire.webp", resortJos: "img/s-resort-jos.webp",
-  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", cilindru: "img/s-cilindru.webp", munte: "img/s-munte.webp", acvariu: "img/s-acvariu.webp", caramida: "img/s-caramida.webp", nisip: "img/s-nisip.webp", birou: "img/s-birou.webp", creion: "img/s-creion.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
+  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", motocicleta: "img/s-motocicleta.webp", cilindru: "img/s-cilindru.webp", munte: "img/s-munte.webp", acvariu: "img/s-acvariu.webp", caramida: "img/s-caramida.webp", nisip: "img/s-nisip.webp", birou: "img/s-birou.webp", creion: "img/s-creion.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -866,7 +866,7 @@ S.gaz = (el) => {
 S.presa = (el) => {
   const C = culori(), box = cutie(el, "Simulare: presa hidraulică");
   indemn(box, "Alege ariile pistoanelor și forța F₁. Apasă pistonul mic în jos și dă-i drumul de mai multe ori, ca la o pompă.");
-  const P = panza(box, 640, 300, "Presa hidraulică cu pistonul mic și pistonul mare");
+  const P = panza(box, 640, 400, "Presa hidraulică cu pistonul mic și pistonul mare");
   const ctl = controale(box, `<label>Pistonul mic S₁ <select data-k="s1"><option value="2">2 cm²</option><option value="4" selected>4 cm²</option></select></label>
     <label>Pistonul mare S₂ <select data-k="s2"><option value="40">40 cm²</option><option value="100" selected>100 cm²</option><option value="200">200 cm²</option></select></label>
     <label>Forța F₁ <input type="range" data-k="f" min="20" max="300" step="10" value="100"> <span data-k="fv">100 N</span></label>
@@ -879,9 +879,9 @@ S.presa = (el) => {
   q("f").oninput = (e) => { F1 = +e.target.value; q("fv").textContent = F1 + " N"; };
   q("m").onchange = (e) => { m = +e.target.value; ridicat = 0; };
   q("r").onclick = () => { ridicat = 0; d1 = 0; };
-  const XA = 100, XB = 440, Y0 = 120;            // pistonul mic, pistonul mare, nivelul pistoanelor în repaus
+  const XA = 84, XB = 456, Y0 = 212;            // pistonul mic, pistonul mare, nivelul pistoanelor în repaus
   tragere(P, {
-    start: (x, y) => { prins = Math.abs(x - XA) < 50 && y < Y0 + d1 + 40; ultim = y; return prins; },
+    start: (x, y) => { prins = Math.abs(x - XA) < 60 && y < Y0 + d1 + 30; ultim = y; return prins; },
     muta: (x, y) => {
       const F2 = F1 * s2 / s1, poate = F2 >= m * 10;
       if (!poate) return;
@@ -892,25 +892,26 @@ S.presa = (el) => {
   return bucla(P.c, (dt) => {
     if (!prins && d1 > 0) d1 = Math.max(0, d1 - dt * 200);              // pistonul mic revine, supapa lasă uleiul din rezervor
     const F2 = F1 * s2 / s1, G = m * 10, pk = F1 / (s1 / 10000) / 1000, hb = Math.min(60, ridicat);
-    const x = P.x; x.clearRect(0, 0, 640, 300);
-    const wa = 20 + s1 * 6, wb = 60 + s2 * 0.9;
-    // uleiul
-    x.fillStyle = "rgba(255,200,80,.35)";               // o singură formă, ca să nu se suprapună straturile transparente
-    x.beginPath(); x.moveTo(XA - wa / 2, Y0 + d1); x.lineTo(XA + wa / 2, Y0 + d1); x.lineTo(XA + wa / 2, 228); x.lineTo(XB - wb / 2, 228);
-    x.lineTo(XB - wb / 2, Y0 - hb); x.lineTo(XB + wb / 2, Y0 - hb); x.lineTo(XB + wb / 2, 262); x.lineTo(XA - wa / 2, 262); x.closePath(); x.fill();
-    linie(x, XA - wa / 2, 60, XA - wa / 2, 262, C.ink, 3); linie(x, XA + wa / 2, 60, XA + wa / 2, 228, C.ink, 3);
-    linie(x, XB - wb / 2, 40, XB - wb / 2, 228, C.ink, 3); linie(x, XB + wb / 2, 40, XB + wb / 2, 262, C.ink, 3);
-    linie(x, XA - wa / 2, 262, XB + wb / 2, 262, C.ink, 3); linie(x, XA + wa / 2, 228, XB - wb / 2, 228, C.ink, 3);
-    // pistoanele
-    cutieR(x, XA - wa / 2 + 2, Y0 + d1 - 10, wa - 4, 10, 2, C.muted, null);
-    cutieR(x, XB - wb / 2 + 2, Y0 - hb - 10, wb - 4, 10, 2, C.muted, null);
-    cutieR(x, XB - 50, Y0 - hb - 56, 100, 46, 6, m >= 1200 ? "#5aa8ff" : m >= 500 ? "#ff8f80" : BRUN, null);
-    // forțele: F1 pe pistonul mic (în jos), F2 pe pistonul mare (în sus)
-    const LF1 = Math.min(70, 10 + F1 * 0.2);
-    sageata(x, XA, Y0 + d1 - 10, XA, Y0 + d1 - 10 + LF1, C.acc, 4); text(x, "F₁ = " + fmt(F1, 0) + " N", XA + 14, Y0 + d1 + 30, C.acc, "left");
-    const LF2 = Math.min(150, 20 + F2 * 0.012);
-    sageata(x, XB, Y0 - hb, XB, Y0 - hb - LF2, C.sky, 4); text(x, "F₂ = " + fmt(F2, 0) + " N", XB + 12, Y0 - hb - LF2 + 16, C.sky, "left");
-    text(x, F2 >= G ? "Apasă pistonul mic în jos" : "F₂ este mai mică decât greutatea corpului", 320, 290, F2 >= G ? C.ok : C.bad, "center");
+    const x = P.x, bg = foto("depozit"), wa = 22 + s1 * 6, wb = 70 + s2 * 0.85, YC = 316, YB = 352, yb = Y0 - hb, ya = Y0 + d1; x.clearRect(0, 0, 640, 400);
+    if (bg) x.drawImage(bg, 56, 0, 1210, 756, 0, 0, 640, 400);
+    // uleiul: o singură formă, de la pistonul mic la cel mare
+    const g = x.createLinearGradient(0, Y0, 0, YB); g.addColorStop(0, "#ffd470"); g.addColorStop(1, "#c98912"); x.fillStyle = "#20262e"; x.fillRect(XA - wa / 2, 150, wa, 200); x.fillRect(XB - wb / 2, 204, wb, 146); x.fillStyle = g;
+    x.beginPath(); x.moveTo(XA - wa / 2, ya); x.lineTo(XA + wa / 2, ya); x.lineTo(XA + wa / 2, YC); x.lineTo(XB - wb / 2, YC); x.lineTo(XB - wb / 2, yb); x.lineTo(XB + wb / 2, yb); x.lineTo(XB + wb / 2, YB); x.lineTo(XA - wa / 2, YB); x.closePath(); x.fill();
+    // pereții de oțel
+    const per = (c, l) => { x.strokeStyle = c; x.lineWidth = l; x.lineJoin = "round"; x.lineCap = "butt"; x.beginPath(); x.moveTo(XA - wa / 2, 150); x.lineTo(XA - wa / 2, YB); x.lineTo(XB + wb / 2, YB); x.lineTo(XB + wb / 2, 204); x.moveTo(XA + wa / 2, 150); x.lineTo(XA + wa / 2, YC); x.lineTo(XB - wb / 2, YC); x.lineTo(XB - wb / 2, 204); x.stroke(); }; per("#39414c", 9); per("#aeb7c2", 5);
+    // pistoanele, tija și mânerul
+    const met = (x0, x1) => { const q = x.createLinearGradient(x0, 0, x1, 0); [[0, "#6b727c"], [.3, "#f3f6f8"], [.6, "#a3abb5"], [1, "#4d545e"]].forEach(([p, c]) => q.addColorStop(p, c)); return q; };
+    x.fillStyle = met(XA - 5, XA + 5); x.fillRect(XA - 5, ya - 92, 10, 82); x.fillStyle = met(XA - wa / 2, XA + wa / 2); x.fillRect(XA - wa / 2 + 3, ya - 14, wa - 6, 14); x.fillStyle = prins ? "#ff8a3c" : "#f06d1a"; x.beginPath(); x.roundRect(XA - 32, ya - 102, 64, 12, 6); x.fill();
+    x.fillStyle = met(XB - wb / 2, XB + wb / 2); x.fillRect(XB - wb / 2 + 3, yb - 14, wb - 6, 14); x.fillRect(XB - 118, yb - 22, 236, 8);
+    // corpul ridicat
+    const [sp, lc] = m >= 1200 ? ["auto", 226] : m >= 500 ? ["motocicleta", 158] : ["lada", 104]; lateral(x, sp, XB + lc / 2, yb - 20, lc);
+    // forțele: F1 pe mâner (în jos), F2 pe pistonul mare (în sus)
+    const vf = (x1, y1, y2, c) => { linie(x, x1, y1, x1, y2, "rgba(5,14,40,.6)", 8); sageata(x, x1, y1, x1, y2, c, 5); }, LF1 = Math.min(62, 14 + F1 * 0.16), LF2 = Math.min(yb - 16, 24 + F2 * 0.012);
+    vf(XA, ya - 104 - LF1, ya - 104, "#ffb020"); textF(x, "F₁ = " + fmt(F1, 0) + " N", XA + 16, Math.max(24, ya - 104 - LF1 / 2), "#ffb020", "left", "800 15px Inter, sans-serif");
+    vf(XB, yb, yb - LF2, "#38d3ff"); disc(x, XB, yb, 4.5, "#fff");
+    textF(x, "F₂ = " + fmt(F2, 0) + " N", 142, 244, "#38d3ff", "left", "800 17px Inter, sans-serif"); textF(x, "G = " + fmt(G, 0) + " N", 142, 270, "#ffb3a8", "left", "800 17px Inter, sans-serif"); 
+    if (ridicat > 0.5) textF(x, "h = " + fmt(ridicat / 10, 1) + " cm", 142, 295, "#fff", "left", "700 15px Inter, sans-serif");
+    textF(x, F2 >= G ? "Apasă pistonul mic în jos" : "F₂ este mai mică decât greutatea corpului", 320, 386, F2 >= G ? "#86efac" : "#ff9d92", "center", "700 16px Inter, sans-serif");
     r.p.textContent = fmt(pk, 0) + " kPa";
     r.F2.textContent = fmt(F2, 0) + " N";
     r.G.textContent = fmt(G, 0) + " N";

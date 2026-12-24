@@ -368,6 +368,33 @@ const sol = (x1, x2, y) => { let h = `<line class="st1" x1="${x1}" y1="${y}" x2=
 
 /* 2.2 Compunerea forțelor coliniare, pas cu pas */
 
+/* 3.5 Vase comunicante. Sisteme hidraulice */
+F.vase = () => {
+  const VC = "M369 215 H441 V545 Q442 571 470 571 V626 H440 Q372 624 370 540 Z M440 571 H915 V626 H440 Z M552 215 H580 V575 H552 Z M751 215 H804 L724 575 H667 Z M912 215 H970 V540 Q968 622 905 626 V571 Q914 566 914 540 Z M870 326 A72 72 0 1 1 1014 326 A72 72 0 1 1 870 326 Z";
+  const CE = "M510 385 H838 Q856 420 857 470 L856 590 Q846 655 672 662 Q500 655 489 590 L489 440 Q492 408 510 385 Z M940 385 H1003 L874 578 L852 575 V500 L872 478 Z";
+  return peste("fvs", `<g transform="scale(.969) translate(-270 -70)"><path d="${VC}" fill="#2f8fd6" fill-opacity=".5"/><g data-k="forme"><path d="M330 215 H 1020" stroke="#d2500f" stroke-width="4" stroke-dasharray="12 9"/><path class="inel" d="M330 215 H 1020" style="stroke:#ffb020;stroke-width:9"/></g></g>
+  <g transform="translate(788 0) scale(.783) translate(-345 -215)"><path d="${CE}" fill="#2f8fd6" fill-opacity=".45"/><g data-k="ceai"><path d="M470 385 H 1046" stroke="#d2500f" stroke-width="5" stroke-dasharray="14 10"/><path class="inel" d="M470 385 H 1046" style="stroke:#ffb020;stroke-width:11"/></g></g>
+  <g data-k="u"><path d="M1012 508 H 1128" stroke="#1d5fd0" stroke-width="3.5" stroke-dasharray="9 7"/><path class="inel" d="M1012 508 H 1128" style="stroke:#ffb020;stroke-width:8"/></g>`, 632);
+};
+F["foto-turn"] = () => peste("ftu", `<g data-k="t"><rect x="250" y="150" width="101" height="42" fill="#2f8fd6" fill-opacity=".6"/><rect class="inel" x="236" y="112" width="128" height="104" rx="8" style="stroke:#ffb020"/></g><path d="M250 150 H 1190" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"/>
+  <g data-k="c"><path class="umb" d="M299 214 V 648 H 985 V 540" style="stroke-width:16;stroke-linejoin:round"/><path d="M299 214 V 648 H 985 V 540" fill="none" stroke="#5bb8f0" stroke-width="10" stroke-linejoin="round"/><path class="inel" d="M299 214 V 648 H 985 V 540" style="stroke-width:4"/></g>
+  <g data-k="h"><circle cx="985" cy="534" r="13" fill="#ffb020" stroke="#fff" stroke-width="4"/><path d="M1000 534 H 1190" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"/>${sg("ftu", "M1170 154 V 530", "c5", "2")}${et(1150, 300, "h", "end")}${et(1150, 346, "p = ρ · g · h", "end")}</g>`).replace('class="', 'class="mic-et ');
+/* Presa: secțiune prin cilindri; pereții sunt gri, uleiul galben */
+F.presa = () => peste("fpp", `<defs><linearGradient id="fppo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd470"/><stop offset="1" stop-color="#c98912"/></linearGradient>${hg("fppm")}</defs>
+  <g data-k="ulei"><path d="M185 480 H 275 V 616 H 720 V 420 H 1080 V 690 H 185 Z" fill="url(#fppo)"/><path class="inel" d="M185 480 H 275 V 616 H 720 V 420 H 1080 V 690 H 185 Z" style="stroke:#fff"/>${sg("fpp", "M380 653 H 600", "c6")}</g>
+  <path d="M185 340 V 690 H 1080 V 330 M275 340 V 616 H 720 V 330" fill="none" stroke="#3d4550" stroke-width="18" stroke-linejoin="round"/><path d="M185 340 V 690 H 1080 V 330 M275 340 V 616 H 720 V 330" fill="none" stroke="#aab3be" stroke-width="10" stroke-linejoin="round"/>
+  <g data-k="corp"><image href="img/s-auto.webp" x="670" y="177" width="460" height="213"/><rect class="inel" x="664" y="170" width="472" height="222" rx="20"/></g>
+  <g data-k="mare"><rect x="729" y="388" width="342" height="32" rx="4" fill="url(#fppm)"/>${sg("fpp", "M900 420 V 130")}${et(926, 150, `${ind("F", 2)}`, "start")}${et(900, 520, ind("S", 2))}</g>
+  <g data-k="mic"><rect x="194" y="450" width="72" height="30" rx="4" fill="url(#fppm)"/><rect x="221" y="330" width="18" height="122" fill="url(#fppm)"/><rect x="180" y="312" width="100" height="20" rx="8" fill="#f06d1a"/>${sg("fpp", "M230 212 V 304", "c5")}${et(256, 262, ind("F", 1), "start")}${et(230, 545, ind("S", 1))}</g>`);
+F.frana = () => { const C = "M664 76 H 1196 V 44 C 1196 100 1150 96 1118 126 C 1092 150 1084 164 1081 196";
+  return peste("ffn", `<g data-k="conducta"><path d="${C}" fill="none" stroke="rgba(5,14,40,.75)" stroke-width="20" stroke-linejoin="round"/><path d="${C}" fill="none" stroke="#ffc23d" stroke-width="11" stroke-linejoin="round"/><path class="inel" d="${C}" style="stroke-width:4"/></g>
+  <g data-k="princ"><rect x="500" y="40" width="166" height="72" rx="9" fill="#5a6370" stroke="#0a1a44" stroke-width="4"/><rect x="566" y="50" width="92" height="52" fill="#ffc23d"/><rect x="510" y="50" width="42" height="52" fill="#20262e"/><rect x="548" y="50" width="18" height="52" rx="2" fill="#dfe4ea"/><rect x="452" y="70" width="98" height="12" fill="#dfe4ea" stroke="#5a6370" stroke-width="2"/>${sg("ffn", "M580 76 H 640", "c6")}<rect class="inel" x="492" y="32" width="182" height="88" rx="14"/></g>
+  <g data-k="pedala">${sg("ffn", "M262 372 L 352 312", "c5")}<rect class="inel" x="352" y="214" width="92" height="104" rx="16" transform="rotate(8 398 266)" style="stroke:#ffb020"/></g>
+  <g data-k="roata"><rect class="inel" x="824" y="130" width="266" height="320" rx="30" style="stroke:#ffb020"/></g>`, 560); };
+F["foto-seringi"] = () => peste("fsg", `<g data-k="m"><g class="urma">${sg("fsg", "M176 300 H 116", "c5")}${et(146, 268, LB("forță mică", "малая сила", "small force"))}</g><rect class="inel" x="378" y="338" width="38" height="82" rx="8" style="stroke:#d2500f"/></g>
+  <g data-k="g"><g class="urma">${sg("fsg", "M960 530 H 1230", "c5")}${et(1095, 586, LB("forță mare", "большая сила", "large force"))}</g><rect class="inel" x="894" y="318" width="50" height="124" rx="8" style="stroke:#d2500f"/></g>
+  <g data-k="t"><rect class="inel" x="556" y="354" width="188" height="50" rx="20" style="stroke:#1d5fd0"/></g>`);
+
 /* 3.4 Presiunea în gaze. Legea lui Pascal */
 F.gazP = () => {
   const M = [[360, 290, 40, 26], [455, 545, -34, -38], [520, 330, 44, -22], [610, 470, -20, 46], [690, 285, 48, 14], [770, 560, 30, -42], [850, 360, -46, 22], [930, 500, 14, -48], [410, 420, -44, 18], [575, 600, 48, -14], [735, 410, -26, -44], [900, 270, -40, 28], [330, 590, 24, -44], [650, 370, 40, 32], [975, 385, 20, 44], [830, 470, 46, 18], [490, 440, 30, -40]];
@@ -558,36 +585,10 @@ const lbl = (x, y, a, b, anc = "start", cls = "c5") => `<text class="tx it" x="$
 /* 3.4 Manometrul metalic */
 
 /* 3.5 Vase comunicante */
-F.vase = () => `<svg viewBox="0 0 720 270" class="ilus" role="img" aria-label="Tub în formă de U, vase de forme diferite și ceainic: apa este la același nivel">
-  <line class="st2 dash ghost" x1="200" y1="20" x2="200" y2="250"/><line class="st2 dash ghost" x1="480" y1="20" x2="480" y2="250"/>
-  <g data-k="u"><path class="fl-a" d="M52 120 V200 A48 48 0 0 0 148 200 V120 H128 V200 A28 28 0 0 1 72 200 V120 Z"/>
-    <path class="st1" d="M50 70 V200 A50 50 0 0 0 150 200 V70 M70 70 V200 A30 30 0 0 0 130 200 V70"/><line class="st5 dash" x1="40" y1="120" x2="160" y2="120"/></g>
-  <g data-k="forme"><path class="fl-a" d="M222 120 H262 V220 H302 V120 H322 V220 H372 L389.5 120 H452 V229 H222 Z"/>
-    <path class="st1" d="M222 60 V230 H452 V60 M262 60 V220 H302 V60 M322 60 V220 H372 L400 60"/><line class="st5 dash" x1="212" y1="120" x2="464" y2="120"/></g>
-  <g data-k="ceai"><path class="fl-a" d="M532 130 H650 V230 H532 Z"/><path class="fl-a" d="M650 200 L690 130 L698 130 L660 222 Z"/>
-    <path class="st1" d="M532 90 V230 H650 V90 M650 196 L688 120 M660 222 L700 124"/><rect class="fl-k" x="528" y="78" width="126" height="12" rx="5"/><line class="st5 dash" x1="520" y1="130" x2="704" y2="130"/></g>
-  <text class="tx sm" x="100" y="262" text-anchor="middle">tub în U</text><text class="tx sm" x="337" y="262" text-anchor="middle">vase de forme diferite</text><text class="tx sm" x="610" y="262" text-anchor="middle">ceainicul</text></svg>`;
 
 /* 3.5 Presa hidraulică */
-F.presa = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Presa hidraulică: forța mică pe pistonul mic, forța mare pe pistonul mare">${def("pr")}
-  <path class="fl-a" d="M92 110 H148 V230 H452 V150 H628 V262 H92 Z"/><path class="st1" d="M90 70 V264 H630 V100 M150 70 V228 H450 V100"/>
-  <g data-k="ulei"><text class="tx sm" x="300" y="252" text-anchor="middle">ulei</text></g>
-  <g data-k="corp"><rect class="fl-y" x="480" y="96" width="120" height="42" rx="6"/></g>
-  <g data-k="mic"><rect class="fl-k" x="92" y="98" width="56" height="12" rx="2"/>${fv("pr", "r", 120, 98, 120, 134)}${lbl(60, 92, "F", "1", "middle")}
-    <text class="tx sm" x="120" y="292" text-anchor="middle">pistonul mic, aria S₁</text></g>
-  <g data-k="mare"><rect class="fl-k" x="452" y="138" width="176" height="12" rx="2"/>${fv("pr", "b", 540, 150, 540, 40)}${lbl(556, 52, "F", "2", "start", "c4")}
-    <text class="tx sm" x="540" y="292" text-anchor="middle">pistonul mare, aria S₂</text></g></svg>`;
 
 /* 3.5 Frâna hidraulică */
-F.frana = () => `<svg viewBox="0 0 720 270" class="ilus" role="img" aria-label="Frâna hidraulică: pedala, cilindrul principal, conducta și plăcuțele care strâng discul roții">${def("fr")}
-  <g data-k="pedala"><line class="st1" style="stroke-width:6" x1="70" y1="30" x2="100" y2="150"/><circle class="fl-k" cx="70" cy="30" r="6"/><rect class="fl-k" x="84" y="146" width="36" height="12" rx="4"/>
-    <line class="st1" x1="92" y1="122" x2="168" y2="120"/></g>
-  <g data-k="princ"><rect class="fl-a" x="168" y="106" width="92" height="28"/><rect class="st1" x="160" y="104" width="102" height="32" rx="4"/><rect class="fl-k" x="166" y="106" width="10" height="28"/></g>
-  <g data-k="conducta"><path class="st4" style="stroke-width:7;fill:none" d="M262 120 H330 V62 H560 V128"/></g>
-  <g data-k="roata"><rect class="fl-c" x="590" y="80" width="22" height="170" rx="4"/><rect class="st2" x="590" y="80" width="22" height="170" rx="4"/>
-    <rect class="fl-a" x="530" y="128" width="40" height="44"/><rect class="st1" x="526" y="126" width="46" height="48" rx="4"/>
-    <rect class="fl-y" x="572" y="128" width="16" height="44" rx="3"/><rect class="fl-y" x="614" y="128" width="16" height="44" rx="3"/>
-    ${fv("fr", "r", 572, 150, 588, 150)}<text class="tx sm" x="601" y="268" text-anchor="middle">discul roții</text></g></svg>`;
 
 /* 3.6 Corpul cântărit în aer și în apă */
 F.arhDin = () => {

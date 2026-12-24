@@ -411,11 +411,11 @@ T["3-5"] = {
   invata: [
     { t: "p", h: "Lichidele nu au formă proprie: ele iau forma vasului în care sunt turnate. Interesant este cum se așază lichidul în vase care sunt unite între ele, de exemplu în corpul ceainicului și în gura lui." },
     { t: "def", titlu: "Vasele comunicante", h: "<p>Vasele unite între ele în partea de jos, astfel încât lichidul poate trece dintr-unul în altul, se numesc <b>vase comunicante</b>.</p>" },
-    { t: "fig", id: "vase", cap: "Vase comunicante. Apasă pe numere.",
+    { t: "fig", id: "vase", foto: "img/t35-vase.webp", h: 632, cap: "Vase comunicante. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 15, y: 30, t: "Tubul în formă de U", d: "Oricât am înclina tubul, apa se așază la același nivel în ambele ramuri.", k: ["u"] },
-        { x: 45, y: 18, t: "Vase de forme diferite", d: "Chiar dacă vasele sunt late, înguste sau înclinate, apa ajunge în toate la același nivel.", k: ["forme"] },
-        { x: 77, y: 16, t: "Ceainicul", d: "Corpul ceainicului și gura lui formează vase comunicante. Ceainicul se poate umple doar până la nivelul gurii.", k: ["ceai"] }
+        { x: 72.5, y: 82, t: "Tubul în formă de U", d: "Oricât am înclina tubul, apa se așază la același nivel în ambele ramuri.", k: ["u"] },
+        { x: 21, y: 32, t: "Vase de forme diferite", d: "Chiar dacă vasele sunt late, înguste sau înclinate, apa ajunge în toate la același nivel.", k: ["forme"] },
+        { x: 93, y: 46, t: "Ceainicul", d: "Corpul ceainicului și gura lui formează vase comunicante. Ceainicul se poate umple doar până la nivelul gurii.", k: ["ceai"] }
       ] },
     { t: "def", titlu: "Legea vaselor comunicante", h: "<p>În vasele comunicante care conțin același lichid în repaus, suprafețele libere ale lichidului se află <b>la același nivel</b>.</p>" },
     { t: "p", h: "De ce? Să ne imaginăm un strat subțire de lichid chiar în locul unde vasele se unesc. Din stânga îl apasă coloana din primul vas, cu presiunea ρ · g · h<sub>1</sub>, iar din dreapta coloana din al doilea vas, cu ρ · g · h<sub>2</sub>. Dacă nivelurile ar fi diferite, presiunile ar fi diferite, iar lichidul ar curge spre partea cu presiunea mai mică până când nivelurile se egalează." },
@@ -424,14 +424,20 @@ T["3-5"] = {
       ex: "Ceainicul și gura lui sunt vase comunicante. Când apa ajunge la nivelul gurii, ea începe să curgă afară.",
       indiciu: "Aplică legea vaselor comunicante." },
     { t: "p", h: "Pe legea vaselor comunicante se bazează sistemul de aprovizionare cu apă a localităților: apa este pompată într-un <b>turn de apă</b> sau într-un rezervor așezat pe un loc înalt și ajunge prin țevi în case, la înălțimi mai mici decât nivelul apei din turn. Tot pe această lege funcționează ecluzele de pe râuri, havuzurile, fântânile arteziene și sticla care arată nivelul apei în boiler." },
+    { t: "fig", id: "foto-turn", foto: "img/t35-turn.webp", alt: "Alimentarea cu apă dintr-un turn: rezervorul și conductele sunt vase comunicante.", cap: "Alimentarea cu apă dintr-un turn: rezervorul și conductele sunt vase comunicante. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 31, y: 17, t: "Rezervorul", d: "Apa este pompată în rezervorul turnului, mai sus decât toate casele.", k: ["t"] },
+        { x: 47, y: 90, t: "Conducta", d: "Trece pe sub pământ și leagă turnul de fiecare casă.", k: ["c"] },
+        { x: 84, y: 63, t: "Robinetul din casă", d: "Se află cu h mai jos decât apa din rezervor. Presiunea la robinet este p = ρ · g · h, de aceea apa curge fără altă pompă.", k: ["h"] }
+      ] },
     { t: "ext", titlu: "Pentru curioși", h: "Legea vaselor comunicante este valabilă doar pentru același lichid. Dacă într-un tub în U turnăm apă, iar într-o ramură adăugăm ulei, nivelurile nu mai sunt egale. Presiunile coloanelor deasupra nivelului de separație sunt egale: ρ<sub>1</sub> · h<sub>1</sub> = ρ<sub>2</sub> · h<sub>2</sub>. Uleiul, fiind mai ușor, formează o coloană mai înaltă decât apa." },
     { t: "p", h: `Legea lui Pascal stă la baza mașinilor hidraulice. Cea mai simplă este <b>presa hidraulică</b>. Ea are doi cilindri de diametre diferite, uniți între ei, umpluți cu ulei și închiși cu pistoane. Apăsăm pistonul mic, cu aria ${S1}, cu forța ${F1}. Sub el apare presiunea ${p} = ${fr(F1, S1)}. După legea lui Pascal, această presiune se transmite neschimbată și pistonului mare, cu aria ${S2}, care este împins în sus cu forța ${F2} = ${p} · ${S2}.` },
-    { t: "fig", id: "presa", cap: "Presa hidraulică. Apasă pe numere.",
+    { t: "fig", id: "presa", foto: "img/s-depozit.webp", h: 756, cap: "Presa hidraulică. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 16, y: 26, t: "Pistonul mic", d: "Asupra lui acționăm cu o forță mică F<sub>1</sub>, orientată în jos.", k: ["mic"] },
-        { x: 71, y: 16, t: "Pistonul mare", d: "Uleiul îl împinge în sus cu forța F<sub>2</sub>, de atâtea ori mai mare decât F<sub>1</sub>, de câte ori aria lui este mai mare.", k: ["mare"] },
-        { x: 46, y: 80, t: "Uleiul", d: "Transmite presiunea de la pistonul mic la cel mare, la fel în toate direcțiile.", k: ["ulei"] },
-        { x: 86, y: 40, t: "Corpul presat", d: "Pistonul mare ridică sau presează corpul așezat pe el: un automobil, un balot de fân, o piesă de metal.", k: ["corp"] }
+        { x: 8, y: 50, t: "Pistonul mic", d: "Asupra lui acționăm cu o forță mică F<sub>1</sub>, orientată în jos.", k: ["mic"] },
+        { x: 86, y: 56, t: "Pistonul mare", d: "Uleiul îl împinge în sus cu forța F<sub>2</sub>, de atâtea ori mai mare decât F<sub>1</sub>, de câte ori aria lui este mai mare.", k: ["mare"] },
+        { x: 41, y: 86, t: "Uleiul", d: "Transmite presiunea de la pistonul mic la cel mare, la fel în toate direcțiile.", k: ["ulei"] },
+        { x: 47, y: 40, t: "Corpul presat", d: "Pistonul mare ridică sau presează corpul așezat pe el: un automobil, un balot de fân, o piesă de metal.", k: ["corp"] }
       ] },
     { t: "fbox", titlu: "presei hidraulice", f: `${fr(F2, F1)} = ${fr(S2, S1)}`, q: ["F", "S"],
       forme: { F: `${F2} = ${F1} · ${fr(S2, S1)}`, S: `${S2} = ${S1} · ${fr(F2, F1)}` },
@@ -441,14 +447,20 @@ T["3-5"] = {
     { t: "exemplu", enunt: "Pistoanele unei prese hidraulice au ariile de 4&nbsp;cm² și 200&nbsp;cm². Asupra pistonului mic se acționează cu o forță de 150&nbsp;N. Ce forță acționează asupra pistonului mare?",
       seDa: [`${S1} = 4&nbsp;cm²`, `${S2} = 200&nbsp;cm²`, `${F1} = 150&nbsp;N`], si: ["Ariile se pot compara direct, în aceleași unități (cm²)."],
       pasi: [`${fr(S2, S1)} = ${fr("200&nbsp;cm²", "4&nbsp;cm²")} = 50`, `${F2} = ${F1} · ${fr(S2, S1)} = 150&nbsp;N × 50 = 7500&nbsp;N`], r: `${F2} = 7500&nbsp;N` },
-    { t: "fig", id: "frana", cap: "Frâna hidraulică a automobilului. Apasă pe numere.",
+    { t: "fig", id: "frana", foto: "img/t35-frana.webp", h: 560, cap: "Frâna hidraulică a automobilului. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 10, y: 30, t: "Pedala de frână", d: "Șoferul apasă pedala cu piciorul, cu o forță relativ mică.", k: ["pedala"] },
-        { x: 30, y: 50, t: "Cilindrul principal", d: "Pistonul lui împinge lichidul de frână în conducte.", k: ["princ"] },
-        { x: 56, y: 24, t: "Conducta cu lichid de frână", d: "Prin lichid presiunea se transmite la fel spre toate roțile.", k: ["conducta"] },
-        { x: 86, y: 38, t: "Cilindrul roții și plăcuțele", d: "Pistoanele mai mari ale cilindrilor de la roți apasă puternic plăcuțele de frână pe discul fixat de roată.", k: ["roata"] }
+        { x: 37, y: 64, t: "Pedala de frână", d: "Șoferul apasă pedala cu piciorul, cu o forță relativ mică.", k: ["pedala"] },
+        { x: 43, y: 29, t: "Cilindrul principal", d: "Pistonul lui împinge lichidul de frână în conducte.", k: ["princ"] },
+        { x: 73, y: 24, t: "Conducta cu lichid de frână", d: "Prin lichid presiunea se transmite la fel spre toate roțile.", k: ["conducta"] },
+        { x: 94, y: 70, t: "Cilindrul roții și plăcuțele", d: "Pistoanele mai mari ale cilindrilor de la roți apasă puternic plăcuțele de frână pe discul fixat de roată.", k: ["roata"] }
       ] },
     { t: "exp", titlu: "Experimentează acasă", h: "Ia două seringi fără ace, una mică și una mare, și unește-le cu un tub subțire. Umple sistemul cu apă, fără bule de aer. Apasă pistonul seringii mici și ține cu cealaltă mână pistonul seringii mari. Apoi invers. În care caz ții mai ușor? Cum se mișcă pistoanele?" },
+    { t: "fig", id: "foto-seringi", foto: "img/t35-seringi.webp", alt: "Două seringi unite, pline cu apă. Încearcă mai întâi, apoi compară cu răspunsul.", cap: "Două seringi unite, pline cu apă. Încearcă mai întâi, apoi compară cu răspunsul. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 19, y: 35, t: "Seringa mică", d: "Pistonul ei are aria mică, deci aceeași presiune îl împinge cu o forță <b>mică</b>. Pe el îl ții ușor, dar se mișcă mult.", k: ["m"] },
+        { x: 80, y: 30, t: "Seringa mare", d: "Pistonul ei are aria mare, deci forța este <b>mare</b>: îl ții mai greu. În schimb, el se mișcă puțin.", k: ["g"] },
+        { x: 48, y: 60, t: "Tubul", d: "Prin apă presiunea se transmite la fel în ambele seringi, după legea lui Pascal.", k: ["t"] }
+      ] },
     { t: "ret", titlu: "Reține", h: `<p>În vasele comunicante cu același lichid în repaus, suprafețele libere sunt la același nivel.</p><p>Presa hidraulică se bazează pe legea lui Pascal: ${fr(F2, F1)} = ${fr(S2, S1)}. Câștigăm în forță de atâtea ori de câte ori aria pistonului mare este mai mare decât a celui mic.</p>` },
     { t: "marimi", lista: ["p", "F", "S"] },
     { t: "concepte", lista: ["vase comunicante", "legea vaselor comunicante", "turn de apă", "presa hidraulică", "câștig în forță", "frâna hidraulică"] }

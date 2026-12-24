@@ -221,13 +221,18 @@ T["3-3"] = {
     { t: "p", h: "Aerul are masă. Dacă cântărim un vas cu aer și apoi îl cântărim după ce am scos aerul din el, a doua oară masa este mai mică. Un metru cub de aer uscat, la 20&nbsp;°C, are masa de aproximativ 1,2&nbsp;kg. Atmosfera Pământului se întinde zeci de kilometri în înălțime și apasă asupra tuturor corpurilor aflate în ea, la fel cum apa apasă asupra corpurilor din ea." },
     { t: "def", titlu: "Presiunea atmosferică", h: "<p>Presiunea exercitată de atmosferă asupra corpurilor se numește <b>presiune atmosferică</b>.</p>" },
     { t: "exp", titlu: "Experimentează acasă", h: "Umple un pahar cu apă până sus și acoperă-l cu o foaie de carton. Ținând cartonul cu palma, întoarce paharul cu gura în jos, deasupra chiuvetei, apoi ia mâna. Cartonul nu cade și apa nu se varsă. Ce îl ține?" },
-    { t: "p", h: "În 1643, italianul Evangelista Torricelli a umplut cu mercur un tub de sticlă lung de aproximativ 1&nbsp;m, închis la un capăt. A astupat capătul deschis cu degetul, a întors tubul și l-a cufundat într-un vas cu mercur. Când a luat degetul, o parte din mercur s-a scurs, dar în tub a rămas o coloană înaltă de aproximativ 760&nbsp;mm. Deasupra mercurului s-a format un spațiu fără aer, numit <b>vidul lui Torricelli</b>." },
-    { t: "fig", id: "torricelli", cap: "Experimentul lui Torricelli. Apasă pe numere.",
+    { t: "fig", id: "foto-pahar", foto: "img/t33-pahar.webp", alt: "Paharul întors: cartonul nu cade, deși nimeni nu îl ține.", cap: "Paharul întors: cartonul nu cade, deși nimeni nu îl ține. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 40, y: 12, t: "Vidul lui Torricelli", d: "Deasupra mercurului din tub nu este aer. Aici nu există nicio presiune care să apese coloana în jos.", k: ["vid"] },
-        { x: 40, y: 45, t: "Coloana de mercur", d: "Are înălțimea de aproximativ 760&nbsp;mm, măsurată pe verticală de la suprafața mercurului din vas.", k: ["col"] },
-        { x: 60, y: 80, t: "Presiunea atmosferică", d: "Aerul apasă asupra suprafeței libere a mercurului din vas și ține coloana din tub ridicată.", k: ["atm"] },
-        { x: 33, y: 86, t: "Vasul cu mercur", d: "La nivelul suprafeței mercurului din vas, presiunea coloanei din tub este egală cu presiunea atmosferică.", k: ["vas"] }
+        { x: 67, y: 66, t: "Presiunea atmosferică", d: "Aerul apasă cartonul de jos în sus. Forța lui este mult mai mare decât greutatea apei, de aceea cartonul rămâne lipit de pahar.", k: ["p"] },
+        { x: 37, y: 58, t: "Greutatea apei", d: "Apa trage cartonul în jos, dar la o coloană de numai 10&nbsp;cm presiunea ei este de aproximativ 1&nbsp;kPa, de o sută de ori mai mică decât presiunea atmosferică.", k: ["g"] }
+      ] },
+    { t: "p", h: "În 1643, italianul Evangelista Torricelli a umplut cu mercur un tub de sticlă lung de aproximativ 1&nbsp;m, închis la un capăt. A astupat capătul deschis cu degetul, a întors tubul și l-a cufundat într-un vas cu mercur. Când a luat degetul, o parte din mercur s-a scurs, dar în tub a rămas o coloană înaltă de aproximativ 760&nbsp;mm. Deasupra mercurului s-a format un spațiu fără aer, numit <b>vidul lui Torricelli</b>." },
+    { t: "fig", id: "torricelli", foto: "img/t33-tub.webp", h: 756, cap: "Experimentul lui Torricelli. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 57, y: 13, t: "Vidul lui Torricelli", d: "Deasupra mercurului din tub nu este aer. Aici nu există nicio presiune care să apese coloana în jos.", k: ["vid"] },
+        { x: 60, y: 46, t: "Coloana de mercur", d: "Are înălțimea de aproximativ 760&nbsp;mm, măsurată pe verticală de la suprafața mercurului din vas.", k: ["col"] },
+        { x: 71, y: 71, t: "Presiunea atmosferică", d: "Aerul apasă asupra suprafeței libere a mercurului din vas și ține coloana din tub ridicată.", k: ["atm"] },
+        { x: 37, y: 88, t: "Vasul cu mercur", d: "La nivelul suprafeței mercurului din vas, presiunea coloanei din tub este egală cu presiunea atmosferică.", k: ["vas"] }
       ] },
     { t: "p", h: `La nivelul suprafeței mercurului din vas, presiunea coloanei de mercur din tub este egală cu presiunea atmosferică. Deci presiunea atmosferică se poate calcula cu formula presiunii hidrostatice, unde ${rho} este densitatea mercurului (13&nbsp;600&nbsp;kg/m³), iar ${h} este înălțimea coloanei: ${p0} = 13&nbsp;600&nbsp;kg/m³ × 9,8&nbsp;N/kg × 0,76&nbsp;m ≈ 101&nbsp;300&nbsp;Pa.` },
     { t: "fbox", titlu: "presiunii atmosferice (din experimentul lui Torricelli)", f: `${p0} = ${rho} · ${g} · ${h}`, q: ["p0", "rho", "g", "h"],
@@ -241,18 +246,25 @@ T["3-3"] = {
       indiciu: "Cum se schimbă presiunea atmosferică odată cu altitudinea?" },
     { t: "sim", nume: "torricelli" },
     { t: "p", h: "Tubul cu mercur este greu de purtat și periculos, deoarece vaporii de mercur sunt toxici. De aceea în practică presiunea atmosferică se măsoară cu <b>barometrul aneroid</b> („fără lichid”)." },
-    { t: "fig", id: "barometru", cap: "Barometrul aneroid. Apasă pe numere.",
+    { t: "fig", id: "barometru", foto: "img/t33-barometru.webp", h: 668, cap: "Barometrul aneroid. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 50, y: 82, t: "Cutia metalică", d: "Din ea s-a scos o parte din aer. Capacul ei este o membrană ondulată, subțire și elastică.", k: ["cutie"] },
-        { x: 70, y: 67, t: "Resortul", d: "Când presiunea atmosferică crește, membrana se îndoaie în jos. Când presiunea scade, resortul o ridică.", k: ["resort"] },
-        { x: 36, y: 68, t: "Pârghiile", d: "Transmit mișcarea foarte mică a membranei la ac și o măresc.", k: ["parghie"] },
-        { x: 57, y: 20, t: "Acul indicator și scala", d: "Acul se rotește în fața scalei gradate în milimetri coloană de mercur sau în hectopascali.", k: ["ac"] }
+        { x: 18, y: 57, t: "Cutia metalică", d: "Din ea s-a scos o parte din aer. Capacul ei este o membrană ondulată, subțire și elastică.", k: ["cutie"] },
+        { x: 36.5, y: 28, t: "Resortul", d: "Când presiunea atmosferică crește, membrana se îndoaie în jos. Când presiunea scade, resortul o ridică.", k: ["resort"] },
+        { x: 39, y: 71, t: "Pârghiile", d: "Transmit mișcarea foarte mică a membranei la ac și o măresc.", k: ["parghie"] },
+        { x: 95, y: 40, t: "Acul indicator și scala", d: "Acul se rotește în fața scalei gradate în milimetri coloană de mercur sau în hectopascali.", k: ["ac"] }
       ] },
     { t: "stop", q: "Ce lungime ar fi trebuit să aibă tubul dacă Torricelli ar fi folosit apă în loc de mercur?",
       opt: ["0,76&nbsp;m", "7,6&nbsp;m", "aproximativ 10&nbsp;m", "100&nbsp;m"], c: 2,
       ex: "Apa are densitatea de 13,6 ori mai mică decât mercurul, deci coloana ar fi de 13,6 ori mai înaltă: 0,76&nbsp;m × 13,6 ≈ 10,3&nbsp;m.",
       indiciu: "Densitatea mercurului este de 13,6 ori mai mare decât a apei." },
     { t: "ext", titlu: "Pentru curioși", h: "În 1654, primarul orașului Magdeburg, Otto von Guericke, a unit două emisfere de cupru și a scos aerul dintre ele. Două atelaje de câte opt cai nu au reușit să le despartă: presiunea atmosferică apăsa emisferele una spre alta. Când s-a lăsat aerul înăuntru, emisferele s-au desfăcut singure." },
+    { t: "fig", id: "foto-magdeburg", foto: "img/t33-magdeburg.webp", alt: "Emisferele de Magdeburg (reconstituire simplificată).", cap: "Emisferele de Magdeburg (reconstituire simplificată). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 50, y: 76, t: "Interiorul sferei", d: "Aerul a fost scos, deci din interior aproape nimic nu mai apasă pe emisfere.", k: ["v"] },
+        { x: 39, y: 24, t: "Presiunea atmosferică", d: "Aerul apasă din toate părțile și ține emisferele lipite.", k: ["a"] },
+        { x: 53, y: 41, t: "Robinetul", d: "Când îl deschidem, aerul intră și presiunile se egalează. Emisferele se desfac singure.", k: ["r"] },
+        { x: 20, y: 82, t: "Caii", d: "Trăgeau câte opt de fiecare parte. În imagine sunt mai puțini, iar sfera este desenată mai mare decât cea reală.", k: ["c"] }
+      ] },
     { t: "ret", titlu: "Reține", h: `<p>Atmosfera apasă asupra tuturor corpurilor. Presiunea atmosferică normală este ${p0} = 760&nbsp;mm Hg = 101&nbsp;325&nbsp;Pa.</p><p>Presiunea atmosferică scade cu altitudinea și se schimbă cu vremea. Ea se măsoară cu barometrul aneroid.</p>` },
     { t: "marimi", lista: ["p0", "rho", "g", "h"] },
     { t: "concepte", lista: ["presiune atmosferică", "experimentul lui Torricelli", "vidul lui Torricelli", "presiune atmosferică normală", "milimetrul coloanei de mercur", "altitudine", "barometrul aneroid"] }

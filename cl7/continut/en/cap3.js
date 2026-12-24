@@ -221,13 +221,18 @@ T["3-3"] = {
     { t: "p", h: "Air has mass. If we weigh a container full of air and then weigh it again after pumping the air out, the mass is smaller the second time. One cubic metre of dry air at 20&nbsp;°C has a mass of about 1.2&nbsp;kg. The Earth's atmosphere extends tens of kilometres upwards and presses on all bodies in it, just as water presses on the bodies in it." },
     { t: "def", titlu: "Atmospheric pressure", h: "<p>The pressure that the atmosphere exerts on bodies is called <b>atmospheric pressure</b>.</p>" },
     { t: "exp", titlu: "Experiment", h: "Fill a glass with water to the brim and cover it with a sheet of cardboard. Holding the cardboard with your palm, turn the glass upside down over the sink, then take your hand away. The cardboard does not fall and the water does not pour out. What holds it?" },
-    { t: "p", h: "In 1643 the Italian Evangelista Torricelli filled a glass tube about 1&nbsp;m long, closed at one end, with mercury. He covered the open end with his finger, turned the tube over and dipped it into a dish of mercury. When he removed his finger, some of the mercury flowed out, but a column about 760&nbsp;mm high remained in the tube. Above the mercury there formed a space with no air, called the <b>Torricellian vacuum</b>." },
-    { t: "fig", id: "torricelli", cap: "Torricelli's experiment. Tap the numbers.",
+    { t: "fig", id: "foto-pahar", foto: "img/t33-pahar.webp", alt: "The upside-down glass: the cardboard does not fall although nobody holds it.", cap: "The upside-down glass: the cardboard does not fall although nobody holds it. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 40, y: 12, t: "The Torricellian vacuum", d: "There is no air above the mercury in the tube. There is no pressure here pushing the column down.", k: ["vid"] },
-        { x: 40, y: 45, t: "The mercury column", d: "Its height is about 760&nbsp;mm, measured vertically from the surface of the mercury in the dish.", k: ["col"] },
-        { x: 60, y: 80, t: "Atmospheric pressure", d: "The air presses on the free surface of the mercury in the dish and holds up the column in the tube.", k: ["atm"] },
-        { x: 33, y: 86, t: "The dish of mercury", d: "At the level of the mercury surface in the dish, the pressure of the column in the tube equals the atmospheric pressure.", k: ["vas"] }
+        { x: 67, y: 66, t: "Atmospheric pressure", d: "The air presses the cardboard upwards. Its force is much larger than the force of gravity on the water, so the cardboard stays against the glass.", k: ["p"] },
+        { x: 37, y: 58, t: "The force of gravity on the water", d: "The water pulls the cardboard down, but a column of only 10&nbsp;cm has a pressure of about 1&nbsp;kPa, a hundred times less than atmospheric pressure.", k: ["g"] }
+      ] },
+    { t: "p", h: "In 1643 the Italian Evangelista Torricelli filled a glass tube about 1&nbsp;m long, closed at one end, with mercury. He covered the open end with his finger, turned the tube over and dipped it into a dish of mercury. When he removed his finger, some of the mercury flowed out, but a column about 760&nbsp;mm high remained in the tube. Above the mercury there formed a space with no air, called the <b>Torricellian vacuum</b>." },
+    { t: "fig", id: "torricelli", foto: "img/t33-tub.webp", h: 756, cap: "Torricelli's experiment. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 57, y: 13, t: "The Torricellian vacuum", d: "There is no air above the mercury in the tube. There is no pressure here pushing the column down.", k: ["vid"] },
+        { x: 60, y: 46, t: "The mercury column", d: "Its height is about 760&nbsp;mm, measured vertically from the surface of the mercury in the dish.", k: ["col"] },
+        { x: 71, y: 71, t: "Atmospheric pressure", d: "The air presses on the free surface of the mercury in the dish and holds up the column in the tube.", k: ["atm"] },
+        { x: 37, y: 88, t: "The dish of mercury", d: "At the level of the mercury surface in the dish, the pressure of the column in the tube equals the atmospheric pressure.", k: ["vas"] }
       ] },
     { t: "p", h: `At the level of the mercury surface in the dish, the pressure of the mercury column in the tube equals the atmospheric pressure. So atmospheric pressure can be calculated with the hydrostatic pressure formula, where ${rho} is the density of mercury (13&nbsp;600&nbsp;kg/m³) and ${h} is the height of the column: ${p0} = 13&nbsp;600&nbsp;kg/m³ × 9.8&nbsp;N/kg × 0.76&nbsp;m ≈ 101&nbsp;300&nbsp;Pa.` },
     { t: "fbox", titlu: "atmospheric pressure (from Torricelli's experiment)", f: `${p0} = ${rho} · ${g} · ${h}`, q: ["p0", "rho", "g", "h"],
@@ -241,18 +246,25 @@ T["3-3"] = {
       indiciu: "How does atmospheric pressure change with altitude?" },
     { t: "sim", nume: "torricelli" },
     { t: "p", h: "A mercury tube is hard to carry and dangerous, because mercury vapour is toxic. That is why in practice atmospheric pressure is measured with an <b>aneroid barometer</b> (\"without liquid\")." },
-    { t: "fig", id: "barometru", cap: "The aneroid barometer. Tap the numbers.",
+    { t: "fig", id: "barometru", foto: "img/t33-barometru.webp", h: 668, cap: "The aneroid barometer. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 50, y: 82, t: "The metal box", d: "Part of the air has been pumped out of it. Its lid is a thin, elastic, corrugated membrane.", k: ["cutie"] },
-        { x: 70, y: 67, t: "The spring", d: "When atmospheric pressure rises, the membrane bends down. When the pressure falls, the spring lifts it.", k: ["resort"] },
-        { x: 36, y: 68, t: "The levers", d: "They pass the very small movement of the membrane on to the pointer and magnify it.", k: ["parghie"] },
-        { x: 57, y: 20, t: "The pointer and the scale", d: "The pointer turns in front of a scale marked in millimetres of mercury or in hectopascals.", k: ["ac"] }
+        { x: 18, y: 57, t: "The metal box", d: "Part of the air has been pumped out of it. Its lid is a thin, elastic, corrugated membrane.", k: ["cutie"] },
+        { x: 36.5, y: 28, t: "The spring", d: "When atmospheric pressure rises, the membrane bends down. When the pressure falls, the spring lifts it.", k: ["resort"] },
+        { x: 39, y: 71, t: "The levers", d: "They pass the very small movement of the membrane on to the pointer and magnify it.", k: ["parghie"] },
+        { x: 95, y: 40, t: "The pointer and the scale", d: "The pointer turns in front of a scale marked in millimetres of mercury or in hectopascals.", k: ["ac"] }
       ] },
     { t: "stop", q: "How long would the tube have had to be if Torricelli had used water instead of mercury?",
       opt: ["0.76&nbsp;m", "7.6&nbsp;m", "about 10&nbsp;m", "100&nbsp;m"], c: 2,
       ex: "Water is 13.6 times less dense than mercury, so the column would be 13.6 times taller: 0.76&nbsp;m × 13.6 ≈ 10.3&nbsp;m.",
       indiciu: "Mercury is 13.6 times denser than water." },
     { t: "ext", titlu: "For the curious", h: "In 1654 the mayor of Magdeburg, Otto von Guericke, joined two copper hemispheres and pumped the air out from between them. Two teams of eight horses each could not pull them apart: atmospheric pressure pressed the hemispheres together. When air was let back in, the hemispheres came apart by themselves." },
+    { t: "fig", id: "foto-magdeburg", foto: "img/t33-magdeburg.webp", alt: "The Magdeburg hemispheres (simplified reconstruction).", cap: "The Magdeburg hemispheres (simplified reconstruction). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 50, y: 76, t: "Inside the sphere", d: "The air has been pumped out, so almost nothing presses on the hemispheres from inside.", k: ["v"] },
+        { x: 39, y: 24, t: "Atmospheric pressure", d: "The air presses from all sides and holds the hemispheres together.", k: ["a"] },
+        { x: 53, y: 41, t: "The tap", d: "When it is opened, air enters and the pressures become equal. The hemispheres come apart by themselves.", k: ["r"] },
+        { x: 20, y: 82, t: "The horses", d: "Eight horses pulled on each side. The picture shows fewer, and the sphere is drawn larger than the real one.", k: ["c"] }
+      ] },
     { t: "ret", titlu: "Remember", h: `<p>The atmosphere presses on all bodies. Normal atmospheric pressure is ${p0} = 760&nbsp;mm Hg = 101&nbsp;325&nbsp;Pa.</p><p>Atmospheric pressure decreases with altitude and changes with the weather. It is measured with an aneroid barometer.</p>` },
     { t: "marimi", lista: ["p0", "rho", "g", "h"] },
     { t: "concepte", lista: ["atmospheric pressure", "Torricelli's experiment", "Torricellian vacuum", "normal atmospheric pressure", "millimetre of mercury", "altitude", "aneroid barometer"] }

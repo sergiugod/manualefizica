@@ -368,6 +368,28 @@ const sol = (x1, x2, y) => { let h = `<line class="st1" x1="${x1}" y1="${y}" x2=
 
 /* 2.2 Compunerea forțelor coliniare, pas cu pas */
 
+/* 3.3 Presiunea atmosferică. Tubul: 0,6 px pe milimetru, coloana de 760 mm */
+const hg = (id) => `<linearGradient id="${id}"><stop offset="0" stop-color="#6d747d"/><stop offset=".3" stop-color="#eef2f5"/><stop offset=".6" stop-color="#a4acb5"/><stop offset="1" stop-color="#5c636c"/></linearGradient>`;
+F.torricelli = () => {
+  const Y0 = 618, Y = (h) => Y0 - h * 0.6, mm = LB("mm", "мм", "mm"); let g = "";
+  for (let h = 0; h <= 900; h += 20) g += `<path d="M596 ${Y(h)} h ${h % 100 ? -12 : -24}" stroke="#1b2438" stroke-width="${h % 100 ? 2 : 3}"/>`; for (let h = 0; h <= 900; h += 100) g += `<text x="564" y="${Y(h) + 8}" text-anchor="end" fill="#1b2438" style="font:700 22px Inter,system-ui,sans-serif">${h}</text>`;
+  return peste("fto", `<defs>${hg("fhg")}</defs><rect x="500" y="${Y(930)}" width="100" height="${930 * 0.6 + 6}" rx="6" fill="#fff" fill-opacity=".8"/>${g}
+  <g data-k="col"><path d="M657 ${Y0} V ${Y(760) + 5} Q 672 ${Y(760) - 7} 687 ${Y(760) + 5} V ${Y0} Z" fill="url(#fhg)"/>${sg("fto", `M724 ${Y0} V ${Y(760)}`, "c5", "2")}${et(748, 440, `760 ${mm}`, "start")}<path class="inel" d="M650 ${Y0} V ${Y(760)} H 694 V ${Y0}" style="stroke:#ffb020"/></g>
+  <g data-k="vid"><rect class="inel" x="646" y="34" width="52" height="${Y(760) - 36}" rx="24"/></g>
+  <g data-k="atm">${[590, 756].map((x) => sg("fto", `M${x} 500 V 606`, "")).join("")}${et(792, 566, LB("aerul", "воздух", "air"), "start")}</g><g data-k="vas"><ellipse class="inel" cx="672" cy="646" rx="150" ry="58" style="stroke:#ffb020"/></g>`);
+};
+F.barometru = () => {
+  const cx = 1010, cy = 334, p = (r, v) => { const a = (v - 760) * 2.2 * Math.PI / 180; return [(cx + r * Math.sin(a)).toFixed(1), (cy - r * Math.cos(a)).toFixed(1)]; }; let g = "";
+  for (let v = 700; v <= 820; v += 2) { const [a, b] = p(180, v), [c, d] = p(v % 10 ? 170 : v % 20 ? 163 : 156, v); g += `<path d="M${a} ${b} L${c} ${d}" stroke="#1b2438" stroke-width="${v % 10 ? 1.6 : 3}"/>`; }
+  for (let v = 700; v <= 820; v += 20) { const [a, b] = p(132, v); if (v !== 760) g += `<text x="${a}" y="${+b + 8}" text-anchor="middle" fill="#1b2438" style="font:700 23px Inter,system-ui,sans-serif">${v}</text>`; }
+  return peste("fbr", `<g data-k="cutie"><circle class="inel" cx="334" cy="335" r="153"/></g><g data-k="resort"><path class="inel" d="M168 236 Q 334 312 502 236" style="stroke:#ffb020;stroke-width:9"/></g>
+  <g data-k="parghie"><path class="inel" d="M372 346 L 422 364 L 506 356 L 520 296 M400 356 L 388 534 L 194 474 L 154 332" style="stroke:#38d3ff;stroke-width:8;stroke-linejoin:round"/></g>
+  <g data-k="ac">${g}<text x="${cx + 34}" y="${cy - 104}" text-anchor="middle" fill="#b23f06" style="font:800 25px Inter,system-ui,sans-serif">760</text><text x="${cx}" y="${cy + 112}" text-anchor="middle" fill="#1b2438" style="font:700 24px Inter,system-ui,sans-serif">${LB("mm Hg", "мм рт. ст.", "mm Hg")}</text><circle class="inel" cx="${cx}" cy="${cy}" r="194" style="stroke:#ffb020"/></g>`, 668);
+};
+F["foto-pahar"] = () => peste("fph", `<g data-k="p">${[520, 596, 672, 748, 824].map((x) => sg("fph", `M${x} 700 V 606`)).join("")}</g><g data-k="g">${sg("fph", "M674 440 V 506", "c5")}</g>`);
+F["foto-magdeburg"] = () => { const a = [20, 60, 120, 160, 200, 240, 300, 340].map((u) => { const r = u * Math.PI / 180, q = (R) => `${(672 + R * Math.sin(r)).toFixed(0)} ${(379 - R * Math.cos(r)).toFixed(0)}`; return sg("fmg", `M${q(205)} L${q(126)}`); }).join("");
+  return peste("fmg", `<g data-k="a">${a}</g><g data-k="v"><circle class="inel" cx="672" cy="379" r="92" style="stroke-dasharray:10 8"/></g><g data-k="r"><circle class="inel" cx="711" cy="373" r="30" style="stroke:#ffb020"/></g><g data-k="c">${sg("fmg", "M320 612 H 130", "c5")}${sg("fmg", "M1030 612 H 1220", "c5")}</g>`); };
+
 /* 3.2 Presiunea hidrostatică. Jeturile: parabole calculate din adâncimea găurii (v² = 2gh), cu frecarea neglijată */
 F.vasP = () => {
   const X = 469, S = 146, P0 = 735, jet = (y) => { const D = y - S, f = P0 - y, l = 2 * Math.sqrt(D * f), d = `M${X} ${y} Q ${(X + l / 2).toFixed(0)} ${y} ${(X + l).toFixed(0)} ${P0}`;
@@ -498,27 +520,8 @@ const lbl = (x, y, a, b, anc = "start", cls = "c5") => `<text class="tx it" x="$
 /* 3.2 Manometrul cu lichid și capsula */
 
 /* 3.3 Experimentul lui Torricelli */
-F.torricelli = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Tubul cu mercur cufundat în vas: coloana de 760 mm este ținută de presiunea atmosferică">${def("to")}
-  <g data-k="vas"><path class="fl-m" d="M140 220 H500 V270 H140 Z"/><path class="st1" d="M130 190 V272 H510 V190"/></g>
-  <g data-k="col"><rect class="fl-m" x="273" y="66" width="34" height="194"/></g>
-  <g data-k="vid"><rect class="fl-w" x="273" y="22" width="34" height="44"/><text class="tx sm" x="250" y="40" text-anchor="end">vid</text></g>
-  <path class="st1" d="M270 260 V22 A20 20 0 0 1 310 22 V260"/>
-  <line class="st2 dash" x1="310" y1="66" x2="600" y2="66"/><line class="st2 dash" x1="500" y1="220" x2="600" y2="220"/>
-  <line class="st5" x1="585" y1="68" x2="585" y2="218"/><text class="tx it c5" x="596" y="140">h</text><text class="tx sm c5" x="596" y="160">≈ 760 mm</text>
-  <g data-k="atm">${fv("to", "b", 400, 220, 400, 262)}${fv("to", "b", 460, 220, 460, 262)}${fv("to", "b", 180, 220, 180, 262)}<text class="tx sm c4" x="430" y="208" text-anchor="middle">aerul apasă pe mercur</text></g></svg>`;
 
 /* 3.3 Barometrul aneroid */
-F.barometru = () => {
-  const cx = 360, cy = 170, R = 130;
-  const tick = (i) => { const a = Math.PI * (5 / 6 - i * (2 / 3) / 8); return `<line class="st1" x1="${(cx + R * Math.cos(a)).toFixed(1)}" y1="${(cy - R * Math.sin(a)).toFixed(1)}" x2="${(cx + (R - 12) * Math.cos(a)).toFixed(1)}" y2="${(cy - (R - 12) * Math.sin(a)).toFixed(1)}"/>`; };
-  return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Barometrul aneroid: cutia metalică, resortul, pârghiile și acul indicator">
-  <g data-k="ac"><path class="st2" d="M${(cx - R * Math.cos(Math.PI / 6)).toFixed(1)} ${(cy - R / 2).toFixed(1)} A${R} ${R} 0 0 1 ${(cx + R * Math.cos(Math.PI / 6)).toFixed(1)} ${(cy - R / 2).toFixed(1)}"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(tick).join("")}
-    <line class="st5" style="stroke-width:4" x1="${cx}" y1="${cy}" x2="398" y2="66"/><circle class="fl-k" cx="${cx}" cy="${cy}" r="6"/></g>
-  <g data-k="cutie"><path class="fl-c" d="M270 214 Q285 206 300 214 T330 214 T360 214 T390 214 T420 214 T450 214 V250 H270 Z"/><path class="st1" d="M270 214 Q285 206 300 214 T330 214 T360 214 T390 214 T420 214 T450 214 V250 H270 Z"/></g>
-  <g data-k="resort"><path class="st1" style="stroke-width:5" d="M366 214 V196 H500 V250"/></g>
-  <g data-k="parghie"><path class="st1" d="M360 214 V200 L276 180 M276 180 L352 172"/><circle class="fl-k" cx="276" cy="180" r="4"/></g>
-  <rect class="st2" x="240" y="250" width="280" height="10" rx="3"/></svg>`;
-};
 
 /* 3.4 Moleculele gazului lovesc pereții */
 F.gazP = () => {

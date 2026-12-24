@@ -79,7 +79,7 @@ const FOTO = {
   autobuz: "img/s-autobuz.webp", elev: "img/s-elev.webp", tei: "img/s-tei.webp", autoSus: "img/s-auto-sus.webp",
   pieton: "img/s-pieton.webp", bicicleta: "img/s-bicicleta.webp", auto: "img/s-auto.webp", locomotiva: "img/s-locomotiva.webp",
   deformare: "img/s-deformare.webp", lemn: "img/s-lemn.webp", resortSpire: "img/s-resort-spire.webp", resortJos: "img/s-resort-jos.webp",
-  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", acvariu: "img/s-acvariu.webp", caramida: "img/s-caramida.webp", nisip: "img/s-nisip.webp", birou: "img/s-birou.webp", creion: "img/s-creion.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
+  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", munte: "img/s-munte.webp", acvariu: "img/s-acvariu.webp", caramida: "img/s-caramida.webp", nisip: "img/s-nisip.webp", birou: "img/s-birou.webp", creion: "img/s-creion.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -771,11 +771,11 @@ S.hidro = (el) => {
 S.torricelli = (el) => {
   const C = culori(), box = cutie(el, "Simulare: experimentul lui Torricelli");
   indemn(box, "Schimbă altitudinea și vremea. Trage de capătul de sus al tubului ca să-l înclini: urmărește înălțimea coloanei pe verticală.");
-  const P = panza(box, 640, 300, "Un tub cu mercur cufundat într-un vas cu mercur");
+  const P = panza(box, 640, 360, "Un tub cu mercur cufundat într-un vas cu mercur");
   const ctl = controale(box, `<label>Altitudinea <input type="range" data-k="a" min="0" max="3000" step="50" value="0"> <span data-k="av">0 m</span></label>
     <label>Vremea <select data-k="v"><option value="10">senină</option><option value="0" selected>obișnuită</option><option value="-12">ploioasă</option></select></label>`);
   const r = afisaj(box, [["h", "Coloana pe verticală"], ["p", "Presiunea atmosferică"], ["L", "Mercurul de-a lungul tubului"]]);
-  const PX = 320, PY = 262, K = 0.24, LT = 1000;          // punctul de sprijin al tubului; px pe mm; lungimea tubului (mm)
+  const PX = 190, PY = 326, YM = 302, K = 0.25, LT = 1000;          // punctul de sprijin al tubului; px pe mm; lungimea tubului (mm)
   let alt = 0, vr = 0, ung = 0;
   ctl.querySelector('[data-k="a"]').oninput = (e) => { alt = +e.target.value; ctl.querySelector('[data-k="av"]').textContent = fmt(alt, 0) + " m"; };
   ctl.querySelector('[data-k="v"]').onchange = (e) => { vr = +e.target.value; };
@@ -785,23 +785,33 @@ S.torricelli = (el) => {
     lasa: () => {}
   });
   return bucla(P.c, () => {
-    const H = 760 * Math.exp(-alt / 8400) + vr, L = Math.min(LT - (PY - 232) / K / Math.cos(ung), H / Math.cos(ung));
-    const x = P.x; x.clearRect(0, 0, 640, 300);
-    // vasul cu mercur
-    x.fillStyle = "#9aa6b8"; x.fillRect(150, 232, 340, 58); linie(x, 140, 200, 140, 292, C.ink, 3); linie(x, 500, 200, 500, 292, C.ink, 3); linie(x, 140, 292, 500, 292, C.ink, 3);
-    for (const xa of [200, 420, 460]) sageata(x, xa, 232, xa, 268, C.sky, 3);
-    // tubul înclinat
+    const H = 760 * Math.exp(-alt / 8400) + vr, L = Math.min(LT - (PY - YM) / K / Math.cos(ung), H / Math.cos(ung));
+    const x = P.x, bg = foto("munte"), ms = foto("masa"), ru = document.documentElement.lang === "ru"; x.clearRect(0, 0, 640, 360);
+    if (bg) x.drawImage(bg, 0, 0, 640, 360);
+    // locul de pe munte: 0 m la poale, 3000 m în vârf
+    const CR = [[62, 310], [119, 288], [190, 255], [252, 200], [329, 162], [381, 133], [429, 100], [476, 81], [519, 48]], ym = 310 - alt / 3000 * 262; let mx = 62;
+    for (let i = 1; i < CR.length; i++) if (ym <= CR[i - 1][1] && ym >= CR[i][1]) { const q = (CR[i - 1][1] - ym) / (CR[i - 1][1] - CR[i][1]); mx = CR[i - 1][0] + q * (CR[i][0] - CR[i - 1][0]); }
+    x.save(); x.shadowColor = "rgba(0,0,0,.5)"; x.shadowBlur = 5 * DPR; linie(x, mx, ym, mx, ym - 30, "#fff", 3); x.fillStyle = "#e02424"; x.beginPath(); x.moveTo(mx + 1, ym - 31); x.lineTo(mx + 25, ym - 23); x.lineTo(mx + 1, ym - 15); x.fill(); x.restore(); disc(x, mx, ym, 5, "#e02424");
+    if (alt > 900) textF(x, fmt(alt, 0) + " m", mx + 12, ym + 16, "#fff", "left", "800 15px Inter, sans-serif");
+    // masa și scala verticală în milimetri
+    if (ms) x.drawImage(ms, 0, 638, 1344, 118, 0, 338, 404, 34);
+    x.save(); x.shadowColor = "rgba(20,20,30,.35)"; x.shadowBlur = 6 * DPR; x.fillStyle = "rgba(255,255,255,.93)"; x.beginPath(); x.roundRect(10, YM - 860 * K - 8, 46, 860 * K + 16, 5); x.fill(); x.restore();
+    for (let h = 0; h <= 850; h += 10) { const y = YM - h * K, z = h % 100 === 0, c = h % 50 === 0; if (h % 20 && !c) continue; linie(x, 56, y, 56 - (z ? 12 : c ? 9 : 5), y, "#1b2438", z ? 1.8 : 1); if (z) text(x, String(h), 41, y + 4, "#1b2438", "right", "700 10.5px Inter, sans-serif"); }
+    // tubul înclinat, cu mercurul lucios
+    const lt = LT * K, s0 = (PY - YM) / Math.cos(ung), lh = Math.min(lt, s0 + L * K), met = (g) => { [[0, "#5c636c"], [.3, "#f3f6f8"], [.6, "#a4acb5"], [1, "#5a6069"]].forEach(([p, c]) => g.addColorStop(p, c)); return g; };
     x.save(); x.translate(PX, PY); x.rotate(ung);
-    const lt = LT * K, s0 = (PY - 232) / Math.cos(ung), lh = Math.min(lt, s0 + L * K);
-    x.fillStyle = "#9aa6b8"; x.fillRect(-11, -lh, 22, lh);
-    x.fillStyle = "rgba(255,255,255,.06)"; x.fillRect(-11, -lt, 22, lt - lh);
-    x.strokeStyle = C.ink; x.lineWidth = 3; x.beginPath(); x.moveTo(-13, 0); x.lineTo(-13, -lt); x.arc(0, -lt, 13, Math.PI, 0); x.lineTo(13, 0); x.stroke();
-    if (lh < lt - 2) text(x, "vid", 22, -lt + 22, C.muted);
-    x.restore();
+    x.fillStyle = "rgba(235,244,252,.38)"; x.beginPath(); x.roundRect(-11, -lt - 9, 22, lt + 9, [11, 11, 0, 0]); x.fill();
+    x.fillStyle = met(x.createLinearGradient(-9, 0, 9, 0)); x.save(); x.beginPath(); x.roundRect(-9, -lt - 7, 18, lt + 7, [9, 9, 0, 0]); x.clip(); x.fillRect(-9, -lh, 18, lh); x.restore();
+    x.strokeStyle = "rgba(255,255,255,.95)"; x.lineWidth = 2.4; x.beginPath(); x.moveTo(-11, 0); x.lineTo(-11, -lt + 2); x.arc(0, -lt + 2, 11, Math.PI, 0); x.lineTo(11, 0); x.stroke(); x.strokeStyle = "rgba(60,80,105,.55)"; x.lineWidth = 1; x.beginPath(); x.moveTo(-12.6, 0); x.lineTo(-12.6, -lt + 2); x.arc(0, -lt + 2, 12.6, Math.PI, 0); x.lineTo(12.6, 0); x.stroke();
+    if (lh < lt - 14) textF(x, "vid", 18, -lt + 16, "#fff", "left", "700 14px Inter, sans-serif");
+    x.restore(); disc(x, PX + Math.sin(ung) * (lt + 6), PY - Math.cos(ung) * (lt + 6), 6, "#f06d1a");
+    // vasul cu mercur, în fața tubului
+    x.fillStyle = met(x.createLinearGradient(84, 0, 296, 0)); x.globalAlpha = 0.95; x.fillRect(84, YM, 212, 38); x.globalAlpha = 1; x.fillStyle = "#dfe5ea"; x.beginPath(); x.ellipse(190, YM, 106, 5, 0, 0, PI2); x.fill();
+    x.strokeStyle = "rgba(240,250,255,.95)"; x.lineWidth = 4; x.beginPath(); x.moveTo(82, YM - 24); x.lineTo(82, 342); x.lineTo(298, 342); x.lineTo(298, YM - 24); x.stroke(); x.strokeStyle = "rgba(60,80,105,.5)"; x.lineWidth = 1; x.beginPath(); x.moveTo(79.5, YM - 24); x.lineTo(79.5, 344.5); x.lineTo(300.5, 344.5); x.lineTo(300.5, YM - 24); x.stroke();
+    for (const xa of [108, 272]) { linie(x, xa, YM - 40, xa, YM - 4, "rgba(5,14,40,.55)", 7); sageata(x, xa, YM - 40, xa, YM - 4, "#38d3ff", 4.5); }
     // înălțimea pe verticală
-    const yv = 232 - H * K;
-    linie(x, 40, yv, 600, yv, C.line, 1, true); linie(x, 500, 232, 600, 232, C.line, 1, true);
-    linie(x, 585, yv, 585, 232, C.acc, 2); text(x, "h", 592, (yv + 232) / 2 + 5, C.acc, "left", "italic 700 18px 'Times New Roman', serif");
+    const yv = YM - H * K; linie(x, 56, yv, 392, yv, "#d2500f", 2, true); linie(x, 302, YM, 392, YM, "#d2500f", 2, true); linie(x, 384, yv, 384, YM, "rgba(5,14,40,.5)", 6); linie(x, 384, yv, 384, YM, "#ffb020", 3.4);
+    textF(x, "h = " + fmt(H, 0) + (ru ? " мм" : " mm"), 394, (yv + YM) / 2 + 6, "#ffb020", "left", "800 19px Inter, sans-serif");
     r.h.textContent = fmt(H, 0) + " mm";
     r.p.textContent = fmt(H * 133.3 / 1000, 1) + " kPa";
     r.L.textContent = fmt(L, 0) + " mm";

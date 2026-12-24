@@ -104,7 +104,7 @@ const ILU = {
   "1-6": { s: "img/u-1-6.webp", v: '<path class="ax" d="M82 34V136H238"/><path class="gr" pathLength="1" d="M82 136L214 40"/><path class="gr o" pathLength="1" d="M82 136L226 88"/>' },
   "2-1": { s: "img/u-2-1.webp" }, "2-2": { s: "img/u-2-2.webp", f: "<i>R</i> = <i>F</i><sub>1</sub> + <i>F</i><sub>2</sub>" },
   "2-3": { s: "img/u-2-3.webp", f: "<i>R</i> = 0" }, "2-4": { s: "img/u-2-4.webp", f: "<i>G</i> = <i>m</i> · <i>g</i>" }, "2-5": { s: "img/u-2-5.webp", f: "<i>F</i><sub>el</sub> = <i>k</i> · Δ<i>l</i>" }, "2-6": { s: "img/u-2-6.webp", f: "<i>F</i><sub>f</sub> = <i>μ</i> · <i>N</i>" }, "2-7": { s: "img/u-2-7.webp" }, "2-8": { s: "img/u-2-8.webp", f: "± Δ<i>X</i>" }, "2-9": { s: "img/u-2-9.webp", f: "<i>k</i> = <i>F</i><sub>el</sub> : Δ<i>l</i>", p: " mij" },
-  "3-1": { s: "img/u-3-1.webp", f: "<i>p</i> = <i>F</i><sub>n</sub> : <i>S</i>" }, "3-2": { s: "img/u-3-2.webp", f: "<i>p</i> = <i>ρ</i> · <i>g</i> · <i>h</i>" }
+  "3-1": { s: "img/u-3-1.webp", f: "<i>p</i> = <i>F</i><sub>n</sub> : <i>S</i>" }, "3-2": { s: "img/u-3-2.webp", f: "<i>p</i> = <i>ρ</i> · <i>g</i> · <i>h</i>" }, "3-3": { s: "img/u-3-3.webp" }
 };
 const HERO = "img/hero-cl7.webp";          // fotografia de pe prima pagină
 const ILU_REZ = { 1: "img/u-rezumat-1.webp", 2: "img/u-rezumat-2.webp", 3: "img/u-rezumat-3.webp", 4: "img/u-rezumat-4.webp", 5: "img/u-rezumat-5.webp" }, ILU_EV = "img/u-evaluare.webp";

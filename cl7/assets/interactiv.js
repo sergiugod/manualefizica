@@ -975,16 +975,34 @@ F["foto-stadion"] = () => peste("fd", `<g data-k="tur">${sg("fd", "M670 588 H 89
   <g data-k="start"><path d="M898 574 V 646" stroke="#fff" stroke-width="8"/>${et(898, 556, LB("start", "старт", "start"))}<rect class="inel" x="872" y="566" width="52" height="88" rx="12"/></g><g data-k="trei" class="rasp">${et(670, 470, LB("d = 3 × 400 m = 1200 m", "d = 3 × 400 м = 1200 м", "d = 3 × 400 m = 1200 m"))}</g>`);
 F["foto-harta"] = () => peste("fh", `<g data-k="segment">${sg("fh", "M276 319 L 1064 431", "", "2")}</g><g data-k="a">${et(196, 246, "A")}<circle class="inel" cx="252" cy="296" r="38"/></g><g data-k="b">${et(1166, 350, "B")}<circle class="inel" cx="1090" cy="414" r="40"/></g><g data-k="drum"><path class="inel" d="M264 292 C 420 250 420 330 540 290 S 700 380 800 366 S 900 450 1000 440"/></g><g data-k="rigla"><path class="inel" d="M450 566 L 1026 500 L 1042 582 L 464 648 Z"/></g>`);
 
-/* 1.4 Urmele picăturilor: la intervale egale de timp, distanțe egale (uniformă) sau diferite (neuniformă) */
+/* 1.4 Urmele picăturilor pe benzile de hârtie: la intervale egale de timp, distanțe egale (uniformă) sau tot mai mari (neuniformă) */
 F.picaturi = () => {
-  const banda = (y, xs, k) => `<g data-k="${k}"><rect class="fl-w" x="40" y="${y}" width="640" height="40" rx="6"/>${xs.map((x) => `<circle class="fl-k" cx="${x}" cy="${y + 20}" r="6"/>`).join("")}</g>`;
-  const u = [70, 160, 250, 340, 430, 520, 610], v = [70, 90, 130, 190, 270, 370, 490, 630];
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Urmele picăturilor la intervale egale de timp: în mișcarea uniformă sunt la distanțe egale, în mișcarea neuniformă distanțele cresc">
-  <text class="tx sm" x="40" y="44">mișcare uniformă</text>${banda(56, u, "uni")}
-  <g data-k="egal">${cota(160, 250, 128, "d")}${cota(430, 520, 128, "d")}</g>
-  <text class="tx sm" x="40" y="186">mișcare neuniformă</text>${banda(198, v, "var")}
-  <g data-k="cresc">${cota(70, 90, 270, "d<tspan dy=\"6\" font-size=\"15\">1</tspan>")}${cota(370, 490, 270, "d<tspan dy=\"6\" font-size=\"15\">2</tspan>")}</g></svg>`;
+  const u = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => 90 + 140 * k), v = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => 90 + 20 * k * k);
+  const pic = (x, y) => `<circle cx="${x}" cy="${y}" r="9" fill="#101c4a"/><circle cx="${x - 3}" cy="${y - 3}" r="2.4" fill="#5b6cb0"/>`;
+  const car = (x, y) => `<image href="img/s-carucior.webp" x="${x - 58}" y="${y - 63}" width="190" height="146"/>`;    // vasul cu tuș este deasupra ultimei picături
+  const banda = (k, xs, y) => `<g data-k="${k}">${xs.slice(0, 7).map((x) => pic(x, y)).join("")}${car(xs[7], y)}</g>`;
+  const ac = (x1, x2, y, t) => `<path class="umb" d="M${x1} ${y - 14} V${y + 14} M${x2} ${y - 14} V${y + 14}" style="stroke-width:7"/><path class="sg" d="M${x1} ${y - 14} V${y + 14} M${x2} ${y - 14} V${y + 14}" style="stroke-width:3"/>${sg("fi4", `M${x1 + 3} ${y} H${x2 - 3}`, "", "2")}${et((x1 + x2) / 2, y + 44, t)}`;
+  const ix = (n) => `d<tspan dy="10" font-size="70%">${n}</tspan>`;
+  return peste("fi4", `${et(86, 150, LB("mișcare uniformă", "равномерное движение", "uniform motion"), "start")}${et(86, 440, LB("mișcare neuniformă", "неравномерное движение", "non-uniform motion"), "start")}
+  ${banda("uni", u, 232)}${banda("var", v, 531)}<g data-k="egal">${ac(u[2], u[3], 318, "d")}${ac(u[4], u[5], 318, "d")}</g><g data-k="cresc">${ac(v[2], v[3], 640, ix(1))}${ac(v[5], v[6], 640, ix(2))}</g>`);
 };
+F["foto-trenuri"] = () => peste("ftr", `<g>${et(334, 60, LB("aproximativ uniformă", "почти равномерное", "almost uniform"))}${et(1010, 60, LB("neuniformă", "неравномерное", "non-uniform"))}</g><g data-k="uni"><rect class="inel" x="6" y="6" width="656" height="744" rx="16"/></g><g data-k="var"><rect class="inel" x="682" y="6" width="656" height="744" rx="16"/></g>`);
+/* După un minut: 1 m = 3,6 px; pornirea la x = 110 */
+F["foto-minut"] = () => { const X = (m) => 110 + 3.6 * m, u = LB("m", "м", "m"); return peste("fmi", `<g data-k="start"><path d="M110 556 V 742" stroke="#fff" stroke-width="5" stroke-dasharray="12 8"/></g>
+  <g data-k="pieton"><image href="img/s-pieton.webp" x="${X(90) - 62}" y="482" width="62" height="119"/>${sg("fmi", `M112 660 H${X(90)}`, "", "2")}${et(X(45), 646, `90 ${u}`)}</g><g data-k="bici"><image href="img/s-bicicleta.webp" x="${X(300) - 140}" y="492" width="140" height="136"/>${sg("fmi", `M112 720 H${X(300)}`, "c5", "2")}${et(X(170), 706, `300 ${u}`)}</g>${et(1290, 70, LB("după 1 minut", "через 1 минуту", "after 1 minute"), "end")}`); };
+F["foto-drum"] = () => { const km = LB("km", "км", "km"), mi = LB("min", "мин", "min"), kh = LB("km/h", "км/ч", "km/h"); return peste("fdr", `<g data-k="a">${sg("fdr", "M20 322 Q 130 366 290 381", "", "")}${et(196, 300, `10 ${km}, 20 ${mi}`)}</g><g data-k="b">${sg("fdr", "M296 381 L 930 378", "c5", "")}${et(612, 430, `32 ${km}, 24 ${mi}`)}</g><g data-k="c">${sg("fdr", "M936 378 C 1050 372 1160 344 1326 300", "c6")}${et(1180, 260, `6 ${km}, 16 ${mi}`)}</g>
+  <g data-k="med" class="rasp">${et(720, 716, `48 ${km} : 1 ${LB("h", "ч", "h")} = 48 ${kh}`)}</g>`); };
+/* Vitezometrul: 0 la 210°, câte 30° pentru fiecare 20 km/h; acul la 50 km/h */
+F["foto-vitezometru"] = () => {
+  const X = 672, Y = 380, p = (r, v) => { const a = (210 + v * 1.5) * Math.PI / 180; return [(X + r * Math.sin(a)).toFixed(1), (Y - r * Math.cos(a)).toFixed(1)]; };
+  const cif = [0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200].map((v) => { const [x, y] = p(194, v); return `<text x="${x}" y="${+y + 12}" text-anchor="middle" fill="#f3f6ff" style="font:700 34px Inter,system-ui,sans-serif">${v}</text>`; }).join("");
+  const [ax, ay] = p(244, 50), [bx, by] = p(-44, 50);
+  return peste("fvi", `<g data-k="scara">${cif}</g><g data-k="unit"><text x="${X}" y="516" text-anchor="middle" fill="#cfd8ea" style="font:700 32px Inter,system-ui,sans-serif">${LB("km/h", "км/ч", "km/h")}</text></g><g data-k="ac"><path d="M${bx} ${by} L${ax} ${ay}" stroke="#ff4a2e" stroke-width="9" stroke-linecap="round"/><circle cx="${X}" cy="${Y}" r="27" fill="#23252b" stroke="#3a3d45" stroke-width="3"/></g>`);
+};
+/* Distanța de oprire: 1 m = 12 px; linia de la care se măsoară la x = 90 */
+F["foto-oprire"] = () => { const X = (m) => 90 + 12 * m, u = LB("m", "м", "m"), kh = LB("km/h", "км/ч", "km/h"); const car = (m, y) => `<image href="img/s-auto.webp" x="${X(m) - 172}" y="${y - 80}" width="172" height="80"/>`;
+  return peste("fop", `<g data-k="start"><path d="M90 548 V 742" stroke="#fff" stroke-width="5" stroke-dasharray="12 8"/></g><g data-k="v60">${car(44, 594)}${sg("fop", `M92 664 H${X(44)}`, "", "2")}${et(X(16), 650, `60 ${kh}: 44 ${u}`)}</g><g data-k="v90">${car(86, 632)}${sg("fop", `M92 722 H${X(86)}`, "c5", "2")}${et(X(58), 708, `90 ${kh}: 86 ${u}`)}</g>`); };
+F["foto-curte"] = () => peste("fcu", `<g data-k="traseu">${sg("fcu", "M128 362 H 1222", "", "2")}${et(400, 408, LB("d = 20 m", "d = 20 м", "d = 20 m"))}</g><g data-k="crono"><text x="675" y="483" text-anchor="middle" fill="#dff5e4" style="font:800 30px 'JetBrains Mono',monospace">${LB("16,0", "16,0", "16.0")}</text><circle class="inel" cx="676" cy="474" r="88"/></g><g data-k="bici"><rect class="inel" x="176" y="78" width="162" height="238" rx="24"/></g>`);
 
 /* 1.6 Graficul distanței în mișcarea uniformă: biciclistul cu v = 5 m/s (1 s = 70 px, 5 m = 36 px) */
 const axe1 = (o, ex, ey, tx, ty) => `<line class="st1" x1="${o[0]}" y1="${o[1]}" x2="${ex}" y2="${o[1]}" marker-end="url(#gdk)"/><line class="st1" x1="${o[0]}" y1="${o[1]}" x2="${o[0]}" y2="${ey}" marker-end="url(#gdk)"/><text class="tx it" x="${ex - 4}" y="${o[1] + 30}" text-anchor="end">${tx}</text><text class="tx it" x="${o[0] + 10}" y="${ey + 8}">${ty}</text>`;

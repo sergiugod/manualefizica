@@ -329,16 +329,27 @@ T["1-4"] = {
   invata: [
     { t: "p", h: "Motions differ in the shape of their path: straight-line and curvilinear. But they also differ in the way the body covers distance over time. A trolley pushed by hand slows down and stops. The same trolley pulled by a small electric motor keeps its motion unchanged." },
     { t: "p", h: "<b>Experiment.</b> The trolley pulled by the motor carries a container of ink that lets fall one drop at equal time intervals. On the paper strip the drops are left at equal distances from each other." },
-    { t: "fig", id: "picaturi", cap: "Marks of drops that fell at equal time intervals. Tap the numbers.",
+    { t: "fig", id: "picaturi", foto: "img/t14-benzi.webp", cap: "Marks of drops that fell at equal time intervals. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 6, y: 25, t: "Uniform motion", d: "The drops fell at equal time intervals and are equal distances apart. In equal time intervals the object covered equal distances.", k: ["uni"] },
-        { x: 50, y: 46, t: "Equal distances", d: "The distance d between two neighbouring drops is the same everywhere.", k: ["egal"] },
-        { x: 6, y: 72, t: "Non-uniform motion", d: "The drops again fell at equal time intervals, but the distances between them grow: the object moves faster and faster, like a train leaving the station.", k: ["var"] },
-        { x: 60, y: 92, t: "Different distances", d: "The distance d<sub>2</sub> is much greater than d<sub>1</sub>, although the time is the same.", k: ["cresc"] }
+        { x: 3, y: 17, t: "Uniform motion", d: "The drops fell at equal time intervals and are equal distances apart. In equal time intervals the object covered equal distances.", k: ["uni"] },
+        { x: 43.2, y: 43, t: "Equal distances", d: "The distance d between two neighbouring drops is the same everywhere.", k: ["egal"] },
+        { x: 3, y: 55, t: "Non-uniform motion", d: "The drops again fell at equal time intervals, but the distances between them grow: the object moves faster and faster, like a train leaving the station.", k: ["var"] },
+        { x: 33, y: 85, t: "Different distances", d: "The distance d<sub>2</sub> is much greater than d<sub>1</sub>, although the time is the same.", k: ["cresc"] }
       ] },
     { t: "def", titlu: "Uniform and non-uniform motion", h: "<p>Motion in which an object covers equal distances in any equal time intervals is called <b>uniform motion</b>.</p><p>Motion in which an object covers different distances in equal time intervals is called <b>non-uniform motion</b>.</p>" },
     { t: "p", h: "Perfectly uniform motion is rare: the tip of a clock hand, a molecule between two collisions. Roughly uniform is the motion of a train on a straight stretch, a car on a motorway or an aircraft flying at its set height. When vehicles start and stop, their motion is non-uniform." },
+    { t: "fig", id: "foto-trenuri", foto: "img/t14-trenuri.webp", alt: "The same train in two situations: on a straight stretch and when leaving the station.", cap: "The same train in two situations: on a straight stretch and when leaving the station. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 25, y: 87, t: "Almost uniform motion", d: "On a straight stretch the train covers almost equal distances in equal time intervals. Its speed stays almost the same.", k: ["uni"] },
+        { x: 75, y: 87, t: "Non-uniform motion", d: "When leaving the station, the train covers a greater and greater distance each second. When stopping, the distances become smaller and smaller.", k: ["var"] }
+      ] },
     { t: "p", h: "Two uniform motions can differ in how fast they are. In a minute a pedestrian covers about 90&nbsp;m and a cyclist 300&nbsp;m: the cyclist moves faster." },
+    { t: "fig", id: "foto-minut", foto: "img/t14-strada.webp", alt: "The pedestrian and the cyclist after one minute of motion. The distances are to scale, the bodies are enlarged.", cap: "The pedestrian and the cyclist after one minute of motion. The distances are to scale, the bodies are enlarged. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 8, y: 60, t: "The starting place", d: "The pedestrian and the cyclist started together from here.", k: ["start"] },
+        { x: 24, y: 69, t: "The pedestrian: 90&nbsp;m", d: "In one minute he covered about 90&nbsp;m.", k: ["pieton"] },
+        { x: 82, y: 60, t: "The cyclist: 300&nbsp;m", d: "In the same minute she covered 300&nbsp;m. She covered a longer distance in the same time, so she moves faster.", k: ["bici"] }
+      ] },
     { t: "def", titlu: "Speed", h: `<p>The physical quantity that describes how fast an object moves is called <b>speed</b> and is written ${v}.</p><p>In uniform motion the speed equals the distance travelled divided by the time interval in which it was travelled. In uniform motion the speed is constant.</p>` },
     { t: "fbox", titlu: "speed in uniform motion", f: `${v} = ${fr(d, t)}`, q: ["v", "dp", "t"],
       forme: { dp: `${d} = ${v} · ${t}`, t: `${t} = ${fr(d, v)}` },
@@ -358,12 +369,37 @@ T["1-4"] = {
     { t: "fbox", titlu: "average speed", f: `${vm} = ${fr(dtot, ttot)}`, q: ["vm", "dp", "t"],
       forme: { dp: `${dtot} = ${vm} · ${ttot}`, t: `${ttot} = ${fr(dtot, vm)}` },
       nota: "The total distance is the sum of all the parts, and the total time includes the stops too." },
+    { t: "fig", id: "foto-drum", foto: "img/t14-drum.webp", alt: "A 48 km journey covered in one hour, with different speeds on its sections.", cap: "A 48&nbsp;km journey covered in one hour, with different speeds on its sections. The picture is not to scale. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 15, y: 58, t: "Through the town", d: "10&nbsp;km in 20&nbsp;min: the average speed on this section is 30&nbsp;km/h.", k: ["a"] },
+        { x: 46, y: 44, t: "On the open road", d: "32&nbsp;km in 24&nbsp;min: the average speed on this section is 80&nbsp;km/h.", k: ["b"] },
+        { x: 76, y: 57, t: "Through the village, with a stop", d: "6&nbsp;km in 16&nbsp;min, including the stop: the average speed on this section is 22.5&nbsp;km/h.", k: ["c"] },
+        { x: 46, y: 85, t: "The average speed for the whole journey", d: "Total distance: 10 + 32 + 6 = 48&nbsp;km. Total time: 20 + 24 + 16 = 60&nbsp;min = 1&nbsp;h. The average speed is 48&nbsp;km : 1&nbsp;h = 48&nbsp;km/h. It is not the arithmetic mean of the three speeds, which would be about 44&nbsp;km/h.", k: ["med"] }
+      ] },
     { t: "exemplu", enunt: "A cyclist covered 63&nbsp;km between two villages in 1&nbsp;h 15&nbsp;min. Find his average speed in km/h and in m/s.",
       seDa: [`${dtot} = 63&nbsp;km`, `${ttot} = 1&nbsp;h 15&nbsp;min`], si: [`${ttot} = 1.25&nbsp;h = 4500&nbsp;s`, `${dtot} = 63&nbsp;000&nbsp;m`],
       pasi: [`${vm} = ${fr(dtot, ttot)} = ${fr("63&nbsp;km", "1.25&nbsp;h")} = 50.4&nbsp;km/h`, `${vm} = ${fr("63&nbsp;000&nbsp;m", "4500&nbsp;s")} = 14&nbsp;m/s`],
       r: `${vm} = 50.4&nbsp;km/h = 14&nbsp;m/s` },
     { t: "ext", titlu: "Find out more: stopping distance", h: "Speed is measured with a <b>speedometer</b>. The distance a car needs to stop grows a lot with speed: on dry asphalt it is about 44&nbsp;m at 60&nbsp;km/h and about 86&nbsp;m at 90&nbsp;km/h. It grows even more in rain, fog or ice and when the driver is tired or not paying attention. That is why the speed limit in towns is 50&nbsp;km/h. Before you cross the street, even at a pedestrian crossing, make sure the cars are far enough away. A train needs about 1&nbsp;km to stop." },
+    { t: "fig", id: "foto-vitezometru", foto: "img/t14-vitezometru.webp", alt: "The speedometer shows the speed of the car at a given moment.", cap: "The speedometer shows the speed of the car at a given moment. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 37.5, y: 42, t: "The needle shows 50&nbsp;km/h", d: "It is the maximum speed allowed in towns and villages. In SI: 50 : 3.6 ≈ 13.9&nbsp;m/s.", k: ["ac"] },
+        { x: 50, y: 70, t: "The unit: km/h", d: "The speedometer is graduated in kilometres per hour. To get the speed in m/s, divide by 3.6.", k: ["unit"] },
+        { x: 66, y: 83, t: "The scale of the instrument", d: "Between two neighbouring numbers there are 20&nbsp;km/h and 4 divisions, so one division is 5&nbsp;km/h.", k: ["scara"] }
+      ] },
+    { t: "fig", id: "foto-oprire", foto: "img/t14-strada.webp", alt: "The stopping distance on dry asphalt at 60 km/h and at 90 km/h. The distances are to scale, the cars are enlarged.", cap: "The stopping distance on dry asphalt at 60&nbsp;km/h and at 90&nbsp;km/h. The distances are to scale, the cars are enlarged. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 6, y: 55, t: "The start of the stopping", d: "The stopping distance of both cars is measured from this line.", k: ["start"] },
+        { x: 41, y: 60, t: "At 60&nbsp;km/h: 44&nbsp;m", d: "The car stops after about 44&nbsp;m.", k: ["v60"] },
+        { x: 73, y: 63, t: "At 90&nbsp;km/h: 86&nbsp;m", d: "The speed is 1.5 times greater, but the stopping distance is almost twice as great.", k: ["v90"] }
+      ] },
     { t: "exp", titlu: "Try it at home", h: "Measure out a 20&nbsp;m course in the yard with a tape measure. Time how long it takes you walking, running and on a bicycle. Work out the speed each time and convert it into km/h." },
+    { t: "fig", id: "foto-curte", foto: "img/t14-curte.webp", alt: "Measuring speed in the school yard: the distance, the time and the calculation.", cap: "Measuring speed in the school yard: the distance, the time and the calculation. The picture is not to scale. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 50, y: 48, t: "The course", d: "Lay out the tape measure and mark the start and the finish, 20&nbsp;m apart.", k: ["traseu"] },
+        { x: 57.5, y: 63, t: "The stopwatch", d: "Start it at the start and stop it at the finish. For example, when walking: t = 16&nbsp;s, so v = 20&nbsp;m : 16&nbsp;s = 1.25&nbsp;m/s = 4.5&nbsp;km/h.", k: ["crono"] },
+        { x: 25, y: 20, t: "The bicycle", d: "Repeat the measurement running and on the bicycle. On the same course, a shorter time means a greater speed.", k: ["bici"] }
+      ] },
     { t: "ret", titlu: "Remember", h: `<p>In <b>uniform motion</b> the object covers equal distances in equal time intervals, and the speed is constant: ${v} = ${fr(d, t)}, so ${d} = ${v} · ${t}.</p><p>The SI unit of speed is m/s; 1&nbsp;m/s = 3.6&nbsp;km/h.</p><p>For non-uniform motion we use the <b>average speed</b>: ${vm} = ${fr(dtot, ttot)}.</p>` },
     { t: "marimi", lista: ["v", "vm", "dp", "t"] },
     { t: "concepte", lista: ["uniform motion", "non-uniform motion", "speed", "metre per second", "kilometre per hour", "average speed", "speedometer"] }

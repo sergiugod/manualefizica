@@ -329,16 +329,27 @@ T["1-4"] = {
   invata: [
     { t: "p", h: "Mișcările se deosebesc după forma traiectoriei: rectilinii și curbilinii. Ele se deosebesc însă și după felul în care corpul parcurge drumul în timp. Un cărucior lovit cu mâna încetinește și se oprește. Același cărucior, tras de un motoraș electric, își păstrează mișcarea neschimbată." },
     { t: "p", h: "<b>Experiment.</b> Căruciorul tras de motor are deasupra un vas cu tuș din care cade câte o picătură la intervale egale de timp. Pe banda de hârtie picăturile rămân la distanțe egale una de alta." },
-    { t: "fig", id: "picaturi", cap: "Urmele picăturilor căzute la intervale egale de timp. Apasă pe numere.",
+    { t: "fig", id: "picaturi", foto: "img/t14-benzi.webp", cap: "Urmele picăturilor căzute la intervale egale de timp. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 6, y: 25, t: "Mișcare uniformă", d: "Picăturile au căzut la intervale egale de timp și sunt la distanțe egale. În intervale de timp egale mobilul a parcurs distanțe egale.", k: ["uni"] },
-        { x: 50, y: 46, t: "Distanțe egale", d: "Distanța d dintre două picături vecine este aceeași peste tot.", k: ["egal"] },
-        { x: 6, y: 72, t: "Mișcare neuniformă", d: "Picăturile au căzut tot la intervale egale de timp, dar distanțele dintre ele cresc: mobilul se mișcă din ce în ce mai repede, ca trenul care pleacă din gară.", k: ["var"] },
-        { x: 60, y: 92, t: "Distanțe diferite", d: "Distanța d<sub>2</sub> este mult mai mare decât d<sub>1</sub>, deși timpul este același.", k: ["cresc"] }
+        { x: 3, y: 17, t: "Mișcare uniformă", d: "Picăturile au căzut la intervale egale de timp și sunt la distanțe egale. În intervale de timp egale mobilul a parcurs distanțe egale.", k: ["uni"] },
+        { x: 43.2, y: 43, t: "Distanțe egale", d: "Distanța d dintre două picături vecine este aceeași peste tot.", k: ["egal"] },
+        { x: 3, y: 55, t: "Mișcare neuniformă", d: "Picăturile au căzut tot la intervale egale de timp, dar distanțele dintre ele cresc: mobilul se mișcă din ce în ce mai repede, ca trenul care pleacă din gară.", k: ["var"] },
+        { x: 33, y: 85, t: "Distanțe diferite", d: "Distanța d<sub>2</sub> este mult mai mare decât d<sub>1</sub>, deși timpul este același.", k: ["cresc"] }
       ] },
     { t: "def", titlu: "Mișcarea uniformă și neuniformă", h: "<p>Mișcarea în care mobilul parcurge distanțe egale în orice intervale de timp egale se numește <b>mișcare uniformă</b>.</p><p>Mișcarea în care mobilul parcurge distanțe diferite în intervale de timp egale se numește <b>mișcare neuniformă</b> (variată).</p>" },
     { t: "p", h: "Mișcarea perfect uniformă se întâlnește rar: vârful acului de ceasornic, o moleculă între două ciocniri. Aproximativ uniformă este mișcarea unui tren pe o porțiune dreaptă, a unui automobil pe autostradă sau a unui avion care zboară la înălțimea stabilită. La pornire și la oprire mișcarea mijloacelor de transport este neuniformă." },
+    { t: "fig", id: "foto-trenuri", foto: "img/t14-trenuri.webp", alt: "Același tren, în două situații: pe o porțiune dreaptă și la plecarea din gară.", cap: "Același tren, în două situații: pe o porțiune dreaptă și la plecarea din gară. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 25, y: 87, t: "Mișcare aproximativ uniformă", d: "Pe o porțiune dreaptă, trenul parcurge distanțe aproape egale în intervale de timp egale. Viteza lui rămâne aproape aceeași.", k: ["uni"] },
+        { x: 75, y: 87, t: "Mișcare neuniformă", d: "La plecarea din gară, trenul parcurge în fiecare secundă o distanță tot mai mare. La oprire, distanțele devin tot mai mici.", k: ["var"] }
+      ] },
     { t: "p", h: "Două mișcări uniforme se pot deosebi prin rapiditatea lor. Într-un minut pietonul parcurge circa 90&nbsp;m, iar biciclistul 300&nbsp;m: biciclistul se mișcă mai repede." },
+    { t: "fig", id: "foto-minut", foto: "img/t14-strada.webp", alt: "Pietonul și biciclistul după un minut de mișcare. Distanțele sunt la scară, corpurile sunt mărite.", cap: "Pietonul și biciclistul după un minut de mișcare. Distanțele sunt la scară, corpurile sunt mărite. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 8, y: 60, t: "Locul de pornire", d: "Pietonul și biciclistul au pornit împreună din acest loc.", k: ["start"] },
+        { x: 24, y: 69, t: "Pietonul: 90&nbsp;m", d: "Într-un minut a parcurs circa 90&nbsp;m.", k: ["pieton"] },
+        { x: 82, y: 60, t: "Biciclistul: 300&nbsp;m", d: "În același minut a parcurs 300&nbsp;m. A parcurs un drum mai lung în același timp, deci se mișcă mai repede.", k: ["bici"] }
+      ] },
     { t: "def", titlu: "Viteza", h: `<p>Mărimea fizică ce caracterizează rapiditatea mișcării mobilului se numește <b>viteză</b> și se notează ${v}.</p><p>În mișcarea uniformă viteza este egală cu raportul dintre distanța parcursă și intervalul de timp în care a fost parcursă. În mișcarea uniformă viteza este constantă.</p>` },
     { t: "fbox", titlu: "vitezei în mișcarea uniformă", f: `${v} = ${fr(d, t)}`, q: ["v", "dp", "t"],
       forme: { dp: `${d} = ${v} · ${t}`, t: `${t} = ${fr(d, v)}` },
@@ -358,12 +369,37 @@ T["1-4"] = {
     { t: "fbox", titlu: "vitezei medii", f: `${vm} = ${fr(dtot, ttot)}`, q: ["vm", "dp", "t"],
       forme: { dp: `${dtot} = ${vm} · ${ttot}`, t: `${ttot} = ${fr(dtot, vm)}` },
       nota: "Distanța totală este suma tuturor porțiunilor, iar timpul total include și opririle." },
+    { t: "fig", id: "foto-drum", foto: "img/t14-drum.webp", alt: "Un drum de 48 km parcurs într-o oră, cu viteze diferite pe porțiuni.", cap: "Un drum de 48&nbsp;km parcurs într-o oră, cu viteze diferite pe porțiuni. Imaginea nu este la scară. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 15, y: 58, t: "Prin oraș", d: "10&nbsp;km în 20&nbsp;min: viteza medie pe această porțiune este de 30&nbsp;km/h.", k: ["a"] },
+        { x: 46, y: 44, t: "Pe drumul liber", d: "32&nbsp;km în 24&nbsp;min: viteza medie pe această porțiune este de 80&nbsp;km/h.", k: ["b"] },
+        { x: 76, y: 57, t: "Prin sat, cu o oprire", d: "6&nbsp;km în 16&nbsp;min, cu tot cu oprirea: viteza medie pe această porțiune este de 22,5&nbsp;km/h.", k: ["c"] },
+        { x: 46, y: 85, t: "Viteza medie pe tot drumul", d: "Distanța totală: 10 + 32 + 6 = 48&nbsp;km. Timpul total: 20 + 24 + 16 = 60&nbsp;min = 1&nbsp;h. Viteza medie este 48&nbsp;km : 1&nbsp;h = 48&nbsp;km/h. Ea nu este media aritmetică a celor trei viteze, care ar da circa 44&nbsp;km/h.", k: ["med"] }
+      ] },
     { t: "exemplu", enunt: "Un biciclist a parcurs 63&nbsp;km între două localități în 1&nbsp;h 15&nbsp;min. Determină viteza lui medie, în km/h și în m/s.",
       seDa: [`${dtot} = 63&nbsp;km`, `${ttot} = 1&nbsp;h 15&nbsp;min`], si: [`${ttot} = 1,25&nbsp;h = 4500&nbsp;s`, `${dtot} = 63&nbsp;000&nbsp;m`],
       pasi: [`${vm} = ${fr(dtot, ttot)} = ${fr("63&nbsp;km", "1,25&nbsp;h")} = 50,4&nbsp;km/h`, `${vm} = ${fr("63&nbsp;000&nbsp;m", "4500&nbsp;s")} = 14&nbsp;m/s`],
       r: `${vm} = 50,4&nbsp;km/h = 14&nbsp;m/s` },
     { t: "ext", titlu: "Află mai mult: distanța de oprire", h: "Viteza se măsoară cu <b>vitezometrul</b>. Distanța în care se oprește un automobil crește mult cu viteza: pe asfalt uscat, la 60&nbsp;km/h ea este de circa 44&nbsp;m, iar la 90&nbsp;km/h de circa 86&nbsp;m. Ea crește și mai mult pe ploaie, ceață sau polei și când șoferul este obosit sau neatent. De aceea în localități viteza este limitată la 50&nbsp;km/h. Înainte de a traversa strada, chiar și pe trecerea de pietoni, convinge-te că mașinile sunt destul de departe. Un tren are nevoie de circa 1&nbsp;km ca să se oprească." },
+    { t: "fig", id: "foto-vitezometru", foto: "img/t14-vitezometru.webp", alt: "Vitezometrul arată viteza automobilului la un moment dat.", cap: "Vitezometrul arată viteza automobilului la un moment dat. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 37.5, y: 42, t: "Acul arată 50&nbsp;km/h", d: "Este viteza maximă admisă în localități. În SI: 50 : 3,6 ≈ 13,9&nbsp;m/s.", k: ["ac"] },
+        { x: 50, y: 70, t: "Unitatea: km/h", d: "Vitezometrul este gradat în kilometri pe oră. Ca să obții viteza în m/s, împarți la 3,6.", k: ["unit"] },
+        { x: 66, y: 83, t: "Scara aparatului", d: "Între două cifre vecine sunt 20&nbsp;km/h și 4 diviziuni, deci o diviziune are 5&nbsp;km/h.", k: ["scara"] }
+      ] },
+    { t: "fig", id: "foto-oprire", foto: "img/t14-strada.webp", alt: "Distanța de oprire pe asfalt uscat, la 60 km/h și la 90 km/h. Distanțele sunt la scară, automobilele sunt mărite.", cap: "Distanța de oprire pe asfalt uscat, la 60&nbsp;km/h și la 90&nbsp;km/h. Distanțele sunt la scară, automobilele sunt mărite. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 6, y: 55, t: "Începutul opririi", d: "De la această linie se măsoară distanța de oprire a ambelor automobile.", k: ["start"] },
+        { x: 41, y: 60, t: "La 60&nbsp;km/h: 44&nbsp;m", d: "Automobilul se oprește după circa 44&nbsp;m.", k: ["v60"] },
+        { x: 73, y: 63, t: "La 90&nbsp;km/h: 86&nbsp;m", d: "Viteza este de 1,5 ori mai mare, dar distanța de oprire este aproape de două ori mai mare.", k: ["v90"] }
+      ] },
     { t: "exp", titlu: "Experimentează acasă", h: "Măsoară cu ruleta un traseu de 20&nbsp;m în curte. Cronometrează de câte ori îl parcurgi mergând, alergând și pe bicicletă. Calculează viteza în fiecare caz și transformă-o în km/h." },
+    { t: "fig", id: "foto-curte", foto: "img/t14-curte.webp", alt: "Măsurarea vitezei în curte: distanța, timpul și calculul.", cap: "Măsurarea vitezei în curte: distanța, timpul și calculul. Imaginea nu este la scară. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 50, y: 48, t: "Traseul", d: "Întinde ruleta și marchează startul și sosirea, la 20&nbsp;m distanță.", k: ["traseu"] },
+        { x: 57.5, y: 63, t: "Cronometrul", d: "Pornește-l la start și oprește-l la sosire. De exemplu, la mers: t = 16&nbsp;s, deci v = 20&nbsp;m : 16&nbsp;s = 1,25&nbsp;m/s = 4,5&nbsp;km/h.", k: ["crono"] },
+        { x: 25, y: 20, t: "Bicicleta", d: "Repetă măsurarea alergând și pe bicicletă. Pe același traseu, un timp mai mic înseamnă o viteză mai mare.", k: ["bici"] }
+      ] },
     { t: "ret", titlu: "Reține", h: `<p>În <b>mișcarea uniformă</b> mobilul parcurge distanțe egale în intervale de timp egale, iar viteza este constantă: ${v} = ${fr(d, t)}, de unde ${d} = ${v} · ${t}.</p><p>Unitatea vitezei în SI este m/s; 1&nbsp;m/s = 3,6&nbsp;km/h.</p><p>În mișcarea neuniformă se folosește <b>viteza medie</b>: ${vm} = ${fr(dtot, ttot)}.</p>` },
     { t: "marimi", lista: ["v", "vm", "dp", "t"] },
     { t: "concepte", lista: ["mișcarea uniformă", "mișcarea neuniformă", "viteza", "metrul pe secundă", "kilometrul pe oră", "viteza medie", "vitezometrul"] }

@@ -19,11 +19,11 @@ T["3-1"] = {
   invata: [
     { t: "p", h: `Din teoria lui Maxwell știi că un câmp electric variabil creează un câmp magnetic variabil, iar acesta, la rândul lui, creează un câmp electric variabil. Dacă într-un loc din spațiu sarcinile electrice oscilează, câmpul din jurul lor se schimbă mereu, iar aceste schimbări se transmit din punct în punct. Câmpul electromagnetic se „desprinde” de sursă și pornește în spațiu.` },
     { t: "def", titlu: "Unda electromagnetică", h: "<p><b>Unda electromagnetică</b> este câmpul electromagnetic care se propagă în spațiu.</p><p>Undele electromagnetice apar atunci când sarcinile electrice se mișcă <b>accelerat</b>, de exemplu când oscilează într-un conductor. Ele se propagă și în vid, fără să aibă nevoie de un mediu.</p>" },
-    { t: "fig", id: "undaEM", cap: "În unda electromagnetică vectorii E și B sunt perpendiculari între ei și pe direcția de propagare.",
+    { t: "fig", id: "foto-unda", foto: "img/t29-fond.webp", alt: "Unda electromagnetică: vectorii E și B sunt perpendiculari între ei și pe direcția de propagare", cap: "În unda electromagnetică vectorii E și B sunt perpendiculari între ei și pe direcția de propagare. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 32.8, y: 17, t: `Intensitatea câmpului electric ${q("E")}`, d: "Oscilează într-un plan, perpendicular pe direcția de propagare.", k: ["E"] },
-        { x: 13.2, y: 73.2, t: `Inducția câmpului magnetic ${q("B")}`, d: "Oscilează într-un plan perpendicular pe cel al câmpului electric. Cele două câmpuri ating maximul în aceleași puncte.", k: ["B"] },
-        { x: 95.8, y: 60.7, t: "Direcția de propagare", d: "Vectorii E și B sunt perpendiculari pe ea. De aceea unda electromagnetică este o undă <b>transversală</b>.", k: [] }
+        { x: 25.3, y: 11.9, t: `Intensitatea câmpului electric ${q("E")}`, d: "Oscilează într-un plan, perpendicular pe direcția de propagare.", k: ["E"] },
+        { x: 8.2, y: 71.4, t: `Inducția câmpului magnetic ${q("B")}`, d: "Oscilează într-un plan perpendicular pe cel al câmpului electric. Cele două câmpuri ating maximul în aceleași puncte.", k: ["B"] },
+        { x: 91.5, y: 59.5, t: "Direcția de propagare", d: "Vectorii E și B sunt perpendiculari pe ea. De aceea unda electromagnetică este o undă <b>transversală</b>.", k: ["c"] }
       ] },
     { t: "ret", titlu: "Proprietățile undei electromagnetice", h: "<p>1. Vectorii E și B sunt perpendiculari între ei și pe direcția de propagare: unda este <b>transversală</b>.</p><p>2. În vid toate undele electromagnetice se propagă cu aceeași viteză, c = 3·10<sup>8</sup>&nbsp;m/s.</p><p>3. Unda electromagnetică transportă energie.</p>" },
     { t: "sim", nume: "undaEM" },

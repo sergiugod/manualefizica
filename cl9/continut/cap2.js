@@ -861,27 +861,39 @@ T["2-9"] = {
   invata: [
     { t: "p", h: `Dacă într-un punct există atât câmp electric, cât și câmp magnetic, asupra unei sarcini în mișcare acționează forța totală ${q("F")} = ${q("F")}<sub>el</sub> + ${q("F")}<sub>M</sub>, unde ${q("F")}<sub>el</sub> = ${q("q")}${q("E")} și ${q("F")}<sub>M</sub> = ${q("q")}${q("v")}${q("B")}. Și această forță totală se numește uneori forța lui Lorentz. În continuare cercetăm câmpurile care <b>variază în timp</b>.` },
     { t: "p", h: "Un conductor este legat la o baterie printr-un întrerupător, iar lângă el se află alt conductor, închis printr-un miliampermetru. La închiderea întrerupătorului curentul din primul conductor crește de la zero la valoarea finală, iar odată cu el crește și câmpul magnetic din jur. Cât timp câmpul crește, în al doilea conductor apare un <b>curent indus</b>. Când curentul devine constant, curentul indus dispare. La deschiderea circuitului el apare din nou, dar în sens opus." },
+    { t: "fig", id: "circuite", cap: "Două circuite vecine, pas cu pas. Folosește săgețile.", pasi: [
+        { t: "Întrerupătorul este deschis. Prin primul circuit nu trece curent, iar acul aparatului arată zero.", on: ["des", "a0"], ascunde: ["inc", "i1", "ip", "im", "ap", "am"] },
+        { t: "Întrerupătorul tocmai s-a închis. Curentul I₁ crește și odată cu el crește câmpul magnetic. În al doilea circuit apare un <b>curent indus</b> I₂, iar acul deviază.", on: ["inc", "i1", "ip", "ap"], ascunde: ["des", "im", "a0", "am"] },
+        { t: "Curentul I₁ a devenit constant, deci și câmpul magnetic este constant. Curentul indus a dispărut, iar acul a revenit la zero.", on: ["inc", "i1", "a0"], ascunde: ["des", "ip", "im", "ap", "am"] },
+        { t: "Întrerupătorul tocmai s-a deschis. Câmpul magnetic scade, iar curentul indus apare din nou, dar <b>în sens opus</b>.", on: ["des", "im", "am"], ascunde: ["inc", "i1", "ip", "a0", "ap"] }
+      ] },
     { t: "def", titlu: "Câmpul magnetic variabil creează câmp electric", h: "<p>Un câmp magnetic static nu acționează asupra sarcinilor în repaus. Dacă totuși electronii din conductor încep să se miște, înseamnă că asupra lor acționează un câmp electric. Concluzia: <b>câmpul magnetic variabil generează un câmp electric</b>, ale cărui linii sunt <b>închise</b>.</p>" },
-    { t: "sim", nume: "inductie" },
-    { t: "fig", id: "maxwell", cap: "Câmpurile variabile se generează reciproc.",
+    { t: "fig", id: "foto-magnet", foto: "img/t29-magnet.webp", alt: "O bobină de cupru pe un tub transparent, un magnet bară pe jumătate introdus în tub și un galvanometru", cap: "Magnetul care se mișcă produce curent indus în bobină. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 37.2, y: 76.8, t: "B variabil → câmp electric", d: "Când inducția magnetică crește, în jurul liniilor câmpului magnetic apare un câmp electric cu linii închise.", k: ["be"] },
-        { x: 87.2, y: 76.8, t: "E variabil → câmp magnetic", d: "Când intensitatea câmpului electric crește (de exemplu între plăcile unui condensator care se încarcă), în jurul liniilor ei apare un câmp magnetic.", k: ["eb"] }
+        { x: 68.8, y: 50.3, t: "Magnetul", d: "Când se apropie de bobină, câmpul magnetic din ea crește. Când se îndepărtează, câmpul scade.", k: ["mag"] },
+        { x: 26.4, y: 71.4, t: "Bobina", d: "Câmpul magnetic variabil creează un câmp electric, iar acesta pune în mișcare electronii din spire: apare curentul indus.", k: ["bob"] },
+        { x: 71.4, y: 31.7, t: "Galvanometrul", d: "Acul deviază doar cât timp magnetul se mișcă. Dacă magnetul stă pe loc, chiar și în interiorul bobinei, acul arată zero.", k: ["gal"] }
+      ] },
+    { t: "sim", nume: "inductie" },
+    { t: "fig", id: "foto-maxwell", foto: "img/t29-fond.webp", alt: "În stânga, un câmp magnetic care crește, înconjurat de o linie închisă de câmp electric; în dreapta, un câmp electric care crește, înconjurat de o linie de câmp magnetic", cap: "Câmpurile variabile se generează reciproc. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 6.0, y: 31.7, t: "B variabil → câmp electric", d: "Când inducția magnetică crește, în jurul liniilor câmpului magnetic apare un câmp electric cu linii închise.", k: ["be"] },
+        { x: 53.7, y: 31.7, t: "E variabil → câmp magnetic", d: "Când intensitatea câmpului electric crește (de exemplu între plăcile unui condensator care se încarcă), în jurul liniilor ei apare un câmp magnetic.", k: ["eb"] }
       ] },
     { t: "p", h: "Două plăci încărcate cu sarcini +q și −q sunt legate într-un circuit printr-un întrerupător. Când circuitul se închide, prin conductoare trece curent și în jurul lor apare câmp magnetic. Între plăci nu circulă sarcini, acolo doar se schimbă câmpul electric. Totuși și acolo apare câmp magnetic." },
     { t: "def", titlu: "Câmpul electric variabil creează câmp magnetic", h: "<p>Câmpul magnetic este creat atât de curentul electric, cât și de <b>câmpul electric variabil</b>. Cu cât câmpul generator variază mai repede, cu atât câmpul generat este mai intens.</p>" },
     { t: "def", titlu: "Câmpul electromagnetic", h: "<p><b>Câmpul electromagnetic</b> este forma de existență a materiei prin intermediul căreia are loc interacțiunea câmpului electric variabil și a celui magnetic variabil în timp și în spațiu.</p><p>Câmpul electromagnetic are <b>caracter relativ</b>: pentru un observator care stă pe loc față de o sarcină există doar câmp electric, iar pentru un observator față de care sarcina se mișcă există și câmp magnetic.</p>" },
-    { t: "ist", titlu: "James Clerk Maxwell (1831–1879)", h: "Fizician scoțian. Pornind de la experimentele lui Ørsted, Ampère și Faraday, a creat în anii ’60 ai secolului al XIX-lea teoria câmpului electromagnetic. Din ea a rezultat că acest câmp se propagă în spațiu cu viteza luminii, iar lumina însăși este o undă electromagnetică." },
+    { t: "ist", img: "img/savant-maxwell.webp", sursa: "După o gravură de G. J. Stodart, 1881", titlu: "James Clerk Maxwell (1831–1879)", h: "Fizician scoțian. Pornind de la experimentele lui Ørsted, Ampère și Faraday, a creat în anii ’60 ai secolului al XIX-lea teoria câmpului electromagnetic. Din ea a rezultat că acest câmp se propagă în spațiu cu viteza luminii, iar lumina însăși este o undă electromagnetică." },
     { t: "ret", titlu: "Principiile lui Maxwell", h: "<p>1. În jurul sarcinilor electrice există întotdeauna câmp electric.</p><p>2. În jurul sarcinilor electrice în mișcare există atât câmp electric, cât și câmp magnetic.</p><p>3. Variația câmpului electric într-un punct al spațiului duce la apariția în jurul acestui punct a unui câmp magnetic.</p><p>4. Variația câmpului magnetic într-un punct al spațiului duce la apariția unui câmp electric, ale cărui linii sunt închise.</p>" },
     { t: "stop", q: "Un magnet stă nemișcat în interiorul unei bobine legate la un galvanometru. Ce arată galvanometrul?",
       opt: ["Un curent constant", "Zero: câmpul magnetic nu se schimbă", "Un curent care crește", "Depinde de polul magnetului"], c: 1,
       ex: "Curentul indus apare doar cât timp câmpul magnetic din bobină variază, adică doar când magnetul se mișcă.",
       indiciu: "Ce trebuie să se întâmple cu câmpul magnetic ca să apară câmp electric?" },
-    { t: "fig", id: "undaEM", cap: "Unda electromagnetică: vectorii E și B sunt perpendiculari între ei și pe direcția de propagare.",
+    { t: "fig", id: "foto-unda", foto: "img/t29-fond.webp", alt: "Unda electromagnetică: vectorii E și B sunt perpendiculari între ei și pe direcția de propagare", cap: "Unda electromagnetică: vectorii E și B sunt perpendiculari între ei și pe direcția de propagare. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 32.8, y: 17, t: `Câmpul electric ${q("E")}`, d: "Oscilează într-un plan.", k: ["E"] },
-        { x: 13.2, y: 73.2, t: `Câmpul magnetic ${q("B")}`, d: "Oscilează într-un plan perpendicular pe cel al câmpului electric.", k: ["B"] },
-        { x: 95.8, y: 60.7, t: `Viteza de propagare ${q("c")}`, d: "În vid câmpul electromagnetic se propagă cu viteza c = 3·10<sup>8</sup>&nbsp;m/s.", k: [] }
+        { x: 25.3, y: 11.9, t: `Câmpul electric ${q("E")}`, d: "Oscilează într-un plan.", k: ["E"] },
+        { x: 8.2, y: 71.4, t: `Câmpul magnetic ${q("B")}`, d: "Oscilează într-un plan perpendicular pe cel al câmpului electric.", k: ["B"] },
+        { x: 91.5, y: 59.5, t: `Viteza de propagare ${q("c")}`, d: "În vid câmpul electromagnetic se propagă cu viteza c = 3·10<sup>8</sup>&nbsp;m/s.", k: ["c"] }
       ] },
     { t: "p", h: "Câmpurile electric și magnetic variabile se generează unul pe altul și se pot desprinde de sursa lor: câmpul electromagnetic se propagă în spațiu sub formă de <b>undă electromagnetică</b>, cu viteza de 300 000&nbsp;km/s în vid. Undele electromagnetice le studiezi în capitolul următor." },
     { t: "sim", nume: "undaEM" },
@@ -891,6 +903,30 @@ T["2-9"] = {
     { t: "exemplu", enunt: `Un proton se mișcă cu viteza de ${s("3", 6, "m/s")} într-o regiune cu un câmp magnetic de 0,1&nbsp;T și un câmp electric de ${s("3", 5, "N/C")}, orientate astfel încât forțele care acționează asupra lui sunt opuse. Determină forța totală.`,
       seDa: [`${q("v")} = ${s("3", 6, "m/s")}`, `${q("B")} = 0,1&nbsp;T`, `${q("E")} = ${s("3", 5, "N/C")}`], si: ["datele sunt în SI"],
       pasi: [`${q("F")}<sub>M</sub> = ${q("e")}${q("v")}${q("B")} = 1,6${p10(-19)} × 3${p10(6)} × 0,1&nbsp;N = ${s("4,8", -14, "N")}`, `${q("F")}<sub>el</sub> = ${q("e")}${q("E")} = 1,6${p10(-19)} × 3${p10(5)}&nbsp;N = ${s("4,8", -14, "N")}`, `Forțele sunt egale și opuse: ${q("F")} = ${q("F")}<sub>M</sub> − ${q("F")}<sub>el</sub> = 0`], r: "forța totală este zero: protonul trece prin câmpuri fără să fie deviat" },
+    { t: "fig", id: "foto-turn", foto: "img/t29-turn.webp", alt: "Un turn metalic cu antene, pe un deal, la apus", cap: "Un turn de telecomunicații emite și primește unde electromagnetice. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 58.8, y: 7.9, t: "Antenele", d: "În ele electronii oscilează foarte repede. Câmpurile variabile pe care le creează se desprind de antenă.", k: ["an"] },
+        { x: 75.1, y: 39.7, t: "Undele electromagnetice", d: "Se propagă în spațiu cu viteza luminii. Nu se văd; aici sunt desenate schematic.", k: ["un"] },
+        { x: 59.5, y: 62.2, t: "Antenele parabolice", d: "Trimit undele într-un fascicul îngust, spre alt turn.", k: ["pa"] }
+      ] },
+    { t: "fig", id: "foto-hidro", foto: "img/t29-hidro.webp", alt: "O sală mare cu un șir de generatoare rotunde", cap: "Generatoarele unei hidrocentrale. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 46.1, y: 39.7, t: "Rotorul", d: "Un electromagnet uriaș, care se rotește în interiorul generatorului.", k: ["ro"] },
+        { x: 46.1, y: 74.1, t: "Statorul", d: "Bobinele fixe din jurul rotorului. Câmpul magnetic din ele se schimbă mereu, de aceea în ele apare curent indus.", k: ["st"] },
+        { x: 31.2, y: 86.0, t: "Turbina", d: "Se află sub podea. Apa care cade o rotește, iar axul ei rotește rotorul.", k: ["tu"] }
+      ] },
+    { t: "fig", id: "foto-incarcator", foto: "img/t29-incarcator.webp", alt: "Un telefon negru așezat pe un suport rotund de încărcare", cap: "Încărcătorul fără fir: energia trece prin câmpul magnetic variabil. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 64.7, y: 74.1, t: "Bobina din suport", d: "Prin ea trece un curent care își schimbă sensul de peste o sută de mii de ori pe secundă și creează un câmp magnetic variabil.", k: ["jos"] },
+        { x: 64.7, y: 39.7, t: "Bobina din telefon", d: "Câmpul magnetic variabil produce în ea un curent indus, care încarcă bateria.", k: ["sus"] },
+        { x: 41.7, y: 19.8, t: "Câmpul magnetic", d: "Trece dintr-o bobină în alta. El slăbește repede cu distanța, de aceea telefonul trebuie așezat chiar pe suport.", k: ["camp"] }
+      ] },
+    { t: "fig", id: "foto-plita", foto: "img/t29-plita.webp", alt: "O oală de oțel cu apă care fierbe pe o plită neagră cu inducție", cap: "Plita cu inducție încălzește direct fundul oalei. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 46.1, y: 86.0, t: "Bobina de sub sticlă", d: "Curentul alternativ din ea creează un câmp magnetic variabil.", k: ["bob"] },
+        { x: 84.1, y: 67.5, t: "Fundul oalei", d: "Aici apar curenți induși care încălzesc metalul. Oala trebuie să fie dintr-un material atras de magnet.", k: ["oala"] },
+        { x: 18.8, y: 63.5, t: "Sticla", d: "Nu există flacără. Sticla se încălzește mai ales de la oală, dar <b>poate frige</b> după gătit.", k: ["sticla"] }
+      ] },
     { t: "ext", titlu: "Pentru curioși", h: "Pe generarea câmpului electric de către câmpul magnetic variabil se bazează generatoarele centralelor electrice, transformatoarele, încărcătoarele fără fir ale telefoanelor și plitele cu inducție. Pe propagarea câmpului electromagnetic se bazează radioul, televiziunea, telefonia mobilă și internetul fără fir." },
     { t: "marimi", lista: ["E", "B", "F", "q", "v", "c"] },
     { t: "concepte", lista: ["câmpul electromagnetic", "câmp magnetic variabil", "câmp electric variabil", "curent indus", "principiile lui Maxwell", "undă electromagnetică", "caracter relativ"] }

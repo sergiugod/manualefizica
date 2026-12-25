@@ -530,26 +530,32 @@ F["foto-aurora"] = () => peste("fau", `<g data-k="verde"><path class="inel" d="M
 /* 2.8 Magnetosfera și centurile de radiație */
 
 /* 2.9 Principiile lui Maxwell: câmpurile variabile se generează reciproc */
-F.maxwell = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Câmpul magnetic variabil creează un câmp electric cu linii închise; câmpul electric variabil creează un câmp magnetic">${def("mx")}
-  <line class="st2 dash ghost" x1="360" y1="20" x2="360" y2="260"/>
-  <g data-k="be"><text class="tx" x="180" y="30" text-anchor="middle">B variabil → câmp electric</text>
-    ${[140, 180, 220].map((x) => fv("mx", "b", x, 240, x, 60)).join("")}<text class="tx it c4" x="236" y="70">B crește</text>
-    <ellipse cx="180" cy="150" rx="100" ry="30" class="st5" style="fill:none;stroke-width:3"/>${fv("mx", "r", 200, 180, 160, 180)}<text class="tx it c5" x="292" y="160">E</text></g>
-  <g data-k="eb"><text class="tx" x="540" y="30" text-anchor="middle">E variabil → câmp magnetic</text>
-    ${[500, 540, 580].map((x) => fv("mx", "r", x, 240, x, 60)).join("")}<text class="tx it c5" x="596" y="70">E crește</text>
-    <ellipse cx="540" cy="150" rx="100" ry="30" class="st4" style="fill:none;stroke-width:3"/>${fv("mx", "b", 520, 180, 560, 180)}<text class="tx it c4" x="652" y="160">B</text></g></svg>`;
+/* ===== Tema 2.9 ===== */
+const acG = (k, x, y, g, r0, r1) => { const u = g * Math.PI / 180, c = Math.cos(u), s = Math.sin(u); return `<path data-k="${k}" d="M${(x + r0 * c - 4 * s).toFixed(1)} ${(y + r0 * s + 4 * c).toFixed(1)} L ${(x + r1 * c).toFixed(1)} ${(y + r1 * s).toFixed(1)} L ${(x + r0 * c + 4 * s).toFixed(1)} ${(y + r0 * s - 4 * c).toFixed(1)} Z" fill="#c22a1e"/>`; };
+F.circuite = () => `<svg viewBox="0 0 1344 756" class="ilus peste" role="img" aria-label="Două circuite vecine: când se închide sau se deschide întrerupătorul primului circuit, acul aparatului din al doilea circuit se mișcă"><defs><marker id="fci" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker><clipPath id="fcic"><rect width="1344" height="756" rx="18"/></clipPath></defs><g clip-path="url(#fcic)">
+  <g data-k="des">${IMG("t29-circuite", 0, 0, 1344, 756)}</g><g data-k="inc">${IMG("t29-circuite-b", 0, 0, 1344, 756)}</g>
+  <g data-k="i1">${sg("fci", "M610 480 V 280", "c5")}${sg("fci", "M580 196 H 460", "c5")}${sg("fci", "M446 544 H 570", "c5")}${etI(520, 390, "I" + "₁")}</g>
+  <g data-k="ip">${sg("fci", "M738 280 V 480", "")}${sg("fci", "M774 544 H 896", "")}${sg("fci", "M880 196 H 766", "")}${etI(838, 390, "I" + "₂")}</g>
+  <g data-k="im">${sg("fci", "M738 480 V 280", "")}${sg("fci", "M896 544 H 774", "")}${sg("fci", "M766 196 H 880", "")}${etI(838, 390, "I" + "₂")}</g>
+  ${acG("a0", 1152, 340, -68, 34, 92)}${acG("ap", 1152, 340, -36, 34, 86)}${acG("am", 1152, 340, -98, 34, 86)}</g></svg>`;
+F["foto-magnet"] = () => peste("fma", `<g data-k="mag"><rect x="574" y="399" width="157" height="66" fill="#d8372a" opacity=".62"/><rect x="731" y="399" width="157" height="66" fill="#2460c4" opacity=".62"/>${litP("N", 620, 447, "#b01f14")}${litP("S", 850, 447, "#1c4fa6")}${sg("fma", "M830 366 H 700", "c5")}</g><g data-k="bob"><rect class="inel" x="198" y="296" width="314" height="200" rx="12"/></g><g data-k="gal"><circle class="inel" cx="1131" cy="345" r="130" style="stroke:#d2500f"/></g>`);
+F["foto-maxwell"] = () => { const pol = (x, y, a, b, c, t) => `<ellipse cx="${x}" cy="${y + 26}" rx="176" ry="42" fill="${c}"/><rect x="${x - 176}" y="${y}" width="352" height="26" fill="${b}"/><ellipse cx="${x}" cy="${y}" rx="176" ry="42" fill="${a}" stroke="rgba(255,255,255,.35)" stroke-width="2"/>${t}`, tx = (x, y, s) => `<text x="${x}" y="${y}" text-anchor="middle" fill="#fff" style="font:900 40px Inter,system-ui,sans-serif">${s}</text>`;
+  const lit = (x, y, s) => { const E = (a0, a1) => arcE(x, y, 250, 70, a0, a1), col = s > 0 ? "#ffb020" : "#5ad1ef", sp = E(-180, 0), fa = s > 0 ? E(0, 180) : E(180, 0); return [linF(sp, col, 6), linF(fa, col, 6) + varfF(fa, .5, col, 1.9)]; };
+  const L = lit(350, 380, 1), D = lit(994, 380, -1), sag = (x, c) => [-90, 0, 90].map((d) => sg("fmx", `M${x + d} ${d ? 566 : 580} V ${d ? 214 : 226}`, c)).join("");
+  return peste("fmx", `<path d="M672 60 V 700" stroke="rgba(255,255,255,.25)" stroke-width="3" stroke-dasharray="10 12"/>
+  <g data-k="be">${pol(350, 566, "#e25546", "#b5281c", "#8c1d14", tx(350, 614, "N"))}${L[0]}${sag(350, "")}${L[1]}${pol(350, 160, "#4b86e0", "#2460c4", "#123a80", tx(350, 187, "S"))}${etI(500, 276, "B")}${etI(622, 400, "E")}</g>
+  <g data-k="eb">${pol(994, 566, "#e25546", "#b5281c", "#8c1d14", tx(994, 616, "+"))}${D[0]}${sag(994, "c5")}${D[1]}${pol(994, 160, "#4b86e0", "#2460c4", "#123a80", tx(994, 188, "−"))}${etI(1144, 276, "E")}${etI(1270, 400, "B")}</g>
+  <g data-k="be">${et(350, 722, LB("B crește", "B растёт", "B increases"))}</g><g data-k="eb">${et(994, 722, LB("E crește", "E растёт", "E increases"))}</g>`); };
+F["foto-unda"] = () => { const X = 150, Y = 390, W = 1040, n = 208, e = [], b = []; for (let i = 0; i <= n; i++) { const s = Math.sin(i / n * 4 * Math.PI), x = X + i / n * W; e.push([x, Y - 230 * s]); b.push([x - 88 * s, Y + 150 * s]); }
+  const ax = (P) => `M${X} ${Y} ` + drum(P).replace("M", "L") + ` L ${X + W} ${Y} Z`, v = (P, c) => P.filter((_, i) => i % 13 === 0 && i % 52).map((p, k) => { const i = P.indexOf(p); return `<path d="M${(X + i / n * W).toFixed(1)} ${Y} L ${p[0].toFixed(1)} ${p[1].toFixed(1)}" stroke="${c}" stroke-width="4" marker-end="url(#fun)"/>`; }).join("");
+  return peste("fun", `<g data-k="B"><path d="${ax(b)}" fill="#5ad1ef" opacity=".2"/>${v(b, "#5ad1ef")}${linF(b, "#5ad1ef", 5)}${etI(170, 590, "B")}</g><g data-k="E"><path d="${ax(e)}" fill="#ffb020" opacity=".2"/>${v(e, "#ffb020")}${linF(e, "#ffb020", 5)}${etI(280, 130, "E")}</g><g data-k="c">${sg("fun", `M${X - 50} ${Y} H 1290`, "c6")}${etI(1276, 360, "c")}</g>`); };
+const spirE = (x, y, a, b, n) => { const P = []; for (let i = 0; i <= n * 40; i++) { const u = i / 40 * 2 * Math.PI, r = .25 + .75 * i / (n * 40); P.push([x + a * r * Math.cos(u), y + b * r * Math.sin(u)]); } return P; };
+F["foto-incarcator"] = () => peste("fin", `<g data-k="jos">${linF(spirE(690, 440, 210, 118, 4), "#ff9f43", 5)}</g><g data-k="camp">${[[610, 440], [690, 446], [770, 440]].map(([x, y]) => sg("fin", `M${x} ${y} V ${y - 250}`, "")).join("")}${etI(816, 208, "B")}</g><g data-k="sus">${linF(spirE(680, 336, 150, 80, 3), "#7ee787", 5)}</g>`);
+F["foto-plita"] = () => peste("fpl", `<g data-k="bob">${linF(spirE(864, 552, 214, 80, 4), "#ff9f43", 5)}</g><g data-k="oala"><path class="inel" d="M652 470 Q 660 596 866 600 Q 1070 596 1086 470" style="stroke:#8fd3ff;stroke-width:8"/></g><g data-k="sticla"><ellipse class="inel" cx="252" cy="358" rx="196" ry="94" style="stroke:#fff"/></g>`);
+F["foto-hidro"] = () => peste("fhi", `<g data-k="st"><path class="inel" d="M148 376 Q 366 330 586 376 V 520 Q 366 590 140 545 Z" style="stroke:#ffb020"/></g><g data-k="ro">${(() => { const L = arcE(405, 300, 130, 34, 200, -20); return linF(L, "#5ad1ef", 7) + varfF(L, .55, "#5ad1ef", 2); })()}</g><g data-k="tu"><path d="M366 600 V 690" stroke="#8fd3ff" stroke-width="6" stroke-dasharray="14 9"/>${sg("fhi", "M366 650 V 712", "")}</g>`);
+F["foto-turn"] = () => peste("ftu", `<g data-k="un">${[90, 170, 250, 330].map((r, i) => [1, -1].map((s) => linF(arcE(672, 170, r * 1.5, r, s > 0 ? -38 : 142, s > 0 ? 38 : 218), "#5ad1ef", 6 - i)).join("")).join("")}</g><g data-k="an"><rect class="inel" x="598" y="80" width="146" height="172" rx="14" style="stroke:#ffb020"/></g><g data-k="pa"><ellipse class="inel" cx="676" cy="438" rx="92" ry="46" style="stroke:#ff9b8f"/></g>`);
 
 /* 2.9 Unda electromagnetică: E și B perpendiculare */
-F.undaEM = () => {
-  let e = "", b = "";
-  for (let i = 0; i <= 520; i += 5) { const s = Math.sin(i / 520 * 4 * Math.PI); e += (i ? "L" : "M") + (100 + i) + " " + (150 - 80 * s).toFixed(1); b += (i ? "L" : "M") + (100 + i - 24 * s).toFixed(1) + " " + (150 + 42 * s).toFixed(1); }
-  let he = "", hb = ""; for (let i = 13; i < 520; i += 26) { const s = Math.sin(i / 520 * 4 * Math.PI); he += `<line x1="${100 + i}" y1="150" x2="${100 + i}" y2="${(150 - 80 * s).toFixed(1)}"/>`; hb += `<line x1="${100 + i}" y1="150" x2="${(100 + i - 24 * s).toFixed(1)}" y2="${(150 + 42 * s).toFixed(1)}"/>`; }
-  return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="În unda electromagnetică vectorii E și B sunt perpendiculari între ei și pe direcția de propagare">${def("ue")}
-  <line class="st1" style="stroke-width:2" x1="80" y1="150" x2="660" y2="150" marker-end="url(#uek)"/><text class="tx it" x="664" y="140">c</text>
-  <g data-k="E"><g class="st5" style="stroke-width:1.2;opacity:.55">${he}</g><path class="st5" style="fill:none;stroke-width:3" d="${e}"/><text class="tx it c5" x="186" y="58">E</text></g>
-  <g data-k="B"><g class="st4" style="stroke-width:1.2;opacity:.55">${hb}</g><path class="st4" style="fill:none;stroke-width:3" d="${b}"/><text class="tx it c4" x="60" y="210">B</text></g>
-  <text class="tx sm" x="400" y="272" text-anchor="middle">direcția de propagare</text></svg>`;
-};
 
 
 /* ===== Desenele capitolului III „Unde electromagnetice. Interacțiuni nucleare” ===== */

@@ -19,11 +19,11 @@ T["3-1"] = {
   invata: [
     { t: "p", h: `From Maxwell's theory you know that a changing electric field creates a changing magnetic field, which in turn creates a changing electric field. If electric charges oscillate somewhere in space, the field around them keeps changing, and these changes are passed on from point to point. The electromagnetic field “breaks away” from its source and travels out into space.` },
     { t: "def", titlu: "The electromagnetic wave", h: "<p>An <b>electromagnetic wave</b> is an electromagnetic field that travels through space.</p><p>Electromagnetic waves arise when electric charges move with <b>acceleration</b>, for example when they oscillate in a conductor. They also travel through a vacuum, without needing any medium.</p>" },
-    { t: "fig", id: "undaEM", cap: "In an electromagnetic wave the vectors E and B are perpendicular to each other and to the direction of propagation.",
+    { t: "fig", id: "foto-unda", foto: "img/t29-fond.webp", alt: "The electromagnetic wave: the vectors E and B are perpendicular to each other and to the direction of travel", cap: "In an electromagnetic wave the vectors E and B are perpendicular to each other and to the direction of propagation. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 32.8, y: 17, t: `Electric field strength ${q("E")}`, d: "It oscillates in one plane, perpendicular to the direction of propagation.", k: ["E"] },
-        { x: 13.2, y: 73.2, t: `Magnetic flux density ${q("B")}`, d: "It oscillates in a plane perpendicular to that of the electric field. The two fields reach their maximum at the same points.", k: ["B"] },
-        { x: 95.8, y: 60.7, t: "Direction of propagation", d: "The vectors E and B are perpendicular to it. That is why the electromagnetic wave is a <b>transverse</b> wave.", k: [] }
+        { x: 25.3, y: 11.9, t: `Electric field strength ${q("E")}`, d: "It oscillates in one plane, perpendicular to the direction of propagation.", k: ["E"] },
+        { x: 8.2, y: 71.4, t: `Magnetic flux density ${q("B")}`, d: "It oscillates in a plane perpendicular to that of the electric field. The two fields reach their maximum at the same points.", k: ["B"] },
+        { x: 91.5, y: 59.5, t: "Direction of propagation", d: "The vectors E and B are perpendicular to it. That is why the electromagnetic wave is a <b>transverse</b> wave.", k: ["c"] }
       ] },
     { t: "ret", titlu: "Properties of the electromagnetic wave", h: "<p>1. The vectors E and B are perpendicular to each other and to the direction of propagation: the wave is <b>transverse</b>.</p><p>2. In a vacuum all electromagnetic waves travel at the same speed, c = 3·10<sup>8</sup>&nbsp;m/s.</p><p>3. An electromagnetic wave carries energy.</p>" },
     { t: "sim", nume: "undaEM" },

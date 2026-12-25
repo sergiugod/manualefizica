@@ -861,27 +861,39 @@ T["2-9"] = {
   invata: [
     { t: "p", h: `If both an electric and a magnetic field exist at a point, a moving charge is acted on by the total force ${q("F")} = ${q("F")}<sub>el</sub> + ${q("F")}<sub>M</sub>, where ${q("F")}<sub>el</sub> = ${q("q")}${q("E")} and ${q("F")}<sub>M</sub> = ${q("q")}${q("v")}${q("B")}. This total force is also sometimes called the Lorentz force. Next we study fields that <b>change with time</b>.` },
     { t: "p", h: "A wire is connected to a battery through a switch, and next to it is another wire closed through a milliammeter. When the switch is closed, the current in the first wire grows from zero to its final value, and with it the magnetic field around grows too. While the field is growing, an <b>induced current</b> appears in the second wire. When the current becomes steady, the induced current disappears. When the circuit is opened it appears again, but in the opposite direction." },
+    { t: "fig", id: "circuite", cap: "Two neighbouring circuits, step by step. Use the arrows.", pasi: [
+        { t: "The switch is open. No current flows in the first circuit and the needle shows zero.", on: ["des", "a0"], ascunde: ["inc", "i1", "ip", "im", "ap", "am"] },
+        { t: "The switch has just been closed. The current I₁ grows, and the magnetic field grows with it. An <b>induced current</b> I₂ appears in the second circuit and the needle deflects.", on: ["inc", "i1", "ip", "ap"], ascunde: ["des", "im", "a0", "am"] },
+        { t: "The current I₁ has become constant, so the magnetic field is constant too. The induced current has disappeared and the needle has returned to zero.", on: ["inc", "i1", "a0"], ascunde: ["des", "ip", "im", "ap", "am"] },
+        { t: "The switch has just been opened. The magnetic field decreases and the induced current appears again, but <b>in the opposite direction</b>.", on: ["des", "im", "am"], ascunde: ["inc", "i1", "ip", "a0", "ap"] }
+      ] },
     { t: "def", titlu: "A changing magnetic field creates an electric field", h: "<p>A steady magnetic field does not act on charges at rest. If the electrons in the wire nevertheless start to move, an electric field must be acting on them. The conclusion: <b>a changing magnetic field produces an electric field</b>, whose lines are <b>closed</b>.</p>" },
-    { t: "sim", nume: "inductie" },
-    { t: "fig", id: "maxwell", cap: "Changing fields create each other.",
+    { t: "fig", id: "foto-magnet", foto: "img/t29-magnet.webp", alt: "A copper coil on a transparent tube, a bar magnet half inserted into the tube and a galvanometer", cap: "A moving magnet induces a current in the coil. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 37.2, y: 76.8, t: "Changing B → electric field", d: "When the magnetic induction grows, an electric field with closed lines appears around the magnetic field lines.", k: ["be"] },
-        { x: 87.2, y: 76.8, t: "Changing E → magnetic field", d: "When the electric field intensity grows (for example between the plates of a capacitor being charged), a magnetic field appears around its lines.", k: ["eb"] }
+        { x: 68.8, y: 50.3, t: "The magnet", d: "When it moves towards the coil, the magnetic field inside the coil grows. When it moves away, the field decreases.", k: ["mag"] },
+        { x: 26.4, y: 71.4, t: "The coil", d: "The changing magnetic field creates an electric field, which sets the electrons in the turns in motion: an induced current appears.", k: ["bob"] },
+        { x: 71.4, y: 31.7, t: "The galvanometer", d: "The needle deflects only while the magnet moves. If the magnet is at rest, even inside the coil, the needle shows zero.", k: ["gal"] }
+      ] },
+    { t: "sim", nume: "inductie" },
+    { t: "fig", id: "foto-maxwell", foto: "img/t29-fond.webp", alt: "On the left, a growing magnetic field surrounded by a closed electric field line; on the right, a growing electric field surrounded by a magnetic field line", cap: "Changing fields create each other. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 6.0, y: 31.7, t: "Changing B → electric field", d: "When the magnetic induction grows, an electric field with closed lines appears around the magnetic field lines.", k: ["be"] },
+        { x: 53.7, y: 31.7, t: "Changing E → magnetic field", d: "When the electric field intensity grows (for example between the plates of a capacitor being charged), a magnetic field appears around its lines.", k: ["eb"] }
       ] },
     { t: "p", h: "Two plates with charges +q and −q are connected in a circuit through a switch. When the circuit is closed, a current flows through the wires and a magnetic field appears around them. Between the plates no charges move; only the electric field changes there. Even so, a magnetic field appears there too." },
     { t: "def", titlu: "A changing electric field creates a magnetic field", h: "<p>A magnetic field is created both by an electric current and by a <b>changing electric field</b>. The faster the producing field changes, the stronger the produced field.</p>" },
     { t: "def", titlu: "The electromagnetic field", h: "<p>The <b>electromagnetic field</b> is the form of existence of matter through which the electric and magnetic fields that change in time and space interact.</p><p>The electromagnetic field has a <b>relative character</b>: for an observer at rest relative to a charge there is only an electric field, while for an observer relative to whom the charge moves there is also a magnetic field.</p>" },
-    { t: "ist", titlu: "James Clerk Maxwell (1831–1879)", h: "Scottish physicist. Building on the experiments of Ørsted, Ampère and Faraday, in the 1860s he created the theory of the electromagnetic field. It followed from it that this field travels through space at the speed of light, and that light itself is an electromagnetic wave." },
+    { t: "ist", img: "img/savant-maxwell.webp", sursa: "After an engraving by G. J. Stodart, 1881", titlu: "James Clerk Maxwell (1831–1879)", h: "Scottish physicist. Building on the experiments of Ørsted, Ampère and Faraday, in the 1860s he created the theory of the electromagnetic field. It followed from it that this field travels through space at the speed of light, and that light itself is an electromagnetic wave." },
     { t: "ret", titlu: "Maxwell's principles", h: "<p>1. There is always an electric field around electric charges.</p><p>2. Around moving electric charges there is both an electric and a magnetic field.</p><p>3. A change of the electric field at a point in space makes a magnetic field appear around that point.</p><p>4. A change of the magnetic field at a point in space makes an electric field appear, whose lines are closed.</p>" },
     { t: "stop", q: "A magnet lies at rest inside a coil connected to a galvanometer. What does the galvanometer show?",
       opt: ["A steady current", "Zero: the magnetic field does not change", "A growing current", "It depends on the pole of the magnet"], c: 1,
       ex: "The induced current appears only while the magnetic field in the coil changes, that is, only when the magnet moves.",
       indiciu: "What must happen to the magnetic field for an electric field to appear?" },
-    { t: "fig", id: "undaEM", cap: "The electromagnetic wave: the vectors E and B are perpendicular to each other and to the direction of travel.",
+    { t: "fig", id: "foto-unda", foto: "img/t29-fond.webp", alt: "The electromagnetic wave: the vectors E and B are perpendicular to each other and to the direction of travel", cap: "The electromagnetic wave: the vectors E and B are perpendicular to each other and to the direction of travel. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 32.8, y: 17, t: `Electric field ${q("E")}`, d: "It oscillates in one plane.", k: ["E"] },
-        { x: 13.2, y: 73.2, t: `Magnetic field ${q("B")}`, d: "It oscillates in a plane perpendicular to that of the electric field.", k: ["B"] },
-        { x: 95.8, y: 60.7, t: `Speed of travel ${q("c")}`, d: "In a vacuum the electromagnetic field travels at the speed c = 3·10<sup>8</sup>&nbsp;m/s.", k: [] }
+        { x: 25.3, y: 11.9, t: `Electric field ${q("E")}`, d: "It oscillates in one plane.", k: ["E"] },
+        { x: 8.2, y: 71.4, t: `Magnetic field ${q("B")}`, d: "It oscillates in a plane perpendicular to that of the electric field.", k: ["B"] },
+        { x: 91.5, y: 59.5, t: `Speed of travel ${q("c")}`, d: "In a vacuum the electromagnetic field travels at the speed c = 3·10<sup>8</sup>&nbsp;m/s.", k: ["c"] }
       ] },
     { t: "p", h: "Changing electric and magnetic fields create each other and can break away from their source: the electromagnetic field travels through space as an <b>electromagnetic wave</b>, at 300 000&nbsp;km/s in a vacuum. You will study electromagnetic waves in the next chapter." },
     { t: "sim", nume: "undaEM" },
@@ -891,6 +903,30 @@ T["2-9"] = {
     { t: "exemplu", enunt: `A proton moves with a speed of ${s("3", 6, "m/s")} into a region with a magnetic field of 0.1&nbsp;T and an electric field of ${s("3", 5, "N/C")}, directed so that the forces acting on it are opposite. Find the total force.`,
       seDa: [`${q("v")} = ${s("3", 6, "m/s")}`, `${q("B")} = 0.1&nbsp;T`, `${q("E")} = ${s("3", 5, "N/C")}`], si: ["the data are in SI units"],
       pasi: [`${q("F")}<sub>M</sub> = ${q("e")}${q("v")}${q("B")} = 1.6${p10(-19)} × 3${p10(6)} × 0.1&nbsp;N = ${s("4.8", -14, "N")}`, `${q("F")}<sub>el</sub> = ${q("e")}${q("E")} = 1.6${p10(-19)} × 3${p10(5)}&nbsp;N = ${s("4.8", -14, "N")}`, `The forces are equal and opposite: ${q("F")} = ${q("F")}<sub>M</sub> − ${q("F")}<sub>el</sub> = 0`], r: "the total force is zero: the proton passes through the fields without being deflected" },
+    { t: "fig", id: "foto-turn", foto: "img/t29-turn.webp", alt: "A steel tower with antennas on a hill at sunset", cap: "A telecommunication tower sends and receives electromagnetic waves. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 58.8, y: 7.9, t: "The antennas", d: "Electrons oscillate very quickly in them. The changing fields they create break away from the antenna.", k: ["an"] },
+        { x: 75.1, y: 39.7, t: "Electromagnetic waves", d: "They travel through space at the speed of light. They are invisible; here they are drawn schematically.", k: ["un"] },
+        { x: 59.5, y: 62.2, t: "Dish antennas", d: "They send the waves in a narrow beam to another tower.", k: ["pa"] }
+      ] },
+    { t: "fig", id: "foto-hidro", foto: "img/t29-hidro.webp", alt: "A large hall with a row of round generators", cap: "The generators of a hydroelectric power station. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 46.1, y: 39.7, t: "The rotor", d: "A huge electromagnet that rotates inside the generator.", k: ["ro"] },
+        { x: 46.1, y: 74.1, t: "The stator", d: "The fixed coils around the rotor. The magnetic field in them changes all the time, so a current is induced in them.", k: ["st"] },
+        { x: 31.2, y: 86.0, t: "The turbine", d: "It is under the floor. Falling water turns it, and its shaft turns the rotor.", k: ["tu"] }
+      ] },
+    { t: "fig", id: "foto-incarcator", foto: "img/t29-incarcator.webp", alt: "A black phone lying on a round charging pad", cap: "Wireless charging: energy passes through the changing magnetic field. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 64.7, y: 74.1, t: "The coil in the pad", d: "A current that reverses more than a hundred thousand times per second flows through it and creates a changing magnetic field.", k: ["jos"] },
+        { x: 64.7, y: 39.7, t: "The coil in the phone", d: "The changing magnetic field induces a current in it, which charges the battery.", k: ["sus"] },
+        { x: 41.7, y: 19.8, t: "The magnetic field", d: "It passes from one coil to the other. It weakens quickly with distance, so the phone must lie right on the pad.", k: ["camp"] }
+      ] },
+    { t: "fig", id: "foto-plita", foto: "img/t29-plita.webp", alt: "A steel pot of boiling water on a black induction hob", cap: "An induction hob heats the bottom of the pot directly. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 46.1, y: 86.0, t: "The coil under the glass", d: "The alternating current in it creates a changing magnetic field.", k: ["bob"] },
+        { x: 84.1, y: 67.5, t: "The bottom of the pot", d: "Induced currents appear here and heat the metal. The pot must be made of a material that a magnet attracts.", k: ["oala"] },
+        { x: 18.8, y: 63.5, t: "The glass", d: "There is no flame. The glass is heated mainly by the pot, but it <b>can burn you</b> after cooking.", k: ["sticla"] }
+      ] },
     { t: "ext", titlu: "For the curious", h: "Power-station generators, transformers, wireless phone chargers and induction hobs are based on the production of an electric field by a changing magnetic field. Radio, television, mobile phones and wireless internet are based on the travel of the electromagnetic field." },
     { t: "marimi", lista: ["E", "B", "F", "q", "v", "c"] },
     { t: "concepte", lista: ["electromagnetic field", "changing magnetic field", "changing electric field", "induced current", "Maxwell's principles", "electromagnetic wave", "relative character"] }

@@ -1512,6 +1512,8 @@ I.adauga({
 "Alege sarcinile și trage sarcina de probă: vectorul E își schimbă direcția și lungimea. Apoi apasă „Eliberează sarcina” și urmărește cum o mișcă câmpul.":"Choose the charges and drag the test charge: vector E changes its direction and length. Then press “Release the charge” and watch how the field moves it.",
 "Eliberează sarcina":"Release the charge",
 "sarcina de probă q₀ > 0":"test charge q₀ > 0",
+"Trage punctele A și B, alege drumul și apasă „Deplasează sarcina”. Lucrul câmpului depinde doar de potențialele punctelor A și B, nu și de drum.":"Drag points A and B, choose the path and press “Move the charge”. The work of the field depends only on the potentials of points A and B, not on the path.",
+"Deplasează sarcina":"Move the charge",
 "suport izolator":"insulating stand",
 "numărul de electroni":"number of electrons",
 "Simulare: două sfere metalice identice se ating":"Simulation: two identical metal spheres touch",

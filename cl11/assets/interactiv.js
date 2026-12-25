@@ -597,16 +597,20 @@ F["foto-filtru"] = () => peste("ffi", `<g data-k="fara"><path class="inel" d="M5
 
 
 /* 4.3 Lucrul câmpului omogen la deplasarea sarcinii de probă */
-F.lucru = () => {
-  let l = ""; for (let i = 0; i < 5; i++) l += lc("lu", 96, 52 + i * 46, 136, 52 + i * 46);
-  return `<svg viewBox="0 0 720 290" class="ilus" role="img" aria-label="Câmp omogen între două plăci; sarcina se deplasează din punctul 1 în punctul 2 pe drumuri diferite">${def("lu")}
-  <g data-k="placi">${placa(60, 26, 12, 220, 1)}${placa(648, 26, 12, 220, -1)}</g>
-  <g data-k="e">${l}<text class="tx it" x="148" y="56" style="fill:var(--c4)">E</text></g>
-  <g data-k="ech"><line class="st3 dash" x1="210" y1="30" x2="210" y2="242"/><line class="st3 dash" x1="520" y1="30" x2="520" y2="242"/><text class="tx it" x="196" y="22" style="fill:var(--y)">${si("φ", "1", "")}</text><text class="tx it" x="506" y="22" style="fill:var(--y)">${si("φ", "2", "")}</text></g>
-  <g data-k="drum"><line class="drum dash" x1="210" y1="196" x2="520" y2="96"/><path class="drum" d="M210 196 L520 196 L520 96"/><text class="tx sm" x="365" y="184" text-anchor="middle">drumuri diferite, același lucru</text></g>
-  <g data-k="q">${sq(210, 196, 1, 13)}${fv("lu", "r", 224, 196, 290, 196)}<text class="tx it" x="262" y="226">F</text><text class="tx" x="190" y="232">1</text><circle cx="520" cy="96" r="6" class="fl-k"/><text class="tx" x="532" y="90">2</text></g>
-  <g data-k="d"><line class="st1" style="stroke-width:1.5" x1="210" y1="272" x2="520" y2="272"/><line class="st1" style="stroke-width:1.5" x1="210" y1="262" x2="210" y2="282"/><line class="st1" style="stroke-width:1.5" x1="520" y1="262" x2="520" y2="282"/><text class="tx it" x="365" y="266" text-anchor="middle">d</text></g></svg>`;
-};
+/* ===== Tema 4.3 ===== */
+F["foto-lucru"] = () => { const X1 = 390, X2 = 960, Y1 = 500, Y2 = 230, pl = (x, s) => `<rect x="${x}" y="70" width="34" height="560" rx="7" fill="${s > 0 ? "#d8322f" : "#2f6fd0"}" stroke="${s > 0 ? "#ffc4bb" : "#b9d6ff"}" stroke-width="2.5"/>${[110, 190, 270, 350, 430, 510, 590].map((y) => `<text x="${x + 17}" y="${y + 11}" text-anchor="middle" fill="#fff" style="font:900 34px Inter,sans-serif">${s > 0 ? "+" : "−"}</text>`).join("")}`;
+  return peste("flc", `${DEF36}<g data-k="placi">${pl(90, 1)}${pl(1220, -1)}</g><g data-k="e">${[120, 210, 300, 390, 480, 570].map((y) => sgL(136, y, 250, y, "#7ee0f5", 6)).join("")}${etI(292, 132, "E")}</g>
+  <g data-k="ech">${[X1, X2].map((x) => `<path d="M${x} 70 V 630" stroke="#ffd166" stroke-width="4" stroke-dasharray="14 10"/>`).join("")}${etI(X1, 54, "φ" + jos8("1"))}${etI(X2, 54, "φ" + jos8("2"))}</g>
+  <g data-k="drum">${linF([[X1, Y1], [X2, Y2]], "#7ee787", 7)}${varfF([.5, .52, .535, .55, .57].map((t) => [X1 + (X2 - X1) * t, Y1 + (Y2 - Y1) * t]), .5, "#7ee787", 2)}${linF([[X1, Y1], [X2, Y1], [X2, Y2]], "#ff9b8f", 7)}${varfF([[640, Y1], [655, Y1], [670, Y1], [685, Y1], [700, Y1]], .5, "#ff9b8f", 2)}${varfF([[X2, 400], [X2, 385], [X2, 370], [X2, 355], [X2, 340]], .5, "#ff9b8f", 2)}</g>
+  <g data-k="q">${sgL(X1, Y1, X1 + 150, Y1, "#fff", 9)}${etI(X1 + 110, Y1 + 56, "F")}${Q41(X1, Y1, 30, 1)}${et(X1 - 48, Y1 + 12, "1")}<circle cx="${X2}" cy="${Y2}" r="13" fill="#fff" stroke="#0b1326" stroke-width="3"/>${et(X2 + 38, Y2 + 10, "2")}</g>
+  <g data-k="d"><path d="M${X1} 646 V 698 M${X2} 646 V 698 M${X1} 672 H ${X2}" stroke="#fff" stroke-width="4"/>${etI(675, 724, "d")}</g>`); };
+F["foto-munte"] = () => peste("fmu", `<g data-k="dr">${linF([[560, 725], [592, 660], [612, 572], [642, 500], [626, 455], [662, 385], [640, 330], [664, 260], [664, 175], [704, 125], [676, 66]], "#ffd166", 6)}</g><g data-k="oc">${linF([[600, 660], [720, 634], [842, 590], [862, 545], [950, 494], [1010, 468], [1074, 430], [1000, 408], [810, 388], [900, 344], [1015, 306], [860, 268], [690, 246], [820, 210], [955, 176]], "#7ee0f5", 6)}</g><g data-k="h"><path d="M240 60 V 722 M216 60 H 264 M216 722 H 264" stroke="rgba(5,14,40,.6)" stroke-width="10"/><path d="M240 60 V 722 M216 60 H 264 M216 722 H 264" stroke="#fff" stroke-width="5"/>${etI(200, 400, "h")}</g>`);
+F["foto-baterii"] = () => peste("fbt", `${et(228, 740, "1,5 V")}${et(436, 740, "9 V")}${et(900, 740, "12 V")}`.replace("1,5", LB("1,5", "1,5", "1.5")).replace(/ V</g, LB(" V", " В", " V") + "<") + "");
+F["foto-voltmetru"] = () => peste("fvm", `<text transform="matrix(.95 .29 -.62 .62 616 204)" text-anchor="middle" fill="#16241a" style="font:800 58px 'JetBrains Mono',ui-monospace,monospace">${LB("1,53 V", "1,53 В", "1.53 V")}</text><g data-k="ro"><path class="inel" d="M636 500 L 740 400 L 1020 284 L 1032 312 L 760 480 L 660 560 Z" style="stroke:#d8322f"/></g><g data-k="ne"><path class="inel" d="M880 630 L 940 560 L 1180 350 L 1212 374 L 1030 580 L 912 660 Z" style="stroke:#111"/></g>`);
+F["foto-pasari"] = () => peste("fpa", `<g data-k="pic"><ellipse class="inel" cx="430" cy="516" rx="46" ry="48" style="stroke:#d2500f"/><ellipse class="inel" cx="542" cy="520" rx="46" ry="48" style="stroke:#d2500f"/></g>`);
+F["foto-linie"] = () => peste("fli", `<g data-k="izo"><path class="inel" d="M350 160 H 378 V 212 H 350 Z M488 160 H 516 V 212 H 488 Z M350 254 H 378 V 300 H 350 Z M488 254 H 516 V 300 H 488 Z M350 344 H 378 V 390 H 350 Z M488 344 H 516 V 390 H 488 Z" style="stroke:#fff"/></g>`);
+F["foto-accelerator"] = () => peste("fac", `<g data-k="cav"><path class="inel" d="M712 376 L 1190 350 Q 1262 390 1250 540 L 1160 582 L 716 480 Z" style="stroke:#fff"/></g>`);
+
 
 /* 4.4* Conductorul în câmp electrostatic exterior */
 F.conductorE = () => {

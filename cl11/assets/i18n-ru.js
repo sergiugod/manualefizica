@@ -1527,6 +1527,8 @@ I.adauga({
 "Alege sarcinile și trage sarcina de probă: vectorul E își schimbă direcția și lungimea. Apoi apasă „Eliberează sarcina” și urmărește cum o mișcă câmpul.":"Выбери заряды и перемещай пробный заряд: вектор E меняет направление и длину. Затем нажми «Отпустить заряд» и смотри, как его движет поле.",
 "Eliberează sarcina":"Отпустить заряд",
 "sarcina de probă q₀ > 0":"пробный заряд q₀ > 0",
+"Trage punctele A și B, alege drumul și apasă „Deplasează sarcina”. Lucrul câmpului depinde doar de potențialele punctelor A și B, nu și de drum.":"Перемещай точки A и B, выбери путь и нажми «Переместить заряд». Работа поля зависит только от потенциалов точек A и B, а не от пути.",
+"Deplasează sarcina":"Переместить заряд",
 "suport izolator":"изолирующая подставка",
 "numărul de electroni":"число электронов",
 "Simulare: două sfere metalice identice se ating":"Симуляция: соприкосновение двух одинаковых металлических шаров",

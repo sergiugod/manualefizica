@@ -238,23 +238,56 @@ T["4-2"] = {
 T["4-3"] = {
   intro: "The electric field sets the electrons in wires moving and accelerates particles in accelerators: it does work. You will learn what this work depends on, what electric potential and voltage are and how voltage is linked to field strength.",
   invata: [
-    { t: "p", h: `Let us move the positive test charge ${q("q0")} in the uniform field between two plates from point 1 to point 2. A constant force ${q("F")} = ${q("q0")}${q("E")}, acts on it, and the work of this force depends only on the displacement ${q("d")} measured <b>along the field lines</b>: ${q("L")} = ${q("q0")}${q("E")}${q("d")}.` },
-    { t: "fig", id: "lucru", cap: "The work of the uniform field does not depend on the path.",
+    { t: "fig", id: "foto-linie", foto: "img/t43-linie.webp", alt: "Tall transmission towers with long wires over green hills at sunset", cap: "A high-voltage line (illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 10, y: 47, t: "The charged plates", d: "The left plate is positive and the right plate negative; between them the field is uniform.", k: ["placi"] },
-        { x: 18, y: 21.8, t: "The vector E", d: "The field lines point from the positive plate to the negative one.", k: ["e"] },
-        { x: 50, y: 51.7, t: "Two paths", d: "On the straight path and on the broken one the work is the same: on the part perpendicular to the lines the force does no work.", k: ["drum"] },
-        { x: 54.2, y: 92, t: "The displacement d", d: "It is the projection of the displacement onto the direction of the field lines. It appears in the formula L = q₀Ed.", k: ["d"] },
-        { x: 72.2, y: 15.5, t: "Surfaces of equal potential", d: "All points on a line perpendicular to the field lines have the same potential.", k: ["ech"] }
+        { x: 41.7, y: 37.7, t: "The wires", d: "The voltage between them and the ground reaches hundreds of thousands of volts.", k: ["cab"] },
+        { x: 24.6, y: 24.5, t: "The insulators", d: "They are chains of glass or ceramic discs. They keep the wires away from the metal tower.", k: ["izo"] },
+        { x: 32.4, y: 7.9, t: "The tower", d: "It is earthed, so it has the potential of the Earth, usually taken as zero.", k: ["st"] },
+        { x: 44.6, y: 91.3, t: "The ground", d: "Near a fallen wire the potential changes from point to point, and a dangerous voltage can appear between a person's feet. Keep away and call 112.", k: ["sol"] }
+      ] },
+    { t: "p", h: `Let us move the positive test charge ${q("q0")} in the uniform field between two plates from point 1 to point 2. A constant force ${q("F")} = ${q("q0")}${q("E")}, acts on it, and the work of this force depends only on the displacement ${q("d")} measured <b>along the field lines</b>: ${q("L")} = ${q("q0")}${q("E")}${q("d")}.` },
+    { t: "fig", id: "foto-lucru", foto: "img/t41-fond.webp", alt: "Uniform field between two plates; the charge goes from point 1 to point 2 along the straight or the broken path", cap: "The work of the uniform field does not depend on the path. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 3.7, y: 46.3, t: "The charged plates", d: "The left plate is positive and the right plate negative; between them the field is uniform.", k: ["placi"] },
+        { x: 22.3, y: 26.5, t: "The vector E", d: "The field lines point from the positive plate to the negative one.", k: ["e"] },
+        { x: 46.1, y: 43.7, t: "Two paths", d: "On the straight path and on the broken one the work is the same: on the part perpendicular to the lines the force does no work.", k: ["drum"] },
+        { x: 58.0, y: 88.9, t: "The displacement d", d: "It is the projection of the displacement onto the direction of the field lines. It appears in the formula L = q₀Ed.", k: ["d"] },
+        { x: 76.6, y: 14.6, t: "Surfaces of equal potential", d: "All points on a line perpendicular to the field lines have the same potential.", k: ["ech"] }
       ] },
     { t: "def", titlu: "Potential field", h: `<p>The work of electrostatic field forces <b>does not depend on the shape of the path</b>, only on the positions of the initial and final points. Along any closed path the work is <b>zero</b>. A field with this property is called <b>potential</b> (conservative), like the gravitational field.</p>` },
+    { t: "fig", id: "foto-munte", foto: "img/t43-munte.webp", alt: "A mountain with two paths from the valley to the summit: a steep one and a winding one", cap: "The work of gravity does not depend on the path either (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 41.7, y: 55.6, t: "The steep path", d: "It is short but hard to climb.", k: ["dr"] },
+        { x: 69.9, y: 58.2, t: "The winding path", d: "It is much longer, but the work of gravity is the same.", k: ["oc"] },
+        { x: 22.3, y: 39.7, t: "The height difference", d: "The work depends only on it: L = −mgh when climbing. In the electric field the potential difference has the same role.", k: ["h"] }
+      ] },
     { t: "p", h: `In a potential field a charge has <b>potential energy</b> ${q("Wp")}, and the work of the field equals its decrease: ${q("L")} = ${sb("W", "p1")} − ${sb("W", "p2")}. The potential energy is proportional to ${q("q0")}, so the ratio ${q("Wp")}/${q("q0")} describes only the field at the given point.` },
     { t: "def", titlu: "Potential and voltage", h: `<p>The <b>potential</b> ${q("phi")} of the field at a point is the scalar physical quantity equal to the ratio of the potential energy of the test charge at that point to this charge. The SI unit is the <b>volt</b>: 1&nbsp;V = 1&nbsp;J/C.</p><p>The <b>voltage</b> (potential difference) between two points: ${q("U")} = ${q("phi1")} − ${q("phi2")}. It equals the work of the field when a charge of 1&nbsp;C moves between these points.</p>` },
+    { t: "ist", img: "img/savant-volta.webp", sursa: "Portrait by an unknown artist", titlu: "Alessandro Volta (1745–1827)", h: "Italian physicist, professor at Pavia. In 1800 he built the first source of steady current: a pile of zinc and copper or silver discs separated by cardboard soaked in salt water. The unit of voltage, the <b>volt</b>, is named after him." },
+    { t: "fig", id: "foto-baterii", foto: "img/t43-baterii.webp", alt: "A cylindrical battery, a rectangular battery and a car battery on a wooden table", cap: "The voltage between the terminals of a few sources (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 17.0, y: 45.0, t: "The 1.5&nbsp;V battery", d: "When a charge of 1&nbsp;C passes through the circuit, the electric field does 1.5&nbsp;J of work.", k: ["a"] },
+        { x: 32.4, y: 38.4, t: "The 9&nbsp;V battery", d: "It is made of 6 cells of 1.5&nbsp;V connected in series. For 1&nbsp;C the work is 9&nbsp;J.", k: ["b"] },
+        { x: 67.0, y: 39.7, t: "The car battery", d: "It gives about 12&nbsp;V: 6 cells of 2&nbsp;V. It is much larger than the 9&nbsp;V battery because it can deliver much more charge.", k: ["c"] }
+      ] },
     { t: "fbox", titlu: "of the potential", f: `${q("phi")} = ${fr(q("Wp"), q("q0"))}`, q: ["phi", "Wp", "q0"], forme: { Wp: `${q("Wp")} = ${q("q0")} · ${q("phi")}` }, nota: "The value of the potential depends on the choice of reference point (zero potential): usually the Earth or a very distant point." },
     { t: "fbox", titlu: "of the work of the field", f: `${q("L")} = ${q("q0")}(${q("phi1")} − ${q("phi2")}) = ${q("q0")} · ${q("U")}`, q: ["L", "q0", "phi1", "phi2", "U"], forme: { U: `${q("U")} = ${fr(q("L"), q("q0"))}` }, nota: `The unit of energy in atomic physics, the electronvolt: 1&nbsp;eV = ${s("1.6", -19, "J")}, the work of the field when an electron moves between points with a voltage of 1&nbsp;V.` },
+    { t: "fig", id: "foto-accelerator", foto: "img/t43-accelerator.webp", alt: "A long tunnel with a row of shiny copper cavities, pipes and cables", cap: "The electric field accelerates particles: a linear accelerator (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 71.4, y: 59.5, t: "The copper cavity", d: "There is a changing electric field in it. The particle receives energy at each passage.", k: ["cav"] },
+        { x: 96.7, y: 66.1, t: "The tube", d: "There is a vacuum inside, so that the particles do not collide with air molecules.", k: ["tub"] },
+        { x: 35.7, y: 43.7, t: "The row of cavities", d: "An electron accelerated by a voltage of 1&nbsp;V receives an energy of 1&nbsp;eV. After many cavities the energy reaches billions of electronvolts.", k: ["sir"] }
+      ] },
     { t: "p", h: `Comparing ${q("L")} = ${q("q0")}${q("E")}${q("d")} with ${q("L")} = ${q("q0")}${q("U")}, we obtain the link between the strength of a uniform field and voltage. This is also where the unit V/m of field strength comes from. The vector ${q("E")} points in the direction of <b>decreasing</b> potential.` },
     { t: "fbox", titlu: "of the link between E and U (uniform field)", f: `${q("E")} = ${fr(q("U"), q("d"))}`, q: ["E", "U", "d"], forme: { U: `${q("U")} = ${q("E")} · ${q("d")}`, d: `${q("d")} = ${fr(q("U"), q("E"))}` } },
     { t: "sim", nume: "potential" },
+    { t: "fig", id: "foto-voltmetru", foto: "img/t43-voltmetru.webp", alt: "A digital multimeter with a red and a black probe touching the ends of a battery", cap: "A voltmeter measures the potential difference between two points (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 51.3, y: 13.0, t: "The screen", d: "It shows the voltage between the points touched by the probes: φ₁ − φ₂.", k: ["ecr"] },
+        { x: 63.2, y: 43.7, t: "The red probe", d: "It touches the positive terminal, which has the higher potential.", k: ["ro"] },
+        { x: 84.1, y: 66.1, t: "The black probe", d: "It touches the negative terminal, which has the lower potential. If we swap the probes, a minus sign appears on the screen.", k: ["ne"] },
+        { x: 56.5, y: 80.7, t: "The battery", d: "The voltmeter is connected in parallel with it, directly to the two terminals.", k: ["bat"] }
+      ] },
     { t: "stop", q: "Between two parallel plates 5&nbsp;cm apart the voltage is 100&nbsp;V. What is the field strength between them?",
       opt: ["20&nbsp;V/m", "500&nbsp;V/m", "2000&nbsp;V/m", "5000&nbsp;V/m"], c: 2,
       ex: "E = U/d = 100&nbsp;V / 0.05&nbsp;m = 2000&nbsp;V/m.", indiciu: "Convert centimetres to metres." },
@@ -263,6 +296,12 @@ T["4-3"] = {
     { t: "exemplu", enunt: "A charge of 2&nbsp;μC moves in the field of a point charge of 10&nbsp;μC from a point 3&nbsp;cm from it to a point 9&nbsp;cm away (in air). How much work does the field do?",
       seDa: [`${q("Q")} = 10&nbsp;μC`, `${q("q0")} = 2&nbsp;μC`, `${sb("r", "1")} = 3&nbsp;cm; ${sb("r", "2")} = 9&nbsp;cm`], si: [`${q("Q")} = ${s("1", -5, "C")}; ${q("q0")} = ${s("2", -6, "C")}`, `${sb("r", "1")} = 0.03&nbsp;m; ${sb("r", "2")} = 0.09&nbsp;m`],
       pasi: [`${q("phi1")} = ${q("kc")}${fr(q("Q"), sb("r", "1"))} = 9${p10(9)} × ${fr(`10<sup>−5</sup>`, "0.03")}&nbsp;V = ${s("3", 6, "V")}`, `${q("phi2")} = 9${p10(9)} × ${fr(`10<sup>−5</sup>`, "0.09")}&nbsp;V = ${s("1", 6, "V")}`, `${q("L")} = ${q("q0")}(${q("phi1")} − ${q("phi2")}) = 2${p10(-6)} × 2${p10(6)}&nbsp;J = 4&nbsp;J`], r: `${q("L")} = 4&nbsp;J: the field repels the charge and does positive work` },
+    { t: "fig", id: "foto-pasari", foto: "img/t43-pasari.webp", alt: "Three sparrows sit side by side on a single thick wire", cap: "Birds on a wire: all the points they touch have almost the same potential (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 36.2, y: 58.2, t: "The feet", d: "They are very close to each other on the same wire. The voltage between them is almost zero, so no current passes through the body.", k: ["pic"] },
+        { x: 84.1, y: 74.1, t: "The wire", d: "It is a very good conductor, so over a few centimetres its potential hardly changes.", k: ["fir"] },
+        { x: 52.1, y: 14.6, t: "The danger", d: "If the bird touches two wires at once, or the wire and the tower, the voltage is very large and the current kills it.", k: ["per"] }
+      ] },
     { t: "ext", titlu: "For the curious", h: "A bird sitting on a high-voltage wire comes to no harm: all points of its body are at practically the same potential, so the voltage between its feet is almost zero and no current flows through its body. The danger arises when a body touches two points at different potentials at the same time, for example the wire and the ground." },
     { t: "ret", titlu: "Remember", h: `<p>The electrostatic field is a potential field: the work does not depend on the path. ${q("phi")} = ${fr(q("Wp"), q("q0"))}, in volts; ${q("U")} = ${q("phi1")} − ${q("phi2")}; ${q("L")} = ${q("q0")}${q("U")}.</p><p>Uniform field: ${q("E")} = ${fr(q("U"), q("d"))}. Point charge: ${q("phi")} = ${q("kc")}${fr(q("Q"), `${q("epsr")}${q("r")}`)}; potentials add algebraically.</p>` },
     { t: "marimi", lista: ["L", "q0", "E", "d", "Wp", "phi", "phi1", "phi2", "U", "Q", "r"] },

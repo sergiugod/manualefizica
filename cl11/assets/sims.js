@@ -1260,23 +1260,30 @@ S.contact = (el) => {
 /* ---------- 4.3 Lucrul câmpului omogen și potențialul ---------- */
 S.potential = (el) => {
   const C = culori(), box = cutie(el, "Simulare: lucrul câmpului electrostatic omogen");
-  indemn(box, "Trage punctele A și B. Lucrul câmpului depinde doar de potențialele punctelor A și B, nu și de drumul ales.");
+  indemn(box, "Trage punctele A și B, alege drumul și apasă „Deplasează sarcina”. Lucrul câmpului depinde doar de potențialele punctelor A și B, nu și de drum.");
   const P = panza(box, 640, 300, "Câmp electric omogen între două plăci; sarcina de probă se deplasează din A în B");
-  const r = afisaj(box, [["pa", "Potențialul în A"], ["pb", "Potențialul în B"], ["u", "Tensiunea U = φA − φB"], ["l", "Lucrul L = q₀U"]]);
-  const ctl = controale(box, `${rng("U", "Tensiunea dintre plăci, V", 50, 500, 50, 300)}${rng("q", "q₀, nC", -5, 5, 1, 2)}<label>Drumul <select data-k="d"><option value="0">drept</option><option value="1">frânt</option><option value="2">curb</option></select></label>`);
+  const r = afisaj(box, [["pa", "Potențialul în A"], ["pb", "Potențialul în B"], ["u", "Tensiunea U = φA − φB"], ["l", "Lucrul L = q₀U"]]); r.l.style.fontSize = "15px";
+  const ctl = controale(box, `${rng("U", "Tensiunea dintre plăci, V", 50, 500, 50, 300)}${rng("q", "q₀, nC", -5, 5, 1, 2)}<label>Drumul <select data-k="d"><option value="0">drept</option><option value="1">frânt</option><option value="2">curb</option></select></label><button class="btn" data-k="go">Deplasează sarcina</button>`);
   const SU = ctl.querySelector('[data-k="U"]'), SQ = ctl.querySelector('[data-k="q"]'), SD = ctl.querySelector('[data-k="d"]');
-  const XL = 90, XR = 550, YT = 30, YB = 270, D = 0.1, PXM = (XR - XL) / D;   // 10 cm între plăci
-  let A = [170, 210], B = [440, 90], ag = null;
-  tragere(P, { start: (a, b) => { ag = Math.hypot(a - A[0], b - A[1]) < 22 ? A : Math.hypot(a - B[0], b - B[1]) < 22 ? B : null; return !!ag; },
+  const XL = 90, XR = 550, YT = 34, YB = 268, D = 0.1, PXM = (XR - XL) / D;   // 10 cm între plăci
+  let A = [170, 210], B = [440, 90], ag = null, u = -1;                     // u: partea parcursă din drum (−1 = sarcina stă în A)
+  ctl.querySelector('[data-k="go"]').onclick = () => { u = 0; }; SD.addEventListener("change", () => { u = -1; });
+  tragere(P, { start: (a, b) => { ag = Math.hypot(a - A[0], b - A[1]) < 22 ? A : Math.hypot(a - B[0], b - B[1]) < 22 ? B : null; if (ag) u = -1; return !!ag; },
     muta: (a, b) => { if (!ag) return; ag[0] = Math.max(XL + 12, Math.min(XR - 12, a)); ag[1] = Math.max(YT + 12, Math.min(YB - 12, b)); }, lasa: () => { ag = null; } });
-  return bucla(P.c, () => {
+  const loc = (d, t) => {                                                        // punctul de pe drum
+    if (d === 0) return [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t];
+    if (d === 1) { const v = Math.abs(B[1] - A[1]), s = t * (v + Math.abs(B[0] - A[0])); return s < v ? [A[0], A[1] + Math.sign(B[1] - A[1]) * s] : [A[0] + Math.sign(B[0] - A[0]) * (s - v), B[1]]; }
+    const k = 1 - t, C1 = [A[0] + 160, A[1] + 60], C2 = [B[0] - 200, B[1] - 80]; return [0, 1].map((i) => k ** 3 * A[i] + 3 * k * k * t * C1[i] + 3 * k * t * t * C2[i] + t ** 3 * B[i]);
+  };
+  return bucla(P.c, (dt) => {
+    if (u >= 0 && u < 1) u = Math.min(1, u + dt / 2.4);
     const U = +SU.value, q0 = +SQ.value, E = U / D, phi = (px) => E * (XR - px) / PXM;   // placa − are potențialul 0
     ctl.querySelector('[data-v="U"]').textContent = U; ctl.querySelector('[data-v="q"]').textContent = (q0 > 0 ? "+" : "") + q0;
-    const x = P.x; x.clearRect(0, 0, 640, 300);
+    const x = P.x, bg = foto("fond41"); if (bg) x.drawImage(bg, 0, 0, 640, 300); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 300); }
     placi(x, XL, YT, XR, YB, true, 9);
-    for (let i = 1; i < 10; i++) { const xx = XL + i * (XR - XL) / 10; linie(x, xx, YT + 4, xx, YB - 4, "rgba(255,209,102,.28)", 1, true); text(x, Math.round(phi(xx)) + " V", xx, YB + 22, "rgba(255,209,102,.8)", "center", "600 11px Inter, sans-serif"); }
+    for (let i = 1; i < 10; i++) { const xx = XL + i * (XR - XL) / 10; linie(x, xx, YT + 4, xx, YB - 4, "rgba(255,209,102,.28)", 1, true); text(x, TR(Math.round(phi(xx)) + " V"), xx, YT + 14, "rgba(255,209,102,.9)", "center", "600 11px Inter, sans-serif"); }
     for (let j = 0; j < 5; j++) sageata(x, XL + 14, YT + 24 + j * 48, XL + 50, YT + 24 + j * 48, C.sky, 2.5);
-    text(x, "E", XL + 60, YT + 22, C.sky, "left", "italic 700 18px 'Times New Roman', serif");
+    text(x, "E", XL + 56, YT + 52, C.sky, "left", "italic 700 18px 'Times New Roman', serif");
     // drumul de la A la B
     x.save(); x.strokeStyle = C.ok; x.lineWidth = 2.5; x.setLineDash([7, 5]); x.beginPath(); x.moveTo(A[0], A[1]);
     const d = +SD.value;
@@ -1286,11 +1293,12 @@ S.potential = (el) => {
     x.stroke(); x.restore();
     const L = q0 * 1e-9 * (phi(A[0]) - phi(B[0]));
     // forța asupra sarcinii din A: F = q0E, spre placa − dacă q0 > 0
-    if (q0 !== 0) sageata(x, A[0], A[1], A[0] + Math.sign(q0) * (18 + 8 * Math.abs(q0)) * Math.min(1.4, U / 300), A[1], C.acc, 3.5);
-    if (q0 !== 0) sarcina(x, A[0], A[1], q0, 12); else { disc(x, A[0], A[1], 10, C.muted); }
-    disc(x, B[0], B[1], 6, C.ink);
+    const K = u < 0 ? A : loc(d, u); disc(x, B[0], B[1], 6, C.ink); if (u >= 0) disc(x, A[0], A[1], 6, C.ink);
+    if (q0 !== 0) { const s = Math.sign(q0), l = (22 + 8 * Math.abs(q0)) * Math.min(1.4, U / 300); sageataF(x, K[0], K[1], K[0] + s * (12 + l), K[1], "#ffd166", 4.5); textF(x, "F", K[0] + s * (20 + l), K[1] - 8, "#ffd166", "center", "italic 700 17px 'Times New Roman', serif"); }
+    bila41(x, K[0], K[1], 13, q0);
+    if (u >= 0) { const Lp = q0 * 1e-9 * (phi(A[0]) - phi(K[0])); textF(x, "L = " + TR(Math.abs(Lp) < 1e-12 ? "0 J" : sci(Lp) + " J"), 320, 292, "#7ee787", "center", "800 16px Inter, system-ui, sans-serif"); }
     text(x, "A", A[0] - 18, A[1] - 14, C.ink, "center", "700 15px Inter, sans-serif"); text(x, "B", B[0] + 14, B[1] - 12, C.ink, "center", "700 15px Inter, sans-serif");
-    text(x, "φ = " + Math.round(phi(XL)) + " V", XL - 6, YT - 10, "#ff9b8f", "left", "700 12px Inter, sans-serif"); text(x, "φ = 0", XR + 6, YT - 10, "#8fc2ff", "right", "700 12px Inter, sans-serif");
+    text(x, "φ = " + TR(Math.round(phi(XL)) + " V"), XL - 6, YT - 10, "#ff9b8f", "left", "700 12px Inter, sans-serif"); text(x, "φ = 0", XR + 6, YT - 10, "#8fc2ff", "right", "700 12px Inter, sans-serif");
     r.pa.textContent = fmt(phi(A[0]), 1) + " V"; r.pb.textContent = fmt(phi(B[0]), 1) + " V"; r.u.textContent = fmt(phi(A[0]) - phi(B[0]), 1) + " V";
     r.l.textContent = L === 0 ? "0 J" : sci(L) + " J";
   });

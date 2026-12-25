@@ -238,23 +238,56 @@ T["4-2"] = {
 T["4-3"] = {
   intro: "Câmpul electric pune în mișcare electronii din fire și accelerează particulele în acceleratoare: el efectuează lucru. Afli de ce depinde acest lucru, ce sunt potențialul și tensiunea electrică și cum se leagă tensiunea de intensitatea câmpului.",
   invata: [
-    { t: "p", h: `Să deplasăm sarcina de probă pozitivă ${q("q0")} în câmpul omogen dintre două plăci, din punctul 1 în punctul 2. Asupra ei acționează forța constantă ${q("F")} = ${q("q0")}${q("E")}, iar lucrul acestei forțe depinde doar de deplasarea ${q("d")} măsurată <b>în lungul liniilor de câmp</b>: ${q("L")} = ${q("q0")}${q("E")}${q("d")}.` },
-    { t: "fig", id: "lucru", cap: "Lucrul câmpului omogen nu depinde de drum.",
+    { t: "fig", id: "foto-linie", foto: "img/t43-linie.webp", alt: "Stâlpi înalți de înaltă tensiune cu fire lungi peste dealuri verzi, la apus", cap: "O linie de înaltă tensiune (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 10, y: 47, t: "Plăcile încărcate", d: "Placa din stânga are sarcină pozitivă, cea din dreapta negativă; între ele câmpul este omogen.", k: ["placi"] },
-        { x: 18, y: 21.8, t: "Vectorul E", d: "Liniile câmpului sunt orientate de la placa pozitivă spre cea negativă.", k: ["e"] },
-        { x: 50, y: 51.7, t: "Două drumuri", d: "Pe drumul drept și pe cel frânt lucrul este același: pe porțiunea perpendiculară pe linii forța nu efectuează lucru.", k: ["drum"] },
-        { x: 54.2, y: 92, t: "Deplasarea d", d: "Este proiecția deplasării pe direcția liniilor de câmp. Ea intră în formula L = q₀Ed.", k: ["d"] },
-        { x: 72.2, y: 15.5, t: "Suprafețele cu același potențial", d: "Toate punctele aflate pe o dreaptă perpendiculară pe linii au același potențial.", k: ["ech"] }
+        { x: 41.7, y: 37.7, t: "Firele", d: "Tensiunea dintre ele și pământ ajunge la sute de mii de volți.", k: ["cab"] },
+        { x: 24.6, y: 24.5, t: "Izolatorii", d: "Sunt lanțuri de discuri din sticlă sau ceramică. Ei țin firele departe de stâlpul metalic.", k: ["izo"] },
+        { x: 32.4, y: 7.9, t: "Stâlpul", d: "Este legat la pământ, deci are potențialul Pământului, luat de obicei egal cu zero.", k: ["st"] },
+        { x: 44.6, y: 91.3, t: "Pământul", d: "Lângă un fir căzut potențialul se schimbă de la un punct la altul, iar între picioarele unui om poate apărea o tensiune periculoasă. Nu te apropia și sună la 112.", k: ["sol"] }
+      ] },
+    { t: "p", h: `Să deplasăm sarcina de probă pozitivă ${q("q0")} în câmpul omogen dintre două plăci, din punctul 1 în punctul 2. Asupra ei acționează forța constantă ${q("F")} = ${q("q0")}${q("E")}, iar lucrul acestei forțe depinde doar de deplasarea ${q("d")} măsurată <b>în lungul liniilor de câmp</b>: ${q("L")} = ${q("q0")}${q("E")}${q("d")}.` },
+    { t: "fig", id: "foto-lucru", foto: "img/t41-fond.webp", alt: "Câmp omogen între două plăci; sarcina ajunge din punctul 1 în punctul 2 pe drumul drept sau pe cel frânt", cap: "Lucrul câmpului omogen nu depinde de drum. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 3.7, y: 46.3, t: "Plăcile încărcate", d: "Placa din stânga are sarcină pozitivă, cea din dreapta negativă; între ele câmpul este omogen.", k: ["placi"] },
+        { x: 22.3, y: 26.5, t: "Vectorul E", d: "Liniile câmpului sunt orientate de la placa pozitivă spre cea negativă.", k: ["e"] },
+        { x: 46.1, y: 43.7, t: "Două drumuri", d: "Pe drumul drept și pe cel frânt lucrul este același: pe porțiunea perpendiculară pe linii forța nu efectuează lucru.", k: ["drum"] },
+        { x: 58.0, y: 88.9, t: "Deplasarea d", d: "Este proiecția deplasării pe direcția liniilor de câmp. Ea intră în formula L = q₀Ed.", k: ["d"] },
+        { x: 76.6, y: 14.6, t: "Suprafețele cu același potențial", d: "Toate punctele aflate pe o dreaptă perpendiculară pe linii au același potențial.", k: ["ech"] }
       ] },
     { t: "def", titlu: "Câmpul potențial", h: `<p>Lucrul forțelor câmpului electrostatic <b>nu depinde de forma traiectoriei</b>, ci doar de poziția punctului inițial și a celui final. Pe orice traiectorie închisă lucrul este <b>nul</b>. Un câmp cu această proprietate se numește <b>potențial</b> (conservativ), ca și câmpul gravitațional.</p>` },
+    { t: "fig", id: "foto-munte", foto: "img/t43-munte.webp", alt: "Un munte cu două poteci din vale spre vârf: una abruptă și alta în serpentine", cap: "Lucrul forței de greutate nu depinde nici el de drum (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 41.7, y: 55.6, t: "Drumul abrupt", d: "Este scurt, dar greu de urcat.", k: ["dr"] },
+        { x: 69.9, y: 58.2, t: "Serpentinele", d: "Drumul este mult mai lung, dar lucrul forței de greutate este același.", k: ["oc"] },
+        { x: 22.3, y: 39.7, t: "Diferența de înălțime", d: "Lucrul depinde doar de ea: L = −mgh la urcare. În câmpul electric același rol îl are diferența de potențial.", k: ["h"] }
+      ] },
     { t: "p", h: `Într-un câmp potențial sarcina are <b>energie potențială</b> ${q("Wp")}, iar lucrul câmpului este egal cu micșorarea ei: ${q("L")} = ${sb("W", "p1")} − ${sb("W", "p2")}. Energia potențială este proporțională cu ${q("q0")}, de aceea raportul ${q("Wp")}/${q("q0")} caracterizează doar câmpul din punctul dat.` },
     { t: "def", titlu: "Potențialul și tensiunea", h: `<p><b>Potențialul</b> ${q("phi")} al câmpului într-un punct este mărimea fizică scalară egală cu raportul dintre energia potențială a sarcinii de probă în acel punct și această sarcină. Unitatea în SI este <b>voltul</b>: 1&nbsp;V = 1&nbsp;J/C.</p><p><b>Tensiunea electrică</b> (diferența de potențial) dintre două puncte: ${q("U")} = ${q("phi1")} − ${q("phi2")}. Ea este egală cu lucrul câmpului la deplasarea unei sarcini de 1&nbsp;C între aceste puncte.</p>` },
+    { t: "ist", img: "img/savant-volta.webp", sursa: "Portret de un autor necunoscut", titlu: "Alessandro Volta (1745–1827)", h: "Fizician italian, profesor la Pavia. În 1800 a construit prima sursă de curent continuu: o coloană din discuri de zinc și de cupru sau argint, despărțite de carton înmuiat în apă sărată. În cinstea lui unitatea tensiunii electrice se numește <b>volt</b>." },
+    { t: "fig", id: "foto-baterii", foto: "img/t43-baterii.webp", alt: "O baterie cilindrică, o baterie dreptunghiulară și un acumulator auto pe o masă de lemn", cap: "Tensiunea dintre bornele câtorva surse (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 17.0, y: 45.0, t: "Bateria de 1,5&nbsp;V", d: "Când trece prin circuit o sarcină de 1&nbsp;C, câmpul electric efectuează un lucru de 1,5&nbsp;J.", k: ["a"] },
+        { x: 32.4, y: 38.4, t: "Bateria de 9&nbsp;V", d: "Este formată din 6 elemente de câte 1,5&nbsp;V legate în serie. Pentru 1&nbsp;C lucrul este de 9&nbsp;J.", k: ["b"] },
+        { x: 67.0, y: 39.7, t: "Acumulatorul auto", d: "Are circa 12&nbsp;V: 6 elemente de câte 2&nbsp;V. Este mult mai mare decât bateria de 9&nbsp;V pentru că poate da mult mai multă sarcină.", k: ["c"] }
+      ] },
     { t: "fbox", titlu: "potențialului", f: `${q("phi")} = ${fr(q("Wp"), q("q0"))}`, q: ["phi", "Wp", "q0"], forme: { Wp: `${q("Wp")} = ${q("q0")} · ${q("phi")}` }, nota: "Valoarea potențialului depinde de alegerea punctului de referință (de potențial nul): de obicei Pământul sau un punct foarte îndepărtat." },
     { t: "fbox", titlu: "lucrului câmpului", f: `${q("L")} = ${q("q0")}(${q("phi1")} − ${q("phi2")}) = ${q("q0")} · ${q("U")}`, q: ["L", "q0", "phi1", "phi2", "U"], forme: { U: `${q("U")} = ${fr(q("L"), q("q0"))}` }, nota: `Unitatea de energie din fizica atomică, electronvoltul: 1&nbsp;eV = ${s("1,6", -19, "J")}, lucrul câmpului la deplasarea electronului între puncte cu tensiunea de 1&nbsp;V.` },
+    { t: "fig", id: "foto-accelerator", foto: "img/t43-accelerator.webp", alt: "Un tunel lung cu un șir de cavități de cupru lucios, țevi și cabluri", cap: "Câmpul electric accelerează particulele: accelerator liniar (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 71.4, y: 59.5, t: "Cavitatea de cupru", d: "În ea există un câmp electric variabil. Particula primește energie la fiecare trecere.", k: ["cav"] },
+        { x: 96.7, y: 66.1, t: "Tubul", d: "În interior este vid, ca particulele să nu se ciocnească cu moleculele aerului.", k: ["tub"] },
+        { x: 35.7, y: 43.7, t: "Șirul de cavități", d: "Un electron accelerat la tensiunea de 1&nbsp;V primește energia de 1&nbsp;eV. După multe cavități energia ajunge la miliarde de electronvolți.", k: ["sir"] }
+      ] },
     { t: "p", h: `Comparând ${q("L")} = ${q("q0")}${q("E")}${q("d")} cu ${q("L")} = ${q("q0")}${q("U")}, obținem legătura dintre intensitatea câmpului omogen și tensiune. De aici vine și unitatea V/m a intensității. Vectorul ${q("E")} este orientat în sensul <b>micșorării</b> potențialului.` },
     { t: "fbox", titlu: "legăturii dintre E și U (câmp omogen)", f: `${q("E")} = ${fr(q("U"), q("d"))}`, q: ["E", "U", "d"], forme: { U: `${q("U")} = ${q("E")} · ${q("d")}`, d: `${q("d")} = ${fr(q("U"), q("E"))}` } },
     { t: "sim", nume: "potential" },
+    { t: "fig", id: "foto-voltmetru", foto: "img/t43-voltmetru.webp", alt: "Un multimetru digital cu două sonde, roșie și neagră, atinse de capetele unei baterii", cap: "Voltmetrul măsoară diferența de potențial dintre două puncte (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 51.3, y: 13.0, t: "Ecranul", d: "Arată tensiunea dintre punctele atinse de sonde: φ₁ − φ₂.", k: ["ecr"] },
+        { x: 63.2, y: 43.7, t: "Sonda roșie", d: "Atinge borna pozitivă, care are potențialul mai mare.", k: ["ro"] },
+        { x: 84.1, y: 66.1, t: "Sonda neagră", d: "Atinge borna negativă, care are potențialul mai mic. Dacă schimbăm sondele între ele, pe ecran apare semnul minus.", k: ["ne"] },
+        { x: 56.5, y: 80.7, t: "Bateria", d: "Voltmetrul se leagă în paralel cu ea, direct la cele două borne.", k: ["bat"] }
+      ] },
     { t: "stop", q: "Între două plăci paralele, aflate la 5&nbsp;cm una de alta, tensiunea este de 100&nbsp;V. Care este intensitatea câmpului dintre ele?",
       opt: ["20&nbsp;V/m", "500&nbsp;V/m", "2000&nbsp;V/m", "5000&nbsp;V/m"], c: 2,
       ex: "E = U/d = 100&nbsp;V / 0,05&nbsp;m = 2000&nbsp;V/m.", indiciu: "Transformă centimetrii în metri." },
@@ -263,6 +296,12 @@ T["4-3"] = {
     { t: "exemplu", enunt: "Sarcina de 2&nbsp;μC se deplasează în câmpul unei sarcini punctiforme de 10&nbsp;μC, din punctul aflat la 3&nbsp;cm de ea în punctul aflat la 9&nbsp;cm (în aer). Ce lucru efectuează câmpul?",
       seDa: [`${q("Q")} = 10&nbsp;μC`, `${q("q0")} = 2&nbsp;μC`, `${sb("r", "1")} = 3&nbsp;cm; ${sb("r", "2")} = 9&nbsp;cm`], si: [`${q("Q")} = ${s("1", -5, "C")}; ${q("q0")} = ${s("2", -6, "C")}`, `${sb("r", "1")} = 0,03&nbsp;m; ${sb("r", "2")} = 0,09&nbsp;m`],
       pasi: [`${q("phi1")} = ${q("kc")}${fr(q("Q"), sb("r", "1"))} = 9${p10(9)} × ${fr(`10<sup>−5</sup>`, "0,03")}&nbsp;V = ${s("3", 6, "V")}`, `${q("phi2")} = 9${p10(9)} × ${fr(`10<sup>−5</sup>`, "0,09")}&nbsp;V = ${s("1", 6, "V")}`, `${q("L")} = ${q("q0")}(${q("phi1")} − ${q("phi2")}) = 2${p10(-6)} × 2${p10(6)}&nbsp;J = 4&nbsp;J`], r: `${q("L")} = 4&nbsp;J: câmpul respinge sarcina și efectuează lucru pozitiv` },
+    { t: "fig", id: "foto-pasari", foto: "img/t43-pasari.webp", alt: "Trei vrăbii stau una lângă alta pe un singur fir gros", cap: "Păsările pe fir: toate punctele atinse au aproape același potențial (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 36.2, y: 58.2, t: "Picioarele", d: "Sunt foarte aproape unul de altul, pe același fir. Tensiunea dintre ele este aproape zero, deci prin corp nu trece curent.", k: ["pic"] },
+        { x: 84.1, y: 74.1, t: "Firul", d: "Este un conductor foarte bun, de aceea pe câțiva centimetri potențialul lui aproape că nu se schimbă.", k: ["fir"] },
+        { x: 52.1, y: 14.6, t: "Pericolul", d: "Dacă pasărea atinge în același timp două fire sau firul și stâlpul, tensiunea este foarte mare și curentul o omoară.", k: ["per"] }
+      ] },
     { t: "ext", titlu: "Pentru curioși", h: "Pasărea care stă pe un fir de înaltă tensiune nu pățește nimic: toate punctele corpului ei au practic același potențial, deci tensiunea dintre picioare este aproape nulă și prin corp nu trece curent. Pericolul apare când corpul atinge simultan două puncte cu potențiale diferite, de exemplu firul și pământul." },
     { t: "ret", titlu: "Reține", h: `<p>Câmpul electrostatic este potențial: lucrul nu depinde de drum. ${q("phi")} = ${fr(q("Wp"), q("q0"))}, în volți; ${q("U")} = ${q("phi1")} − ${q("phi2")}; ${q("L")} = ${q("q0")}${q("U")}.</p><p>Câmp omogen: ${q("E")} = ${fr(q("U"), q("d"))}. Sarcina punctiformă: ${q("phi")} = ${q("kc")}${fr(q("Q"), `${q("epsr")}${q("r")}`)}; potențialele se adună algebric.</p>` },
     { t: "marimi", lista: ["L", "q0", "E", "d", "Wp", "phi", "phi1", "phi2", "U", "Q", "r"] },

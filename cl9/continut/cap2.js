@@ -543,7 +543,8 @@ T["2-6"] = {
   intro: "Un ac magnetic se rotește lângă un conductor parcurs de curent, iar două conductoare paralele cu curent se atrag sau se resping. Afli cum arată câmpul magnetic al curentului, de ce depinde inducția lui și cum interacționează conductoarele.",
   invata: [
     { t: "p", h: "Din clasele a VI-a și a VIII-a știi că în jurul magneților există un câmp magnetic. Ca și celelalte câmpuri, el se reprezintă prin linii de câmp, a căror formă se află cu ajutorul acului magnetic. Sensul liniilor coincide cu sensul în care arată polul nord al acului. În exteriorul unui magnet liniile ies din polul nord și intră în polul sud." },
-    { t: "ist", titlu: "Hans Christian Ørsted (1777–1851) și André-Marie Ampère (1775–1836)", h: "În 1820 Ørsted a observat că acul magnetic se rotește lângă un conductor parcurs de curent: curentul electric creează câmp magnetic. În același an Ampère a arătat că interacțiunile magnetice sunt de fapt interacțiuni ale curenților electrici." },
+    { t: "ist", img: "img/savant-oersted.webp", sursa: "După un portret de C. W. Eckersberg, 1822", titlu: "Hans Christian Ørsted (1777–1851)", h: "Fizician danez. În 1820 a observat că acul magnetic se rotește lângă un conductor parcurs de curent: curentul electric creează câmp magnetic." },
+    { t: "ist", img: "img/savant-ampere.webp", sursa: "Portret în ulei, circa 1807", titlu: "André-Marie Ampère (1775–1836)", h: "Fizician și matematician francez. În același an, 1820, a arătat că interacțiunile magnetice sunt de fapt interacțiuni ale curenților electrici. Unitatea intensității curentului îi poartă numele." },
     { t: "fig", id: "foto-oersted", foto: "img/t26-oersted.webp", alt: "O busolă sub un fir de cupru întins, o baterie și un întrerupător", cap: "Experimentul lui Ørsted: acul magnetic se rotește sub conductorul parcurs de curent. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
         { x: 87.1, y: 46.3, t: "Conductorul cu curentul I", d: "Întrerupătorul este închis și prin conductor trece curent, aici de la stânga la dreapta.", k: ["cur"] },
@@ -557,6 +558,12 @@ T["2-6"] = {
         { x: 41.7, y: 24.3, t: "Regula burghiului (a mâinii drepte)", d: "Dacă burghiul înaintează în sensul curentului, sensul rotirii mânerului arată sensul liniilor. La fel, dacă cuprinzi conductorul cu mâna dreaptă cu degetul mare în sensul curentului, celelalte degete arată sensul liniilor.", k: ["reg"] },
         { x: 71.4, y: 52.9, t: "Liniile câmpului", d: "Sunt cercuri concentrice, aflate în plane perpendiculare pe conductor, cu centrul pe conductor. Privite de sus, pentru curentul orientat în sus, ele au sensul invers acelor de ceasornic.", k: ["lin"] },
         { x: 29.8, y: 39.7, t: "Pilitura de fier", d: "În câmp, firicelele se magnetizează și se așază de-a lungul liniilor. Ele arată forma liniilor, dar nu și sensul lor.", k: ["gr"] }
+      ] },
+    { t: "fig", id: "foto-mana", foto: "img/t26-mana.webp", alt: "O mână dreaptă cuprinde o bară verticală de cupru, cu degetul mare în sus", cap: "Regula mâinii drepte pentru un conductor parcurs de curent. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 56.5, y: 23.8, t: `Degetul mare: curentul`, d: "Se întinde de-a lungul conductorului, în sensul curentului. Aici curentul urcă.", k: ["cur"] },
+        { x: 29.8, y: 74.1, t: `Celelalte degete: câmpul`, d: "Cele patru degete cuprind conductorul și arată sensul liniilor câmpului magnetic. În fața conductorului, câmpul este orientat spre dreapta.", k: ["deg"] },
+        { x: 41.7, y: 8.7, t: `Verifică singur`, d: "Ia un creion în mâna dreaptă și îndreaptă degetul mare în jos: și sensul liniilor se schimbă.", k: ["maner"] }
       ] },
     { t: "def", titlu: "Câmpul magnetic al curentului", h: "<p>Liniile câmpului magnetic al unui conductor rectiliniu sunt <b>cercuri concentrice</b> cu centrul pe conductor. Sensul lor se află cu <b>regula mâinii drepte</b> (sau a burghiului): degetul mare întins arată sensul curentului, iar celelalte degete, care cuprind conductorul, arată sensul liniilor câmpului magnetic.</p>" },
     { t: "sim", nume: "campB" },
@@ -650,34 +657,54 @@ T["2-7"] = {
     { t: "fbox", titlu: "forței lorentziene", f: `${q("FL")} = ${q("q")} · ${q("v")} · ${q("B")}`, q: ["FL", "q", "v", "B"],
       forme: { v: `${q("v")} = ${fr(q("FL"), `${q("q")} · ${q("B")}`)}`, B: `${q("B")} = ${fr(q("FL"), `${q("q")} · ${q("v")}`)}` },
       nota: "Formula este valabilă când viteza este perpendiculară pe liniile câmpului magnetic." },
-    { t: "fig", id: "manaStanga", cap: "Regula mâinii stângi pentru forța lorentziană.",
+    { t: "fig", id: "foto-palma", foto: "img/t27-mana.webp", alt: "Palma mâinii stângi, cu degetele întinse spre dreapta și degetul mare în sus", cap: "Regula mâinii stângi pentru forța lorentziană. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 13, y: 30, t: `Liniile câmpului ${q("B")}`, d: "Câmpul este orientat spre interiorul desenului (semnul ×). Liniile intră în palma mâinii stângi.", k: ["B"] },
-        { x: 64, y: 58, t: "Palma mâinii stângi", d: "Se așază astfel încât liniile câmpului să intre în palmă.", k: ["mana"] },
-        { x: 82, y: 88, t: `Viteza ${q("v")}`, d: "Cele patru degete întinse arată sensul vitezei sarcinii pozitive. Pentru electron degetele se îndreaptă opus vitezei.", k: ["v"] },
-        { x: 50, y: 25, t: `Forța ${q("FL")}`, d: "Degetul mare, îndepărtat la 90°, arată sensul forței lorentziene.", k: ["F"] }
+        { x: 22.3, y: 43.7, t: `Liniile câmpului ${q("B")}`, d: "Câmpul este orientat spre interiorul desenului (semnul ×). Liniile intră în palma mâinii stângi.", k: ["B"] },
+        { x: 64.0, y: 79.4, t: `Palma mâinii stângi`, d: "Se așază astfel încât liniile câmpului să intre în palmă.", k: ["mana"] },
+        { x: 88.5, y: 52.9, t: `Viteza ${q("v")}`, d: "Cele patru degete întinse arată sensul vitezei sarcinii pozitive. Pentru electron degetele se îndreaptă opus vitezei.", k: ["v"] },
+        { x: 55.1, y: 25.1, t: `Forța ${q("FL")}`, d: "Degetul mare, îndepărtat la 90°, arată sensul forței lorentziene.", k: ["F"] }
       ] },
     { t: "def", titlu: "Regula mâinii stângi", h: "<p>Palma mâinii stângi se așază astfel încât liniile câmpului magnetic să intre în ea, iar cele patru degete întinse să arate sensul mișcării <b>sarcinii pozitive</b>. Atunci degetul mare, îndepărtat la 90°, arată sensul forței lorentziene.</p><p>Pentru o sarcină <b>negativă</b> (electron), cele patru degete se îndreaptă <b>opus</b> vitezei.</p>" },
-    { t: "fig", id: "lorentzCerc", cap: "Un proton intră într-un câmp magnetic uniform, descrie un semicerc și iese din câmp.",
+    { t: "fig", id: "foto-proton", foto: "img/t27-proton.webp", alt: "Polul rotund al unui electromagnet, văzut de sus, cu traiectoria în semicerc a unui proton", cap: "Un proton intră într-un câmp magnetic uniform, descrie un semicerc și iese din câmp. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 91.7, y: 89.7, t: "Câmpul magnetic uniform", d: "Liniile câmpului intră în desen (semnul ×).", k: ["camp"] },
-        { x: 22.2, y: 75.2, t: "Traiectoria", d: "Până la câmp protonul se mișcă rectiliniu. În câmp descrie un arc de cerc (aici un semicerc), apoi iese din câmp și se mișcă din nou rectiliniu, în sens opus.", k: ["traj"] },
-        { x: 55.6, y: 82.8, t: "Viteza", d: "Viteza este tangentă la traiectorie. Modulul ei nu se schimbă, se schimbă doar direcția.", k: ["v"] },
-        { x: 44.2, y: 65.5, t: "Forța lorentziană", d: "Este mereu perpendiculară pe viteză și orientată spre centrul cercului. Verifică sensul cu regula mâinii stângi.", k: ["F"] }
+        { x: 68.8, y: 74.1, t: `Câmpul magnetic uniform`, d: "Este creat între polii unui electromagnet. Se vede numai polul de jos. Liniile câmpului intră în desen (semnul ×).", k: ["camp"] },
+        { x: 18.6, y: 24.9, t: `Traiectoria`, d: "Până la câmp protonul se mișcă rectiliniu. În câmp descrie un arc de cerc (aici un semicerc), apoi iese din câmp și se mișcă din nou rectiliniu, în sens opus.", k: ["traj"] },
+        { x: 56.5, y: 26, t: `Viteza`, d: "Viteza este tangentă la traiectorie. Modulul ei nu se schimbă, se schimbă doar direcția.", k: ["v"] },
+        { x: 24.2, y: 64.5, t: `Forța lorentziană`, d: "Este mereu perpendiculară pe viteză și orientată spre centrul cercului. Verifică sensul cu regula mâinii stângi.", k: ["F"] }
       ] },
     { t: "p", h: "Forța lorentziană este mereu perpendiculară pe viteză. De aceea ea nu mărește și nu micșorează viteza particulei, ci doar îi schimbă direcția: într-un câmp magnetic uniform, particula care intră perpendicular pe linii se mișcă pe un cerc. În câmpul electric, dimpotrivă, forța poate mări sau micșora viteza particulei." },
+    { t: "fig", id: "foto-fascicul", foto: "img/t27-fascicul.webp", alt: "Un balon de sticlă între două bobine mari; în balon, un cerc luminos de electroni văzut aproape din profil", cap: "Un fascicul de electroni se mișcă pe un cerc în câmpul magnetic a două bobine. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 17.1, y: 47.6, t: `Bobinele`, d: "Curentul din cele două bobine creează între ele un câmp magnetic aproape uniform.", k: ["bob"] },
+        { x: 67.7, y: 31.7, t: `Câmpul ${q("B")}`, d: "Este orientat de-a lungul axei bobinelor.", k: ["B"] },
+        { x: 55.1, y: 56.9, t: `Fasciculul de electroni`, d: "Electronii se mișcă pe un cerc aflat într-un plan perpendicular pe câmp; aici cercul se vede aproape din profil. Gazul rarefiat din balon luminează când este lovit de electroni, de aceea vedem traiectoria.", k: ["fas"] },
+        { x: 44.6, y: 78.0, t: `Tunul de electroni`, d: "Un filament încălzit emite electroni, iar un câmp electric îi accelerează. Câmpul magnetic numai le curbează traiectoria.", k: ["tun"] }
+      ] },
     { t: "sim", nume: "lorentz" },
     { t: "stop", q: "Un electron se mișcă spre dreapta într-un câmp magnetic orientat spre interiorul desenului. Încotro este orientată forța lorentziană?",
       opt: ["În sus", "În jos", "Spre dreapta", "Spre stânga"], c: 1,
       ex: "Pentru proton degetul mare ar arăta în sus. Pentru electron cele patru degete se îndreaptă opus vitezei (spre stânga), iar degetul mare arată în jos.",
       indiciu: "Aplică regula mâinii stângi și nu uita că electronul este negativ." },
-    { t: "ist", titlu: "Hendrik Antoon Lorentz (1853–1928)", h: "Fizician olandez, laureat al Premiului Nobel (1902). A creat teoria electronică a substanței și a dedus expresia forței care acționează asupra unei sarcini în mișcare în câmpurile electric și magnetic." },
+    { t: "ist", img: "img/savant-lorentz.webp", sursa: "Fotografie: Fundația Nobel, 1902", titlu: "Hendrik Antoon Lorentz (1853–1928)", h: "Fizician olandez, laureat al Premiului Nobel (1902). A creat teoria electronică a substanței și a dedus expresia forței care acționează asupra unei sarcini în mișcare în câmpurile electric și magnetic." },
     { t: "exemplu", enunt: `Un electron intră cu viteza de ${s("2", 5, "m/s")} perpendicular pe liniile unui câmp magnetic uniform cu inducția de 0,5&nbsp;T. Ce forță acționează asupra lui?`,
       seDa: [`${q("v")} = ${s("2", 5, "m/s")}`, `${q("B")} = 0,5&nbsp;T`, `${q("e")} = ${EL}`], si: ["datele sunt în SI"],
       pasi: [`${q("FL")} = ${q("e")}${q("v")}${q("B")} = 1,6${p10(-19)} × 2${p10(5)} × 0,5&nbsp;N = ${s("1,6", -14, "N")}`], r: `${q("FL")} = ${s("1,6", -14, "N")}` },
     { t: "exemplu", enunt: `Un proton se mișcă cu viteza de ${s("5", 6, "m/s")} perpendicular pe liniile unui câmp magnetic cu inducția de 0,04&nbsp;T. Ce forță acționează asupra lui? Ce intensitate ar trebui să aibă un câmp electric care să acționeze cu aceeași forță?`,
       seDa: [`${q("v")} = ${s("5", 6, "m/s")}`, `${q("B")} = 0,04&nbsp;T`, `${q("e")} = ${EL}`], si: ["datele sunt în SI"],
       pasi: [`${q("FL")} = ${q("e")}${q("v")}${q("B")} = 1,6${p10(-19)} × 5${p10(6)} × 0,04&nbsp;N = ${s("3,2", -14, "N")}`, `${q("e")}${q("E")} = ${q("e")}${q("v")}${q("B")}, deci ${q("E")} = ${q("v")}${q("B")} = 5${p10(6)} × 0,04&nbsp;N/C = ${s("2", 5, "N/C")}`], r: `${q("FL")} = ${s("3,2", -14, "N")}; ${q("E")} = ${s("2", 5, "N/C")}` },
+    { t: "fig", id: "foto-accelerator", foto: "img/t27-accelerator.webp", alt: "Un tunel lung, ușor curbat, cu un șir de magneți cilindrici albaștri", cap: "Tunelul unui accelerator de particule. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 18.6, y: 84.7, t: `Magneții`, d: "Forța lorentziană curbează traiectoria particulelor și le ține pe cerc. Cu cât particulele sunt mai rapide, cu atât câmpul trebuie să fie mai puternic.", k: ["mag"] },
+        { x: 46.1, y: 55.6, t: `Fasciculul de particule`, d: "Se mișcă într-un tub vidat aflat în interiorul magneților. Energia particulelor este mărită de câmpul electric, nu de cel magnetic.", k: ["fas"] },
+        { x: 74.4, y: 74.1, t: `Tunelul`, d: "Cel mai mare accelerator, LHC de la CERN, are un tunel circular cu lungimea de aproximativ 27 km.", k: ["tun"] }
+      ] },
+    { t: "fig", id: "foto-tub", foto: "img/t27-tub.webp", alt: "Un tub catodic scos din televizor, cu gât îngust, bobine de cupru și ecran lat", cap: "Tubul catodic al unui televizor vechi: câmpul magnetic abate fasciculul de electroni. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 27.2, y: 62.2, t: `Tunul de electroni`, d: "Un catod încălzit emite electroni, pe care câmpul electric îi accelerează spre ecran.", k: ["tun"] },
+        { x: 40.2, y: 29.1, t: `Bobinele de deviație`, d: "Creează un câmp magnetic perpendicular pe fascicul. Forța lorentziană abate electronii.", k: ["bob"] },
+        { x: 59.5, y: 43.7, t: `Fasciculul de electroni`, d: "Fără câmp ar merge drept (linia întreruptă). După ce trece prin câmpul bobinelor, merge drept în altă direcție.", k: ["fas"] },
+        { x: 78.1, y: 39.7, t: `Ecranul`, d: "Luminează în punctul lovit de electroni. Curentul din bobine se schimbă repede, iar fasciculul desenează imaginea linie cu linie.", k: ["ecr"] }
+      ] },
     { t: "ext", titlu: "Pentru curioși", h: "Forța lorentziană este folosită în acceleratoarele de particule, unde magneți puternici țin particulele pe traiectorii circulare, în spectrografele care separă atomii după masă și în vechile televizoare cu tub catodic, unde un câmp magnetic abătea fasciculul de electroni pe ecran. Ea explică și aurorele polare, despre care afli în tema următoare." },
     { t: "ret", titlu: "Reține", h: `<p>Câmpul electric acționează asupra sarcinilor în repaus și în mișcare: ${q("F")} = ${q("q")}${q("E")}, forța nu depinde de viteză. Câmpul magnetic acționează doar asupra sarcinilor în mișcare: ${q("FL")} = ${q("q")}${q("v")}${q("B")}, forța depinde de modulul și de direcția vitezei.</p><p>Sensul forței lorentziene se află cu regula mâinii stângi. Ea este perpendiculară pe viteză și schimbă doar direcția mișcării.</p>` },
     { t: "marimi", lista: ["FL", "F", "q", "e", "v", "B", "E"] },

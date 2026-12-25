@@ -74,6 +74,7 @@ function tragere(P, fn) {
 }
 /* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
 const FOTO = {
+  polMagnet: "img/s-pol-magnet.webp", masaNeagra: "img/s-masa-neagra.webp",
   busola: "img/s-busola.webp", ramaLemn: "img/s-rama-lemn.webp",
   spatiu: "img/t21-spatiu.webp", masa: "img/s-masa.webp", elevB: "img/s-elev-b.webp", elevF: "img/s-elev-f.webp",
   plumb: "img/s-plumb.webp", pamant: "img/s-pamant.webp", luna: "img/s-luna.webp", soare: "img/s-soare.webp", sferaR: "img/s-sfera-r.webp", sferaA: "img/s-sfera-a.webp", sferaM: "img/s-sfera-m.webp", etalon: "img/s-etalon.webp", stativ: "img/t11-stativ.webp", bilaOtel: "img/s-bila-otel.webp",
@@ -624,6 +625,7 @@ S.conductoare = (el) => {
 
 /* ---------- 2.7 Particula încărcată în câmp magnetic sau electric ---------- */
 S.lorentz = (el) => {
+  ["polMagnet", "masaNeagra", "sferaR", "sferaA"].forEach(foto);
   const C = culori(), box = cutie(el, "Simulare: particula încărcată în câmp magnetic și în câmp electric");
   indemn(box, "Alege câmpul și particula, apoi lansează particula și urmărește forța care o deviază.");
   const P = panza(box, 640, 320, "O particulă încărcată intră într-un câmp și își schimbă direcția mișcării");
@@ -642,9 +644,14 @@ S.lorentz = (el) => {
     const mag = g("m").value === "b", q = +g("p").value, v = +g("v").value, B = +g("B").value, E = +g("E").value;
     ctl.querySelector('[data-v="v"]').textContent = v; ctl.querySelector('[data-v="B"]').textContent = fx(B, 2); ctl.querySelector('[data-v="E"]').textContent = E;
     const F = mag ? QE * v * 1e6 * B : QE * E * 1e4;
-    const x = P.x; x.clearRect(0, 0, 640, 320);
-    if (mag) { x.fillStyle = "rgba(126,224,245,.06)"; x.fillRect(150, 10, 480, 300); for (let i = 170; i < 630; i += 38) for (let j = 30; j < 310; j += 38) text(x, "×", i, j + 5, "rgba(190,210,255,.45)", "center", "700 15px Inter, sans-serif"); text(x, "B", 160, 26, C.sky, "left", "italic 700 16px 'Times New Roman', serif"); }
-    else { cutieR(x, 180, 40, 360, 10, 3, "#c7362b", null); cutieR(x, 180, 270, 360, 10, 3, "#1f5fbf", null); for (let i = 0; i < 12; i++) { text(x, "+", 195 + i * 30, 36, "#ff9b8f", "center", "900 13px Inter, sans-serif"); text(x, "−", 195 + i * 30, 298, "#8fc2ff", "center", "900 13px Inter, sans-serif"); } for (let i = 0; i < 9; i++) sageata(x, 205 + i * 40, 70, 205 + i * 40, 98, "rgba(126,224,245,.5)", 1.5); text(x, "E", 552, 92, C.sky, "left", "italic 700 16px 'Times New Roman', serif"); }
+    const x = P.x; x.clearRect(0, 0, 640, 320); const fd = foto(mag ? "polMagnet" : "masaNeagra"); if (fd) x.drawImage(fd, 0, 0, 640, 320);
+    const it = (s, X, Y, c, m = 18) => textF(x, s, X, Y, c, "left", `italic 700 ${m}px 'Times New Roman', serif`);
+    if (mag) { for (let i = 170; i < 600; i += 38) for (let j = 32; j < 310; j += 38) text(x, "×", i, j + 5, "rgba(150,205,255,.8)", "center", "700 17px Inter, sans-serif"); it("B", 608, 302, "#8fd3ff"); }
+    else {
+      const placa = (y, c, s) => { const g = x.createLinearGradient(0, y, 0, y + 16); c.forEach((k, i) => g.addColorStop(i / 2, k)); cutieR(x, 176, y, 368, 16, 3, g, null); for (let i = 0; i < 12; i++) text(x, s, 195 + i * 30, y + 13, "#fff", "center", "900 15px Inter, sans-serif"); };
+      for (let i = 0; i < 9; i++) { const X = 200 + i * 40; linie(x, X, 50, X, 270, "rgba(90,209,239,.6)", 1.6); x.fillStyle = "#5ad1ef"; x.beginPath(); x.moveTo(X, 108); x.lineTo(X - 5, 95); x.lineTo(X, 98); x.lineTo(X + 5, 95); x.fill(); }
+      placa(34, ["#ff9b8f", "#d8372a", "#8c1d14"], "+"); placa(270, ["#9cc6ff", "#2460c4", "#123a80"], "−"); it("E", 552, 104, "#8fd3ff");
+    }
     // mișcarea
     const dtt = Math.min(dt, 0.03), sp = SP * (0.6 + v * 0.16);
     let fx2 = 0, fy2 = 0;
@@ -655,19 +662,22 @@ S.lorentz = (el) => {
         const vx = pt.vx * c - pt.vy * s, vy = pt.vx * s + pt.vy * c; pt.vx = vx; pt.vy = vy;
         fx2 = q > 0 ? pt.vy : -pt.vy; fy2 = q > 0 ? -pt.vx : pt.vx;     // perpendiculară pe viteză, spre centrul cercului
       } else if (inCamp) {
-        const acc = E * (q > 0 ? 0.35 : -0.9) / sp; pt.vy += acc * dtt * 6; const m = Math.hypot(pt.vx, pt.vy); pt.vx /= m; pt.vy /= m; fx2 = 0; fy2 = q > 0 ? 1 : -1;
+        const acc = E * (q > 0 ? 0.35 : -0.9) / sp; pt.vy += acc * dtt * 14; const m = Math.hypot(pt.vx, pt.vy); pt.vx /= m; pt.vy /= m; fx2 = 0; fy2 = q > 0 ? 1 : -1;
       }
       pt.x += pt.vx * sp * dtt; pt.y += pt.vy * sp * dtt; pt.urma.push([pt.x, pt.y]); if (pt.urma.length > 900) pt.urma.shift();
+      if (!mag && pt.x > 176 && pt.x < 544 && (pt.y < 63 || pt.y > 257)) pt.gata = 2;      // particula a atins placa
       if (pt.x > 660 || pt.x < -20 || pt.y < -20 || pt.y > 340 || pt.urma.length > 880) pt.gata = 1;
     }
-    x.strokeStyle = q > 0 ? "rgba(255,138,92,.6)" : "rgba(126,224,245,.6)"; x.lineWidth = 2; x.beginPath(); pt.urma.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke();
+    [["rgba(5,14,40,.6)", 6], [q > 0 ? "#ff9b7a" : "#7ee0f5", 3]].forEach(([c, w]) => { x.strokeStyle = c; x.lineWidth = w; x.lineJoin = "round"; x.beginPath(); pt.urma.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke(); });
     if (!pt.gata) {
-      sageata(x, pt.x, pt.y, pt.x + pt.vx * 46, pt.y + pt.vy * 46, C.sky, 3);
-      if (fx2 || fy2) { const m = Math.hypot(fx2, fy2); sageata(x, pt.x, pt.y, pt.x + fx2 / m * 40, pt.y + fy2 / m * 40, "#ffd166", 3); }
-      sarcina(x, pt.x, pt.y, q, 8);
+      sageata(x, pt.x, pt.y, pt.x + pt.vx * 46, pt.y + pt.vy * 46, "#5ad1ef", 4); it("v", pt.x + pt.vx * 60 - 5, pt.y + pt.vy * 60 + 6, "#5ad1ef");
+      if (fx2 || fy2) { const m = Math.hypot(fx2, fy2); sageata(x, pt.x, pt.y, pt.x + fx2 / m * 40, pt.y + fy2 / m * 40, "#ffd166", 4); it("F", pt.x + fx2 / m * 54 - 5, pt.y + fy2 / m * 54 + 6, "#ffd166"); }
     }
-    text(x, "v", 20, 300, C.sky, "left", "italic 700 15px 'Times New Roman', serif"); text(x, "viteza", 32, 300, C.sky, "left", "600 12px Inter, sans-serif");
-    text(x, "F", 92, 300, "#ffd166", "left", "italic 700 15px 'Times New Roman', serif"); text(x, "forța", 104, 300, "#ffd166", "left", "600 12px Inter, sans-serif");
+    if (pt.gata !== 1) {
+      const im = foto(q > 0 ? "sferaR" : "sferaA"), R = 13; if (im) x.drawImage(im, pt.x - R, pt.y - R, 2 * R, 2 * R); else disc(x, pt.x, pt.y, R, q > 0 ? "#d22" : "#25c"); text(x, q > 0 ? "+" : "−", pt.x, pt.y + 5.5, "#fff", "center", "900 16px Inter, sans-serif");
+    }
+    it("v", 14, 282, "#5ad1ef"); textF(x, "viteza", 30, 282, "#5ad1ef"); it("F", 12, 306, "#ffd166"); textF(x, "forța", 30, 306, "#ffd166");
+    if (q < 0) textF(x, "electron: altă scară", 12, 24, "#fff", "left", "600 12px Inter, sans-serif");
     r.q.textContent = (q > 0 ? "+" : "−") + "1,6·10⁻¹⁹ C".replace(",", ZEC); r.v.textContent = v + "·10⁶ m/s";
     r.c.textContent = mag ? "B = " + fx(B, 2) + " T" : "E = " + E + "·10⁴ N/C"; r.F.textContent = sci(F) + " N";
   });

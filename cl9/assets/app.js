@@ -104,7 +104,7 @@ const primaTema = () => (toateTemele()[0] || { id: "" });
 /* Fotografiile temelor: pe cartonașe, pe casetele capitolelor și în antetul temei.
    Tema fără fotografie păstrează schița animată. f = formula de pe cartonaș */
 const ILU = {
-  "2-6": { s: "img/u-2-6.webp", f: "<i>F</i> = <i>B</i> · <i>I</i> · <i>l</i>" }, "2-5": { s: "img/u-2-5.webp", f: "<i>E</i> = <i>F</i> : <i>q</i>" }, "2-4": { s: "img/u-2-4.webp", f: "<i>F</i> = <i>k</i> · |<i>q</i><sub>1</sub>| · |<i>q</i><sub>2</sub>| : <i>r</i>²" }, "2-3": { s: "img/u-2-3.webp", f: "<i>Γ</i> = <i>F</i> : <i>m</i>" }, "2-2": { s: "img/u-2-2.webp" }, "2-1": { s: "img/u-2-1.webp", f: "<i>F</i> = <i>γ</i> · <i>m</i><sub>1</sub> · <i>m</i><sub>2</sub> : <i>r</i>²" }
+  "2-7": { s: "img/u-2-7.webp", f: "<i>F</i> = <i>qvB</i>" }, "2-6": { s: "img/u-2-6.webp", f: "<i>F</i> = <i>B</i> · <i>I</i> · <i>l</i>" }, "2-5": { s: "img/u-2-5.webp", f: "<i>E</i> = <i>F</i> : <i>q</i>" }, "2-4": { s: "img/u-2-4.webp", f: "<i>F</i> = <i>k</i> · |<i>q</i><sub>1</sub>| · |<i>q</i><sub>2</sub>| : <i>r</i>²" }, "2-3": { s: "img/u-2-3.webp", f: "<i>Γ</i> = <i>F</i> : <i>m</i>" }, "2-2": { s: "img/u-2-2.webp" }, "2-1": { s: "img/u-2-1.webp", f: "<i>F</i> = <i>γ</i> · <i>m</i><sub>1</sub> · <i>m</i><sub>2</sub> : <i>r</i>²" }
 };
 const ILU_REZ = {}, ILU_EV = "";
 const iluPag = (h, tip) => tip === "rezumat" ? ILU_REZ[capPag(h).nr] : tip === "evaluare" ? ILU_EV : "";

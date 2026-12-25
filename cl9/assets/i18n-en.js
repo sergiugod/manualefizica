@@ -831,6 +831,7 @@ I.adauga({
 "petrol":"kerosene",
 "apă":"water",
 "nu există":"none",
+"electron: altă scară":"electron: different scale",
 "atracție":"attraction",
 "respingere":"repulsion",
 "q₁, μC":"q₁, μC",

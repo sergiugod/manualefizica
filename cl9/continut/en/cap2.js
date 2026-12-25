@@ -543,7 +543,8 @@ T["2-6"] = {
   intro: "A compass needle turns near a wire carrying a current, and two parallel wires carrying currents attract or repel each other. You will find out what the magnetic field of a current looks like, what its induction depends on and how the wires interact.",
   invata: [
     { t: "p", h: "You know from grades 6 and 8 that there is a magnetic field around magnets. Like the other fields, it is shown by field lines, whose shape is found with a compass needle. The direction of the lines is the direction in which the north pole of the needle points. Outside a magnet the lines leave the north pole and enter the south pole." },
-    { t: "ist", titlu: "Hans Christian Ørsted (1777–1851) and André-Marie Ampère (1775–1836)", h: "In 1820 Ørsted noticed that a compass needle turns near a wire carrying a current: electric current creates a magnetic field. In the same year Ampère showed that magnetic interactions are in fact interactions of electric currents." },
+    { t: "ist", img: "img/savant-oersted.webp", sursa: "After a portrait by C. W. Eckersberg, 1822", titlu: "Hans Christian Ørsted (1777–1851)", h: "Danish physicist. In 1820 he noticed that a magnetic needle turns near a current-carrying wire: electric current creates a magnetic field." },
+    { t: "ist", img: "img/savant-ampere.webp", sursa: "Oil portrait, about 1807", titlu: "André-Marie Ampère (1775–1836)", h: "French physicist and mathematician. In the same year, 1820, he showed that magnetic interactions are in fact interactions between electric currents. The unit of electric current is named after him." },
     { t: "fig", id: "foto-oersted", foto: "img/t26-oersted.webp", alt: "A compass under a stretched copper wire, a battery and a switch", cap: "Ørsted's experiment: the magnetic needle turns under a current-carrying wire. Move the mouse over the numbers or tap them.",
       pts: [
         { x: 87.1, y: 46.3, t: "The wire with current I", d: "The switch is closed and a current flows through the wire, here from left to right.", k: ["cur"] },
@@ -557,6 +558,12 @@ T["2-6"] = {
         { x: 41.7, y: 24.3, t: "The corkscrew (right-hand) rule", d: "If a corkscrew advances in the direction of the current, the direction in which its handle turns gives the direction of the lines. Likewise, if you grip the wire with your right hand with the thumb along the current, the other fingers show the direction of the lines.", k: ["reg"] },
         { x: 71.4, y: 52.9, t: "The field lines", d: "They are concentric circles in planes perpendicular to the wire, centred on the wire. Seen from above, for a current directed upwards, they run anticlockwise.", k: ["lin"] },
         { x: 29.8, y: 39.7, t: "The iron filings", d: "In the field the filings become magnetised and line up along the lines. They show the shape of the lines but not their direction.", k: ["gr"] }
+      ] },
+    { t: "fig", id: "foto-mana", foto: "img/t26-mana.webp", alt: "A right hand gripping a vertical copper rod, with the thumb pointing up", cap: "The right-hand rule for a current-carrying wire. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 56.5, y: 23.8, t: `The thumb: the current`, d: "It lies along the wire, in the direction of the current. Here the current flows upwards.", k: ["cur"] },
+        { x: 29.8, y: 74.1, t: `The other fingers: the field`, d: "The four fingers wrap around the wire and show the direction of the magnetic field lines. In front of the wire, the field points to the right.", k: ["deg"] },
+        { x: 41.7, y: 8.7, t: `Check it yourself`, d: "Hold a pencil in your right hand and point the thumb down: the direction of the lines changes too.", k: ["maner"] }
       ] },
     { t: "def", titlu: "The magnetic field of a current", h: "<p>The magnetic field lines of a straight wire are <b>concentric circles</b> with their centre on the wire. Their direction is found with the <b>right-hand rule</b> (or the corkscrew rule): the outstretched thumb shows the direction of the current, and the other fingers, gripping the wire, show the direction of the magnetic field lines.</p>" },
     { t: "sim", nume: "campB" },
@@ -650,34 +657,54 @@ T["2-7"] = {
     { t: "fbox", titlu: "of the Lorentz force", f: `${q("FL")} = ${q("q")} · ${q("v")} · ${q("B")}`, q: ["FL", "q", "v", "B"],
       forme: { v: `${q("v")} = ${fr(q("FL"), `${q("q")} · ${q("B")}`)}`, B: `${q("B")} = ${fr(q("FL"), `${q("q")} · ${q("v")}`)}` },
       nota: "The formula holds when the velocity is perpendicular to the magnetic field lines." },
-    { t: "fig", id: "manaStanga", cap: "The left-hand rule for the Lorentz force.",
+    { t: "fig", id: "foto-palma", foto: "img/t27-mana.webp", alt: "The palm of a left hand, with the fingers stretched to the right and the thumb up", cap: "The left-hand rule for the Lorentz force. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 13, y: 30, t: `Field lines ${q("B")}`, d: "The field points into the drawing (the × sign). The lines go into the palm of the left hand.", k: ["B"] },
-        { x: 64, y: 58, t: "Palm of the left hand", d: "It is placed so that the field lines go into the palm.", k: ["mana"] },
-        { x: 82, y: 88, t: `Velocity ${q("v")}`, d: "The four outstretched fingers show the direction of the velocity of a positive charge. For an electron the fingers point opposite to the velocity.", k: ["v"] },
-        { x: 50, y: 25, t: `Force ${q("FL")}`, d: "The thumb, held out at 90°, shows the direction of the Lorentz force.", k: ["F"] }
+        { x: 22.3, y: 43.7, t: `Field lines ${q("B")}`, d: "The field points into the drawing (the × sign). The lines go into the palm of the left hand.", k: ["B"] },
+        { x: 64.0, y: 79.4, t: `Palm of the left hand`, d: "It is placed so that the field lines go into the palm.", k: ["mana"] },
+        { x: 88.5, y: 52.9, t: `Velocity ${q("v")}`, d: "The four outstretched fingers show the direction of the velocity of a positive charge. For an electron the fingers point opposite to the velocity.", k: ["v"] },
+        { x: 55.1, y: 25.1, t: `Force ${q("FL")}`, d: "The thumb, held out at 90°, shows the direction of the Lorentz force.", k: ["F"] }
       ] },
     { t: "def", titlu: "The left-hand rule", h: "<p>The palm of the left hand is placed so that the magnetic field lines go into it and the four outstretched fingers show the direction of motion of the <b>positive charge</b>. Then the thumb, held out at 90°, shows the direction of the Lorentz force.</p><p>For a <b>negative</b> charge (an electron), the four fingers point <b>opposite</b> to the velocity.</p>" },
-    { t: "fig", id: "lorentzCerc", cap: "A proton enters a uniform magnetic field, describes a semicircle and leaves the field.",
+    { t: "fig", id: "foto-proton", foto: "img/t27-proton.webp", alt: "The round pole of an electromagnet seen from above, with the semicircular path of a proton", cap: "A proton enters a uniform magnetic field, describes a semicircle and leaves the field. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 91.7, y: 89.7, t: "The uniform magnetic field", d: "The field lines go into the drawing (the × sign).", k: ["camp"] },
-        { x: 22.2, y: 75.2, t: "The path", d: "Before the field the proton moves in a straight line. In the field it describes an arc of a circle (here a semicircle), then leaves the field and again moves in a straight line, in the opposite direction.", k: ["traj"] },
-        { x: 55.6, y: 82.8, t: "The velocity", d: "The velocity is tangent to the path. Its size does not change, only its direction.", k: ["v"] },
-        { x: 44.2, y: 65.5, t: "The Lorentz force", d: "It is always perpendicular to the velocity and points towards the centre of the circle. Check the direction with the left-hand rule.", k: ["F"] }
+        { x: 68.8, y: 74.1, t: `The uniform magnetic field`, d: "It is created between the poles of an electromagnet. Only the lower pole is shown. The field lines go into the drawing (the × sign).", k: ["camp"] },
+        { x: 18.6, y: 24.9, t: `The path`, d: "Before the field the proton moves in a straight line. In the field it describes an arc of a circle (here a semicircle), then leaves the field and again moves in a straight line, in the opposite direction.", k: ["traj"] },
+        { x: 56.5, y: 26, t: `The velocity`, d: "The velocity is tangent to the path. Its size does not change, only its direction.", k: ["v"] },
+        { x: 24.2, y: 64.5, t: `The Lorentz force`, d: "It is always perpendicular to the velocity and points towards the centre of the circle. Check the direction with the left-hand rule.", k: ["F"] }
       ] },
     { t: "p", h: "The Lorentz force is always perpendicular to the velocity. So it neither increases nor decreases the particle's speed, but only changes its direction: in a uniform magnetic field, a particle entering perpendicular to the lines moves in a circle. In an electric field, on the other hand, the force can increase or decrease the particle's speed." },
+    { t: "fig", id: "foto-fascicul", foto: "img/t27-fascicul.webp", alt: "A glass bulb between two large coils; inside it, a glowing circle of electrons seen almost edge-on", cap: "An electron beam moves in a circle in the magnetic field of two coils. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 17.1, y: 47.6, t: `The coils`, d: "The current in the two coils creates an almost uniform magnetic field between them.", k: ["bob"] },
+        { x: 67.7, y: 31.7, t: `The field ${q("B")}`, d: "It points along the axis of the coils.", k: ["B"] },
+        { x: 55.1, y: 56.9, t: `The electron beam`, d: "The electrons move in a circle in a plane perpendicular to the field; here the circle is seen almost edge-on. The thin gas in the bulb glows when electrons hit it, so we can see the path.", k: ["fas"] },
+        { x: 44.6, y: 78.0, t: `The electron gun`, d: "A hot filament emits electrons and an electric field accelerates them. The magnetic field only bends their path.", k: ["tun"] }
+      ] },
     { t: "sim", nume: "lorentz" },
     { t: "stop", q: "An electron moves to the right in a magnetic field pointing into the drawing. Which way does the Lorentz force point?",
       opt: ["Up", "Down", "To the right", "To the left"], c: 1,
       ex: "For a proton the thumb would point up. For an electron the four fingers point opposite to the velocity (to the left), and the thumb points down.",
       indiciu: "Apply the left-hand rule and remember that the electron is negative." },
-    { t: "ist", titlu: "Hendrik Antoon Lorentz (1853–1928)", h: "Dutch physicist, Nobel Prize winner (1902). He created the electron theory of matter and derived the expression for the force acting on a moving charge in electric and magnetic fields." },
+    { t: "ist", img: "img/savant-lorentz.webp", sursa: "Photo: Nobel Foundation, 1902", titlu: "Hendrik Antoon Lorentz (1853–1928)", h: "Dutch physicist, Nobel Prize winner (1902). He created the electron theory of matter and derived the expression for the force acting on a moving charge in electric and magnetic fields." },
     { t: "exemplu", enunt: `An electron enters with a speed of ${s("2", 5, "m/s")} perpendicular to the lines of a uniform magnetic field with an induction of 0.5&nbsp;T. What force acts on it?`,
       seDa: [`${q("v")} = ${s("2", 5, "m/s")}`, `${q("B")} = 0.5&nbsp;T`, `${q("e")} = ${EL}`], si: ["the data are in SI units"],
       pasi: [`${q("FL")} = ${q("e")}${q("v")}${q("B")} = 1.6${p10(-19)} × 2${p10(5)} × 0.5&nbsp;N = ${s("1.6", -14, "N")}`], r: `${q("FL")} = ${s("1.6", -14, "N")}` },
     { t: "exemplu", enunt: `A proton moves with a speed of ${s("5", 6, "m/s")} perpendicular to the lines of a magnetic field with an induction of 0.04&nbsp;T. What force acts on it? What intensity would an electric field need to act with the same force?`,
       seDa: [`${q("v")} = ${s("5", 6, "m/s")}`, `${q("B")} = 0.04&nbsp;T`, `${q("e")} = ${EL}`], si: ["the data are in SI units"],
       pasi: [`${q("FL")} = ${q("e")}${q("v")}${q("B")} = 1.6${p10(-19)} × 5${p10(6)} × 0.04&nbsp;N = ${s("3.2", -14, "N")}`, `${q("e")}${q("E")} = ${q("e")}${q("v")}${q("B")}, so ${q("E")} = ${q("v")}${q("B")} = 5${p10(6)} × 0.04&nbsp;N/C = ${s("2", 5, "N/C")}`], r: `${q("FL")} = ${s("3.2", -14, "N")}; ${q("E")} = ${s("2", 5, "N/C")}` },
+    { t: "fig", id: "foto-accelerator", foto: "img/t27-accelerator.webp", alt: "A long, slightly curved tunnel with a row of blue cylindrical magnets", cap: "The tunnel of a particle accelerator. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 18.6, y: 84.7, t: `The magnets`, d: "The Lorentz force bends the path of the particles and keeps them on a circle. The faster the particles, the stronger the field must be.", k: ["mag"] },
+        { x: 46.1, y: 55.6, t: `The particle beam`, d: "It moves in a vacuum tube inside the magnets. The energy of the particles is increased by the electric field, not by the magnetic one.", k: ["fas"] },
+        { x: 74.4, y: 74.1, t: `The tunnel`, d: "The largest accelerator, the LHC at CERN, has a circular tunnel about 27 km long.", k: ["tun"] }
+      ] },
+    { t: "fig", id: "foto-tub", foto: "img/t27-tub.webp", alt: "A picture tube removed from a television, with a narrow neck, copper coils and a wide screen", cap: "The cathode-ray tube of an old television: the magnetic field deflects the electron beam. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 27.2, y: 62.2, t: `The electron gun`, d: "A hot cathode emits electrons, which the electric field accelerates towards the screen.", k: ["tun"] },
+        { x: 40.2, y: 29.1, t: `The deflection coils`, d: "They create a magnetic field perpendicular to the beam. The Lorentz force deflects the electrons.", k: ["bob"] },
+        { x: 59.5, y: 43.7, t: `The electron beam`, d: "Without the field it would go straight (dashed line). After passing through the field of the coils, it goes straight in another direction.", k: ["fas"] },
+        { x: 78.1, y: 39.7, t: `The screen`, d: "It glows at the point hit by the electrons. The current in the coils changes quickly, and the beam draws the picture line by line.", k: ["ecr"] }
+      ] },
     { t: "ext", titlu: "For the curious", h: "The Lorentz force is used in particle accelerators, where powerful magnets keep the particles on circular paths, in mass spectrographs, which separate atoms by mass, and in old cathode-ray-tube televisions, where a magnetic field deflected the electron beam across the screen. It also explains the polar lights, which you will learn about in the next topic." },
     { t: "ret", titlu: "Remember", h: `<p>The electric field acts on charges at rest and in motion: ${q("F")} = ${q("q")}${q("E")}, the force does not depend on the speed. The magnetic field acts only on moving charges: ${q("FL")} = ${q("q")}${q("v")}${q("B")}, the force depends on the size and direction of the velocity.</p><p>The direction of the Lorentz force is found with the left-hand rule. It is perpendicular to the velocity and changes only the direction of motion.</p>` },
     { t: "marimi", lista: ["FL", "F", "q", "e", "v", "B", "E"] },

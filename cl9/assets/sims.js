@@ -75,7 +75,8 @@ function tragere(P, fn) {
 /* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
 const FOTO = {
   spatiu: "img/t21-spatiu.webp", masa: "img/s-masa.webp", elevB: "img/s-elev-b.webp", elevF: "img/s-elev-f.webp",
-  plumb: "img/s-plumb.webp", pamant: "img/s-pamant.webp", luna: "img/s-luna.webp", soare: "img/s-soare.webp"
+  plumb: "img/s-plumb.webp", pamant: "img/s-pamant.webp", luna: "img/s-luna.webp", soare: "img/s-soare.webp",
+  mercur: "img/s-mercur.webp", venus: "img/s-venus.webp", marte: "img/s-marte.webp", jupiter: "img/s-jupiter.webp", saturn: "img/s-saturn.webp", uranus: "img/s-uranus.webp", neptun: "img/s-neptun.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -351,42 +352,43 @@ S.gravitatie = (el) => {
 
 /* ---------- 2.2 Sistemul solar ---------- */
 S.sistemSolar = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: planetele Sistemului solar");
+  const box = cutie(el, "Simulare: planetele Sistemului solar");
   indemn(box, "Apasă pe o planetă ca să afli distanța ei până la Soare și cât durează un an pe ea.");
-  const P = panza(box, 640, 340, "Sistemul solar văzut oblic: Soarele și cele opt planete pe orbitele lor");
+  const P = panza(box, 640, 360, "Sistemul solar văzut oblic: Soarele și cele opt planete pe orbitele lor");
   const r = afisaj(box, [["n", "Planeta"], ["a", "Distanța medie până la Soare"], ["T", "Perioada de revoluție"], ["g", "Grupul"]]);
   const ctl = controale(box, `<label>Viteza animației <select data-k="v"><option value="1">un an al Pământului în 6 s</option><option value="0.15">foarte încet</option><option value="5">foarte repede</option></select></label><button class="btn alt" data-k="p">Pauză</button>`);
+  /* nume, distanța (u.a.), perioada (ani), raza desenată, imaginea, gigantă?, raza orbitei desenate (nu la scară) */
   const PL = [
-    ["Mercur", 0.39, 0.24, 3, "#c9a27e", 0], ["Venus", 0.72, 0.62, 5, "#f1c27d", 0], ["Pământul", 1, 1, 5, "#5aa8ff", 0], ["Marte", 1.52, 1.88, 4, "#ff7a4d", 0],
-    ["Jupiter", 5.2, 11.86, 11, "#e8b27a", 1], ["Saturn", 9.5, 29.5, 9, "#f2d29b", 1], ["Uranus", 19.2, 84, 7, "#9ee7f0", 1], ["Neptun", 30, 165, 7, "#5a7dff", 1]
-  ].map(([n, a, T, s, c, gr], i) => ({ n, a, T, s, c, gr, f: i * 0.8 }));
-  const CX = 320, CY = 172, rx = (a) => 34 + 50 * Math.sqrt(a), ry = (a) => rx(a) * 0.4;
+    ["Mercur", 0.39, 0.24, 6, "mercur", 0, 58], ["Venus", 0.72, 0.62, 9, "venus", 0, 84], ["Pământul", 1, 1, 9.5, "pamant", 0, 112], ["Marte", 1.52, 1.88, 7.5, "marte", 0, 140],
+    ["Jupiter", 5.2, 11.86, 17, "jupiter", 1, 200], ["Saturn", 9.5, 29.5, 13, "saturn", 1, 236], ["Uranus", 19.2, 84, 11, "uranus", 1, 270], ["Neptun", 30, 165, 11, "neptun", 1, 302]
+  ].map(([n, a, T, s, k, gr, R], i) => ({ n, a, T, s, k, gr, R, f: [0.4, 2.2, 1.15, 3.6, 0.55, 2.7, 5.4, 4.0][i] }));
+  r.g.style.cssText = "white-space:normal;font-size:15px;line-height:1.25"; Object.keys(FOTO).forEach(foto);
+  const CX = 320, CY = 184, E = 0.46;
   let t = 0, alesa = 2, pauza = false;
   const bP = ctl.querySelector('[data-k="p"]'), sv = ctl.querySelector('[data-k="v"]');
   bP.onclick = () => { pauza = !pauza; bP.textContent = pauza ? "Continuă" : "Pauză"; };
-  const poz = (p) => { const u = p.f + PI2 * t / (6 * p.T); return [CX + rx(p.a) * Math.cos(u), CY + ry(p.a) * Math.sin(u)]; };
+  const poz = (p) => { const u = p.f - PI2 * t / (6 * p.T); return [CX + p.R * Math.cos(u), CY + p.R * E * Math.sin(u)]; };   // văzute dinspre polul nord, planetele se rotesc în sens antiorar
   P.c.classList.add("trage");
-  P.c.addEventListener("pointerdown", (e) => { const [px, py] = pctPanza(P, e); let b = -1, bd = 22; PL.forEach((p, i) => { const [qx, qy] = poz(p), d = Math.hypot(qx - px, qy - py); if (d < bd) { bd = d; b = i; } }); if (b >= 0) alesa = b; });
-  const arata = () => { const p = PL[alesa]; r.n.textContent = p.n; r.a.textContent = fx(p.a, 2) + " u.a."; r.T.textContent = (p.T < 2 ? fx(p.T, 2) : fx(p.T, p.T < 20 ? 1 : 0)) + " ani"; r.g.textContent = p.gr ? "planetă gigantă" : "planetă telurică"; };
+  P.c.addEventListener("pointerdown", (e) => { const [px, py] = pctPanza(P, e); let b = -1, bd = 26; PL.forEach((p, i) => { const [qx, qy] = poz(p), d = Math.hypot(qx - px, qy - py); if (d < bd) { bd = d; b = i; } }); if (b >= 0) alesa = b; });
+  const arata = () => { const p = PL[alesa]; r.n.textContent = p.n; r.a.textContent = fx(p.a, 2) + " u.a."; r.T.textContent = (p.T < 2 ? fx(p.T, 2) : fmt(p.T, 1)) + " ani"; r.g.textContent = p.gr ? "planetă gigantă" : "planetă telurică"; };
+  const glob = (x, k, cx, cy, s) => { const i = foto(k); if (!i) return; if (k === "saturn") { const q = s / 111; x.drawImage(i, cx - 250 * q, cy - 120 * q, 502 * q, 243 * q); } else x.drawImage(i, cx - s, cy - s, 2 * s, 2 * s); };
   return bucla(P.c, (dt) => {
     if (!pauza) t += dt * +sv.value;
-    const x = P.x; x.clearRect(0, 0, 640, 340);
-    // centura de asteroizi
-    x.fillStyle = "rgba(190,210,255,.22)";
-    for (let i = 0; i < 160; i++) { const u = i * 2.399, aa = 2.3 + (i % 7) * 0.12; disc(x, CX + rx(aa) * Math.cos(u + t * 0.04), CY + ry(aa) * Math.sin(u + t * 0.04), 1, "rgba(190,210,255,.3)"); }
-    PL.forEach((p, i) => { x.strokeStyle = i === alesa ? "rgba(255,154,77,.7)" : "rgba(190,210,255,.22)"; x.lineWidth = i === alesa ? 2 : 1; x.beginPath(); x.ellipse(CX, CY, rx(p.a), ry(p.a), 0, 0, PI2); x.stroke(); });
+    const x = P.x, bg = foto("spatiu"); x.clearRect(0, 0, 640, 360); if (bg) x.drawImage(bg, 0, 0, 640, 360);
+    const g0 = x.createRadialGradient(CX, CY, 10, CX, CY, 260); g0.addColorStop(0, "rgba(255,170,60,.30)"); g0.addColorStop(1, "rgba(255,150,40,0)"); x.fillStyle = g0; x.fillRect(0, 0, 640, 360);
+    PL.forEach((p, i) => { x.strokeStyle = i === alesa ? "rgba(255,176,32,.9)" : "rgba(190,210,255,.28)"; x.lineWidth = i === alesa ? 2 : 1; x.beginPath(); x.ellipse(CX, CY, p.R, p.R * E, 0, 0, PI2); x.stroke(); });
+    for (let i = 0; i < 240; i++) { const u = i * 2.399 - t * 0.04, R = 160 + ((i * 0.7549) % 1) * 19; disc(x, CX + R * Math.cos(u), CY + R * E * Math.sin(u), i % 4 ? 0.9 : 1.5, "rgba(214,196,168,.75)"); }
     const pozitii = PL.map(poz);
-    const deseneaza = (i) => { const p = PL[i], [px, py] = pozitii[i];
-      if (p.n === "Saturn") { x.strokeStyle = "rgba(242,210,155,.8)"; x.lineWidth = 2; x.beginPath(); x.ellipse(px, py, p.s * 1.9, p.s * 0.55, -0.3, 0, PI2); x.stroke(); }
-      disc(x, px, py, p.s, p.c); if (i === alesa) { x.strokeStyle = C.acc; x.lineWidth = 2; x.beginPath(); x.arc(px, py, p.s + 5, 0, PI2); x.stroke(); text(x, p.n, px, py - p.s - 9, C.ink, "center", "700 13px Inter, sans-serif"); } };
+    const deseneaza = (i) => { const p = PL[i], [px, py] = pozitii[i]; glob(x, p.k, px, py, p.s);
+      if (i === alesa) { x.strokeStyle = "#ffb020"; x.lineWidth = 2; x.beginPath(); x.arc(px, py, p.s + (p.k === "saturn" ? 18 : 6), 0, PI2); x.stroke(); textF(x, p.n, px, py - p.s - (p.k === "saturn" ? 24 : 13), "#fff", "center", "700 14px Inter, sans-serif"); } };
     PL.forEach((p, i) => { if (pozitii[i][1] < CY) deseneaza(i); });
-    const gs = x.createRadialGradient(CX, CY, 3, CX, CY, 30); gs.addColorStop(0, "#fff6c2"); gs.addColorStop(0.5, "#ffb020"); gs.addColorStop(1, "rgba(255,140,0,0)");
-    x.fillStyle = gs; x.beginPath(); x.arc(CX, CY, 30, 0, PI2); x.fill();
+    const so = foto("soare"); if (so) { const q = 25 * 170 / 124; x.drawImage(so, CX - q, CY - q, 2 * q, 2 * q); }
     PL.forEach((p, i) => { if (pozitii[i][1] >= CY) deseneaza(i); });
-    text(x, "Soarele", CX, CY + 40, "#ffd166", "center", "700 13px Inter, sans-serif");
-    text(x, "centura de asteroizi", CX + rx(2.6) * 0.72, CY - ry(2.6) - 6, C.muted, "left", "600 12px Inter, sans-serif");
-    text(x, "1 u.a. = 150 000 000 km", 16, 330, C.muted, "left", "600 12px Inter, sans-serif");
-    text(x, "Distanțele nu sunt la scară.", 624, 330, C.muted, "right", "600 12px Inter, sans-serif");
+    /* portretul planetei alese */
+    const pa = PL[alesa]; x.fillStyle = "rgba(10,20,45,.72)"; x.beginPath(); x.roundRect(8, 8, 90, 78, 12); x.fill(); glob(x, pa.k, 53, 38, pa.k === "saturn" ? 17 : 24); text(x, pa.n, 53, 79, "#ffd98a", "center", "800 14px Inter, sans-serif");
+    textF(x, "centura de asteroizi", 630, 24, "#e2cfae", "right", "600 13px Inter, sans-serif"); linie(x, 560, 30, CX + 168 * Math.cos(-0.72), CY + 168 * E * Math.sin(-0.72), "rgba(226,207,174,.7)", 1.2, true);
+    textF(x, "1 u.a. = 150 000 000 km", 12, 350, "#cfe0ff", "left", "600 12px Inter, sans-serif");
+    textF(x, "Distanțele nu sunt la scară.", 628, 350, "#cfe0ff", "right", "600 12px Inter, sans-serif");
     arata();
   });
 };

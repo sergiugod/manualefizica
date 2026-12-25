@@ -134,12 +134,12 @@ T["2-2"] = {
   intro: "Pământul este una dintre cele opt planete care se rotesc în jurul Soarelui. Afli din ce corpuri este format Sistemul solar, cum se grupează planetele și ce forță le ține pe orbite.",
   invata: [
     { t: "p", h: `<span class="gl" data-d="Soarele și toate corpurile cerești care se mișcă în jurul lui.">Sistemul solar</span> este format din Soare, opt planete mari cu sateliții lor, câteva planete pitice, un număr mare de asteroizi, comete, corpuri meteorice, praf și gaz cosmic. În ordinea depărtării de Soare, planetele sunt: <b>Mercur, Venus, Pământul, Marte, Jupiter, Saturn, Uranus, Neptun</b>.` },
-    { t: "fig", id: "sistemSolar", cap: "Soarele și planetele, în ordinea depărtării de Soare. Distanțele și dimensiunile nu sunt la scară.",
+    { t: "fig", id: "sistemSolar", foto: "img/t22-sistem.webp", alt: "Soarele și cele opt planete pe orbitele lor", cap: "Soarele și planetele, în ordinea depărtării de Soare. Distanțele și dimensiunile nu sunt la scară. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 5, y: 50, t: "Soarele", d: "Corpul central și cel mai mare din sistem: masa lui este de aproximativ 333 000 de ori mai mare decât masa Pământului, iar diametrul de 109 ori mai mare.", k: ["soare"] },
-        { x: 22.9, y: 77, t: "Planetele telurice", d: "Mercur, Venus, Pământul și Marte: planete relativ mici, cu suprafață solidă.", k: ["tel"] },
-        { x: 35, y: 70, t: "Centura de asteroizi", d: "Majoritatea asteroizilor se mișcă între orbitele lui Marte și Jupiter.", k: ["ast"] },
-        { x: 65.3, y: 50, t: "Planetele gigante", d: "Jupiter, Saturn, Uranus și Neptun: planete foarte mari, formate în principal din gaze, cu mulți sateliți și cu inele.", k: ["gig"] }
+        { x: 4.5, y: 39.7, t: "Soarele", d: "Corpul central și cel mai mare din sistem: masa lui este de aproximativ 333 000 de ori mai mare decât masa Pământului, iar diametrul de 109 ori mai mare.", k: ["soare"] },
+        { x: 29.8, y: 74.1, t: "Planetele telurice", d: "Mercur, Venus, Pământul și Marte: planete relativ mici, cu suprafață solidă.", k: ["tel"] },
+        { x: 47.6, y: 71.4, t: "Centura de asteroizi", d: "Majoritatea asteroizilor se mișcă între orbitele lui Marte și Jupiter.", k: ["ast"] },
+        { x: 75.1, y: 74.1, t: "Planetele gigante", d: "Jupiter, Saturn, Uranus și Neptun: planete foarte mari, formate în principal din gaze, cu mulți sateliți și cu inele.", k: ["gig"] }
       ] },
     { t: "p", h: "Toate planetele se mișcă în jurul Soarelui în <b>același sens</b>, pe orbite aproape circulare, aflate aproape în același plan. Ce le ține pe orbite? Atracția gravitațională a Soarelui: fără ea, fiecare planetă ar zbura în linie dreaptă în spațiu." },
     { t: "def", titlu: "Unitatea astronomică", h: `<p>Distanțele din Sistemul solar se exprimă comod în <b>unități astronomice</b>. O unitate astronomică este egală cu distanța medie de la Pământ până la Soare:</p><p>1&nbsp;u.a. = 150 000 000&nbsp;km = ${s("1,5", 11, "m")}.</p>` },
@@ -151,7 +151,34 @@ T["2-2"] = {
       ex: "Mercur este cea mai apropiată planetă de Soare și are cea mai scurtă orbită: anul pe Mercur durează doar 0,24 ani tereștri (aproximativ 88 de zile).",
       indiciu: "Cu cât planeta este mai aproape de Soare, cu atât anul ei este mai scurt." },
     { t: "p", h: "Soarele este o stea: o sferă uriașă de gaz fierbinte, cu temperatura la suprafață de aproximativ 6000&nbsp;°C. Pe suprafața lui apar <b>pete solare</b>, cu aproximativ 2000&nbsp;°C mai reci. Numărul petelor crește și scade periodic, în medie o dată la 11 ani: acesta este <b>ciclul solar</b>. Activitatea Soarelui influențează direct viața de pe Pământ." },
+    { t: "fig", id: "foto-pete", foto: "img/t22-pete.webp", alt: "Discul Soarelui cu două grupuri de pete întunecate", cap: "Petele solare, văzute cu un telescop dotat cu filtru special. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 41.7, y: 33.1, t: "Un grup de pete", d: "Petele apar de obicei în grupuri. Numărul lor crește și scade periodic, în medie o dată la 11 ani.", k: ["grup"] },
+        { x: 49.1, y: 74.1, t: "O pată solară", d: "Pare întunecată fiindcă este cu aproximativ 2000&nbsp;°C mai rece decât suprafața din jur. În centru este cea mai rece, iar marginea ei este mai deschisă.", k: ["pata"] },
+        { x: 64.0, y: 58.2, t: "Pământul, la aceeași scară", d: "Punctul albastru arată cât de mic este Pământul față de Soare. O pată mare poate fi de câteva ori mai lată decât planeta noastră. <b>Atenție:</b> nu privi niciodată Soarele direct sau printr-un instrument fără filtru special!", k: ["pam"] }
+      ] },
     { t: "def", titlu: "Asteroizii, cometele și meteoriții", h: "<p><b>Asteroizii</b> sunt corpuri stâncoase mici, fără atmosferă și fără formă regulată. Cel mai mare, Ceres, are diametrul de aproximativ 1000&nbsp;km.</p><p><b>Cometele</b> sunt corpuri de gheață și praf care se mișcă pe orbite foarte alungite. Când se apropie de Soare, ele se încălzesc și formează un cap și o coadă orientată <b>dinspre Soare</b>.</p><p><b>Meteoriții</b> sunt fragmente de corpuri cerești care ajung pe suprafața Pământului. Cei foarte mari formează cratere: craterul din Arizona (SUA) are diametrul de 1200&nbsp;m.</p>" },
+    { t: "fig", id: "foto-asteroid", foto: "img/t22-asteroid.webp", alt: "Un asteroid cenușiu acoperit de cratere, pe fundalul cerului negru", cap: "Un asteroid: un corp stâncos mic, fără formă regulată. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 52.1, y: 43.7, t: "Forma neregulată", d: "Asteroidul are masă mică, de aceea atracția gravitațională proprie este prea slabă ca să-i dea forma unei sfere, ca la planete.", k: ["fo"] },
+        { x: 42.3, y: 39.7, t: "Craterele", d: "Sunt urmele ciocnirilor cu alte corpuri. Fără atmosferă, vânt și ploi, ele se păstrează milioane de ani.", k: ["cr"] },
+        { x: 86.3, y: 71.4, t: "Alți asteroizi", d: "Distanțele dintre asteroizi sunt foarte mari, de aceea navele spațiale trec prin centura de asteroizi fără să se ciocnească de ei.", k: ["alti"] },
+        { x: 14.9, y: 29.1, t: "Lumina Soarelui", d: "Asteroizii nu produc lumină: îi vedem numai pentru că reflectă lumina Soarelui.", k: ["lum"] }
+      ] },
+    { t: "fig", id: "foto-cometa", foto: "img/t22-cometa.webp", alt: "O cometă strălucitoare cu două cozi, deasupra dealurilor, după apus", cap: "O cometă după apusul Soarelui. Cozile ei sunt orientate în partea opusă Soarelui. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 26.8, y: 59.5, t: "Capul cometei", d: "În interior se află nucleul din gheață și praf. Încălzit de Soare, el se înconjoară cu un nor de gaz și praf.", k: ["cap"] },
+        { x: 38.7, y: 33.1, t: "Coada de gaz", d: "Este dreaptă, albăstruie și orientată exact în partea opusă Soarelui.", k: ["gaz"] },
+        { x: 56.5, y: 43.7, t: "Coada de praf", d: "Este mai lată și puțin curbată, fiindcă firele de praf rămân treptat în urma cometei.", k: ["praf"] },
+        { x: 29.8, y: 80.7, t: "Direcția spre Soare", d: "Soarele a apus, dar strălucirea de la orizont arată unde se află. Compară cu direcția cozilor.", k: ["soare"] }
+      ] },
+    { t: "fig", id: "foto-crater", foto: "img/t22-crater.webp", alt: "Un crater mare în deșert, văzut din avion", cap: "Craterul din Arizona (SUA), format la căderea unui meteorit. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 71.4, y: 43.7, t: "Diametrul", d: "Aproximativ 1200&nbsp;m: un pieton l-ar traversa, pe la fund, în aproximativ un sfert de oră.", k: ["d"] },
+        { x: 75.1, y: 22.5, t: "Marginea ridicată", d: "Rocile aruncate de explozie s-au adunat în jurul gropii și au format o margine mai înaltă decât câmpia.", k: ["mar"] },
+        { x: 40.6, y: 10.6, t: "Clădirile", d: "Un centru pentru vizitatori. Compară-l cu craterul, ca să-ți imaginezi cât este de mare.", k: ["cl"] },
+        { x: 50.0, y: 62.2, t: "Fundul craterului", d: "Se află cu aproximativ 170&nbsp;m sub nivelul marginii. Craterul s-a format acum aproximativ 50 000 de ani.", k: ["fund"] }
+      ] },
     { t: "exemplu", enunt: "În cât timp ajunge lumina de la Soare până la Pământ? Viteza luminii este c = 300 000&nbsp;km/s.",
       seDa: [`${q("r")} = 1&nbsp;u.a. = 150 000 000&nbsp;km`, `${q("c")} = 300 000&nbsp;km/s`], si: [`${q("r")} = ${s("1,5", 11, "m")}`, `${q("c")} = ${s("3", 8, "m/s")}`],
       pasi: [`${q("t")} = ${fr(q("r"), q("c"))} = ${fr(`1,5${p10(11)}&nbsp;m`, `3${p10(8)}&nbsp;m/s`)} = 500&nbsp;s`], r: `${q("t")} = 500&nbsp;s ≈ 8,3&nbsp;min` },

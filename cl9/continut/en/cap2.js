@@ -134,12 +134,12 @@ T["2-2"] = {
   intro: "The Earth is one of the eight planets that go round the Sun. You will find out what bodies make up the Solar System, how the planets are grouped and what force keeps them in orbit.",
   invata: [
     { t: "p", h: `<span class="gl" data-d="The Sun and all the celestial bodies that move around it.">The Solar System</span> is made up of the Sun, eight large planets with their moons, several dwarf planets, a large number of asteroids, comets, meteoroids, cosmic dust and gas. In order of distance from the Sun, the planets are: <b>Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune</b>.` },
-    { t: "fig", id: "sistemSolar", cap: "The Sun and the planets in order of distance from the Sun. Distances and sizes are not to scale.",
+    { t: "fig", id: "sistemSolar", foto: "img/t22-sistem.webp", alt: "The Sun and the eight planets on their orbits", cap: "The Sun and the planets in order of distance from the Sun. Distances and sizes are not to scale. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 5, y: 50, t: "The Sun", d: "The central and largest body of the system: its mass is about 333 000 times the mass of the Earth and its diameter 109 times larger.", k: ["soare"] },
-        { x: 22.9, y: 77, t: "The terrestrial planets", d: "Mercury, Venus, Earth and Mars: fairly small planets with a solid surface.", k: ["tel"] },
-        { x: 35, y: 70, t: "The asteroid belt", d: "Most asteroids move between the orbits of Mars and Jupiter.", k: ["ast"] },
-        { x: 65.3, y: 50, t: "The giant planets", d: "Jupiter, Saturn, Uranus and Neptune: very large planets made mainly of gases, with many moons and with rings.", k: ["gig"] }
+        { x: 4.5, y: 39.7, t: "The Sun", d: "The central and largest body of the system: its mass is about 333 000 times the mass of the Earth and its diameter 109 times larger.", k: ["soare"] },
+        { x: 29.8, y: 74.1, t: "The terrestrial planets", d: "Mercury, Venus, Earth and Mars: fairly small planets with a solid surface.", k: ["tel"] },
+        { x: 47.6, y: 71.4, t: "The asteroid belt", d: "Most asteroids move between the orbits of Mars and Jupiter.", k: ["ast"] },
+        { x: 75.1, y: 74.1, t: "The giant planets", d: "Jupiter, Saturn, Uranus and Neptune: very large planets made mainly of gases, with many moons and with rings.", k: ["gig"] }
       ] },
     { t: "p", h: "All the planets move round the Sun in <b>the same direction</b>, on almost circular orbits lying almost in the same plane. What keeps them in orbit? The gravitational attraction of the Sun: without it, each planet would fly off into space in a straight line." },
     { t: "def", titlu: "The astronomical unit", h: `<p>Distances in the Solar System are conveniently expressed in <b>astronomical units</b>. One astronomical unit equals the mean distance from the Earth to the Sun:</p><p>1&nbsp;AU = 150 000 000&nbsp;km = ${s("1.5", 11, "m")}.</p>` },
@@ -151,7 +151,34 @@ T["2-2"] = {
       ex: "Mercury is the planet closest to the Sun and has the shortest orbit: a year on Mercury lasts only 0.24 Earth years (about 88 days).",
       indiciu: "The closer a planet is to the Sun, the shorter its year." },
     { t: "p", h: "The Sun is a star: a huge sphere of hot gas with a surface temperature of about 6000&nbsp;°C. <b>Sunspots</b> appear on its surface, about 2000&nbsp;°C cooler. The number of spots rises and falls periodically, on average once every 11 years: this is the <b>solar cycle</b>. The Sun's activity directly affects life on the Earth." },
+    { t: "fig", id: "foto-pete", foto: "img/t22-pete.webp", alt: "The disc of the Sun with two groups of dark spots", cap: "Sunspots seen through a telescope with a special filter. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 41.7, y: 33.1, t: "A group of spots", d: "Spots usually appear in groups. Their number rises and falls periodically, on average once every 11 years.", k: ["grup"] },
+        { x: 49.1, y: 74.1, t: "A sunspot", d: "It looks dark because it is about 2000&nbsp;°C cooler than the surface around it. The centre is the coolest and the edge is lighter.", k: ["pata"] },
+        { x: 64.0, y: 58.2, t: "The Earth to the same scale", d: "The blue dot shows how small the Earth is compared with the Sun. A large spot can be several times wider than our planet. <b>Warning:</b> never look at the Sun directly or through an instrument without a special filter!", k: ["pam"] }
+      ] },
     { t: "def", titlu: "Asteroids, comets and meteorites", h: "<p><b>Asteroids</b> are small rocky bodies with no atmosphere and no regular shape. The largest, Ceres, has a diameter of about 1000&nbsp;km.</p><p><b>Comets</b> are bodies of ice and dust that move on very elongated orbits. As they approach the Sun they heat up and form a head and a tail pointing <b>away from the Sun</b>.</p><p><b>Meteorites</b> are fragments of celestial bodies that reach the Earth's surface. Very large ones form craters: the Arizona crater (USA) has a diameter of 1200&nbsp;m.</p>" },
+    { t: "fig", id: "foto-asteroid", foto: "img/t22-asteroid.webp", alt: "A grey asteroid covered with craters against a black sky", cap: "An asteroid: a small rocky body with no regular shape. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 52.1, y: 43.7, t: "The irregular shape", d: "The asteroid has a small mass, so its own gravitational attraction is too weak to make it a sphere, as in the case of planets.", k: ["fo"] },
+        { x: 42.3, y: 39.7, t: "The craters", d: "They are marks of collisions with other bodies. With no atmosphere, wind or rain, they last for millions of years.", k: ["cr"] },
+        { x: 86.3, y: 71.4, t: "Other asteroids", d: "The distances between asteroids are very large, so spacecraft pass through the asteroid belt without hitting them.", k: ["alti"] },
+        { x: 14.9, y: 29.1, t: "Sunlight", d: "Asteroids do not give out light: we see them only because they reflect sunlight.", k: ["lum"] }
+      ] },
+    { t: "fig", id: "foto-cometa", foto: "img/t22-cometa.webp", alt: "A bright comet with two tails above hills, after sunset", cap: "A comet after sunset. Its tails point away from the Sun. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 26.8, y: 59.5, t: "The head of the comet", d: "Inside it there is a nucleus of ice and dust. Heated by the Sun, it surrounds itself with a cloud of gas and dust.", k: ["cap"] },
+        { x: 38.7, y: 33.1, t: "The gas tail", d: "It is straight, bluish and points exactly away from the Sun.", k: ["gaz"] },
+        { x: 56.5, y: 43.7, t: "The dust tail", d: "It is wider and slightly curved, because the grains of dust gradually fall behind the comet.", k: ["praf"] },
+        { x: 29.8, y: 80.7, t: "The direction of the Sun", d: "The Sun has set, but the glow on the horizon shows where it is. Compare it with the direction of the tails.", k: ["soare"] }
+      ] },
+    { t: "fig", id: "foto-crater", foto: "img/t22-crater.webp", alt: "A large crater in the desert, seen from the air", cap: "The Arizona crater (USA), formed by the fall of a meteorite. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 71.4, y: 43.7, t: "The diameter", d: "About 1200&nbsp;m: a pedestrian would cross it along the bottom in about a quarter of an hour.", k: ["d"] },
+        { x: 75.1, y: 22.5, t: "The raised rim", d: "The rocks thrown out by the explosion piled up around the hole and formed a rim higher than the plain.", k: ["mar"] },
+        { x: 40.6, y: 10.6, t: "The buildings", d: "A visitor centre. Compare it with the crater to imagine how large the crater is.", k: ["cl"] },
+        { x: 50.0, y: 62.2, t: "The crater floor", d: "It lies about 170&nbsp;m below the rim. The crater was formed about 50 000 years ago.", k: ["fund"] }
+      ] },
     { t: "exemplu", enunt: "How long does light take to travel from the Sun to the Earth? The speed of light is c = 300 000&nbsp;km/s.",
       seDa: [`${q("r")} = 1&nbsp;AU = 150 000 000&nbsp;km`, `${q("c")} = 300 000&nbsp;km/s`], si: [`${q("r")} = ${s("1.5", 11, "m")}`, `${q("c")} = ${s("3", 8, "m/s")}`],
       pasi: [`${q("t")} = ${fr(q("r"), q("c"))} = ${fr(`1.5${p10(11)}&nbsp;m`, `3${p10(8)}&nbsp;m/s`)} = 500&nbsp;s`], r: `${q("t")} = 500&nbsp;s ≈ 8.3&nbsp;min` },

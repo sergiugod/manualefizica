@@ -1802,7 +1802,7 @@ S.forta = (el) => {
 };
 
 /* ---------- Motorul electric de curent continuu (4.4) ---------- */
-S.motor = (el) => {
+S.motorElectric = (el) => {
   const C = culori(), box = cutie(el, "Simulare: modelul motorului electric de curent continuu");
   indemn(box, "Pornește curentul. Scoate colectorul și vezi ce se întâmplă. Schimbă sensul curentului și intensitatea lui.");
   const P = panza(box, 640, 320, "Cadrul unui motor electric, văzut de-a lungul axului, între polii unui magnet");

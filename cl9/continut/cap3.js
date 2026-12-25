@@ -333,7 +333,7 @@ T["3-4"] = {
   intro: "Ascultăm radioul în mașină, vorbim la telefon cu prietenii din alt oraș și vedem transmisii în direct de pe alt continent. Toate acestea sunt posibile datorită undelor radio. Afli cum se împart undele radio după lungimea de undă și de ce unele ocolesc Pământul, iar altele pleacă în spațiul cosmic.",
   invata: [
     { t: "p", h: "<b>Undele radio</b> sunt undele electromagnetice cu lungimea de undă mai mare de circa 1&nbsp;mm. Ele sunt emise de antenele în care oscilează curenți electrici de frecvență înaltă și sunt recepționate de alte antene, în care produc curenți foarte slabi, amplificați apoi de aparat." },
-    { t: "fig", id: "foto-turn", foto: "img/t34-turn.webp", alt: "Un turn metalic înalt cu antene rotunde și antene-panou, pe un deal, la apus", cap: "Un turn de telecomunicații cu mai multe feluri de antene. Treci cu mouse-ul peste numere sau atinge-le.",
+    { t: "fig", id: "foto-turn34", foto: "img/t34-turn.webp", alt: "Un turn metalic înalt cu antene rotunde și antene-panou, pe un deal, la apus", cap: "Un turn de telecomunicații cu mai multe feluri de antene. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
         { x: 41.7, y: 46.3, t: "Antenele parabolice", d: "Trimit microunde într-un fascicul îngust spre alt turn. Așa se leagă orașele între ele fără cablu.", k: ["par"] },
         { x: 58.0, y: 15.2, t: "Antenele-panou", d: "Sunt antene de telefonie mobilă: fiecare acoperă o parte din zona din jur.", k: ["pan"] },
@@ -372,7 +372,7 @@ T["3-4"] = {
         { x: 55.1, y: 78.0, t: "Butonul", d: "Cu el alegi frecvența postului dorit.", k: ["buton"] },
         { x: 51.3, y: 42.3, t: "La drum lung", d: "După câteva zeci de kilometri postul se aude tot mai slab: undele ultrascurte ajung puțin dincolo de orizont. Atunci cauți același post pe altă frecvență.", k: ["drum"] }
       ] },
-    { t: "fig", id: "foto-satelit", foto: "img/t34-satelit.webp", alt: "Un satelit cu panouri solare lungi și două antene, iar în colțul din stânga jos Pământul", cap: "Satelitul de comunicații primește semnalul și îl trimite mai departe (schemă, nu este la scară). Treci cu mouse-ul peste numere sau atinge-le.",
+    { t: "fig", id: "foto-gps34", foto: "img/t34-satelit.webp", alt: "Un satelit cu panouri solare lungi și două antene, iar în colțul din stânga jos Pământul", cap: "Satelitul de comunicații primește semnalul și îl trimite mai departe (schemă, nu este la scară). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
         { x: 32.7, y: 68.8, t: "Semnalul care urcă", d: "O stație de pe Pământ trimite programul spre satelit cu unde ultrascurte, care trec prin ionosferă.", k: ["urca"] },
         { x: 49.1, y: 82.7, t: "Semnalul care coboară", d: "Satelitul amplifică semnalul și îl trimite spre Pământ, pe altă frecvență.", k: ["coboara"] },
@@ -888,7 +888,7 @@ T["3-9"] = {
         { x: 61.0, y: 28.4, t: "Firele de plasmă", d: "Aici gazul este ionizat: conține ioni și electroni liberi, de aceea conduce curentul și luminează.", k: ["fil"] },
         { x: 74.4, y: 19.8, t: "Globul de sticlă", d: "Conține gaze nobile la presiune mică. În jurul firelor gazul rămâne rece. Aici nu are loc fuziunea: temperatura nucleelor este mult prea mică.", k: ["st"] }
       ] },
-    { t: "fig", id: "foto-aurora", foto: "img/t39-aurora.webp", alt: "Fâșii verzi și violete de lumină pe cerul înstelat, deasupra unor munți cu zăpadă și a unui lac", cap: "Aurora boreală: plasmă în atmosfera Pământului (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+    { t: "fig", id: "foto-aurora39", foto: "img/t39-aurora.webp", alt: "Fâșii verzi și violete de lumină pe cerul înstelat, deasupra unor munți cu zăpadă și a unui lac", cap: "Aurora boreală: plasmă în atmosfera Pământului (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
         { x: 18.6, y: 23.8, t: "Lumina verde", d: "O emit atomii de oxigen loviți de electroni rapizi, la circa 100–200&nbsp;km înălțime.", k: ["ver"] },
         { x: 34.2, y: 17.2, t: "Lumina violetă", d: "O emite azotul. Particulele rapide smulg electroni din moleculele aerului și îl transformă parțial în plasmă.", k: ["vio"] },
@@ -906,7 +906,7 @@ T["3-9"] = {
       ex: "Doar nucleele foarte rapide se apropie până la distanța la care acționează forțele nucleare.",
       indiciu: "Nucleele au sarcini de același semn." },
     { t: "def", titlu: "Energia Soarelui și a stelelor", h: "<p>Soarele este format în cea mai mare parte din hidrogen (circa 70%). La suprafață temperatura lui este de circa 6000&nbsp;°C, iar în centru de circa 15 milioane de grade. Acolo, prin reacții termonucleare, hidrogenul se transformă în heliu.</p><p>Energia eliberată în centrul Soarelui ajunge la suprafață și este emisă ca lumină și căldură. Din ea provine aproape toată energia de pe Pământ.</p>" },
-    { t: "fig", id: "foto-soare", foto: "img/t39-soare.webp", alt: "Discul portocaliu al Soarelui cu regiuni strălucitoare și un arc mare de plasmă la margine", cap: "Soarele, așa cum se vede prin instrumente speciale (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+    { t: "fig", id: "foto-soare39", foto: "img/t39-soare.webp", alt: "Discul portocaliu al Soarelui cu regiuni strălucitoare și un arc mare de plasmă la margine", cap: "Soarele, așa cum se vede prin instrumente speciale (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
         { x: 41.7, y: 74.1, t: "Suprafața", d: "Are circa 6000&nbsp;°C. De aici pornește lumina, care ajunge la Pământ în 8 minute și 20 de secunde.", k: ["sup"] },
         { x: 51.3, y: 31.1, t: "Regiunile active", d: "Locuri cu câmp magnetic foarte puternic. Aici apar petele și erupțiile solare.", k: ["act"] },

@@ -994,7 +994,7 @@ T["4-10"] = {
         { x: 45.4, y: 34.4, t: "The screen", d: "The electron beam hits the screen and that spot glows. Moving quickly, the spot draws a curve.", k: ["ec"] },
         { x: 64.7, y: 60.2, t: "The knobs", d: "With them we choose how many volts and how many milliseconds one division of the screen stands for.", k: ["b"] }
       ] },
-    { t: "fig", id: "foto-tub", foto: "img/t410-tub.webp", alt: "A glass cathode-ray tube with an electron gun, deflection plates and a screen", cap: "The cathode-ray tube of an oscilloscope (illustrative image, the beam is drawn). Move the mouse over the numbers or tap them.",
+    { t: "fig", id: "foto-catodic", foto: "img/t410-tub.webp", alt: "A glass cathode-ray tube with an electron gun, deflection plates and a screen", cap: "The cathode-ray tube of an oscilloscope (illustrative image, the beam is drawn). Move the mouse over the numbers or tap them.",
       pts: [
         { x: 24.6, y: 50.3, t: "The electron gun", d: "A hot filament emits electrons and a voltage of a few thousand volts accelerates them.", k: ["tun"] },
         { x: 41.7, y: 58.2, t: "The deflection plates", d: "One pair deflects the beam horizontally, the other vertically.", k: ["pl"] },

@@ -994,7 +994,7 @@ T["4-10"] = {
         { x: 45.4, y: 34.4, t: "Ecranul", d: "Fasciculul de electroni lovește ecranul, iar punctul lovit luminează. Mișcându-se repede, punctul desenează o curbă.", k: ["ec"] },
         { x: 64.7, y: 60.2, t: "Butoanele", d: "Cu ele schimbăm câți volți și câte milisecunde corespund unei diviziuni de pe ecran.", k: ["b"] }
       ] },
-    { t: "fig", id: "foto-tub", foto: "img/t410-tub.webp", alt: "Un tub catodic de sticlă cu tun electronic, plăci de deviere și ecran", cap: "Tubul catodic al osciloscopului (imagine ilustrativă, fasciculul este desenat). Treci cu mouse-ul peste numere sau atinge-le.",
+    { t: "fig", id: "foto-catodic", foto: "img/t410-tub.webp", alt: "Un tub catodic de sticlă cu tun electronic, plăci de deviere și ecran", cap: "Tubul catodic al osciloscopului (imagine ilustrativă, fasciculul este desenat). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
         { x: 24.6, y: 50.3, t: "Tunul electronic", d: "Un filament cald emite electroni, iar o tensiune de câteva mii de volți îi accelerează.", k: ["tun"] },
         { x: 41.7, y: 58.2, t: "Plăcile de deviere", d: "O pereche deviază fasciculul pe orizontală, cealaltă pe verticală.", k: ["pl"] },

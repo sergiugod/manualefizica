@@ -333,7 +333,7 @@ T["3-4"] = {
   intro: "We listen to the radio in the car, talk on the phone with friends in another city and watch live broadcasts from another continent. All this is possible thanks to radio waves. You will learn how radio waves are divided by wavelength and why some go round the Earth while others go off into space.",
   invata: [
     { t: "p", h: "<b>Radio waves</b> are electromagnetic waves with wavelengths longer than about 1&nbsp;mm. They are emitted by aerials in which high-frequency currents oscillate, and picked up by other aerials, in which they produce very weak currents that the receiver then amplifies." },
-    { t: "fig", id: "foto-turn", foto: "img/t34-turn.webp", alt: "A tall metal tower with round dishes and panel aerials on a hill at sunset", cap: "A telecommunications tower with several kinds of aerials. Move the mouse over the numbers or tap them.",
+    { t: "fig", id: "foto-turn34", foto: "img/t34-turn.webp", alt: "A tall metal tower with round dishes and panel aerials on a hill at sunset", cap: "A telecommunications tower with several kinds of aerials. Move the mouse over the numbers or tap them.",
       pts: [
         { x: 41.7, y: 46.3, t: "Dish aerials", d: "They send microwaves in a narrow beam to another tower. This is how towns are linked without cables.", k: ["par"] },
         { x: 58.0, y: 15.2, t: "Panel aerials", d: "These are mobile phone aerials: each one covers part of the surrounding area.", k: ["pan"] },
@@ -372,7 +372,7 @@ T["3-4"] = {
         { x: 55.1, y: 78.0, t: "The knob", d: "You use it to choose the frequency of the station you want.", k: ["buton"] },
         { x: 51.3, y: 42.3, t: "On a long journey", d: "After a few tens of kilometres the station gets weaker: ultrashort waves reach only a little beyond the horizon. Then you look for the same station on another frequency.", k: ["drum"] }
       ] },
-    { t: "fig", id: "foto-satelit", foto: "img/t34-satelit.webp", alt: "A satellite with long solar panels and two aerials, with the Earth in the lower left corner", cap: "A communications satellite receives the signal and sends it on (diagram, not to scale). Move the mouse over the numbers or tap them.",
+    { t: "fig", id: "foto-gps34", foto: "img/t34-satelit.webp", alt: "A satellite with long solar panels and two aerials, with the Earth in the lower left corner", cap: "A communications satellite receives the signal and sends it on (diagram, not to scale). Move the mouse over the numbers or tap them.",
       pts: [
         { x: 32.7, y: 68.8, t: "The signal going up", d: "A station on Earth sends the programme to the satellite by ultrashort waves, which pass through the ionosphere.", k: ["urca"] },
         { x: 49.1, y: 82.7, t: "The signal coming down", d: "The satellite amplifies the signal and sends it to Earth at a different frequency.", k: ["coboara"] },
@@ -888,7 +888,7 @@ T["3-9"] = {
         { x: 61.0, y: 28.4, t: "The plasma threads", d: "Here the gas is ionised: it contains ions and free electrons, so it conducts current and glows.", k: ["fil"] },
         { x: 74.4, y: 19.8, t: "The glass globe", d: "It contains noble gases at low pressure. Around the threads the gas stays cool. There is no fusion here: the temperature of the nuclei is far too low.", k: ["st"] }
       ] },
-    { t: "fig", id: "foto-aurora", foto: "img/t39-aurora.webp", alt: "Green and violet bands of light in a starry sky above snowy mountains and a lake", cap: "The northern lights: plasma in the Earth's atmosphere (illustrative image). Move the mouse over the numbers or tap them.",
+    { t: "fig", id: "foto-aurora39", foto: "img/t39-aurora.webp", alt: "Green and violet bands of light in a starry sky above snowy mountains and a lake", cap: "The northern lights: plasma in the Earth's atmosphere (illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
         { x: 18.6, y: 23.8, t: "The green light", d: "It is given off by oxygen atoms hit by fast electrons, at a height of about 100–200&nbsp;km.", k: ["ver"] },
         { x: 34.2, y: 17.2, t: "The violet light", d: "It is given off by nitrogen. Fast particles pull electrons out of the air molecules and partly turn the air into plasma.", k: ["vio"] },
@@ -906,7 +906,7 @@ T["3-9"] = {
       ex: "Only very fast nuclei come close enough for the nuclear forces to act.",
       indiciu: "The nuclei have charges of the same sign." },
     { t: "def", titlu: "The energy of the Sun and the stars", h: "<p>The Sun is made mostly of hydrogen (about 70%). Its surface temperature is about 6000&nbsp;°C, and at the centre it is about 15 million degrees. There, in thermonuclear reactions, hydrogen turns into helium.</p><p>The energy released at the centre of the Sun reaches the surface and is given off as light and heat. Almost all the energy on Earth comes from it.</p>" },
-    { t: "fig", id: "foto-soare", foto: "img/t39-soare.webp", alt: "The orange disc of the Sun with bright regions and a large arc of plasma at its edge", cap: "The Sun as seen through special instruments (illustrative image). Move the mouse over the numbers or tap them.",
+    { t: "fig", id: "foto-soare39", foto: "img/t39-soare.webp", alt: "The orange disc of the Sun with bright regions and a large arc of plasma at its edge", cap: "The Sun as seen through special instruments (illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
         { x: 41.7, y: 74.1, t: "The surface", d: "It is at about 6000&nbsp;°C. Light leaves from here and reaches the Earth in 8 minutes and 20 seconds.", k: ["sup"] },
         { x: 51.3, y: 31.1, t: "The active regions", d: "Places with a very strong magnetic field. Sunspots and solar flares appear here.", k: ["act"] },

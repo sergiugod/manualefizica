@@ -323,7 +323,7 @@ T["4-4"] = {
     { t: "def", titlu: "How a frame carrying a current turns", h: "<p>The forces acting on the sides of the frame turn it until its plane is perpendicular to the field lines. In this position the forces only stretch the frame and no longer turn it: this is the <b>equilibrium position</b>.</p><p>The frame turns most strongly when its plane is parallel to the field lines, that is, when the magnetic field of the frame is perpendicular to the field of the magnet.</p>" },
     { t: "p", h: "For the turning to continue, the current in the frame must change direction after every half turn. Then the forces change direction too and push the frame further, in the same direction of rotation. This is the job of the <b>commutator</b>." },
     { t: "def", titlu: "The direct-current electric motor", h: "<p>An <b>electric motor</b> is a device that turns electrical energy into mechanical energy, using the action of a magnetic field on conductors carrying a current.</p><p>Its main parts are: the <b>stator</b>, the fixed part, which creates the magnetic field (a magnet or an electromagnet); the <b>rotor</b>, the part that turns, with the wire frames; the <b>commutator</b>, made of two insulated half-rings fixed on the rotor shaft; the <b>brushes</b>, two fixed contacts that slide on the commutator and bring the current from the source. The commutator reverses the current in the frame at every half turn.</p>" },
-    { t: "fig", id: "motor", cap: "A model of the direct-current electric motor. Tap the numbers.",
+    { t: "fig", id: "motorElectric", cap: "A model of the direct-current electric motor. Tap the numbers.",
       pts: [
         { x: 4, y: 40, t: "The stator (the magnet)", d: "The fixed part: it creates the magnetic field, whose lines go from the N pole to the S pole.", k: ["stat"] },
         { x: 44, y: 8, t: "The rotor (the frame)", d: "The wire frame that turns in the field. Real motors have many frames wound on an iron core.", k: ["rot"] },
@@ -331,7 +331,7 @@ T["4-4"] = {
         { x: 44, y: 64, t: "The commutator", d: "Two half-rings on the shaft. At every half turn it reverses the current in the frame.", k: ["col"] },
         { x: 66, y: 78, t: "The brushes", d: "Fixed contacts that press on the commutator and bring the current from the source.", k: ["per"] }
       ] },
-    { t: "sim", nume: "motor" },
+    { t: "sim", nume: "motorElectric" },
     { t: "stop", q: "What would happen if a direct-current motor had no commutator and the ends of the frame were connected straight to the source?",
       opt: ["it would turn faster", "the frame would stop in the equilibrium position after a few swings", "it would turn the other way", "it would work the same"], c: 1,
       ex: "Without a commutator, after half a turn the forces would start turning the frame back. The frame would swing a little and stop in the equilibrium position.",

@@ -323,7 +323,7 @@ T["4-4"] = {
     { t: "def", titlu: "Rotirea cadrului cu curent", h: "<p>Forțele care acționează asupra laturilor cadrului îl rotesc până când planul lui devine perpendicular pe liniile de câmp. În această poziție forțele doar întind cadrul, fără să-l mai rotească: este <b>poziția de echilibru</b>.</p><p>Cadrul rotește cel mai puternic când planul lui este paralel cu liniile de câmp, adică atunci când câmpul magnetic al cadrului este perpendicular pe câmpul magnetului.</p>" },
     { t: "p", h: "Ca rotirea să continue, după fiecare jumătate de rotație curentul din cadru trebuie să-și schimbe sensul. Atunci forțele își schimbă și ele sensul și împing cadrul mai departe, în același sens de rotație. Pentru aceasta se folosește <b>colectorul</b>." },
     { t: "def", titlu: "Motorul electric de curent continuu", h: "<p><b>Motorul electric</b> este dispozitivul care transformă energia electrică în energie mecanică, folosind acțiunea câmpului magnetic asupra conductoarelor parcurse de curent.</p><p>Părțile lui principale sunt: <b>statorul</b>, partea fixă, care creează câmpul magnetic (un magnet sau un electromagnet); <b>rotorul</b>, partea care se rotește, cu cadrele de sârmă; <b>colectorul</b>, format din două semiinele izolate, fixate pe axul rotorului; <b>periile</b>, două contacte fixe care alunecă pe colector și aduc curentul de la sursă. Colectorul schimbă sensul curentului în cadru la fiecare jumătate de rotație.</p>" },
-    { t: "fig", id: "motor", cap: "Modelul motorului electric de curent continuu. Apasă pe numere.",
+    { t: "fig", id: "motorElectric", cap: "Modelul motorului electric de curent continuu. Apasă pe numere.",
       pts: [
         { x: 4, y: 40, t: "Statorul (magnetul)", d: "Partea fixă: creează câmpul magnetic, ale cărui linii merg de la polul N la polul S.", k: ["stat"] },
         { x: 44, y: 8, t: "Rotorul (cadrul)", d: "Cadrul de sârmă care se rotește în câmp. În motoarele reale sunt multe cadre, înfășurate pe un miez de fier.", k: ["rot"] },
@@ -331,7 +331,7 @@ T["4-4"] = {
         { x: 44, y: 64, t: "Colectorul", d: "Două semiinele fixate pe ax. La fiecare jumătate de rotație schimbă sensul curentului în cadru.", k: ["col"] },
         { x: 66, y: 78, t: "Periile", d: "Contacte fixe care apasă pe colector și aduc curentul de la sursă.", k: ["per"] }
       ] },
-    { t: "sim", nume: "motor" },
+    { t: "sim", nume: "motorElectric" },
     { t: "stop", q: "Ce s-ar întâmpla dacă un motor de curent continuu nu ar avea colector, iar capetele cadrului ar fi legate direct la sursă?",
       opt: ["s-ar roti mai repede", "cadrul s-ar opri în poziția de echilibru, după câteva oscilații", "s-ar roti în sens opus", "ar funcționa la fel"], c: 1,
       ex: "Fără colector, după jumătate de rotație forțele ar începe să rotească cadrul înapoi. Cadrul ar oscila puțin și s-ar opri în poziția de echilibru.",

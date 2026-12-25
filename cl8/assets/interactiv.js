@@ -971,7 +971,7 @@ F.manastanga = () => {
 };
 
 /* ---------- Motorul electric de curent continuu (vedere de-a lungul axului) ---------- */
-F.motor = () => {
+F.motorElectric = () => {
   const cx = 350, cy = 160, R = 82;
   let linii = "";
   [110, 140, 180, 210].forEach((y) => { linii += `<line class="st2" x1="190" y1="${y}" x2="510" y2="${y}" style="opacity:.6"/>${varf4(470, y, 0, "fl-k", 7)}`; });

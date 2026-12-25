@@ -246,13 +246,13 @@ T["5-3"] = {
   intro: "Butoaiele se urcă în camion pe o scândură așezată oblic, iar drumurile de munte urcă în serpentine. De ce nu urcăm drept în sus? Afli ce este planul înclinat, de câte ori dă câștig în forță și cum se aplică aici regula de aur a mecanicii.",
   invata: [
     { t: "def", titlu: "Planul înclinat", h: `<p>Planul care formează un unghi ascuțit cu planul orizontal se numește <b>plan înclinat</b>.</p><p>Planul înclinat are lungimea ${lp} (de-a lungul suprafeței) și înălțimea ${h} (pe verticală).</p>` },
-    { t: "fig", id: "plan", cap: "Forțele care acționează asupra unui corp tras uniform pe un plan înclinat neted. Apasă pe numere.",
+    { t: "fig", id: "plan", foto: "img/t53-masa.webp", h: 756, cap: "Forțele care acționează asupra unui corp tras uniform pe un plan înclinat neted. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 36, y: 82, t: "Forța de greutate", d: "Forța de greutate G este aplicată în centrul corpului și este orientată vertical în jos, nu perpendicular pe plan.", k: ["G"] },
-        { x: 30, y: 48, t: "Forța de reacțiune normală", d: "Planul acționează asupra corpului cu forța N, perpendiculară pe suprafața planului. Ea este aplicată pe suprafața de contact.", k: ["N"] },
-        { x: 55, y: 55, t: "Forța activă", d: "Forța F trage corpul de-a lungul planului, paralel cu el. Pe un plan neted ea este mai mică decât greutatea: F = G · h : l.", k: ["F"] },
-        { x: 80, y: 50, t: "Înălțimea planului", d: "Înălțimea h este distanța pe verticală dintre baza planului și vârful lui.", k: ["h"] },
-        { x: 64, y: 58, t: "Lungimea planului", d: "Lungimea l este distanța de-a lungul planului, de la bază până în vârf. Ea este mai mare decât înălțimea.", k: ["l"] }
+        { x: 54.2, y: 74, t: "Forța de greutate", d: "Forța de greutate G este aplicată în centrul corpului și este orientată vertical în jos, nu perpendicular pe plan.", k: ["G"] },
+        { x: 37, y: 44, t: "Forța de reacțiune normală", d: "Planul acționează asupra corpului cu forța N, perpendiculară pe suprafața planului. Ea este aplicată pe suprafața de contact.", k: ["N"] },
+        { x: 62.2, y: 25.5, t: "Forța activă", d: "Forța F trage corpul de-a lungul planului, paralel cu el. Pe un plan neted ea este mai mică decât greutatea: F = G · h : l.", k: ["F"] },
+        { x: 92.5, y: 54, t: "Înălțimea planului", d: "Înălțimea h este distanța pe verticală dintre baza planului și vârful lui.", k: ["h"] },
+        { x: 59, y: 13.5, t: "Lungimea planului", d: "Lungimea l este distanța de-a lungul planului, de la bază până în vârf. Ea este mai mare decât înălțimea.", k: ["l"] }
       ] },
     { t: "p", h: `Un corp cu greutatea ${G} poate fi ridicat uniform la înălțimea ${h} pe verticală, cu o forță egală cu greutatea lui. Lucrul efectuat este ${L} = ${G} · ${h}. Același corp poate fi urcat pe un plan înclinat neted, cu o forță ${F} orientată de-a lungul planului. Atunci lucrul este ${L} = ${F} · ${lp}. Corpul ajunge la aceeași înălțime, deci lucrul este același: ${F} · ${lp} = ${G} · ${h}.` },
     { t: "fbox", titlu: "forței active pe planul înclinat", f: `${F} = ${G} · ${fr(h, lp)}`, q: ["F", "G", "h", "lp"],
@@ -268,10 +268,29 @@ T["5-3"] = {
       indiciu: "Împarte lungimea planului la înălțimea lui." },
     { t: "sim", nume: "plan" },
     { t: "p", h: "Câștigul în forță se plătește cu distanța: ca să urce corpul cu h, trebuie să-l tragi pe distanța l, mai mare. Regula de aur a mecanicii este valabilă și pentru planul înclinat. De aceea scările se fac oblice, drumurile de munte urcă în serpentine, iar rampele pentru cărucioare sunt lungi." },
+    { t: "fig", id: "foto-serpentine", foto: "img/t53-serpentine.webp", alt: "Drumul în serpentine este un plan înclinat foarte lung.", cap: "Drumul în serpentine este un plan înclinat foarte lung. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 73, y: 60, t: "Drumul lung", d: "Serpentinele măresc lungimea drumului l, dar înălțimea h la care urcă mașina rămâne aceeași.", k: ["l"] },
+        { x: 25, y: 44, t: "Drept în sus", d: "Un drum drept pe versant ar fi mult mai scurt, dar foarte abrupt: mașina ar avea nevoie de o forță de tracțiune mult mai mare.", k: ["h"] },
+        { x: 60, y: 54, t: "Mașina", d: "Pe drumul mai puțin abrupt motorul trage cu o forță mai mică, dar pe o distanță mai mare. Se câștigă în forță, se pierde în distanță.", k: ["a"] }
+      ] },
+    { t: "fig", id: "foto-rampa", foto: "img/t53-rampa.webp", alt: "Rampa și treptele urcă la aceeași înălțime.", cap: "Rampa și treptele urcă la aceeași înălțime. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 33, y: 88, t: "Lungimea rampei", d: "Cu cât rampa este mai lungă, cu atât panta este mai mică și forța necesară pentru urcare este mai mică.", k: ["l"] },
+        { x: 60, y: 55, t: "Înălțimea", d: "Este aceeași pentru rampă și pentru trepte, deci și lucrul mecanic împotriva greutății este același.", k: ["h"] },
+        { x: 88, y: 51, t: "Treptele", d: "Drumul este mai scurt, dar nu poate fi urcat cu scaunul cu rotile. De aceea clădirile trebuie să aibă și rampă.", k: ["t"] }
+      ] },
     { t: "exemplu", enunt: "Un butoi cu masa de 120&nbsp;kg este rostogolit uniform în camion pe o scândură lungă de 3&nbsp;m. Platforma camionului se află la înălțimea de 1&nbsp;m. Ce forță se aplică butoiului de-a lungul scândurii și ce lucru mecanic se efectuează? Frecarea se neglijează. (g = 10&nbsp;N/kg)",
       seDa: [`${m} = 120&nbsp;kg`, `${lp} = 3&nbsp;m`, `${h} = 1&nbsp;m`, g10], si: ["datele sunt în SI"],
       pasi: [`${G} = ${m} · ${g} = 120&nbsp;kg × 10&nbsp;N/kg = 1200&nbsp;N`, `${F} = ${G} · ${fr(h, lp)} = 1200&nbsp;N × ${fr("1&nbsp;m", "3&nbsp;m")} = 400&nbsp;N`, `${L} = ${F} · ${lp} = 400&nbsp;N × 3&nbsp;m = 1200&nbsp;J (la fel ca ${G} · ${h})`],
       r: `${F} = 400&nbsp;N; ${L} = 1200&nbsp;J` },
+    { t: "fig", id: "foto-butoi", foto: "img/t53-butoi.webp", alt: "Butoiul din problemă, urcat în camion pe scândură.", cap: "Butoiul din problemă, urcat în camion pe scândură. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 37, y: 14, t: "Forța activă", d: "Este orientată de-a lungul scândurii: F = G · h : l = 400 N. Este de 3 ori mai mică decât greutatea.", k: ["f"] },
+        { x: 54.5, y: 65.5, t: "Greutatea", d: "G = m · g = 1200 N, vertical în jos. Cu atât ar trebui tras butoiul dacă ar fi ridicat drept în sus.", k: ["g"] },
+        { x: 33.5, y: 91.5, t: "Lungimea planului", d: "l = 3 m. Butoiul este așezat de-a curmezișul scândurii, ca să se rostogolească: astfel frecarea este mult mai mică decât dacă ar fi împins în lungul ei.", k: ["l"] },
+        { x: 91, y: 86, t: "Înălțimea planului", d: "h = 1 m, de la sol până la platforma camionului. Câștigul în forță este l : h = 3.", k: ["h"] }
+      ] },
     { t: "p", h: `În realitate corpul se freacă de plan. Atunci forța activă învinge și forța de frecare: ${F} = ${G} · ${fr(h, lp)} + ${Ff}. Lucrul forței active este mai mare decât lucrul necesar pentru ridicarea corpului.` },
     { t: "ext", titlu: "Extindere: randamentul mecanismelor simple", h: `<p>Lucrul efectuat pentru ridicarea corpului, ${Lu} = ${m} · ${g} · ${h}, se numește <b>lucru util</b>. Lucrul efectuat de forța activă, ${Lc} = ${F} · ${lp}, se numește <b>lucru total</b> (consumat).</p><p>Raportul dintre lucrul util și lucrul total se numește <b>randament</b> și se notează cu litera grecească η (eta): η = ${fr(Lu, Lc)} · 100&nbsp;%.</p><p>Din cauza frecării randamentul oricărui mecanism este mai mic de 100&nbsp;%. Un plan înclinat mai neted are un randament mai mare.</p>` },
     { t: "fbox", titlu: "randamentului", f: `${eta} = ${fr(Lu, Lc)} · 100&nbsp;%`, q: ["eta", "Lu", "Lc"],

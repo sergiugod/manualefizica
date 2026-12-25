@@ -246,13 +246,13 @@ T["5-3"] = {
   intro: "Barrels are rolled into a lorry up a sloping board, and mountain roads climb in zigzags. Why do we not go straight up? You will learn what an inclined plane is, how much it multiplies force and how the golden rule of mechanics applies here.",
   invata: [
     { t: "def", titlu: "The inclined plane", h: `<p>A plane that makes an acute angle with the horizontal plane is called an <b>inclined plane</b>.</p><p>An inclined plane has a length ${lp} (along the surface) and a height ${h} (vertically).</p>` },
-    { t: "fig", id: "plan", cap: "The forces on a body pulled steadily up a smooth inclined plane. Tap the numbers.",
+    { t: "fig", id: "plan", foto: "img/t53-masa.webp", h: 756, cap: "The forces on a body pulled steadily up a smooth inclined plane. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 36, y: 82, t: "The force of gravity", d: "The force of gravity G acts at the centre of the body and points vertically down, not perpendicular to the plane.", k: ["G"] },
-        { x: 30, y: 48, t: "The normal reaction force", d: "The plane acts on the body with a force N perpendicular to its surface. It acts on the contact surface.", k: ["N"] },
-        { x: 55, y: 55, t: "The effort", d: "The force F pulls the body along the plane, parallel to it. On a smooth plane it is smaller than the weight: F = G · h : l.", k: ["F"] },
-        { x: 80, y: 50, t: "The height of the plane", d: "The height h is the vertical distance between the base of the plane and its top.", k: ["h"] },
-        { x: 64, y: 58, t: "The length of the plane", d: "The length l is the distance along the plane from the base to the top. It is greater than the height.", k: ["l"] }
+        { x: 54.2, y: 74, t: "The force of gravity", d: "The force of gravity G acts at the centre of the body and points vertically down, not perpendicular to the plane.", k: ["G"] },
+        { x: 37, y: 44, t: "The normal reaction force", d: "The plane acts on the body with a force N perpendicular to its surface. It acts on the contact surface.", k: ["N"] },
+        { x: 62.2, y: 25.5, t: "The effort", d: "The force F pulls the body along the plane, parallel to it. On a smooth plane it is smaller than the weight: F = G · h : l.", k: ["F"] },
+        { x: 92.5, y: 54, t: "The height of the plane", d: "The height h is the vertical distance between the base of the plane and its top.", k: ["h"] },
+        { x: 59, y: 13.5, t: "The length of the plane", d: "The length l is the distance along the plane from the base to the top. It is greater than the height.", k: ["l"] }
       ] },
     { t: "p", h: `A body with weight ${G} can be lifted steadily to a height ${h} vertically, with a force equal to its weight. The work done is ${L} = ${G} · ${h}. The same body can be moved up a smooth inclined plane with a force ${F} directed along the plane. Then the work is ${L} = ${F} · ${lp}. The body reaches the same height, so the work is the same: ${F} · ${lp} = ${G} · ${h}.` },
     { t: "fbox", titlu: "of the effort on an inclined plane", f: `${F} = ${G} · ${fr(h, lp)}`, q: ["F", "G", "h", "lp"],
@@ -268,10 +268,29 @@ T["5-3"] = {
       indiciu: "Divide the length of the plane by its height." },
     { t: "sim", nume: "plan" },
     { t: "p", h: "The gain in force is paid for with distance: to raise a body by h, you have to pull it the longer distance l. The golden rule of mechanics holds for the inclined plane too. That is why stairs slope, mountain roads zigzag and ramps for buggies are long." },
+    { t: "fig", id: "foto-serpentine", foto: "img/t53-serpentine.webp", alt: "A road with hairpin bends is a very long inclined plane.", cap: "A road with hairpin bends is a very long inclined plane. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 73, y: 60, t: "The long road", d: "The bends make the length l of the road greater, but the height h the car climbs stays the same.", k: ["l"] },
+        { x: 25, y: 44, t: "Straight up", d: "A straight road up the slope would be much shorter but very steep: the car would need a much greater traction force.", k: ["h"] },
+        { x: 60, y: 54, t: "The car", d: "On the gentler road the engine pulls with a smaller force but over a greater distance. We gain in force and lose in distance.", k: ["a"] }
+      ] },
+    { t: "fig", id: "foto-rampa", foto: "img/t53-rampa.webp", alt: "The ramp and the stairs rise to the same height.", cap: "The ramp and the stairs rise to the same height. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 33, y: 88, t: "The length of the ramp", d: "The longer the ramp, the gentler the slope and the smaller the force needed to go up.", k: ["l"] },
+        { x: 60, y: 55, t: "The height", d: "It is the same for the ramp and for the stairs, so the work done against gravity is also the same.", k: ["h"] },
+        { x: 88, y: 51, t: "The stairs", d: "The way is shorter, but it cannot be climbed in a wheelchair. That is why buildings must also have a ramp.", k: ["t"] }
+      ] },
     { t: "exemplu", enunt: "A barrel with a mass of 120&nbsp;kg is rolled steadily into a lorry up a board 3&nbsp;m long. The lorry's platform is 1&nbsp;m high. What force is applied to the barrel along the board and how much mechanical work is done? Neglect friction. (g = 10&nbsp;N/kg)",
       seDa: [`${m} = 120&nbsp;kg`, `${lp} = 3&nbsp;m`, `${h} = 1&nbsp;m`, g10], si: ["the data are in SI"],
       pasi: [`${G} = ${m} · ${g} = 120&nbsp;kg × 10&nbsp;N/kg = 1200&nbsp;N`, `${F} = ${G} · ${fr(h, lp)} = 1200&nbsp;N × ${fr("1&nbsp;m", "3&nbsp;m")} = 400&nbsp;N`, `${L} = ${F} · ${lp} = 400&nbsp;N × 3&nbsp;m = 1200&nbsp;J (the same as ${G} · ${h})`],
       r: `${F} = 400&nbsp;N; ${L} = 1200&nbsp;J` },
+    { t: "fig", id: "foto-butoi", foto: "img/t53-butoi.webp", alt: "The barrel from the problem, moved into the truck along the plank.", cap: "The barrel from the problem, moved into the truck along the plank. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 37, y: 14, t: "The effort", d: "It points along the plank: F = G · h : l = 400 N. It is 3 times smaller than the weight.", k: ["f"] },
+        { x: 54.5, y: 65.5, t: "The weight", d: "G = m · g = 1200 N, vertically down. This is the force needed to lift the barrel straight up.", k: ["g"] },
+        { x: 33.5, y: 91.5, t: "The length of the plane", d: "l = 3 m. The barrel lies across the plank so that it rolls: this way the friction is much smaller than if it were pushed along the plank.", k: ["l"] },
+        { x: 91, y: 86, t: "The height of the plane", d: "h = 1 m, from the ground to the truck bed. The gain in force is l : h = 3.", k: ["h"] }
+      ] },
     { t: "p", h: `In reality the body rubs against the plane. The effort then also has to overcome friction: ${F} = ${G} · ${fr(h, lp)} + ${Ff}. The work of the effort is greater than the work needed to lift the body.` },
     { t: "ext", titlu: "Going further: the efficiency of simple machines", h: `<p>The work done to lift the body, ${Lu} = ${m} · ${g} · ${h}, is called <b>useful work</b>. The work done by the effort, ${Lc} = ${F} · ${lp}, is called <b>total work</b> (work input).</p><p>The ratio of useful work to total work is called <b>efficiency</b> and is written with the Greek letter η (eta): η = ${fr(Lu, Lc)} · 100&nbsp;%.</p><p>Because of friction the efficiency of any machine is less than 100&nbsp;%. A smoother inclined plane has a higher efficiency.</p>` },
     { t: "fbox", titlu: "of efficiency", f: `${eta} = ${fr(Lu, Lc)} · 100&nbsp;%`, q: ["eta", "Lu", "Lc"],

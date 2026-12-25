@@ -760,22 +760,20 @@ F["foto-palan"] = () => peste("fpa", `<path d="M720 140 L 806 332" stroke="#2b21
   <g data-k="r"><rect class="inel" x="618" y="176" width="108" height="100" rx="10"/>${[1, 2, 3, 4].map((n, i) => `<text class="scr" x="${[606, 652, 693, 736][i]}" y="246" text-anchor="middle" style="fill:#fff;stroke:#0d1a33;stroke-width:5px;paint-order:stroke;font-size:24px">${n}</text>`).join("")}</g><g data-k="m"><ellipse class="inel" cx="671" cy="318" rx="60" ry="52"/></g>
   <g data-k="a">${sg("fpa", "M806 332 L 827 380", "")}<circle cx="806" cy="332" r="6" fill="#fff"/>${et(846, 372, `F${jos5(1)}<tspan dy="-8"> = F</tspan>${jos5(2)}<tspan dy="-8"> : 4</tspan>`, "start")}</g><g data-k="b">${sg("fpa", "M672 530 V 740", "cV")}<circle cx="672" cy="530" r="7" fill="#fff"/>${et(700, 740, ind("F", 2), "start")}</g>`);
 
-/* 5.3 Forțele pe planul înclinat neted (l = 420 px, h = 168 px, h : l = 0,4) */
-F.plan = () => {
-  const A = [120, 280], lpx = 420, hpx = 168, bz = Math.sqrt(lpx * lpx - hpx * hpx), u = [bz / lpx, -hpx / lpx], n = [-hpx / lpx, -bz / lpx], r = (x) => x.toFixed(1);
-  const B = [A[0] + bz, A[1]], C = [A[0] + bz, A[1] - hpx], pt = (s, k) => [A[0] + s * u[0] + k * n[0], A[1] + s * u[1] + k * n[1]];
-  const c1 = pt(155, 0), c2 = pt(245, 0), c3 = pt(245, 50), c4 = pt(155, 50), P0 = pt(200, 0), Cc = pt(200, 25), Fa = pt(245, 25);
-  const Gl = 90, Nl = Gl * bz / lpx, Fl = Gl * hpx / lpx;     // forțe proporționale: N = G · cos α, F = G · h : l
-  const Fv = [Fa[0] + Fl * u[0], Fa[1] + Fl * u[1]], Nv = [P0[0] + Nl * n[0], P0[1] + Nl * n[1]], lt = pt(385, 18);
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Corp tras uniform pe un plan înclinat neted: forța de greutate, forța de reacțiune normală și forța activă">${def("pl")}
-  ${solH(60, 640, 280)}<polygon class="fl-c" points="${A.join(",")} ${r(B[0])},${B[1]} ${r(C[0])},${r(C[1])}"/>
-  <polygon class="fl-y" points="${[c1, c2, c3, c4].map((p) => p.map(r).join(",")).join(" ")}"/>
-  <g data-k="G">${fv("pl", "r", r(Cc[0]), r(Cc[1]), r(Cc[0]), r(Cc[1] + Gl))}${lbl(r(Cc[0] + 10), r(Cc[1] + Gl - 2), "G", "")}</g>
-  <g data-k="N">${fv("pl", "r", r(P0[0]), r(P0[1]), r(Nv[0]), r(Nv[1]))}${lbl(r(Nv[0] - 10), r(Nv[1] + 6), "N", "", "end")}</g>
-  <g data-k="F">${fv("pl", "r", r(Fa[0]), r(Fa[1]), r(Fv[0]), r(Fv[1]))}${lbl(r(Fv[0] + 8), r(Fv[1] + 4), "F", "")}</g>
-  <g data-k="h"><line class="st2 dash" x1="${r(C[0])}" y1="${r(C[1])}" x2="${r(C[0] + 46)}" y2="${r(C[1])}"/>${cotaV(Math.round(C[0] + 40), Math.round(C[1]), 280, "h")}</g>
-  <g data-k="l"><text class="tx it" x="${r(lt[0])}" y="${r(lt[1])}" text-anchor="middle">l</text></g></svg>`;
-};
+/* 5.3 Forțele pe planul înclinat neted (h : l = 0,4). G, N și F sunt la aceeași scară: N = G · cos α, F = G · h : l */
+F.plan = () => { const A = [230, 600], lp = 960, sn = .4, cs = Math.sqrt(1 - sn * sn), r = (v) => v.toFixed(1), pt = (a, k) => [A[0] + a * cs - k * sn, A[1] - a * sn - k * cs], p = (a, k) => pt(a, k).map(r).join(" "), B = A[0] + lp * cs, Ct = A[1] - lp * sn, G = 180, c0 = pt(430, 30), q0 = pt(430, 0), f0 = pt(584, 36), ung = -Math.asin(sn) * 180 / Math.PI, vec = (o, dx, dy, c) => `${sg("fpi", `M${r(o[0])} ${r(o[1])} l ${r(dx)} ${r(dy)}`, c)}<circle cx="${r(o[0])}" cy="${r(o[1])}" r="7" fill="#fff"/>`;
+  return peste("fpi", `<defs>${hg("fpim")}<linearGradient id="fpiw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cd98"/><stop offset=".5" stop-color="#cc985c"/><stop offset="1" stop-color="#8a5f2e"/></linearGradient></defs>
+  <ellipse cx="${r(A[0] + lp * cs / 2)}" cy="607" rx="450" ry="9" fill="rgba(30,18,8,.35)"/><rect x="${r(B - 26)}" y="${r(Ct + 20)}" width="13" height="${r(A[1] - Ct - 20)}" fill="url(#fpim)" stroke="#4b535e"/><rect x="${r(B - 74)}" y="590" width="108" height="14" rx="4" fill="#23272e"/>
+  <g transform="translate(${A[0]} ${A[1]}) rotate(${r(ung)})"><rect x="-6" y="0" width="${lp + 6}" height="20" rx="4" fill="url(#fpiw)" stroke="#6d4a22" stroke-width="1.5"/><image href="img/s-carut.webp" x="286" y="-61" width="304" height="61"/></g>
+  <g data-k="l"><path d="M${p(0, 30)} L ${p(0, 205)} M${p(lp, 12)} L ${p(lp, 205)}" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/>${sg("fpi", `M${p(3, 195)} L ${p(lp - 3, 195)}`, "c6", "2")}${et(...pt(640, 214).map(Math.round), "l")}</g>
+  <g data-k="h"><path d="M${r(B + 14)} ${r(Ct)} H 1172 M${r(B + 40)} 600 H 1172" stroke="#ffb020" stroke-width="3" stroke-dasharray="9 7"/>${sg("fpi", `M1156 ${r(Ct + 2)} V 598`, "c5", "2")}${et(1176, 418, "h", "start")}</g>
+  <g data-k="G">${vec(c0, 0, G, "cV")}${et(r(c0[0] + 22), r(c0[1] + G - 6), "G", "start")}</g><g data-k="N">${vec(q0, -sn * G * cs, -cs * G * cs, "")}${et(r(q0[0] - sn * G * cs - 22), r(q0[1] - cs * G * cs + 22), "N", "end")}</g><g data-k="F">${vec(f0, cs * G * sn, -sn * G * sn, "c5")}${et(r(f0[0] + 78), r(f0[1] - 48), "F")}</g>`); };
+F["foto-butoi"] = () => { const n = niu(), m = LB("m", "м", "m"); return peste("fbt", `<g data-k="f">${sg("fbt", "M592 330 L 650 309", "c5")}<circle cx="592" cy="330" r="6" fill="#fff"/>${et(690, 250, `F = 400 ${n}`)}<path class="inel" d="M592 330 L 650 309" style="stroke-width:14"/></g>
+  <g data-k="g">${sg("fbt", "M662 375 V 555", "cV")}<circle cx="662" cy="375" r="7" fill="#fff"/>${et(642, 562, `G = 1200 ${n}`, "end")}</g>
+  <g data-k="l">${sg("fbt", "M192 752 L 1012 450", "c6", "2")}${et(500, 704, `l = 3 ${m}`, "start")}</g><g data-k="h"><path d="M130 676 H 1068 M980 360 H 1068" stroke="#ffb020" stroke-width="3" stroke-dasharray="9 7"/>${sg("fbt", "M1052 362 V 674", "c5", "2")}${et(1070, 668, `h = 1 ${m}`, "start")}</g>`); };
+F["foto-serpentine"] = () => peste("fsp", `<g data-k="l"><path class="inel" d="M600 745 Q 720 690 860 682 Q 930 670 905 625 Q 880 600 800 606 L 560 618 Q 400 640 390 600 Q 400 575 560 555 L 800 492 Q 930 490 930 460 Q 900 435 760 440 L 520 455 Q 455 440 490 420 L 690 372 L 850 325 Q 890 310 800 300 L 560 290 Q 490 280 530 270 L 740 240" style="stroke-width:7;stroke-linejoin:round"/></g>
+  <g data-k="h">${sg("fsp", "M420 720 L 420 160", "c5", "2")}${et(396, 440, "h", "end")}</g><g data-k="a"><ellipse class="inel" cx="756" cy="440" rx="26" ry="18"/>${sg("fsp", "M740 438 L 640 443", "")}</g>${et(1130, 620, LB("l este mult mai mare decât h", "l намного больше h", "l is much greater than h"))}`).replace('class="', 'class="mic-et ');
+F["foto-rampa"] = () => peste("frm", `<g data-k="l">${sg("frm", "M226 672 L 850 463", "c6", "2")}${et(590, 606, "l", "start")}</g><g data-k="h">${sg("frm", "M886 494 V 412", "c5", "2")}${et(864, 440, "h", "end")}</g><g data-k="t"><path class="inel" d="M1016 362 L 1330 408 L 1310 580 L 916 488 L 918 462 L 964 434 L 970 410 L 1000 385 Z" style="stroke-linejoin:round"/></g>`);
 
 /* ===== Desenele capitolului 1 „Mișcarea și repausul” (clasa a VII-a) ===== */
 const steag = (x, y, t) => `<rect class="fl-w" x="${x - 34}" y="${y - 30}" width="68" height="24" rx="4"/><text class="tx sm" x="${x}" y="${y - 13}" text-anchor="middle">${t}</text><line class="st1" x1="${x}" y1="${y - 6}" x2="${x}" y2="${y + 14}"/>`;

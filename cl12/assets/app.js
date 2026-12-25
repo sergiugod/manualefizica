@@ -297,12 +297,6 @@ function paginaAcasa() {
     </section>
     ${M.capitole.map(sectiuneCapitol).join("")}
     <section class="sec">
-      <div class="sh"><div><div class="kick">Cum lucrezi</div><h2>Trei pași la <span>fiecare temă</span></h2></div></div>
-      <div class="modes">
-        <div class="card md"><div class="h"><span class="num" style="background:var(--teal)">1</span><div><small>Învață</small><h3>Citește și experimentează</h3></div></div><p>Textul temei, definițiile și simulările în care schimbi mărimile și vezi ce se întâmplă.</p></div>
-        <div class="card md"><div class="h"><span class="num" style="background:var(--orange)">2</span><div><small>Exersează</small><h3>Întrebări și probleme</h3></div></div><p>Verificare imediată, indicii și rezolvări complete în formatul Se dă / SI / Rezolvare.</p></div>
-        <div class="card md dark"><div class="h"><span class="num" style="background:#16b0d4">3</span><div><small>Verifică-te</small><h3>Evaluare și laborator</h3></div></div><p>Evaluarea sumativă pe 25 de puncte și lucrările de laborator virtuale ale capitolului.</p></div>
-      </div>
       <div class="take"><span class="bulb">💡</span><p><b>Progresul se păstrează în acest browser.</b> Ca să-l muți pe alt dispozitiv sau să-l trimiți profesorului, deschide „Parcursul meu” și copiază codul.</p><a class="btn alt" href="#parcurs">Parcursul meu</a></div>
     </section>
     <p class="small muted" style="margin-top:24px">Textul, întrebările și problemele sunt originale, redactate pe baza programei și a manualului oficial: ${M.manualUrl ? `<a href="${M.manualUrl}">${esc(M.sursa)}</a>` : esc(M.sursa)}.</p>

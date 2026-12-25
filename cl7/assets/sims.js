@@ -79,7 +79,7 @@ const FOTO = {
   autobuz: "img/s-autobuz.webp", elev: "img/s-elev.webp", tei: "img/s-tei.webp", autoSus: "img/s-auto-sus.webp",
   pieton: "img/s-pieton.webp", bicicleta: "img/s-bicicleta.webp", auto: "img/s-auto.webp", locomotiva: "img/s-locomotiva.webp",
   deformare: "img/s-deformare.webp", lemn: "img/s-lemn.webp", resortSpire: "img/s-resort-spire.webp", resortJos: "img/s-resort-jos.webp",
-  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", suportLat: "img/t52-suport.webp", scripeteR: "img/s-scripete.webp", suport: "img/t51-suport.webp", greutate: "img/s-greutate.webp", skater: "img/s-skater.webp", bilaOtel: "img/s-bila-otel.webp", macarale: "img/t42-macarale.webp", cubPin: "img/s-cub-pin.webp", cubStejar: "img/s-cub-stejar.webp", cubGheata: "img/s-cub-gheata.webp", cubCaramida: "img/s-cub-caramida.webp", cubAluminiu: "img/s-cub-aluminiu.webp", cubFier: "img/s-cub-fier.webp", motocicleta: "img/s-motocicleta.webp", cilindru: "img/s-cilindru.webp", munte: "img/s-munte.webp", acvariu: "img/s-acvariu.webp", caramida: "img/s-caramida.webp", nisip: "img/s-nisip.webp", birou: "img/s-birou.webp", creion: "img/s-creion.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
+  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", masaLat: "img/t53-masa.webp", carut: "img/s-carut.webp", suportLat: "img/t52-suport.webp", scripeteR: "img/s-scripete.webp", suport: "img/t51-suport.webp", greutate: "img/s-greutate.webp", skater: "img/s-skater.webp", bilaOtel: "img/s-bila-otel.webp", macarale: "img/t42-macarale.webp", cubPin: "img/s-cub-pin.webp", cubStejar: "img/s-cub-stejar.webp", cubGheata: "img/s-cub-gheata.webp", cubCaramida: "img/s-cub-caramida.webp", cubAluminiu: "img/s-cub-aluminiu.webp", cubFier: "img/s-cub-fier.webp", motocicleta: "img/s-motocicleta.webp", cilindru: "img/s-cilindru.webp", munte: "img/s-munte.webp", acvariu: "img/s-acvariu.webp", caramida: "img/s-caramida.webp", nisip: "img/s-nisip.webp", birou: "img/s-birou.webp", creion: "img/s-creion.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -1385,47 +1385,70 @@ S.scripete = (el) => {
 S.plan = (el) => {
   const C = culori(), box = cutie(el, "Simulare: planul înclinat");
   indemn(box, "Alege înălțimea planului și trage dinamometrul în sus de-a lungul planului. Compară forța activă cu greutatea, apoi lucrul forței active cu lucrul forței rezistente.");
-  const P = panza(box, 640, 340, "Un corp tras uniform pe un plan înclinat cu un dinamometru");
+  const P = panza(box, 640, 380, "Un corp tras uniform pe un plan înclinat cu un dinamometru");
   const ctl = controale(box, `<label>Înălțimea planului <select data-k="h"><option value="0.2">0,2 m</option><option value="0.4" selected>0,4 m</option><option value="0.6">0,6 m</option><option value="0.8">0,8 m</option></select></label>
     <label>Masa corpului <select data-k="m"><option value="0.5">0,5 kg</option><option value="1" selected>1 kg</option><option value="2">2 kg</option></select></label>
     <label><input type="checkbox" data-k="f"> Cu frecare</label><button class="btn alt" data-k="r">Reia</button>`);
   const r = afisaj(box, [["G", "Greutatea G"], ["F", "Forța activă F"], ["d", "Distanța pe plan d"], ["h", "Înălțimea urcată h"], ["LA", "Lucrul forței active"], ["LR", "Lucrul forței rezistente"]]);
-  const LP = 1, PX = 300, A = [80, 270], MU = 0.25;   // lungimea planului 1 m; 300 px = 1 m
+  const LP = 1, PX = 310, A = [48, 308], MU = 0.25;   // lungimea planului 1 m; 310 px = 1 m
+  ["masaLat", "carut", "bloc", "greutate", "resortSpire"].forEach(foto);
   let H = 0.4, m = 1, fr = false, s = 0, trage = false;
   const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
   q("h").onchange = (e) => { H = +e.target.value; s = 0; }; q("m").onchange = (e) => { m = +e.target.value; s = 0; };
   q("f").onchange = (e) => { fr = e.target.checked; s = 0; }; q("r").onclick = () => { s = 0; };
   const geom = () => { const sn = H / LP, cs = Math.sqrt(1 - sn * sn); return { sn, cs, u: [cs, -sn], n: [-sn, -cs] }; };
-  const BL = 70, BH = 40, S0 = 0.04, SMAX = LP - BL / PX - 0.3;   // poziția corpului pe plan, în m
-  const dinam = (gm) => { const c = S0 + s + BL / PX; return [A[0] + (c * PX + 60) * gm.u[0] + BH / 2 * gm.n[0], A[1] + (c * PX + 60) * gm.u[1] + BH / 2 * gm.n[1]]; };
+  const BL = 100, FIR = 42, S0 = 0.03, smax = () => H > 0.7 ? 0.36 : 0.48;   // BL: corpul cu tot cu cârlig, în px; FIR: firul până la dinamometru; s: distanța pe plan, în m
+  const kc = () => fr ? 24 : 12.3;   // înălțimea cârligului deasupra planului (bloc de lemn sau cărucior)
+  const dinam = (gm) => { const a = (S0 + s) * PX + BL + FIR + 66; return [A[0] + a * gm.u[0] + kc() * gm.n[0], A[1] + a * gm.u[1] + kc() * gm.n[1]]; };
   tragere(P, {
     start: (px, py) => { const [dx, dy] = dinam(geom()); return Math.hypot(px - dx, py - dy) < 34; },
-    muta: (px, py) => { const gm = geom(), rel = [px - A[0] - BH / 2 * gm.n[0], py - A[1] - BH / 2 * gm.n[1]], pr = (rel[0] * gm.u[0] + rel[1] * gm.u[1] - 60) / PX - BL / PX - S0; s = Math.max(s, Math.min(SMAX - S0, pr)); trage = true; },
+    muta: (px, py) => { const gm = geom(), pr = ((px - A[0] - kc() * gm.n[0]) * gm.u[0] + (py - A[1] - kc() * gm.n[1]) * gm.u[1] - BL - FIR - 66) / PX - S0; s = Math.max(s, Math.min(smax(), pr)); trage = true; },
     lasa: () => { trage = false; }
   });
   return bucla(P.c, () => {
     const gm = geom(), G = m * 10, F = G * gm.sn + (fr ? MU * G * gm.cs : 0), h = s * gm.sn;
-    const x = P.x; x.clearRect(0, 0, 640, 340);
-    const B = [A[0] + LP * PX * gm.cs, A[1]], Cv = [B[0], A[1] - LP * PX * gm.sn];
-    podea(x, C, 30, 610, A[1]);
-    x.fillStyle = fr ? "rgba(185,130,79,.35)" : "rgba(232,240,255,.16)"; x.beginPath(); x.moveTo(...A); x.lineTo(...B); x.lineTo(...Cv); x.closePath(); x.fill();
-    linie(x, ...A, ...Cv, fr ? "#b9824f" : C.muted, 3);
-    linie(x, Cv[0] + 6, Cv[1], Cv[0] + 36, Cv[1], C.muted, 1, true); linie(x, Cv[0] + 30, Cv[1], Cv[0] + 30, A[1], C.muted, 1);
-    text(x, "h = " + fmt(H, 1) + " m", Cv[0] + 38, (Cv[1] + A[1]) / 2 + 5, C.muted); { const ml = [A[0] + LP * PX / 2 * gm.u[0] + 66 * gm.n[0], A[1] + LP * PX / 2 * gm.u[1] + 66 * gm.n[1]]; text(x, "l = 1 m", ml[0], ml[1], C.muted, "center"); }   // deasupra corpului și a dinamometrului
-    const pt = (a, b) => [A[0] + a * gm.u[0] + b * gm.n[0], A[1] + a * gm.u[1] + b * gm.n[1]];
-    const a0 = (S0 + s) * PX;
-    if (s > 0.004) { x.save(); x.globalAlpha = 0.25; x.fillStyle = BRUN; x.beginPath(); [pt(S0 * PX, 0), pt(S0 * PX + BL, 0), pt(S0 * PX + BL, BH), pt(S0 * PX, BH)].forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.closePath(); x.fill(); x.restore(); }
-    x.fillStyle = BRUN; x.beginPath(); [pt(a0, 0), pt(a0 + BL, 0), pt(a0 + BL, BH), pt(a0, BH)].forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.closePath(); x.fill();
-    // forțele, la aceeași scară: G vertical din centru, N perpendicular pe plan, F de-a lungul planului
-    const K = 55 / G,   // greutatea are mereu 55 px, ca săgeata să încapă în pânză
-          cc = pt(a0 + BL / 2, BH / 2), cn = pt(a0 + BL / 2, 0), fa = pt(a0 + BL, BH / 2);
-    sageata(x, cc[0], cc[1], cc[0], cc[1] + G * K, C.bad, 3); text(x, "G", cc[0] + 8, cc[1] + G * K, C.bad);
-    sageata(x, cn[0], cn[1], cn[0] + gm.n[0] * G * gm.cs * K, cn[1] + gm.n[1] * G * gm.cs * K, C.sky, 3); text(x, "N", cn[0] + gm.n[0] * G * gm.cs * K - 16, cn[1] + gm.n[1] * G * gm.cs * K, C.sky);
-    const [dx, dy] = dinam(gm);
-    linie(x, fa[0], fa[1], dx, dy, C.ink, 2); x.save(); x.translate(dx, dy); x.rotate(Math.atan2(gm.u[1], gm.u[0])); cutieR(x, -4, -9, 50, 18, 4, C.acc, null); x.restore();
-    if (trage) { sageata(x, fa[0], fa[1] - 0, fa[0] + gm.u[0] * F * K, fa[1] + gm.u[1] * F * K, C.ok, 4); text(x, "F", fa[0] + gm.u[0] * F * K + 6, fa[1] + gm.u[1] * F * K - 8, C.ok); }
-    if (fr && trage) { const cf = pt(a0 + BL / 2, 0); sageata(x, cf[0], cf[1], cf[0] - gm.u[0] * MU * G * gm.cs * K, cf[1] - gm.u[1] * MU * G * gm.cs * K, C.bad, 3); }
-    if (s >= SMAX - S0 - 0.001) text(x, "Apasă „Reia” ca să tragi din nou.", 320, 28, C.ink, "center");
+    const x = P.x, bg = foto("masaLat"), corp = foto(fr ? "bloc" : "carut"), gr = foto("greutate"), sp = foto("resortSpire"), ser = "italic 700 18px 'Times New Roman', serif"; x.clearRect(0, 0, 640, 380);
+    if (bg) { x.drawImage(bg, 0, 0, 1344, 40, 0, 0, 640, 24); x.drawImage(bg, 0, 20, 640, 360); }
+    const B = [A[0] + PX * gm.cs, A[1]], Cv = [B[0], A[1] - PX * gm.sn], pt = (a, b) => [A[0] + a * gm.u[0] + b * gm.n[0], A[1] + a * gm.u[1] + b * gm.n[1]], a0 = (S0 + s) * PX, kh = kc();
+    const met = (p, w) => { const g = x.createLinearGradient(p, 0, p + w, 0); [[0, "#6b727c"], [.35, "#f3f6f8"], [1, "#6b727c"]].forEach(([k, c]) => g.addColorStop(k, c)); return g; };
+    // suportul și scândura
+    x.fillStyle = "rgba(30,18,8,.35)"; x.beginPath(); x.ellipse((A[0] + B[0]) / 2, A[1] + 3, (B[0] - A[0]) / 2 + 10, 4, 0, 0, PI2); x.fill();
+    x.fillStyle = met(B[0] - 13, 6); x.fillRect(B[0] - 13, Cv[1] + 9, 6, A[1] - Cv[1] - 9); x.fillStyle = "#23272e"; x.beginPath(); x.roundRect(B[0] - 34, A[1] - 5, 48, 7, 2); x.fill();
+    const desen = (a, al) => { if (corp) { x.globalAlpha = al; fr ? x.drawImage(corp, a, -48, BL, 48) : x.drawImage(corp, a, -BL * corp.naturalHeight / corp.naturalWidth, BL, BL * corp.naturalHeight / corp.naturalWidth);
+      if (gr) { const w = 24 * Math.cbrt(m), hb = w * 1.29; x.drawImage(gr, 0, gr.naturalHeight * 0.229, gr.naturalWidth, gr.naturalHeight * 0.551, a + 46 - w / 2, -(fr ? 47 : 17) - hb, w, hb); } x.globalAlpha = 1; } };
+    x.save(); x.translate(...A); x.rotate(-Math.asin(gm.sn));
+    const gw = x.createLinearGradient(0, 0, 0, 8); gw.addColorStop(0, "#f0cd98"); gw.addColorStop(0.5, "#cc985c"); gw.addColorStop(1, "#8a5f2e"); x.fillStyle = gw; x.beginPath(); x.roundRect(-3, 0, PX + 3, 8, 2); x.fill();
+    for (let k = 0; k <= 10; k++) linie(x, k * PX / 10, 0, k * PX / 10, k % 5 ? 3.5 : 7, "#4a3115", 1.2);
+    if (s > 0.02) desen(S0 * PX, 0.28);
+    desen(a0, 1);
+    // firul și dinamometrul (scala 0–20 N, 2 px pe newton)
+    const xs = a0 + BL - 3, xt = a0 + BL + FIR, xi = xt + 8 + F * 2;
+    linie(x, xs, -kh, xt, -kh, "#1b2438", 3); linie(x, xs, -kh, xt, -kh, "#f6e7c4", 1.6);
+    x.fillStyle = "rgba(255,255,255,.88)"; x.beginPath(); x.roundRect(xt, -kh - 9, 54, 18, 4); x.fill(); if (sp) { x.save(); x.translate(xt + 52 - 0, -kh); x.rotate(Math.PI / 2); x.drawImage(sp, -8, 0, 16, 44 - F * 1.6); x.restore(); }
+    for (let k = 0; k <= 20; k += 5) linie(x, xt + 8 + k * 2, -kh - 9, xt + 8 + k * 2, -kh - 4, "#1b2438", 1.2); x.fillStyle = "#e02424"; x.fillRect(xi - 1.2, -kh - 8, 2.4, 16);
+    x.strokeStyle = "#5a6473"; x.lineWidth = 1.4; x.beginPath(); x.roundRect(xt, -kh - 9, 54, 18, 4); x.stroke(); x.strokeStyle = "#0d1a33"; x.lineWidth = 6; x.beginPath(); x.arc(xt + 66, -kh, 9, 0, PI2); x.stroke(); x.strokeStyle = trage ? "#f0701a" : "#1d5fd0"; x.lineWidth = 3.8; x.beginPath(); x.arc(xt + 66, -kh, 9, 0, PI2); x.stroke();
+    x.restore();
+    // înălțimea și lungimea planului
+    const cot = (x1, y1, x2, y2, c) => { linie(x, x1, y1, x2, y2, "rgba(5,14,40,.6)", 5); linie(x, x1, y1, x2, y2, c, 2.4); };
+    linie(x, Cv[0] + 4, Cv[1], Cv[0] + 32, Cv[1], "#fff", 1.4, true); cot(Cv[0] + 26, Cv[1], Cv[0] + 26, A[1], "#ffb020"); textF(x, "h = " + fmt(H, 1) + " m", Cv[0] + 34, (Cv[1] + A[1]) / 2 + 16, "#ffd166", "left", "800 14px Inter, sans-serif");
+    textF(x, "l = 1 m", A[0] + 4, 352, "#fff", "left", "800 14px Inter, sans-serif");
+    // forțele, la aceeași scară: greutatea are mereu 52 px
+    const K = 52 / G, vf = (o, dx, dy, c) => { linie(x, o[0], o[1], o[0] + dx, o[1] + dy, "rgba(5,14,40,.6)", 7); sageata(x, o[0], o[1], o[0] + dx, o[1] + dy, c, 4); disc(x, o[0], o[1], 3.4, "#fff"); };
+    const cc = pt(a0 + 46, fr ? 30 : 16), cn = pt(a0 + 46, 0), fa = pt(a0 + BL - 4, kh), Nl = G * gm.cs * K, Fl = Math.max(9, F * K);
+    vf(cn, gm.n[0] * Nl, gm.n[1] * Nl, "#38bdf8"); textF(x, "N", cn[0] + gm.n[0] * Nl - 13, cn[1] + gm.n[1] * Nl + 2, "#7dd3fc", "center", ser);
+    vf(cc, 0, G * K, "#ff6b5e"); textF(x, "G", cc[0] + 13, cc[1] + G * K, "#ff9d92", "center", ser);
+    if (fr && (trage || s > 0)) { const f1 = Math.max(16, MU * G * gm.cs * K); vf(pt(a0 + 4, 3), -gm.u[0] * f1, -gm.u[1] * f1, "#c084fc"); const pf = pt(a0 - f1 + 4, 20); textF(x, "Ff", pf[0], pf[1], "#e0c3ff", "center", ser); }
+    if (trage || s > 0) { vf(fa, gm.u[0] * Fl, gm.u[1] * Fl, "#4ade80"); const pf = pt(a0 + BL + 20, kh + 17); textF(x, "F = " + fmt(F, 1) + " N", pf[0] - 4, pf[1] - 4, "#4ade80", "center", "800 14px Inter, sans-serif"); }
+    // panoul de comparație: greutatea și forța activă pentru cele patru înălțimi
+    x.fillStyle = "rgba(10,20,45,.86)"; x.beginPath(); x.roundRect(468, 12, 164, 356, 14); x.fill(); text(x, "Forța, în N", 550, 33, "#cfd8e3", "center", "700 13px Inter, sans-serif");
+    const YJ = 300, HB = 222, hs = [0.2, 0.4, 0.6, 0.8]; linie(x, 474, YJ, 626, YJ, "#cfd8e3", 2);
+    [["G", G, "#ff6b5e", true], ...hs.map((v) => [fmt(v, 1), G * v + (fr ? MU * G * Math.sqrt(1 - v * v) : 0), "#4ade80", v === H])].forEach(([nu, val, c, act], i) => {
+      const cx = 490 + i * 30, hb = HB * val / G; x.globalAlpha = act ? 1 : 0.45; x.fillStyle = c; x.beginPath(); x.roundRect(cx - 12, YJ - hb, 24, hb, [4, 4, 0, 0]); x.fill();
+      text(x, fmt(val, 1), cx, YJ - hb - 6, "#fff", "center", "800 12px Inter, sans-serif"); text(x, nu, cx, YJ + 18, "#fff", "center", i ? "800 13px Inter, sans-serif" : "italic 700 16px 'Times New Roman', serif"); x.globalAlpha = 1;
+      if (act && i) { x.strokeStyle = "#ffb020"; x.lineWidth = 2; x.beginPath(); x.roundRect(cx - 14, YJ + 4, 28, 19, 6); x.stroke(); }
+    });
+    text(x, "F pentru înălțimea h, în m", 550, YJ + 40, "#cfd8e3", "center", "600 11px Inter, sans-serif");
+    if (s >= smax() - 0.001) textF(x, "Apasă „Reia” ca să tragi din nou.", 250, 372, "#fff", "center", "700 14px Inter, sans-serif");
     const LA = F * s, LR = G * h;
     r.G.textContent = fmt(G, 1) + " N"; r.F.textContent = trage || s > 0 ? fmt(F, 2) + " N" : "0 N";
     r.d.textContent = fmt(s, 2) + " m"; r.h.textContent = fmt(h, 2) + " m";

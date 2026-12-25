@@ -1157,6 +1157,7 @@ I.adauga({
 "Înălțimea la care urcă corpul":"Высота подъёма тела",
 "Lucrul forței active":"Работа движущей силы",
 "Lucrul forței rezistente":"Работа силы сопротивления",
+"F pentru înălțimea h, în m":"F для высоты h, в м",
 "Simulare: planul înclinat":"Симуляция: наклонная плоскость",
 "Alege înălțimea planului și trage dinamometrul în sus de-a lungul planului. Compară forța activă cu greutatea, apoi lucrul forței active cu lucrul forței rezistente.":"Выбери высоту плоскости и тяни динамометр вверх вдоль плоскости. Сравни движущую силу с весом, а затем работу движущей силы с работой силы сопротивления.",
 "Un corp tras uniform pe un plan înclinat cu un dinamometru":"Тело, которое равномерно тянут динамометром по наклонной плоскости",

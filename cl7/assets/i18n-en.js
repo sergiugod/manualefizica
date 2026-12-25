@@ -1144,6 +1144,7 @@ I.adauga({
 "Înălțimea la care urcă corpul":"Height the body rises",
 "Lucrul forței active":"Work of the effort",
 "Lucrul forței rezistente":"Work of the load",
+"F pentru înălțimea h, în m":"F for the height h, in m",
 "Simulare: planul înclinat":"Simulation: the inclined plane",
 "Alege înălțimea planului și trage dinamometrul în sus de-a lungul planului. Compară forța activă cu greutatea, apoi lucrul forței active cu lucrul forței rezistente.":"Choose the height of the plane and pull the spring balance up along the plane. Compare the effort with the weight, then the work of the effort with the work of the load.",
 "Un corp tras uniform pe un plan înclinat cu un dinamometru":"A body pulled steadily up an inclined plane with a spring balance",

@@ -195,7 +195,7 @@ function incheiere(zona, st, rezHtml, extra) {
 /* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
 const FOTO = {
   fond41: "img/t41-fond.webp",
-  masa41: "img/t41-masa.webp", sferaS: "img/s-sfera-suport.webp", sferaM: "img/s-sfera-metal.webp", placaS: "img/s-placa-sticla.webp"
+  masa41: "img/t41-masa.webp", sferaS: "img/s-sfera-suport.webp", sferaM: "img/s-sfera-metal.webp", placaS: "img/s-placa-sticla.webp", tubS: "img/s-tub-stins.webp", tubA: "img/s-tub-aprins.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -1508,34 +1508,38 @@ S.grupare = (el) => {
 /* ---------- 4.7 Energia condensatorului ---------- */
 S.energieC = (el) => {
   const C = culori(), box = cutie(el, "Simulare: energia câmpului condensatorului");
-  indemn(box, "Încarcă condensatorul, apoi descarcă-l prin bec. Energia acumulată este egală cu aria triunghiului de sub graficul U(q).");
-  const P = panza(box, 640, 280, "Graficul tensiunii în funcție de sarcină la încărcarea condensatorului și un bec");
+  indemn(box, "Încarcă condensatorul, apoi descarcă-l prin tubul blițului. Energia acumulată este egală cu aria triunghiului de sub graficul U(q). Descărcarea este arătată mult încetinit.");
+  const P = panza(box, 640, 300, "Graficul tensiunii în funcție de sarcină la încărcarea condensatorului și tubul unui bliț");
   const r = afisaj(box, [["q", "Sarcina q"], ["u", "Tensiunea U"], ["w", "Energia W = CU²/2"]]);
-  const ctl = controale(box, `${rng("c", "C, μF", 100, 1000, 100, 500)}${rng("u", "U, V", 10, 100, 10, 60)}<button class="btn" data-k="i">Încarcă</button><button class="btn warm" data-k="d">Descarcă prin bec</button>`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  let f = 0, st = 0, lum = 0, Wd = 0;     // f: fracțiunea de încărcare; st: 1 se încarcă, −1 se descarcă
-  g("i").onclick = () => { st = 1; }; g("d").onclick = () => { if (f > 0.02) { Wd = 0.5 * (+g("c").value * 1e-6) * Math.pow(f * +g("u").value, 2); st = -1; } };
-  g("c").oninput = g("u").oninput = () => { f = 0; st = 0; };
+  const ctl = controale(box, `${rng("c", "C, μF", 100, 500, 50, 300)}${rng("u", "U, V", 100, 300, 20, 300)}<button class="btn" data-k="i">Încarcă</button><button class="btn warm" data-k="d">Descarcă prin tub</button>`);
+  const g = (k) => ctl.querySelector(`[data-k="${k}"]`), IT = "italic 700 18px 'Times New Roman', serif", B = "800 14px Inter, system-ui, sans-serif";
+  let f = 0, st = 1, lum = 0, Wd = 0, tw = 0;     // f: fracțiunea din sarcina maximă; st: 1 se încarcă, −1 se descarcă; Wd: energia cedată
+  g("i").onclick = () => { st = 1; tw = 0; }; g("d").onclick = () => { if (f > 0.02) { Wd = 0.5 * (+g("c").value * 1e-6) * Math.pow(f * +g("u").value, 2); st = -1; tw = 5; } };
+  g("c").oninput = g("u").oninput = () => { f = 0; st = 1; tw = 0; };
   return bucla(P.c, (dt) => {
     const Cc = +g("c").value * 1e-6, Um = +g("u").value, x = P.x;
     ctl.querySelector('[data-v="c"]').textContent = g("c").value; ctl.querySelector('[data-v="u"]').textContent = Um;
-    if (st === 1) { f = Math.min(1, f + dt * 0.6); if (f >= 1) st = 0; }
-    if (st === -1) { f = Math.max(0, f - dt * 1.2); lum = Math.min(1, Wd / 2.5); if (f <= 0) st = 0; } else lum = Math.max(0, lum - dt * 1.5);
-    const U = f * Um, q = Cc * U, W = q * U / 2;
-    x.clearRect(0, 0, 640, 280);
-    const X0 = 60, Y0 = 245, GW = 300, GH = 200, qM = 1e-3 * 100, sx = GW / qM, sy = GH / 100;   // scara: 0,1 C și 100 V
-    linie(x, X0, Y0, X0 + GW + 16, Y0, C.ink, 1.5); linie(x, X0, Y0, X0, Y0 - GH - 14, C.ink, 1.5);
-    text(x, "U, V", X0 + 6, Y0 - GH - 18, C.ink, "left", "700 13px Inter, sans-serif"); text(x, "q, C", X0 + GW + 20, Y0 + 5, C.ink, "left", "700 13px Inter, sans-serif");
-    for (let i = 1; i <= 4; i++) { text(x, String(i * 25), X0 - 6, Y0 - i * 25 * sy + 4, C.muted, "right", "600 11px Inter, sans-serif"); text(x, fmt(i * 0.025, 3), X0 + i * 0.025 * sx, Y0 + 16, C.muted, "center", "600 11px Inter, sans-serif"); }
-    const qMax = Cc * Um; linie(x, X0, Y0, X0 + qMax * sx, Y0 - Um * sy, C.line, 1.5, true);
-    if (q > 0) { x.fillStyle = "rgba(255,154,77,.35)"; x.beginPath(); x.moveTo(X0, Y0); x.lineTo(X0 + q * sx, Y0 - U * sy); x.lineTo(X0 + q * sx, Y0); x.closePath(); x.fill(); linie(x, X0, Y0, X0 + q * sx, Y0 - U * sy, C.acc, 3); text(x, "W", X0 + q * sx * 0.66, Y0 - U * sy * 0.28, C.ink, "center", "italic 700 18px 'Times New Roman', serif"); }
-    // condensatorul și becul
-    placi(x, 430, 70, 520, 140, false, Math.max(1, Math.round(6 * f)));
-    linie(x, 520, 70, 590, 70, C.ink, 2); linie(x, 590, 70, 590, 92, C.ink, 2); linie(x, 520, 140, 590, 140, C.ink, 2); linie(x, 590, 140, 590, 128, C.ink, 2);
-    if (lum > 0.02) { const gl = x.createRadialGradient(590, 110, 4, 590, 110, 30 + 60 * lum); gl.addColorStop(0, `rgba(255,230,140,${(0.4 + 0.6 * lum).toFixed(2)})`); gl.addColorStop(1, "rgba(255,200,60,0)"); x.fillStyle = gl; x.beginPath(); x.arc(590, 110, 30 + 60 * lum, 0, PI2); x.fill(); }
-    sfera(x, 590, 110, 16, lum > 0.02 ? "#fff6c2" : "#c9d1dc", lum > 0.02 ? "#f5b120" : "#55607a");
-    text(x, TR("bec"), 590, 160, C.muted, "center", "600 12px Inter, sans-serif");
-    r.q.textContent = sci(q) + " C"; r.u.textContent = fmt(U, 1) + " V"; r.w.textContent = sci(W) + " J";
+    if (st === 1) { f = Math.min(1, f + dt * 0.5); if (f >= 1) st = 0; }
+    if (st === -1) { f = Math.max(0, f - dt * 1.1); lum = Math.min(1, 0.45 + 0.55 * Wd / 13.5) * Math.min(1, f * 2.5); if (f <= 0) st = 0; } else { lum = Math.max(0, lum - dt * 3); tw = Math.max(0, tw - dt); }
+    const U = f * Um, q = Cc * U, W = q * U / 2, bg = foto("fond41");
+    if (bg) x.drawImage(bg, 0, 0, 640, 300); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 300); }
+    const X0 = 52, Y0 = 256, GW = 270, GH = 200, sx = GW / 0.15, sy = GH / 300;             // scara: 0,15 C și 300 V
+    linieF(x, X0, Y0, X0 + GW + 14, Y0, "#e8f0ff", 1.6); linieF(x, X0, Y0, X0, Y0 - GH - 14, "#e8f0ff", 1.6);
+    textF(x, "U, V", X0 - 4, Y0 - GH - 22, "#fff", "left", "700 13px Inter, sans-serif"); textF(x, "q, C", X0 + GW + 12, Y0 - 10, "#fff", "center", "700 13px Inter, sans-serif");
+    for (let i = 1; i <= 3; i++) { text(x, String(i * 100), X0 - 7, Y0 - i * 100 * sy + 4, "#b9c6de", "right", "600 11px Inter, sans-serif"); text(x, fmt(i * 0.05, 2), X0 + i * 0.05 * sx, Y0 + 16, "#b9c6de", "center", "600 11px Inter, sans-serif"); linie(x, X0, Y0 - i * 100 * sy, X0 + GW, Y0 - i * 100 * sy, "rgba(255,255,255,.12)", 1); linie(x, X0 + i * 0.05 * sx, Y0, X0 + i * 0.05 * sx, Y0 - GH, "rgba(255,255,255,.12)", 1); }
+    linie(x, X0, Y0, X0 + Cc * Um * sx, Y0 - Um * sy, "rgba(126,224,245,.55)", 1.5, true);
+    if (q > 0) { const xx = X0 + q * sx, yy = Y0 - U * sy; x.fillStyle = "rgba(255,154,77,.45)"; x.beginPath(); x.moveTo(X0, Y0); x.lineTo(xx, yy); x.lineTo(xx, Y0); x.closePath(); x.fill(); linieF(x, X0, Y0, xx, yy, "#7ee0f5", 3); disc(x, xx, yy, 5, "#fff"); textF(x, "W = " + TR(fmt(W, 1) + " J"), xx + 10, Math.min(Y0 - 12, yy + (Y0 - yy) * 0.6), "#ffd166", "left", B); }
+    // tubul blițului și condensatorul
+    const TX = 404, TY = 18, TW = 212, TH = 119, a = foto("tubS"), b = foto("tubA");
+    [[404, 98, 388, 98], [388, 98, 388, 214], [388, 214, 488, 214], [616, 57, 630, 57], [630, 57, 630, 214], [630, 214, 532, 214]].forEach((L) => linieF(x, ...L, "#c9d3e6", 3));
+    x.save(); x.beginPath(); if (x.roundRect) x.roundRect(TX, TY, TW, TH, 10); else x.rect(TX, TY, TW, TH); x.clip(); x.fillStyle = "#05080f"; x.fillRect(TX, TY, TW, TH); if (a) x.drawImage(a, TX, TY, TW, TH); if (b && lum > 0.01) { x.globalAlpha = lum; x.drawImage(b, TX, TY, TW, TH); } x.restore();
+    if (lum > 0.02) { const gl = x.createRadialGradient(510, 78, 6, 510, 78, 60 + 120 * lum); gl.addColorStop(0, `rgba(225,235,255,${(0.6 * lum).toFixed(2)})`); gl.addColorStop(1, "rgba(150,180,255,0)"); x.fillStyle = gl; x.fillRect(330, 0, 310, 260); }
+    cutieR(x, 486, 172, 9, 84, 3, "#2f6fd0", "#b9d6ff"); cutieR(x, 525, 172, 9, 84, 3, "#d8322f", "#ffc4bb");
+    const n = Math.round(7 * Math.sqrt(q / 0.15) * (q > 0 ? 1 : 0)); for (let i = 0; i < n; i++) { const y = 214 + (i - (n - 1) / 2) * 11.5; bila41(x, 479, y, 5.5, -1); bila41(x, 541, y, 5.5, 1); }
+    if (U > 5) for (let i = -1; i <= 1; i++) sageata(x, 522, 214 + i * 26, 498, 214 + i * 26, "#7ee0f5", 2);
+    textF(x, "U = " + TR(fmt(U, 0) + " V"), 510, 276, "#fff", "center", B);
+    if (tw > 0 && st !== 1) textF(x, TR("energia cedată") + ": " + TR(fmt(Wd, 1) + " J"), 510, 156, "#ffd166", "center", B);
+    r.q.textContent = fmt(q, 3) + " C"; r.u.textContent = fmt(U, 0) + " V"; r.w.textContent = fmt(W, 1) + " J";
   });
 };
 

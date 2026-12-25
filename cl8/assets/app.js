@@ -334,7 +334,7 @@ function paginaTema(id) {
   <div class="cols"><div class="col-t">
   <section class="pan" id="s-invata">
     <div class="card"><p class="lead">${d.intro}</p></div>
-    ${blocuri(d.invata)}
+    ${blocuri(IX.cuUnitati(d.invata, id))}
     ${resurseTeorie(rs)}
   </section>
   </div><div class="col-p">
@@ -417,6 +417,7 @@ function bloc(b) {
     case "fbox": return `<div data-b="${reg(b)}">${IX.fbox(b)}</div>`;
     case "fig": return `<div data-b="${reg(b)}">${IX.fig(b)}</div>`;
     case "stop": return `<div data-b="${reg(b)}">${IX.stop(b)}</div>`;
+    case "unit": return `<div data-b="${reg(b)}">${IX.unit(b)}</div>`;
     case "marimi": return IX.marimi(b);
     case "concepte": return `<div class="card cpt-card" data-b="${reg(b)}"><h3>Concepte studiate</h3><p class="small muted" style="margin:-4px 0 10px">Apasă pe un concept ca să revii la locul din teorie unde este explicat.</p><div class="concepte">${b.lista.map((c) => `<button type="button" class="cpt" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div></div>`;
     case "exemplu": return `<div class="box"><h4><span class="lbl" style="background:var(--navy)">${esc(b.titlu || "Exemplu rezolvat")}</span></h4><p style="margin:0">${b.enunt}</p>${rezHTML(b)}</div>`;

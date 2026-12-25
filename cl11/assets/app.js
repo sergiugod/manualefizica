@@ -123,7 +123,7 @@ const chipMan = (p) => !p ? "" : M.manualUrl ? `<a class="chip k" href="${M.manu
 const primaTema = () => (toateTemele()[0] || { id: "" });
 /* Fotografiile temelor: pe cartonașe, pe casetele capitolelor și în antetul temei. Tema fără fotografie păstrează schița animată */
 const ILU = {
-  "4-1": { s: "img/u-4-1.webp" }, "4-2": { s: "img/u-4-2.webp" }, "4-3": { s: "img/u-4-3.webp" }, "4-4": { s: "img/u-4-4.webp" }, "4-5": { s: "img/u-4-5.webp" }, "4-6": { s: "img/u-4-6.webp" }
+  "4-1": { s: "img/u-4-1.webp" }, "4-2": { s: "img/u-4-2.webp" }, "4-3": { s: "img/u-4-3.webp" }, "4-4": { s: "img/u-4-4.webp" }, "4-5": { s: "img/u-4-5.webp" }, "4-6": { s: "img/u-4-6.webp" }, "4-7": { s: "img/u-4-7.webp" }
 };
 const ILU_CAP = { c4: "4-1" };
 const artTema = (cheie, art, k) => { const i = ILU[cheie]; return i ? `<img class="ph" src="${i.s}" alt="" loading="lazy">${i.f ? `<span class="phf${i.p || ""}">${i.f}</span>` : ""}` : `<canvas data-art="${art}" data-k="${k}" width="320" height="180" aria-hidden="true"></canvas>`; };
@@ -361,7 +361,7 @@ function paginaTema(id) {
   <div class="cols"><div class="col-t">
   <section class="pan" id="s-invata">
     <div class="card"><p class="lead">${d.intro}</p></div>
-    ${blocuri(d.invata)}
+    ${blocuri(IX.cuUnitati(d.invata, id))}
     ${resurseTeorie(rs)}
   </section>
   </div><div class="col-p">
@@ -444,9 +444,10 @@ function bloc(b) {
     case "fbox": return `<div data-b="${reg(b)}">${IX.fbox(b)}</div>`;
     case "fig": return `<div data-b="${reg(b)}">${IX.fig(b)}</div>`;
     case "stop": return `<div data-b="${reg(b)}">${IX.stop(b)}</div>`;
+    case "unit": return `<div data-b="${reg(b)}">${IX.unit(b)}</div>`;
     case "marimi": return IX.marimi(b);
     case "concepte": return `<div class="card cpt-card" data-b="${reg(b)}"><h3>Concepte studiate</h3><p class="small muted" style="margin:-4px 0 10px">Apasă pe un concept ca să revii la locul din teorie unde este explicat.</p><div class="concepte">${b.lista.map((c) => `<button type="button" class="cpt" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div></div>`;
-    case "exemplu": return `<div class="box"><h4><span class="lbl" style="background:var(--navy)">${esc(b.titlu || "Exemplu rezolvat")}</span></h4><p style="margin:0">${b.enunt}</p>${rezHTML(b)}</div>`;
+    case "exemplu": return `<div class="box"><h4><span class="lbl" style="background:var(--navy);white-space:normal">${esc(b.titlu || "Exemplu rezolvat")}</span></h4><p style="margin:0">${b.enunt}</p>${rezHTML(b)}</div>`;
     default: return "";
   }
 }

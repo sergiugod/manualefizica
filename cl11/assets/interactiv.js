@@ -613,22 +613,24 @@ F["foto-accelerator"] = () => peste("fac", `<g data-k="cav"><path class="inel" d
 
 
 /* 4.4* Conductorul în câmp electrostatic exterior */
-F.conductorE = () => {
-  const CX = 360, CY = 150, R = 70; let l = "", semne = "";
-  [-130, -90, -45, 0, 45, 90, 130].forEach((o) => {
-    if (Math.abs(o) > 125) { l += `<line class="st4" style="stroke-width:2" x1="30" y1="${CY + o}" x2="690" y2="${CY + o}"/>` + lc("ce4", 120, CY + o, 150, CY + o) + lc("ce4", 580, CY + o, 610, CY + o); return; }
-    const t = Math.asin(o / (R * Math.sqrt(3))), ex = CX - R * Math.cos(t), ey = CY + R * Math.sin(t), cx = CX - (R + 40) * Math.cos(t), cy = CY + (R + 40) * Math.sin(t);   // fluxul: o² = 3R²sin²θ
-    l += `<path class="st4" style="stroke-width:2;fill:none" d="M30 ${CY + o} L${(cx - 50).toFixed(1)} ${CY + o} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}"/>`;
-    l += `<path class="st4" style="stroke-width:2;fill:none" d="M${(2 * CX - ex).toFixed(1)} ${ey.toFixed(1)} Q${(2 * CX - cx).toFixed(1)} ${cy.toFixed(1)} ${(2 * CX - cx + 50).toFixed(1)} ${CY + o} L690 ${CY + o}"/>`;
-    l += lc("ce4", 120, CY + o, 150, CY + o) + lc("ce4", 610, CY + o, 640, CY + o);
-  });
-  for (let i = -2; i <= 2; i++) { const a = i * 0.5; semne += `<text class="tx" x="${(CX - (R - 14) * Math.cos(a)).toFixed(1)}" y="${(CY + (R - 14) * Math.sin(a) + 7).toFixed(1)}" text-anchor="middle" style="fill:#2f6fd6;font-weight:900">−</text><text class="tx" x="${(CX + (R - 14) * Math.cos(a)).toFixed(1)}" y="${(CY + (R - 14) * Math.sin(a) + 7).toFixed(1)}" text-anchor="middle" style="fill:#d9473a;font-weight:900">+</text>`; }
-  return `<svg viewBox="0 0 720 310" class="ilus" role="img" aria-label="Un conductor în câmp electric exterior: sarcini induse pe suprafață, liniile de câmp perpendiculare pe suprafață, câmp nul în interior">${def("ce4")}
-  <g data-k="linii">${l}<text class="tx it" x="40" y="44" style="fill:var(--c4)">${si("E", "0", "c4")}</text></g>
-  <g data-k="corp"><circle cx="${CX}" cy="${CY}" r="${R}" class="fl-c" style="stroke:var(--s2);stroke-width:2"/><text class="tx it" x="${CX}" y="${CY + 8}" text-anchor="middle">E = 0</text></g>
-  <g data-k="ind">${semne}</g>
-  <text class="tx sm" x="${CX}" y="304" text-anchor="middle">liniile de câmp sunt perpendiculare pe suprafața conductorului</text></svg>`;
-};
+/* ===== Tema 4.4 ===== */
+F["foto-conductor"] = () => { const CX = 672, CY = 378, R = 150; let l = "";
+  for (const o of [-335, -225, -150, -75, 0, 75, 150, 225, 335]) {                // linii calculate: câmpul exterior + câmpul sarcinilor induse
+    let x = 0, y = CY + o; const L = [[x, y]];
+    for (let k = 0; k < 400; k++) { const a = (x - CX) / R, b = (y - CY) / R, r2 = a * a + b * b, r5 = r2 ** 2.5, ex = 1 + (3 * a * a - r2) / r5, ey = 3 * a * b / r5, m = Math.hypot(ex, ey) || 1;
+      x += 3 * ex / m; y += 3 * ey / m; if (Math.hypot(x - CX, y - CY) < R + 1 || x > CX) break; L.push([x, y]); }
+    const M = L.map(([a, b]) => [2 * CX - a, b]).reverse(), T = Math.abs(o) > 260;
+    l += T ? linF(L.concat(M), "#7ee0f5", 5) : linF(L, "#7ee0f5", 5) + linF(M, "#7ee0f5", 5);
+    const v = (A, f) => { const i = Math.round((A.length - 6) * f); return varfF(A.slice(i, i + 5), .5, "#7ee0f5", 2); };
+    l += v(L, .35) + v(M, .72) + (T ? "" : v(L, .97) + v(M, .12)); }
+  let s = ""; for (let i = -3; i <= 3; i++) { const h = i * .29, c = Math.sqrt(1 - h * h); s += Q41(CX - (R - 20) * c, CY + (R - 20) * h, 16, -1) + Q41(CX + (R - 20) * c, CY + (R - 20) * h, 16, 1); }
+  return peste("fco", `${DEF36}<g data-k="linii">${l}${etI(60, 88, "E" + jos8("0"))}</g><g data-k="corp">${IMG("s-sfera-metal", CX - R, CY - R, 2 * R, 2 * R)}${etI(CX, CY + 14, "E = 0")}</g><g data-k="ind">${s}</g>`); };
+F["foto-auto"] = () => peste("fau", `<g data-k="car"><path class="inel" d="M545 500 L 556 448 L 600 418 L 690 412 L 772 424 L 812 462 L 868 486 L 878 545 L 860 572 L 700 582 L 552 552 Z" style="stroke:#7ee0f5"/></g>`);
+F["foto-paratrasnet"] = () => peste("fpt", `<g data-k="cond"><path class="inel" style="stroke:#ffd166" d="M497 112 L 690 306 Q 716 326 700 352 L 672 392 L 672 640 L 685 716"/></g>`);
+F["foto-cusca"] = () => peste("fcs", `<g data-k="cus"><path class="inel" d="M490 160 L 642 52 L 1038 122 L 1044 640 L 640 698 L 488 604 Z" style="stroke:#7ee0f5"/></g>`);
+F["foto-varf"] = () => peste("fvf", `<g data-k="vf"><circle class="inel" cx="484" cy="204" r="40" style="stroke:#d9b3ff"/></g><g data-k="bila"><circle class="inel" cx="859" cy="250" r="90" style="stroke:#fff"/></g>`);
+F["foto-telefon"] = () => peste("fte", "");
+F["foto-cablu"] = () => peste("fcb", `<g data-k="ecr"><path class="inel" d="M472 284 H 750 V 492 H 472 Z" style="stroke:#ffd166"/></g>`);
 
 /* 4.5* Polarizarea dielectricilor */
 F.dielectricP = () => {

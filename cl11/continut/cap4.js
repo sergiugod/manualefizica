@@ -344,14 +344,20 @@ T["4-3"] = {
 T["4-4"] = {
   intro: "De ce stai în siguranță într-un automobil în timpul unei furtuni cu fulgere și de ce paratrăsnetul are vârf ascuțit? Afli cum se comportă un conductor într-un câmp electrostatic și unde se așază sarcinile pe el.",
   invata: [
+    { t: "fig", id: "foto-auto", foto: "img/t44-auto.webp", alt: "Un automobil cu acoperiș metalic pe un drum ud, un fulger în depărtare", cap: "Un automobil în timpul furtunii (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 68.8, y: 39.7, t: "Fulgerul", d: "Este o descărcare electrică uriașă între nor și pământ.", k: ["f"] },
+        { x: 52.1, y: 62.2, t: "Caroseria metalică", d: "Dacă fulgerul lovește mașina, curentul trece prin învelișul de metal, pe dinafară. Ține geamurile închise și nu atinge părțile metalice.", k: ["car"] },
+        { x: 50.9, y: 74.9, t: "Anvelopele", d: "Nu ele te apără. Fulgerul a străbătut kilometri de aer, așa că sare ușor și peste cauciuc, până la pământ.", k: ["r"] }
+      ] },
     { t: "p", h: `În metale o parte din electroni nu sunt legați de atomi: ei se mișcă liber prin tot volumul și formează așa-numitul <span class="gl" data-d="Totalitatea electronilor liberi dintr-un metal, care se mișcă haotic prin rețeaua cristalină.">gaz electronic</span>. Când metalul ajunge într-un câmp electric, asupra electronilor liberi acționează forțe, iar ei se deplasează în sens opus vectorului ${q("E")}.` },
     { t: "p", h: `Electronii se adună pe o parte a conductorului, iar pe partea opusă rămâne un surplus de sarcină pozitivă. Apariția sarcinilor pe suprafața unui conductor adus în câmp electric se numește <span class="gl" data-d="Apariția sarcinilor de semne opuse pe părțile unui conductor adus în câmp electric.">inducție electrostatică</span> (electrizare prin influență). Sarcinile induse creează propriul câmp, opus câmpului exterior. Deplasarea electronilor durează până când, în interiorul conductorului, câmpul rezultant devine nul.` },
-    { t: "fig", id: "conductorE", cap: "Conductorul în câmpul electrostatic exterior.",
+    { t: "fig", id: "foto-conductor", foto: "img/t41-fond.webp", alt: "O sferă metalică între liniile unui câmp electric: sarcini negative pe stânga, pozitive pe dreapta, fără câmp în interior", cap: "Conductorul în câmpul electrostatic exterior. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 9.3, y: 21, t: "Câmpul exterior", d: "Liniile vin de la stânga spre dreapta. Ele se termină pe sarcinile negative induse și pornesc din nou de pe cele pozitive.", k: ["linii"] },
-        { x: 38.9, y: 49.3, t: "Sarcinile negative induse", d: "Electronii liberi s-au deplasat spre partea din care vin liniile câmpului.", k: ["ind"] },
-        { x: 61.2, y: 48, t: "Sarcinile pozitive induse", d: "Pe partea opusă au rămas atomi cu electroni lipsă.", k: ["ind"] },
-        { x: 50, y: 36, t: "Interiorul conductorului", d: "Câmpul sarcinilor induse anulează exact câmpul exterior: în interior E = 0.", k: ["corp"] }
+        { x: 11.2, y: 25.1, t: "Câmpul exterior", d: "Liniile vin de la stânga spre dreapta. Ele se termină pe sarcinile negative induse și pornesc din nou de pe cele pozitive.", k: ["linii"] },
+        { x: 35.0, y: 56.9, t: "Sarcinile negative induse", d: "Electronii liberi s-au deplasat spre partea din care vin liniile câmpului.", k: ["ind"] },
+        { x: 65.0, y: 56.9, t: "Sarcinile pozitive induse", d: "Pe partea opusă au rămas atomi cu electroni lipsă.", k: ["ind"] },
+        { x: 50.0, y: 39.7, t: "Interiorul conductorului", d: "Câmpul sarcinilor induse anulează exact câmpul exterior: în interior E = 0.", k: ["corp"] }
       ] },
     { t: "def", titlu: "Conductorul în echilibru electrostatic", h: `<ul><li>În interiorul conductorului intensitatea câmpului este <b>nulă</b>: ${q("E")} = 0.</li><li>Sarcina necompensată se află doar pe <b>suprafața exterioară</b> a conductorului.</li><li>Liniile de câmp sunt <b>perpendiculare</b> pe suprafața conductorului.</li><li>Toate punctele conductorului au <b>același potențial</b>: conductorul este un corp echipotențial.</li></ul>` },
     { t: "p", h: `De ce liniile sunt perpendiculare pe suprafață? Dacă vectorul ${q("E")} ar avea o componentă de-a lungul suprafeței, electronii liberi s-ar deplasa în lungul ei, iar echilibrul n-ar exista. Iar dacă ${q("E")} = 0 în interior, lucrul câmpului între oricare două puncte ale conductorului este nul, deci tensiunea dintre ele este zero.` },
@@ -361,7 +367,39 @@ T["4-4"] = {
       ex: "Sarcina se află pe suprafața exterioară, iar în interiorul conductorului, inclusiv în cavitate, câmpul este nul.", indiciu: "Unde se așază sarcina pe un conductor?" },
     { t: "p", h: `<b>Sfera încărcată.</b> Pentru o sferă conductoare de rază ${q("Rs")} cu sarcina ${q("q")}, în exterior câmpul și potențialul sunt ca ale unei sarcini punctiforme așezate în centru: ${q("E")} = ${q("kc")}${q("q")}/${q("r")}<sup>2</sup>, ${q("phi")} = ${q("kc")}${q("q")}/${q("r")}. În interior ${q("E")} = 0, iar potențialul este constant și egal cu potențialul suprafeței, ${q("kc")}${q("q")}/${q("Rs")}.` },
     { t: "p", h: `<b>Efectul vârfurilor.</b> Pe un conductor de formă neregulată sarcinile se adună mai mult în locurile cu curbura mare: pe vârfuri și pe muchii. Acolo câmpul de lângă suprafață este cel mai intens și poate ioniza aerul. Pe acest efect se bazează <b>paratrăsnetul</b>: vârful lui ascuțit „descarcă” treptat norul sau preia lovitura fulgerului și o conduce în pământ.` },
+    { t: "fig", id: "foto-varf", foto: "img/t44-varf.webp", alt: "Un ac metalic ascuțit cu o lumină violetă la vârf și o bilă metalică netedă, într-un laborator întunecat", cap: "Lângă vârf câmpul este atât de intens, încât aerul luminează slab (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 41.7, y: 25.1, t: "Lumina din vârf", d: "Aici câmpul este foarte intens și ionizează aerul. Fenomenul se numește descărcare corona.", k: ["vf"] },
+        { x: 36.2, y: 68.8, t: "Acul", d: "Sarcinile se resping și se adună cel mai mult în locul cel mai ascuțit.", k: ["ac"] },
+        { x: 72.2, y: 33.1, t: "Bila", d: "Suprafața ei este rotunjită peste tot, iar câmpul de lângă ea este mai slab: aerul nu luminează.", k: ["bila"] }
+      ] },
+    { t: "fig", id: "foto-paratrasnet", foto: "img/t44-paratrasnet.webp", alt: "O casă de cărămidă cu o tijă metalică ascuțită pe acoperiș și un conductor de cupru până în pământ", cap: "Paratrăsnetul unei case (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 36.8, y: 8.7, t: "Tija ascuțită", d: "Este punctul cel mai înalt al casei și preia lovitura fulgerului.", k: ["v"] },
+        { x: 44.6, y: 28.3, t: "Conductorul gros", d: "Duce curentul pe lângă casă, nu prin ea. Este gros ca să nu se topească.", k: ["cond"] },
+        { x: 51.3, y: 93.4, t: "Priza de pământ", d: "Capătul conductorului este îngropat adânc, ca sarcina să treacă în pământ.", k: ["p"] }
+      ] },
+    { t: "ist", img: "img/savant-franklin.webp", sursa: "Pictură de Joseph-Siffred Duplessis, circa 1785", titlu: "Benjamin Franklin (1706–1790)", h: "Savant și om politic american. A numit cele două feluri de sarcină „pozitivă” și „negativă” și a propus paratrăsnetul. În 1752 a arătat, cu ajutorul unui zmeu înălțat pe furtună, că norii de furtună sunt electrizați. <b>Nu repeta experimentul:</b> în 1753 fizicianul Georg Richmann a murit la Sankt Petersburg, lovit de fulger, când studia electricitatea furtunii." },
+    { t: "fig", id: "foto-cusca", foto: "img/t44-cusca.webp", alt: "Un om stă liniștit într-o cușcă de plasă metalică, lovită din afară de scântei violete", cap: "Cușca lui Faraday într-un muzeu al științei (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 16.2, y: 38.4, t: "Sfera încărcată", d: "Are față de cușcă o tensiune de sute de mii de volți.", k: ["s"] },
+        { x: 41.7, y: 31.7, t: "Scânteile", d: "Se opresc la plasă. Sarcina rămâne pe partea din afară a cuștii.", k: ["sc"] },
+        { x: 71.4, y: 30.4, t: "Plasa metalică", d: "Nu trebuie să fie un perete plin: ajunge ca ochiurile plasei să fie mici.", k: ["cus"] },
+        { x: 56.0, y: 59.5, t: "Omul din interior", d: "Este în siguranță, pentru că înăuntru câmpul este practic nul. Nu încerca acest experiment: îl fac numai specialiștii.", k: ["om"] }
+      ] },
     { t: "exp", titlu: "Experiment: cușca lui Faraday", h: `<p>Învelește un telefon mobil în folie de aluminiu, fără găuri, și sună-l de pe alt telefon. Apelul nu ajunge: învelișul metalic nu lasă câmpul exterior să pătrundă înăuntru. Același rol îl are caroseria automobilului în timpul unei furtuni, plasa metalică din ușa cuptorului cu microunde sau împletitura metalică din cablurile de antenă. Acest efect se numește <b>ecranare electrostatică</b>.</p>` },
+    { t: "fig", id: "foto-telefon", foto: "img/t44-telefon.webp", alt: "Un telefon învelit numai pe jumătate în folie de aluminiu, pe o masă de lemn", cap: "Telefonul învelit în folie de aluminiu (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 47.6, y: 74.1, t: "Folia", d: "Este un înveliș metalic, adică o cușcă a lui Faraday foarte subțire.", k: ["fo"] },
+        { x: 35.7, y: 43.7, t: "Partea descoperită", d: "Pe aici undele mai ajung la telefon. Pentru experiment trebuie să-l învelești complet, fără găuri.", k: ["li"] }
+      ] },
+    { t: "fig", id: "foto-cablu", foto: "img/t44-cablu.webp", alt: "Capătul unui cablu coaxial desfăcut în straturi: manta neagră, împletitură de cupru, izolator alb și miez de cupru", cap: "Cablul de antenă are ecran metalic (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 81.1, y: 50.3, t: "Miezul de cupru", d: "Prin el trece semnalul.", k: ["mi"] },
+        { x: 64.0, y: 50.3, t: "Izolatorul", d: "Ține miezul departe de ecran.", k: ["iz"] },
+        { x: 45.4, y: 51.3, t: "Împletitura metalică", d: "Este ecranul: câmpurile din afară nu ajung la miez și semnalul rămâne curat.", k: ["ecr"] },
+        { x: 17.1, y: 50.3, t: "Mantaua", d: "Este din plastic și apără cablul de apă și de zgârieturi.", k: ["ma"] }
+      ] },
     { t: "exemplu", enunt: "O sferă metalică cu raza de 10&nbsp;cm are sarcina de 20&nbsp;nC. Determină intensitatea câmpului și potențialul în centrul sferei, la suprafața ei și la 30&nbsp;cm de centru (în aer).",
       seDa: [`${q("Rs")} = 10&nbsp;cm`, `${q("q")} = 20&nbsp;nC`, `${q("r")} = 30&nbsp;cm`], si: [`${q("Rs")} = 0,1&nbsp;m; ${q("q")} = ${s("2", -8, "C")}; ${q("r")} = 0,3&nbsp;m`],
       pasi: [`La suprafață: ${q("E")} = ${q("kc")}${fr(q("q"), `${q("Rs")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`2${p10(-8)}`, "0,1<sup>2</sup>")}&nbsp;V/m = 18 000&nbsp;V/m; ${q("phi")} = ${q("kc")}${fr(q("q"), q("Rs"))} = 1800&nbsp;V`,

@@ -344,14 +344,20 @@ T["4-3"] = {
 T["4-4"] = {
   intro: "Why are you safe in a car during a thunderstorm, and why does a lightning rod have a sharp tip? You will learn how a conductor behaves in an electrostatic field and where the charges settle on it.",
   invata: [
+    { t: "fig", id: "foto-auto", foto: "img/t44-auto.webp", alt: "A car with a metal roof on a wet road, lightning in the distance", cap: "A car during a thunderstorm (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 68.8, y: 39.7, t: "The lightning", d: "It is a huge electric discharge between the cloud and the ground.", k: ["f"] },
+        { x: 52.1, y: 62.2, t: "The metal body", d: "If lightning strikes the car, the current passes through the metal shell, on the outside. Keep the windows closed and do not touch metal parts.", k: ["car"] },
+        { x: 50.9, y: 74.9, t: "The tyres", d: "They are not what protects you. The lightning has crossed kilometres of air, so it easily jumps over the rubber to the ground.", k: ["r"] }
+      ] },
     { t: "p", h: `In metals some of the electrons are not bound to atoms: they move freely through the whole volume and form the so-called <span class="gl" data-d="All the free electrons of a metal, moving randomly through the crystal lattice.">electron gas</span>. When a metal is placed in an electric field, forces act on the free electrons and they move opposite to the vector ${q("E")}.` },
     { t: "p", h: `The electrons gather on one side of the conductor, and on the opposite side there remains an excess of positive charge. The appearance of charges on the surface of a conductor placed in an electric field is called <span class="gl" data-d="The appearance of charges of opposite sign on the parts of a conductor placed in an electric field.">electrostatic induction</span> (charging by influence). The induced charges create their own field, opposite to the external one. The electrons keep moving until the resultant field inside the conductor becomes zero.` },
-    { t: "fig", id: "conductorE", cap: "A conductor in an external electrostatic field.",
+    { t: "fig", id: "foto-conductor", foto: "img/t41-fond.webp", alt: "A metal sphere among electric field lines: negative charges on the left, positive on the right, no field inside", cap: "A conductor in an external electrostatic field. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 9.3, y: 21, t: "The external field", d: "The lines run from left to right. They end on the induced negative charges and start again on the positive ones.", k: ["linii"] },
-        { x: 38.9, y: 49.3, t: "The induced negative charges", d: "The free electrons have moved to the side the field lines come from.", k: ["ind"] },
-        { x: 61.2, y: 48, t: "The induced positive charges", d: "On the opposite side there remain atoms missing electrons.", k: ["ind"] },
-        { x: 50, y: 36, t: "Inside the conductor", d: "The field of the induced charges exactly cancels the external field: inside, E = 0.", k: ["corp"] }
+        { x: 11.2, y: 25.1, t: "The external field", d: "The lines run from left to right. They end on the induced negative charges and start again on the positive ones.", k: ["linii"] },
+        { x: 35.0, y: 56.9, t: "The induced negative charges", d: "The free electrons have moved to the side the field lines come from.", k: ["ind"] },
+        { x: 65.0, y: 56.9, t: "The induced positive charges", d: "On the opposite side there remain atoms missing electrons.", k: ["ind"] },
+        { x: 50.0, y: 39.7, t: "Inside the conductor", d: "The field of the induced charges exactly cancels the external field: inside, E = 0.", k: ["corp"] }
       ] },
     { t: "def", titlu: "A conductor in electrostatic equilibrium", h: `<ul><li>Inside the conductor the field strength is <b>zero</b>: ${q("E")} = 0.</li><li>Any net charge sits only on the <b>outer surface</b> of the conductor.</li><li>The field lines are <b>perpendicular</b> to the surface of the conductor.</li><li>All points of the conductor are at the <b>same potential</b>: the conductor is an equipotential body.</li></ul>` },
     { t: "p", h: `Why are the lines perpendicular to the surface? If the vector ${q("E")} had a component along the surface, the free electrons would move along it and there would be no equilibrium. And if ${q("E")} = 0 inside, the work of the field between any two points of the conductor is zero, so the voltage between them is zero.` },
@@ -361,7 +367,39 @@ T["4-4"] = {
       ex: "The charge is on the outer surface, and inside the conductor, the cavity included, the field is zero.", indiciu: "Where does the charge settle on a conductor?" },
     { t: "p", h: `<b>The charged sphere.</b> For a conducting sphere of radius ${q("Rs")} with charge ${q("q")}, outside it the field and the potential are the same as those of a point charge placed at the centre: ${q("E")} = ${q("kc")}${q("q")}/${q("r")}<sup>2</sup>, ${q("phi")} = ${q("kc")}${q("q")}/${q("r")}. Inside ${q("E")} = 0, and the potential is constant and equal to the potential of the surface, ${q("kc")}${q("q")}/${q("Rs")}.` },
     { t: "p", h: `<b>The point effect.</b> On an irregularly shaped conductor charges gather more where the curvature is large: on points and edges. There the field next to the surface is strongest and can ionise the air. The <b>lightning rod</b> is based on this effect: its sharp tip gradually "discharges" the cloud or takes the lightning strike and leads it into the ground.` },
+    { t: "fig", id: "foto-varf", foto: "img/t44-varf.webp", alt: "A sharp metal needle with a violet glow at its tip and a smooth metal ball in a dark laboratory", cap: "Near the tip the field is so strong that the air glows faintly (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 41.7, y: 25.1, t: "The glow at the tip", d: "Here the field is very strong and ionises the air. This is called a corona discharge.", k: ["vf"] },
+        { x: 36.2, y: 68.8, t: "The needle", d: "The charges repel each other and gather most at the sharpest place.", k: ["ac"] },
+        { x: 72.2, y: 33.1, t: "The ball", d: "Its surface is rounded everywhere and the field near it is weaker: the air does not glow.", k: ["bila"] }
+      ] },
+    { t: "fig", id: "foto-paratrasnet", foto: "img/t44-paratrasnet.webp", alt: "A brick house with a sharp metal rod on the roof and a copper conductor down to the ground", cap: "The lightning rod of a house (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 36.8, y: 8.7, t: "The sharp rod", d: "It is the highest point of the house and takes the lightning strike.", k: ["v"] },
+        { x: 44.6, y: 28.3, t: "The thick conductor", d: "It carries the current past the house, not through it. It is thick so that it does not melt.", k: ["cond"] },
+        { x: 51.3, y: 93.4, t: "The earth connection", d: "The end of the conductor is buried deep, so that the charge passes into the ground.", k: ["p"] }
+      ] },
+    { t: "ist", img: "img/savant-franklin.webp", sursa: "Painting by Joseph-Siffred Duplessis, about 1785", titlu: "Benjamin Franklin (1706–1790)", h: "American scientist and statesman. He called the two kinds of charge “positive” and “negative” and proposed the lightning rod. In 1752, with a kite flown in a storm, he showed that storm clouds are electrified. <b>Do not repeat the experiment:</b> in 1753 the physicist Georg Richmann was killed by lightning in Saint Petersburg while studying storm electricity." },
+    { t: "fig", id: "foto-cusca", foto: "img/t44-cusca.webp", alt: "A person sits calmly in a metal mesh cage while violet sparks strike it from outside", cap: "A Faraday cage in a science museum (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 16.2, y: 38.4, t: "The charged sphere", d: "The voltage between it and the cage is hundreds of thousands of volts.", k: ["s"] },
+        { x: 41.7, y: 31.7, t: "The sparks", d: "They stop at the mesh. The charge stays on the outside of the cage.", k: ["sc"] },
+        { x: 71.4, y: 30.4, t: "The metal mesh", d: "A solid wall is not needed: it is enough for the holes of the mesh to be small.", k: ["cus"] },
+        { x: 56.0, y: 59.5, t: "The person inside", d: "They are safe because the field inside is practically zero. Do not try this experiment: only specialists do it.", k: ["om"] }
+      ] },
     { t: "exp", titlu: "Experiment: the Faraday cage", h: `<p>Wrap a mobile phone in aluminium foil with no holes and call it from another phone. The call does not get through: the metal shell does not let the external field inside. The body of a car during a storm, the metal mesh in a microwave oven door and the metal braid of an aerial cable play the same role. This effect is called <b>electrostatic shielding</b>.</p>` },
+    { t: "fig", id: "foto-telefon", foto: "img/t44-telefon.webp", alt: "A phone only half wrapped in aluminium foil on a wooden table", cap: "A phone wrapped in aluminium foil (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 47.6, y: 74.1, t: "The foil", d: "It is a metal shell, that is, a very thin Faraday cage.", k: ["fo"] },
+        { x: 35.7, y: 43.7, t: "The uncovered part", d: "Waves can still reach the phone here. For the experiment you must wrap it completely, without gaps.", k: ["li"] }
+      ] },
+    { t: "fig", id: "foto-cablu", foto: "img/t44-cablu.webp", alt: "The end of a coaxial cable in layers: black jacket, copper braid, white insulator and copper core", cap: "An aerial cable has a metal shield (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 81.1, y: 50.3, t: "The copper core", d: "The signal passes through it.", k: ["mi"] },
+        { x: 64.0, y: 50.3, t: "The insulator", d: "It keeps the core away from the shield.", k: ["iz"] },
+        { x: 45.4, y: 51.3, t: "The metal braid", d: "It is the shield: outside fields do not reach the core and the signal stays clean.", k: ["ecr"] },
+        { x: 17.1, y: 50.3, t: "The jacket", d: "It is made of plastic and protects the cable from water and scratches.", k: ["ma"] }
+      ] },
     { t: "exemplu", enunt: "A metal sphere of radius 10&nbsp;cm has a charge of 20&nbsp;nC. Find the field strength and the potential at the centre of the sphere, at its surface and 30&nbsp;cm from the centre (in air).",
       seDa: [`${q("Rs")} = 10&nbsp;cm`, `${q("q")} = 20&nbsp;nC`, `${q("r")} = 30&nbsp;cm`], si: [`${q("Rs")} = 0.1&nbsp;m; ${q("q")} = ${s("2", -8, "C")}; ${q("r")} = 0.3&nbsp;m`],
       pasi: [`At the surface: ${q("E")} = ${q("kc")}${fr(q("q"), `${q("Rs")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`2${p10(-8)}`, "0.1<sup>2</sup>")}&nbsp;V/m = 18 000&nbsp;V/m; ${q("phi")} = ${q("kc")}${fr(q("q"), q("Rs"))} = 1800&nbsp;V`,

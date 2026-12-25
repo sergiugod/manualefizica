@@ -18,12 +18,12 @@ T["5-1"] = {
     { t: "def", titlu: "Mecanismele simple", h: "<p>Dispozitivele care servesc pentru transformarea forței se numesc <b>mecanisme</b>.</p><p>Cele mai simple mecanisme sunt <b>pârghia</b>, <b>scripetele</b>, <b>planul înclinat</b>, pana, vârtejul și șurubul. Ele sunt folosite de mii de ani și se găsesc în componența multor mașini moderne.</p>" },
     { t: "ist", titlu: "Piramida lui Kheops", h: "Cea mai mare piramidă egipteană are înălțimea de 147&nbsp;m și este alcătuită din circa 2&nbsp;300&nbsp;000 de blocuri de piatră, fiecare cu masa medie de 2,5&nbsp;tone. După istoricul grec Herodot, la construcția ei au lucrat circa 100&nbsp;000 de oameni timp de 30 de ani. Blocurile erau deplasate cu ajutorul planului înclinat, al pârghiilor și al altor mecanisme simple." },
     { t: "def", titlu: "Pârghia", h: `<p><b>Pârghia</b> este un mecanism simplu alcătuit dintr-un corp solid, de obicei o bară, care se poate roti în jurul unei axe. Axa trece prin <b>punctul de sprijin</b> O.</p><p>Asupra pârghiei acționează, de obicei, două forțe: <b>forța activă</b> ${F1}, pe care o aplicăm noi, și <b>forța rezistentă</b> ${F2}, pe care trebuie s-o învingem. Greutatea pârghiei și frecarea le neglijăm.</p>` },
-    { t: "fig", id: "parghii", cap: "Cele trei tipuri de pârghii. Apasă pe numere.",
+    { t: "fig", id: "parghii", foto: "img/t51-tipuri.webp", h: 756, cap: "Cele trei tipuri de pârghii. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 19, y: 12, t: "Pârghia de ordinul întâi", d: "Punctul de sprijin O se află între punctul de aplicație al forței active și cel al forței rezistente. Exemple: ranga, foarfecele, cleștele, balanța, scrânciobul.", k: ["o1"] },
-        { x: 53, y: 12, t: "Pârghia de ordinul al doilea", d: "Punctul de aplicație al forței rezistente se află între punctul de sprijin și punctul de aplicație al forței active. Exemple: roaba, spărgătorul de nuci, deschizătorul de sticle.", k: ["o2"] },
-        { x: 86, y: 12, t: "Pârghia de ordinul al treilea", d: "Punctul de aplicație al forței active se află între punctul de sprijin și cel al forței rezistente. Exemple: penseta, antebrațul omului, undița.", k: ["o3"] },
-        { x: 22, y: 93, t: "Brațele forțelor", d: "Brațul b<sub>1</sub> este distanța de la punctul de sprijin la suportul forței active, iar b<sub>2</sub> este distanța până la suportul forței rezistente. Forța mai mică are brațul mai mare.", k: ["brat"] }
+        { x: 3.6, y: 6, t: "Pârghia de ordinul întâi", d: "Punctul de sprijin O se află între punctul de aplicație al forței active și cel al forței rezistente. Exemple: ranga, foarfecele, cleștele, balanța, scrânciobul.", k: ["o1"] },
+        { x: 53.8, y: 6, t: "Pârghia de ordinul al doilea", d: "Punctul de aplicație al forței rezistente se află între punctul de sprijin și punctul de aplicație al forței active. Exemple: roaba, spărgătorul de nuci, deschizătorul de sticle.", k: ["o2"] },
+        { x: 3.6, y: 56, t: "Pârghia de ordinul al treilea", d: "Punctul de aplicație al forței active se află între punctul de sprijin și cel al forței rezistente. Exemple: penseta, antebrațul omului, undița.", k: ["o3"] },
+        { x: 21.5, y: 17, t: "Brațele forțelor", d: "Brațul b<sub>1</sub> este distanța de la punctul de sprijin la suportul forței active, iar b<sub>2</sub> este distanța până la suportul forței rezistente. Forța mai mică are brațul mai mare.", k: ["brat"] }
       ] },
     { t: "def", titlu: "Tipurile de pârghii", h: "<p><b>Ordinul întâi</b>: punctul de sprijin este între punctele de aplicație ale celor două forțe.</p><p><b>Ordinul al doilea</b>: forța rezistentă este aplicată între punctul de sprijin și forța activă.</p><p><b>Ordinul al treilea</b>: forța activă este aplicată între punctul de sprijin și forța rezistentă.</p>" },
     { t: "stop", q: "Roaba ridică încărcătura cu ajutorul roții, iar omul ține mânerele. Ce tip de pârghie este roaba?",
@@ -31,12 +31,12 @@ T["5-1"] = {
       ex: "Punctul de sprijin este axa roții, încărcătura (forța rezistentă) este la mijloc, iar omul (forța activă) acționează la capăt. Este o pârghie de ordinul al doilea.",
       indiciu: "Caută punctul de sprijin și vezi ce se află între el și mâinile omului." },
     { t: "p", h: "Efectul de rotație al unei forțe depinde nu numai de valoarea ei, ci și de distanța de la axa de rotație. O ușă se deschide ușor dacă împingi lângă clanță și foarte greu dacă împingi lângă balamale. Această distanță se numește <b>brațul forței</b>." },
-    { t: "fig", id: "brat", cap: "Brațul forței este perpendiculara coborâtă din punctul de sprijin pe suportul forței. Apasă pe numere.",
+    { t: "fig", id: "brat", foto: "img/t51-suport.webp", h: 756, cap: "Brațul forței este perpendiculara coborâtă din punctul de sprijin pe suportul forței. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 47, y: 77, t: "Punctul de sprijin", d: "Prin punctul O trece axa de rotație a pârghiei. Brațele se măsoară întotdeauna de la acest punct.", k: ["o"] },
-        { x: 92, y: 22, t: "Suportul forței", d: "Linia punctată este dreapta pe care acționează forța F<sub>1</sub>. Ea este prelungirea săgeții forței.", k: ["suport"] },
-        { x: 69, y: 83, t: "Brațul forței", d: "Brațul b<sub>1</sub> este distanța cea mai mică de la punctul de sprijin la suportul forței, adică lungimea perpendicularei. Când forța este oblică, brațul ei este mai mic decât distanța până la punctul de aplicație.", k: ["brat1"] },
-        { x: 16, y: 62, t: "Forța rezistentă", d: "Forța F<sub>2</sub> este verticală, iar bara este orizontală, deci brațul ei b<sub>2</sub> este chiar distanța de la O la punctul de aplicație.", k: ["brat2"] }
+        { x: 54, y: 25, t: "Punctul de sprijin", d: "Prin punctul O trece axa de rotație a pârghiei. Brațele se măsoară întotdeauna de la acest punct.", k: ["o"] },
+        { x: 98, y: 10, t: "Suportul forței", d: "Linia punctată este dreapta pe care acționează forța F<sub>1</sub>. Ea este prelungirea săgeții forței.", k: ["suport"] },
+        { x: 75, y: 26, t: "Brațul forței", d: "Brațul b<sub>1</sub> este distanța cea mai mică de la punctul de sprijin la suportul forței, adică lungimea perpendicularei. Când forța este oblică, brațul ei este mai mic decât distanța până la punctul de aplicație.", k: ["brat1"] },
+        { x: 19, y: 30, t: "Forța rezistentă", d: "Forța F<sub>2</sub> este verticală, iar bara este orizontală, deci brațul ei b<sub>2</sub> este chiar distanța de la O la punctul de aplicație.", k: ["brat2"] }
       ] },
     { t: "def", titlu: "Brațul forței", h: `<p><b>Brațul forței</b> ${b} este distanța cea mai mică dintre axa de rotație și suportul forței, adică lungimea perpendicularei coborâte din punctul de sprijin pe dreapta pe care acționează forța.</p><p>Unitatea brațului în SI este metrul (m).</p>` },
     { t: "p", h: "Pârghia poate să se rotească în jurul punctului de sprijin sau poate să stea în repaus. <b>Mișcarea de rotație</b> este mișcarea în care toate punctele corpului descriu cercuri cu centrele pe aceeași dreaptă, numită axă de rotație." },
@@ -54,16 +54,29 @@ T["5-1"] = {
       seDa: ["l = 1,5&nbsp;m", `${b2} = 30&nbsp;cm`, `${F1} = 200&nbsp;N`], si: [`${b2} = 0,3&nbsp;m`],
       pasi: [`${b1} = l − ${b2} = 1,5&nbsp;m − 0,3&nbsp;m = 1,2&nbsp;m`, `${F1} · ${b1} = ${F2} · ${b2}, deci ${F2} = ${fr(`${F1} · ${b1}`, b2)} = ${fr("200&nbsp;N × 1,2&nbsp;m", "0,3&nbsp;m")} = 800&nbsp;N`, `Câștigul în forță: ${fr(F2, F1)} = ${fr("800&nbsp;N", "200&nbsp;N")} = 4`],
       r: `${F2} = 800&nbsp;N; câștig în forță de 4 ori` },
-    { t: "p", h: "Dacă pârghia dă câștig în forță, nu dă oare și câștig în lucru mecanic? Să urmărim cât se deplasează capetele pârghiei când ea se rotește." },
-    { t: "fig", id: "regulaAur", cap: "Capătul brațului lung parcurge o distanță mai mare decât capătul brațului scurt. Apasă pe numere.",
+    { t: "fig", id: "foto-ranga", foto: "img/t51-ranga.webp", alt: "Ranga din problemă, desenată fără scară. Forța mică a omului învinge o forță de 4 ori mai mare.", cap: "Ranga din problemă, desenată fără scară. Forța mică a omului învinge o forță de 4 ori mai mare. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 83, y: 80, t: "Capătul brațului lung", d: "Forța activă F<sub>1</sub>, mai mică, coboară capătul lung pe distanța d<sub>1</sub>.", k: ["d1"] },
-        { x: 18, y: 32, t: "Capătul brațului scurt", d: "Forța rezistentă F<sub>2</sub>, mai mare, este învinsă pe o distanță mai mică, d<sub>2</sub>. Distanțele sunt proporționale cu brațele: d<sub>1</sub> : d<sub>2</sub> = b<sub>1</sub> : b<sub>2</sub>.", k: ["d2"] },
-        { x: 63, y: 93, t: "Lucrul celor două forțe", d: "F<sub>1</sub> · d<sub>1</sub> = F<sub>2</sub> · d<sub>2</sub>. Lucrul forței active este egal cu lucrul forței rezistente: nu se câștigă în lucru.", k: ["d1", "d2"] }
+        { x: 63, y: 80, t: "Punctul de sprijin", d: "Piatra mică de sub rangă. În jurul punctului O se rotește ranga.", k: ["o"] },
+        { x: 12, y: 41, t: "Forța activă", d: "Omul apasă în jos cu F<sub>1</sub> = 200 N la capătul lung al rangii.", k: ["a"] },
+        { x: 78, y: 71, t: "Forța rezistentă", d: "Piatra apasă pe capătul scurt cu F<sub>2</sub> = 800 N, orientată în jos.", k: ["b"] },
+        { x: 52, y: 27.5, t: "Brațele", d: "b<sub>1</sub> = 1,2 m și b<sub>2</sub> = 0,3 m. Se verifică: 200 N × 1,2 m = 800 N × 0,3 m.", k: ["br"] }
+      ] },
+    { t: "p", h: "Dacă pârghia dă câștig în forță, nu dă oare și câștig în lucru mecanic? Să urmărim cât se deplasează capetele pârghiei când ea se rotește." },
+    { t: "fig", id: "regulaAur", foto: "img/t51-suport.webp", h: 756, cap: "Capătul brațului lung parcurge o distanță mai mare decât capătul brațului scurt. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 97, y: 7, t: "Capătul brațului lung", d: "Forța activă F<sub>1</sub>, mai mică, coboară capătul lung pe distanța d<sub>1</sub>.", k: ["d1"] },
+        { x: 25.5, y: 9, t: "Capătul brațului scurt", d: "Forța rezistentă F<sub>2</sub>, mai mare, este învinsă pe o distanță mai mică, d<sub>2</sub>. Distanțele sunt proporționale cu brațele: d<sub>1</sub> : d<sub>2</sub> = b<sub>1</sub> : b<sub>2</sub>.", k: ["d2"] },
+        { x: 61, y: 62, t: "Lucrul celor două forțe", d: "F<sub>1</sub> · d<sub>1</sub> = F<sub>2</sub> · d<sub>2</sub>. Lucrul forței active este egal cu lucrul forței rezistente: nu se câștigă în lucru.", k: ["d1", "d2"] }
       ] },
     { t: "def", titlu: "Regula de aur a mecanicii", h: `<p>Utilizarea pârghiei nu dă câștig în lucru mecanic: ${L1} = ${F1} · ${d1} este egal cu ${L2} = ${F2} · ${d2}.</p><p><b>De câte ori se câștigă în forță, de atâtea ori se pierde în distanță.</b> Această regulă, stabilită de Arhimede, este valabilă pentru toate mecanismele simple.</p>` },
     { t: "ist", titlu: "Arhimede (circa 287–212 î.Hr.)", h: "Savant grec din Siracusa. A formulat regula pârghiei și „regula de aur” a mecanicii. Se spune că i-ar fi scris regelui Hieron: „Dați-mi un punct de sprijin și voi urni Pământul din loc.” Calculele arată însă că, apăsând cu o forță de 600&nbsp;N, ar fi avut nevoie de circa 3 · 10<sup>13</sup> ani ca să deplaseze Pământul cu un centimetru." },
     { t: "exp", titlu: "Experimentează acasă", h: "Așază o riglă de 30&nbsp;cm pe un creion rotund, cu creionul sub diviziunea 15. Pune la un capăt o monedă, iar de cealaltă parte două monede la fel. Unde trebuie așezate cele două monede ca rigla să stea în echilibru? Măsoară brațele și verifică dacă produsul dintre numărul de monede și braț este același de ambele părți." },
+    { t: "fig", id: "foto-monede", foto: "img/t51-monede.webp", alt: "Rigla în echilibru: două monede stau de două ori mai aproape de creion decât una singură. Compară cu ce ai obținut.", cap: "Rigla în echilibru: două monede stau de două ori mai aproape de creion decât una singură. Compară cu ce ai obținut. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 55, y: 79, t: "Creionul", d: "Este punctul de sprijin O, chiar sub mijlocul riglei.", k: ["o"] },
+        { x: 5, y: 45, t: "O monedă", d: "Stă la distanța b<sub>1</sub> de creion. Produsul este 1 · b<sub>1</sub>.", k: ["a"] },
+        { x: 80, y: 42, t: "Două monede", d: "Apasă de două ori mai tare, deci stau la b<sub>2</sub> = b<sub>1</sub> : 2. Produsul 2 · b<sub>2</sub> este egal cu 1 · b<sub>1</sub>.", k: ["b"] }
+      ] },
     { t: "ret", titlu: "Reține", h: `<p>Pârghia este în echilibru când ${F1} · ${b1} = ${F2} · ${b2}: forța mai mică acționează pe brațul mai mare.</p><p>Brațul forței este distanța cea mai mică de la punctul de sprijin la suportul forței.</p><p>Pârghia nu dă câștig în lucru: de câte ori se câștigă în forță, de atâtea ori se pierde în distanță.</p>` },
     { t: "marimi", lista: ["F1", "F2", "b1", "b2"] },
     { t: "concepte", lista: ["mecanism simplu", "pârghia", "punctul de sprijin", "forța activă", "forța rezistentă", "brațul forței", "echilibru de rotație", "câștig în forță", "regula de aur a mecanicii"] }

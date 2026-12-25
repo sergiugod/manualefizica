@@ -18,12 +18,12 @@ T["5-1"] = {
     { t: "def", titlu: "Simple machines", h: "<p>Devices that serve to transform a force are called <b>machines</b>.</p><p>The simplest machines are the <b>lever</b>, the <b>pulley</b>, the <b>inclined plane</b>, the wedge, the wheel and axle and the screw. They have been used for thousands of years and are part of many modern machines.</p>" },
     { t: "ist", titlu: "The Pyramid of Khufu", h: "The largest Egyptian pyramid is 147&nbsp;m high and is made of about 2&nbsp;300&nbsp;000 stone blocks, each with an average mass of 2.5&nbsp;tonnes. According to the Greek historian Herodotus, about 100&nbsp;000 people worked on it for 30 years. The blocks were moved using the inclined plane, levers and other simple machines." },
     { t: "def", titlu: "The lever", h: `<p>A <b>lever</b> is a simple machine made of a rigid body, usually a bar, that can turn about an axis. The axis passes through the <b>fulcrum</b> O.</p><p>Usually two forces act on a lever: the <b>effort</b> ${F1}, which we apply, and the <b>load</b> ${F2}, which has to be overcome. We neglect the weight of the lever and friction.</p>` },
-    { t: "fig", id: "parghii", cap: "The three kinds of levers. Tap the numbers.",
+    { t: "fig", id: "parghii", foto: "img/t51-tipuri.webp", h: 756, cap: "The three kinds of levers. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 19, y: 12, t: "First-class lever", d: "The fulcrum O lies between the point where the effort is applied and the point where the load acts. Examples: the crowbar, scissors, pliers, the balance, the seesaw.", k: ["o1"] },
-        { x: 53, y: 12, t: "Second-class lever", d: "The point where the load acts lies between the fulcrum and the point where the effort is applied. Examples: the wheelbarrow, the nutcracker, the bottle opener.", k: ["o2"] },
-        { x: 86, y: 12, t: "Third-class lever", d: "The point where the effort is applied lies between the fulcrum and the point where the load acts. Examples: tweezers, the human forearm, the fishing rod.", k: ["o3"] },
-        { x: 22, y: 93, t: "The arms of the forces", d: "The arm b<sub>1</sub> is the distance from the fulcrum to the line of action of the effort, and b<sub>2</sub> is the distance to the line of action of the load. The smaller force has the longer arm.", k: ["brat"] }
+        { x: 3.6, y: 6, t: "First-class lever", d: "The fulcrum O lies between the point where the effort is applied and the point where the load acts. Examples: the crowbar, scissors, pliers, the balance, the seesaw.", k: ["o1"] },
+        { x: 53.8, y: 6, t: "Second-class lever", d: "The point where the load acts lies between the fulcrum and the point where the effort is applied. Examples: the wheelbarrow, the nutcracker, the bottle opener.", k: ["o2"] },
+        { x: 3.6, y: 56, t: "Third-class lever", d: "The point where the effort is applied lies between the fulcrum and the point where the load acts. Examples: tweezers, the human forearm, the fishing rod.", k: ["o3"] },
+        { x: 21.5, y: 17, t: "The arms of the forces", d: "The arm b<sub>1</sub> is the distance from the fulcrum to the line of action of the effort, and b<sub>2</sub> is the distance to the line of action of the load. The smaller force has the longer arm.", k: ["brat"] }
       ] },
     { t: "def", titlu: "Kinds of levers", h: "<p><b>First class</b>: the fulcrum is between the points where the two forces are applied.</p><p><b>Second class</b>: the load acts between the fulcrum and the effort.</p><p><b>Third class</b>: the effort acts between the fulcrum and the load.</p>" },
     { t: "stop", q: "A wheelbarrow lifts its load with the help of its wheel, and a person holds the handles. What kind of lever is a wheelbarrow?",
@@ -31,12 +31,12 @@ T["5-1"] = {
       ex: "The fulcrum is the wheel's axle, the load is in the middle and the person (the effort) acts at the end. It is a second-class lever.",
       indiciu: "Find the fulcrum and see what lies between it and the person's hands." },
     { t: "p", h: "The turning effect of a force depends not only on its size but also on its distance from the axis of rotation. A door opens easily if you push near the handle and very hard if you push near the hinges. This distance is called the <b>arm of the force</b>." },
-    { t: "fig", id: "brat", cap: "The arm of a force is the perpendicular drawn from the fulcrum to the line of action of the force. Tap the numbers.",
+    { t: "fig", id: "brat", foto: "img/t51-suport.webp", h: 756, cap: "The arm of a force is the perpendicular drawn from the fulcrum to the line of action of the force. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 47, y: 77, t: "The fulcrum", d: "The lever's axis of rotation passes through point O. The arms are always measured from this point.", k: ["o"] },
-        { x: 92, y: 22, t: "The line of action", d: "The dotted line is the straight line along which the force F<sub>1</sub> acts. It is the extension of the force arrow.", k: ["suport"] },
-        { x: 69, y: 83, t: "The arm of the force", d: "The arm b<sub>1</sub> is the shortest distance from the fulcrum to the line of action, that is, the length of the perpendicular. When the force is slanted, its arm is shorter than the distance to the point of application.", k: ["brat1"] },
-        { x: 16, y: 62, t: "The load", d: "The force F<sub>2</sub> is vertical and the bar is horizontal, so its arm b<sub>2</sub> is just the distance from O to the point of application.", k: ["brat2"] }
+        { x: 54, y: 25, t: "The fulcrum", d: "The lever's axis of rotation passes through point O. The arms are always measured from this point.", k: ["o"] },
+        { x: 98, y: 10, t: "The line of action", d: "The dotted line is the straight line along which the force F<sub>1</sub> acts. It is the extension of the force arrow.", k: ["suport"] },
+        { x: 75, y: 26, t: "The arm of the force", d: "The arm b<sub>1</sub> is the shortest distance from the fulcrum to the line of action, that is, the length of the perpendicular. When the force is slanted, its arm is shorter than the distance to the point of application.", k: ["brat1"] },
+        { x: 19, y: 30, t: "The load", d: "The force F<sub>2</sub> is vertical and the bar is horizontal, so its arm b<sub>2</sub> is just the distance from O to the point of application.", k: ["brat2"] }
       ] },
     { t: "def", titlu: "The arm of the force", h: `<p>The <b>arm of a force</b> ${b} is the shortest distance between the axis of rotation and the line of action of the force, that is, the length of the perpendicular drawn from the fulcrum to the line along which the force acts.</p><p>The SI unit of the arm is the metre (m).</p>` },
     { t: "p", h: "A lever can turn about the fulcrum or stay at rest. <b>Rotational motion</b> is motion in which all points of a body move along circles whose centres lie on one straight line, called the axis of rotation." },
@@ -54,16 +54,29 @@ T["5-1"] = {
       seDa: ["l = 1.5&nbsp;m", `${b2} = 30&nbsp;cm`, `${F1} = 200&nbsp;N`], si: [`${b2} = 0.3&nbsp;m`],
       pasi: [`${b1} = l − ${b2} = 1.5&nbsp;m − 0.3&nbsp;m = 1.2&nbsp;m`, `${F1} · ${b1} = ${F2} · ${b2}, so ${F2} = ${fr(`${F1} · ${b1}`, b2)} = ${fr("200&nbsp;N × 1.2&nbsp;m", "0.3&nbsp;m")} = 800&nbsp;N`, `Mechanical advantage: ${fr(F2, F1)} = ${fr("800&nbsp;N", "200&nbsp;N")} = 4`],
       r: `${F2} = 800&nbsp;N; mechanical advantage of 4` },
-    { t: "p", h: "If a lever gives a gain in force, does it also give a gain in mechanical work? Let us see how far the ends of the lever move when it turns." },
-    { t: "fig", id: "regulaAur", cap: "The end of the long arm moves a greater distance than the end of the short arm. Tap the numbers.",
+    { t: "fig", id: "foto-ranga", foto: "img/t51-ranga.webp", alt: "The crowbar from the problem, not drawn to scale. The man's small force overcomes a force 4 times greater.", cap: "The crowbar from the problem, not drawn to scale. The man's small force overcomes a force 4 times greater. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 83, y: 80, t: "The end of the long arm", d: "The effort F<sub>1</sub>, the smaller force, moves the long end down by the distance d<sub>1</sub>.", k: ["d1"] },
-        { x: 18, y: 32, t: "The end of the short arm", d: "The load F<sub>2</sub>, the larger force, is overcome over a smaller distance d<sub>2</sub>. The distances are proportional to the arms: d<sub>1</sub> : d<sub>2</sub> = b<sub>1</sub> : b<sub>2</sub>.", k: ["d2"] },
-        { x: 63, y: 93, t: "The work of the two forces", d: "F<sub>1</sub> · d<sub>1</sub> = F<sub>2</sub> · d<sub>2</sub>. The work of the effort equals the work of the load: there is no gain in work.", k: ["d1", "d2"] }
+        { x: 63, y: 80, t: "The fulcrum", d: "The small rock under the bar. The bar turns about the point O.", k: ["o"] },
+        { x: 12, y: 41, t: "The effort force", d: "The man pushes down with F<sub>1</sub> = 200 N at the long end of the bar.", k: ["a"] },
+        { x: 78, y: 71, t: "The resistance force", d: "The stone presses on the short end with F<sub>2</sub> = 800 N, pointing down.", k: ["b"] },
+        { x: 52, y: 27.5, t: "The arms", d: "b<sub>1</sub> = 1.2 m and b<sub>2</sub> = 0.3 m. Check: 200 N × 1.2 m = 800 N × 0.3 m.", k: ["br"] }
+      ] },
+    { t: "p", h: "If a lever gives a gain in force, does it also give a gain in mechanical work? Let us see how far the ends of the lever move when it turns." },
+    { t: "fig", id: "regulaAur", foto: "img/t51-suport.webp", h: 756, cap: "The end of the long arm moves a greater distance than the end of the short arm. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 97, y: 7, t: "The end of the long arm", d: "The effort F<sub>1</sub>, the smaller force, moves the long end down by the distance d<sub>1</sub>.", k: ["d1"] },
+        { x: 25.5, y: 9, t: "The end of the short arm", d: "The load F<sub>2</sub>, the larger force, is overcome over a smaller distance d<sub>2</sub>. The distances are proportional to the arms: d<sub>1</sub> : d<sub>2</sub> = b<sub>1</sub> : b<sub>2</sub>.", k: ["d2"] },
+        { x: 61, y: 62, t: "The work of the two forces", d: "F<sub>1</sub> · d<sub>1</sub> = F<sub>2</sub> · d<sub>2</sub>. The work of the effort equals the work of the load: there is no gain in work.", k: ["d1", "d2"] }
       ] },
     { t: "def", titlu: "The golden rule of mechanics", h: `<p>A lever gives no gain in mechanical work: ${L1} = ${F1} · ${d1} equals ${L2} = ${F2} · ${d2}.</p><p><b>Whatever is gained in force is lost in distance, by the same factor.</b> This rule, established by Archimedes, holds for all simple machines.</p>` },
     { t: "ist", titlu: "Archimedes (about 287–212 BC)", h: "A Greek scholar from Syracuse. He stated the law of the lever and the \"golden rule\" of mechanics. He is said to have written to King Hiero: \"Give me a place to stand and I will move the Earth.\" Calculations show, however, that pushing with a force of 600&nbsp;N he would have needed about 3 · 10<sup>13</sup> years to move the Earth by one centimetre." },
     { t: "exp", titlu: "Experiment at home", h: "Place a 30&nbsp;cm ruler on a round pencil, with the pencil under the 15 mark. Put one coin at one end and two identical coins on the other side. Where must the two coins go for the ruler to balance? Measure the arms and check whether the number of coins times the arm is the same on both sides." },
+    { t: "fig", id: "foto-monede", foto: "img/t51-monede.webp", alt: "The ruler in equilibrium: two coins lie twice as close to the pencil as a single one. Compare with your result.", cap: "The ruler in equilibrium: two coins lie twice as close to the pencil as a single one. Compare with your result. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 55, y: 79, t: "The pencil", d: "It is the fulcrum O, right under the middle of the ruler.", k: ["o"] },
+        { x: 5, y: 45, t: "One coin", d: "It lies at the distance b<sub>1</sub> from the pencil. The product is 1 · b<sub>1</sub>.", k: ["a"] },
+        { x: 80, y: 42, t: "Two coins", d: "They press twice as hard, so they lie at b<sub>2</sub> = b<sub>1</sub> : 2. The product 2 · b<sub>2</sub> equals 1 · b<sub>1</sub>.", k: ["b"] }
+      ] },
     { t: "ret", titlu: "Remember", h: `<p>A lever is in balance when ${F1} · ${b1} = ${F2} · ${b2}: the smaller force acts on the longer arm.</p><p>The arm of a force is the shortest distance from the fulcrum to the line of action of the force.</p><p>A lever gives no gain in work: whatever is gained in force is lost in distance.</p>` },
     { t: "marimi", lista: ["F1", "F2", "b1", "b2"] },
     { t: "concepte", lista: ["simple machine", "the lever", "fulcrum", "effort", "load", "arm of a force", "rotational balance", "mechanical advantage", "golden rule of mechanics"] }

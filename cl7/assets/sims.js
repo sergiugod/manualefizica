@@ -79,7 +79,7 @@ const FOTO = {
   autobuz: "img/s-autobuz.webp", elev: "img/s-elev.webp", tei: "img/s-tei.webp", autoSus: "img/s-auto-sus.webp",
   pieton: "img/s-pieton.webp", bicicleta: "img/s-bicicleta.webp", auto: "img/s-auto.webp", locomotiva: "img/s-locomotiva.webp",
   deformare: "img/s-deformare.webp", lemn: "img/s-lemn.webp", resortSpire: "img/s-resort-spire.webp", resortJos: "img/s-resort-jos.webp",
-  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", skater: "img/s-skater.webp", bilaOtel: "img/s-bila-otel.webp", macarale: "img/t42-macarale.webp", cubPin: "img/s-cub-pin.webp", cubStejar: "img/s-cub-stejar.webp", cubGheata: "img/s-cub-gheata.webp", cubCaramida: "img/s-cub-caramida.webp", cubAluminiu: "img/s-cub-aluminiu.webp", cubFier: "img/s-cub-fier.webp", motocicleta: "img/s-motocicleta.webp", cilindru: "img/s-cilindru.webp", munte: "img/s-munte.webp", acvariu: "img/s-acvariu.webp", caramida: "img/s-caramida.webp", nisip: "img/s-nisip.webp", birou: "img/s-birou.webp", creion: "img/s-creion.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
+  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", suport: "img/t51-suport.webp", greutate: "img/s-greutate.webp", skater: "img/s-skater.webp", bilaOtel: "img/s-bila-otel.webp", macarale: "img/t42-macarale.webp", cubPin: "img/s-cub-pin.webp", cubStejar: "img/s-cub-stejar.webp", cubGheata: "img/s-cub-gheata.webp", cubCaramida: "img/s-cub-caramida.webp", cubAluminiu: "img/s-cub-aluminiu.webp", cubFier: "img/s-cub-fier.webp", motocicleta: "img/s-motocicleta.webp", cilindru: "img/s-cilindru.webp", munte: "img/s-munte.webp", acvariu: "img/s-acvariu.webp", caramida: "img/s-caramida.webp", nisip: "img/s-nisip.webp", birou: "img/s-birou.webp", creion: "img/s-creion.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -1248,19 +1248,20 @@ S.parghie = (el) => {
   const UM = (window.I18N && window.I18N.exersare && window.I18N.exersare.un && window.I18N.exersare.un.m) || "m";
   const C = culori(), box = cutie(el, "Simulare: echilibrul pârghiei");
   indemn(box, "Alege câte greutăți atârnă de fiecare parte și trage-le de-a lungul barei. Pârghia stă orizontal când produsul dintre forță și braț este același de ambele părți.");
-  const P = panza(box, 640, 290, "O pârghie cu greutăți atârnate de ambele părți ale punctului de sprijin");
+  const P = panza(box, 640, 420, "O pârghie cu greutăți atârnate de ambele părți ale punctului de sprijin");
   const opt = (v) => [1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}"${n === v ? " selected" : ""}>${n} × 1 N</option>`).join("");
   const ctl = controale(box, `<label>Stânga <select data-k="n1">${opt(2)}</select></label><label>Dreapta <select data-k="n2">${opt(1)}</select></label><button class="btn alt" data-k="r">Reia</button>`);
   const r = afisaj(box, [["s", "Stânga: F · b, în N · m"], ["d", "Dreapta: F · b, în N · m"], ["e", "Starea pârghiei"]]);
-  const OX = 320, OY = 130, PAS = 46, NP = 6;   // 6 cârlige de fiecare parte; distanța dintre cârlige 10 cm
+  const OX = 320, OY = 112, PAS = 46, NP = 6, PG = 41;   // 6 cârlige de fiecare parte; distanța dintre cârlige 10 cm
   const st = { n: [2, 1], p: [-3, 4] };   // poziția: numărul cârligului (negativ = stânga)
   let ung = 0, prins = -1;
+  ["suport", "greutate"].forEach(foto);
   const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
   q("n1").onchange = (e) => { st.n[0] = +e.target.value; }; q("n2").onchange = (e) => { st.n[1] = +e.target.value; };
   q("r").onclick = () => { st.n = [2, 1]; st.p = [-3, 4]; q("n1").value = 2; q("n2").value = 1; };
   const pct = (k, a) => [OX + k * PAS * Math.cos(a), OY + k * PAS * Math.sin(a)];
   tragere(P, {
-    start: (px, py) => { prins = [0, 1].find((i) => { const [hx, hy] = pct(st.p[i], ung); return Math.abs(px - hx) < 26 && py > hy - 10 && py < hy + 40 + st.n[i] * 38; }); if (prins === undefined) prins = -1; return prins >= 0; },
+    start: (px, py) => { prins = [0, 1].find((i) => { const [hx, hy] = pct(st.p[i], ung); return Math.abs(px - hx) < 26 && py > hy - 10 && py < hy + 40 + st.n[i] * PG; }); if (prins === undefined) prins = -1; return prins >= 0; },
     muta: (px) => { if (prins < 0) return; const k = Math.round((px - OX) / PAS); st.p[prins] = prins === 0 ? Math.max(-NP, Math.min(-1, k)) : Math.max(1, Math.min(NP, k)); },
     lasa: () => { prins = -1; }
   });
@@ -1268,23 +1269,25 @@ S.parghie = (el) => {
     const M1 = st.n[0] * -st.p[0], M2 = st.n[1] * st.p[1];   // F · b, în N · (10 cm)
     const tinta = M1 === M2 ? 0 : (M1 > M2 ? -0.16 : 0.16);
     ung += (tinta - ung) * Math.min(1, dt * (redus() ? 30 : 4));
-    const x = P.x; x.clearRect(0, 0, 640, 290);
-    podea(x, C, 220, 420, 270);
-    x.fillStyle = C.muted; x.beginPath(); x.moveTo(OX, OY + 4); x.lineTo(OX - 22, 270); x.lineTo(OX + 22, 270); x.closePath(); x.fill();
-    x.save(); x.translate(OX, OY); x.rotate(ung); cutieR(x, -NP * PAS - 16, -6, 2 * NP * PAS + 32, 12, 4, BRUN, null);
-    for (let k = -NP; k <= NP; k++) if (k) { x.fillStyle = C.ink; x.fillRect(k * PAS - 1.5, 6, 3, 6); text(x, String(Math.abs(k)), k * PAS, -12, C.muted, "center", "600 11px Inter, system-ui, sans-serif"); }
-    x.restore(); disc(x, OX, OY, 6, C.ink);
+    const x = P.x, bg = foto("suport"), gr = foto("greutate"), ser = "italic 700 18px 'Times New Roman', serif"; x.clearRect(0, 0, 640, 420);
+    if (bg) { x.drawImage(bg, 0, 0, 1344, 60, 0, 0, 640, 66); x.drawImage(bg, 0, 63.4, 640, 360); }
+    // bara de lemn cu găuri din 10 în 10 cm
+    x.save(); x.translate(OX, OY); x.rotate(ung); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 8 * DPR; x.shadowOffsetY = 3 * DPR;
+    const g = x.createLinearGradient(0, -9, 0, 9); g.addColorStop(0, "#f0cd98"); g.addColorStop(0.55, "#cc985c"); g.addColorStop(1, "#8a5f2e"); x.fillStyle = g; x.beginPath(); x.roundRect(-NP * PAS - 18, -9, 2 * NP * PAS + 36, 18, 5); x.fill(); x.shadowColor = "transparent"; x.shadowBlur = 0; x.shadowOffsetY = 0;
+    for (let k = -NP; k <= NP; k++) if (k) { disc(x, k * PAS, 0, 3.4, "#3b2708"); textF(x, String(Math.abs(k) * 10), k * PAS, -15, "#fff", "center", "700 11.5px Inter, sans-serif"); }
+    x.restore(); disc(x, OX, OY, 9, "#6b727a"); disc(x, OX - 1.5, OY - 1.5, 5.5, "#eef2f5"); textF(x, "O", OX + 16, OY + 28, "#ffd166", "center", "800 15px Inter, sans-serif");
     [0, 1].forEach((i) => {
-      const [hx, hy] = pct(st.p[i], ung), n = st.n[i];
-      const yg = hy + 22 * n + 14;   // greutățile atârnă sub săgeată, ca forța să se vadă întreagă
-      linie(x, hx, hy + 6, hx, yg, C.ink, 2);
-      for (let j = 0; j < n; j++) cutieR(x, hx - 14, yg + j * 16, 28, 14, 3, i ? "#5aa8ff" : C.acc, null);
-      sageata(x, hx, hy, hx, hy + 22 * n, C.bad, 4);   // forța aplicată pârghiei în punctul de suspensie: 22 px pentru 1 N
-      text(x, "F" + (i + 1) + " = " + n + " N", hx + (i ? 14 : -14), hy - 32, C.bad, i ? "left" : "right");   // deasupra numerelor de pe bară
-      linie(x, OX, 30, hx, 30, C.muted, 1); linie(x, hx, 24, hx, 36, C.muted, 1);
-      text(x, "b" + (i + 1) + " = " + fmt(Math.abs(st.p[i]) * 10, 0) + " cm", (OX + hx) / 2, 22, C.ink, "center");
+      const [hx, hy] = pct(st.p[i], ung), n = st.n[i], ap = prins === i;
+      linie(x, hx, 34, hx, hy, "rgba(255,255,255,.55)", 1.2, true);
+      if (gr) for (let k = n - 1; k >= 0; k--) x.drawImage(gr, hx - 10.6, hy - 3 + k * PG, 20.6, 48.2);
+      if (ap) { x.strokeStyle = "#ffb020"; x.lineWidth = 2.2; x.beginPath(); x.roundRect(hx - 17, hy - 6, 34, n * PG + 12, 8); x.stroke(); }
+      linie(x, hx, hy, hx, hy + 24 * n, "rgba(5,14,40,.6)", 7); sageata(x, hx, hy, hx, hy + 24 * n, i ? "#38bdf8" : "#ff6b5e", 4.4); disc(x, hx, hy, 3.6, "#fff");   // forța în punctul de suspensie: 24 px pentru 1 N
+      const lat = i ? (hx > 540 ? -1 : 1) : (hx < 100 ? 1 : -1); textF(x, "F" + (i + 1) + " = " + n + " N", hx + lat * 18, hy + 44, i ? "#7dd3fc" : "#ff9d92", lat > 0 ? "left" : "right", "800 15px Inter, sans-serif");
+      linie(x, OX, 40, hx, 40, "rgba(5,14,40,.5)", 5); linie(x, OX, 40, hx, 40, "#fff", 2); linie(x, hx, 33, hx, 47, "#fff", 2);
+      textF(x, "b" + (i + 1) + " = " + fmt(Math.abs(st.p[i]) * 10, 0) + " cm", Math.abs(st.p[i]) < 2 ? OX + (i ? 10 : -10) : (OX + hx) / 2, 27, "#fff", Math.abs(st.p[i]) < 2 ? (i ? "left" : "right") : "center", "800 14px Inter, sans-serif");
     });
-    linie(x, OX, 24, OX, 36, C.muted, 1);
+    linie(x, OX, 33, OX, 47, "#fff", 2);
+    textF(x, M1 === M2 ? "în echilibru" : M1 > M2 ? "se rotește spre stânga" : "se rotește spre dreapta", 320, 411, M1 === M2 ? "#4ade80" : "#ffd166", "center", "800 16px Inter, sans-serif");
     r.s.textContent = st.n[0] + " N × " + fmt(-st.p[0] * 0.1, 1) + " " + UM + " = " + fmt(M1 * 0.1, 1);
     r.d.textContent = st.n[1] + " N × " + fmt(st.p[1] * 0.1, 1) + " " + UM + " = " + fmt(M2 * 0.1, 1);
     r.e.textContent = M1 === M2 ? "în echilibru" : (M1 > M2 ? "se rotește spre stânga" : "se rotește spre dreapta");

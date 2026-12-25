@@ -705,45 +705,34 @@ F["foto-penduldeacasa"] = () => { const j = (t) => `<tspan dy="8" font-size="70%
 const sprijin = (x, y) => `<polygon class="fl-c" points="${x},${y + 2} ${x - 14},${y + 28} ${x + 14},${y + 28}"/><text class="tx it" x="${x}" y="${y + 48}" text-anchor="middle">O</text>`;
 const bara = (x1, x2, y) => `<rect class="fl-y" x="${x1}" y="${y - 5}" width="${x2 - x1}" height="10" rx="3"/>`;
 
-/* 5.1 Cele trei tipuri de pârghii */
-F.parghii = () => {
-  const panou = (k, x0, O, a1, f1, a2, f2, nr) => {   // a: punctul de aplicație; f: lungimea săgeții (negativ = în sus)
-    const y = 150, sus1 = f1 < 0, sus2 = f2 < 0;
-    return `<g data-k="${k}">${bara(x0, x0 + 180, y)}${sprijin(O, y)}<text class="tx" x="${x0 + 8}" y="44" font-weight="800" font-size="22">${nr}</text>
-      ${fv(k, "r", a1, y, a1, y + f1)}${lbl(a1 + 8, sus1 ? y + f1 + 14 : y + f1 - 2, "F", "1")}
-      ${fv(k, "r", a2, y, a2, y + f2)}${lbl(a2 + 8, sus2 ? y + f2 + 14 : y + f2 - 2, "F", "2")}</g>`;
-  };
-  const brate = `<g data-k="brat">${cota(74, 200, 262, "b₁")}${cota(20, 74, 262, "b₂")}${cota(260, 314, 240, "b₂")}${cota(260, 440, 274, "b₁")}${cota(500, 554, 240, "b₁")}${cota(500, 680, 274, "b₂")}</g>`;
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Pârghiile de ordinul întâi, al doilea și al treilea, cu forța activă și forța rezistentă">${def("o1")}${def("o2")}${def("o3")}
-  ${panou("o1", 20, 74, 200, 30, 20, 70, "I")}${panou("o2", 260, 260, 440, -24, 314, 80, "II")}${panou("o3", 500, 500, 554, -80, 680, 24, "III")}${brate}</svg>`;
-};
-
-/* 5.1 Brațul unei forțe oblice */
-F.brat = () => {
-  const O = [340, 150], P = [620, 150], u = [-0.5, Math.sqrt(3) / 2], f1 = 67, pr = 140;
-  const pic = [P[0] + pr * u[0], P[1] + pr * u[1]];                 // piciorul perpendicularei din O pe suportul forței
-  const s1 = [P[0] - 150 * u[0], P[1] - 150 * u[1]], s2 = [P[0] + 161 * u[0], P[1] + 161 * u[1]];
-  const v = [O[0] - pic[0], O[1] - pic[1]], lv = Math.hypot(...v), w = [v[0] / lv * 14, v[1] / lv * 14], z = [-u[0] * 14, -u[1] * 14];
-  const r = (n) => n.toFixed(1);
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Brațul forței oblice este perpendiculara coborâtă din punctul de sprijin pe suportul forței">${def("br")}
-  ${bara(140, 630, 150)}<g data-k="o">${sprijin(340, 150)}</g>
-  <g data-k="suport"><line class="st2 dash" x1="${r(s1[0])}" y1="${r(s1[1])}" x2="${r(s2[0])}" y2="${r(s2[1])}"/></g>
-  ${fv("br", "r", P[0], P[1], r(P[0] + f1 * u[0]), r(P[1] + f1 * u[1]))}${lbl(548, 186, "F", "1")}
-  <g data-k="brat1"><line class="st1" x1="${O[0]}" y1="${O[1]}" x2="${r(pic[0])}" y2="${r(pic[1])}"/><path class="st2" d="M${r(pic[0] + w[0])} ${r(pic[1] + w[1])} L${r(pic[0] + w[0] + z[0])} ${r(pic[1] + w[1] + z[1])} L${r(pic[0] + z[0])} ${r(pic[1] + z[1])}"/><text class="tx it" x="452" y="194">b<tspan dy="6" font-size="15">1</tspan></text></g>
-  <g data-k="brat2">${fv("br", "r", 160, 150, 160, 240)}${lbl(172, 236, "F", "2")}${cota(160, 340, 112, "b₂")}</g></svg>`;
-};
-
-/* 5.1 Regula de aur: capetele pârghiei parcurg distanțe proporționale cu brațele */
-F.regulaAur = () => {
-  const O = [300, 150], b1 = 360, b2 = 120, a = 12 * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), r = (n) => n.toFixed(1);
-  const D = [O[0] + b1 * c, O[1] + b1 * s], S = [O[0] - b2 * c, O[1] - b2 * s];
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Când pârghia se rotește, capătul brațului lung parcurge o distanță mai mare decât capătul brațului scurt">${def("ra")}
-  <g class="ghost">${bara(180, 660, 150)}</g>
-  <g transform="rotate(12 300 150)">${bara(180, 660, 150)}</g>${sprijin(300, 150)}
-  <g data-k="d1"><path class="arc" d="M660 150 A360 360 0 0 1 ${r(D[0])} ${r(D[1])}"/>${fv("ra", "r", r(D[0]), r(D[1]), r(D[0]), r(D[1] + 30))}${lbl(r(D[0] - 10), r(D[1] + 34), "F", "1", "end")}${cotaV(676, 150, Math.round(D[1]), "d₁")}</g>
-  <g data-k="d2"><path class="arc" d="M180 150 A120 120 0 0 1 ${r(S[0])} ${r(S[1])}"/>${fv("ra", "r", r(S[0]), r(S[1]), r(S[0]), r(S[1] + 90))}${lbl(r(S[0] + 10), r(S[1] + 86), "F", "2")}${cotaV(130, Math.round(S[1]), 150, "d₂")}</g>
-  <text class="tx" x="560" y="290" text-anchor="middle">F₁ · d₁ = F₂ · d₂</text></svg>`;
-};
+/* 5.1 Pârghia. Brațele sunt distanțe orizontale, fiindcă forțele sunt verticale */
+const jos5 = (t) => `<tspan dy="8" font-size="70%">${t}</tspan>`, pO = (x, y, t = "O", dx = 0, dy = 46) => `<circle cx="${x}" cy="${y}" r="9" fill="#ffb020" stroke="#0d1a33" stroke-width="3"/>${et(x + dx, y + dy, t)}`;
+const cotaB = (id, x1, x2, y, i, pe) => `${sg(id, `M${x1} ${y} H ${x2}`, "c6", "2")}${et((x1 + x2) / 2, y + (pe || -12), ind("b", i))}`;
+const lemnB = (id, x1, x2, y, extra) => `<defs><linearGradient id="${id}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efcb95"/><stop offset=".55" stop-color="#c9955a"/><stop offset="1" stop-color="#8a5f2e"/></linearGradient></defs><rect x="${x1}" y="${y - 13}" width="${x2 - x1}" height="26" rx="6" fill="url(#${id}l)" stroke="#6d4a22" stroke-width="1.5"/>${extra || ""}`;
+F.parghii = () => { const id = "fpg", v = (x, y1, y2) => `<path d="M${x} ${y1} V ${y2}" stroke="#fff" stroke-width="2.4" stroke-dasharray="7 6"/>`, f = (x, y, l, i, c, a) => `${sg(id, `M${x} ${y} v ${l}`, c)}<circle cx="${x}" cy="${y}" r="6" fill="#fff"/>${et(x + (a === "end" ? -14 : 14), y + l * .75 + 8, ind("F", i), a || "start")}`, nr = (x, y, t) => `<rect x="${x}" y="${y}" width="62" height="46" rx="12" fill="#0d1a33" fill-opacity=".78"/>${et(x + 31, y + 34, t)}`;
+  const sch = (y, t, a) => `${et(730, y + 10, t)}<rect x="800" y="${y - 7}" width="480" height="14" rx="5" fill="#d9a566"/>${a.map(([x, k]) => k === "O" ? `<path d="M${x} ${y + 7} l -16 30 h 32 z" fill="#ffb020"/>${et(x + 38, y + 40, "O")}` : `${sg(id, k === 1 && t !== "I" ? `M${x} ${y} v -46` : `M${x} ${y} v 46`, k === 1 ? "" : "cV")}${et(x + 16, k === 1 && t !== "I" ? y - 18 : y + 42, ind("F", k), "start")}`).join("")}`;
+  return peste(id, `<g data-k="o1">${nr(76, 12, "I")}<rect class="inel" x="6" y="6" width="658" height="364" rx="12"/>${f(228, 136, 44, 1, "", "end")}${f(500, 287, 78, 2, "cV")}${pO(453, 274, "O", -26, 34)}</g>
+  <g data-k="o2">${nr(750, 12, "II")}<rect class="inel" x="680" y="6" width="658" height="364" rx="12"/>${f(1220, 134, -56, 1, "")}${f(954, 160, 118, 2, "cV")}${pO(861, 283, "O", -30, 10)}</g>
+  <g data-k="o3">${nr(76, 392, "III")}<rect class="inel" x="6" y="386" width="658" height="364" rx="12"/>${f(253, 531, -106, 1, "", "end")}${f(527, 416, 40, 2, "cV")}${pO(212, 565, "O", -26, 24)}</g>
+  <g data-k="brat">${v(228, 60, 130)}${v(453, 60, 266)}${v(500, 60, 280)}${cotaB(id, 230, 451, 74, 1)}${sg(id, "M455 74 H 498", "c6", "2")}${et(480, 52, ind("b", 2))}
+    ${v(861, 292, 354)}${v(954, 292, 332)}${v(1220, 200, 354)}${cotaB(id, 863, 952, 324, 2, -10)}${cotaB(id, 863, 1218, 352, 1, -10)}${v(212, 576, 728)}${v(253, 540, 700)}${v(527, 470, 728)}${sg(id, "M214 690 H 251", "c6", "2")}${et(276, 700, ind("b", 1), "start")}${cotaB(id, 214, 525, 726, 2, -8)}</g>
+  ${sch(440, "I", [[840, 1], [1090, "O"], [1190, 2]])}${sch(570, "II", [[840, "O"], [960, 2], [1220, 1]])}${sch(690, "III", [[840, "O"], [960, 1], [1220, 2]])}`); };
+/* 5.1 Brațul unei forțe oblice: F1 · b1 = F2 · b2, săgețile sunt la aceeași scară */
+F.brat = () => { const O = [672, 102], P = [1232, 102], u = [-0.5, Math.sqrt(3) / 2], pr = 280, r = (n) => n.toFixed(1), N = [P[0] + pr * u[0], P[1] + pr * u[1]], v = [O[0] - N[0], O[1] - N[1]], l = Math.hypot(...v), w = [v[0] / l * 24, v[1] / l * 24], z = [-u[0] * 24, -u[1] * 24], f1 = 150, b2 = 360, f2 = f1 * l / b2;
+  return peste("fbr", `${lemnB("fbr", 290, 1254, 102)}<g data-k="suport"><path d="M${r(P[0] - 100 * u[0])} ${r(P[1] - 100 * u[1])} L ${r(P[0] + 400 * u[0])} ${r(P[1] + 400 * u[1])}" stroke="#ffb020" stroke-width="4" stroke-dasharray="12 9"/><path class="inel" d="M${r(P[0] - 100 * u[0])} ${r(P[1] - 100 * u[1])} L ${r(P[0] + 400 * u[0])} ${r(P[1] + 400 * u[1])}"/></g>
+  ${sg("fbr", `M${P[0]} ${P[1]} L ${r(P[0] + f1 * u[0])} ${r(P[1] + f1 * u[1])}`, "")}<circle cx="${P[0]}" cy="${P[1]}" r="7" fill="#fff"/>${et(1212, 236, ind("F", 1), "start")}
+  <g data-k="brat1"><path d="M${O[0]} ${O[1]} L ${r(N[0])} ${r(N[1])}" stroke="#0a1a44" stroke-opacity=".55" stroke-width="10"/><path d="M${O[0]} ${O[1]} L ${r(N[0])} ${r(N[1])}" stroke="#fff" stroke-width="5"/><path d="M${r(N[0] + w[0])} ${r(N[1] + w[1])} L ${r(N[0] + w[0] + z[0])} ${r(N[1] + w[1] + z[1])} L ${r(N[0] + z[0])} ${r(N[1] + z[1])}" fill="none" stroke="#fff" stroke-width="4"/>${et(900, 290, ind("b", 1), "end")}<path class="inel" d="M${O[0]} ${O[1]} L ${r(N[0])} ${r(N[1])}"/></g>
+  <g data-k="brat2">${sg("fbr", `M312 102 V ${r(102 + f2)}`, "cV")}<circle cx="312" cy="102" r="7" fill="#fff"/>${et(336, 300, ind("F", 2), "start")}${cotaB("fbr", 314, 670, 56, 2)}</g><g data-k="o">${pO(672, 102, "O", -36, 58)}<circle class="inel" cx="672" cy="102" r="26"/></g>`); };
+/* 5.1 Regula de aur: capetele pârghiei parcurg distanțe proporționale cu brațele (3 : 1) */
+F.regulaAur = () => { const O = [672, 118], b1 = 570, b2 = 190, a = 12 * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), r = (n) => n.toFixed(1), D = [O[0] + b1 * c, O[1] + b1 * s], S = [O[0] - b2 * c, O[1] - b2 * s];
+  return peste("fra", `<g opacity=".4">${lemnB("fra", O[0] - b2 - 16, O[0] + b1 + 16, O[1])}</g><g transform="rotate(12 ${O[0]} ${O[1]})">${lemnB("frb", O[0] - b2 - 16, O[0] + b1 + 16, O[1])}</g>
+  <g data-k="d1"><path d="M${O[0] + b1} ${O[1]} H 1312 M${r(D[0])} ${r(D[1])} H 1312" stroke="#fff" stroke-width="2.6" stroke-dasharray="8 7"/>${sg("fra", `M1296 ${O[1] + 2} V ${r(D[1] - 2)}`, "c5", "2")}${et(1282, 190, ind("d", 1), "end")}${sg("fra", `M${r(D[0])} ${r(D[1])} v 60`, "")}<circle cx="${r(D[0])}" cy="${r(D[1])}" r="7" fill="#fff"/>${et(1206, 300, ind("F", 1), "end")}</g>
+  <g data-k="d2"><path d="M${O[0] - b2} ${O[1]} H 420 M${r(S[0])} ${r(S[1])} H 420" stroke="#fff" stroke-width="2.6" stroke-dasharray="8 7"/>${sg("fra", `M436 ${r(S[1] + 1)} V ${O[1] - 1}`, "c5", "2")}${et(416, 110, ind("d", 2), "end")}${sg("fra", `M${r(S[0])} ${r(S[1])} v 180`, "cV")}<circle cx="${r(S[0])}" cy="${r(S[1])}" r="7" fill="#fff"/>${et(462, 250, ind("F", 2), "end")}</g>
+  ${pO(672, 118, "O", 34, 66)}${et(1010, 480, `F${jos5(1)}<tspan dy="-8"> · d</tspan>${jos5(1)}<tspan dy="-8"> = F</tspan>${jos5(2)}<tspan dy="-8"> · d</tspan>${jos5(2)}`)}`); };
+F["foto-ranga"] = () => { const n = niu(), m = LB("m", "м", "m"), v = (x, y) => `<path d="M${x} 150 V ${y}" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/>`; return peste("frg", `<g data-k="br">${v(400, 238)}${v(905, 540)}${v(1000, 566)}${sg("frg", "M402 166 H 903", "c6", "2")}${et(652, 150, `b${jos5(1)}<tspan dy="-8"> = ${zec(1.2)} ${m}</tspan>`)}${sg("frg", "M907 166 H 998", "c6", "2")}${et(916, 128, `b${jos5(2)}<tspan dy="-8"> = ${zec(.3)} ${m}</tspan>`, "start")}</g>
+  <g data-k="a">${sg("frg", "M400 245 V 305", "")}<circle cx="400" cy="245" r="7" fill="#fff"/>${et(376, 316, `F${jos5(1)}<tspan dy="-8"> = 200 ${n}</tspan>`, "end")}</g><g data-k="b">${sg("frg", "M1000 574 V 742", "cV")}<circle cx="1000" cy="574" r="7" fill="#fff"/>${et(1022, 712, `F${jos5(2)}<tspan dy="-8"> = 800 ${n}</tspan>`, "start")}</g><g data-k="o">${pO(905, 548, "O", -44, 14)}<ellipse class="inel" cx="905" cy="602" rx="82" ry="62"/></g>`); };
+F["foto-monede"] = () => peste("fmd", `<path d="M186 300 V 380 M671 300 V 330 M913 300 V 356" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/><g data-k="a">${sg("fmd", "M188 312 H 669", "c6", "2")}${et(428, 296, ind("b", 1))}${sg("fmd", "M186 402 V 472", "")}${et(210, 480, "F", "start")}<ellipse class="inel" cx="186" cy="393" rx="68" ry="34"/></g>
+  <g data-k="b">${sg("fmd", "M673 312 H 911", "c6", "2")}${et(792, 296, ind("b", 2))}${sg("fmd", "M913 402 V 542", "cV")}${et(937, 540, "2F", "start")}<ellipse class="inel" cx="913" cy="389" rx="70" ry="38"/></g><g data-k="o">${pO(671, 446, "O", 44, 14)}<rect class="inel" x="636" y="436" width="72" height="172" rx="20"/></g>`);
 
 /* 5.2 Scripetele fix și scripetele mobil */
 F.scripeti = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Scripetele fix schimbă sensul forței; scripetele mobil dă câștig în forță de două ori">${def("sc")}

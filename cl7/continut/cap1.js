@@ -66,6 +66,13 @@ T["1-1"] = {
         { x: 58, y: 61, t: "Rigla", d: "Cu ea măsori distanțele.", k: ["rigla"] },
         { x: 76.5, y: 69, t: "Busola", d: "Așaz-o în colțul mesei: cu ea determini orientarea fiecărui obiect față de nord.", k: ["busola"] }
       ] },
+    { t: "p", uz: 1, h: `<b>Din viața de zi cu zi: cum spunem unde se află un corp</b> <table class="tab"><tr><th>Situația</th><th>Corpul de referință</th><th>Ce spunem</th></tr><tr><td>Locul la cinema</td><td>ecranul</td><td>„rândul 7, locul 12”</td></tr><tr><td>Apelul la 112 de pe șosea</td><td>orașul de la care se numără bornele</td><td>„kilometrul 14 de la Chișinău, spre Orhei”</td></tr><tr><td>Locația din telefon</td><td>Pământul: ecuatorul și meridianul zero</td><td>latitudinea și longitudinea</td></tr><tr><td>Piesa de pe tabla de șah</td><td>marginile tablei</td><td>„e4”: coloana e, linia 4</td></tr></table>` },
+    { t: "exemplu", titlu: "Problemă rezolvată: autobuzul defect", enunt: `Un autobuz merge din Chișinău spre Bălți pe un drum de 130&nbsp;km. A trecut de borna „Chișinău 35&nbsp;km”, a mai mers 12&nbsp;km și s-a defectat. La ce distanță se află față de fiecare oraș?`,
+      seDa: [`<i>d</i> = 130&nbsp;km`, `borna: 35&nbsp;km`, `apoi: 12&nbsp;km`], si: [`<i>d</i> = 130&nbsp;000&nbsp;m`],
+      pasi: [`Față de Chișinău distanțele se adună: 35&nbsp;km + 12&nbsp;km = 47&nbsp;km = 47&nbsp;000&nbsp;m`, `Până la Bălți rămâne: 130&nbsp;km − 47&nbsp;km = 83&nbsp;km = 83&nbsp;000&nbsp;m`], r: `47&nbsp;km de Chișinău și 83&nbsp;km de Bălți` },
+    { t: "exemplu", titlu: "Problemă rezolvată: două bărci văzute de la far", enunt: `De la un far se văd două bărci: prima la 2&nbsp;km, la azimutul 90°, a doua la 1,5&nbsp;km, la azimutul 270°. Ce distanță este între bărci?`,
+      seDa: [`<i>d</i><sub>1</sub> = 2&nbsp;km; 90°`, `<i>d</i><sub>2</sub> = 1,5&nbsp;km; 270°`], si: [`<i>d</i><sub>1</sub> = 2000&nbsp;m`, `<i>d</i><sub>2</sub> = 1500&nbsp;m`],
+      pasi: [`Azimutul 90° înseamnă est, iar 270° înseamnă vest: bărcile se află în părți opuse față de far.`, `<i>d</i> = <i>d</i><sub>1</sub> + <i>d</i><sub>2</sub> = 2000&nbsp;m + 1500&nbsp;m = 3500&nbsp;m`], r: `<i>d</i> = 3500&nbsp;m = 3,5&nbsp;km` },
     { t: "ret", titlu: "Reține", h: "<p>Poziția unui corp se stabilește întotdeauna față de un <b>corp de referință</b>.</p><p>Ca s-o descrii complet, spui la ce <b>distanță</b> și în ce <b>direcție</b> (orientare) se află corpul.</p>" },
     { t: "concepte", lista: ["corpul fizic", "poziția corpului", "corpul de referință", "distanța", "orientarea", "azimutul", "busola"] }
   ],
@@ -166,6 +173,13 @@ T["1-2"] = {
         { x: 20, y: 40, t: "Față de carte: repaus", d: "Radiera rămâne în același loc pe carte, chiar dacă tragi cartea.", k: ["cartea"] },
         { x: 80, y: 22, t: "Față de masă: mișcare", d: "Distanța dintre radieră și marginea mesei se schimbă în timp.", k: ["masa"] }
       ] },
+    { t: "p", uz: 1, h: `<b>Din viața de zi cu zi: mișcare sau repaus?</b> <table class="tab"><tr><th>Corpul</th><th>Se mișcă față de</th><th>Stă în repaus față de</th></tr><tr><td>Pasagerul așezat în tren</td><td>peron, copaci</td><td>scaun, vagon</td></tr><tr><td>Paharul de pe măsuța din avion</td><td>Pământ</td><td>măsuță</td></tr><tr><td>Omul care stă pe scara rulantă</td><td>pereții magazinului</td><td>treapta pe care stă</td></tr><tr><td>Satelitul de televiziune</td><td>Soare</td><td>antena de pe casă</td></tr></table>` },
+    { t: "exemplu", titlu: "Problemă rezolvată: drumul spre școală", enunt: `Autobuzul pleacă din stație la 7:35 și ajunge la școală la 7:52. Prima lecție începe la 8:00. Cât durează drumul și cât timp rămâne până la lecție?`,
+      seDa: [`plecarea: 7:35`, `sosirea: 7:52`, `lecția: 8:00`], si: [`1&nbsp;min = 60&nbsp;s`],
+      pasi: [`<i>t</i><sub>1</sub> = 7:52 − 7:35 = 17&nbsp;min = 17 × 60&nbsp;s = 1020&nbsp;s`, `<i>t</i><sub>2</sub> = 8:00 − 7:52 = 8&nbsp;min = 8 × 60&nbsp;s = 480&nbsp;s`], r: `drumul: 1020&nbsp;s (17&nbsp;min); rămân 480&nbsp;s (8&nbsp;min)` },
+    { t: "exemplu", titlu: "Problemă rezolvată: pe scara rulantă", enunt: `În timp ce scara rulantă înaintează cu 12&nbsp;m, Ana stă pe treaptă, iar Ion urcă pe trepte, în sensul mișcării, încă 3&nbsp;m. Cu cât s-a deplasat fiecare față de scară și față de pereții magazinului?`,
+      seDa: [`scara: 12&nbsp;m`, `Ion pe scară: 3&nbsp;m`], si: [`datele sunt în SI`],
+      pasi: [`Ana: 0&nbsp;m față de scară (este în repaus) și 12&nbsp;m față de pereți`, `Ion: 3&nbsp;m față de scară și 12&nbsp;m + 3&nbsp;m = 15&nbsp;m față de pereți`], r: `Ana: 0 și 12&nbsp;m; Ion: 3&nbsp;m și 15&nbsp;m` },
     { t: "ret", titlu: "Reține", h: "<p><b>Mișcarea mecanică</b> este schimbarea în timp a poziției unui corp față de alte corpuri.</p><p>Starea de mișcare sau de repaus depinde de corpul de referință ales.</p><p>Sistemul de referință cuprinde corpul de referință și instrumentele pentru măsurarea distanțelor, unghiurilor și intervalelor de timp.</p>" },
     { t: "marimi", lista: ["t"] },
     { t: "concepte", lista: ["mișcarea mecanică", "starea de mișcare", "starea de repaus", "mobilul", "relativitatea mișcării", "intervalul de timp", "cronometrul", "sistemul de referință"] }
@@ -273,6 +287,13 @@ T["1-3"] = {
         { x: 60, y: 47, t: "Segmentul drept", d: "Este cea mai scurtă linie dintre A și B, mai scurtă decât drumul pe șosea.", k: ["segment"] },
         { x: 55, y: 76, t: "Rigla", d: "Cu ea măsori ața întinsă și segmentul, în centimetri. Cu ajutorul scării hărții transformi rezultatele în kilometri.", k: ["rigla"] }
       ] },
+    { t: "p", uz: 1, h: `<b>Din viața de zi cu zi: ce traiectorie descriu corpurile?</b> <table class="tab"><tr><th>Corpul</th><th>Traiectoria</th><th>Mișcarea</th></tr><tr><td>Cabina liftului</td><td>segment vertical</td><td>rectilinie</td></tr><tr><td>Cabina roții panoramice</td><td>cerc</td><td>circulară</td></tr><tr><td>Mingea aruncată la coș</td><td>arc</td><td>curbilinie</td></tr><tr><td>Automobilul în curbă</td><td>linie curbă, ca drumul</td><td>curbilinie</td></tr></table>` },
+    { t: "exemplu", titlu: "Problemă rezolvată: roata bicicletei", enunt: `Computerul de bicicletă numără rotațiile roții. Roata are diametrul de 70&nbsp;cm și a făcut 500 de rotații. Ce drum a parcurs bicicleta? (π ≈ 3,14)`,
+      seDa: [`<i>D</i> = 70&nbsp;cm`, `<i>n</i> = 500`], si: [`<i>D</i> = 0,7&nbsp;m`],
+      pasi: [`La o rotație bicicleta înaintează cu lungimea roții: π · <i>D</i> = 3,14 × 0,7&nbsp;m = 2,198&nbsp;m`, `${q("dp")} = 500 × 2,198&nbsp;m = 1099&nbsp;m`], r: `${q("dp")} = 1099&nbsp;m ≈ 1,1&nbsp;km` },
+    { t: "exemplu", titlu: "Problemă rezolvată: drumul liftului", enunt: `Distanța dintre două etaje vecine este de 3&nbsp;m. Liftul urcă de la etajul 1 la etajul 8, apoi coboară la etajul 5. Ce drum a parcurs și la ce distanță se află de locul de plecare?`,
+      seDa: [`un etaj: 3&nbsp;m`, `1 → 8 → 5`], si: [`datele sunt în SI`],
+      pasi: [`Urcă 7 etaje: 7 × 3&nbsp;m = 21&nbsp;m. Coboară 3 etaje: 3 × 3&nbsp;m = 9&nbsp;m`, `${q("dp")} = 21&nbsp;m + 9&nbsp;m = 30&nbsp;m`, `De la etajul 1 la etajul 5 sunt 4 etaje: 4 × 3&nbsp;m = 12&nbsp;m`], r: `drumul: 30&nbsp;m; distanța: 12&nbsp;m` },
     { t: "ret", titlu: "Reține", h: "<p><b>Punctul material</b> este corpul ale cărui dimensiuni pot fi neglijate în condițiile date.</p><p><b>Traiectoria</b> este linia descrisă de corp; după forma ei, mișcarea este rectilinie sau curbilinie.</p><p><b>Drumul parcurs</b> este lungimea traiectoriei. Se măsoară în metri.</p>" },
     { t: "marimi", lista: ["dp"] },
     { t: "concepte", lista: ["punctul material", "traiectoria", "mișcarea rectilinie", "mișcarea curbilinie", "mișcarea circulară", "drumul parcurs"] }

@@ -66,6 +66,13 @@ T["1-1"] = {
         { x: 58, y: 61, t: "The ruler", d: "You measure the distances with it.", k: ["rigla"] },
         { x: 76.5, y: 69, t: "The compass", d: "Place it at the corner of the table: with it you find the direction of each object relative to north.", k: ["busola"] }
       ] },
+    { t: "p", uz: 1, h: `<b>From everyday life: how we say where a body is</b> <table class="tab"><tr><th>Situation</th><th>Reference body</th><th>What we say</th></tr><tr><td>A seat at the cinema</td><td>the screen</td><td>“row 7, seat 12”</td></tr><tr><td>A 112 call from the road</td><td>the city from which the kilometres are counted</td><td>“kilometre 14 from Chișinău, towards Orhei”</td></tr><tr><td>The location on a phone</td><td>the Earth: the equator and the prime meridian</td><td>latitude and longitude</td></tr><tr><td>A piece on a chessboard</td><td>the edges of the board</td><td>“e4”: column e, row 4</td></tr></table>` },
+    { t: "exemplu", titlu: "Solved problem: the broken-down bus", enunt: `A bus travels from Chișinău to Bălți along a 130&nbsp;km road. It passed the post “Chișinău 35&nbsp;km”, went another 12&nbsp;km and broke down. How far is it from each city?`,
+      seDa: [`<i>d</i> = 130&nbsp;km`, `post: 35&nbsp;km`, `then: 12&nbsp;km`], si: [`<i>d</i> = 130&nbsp;000&nbsp;m`],
+      pasi: [`From Chișinău the distances add up: 35&nbsp;km + 12&nbsp;km = 47&nbsp;km = 47&nbsp;000&nbsp;m`, `The rest of the way to Bălți: 130&nbsp;km − 47&nbsp;km = 83&nbsp;km = 83&nbsp;000&nbsp;m`], r: `47&nbsp;km from Chișinău and 83&nbsp;km from Bălți` },
+    { t: "exemplu", titlu: "Solved problem: two boats seen from a lighthouse", enunt: `Two boats are seen from a lighthouse: the first 2&nbsp;km away at azimuth 90°, the second 1.5&nbsp;km away at azimuth 270°. What is the distance between the boats?`,
+      seDa: [`<i>d</i><sub>1</sub> = 2&nbsp;km; 90°`, `<i>d</i><sub>2</sub> = 1.5&nbsp;km; 270°`], si: [`<i>d</i><sub>1</sub> = 2000&nbsp;m`, `<i>d</i><sub>2</sub> = 1500&nbsp;m`],
+      pasi: [`Azimuth 90° means east and 270° means west: the boats are on opposite sides of the lighthouse.`, `<i>d</i> = <i>d</i><sub>1</sub> + <i>d</i><sub>2</sub> = 2000&nbsp;m + 1500&nbsp;m = 3500&nbsp;m`], r: `<i>d</i> = 3500&nbsp;m = 3.5&nbsp;km` },
     { t: "ret", titlu: "Remember", h: "<p>The position of a body is always given relative to a <b>reference body</b>.</p><p>To describe it fully, you say at what <b>distance</b> and in what <b>direction</b> the body is.</p>" },
     { t: "concepte", lista: ["physical body", "position of a body", "reference body", "distance", "direction", "bearing (azimuth)", "compass"] }
   ],
@@ -166,6 +173,13 @@ T["1-2"] = {
         { x: 20, y: 40, t: "Relative to the book: at rest", d: "The eraser stays in the same place on the book, even while you pull the book.", k: ["cartea"] },
         { x: 80, y: 22, t: "Relative to the table: in motion", d: "The distance between the eraser and the edge of the table changes in time.", k: ["masa"] }
       ] },
+    { t: "p", uz: 1, h: `<b>From everyday life: motion or rest?</b> <table class="tab"><tr><th>Body</th><th>It moves relative to</th><th>It is at rest relative to</th></tr><tr><td>A passenger sitting in a train</td><td>the platform, the trees</td><td>the seat, the carriage</td></tr><tr><td>A glass on the tray table of a plane</td><td>the Earth</td><td>the tray table</td></tr><tr><td>A person standing on an escalator</td><td>the walls of the shop</td><td>the step they stand on</td></tr><tr><td>A television satellite</td><td>the Sun</td><td>the dish on the house</td></tr></table>` },
+    { t: "exemplu", titlu: "Solved problem: the way to school", enunt: `The bus leaves the stop at 7:35 and reaches the school at 7:52. The first lesson starts at 8:00. How long is the journey and how much time is left before the lesson?`,
+      seDa: [`departure: 7:35`, `arrival: 7:52`, `lesson: 8:00`], si: [`1&nbsp;min = 60&nbsp;s`],
+      pasi: [`<i>t</i><sub>1</sub> = 7:52 − 7:35 = 17&nbsp;min = 17 × 60&nbsp;s = 1020&nbsp;s`, `<i>t</i><sub>2</sub> = 8:00 − 7:52 = 8&nbsp;min = 8 × 60&nbsp;s = 480&nbsp;s`], r: `journey: 1020&nbsp;s (17&nbsp;min); 480&nbsp;s (8&nbsp;min) are left` },
+    { t: "exemplu", titlu: "Solved problem: on the escalator", enunt: `While the escalator moves forward by 12&nbsp;m, Ana stands on a step and Ion walks up the steps, in the direction of motion, another 3&nbsp;m. How far has each moved relative to the escalator and relative to the walls of the shop?`,
+      seDa: [`escalator: 12&nbsp;m`, `Ion on the escalator: 3&nbsp;m`], si: [`the data are in SI units`],
+      pasi: [`Ana: 0&nbsp;m relative to the escalator (at rest) and 12&nbsp;m relative to the walls`, `Ion: 3&nbsp;m relative to the escalator and 12&nbsp;m + 3&nbsp;m = 15&nbsp;m relative to the walls`], r: `Ana: 0 and 12&nbsp;m; Ion: 3&nbsp;m and 15&nbsp;m` },
     { t: "ret", titlu: "Remember", h: "<p><b>Mechanical motion</b> is the change over time of the position of a body relative to other bodies.</p><p>Whether a body is in motion or at rest depends on the reference body chosen.</p><p>A frame of reference includes the reference body and the instruments for measuring distances, angles and time intervals.</p>" },
     { t: "marimi", lista: ["t"] },
     { t: "concepte", lista: ["mechanical motion", "state of motion", "state of rest", "moving object", "relativity of motion", "time interval", "stopwatch", "frame of reference"] }
@@ -273,6 +287,13 @@ T["1-3"] = {
         { x: 60, y: 47, t: "The straight segment", d: "It is the shortest line between A and B, shorter than the path along the road.", k: ["segment"] },
         { x: 55, y: 76, t: "The ruler", d: "With it you measure the stretched string and the segment, in centimetres. Using the scale of the map, you turn the results into kilometres.", k: ["rigla"] }
       ] },
+    { t: "p", uz: 1, h: `<b>From everyday life: what trajectories do bodies describe?</b> <table class="tab"><tr><th>Body</th><th>Trajectory</th><th>Motion</th></tr><tr><td>A lift cabin</td><td>a vertical segment</td><td>rectilinear</td></tr><tr><td>A cabin of a Ferris wheel</td><td>a circle</td><td>circular</td></tr><tr><td>A ball thrown at the basket</td><td>an arc</td><td>curvilinear</td></tr><tr><td>A car going round a bend</td><td>a curve, like the road</td><td>curvilinear</td></tr></table>` },
+    { t: "exemplu", titlu: "Solved problem: the bicycle wheel", enunt: `A bicycle computer counts the turns of the wheel. The wheel has a diameter of 70&nbsp;cm and has made 500 turns. What distance has the bicycle travelled? (π ≈ 3.14)`,
+      seDa: [`<i>D</i> = 70&nbsp;cm`, `<i>n</i> = 500`], si: [`<i>D</i> = 0.7&nbsp;m`],
+      pasi: [`In one turn the bicycle advances by the circumference of the wheel: π · <i>D</i> = 3.14 × 0.7&nbsp;m = 2.198&nbsp;m`, `${q("dp")} = 500 × 2.198&nbsp;m = 1099&nbsp;m`], r: `${q("dp")} = 1099&nbsp;m ≈ 1.1&nbsp;km` },
+    { t: "exemplu", titlu: "Solved problem: the path of the lift", enunt: `The distance between two neighbouring floors is 3&nbsp;m. The lift goes up from floor 1 to floor 8, then down to floor 5. What distance has it travelled and how far is it from where it started?`,
+      seDa: [`one floor: 3&nbsp;m`, `1 → 8 → 5`], si: [`the data are in SI units`],
+      pasi: [`It goes up 7 floors: 7 × 3&nbsp;m = 21&nbsp;m. It goes down 3 floors: 3 × 3&nbsp;m = 9&nbsp;m`, `${q("dp")} = 21&nbsp;m + 9&nbsp;m = 30&nbsp;m`, `From floor 1 to floor 5 there are 4 floors: 4 × 3&nbsp;m = 12&nbsp;m`], r: `distance travelled: 30&nbsp;m; distance from the start: 12&nbsp;m` },
     { t: "ret", titlu: "Remember", h: "<p>A <b>point object</b> is a body whose size can be ignored in the given conditions.</p><p>The <b>path</b> is the line traced out by the body; depending on its shape, the motion is straight-line or curvilinear.</p><p>The <b>distance travelled</b> is the length of the path. It is measured in metres.</p>" },
     { t: "marimi", lista: ["dp"] },
     { t: "concepte", lista: ["point object", "path (trajectory)", "straight-line motion", "curvilinear motion", "circular motion", "distance travelled"] }

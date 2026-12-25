@@ -1567,6 +1567,13 @@ I.adauga({
 "curentul iese din grafic":"ток выходит за пределы графика",
 "sursa ℰ₁ se încarcă":"источник ℰ₁ заряжается",
 "sursa ℰ₂ se încarcă":"источник ℰ₂ заряжается",
+"Simulare: potențiometrul":"Симуляция: потенциометр",
+"Trage cursorul de-a lungul bobinei. Tensiunea de pe bec crește lin de la zero până la tensiunea sursei.":"Перетащи ползунок вдоль обмотки. Напряжение на лампочке плавно растёт от нуля до напряжения источника.",
+"Reostat legat ca potențiometru, cu sursă, bec și voltmetru":"Реостат, включённый как потенциометр, с источником, лампочкой и вольтметром",
+"Partea din bobină, x":"Часть обмотки, x",
+"Tensiunea pe bec":"Напряжение на лампочке",
+"Puterea becului":"Мощность лампочки",
+"Tensiunea sursei, V":"Напряжение источника, В",
 "suport izolator":"изолирующая подставка",
 "numărul de electroni":"число электронов",
 "Simulare: două sfere metalice identice se ating":"Симуляция: соприкосновение двух одинаковых металлических шаров",
@@ -2013,7 +2020,7 @@ I.adauga({
 "ℰ₂, V":"ℰ₂, В",
 "Scala":"Шкала"
 }, [
-  [/^Rș = (.+) Ω$/, (m, v) => `Rș = ${v} Ом`], [/^Rad = (.+) Ω$/, (m, v) => `Rad = ${v} Ом`],
+  [/^(Rș|Rad) = (.+) kΩ$/, (m, a, v) => `${a} = ${v} кОм`], [/^Rș = (.+) Ω$/, (m, v) => `Rș = ${v} Ом`], [/^Rad = (.+) Ω$/, (m, v) => `Rad = ${v} Ом`],
   [/^([\d,.]+) mA \(cel mult 10 mA\)$/, (m, v) => `${v} мА (не более 10 мА)`],
   [/^([\d,.]+) V\/div$/, (m, v) => `${v} В/дел`],
   [/^(nicrom|nichelină|fier|aluminiu|cupru) \(ρ = (.+) Ω·m\)$/, (m, a, v) => `${I.t(a)} (ρ = ${v} Ом·м)`]

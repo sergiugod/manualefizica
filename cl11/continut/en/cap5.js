@@ -483,24 +483,72 @@ T["5-4"] = {
 T["5-5"] = {
   intro: "The ammeter and the voltmeter are not mere spectators: once connected in a circuit, they slightly change the current they measure. You find out what resistance the instruments must have to affect the circuit as little as possible, and how to extend their range with a suitable resistor.",
   invata: [
+    { t: "fig", id: "foto-interior", foto: "img/t55-interior.webp", alt: "The inside of an old ammeter: the coil, the magnet, a thick copper strip and two small wire coils", cap: "An old ammeter seen from the back without its cover (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 49.7, y: 39.7, t: "The coil and the magnet", d: "The current passes through the moving coil and the magnet turns it together with the needle. Only a very small current may pass through it.", k: ["a"] },
+        { x: 49.9, y: 63.2, t: "The copper strip", d: "This is the shunt: it joins the terminals directly and has a very small resistance. Almost all the current passes through it.", k: ["s"] },
+        { x: 61.3, y: 43.7, t: "The wire coil", d: "A carefully adjusted resistor that makes the readings of the instrument correct.", k: ["r"] },
+        { x: 38.7, y: 68.8, t: "The terminal", d: "The circuit is connected here.", k: ["b"] }
+      ] },
     { t: "p", h: `The <b>ammeter</b> is connected in series, so its resistance ${q("RA")} adds to the resistance of the circuit and slightly reduces the current. That is why ammeters have a very small resistance: tenths, hundredths or even thousandths of an ohm (${q("RA")} ≪ ${q("Rr")}). The <b>voltmeter</b> is connected in parallel and reduces the resistance of the section: ${q("Rr")}′ = ${fr(`${q("Rr")}${q("RV")}`, `${q("Rr")} + ${q("RV")}`)}. For the effect to be small, its resistance must be very large (${q("RV")} ≫ ${q("Rr")}).` },
     { t: "def", titlu: "The ammeter shunt", h: `<p>A <b>shunt</b> is a resistor connected <b>in parallel</b> with the ammeter, through which part of the current flows. In this way an ammeter with the limit ${q("Im")} can measure currents ${q("nf")} times larger: ${q("I")} = ${q("nf")}${q("Im")}.</p><p>The ammeter and the shunt have the same voltage: ${sb("I", "A")}${q("RA")} = ${sb("I", "ș")}${q("Rsh")}, and ${sb("I", "ș")} = ${q("I")} − ${sb("I", "A")} = (${q("nf")} − 1)${q("Im")}.</p>` },
+    { t: "fig", id: "foto-ocol", foto: "img/t55-ocol.webp", alt: "A small town crossed by a narrow street, with a motorway full of cars going round it", cap: "A comparison: the bypass road is like a shunt (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 74.4, y: 83.3, t: "The junction", d: "The traffic divides here. The other junction is where the roads join again.", k: ["n"] },
+        { x: 52.1, y: 46.3, t: "The street in the town", d: "It is like the ammeter: it can take few cars. The bypass protects it from congestion.", k: ["a"] },
+        { x: 18.6, y: 55.6, t: "The bypass", d: "It is like the shunt: wide, with a small resistance. Most of the traffic goes this way.", k: ["s"] }
+      ] },
     { t: "fbox", titlu: "shunt resistance", f: `${q("Rsh")} = ${fr(q("RA"), `${q("nf")} − 1`)}`, q: ["Rsh", "RA", "nf"], forme: { nf: `${q("nf")} = 1 + ${fr(q("RA"), q("Rsh"))}` }, nota: "With a shunt, one scale division corresponds to a current n times larger." },
+    { t: "fig", id: "foto-sunt", foto: "img/t55-sunt.webp", alt: "A shunt made of two brass blocks joined by metal strips, with a millivoltmeter connected to the small screws", cap: "A shunt for large currents (illustrative image, the value is an example). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 23.7, y: 43.7, t: "The large bolts", d: "All the measured current enters and leaves through them, for example 100&nbsp;A.", k: ["b"] },
+        { x: 52.1, y: 46.3, t: "The strips", d: "They are made of an alloy whose resistance hardly changes when it heats up. Their total resistance is less than a thousandth of an ohm.", k: ["l"] },
+        { x: 35.3, y: 62.2, t: "The small screws", d: "A millivoltmeter is connected to them. The current is found from the measured voltage: I = U/Rș.", k: ["v"] }
+      ] },
     { t: "def", titlu: "The voltmeter's series (multiplier) resistor", h: `<p>The <b>series resistor</b> is connected <b>in series</b> with the voltmeter. Part of the voltage “drops” across it, and a voltmeter with the limit ${q("Um")} can measure voltages up to ${q("nf")} times larger: ${q("U")} = ${q("nf")}${q("Um")}.</p><p>The same current flows through the voltmeter and the series resistor: ${fr(q("Um"), q("RV"))} = ${fr(`${q("U")} − ${q("Um")}`, q("Rad"))}.</p>` },
     { t: "fbox", titlu: "series resistor", f: `${q("Rad")} = ${q("RV")}(${q("nf")} − 1)`, q: ["Rad", "RV", "nf"], forme: { nf: `${q("nf")} = 1 + ${fr(q("Rad"), q("RV"))}` }, nota: "A voltmeter with a series resistor affects the circuit even less, because its total resistance grows." },
-    { t: "fig", id: "suntAd", cap: "a) An ammeter with a shunt; b) a voltmeter with a series resistor.",
+    { t: "fig", id: "foto-sunt-ad", foto: "img/t41-fond.webp", alt: "The shunt is connected in parallel with the ammeter and the series resistor in series with the voltmeter", cap: "a) An ammeter with a shunt; b) a voltmeter with a series resistor. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 35.9, y: 25, t: "The ammeter", d: "Only the current IA flows through the ammeter, and it does not exceed its limit Im.", k: ["a"] },
-        { x: 46, y: 85, t: "The shunt", d: "The low-resistance resistor in parallel with the ammeter takes the rest of the current: Iș = I − IA.", k: ["s"] },
-        { x: 60, y: 30, t: "The series resistor", d: "Connected in series with the voltmeter, it takes part of the measured voltage.", k: ["ad"] },
-        { x: 95, y: 38, t: "The voltmeter", d: "Only the voltage Um remains across the voltmeter; the total measured voltage is U = nUm.", k: ["v"] }
+        { x: 30.1, y: 28.6, t: "The ammeter", d: "Only the current IA flows through the ammeter, and it does not exceed its limit Im.", k: ["a"] },
+        { x: 33.9, y: 73.8, t: "The shunt", d: "The low-resistance resistor in parallel with the ammeter takes the rest of the current: Iș = I − IA.", k: ["s"] },
+        { x: 60.3, y: 41.0, t: "The series resistor", d: "Connected in series with the voltmeter, it takes part of the measured voltage.", k: ["ad"] },
+        { x: 90.4, y: 42.6, t: "The voltmeter", d: "Only the voltage Um remains across the voltmeter; the total measured voltage is U = nUm.", k: ["v"] }
       ] },
     { t: "sim", nume: "sunt" },
-    { t: "exemplu", enunt: "An ammeter has a limit of 1&nbsp;A and a resistance of 0.05&nbsp;Ω. Which resistor must be connected, and how, so that the instrument measures a) currents up to 5&nbsp;A; b) voltages up to 100&nbsp;V?",
+    { t: "fig", id: "foto-solar", foto: "img/t55-solar.webp", alt: "An inverter on a wall, two battery cabinets and thick red and black cables", cap: "The solar installation of a house (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 35.6, y: 14.6, t: "The inverter", d: "It turns direct current into alternating current and shows the power.", k: ["i"] },
+        { x: 47.6, y: 78.0, t: "The thick cables", d: "Tens of amperes pass through them. An ordinary ammeter would not survive, so the current is measured with a shunt or a magnetic sensor.", k: ["c"] },
+        { x: 58.0, y: 71.4, t: "The batteries", d: "From the current measured at every moment the computer works out how full they are.", k: ["b"] }
+      ] },
+    { t: "exemplu", titlu: "Solved problem: an ammeter and a voltmeter from one instrument", enunt: "An ammeter has a limit of 1&nbsp;A and a resistance of 0.05&nbsp;Ω. Which resistor must be connected, and how, so that the instrument measures a) currents up to 5&nbsp;A; b) voltages up to 100&nbsp;V?",
       seDa: [`${q("Im")} = 1&nbsp;A`, `${q("RA")} = 0.05${O}`, `${q("I")} = 5&nbsp;A; ${q("U")} = 100&nbsp;V`], si: ["the data are in SI units"],
       pasi: [`a) ${q("nf")} = ${fr("5", "1")} = 5; the shunt, in parallel: ${q("Rsh")} = ${fr("0.05", "5 − 1")}${O} = 0.0125${O}`, `b) The maximum voltage across the ammeter: ${q("Um")} = ${q("Im")}${q("RA")} = 1 × 0.05 = 0.05&nbsp;V; ${q("nf")} = ${fr("100", "0.05")} = 2000`, `The series resistor, in series: ${q("Rad")} = ${q("RA")}(${q("nf")} − 1) = 0.05 × 1999 ≈ 99.95${O}`],
       r: `a) ${q("Rsh")} = 0.0125${O}, in parallel; b) ${q("Rad")} ≈ 100${O}, in series` },
     { t: "p", h: `A <b>potentiometer</b> (voltage divider) is a rheostat connected differently: the source is connected to the ends of the coil, and the load between one end and the slider. Moving the slider changes the voltage across the load smoothly from zero up to the voltage of the source. Potentiometers control sound volume, screen brightness and the gradual switching on of lights.` },
+    { t: "fig", id: "foto-reostat", foto: "img/t55-reostat.webp", alt: "A rheostat with a slider; the source is connected to the ends of the coil and the bulb between one end and the slider", cap: "A rheostat connected as a potentiometer (illustrative image, the connections are drawn). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 41.7, y: 56.9, t: "The coil", d: "The source is connected to both ends. The voltage is shared along the coil in proportion to its length.", k: ["u1"] },
+        { x: 50.0, y: 27.1, t: "The slider", d: "It touches a single turn. When you move it to the right, the voltage on the bulb grows.", k: ["c"] },
+        { x: 29.8, y: 91.3, t: "The source", d: "Its voltage U₀ stays the same.", k: ["u0"] },
+        { x: 37.2, y: 19.8, t: "The bulb", d: "It is connected between the left end and the slider, through the metal rod. It receives only the voltage U.", k: ["u"] }
+      ] },
+    { t: "sim", nume: "potentiometru" },
+    { t: "fig", id: "foto-volum", foto: "img/t55-volum.webp", alt: "A hand turning the large volume knob of an amplifier", cap: "The volume knob of an amplifier (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 56.5, y: 58.2, t: "The knob", d: "In many amplifiers it turns the slider of a circular potentiometer. A weaker signal gives a quieter sound.", k: ["b"] },
+        { x: 69.2, y: 33.1, t: "Inside", d: "An arc-shaped track takes the place of the coil and the slider moves along it. Some new devices have only a rotation sensor here.", k: ["p"] }
+      ] },
+    { t: "p", uz: 1, h: `<b>From everyday life: where shunts and potentiometers are hidden</b> <table class="tab"><tr><th>Device</th><th>What it contains</th><th>What it is for</th></tr><tr><td>Multimeter, the 10A socket</td><td>a shunt</td><td>it measures currents up to 10&nbsp;A</td></tr><tr><td>Voltmeter, the 200&nbsp;V range</td><td>series resistors</td><td>only a small part of the voltage reaches the instrument itself</td></tr><tr><td>Electric car</td><td>a shunt on the battery cable</td><td>the computer finds the current supplied by the battery</td></tr><tr><td>Joystick</td><td>two potentiometers</td><td>the voltage shows how far you pushed the stick</td></tr></table>` },
+    { t: "exemplu", titlu: "Solved problem: the shunt of a solar installation", enunt: `The shunt fitted to the batteries of a house is marked “100&nbsp;A, 75&nbsp;mV”: at 100&nbsp;A the voltage on it is 75&nbsp;mV. What is the resistance of the shunt? What current flows when 30&nbsp;mV is measured on it? What power is lost in the shunt at 100&nbsp;A?`,
+      seDa: [`<i>I</i><sub>1</sub> = 100&nbsp;A`, `<i>U</i><sub>1</sub> = 75&nbsp;mV`, `<i>U</i><sub>2</sub> = 30&nbsp;mV`], si: [`<i>U</i><sub>1</sub> = 0.075&nbsp;V`, `<i>U</i><sub>2</sub> = 0.03&nbsp;V`],
+      pasi: [`${q("Rsh")} = ${fr(`<i>U</i><sub>1</sub>`, `<i>I</i><sub>1</sub>`)} = ${fr(`0.075`, `100`)}&nbsp;Ω = 7.5·10<sup>−4</sup>&nbsp;Ω`, `<i>I</i><sub>2</sub> = ${fr(`<i>U</i><sub>2</sub>`, `${q("Rsh")}`)} = ${fr(`0.03`, `7.5·10<sup>−4</sup>`)}&nbsp;A = 40&nbsp;A`, `<i>P</i> = <i>I</i><sub>1</sub><i>U</i><sub>1</sub> = 100 × 0.075&nbsp;W = 7.5&nbsp;W`], r: `${q("Rsh")} = 7.5·10<sup>−4</sup>&nbsp;Ω; <i>I</i><sub>2</sub> = 40&nbsp;A; <i>P</i> = 7.5&nbsp;W` },
+    { t: "exemplu", titlu: "Solved problem: making a voltmeter", enunt: `A needle instrument shows at most 100&nbsp;μA and has a resistance of 1&nbsp;kΩ. What resistor does it need to measure voltages up to 10&nbsp;V?`,
+      seDa: [`${q("Im")} = 100&nbsp;μA`, `${q("RV")} = 1&nbsp;kΩ`, `<i>U</i> = 10&nbsp;V`], si: [`${q("Im")} = 10<sup>−4</sup>&nbsp;A`, `${q("RV")} = 1000&nbsp;Ω`],
+      pasi: [`${q("Um")} = ${q("Im")}${q("RV")} = 10<sup>−4</sup> × 1000&nbsp;V = 0.1&nbsp;V`, `${q("nf")} = ${fr(`<i>U</i>`, `${q("Um")}`)} = ${fr(`10`, `0.1`)} = 100`, `${q("Rad")} = ${q("RV")}(${q("nf")} − 1) = 1000 × 99&nbsp;Ω = 99&nbsp;000&nbsp;Ω`], r: `${q("Rad")} = 99&nbsp;kΩ, in series` },
+    { t: "exemplu", titlu: "Solved problem: the potentiometer without and with a load", enunt: `A 100&nbsp;Ω potentiometer is connected to a 12&nbsp;V source. The slider is at a quarter of the coil. What voltage is obtained without a load? And with a 25&nbsp;Ω bulb?`,
+      seDa: [`<i>R</i> = 100&nbsp;Ω`, `<i>U</i><sub>0</sub> = 12&nbsp;V`, `<i>R</i><sub>b</sub> = 25&nbsp;Ω`], si: [`the data are in SI units`],
+      pasi: [`The part between the end and the slider has <i>R</i><sub>1</sub> = 25&nbsp;Ω and the rest <i>R</i><sub>2</sub> = 75&nbsp;Ω.`, `<i>U</i><sub>1</sub> = <i>U</i><sub>0</sub>${fr(`<i>R</i><sub>1</sub>`, `<i>R</i><sub>1</sub> + <i>R</i><sub>2</sub>`)} = 12 × ${fr(`25`, `100`)}&nbsp;V = 3&nbsp;V`, `With the bulb, <i>R</i><sub>1</sub> and <i>R</i><sub>b</sub> are in parallel: <i>R</i><sub>p</sub> = 12.5&nbsp;Ω.`, `<i>U</i><sub>2</sub> = 12 × ${fr(`12.5`, `12.5 + 75`)}&nbsp;V ≈ 1.7&nbsp;V`, `The load lowers the voltage. That is why the resistance of the potentiometer is chosen much smaller than that of the load.`], r: `<i>U</i><sub>1</sub> = 3&nbsp;V; <i>U</i><sub>2</sub> ≈ 1.7&nbsp;V` },
     { t: "ret", titlu: "Remember", h: `<p>Ammeter: in series, ${q("RA")} as small as possible. Voltmeter: in parallel, ${q("RV")} as large as possible.</p><p>Shunt (in parallel with the ammeter): ${q("Rsh")} = ${q("RA")}/(${q("nf")} − 1). Series resistor (in series with the voltmeter): ${q("Rad")} = ${q("RV")}(${q("nf")} − 1).</p>` },
     { t: "marimi", lista: ["RA", "RV", "Rsh", "Rad", "nf", "Im", "Um"] },
     { t: "concepte", lista: ["resistance of the ammeter", "resistance of the voltmeter", "shunt", "series resistor", "potentiometer"] }

@@ -483,24 +483,72 @@ T["5-4"] = {
 T["5-5"] = {
   intro: "Ampermetrul și voltmetrul nu sunt spectatori: legate în circuit, ele schimbă puțin curentul pe care îl măsoară. Afli ce rezistență trebuie să aibă aparatele ca să influențeze cât mai puțin circuitul și cum le poți lărgi domeniul de măsurare cu un rezistor potrivit.",
   invata: [
+    { t: "fig", id: "foto-interior", foto: "img/t55-interior.webp", alt: "Interiorul unui ampermetru vechi: bobina, magnetul, o bandă groasă de cupru și două bobine mici de sârmă", cap: "Un ampermetru vechi, văzut din spate, fără capac (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 49.7, y: 39.7, t: "Bobina și magnetul", d: "Curentul trece prin bobina mobilă, iar magnetul o rotește odată cu acul. Prin ea poate trece numai un curent foarte mic.", k: ["a"] },
+        { x: 49.9, y: 63.2, t: "Banda de cupru", d: "Este șuntul: leagă direct bornele și are rezistența foarte mică. Prin ea trece aproape tot curentul.", k: ["s"] },
+        { x: 61.3, y: 43.7, t: "Bobina de sârmă", d: "Un rezistor potrivit cu grijă, pentru ca indicațiile aparatului să fie corecte.", k: ["r"] },
+        { x: 38.7, y: 68.8, t: "Borna", d: "Aici se leagă circuitul.", k: ["b"] }
+      ] },
     { t: "p", h: `<b>Ampermetrul</b> se leagă în serie, deci rezistența lui ${q("RA")} se adaugă la rezistența circuitului și micșorează puțin curentul. De aceea ampermetrele au rezistența foarte mică: zecimi, sutimi sau chiar miimi de ohm (${q("RA")} ≪ ${q("Rr")}). <b>Voltmetrul</b> se leagă în paralel și micșorează rezistența porțiunii: ${q("Rr")}′ = ${fr(`${q("Rr")}${q("RV")}`, `${q("Rr")} + ${q("RV")}`)}. Ca influența să fie mică, rezistența lui trebuie să fie foarte mare (${q("RV")} ≫ ${q("Rr")}).` },
     { t: "def", titlu: "Șuntul ampermetrului", h: `<p><b>Șuntul</b> este un rezistor legat <b>în paralel</b> cu ampermetrul, prin care trece o parte din curent. Așa ampermetrul cu limita ${q("Im")} poate măsura curenți de ${q("nf")} ori mai mari: ${q("I")} = ${q("nf")}${q("Im")}.</p><p>Ampermetrul și șuntul au aceeași tensiune: ${sb("I", "A")}${q("RA")} = ${sb("I", "ș")}${q("Rsh")}, iar ${sb("I", "ș")} = ${q("I")} − ${sb("I", "A")} = (${q("nf")} − 1)${q("Im")}.</p>` },
+    { t: "fig", id: "foto-ocol", foto: "img/t55-ocol.webp", alt: "Un oraș mic străbătut de o stradă îngustă și ocolit de o autostradă cu multe mașini", cap: "Comparație: șoseaua ocolitoare este ca un șunt (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 74.4, y: 83.3, t: "Nodul", d: "Aici traficul se împarte. Celălalt nod este acolo unde drumurile se unesc din nou.", k: ["n"] },
+        { x: 52.1, y: 46.3, t: "Strada din oraș", d: "Este ca ampermetrul: suportă puține mașini. Șoseaua ocolitoare o ferește de aglomerație.", k: ["a"] },
+        { x: 18.6, y: 55.6, t: "Șoseaua ocolitoare", d: "Este ca șuntul: larg, cu rezistență mică. Pe aici trece cea mai mare parte din trafic.", k: ["s"] }
+      ] },
     { t: "fbox", titlu: "rezistenței șuntului", f: `${q("Rsh")} = ${fr(q("RA"), `${q("nf")} − 1`)}`, q: ["Rsh", "RA", "nf"], forme: { nf: `${q("nf")} = 1 + ${fr(q("RA"), q("Rsh"))}` }, nota: "Cu șunt, unei diviziuni a scalei îi revine un curent de n ori mai mare." },
+    { t: "fig", id: "foto-sunt", foto: "img/t55-sunt.webp", alt: "Un șunt din două blocuri de alamă unite prin lamele metalice, cu un milivoltmetru legat la șuruburile mici", cap: "Un șunt pentru curenți mari (imagine ilustrativă, valoarea este un exemplu). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 23.7, y: 43.7, t: "Șuruburile mari", d: "Prin ele intră și iese tot curentul măsurat, de exemplu 100&nbsp;A.", k: ["b"] },
+        { x: 52.1, y: 46.3, t: "Lamelele", d: "Sunt dintr-un aliaj a cărui rezistență aproape nu se schimbă la încălzire. Rezistența lor totală este sub o miime de ohm.", k: ["l"] },
+        { x: 35.3, y: 62.2, t: "Șuruburile mici", d: "La ele se leagă un milivoltmetru. Din tensiunea măsurată se află curentul: I = U/Rș.", k: ["v"] }
+      ] },
     { t: "def", titlu: "Rezistența adițională a voltmetrului", h: `<p><b>Rezistența adițională</b> se leagă <b>în serie</b> cu voltmetrul. Pe ea „cade” o parte din tensiune, iar voltmetrul cu limita ${q("Um")} poate măsura tensiuni de ${q("nf")} ori mai mari: ${q("U")} = ${q("nf")}${q("Um")}.</p><p>Prin voltmetru și prin rezistența adițională trece același curent: ${fr(q("Um"), q("RV"))} = ${fr(`${q("U")} − ${q("Um")}`, q("Rad"))}.</p>` },
     { t: "fbox", titlu: "rezistenței adiționale", f: `${q("Rad")} = ${q("RV")}(${q("nf")} − 1)`, q: ["Rad", "RV", "nf"], forme: { nf: `${q("nf")} = 1 + ${fr(q("Rad"), q("RV"))}` }, nota: "Voltmetrul cu rezistență adițională influențează circuitul și mai puțin, pentru că rezistența lui totală crește." },
-    { t: "fig", id: "suntAd", cap: "a) Ampermetrul cu șunt; b) voltmetrul cu rezistență adițională.",
+    { t: "fig", id: "foto-sunt-ad", foto: "img/t41-fond.webp", alt: "Șuntul se leagă în paralel cu ampermetrul, iar rezistența adițională în serie cu voltmetrul", cap: "a) Ampermetrul cu șunt; b) voltmetrul cu rezistență adițională. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 35.9, y: 25, t: "Ampermetrul", d: "Prin ampermetru trece doar curentul IA, care nu depășește limita lui Im.", k: ["a"] },
-        { x: 46, y: 85, t: "Șuntul", d: "Rezistorul cu rezistență mică, în paralel cu ampermetrul, preia restul curentului: Iș = I − IA.", k: ["s"] },
-        { x: 60, y: 30, t: "Rezistența adițională", d: "Legată în serie cu voltmetrul, preia o parte din tensiunea măsurată.", k: ["ad"] },
-        { x: 95, y: 38, t: "Voltmetrul", d: "Pe voltmetru rămâne doar tensiunea Um; tensiunea totală măsurată este U = nUm.", k: ["v"] }
+        { x: 30.1, y: 28.6, t: "Ampermetrul", d: "Prin ampermetru trece doar curentul IA, care nu depășește limita lui Im.", k: ["a"] },
+        { x: 33.9, y: 73.8, t: "Șuntul", d: "Rezistorul cu rezistență mică, în paralel cu ampermetrul, preia restul curentului: Iș = I − IA.", k: ["s"] },
+        { x: 60.3, y: 41.0, t: "Rezistența adițională", d: "Legată în serie cu voltmetrul, preia o parte din tensiunea măsurată.", k: ["ad"] },
+        { x: 90.4, y: 42.6, t: "Voltmetrul", d: "Pe voltmetru rămâne doar tensiunea Um; tensiunea totală măsurată este U = nUm.", k: ["v"] }
       ] },
     { t: "sim", nume: "sunt" },
-    { t: "exemplu", enunt: "Un ampermetru are limita de 1&nbsp;A și rezistența de 0,05&nbsp;Ω. Ce rezistor trebuie legat și cum, ca aparatul să măsoare a) curenți de până la 5&nbsp;A; b) tensiuni de până la 100&nbsp;V?",
+    { t: "fig", id: "foto-solar", foto: "img/t55-solar.webp", alt: "Un invertor pe perete, două dulapuri cu acumulatoare și cabluri groase roșii și negre", cap: "Instalația solară a unei case (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 35.6, y: 14.6, t: "Invertorul", d: "Transformă curentul continuu în curent alternativ și afișează puterea.", k: ["i"] },
+        { x: 47.6, y: 78.0, t: "Cablurile groase", d: "Prin ele trec zeci de amperi. Un ampermetru obișnuit nu ar rezista, de aceea curentul se măsoară cu un șunt sau cu un senzor magnetic.", k: ["c"] },
+        { x: 58.0, y: 71.4, t: "Acumulatoarele", d: "Din curentul măsurat în fiecare clipă calculatorul află cât sunt de încărcate.", k: ["b"] }
+      ] },
+    { t: "exemplu", titlu: "Problemă rezolvată: ampermetru și voltmetru dintr-un singur aparat", enunt: "Un ampermetru are limita de 1&nbsp;A și rezistența de 0,05&nbsp;Ω. Ce rezistor trebuie legat și cum, ca aparatul să măsoare a) curenți de până la 5&nbsp;A; b) tensiuni de până la 100&nbsp;V?",
       seDa: [`${q("Im")} = 1&nbsp;A`, `${q("RA")} = 0,05${O}`, `${q("I")} = 5&nbsp;A; ${q("U")} = 100&nbsp;V`], si: ["datele sunt în SI"],
       pasi: [`a) ${q("nf")} = ${fr("5", "1")} = 5; șuntul, în paralel: ${q("Rsh")} = ${fr("0,05", "5 − 1")}${O} = 0,0125${O}`, `b) Tensiunea maximă pe ampermetru: ${q("Um")} = ${q("Im")}${q("RA")} = 1 × 0,05 = 0,05&nbsp;V; ${q("nf")} = ${fr("100", "0,05")} = 2000`, `Rezistența adițională, în serie: ${q("Rad")} = ${q("RA")}(${q("nf")} − 1) = 0,05 × 1999 ≈ 99,95${O}`],
       r: `a) ${q("Rsh")} = 0,0125${O}, în paralel; b) ${q("Rad")} ≈ 100${O}, în serie` },
     { t: "p", h: `<b>Potențiometrul</b> (divizorul de tensiune) este un reostat legat altfel: sursa se leagă la capetele bobinei, iar consumatorul între un capăt și cursor. Mutând cursorul, tensiunea pe consumator se schimbă lin de la zero până la tensiunea sursei. Potențiometrele reglează volumul sunetului, luminozitatea ecranului, aprinderea treptată a luminii.` },
+    { t: "fig", id: "foto-reostat", foto: "img/t55-reostat.webp", alt: "Un reostat cu cursor; sursa este legată la capetele bobinei, iar becul între un capăt și cursor", cap: "Reostatul legat ca potențiometru (imagine ilustrativă, legăturile sunt desenate). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 41.7, y: 56.9, t: "Bobina", d: "Sursa este legată la ambele capete. Tensiunea se împarte de-a lungul bobinei, proporțional cu lungimea.", k: ["u1"] },
+        { x: 50.0, y: 27.1, t: "Cursorul", d: "Atinge o singură spiră. Când îl muți spre dreapta, tensiunea pe bec crește.", k: ["c"] },
+        { x: 29.8, y: 91.3, t: "Sursa", d: "Tensiunea ei, U₀, rămâne aceeași.", k: ["u0"] },
+        { x: 37.2, y: 19.8, t: "Becul", d: "Este legat între capătul din stânga și cursor, prin tija metalică. Primește numai tensiunea U.", k: ["u"] }
+      ] },
+    { t: "sim", nume: "potentiometru" },
+    { t: "fig", id: "foto-volum", foto: "img/t55-volum.webp", alt: "O mână rotește butonul mare de volum al unui amplificator", cap: "Butonul de volum al unui amplificator (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 56.5, y: 58.2, t: "Butonul", d: "La multe amplificatoare el rotește cursorul unui potențiometru circular. Semnalul mai slab dă un sunet mai încet.", k: ["b"] },
+        { x: 69.2, y: 33.1, t: "În interior", d: "O pistă în formă de arc ține locul bobinei, iar cursorul alunecă pe ea. Unele aparate noi au aici doar un senzor de rotire.", k: ["p"] }
+      ] },
+    { t: "p", uz: 1, h: `<b>Din viața de zi cu zi: unde se ascund șunturile și potențiometrele</b> <table class="tab"><tr><th>Dispozitivul</th><th>Ce conține</th><th>La ce folosește</th></tr><tr><td>Multimetrul, borna 10A</td><td>un șunt</td><td>măsoară curenți până la 10&nbsp;A</td></tr><tr><td>Voltmetrul, domeniul de 200&nbsp;V</td><td>rezistențe adiționale</td><td>pe aparatul propriu-zis ajunge doar o mică parte din tensiune</td></tr><tr><td>Automobilul electric</td><td>un șunt pe cablul bateriei</td><td>calculatorul află ce curent dă bateria</td></tr><tr><td>Maneta de joc (joystick)</td><td>două potențiometre</td><td>tensiunea arată cât ai împins maneta</td></tr></table>` },
+    { t: "exemplu", titlu: "Problemă rezolvată: șuntul unei instalații solare", enunt: `Pe șuntul montat la bateriile unei case scrie „100&nbsp;A, 75&nbsp;mV”: la 100&nbsp;A tensiunea pe el este de 75&nbsp;mV. Ce rezistență are șuntul? Ce curent trece când pe el se măsoară 30&nbsp;mV? Ce putere se pierde în șunt la 100&nbsp;A?`,
+      seDa: [`<i>I</i><sub>1</sub> = 100&nbsp;A`, `<i>U</i><sub>1</sub> = 75&nbsp;mV`, `<i>U</i><sub>2</sub> = 30&nbsp;mV`], si: [`<i>U</i><sub>1</sub> = 0,075&nbsp;V`, `<i>U</i><sub>2</sub> = 0,03&nbsp;V`],
+      pasi: [`${q("Rsh")} = ${fr(`<i>U</i><sub>1</sub>`, `<i>I</i><sub>1</sub>`)} = ${fr(`0,075`, `100`)}&nbsp;Ω = 7,5·10<sup>−4</sup>&nbsp;Ω`, `<i>I</i><sub>2</sub> = ${fr(`<i>U</i><sub>2</sub>`, `${q("Rsh")}`)} = ${fr(`0,03`, `7,5·10<sup>−4</sup>`)}&nbsp;A = 40&nbsp;A`, `<i>P</i> = <i>I</i><sub>1</sub><i>U</i><sub>1</sub> = 100 × 0,075&nbsp;W = 7,5&nbsp;W`], r: `${q("Rsh")} = 7,5·10<sup>−4</sup>&nbsp;Ω; <i>I</i><sub>2</sub> = 40&nbsp;A; <i>P</i> = 7,5&nbsp;W` },
+    { t: "exemplu", titlu: "Problemă rezolvată: facem un voltmetru", enunt: `Un aparat cu ac arată cel mult 100&nbsp;μA și are rezistența de 1&nbsp;kΩ. Ce rezistor îi trebuie, ca să măsoare tensiuni de până la 10&nbsp;V?`,
+      seDa: [`${q("Im")} = 100&nbsp;μA`, `${q("RV")} = 1&nbsp;kΩ`, `<i>U</i> = 10&nbsp;V`], si: [`${q("Im")} = 10<sup>−4</sup>&nbsp;A`, `${q("RV")} = 1000&nbsp;Ω`],
+      pasi: [`${q("Um")} = ${q("Im")}${q("RV")} = 10<sup>−4</sup> × 1000&nbsp;V = 0,1&nbsp;V`, `${q("nf")} = ${fr(`<i>U</i>`, `${q("Um")}`)} = ${fr(`10`, `0,1`)} = 100`, `${q("Rad")} = ${q("RV")}(${q("nf")} − 1) = 1000 × 99&nbsp;Ω = 99&nbsp;000&nbsp;Ω`], r: `${q("Rad")} = 99&nbsp;kΩ, legat în serie` },
+    { t: "exemplu", titlu: "Problemă rezolvată: potențiometrul în gol și cu consumator", enunt: `Un potențiometru de 100&nbsp;Ω este legat la o sursă de 12&nbsp;V. Cursorul se află la un sfert din bobină. Ce tensiune se obține fără consumator? Dar cu un bec de 25&nbsp;Ω?`,
+      seDa: [`<i>R</i> = 100&nbsp;Ω`, `<i>U</i><sub>0</sub> = 12&nbsp;V`, `<i>R</i><sub>b</sub> = 25&nbsp;Ω`], si: [`datele sunt în SI`],
+      pasi: [`Porțiunea dintre capăt și cursor are <i>R</i><sub>1</sub> = 25&nbsp;Ω, iar restul <i>R</i><sub>2</sub> = 75&nbsp;Ω.`, `<i>U</i><sub>1</sub> = <i>U</i><sub>0</sub>${fr(`<i>R</i><sub>1</sub>`, `<i>R</i><sub>1</sub> + <i>R</i><sub>2</sub>`)} = 12 × ${fr(`25`, `100`)}&nbsp;V = 3&nbsp;V`, `Cu becul, <i>R</i><sub>1</sub> și <i>R</i><sub>b</sub> sunt în paralel: <i>R</i><sub>p</sub> = 12,5&nbsp;Ω.`, `<i>U</i><sub>2</sub> = 12 × ${fr(`12,5`, `12,5 + 75`)}&nbsp;V ≈ 1,7&nbsp;V`, `Consumatorul micșorează tensiunea. De aceea rezistența potențiometrului se alege mult mai mică decât a consumatorului.`], r: `<i>U</i><sub>1</sub> = 3&nbsp;V; <i>U</i><sub>2</sub> ≈ 1,7&nbsp;V` },
     { t: "ret", titlu: "Reține", h: `<p>Ampermetrul: în serie, ${q("RA")} cât mai mică. Voltmetrul: în paralel, ${q("RV")} cât mai mare.</p><p>Șuntul (în paralel cu ampermetrul): ${q("Rsh")} = ${q("RA")}/(${q("nf")} − 1). Rezistența adițională (în serie cu voltmetrul): ${q("Rad")} = ${q("RV")}(${q("nf")} − 1).</p>` },
     { t: "marimi", lista: ["RA", "RV", "Rsh", "Rad", "nf", "Im", "Um"] },
     { t: "concepte", lista: ["rezistența ampermetrului", "rezistența voltmetrului", "șunt", "rezistență adițională", "potențiometru"] }

@@ -196,7 +196,7 @@ function incheiere(zona, st, rezHtml, extra) {
 const FOTO = {
   fond41: "img/t41-fond.webp",
   masa41: "img/t41-masa.webp", sferaS: "img/s-sfera-suport.webp", sferaM: "img/s-sfera-metal.webp", placaS: "img/s-placa-sticla.webp", tubS: "img/s-tub-stins.webp", tubA: "img/s-tub-aprins.webp",
-  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", rezistor: "img/s-rezistor.webp", multim: "img/s-multimetru.webp", comut: "img/s-comutator.webp", pamantS: "img/s-pamant.webp",
+  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", rezistor: "img/s-rezistor.webp", multim: "img/s-multimetru.webp", comut: "img/s-comutator.webp", aparat: "img/s-aparat.webp", reostat: "img/t55-reostat-gol.webp", cursor: "img/s-cursor.webp", pamantS: "img/s-pamant.webp",
   placaSus: "img/s-placa-sus.webp", placaJos: "img/s-placa-jos.webp"
 };
 const _foto = {};
@@ -2110,9 +2110,9 @@ S.kirchhoff = (el) => {
 
 /* ---------- 5.5 (e) Șuntul și rezistența adițională ---------- */
 S.sunt = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: lărgirea domeniului de măsurare");
+  const box = cutie(el, "Simulare: lărgirea domeniului de măsurare");
   indemn(box, "Aparatul de bază măsoară cel mult 10 mA și are rezistența de 5 Ω. Alege noul domeniu: simularea calculează rezistorul necesar, iar acul arată ce parte din curent trece prin aparat.");
-  const P = panza(box, 640, 250, "Aparatul de măsurat cu șunt sau cu rezistență adițională și scala lui");
+  const P = panza(box, 640, 340, "Aparatul de măsurat cu șunt sau cu rezistență adițională și scala lui");
   const r = afisaj(box, [["n", "De câte ori crește domeniul n"], ["x", "Rezistorul necesar"], ["a", "Prin aparat"]]);
   const Im = 0.01, R0 = 5, Um = Im * R0;
   const ctl = controale(box, `<label>Folosim aparatul ca <select data-k="m"><option value="A">ampermetru cu șunt</option><option value="V">voltmetru cu rezistență adițională</option></select></label><label>Noul domeniu <select data-k="d"></select></label>${rng("x", "valoarea măsurată, % din domeniu", 0, 100, 5, 60)}`);
@@ -2120,31 +2120,63 @@ S.sunt = (el) => {
   const DA = [0.05, 0.1, 0.5, 1, 5], DV = [1, 5, 10, 50, 100];
   const dom = () => { const A = g("m").value === "A"; g("d").innerHTML = (A ? DA : DV).map((v, i) => `<option value="${i}">${A ? fmt(v, 2) + " A" : v + " V"}</option>`).join(""); g("d").value = "1"; };
   dom(); g("m").onchange = dom;
-  return bucla(P.c, () => {
+  let f1 = 0, f2 = 0, ac = 0;
+  const ohmi = (R) => (R < 1000 ? sci(R, 3) + " Ω" : fmt(R / 1000, 2) + " kΩ");
+  return bucla(P.c, (dt) => {
     const A = g("m").value === "A", max = (A ? DA : DV)[+g("d").value], n = max / (A ? Im : Um), fr2 = +g("x").value / 100, x = P.x;
     ctl.querySelector('[data-v="x"]').textContent = g("x").value;
-    const Rx = A ? R0 / (n - 1) : R0 * (n - 1), ia = fr2 * Im;
-    x.clearRect(0, 0, 640, 250);
-    // schema
+    const Rx = A ? R0 / (n - 1) : R0 * (n - 1), ia = fr2 * Im; ac += (fr2 - ac) * (1 - Math.exp(-dt * 8)); f1 += fr2 * 26 * dt; f2 += fr2 * 90 * dt;
+    const bg = foto("fond41"); if (bg) x.drawImage(bg, 0, 0, 640, 340); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 340); }
+    const et = (s, a, b, c = "#fff", al = "center") => textF(x, s, a, b, c, al, "800 14px Inter, sans-serif");
+    const mic = (X, Y, l) => { disc(x, X, Y, 23, "#e0a21b"); disc(x, X, Y, 18, "#f6f1e2"); text(x, l, X, Y + 7, "#1a1a1a", "center", "900 20px Inter, sans-serif"); };
     if (A) {
-      fire(x, [[30, 120], [80, 120]], C.ink, 2); fire(x, [[80, 70], [80, 170]], C.ink, 2); fire(x, [[280, 70], [280, 170]], C.ink, 2); fire(x, [[280, 120], [330, 120]], C.ink, 2);
-      fire(x, [[80, 70], [165, 70]], C.ink, 2); fire(x, [[195, 70], [280, 70]], C.ink, 2); apC(x, 180, 70, "A", C);
-      fire(x, [[80, 170], [135, 170]], C.ink, 2); rzC(x, 135, 170, 90, C, null); fire(x, [[225, 170], [280, 170]], C.ink, 2);
-      text(x, "Rș = " + sci(Rx, 3) + OHM, 180, 205, C.acc, "center", "700 13px Inter, sans-serif");
-      text(x, "I = " + fmt(fr2 * max, 3) + " A", 40, 104, C.acc, "left", "700 12px Inter, sans-serif");
+      const N1 = [100, 170], N2 = [280, 170], sus = [N1, [100, 88], [280, 88], N2], jos = [N1, [100, 246], [280, 246], N2];
+      fir52(x, [[14, 170], N1]); fir52(x, [N2, [334, 170]]); fir52(x, sus); fir52(x, jos);
+      if (fr2) { curgere(x, [[14, 170], N1], f2, "#ffd166", 20, 4); curgere(x, jos, f2, "#ff9a4d", 20, 4); curgere(x, [N2, [334, 170]], f2, "#ffd166", 20, 4); curgere(x, sus, f1, "#7ee0f5", 34, 3); }
+      disc(x, ...N1, 7, "#ffd166"); disc(x, ...N2, 7, "#ffd166"); mic(190, 88, "A"); rez52(x, 130, 246, 120);
+      et("I = " + fmt(fr2 * max, 3) + " A", 8, 150, "#ffd166", "left"); et("I = " + fmt(ia * 1000, 1) + " mA", 190, 52, "#7ee0f5"); et("I = " + fmt(fr2 * max - ia, 3) + " A", 190, 212, "#ff9a4d"); et("Rș = " + ohmi(Rx), 190, 294);
     } else {
-      fire(x, [[30, 120], [70, 120]], C.ink, 2); rzC(x, 70, 120, 110, C, null); fire(x, [[180, 120], [225, 120]], C.ink, 2); apC(x, 240, 120, "V", C); fire(x, [[255, 120], [320, 120]], C.ink, 2);
-      text(x, "Rad = " + sci(Rx, 3) + OHM, 125, 98, C.acc, "center", "700 13px Inter, sans-serif");
-      linie(x, 30, 160, 320, 160, C.muted, 1.5); text(x, "U = " + fmt(fr2 * max, 2) + " V", 175, 182, C.acc, "center", "700 12px Inter, sans-serif");
+      const f = [[14, 170], [334, 170]]; fir52(x, f); if (fr2) curgere(x, f, f1, "#7ee0f5", 30, 3); disc(x, 20, 170, 7, "#ffd166"); disc(x, 328, 170, 7, "#ffd166"); rez52(x, 50, 170, 130); mic(256, 170, "V");
+      et("Rad = " + ohmi(Rx), 115, 134); et("I = " + fmt(ia * 1000, 1) + " mA", 256, 134, "#7ee0f5");
+      sageataF(x, 115, 222, 24, 222, "#ff9a4d", 2.5); sageataF(x, 115, 222, 206, 222, "#ff9a4d", 2.5); et(fmt(fr2 * (max - Um), 2) + " V", 115, 246, "#ff9a4d");
+      sageataF(x, 268, 222, 212, 222, "#7ee0f5", 2.5); sageataF(x, 268, 222, 324, 222, "#7ee0f5", 2.5); et(fmt(fr2 * Um * 1000, 0) + " mV", 268, 246, "#7ee0f5"); et("U = " + fmt(fr2 * max, 2) + " V", 174, 292, "#ffd166");
     }
-    // scala aparatului: cifrele noi sunt de n ori mai mari
-    const CX = 490, CY = 210, R = 130, a0 = Math.PI * 1.15, a1 = Math.PI * 1.85;
-    x.fillStyle = "#f4f1e8"; x.beginPath(); x.moveTo(CX, CY); x.arc(CX, CY, R + 12, a0 - 0.05, a1 + 0.05); x.closePath(); x.fill();
-    for (let i = 0; i <= 10; i++) { const a = a0 + (a1 - a0) * i / 10, L2 = i % 5 ? 8 : 14; linie(x, CX + (R - L2) * Math.cos(a), CY + (R - L2) * Math.sin(a), CX + R * Math.cos(a), CY + R * Math.sin(a), "#1b2a44", 2);
-      if (i % 5 === 0) text(x, fmt(max * i / 10, 2), CX + (R - 30) * Math.cos(a), CY + (R - 30) * Math.sin(a) + 4, "#1b2a44", "center", "700 12px Inter, sans-serif"); }
-    text(x, A ? "A" : "V", CX, CY - 40, "#1b2a44", "center", "800 15px Inter, sans-serif");
-    const a = a0 + (a1 - a0) * fr2; linie(x, CX, CY, CX + (R - 6) * Math.cos(a), CY + (R - 6) * Math.sin(a), "#c7362b", 2.5); disc(x, CX, CY, 7, "#1b2a44");
-    r.n.textContent = fmt(n, 0); r.x.textContent = (A ? "Rș = " : "Rad = ") + sci(Rx, 3) + OHM; r.a.textContent = fmt(ia * 1000, 2) + " mA (" + TR("cel mult") + " 10 mA)";
+    // aparatul din fotografie: scala nouă sus, scala lui proprie dedesubt
+    const k = .52, X = 360, Y = 22, im = foto("aparat"); if (im) x.drawImage(im, X, Y, 514 * k, 562 * k); else cutieR(x, X, Y, 267, 264, 14, "#e8ebef", "#222");
+    const CX = X + 256 * k, CY = Y + 400 * k, R = 142, a0 = Math.PI * 1.29, a1 = Math.PI * 1.71, u = (q) => a0 + (a1 - a0) * q, pt = (q, rr) => [CX + rr * Math.cos(u(q)), CY + rr * Math.sin(u(q))];
+    x.strokeStyle = "#1b2a44"; x.lineWidth = 2; x.beginPath(); x.arc(CX, CY, R, a0, a1); x.stroke(); x.strokeStyle = "#0b7fa0"; x.lineWidth = 1.5; x.beginPath(); x.arc(CX, CY, R - 34, a0, a1); x.stroke();
+    for (let i = 0; i <= 50; i++) { const q = i / 50, m = i % 10 === 0, [a, b] = pt(q, R), [c, d] = pt(q, R + (m ? 11 : i % 5 ? 5 : 8)); linie(x, a, b, c, d, "#1b2a44", m ? 2 : 1); if (m) { const [p, s] = pt(q, R + 22); text(x, fmt(max * q, 2), p, s + 4, "#1b2a44", "center", "800 11.5px Inter, sans-serif"); const [e, h] = pt(q, R - 34), [o, l] = pt(q, R - 40); linie(x, e, h, o, l, "#0b7fa0", 1.5); const [v, w] = pt(q, R - 50); text(x, String(10 * q), v, w + 4, "#0b7fa0", "center", "700 10px Inter, sans-serif"); } }
+    text(x, A ? "A" : "V", CX, CY - 52, "#1b2a44", "center", "900 22px Inter, sans-serif"); text(x, "mA", CX + 62, CY - 48, "#0b7fa0", "center", "800 11px Inter, sans-serif");
+    { const [a, b] = pt(ac, R + 4); linie(x, CX, CY, a, b, "#c7362b", 2.5); } disc(x, CX, CY, 9, "#1b2a44");
+    r.n.textContent = fmt(n, 0); r.x.textContent = (A ? "Rș = " : "Rad = ") + ohmi(Rx); r.a.textContent = fmt(ia * 1000, 2) + " mA";
+  });
+};
+
+/* 5.5 (e) Potențiometrul: cursorul se trage pe reostatul din fotografie */
+S.potentiometru = (el) => {
+  const box = cutie(el, "Simulare: potențiometrul");
+  indemn(box, "Trage cursorul de-a lungul bobinei. Tensiunea de pe bec crește lin de la zero până la tensiunea sursei.");
+  const P = panza(box, 640, 360, "Reostat legat ca potențiometru, cu sursă, bec și voltmetru");
+  const r = afisaj(box, [["x", "Partea din bobină, x"], ["u", "Tensiunea pe bec"], ["p", "Puterea becului"]]);
+  const ctl = controale(box, rng("u", "Tensiunea sursei, V", 6, 12, 1, 12)), SU = ctl.querySelector('[data-k="u"]');
+  const K = 640 / 1344, A0 = 326, A1 = 1010, R0 = 10, RB = 100; let q = .5, f = 0;
+  const muta = (a) => { q = Math.max(0, Math.min(1, (a / K - A0) / (A1 - A0))); };
+  tragere(P, { start: (a, b) => { const ok = b > 70 && b < 245 && a > 120 && a < 520; if (ok) muta(a); return ok; }, muta: (a) => muta(a), lasa: () => {} });
+  return bucla(P.c, (dt) => {
+    const x = P.x, U0 = +SU.value, a = q * R0, Rp = a * RB / (a + RB) || 0, U = U0 * Rp / (Rp + R0 - a), Pb = U * U / RB, lum = Math.pow(U / 12, 2); ctl.querySelector('[data-v="u"]').textContent = U0; f += 40 * dt;
+    const bg = foto("reostat"); if (bg) x.drawImage(bg, 0, 0, 640, 360); else { x.fillStyle = "#1a1512"; x.fillRect(0, 0, 640, 360); cutieR(x, 138, 152, 364, 86, 8, "#6b625c"); }
+    const cx = (A0 + (A1 - A0) * q) * K, im = foto("cursor"); 
+    const ro = [[116, 206], [116, 322], [522, 322], [522, 206]], al = [[512, 92], [512, 34], [28, 34], [28, 203], [106, 203]];
+    fir52(x, ro, "#d9493d"); fir52(x, al, "#4c86dc"); curgere(x, ro.slice().reverse(), -f, "#ffd166", 26, 3); if (U > .05) curgere(x, al, f * U / 12, "#ffd166", 26, 3);
+    if (im) x.drawImage(im, cx - 68 * K, 162 * K, 138 * K, 222 * K); else cutieR(x, cx - 20, 80, 40, 100, 5, "#444");
+    x.save(); x.translate(320, 322); x.rotate(Math.PI / 2); baterie46(x, 0, 0, ""); x.restore();
+    // becul
+    const bx = 230, by = 40; if (lum > .002) { const g = x.createRadialGradient(bx, by, 4, bx, by, 80); g.addColorStop(0, `rgba(255,214,120,${.95 * Math.sqrt(lum)})`); g.addColorStop(1, "rgba(255,190,80,0)"); x.fillStyle = g; x.fillRect(bx - 80, 0, 160, 120); }
+    cutieR(x, bx - 34, by - 12, 18, 24, 3, "#b9a26a", "#5c4d28"); x.fillStyle = `rgba(255,${225 + 25 * lum | 0},${150 + 90 * lum | 0},${.22 + .75 * Math.sqrt(lum)})`; x.strokeStyle = "rgba(255,255,255,.8)"; x.lineWidth = 2; x.beginPath(); x.arc(bx + 6, by, 23, 0, PI2); x.fill(); x.stroke(); fire(x, [[bx - 16, by - 5], [bx + 4, by - 8], [bx + 10, by], [bx + 4, by + 8], [bx - 16, by + 5]], lum > .02 ? "#fff6d8" : "#8a6a3a", 2);
+    cutieR(x, 340, 12, 112, 44, 7, "#2b303b", "#626a79"); lcd52(x, 346, 18, 100, 32, fmt(U, 1) + " V");
+    const et = (s, a, b, c) => textF(x, s, a, b, c, "center", "800 14px Inter, sans-serif"); 
+    if (q > .06) sageataF(x, A0 * K + 8, 262, cx, 262, "#7ee0f5", 3); et("U = " + fmt(U, 1) + " V", Math.max(200, (A0 * K + cx) / 2), 286, "#7ee0f5"); et("U₀ = " + U0 + " V", 446, 346, "#ffd166");
+    r.x.textContent = fmt(q * 100, 0) + " %"; r.u.textContent = fmt(U, 1) + " V"; r.p.textContent = fmt(Pb, 2) + " W";
   });
 };
 

@@ -485,6 +485,7 @@ S.coulomb = (el) => {
 
 /* ---------- 2.5 Câmpul electrostatic: liniile de câmp ---------- */
 S.campE = (el) => {
+  ["sferaR", "sferaA"].forEach(foto);
   const C = culori(), box = cutie(el, "Simulare: liniile câmpului electrostatic");
   indemn(box, "Alege sarcinile, apoi trage punctul de probă și urmărește vectorul intensității câmpului.");
   const P = panza(box, 640, 320, "Liniile de câmp ale unor sarcini electrice și un punct de probă");
@@ -497,18 +498,19 @@ S.campE = (el) => {
     Z = s === "p" ? [[320, 160, 1]] : s === "n" ? [[320, 160, -1]] : s === "d" ? [[230, 160, 1], [410, 160, -1]] : s === "pp" ? [[230, 160, 1], [410, 160, 1]] : [];
     linii = [];
     if (s === "pl") return;
-    const poz = Z.filter((z) => z[2] > 0), sursa = poz.length ? poz : Z, sens = poz.length ? 1 : -1;
-    sursa.forEach(([zx, zy]) => {
-      const n = Z.length === 1 ? 16 : 14;
+    /* de la fiecare sarcină pornesc 16 linii; cele care ajung de la „+” la „−” se trasează o singură dată */
+    Z.forEach(([zx, zy, sens]) => {
+      const n = 16;
       for (let i = 0; i < n; i++) {
-        const a = i * PI2 / n + 0.12; let px = zx + 14 * Math.cos(a), py = zy + 14 * Math.sin(a); const L = [[px, py]];
+        const a = (i + 0.5) * PI2 / n; let px = zx + 18 * Math.cos(a), py = zy + 18 * Math.sin(a), gata = false; const L = [[px, py]];
         for (let k = 0; k < 500; k++) {
           const [ex, ey] = camp(px, py), m = Math.hypot(ex, ey); if (!m) break;
           px += sens * 3 * ex / m; py += sens * 3 * ey / m; L.push([px, py]);
           if (px < -10 || px > 650 || py < -10 || py > 330) break;
-          if (Z.some((z) => z[2] * sens < 0 && Math.hypot(px - z[0], py - z[1]) < 13)) break;
+          if (Z.some((z) => z[2] * sens < 0 && Math.hypot(px - z[0], py - z[1]) < 17)) { gata = true; break; }
         }
-        linii.push(L);
+        if (sens < 0 && gata) continue;
+        linii.push({ L: sens > 0 ? L : L.reverse(), v: gata ? 0.5 : sens > 0 ? Math.min(0.5, 17 / L.length) : Math.max(0.5, 1 - 17 / L.length) });
       }
     });
   };
@@ -522,20 +524,22 @@ S.campE = (el) => {
   tragere(P, { start: (a, b) => Math.hypot(a - probe[0], b - probe[1]) < 28, muta: (a, b) => { probe = [Math.max(10, Math.min(630, a)), Math.max(10, Math.min(310, b))]; }, lasa: () => {} });
   return bucla(P.c, () => {
     const x = P.x; x.clearRect(0, 0, 640, 320);
+    const gf = x.createRadialGradient(320, 150, 20, 320, 160, 400); gf.addColorStop(0, "#1b2f5c"); gf.addColorStop(1, "#070d1f"); x.fillStyle = gf; x.fillRect(0, 0, 640, 320);
+    const varf = (X, Y2, u) => { x.save(); x.translate(X, Y2); x.rotate(u); x.fillStyle = "#5ad1ef"; x.beginPath(); x.moveTo(8, 0); x.lineTo(-5, -5); x.lineTo(-2, 0); x.lineTo(-5, 5); x.fill(); x.restore(); };
     if (sel.value === "pl") {
-      cutieR(x, 110, 58, 420, 12, 3, "#c7362b", null); cutieR(x, 110, 250, 420, 12, 3, "#1f5fbf", null);
-      for (let i = 0; i < 14; i++) { text(x, "+", 125 + i * 30, 54, "#ff9b8f", "center", "900 14px Inter, sans-serif"); text(x, "−", 125 + i * 30, 280, "#8fc2ff", "center", "900 14px Inter, sans-serif"); }
-      for (let i = 0; i < 11; i++) { const lx = 130 + i * 38; linie(x, lx, 72, lx, 248, "rgba(126,224,245,.5)", 1.5); sageata(x, lx, 150, lx, 168, C.sky, 2); }
+      for (let i = 0; i < 11; i++) { const lx = 130 + i * 38; linie(x, lx, 72, lx, 250, "rgba(90,209,239,.75)", 1.8); varf(lx, 164, Math.PI / 2); }
+      const placa = (y, c, s) => { const g = x.createLinearGradient(0, y, 0, y + 16); c.forEach((k, i) => g.addColorStop(i / 2, k)); cutieR(x, 104, y, 432, 16, 3, g, null); for (let i = 0; i < 14; i++) text(x, s, 125 + i * 30, y + 13, "#fff", "center", "900 15px Inter, sans-serif"); };
+      placa(56, ["#ff9b8f", "#d8372a", "#8c1d14"], "+"); placa(250, ["#9cc6ff", "#2460c4", "#123a80"], "−");
     } else {
-      linii.forEach((L) => {
-        x.strokeStyle = "rgba(126,224,245,.5)"; x.lineWidth = 1.5; x.beginPath(); L.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke();
-        const j = Math.min(L.length - 2, 18); if (j > 2) { const [a, b] = L[j], [c2, d2] = L[j + 1], s = Z.some((z) => z[2] > 0) ? 1 : -1; sageata(x, a, b, a + (c2 - a) * 4 * s, b + (d2 - b) * 4 * s, C.sky, 2); }
+      linii.forEach(({ L, v }) => {
+        x.strokeStyle = "rgba(90,209,239,.75)"; x.lineWidth = 1.8; x.beginPath(); L.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke();
+        const j = Math.max(1, Math.min(L.length - 2, Math.round(L.length * v))); if (L.length > 6) varf(L[j][0], L[j][1], Math.atan2(L[j + 1][1] - L[j - 1][1], L[j + 1][0] - L[j - 1][0]));
       });
-      Z.forEach(([zx, zy, s]) => sarcina(x, zx, zy, s, 14));
+      Z.forEach(([zx, zy, s]) => { const i = foto(s > 0 ? "sferaR" : "sferaA"); if (i) x.drawImage(i, zx - 20, zy - 20, 40, 40); else disc(x, zx, zy, 20, s > 0 ? "#d22" : "#25c"); text(x, s > 0 ? "+" : "−", zx, zy + 8, "#fff", "center", "900 24px Inter, sans-serif"); });
     }
     const [ex, ey] = camp(probe[0], probe[1]), E = Math.hypot(ex, ey);
-    if (E > 0) { const L = Math.max(10, Math.min(90, 22 * Math.log10(E / 100))); sageata(x, probe[0], probe[1], probe[0] + L * ex / E, probe[1] + L * ey / E, C.acc, 3.5); text(x, "E", probe[0] + L * ex / E + 8, probe[1] + L * ey / E - 6, C.acc, "left", "italic 700 16px 'Times New Roman', serif"); }
-    disc(x, probe[0], probe[1], 6, "#ffd166");
+    if (E > 0) { const L = Math.max(10, Math.min(90, 22 * Math.log10(E / 100))); sageata(x, probe[0], probe[1], probe[0] + L * ex / E, probe[1] + L * ey / E, C.acc, 3.5); textF(x, "E", probe[0] + (L + 16) * ex / E, probe[1] + (L + 16) * ey / E + 6, "#ffc08f", "center", "italic 700 19px 'Times New Roman', serif"); }
+    disc(x, probe[0], probe[1], 9, "#0d1a33"); disc(x, probe[0], probe[1], 7.5, "#ffd166"); text(x, "+", probe[0], probe[1] + 4.5, "#0d1a33", "center", "900 13px Inter, sans-serif");
     r.E.textContent = E ? sci(E) + " N/C" : "0 N/C"; r.F.textContent = E ? sci(E * 1e-9) + " N" : "0 N";
   });
 };

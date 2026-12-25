@@ -441,6 +441,13 @@ T["2-5"] = {
   intro: "Electric charges attract or repel each other without touching, just like masses. You will find out what an electrostatic field is, how it is described by its intensity and how it can be seen with field lines.",
   invata: [
     { t: "p", h: `There is an electric field around every electric charge. The field created by charges at rest is called the <span class="gl" data-d="The electric field created by electric charges at rest.">electrostatic field</span>. Through it, one charge acts on another.` },
+    { t: "fig", id: "foto-graaff", foto: "img/t25-graaff.webp", alt: "A Van de Graaff generator with paper strips spreading out around the sphere", cap: "A Van de Graaff generator: the charged sphere creates an electric field around it, and the paper strips make it visible. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 59.5, y: 45.0, t: "The metal sphere", d: "A large electric charge collects on it, spread over the surface. The sign depends on how the generator is built; here we chose “+”.", k: ["sf"] },
+        { x: 32.7, y: 17.2, t: "The paper strips", d: "They have charges of the same sign as the sphere. The field pushes them outwards, roughly along the field lines, which are radial.", k: ["fa"] },
+        { x: 56.5, y: 62.2, t: "The belt", d: "It continuously carries charges upwards, to the sphere.", k: ["cur"] },
+        { x: 72.5, y: 70.9, t: "The small sphere", d: "It is connected to the ground. When it is brought near the large sphere, the field between them becomes so strong that a spark jumps.", k: ["mic"] }
+      ] },
     { t: "def", titlu: "The electrostatic field", h: "<p>The <b>electrostatic field</b> is the form of existence of matter around electric charges at rest, through which the interaction between them takes place.</p><p>The field is studied with a <b>test charge</b>: a small positive charge that does not change the field being studied.</p>" },
     { t: "def", titlu: "Electric field intensity", h: `<p>The <b>electric field intensity</b> ${q("E")} is the vector physical quantity equal to the ratio of the force with which the field acts on the test charge to the value of that charge. The vector ${q("E")} has the direction of the force acting on a <b>positive</b> charge.</p><p>SI unit: [${q("E")}] = N/C.</p>` },
     { t: "fbox", titlu: "of the electric field intensity (definition)", f: `${q("E")} = ${fr(q("F"), q("q"))}`, q: ["E", "F", "q"],
@@ -451,11 +458,23 @@ T["2-5"] = {
       forme: { Q: `|${q("Q")}| = ${fr(`${q("E")} · ${q("r")}<sup>2</sup>`, q("kc"))}`, r: `${q("r")} = ${rad(fr(`${q("kc")} · |${q("Q")}|`, q("E")))}` },
       nota: "In a medium the intensity is εr times smaller. The intensity does not depend on the test charge." },
     { t: "def", titlu: "Field lines", h: "<p>The electric field is shown by <b>field lines</b>: lines drawn so that the intensity vector is tangent to them at every point.</p><p>The lines <b>start on positive charges</b> and <b>end on negative charges</b> (or go off to infinity), <b>do not cross</b> and are <b>closer together</b> where the field is stronger.</p>" },
+    { t: "fig", id: "foto-ulei", foto: "img/t25-ulei.webp", alt: "A dish of oil in which semolina grains form lines between two electrodes", cap: "Semolina grains in oil line up along the field lines of the two electrodes. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 50.0, y: 27.1, t: "The field lines", d: "The arrows show the direction of the field: from the positive electrode to the negative one. Compare with the next drawing, for two charges of opposite signs.", k: ["lin"] },
+        { x: 33.5, y: 58.2, t: "The electrodes", d: "They are connected to a high-voltage source and get charges of opposite signs.", k: ["el"] },
+        { x: 50.0, y: 84.7, t: "The semolina grains", d: "In the electric field, the charges in each grain shift slightly. The grains turn, attract one another end to end and form chains. Where the chains are closer together, the field is stronger.", k: ["gr"] }
+      ] },
     { t: "fig", id: "campE", cap: "Patterns of electric field lines, step by step. Use the arrows.", pasi: [
         { t: "The field of a positive charge: the lines are radial and start from the charge.", on: ["p"], ascunde: ["n", "d", "pl"] },
         { t: "The field of a negative charge: the lines are radial and go into the charge.", on: ["n"], ascunde: ["p", "d", "pl"] },
         { t: "Two charges of opposite signs: the lines start on the positive charge and end on the negative one.", on: ["d"], ascunde: ["p", "n", "pl"] },
         { t: "Between two plates with opposite charges the lines are parallel and equally spaced: the field is <b>uniform</b>, with the same intensity at every point.", on: ["pl"], ascunde: ["p", "n", "d"] }
+      ] },
+    { t: "fig", id: "foto-placi", foto: "img/t25-placi.webp", alt: "Two parallel metal plates connected to a source by red and blue wires", cap: "Two metal plates with opposite charges: the field between them is uniform. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 87.8, y: 55.6, t: "The lines of the uniform field", d: "Between the plates they are parallel and equally spaced. Only near the edges do they curve slightly.", k: ["lin"] },
+        { x: 12.6, y: 41.0, t: "The plates", d: "They are connected to the poles of a source: the upper plate to the positive pole and the lower one to the negative pole. The lines start at “+” and end at “−”.", k: ["pl"] },
+        { x: 39.4, y: 50.3, t: "The test charge", d: "Wherever it is placed between the plates, the same force acts on it: F = q · E.", k: ["q"] }
       ] },
     { t: "sim", nume: "campE" },
     { t: "stop", q: "Which way does the intensity vector of the field created by a <b>negative</b> charge point?",
@@ -469,6 +488,19 @@ T["2-5"] = {
       seDa: [`${q("E")} = ${s("2", 4, "N/C")}`, `|${q("q")}| = ${q("e")} = ${EL}`], si: ["the data are in SI units"],
       pasi: [`${q("F")} = ${q("e")} · ${q("E")} = 1.6${p10(-19)} × 2${p10(4)}&nbsp;N = ${s("3.2", -15, "N")}`], r: `${q("F")} = ${s("3.2", -15, "N")}, directed opposite to the vector E` },
     { t: "ext", titlu: "For the curious", h: "Even in fine weather there is an electric field of about 100–150&nbsp;N/C near the Earth's surface, pointing downwards. Under storm clouds it becomes thousands of times stronger, and when the air can no longer withstand it, lightning appears." },
+    { t: "fig", id: "foto-fulger", foto: "img/t25-fulger.webp", alt: "Branched lightning striking a field during a storm at night", cap: "Lightning: the air can no longer withstand the very strong electric field between the cloud and the ground. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 80.4, y: 30.4, t: "The storm cloud", d: "Charges separate inside the cloud. Usually the lower part of the cloud becomes negatively charged.", k: ["nor"] },
+        { x: 41.7, y: 39.7, t: "The lightning", d: "When the field becomes very strong, the air starts to conduct and charges pass through it as a huge discharge. The channel of air heats up to tens of thousands of degrees.", k: ["ful"] },
+        { x: 18.6, y: 91.3, t: "The surface of the ground", d: "Under the cloud, negative charges in the soil are repelled and positive charges remain at the surface.", k: ["sol"] },
+        { x: 78.9, y: 66.1, t: "The building with a lightning rod", d: "The rod leads the charges into the ground and protects the building. <b>Warning:</b> during a storm do not stand in an open field or under isolated trees!", k: ["par"] }
+      ] },
+    { t: "fig", id: "foto-plasma", foto: "img/t25-plasma.webp", alt: "A plasma globe touched by a finger, with violet and pink filaments", cap: "A plasma globe: the gas glows where the electric field is strong. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 51.3, y: 63.5, t: "The central electrode", d: "The voltage here is high. It changes direction thousands of times per second, so the field in the globe is alternating, not electrostatic.", k: ["el"] },
+        { x: 46.1, y: 22.5, t: "The glowing filaments", d: "They go from the electrode to the glass, roughly along the field lines. The thin gas in the globe glows when a current passes through it.", k: ["fir"] },
+        { x: 85.6, y: 29.1, t: "The finger", d: "The body conducts electric current. The field becomes stronger near the finger, so the filament there is brighter.", k: ["deg"] }
+      ] },
     { t: "ret", titlu: "Remember", h: `<p>Charges at rest create an electrostatic field. Its intensity ${q("E")} = ${fr(q("F"), q("q"))} is measured in N/C; for a point charge ${q("E")} = ${q("kc")}${fr(`|${q("Q")}|`, `${q("r")}<sup>2</sup>`)}.</p><p>Field lines start on positive charges, end on negative ones and do not cross. Between two plates with opposite charges the field is uniform.</p>` },
     { t: "marimi", lista: ["E", "F", "q", "Q", "kc", "r"] },
     { t: "concepte", lista: ["electrostatic field", "electric field intensity", "test charge", "field lines", "uniform field"] }

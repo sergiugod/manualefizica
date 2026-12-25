@@ -441,6 +441,13 @@ T["2-5"] = {
   intro: "Sarcinile electrice se atrag sau se resping fără să se atingă, la fel ca masele. Afli ce este câmpul electrostatic, cum îl descriem cu intensitatea și cum îl vedem cu ajutorul liniilor de câmp.",
   invata: [
     { t: "p", h: `În jurul oricărei sarcini electrice există un câmp electric. Câmpul creat de sarcinile aflate în repaus se numește <span class="gl" data-d="Câmpul electric creat de sarcinile electrice aflate în repaus.">câmp electrostatic</span>. Prin el o sarcină acționează asupra altei sarcini.` },
+    { t: "fig", id: "foto-graaff", foto: "img/t25-graaff.webp", alt: "Un generator Van de Graaff cu fâșii de hârtie răsfirate în jurul sferei", cap: "Generatorul Van de Graaff: sfera încărcată creează în jur un câmp electric, iar fâșiile de hârtie îl fac vizibil. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 59.5, y: 45.0, t: "Sfera metalică", d: "Pe ea se adună o sarcină electrică mare, repartizată pe suprafață. Semnul depinde de construcția generatorului; aici am ales „+”.", k: ["sf"] },
+        { x: 32.7, y: 17.2, t: "Fâșiile de hârtie", d: "S-au încărcat cu sarcini de același semn ca sfera. Câmpul le împinge în afară, aproximativ de-a lungul liniilor de câmp, care sunt radiale.", k: ["fa"] },
+        { x: 56.5, y: 62.2, t: "Banda", d: "Transportă continuu sarcini de jos în sus, spre sferă.", k: ["cur"] },
+        { x: 72.5, y: 70.9, t: "Sfera mică", d: "Legată la pământ. Când este apropiată de sfera mare, câmpul dintre ele devine atât de intens, încât sare o scânteie.", k: ["mic"] }
+      ] },
     { t: "def", titlu: "Câmpul electrostatic", h: "<p><b>Câmpul electrostatic</b> este forma de existență a materiei din jurul sarcinilor electrice aflate în repaus, prin intermediul căreia se realizează interacțiunea dintre ele.</p><p>Câmpul se cercetează cu o <b>sarcină de probă</b>: o sarcină pozitivă mică, care nu schimbă câmpul cercetat.</p>" },
     { t: "def", titlu: "Intensitatea câmpului electric", h: `<p><b>Intensitatea câmpului electric</b> ${q("E")} este mărimea fizică vectorială egală cu raportul dintre forța cu care câmpul acționează asupra sarcinii de probă și valoarea acestei sarcini. Vectorul ${q("E")} are sensul forței care acționează asupra sarcinii <b>pozitive</b>.</p><p>Unitatea în SI: [${q("E")}] = N/C.</p>` },
     { t: "fbox", titlu: "intensității câmpului electric (definiția)", f: `${q("E")} = ${fr(q("F"), q("q"))}`, q: ["E", "F", "q"],
@@ -451,11 +458,23 @@ T["2-5"] = {
       forme: { Q: `|${q("Q")}| = ${fr(`${q("E")} · ${q("r")}<sup>2</sup>`, q("kc"))}`, r: `${q("r")} = ${rad(fr(`${q("kc")} · |${q("Q")}|`, q("E")))}` },
       nota: "Într-un mediu intensitatea este de εr ori mai mică. Intensitatea nu depinde de sarcina de probă." },
     { t: "def", titlu: "Liniile de câmp", h: "<p>Câmpul electric se reprezintă prin <b>linii de câmp</b>: linii trasate astfel încât vectorul intensității să fie tangent la ele în fiecare punct.</p><p>Liniile <b>pornesc de la sarcinile pozitive</b> și <b>se termină pe sarcinile negative</b> (sau merg la infinit), <b>nu se intersectează</b> și sunt <b>mai dese</b> acolo unde câmpul este mai intens.</p>" },
+    { t: "fig", id: "foto-ulei", foto: "img/t25-ulei.webp", alt: "Un vas cu ulei în care boabele de griș formează linii între doi electrozi", cap: "Boabele de griș din ulei se așază de-a lungul liniilor de câmp ale celor doi electrozi. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 50.0, y: 27.1, t: "Liniile de câmp", d: "Săgețile arată sensul câmpului: de la electrodul pozitiv spre cel negativ. Compară cu desenul următor, pentru două sarcini de semne opuse.", k: ["lin"] },
+        { x: 33.5, y: 58.2, t: "Electrozii", d: "Sunt legați la o sursă de tensiune înaltă și se încarcă cu sarcini de semne opuse.", k: ["el"] },
+        { x: 50.0, y: 84.7, t: "Boabele de griș", d: "În câmpul electric, în fiecare bob sarcinile se deplasează puțin. Boabele se rotesc, se atrag cap la cap și formează lanțuri. Unde sunt mai dese lanțurile, câmpul este mai intens.", k: ["gr"] }
+      ] },
     { t: "fig", id: "campE", cap: "Spectrele liniilor câmpului electric, pas cu pas. Folosește săgețile.", pasi: [
         { t: "Câmpul unei sarcini pozitive: liniile sunt radiale și pornesc de la sarcină.", on: ["p"], ascunde: ["n", "d", "pl"] },
         { t: "Câmpul unei sarcini negative: liniile sunt radiale și intră în sarcină.", on: ["n"], ascunde: ["p", "d", "pl"] },
         { t: "Două sarcini de semne opuse: liniile pornesc de la sarcina pozitivă și se termină pe cea negativă.", on: ["d"], ascunde: ["p", "n", "pl"] },
         { t: "Între două plăci încărcate cu sarcini opuse liniile sunt paralele și la distanțe egale: câmpul este <b>uniform</b>, are aceeași intensitate în toate punctele.", on: ["pl"], ascunde: ["p", "n", "d"] }
+      ] },
+    { t: "fig", id: "foto-placi", foto: "img/t25-placi.webp", alt: "Două plăci de metal paralele, legate la o sursă prin fire roșu și albastru", cap: "Două plăci metalice încărcate cu sarcini opuse: între ele câmpul este uniform. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 87.8, y: 55.6, t: "Liniile câmpului uniform", d: "Între plăci sunt paralele și la distanțe egale. Numai lângă margini ele se curbează puțin.", k: ["lin"] },
+        { x: 12.6, y: 41.0, t: "Plăcile", d: "Sunt legate la polii unei surse: placa de sus la polul pozitiv, cea de jos la polul negativ. Liniile pornesc de la „+” și se termină la „−”.", k: ["pl"] },
+        { x: 39.4, y: 50.3, t: "Sarcina de probă", d: "Oriunde ar fi așezată între plăci, asupra ei acționează aceeași forță: F = q · E.", k: ["q"] }
       ] },
     { t: "sim", nume: "campE" },
     { t: "stop", q: "Cum este orientat vectorul intensității câmpului creat de o sarcină <b>negativă</b>?",
@@ -469,6 +488,19 @@ T["2-5"] = {
       seDa: [`${q("E")} = ${s("2", 4, "N/C")}`, `|${q("q")}| = ${q("e")} = ${EL}`], si: ["datele sunt în SI"],
       pasi: [`${q("F")} = ${q("e")} · ${q("E")} = 1,6${p10(-19)} × 2${p10(4)}&nbsp;N = ${s("3,2", -15, "N")}`], r: `${q("F")} = ${s("3,2", -15, "N")}, orientată opus vectorului E` },
     { t: "ext", titlu: "Pentru curioși", h: "Chiar și pe vreme frumoasă, lângă suprafața Pământului există un câmp electric de aproximativ 100–150&nbsp;N/C, orientat în jos. Sub norii de furtună el devine de mii de ori mai intens, iar când aerul nu mai rezistă apare fulgerul." },
+    { t: "fig", id: "foto-fulger", foto: "img/t25-fulger.webp", alt: "Un fulger ramificat lovește câmpul în timpul unei furtuni de noapte", cap: "Fulgerul: aerul nu mai rezistă câmpului electric foarte intens dintre nor și pământ. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 80.4, y: 30.4, t: "Norul de furtună", d: "În nor sarcinile se separă. De obicei, partea de jos a norului se încarcă negativ.", k: ["nor"] },
+        { x: 41.7, y: 39.7, t: "Fulgerul", d: "Când câmpul devine foarte intens, aerul începe să conducă, iar sarcinile trec prin el sub forma unei descărcări uriașe. Canalul de aer se încălzește până la zeci de mii de grade.", k: ["ful"] },
+        { x: 18.6, y: 91.3, t: "Suprafața pământului", d: "Sub nor, sarcinile negative din sol sunt respinse, iar la suprafață rămân sarcini pozitive.", k: ["sol"] },
+        { x: 78.9, y: 66.1, t: "Clădirea cu paratrăsnet", d: "Paratrăsnetul conduce sarcinile în pământ și protejează clădirea. <b>Atenție:</b> pe furtună nu sta în câmp deschis și nici sub copaci izolați!", k: ["par"] }
+      ] },
+    { t: "fig", id: "foto-plasma", foto: "img/t25-plasma.webp", alt: "Un glob cu plasmă atins cu degetul, cu filamente violete și roz", cap: "Globul cu plasmă: gazul luminează acolo unde câmpul electric este intens. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 51.3, y: 63.5, t: "Electrodul central", d: "Aici tensiunea este înaltă. Ea își schimbă sensul de mii de ori pe secundă, deci câmpul din glob este variabil, nu electrostatic.", k: ["el"] },
+        { x: 46.1, y: 22.5, t: "Firele luminoase", d: "Pornesc de la electrod spre sticlă, aproximativ de-a lungul liniilor de câmp. Gazul rarefiat din glob luminează când trece curent prin el.", k: ["fir"] },
+        { x: 85.6, y: 29.1, t: "Degetul", d: "Corpul conduce curentul electric. Lângă deget câmpul devine mai intens, de aceea firul de acolo este mai luminos.", k: ["deg"] }
+      ] },
     { t: "ret", titlu: "Reține", h: `<p>Sarcinile în repaus creează un câmp electrostatic. Intensitatea lui ${q("E")} = ${fr(q("F"), q("q"))} se măsoară în N/C; pentru o sarcină punctiformă ${q("E")} = ${q("kc")}${fr(`|${q("Q")}|`, `${q("r")}<sup>2</sup>`)}.</p><p>Liniile de câmp pornesc de la sarcinile pozitive, se termină pe cele negative și nu se intersectează. Între două plăci încărcate cu sarcini opuse câmpul este uniform.</p>` },
     { t: "marimi", lista: ["E", "F", "q", "Q", "kc", "r"] },
     { t: "concepte", lista: ["câmp electrostatic", "intensitatea câmpului electric", "sarcină de probă", "linii de câmp", "câmp uniform"] }

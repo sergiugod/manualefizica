@@ -75,7 +75,7 @@ function tragere(P, fn) {
 /* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
 const FOTO = {
   spatiu: "img/t21-spatiu.webp", masa: "img/s-masa.webp", elevB: "img/s-elev-b.webp", elevF: "img/s-elev-f.webp",
-  plumb: "img/s-plumb.webp", pamant: "img/s-pamant.webp", luna: "img/s-luna.webp", soare: "img/s-soare.webp", etalon: "img/s-etalon.webp", stativ: "img/t11-stativ.webp", bilaOtel: "img/s-bila-otel.webp",
+  plumb: "img/s-plumb.webp", pamant: "img/s-pamant.webp", luna: "img/s-luna.webp", soare: "img/s-soare.webp", sferaR: "img/s-sfera-r.webp", sferaA: "img/s-sfera-a.webp", sferaM: "img/s-sfera-m.webp", etalon: "img/s-etalon.webp", stativ: "img/t11-stativ.webp", bilaOtel: "img/s-bila-otel.webp",
   mercur: "img/s-mercur.webp", venus: "img/s-venus.webp", marte: "img/s-marte.webp", jupiter: "img/s-jupiter.webp", saturn: "img/s-saturn.webp", uranus: "img/s-uranus.webp", neptun: "img/s-neptun.webp"
 };
 const _foto = {};
@@ -443,32 +443,41 @@ S.campGrav = (el) => {
 
 /* ---------- 2.4 Legea lui Coulomb ---------- */
 S.coulomb = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: interacțiunea a două sarcini electrice");
+  const box = cutie(el, "Simulare: interacțiunea a două sarcini electrice");
   indemn(box, "Schimbă sarcinile și mediul, apoi trage sarcina din dreapta ca să modifici distanța.");
-  const P = panza(box, 640, 230, "Două sarcini electrice punctiforme care se atrag sau se resping");
+  const P = panza(box, 640, 312, "Două sarcini electrice punctiforme care se atrag sau se resping");
   const r = afisaj(box, [["r", "Distanța r"], ["e", "Mediul (εr)"], ["F", "Forța F"], ["t", "Interacțiunea"]]);
   const ctl = controale(box, `${rng("q1", "q₁, μC", -5, 5, 1, 3)}${rng("q2", "q₂, μC", -5, 5, 1, -2)}
     <label>Mediul <select data-k="e"><option value="1">vid sau aer</option><option value="2">petrol</option><option value="81">apă</option></select></label>`);
   const Q1 = ctl.querySelector('[data-k="q1"]'), Q2 = ctl.querySelector('[data-k="q2"]'), SE = ctl.querySelector('[data-k="e"]');
-  const X1 = 140, Y = 105, PXM = 500;     // 500 px = 1 m
-  let x2 = 290;
-  tragere(P, { start: (a, b) => Math.abs(a - x2) < 35 && Math.abs(b - Y) < 40, muta: (a) => { x2 = Math.max(X1 + 50, Math.min(610, a)); }, lasa: () => {} });
+  ["masa", "sferaR", "sferaA", "sferaM"].forEach(foto);
+  const X1 = 150, Y = 128, YM = 262, RS = 23, PXM = 500, MC = document.documentElement.lang === "ru" ? " мкКл" : " μC";     // 500 px = 1 m; YM = tăblia mesei
+  let x2 = 330;
+  tragere(P, { start: (a, b) => Math.abs(a - x2) < 38 && Math.abs(b - Y) < 60, muta: (a) => { x2 = Math.max(X1 + 60, Math.min(585, a)); }, lasa: () => {} });
+  const sfera1 = (x, X, q) => {      // sferă metalică pe un picior izolator
+    x.fillStyle = "rgba(40,30,20,.28)"; x.beginPath(); x.ellipse(X, YM + 3, 30, 5, 0, 0, PI2); x.fill();
+    const g = x.createLinearGradient(X - 4, 0, X + 4, 0); g.addColorStop(0, "#c9b48c"); g.addColorStop(0.5, "#fff3d6"); g.addColorStop(1, "#a98f62"); x.fillStyle = g; x.fillRect(X - 3.5, Y + RS - 3, 7, YM - Y - RS); cutieR(x, X - 22, YM - 7, 44, 9, 3, "#3b424d", null);
+    const i = foto(q > 0 ? "sferaR" : q < 0 ? "sferaA" : "sferaM"); if (i) x.drawImage(i, X - RS, Y - RS, 2 * RS, 2 * RS); else disc(x, X, Y, RS, q > 0 ? "#d22" : q < 0 ? "#25c" : "#aaa");
+    if (q) text(x, q > 0 ? "+" : "−", X, Y + 8, "#fff", "center", "900 24px Inter, sans-serif");
+  };
   return bucla(P.c, () => {
-    const q1 = +Q1.value, q2 = +Q2.value, er = +SE.value, rr = (x2 - X1) / PXM, F = KC * Math.abs(q1 * q2) * 1e-12 / (er * rr * rr);
-    ctl.querySelector('[data-v="q1"]').textContent = (q1 > 0 ? "+" : "") + q1; ctl.querySelector('[data-v="q2"]').textContent = (q2 > 0 ? "+" : "") + q2;
-    const x = P.x; x.clearRect(0, 0, 640, 230);
-    if (er > 1) { x.fillStyle = er > 10 ? "rgba(90,168,255,.18)" : "rgba(255,209,102,.12)"; x.fillRect(0, 0, 640, 230); text(x, er > 10 ? "apă" : "petrol", 620, 24, C.muted, "right", "600 13px Inter, sans-serif"); }
-    linie(x, X1, Y + 60, x2, Y + 60, C.line, 1.5, true); linie(x, X1, Y + 52, X1, Y + 68, C.line, 1.5); linie(x, x2, Y + 52, x2, Y + 68, C.line, 1.5);
-    text(x, "r = " + fx(rr, 2) + " m", (X1 + x2) / 2, Y + 86, C.ink, "center");
-    const atr = q1 * q2 < 0, L = Math.max(5, Math.min(110, atr ? (x2 - X1) / 2 - 26 : 110, 60 * F / 0.4));
-    if (q1 * q2 !== 0) {
-      const s = atr ? 1 : -1;
-      sageata(x, X1, Y, X1 + s * L, Y, C.acc, 4); sageata(x, x2, Y, x2 - s * L, Y, C.acc, 4);
+    const q1 = +Q1.value, q2 = +Q2.value, er = +SE.value, rr = (x2 - X1) / PXM, F = KC * Math.abs(q1 * q2) * 1e-12 / (er * rr * rr), sm = (q) => (q > 0 ? "+" : q < 0 ? "−" : "") + Math.abs(q);
+    ctl.querySelector('[data-v="q1"]').textContent = sm(q1); ctl.querySelector('[data-v="q2"]').textContent = sm(q2);
+    const x = P.x, bg = foto("masa"); x.clearRect(0, 0, 640, 312); if (bg) x.drawImage(bg, 0, YM - 302, 640, 360); x.fillStyle = "#c49a68"; if (bg) { x.drawImage(bg, 0, 690, 1344, 60, 0, 300, 640, 12); }
+    sfera1(x, X1, q1); sfera1(x, x2, q2);
+    if (er > 1) {                    // vasul de sticlă cu lichid
+      x.fillStyle = er > 10 ? "rgba(70,150,235,.26)" : "rgba(240,190,70,.26)"; x.fillRect(66, 62, 560, YM - 62); linie(x, 66, 62, 626, 62, er > 10 ? "rgba(210,235,255,.95)" : "rgba(255,240,190,.95)", 2);
+      x.strokeStyle = "rgba(255,255,255,.85)"; x.lineWidth = 4; x.beginPath(); x.moveTo(66, 34); x.lineTo(66, YM); x.lineTo(626, YM); x.lineTo(626, 34); x.stroke(); x.strokeStyle = "rgba(60,80,110,.45)"; x.lineWidth = 1; x.stroke();
+      textF(x, er > 10 ? "apă" : "petrol", 612, 84, "#fff", "right", "700 15px Inter, sans-serif");
     }
-    sarcina(x, X1, Y, q1, 18); sarcina(x, x2, Y, q2, 18);
-    if (q1 === 0) { x.strokeStyle = C.muted; x.lineWidth = 2; x.beginPath(); x.arc(X1, Y, 18, 0, PI2); x.stroke(); }
-    if (q2 === 0) { x.strokeStyle = C.muted; x.lineWidth = 2; x.beginPath(); x.arc(x2, Y, 18, 0, PI2); x.stroke(); }
-    text(x, "q₁", X1, Y - 30, C.muted, "center", "italic 700 15px 'Times New Roman', serif"); text(x, "q₂", x2, Y - 30, C.muted, "center", "italic 700 15px 'Times New Roman', serif");
+    linieF(x, X1, 284, x2, 284, "#38d3ff", 2.4); for (const X of [X1, x2]) linieF(x, X, 277, X, 291, "#38d3ff", 2.4);
+    textF(x, "r = " + fx(rr, 2) + " m", (X1 + x2) / 2, 306, "#bdf0ff", "center", "700 15px Inter, sans-serif");
+    const atr = q1 * q2 < 0, L = Math.max(9, Math.min(118, 60 * F / 0.4)), sup2 = atr && 2 * L > x2 - X1 - 8 ? 30 : 0, IT = "italic 700 19px 'Times New Roman', serif";
+    if (q1 * q2 !== 0) for (const [X, s] of [[X1, atr ? 1 : -1], [x2, atr ? -1 : 1]]) {
+      const y = Y - RS - 12 - (X === x2 ? sup2 : 0), a = X;   // săgețile lungi se desenează una deasupra alteia
+      linie(x, a, y, a + s * Math.max(4, L - 6), y, "rgba(5,14,40,.65)", 8); sageata(x, a, y, a + s * L, y, "#ffb020", 4.4); textF(x, "F", a + s * (L / 2 + 4), y - 9, "#ffd98a", "center", IT);
+    }
+    textF(x, "q₁ = " + sm(q1) + MC, X1, Y + RS + 22, "#fff", "center", "700 14px Inter, sans-serif"); textF(x, "q₂ = " + sm(q2) + MC, x2, Y + RS + (x2 - X1 < 110 ? 42 : 22), "#fff", "center", "700 14px Inter, sans-serif");
     r.r.textContent = fx(rr, 2) + " m"; r.e.textContent = String(er); r.F.textContent = q1 * q2 === 0 ? "0 N" : sci(F) + " N";
     r.t.textContent = q1 * q2 === 0 ? "nu există" : atr ? "atracție" : "respingere";
   });

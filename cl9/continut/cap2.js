@@ -349,14 +349,34 @@ T["2-3"] = {
 T["2-4"] = {
   intro: "Un pieptene frecat de păr atrage bucățelele de hârtie, iar două baloane electrizate la fel se resping. Afli cum depinde forța de interacțiune a corpurilor electrizate de sarcinile lor, de distanța dintre ele și de mediul în care se află.",
   invata: [
-    { t: "p", h: `Din clasa a VIII-a știi că există două feluri de sarcini electrice: <b>pozitive</b> și <b>negative</b>. Corpurile electrizate interacționează: sarcinile de <b>același semn se resping</b>, iar cele de <b>semne opuse se atrag</b>. Această interacțiune a sarcinilor aflate în repaus se numește <span class="gl" data-d="Interacțiunea sarcinilor electrice aflate în repaus.">interacțiune electrostatică</span>.` },
-    { t: "fig", id: "sarcini", cap: "Interacțiunea sarcinilor electrice.",
+    { t: "fig", id: "foto-pieptene", foto: "img/t24-pieptene.webp", alt: "Un pieptene negru de care se lipesc bucățele de hârtie", cap: "Pieptenele electrizat prin frecare atrage bucățelele de hârtie. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 25, y: 48, t: "Același semn", d: "Două sarcini pozitive sau două sarcini negative se resping: forțele sunt orientate în afară.", k: ["resp"] },
-        { x: 75, y: 56, t: "Semne opuse", d: "Sarcina pozitivă și cea negativă se atrag: forțele sunt orientate una spre alta, egale în modul.", k: ["atr"] }
+        { x: 17.1, y: 37.0, t: "Pieptenele", d: "Frecat de păr uscat, pieptenele de plastic primește electroni și se încarcă de obicei cu sarcină negativă.", k: ["pi"] },
+        { x: 72.9, y: 74.1, t: "Bucățelele de hârtie", d: "Sunt neutre. Sub acțiunea pieptenelui, sarcinile din hârtie se deplasează puțin: partea dinspre pieptene devine pozitivă, iar cea opusă devine negativă.", k: ["ha"] },
+        { x: 46.1, y: 60.8, t: "Forța de atracție F", d: "Partea pozitivă a hârtiei este mai aproape de pieptene decât cea negativă, deci atracția este mai puternică decât respingerea. Hârtia, fiind foarte ușoară, sare în sus.", k: ["f"] }
+      ] },
+    { t: "p", h: `Din clasa a VIII-a știi că există două feluri de sarcini electrice: <b>pozitive</b> și <b>negative</b>. Corpurile electrizate interacționează: sarcinile de <b>același semn se resping</b>, iar cele de <b>semne opuse se atrag</b>. Această interacțiune a sarcinilor aflate în repaus se numește <span class="gl" data-d="Interacțiunea sarcinilor electrice aflate în repaus.">interacțiune electrostatică</span>.` },
+    { t: "fig", id: "sarcini", foto: "img/s-masa.webp", alt: "Trei perechi de sfere electrizate suspendate de fire", cap: "Sfere electrizate, suspendate de fire: cele cu sarcini de același semn se resping, cele cu sarcini de semne opuse se atrag. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 31.6, y: 39.7, t: "Același semn", d: "Două sarcini pozitive sau două sarcini negative se resping: forțele sunt orientate în afară.", k: ["resp"] },
+        { x: 80.7, y: 39.7, t: "Semne opuse", d: "Sarcina pozitivă și cea negativă se atrag: forțele sunt orientate una spre alta, egale în modul.", k: ["atr"] }
+      ] },
+    { t: "fig", id: "foto-baloane", foto: "img/t24-baloane.webp", alt: "Un balon roșu și unul albastru, atârnate din același punct, stau depărtate", cap: "Două baloane electrizate la fel se resping. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 29.0, y: 92.6, t: "Sarcini de același semn", d: "Ambele baloane au fost frecate cu aceeași stofă de lână, deci s-au încărcat cu sarcini de același semn. Culoarea balonului nu arată semnul sarcinii.", k: ["sar"] },
+        { x: 18.6, y: 83.3, t: "Forțele de respingere F", d: "Sunt egale în modul și opuse ca sens. Fiecare forță acționează asupra altui balon.", k: ["f"] },
+        { x: 44.6, y: 34.4, t: "Firele", d: "Fără sarcini, ambele fire ar atârna vertical, de-a lungul liniei punctate. Cu cât sarcinile sunt mai mari, cu atât unghiul dintre fire este mai mare.", k: ["fir"] }
       ] },
     { t: "def", titlu: "Sarcina electrică", h: `<p><b>Sarcina electrică</b> ${q("q")} caracterizează proprietatea corpurilor de a participa la interacțiuni electrice. Unitatea ei în SI este <b>coulombul</b> (C).</p><p>Cea mai mică sarcină liberă din natură este <b>sarcina elementară</b>, sarcina electronului în modul: ${q("e")} = ${EL}. Sarcina oricărui corp este un multiplu întreg al lui ${q("e")}.</p>` },
     { t: "p", h: `O sarcină se numește <b>punctiformă</b> dacă dimensiunile corpului încărcat sunt mici în comparație cu distanța până la alte corpuri. În 1785, francezul Charles Coulomb a măsurat cu o balanță de torsiune forța de interacțiune a sarcinilor punctiforme și a stabilit legea care îi poartă numele.` },
+    { t: "fig", id: "foto-coulomb", foto: "img/t24-coulomb.webp", alt: "O balanță de torsiune din sticlă și alamă, pe o masă de lemn", cap: "Balanța de torsiune cu care se măsoară forța dintre două sfere electrizate. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 46.1, y: 35.7, t: "Firul subțire", d: "Se răsucește sub acțiunea unor forțe foarte mici. Cu cât forța este mai mare, cu atât unghiul de răsucire este mai mare.", k: ["fir"] },
+        { x: 47.6, y: 78.0, t: "Tija cu sfera mobilă", d: "Atârnă de fir. Când sfera ei se încarcă cu aceeași sarcină ca sfera fixă, ea este respinsă și tija se rotește.", k: ["ac"] },
+        { x: 59.5, y: 71.4, t: "Sfera fixă", d: "Se introduce prin capac, după ce a fost electrizată. Ea atinge sfera mobilă și îi transmite o parte din sarcină.", k: ["fix"] },
+        { x: 37.2, y: 62.2, t: "Scala", d: "Pe ea se citește unghiul cu care s-a rotit tija.", k: ["sc"] },
+        { x: 57.3, y: 11.9, t: "Butonul de sus", d: "Rotindu-l, răsucim firul și apropiem sferele. Așa se măsoară forța la diferite distanțe.", k: ["but"] }
+      ] },
     { t: "def", titlu: "Legea lui Coulomb", h: `<p>Forța de interacțiune a două sarcini punctiforme aflate în repaus în vid este <b>direct proporțională cu produsul modulelor sarcinilor</b> și <b>invers proporțională cu pătratul distanței</b> dintre ele. Forța este orientată pe dreapta care unește sarcinile.</p>` },
     { t: "fbox", titlu: "legii lui Coulomb (în vid)", f: `${q("F")} = ${q("kc")} · ${fr(`|${q("q1")}| · |${q("q2")}|`, `${q("r")}<sup>2</sup>`)}`, q: ["F", "kc", "q1", "q2", "r"],
       forme: { r: `${q("r")} = ${rad(fr(`${q("kc")} · |${q("q1")}| · |${q("q2")}|`, q("F")))}`, q1: `|${q("q1")}| = ${fr(`${q("F")} · ${q("r")}<sup>2</sup>`, `${q("kc")} · |${q("q2")}|`)}` },
@@ -368,11 +388,17 @@ T["2-4"] = {
     { t: "p", h: `În orice mediu forța de interacțiune a sarcinilor este mai mică decât în vid. <b>Permitivitatea relativă a mediului</b> ${q("epsr")} arată de câte ori forța este mai mică în mediu decât în vid: pentru vid și aer ${q("epsr")} = 1, pentru petrol ≈ 2, pentru apă ${q("epsr")} = 81.` },
     { t: "fbox", titlu: "legii lui Coulomb (într-un mediu)", f: `${q("F")} = ${q("kc")} · ${fr(`|${q("q1")}| · |${q("q2")}|`, `${q("epsr")} · ${q("r")}<sup>2</sup>`)}`, q: ["F", "kc", "q1", "q2", "epsr", "r"] },
     { t: "sim", nume: "coulomb" },
-    { t: "ist", titlu: "Charles Augustin de Coulomb (1736–1806)", h: "Fizician și inginer francez. Cu balanța de torsiune pe care a construit-o a măsurat forțele de interacțiune dintre corpurile electrizate și dintre magneți. Unitatea sarcinii electrice poartă numele lui." },
+    { t: "ist", img: "img/savant-coulomb.webp", sursa: "După un portret de Hippolyte Lecomte", titlu: "Charles Augustin de Coulomb (1736–1806)", h: "Fizician și inginer francez. Cu balanța de torsiune pe care a construit-o a măsurat forțele de interacțiune dintre corpurile electrizate și dintre magneți. Unitatea sarcinii electrice poartă numele lui." },
     { t: "exemplu", enunt: "Două sarcini punctiforme de 2&nbsp;μC și 3&nbsp;μC se află în aer la 30&nbsp;cm una de alta. Determină forța de interacțiune.",
       seDa: [`${q("q1")} = 2&nbsp;μC`, `${q("q2")} = 3&nbsp;μC`, `${q("r")} = 30&nbsp;cm`, `${q("kc")} = ${KC}`], si: [`${q("q1")} = ${s("2", -6, "C")}`, `${q("q2")} = ${s("3", -6, "C")}`, `${q("r")} = 0,3&nbsp;m`],
       pasi: [`${q("F")} = ${q("kc")}${fr(`|${q("q1")}||${q("q2")}|`, `${q("r")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`2${p10(-6)} × 3${p10(-6)}`, "0,3<sup>2</sup>")}&nbsp;N = 0,6&nbsp;N`], r: `${q("F")} = 0,6&nbsp;N (sarcinile se resping)` },
     { t: "ext", titlu: "Pentru curioși", h: "Protonul și electronul din atomul de hidrogen se atrag electric cu o forță de aproximativ 10<sup>39</sup> de ori mai mare decât atracția lor gravitațională. De aceea în lumea atomilor domină forțele electrice, iar în lumea planetelor, unde corpurile sunt practic neutre, domină atracția gravitațională." },
+    { t: "fig", id: "foto-par", foto: "img/t24-par.webp", alt: "O elevă văzută din spate ține un balon galben deasupra capului, iar părul se ridică", cap: "Balonul frecat de păr atrage firele de păr. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 39.4, y: 14.6, t: "Balonul", d: "Frecat de păr, balonul primește electroni și se încarcă cu sarcină negativă.", k: ["bal"] },
+        { x: 64.0, y: 52.9, t: "Firele de păr", d: "Au cedat electroni și au rămas încărcate pozitiv. Având sarcini de același semn, ele se resping între ele și se răsfiră.", k: ["par"] },
+        { x: 33.6, y: 26.5, t: "Atracția F", d: "Sarcinile de semne opuse se atrag: firele de păr, foarte ușoare, se ridică spre balon. Experimentul reușește cel mai bine când aerul și părul sunt uscate.", k: ["f"] }
+      ] },
     { t: "ret", titlu: "Reține", h: `<p>Sarcinile de același semn se resping, cele de semne opuse se atrag. Legea lui Coulomb: ${q("F")} = ${q("kc")}${fr(`|${q("q1")}||${q("q2")}|`, `${q("epsr")}${q("r")}<sup>2</sup>`)}, cu ${q("kc")} = ${KC}.</p><p>Forța scade cu pătratul distanței și este de ${q("epsr")} ori mai mică în mediu decât în vid. Sarcina elementară ${q("e")} = ${EL}.</p>` },
     { t: "marimi", lista: ["F", "q1", "q2", "kc", "eps0", "epsr", "r", "e"] },
     { t: "concepte", lista: ["sarcina electrică", "sarcina elementară", "sarcină punctiformă", "legea lui Coulomb", "permitivitatea relativă", "coulombul", "interacțiune electrostatică"] }

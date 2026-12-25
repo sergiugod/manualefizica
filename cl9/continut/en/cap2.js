@@ -349,14 +349,34 @@ T["2-3"] = {
 T["2-4"] = {
   intro: "A comb rubbed on hair attracts bits of paper, and two balloons charged in the same way repel each other. You will find out how the interaction force of charged bodies depends on their charges, on the distance between them and on the medium they are in.",
   invata: [
-    { t: "p", h: `You know from grade 8 that there are two kinds of electric charge: <b>positive</b> and <b>negative</b>. Charged bodies interact: charges of <b>the same sign repel</b>, and charges of <b>opposite signs attract</b>. This interaction of charges at rest is called <span class="gl" data-d="The interaction of electric charges at rest.">electrostatic interaction</span>.` },
-    { t: "fig", id: "sarcini", cap: "Interaction of electric charges.",
+    { t: "fig", id: "foto-pieptene", foto: "img/t24-pieptene.webp", alt: "A black comb with small pieces of paper sticking to it", cap: "A comb charged by rubbing attracts small pieces of paper. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 25, y: 48, t: "Same sign", d: "Two positive or two negative charges repel: the forces point outwards.", k: ["resp"] },
-        { x: 75, y: 56, t: "Opposite signs", d: "A positive and a negative charge attract: the forces point towards each other and are equal in size.", k: ["atr"] }
+        { x: 17.1, y: 37.0, t: "The comb", d: "When rubbed against dry hair, a plastic comb gains electrons and usually becomes negatively charged.", k: ["pi"] },
+        { x: 72.9, y: 74.1, t: "The pieces of paper", d: "They are neutral. Under the action of the comb, the charges in the paper shift slightly: the side near the comb becomes positive and the opposite side becomes negative.", k: ["ha"] },
+        { x: 46.1, y: 60.8, t: "The attractive force F", d: "The positive side of the paper is closer to the comb than the negative side, so the attraction is stronger than the repulsion. The paper is very light, so it jumps up.", k: ["f"] }
+      ] },
+    { t: "p", h: `You know from grade 8 that there are two kinds of electric charge: <b>positive</b> and <b>negative</b>. Charged bodies interact: charges of <b>the same sign repel</b>, and charges of <b>opposite signs attract</b>. This interaction of charges at rest is called <span class="gl" data-d="The interaction of electric charges at rest.">electrostatic interaction</span>.` },
+    { t: "fig", id: "sarcini", foto: "img/s-masa.webp", alt: "Three pairs of charged spheres hanging on threads", cap: "Charged spheres hanging on threads: those with charges of the same sign repel, those with charges of opposite signs attract. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 31.6, y: 39.7, t: "Same sign", d: "Two positive or two negative charges repel: the forces point outwards.", k: ["resp"] },
+        { x: 80.7, y: 39.7, t: "Opposite signs", d: "A positive and a negative charge attract: the forces point towards each other and are equal in size.", k: ["atr"] }
+      ] },
+    { t: "fig", id: "foto-baloane", foto: "img/t24-baloane.webp", alt: "A red and a blue balloon hanging from the same point stay apart", cap: "Two balloons charged in the same way repel each other. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 29.0, y: 92.6, t: "Charges of the same sign", d: "Both balloons were rubbed with the same woollen cloth, so they have charges of the same sign. The colour of the balloon does not show the sign of the charge.", k: ["sar"] },
+        { x: 18.6, y: 83.3, t: "The repulsive forces F", d: "They are equal in size and opposite in direction. Each force acts on a different balloon.", k: ["f"] },
+        { x: 44.6, y: 34.4, t: "The threads", d: "Without charges, both threads would hang vertically, along the dashed line. The larger the charges, the larger the angle between the threads.", k: ["fir"] }
       ] },
     { t: "def", titlu: "Electric charge", h: `<p><b>Electric charge</b> ${q("q")} describes the property of bodies to take part in electric interactions. Its SI unit is the <b>coulomb</b> (C).</p><p>The smallest free charge in nature is the <b>elementary charge</b>, the size of the electron's charge: ${q("e")} = ${EL}. The charge of any body is a whole-number multiple of ${q("e")}.</p>` },
     { t: "p", h: `A charge is called a <b>point charge</b> if the size of the charged body is small compared with the distance to other bodies. In 1785 the Frenchman Charles Coulomb measured the interaction force of point charges with a torsion balance and established the law that bears his name.` },
+    { t: "fig", id: "foto-coulomb", foto: "img/t24-coulomb.webp", alt: "A torsion balance made of glass and brass on a wooden table", cap: "The torsion balance used to measure the force between two charged spheres. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 46.1, y: 35.7, t: "The thin fibre", d: "It twists under very small forces. The larger the force, the larger the angle of twist.", k: ["fir"] },
+        { x: 47.6, y: 78.0, t: "The rod with the movable sphere", d: "It hangs from the fibre. When its sphere gets the same kind of charge as the fixed one, it is repelled and the rod turns.", k: ["ac"] },
+        { x: 59.5, y: 71.4, t: "The fixed sphere", d: "It is inserted through the lid after being charged. It touches the movable sphere and passes part of its charge to it.", k: ["fix"] },
+        { x: 37.2, y: 62.2, t: "The scale", d: "It shows the angle through which the rod has turned.", k: ["sc"] },
+        { x: 57.3, y: 11.9, t: "The top knob", d: "By turning it we twist the fibre and bring the spheres closer. This is how the force is measured at different distances.", k: ["but"] }
+      ] },
     { t: "def", titlu: "Coulomb's law", h: `<p>The interaction force of two point charges at rest in a vacuum is <b>directly proportional to the product of the sizes of the charges</b> and <b>inversely proportional to the square of the distance</b> between them. The force acts along the line joining the charges.</p>` },
     { t: "fbox", titlu: "of Coulomb's law (in a vacuum)", f: `${q("F")} = ${q("kc")} · ${fr(`|${q("q1")}| · |${q("q2")}|`, `${q("r")}<sup>2</sup>`)}`, q: ["F", "kc", "q1", "q2", "r"],
       forme: { r: `${q("r")} = ${rad(fr(`${q("kc")} · |${q("q1")}| · |${q("q2")}|`, q("F")))}`, q1: `|${q("q1")}| = ${fr(`${q("F")} · ${q("r")}<sup>2</sup>`, `${q("kc")} · |${q("q2")}|`)}` },
@@ -368,11 +388,17 @@ T["2-4"] = {
     { t: "p", h: `In any medium the interaction force of charges is smaller than in a vacuum. <b>The relative permittivity of the medium</b> ${q("epsr")} shows how many times smaller the force is in the medium than in a vacuum: for a vacuum and air ${q("epsr")} = 1, for kerosene ≈ 2, for water ${q("epsr")} = 81.` },
     { t: "fbox", titlu: "of Coulomb's law (in a medium)", f: `${q("F")} = ${q("kc")} · ${fr(`|${q("q1")}| · |${q("q2")}|`, `${q("epsr")} · ${q("r")}<sup>2</sup>`)}`, q: ["F", "kc", "q1", "q2", "epsr", "r"] },
     { t: "sim", nume: "coulomb" },
-    { t: "ist", titlu: "Charles Augustin de Coulomb (1736–1806)", h: "French physicist and engineer. With the torsion balance he built, he measured the interaction forces between charged bodies and between magnets. The unit of electric charge bears his name." },
+    { t: "ist", img: "img/savant-coulomb.webp", sursa: "After a portrait by Hippolyte Lecomte", titlu: "Charles Augustin de Coulomb (1736–1806)", h: "French physicist and engineer. With the torsion balance he built, he measured the interaction forces between charged bodies and between magnets. The unit of electric charge bears his name." },
     { t: "exemplu", enunt: "Two point charges of 2&nbsp;μC and 3&nbsp;μC are in air 30&nbsp;cm apart. Find the interaction force.",
       seDa: [`${q("q1")} = 2&nbsp;μC`, `${q("q2")} = 3&nbsp;μC`, `${q("r")} = 30&nbsp;cm`, `${q("kc")} = ${KC}`], si: [`${q("q1")} = ${s("2", -6, "C")}`, `${q("q2")} = ${s("3", -6, "C")}`, `${q("r")} = 0.3&nbsp;m`],
       pasi: [`${q("F")} = ${q("kc")}${fr(`|${q("q1")}||${q("q2")}|`, `${q("r")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`2${p10(-6)} × 3${p10(-6)}`, "0.3<sup>2</sup>")}&nbsp;N = 0.6&nbsp;N`], r: `${q("F")} = 0.6&nbsp;N (the charges repel)` },
     { t: "ext", titlu: "For the curious", h: "The proton and the electron in a hydrogen atom attract each other electrically with a force about 10<sup>39</sup> times greater than their gravitational attraction. That is why electric forces dominate in the world of atoms, while in the world of planets, where bodies are practically neutral, gravitational attraction dominates." },
+    { t: "fig", id: "foto-par", foto: "img/t24-par.webp", alt: "A pupil seen from behind holds a yellow balloon above her head and her hair rises", cap: "A balloon rubbed against hair attracts the hair. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 39.4, y: 14.6, t: "The balloon", d: "When rubbed against hair, the balloon gains electrons and becomes negatively charged.", k: ["bal"] },
+        { x: 64.0, y: 52.9, t: "The hairs", d: "They have given away electrons and are left positively charged. Having charges of the same sign, they repel one another and spread out.", k: ["par"] },
+        { x: 33.6, y: 26.5, t: "The attraction F", d: "Charges of opposite signs attract: the hairs are very light and rise towards the balloon. The experiment works best when the air and the hair are dry.", k: ["f"] }
+      ] },
     { t: "ret", titlu: "Remember", h: `<p>Charges of the same sign repel, charges of opposite signs attract. Coulomb's law: ${q("F")} = ${q("kc")}${fr(`|${q("q1")}||${q("q2")}|`, `${q("epsr")}${q("r")}<sup>2</sup>`)}, with ${q("kc")} = ${KC}.</p><p>The force decreases with the square of the distance and is ${q("epsr")} times smaller in a medium than in a vacuum. The elementary charge ${q("e")} = ${EL}.</p>` },
     { t: "marimi", lista: ["F", "q1", "q2", "kc", "eps0", "epsr", "r", "e"] },
     { t: "concepte", lista: ["electric charge", "elementary charge", "point charge", "Coulomb's law", "relative permittivity", "coulomb", "electrostatic interaction"] }

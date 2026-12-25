@@ -1153,6 +1153,7 @@ I.adauga({
 "larg":"wide",
 "îngust, spre nucleu":"narrow, towards the nucleus",
 "nu se întâlnește":"does not occur",
+"nucleele consumate sunt înlocuite treptat":"used nuclei are gradually replaced",
 "particule α":"α particles",
 "desenul nu este la scară":"not to scale",
 "nucleul":"nucleus",

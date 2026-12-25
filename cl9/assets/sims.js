@@ -1210,33 +1210,50 @@ S.lant = (el) => {
   indemn(box, "Trimite un neutron în uraniu. Coboară sau ridică barele de control și urmărește dacă reacția crește, rămâne constantă sau se stinge.");
   const P = panza(box, 640, 300, "Neutronii provoacă fisiunea nucleelor de uraniu și eliberează noi neutroni");
   const r = afisaj(box, [["f", "Fisiuni"], ["n", "Neutroni în mișcare"], ["k", "Regimul"]]);
-  const ctl = controale(box, `${rng("b", "Barele de control (absorbție, %)", 0, 90, 5, 40)}<button class="btn" data-k="go">Trimite un neutron</button><button class="btn alt" data-k="r">Reia</button>`);
+  Object.assign(r.k.style, { fontSize: "14px", letterSpacing: "-.02em", lineHeight: "1.3", whiteSpace: "normal" });
+  const ctl = controale(box, `${rng("b", "Barele de control (absorbție, %)", 0, 100, 5, 30)}<button class="btn" data-k="go">Trimite un neutron</button><button class="btn alt" data-k="r">Reia</button>`);
   const SB = ctl.querySelector('[data-k="b"]');
-  let U = [], N = [], fis = 0, hist = [];
-  const reset = () => { U = []; for (let i = 0; i < 14; i++) for (let j = 0; j < 8; j++) U.push({ x: 40 + i * 42 + (j % 2) * 21, y: 30 + j * 34, f: 0 }); N = []; fis = 0; hist = []; };
+  const clamp0 = (v, m) => Math.max(0, Math.min(m, v)), TINE = 3, BARE = Array.from({ length: 6 }, (_, i) => 70 + i * 100);     // după TINE secunde nucleul consumat este înlocuit cu unul nou; pozițiile barelor
+  let U = [], N = [], fis = 0, hist = [], T = 0, tick = 0;
+  const reset = () => { U = []; for (let i = 0; i < 14; i++) for (let j = 0; j < 8; j++) U.push({ x: 40 + i * 42 + (j % 2) * 21, y: 30 + j * 34, f: 0, u: Math.random() * 6 }); N = []; fis = 0; hist = []; };
   reset(); ctl.querySelector('[data-k="r"]').onclick = reset;
-  ctl.querySelector('[data-k="go"]').onclick = () => N.push({ x: 4, y: 30 + 34 * (1 + 2 * Math.floor(Math.random() * 4)), vx: 160, vy: 0, t: 0, p: 1 });   // neutronul trimis merge pe un rând de nuclee și nu e absorbit
-  let tick = 0;
+  ctl.querySelector('[data-k="go"]').onclick = () => N.push({ x: 4, y: 30 + 34 * (1 + 2 * Math.floor(Math.random() * 4)), vx: 160, vy: 0, p: 1 });   // neutronul trimis merge pe un rând de nuclee și nu e absorbit
+  // desene pregătite o singură dată: nucleul (ghem de bile) și neutronul
+  const pin = (w, f) => { const c = document.createElement("canvas"); c.width = c.height = w * 3; const q = c.getContext("2d"); q.scale(3, 3); f(q); return c; };
+  const bl = (q, x, y, R, c) => { const g = q.createRadialGradient(x - R * .35, y - R * .4, R * .1, x, y, R); c.forEach((k, i) => g.addColorStop(i / 2, k)); q.fillStyle = g; q.beginPath(); q.arc(x, y, R, 0, PI2); q.fill(); };
+  const CP = ["#ffc4bb", "#d8322f", "#6d0c12"], CN = ["#b9d6ff", "#2f6fd0", "#0c2a63"], CL = ["#ffffff", "#8fd3ff", "#1f6fc0"];
+  const gh = (n, r) => pin(28, (q) => { for (let i = n - 1; i >= 0; i--) { const a = i * 2.39996, d = r * .98 * Math.sqrt(i); bl(q, 14 + d * Math.cos(a), 14 + d * Math.sin(a), r, (i * 7) % 5 < 2 ? CP : CN); } });
+  const NU = gh(26, 2.2), FR = gh(11, 2.1), NE = pin(28, (q) => bl(q, 14, 14, 8, CL));
   return bucla(P.c, (dt) => {
-    const ab = +SB.value / 100; ctl.querySelector('[data-v="b"]').textContent = SB.value;
-    const noi = [];
+    dt = Math.min(dt, .05); T += dt;
+    const ab = +SB.value / 100, noi = []; ctl.querySelector('[data-v="b"]').textContent = SB.value;
+    for (const u of U) if (u.f && T - u.f > TINE) u.f = 0;
     N = N.filter((n) => {
-      n.x += n.vx * dt; n.y += n.vy * dt; n.t += dt;
-      if (n.x < 0 || n.x > 640 || n.y < 0 || n.y > 300) return false;
-      if (!n.p && Math.random() < ab * dt * 1.6) return false;                     // absorbit de barele de control
+      n.x += n.vx * dt; n.y += n.vy * dt;
+      if (n.x < 0 || n.x > 640 || n.y < 0 || n.y > 300) {                          // marginea: reflectorul întoarce circa 70 % din neutroni
+        if (Math.random() > .7) return false;
+        if (n.x < 0 || n.x > 640) { n.vx *= -1; n.x = clamp0(n.x, 640); } if (n.y < 0 || n.y > 300) { n.vy *= -1; n.y = clamp0(n.y, 300); }
+      }
+      if (!n.p && n.y < 300 * ab && BARE.some((b) => Math.abs(n.x - b) < 7)) return false;              // neutronul a lovit o bară de control
       const u = U.find((q) => !q.f && Math.hypot(q.x - n.x, q.y - n.y) < 9);
-      if (u) { u.f = 1; fis++; const k = Math.random() < 0.5 ? 2 : 3; for (let i = 0; i < k; i++) { const a = Math.random() * PI2; noi.push({ x: u.x, y: u.y, vx: 150 * Math.cos(a), vy: 150 * Math.sin(a), t: 0 }); } return false; }
+      if (u) { u.f = T; u.a = Math.random() * PI2; fis++; const k = Math.random() < 0.5 ? 2 : 3; for (let i = 0; i < k; i++) { const a = Math.random() * PI2; noi.push({ x: u.x, y: u.y, vx: 150 * Math.cos(a), vy: 150 * Math.sin(a) }); } return false; }
       return true;
     });
     N.push(...noi); if (N.length > 400) N.length = 400;
-    tick += dt; if (tick > 0.25) { tick = 0; hist.push(N.length); if (hist.length > 8) hist.shift(); }
-    const x = P.x; x.clearRect(0, 0, 640, 300);
-    for (let i = 0; i < 6; i++) { const h = 300 * ab; x.fillStyle = "rgba(142,163,196,.25)"; x.fillRect(66 + i * 100, 0, 8, h); }
-    for (const u of U) { if (u.f) { disc(x, u.x - 4, u.y, 4, "rgba(255,154,77,.45)"); disc(x, u.x + 4, u.y, 4, "rgba(255,154,77,.45)"); } else sfera(x, u.x, u.y, 8, "#9fd0ff", "#1d5fd0"); }
-    for (const n of N) disc(x, n.x, n.y, 3, "#ffd166");
+    tick += dt; if (tick > 0.25) { tick = 0; hist.push(N.length); if (hist.length > 16) hist.shift(); }
+    const x = P.x, g = x.createRadialGradient(320, 150, 40, 320, 150, 400); g.addColorStop(0, "#1b4f86"); g.addColorStop(1, "#06142b"); x.fillStyle = g; x.fillRect(0, 0, 640, 300);
+    for (const u of U) {
+      if (!u.f) { x.drawImage(NU, u.x - 14, u.y - 14, 28, 28); continue; }
+      const t = T - u.f, d = 5 + 8 * (1 - Math.exp(-t * 5)), al = Math.max(0, 1 - t / TINE), cx = Math.cos(u.a) * d, cy = Math.sin(u.a) * d;
+      if (t < .35) { const q = x.createRadialGradient(u.x, u.y, 1, u.x, u.y, 26); q.addColorStop(0, "rgba(255,244,200," + (1 - t / .35).toFixed(2) + ")"); q.addColorStop(1, "rgba(255,150,40,0)"); x.fillStyle = q; x.fillRect(u.x - 26, u.y - 26, 52, 52); }
+      x.globalAlpha = .15 + .75 * al; x.drawImage(FR, u.x + cx - 11, u.y + cy - 11, 22, 22); x.drawImage(FR, u.x - cx - 11, u.y - cy - 11, 22, 22); x.globalAlpha = 1;
+    }
+    for (const b of BARE) { const h = 300 * ab, m = x.createLinearGradient(b - 7, 0, b + 7, 0); m.addColorStop(0, "#1a1f2b"); m.addColorStop(.4, "#a3aec3"); m.addColorStop(1, "#1a1f2b"); if (h > 0) { x.fillStyle = m; x.beginPath(); x.roundRect(b - 7, -6, 14, h + 6, 5); x.fill(); x.strokeStyle = "rgba(230,238,250,.55)"; x.lineWidth = 1; x.stroke(); } }
+    for (const n of N) { x.strokeStyle = "rgba(143,211,255,.55)"; x.lineWidth = 2; x.beginPath(); x.moveTo(n.x - n.vx * .07, n.y - n.vy * .07); x.lineTo(n.x, n.y); x.stroke(); x.drawImage(NE, n.x - 7, n.y - 7, 14, 14); }
+    textF(x, "nucleele consumate sunt înlocuite treptat", 628, 294, "#dbe8ff", "right", "700 12px Inter, system-ui, sans-serif");
     r.f.textContent = fis; r.n.textContent = N.length;
-    const h0 = hist[0] || 0, h1 = hist[hist.length - 1] || 0;
-    const reg = N.length === 0 ? (fis ? "reacția s-a stins" : "—") : !fis ? "—" : h1 > h0 * 1.3 + 2 ? "reacția crește" : h1 < h0 * 0.7 ? "reacția scade" : "aproape constantă";
+    const med = (l) => l.reduce((a, b) => a + b, 0) / Math.max(1, l.length), h0 = med(hist.slice(0, 8)), h1 = med(hist.slice(-8));
+    const reg = N.length === 0 ? (fis ? "reacția s-a stins" : "—") : !fis ? "—" : hist.length < 12 || h1 > h0 * 1.35 + 1 ? "reacția crește" : h1 < h0 * 0.65 ? "reacția scade" : "aproape constantă";
     r.k.textContent = window.I18N ? window.I18N.t(reg) : reg;
   });
 };

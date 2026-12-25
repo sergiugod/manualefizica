@@ -754,34 +754,77 @@ T["3-7"] = {
 T["3-8"] = {
   intro: "A single neutron can split a heavy nucleus in two, and the splitting releases millions of times more energy than burning one molecule of fuel. You will learn how uranium nuclei split, what a chain reaction is and how a nuclear power station works.",
   invata: [
-    { t: "ist", titlu: "The discovery of fission", h: "In 1938 the German chemists Otto Hahn and Fritz Strassmann bombarded uranium with neutrons and found barium among the products, an element whose nucleus is half as heavy. Lise Meitner and Otto Frisch explained the result: the uranium nucleus splits into two parts. The effect was called <b>fission</b>." },
-    { t: "def", titlu: "Nuclear fission", h: `<p><b>Fission</b> is the splitting of a heavy nucleus into two lighter nuclei (fragments), along with the emission of 2–3 neutrons and the release of a large amount of energy.</p><p>The nucleus ${nu(235, 92, "U")} splits most readily when struck by <b>slow neutrons</b>, with speeds of about 1000&nbsp;m/s.</p>` },
-    { t: "fig", id: "fisiune", cap: "Fission of a uranium-235 nucleus caused by a slow neutron.",
+    { t: "fig", id: "foto-masa", foto: "img/t38-masa.webp", alt: "An old laboratory table with a round block of paraffin wax, glassware, batteries, a valve amplifier and a notebook", cap: "A work table like that of Hahn, Meitner and Strassmann (illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 6, y: 50, t: "Slow neutron", d: "The neutron has no charge, so the nucleus does not repel it and it gets in easily.", k: ["n"] },
-        { x: 25, y: 50, t: "Uranium-235 nucleus", d: "It absorbs the neutron, changes shape and stretches out.", k: ["u"] },
-        { x: 45, y: 50, t: "Deformed nucleus", d: "The electrostatic forces of repulsion between its two parts become larger than the nuclear forces.", k: ["def"] },
-        { x: 80, y: 24, t: "The fragments", d: "Two lighter nuclei, for example barium and krypton, which fly apart in opposite directions at very high speeds.", k: ["frag"] },
-        { x: 95.6, y: 61.5, t: "New neutrons", d: "Each fission releases 2–3 neutrons, which can cause further fissions.", k: ["nn"] }
+        { x: 40.9, y: 71.4, t: "The paraffin block", d: "The neutron source and the uranium were placed in its hole. Paraffin slows down neutrons.", k: ["par"] },
+        { x: 44.6, y: 25.1, t: "The glassware", d: "The chemists used it to separate the substances obtained. This is how they found barium.", k: ["sti"] },
+        { x: 84.1, y: 31.7, t: "The amplifier", d: "It strengthened the signal of the counter that measured the radiation of the products.", k: ["amp"] },
+        { x: 64.0, y: 80.7, t: "The notebook", d: "Hahn could not explain the result and wrote to Lise Meitner. She understood that the nucleus splits in two.", k: ["car"] }
+      ] },
+    { t: "ist", img: "img/savant-hahn.webp", sursa: "Photograph: Nobel Foundation, 1944", titlu: "Otto Hahn (1879–1968)", h: "German chemist. In 1938, together with Fritz Strassmann, he bombarded uranium with neutrons and found barium among the products, an element whose nucleus is almost half as heavy. For the discovery of fission he received the 1944 Nobel Prize in Chemistry." },
+    { t: "ist", img: "img/savant-meitner.webp", sursa: "Photograph: Library of Congress", titlu: "Lise Meitner (1878–1968)", h: "Physicist born in Vienna. She worked with Otto Hahn in Berlin for 30 years, and in 1938 she fled from Nazi Germany to Sweden. Together with her nephew, Otto Frisch, she explained Hahn's experiment: the uranium nucleus splits into two parts. They called the effect <b>fission</b>. She did not receive the Nobel Prize, but element 109, meitnerium, is named after her." },
+    { t: "def", titlu: "Nuclear fission", h: `<p><b>Fission</b> is the splitting of a heavy nucleus into two lighter nuclei (fragments), along with the emission of 2–3 neutrons and the release of a large amount of energy.</p><p>The nucleus ${nu(235, 92, "U")} splits most readily when struck by <b>slow neutrons</b>, with speeds of about 1000&nbsp;m/s.</p>` },
+    { t: "fig", id: "foto-fisiune", foto: "img/t29-fond.webp", alt: "A slow neutron enters a uranium nucleus, the nucleus stretches and splits into barium, krypton and three neutrons", cap: "The fission of a uranium-235 nucleus caused by a slow neutron (diagram). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 5.2, y: 36.4, t: "Slow neutron", d: "The neutron has no charge, so the nucleus does not repel it and it gets in easily.", k: ["n"] },
+        { x: 21.6, y: 27.1, t: "Uranium-235 nucleus", d: "It absorbs the neutron, changes shape and stretches out.", k: ["u"] },
+        { x: 44.7, y: 33.1, t: "Deformed nucleus", d: "The electrostatic forces of repulsion between its two parts become larger than the nuclear forces.", k: ["def"] },
+        { x: 74.4, y: 7.3, t: "The fragments", d: "Two lighter nuclei, for example barium and krypton, which fly apart in opposite directions at very high speeds.", k: ["frag"] },
+        { x: 93.0, y: 33.1, t: "New neutrons", d: "Each fission releases 2–3 neutrons, which can cause further fissions.", k: ["nn"] }
       ] },
     { t: "p", h: `An example of a fission reaction: ${NEU} + ${nu(235, 92, "U")} → ${nu(141, 56, "Ba")} + ${nu(92, 36, "Kr")} + 3${NEU}. Check: top 1 + 235 = 141 + 92 + 3 = 236, bottom 0 + 92 = 56 + 36 = 92. In fission, as in any nuclear change, the <b>mass number</b> and the <b>charge number</b> are conserved.` },
     { t: "def", titlu: "The chain reaction", h: "<p>The neutrons released in one fission can cause other nuclei to split, which release new neutrons, and so on. This is the <b>nuclear chain reaction</b>.</p><p>If the number of neutrons grows from one generation to the next, the reaction goes out of control and the energy is released almost at once. If the number of neutrons stays constant, the reaction is <b>controlled</b> and the energy is released steadily, as in a nuclear reactor.</p>" },
+    { t: "fig", id: "foto-domino", foto: "img/t38-domino.webp", alt: "White dominoes arranged in a fan: one in front, then two, four, eight and more and more", cap: "Dominoes show how a chain reaction grows. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 57.3, y: 84.7, t: "The first domino", d: "It is like the neutron that causes the first fission.", k: ["p1"] },
+        { x: 35.7, y: 62.2, t: "The second generation", d: "One domino knocks over two, these knock over four, then eight. The number of neutrons grows in the same way.", k: ["p2"] },
+        { x: 50.0, y: 10.6, t: "The last row", d: "If each fission causes two others, after 10 generations there are already 1024 fissions.", k: ["toate"] },
+        { x: 87.8, y: 68.8, t: "A controlled reaction", d: "If we take out every second domino, the number of falling ones stays constant. Control rods have the same role.", k: ["ctl"] }
+      ] },
     { t: "sim", nume: "lant" },
     { t: "stop", q: "What must be done to keep the chain reaction controlled?",
       opt: ["Increase the mass of uranium", "Absorb some of the neutrons so that their number stays constant", "Heat the uranium", "Remove the moderator"], c: 1,
       ex: "Control rods of boron or cadmium absorb the extra neutrons.",
       indiciu: "The reaction stops or grows depending on the number of neutrons in each generation." },
-    { t: "p", h: "In the reactor the chain reaction is controlled: the <b>moderator</b> slows the fast neutrons down, and the <b>control rods</b> absorb the extra neutrons. Follow on the diagram how the energy travels from the reactor to the electricity grid." },
-    { t: "fig", id: "reactor", cap: "Diagram of a nuclear power station with a reactor.",
+    { t: "ist", img: "img/savant-fermi.webp", sursa: "Photograph: US Department of Energy, 1943–1949", titlu: "Enrico Fermi (1901–1954)", h: "Italian physicist who settled in the USA. He discovered that slow neutrons cause nuclear reactions more easily and received the Nobel Prize in Physics in 1938. On 2 December 1942, in Chicago, his team started the first nuclear reactor, in which the chain reaction was controlled with cadmium rods." },
+    { t: "fig", id: "foto-pastile", foto: "img/t38-pastile.webp", alt: "Black cylindrical pellets on a white tray next to a bundle of metal tubes", cap: "Reactor fuel: uranium oxide pellets and metal tubes (illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 15.3, y: 60, t: "Uranium rods", d: "The nuclear fuel. Fission takes place in them and heat is given off.", k: ["comb"] },
-        { x: 18.75, y: 20, t: "Control rods", d: "They are made of boron or cadmium, which absorb neutrons well. Lowered deeper, they reduce the number of neutrons and slow the reaction down.", k: ["ctrl"] },
-        { x: 26.4, y: 83.3, t: "The moderator", d: "Graphite, water or heavy water: it slows fast neutrons down to speeds at which they split uranium-235 readily.", k: ["mod"] },
-        { x: 40.3, y: 36.7, t: "Primary circuit", d: "The liquid that cools the reactor takes the heat and carries it to the steam generator. This circuit is closed, so that radioactive substances do not get out.", k: ["c1"] },
-        { x: 52.8, y: 56.7, t: "Steam generator", d: "The water of the secondary circuit turns into steam.", k: ["gab"] },
-        { x: 73.3, y: 26, t: "Turbine and electric generator", d: "The steam turns the turbine, and the turbine turns the generator, which produces electric current.", k: ["turb"] },
-        { x: 88.2, y: 68.7, t: "Condenser", d: "The steam cools and becomes water again, which returns to the steam generator.", k: ["cond"] },
-        { x: 17.5, y: 96, t: "Protective shell", d: "A thick layer of concrete that stops the radiation.", k: ["prot"] }
+        { x: 12.6, y: 43.7, t: "The pellets", d: "They are about 1&nbsp;cm long. Only a few per cent of the uranium in them is uranium-235; the rest is uranium-238.", k: ["pas"] },
+        { x: 64.0, y: 26.5, t: "The tubes", d: "The pellets are stacked in zirconium alloy tubes, which are gathered in bundles and lowered into the reactor.", k: ["tub"] },
+        { x: 74.4, y: 84.7, t: "The energy", d: "A single pellet gives about as much energy as a tonne of coal.", k: ["en"] }
+      ] },
+    { t: "fig", id: "foto-bazin", foto: "img/t38-bazin.webp", alt: "A deep pool of water; at the bottom, a square grid glowing blue", cap: "A research reactor seen from above (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 50.0, y: 71.4, t: "The core", d: "The fuel is here, and this is where the chain reaction takes place.", k: ["zona"] },
+        { x: 32.7, y: 43.7, t: "The rods", d: "The number of neutrons is adjusted by lowering and raising the control rods.", k: ["bare"] },
+        { x: 35.7, y: 86.0, t: "The blue light", d: "It is called Cherenkov radiation. It is produced by electrons moving through water faster than light does in water.", k: ["lum"] },
+        { x: 67.0, y: 33.1, t: "The water", d: "It cools the fuel, slows down the neutrons and stops the radiation.", k: ["apa"] }
+      ] },
+    { t: "p", h: "In the reactor the chain reaction is controlled: the <b>moderator</b> slows the fast neutrons down, and the <b>control rods</b> absorb the extra neutrons. Follow on the diagram how the energy travels from the reactor to the electricity grid." },
+    { t: "fig", id: "foto-reactor", foto: "img/t29-fond.webp", alt: "The reactor in the concrete building heats the water in circuit I; this makes steam in circuit II, which turns the turbine and the generator", cap: "Diagram of a nuclear power station with a reactor. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 19.0, y: 81.3, t: "Uranium rods", d: "The nuclear fuel. Fission takes place in them and heat is given off.", k: ["comb"] },
+        { x: 19.0, y: 28.4, t: "Control rods", d: "They are made of boron or cadmium, which absorb neutrons well. Lowered deeper, they reduce the number of neutrons and slow the reaction down.", k: ["ctrl"] },
+        { x: 11.2, y: 80.7, t: "The moderator", d: "Graphite, water or heavy water: it slows fast neutrons down to speeds at which they split uranium-235 readily.", k: ["mod"] },
+        { x: 33.5, y: 33.1, t: "Primary circuit", d: "The liquid that cools the reactor takes the heat and carries it to the steam generator. This circuit is closed, so that radioactive substances do not get out.", k: ["c1"] },
+        { x: 54.3, y: 43.7, t: "Steam generator", d: "The water of the secondary circuit turns into steam.", k: ["gab"] },
+        { x: 65.5, y: 5.3, t: "Turbine and electric generator", d: "The steam turns the turbine, and the turbine turns the generator, which produces electric current.", k: ["turb"] },
+        { x: 84.1, y: 71.4, t: "Condenser", d: "The steam cools and becomes water again, which returns to the steam generator.", k: ["cond"] },
+        { x: 6.7, y: 86.0, t: "Protective shell", d: "A thick layer of concrete that stops the radiation.", k: ["prot"] }
+      ] },
+    { t: "fig", id: "foto-turbine", foto: "img/t38-turbine.webp", alt: "A large hall with a long turbine and a generator, and thick steam pipes", cap: "The turbine hall: here the energy of steam becomes electrical energy (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 47.6, y: 45.0, t: "The turbine", d: "Hot steam pushes the blades and turns it, usually at 1500 or 3000 revolutions per minute.", k: ["tur"] },
+        { x: 64.0, y: 60.8, t: "The generator", d: "It is turned by the turbine. Electric current is produced in it by electromagnetic induction.", k: ["gen"] },
+        { x: 32.7, y: 39.7, t: "The steam pipes", d: "They bring steam from the steam generator. This steam does not pass through the reactor.", k: ["abur"] }
+      ] },
+    { t: "fig", id: "foto-centrala", foto: "img/t38-centrala.webp", alt: "Aerial view of a nuclear power station: two domed buildings, two cooling towers with steam, a river", cap: "A nuclear power station on a river bank (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 38.7, y: 42.3, t: "The reactor buildings", d: "They have thick reinforced concrete walls that stop the radiation.", k: ["rea"] },
+        { x: 81.8, y: 26.5, t: "The cooling towers", d: "Water vapour comes out of them, not smoke. The water that has passed through the condenser is cooled here.", k: ["turn"] },
+        { x: 55.1, y: 43.7, t: "The turbine hall", d: "The turbines and electric generators are here.", k: ["sala"] },
+        { x: 16.4, y: 56.9, t: "The river", d: "It gives water for cooling. This is why power stations are built near rivers, lakes or seas.", k: ["rau"] },
+        { x: 22.3, y: 46.3, t: "The substation", d: "From here the energy goes into the grid through high-voltage lines.", k: ["ret"] }
       ] },
     { t: "ret", titlu: "The nuclear power station", h: "<p><b>Advantages</b>: one gram of uranium gives as much energy as about 3 tonnes of coal; the station does not release carbon dioxide into the atmosphere.</p><p><b>Dangers</b>: radioactive waste must be stored for hundreds and thousands of years; an accident can contaminate large areas, as happened at Chernobyl (1986) and Fukushima (2011).</p>" },
     { t: "exemplu", enunt: `Find how many neutrons are released in the reaction: ${NEU} + ${nu(235, 92, "U")} → ${nu(140, 54, "Xe")} + ${nu(94, 38, "Sr")} + <i>k</i>${NEU}.`,

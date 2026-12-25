@@ -1168,6 +1168,7 @@ I.adauga({
 "larg":"широкий",
 "îngust, spre nucleu":"узкий, к ядру",
 "nu se întâlnește":"не встречается",
+"nucleele consumate sunt înlocuite treptat":"израсходованные ядра постепенно заменяются",
 "particule α":"α-частицы",
 "desenul nu este la scară":"масштаб не соблюдён",
 "nucleul":"ядро",

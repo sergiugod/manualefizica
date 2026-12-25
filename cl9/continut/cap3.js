@@ -754,34 +754,77 @@ T["3-7"] = {
 T["3-8"] = {
   intro: "Un singur neutron poate rupe un nucleu greu în două, iar la ruperea lui se eliberează o energie de milioane de ori mai mare decât la arderea unei molecule de combustibil. Afli cum are loc fisiunea nucleelor de uraniu, ce este reacția în lanț și cum funcționează o centrală nucleară.",
   invata: [
-    { t: "ist", titlu: "Descoperirea fisiunii", h: "În 1938 chimiștii germani Otto Hahn și Fritz Strassmann au bombardat uraniul cu neutroni și au găsit printre produse bariu, un element cu nucleu de două ori mai ușor. Lise Meitner și Otto Frisch au explicat rezultatul: nucleul de uraniu se rupe în două părți. Fenomenul a fost numit <b>fisiune</b>." },
-    { t: "def", titlu: "Fisiunea nucleară", h: `<p><b>Fisiunea</b> este ruperea unui nucleu greu în două nuclee mai ușoare (fragmente), însoțită de emisia a 2–3 neutroni și de eliberarea unei energii mari.</p><p>Nucleul ${nu(235, 92, "U")} fisionează cel mai eficient sub acțiunea <b>neutronilor lenți</b>, cu viteze de circa 1000&nbsp;m/s.</p>` },
-    { t: "fig", id: "fisiune", cap: "Fisiunea nucleului de uraniu-235 sub acțiunea unui neutron lent.",
+    { t: "fig", id: "foto-masa", foto: "img/t38-masa.webp", alt: "O masă veche de laborator cu un bloc rotund de parafină, sticlărie, baterii, un amplificator cu lămpi și un caiet", cap: "O masă de lucru ca aceea a lui Hahn, Meitner și Strassmann (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 6, y: 50, t: "Neutronul lent", d: "Neutronul nu are sarcină, de aceea nu este respins de nucleu și pătrunde ușor în el.", k: ["n"] },
-        { x: 25, y: 50, t: "Nucleul de uraniu-235", d: "Absoarbe neutronul, se deformează și se alungește.", k: ["u"] },
-        { x: 45, y: 50, t: "Nucleul deformat", d: "Forțele electrostatice de respingere dintre cele două părți ale lui devin mai mari decât forțele nucleare.", k: ["def"] },
-        { x: 80, y: 24, t: "Fragmentele", d: "Două nuclee mai ușoare, de exemplu bariu și kripton, care zboară în părți opuse cu viteze foarte mari.", k: ["frag"] },
-        { x: 95.6, y: 61.5, t: "Neutronii noi", d: "La fiecare fisiune se eliberează 2–3 neutroni, care pot provoca alte fisiuni.", k: ["nn"] }
+        { x: 40.9, y: 71.4, t: "Blocul de parafină", d: "În orificiul lui se puneau sursa de neutroni și uraniul. Parafina încetinește neutronii.", k: ["par"] },
+        { x: 44.6, y: 25.1, t: "Vasele", d: "Cu ele chimiștii separau substanțele obținute. Așa au găsit bariul.", k: ["sti"] },
+        { x: 84.1, y: 31.7, t: "Amplificatorul", d: "Întărea semnalul contorului care măsura radiația produșilor.", k: ["amp"] },
+        { x: 64.0, y: 80.7, t: "Caietul", d: "Hahn nu putea explica rezultatul și i-a scris Lisei Meitner. Ea a înțeles că nucleul se rupe în două.", k: ["car"] }
+      ] },
+    { t: "ist", img: "img/savant-hahn.webp", sursa: "Fotografie: Fundația Nobel, 1944", titlu: "Otto Hahn (1879–1968)", h: "Chimist german. În 1938, împreună cu Fritz Strassmann, a bombardat uraniul cu neutroni și a găsit printre produse bariu, un element cu nucleu de aproape două ori mai ușor. Pentru descoperirea fisiunii a primit Premiul Nobel pentru chimie pe anul 1944." },
+    { t: "ist", img: "img/savant-meitner.webp", sursa: "Fotografie: Biblioteca Congresului SUA", titlu: "Lise Meitner (1878–1968)", h: "Fiziciană născută la Viena. A lucrat 30 de ani cu Otto Hahn la Berlin, iar în 1938 a fugit din Germania nazistă în Suedia. Împreună cu nepotul ei, Otto Frisch, a explicat experimentul lui Hahn: nucleul de uraniu se rupe în două părți. Ei au numit fenomenul <b>fisiune</b>. Nu a primit Premiul Nobel, dar elementul 109, meitneriul, îi poartă numele." },
+    { t: "def", titlu: "Fisiunea nucleară", h: `<p><b>Fisiunea</b> este ruperea unui nucleu greu în două nuclee mai ușoare (fragmente), însoțită de emisia a 2–3 neutroni și de eliberarea unei energii mari.</p><p>Nucleul ${nu(235, 92, "U")} fisionează cel mai eficient sub acțiunea <b>neutronilor lenți</b>, cu viteze de circa 1000&nbsp;m/s.</p>` },
+    { t: "fig", id: "foto-fisiune", foto: "img/t29-fond.webp", alt: "Un neutron lent intră în nucleul de uraniu, nucleul se alungește și se rupe în bariu, kripton și trei neutroni", cap: "Fisiunea nucleului de uraniu-235 sub acțiunea unui neutron lent (schemă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 5.2, y: 36.4, t: "Neutronul lent", d: "Neutronul nu are sarcină, de aceea nu este respins de nucleu și pătrunde ușor în el.", k: ["n"] },
+        { x: 21.6, y: 27.1, t: "Nucleul de uraniu-235", d: "Absoarbe neutronul, se deformează și se alungește.", k: ["u"] },
+        { x: 44.7, y: 33.1, t: "Nucleul deformat", d: "Forțele electrostatice de respingere dintre cele două părți ale lui devin mai mari decât forțele nucleare.", k: ["def"] },
+        { x: 74.4, y: 7.3, t: "Fragmentele", d: "Două nuclee mai ușoare, de exemplu bariu și kripton, care zboară în părți opuse cu viteze foarte mari.", k: ["frag"] },
+        { x: 93.0, y: 33.1, t: "Neutronii noi", d: "La fiecare fisiune se eliberează 2–3 neutroni, care pot provoca alte fisiuni.", k: ["nn"] }
       ] },
     { t: "p", h: `Un exemplu de reacție de fisiune: ${NEU} + ${nu(235, 92, "U")} → ${nu(141, 56, "Ba")} + ${nu(92, 36, "Kr")} + 3${NEU}. Verifică: sus 1 + 235 = 141 + 92 + 3 = 236, jos 0 + 92 = 56 + 36 = 92. În fisiune, ca în orice transformare nucleară, se conservă <b>numărul de masă</b> și <b>numărul de sarcină</b>.` },
     { t: "def", titlu: "Reacția în lanț", h: "<p>Neutronii eliberați la o fisiune pot provoca fisiunea altor nuclee, care eliberează noi neutroni, și așa mai departe. Aceasta este <b>reacția nucleară în lanț</b>.</p><p>Dacă numărul de neutroni crește de la o generație la alta, reacția devine necontrolată și energia se eliberează aproape instantaneu. Dacă numărul de neutroni rămâne constant, reacția este <b>controlată</b> și energia se eliberează uniform, ca în reactorul nuclear.</p>" },
+    { t: "fig", id: "foto-domino", foto: "img/t38-domino.webp", alt: "Piese albe de domino așezate în evantai: una în față, apoi două, patru, opt și tot mai multe", cap: "Piesele de domino arată cum crește reacția în lanț. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 57.3, y: 84.7, t: "Prima piesă", d: "Este ca neutronul care provoacă prima fisiune.", k: ["p1"] },
+        { x: 35.7, y: 62.2, t: "A doua generație", d: "O piesă răstoarnă două, acestea răstoarnă patru, apoi opt. La fel crește numărul de neutroni.", k: ["p2"] },
+        { x: 50.0, y: 10.6, t: "Ultimul rând", d: "Dacă fiecare fisiune provoacă alte două, după 10 generații au loc deja 1024 de fisiuni.", k: ["toate"] },
+        { x: 87.8, y: 68.8, t: "Reacția controlată", d: "Dacă scoatem din rând câte o piesă din două, numărul pieselor care cad rămâne constant. Același rol îl au barele de control.", k: ["ctl"] }
+      ] },
     { t: "sim", nume: "lant" },
     { t: "stop", q: "Ce trebuie făcut ca reacția în lanț să fie controlată?",
       opt: ["Să se mărească masa uraniului", "Să se absoarbă o parte din neutroni, astfel încât numărul lor să rămână constant", "Să se încălzească uraniul", "Să se scoată moderatorul"], c: 1,
       ex: "Barele de control din bor sau cadmiu absorb neutronii de prisos.",
       indiciu: "Reacția se oprește sau crește după numărul de neutroni din fiecare generație." },
-    { t: "p", h: "În reactor reacția în lanț este controlată: <b>moderatorul</b> încetinește neutronii rapizi, iar <b>barele de control</b> absorb neutronii de prisos. Urmărește pe schemă drumul energiei de la reactor la rețeaua electrică." },
-    { t: "fig", id: "reactor", cap: "Schema unei centrale nucleare cu reactor.",
+    { t: "ist", img: "img/savant-fermi.webp", sursa: "Fotografie: Departamentul Energiei al SUA, 1943–1949", titlu: "Enrico Fermi (1901–1954)", h: "Fizician italian, stabilit în SUA. A descoperit că neutronii lenți provoacă mai ușor reacții nucleare și a primit Premiul Nobel pentru fizică în 1938. Pe 2 decembrie 1942, la Chicago, echipa lui a pornit primul reactor nuclear, în care reacția în lanț era controlată cu bare de cadmiu." },
+    { t: "fig", id: "foto-pastile", foto: "img/t38-pastile.webp", alt: "Pastile negre cilindrice pe o tavă albă, lângă un mănunchi de tuburi metalice", cap: "Combustibilul unui reactor: pastile de oxid de uraniu și tuburi metalice (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 15.3, y: 60, t: "Barele de uraniu", d: "Combustibilul nuclear. În ele are loc fisiunea și se degajă căldură.", k: ["comb"] },
-        { x: 18.75, y: 20, t: "Barele de control", d: "Sunt din bor sau cadmiu, care absorb bine neutronii. Coborâte mai adânc, ele micșorează numărul de neutroni și încetinesc reacția.", k: ["ctrl"] },
-        { x: 26.4, y: 83.3, t: "Moderatorul", d: "Grafit, apă sau apă grea: încetinește neutronii rapizi până la viteze la care fisionează eficient uraniul-235.", k: ["mod"] },
-        { x: 40.3, y: 36.7, t: "Circuitul I", d: "Lichidul care răcește reactorul preia căldura și o duce la generatorul de abur. Acest circuit este închis, pentru ca substanțele radioactive să nu iasă afară.", k: ["c1"] },
-        { x: 52.8, y: 56.7, t: "Generatorul de abur", d: "Apa din circuitul II se transformă în abur.", k: ["gab"] },
-        { x: 73.3, y: 26, t: "Turbina și generatorul electric", d: "Aburul rotește turbina, iar aceasta rotește generatorul care produce curent electric.", k: ["turb"] },
-        { x: 88.2, y: 68.7, t: "Condensatorul", d: "Aburul se răcește și redevine apă, care se întoarce în generatorul de abur.", k: ["cond"] },
-        { x: 17.5, y: 96, t: "Învelișul de protecție", d: "Un strat gros de beton care oprește radiațiile.", k: ["prot"] }
+        { x: 12.6, y: 43.7, t: "Pastilele", d: "Au circa 1&nbsp;cm lungime. În ele uraniul-235 este doar câteva procente, restul este uraniu-238.", k: ["pas"] },
+        { x: 64.0, y: 26.5, t: "Tuburile", d: "Pastilele se pun una după alta în tuburi din aliaj de zirconiu, care se strâng în mănunchiuri și se coboară în reactor.", k: ["tub"] },
+        { x: 74.4, y: 84.7, t: "Energia", d: "O singură pastilă dă aproximativ atâta energie cât o tonă de cărbune.", k: ["en"] }
+      ] },
+    { t: "fig", id: "foto-bazin", foto: "img/t38-bazin.webp", alt: "Un bazin adânc cu apă; pe fund, o grilă pătrată luminată în albastru", cap: "Un reactor de cercetare văzut de sus (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 50.0, y: 71.4, t: "Zona activă", d: "Aici se află combustibilul și are loc reacția în lanț.", k: ["zona"] },
+        { x: 32.7, y: 43.7, t: "Barele", d: "Prin coborârea și ridicarea barelor de control se reglează numărul de neutroni.", k: ["bare"] },
+        { x: 35.7, y: 86.0, t: "Lumina albastră", d: "Se numește radiație Cerenkov. O produc electronii care se mișcă prin apă mai repede decât lumina în apă.", k: ["lum"] },
+        { x: 67.0, y: 33.1, t: "Apa", d: "Răcește combustibilul, încetinește neutronii și oprește radiațiile.", k: ["apa"] }
+      ] },
+    { t: "p", h: "În reactor reacția în lanț este controlată: <b>moderatorul</b> încetinește neutronii rapizi, iar <b>barele de control</b> absorb neutronii de prisos. Urmărește pe schemă drumul energiei de la reactor la rețeaua electrică." },
+    { t: "fig", id: "foto-reactor", foto: "img/t29-fond.webp", alt: "Reactorul din clădirea de beton încălzește apa din circuitul I; aceasta produce abur în circuitul II, care rotește turbina și generatorul", cap: "Schema unei centrale nucleare cu reactor. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 19.0, y: 81.3, t: "Barele de uraniu", d: "Combustibilul nuclear. În ele are loc fisiunea și se degajă căldură.", k: ["comb"] },
+        { x: 19.0, y: 28.4, t: "Barele de control", d: "Sunt din bor sau cadmiu, care absorb bine neutronii. Coborâte mai adânc, ele micșorează numărul de neutroni și încetinesc reacția.", k: ["ctrl"] },
+        { x: 11.2, y: 80.7, t: "Moderatorul", d: "Grafit, apă sau apă grea: încetinește neutronii rapizi până la viteze la care fisionează eficient uraniul-235.", k: ["mod"] },
+        { x: 33.5, y: 33.1, t: "Circuitul I", d: "Lichidul care răcește reactorul preia căldura și o duce la generatorul de abur. Acest circuit este închis, pentru ca substanțele radioactive să nu iasă afară.", k: ["c1"] },
+        { x: 54.3, y: 43.7, t: "Generatorul de abur", d: "Apa din circuitul II se transformă în abur.", k: ["gab"] },
+        { x: 65.5, y: 5.3, t: "Turbina și generatorul electric", d: "Aburul rotește turbina, iar aceasta rotește generatorul care produce curent electric.", k: ["turb"] },
+        { x: 84.1, y: 71.4, t: "Condensatorul", d: "Aburul se răcește și redevine apă, care se întoarce în generatorul de abur.", k: ["cond"] },
+        { x: 6.7, y: 86.0, t: "Învelișul de protecție", d: "Un strat gros de beton care oprește radiațiile.", k: ["prot"] }
+      ] },
+    { t: "fig", id: "foto-turbine", foto: "img/t38-turbine.webp", alt: "O hală mare cu o turbină lungă și un generator, conducte groase de abur", cap: "Sala turbinei: aici energia aburului devine energie electrică (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 47.6, y: 45.0, t: "Turbina", d: "Aburul fierbinte lovește paletele și o rotește, de obicei cu 1500 sau 3000 de rotații pe minut.", k: ["tur"] },
+        { x: 64.0, y: 60.8, t: "Generatorul", d: "Este rotit de turbină. În el, prin inducție electromagnetică, se produce curentul electric.", k: ["gen"] },
+        { x: 32.7, y: 39.7, t: "Conductele de abur", d: "Aduc aburul de la generatorul de abur. Acest abur nu trece prin reactor.", k: ["abur"] }
+      ] },
+    { t: "fig", id: "foto-centrala", foto: "img/t38-centrala.webp", alt: "Vedere de sus a unei centrale nucleare: două clădiri cu cupolă, două turnuri de răcire cu abur, un râu", cap: "O centrală nucleară pe malul unui râu (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 38.7, y: 42.3, t: "Clădirile reactoarelor", d: "Au pereți groși din beton armat, care opresc radiațiile.", k: ["rea"] },
+        { x: 81.8, y: 26.5, t: "Turnurile de răcire", d: "Din ele iese abur de apă, nu fum. Aici se răcește apa care a trecut prin condensator.", k: ["turn"] },
+        { x: 55.1, y: 43.7, t: "Sala turbinelor", d: "Aici se află turbinele și generatoarele electrice.", k: ["sala"] },
+        { x: 16.4, y: 56.9, t: "Râul", d: "Dă apa pentru răcire. De aceea centralele se construiesc lângă râuri, lacuri sau mări.", k: ["rau"] },
+        { x: 22.3, y: 46.3, t: "Stația electrică", d: "De aici energia pleacă în rețea prin linii de înaltă tensiune.", k: ["ret"] }
       ] },
     { t: "ret", titlu: "Centrala nucleară", h: "<p><b>Avantaje</b>: un gram de uraniu dă tot atâta energie cât circa 3 tone de cărbune; centrala nu elimină în atmosferă dioxid de carbon.</p><p><b>Pericole</b>: deșeurile radioactive trebuie păstrate sute și mii de ani; o avarie poate contamina teritorii mari, cum s-a întâmplat la Cernobîl (1986) și la Fukushima (2011).</p>" },
     { t: "exemplu", enunt: `Determină câți neutroni se eliberează în reacția: ${NEU} + ${nu(235, 92, "U")} → ${nu(140, 54, "Xe")} + ${nu(94, 38, "Sr")} + <i>k</i>${NEU}.`,

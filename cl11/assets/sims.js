@@ -194,6 +194,7 @@ function incheiere(zona, st, rezHtml, extra) {
 
 /* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
 const FOTO = {
+  fond41: "img/t41-fond.webp",
   masa41: "img/t41-masa.webp", sferaS: "img/s-sfera-suport.webp"
 };
 const _foto = {};
@@ -249,29 +250,29 @@ S.coulomb = (el) => {
 /* ---------- 2.5 Câmpul electrostatic: liniile de câmp ---------- */
 S.campE = (el) => {
   const C = culori(), box = cutie(el, "Simulare: liniile câmpului electrostatic");
-  indemn(box, "Alege sarcinile, apoi trage punctul de probă și urmărește vectorul intensității câmpului.");
+  indemn(box, "Alege sarcinile și trage sarcina de probă: vectorul E își schimbă direcția și lungimea. Apoi apasă „Eliberează sarcina” și urmărește cum o mișcă câmpul.");
   const P = panza(box, 640, 320, "Liniile de câmp ale unor sarcini electrice și un punct de probă");
   const r = afisaj(box, [["E", "Intensitatea E"], ["F", "Forța asupra sarcinii de probă q = 1 nC"]]);
-  const ctl = controale(box, `<label>Sarcinile <select data-k="s"><option value="p">o sarcină pozitivă</option><option value="n">o sarcină negativă</option><option value="d">două sarcini de semne opuse</option><option value="pp">două sarcini pozitive</option><option value="pl">două plăci încărcate</option></select></label>`);
+  const ctl = controale(box, `<label>Sarcinile <select data-k="s"><option value="p">o sarcină pozitivă</option><option value="n">o sarcină negativă</option><option value="d">două sarcini de semne opuse</option><option value="pp">două sarcini pozitive</option><option value="pl">două plăci încărcate</option></select></label><button class="btn" data-k="go">Eliberează sarcina</button>`);
   const sel = ctl.querySelector('[data-k="s"]'), PXM = 100, Q = 1e-6;   // 100 px = 1 m; |Q| = 1 μC
-  let Z = [], linii = [], probe = [470, 110];
+  let Z = [], linii = [], probe = [470, 110], v = null, urma = [];                 // v: viteza sarcinii de probă eliberate
   const config = () => {
     const s = sel.value;
     Z = s === "p" ? [[320, 160, 1]] : s === "n" ? [[320, 160, -1]] : s === "d" ? [[230, 160, 1], [410, 160, -1]] : s === "pp" ? [[230, 160, 1], [410, 160, 1]] : [];
-    linii = [];
+    linii = []; v = null; urma = []; probe = [470, 110];
     if (s === "pl") return;
-    const poz = Z.filter((z) => z[2] > 0), sursa = poz.length ? poz : Z, sens = poz.length ? 1 : -1;
-    sursa.forEach(([zx, zy]) => {
+    const amb = s === "d";                                        // două semne: se desenează și liniile care vin din afară la sarcina −
+    Z.forEach(([zx, zy, sens]) => {
       const n = Z.length === 1 ? 16 : 14;
       for (let i = 0; i < n; i++) {
-        const a = i * PI2 / n + 0.12; let px = zx + 14 * Math.cos(a), py = zy + 14 * Math.sin(a); const L = [[px, py]];
+        const a = i * PI2 / n + 0.12; let px = zx + 14 * Math.cos(a), py = zy + 14 * Math.sin(a); const L = [[px, py]]; let gata = false;
         for (let k = 0; k < 500; k++) {
           const [ex, ey] = camp(px, py), m = Math.hypot(ex, ey); if (!m) break;
           px += sens * 3 * ex / m; py += sens * 3 * ey / m; L.push([px, py]);
           if (px < -10 || px > 650 || py < -10 || py > 330) break;
-          if (Z.some((z) => z[2] * sens < 0 && Math.hypot(px - z[0], py - z[1]) < 13)) break;
+          if (Z.some((z) => z[2] * sens < 0 && Math.hypot(px - z[0], py - z[1]) < 13)) { gata = true; break; }
         }
-        linii.push(L);
+        L.s = sens; if (!(amb && sens < 0 && gata)) linii.push(L);
       }
     });
   };
@@ -282,23 +283,31 @@ S.campE = (el) => {
     return [ex, ey];
   };
   sel.onchange = config; config();
-  tragere(P, { start: (a, b) => Math.hypot(a - probe[0], b - probe[1]) < 28, muta: (a, b) => { probe = [Math.max(10, Math.min(630, a)), Math.max(10, Math.min(310, b))]; }, lasa: () => {} });
-  return bucla(P.c, () => {
-    const x = P.x; x.clearRect(0, 0, 640, 320);
+  tragere(P, { start: (a, b) => Math.hypot(a - probe[0], b - probe[1]) < 28, muta: (a, b) => { v = null; urma = []; probe = [Math.max(10, Math.min(630, a)), Math.max(10, Math.min(310, b))]; }, lasa: () => {} });
+  ctl.querySelector('[data-k="go"]').onclick = () => { if (!v && urma.length) probe = [...urma[0]]; urma = [[...probe]]; v = [0, 0]; };
+  return bucla(P.c, (dt) => {
+    if (v) for (let i = 0; i < 10 && v; i++) {
+      const h = Math.min(dt, .05) / 10, [ex, ey] = camp(probe[0], probe[1]); v[0] += ex * .02 * h; v[1] += ey * .02 * h; probe = [probe[0] + v[0] * h, probe[1] + v[1] * h];
+      if (i === 0) urma.push([...probe]);
+      if (Z.some((z) => Math.hypot(probe[0] - z[0], probe[1] - z[1]) < 22) || (sel.value === "pl" && probe[0] > 110 && probe[0] < 530 && probe[1] > 243) || probe[0] < 8 || probe[0] > 632 || probe[1] < 8 || probe[1] > 312) v = null;
+    }
+    const x = P.x, bg = foto("fond41"); if (bg) x.drawImage(bg, 0, 0, 640, 320); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 320); }
     if (sel.value === "pl") {
       cutieR(x, 110, 58, 420, 12, 3, "#c7362b", null); cutieR(x, 110, 250, 420, 12, 3, "#1f5fbf", null);
       for (let i = 0; i < 14; i++) { text(x, "+", 125 + i * 30, 54, "#ff9b8f", "center", "900 14px Inter, sans-serif"); text(x, "−", 125 + i * 30, 280, "#8fc2ff", "center", "900 14px Inter, sans-serif"); }
-      for (let i = 0; i < 11; i++) { const lx = 130 + i * 38; linie(x, lx, 72, lx, 248, "rgba(126,224,245,.5)", 1.5); sageata(x, lx, 150, lx, 168, C.sky, 2); }
+      for (let i = 0; i < 11; i++) { const lx = 130 + i * 38; linie(x, lx, 72, lx, 248, "rgba(126,224,245,.7)", 1.8); sageata(x, lx, 150, lx, 168, C.sky, 2); }
     } else {
       linii.forEach((L) => {
-        x.strokeStyle = "rgba(126,224,245,.5)"; x.lineWidth = 1.5; x.beginPath(); L.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke();
-        const j = Math.min(L.length - 2, 18); if (j > 2) { const [a, b] = L[j], [c2, d2] = L[j + 1], s = Z.some((z) => z[2] > 0) ? 1 : -1; sageata(x, a, b, a + (c2 - a) * 4 * s, b + (d2 - b) * 4 * s, C.sky, 2); }
+        x.strokeStyle = "rgba(126,224,245,.7)"; x.lineWidth = 1.8; x.beginPath(); L.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke();
+        const j = Math.min(L.length - 2, 18); if (j > 2) { const [a, b] = L[j], [c2, d2] = L[j + 1], s = L.s; sageata(x, a, b, a + (c2 - a) * 4 * s, b + (d2 - b) * 4 * s, C.sky, 2); }
       });
-      Z.forEach(([zx, zy, s]) => sarcina(x, zx, zy, s, 14));
+      Z.forEach(([zx, zy, s]) => bila41(x, zx, zy, 16, s));
     }
     const [ex, ey] = camp(probe[0], probe[1]), E = Math.hypot(ex, ey);
-    if (E > 0) { const L = Math.max(10, Math.min(90, 22 * Math.log10(E / 100))); sageata(x, probe[0], probe[1], probe[0] + L * ex / E, probe[1] + L * ey / E, C.acc, 3.5); text(x, "E", probe[0] + L * ex / E + 8, probe[1] + L * ey / E - 6, C.acc, "left", "italic 700 16px 'Times New Roman', serif"); }
-    disc(x, probe[0], probe[1], 6, "#ffd166");
+    if (E > 0) { const L = Math.max(10, Math.min(90, 22 * Math.log10(E / 100))); sageata(x, probe[0], probe[1], probe[0] + L * ex / E, probe[1] + L * ey / E, "rgba(5,14,40,.65)", 8); sageata(x, probe[0], probe[1], probe[0] + L * ex / E, probe[1] + L * ey / E, "#7ee787", 4.5); textF(x, "E", probe[0] + L * ex / E + 8, probe[1] + L * ey / E - 6, "#7ee787", "left", "italic 700 16px 'Times New Roman', serif"); }
+    if (urma.length > 1) { x.strokeStyle = "#ffd166"; x.lineWidth = 2.5; x.setLineDash([5, 5]); x.beginPath(); urma.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke(); x.setLineDash([]); }
+    bila41(x, probe[0], probe[1], 10, 1);
+    textF(x, "sarcina de probă q₀ > 0", 12, 310, "#fff", "left", "700 13px Inter, system-ui, sans-serif");
     r.E.textContent = E ? sci(E) + " N/C" : "0 N/C"; r.F.textContent = E ? sci(E * 1e-9) + " N" : "0 N";
   });
 };

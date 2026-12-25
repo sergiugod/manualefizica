@@ -553,18 +553,6 @@ F["foto-scanteie"] = () => peste("fsn", `<g data-k="sc"><path class="inel" d="M5
 
 
 /* 2.5 Spectrele liniilor de câmp electric (pe pași) */
-F.campE = () => {
-  const rad = (cx, cy, s, n = 8, r1 = 22, r2 = 70) => { let h = ""; for (let i = 0; i < n; i++) { const a = i * 2 * Math.PI / n + 0.2, c = Math.cos(a), sn = Math.sin(a); h += s > 0 ? lc("ce", (cx + r1 * c).toFixed(1), (cy + r1 * sn).toFixed(1), (cx + r2 * c).toFixed(1), (cy + r2 * sn).toFixed(1)) : lc("ce", (cx + r2 * c).toFixed(1), (cy + r2 * sn).toFixed(1), (cx + r1 * c).toFixed(1), (cy + r1 * sn).toFixed(1)); } return h; };
-  let dip = ""; [-60, -30, 0, 30, 60].forEach((h) => { dip += `<path class="st4" style="stroke-width:2;fill:none" d="M405 140 Q450 ${140 + h * 1.6} 495 140"/>`; });
-  [-60, -30, 0, 30, 60].forEach((h) => { dip += lc("ce", 444, 140 + h * 0.8, 456, 140 + h * 0.8); });
-  dip += lc("ce", 391, 140, 362, 140) + lc("ce", 540, 140, 511, 140);
-  let pl = ""; for (let x = 572; x <= 692; x += 24) pl += lc("ce", x, 78, x, 202);
-  return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Liniile câmpului electric: ale unei sarcini pozitive, ale unei sarcini negative, ale unei perechi de sarcini opuse și dintre două plăci încărcate">${def("ce")}
-  <g data-k="p">${rad(85, 140, 1)}${sq(85, 140, 1, 16)}<text class="tx sm" x="85" y="250" text-anchor="middle">sarcină pozitivă</text></g>
-  <g data-k="n">${rad(255, 140, -1)}${sq(255, 140, -1, 16)}<text class="tx sm" x="255" y="250" text-anchor="middle">sarcină negativă</text></g>
-  <g data-k="d">${dip}${sq(405, 140, 1, 14)}${sq(495, 140, -1, 14)}<text class="tx sm" x="450" y="250" text-anchor="middle">sarcini de semne opuse</text></g>
-  <g data-k="pl"><rect x="560" y="60" width="144" height="14" rx="3" fill="#d9473a"/><rect x="560" y="206" width="144" height="14" rx="3" fill="#2f6fd6"/><text class="tx" x="548" y="73" text-anchor="middle" style="fill:#d9473a;font-weight:900">+</text><text class="tx" x="548" y="219" text-anchor="middle" style="fill:#2f6fd6;font-weight:900">−</text>${pl}<text class="tx sm" x="632" y="250" text-anchor="middle">câmp uniform</text></g></svg>`;
-};
 
 /* 2.6 Câmpul magnetic al conductorului rectiliniu și regula burghiului */
 
@@ -579,14 +567,34 @@ const placa = (x, y, w, h, s) => {
 /* 4.1 Principiul suprapunerii forțelor */
 
 /* 4.2 Intensitatea câmpului: orientarea vectorului E */
-F.intensitate = () => `<svg viewBox="0 0 720 250" class="ilus" role="img" aria-label="Vectorul intensității câmpului este orientat de la sarcina pozitivă și spre sarcina negativă">${def("it")}
-  <line class="st2 dash ghost" x1="360" y1="20" x2="360" y2="230"/>
-  <g data-k="poz">${sq(90, 130, 1, 22)}<text class="tx it" x="90" y="186" text-anchor="middle">+Q</text></g>
-  <g data-k="a"><line class="st2 dash" x1="112" y1="130" x2="230" y2="130"/><circle cx="230" cy="130" r="6" class="fl-k"/><text class="tx" x="224" y="112" text-anchor="end">A</text><text class="tx it" x="170" y="160" text-anchor="middle">r</text></g>
-  <g data-k="ea">${fv("it", "b", 230, 130, 320, 130)}<text class="tx it" x="300" y="112" style="fill:var(--c4)">E</text></g>
-  <g data-k="neg">${sq(630, 130, -1, 22)}<text class="tx it" x="630" y="186" text-anchor="middle">−Q</text></g>
-  <g data-k="b"><line class="st2 dash" x1="460" y1="130" x2="608" y2="130"/><circle cx="460" cy="130" r="6" class="fl-k"/><text class="tx" x="452" y="112" text-anchor="end">B</text>${fv("it", "b", 460, 130, 550, 130)}<text class="tx it" x="530" y="112" style="fill:var(--c4)">E</text></g>
-  <text class="tx sm" x="180" y="226" text-anchor="middle">câmpul sarcinii pozitive</text><text class="tx sm" x="540" y="226" text-anchor="middle">câmpul sarcinii negative</text></svg>`;
+/* ===== Tema 4.2 ===== */
+/* liniile câmpului creat de sarcinile Z = [[x, y, semn], …], calculate pas cu pas; se opresc la marginea cadrului B = [x1, y1, x2, y2] */
+const linC = (Z, n, B, r0) => { const O = [], am = Z.some((z) => z[2] > 0) && Z.some((z) => z[2] < 0);
+  Z.forEach(([zx, zy, d]) => { for (let i = 0; i < n; i++) { const a = (i + .5) * 2 * Math.PI / n; let x = zx + r0 * Math.cos(a), y = zy + r0 * Math.sin(a); const L = [[x, y]]; let gata = 0;
+    for (let k = 0; k < 900; k++) { let ex = 0, ey = 0; Z.forEach(([qx, qy, s]) => { const u = x - qx, v = y - qy, m = Math.hypot(u, v) ** 3; ex += s * u / m; ey += s * v / m; }); const m = Math.hypot(ex, ey) || 1; x += d * 3 * ex / m; y += d * 3 * ey / m;
+      if (x < B[0] || x > B[2] || y < B[1] || y > B[3]) break; L.push([x, y]); if (Z.some((z) => z[2] * d < 0 && Math.hypot(x - z[0], y - z[1]) < r0)) { gata = 1; break; } }
+    if (L.length > 8 && !(am && d < 0 && gata)) O.push(d > 0 ? L : L.reverse()); } }); return O; };
+const desC = (LL, f = .5, c = "#7ee0f5") => LL.map((L) => linF(L, c, 3.5) + varfF(L, f, c, 1.35)).join("");
+const etE = (x, y) => etI(x, y, "E");
+F["foto-intensitate"] = () => { const pc = (x, y) => `<circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#0b1326" stroke-width="3"/>`, pt = (a, b, y) => `<path d="M${a} ${y} H ${b}" stroke="#fff" stroke-width="3.5" stroke-dasharray="12 10" opacity=".75"/>`;
+  return peste("fin", `${DEF36}<path d="M672 110 V 660" stroke="#fff" stroke-width="3" stroke-dasharray="10 12" opacity=".35"/>
+  ${et(330, 90, LB("câmpul sarcinii pozitive", "поле положительного заряда", "field of a positive charge"))}${et(1014, 90, LB("câmpul sarcinii negative", "поле отрицательного заряда", "field of a negative charge"))}
+  <g data-k="poz">${Q41(110, 370, 50, 1)}${etI(110, 480, "+Q")}</g><g data-k="a">${pt(164, 370, 370)}${etI(262, 420, "r")}${etI(366, 340, "A")}</g><g data-k="ea">${sgL(370, 370, 580, 370, "#7ee787", 9)}${etE(520, 340)}${pc(370, 370)}</g>
+  <g data-k="neg">${Q41(1234, 370, 50, -1)}${etI(1234, 480, "−Q")}</g><g data-k="b">${pt(960, 1180, 370)}${etI(1080, 420, "r")}${etI(790, 340, "B")}${sgL(800, 370, 990, 370, "#7ee787", 9)}${etE(920, 340)}${pc(800, 370)}</g>`); };
+F["foto-campE"] = () => { const b = [[330, 180], [1014, 180]];
+  return peste("fce", `${DEF36}<path d="M672 20 V 736 M20 378 H 1324" stroke="#fff" stroke-width="2.5" opacity=".25"/>
+  <g data-k="p">${desC(linC([[330, 175, 1]], 14, [150, 20, 510, 330], 34), .6)}${Q41(330, 175, 30, 1)}${et(20, 362, LB("sarcină pozitivă", "положительный заряд", "positive charge"), "start")}</g>
+  <g data-k="n">${desC(linC([[1014, 175, -1]], 14, [834, 20, 1194, 330], 34), .45)}${Q41(1014, 175, 30, -1)}${et(692, 362, LB("sarcină negativă", "отрицательный заряд", "negative charge"), "start")}</g>
+  <g data-k="d">${desC(linC([[210, 545, 1], [450, 545, -1]], 16, [30, 400, 640, 690], 32), .5)}${Q41(210, 545, 28, 1)}${Q41(450, 545, 28, -1)}${et(20, 734, LB("semne opuse", "разные знаки", "opposite signs"), "start")}</g>
+  <g data-k="pl"><rect x="780" y="424" width="470" height="24" rx="5" fill="#d8322f" stroke="#ffc4bb" stroke-width="2"/><rect x="780" y="650" width="470" height="24" rx="5" fill="#2f6fd0" stroke="#b9d6ff" stroke-width="2"/>${Array.from({ length: 9 }, (_, i) => { const x = 811 + i * 51; return `<text x="${x}" y="445" text-anchor="middle" fill="#fff" style="font:900 28px Inter,sans-serif">+</text><text x="${x}" y="671" text-anchor="middle" fill="#fff" style="font:900 28px Inter,sans-serif">−</text>${linF([[x, 456], [x, 643]], "#7ee0f5", 3.5)}${varfF([[x, 530], [x, 540], [x, 550], [x, 560], [x, 570]], .5, "#7ee0f5", 1.35)}`; }).join("")}${etE(1280, 560)}${et(692, 734, LB("câmp omogen", "однородное поле", "uniform field"), "start")}</g>`); };
+F["foto-generator"] = () => peste("fgn", `<g data-k="sf"><circle class="inel" cx="467" cy="206" r="134" style="stroke:#7ee0f5"/></g><g data-k="cur"><path class="inel" d="M440 336 H 494 V 632 H 440 Z" style="stroke:#7ee787"/></g><g data-k="bi"><circle class="inel" cx="882" cy="294" r="66" style="stroke:#ffd166"/></g>`);
+F["foto-seminte"] = () => peste("fse", `<g data-k="sem">${Array.from({ length: 24 }, (_, i) => { const a = i * Math.PI / 12 + .06; return `<path class="inel" d="M${672 + 80 * Math.cos(a)} ${378 + 80 * Math.sin(a)} L${672 + 300 * Math.cos(a)} ${378 + 300 * Math.sin(a)}" style="stroke:#d2500f;stroke-width:4"/>`; }).join("")}</g><g data-k="el"><circle class="inel" cx="672" cy="377" r="42" style="stroke:#1d5fd0"/></g>`);
+F["foto-semintePl"] = () => peste("fsp", `<g data-k="mij"><rect class="inel" x="420" y="266" width="500" height="224" style="stroke:#d2500f"/></g><g data-k="mar"><path class="inel" d="M300 262 Q 180 380 300 494 M1046 262 Q 1170 380 1046 494" style="stroke:#7a3cc4"/></g><g data-k="el"><path class="inel" d="M294 226 H 1048 V 266 H 294 Z M294 492 H 1048 V 530 H 294 Z" style="stroke:#1d5fd0"/></g>`);
+F["foto-panglici"] = () => peste("fpg", `<g data-k="sf"><circle class="inel" cx="674" cy="300" r="88" style="stroke:#7ee0f5"/></g><g data-k="su"><rect class="inel" x="646" y="384" width="52" height="270" style="stroke:#7ee787"/></g>`);
+F["foto-placi"] = () => { const sm = (x, s) => [150, 230, 310, 390, 470].map((y) => particula(x, y, 15, s > 0 ? "g36p" : "g36n", s > 0 ? "+" : "−")).join("");
+  return peste("fpl", `${DEF36}<g data-k="om">${[140, 215, 290, 365, 440].map((y) => sgL(572, y, 772, y, "#7ee0f5", 6)).join("")}${etE(672, 120)}</g><g data-k="st"><path class="inel" d="M498 62 L 556 98 V 500 L 510 582 Z" style="stroke:#ff9b8f"/>${sm(530, 1)}</g><g data-k="dr"><path class="inel" d="M842 60 L 786 98 V 500 L 830 582 Z" style="stroke:#8fd3ff"/>${sm(812, -1)}</g>`); };
+F["foto-filtru"] = () => peste("ffi", `<g data-k="fara"><path class="inel" d="M560 262 H 604 L 608 750 H 552 Z" style="stroke:#d2500f"/></g><g data-k="cu"><path class="inel" d="M776 306 H 812 L 826 718 H 780 Z" style="stroke:#1d8a4a"/></g>`);
+
 
 /* 4.3 Lucrul câmpului omogen la deplasarea sarcinii de probă */
 F.lucru = () => {

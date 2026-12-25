@@ -128,31 +128,70 @@ T["4-2"] = {
   intro: "Two charges attract or repel each other without touching, even in vacuum. You will learn what carries this interaction, how we describe the electrostatic field at a point and how we draw it with field lines.",
   invata: [
     { t: "p", h: `The interaction of charges is carried by the <span class="gl" data-d="The form of matter through which electric charges at rest interact.">electrostatic field</span>. Every electric charge creates an electric field around it, and this field acts on any other charge brought into it. The field of charges at rest does not change with time and is called <b>electrostatic</b>.` },
+    { t: "fig", id: "foto-generator", foto: "img/t42-generator.webp", alt: "A large metal sphere from which violet sparks jump to a smaller metal ball", cap: "A Van de Graaff generator creates a very strong electric field (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 29.8, y: 19.8, t: "The large sphere", d: "It gathers a large charge on its surface. A strong electric field appears around the sphere.", k: ["sf"] },
+        { x: 34.7, y: 63.5, t: "The belt", d: "It moves without stopping and carries electric charges upwards, to the sphere.", k: ["cur"] },
+        { x: 53.6, y: 22.5, t: "The spark", d: "It appears where the field reaches about 3 million volts per metre and the air becomes a conductor.", k: ["sc"] },
+        { x: 65.6, y: 43.7, t: "The small ball", d: "It is earthed. The charge flows through it into the ground.", k: ["bi"] }
+      ] },
     { t: "p", h: `To study the field, we bring a <b>test charge</b> ${q("q0")}: a positive charge so small that it does not change the field being studied. Experiment shows that the force on it is proportional to ${q("q0")}. Their ratio does not depend on the test charge, only on the field and the chosen point.` },
     { t: "def", titlu: "Electrostatic field strength", h: `<p>The <b>field strength</b> ${q("E")} at a point is the vector physical quantity equal to the ratio of the force on a positive test charge placed at that point to this charge.</p><p>The vector ${q("E")} has the direction of the force on a <b>positive</b> charge. SI unit: N/C, equal to V/m.</p>` },
     { t: "fbox", titlu: "of the field strength", f: `${q("E")} = ${fr(q("F"), q("q0"))}`, q: ["E", "F", "q0"], forme: { F: `${q("F")} = ${q("q0")} · ${q("E")}` }, nota: "On a negative charge the force acts opposite to the vector E." },
     { t: "fbox", titlu: "of the field of a point charge", f: `${q("E")} = ${q("kc")} · ${fr(`|${q("Q")}|`, `${q("epsr")} · ${q("r")}<sup>2</sup>`)}`, q: ["E", "kc", "Q", "epsr", "r"], forme: { r: `${q("r")} = ${rad(fr(`${q("kc")}|${q("Q")}|`, `${q("epsr")}${q("E")}`))}` } },
-    { t: "fig", id: "intensitate", cap: "Direction of the field strength vector.",
+    { t: "fig", id: "foto-intensitate", foto: "img/t41-fond.webp", alt: "Vector E points away from the positive charge and towards the negative one", cap: "Direction of the field strength vector. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 16, y: 52, t: "Positive charge", d: "It creates a field whose E vectors point away from it.", k: ["poz"] },
-        { x: 33.8, y: 44, t: "Point A", d: "This is where we would bring the positive test charge; it would be repelled by +Q, so E points away from the charge.", k: ["a", "ea"] },
-        { x: 91, y: 52, t: "Negative charge", d: "It creates a field whose E vectors point towards it: the positive test charge is attracted.", k: ["neg", "b"] }
+        { x: 8.2, y: 35.7, t: "Positive charge", d: "It creates a field whose E vectors point away from it.", k: ["poz"] },
+        { x: 27.5, y: 58.2, t: "Point A", d: "This is where we would bring the positive test charge; it would be repelled by +Q, so E points away from the charge.", k: ["a", "ea"] },
+        { x: 91.8, y: 35.7, t: "Negative charge", d: "It creates a field whose E vectors point towards it: the positive test charge is attracted.", k: ["neg", "b"] }
       ] },
     { t: "stop", q: "The distance from a point charge to a point has increased 2 times. How has the field strength at that point changed?",
       opt: ["It has decreased 2 times", "It has decreased 4 times", "It has increased 4 times", "It has not changed"], c: 1,
       ex: "E = k|Q|/(εr r²): the field strength is inversely proportional to the square of the distance.", indiciu: "In the formula the distance is squared, in the denominator." },
+    { t: "fig", id: "foto-panglici", foto: "img/t42-panglici.webp", alt: "A metal sphere on a stand with many paper strips stretched in all directions", cap: "Paper strips line up along the field lines (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 58.8, y: 22.5, t: "The strips", d: "They have received charges of the same sign, repel each other and spread out. They show the direction of the field around the sphere.", k: ["pa"] },
+        { x: 50.1, y: 39.7, t: "The sphere", d: "It is charged. Its field is directed along the radii, like that of a point charge.", k: ["sf"] },
+        { x: 50.0, y: 68.8, t: "The stand", d: "It is an insulator and does not let the charge flow into the table.", k: ["su"] }
+      ] },
     { t: "def", titlu: "Superposition principle for fields", h: `<p>The strength of the field created by several charges at a point equals the <b>vector sum</b> of the field strengths created by each charge at that point: ${q("E")} = ${sb("E", "1")} + ${sb("E", "2")} + … + ${sb("E", "n")}.</p>` },
     { t: "p", h: `The field is drawn with <b>field lines</b>: curves to which the vector ${q("E")} is tangent at every point. The lines start on positive charges and end on negative ones (or at infinity), they do not cross, and where they are denser the field is stronger.` },
-    { t: "fig", id: "campE", cap: "Electrostatic field lines for several charge distributions.",
+    { t: "ist", img: "img/savant-faraday.webp", sursa: "19th-century photograph", titlu: "Michael Faraday (1791–1867)", h: "English physicist and chemist. The son of a blacksmith, he taught himself from the books he bound in a workshop. He introduced the ideas of field and field lines, and discovered electromagnetic induction and the laws of electrolysis. The unit of capacitance, the <b>farad</b>, is named after him." },
+    { t: "fig", id: "foto-campE", foto: "img/t41-fond.webp", alt: "Field lines of a positive charge, a negative charge, a pair of opposite charges and two plates", cap: "Electrostatic field lines for several charge distributions. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 15.3, y: 50, t: "A positive charge", d: "The lines are radial and leave the charge.", k: ["p"] },
-        { x: 38.9, y: 50, t: "A negative charge", d: "The lines are radial and enter the charge.", k: ["n"] },
-        { x: 62.5, y: 50, t: "Two charges of opposite sign", d: "The lines leave the positive charge and end on the negative one.", k: ["d"] },
-        { x: 88.9, y: 50, t: "Two oppositely charged plates", d: "Between them the lines are parallel and equally spaced: the field is uniform, E has the same value and direction at every point.", k: ["pl"] }
+        { x: 44.6, y: 9.3, t: "A positive charge", d: "The lines are radial and leave the charge.", k: ["p"] },
+        { x: 95.2, y: 9.3, t: "A negative charge", d: "The lines are radial and enter the charge.", k: ["n"] },
+        { x: 44.6, y: 56.9, t: "Two charges of opposite sign", d: "The lines leave the positive charge and end on the negative one.", k: ["d"] },
+        { x: 96.0, y: 58.2, t: "Two oppositely charged plates", d: "Between them the lines are parallel and equally spaced: the field is uniform, E has the same value and direction at every point.", k: ["pl"] }
+      ] },
+    { t: "fig", id: "foto-seminte", foto: "img/t42-seminte.webp", alt: "Small seeds in a round dish of oil, arranged in straight lines around a metal electrode", cap: "Seeds in oil: the pattern of the field of one charge (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 50.0, y: 49.9, t: "The electrode", d: "It is connected to a high-voltage source and acts as a point charge.", k: ["el"] },
+        { x: 63.2, y: 39.7, t: "The seeds", d: "In the field their ends get opposite charges. That is why each seed turns along the field line.", k: ["sem"] },
+        { x: 35.0, y: 74.1, t: "The oil", d: "It is an insulator. The seeds can turn easily in it.", k: ["ul"] }
+      ] },
+    { t: "fig", id: "foto-semintePl", foto: "img/t42-semintePl.webp", alt: "Seeds in a rectangular dish of oil; between two metal bars they form parallel lines", cap: "Seeds in oil: the field between two parallel electrodes (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 50.0, y: 32.5, t: "The electrodes", d: "They carry equal charges of opposite signs.", k: ["el"] },
+        { x: 50.0, y: 50.0, t: "The middle", d: "The lines are parallel: the field is uniform here.", k: ["mij"] },
+        { x: 18.6, y: 50.0, t: "The edges", d: "The lines curve here, so the field is no longer uniform.", k: ["mar"] }
       ] },
     { t: "sim", nume: "campE" },
     { t: "p", h: `<b>The uniform field.</b> Between two parallel plates carrying equal charges of opposite sign, far from their edges, the field has the same strength and direction at every point. Such a field is called <span class="gl" data-d="A field in which the field strength vector is the same at every point.">uniform</span>; its lines are equally spaced parallel straight lines.` },
+    { t: "fig", id: "foto-placi", foto: "img/t42-placi.webp", alt: "Two parallel metal plates on transparent stands; equal arrows are drawn between them from the positive to the negative one", cap: "The uniform field between two charged plates (the vectors are drawn over the image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 35.0, y: 15.9, t: "The positive plate", d: "The field lines start from it.", k: ["st"] },
+        { x: 64.7, y: 15.9, t: "The negative plate", d: "The field lines end on it. Its charge equals that of the positive plate in magnitude.", k: ["dr"] },
+        { x: 50.0, y: 43.7, t: "The uniform field", d: "Vector E has the same length and direction at all points between the plates.", k: ["om"] },
+        { x: 50.0, y: 71.4, t: "The edges", d: "Outside the plates and near their edges the field gets weaker and the lines curve.", k: ["mg"] }
+      ] },
     { t: "p", h: `<b>The analogy with the gravitational field.</b> <table class="tab"><tr><th></th><th>Gravitational field</th><th>Electrostatic field</th></tr><tr><td>Source</td><td>mass ${q("M")}</td><td>charge ${q("Q")}</td></tr><tr><td>Field strength</td><td>Γ = F/m</td><td>E = F/q₀</td></tr><tr><td>Point body</td><td>Γ = γM/r²</td><td>E = k|Q|/r²</td></tr><tr><td>Interaction</td><td>attraction only</td><td>attraction and repulsion</td></tr></table>` },
+    { t: "fig", id: "foto-filtru", foto: "img/t42-filtru.webp", alt: "A factory with two chimneys: black smoke comes out of the left one, almost nothing out of the right one", cap: "An electric field cleans smoke: the electrostatic filter (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 35.7, y: 18.5, t: "Without a filter", d: "The smoke carries soot and dust into the air.", k: ["fara"] },
+        { x: 63.2, y: 55.6, t: "With a filter", d: "An electrostatic filter holds back over 99&nbsp;% of the dust particles.", k: ["cu"] },
+        { x: 49.1, y: 84.7, t: "How it works", d: "In the filter a strong field charges the dust particles and then attracts them to metal plates. From there the dust is shaken off and collected.", k: ["fi"] }
+      ] },
     { t: "exemplu", enunt: "Two point charges of +7.2&nbsp;nC and −5&nbsp;nC are in air 8&nbsp;cm apart. At which point of the line joining them is the field strength zero?",
       seDa: [`${q("q1")} = +7.2&nbsp;nC`, `${q("q2")} = −5&nbsp;nC`, "AB = 8&nbsp;cm"], si: ["AB = 0.08&nbsp;m"],
       pasi: ["Between the charges the fields point the same way (from + to −), so they cannot cancel. They cancel outside the segment, closer to the charge of smaller magnitude, that is, beyond the −5&nbsp;nC charge.",

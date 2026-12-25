@@ -128,31 +128,70 @@ T["4-2"] = {
   intro: "Două sarcini se atrag sau se resping fără să se atingă, chiar și în vid. Afli prin ce se transmite această interacțiune, cum caracterizăm câmpul electrostatic într-un punct și cum îl reprezentăm cu linii de câmp.",
   invata: [
     { t: "p", h: `Interacțiunea sarcinilor se transmite prin <span class="gl" data-d="Formă a materiei prin care interacționează sarcinile electrice aflate în repaus.">câmpul electrostatic</span>. Orice sarcină electrică creează în jurul ei un câmp electric, iar acest câmp acționează asupra oricărei alte sarcini aduse în el. Câmpul sarcinilor aflate în repaus nu se schimbă în timp și se numește <b>electrostatic</b>.` },
+    { t: "fig", id: "foto-generator", foto: "img/t42-generator.webp", alt: "O sferă metalică mare din care sar scântei violete spre o bilă metalică mai mică", cap: "Generatorul Van de Graaff creează un câmp electric foarte puternic (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 29.8, y: 19.8, t: "Sfera mare", d: "Adună pe suprafața ei o sarcină mare. În jurul sferei apare un câmp electric intens.", k: ["sf"] },
+        { x: 34.7, y: 63.5, t: "Banda", d: "Se mișcă fără oprire și duce sarcini electrice în sus, spre sferă.", k: ["cur"] },
+        { x: 53.6, y: 22.5, t: "Scânteia", d: "Apare acolo unde câmpul ajunge la circa 3 milioane de volți pe metru și aerul devine conductor.", k: ["sc"] },
+        { x: 65.6, y: 43.7, t: "Bila mică", d: "Este legată la pământ. Prin ea sarcina se scurge în pământ.", k: ["bi"] }
+      ] },
     { t: "p", h: `Ca să cercetăm câmpul, aducem în punctul ales o <b>sarcină de probă</b> ${q("q0")}: o sarcină pozitivă atât de mică, încât nu schimbă câmpul studiat. Experiența arată că forța care acționează asupra ei este proporțională cu ${q("q0")}. Raportul lor nu depinde de sarcina de probă, ci doar de câmp și de punctul ales.` },
     { t: "def", titlu: "Intensitatea câmpului electrostatic", h: `<p><b>Intensitatea câmpului</b> ${q("E")} într-un punct este mărimea fizică vectorială egală cu raportul dintre forța care acționează asupra sarcinii de probă pozitive aflate în acel punct și această sarcină.</p><p>Vectorul ${q("E")} are direcția și sensul forței care acționează asupra sarcinii <b>pozitive</b>. Unitatea în SI: N/C, egală cu V/m.</p>` },
     { t: "fbox", titlu: "intensității câmpului", f: `${q("E")} = ${fr(q("F"), q("q0"))}`, q: ["E", "F", "q0"], forme: { F: `${q("F")} = ${q("q0")} · ${q("E")}` }, nota: "Asupra unei sarcini negative forța este orientată în sens opus vectorului E." },
     { t: "fbox", titlu: "câmpului sarcinii punctiforme", f: `${q("E")} = ${q("kc")} · ${fr(`|${q("Q")}|`, `${q("epsr")} · ${q("r")}<sup>2</sup>`)}`, q: ["E", "kc", "Q", "epsr", "r"], forme: { r: `${q("r")} = ${rad(fr(`${q("kc")}|${q("Q")}|`, `${q("epsr")}${q("E")}`))}` } },
-    { t: "fig", id: "intensitate", cap: "Orientarea vectorului intensității câmpului.",
+    { t: "fig", id: "foto-intensitate", foto: "img/t41-fond.webp", alt: "Vectorul E este orientat de la sarcina pozitivă și spre sarcina negativă", cap: "Orientarea vectorului intensității câmpului. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 16, y: 52, t: "Sarcina pozitivă", d: "Creează un câmp ale cărui vectori E sunt orientați de la ea.", k: ["poz"] },
-        { x: 33.8, y: 44, t: "Punctul A", d: "Aici am aduce sarcina de probă pozitivă; ea ar fi respinsă de +Q, deci E este orientat de la sarcină.", k: ["a", "ea"] },
-        { x: 91, y: 52, t: "Sarcina negativă", d: "Creează un câmp ale cărui vectori E sunt orientați spre ea: sarcina de probă pozitivă este atrasă.", k: ["neg", "b"] }
+        { x: 8.2, y: 35.7, t: "Sarcina pozitivă", d: "Creează un câmp ale cărui vectori E sunt orientați de la ea.", k: ["poz"] },
+        { x: 27.5, y: 58.2, t: "Punctul A", d: "Aici am aduce sarcina de probă pozitivă; ea ar fi respinsă de +Q, deci E este orientat de la sarcină.", k: ["a", "ea"] },
+        { x: 91.8, y: 35.7, t: "Sarcina negativă", d: "Creează un câmp ale cărui vectori E sunt orientați spre ea: sarcina de probă pozitivă este atrasă.", k: ["neg", "b"] }
       ] },
     { t: "stop", q: "Distanța de la o sarcină punctiformă până la un punct s-a mărit de 2 ori. Cum s-a schimbat intensitatea câmpului în acel punct?",
       opt: ["A scăzut de 2 ori", "A scăzut de 4 ori", "A crescut de 4 ori", "Nu s-a schimbat"], c: 1,
       ex: "E = k|Q|/(εr r²): intensitatea este invers proporțională cu pătratul distanței.", indiciu: "În formulă distanța este la pătrat, la numitor." },
+    { t: "fig", id: "foto-panglici", foto: "img/t42-panglici.webp", alt: "O sferă metalică pe un suport, cu multe panglici de hârtie întinse în toate direcțiile", cap: "Panglicile de hârtie se așază de-a lungul liniilor de câmp (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 58.8, y: 22.5, t: "Panglicile", d: "Au primit sarcini de același semn, se resping și se îndepărtează una de alta. Ele arată direcția câmpului în jurul sferei.", k: ["pa"] },
+        { x: 50.1, y: 39.7, t: "Sfera", d: "Este electrizată. Câmpul ei este orientat pe direcția razelor, ca al unei sarcini punctiforme.", k: ["sf"] },
+        { x: 50.0, y: 68.8, t: "Suportul", d: "Este izolator și nu lasă sarcina să se scurgă în masă.", k: ["su"] }
+      ] },
     { t: "def", titlu: "Principiul suprapunerii câmpurilor", h: `<p>Intensitatea câmpului creat de mai multe sarcini într-un punct este egală cu <b>suma vectorială</b> a intensităților câmpurilor create de fiecare sarcină în acel punct: ${q("E")} = ${sb("E", "1")} + ${sb("E", "2")} + … + ${sb("E", "n")}.</p>` },
     { t: "p", h: `Câmpul se reprezintă prin <b>linii de câmp</b>: curbe la care vectorul ${q("E")} este tangent în fiecare punct. Liniile pornesc de la sarcinile pozitive și se termină pe cele negative (sau la infinit), nu se intersectează, iar acolo unde sunt mai dese câmpul este mai intens.` },
-    { t: "fig", id: "campE", cap: "Liniile câmpului electrostatic pentru câteva distribuții de sarcini.",
+    { t: "ist", img: "img/savant-faraday.webp", sursa: "Fotografie din secolul al XIX-lea", titlu: "Michael Faraday (1791–1867)", h: "Fizician și chimist englez. Fiu de fierar, a învățat singur din cărțile pe care le lega în atelier. A introdus noțiunile de câmp și de linii de câmp, a descoperit inducția electromagnetică și legile electrolizei. Unitatea capacității electrice, <b>faradul</b>, îi poartă numele." },
+    { t: "fig", id: "foto-campE", foto: "img/t41-fond.webp", alt: "Liniile de câmp ale unei sarcini pozitive, ale unei sarcini negative, ale unei perechi de sarcini opuse și dintre două plăci", cap: "Liniile câmpului electrostatic pentru câteva distribuții de sarcini. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 15.3, y: 50, t: "O sarcină pozitivă", d: "Liniile sunt radiale și pleacă de la sarcină.", k: ["p"] },
-        { x: 38.9, y: 50, t: "O sarcină negativă", d: "Liniile sunt radiale și intră în sarcină.", k: ["n"] },
-        { x: 62.5, y: 50, t: "Două sarcini de semne opuse", d: "Liniile pleacă de la sarcina pozitivă și se termină pe cea negativă.", k: ["d"] },
-        { x: 88.9, y: 50, t: "Două plăci încărcate opus", d: "Între ele liniile sunt paralele și la distanțe egale: câmpul este omogen, E are aceeași valoare și același sens în toate punctele.", k: ["pl"] }
+        { x: 44.6, y: 9.3, t: "O sarcină pozitivă", d: "Liniile sunt radiale și pleacă de la sarcină.", k: ["p"] },
+        { x: 95.2, y: 9.3, t: "O sarcină negativă", d: "Liniile sunt radiale și intră în sarcină.", k: ["n"] },
+        { x: 44.6, y: 56.9, t: "Două sarcini de semne opuse", d: "Liniile pleacă de la sarcina pozitivă și se termină pe cea negativă.", k: ["d"] },
+        { x: 96.0, y: 58.2, t: "Două plăci încărcate opus", d: "Între ele liniile sunt paralele și la distanțe egale: câmpul este omogen, E are aceeași valoare și același sens în toate punctele.", k: ["pl"] }
+      ] },
+    { t: "fig", id: "foto-seminte", foto: "img/t42-seminte.webp", alt: "Semințe mici într-un vas rotund cu ulei, așezate în linii drepte în jurul unui electrod metalic", cap: "Semințe în ulei: spectrul câmpului unei sarcini (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 50.0, y: 49.9, t: "Electrodul", d: "Este legat la o sursă de tensiune înaltă și are rolul unei sarcini punctiforme.", k: ["el"] },
+        { x: 63.2, y: 39.7, t: "Semințele", d: "În câmp, capetele lor se încarcă cu sarcini opuse. De aceea fiecare sămânță se rotește de-a lungul liniei de câmp.", k: ["sem"] },
+        { x: 35.0, y: 74.1, t: "Uleiul", d: "Este izolator. În el semințele se pot roti ușor.", k: ["ul"] }
+      ] },
+    { t: "fig", id: "foto-semintePl", foto: "img/t42-semintePl.webp", alt: "Semințe într-un vas dreptunghiular cu ulei; între două bare metalice ele stau în linii paralele", cap: "Semințe în ulei: câmpul dintre doi electrozi paraleli (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 50.0, y: 32.5, t: "Electrozii", d: "Sunt încărcați cu sarcini egale și de semne opuse.", k: ["el"] },
+        { x: 50.0, y: 50.0, t: "Mijlocul", d: "Liniile sunt paralele: aici câmpul este omogen.", k: ["mij"] },
+        { x: 18.6, y: 50.0, t: "Marginile", d: "Aici liniile se curbează, deci câmpul nu mai este omogen.", k: ["mar"] }
       ] },
     { t: "sim", nume: "campE" },
     { t: "p", h: `<b>Câmpul omogen.</b> Între două plăci paralele, încărcate cu sarcini egale și de semne opuse, departe de marginile lor, câmpul are aceeași intensitate și același sens în toate punctele. Un astfel de câmp se numește <span class="gl" data-d="Câmp în care vectorul intensității este același în toate punctele.">omogen</span>; liniile lui sunt drepte paralele, aflate la distanțe egale.` },
+    { t: "fig", id: "foto-placi", foto: "img/t42-placi.webp", alt: "Două plăci metalice paralele pe suporturi transparente; între ele sunt desenate săgeți egale, de la placa pozitivă la cea negativă", cap: "Câmpul omogen dintre două plăci încărcate (vectorii sunt desenați peste imagine). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 35.0, y: 15.9, t: "Placa pozitivă", d: "De la ea pornesc liniile de câmp.", k: ["st"] },
+        { x: 64.7, y: 15.9, t: "Placa negativă", d: "Pe ea se termină liniile de câmp. Sarcina ei este egală în modul cu a plăcii pozitive.", k: ["dr"] },
+        { x: 50.0, y: 43.7, t: "Câmpul omogen", d: "Vectorul E are aceeași lungime și același sens în toate punctele dintre plăci.", k: ["om"] },
+        { x: 50.0, y: 71.4, t: "Marginile", d: "În afara plăcilor și lângă marginile lor câmpul slăbește, iar liniile se curbează.", k: ["mg"] }
+      ] },
     { t: "p", h: `<b>Analogia cu câmpul gravitațional.</b> <table class="tab"><tr><th></th><th>Câmpul gravitațional</th><th>Câmpul electrostatic</th></tr><tr><td>Sursa</td><td>masa ${q("M")}</td><td>sarcina ${q("Q")}</td></tr><tr><td>Intensitatea</td><td>Γ = F/m</td><td>E = F/q₀</td></tr><tr><td>Corp punctiform</td><td>Γ = γM/r²</td><td>E = k|Q|/r²</td></tr><tr><td>Interacțiunea</td><td>doar atracție</td><td>atracție și respingere</td></tr></table>` },
+    { t: "fig", id: "foto-filtru", foto: "img/t42-filtru.webp", alt: "O uzină cu două coșuri: din stânga iese fum negru, din dreapta aproape nimic", cap: "Câmpul electric curăță fumul: filtrul electrostatic (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 35.7, y: 18.5, t: "Fără filtru", d: "Fumul duce în aer funingine și praf.", k: ["fara"] },
+        { x: 63.2, y: 55.6, t: "Cu filtru", d: "Filtrul electrostatic reține peste 99&nbsp;% din particulele de praf.", k: ["cu"] },
+        { x: 49.1, y: 84.7, t: "Cum funcționează", d: "În filtru, un câmp puternic încarcă particulele de praf, apoi le atrage pe plăci metalice. De acolo praful este scuturat și adunat.", k: ["fi"] }
+      ] },
     { t: "exemplu", enunt: "Două sarcini punctiforme, de +7,2&nbsp;nC și −5&nbsp;nC, se află în aer la 8&nbsp;cm una de alta. În ce punct al dreptei care le unește intensitatea câmpului este nulă?",
       seDa: [`${q("q1")} = +7,2&nbsp;nC`, `${q("q2")} = −5&nbsp;nC`, "AB = 8&nbsp;cm"], si: ["AB = 0,08&nbsp;m"],
       pasi: ["Între sarcini câmpurile au același sens (de la + spre −), deci nu se pot anula. Ele se anulează în afara segmentului, mai aproape de sarcina cu modulul mai mic, adică dincolo de sarcina −5&nbsp;nC.",

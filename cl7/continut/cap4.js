@@ -28,7 +28,7 @@ T["4-1"] = {
     { t: "fbox", titlu: "lucrului mecanic", f: `${L} = ${F} · ${d}`, q: ["L", "F", "d"],
       forme: { F: `${F} = ${fr(L, d)}`, d: `${d} = ${fr(L, F)}` }, nota: "Formula se aplică atunci când forța este constantă și corpul se mișcă pe direcția și în sensul forței." },
     { t: "def", titlu: "Unitatea lucrului mecanic", h: `<p>Unitatea lucrului mecanic în SI este <b>joule-ul</b> (J): [${L}] = [${F}] · [${d}] = N · m = J.</p><p><b>1&nbsp;J</b> este lucrul mecanic efectuat de o forță de 1&nbsp;N care deplasează un corp pe o distanță de 1&nbsp;m, pe direcția și în sensul forței.</p><p>Multiplii folosiți des: 1&nbsp;kJ = 1000&nbsp;J (kilojoule), 1&nbsp;MJ = 1&nbsp;000&nbsp;000&nbsp;J (megajoule).</p>` },
-    { t: "ist", titlu: "James Prescott Joule (1818–1889)", h: "Fizician englez, elev al chimistului John Dalton. A arătat prin experimente că din lucru mecanic se poate obține căldură și a contribuit la descoperirea legii conservării energiei. A studiat și căldura degajată de curentul electric într-un conductor. Unitatea lucrului mecanic și a energiei poartă numele lui." },
+    { t: "ist", img: "img/savant-joule.webp", sursa: "John Collier, 1882", titlu: "James Prescott Joule (1818–1889)", h: "Fizician englez, elev al chimistului John Dalton. A arătat prin experimente că din lucru mecanic se poate obține căldură și a contribuit la descoperirea legii conservării energiei. A studiat și căldura degajată de curentul electric într-un conductor. Unitatea lucrului mecanic și a energiei poartă numele lui." },
     { t: "stop", q: "O forță de 25&nbsp;N deplasează un corp pe 4&nbsp;m, în sensul ei. Ce lucru mecanic efectuează forța?",
       opt: ["6,25&nbsp;J", "29&nbsp;J", "100&nbsp;J", "21&nbsp;J"], c: 2,
       ex: "L = F · d = 25&nbsp;N × 4&nbsp;m = 100&nbsp;J.",
@@ -36,8 +36,8 @@ T["4-1"] = {
     { t: "p", h: "O forță nu efectuează întotdeauna lucru mecanic. Dacă corpul nu se deplasează, lucrul este nul: omul care ține nemișcat un sac în spinare obosește, dar nu efectuează lucru mecanic. Lucrul depinde și de orientarea forței față de mișcare." },
     { t: "fig", id: "foto-sac", foto: "img/t41-sac.webp", alt: "Omul ține sacul nemișcat: obosește, dar nu efectuează lucru mecanic.", cap: "Omul ține sacul nemișcat: obosește, dar nu efectuează lucru mecanic. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 67, y: 8, t: "Forța omului", d: "Omul susține sacul cu o forță orientată în sus, egală ca valoare cu greutatea sacului.", k: ["f"] },
-        { x: 38, y: 24, t: "Greutatea sacului", d: "Este orientată vertical în jos.", k: ["g"] },
+        { x: 89, y: 27, t: "Forța omului", d: "Sacul, desenat separat. Umerii și mâinile omului îl susțin cu o forță orientată în sus, egală ca valoare cu greutatea lui.", k: ["f"] },
+        { x: 89, y: 64, t: "Greutatea sacului", d: "Pământul atrage sacul vertical în jos. G și F acționează asupra aceluiași corp, pe aceeași verticală, în sensuri opuse și se echilibrează.", k: ["g"] },
         { x: 62, y: 92, t: "Distanța este zero", d: "Sacul nu se deplasează, deci d = 0 și L = F · 0 = 0. Oboseala vine din efortul mușchilor.", k: ["d"] }
       ] },
     { t: "fig", id: "semnLucru", foto: "img/t41-semn.webp", h: 756, cap: "Aceeași mișcare, trei forțe diferite. Treci cu mouse-ul peste numere sau atinge-le.",
@@ -120,17 +120,23 @@ T["4-2"] = {
   intro: "Un muncitor ridică un sac la etajul al treilea în două minute, altul în trei minute. Lucrul efectuat este același, dar primul l-a efectuat mai repede. Afli ce este puterea mecanică, cum se măsoară și de ce mașinile încetinesc la urcuș.",
   invata: [
     { t: "p", h: "La efectuarea unui lucru mecanic contează și timpul. O macara modernă ridică o grindă în câteva secunde, un om ar avea nevoie de ore întregi. Pentru a compara cât de repede se efectuează lucrul, se folosește o mărime fizică nouă, <b>puterea mecanică</b>." },
-    { t: "fig", id: "putere", cap: "Două macarale ridică aceeași ladă la aceeași înălțime. Apasă pe numere.",
+    { t: "fig", id: "putere", foto: "img/t42-macarale.webp", h: 756, cap: "Două macarale ridică aceeași ladă la aceeași înălțime. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 30, y: 14, t: "Prima macara", d: "Ridică lada în 60&nbsp;s. Lucrul este același ca la a doua macara, dar este efectuat mai repede, deci puterea ei este mai mare.", k: ["rapid"] },
-        { x: 72, y: 14, t: "A doua macara", d: "Ridică aceeași ladă la aceeași înălțime în 90&nbsp;s. Lucrul este același, timpul este mai lung, deci puterea este mai mică.", k: ["lent"] },
-        { x: 90, y: 28, t: "Aceeași înălțime", d: "Ambele lăzi sunt ridicate la aceeași înălțime h, deci forța de tracțiune efectuează același lucru mecanic L = G · h.", k: ["h"] }
+        { x: 12.5, y: 23, t: "Prima macara", d: "Ridică lada în 60&nbsp;s. Lucrul este același ca la a doua macara, dar este efectuat mai repede, deci puterea ei este mai mare.", k: ["rapid"] },
+        { x: 68, y: 23, t: "A doua macara", d: "Ridică aceeași ladă la aceeași înălțime în 90&nbsp;s. Lucrul este același, timpul este mai lung, deci puterea este mai mică.", k: ["lent"] },
+        { x: 95.5, y: 82, t: "Aceeași înălțime", d: "Ambele lăzi sunt ridicate la aceeași înălțime h, deci forța de tracțiune efectuează același lucru mecanic L = G · h.", k: ["h"] }
       ] },
     { t: "def", titlu: "Puterea mecanică", h: `<p><b>Puterea mecanică</b> ${Pu} este mărimea fizică egală cu raportul dintre lucrul mecanic și intervalul de timp în care a fost efectuat.</p>` },
     { t: "fbox", titlu: "puterii mecanice", f: `${Pu} = ${fr(L, t)}`, q: ["Pu", "L", "t"],
       forme: { L: `${L} = ${Pu} · ${t}`, t: `${t} = ${fr(L, Pu)}` }, nota: "Cu cât lucrul este efectuat mai repede, cu atât puterea este mai mare." },
     { t: "def", titlu: "Unitatea puterii", h: `<p>Unitatea puterii în SI este <b>watt-ul</b> (W): [${Pu}] = ${fr("[" + L + "]", "[" + t + "]")} = ${fr("J", "s")} = W.</p><p><b>1&nbsp;W</b> este puterea dezvoltată la efectuarea unui lucru de 1&nbsp;J în timp de 1&nbsp;s.</p><p>Multiplii: 1&nbsp;kW = 1000&nbsp;W, 1&nbsp;MW = 1&nbsp;000&nbsp;000&nbsp;W. Pentru motoare se mai folosește <b>calul-putere</b>: 1&nbsp;CP ≈ 736&nbsp;W.</p>` },
-    { t: "ist", titlu: "James Watt (1736–1819)", h: "Inventator scoțian. A perfecționat mașina cu aburi, care a putut fi instalată la fabrici, la pompe, pe vapoare și pe trenuri. Mașinile cu aburi au înlocuit treptat munca manuală. Watt a introdus calul-putere, ca să compare puterea mașinii cu cea a cailor. Unitatea puterii poartă numele lui." },
+    { t: "ist", img: "img/savant-watt.webp", sursa: "Henry Howard, cca 1797", titlu: "James Watt (1736–1819)", h: "Inventator scoțian. A perfecționat mașina cu aburi, care a putut fi instalată la fabrici, la pompe, pe vapoare și pe trenuri. Mașinile cu aburi au înlocuit treptat munca manuală. Watt a introdus calul-putere, ca să compare puterea mașinii cu cea a cailor. Unitatea puterii poartă numele lui." },
+    { t: "fig", id: "foto-abur", foto: "img/t42-abur.webp", alt: "O mașină cu aburi cu balansier, din vremea lui Watt.", cap: "O mașină cu aburi cu balansier, din vremea lui Watt. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 14, y: 60, t: "Cilindrul", d: "Aburul pune în mișcare pistonul din cilindru, deci efectuează lucru mecanic.", k: ["c"] },
+        { x: 51, y: 7, t: "Balansierul", d: "Bârna grea se leagănă și transmite mișcarea pistonului la roată.", k: ["b"] },
+        { x: 93, y: 58, t: "Volantul", d: "Roata grea se rotește și face mișcarea mai uniformă. De la ea primesc mișcare celelalte mașini.", k: ["v"] }
+      ] },
     { t: "stop", q: "O macara ridică o ladă la etajul al șaptelea în 60&nbsp;s, iar alta ridică aceeași ladă la același etaj în 90&nbsp;s. De câte ori puterea primei macarale este mai mare?",
       opt: ["de 1,5 ori", "de 2 ori", "de 30 de ori", "puterile sunt egale"], c: 0,
       ex: "Lucrul este același, deci P<sub>1</sub> : P<sub>2</sub> = t<sub>2</sub> : t<sub>1</sub> = 90&nbsp;s : 60&nbsp;s = 1,5.",
@@ -140,11 +146,23 @@ T["4-2"] = {
     { t: "fbox", titlu: "puterii la mișcarea uniformă", f: `${Pu} = ${F} · ${v}`, q: ["Pu", "F", "v"],
       forme: { F: `${F} = ${fr(Pu, v)}`, v: `${v} = ${fr(Pu, F)}` }, nota: "Viteza se exprimă în metri pe secundă: 36&nbsp;km/h = 10&nbsp;m/s." },
     { t: "p", h: "La aceeași putere a motorului, forța de tracțiune și viteza sunt invers proporționale. Ca să tragă cu o forță mare, motorul trebuie să deplaseze mașina mai încet. De aceea la urcușuri și pe drumuri grele șoferul micșorează viteza." },
+    { t: "fig", id: "foto-urcus", foto: "img/t42-urcus.webp", alt: "La urcuș mașina are nevoie de o forță de tracțiune mai mare.", cap: "La urcuș mașina are nevoie de o forță de tracțiune mai mare. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 83, y: 58, t: "Forța de tracțiune", d: "La urcuș trebuie să fie mai mare decât pe drum orizontal, fiindcă greutatea se opune urcării.", k: ["f"] },
+        { x: 42, y: 34, t: "Viteza", d: "Șoferul o micșorează: la aceeași putere, o viteză mai mică permite o forță mai mare.", k: ["v"] },
+        { x: 10, y: 14, t: "Puterea motorului", d: "P = F · <span class=\"mi\">𝓋</span>. Dacă puterea rămâne aceeași și forța crește de 2 ori, viteza scade de 2 ori.", k: ["p"] }
+      ] },
     { t: "sim", nume: "putere" },
     { t: "exemplu", enunt: "Un elev cu masa de 50&nbsp;kg urcă scările de la parter până la etajul al treilea, la înălțimea de 9&nbsp;m, în 15&nbsp;s. Ce lucru mecanic efectuează și ce putere dezvoltă? (g = 10&nbsp;N/kg)",
       seDa: [`${m} = 50&nbsp;kg`, `${h} = 9&nbsp;m`, `${t} = 15&nbsp;s`, g10], si: ["datele sunt în SI"],
       pasi: [`${G} = ${m} · ${g} = 50&nbsp;kg × 10&nbsp;N/kg = 500&nbsp;N`, `${L} = ${G} · ${h} = 500&nbsp;N × 9&nbsp;m = 4500&nbsp;J`, `${Pu} = ${fr(L, t)} = ${fr("4500&nbsp;J", "15&nbsp;s")} = 300&nbsp;W`],
       r: `${L} = 4,5&nbsp;kJ; ${Pu} = 300&nbsp;W` },
+    { t: "fig", id: "foto-scari", foto: "img/t42-scari.webp", alt: "Elevul care urcă scările efectuează lucru mecanic împotriva greutății.", cap: "Elevul care urcă scările efectuează lucru mecanic împotriva greutății. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 37, y: 49, t: "Greutatea elevului", d: "G = m · g = 50 kg × 10 N/kg = 500 N. Este orientată vertical în jos.", k: ["g"] },
+        { x: 90, y: 66, t: "Înălțimea", d: "Contează doar înălțimea h la care urcă, măsurată vertical, nu lungimea scării. Până la etajul al treilea se adună h = 9 m.", k: ["h"] },
+        { x: 20, y: 18, t: "Puterea", d: "P = L : t = 4500 J : 15 s = 300 W. Dacă ar urca în 30 s, lucrul ar fi același, iar puterea ar fi de două ori mai mică.", k: ["p"] }
+      ] },
     { t: "exemplu", enunt: "Un autoturism se deplasează uniform cu viteza de 72&nbsp;km/h. Forța de tracțiune a motorului este 1500&nbsp;N. Ce putere dezvoltă motorul?",
       seDa: [`${v} = 72&nbsp;km/h`, `${F} = 1500&nbsp;N`], si: [`${v} = ${fr("72 000&nbsp;m", "3600&nbsp;s")} = 20&nbsp;m/s`],
       pasi: [`${Pu} = ${F} · ${v} = 1500&nbsp;N × 20&nbsp;m/s = 30&nbsp;000&nbsp;W`],

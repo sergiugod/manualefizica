@@ -79,7 +79,7 @@ const FOTO = {
   autobuz: "img/s-autobuz.webp", elev: "img/s-elev.webp", tei: "img/s-tei.webp", autoSus: "img/s-auto-sus.webp",
   pieton: "img/s-pieton.webp", bicicleta: "img/s-bicicleta.webp", auto: "img/s-auto.webp", locomotiva: "img/s-locomotiva.webp",
   deformare: "img/s-deformare.webp", lemn: "img/s-lemn.webp", resortSpire: "img/s-resort-spire.webp", resortJos: "img/s-resort-jos.webp",
-  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", cubPin: "img/s-cub-pin.webp", cubStejar: "img/s-cub-stejar.webp", cubGheata: "img/s-cub-gheata.webp", cubCaramida: "img/s-cub-caramida.webp", cubAluminiu: "img/s-cub-aluminiu.webp", cubFier: "img/s-cub-fier.webp", motocicleta: "img/s-motocicleta.webp", cilindru: "img/s-cilindru.webp", munte: "img/s-munte.webp", acvariu: "img/s-acvariu.webp", caramida: "img/s-caramida.webp", nisip: "img/s-nisip.webp", birou: "img/s-birou.webp", creion: "img/s-creion.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
+  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", macarale: "img/t42-macarale.webp", cubPin: "img/s-cub-pin.webp", cubStejar: "img/s-cub-stejar.webp", cubGheata: "img/s-cub-gheata.webp", cubCaramida: "img/s-cub-caramida.webp", cubAluminiu: "img/s-cub-aluminiu.webp", cubFier: "img/s-cub-fier.webp", motocicleta: "img/s-motocicleta.webp", cilindru: "img/s-cilindru.webp", munte: "img/s-munte.webp", acvariu: "img/s-acvariu.webp", caramida: "img/s-caramida.webp", nisip: "img/s-nisip.webp", birou: "img/s-birou.webp", creion: "img/s-creion.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -1090,15 +1090,16 @@ S.lucru = (el) => {
 S.putere = (el) => {
   const C = culori(), box = cutie(el, "Simulare: puterea mecanică");
   indemn(box, "Alege masa și timpul pentru fiecare macara, apoi apasă „Pornește”. Ambele ridică lada la înălțimea de 12 m.");
-  const P = panza(box, 640, 300, "Două macarale ridică lăzi la aceeași înălțime");
+  const P = panza(box, 640, 360, "Două macarale ridică lăzi la aceeași înălțime");
   const ctl = controale(box, `<label>Masa 1 <select data-k="m1"><option value="100">100 kg</option><option value="200" selected>200 kg</option><option value="400">400 kg</option></select></label>
     <label>Timpul 1 <select data-k="t1"><option value="20">20 s</option><option value="40" selected>40 s</option><option value="60">60 s</option></select></label>
     <label>Masa 2 <select data-k="m2"><option value="100">100 kg</option><option value="200" selected>200 kg</option><option value="400">400 kg</option></select></label>
     <label>Timpul 2 <select data-k="t2"><option value="20">20 s</option><option value="40">40 s</option><option value="60" selected>60 s</option></select></label>
     <button class="btn" data-k="p">Pornește</button>`);
   const r = afisaj(box, [["L1", "Lucrul macaralei 1"], ["P1", "Puterea macaralei 1"], ["L2", "Lucrul macaralei 2"], ["P2", "Puterea macaralei 2"]]);
-  const H = 12, Y0 = 262, YS = 62, VIT = 10;   // înălțimea, în m; 10 s din simulare trec într-o secundă
-  const M = [{ m: 200, t: 40, x: 180 }, { m: 200, t: 60, x: 460 }];
+  const H = 12, Y0 = 324, YS = 102.4, VIT = 10;   // înălțimea, în m; 10 s din simulare trec într-o secundă
+  const M = [{ m: 200, t: 40, x: 143.8 }, { m: 200, t: 60, x: 498.6 }];
+  ["macarale", "lada"].forEach(foto);
   let ceas = 0, merge = false;
   const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
   const opreste = () => { merge = false; ceas = 0; };
@@ -1106,22 +1107,23 @@ S.putere = (el) => {
   q("p").onclick = () => { ceas = 0; merge = true; };
   return bucla(P.c, (dt) => {
     if (merge) { ceas += dt * VIT; if (ceas >= Math.max(M[0].t, M[1].t)) { ceas = Math.max(M[0].t, M[1].t); merge = false; } }
-    const x = P.x; x.clearRect(0, 0, 640, 300);
-    podea(x, C, 20, 620, Y0 + 12);
+    const x = P.x, bg = foto("macarale"), ld = foto("lada"); x.clearRect(0, 0, 640, 360);
+    if (bg) x.drawImage(bg, 0, 0, 640, 360);
+    // nivelurile clădirii: o placă la fiecare 4 m
+    for (let n = 0; n <= 3; n++) { const y = Y0 - n * (Y0 - YS) / 3; linie(x, 232, y, 408, y, "rgba(255,255,255,.75)", 1.4, true); textF(x, n * 4 + " m", 320, y - 5, "#fff", "center", "700 13px Inter, sans-serif"); }
     M.forEach((c, i) => {
-      const f = Math.min(1, ceas / c.t), h = f * H, yb = Y0 - f * (Y0 - YS - 40), lat = 26 + c.m / 400 * 22;
-      linie(x, c.x - 70, Y0 + 12, c.x - 70, 30, C.ink, 6); linie(x, c.x - 80, 34, c.x + 60, 34, C.ink, 5);
-      linie(x, c.x, 34, c.x, yb - lat, C.muted, 2);
-      cutieR(x, c.x - lat / 2, yb - lat, lat, lat, 4, i ? "#5aa8ff" : BRUN, null);
-      if (f > 0 && f < 1) sageata(x, c.x, yb - lat, c.x, yb - lat - 40, C.ok, 4);
-      text(x, (i + 1) + ": " + fmt(Math.min(ceas, c.t), 0) + " s", c.x, Y0 + 34, C.ink, "center");
-      text(x, "h = " + fmt(h, 1) + " m", c.x + 30, yb - lat / 2 + 5, C.muted);
+      const f = Math.min(1, ceas / c.t), h = f * H, yb = Y0 - f * (Y0 - YS), w = 46 + c.m / 400 * 26, lat = w * 0.545, yt = yb - lat, yc = Math.max(57, yt - 16);
+      if (f < 0.02) { x.fillStyle = "rgba(20,15,10,.4)"; x.beginPath(); x.ellipse(c.x, Y0 + 1, w / 2 + 4, 3.5, 0, 0, PI2); x.fill(); }
+      linie(x, c.x, 57, c.x, yc, "#15181d", 2.4); linie(x, c.x, yc, c.x - w * 0.4, yt + 2, "#15181d", 2); linie(x, c.x, yc, c.x + w * 0.4, yt + 2, "#15181d", 2);
+      if (ld) x.drawImage(ld, c.x - w / 2, yt, w, lat);
+      if (f > 0 && f < 1) { const xv = c.x + w / 2 + 14; linie(x, xv, yb, xv, yb - 42, "rgba(5,14,40,.6)", 7); sageata(x, xv, yb, xv, yb - 42, "#4ade80", 4.4); textF(x, "𝓋", xv + 14, yb - 22, "#4ade80", "center", "700 18px 'Fiz Viteza', serif"); }
+      textF(x, "h = " + fmt(h, 1) + " m", c.x - w / 2 - 8, yb - lat / 2 + 5, "#fff", "right", "700 13px Inter, sans-serif");
+      textF(x, (i + 1) + ": " + fmt(Math.min(ceas, c.t), 0) + " s", c.x, 350, "#ffd166", "center", "800 17px Inter, sans-serif");
       const L = c.m * 10 * H, Pw = L / c.t;
       r["L" + (i + 1)].textContent = fmt(L / 1000, 0) + " kJ";
       r["P" + (i + 1)].textContent = fmt(Pw, 0) + " W";
-      if (f >= 1) text(x, "Gata", c.x, 22, C.ok, "center");
+      if (f >= 1) textF(x, "P = " + fmt(Pw, 0) + " W", c.x + w / 2 + 10, yb - lat / 2 + 5, "#4ade80", "left", "800 15px Inter, sans-serif");
     });
-    linie(x, 600, YS + 40, 600, Y0, C.muted, 1, true); text(x, "12 m", 606, (YS + 40 + Y0) / 2, C.muted);
   });
 };
 

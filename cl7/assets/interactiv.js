@@ -643,18 +643,20 @@ F.semnLucru = () => { const rand = (y, k, cul, t) => `<rect class="inel" x="560"
 /* 4.1 Lucrul forței de greutate la urcare și la coborâre */
 F.lucruG = () => peste("flg", `<g data-k="urca">${sg("flg", "M430 350 V 205", "c5")}${et(456, 250, VM, "start")}${sg("flg", "M320 493 V 690", "cV")}<circle cx="320" cy="493" r="7" fill="#fff"/>${et(344, 680, "G", "start")}${et(170, 90, "L = −G · h")}<rect class="inel" x="132" y="374" width="402" height="238" rx="8"/></g>
   <g data-k="coboara">${sg("flg", "M1150 590 V 735", "c5")}${et(1176, 700, VM, "start")}${sg("flg", "M1025 493 V 690", "cV")}<circle cx="1025" cy="493" r="7" fill="#fff"/>${et(1000, 680, "G", "end")}${et(1175, 90, "L = G · h")}<rect class="inel" x="810" y="374" width="402" height="238" rx="8"/></g>`);
-F["foto-sac"] = () => peste("fsc", `<g data-k="f">${sg("fsc", "M770 150 V 30", "")}<circle cx="770" cy="150" r="7" fill="#fff"/>${et(796, 70, "F", "start")}</g><g data-k="g">${sg("fsc", "M585 110 V 230", "cV")}<circle cx="585" cy="110" r="7" fill="#fff"/>${et(560, 236, "G", "end")}</g><g data-k="d">${et(1010, 620, "d = 0")}${et(1010, 676, "L = 0")}<ellipse class="inel" cx="668" cy="700" rx="125" ry="48"/></g>`);
+F["foto-sac"] = () => peste("fsc", `<path d="M836 110 Q 868 110 890 180" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/><rect x="884" y="96" width="432" height="446" rx="26" fill="#0d1a33" fill-opacity=".62" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/>
+  <image href="img/s-sacul.webp" x="935" y="238" width="330" height="161"/><path d="M1100 122 V 520" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="5 7"/>
+  <g data-k="f">${sg("fsc", "M1100 318 V 168", "")}${et(1076, 190, "F", "end")}</g><g data-k="g">${sg("fsc", "M1100 318 V 468", "cV")}${et(1076, 474, "G", "end")}</g><circle cx="1100" cy="318" r="9" fill="#fff" stroke="#0d1a33" stroke-width="3"/>
+  <g data-k="d">${et(1100, 622, "d = 0")}${et(1100, 680, "L = F · d = 0")}<ellipse class="inel" cx="668" cy="700" rx="125" ry="48"/></g>`);
 F["foto-elastic"] = () => peste("fel", `<g data-k="f">${sg("fel", "M745 306 L 905 277", "c5")}<circle cx="745" cy="306" r="7" fill="#fff"/>${et(830, 344, "F")}</g><g data-k="r">${sg("fel", "M330 608 L 175 634", "cV")}<circle cx="330" cy="608" r="7" fill="#fff"/>${et(240, 680, ind("F", "f"))}</g><g data-k="d">${sg("fel", "M620 672 L 1010 602", "c6")}${et(830, 690, "d")}</g>`);
-/* 4.2 Același lucru, timpi diferiți */
-F.putere = () => {
-  const mac = (x, k, t, rap) => `<g data-k="${k}"><rect class="fl-c" x="${x - 70}" y="262" width="140" height="14" rx="3"/><line class="st1" style="stroke-width:6" x1="${x - 50}" y1="262" x2="${x - 50}" y2="40"/><line class="st1" style="stroke-width:5" x1="${x - 60}" y1="44" x2="${x + 40}" y2="44"/>
-    <line class="st2" x1="${x + 30}" y1="44" x2="${x + 30}" y2="88"/><rect class="fl-y" x="${x + 8}" y="88" width="44" height="36" rx="3"/>${fv("pu", "r", x + 30, 88, x + 30, 60)}
-    <rect class="fl-y ghost" x="${x + 8}" y="226" width="44" height="36" rx="3"/><path class="arc" d="M${x + 30} 222 V128"/>
-    <text class="tx" x="${x}" y="296" text-anchor="middle">${t}</text>${rap ? `<text class="tx sm" x="${x + 64}" y="110">mai repede</text>` : ""}</g>`;
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Două macarale ridică aceeași ladă la aceeași înălțime în timpi diferiți">${def("pu")}
-  ${mac(200, "rapid", "t₁ = 60 s", true)}${mac(500, "lent", "t₂ = 90 s", false)}
-  <g data-k="h">${cotaV(650, 106, 262, "h")}</g></svg>`;
-};
+/* 4.2 Același lucru, timpi diferiți: lada urcă de la sol până la nivelul celei de-a treia plăci */
+F.putere = () => { const sec = LB("s", "с", "s"), mac = (x, k, i, t) => `<g data-k="${k}"><image href="img/s-lada.webp" x="${x - 66}" y="608" width="132" height="72" opacity=".42"/><path d="M${x} 122 L ${x - 52} 146 M${x} 122 L ${x + 52} 146" stroke="#20242b" stroke-width="4"/><image href="img/s-lada.webp" x="${x - 66}" y="143" width="132" height="72"/>
+    ${sg("fpu", `M${x} 600 V 236`, "c5")}${et(x + 24, 430, `t<tspan dy="8" font-size="70%">${i}</tspan><tspan dy="-8"> = ${t} ${sec}</tspan>`, "start")}<rect class="inel" x="${x - 78}" y="130" width="156" height="96" rx="10"/></g>`;
+  return peste("fpu", `${mac(302, "rapid", 1, 60)}${mac(1047, "lent", 2, 90)}<g data-k="h"><path d="M1120 215 H 1300 M1120 680 H 1300" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/>${sg("fpu", "M1250 217 V 678", "c6", "2")}${et(1232, 540, "h", "end")}</g>
+  ${et(672, 330, `L<tspan dy="8" font-size="70%">1</tspan><tspan dy="-8"> = L</tspan><tspan dy="8" font-size="70%">2</tspan>`)}${et(672, 392, `P<tspan dy="8" font-size="70%">1</tspan><tspan dy="-8"> &gt; P</tspan><tspan dy="8" font-size="70%">2</tspan>`)}`); };
+F["foto-abur"] = () => peste("fab", `<g data-k="c"><rect class="inel" x="250" y="345" width="126" height="228" rx="16"/></g><g data-k="b"><path class="inel" d="M298 50 L 1006 172 L 998 236 L 296 104 Z" style="stroke-linejoin:round"/></g><g data-k="v"><circle class="inel" cx="969" cy="590" r="252"/></g>`);
+F["foto-urcus"] = () => peste("fur", `<g data-k="f">${sg("fur", "M862 496 L 1060 455", "c5")}<circle cx="862" cy="496" r="7" fill="#fff"/>${et(1000, 520, ind("F", "t"))}</g><g data-k="v">${sg("fur", "M600 318 L 790 279", "")}${et(690, 268, VM)}</g><g data-k="p">${et(330, 118, `P = F · ${VM}`)}<rect class="inel" x="190" y="66" width="280" height="76" rx="14"/></g>`);
+F["foto-scari"] = () => { const j = LB("J", "Дж", "J"), w = LB("W", "Вт", "W"), n = niu(); return peste("fsr", `<g data-k="g">${sg("fsr", "M590 360 V 560", "cV")}<circle cx="590" cy="360" r="7" fill="#fff"/>${et(566, 562, `G = 500 ${n}`, "end")}</g>
+  <g data-k="h"><path d="M900 312 H 1240 M420 702 H 1240" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/>${sg("fsr", "M1150 314 V 700", "c5", "2")}${et(1130, 470, "h", "end")}</g><g data-k="p">${et(24, 262, `L = 4500 ${j}`, "start")}${et(24, 322, `P = 300 ${w}`, "start")}<rect class="inel" x="12" y="212" width="290" height="132" rx="14"/></g>`); };
 
 /* 4.3 Energia cinetică: bilele lovesc bara, care se deplasează */
 F.cinetica = () => {

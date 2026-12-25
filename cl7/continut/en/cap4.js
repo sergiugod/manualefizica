@@ -28,7 +28,7 @@ T["4-1"] = {
     { t: "fbox", titlu: "of mechanical work", f: `${L} = ${F} · ${d}`, q: ["L", "F", "d"],
       forme: { F: `${F} = ${fr(L, d)}`, d: `${d} = ${fr(L, F)}` }, nota: "The formula applies when the force is constant and the body moves in the direction of the force." },
     { t: "def", titlu: "Unit of mechanical work", h: `<p>The SI unit of mechanical work is the <b>joule</b> (J): [${L}] = [${F}] · [${d}] = N · m = J.</p><p><b>1&nbsp;J</b> is the work done by a force of 1&nbsp;N that moves a body over a distance of 1&nbsp;m in the direction of the force.</p><p>Common multiples: 1&nbsp;kJ = 1000&nbsp;J (kilojoule), 1&nbsp;MJ = 1&nbsp;000&nbsp;000&nbsp;J (megajoule).</p>` },
-    { t: "ist", titlu: "James Prescott Joule (1818–1889)", h: "English physicist, a student of the chemist John Dalton. He showed by experiments that heat can be obtained from mechanical work and contributed to the discovery of the law of conservation of energy. He also studied the heat released by an electric current in a conductor. The unit of work and energy is named after him." },
+    { t: "ist", img: "img/savant-joule.webp", sursa: "John Collier, 1882", titlu: "James Prescott Joule (1818–1889)", h: "English physicist, a student of the chemist John Dalton. He showed by experiments that heat can be obtained from mechanical work and contributed to the discovery of the law of conservation of energy. He also studied the heat released by an electric current in a conductor. The unit of work and energy is named after him." },
     { t: "stop", q: "A force of 25&nbsp;N moves a body 4&nbsp;m in its own direction. How much work does the force do?",
       opt: ["6.25&nbsp;J", "29&nbsp;J", "100&nbsp;J", "21&nbsp;J"], c: 2,
       ex: "L = F · d = 25&nbsp;N × 4&nbsp;m = 100&nbsp;J.",
@@ -36,8 +36,8 @@ T["4-1"] = {
     { t: "p", h: "A force does not always do mechanical work. If the body does not move, the work is zero: a person holding a sack motionless on their back gets tired but does no mechanical work. The work also depends on the direction of the force relative to the motion." },
     { t: "fig", id: "foto-sac", foto: "img/t41-sac.webp", alt: "The man holds the sack still: he gets tired but does no mechanical work.", cap: "The man holds the sack still: he gets tired but does no mechanical work. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 67, y: 8, t: "The man's force", d: "The man supports the sack with an upward force equal in value to the force of gravity on the sack.", k: ["f"] },
-        { x: 38, y: 24, t: "The force of gravity on the sack", d: "It points vertically down.", k: ["g"] },
+        { x: 89, y: 27, t: "The man's force", d: "The sack is drawn separately. The man's shoulders and hands support it with an upward force equal in value to the force of gravity on it.", k: ["f"] },
+        { x: 89, y: 64, t: "The force of gravity on the sack", d: "The Earth pulls the sack vertically down. G and F act on the same body along the same vertical line, in opposite directions, and balance each other.", k: ["g"] },
         { x: 62, y: 92, t: "The distance is zero", d: "The sack does not move, so d = 0 and L = F · 0 = 0. The tiredness comes from the effort of the muscles.", k: ["d"] }
       ] },
     { t: "fig", id: "semnLucru", foto: "img/t41-semn.webp", h: 756, cap: "The same motion, three different forces. Move the mouse over the numbers or tap them.",
@@ -120,17 +120,23 @@ T["4-2"] = {
   intro: "One worker carries a sack up to the third floor in two minutes, another in three. The work is the same, but the first one did it faster. You will learn what mechanical power is, how it is measured and why cars slow down going uphill.",
   invata: [
     { t: "p", h: "When doing mechanical work, time matters too. A modern crane lifts a beam in a few seconds, while a person would need whole hours. To compare how fast work is done, we use a new physical quantity, <b>mechanical power</b>." },
-    { t: "fig", id: "putere", cap: "Two cranes lift the same crate to the same height. Tap the numbers.",
+    { t: "fig", id: "putere", foto: "img/t42-macarale.webp", h: 756, cap: "Two cranes lift the same crate to the same height. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 30, y: 14, t: "The first crane", d: "It lifts the crate in 60&nbsp;s. The work is the same as for the second crane, but it is done faster, so its power is greater.", k: ["rapid"] },
-        { x: 72, y: 14, t: "The second crane", d: "It lifts the same crate to the same height in 90&nbsp;s. The work is the same, the time is longer, so the power is smaller.", k: ["lent"] },
-        { x: 90, y: 28, t: "The same height", d: "Both crates are lifted to the same height h, so the traction force does the same mechanical work L = G · h.", k: ["h"] }
+        { x: 12.5, y: 23, t: "The first crane", d: "It lifts the crate in 60&nbsp;s. The work is the same as for the second crane, but it is done faster, so its power is greater.", k: ["rapid"] },
+        { x: 68, y: 23, t: "The second crane", d: "It lifts the same crate to the same height in 90&nbsp;s. The work is the same, the time is longer, so the power is smaller.", k: ["lent"] },
+        { x: 95.5, y: 82, t: "The same height", d: "Both crates are lifted to the same height h, so the traction force does the same mechanical work L = G · h.", k: ["h"] }
       ] },
     { t: "def", titlu: "Mechanical power", h: `<p><b>Mechanical power</b> ${Pu} is the physical quantity equal to the ratio of the mechanical work to the time interval in which it was done.</p>` },
     { t: "fbox", titlu: "of mechanical power", f: `${Pu} = ${fr(L, t)}`, q: ["Pu", "L", "t"],
       forme: { L: `${L} = ${Pu} · ${t}`, t: `${t} = ${fr(L, Pu)}` }, nota: "The faster the work is done, the greater the power." },
     { t: "def", titlu: "Unit of power", h: `<p>The SI unit of power is the <b>watt</b> (W): [${Pu}] = ${fr("[" + L + "]", "[" + t + "]")} = ${fr("J", "s")} = W.</p><p><b>1&nbsp;W</b> is the power developed when 1&nbsp;J of work is done in 1&nbsp;s.</p><p>Multiples: 1&nbsp;kW = 1000&nbsp;W, 1&nbsp;MW = 1&nbsp;000&nbsp;000&nbsp;W. For engines the <b>metric horsepower</b> is also used: 1&nbsp;hp ≈ 736&nbsp;W.</p>` },
-    { t: "ist", titlu: "James Watt (1736–1819)", h: "Scottish inventor. He improved the steam engine, which could then be installed in factories, pumps, steamships and trains. Steam engines gradually replaced manual labour. Watt introduced the horsepower to compare the power of the engine with that of horses. The unit of power is named after him." },
+    { t: "ist", img: "img/savant-watt.webp", sursa: "Henry Howard, c. 1797", titlu: "James Watt (1736–1819)", h: "Scottish inventor. He improved the steam engine, which could then be installed in factories, pumps, steamships and trains. Steam engines gradually replaced manual labour. Watt introduced the horsepower to compare the power of the engine with that of horses. The unit of power is named after him." },
+    { t: "fig", id: "foto-abur", foto: "img/t42-abur.webp", alt: "A beam steam engine from Watt's time.", cap: "A beam steam engine from Watt's time. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 14, y: 60, t: "The cylinder", d: "Steam sets the piston in the cylinder in motion, so it does mechanical work.", k: ["c"] },
+        { x: 51, y: 7, t: "The beam", d: "The heavy beam rocks and passes the motion of the piston to the wheel.", k: ["b"] },
+        { x: 93, y: 58, t: "The flywheel", d: "The heavy wheel turns and makes the motion more uniform. The other machines receive their motion from it.", k: ["v"] }
+      ] },
     { t: "stop", q: "One crane lifts a crate to the seventh floor in 60&nbsp;s, and another lifts the same crate to the same floor in 90&nbsp;s. How many times greater is the power of the first crane?",
       opt: ["1.5 times", "2 times", "30 times", "the powers are equal"], c: 0,
       ex: "The work is the same, so P<sub>1</sub> : P<sub>2</sub> = t<sub>2</sub> : t<sub>1</sub> = 90&nbsp;s : 60&nbsp;s = 1.5.",
@@ -140,11 +146,23 @@ T["4-2"] = {
     { t: "fbox", titlu: "of power in uniform motion", f: `${Pu} = ${F} · ${v}`, q: ["Pu", "F", "v"],
       forme: { F: `${F} = ${fr(Pu, v)}`, v: `${v} = ${fr(Pu, F)}` }, nota: "The speed is expressed in metres per second: 36&nbsp;km/h = 10&nbsp;m/s." },
     { t: "p", h: "For the same engine power, the traction force and the speed are inversely proportional. To pull with a large force, the engine has to move the car more slowly. That is why on uphill climbs and difficult roads the driver reduces speed." },
+    { t: "fig", id: "foto-urcus", foto: "img/t42-urcus.webp", alt: "Going uphill, the car needs a greater traction force.", cap: "Going uphill, the car needs a greater traction force. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 83, y: 58, t: "The traction force", d: "Uphill it must be greater than on a level road, because the force of gravity opposes the climb.", k: ["f"] },
+        { x: 42, y: 34, t: "The speed", d: "The driver reduces it: at the same power, a lower speed allows a greater force.", k: ["v"] },
+        { x: 10, y: 14, t: "The power of the engine", d: "P = F · <span class=\"mi\">𝓋</span>. If the power stays the same and the force becomes 2 times greater, the speed becomes 2 times smaller.", k: ["p"] }
+      ] },
     { t: "sim", nume: "putere" },
     { t: "exemplu", enunt: "A pupil with a mass of 50&nbsp;kg climbs the stairs from the ground floor to the third floor, to a height of 9&nbsp;m, in 15&nbsp;s. How much mechanical work does he do and what power does he develop? (g = 10&nbsp;N/kg)",
       seDa: [`${m} = 50&nbsp;kg`, `${h} = 9&nbsp;m`, `${t} = 15&nbsp;s`, g10], si: ["the data are in SI"],
       pasi: [`${G} = ${m} · ${g} = 50&nbsp;kg × 10&nbsp;N/kg = 500&nbsp;N`, `${L} = ${G} · ${h} = 500&nbsp;N × 9&nbsp;m = 4500&nbsp;J`, `${Pu} = ${fr(L, t)} = ${fr("4500&nbsp;J", "15&nbsp;s")} = 300&nbsp;W`],
       r: `${L} = 4.5&nbsp;kJ; ${Pu} = 300&nbsp;W` },
+    { t: "fig", id: "foto-scari", foto: "img/t42-scari.webp", alt: "The pupil climbing the stairs does work against the force of gravity.", cap: "The pupil climbing the stairs does work against the force of gravity. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 37, y: 49, t: "The force of gravity on the pupil", d: "G = m · g = 50 kg × 10 N/kg = 500 N. It points vertically down.", k: ["g"] },
+        { x: 90, y: 66, t: "The height", d: "Only the height h climbed, measured vertically, matters, not the length of the stairs. In total the pupil climbs h = 9 m.", k: ["h"] },
+        { x: 20, y: 18, t: "The power", d: "P = L : t = 4500 J : 15 s = 300 W. If the climb took 30 s, the work would be the same and the power two times smaller.", k: ["p"] }
+      ] },
     { t: "exemplu", enunt: "A car moves uniformly at 72&nbsp;km/h. The traction force of the engine is 1500&nbsp;N. What power does the engine develop?",
       seDa: [`${v} = 72&nbsp;km/h`, `${F} = 1500&nbsp;N`], si: [`${v} = ${fr("72 000&nbsp;m", "3600&nbsp;s")} = 20&nbsp;m/s`],
       pasi: [`${Pu} = ${F} · ${v} = 1500&nbsp;N × 20&nbsp;m/s = 30&nbsp;000&nbsp;W`],

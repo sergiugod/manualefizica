@@ -85,7 +85,9 @@ IX.q = (k, s) => `<span class="mq" data-q="${k}" tabindex="0">${s || Q[k].s}</sp
 /* Fracție cu numărătorul și numitorul scrise drept (simbolurile se scriu cursiv cu q sau <i>). */
 IX.fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
 /* Radical: √ cu bara deasupra expresiei. */
-IX.rad = (x) => `<span class="sq"><span class="sq-s">√</span><span class="sq-in">${x}</span></span>`;
+IX.rad = (x) => /class="fr/.test(x)   // peste o fracție, semnul radicalului se întinde pe toată înălțimea ei
+  ? `<span class="sq sq-f"><svg class="sq-g" viewBox="0 0 20 100" preserveAspectRatio="none" role="img" aria-label="√"><path d="M1 62 L6 57 L12 97 L20 1" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><span class="sq-in">${x}</span></span>`
+  : `<span class="sq"><span class="sq-s">√</span><span class="sq-in">${x}</span></span>`;
 /* Valoare numerică + unitate, cu spațiu inseparabil (Anexa 2, regula 5). */
 IX.u = (v, u) => `${v}&nbsp;${u}`;
 
@@ -158,10 +160,52 @@ IX.fig = (b) => {
   const svg = (IX.FIG[b.id] || (() => ""))();
   const pts = (b.pts || []).map((p, j) => `<button type="button" class="hsp" style="left:${p.x}%;top:${p.y}%" data-j="${j}" aria-label="${esc(p.t.replace(/<[^>]+>/g, ""))}">${j + 1}</button>`).join("");
   const pasi = b.pasi ? `<div class="fig-pasi"><button type="button" class="btn alt" data-p="-1" aria-label="Pasul anterior">‹</button><div class="fig-pt" aria-live="polite"></div><button type="button" class="btn primary" data-p="1" aria-label="Pasul următor">›</button></div>` : "";
+  if (b.foto) return `<figure class="fig foto" data-fig="${b.id}"><div class="fig-in"><div class="fcad"><img src="${b.foto}" alt="${esc(b.alt || "")}" width="1344" height="${b.h || 756}" loading="lazy">${svg}${pts}</div><div class="hbox" role="status" hidden></div></div>
+    <figcaption><b>${window.I18N ? window.I18N.t(`Fig. ${nrFig}.`) : `Fig. ${nrFig}.`}</b> ${b.cap}</figcaption></figure>`;
   return `<figure class="fig" data-fig="${b.id}"><div class="fig-in">${svg}${pts}</div>
     <figcaption><b>${window.I18N ? window.I18N.t(`Fig. ${nrFig}.`) : `Fig. ${nrFig}.`}</b> ${b.cap}</figcaption>${b.pts ? `<div class="fig-info">${b.indemn || "Apasă pe numere ca să afli ce arată fiecare parte a desenului."}</div>` : ""}${pasi}</figure>`;
 };
+/* Fotografie cu puncte: explicația apare într-o casetă lângă punct, la trecerea cu mouse-ul, la atingere sau cu tasta Tab.
+   Un clic păstrează caseta deschisă; se închide cu încă un clic, cu un clic în afara punctelor sau cu Esc. */
+IX.leagaFoto = (el, b) => {
+  const cadru = el.querySelector(".fig-in"), cas = el.querySelector(".hbox"), hs = [...el.querySelectorAll(".hsp")];
+  let fixat = -1, ceas = 0;
+  const arata = (j) => {
+    clearTimeout(ceas);
+    const p = b.pts[j];
+    cas.innerHTML = `<b>${p.t}</b>${p.d}`; cas.hidden = false;
+    hs.forEach((x, i) => x.classList.toggle("on", i === j));
+    el.querySelectorAll("[data-k]").forEach((g) => g.classList.toggle("hl", (p.k || []).includes(g.dataset.k)));
+    if (getComputedStyle(cas).position !== "absolute") { cas.style.left = cas.style.top = ""; return; }   // ecran îngust: caseta stă sub imagine
+    const W = cadru.clientWidth, H = cadru.clientHeight, w = cas.offsetWidth, h = cas.offsetHeight, px = p.x / 100 * W, py = p.y / 100 * H, m = 8, r = 24;
+    /* locul casetei: dintre pozițiile din jurul punctului se alege cea care acoperă cel mai puțin din desen */
+    const C = cadru.getBoundingClientRect(), ob = [...cadru.querySelectorAll(".hsp, .et, .scr, .hl .sg, .hl .inel")].map((n) => { const q = n.getBoundingClientRect(); return [q.left - C.left, q.top - C.top, q.right - C.left, q.bottom - C.top, n.closest(".hl") ? 3 : 1]; });
+    let bun = null;
+    for (const [x0, y0] of [[px + r, py - h / 2], [px - r - w, py - h / 2], [px - w / 2, py + r], [px - w / 2, py - r - h], [px + r, py + r], [px - r - w, py + r], [px + r, py - r - h], [px - r - w, py - r - h], [m, m], [W - w - m, m], [m, H - h - m], [W - w - m, H - h - m]]) {
+      const x = Math.max(m, Math.min(W - w - m, x0)), y = Math.max(m, Math.min(H - h - m, y0));
+      let c = 0.02 * Math.hypot(x + w / 2 - px, y + h / 2 - py);
+      for (const [a, s, d, j2, g] of ob) { const lx = Math.min(x + w, d) - Math.max(x, a), ly = Math.min(y + h, j2) - Math.max(y, s); if (lx > 0 && ly > 0) c += g * (20 + 100 * lx * ly / Math.max(1, (d - a) * (j2 - s))); }
+      if (x < px + 15 && x + w > px - 15 && y < py + 15 && y + h > py - 15) c += 1e4;      // nu acoperă punctul însuși
+      if (!bun || c < bun[2]) bun = [x, y, c];
+    }
+    cas.style.left = bun[0] + "px"; cas.style.top = bun[1] + "px";
+  };
+  const ascunde = () => { clearTimeout(ceas); fixat = -1; cas.hidden = true; hs.forEach((x) => x.classList.remove("on")); el.querySelectorAll("[data-k]").forEach((g) => g.classList.remove("hl")); };
+  const pleaca = () => { clearTimeout(ceas); ceas = setTimeout(() => fixat >= 0 ? arata(fixat) : ascunde(), 180); };
+  hs.forEach((h, j) => {
+    h.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") arata(j); });
+    h.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") pleaca(); });
+    h.addEventListener("focus", () => { if (h.matches(":focus-visible")) arata(j); });
+    h.addEventListener("blur", () => { if (fixat < 0) pleaca(); });
+    h.onclick = (e) => { e.stopPropagation(); if (fixat === j) ascunde(); else { fixat = j; arata(j); } };
+  });
+  cas.addEventListener("pointerenter", () => clearTimeout(ceas));
+  cas.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") pleaca(); });
+  cadru.addEventListener("click", (e) => { if (!cas.contains(e.target)) ascunde(); });
+  el.addEventListener("keydown", (e) => { if (e.key === "Escape") ascunde(); });
+};
 IX.leagaFig = (el, b) => {
+  if (b.foto) return IX.leagaFoto(el, b);
   const info = el.querySelector(".fig-info");
   el.querySelectorAll(".hsp").forEach((h) => h.onclick = () => {
     const p = b.pts[+h.dataset.j];
@@ -303,71 +347,87 @@ IX.leagaConstr = (el, o) => {
 /* ---------- 5. Desene (SVG originale) ---------- */
 IX.FIG = {};
 const F = IX.FIG;
-/* Oscilatori din jurul nostru */
-F.oscilatori = () => `<svg viewBox="0 0 720 250" class="ilus" role="img" aria-label="Un leagăn, pendulul unui ceas de perete și coarda unei chitare">
-  <g data-k="leagan"><line class="st2" x1="40" y1="30" x2="200" y2="30"/><line class="st2" x1="60" y1="30" x2="40" y2="220"/><line class="st2" x1="180" y1="30" x2="200" y2="220"/>
-    <g class="osc-a"><line class="st1" x1="105" y1="32" x2="95" y2="160"/><line class="st1" x1="135" y1="32" x2="145" y2="160"/><rect class="fl-o" x="85" y="158" width="70" height="12" rx="4"/></g>
-    <path class="arc" d="M70 175 Q120 200 170 175"/><text class="tx" x="120" y="244" text-anchor="middle">leagănul</text></g>
-  <g data-k="ceas"><rect class="fl-c" x="300" y="20" width="120" height="205" rx="18"/><circle class="fl-w" cx="360" cy="75" r="40"/><line class="st1" x1="360" y1="75" x2="360" y2="50"/><line class="st1" x1="360" y1="75" x2="380" y2="85"/>
-    <g class="osc-b"><line class="st1" x1="360" y1="118" x2="360" y2="190"/><circle class="fl-y" cx="360" cy="195" r="13"/></g><text class="tx" x="360" y="244" text-anchor="middle">pendulul ceasului</text></g>
-  <g data-k="coarda"><rect class="fl-c" x="500" y="95" width="200" height="60" rx="30"/><line class="st2" x1="520" y1="125" x2="690" y2="125"/>
-    <path class="osc-c st3" d="M520 125 Q605 95 690 125"/><path class="st3 ghost" d="M520 125 Q605 155 690 125"/><text class="tx" x="600" y="244" text-anchor="middle">coarda chitarei</text></g></svg>`;
-/* Schema pendulului gravitațional */
-F.pendul = () => {
-  /* desenul e lăsat liber în jurul pendulului: etichetele nu se suprapun nici între ele, nici cu punctele numerotate */
-  const px = 290, py = 40, L = 230, a = 24 * Math.PI / 180, ex = (s) => px + L * Math.sin(s * a), ey = py + L * Math.cos(a), xb = px + L * Math.sin(0.55 * a), yb = py + L * Math.cos(0.55 * a), ya = py + L + 38;
-  return `<svg viewBox="0 0 580 380" class="ilus" role="img" aria-label="Schema pendulului gravitațional">
-  <rect class="fl-c" x="${px - 100}" y="22" width="200" height="16" rx="5"/><line class="hatch" x1="${px - 90}" y1="22" x2="${px + 90}" y2="22"/>
-  <g data-k="echil"><line class="st2 dash" x1="${px}" y1="${py}" x2="${px}" y2="${ya + 8}"/><text class="tx sm" x="${px}" y="370" text-anchor="middle">poziția de echilibru (O)</text></g>
-  <g data-k="extr"><line class="st2 ghost" x1="${px}" y1="${py}" x2="${ex(-1)}" y2="${ey}"/><circle class="fl-g" cx="${ex(-1)}" cy="${ey}" r="16"/><line class="st2 ghost" x1="${px}" y1="${py}" x2="${ex(1)}" y2="${ey}"/><circle class="fl-g" cx="${ex(1)}" cy="${ey}" r="16"/>
-    <text class="tx sm" x="${ex(-1) - 24}" y="${ey + 5}" text-anchor="end">poziție extremă</text><text class="tx sm" x="${ex(1) + 24}" y="${ey + 5}">poziție extremă</text></g>
-  <path class="arc" d="M${ex(-1)} ${ey + 22} A ${L + 22} ${L + 22} 0 0 0 ${ex(1)} ${ey + 22}"/>
-  <g data-k="fir"><line class="st1" x1="${px}" y1="${py}" x2="${xb}" y2="${yb}"/></g>
-  <g data-k="bila"><circle class="fl-y" cx="${xb}" cy="${yb}" r="17"/></g>
-  <g data-k="susp"><circle class="fl-k" cx="${px}" cy="${py}" r="6"/></g>
-  <g data-k="amp"><line class="st4" x1="${px}" y1="${ya}" x2="${ex(1)}" y2="${ya}" marker-end="url(#sg2)" marker-start="url(#sg2)"/><text class="tx it c4" x="${(px + ex(1)) / 2 - 18}" y="${ya + 22}" text-anchor="middle">A</text></g>
-  <g data-k="elong"><line class="st5" x1="${px}" y1="${yb}" x2="${xb - 18}" y2="${yb}" marker-end="url(#sg3)"/><text class="tx it c5" x="${(px + xb) / 2 - 4}" y="${yb - 10}" text-anchor="middle">x</text></g>
-  <defs><marker id="sg2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk4"/></marker><marker id="sg3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk5"/></marker></defs></svg>`;
-};
-/* Pendulul elastic */
-F.elastic = () => {
-  let arc = "M330 40"; for (let i = 0; i < 12; i++) arc += ` L${i % 2 ? 312 : 348} ${52 + i * 12}`; arc += " L330 196";
-  return `<svg viewBox="0 0 660 330" class="ilus" role="img" aria-label="Pendulul elastic: un corp atârnat de un resort">
-  <rect class="fl-c" x="240" y="22" width="180" height="16" rx="5"/>
-  <g data-k="resort"><path class="st1 sp" d="${arc}"/></g>
-  <g data-k="corp"><rect class="fl-y" x="295" y="196" width="70" height="56" rx="8"/></g>
-  <g data-k="echil"><line class="st2 dash" x1="200" y1="224" x2="460" y2="224"/><text class="tx sm" x="470" y="228">poziția de echilibru</text></g>
-  <g data-k="amp"><line class="st2 dash ghost" x1="200" y1="174" x2="460" y2="174"/><line class="st2 dash ghost" x1="200" y1="274" x2="460" y2="274"/>
-  <line class="st4" x1="230" y1="224" x2="230" y2="178" marker-end="url(#sg4)"/><text class="tx it c4" x="214" y="206" text-anchor="end">A</text>
-  <line class="st4" x1="230" y1="224" x2="230" y2="270" marker-end="url(#sg4)"/><text class="tx it c4" x="214" y="254" text-anchor="end">A</text></g>
-  <defs><marker id="sg4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk4"/></marker></defs></svg>`;
-};
+/* ---------- Fotografii cu desen exact deasupra (viewBox 1344 × 756): sg = săgeată sau linie, et = etichetă, LB = text în limba paginii ---------- */
+const LB = (ro, ru, en) => ({ ru, en }[document.documentElement.lang] || ro);
+const peste = (id, h, H = 756) => `<svg viewBox="0 0 1344 ${H}" class="peste" aria-hidden="true"><defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>${h}</svg>`;
+const sg = (id, d, c = "", cap = "e") => `<path class="umb" d="${d}"/><path class="sg ${c}" d="${d}" ${cap === "2" ? `marker-start="url(#${id})"` : ""} ${cap ? `marker-end="url(#${id})"` : ""}/>`;
+const et = (x, y, t, a = "middle") => `<text class="et" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const etI = (x, y, t, a = "middle") => et(x, y, `<tspan style="font:italic 700 38px 'Times New Roman',serif">${t}</tspan>`, a);   // simbolul unei mărimi, cu litere înclinate
+/* zonă pe care caseta cu explicația se ferește s-o acopere */
+const feri = (x, y, w, h) => `<rect class="scr" x="${x}" y="${y}" width="${w}" height="${h}" style="fill:none"/>`;
+const jos8 = (t) => `<tspan dy="8" font-size="70%">${t}</tspan>`;
+const IMG = (n, x, y, w, h, extra = "") => `<image href="img/${n}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" ${extra}/>`;
+/* graficele se desenează exact, ca în caiet, pe fotografia foii (foaia: x 150–1194, y 28–730) */
+const Cr = "#1b2438", Ga = "#c9d6e8";                                       // creionul și pătrățelele
+const tC = (x, y, t, a = "middle", st = "") => `<text x="${x}" y="${y}" text-anchor="${a}" fill="${Cr}" style="font:600 24px Inter,system-ui,sans-serif;${st}">${t}</text>`;
+const tI = (x, y, t, a = "start", c = Cr) => `<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" style="font:italic 700 32px 'Times New Roman',serif">${t}</text>`;
+const lC = (x1, y1, x2, y2, c = Cr, g = 3, x = "") => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${g}" ${x}/>`;
+const foaie = (id, h) => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${Cr}"/></marker></defs>${h}`;
+const patr = (x0, x1, y0, y1, dx, dy) => { let h = ""; for (let x = x0; x <= x1 + 1; x += dx) h += lC(x, y0, x, y1, Ga, 1.5); for (let y = y1; y >= y0 - 1; y -= dy) h += lC(x0, y, x1, y, Ga, 1.5); return h; };
+/* ===== Tema 1.1 ===== */
+/* Leagănul, în repaus: lanțurile atârnă vertical */
+F["foto-leagan"] = () => peste("fle", `<g data-k="sus"><circle class="inel" cx="526" cy="102" r="26"/><circle class="inel" cx="818" cy="104" r="26"/></g>
+  <path d="M672 100 V 640" stroke="#fff" stroke-width="4" stroke-dasharray="12 10"/>
+  <g data-k="ech"><rect class="inel" x="500" y="526" width="344" height="58" rx="14"/></g>
+  <g data-k="dir">${sg("fle", "M672 612 V 728", "c5", "2")}${et(700, 690, LB("înainte și înapoi", "вперёд и назад", "back and forth"), "start")}</g>`);
+/* Pendulul ceasului: fotografia îl arată abătut spre dreapta; verticala și poziția opusă sunt desenate */
+F["foto-ceas"] = () => peste("fce", `<g data-k="ech"><path d="M710 0 V 690" stroke="#fff" stroke-width="4" stroke-dasharray="12 10"/><path class="inel" d="M710 0 V 690" style="stroke-width:9"/></g>
+  <g data-k="opus"><path d="M584 0 L 538 330" stroke="#ffd98a" stroke-width="5" stroke-dasharray="14 10" opacity=".75"/><circle cx="517" cy="480" r="150" fill="rgba(255,217,138,.1)" stroke="#ffd98a" stroke-width="4" stroke-dasharray="14 10"/><circle class="inel" cx="517" cy="480" r="162"/></g>
+  <g data-k="disc"><circle class="inel" cx="903" cy="480" r="164"/></g>
+  ${sg("fce", "M552 668 Q 710 700 866 668", "c5", "2")}${et(732, 640, "O", "start")}`);
+/* Coarda chitarei: linia punctată este poziția de echilibru, banda estompată arată vibrația */
+F["foto-coarda"] = () => peste("fco", `<g data-k="ech"><path d="M204 271 L 1262 452" stroke="#fff" stroke-width="4" stroke-dasharray="12 10"/><path class="inel" d="M204 271 L 1262 452" style="stroke-width:9"/></g>
+  <g data-k="vibr">${sg("fco", "M549 262 L 524 398", "c5", "2")}</g>
+  <g data-k="cap"><circle class="inel" cx="204" cy="271" r="26"/><circle class="inel" cx="1262" cy="452" r="26"/></g><circle cx="204" cy="271" r="8" fill="#ffb020" stroke="#0d1a33" stroke-width="3"/><circle cx="1262" cy="452" r="8" fill="#ffb020" stroke="#0d1a33" stroke-width="3"/>`);
+/* Experimentul de acasă: piulița abătută în poziția extremă și verticala firului */
+F["foto-piulita"] = () => peste("fpi", `${feri(600, 60, 200, 540)}<g data-k="ech"><path d="M668 152 V 470" stroke="#fff" stroke-width="4" stroke-dasharray="12 10"/><circle cx="668" cy="502" r="26" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="4" stroke-dasharray="9 7"/><circle class="inel" cx="668" cy="502" r="38"/></g>
+  <g data-k="cap"><circle class="inel" cx="672" cy="118" r="52"/></g><g data-k="ext"><circle class="inel" cx="753" cy="512" r="42" style="stroke:#ffb020"/></g>
+  ${sg("fpi", "M752 572 Q 714 584 674 566", "c5")}`);
+/* Pendulul gravitațional de laborator: firul de 390 px atârnă din clema stativului (697, 153) */
+const PD = { x: 697, y: 153, L: 390, a: 24 * Math.PI / 180 };
+const pdP = (u, L = PD.L) => [PD.x + L * Math.sin(u * PD.a), PD.y + L * Math.cos(u * PD.a)].map((v) => +v.toFixed(1));
+const pdFir = (u) => { const [x, y] = pdP(u); return `<path d="M${PD.x} ${PD.y} L ${x} ${y}" stroke="#2b2118" stroke-width="5"/><path d="M${PD.x} ${PD.y} L ${x} ${y}" stroke="#f1e6cf" stroke-width="2.6"/>`; };
+const pdBila = (u, r = 25) => { const [x, y] = pdP(u); return IMG("s-bila-otel", x - r, y - r, 2 * r, 2 * r); };
+const pdArc = (u1, u2, L) => { const [a, b] = pdP(u1, L), [c, d] = pdP(u2, L); return `M${a} ${b} A ${L} ${L} 0 0 ${u1 < u2 ? 0 : 1} ${c} ${d}`; };
+F.pendul = () => { const [xe, ye] = pdP(1), [xb, yb] = pdP(.55), ya = 634; return peste("fpd", `${feri(520, 120, 360, 560)}
+  <g data-k="extr"><g opacity=".5">${pdFir(-1)}${pdBila(-1)}${pdFir(1)}${pdBila(1)}</g><circle class="inel" cx="${pdP(-1)[0]}" cy="${ye}" r="38"/><circle class="inel" cx="${xe}" cy="${ye}" r="38"/></g>
+  <path d="${pdArc(-1, 1, PD.L)}" fill="none" stroke="#1d5fd0" stroke-width="3" stroke-dasharray="10 9"/>
+  <g data-k="echil"><path d="M${PD.x} ${PD.y} V 662" stroke="#0d1a33" stroke-width="4" stroke-dasharray="12 10"/><path class="inel" d="M${PD.x} ${PD.y} V 662" style="stroke:#1d5fd0;stroke-width:8"/>${et(PD.x, 702, "O")}</g>
+  <g data-k="fir">${pdFir(.55)}<path class="inel" d="M${PD.x} ${PD.y} L ${xb} ${yb}" style="stroke:#38d3ff;stroke-width:8"/></g>
+  <g data-k="elong">${sg("fpd", `M${PD.x} ${yb} H ${xb - 26}`, "c5")}${etI(PD.x + 32, yb - 18, "x")}</g>
+  <g data-k="bila">${pdBila(.55)}<circle class="inel" cx="${xb}" cy="${yb}" r="38"/></g>
+  <path d="M${xe} ${ye + 30} V ${ya + 14}" stroke="#fff" stroke-width="3" stroke-dasharray="8 7"/>
+  <g data-k="amp">${sg("fpd", `M${PD.x + 3} ${ya} H ${xe - 2}`, "", "2")}${etI((PD.x + xe) / 2, ya + 46, "A")}</g>
+  <g data-k="susp"><circle cx="${PD.x}" cy="${PD.y}" r="8" fill="#ffb020" stroke="#0d1a33" stroke-width="3"/><circle class="inel" cx="${PD.x}" cy="${PD.y}" r="26" style="stroke:#1d5fd0"/></g>`); };
+/* Pendulul elastic: resort real și corp de oțel; corpul urcă și coboară cu A = 60 px */
+F.elastic = () => { const x = 697, y0 = 146, L = 246, A = 62, c = y0 + L - 14 + 90,
+  corp = (d) => `${IMG("s-resort", x - 25, y0, 48, L + d)}${IMG("s-greutate", x - 37, y0 + L + d - 14, 64, 150)}`,
+  niv = (d, cul) => `<path d="M770 ${c + d} H 950" stroke="${cul}" stroke-width="4" stroke-dasharray="12 10"/>`; return peste("fes", `${feri(640, 120, 120, 460)}${feri(770, c - 70, 330, 140)}
+  <g data-k="amp"><g class="urma"><g opacity=".45">${corp(-A)}${corp(A)}</g></g></g>
+  <g data-k="resort">${corp(0)}<rect class="inel" x="${x - 44}" y="${y0 - 6}" width="86" height="${L + 6}" rx="22" style="stroke:#1d5fd0"/></g><g data-k="corp"><rect class="inel" x="${x - 52}" y="${y0 + L + 24}" width="94" height="118" rx="16" style="stroke:#ffb020"/></g>
+  <circle cx="${x - 5}" cy="${c}" r="8" fill="#ffb020" stroke="#0d1a33" stroke-width="3"/>
+  ${niv(0, "#0d1a33")}${niv(-A, "#1d5fd0")}${niv(A, "#1d5fd0")}<g data-k="echil">${et(966, c - 6, LB("poziția de", "положение", "equilibrium"), "start")}${et(966, c + 30, LB("echilibru", "равновесия", "position"), "start")}</g>
+  <g data-k="amp">${sg("fes", `M850 ${c - 3} V ${c - A + 2}`)}${sg("fes", `M850 ${c + 3} V ${c + A - 2}`)}${etI(884, c - 20, "A")}${etI(884, c + 44, "A")}</g>`); };
 /* O oscilație completă, pe etape: 1 → O → 2 → O → 1 */
-F.oscilatie = () => {
-  const px = 330, py = 30, L = 200, a = 26 * Math.PI / 180, P = (s) => [px + L * Math.sin(s * a), py + L * Math.cos(s * a)];
-  const [x1, y1] = P(-1), [x0, y0] = P(0), [x2, y2] = P(1), R = L + 26;
-  const arc = (s, e, k, cls) => { const A1 = P(s), A2 = P(e), r = R; const p1 = [px + r * Math.sin(s * a), py + r * Math.cos(s * a)], p2 = [px + r * Math.sin(e * a), py + r * Math.cos(e * a)]; return `<path data-k="${k}" class="drum ${cls}" d="M${p1[0].toFixed(1)} ${p1[1].toFixed(1)} A ${r} ${r} 0 0 ${s < e ? 0 : 1} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}" marker-end="url(#sg5)"/>`; };
-  const r2 = L + 46, arcB = (s, e, k) => { const p1 = [px + r2 * Math.sin(s * a), py + r2 * Math.cos(s * a)], p2 = [px + r2 * Math.sin(e * a), py + r2 * Math.cos(e * a)]; return `<path data-k="${k}" class="drum" d="M${p1[0].toFixed(1)} ${p1[1].toFixed(1)} A ${r2} ${r2} 0 0 ${s < e ? 0 : 1} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}" marker-end="url(#sg5)"/>`; };
-  return `<svg viewBox="0 0 660 300" class="ilus" role="img" aria-label="Drumul bilei într-o oscilație completă">
-  <rect class="fl-c" x="250" y="14" width="160" height="14" rx="5"/>
-  <line class="st2 dash" x1="${px}" y1="${py}" x2="${px}" y2="${py + L + 20}"/>
-  <g data-k="b1"><line class="st2" x1="${px}" y1="${py}" x2="${x1}" y2="${y1}"/><circle class="fl-y" cx="${x1}" cy="${y1}" r="15"/><text class="tx" x="${x1 - 26}" y="${y1 + 6}" text-anchor="end">1</text></g>
-  <g data-k="b0"><line class="st2" x1="${px}" y1="${py}" x2="${x0}" y2="${y0}"/><circle class="fl-y" cx="${x0}" cy="${y0}" r="15"/><text class="tx" x="${x0 + 22}" y="${y0 + 34}">O</text></g>
-  <g data-k="b2"><line class="st2" x1="${px}" y1="${py}" x2="${x2}" y2="${y2}"/><circle class="fl-y" cx="${x2}" cy="${y2}" r="15"/><text class="tx" x="${x2 + 26}" y="${y2 + 6}">2</text></g>
-  ${arc(-1, 0, "d1", "")}${arc(0, 1, "d2", "")}${arcB(1, 0, "d3")}${arcB(0, -1, "d4")}
-  <defs><marker id="sg5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="mk5"/></marker></defs></svg>`;
-};
-/* Graficul x(t) cu A și T marcate */
-F.graficx = () => {
-  const o = { x0: 0, x1: 6, dx: 1, y0: -6, y1: 6, dy: 2, xu: "<tspan font-style=\"italic\">t</tspan>, s", yu: "<tspan font-style=\"italic\">x</tspan>, cm", W: 640, H: 320 };
-  const a = axe(o), Tp = 4, Am = 4;
-  let d = ""; for (let i = 0; i <= 300; i++) { const t = 6 * i / 300; d += (i ? "L" : "M") + a.X(t).toFixed(1) + " " + a.Y(Am * Math.cos(2 * Math.PI * t / Tp)).toFixed(1); }
-  return a.g.replace('class="graf"', 'class="graf ilus"') + `<path class="cv" d="${d}"/>
-  <g data-k="amp"><line class="st4" x1="${a.X(4)}" y1="${a.Y(0)}" x2="${a.X(4)}" y2="${a.Y(4) + 4}" marker-end="url(#sg6)"/><text class="tx it c4" x="${a.X(4) + 10}" y="${a.Y(2)}">A</text></g>
-  <g data-k="per"><line class="st5" x1="${a.X(0)}" y1="${a.Y(5)}" x2="${a.X(4)}" y2="${a.Y(5)}" marker-end="url(#sg7)" marker-start="url(#sg7)"/><text class="tx it c5" x="${a.X(2)}" y="${a.Y(5) - 8}" text-anchor="middle">T</text></g>
-  <g data-k="echil"><line class="st2 dash" x1="${a.X(0)}" y1="${a.Y(0)}" x2="${a.X(6)}" y2="${a.Y(0)}"/></g>
-  <defs><marker id="sg6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk4"/></marker><marker id="sg7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk5"/></marker></defs></svg>`;
-};
+F.oscilatie = () => { const R1 = PD.L + 46, R2 = PD.L + 84,
+  poz = (k, u, t, tx, ty, an) => `<g data-k="${k}"><g opacity=".34">${pdFir(u)}${pdBila(u)}</g><g class="urma">${pdFir(u)}${pdBila(u, 28)}<circle cx="${pdP(u)[0]}" cy="${pdP(u)[1]}" r="38" fill="none" stroke="#ffb020" stroke-width="5"/></g>${et(tx, ty, t, an)}</g>`,
+  dr = (k, a, b, R, c) => `<g data-k="${k}">${sg("fos", pdArc(a, b, R), c)}</g>`, [xe, ye] = pdP(1), xs = pdP(-1)[0];
+  return `<svg viewBox="0 0 1344 756" class="ilus peste" role="img" aria-label="Drumul bilei într-o oscilație completă"><defs><marker id="fos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker><clipPath id="fosc"><rect width="1344" height="756" rx="18"/></clipPath></defs><g clip-path="url(#fosc)">${IMG("t11-stativ", 0, 0, 1344, 756)}</g>
+  <path d="M${PD.x} ${PD.y} V 690" stroke="#0d1a33" stroke-width="4" stroke-dasharray="12 10"/>
+  ${poz("b1", -1, "1", xs - 56, ye + 12, "end")}${poz("b2", 1, "2", xe + 56, ye + 12, "start")}${poz("b0", 0, "O", PD.x + 14, 728, "start")}
+  ${dr("d1", -.96, -.03, R1, "c5")}${dr("d2", .03, .96, R1, "c5")}${dr("d3", .96, .03, R2, "")}${dr("d4", -.03, -.96, R2, "")}</svg>`; };
+/* Graficul x(t), desenat ca în caiet: A = 4 cm, T = 4 s */
+F.graficx = () => { const X = (t) => 230 + t * 150, Y = (v) => 400 - v * 50, num = tC; let g = "", d = "";
+  for (let v = -4; v <= 4; v += 2) g += num(X(0) - 14, Y(v) + 8, String(v).replace("-", "−"), "end");
+  for (let t = 1; t <= 6; t++) g += num(X(t) + (t === 3 ? 18 : t % 2 ? -18 : 0), Y(0) + 32, t);
+  for (let i = 0; i <= 240; i++) { const t = i / 40; d += (i ? "L" : "M") + X(t).toFixed(1) + " " + Y(4 * Math.cos(Math.PI * t / 2)).toFixed(1); }
+  const O = "#d2500f", V = "#15803d", sag = (k, p, c, cap) => `<path d="${p}" fill="none" stroke="${c}" stroke-width="5" ${cap ? `marker-start="url(#${k})"` : ""} marker-end="url(#${k})"/>`, mk = (k, c) => `<marker id="${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+  return `<svg viewBox="0 0 1344 756" class="peste" role="img" aria-label="Graficul elongației în funcție de timp"><defs>${mk("fgxo", O)}${mk("fgxv", V)}</defs>${foaie("fgx", `${feri(230, 130, 620, 480)}${patr(X(0), X(6), Y(5), Y(-5), 75, 50)}
+  <path d="M${X(0)} ${Y(0)} H 1176" stroke="${Cr}" stroke-width="4" marker-end="url(#fgx)"/><path d="M${X(0)} ${Y(-5)} V 62" stroke="${Cr}" stroke-width="4" marker-end="url(#fgx)"/>
+  <g data-k="echil"><path class="inel" d="M${X(0)} ${Y(0)} H ${X(6)}" style="stroke:#1d5fd0;stroke-width:9"/></g><path d="${d}" fill="none" stroke="#1d5fd0" stroke-width="6"/>${g}
+  ${tI(1176, Y(0) - 18, `t, <tspan style="font-style:normal">${LB("s", "с", "s")}</tspan>`, "end")}${tI(X(0) + 20, 76, `x, <tspan style="font-style:normal">${LB("cm", "см", "cm")}</tspan>`)}
+  <g data-k="amp">${sag("fgxo", `M${X(4)} ${Y(0)} V ${Y(4) + 4}`, O)}${tI(X(4) + 14, Y(2) + 26, "A", "start", O)}<path class="inel" d="M${X(0)} ${Y(4)} H ${X(6)}" style="stroke:${O};stroke-width:4;stroke-dasharray:10 8"/></g>
+  <g data-k="per"><path d="M${X(4)} ${Y(4)} V ${Y(5) - 20}" stroke="${V}" stroke-width="3" stroke-dasharray="8 7"/>${sag("fgxv", `M${X(0) + 3} ${Y(5) - 10} H ${X(4) - 2}`, V, 1)}${tI(X(2), Y(5) - 24, "T", "middle", V)}<path class="inel" d="M${X(0)} ${Y(5) - 10} H ${X(4)}" style="stroke:${V};opacity:.0"/></g>`)}</svg>`; };
 /* ===== Tema 1.2 ===== */
 /* Oscilații libere (pendul lăsat liber) și oscilații forțate (leagăn împins ritmic) */
 F.liberefortate = () => {

@@ -7,36 +7,53 @@ const T = window.MANUAL.teme, P = window.MANUAL.pagini, F = window.F, IX = windo
 T["1-1"] = {
   intro: "The swing in the yard, the pendulum of a clock, the string of a guitar: they all move “back and forth” around one position. In this topic you will learn what this kind of motion is called and which physical quantities describe it.",
   invata: [
-    { t: "fig", id: "oscilatori", cap: "Oscillators around us. Each one moves to one side and the other of an equilibrium position.",
-      indemn: "Tap the numbers to see where the equilibrium position of each oscillator is.",
+    { t: "fig", id: "foto-leagan", foto: "img/t11-leagan.webp", alt: "A wooden swing on chains, at rest, in a park", cap: "The swing is an oscillator: when pushed, it moves back and forth. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 17, y: 62, t: "The swing", d: "At rest, the swing hangs vertically. This is its equilibrium position; when pushed, it moves to one side and the other of it.", k: ["leagan"] },
-        { x: 56, y: 76, t: "The clock pendulum", d: "The pendulum disc swings left and right of the vertical at equal time intervals. Measuring time relies on this regularity.", k: ["ceas"] },
-        { x: 84, y: 30, t: "The guitar string", d: "The stretched string is the equilibrium position. When plucked, it vibrates very fast to one side and the other of it and makes a sound.", k: ["coarda"] }
+        { x: 44.6, y: 73.1, t: "Equilibrium position", d: "At rest, the chains hang vertically and the seat is at its lowest point. This is the equilibrium position of the swing.", k: ["ech"] },
+        { x: 43.9, y: 88.4, t: "Motion back and forth", d: "When pushed, the swing moves to one side and the other of the equilibrium position: towards you and back.", k: ["dir"] },
+        { x: 65.5, y: 13.8, t: "The points of suspension", d: "The fixed places where the chains are attached. The swing turns about them.", k: ["sus"] }
       ] },
     { t: "p", h: `Some motions repeat at equal time intervals: the hands of a clock, the rotation of the Earth about its axis, heartbeats. They are called <b>periodic motions</b>. Among them, we are now interested in a special kind: motion in which a body moves away from an <span class="gl" data-d="The position in which the body can stay at rest; for example, a pendulum at rest hangs vertically.">equilibrium position</span> and comes back to it, on one side and the other, again and again.` },
+    { t: "fig", id: "foto-ceas", foto: "img/t11-ceas.webp", alt: "The brass pendulum of a clock, displaced to the right", cap: "The pendulum of a clock swings left and right, at equal time intervals. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 67.2, y: 63.5, t: "The pendulum disc", d: "Here the disc is displaced to the right. It stops for a moment, then turns back. Measuring time relies on the regularity of this motion.", k: ["disc"] },
+        { x: 52.8, y: 26.5, t: "Equilibrium position O", d: "The vertical line along which the pendulum would hang if the clock stopped.", k: ["ech"] },
+        { x: 38.5, y: 63.5, t: "The position on the left", d: "The disc also reaches the other side of the equilibrium position, at the same distance, then turns back.", k: ["opus"] }
+      ] },
     { t: "stop", q: "Which of these motions is periodic but <b>not</b> oscillatory?",
       opt: ["The motion of a swing", "The rotation of the hands of a clock", "The vibration of a guitar string"], c: 1,
       ex: "The hands of a clock come back to the same position at equal time intervals, but they always turn in the same direction. They do not move to one side and the other of an equilibrium position.",
       indiciu: "Look for the motion that repeats but does not go “back and forth”." },
     { t: "exp", titlu: "Try it at home", h: "Tie a nut (or a key) to a thread about 50&nbsp;cm long and hold the end of the thread still. Pull the nut a few centimetres to one side and let it go. Observe: where does it stop for a moment? Where does it move fastest? Does the motion repeat?" },
-    { t: "def", titlu: "Definitions", h: "<p><b>Mechanical oscillations</b> are motions that repeat periodically and take place on both sides of the <b>equilibrium position</b>.</p><p>The body that oscillates is called an <b>oscillator</b>, and its motion is called <b>oscillatory motion</b>.</p>" },
-    { t: "p", h: `The simplest oscillator is the <b>simple (gravity) pendulum</b>: a small body (a bob) hanging from a long, light and <span class="gl" data-d="The thread does not stretch when pulled, so the length of the pendulum stays the same.">inextensible</span> thread. If we use a spring instead of the thread, we get a <b>spring pendulum</b> (mass on a spring).` },
-    { t: "fig", id: "pendul", cap: "The simple pendulum. Tap the numbers to discover its parts and the quantities that describe the oscillation.",
+    { t: "fig", id: "foto-piulita", foto: "img/t11-piulita.webp", alt: "A pupil holds a thread with a nut pulled to one side", cap: "The home experiment: the nut is pulled to one side and ready to be released. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 37, y: 8, t: "The point of suspension", d: "The fixed point to which the thread is tied.", k: ["susp"] },
-        { x: 54.5, y: 39, t: "The thread", d: `Long, light and inextensible. The distance from the point of suspension to the centre of the bob is the length of the pendulum ${q("l")}.`, k: ["fir"] },
-        { x: 59, y: 69.5, t: "The bob", d: "The body that oscillates, that is, the oscillator.", k: ["bila"] },
-        { x: 50, y: 50, t: "Equilibrium position O", d: "The thread is vertical. Here the bob has its greatest speed.", k: ["echil"] },
-        { x: 33.8, y: 65.8, t: "The extreme positions", d: "The positions farthest from the equilibrium position. Here the bob stops for a moment and turns back.", k: ["extr"] },
-        { x: 45.2, y: 69.5, t: `Displacement ${q("x")}`, d: "The distance from the equilibrium position to the bob at the chosen moment. It changes all the time.", k: ["elong"] },
-        { x: 66, y: 88, t: `Amplitude ${q("A")}`, d: "The greatest displacement: the distance from the equilibrium position to an extreme position.", k: ["amp"] }
+        { x: 44.6, y: 7.9, t: "The end held still", d: "This is the point of suspension of your pendulum. Rest your elbow on the table so that your hand does not shake.", k: ["cap"] },
+        { x: 60.6, y: 62.2, t: "The displaced nut", d: "Pull the nut only a few centimetres to one side and let it go without pushing it. Use a longer thread than the one in the picture, about 50&nbsp;cm: the motion is easier to follow.", k: ["ext"] },
+        { x: 46.1, y: 58.2, t: "Equilibrium position", d: "Here the nut would stay at rest, with the thread vertical. Notice its speed when it passes through this place.", k: ["ech"] }
       ] },
-    { t: "fig", id: "elastic", cap: "The spring pendulum: the body oscillates up and down, on both sides of the equilibrium position.",
+    { t: "def", titlu: "Definitions", h: "<p><b>Mechanical oscillations</b> are motions that repeat periodically and take place on both sides of the <b>equilibrium position</b>.</p><p>The body that oscillates is called an <b>oscillator</b>, and its motion is called <b>oscillatory motion</b>.</p>" },
+    { t: "fig", id: "foto-coarda", foto: "img/t11-coarda.webp", alt: "A guitar string vibrating above the sound hole", cap: "A plucked guitar string vibrates so fast that we see it as a blurred band. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 50, y: 30, t: "The spring", d: "When deformed, the spring pulls the body back towards the equilibrium position.", k: ["resort"] },
-        { x: 59, y: 68, t: "The body", d: "The oscillator. In the equilibrium position, the weight of the body is balanced by the elastic force of the spring.", k: ["corp"] },
-        { x: 30, y: 60, t: `Amplitude ${q("A")}`, d: "The body rises and falls by the same distance from the equilibrium position.", k: ["amp"] }
+        { x: 35.0, y: 44.3, t: "The vibrating string", d: "When plucked, the string moves very fast to one side and the other of the equilibrium position and makes a sound. In the picture the vibration is greatly enlarged so that it can be seen more easily.", k: ["vibr"] },
+        { x: 74.4, y: 53.8, t: "Equilibrium position", d: "At rest, the stretched string would lie along the dashed line.", k: ["ech"] },
+        { x: 93.9, y: 66.1, t: "The fixed ends", d: "Here the string is supported and does not move. Only the part between them vibrates.", k: ["cap"] }
+      ] },
+    { t: "p", h: `The simplest oscillator is the <b>simple (gravity) pendulum</b>: a small body (a bob) hanging from a long, light and <span class="gl" data-d="The thread does not stretch when pulled, so the length of the pendulum stays the same.">inextensible</span> thread. If we use a spring instead of the thread, we get a <b>spring pendulum</b> (mass on a spring).` },
+    { t: "fig", id: "pendul", foto: "img/t11-stativ.webp", alt: "A simple pendulum on a laboratory stand", cap: "The simple pendulum: its parts and the quantities that describe the oscillation. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 57.7, y: 19.8, t: "The point of suspension", d: "The fixed point to which the thread is tied.", k: ["susp"] },
+        { x: 59.5, y: 43.7, t: "The thread", d: `Long, light and inextensible. The distance from the point of suspension to the centre of the bob is the length of the pendulum ${q("l")}.`, k: ["fir"] },
+        { x: 58.8, y: 77.5, t: "The bob", d: "The body that oscillates, that is, the oscillator.", k: ["bila"] },
+        { x: 47.6, y: 39.7, t: "Equilibrium position O", d: "The thread is vertical. Here the bob has its greatest speed.", k: ["echil"] },
+        { x: 35.6, y: 62.2, t: "The extreme positions", d: "The positions farthest from the equilibrium position. Here the bob stops for a moment and turns back.", k: ["extr"] },
+        { x: 48.7, y: 66.8, t: `Displacement ${q("x")}`, d: "The distance from the equilibrium position to the bob at the chosen moment. It changes all the time.", k: ["elong"] },
+        { x: 67.3, y: 83.9, t: `Amplitude ${q("A")}`, d: "The greatest displacement: the distance from the equilibrium position to an extreme position.", k: ["amp"] }
+      ] },
+    { t: "fig", id: "elastic", foto: "img/t11-stativ.webp", alt: "A spring pendulum on a laboratory stand", cap: "The spring pendulum: the body oscillates up and down, on both sides of the equilibrium position. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 46.1, y: 35.7, t: "The spring", d: "When deformed, the spring pulls the body back towards the equilibrium position.", k: ["resort"] },
+        { x: 45.5, y: 62.2, t: "The body", d: "The oscillator. In the equilibrium position, the weight of the body is balanced by the elastic force of the spring.", k: ["corp"] },
+        { x: 68.8, y: 50.3, t: `Amplitude ${q("A")}`, d: "The body rises and falls by the same distance from the equilibrium position.", k: ["amp"] }
       ] },
     { t: "sim", nume: "pendul" },
     { t: "marimi", lista: ["x", "A", "T", "nu", "t", "N", "l"] },
@@ -64,11 +81,11 @@ T["1-1"] = {
       indiciu: "How many half-seconds fit into one second?" },
     { t: "ret", titlu: "Remember", h: "Period and frequency are inversely proportional: if the period becomes several times larger, the frequency becomes the same number of times smaller, and vice versa." },
     { t: "p", h: `Oscillations can be shown on a <b>graph</b>: time ${q("t")} goes on the horizontal axis and displacement ${q("x")} on the vertical one. The curve repeats after every period, and its highest and lowest points show the amplitude.` },
-    { t: "fig", id: "graficx", cap: "Graph of displacement against time. Tap the numbers to see what you can read from it.",
+    { t: "fig", id: "graficx", foto: "img/t16-foaie.webp", alt: "Graph of displacement on a notebook page", cap: "Graph of displacement against time and what you can read from it. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 61.4, y: 37.5, t: `Amplitude ${q("A")}`, d: `The greatest value of the displacement. Here ${q("A")} = 4&nbsp;cm = 0.04&nbsp;m.`, k: ["amp"] },
-        { x: 44, y: 8, t: `Period ${q("T")}`, d: `The time between two neighbouring maxima. Here ${q("T")} = 4&nbsp;s, so ${q("nu")} = 1/(4&nbsp;s) = 0.25&nbsp;Hz.`, k: ["per"] },
-        { x: 42.4, y: 47.2, t: "Equilibrium position", d: `The line ${q("x")} = 0. The graph crosses it twice in every period, just like the pendulum.`, k: ["echil"] }
+        { x: 58.4, y: 43.0, t: `Amplitude ${q("A")}`, d: `The greatest value of the displacement. Here ${q("A")} = 4&nbsp;cm = 0.04&nbsp;m.`, k: ["amp"] },
+        { x: 46.1, y: 15.9, t: `Period ${q("T")}`, d: `The time between two neighbouring maxima. Here ${q("T")} = 4&nbsp;s, so ${q("nu")} = 1/(4&nbsp;s) = 0.25&nbsp;Hz.`, k: ["per"] },
+        { x: 78.9, y: 52.9, t: "Equilibrium position", d: `The line ${q("x")} = 0. The graph crosses it twice in every period, just like the pendulum.`, k: ["echil"] }
       ] },
     { t: "exemplu", titlu: "Worked example", enunt: "A pendulum makes 20 complete oscillations in 40&nbsp;s. Find the period and the frequency of the oscillations.",
       seDa: [`${q("N")} = 20`, `${q("t")} = 40&nbsp;s`], si: ["the data are in SI units"],

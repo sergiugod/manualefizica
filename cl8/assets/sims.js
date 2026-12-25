@@ -81,6 +81,44 @@ function tragere(P, fn) {
   const gata = () => { if (!activ) return; activ = false; c.classList.remove("tras"); fn.lasa(); };
   c.addEventListener("pointerup", gata); c.addEventListener("pointercancel", gata);
 }
+/* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
+const FOTO = {
+  stativ: "img/t11-stativ.webp", bilaOtel: "img/s-bila-otel.webp"
+};
+const _foto = {};
+function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
+/* Obiect decupat, cu centrul în (cx, cy), lățimea w și rotit cu unghiul u */
+function obiect(x, k, cx, cy, w, u = 0, umbra = 0) {
+  const i = foto(k); if (!i) return; const h = w * i.naturalHeight / i.naturalWidth;
+  x.save(); x.translate(cx, cy); x.rotate(u); if (umbra) { x.shadowColor = "rgba(8,20,10,.65)"; x.shadowBlur = umbra * DPR; } x.drawImage(i, -w / 2, -h / 2, w, h); x.restore();
+}
+/* Text cu contur închis, ușor de citit pe fotografie */
+function textF(x, s, px, py, culoare = "#fff", al = "left", font = "700 14px Inter, system-ui, sans-serif") {
+  if (window.I18N) s = window.I18N.t(s);          // și conturul se scrie în limba paginii
+  x.save(); x.font = font; x.textAlign = al; x.lineJoin = "round"; x.lineWidth = 4; x.strokeStyle = "rgba(5,14,40,.85)"; x.strokeText(s, px, py); x.fillStyle = culoare; x.fillText(s, px, py); x.restore();
+}
+/* Linie cu contur închis */
+function linieF(x, x1, y1, x2, y2, col, g = 3, pct = false) { linie(x, x1, y1, x2, y2, "rgba(5,14,40,.6)", g + 2.5, pct); linie(x, x1, y1, x2, y2, col, g, pct); }
+/* Săgeată pentru o forță, de la (x1, y1) la vârful (x2, y2) */
+function sageata(x, x1, y1, x2, y2, col, w = 4) {
+  const L = Math.hypot(x2 - x1, y2 - y1); if (L < 3) return;
+  const ux = (x2 - x1) / L, uy = (y2 - y1) / L, h = Math.min(14, L * 0.7);
+  x.save(); x.strokeStyle = col; x.fillStyle = col; x.lineWidth = w; x.lineCap = "round";
+  x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2 - ux * h * 0.8, y2 - uy * h * 0.8); x.stroke();
+  x.beginPath(); x.moveTo(x2, y2);
+  x.lineTo(x2 - ux * h - uy * h * 0.5, y2 - uy * h + ux * h * 0.5);
+  x.lineTo(x2 - ux * h + uy * h * 0.5, y2 - uy * h - ux * h * 0.5); x.closePath(); x.fill(); x.restore();
+}
+/* Pendul real: fir, bilă de oțel și umbra ei; întoarce poziția bilei */
+function pendulF(x, px, py, lpx, th, r = 14, alfa = 1) {
+  const bx = px + lpx * Math.sin(th), by = py + lpx * Math.cos(th), b = foto("bilaOtel");
+  x.save(); x.globalAlpha = alfa;
+  linie(x, px, py, bx, by, "#3a2f22", 2.8); linie(x, px, py, bx, by, "#f1e6cf", 1.4);
+  if (b) x.drawImage(b, bx - r, by - r, 2 * r, 2 * r); else disc(x, bx, by, r, "#aeb6c0");
+  x.restore(); return [bx, by];
+}
+/* Fotografia stativului: clema (697, 153) din imagine ajunge în punctul (px, py) al pânzei, la scara s */
+function stativF(x, W, H, px, py, s) { const i = foto("stativ"); if (!i) return; x.drawImage(i, 697 - px / s, 153 - py / s, W / s, H / s, 0, 0, W, H); }
 function indemn(box, t) { const p = document.createElement("p"); p.className = "indemn"; p.textContent = t; box.querySelector("h4").after(p); }
 
 const S = {};
@@ -185,7 +223,7 @@ S.pendul = (el) => {
   const rand = document.createElement("div"); rand.className = "simrow"; box.appendChild(rand);
   const P = panza(rand, 360, 330, "Pendul gravitațional care oscilează");
   const G2 = panza(rand, 460, 330, "Graficul elongației în funcție de timp, desenat în timp ce pendulul oscilează");
-  box.insertAdjacentHTML("beforeend", `<p class="small muted leg"><span class="lk" style="--c:#8ea3c4"></span>linia punctată: poziția de echilibru O &nbsp; <span class="lk" style="--c:#5ad1ef"></span>amplitudinea <i>A</i> &nbsp; <span class="lk" style="--c:#ff9a4d"></span>elongația <i>x</i></p>`);
+  box.insertAdjacentHTML("beforeend", `<p class="small muted leg"><span class="lk" style="--c:#fff;outline:1px solid #8ea3c4"></span>linia punctată: poziția de echilibru O &nbsp; <span class="lk" style="--c:#38d3ff"></span>amplitudinea <i>A</i> &nbsp; <span class="lk" style="--c:#ff9a4d"></span>elongația <i>x</i></p>`);
   const ctl = controale(box, `<label>Lungimea firului, <i>l</i> <input type="range" min="0.25" max="1.5" step="0.05" value="1" data-k="l"> <span data-v="l"></span></label>
     <label>Abaterea inițială <input type="range" min="2" max="20" step="1" value="12" data-k="a"> <span data-v="a"></span></label>
     <button class="btn alt" data-k="p">Pauză</button>`);
@@ -201,16 +239,17 @@ S.pendul = (el) => {
   const bP = ctl.querySelector('[data-k="p"]'), slA = ctl.querySelector('[data-k="a"]');
   bP.onclick = () => { merge = !merge; bP.textContent = merge ? "Pauză" : "Continuă"; };
   indemn(box, "Trage bila cu cursorul într-o parte și las-o liberă: pendulul pornește din poziția aleasă.");
+  ["stativ", "bilaOtel"].forEach(foto);
   const MAXA = 20 * Math.PI / 180;
   tragere(P, {
-    start: (x, y) => y > 18,
+    start: (x, y) => y > PY,
     muta: (x, y) => {
-      tras = Math.max(-MAXA, Math.min(MAXA, Math.atan2(x - 180, y - 18)));
+      tras = Math.max(-MAXA, Math.min(MAXA, Math.atan2(x - PX, y - PY)));
       slA.value = Math.max(2, Math.round(Math.abs(tras) * 180 / Math.PI)); ctl.querySelector('[data-v="a"]').textContent = slA.value + "°";
     },
     lasa: () => { Ag = +slA.value; sg = tras < 0 ? -1 : 1; tras = null; t = 0; ist = []; merge = true; bP.textContent = "Pauză"; }
   });
-  const sc = 170;                                         // pixeli pe metru: firul de 1,5 m încape
+  const sc = 150, PX = 230, PY = 33;                      // pixeli pe metru: firul de 1,5 m încape; PX, PY: punctul de suspensie
   const it = (x, s, px, py, c, al = "left", m = 15) => text(x, s, px, py, c, al, `italic 600 ${m}px 'Times New Roman', serif`);
   /* sageată orizontală cu vârfuri la ambele capete */
   const sageata = (x, x1, x2, y, c) => {
@@ -222,19 +261,16 @@ S.pendul = (el) => {
     const T = PI2 * Math.sqrt(l / G), A = tras === null ? Ag * Math.PI / 180 : Math.abs(tras), th = tras === null ? sg * A * Math.cos(PI2 * t / T) : tras;
     const Acm = 100 * l * Math.sin(A), xcm = 100 * l * Math.sin(th);
     /* --- pendulul --- */
-    const x = P.x, px = 180, py = 18, lpx = l * sc;
-    x.clearRect(0, 0, 360, 330);
-    linie(x, px, py, px, py + lpx + 16, C.muted, 1, true);
-    for (const s of [-1, 1]) {
-      const ex = px + lpx * Math.sin(s * A), ey = py + lpx * Math.cos(A);
-      x.save(); x.globalAlpha = 0.22; disc(x, ex, ey, 12, C.acc); x.restore();
-    }
-    const amp = lpx * Math.sin(A), ya = py + lpx + 30;     // săgeata amplitudinii stă sub bilă, fără să se suprapună
-    sageata(x, px, px + amp, ya, C.sky);
-    it(x, "A", px + amp + 8, ya + 5, C.sky);
-    text(x, "O", px - 8, ya + 5, C.muted, "right");
-    const [bx, by] = deseneazaPendul(x, C, px, py, lpx, th, 12);
-    if (Math.abs(bx - px) > 16) { linie(x, px, by, bx - Math.sign(bx - px) * 13, by, C.acc, 2); }
+    const x = P.x, px = PX, py = PY, lpx = l * sc;
+    x.clearRect(0, 0, 360, 330); stativF(x, 360, 330, px, py, 0.5);
+    linie(x, px, py, px, py + lpx + 16, "rgba(13,26,51,.75)", 1.6, true);
+    for (const s of [-1, 1]) pendulF(x, px, py, lpx, s * A, 12, 0.32);
+    const amp = lpx * Math.sin(A), ya = py + lpx + 32;     // săgeata amplitudinii stă sub bilă, fără să se suprapună
+    linie(x, px, ya, px + amp, ya, "rgba(5,14,40,.7)", 6); sageata(x, px, px + amp, ya, "#38d3ff");
+    textF(x, "A", px + amp + 8, ya + 6, "#8be6ff", "left", "italic 700 19px 'Times New Roman', serif");
+    textF(x, "O", px - 9, ya + 6, "#fff", "right");
+    const [bx, by] = pendulF(x, px, py, lpx, th, 13);
+    if (Math.abs(bx - px) > 18) { const x2 = bx - Math.sign(bx - px) * 14; linie(x, px, by, x2, by, "rgba(5,14,40,.7)", 6); linie(x, px, by, x2, by, "#ff9a4d", 3); textF(x, "x", (px + x2) / 2, by - 8, "#ffc08f", "center", "italic 700 18px 'Times New Roman', serif"); }
     /* --- graficul x(t), cu fereastra ultimelor 3 perioade --- */
     if (merge && tras === null) { ist.push([t, xcm]); while (ist.length > 2 && ist[0][0] < t - 3.2 * T) ist.shift(); }
     const g = G2.x, W = 460, H = 330, ml = 48, mr = 16, mt = 40, mb = 40, pw = W - ml - mr, ph = H - mt - mb;
@@ -252,7 +288,7 @@ S.pendul = (el) => {
     }
     linie(g, ml, Y(0), ml + pw, Y(0), C.ink, 1.5);           // axe
     linie(g, ml, mt - 10, ml, mt + ph, C.ink, 1.5);
-    it(g, "x", ml + 8, mt - 18, C.ink); text(g, ", cm", ml + 16, mt - 18, C.ink);
+    it(g, "x", 3, mt - 18, C.ink); text(g, ", cm", 11, mt - 18, C.ink);
     it(g, "t", W - mr - 34, mt + ph + 34, C.ink); text(g, ", s", W - mr - 28, mt + ph + 34, C.ink);
     for (const s of [-1, 1]) linie(g, ml, Y(s * Acm), ml + pw, Y(s * Acm), C.sky, 1, true);
     g.fillStyle = C.bg; g.fillRect(ml + pw - 22, Y(Acm) - 20, 20, 17); it(g, "A", ml + pw - 12, Y(Acm) - 6, C.sky, "center");
@@ -656,11 +692,12 @@ function laborator(el, extra, id) {
     const now = performance.now(), Tp = T();
     const tt = faza === "gata" ? 0 : (now - t0) / 1000, th = A * Math.cos(PI2 * tt / Tp);
     const x = P.x; x.clearRect(0, 0, 640, 320);
-    const px = 320, py = 22, lpx = Math.min(270, st.L * sc);
-    linie(x, px, py, px, py + lpx + 20, C.line, 1, true);
-    deseneazaPendul(x, C, px, py, lpx, th, 11);
-    text(x, "l", px + 70, py + 24, C.muted, "left", "italic 600 16px 'Times New Roman', serif");
-    text(x, id === "lab1" ? " = " + fmt(st.L, 1) + " m" : " = ? (lungimea băncii)", px + 76, py + 24, C.muted);
+    const px = 332, py = 44, lpx = Math.min(256, st.L * sc);
+    stativF(x, 640, 320, px, py, 0.4763);
+    linie(x, px, py, px, py + lpx + 18, "rgba(13,26,51,.75)", 1.6, true);
+    pendulF(x, px, py, lpx, th, 13);
+    textF(x, "l", px + 78, py + 34, "#fff", "left", "italic 700 19px 'Times New Roman', serif");
+    textF(x, id === "lab1" ? " = " + fmt(st.L, 1) + " m" : " = ? (lungimea băncii)", px + 86, py + 34, "#fff", "left", "700 16px Inter, system-ui, sans-serif");
     const tc = faza === "merge" ? (now - t0) / 1000 : faza === "oprit" ? (tStop - t0) / 1000 : 0;
     ctl.querySelector('[data-k="c"]').textContent = f2(tc) + " s";
     ctl.querySelector('[data-k="n"]').textContent = faza === "gata" ? "" : "oscilații complete: " + Math.floor(tt / Tp);

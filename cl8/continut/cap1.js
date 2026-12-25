@@ -10,36 +10,53 @@ const T = window.MANUAL.teme, P = window.MANUAL.pagini, F = window.F, IX = windo
 T["1-1"] = {
   intro: "Leagănul din curte, pendulul unui ceas, coarda unei chitare: toate se mișcă „dus-întors” în jurul unei poziții. În această temă afli cum se numește o astfel de mișcare și prin ce mărimi fizice o descriem.",
   invata: [
-    { t: "fig", id: "oscilatori", cap: "Oscilatori din jurul nostru. Fiecare se mișcă de o parte și de alta a unei poziții de echilibru.",
-      indemn: "Apasă pe numere ca să vezi unde este poziția de echilibru a fiecărui oscilator.",
+    { t: "fig", id: "foto-leagan", foto: "img/t11-leagan.webp", alt: "Un leagăn de lemn cu lanțuri, în repaus, într-un parc", cap: "Leagănul este un oscilator: împins, el se mișcă înainte și înapoi. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 17, y: 62, t: "Leagănul", d: "În repaus, leagănul atârnă vertical. Aceasta este poziția lui de echilibru; împins, el se mișcă de o parte și de alta a ei.", k: ["leagan"] },
-        { x: 56, y: 76, t: "Pendulul ceasului", d: "Discul pendulului se leagănă stânga-dreapta față de verticală, la intervale egale de timp. Pe această regularitate se bazează măsurarea timpului.", k: ["ceas"] },
-        { x: 84, y: 30, t: "Coarda chitarei", d: "Coarda întinsă este poziția de echilibru. Ciupită, ea vibrează foarte repede de o parte și de alta a ei și produce sunet.", k: ["coarda"] }
+        { x: 44.6, y: 73.1, t: "Poziția de echilibru", d: "În repaus, lanțurile atârnă vertical, iar scândura stă în punctul cel mai de jos. Aceasta este poziția de echilibru a leagănului.", k: ["ech"] },
+        { x: 43.9, y: 88.4, t: "Mișcarea dus-întors", d: "Împins, leagănul se mișcă de o parte și de alta a poziției de echilibru: spre tine și înapoi.", k: ["dir"] },
+        { x: 65.5, y: 13.8, t: "Punctele de suspensie", d: "Locurile fixe de care sunt prinse lanțurile. În jurul lor se rotește leagănul.", k: ["sus"] }
       ] },
     { t: "p", h: `Unele mișcări se repetă la intervale egale de timp: acele ceasornicului, rotația Pământului în jurul axei sale, bătăile inimii. Ele se numesc <b>mișcări periodice</b>. Dintre acestea ne interesează acum un tip special: mișcarea în care corpul se abate de la o <span class="gl" data-d="Poziția în care corpul poate rămâne în repaus; de exemplu, un pendul nemișcat atârnă vertical.">poziție de echilibru</span> și revine la ea, de o parte și de alta, iar și iar.` },
+    { t: "fig", id: "foto-ceas", foto: "img/t11-ceas.webp", alt: "Pendulul de alamă al unui ceas, abătut spre dreapta", cap: "Pendulul unui ceas se leagănă stânga-dreapta, la intervale egale de timp. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 67.2, y: 63.5, t: "Discul pendulului", d: "Aici discul este abătut spre dreapta. El se oprește o clipă, apoi se întoarce. Pe regularitatea acestei mișcări se bazează măsurarea timpului.", k: ["disc"] },
+        { x: 52.8, y: 26.5, t: "Poziția de echilibru O", d: "Linia verticală pe care ar sta pendulul dacă ceasul s-ar opri.", k: ["ech"] },
+        { x: 38.5, y: 63.5, t: "Poziția din stânga", d: "Discul ajunge și de cealaltă parte a poziției de echilibru, la aceeași distanță, apoi se întoarce.", k: ["opus"] }
+      ] },
     { t: "stop", q: "Care dintre aceste mișcări este periodică, dar <b>nu</b> este oscilatorie?",
       opt: ["Mișcarea unui leagăn", "Rotația acelor unui ceasornic", "Vibrația unei corzi de chitară"], c: 1,
       ex: "Acele ceasornicului revin în aceeași poziție la intervale egale de timp, dar se rotesc mereu în același sens. Ele nu se mișcă de o parte și de alta a unei poziții de echilibru.",
       indiciu: "Caută mișcarea care se repetă, dar nu are loc „dus-întors”." },
     { t: "exp", titlu: "Experimentează acasă", h: "Leagă o piuliță (sau o cheie) de un fir cu lungimea de aproximativ 50&nbsp;cm și ține capătul firului nemișcat. Abate piulița într-o parte cu câțiva centimetri și las-o liberă. Observă: unde se oprește pentru o clipă? Unde se mișcă cel mai repede? Se repetă mișcarea?" },
-    { t: "def", titlu: "Definiții", h: "<p><b>Oscilațiile mecanice</b> sunt mișcări care se repetă periodic și au loc de o parte și de alta a <b>poziției de echilibru</b>.</p><p>Corpul care oscilează se numește <b>oscilator</b>, iar mișcarea lui, <b>mișcare oscilatorie</b>.</p>" },
-    { t: "p", h: `Cel mai simplu oscilator este <b>pendulul gravitațional</b>: un corp mic (o bilă) suspendat de un fir lung, ușor și <span class="gl" data-d="Firul nu se alungește când este întins, deci lungimea pendulului rămâne aceeași.">inextensibil</span>. Dacă în locul firului folosim un resort, obținem un <b>pendul elastic</b>.` },
-    { t: "fig", id: "pendul", cap: "Pendulul gravitațional. Apasă pe numere ca să descoperi părțile lui și mărimile care descriu oscilația.",
+    { t: "fig", id: "foto-piulita", foto: "img/t11-piulita.webp", alt: "Un elev ține un fir de care atârnă o piuliță abătută într-o parte", cap: "Experimentul de acasă: piulița este abătută într-o parte și gata să fie lăsată liberă. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 37, y: 8, t: "Punctul de suspensie", d: "Punctul fix de care este legat firul.", k: ["susp"] },
-        { x: 54.5, y: 39, t: "Firul", d: `Lung, ușor și inextensibil. Distanța de la punctul de suspensie până la centrul bilei este lungimea pendulului ${q("l")}.`, k: ["fir"] },
-        { x: 59, y: 69.5, t: "Bila", d: "Corpul care oscilează, adică oscilatorul.", k: ["bila"] },
-        { x: 50, y: 50, t: "Poziția de echilibru O", d: "Firul este vertical. Aici bila are viteza cea mai mare.", k: ["echil"] },
-        { x: 33.8, y: 65.8, t: "Pozițiile extreme", d: "Pozițiile cele mai îndepărtate de poziția de echilibru. Aici bila se oprește o clipă și se întoarce.", k: ["extr"] },
-        { x: 45.2, y: 69.5, t: `Elongația ${q("x")}`, d: "Distanța de la poziția de echilibru până la bilă, în momentul ales. Se schimbă tot timpul.", k: ["elong"] },
-        { x: 66, y: 88, t: `Amplitudinea ${q("A")}`, d: "Elongația cea mai mare: distanța de la poziția de echilibru până la o poziție extremă.", k: ["amp"] }
+        { x: 44.6, y: 7.9, t: "Capătul ținut nemișcat", d: "Este punctul de suspensie al pendulului tău. Sprijină cotul pe masă, ca mâna să nu tremure.", k: ["cap"] },
+        { x: 60.6, y: 62.2, t: "Piulița abătută", d: "Abate piulița doar cu câțiva centimetri și las-o liberă, fără să o împingi. Firul tău să fie mai lung decât cel din imagine, de aproximativ 50&nbsp;cm: mișcarea se urmărește mai ușor.", k: ["ext"] },
+        { x: 46.1, y: 58.2, t: "Poziția de echilibru", d: "Aici ar sta piulița în repaus, cu firul vertical. Observă ce viteză are când trece prin acest loc.", k: ["ech"] }
       ] },
-    { t: "fig", id: "elastic", cap: "Pendulul elastic: corpul oscilează în sus și în jos, de o parte și de alta a poziției de echilibru.",
+    { t: "def", titlu: "Definiții", h: "<p><b>Oscilațiile mecanice</b> sunt mișcări care se repetă periodic și au loc de o parte și de alta a <b>poziției de echilibru</b>.</p><p>Corpul care oscilează se numește <b>oscilator</b>, iar mișcarea lui, <b>mișcare oscilatorie</b>.</p>" },
+    { t: "fig", id: "foto-coarda", foto: "img/t11-coarda.webp", alt: "O coardă de chitară care vibrează deasupra deschizăturii", cap: "Coarda ciupită a chitarei vibrează atât de repede, încât se vede ca o bandă estompată. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 50, y: 30, t: "Resortul", d: "Prin deformare, resortul trage corpul înapoi spre poziția de echilibru.", k: ["resort"] },
-        { x: 59, y: 68, t: "Corpul", d: "Oscilatorul. În poziția de echilibru, forța de greutate a corpului este echilibrată de forța de elasticitate a resortului.", k: ["corp"] },
-        { x: 30, y: 60, t: `Amplitudinea ${q("A")}`, d: "Corpul urcă și coboară cu aceeași distanță față de poziția de echilibru.", k: ["amp"] }
+        { x: 35.0, y: 44.3, t: "Coarda care vibrează", d: "Ciupită, coarda trece foarte repede de o parte și de alta a poziției de echilibru și produce sunet. În imagine, vibrația este mult mărită, ca să se vadă mai bine.", k: ["vibr"] },
+        { x: 74.4, y: 53.8, t: "Poziția de echilibru", d: "Coarda întinsă, în repaus, ar sta de-a lungul liniei punctate.", k: ["ech"] },
+        { x: 93.9, y: 66.1, t: "Capetele fixe", d: "Aici coarda este sprijinită și nu se mișcă. Vibrează numai porțiunea dintre ele.", k: ["cap"] }
+      ] },
+    { t: "p", h: `Cel mai simplu oscilator este <b>pendulul gravitațional</b>: un corp mic (o bilă) suspendat de un fir lung, ușor și <span class="gl" data-d="Firul nu se alungește când este întins, deci lungimea pendulului rămâne aceeași.">inextensibil</span>. Dacă în locul firului folosim un resort, obținem un <b>pendul elastic</b>.` },
+    { t: "fig", id: "pendul", foto: "img/t11-stativ.webp", alt: "Un pendul gravitațional prins de un stativ de laborator", cap: "Pendulul gravitațional: părțile lui și mărimile care descriu oscilația. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 57.7, y: 19.8, t: "Punctul de suspensie", d: "Punctul fix de care este legat firul.", k: ["susp"] },
+        { x: 59.5, y: 43.7, t: "Firul", d: `Lung, ușor și inextensibil. Distanța de la punctul de suspensie până la centrul bilei este lungimea pendulului ${q("l")}.`, k: ["fir"] },
+        { x: 58.8, y: 77.5, t: "Bila", d: "Corpul care oscilează, adică oscilatorul.", k: ["bila"] },
+        { x: 47.6, y: 39.7, t: "Poziția de echilibru O", d: "Firul este vertical. Aici bila are viteza cea mai mare.", k: ["echil"] },
+        { x: 35.6, y: 62.2, t: "Pozițiile extreme", d: "Pozițiile cele mai îndepărtate de poziția de echilibru. Aici bila se oprește o clipă și se întoarce.", k: ["extr"] },
+        { x: 48.7, y: 66.8, t: `Elongația ${q("x")}`, d: "Distanța de la poziția de echilibru până la bilă, în momentul ales. Se schimbă tot timpul.", k: ["elong"] },
+        { x: 67.3, y: 83.9, t: `Amplitudinea ${q("A")}`, d: "Elongația cea mai mare: distanța de la poziția de echilibru până la o poziție extremă.", k: ["amp"] }
+      ] },
+    { t: "fig", id: "elastic", foto: "img/t11-stativ.webp", alt: "Un pendul elastic prins de un stativ de laborator", cap: "Pendulul elastic: corpul oscilează în sus și în jos, de o parte și de alta a poziției de echilibru. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 46.1, y: 35.7, t: "Resortul", d: "Prin deformare, resortul trage corpul înapoi spre poziția de echilibru.", k: ["resort"] },
+        { x: 45.5, y: 62.2, t: "Corpul", d: "Oscilatorul. În poziția de echilibru, forța de greutate a corpului este echilibrată de forța de elasticitate a resortului.", k: ["corp"] },
+        { x: 68.8, y: 50.3, t: `Amplitudinea ${q("A")}`, d: "Corpul urcă și coboară cu aceeași distanță față de poziția de echilibru.", k: ["amp"] }
       ] },
     { t: "sim", nume: "pendul" },
     { t: "marimi", lista: ["x", "A", "T", "nu", "t", "N", "l"] },
@@ -67,11 +84,11 @@ T["1-1"] = {
       indiciu: "Câte jumătăți de secundă încap într-o secundă?" },
     { t: "ret", titlu: "Reține", h: "Perioada și frecvența sunt mărimi invers proporționale: dacă perioada crește de câteva ori, frecvența scade de tot atâtea ori, și invers." },
     { t: "p", h: `Oscilațiile se pot reprezenta printr-un <b>grafic</b>: pe axa orizontală punem timpul ${q("t")}, iar pe cea verticală elongația ${q("x")}. Curba se repetă după fiecare perioadă, iar punctele ei cele mai înalte și cele mai joase arată amplitudinea.` },
-    { t: "fig", id: "graficx", cap: "Graficul elongației în funcție de timp. Apasă pe numere ca să vezi ce se poate citi de pe el.",
+    { t: "fig", id: "graficx", foto: "img/t16-foaie.webp", alt: "Graficul elongației pe o foaie de caiet", cap: "Graficul elongației în funcție de timp și ce se poate citi de pe el. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 61.4, y: 37.5, t: `Amplitudinea ${q("A")}`, d: `Valoarea cea mai mare a elongației. Aici ${q("A")} = 4&nbsp;cm = 0,04&nbsp;m.`, k: ["amp"] },
-        { x: 44, y: 8, t: `Perioada ${q("T")}`, d: `Timpul dintre două maxime vecine. Aici ${q("T")} = 4&nbsp;s, deci ${q("nu")} = 1/(4&nbsp;s) = 0,25&nbsp;Hz.`, k: ["per"] },
-        { x: 42.4, y: 47.2, t: "Poziția de echilibru", d: `Linia ${q("x")} = 0. Graficul o traversează de două ori în fiecare perioadă, ca și pendulul.`, k: ["echil"] }
+        { x: 58.4, y: 43.0, t: `Amplitudinea ${q("A")}`, d: `Valoarea cea mai mare a elongației. Aici ${q("A")} = 4&nbsp;cm = 0,04&nbsp;m.`, k: ["amp"] },
+        { x: 46.1, y: 15.9, t: `Perioada ${q("T")}`, d: `Timpul dintre două maxime vecine. Aici ${q("T")} = 4&nbsp;s, deci ${q("nu")} = 1/(4&nbsp;s) = 0,25&nbsp;Hz.`, k: ["per"] },
+        { x: 78.9, y: 52.9, t: "Poziția de echilibru", d: `Linia ${q("x")} = 0. Graficul o traversează de două ori în fiecare perioadă, ca și pendulul.`, k: ["echil"] }
       ] },
     { t: "exemplu", titlu: "Exemplu rezolvat", enunt: "Un pendul efectuează 20 de oscilații complete în 40&nbsp;s. Determină perioada și frecvența oscilațiilor.",
       seDa: [`${q("N")} = 20`, `${q("t")} = 40&nbsp;s`], si: ["datele sunt în SI"],

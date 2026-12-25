@@ -104,8 +104,9 @@ const primaTema = () => (toateTemele()[0] || { id: "" });
 /* Fotografiile temelor: pe cartonașe, pe casetele capitolelor și în antetul temei.
    Tema fără fotografie păstrează schița animată. f = formula de pe cartonaș */
 const ILU = {
-  "3-2": { s: "img/u-3-2.webp", f: "<i>c</i> ≈ 300 000 km/s" }, "3-1": { s: "img/u-3-1.webp", f: "<i>λ</i> = <i>c</i> : <i>ν</i>" }, "2-9": { s: "img/u-2-9.webp", f: "<i>c</i> = 3·10<sup>8</sup> m/s" }, "2-8": { s: "img/u-2-8.webp", f: "<i>B</i> ≈ 5·10<sup>−5</sup> T" }, "2-7": { s: "img/u-2-7.webp", f: "<i>F</i> = <i>q</i>𝓋<i>B</i>" }, "2-6": { s: "img/u-2-6.webp", f: "<i>F</i> = <i>B</i> · <i>I</i> · <i>l</i>" }, "2-5": { s: "img/u-2-5.webp", f: "<i>E</i> = <i>F</i> : <i>q</i>" }, "2-4": { s: "img/u-2-4.webp", f: "<i>F</i> = <i>k</i> · |<i>q</i><sub>1</sub>| · |<i>q</i><sub>2</sub>| : <i>r</i>²" }, "2-3": { s: "img/u-2-3.webp", f: "<i>Γ</i> = <i>F</i> : <i>m</i>" }, "2-2": { s: "img/u-2-2.webp" }, "2-1": { s: "img/u-2-1.webp", f: "<i>F</i> = <i>γ</i> · <i>m</i><sub>1</sub> · <i>m</i><sub>2</sub> : <i>r</i>²" }
+  "3-3": { s: "img/u-3-3.webp", f: "<i>ν</i> = <i>c</i> : <i>λ</i>" }, "3-2": { s: "img/u-3-2.webp", f: "<i>c</i> ≈ 300 000 km/s" }, "3-1": { s: "img/u-3-1.webp", f: "<i>λ</i> = <i>c</i> : <i>ν</i>" }, "2-9": { s: "img/u-2-9.webp", f: "<i>c</i> = 3·10<sup>8</sup> m/s" }, "2-8": { s: "img/u-2-8.webp", f: "<i>B</i> ≈ 5·10<sup>−5</sup> T" }, "2-7": { s: "img/u-2-7.webp", f: "<i>F</i> = <i>q</i>𝓋<i>B</i>" }, "2-6": { s: "img/u-2-6.webp", f: "<i>F</i> = <i>B</i> · <i>I</i> · <i>l</i>" }, "2-5": { s: "img/u-2-5.webp", f: "<i>E</i> = <i>F</i> : <i>q</i>" }, "2-4": { s: "img/u-2-4.webp", f: "<i>F</i> = <i>k</i> · |<i>q</i><sub>1</sub>| · |<i>q</i><sub>2</sub>| : <i>r</i>²" }, "2-3": { s: "img/u-2-3.webp", f: "<i>Γ</i> = <i>F</i> : <i>m</i>" }, "2-2": { s: "img/u-2-2.webp" }, "2-1": { s: "img/u-2-1.webp", f: "<i>F</i> = <i>γ</i> · <i>m</i><sub>1</sub> · <i>m</i><sub>2</sub> : <i>r</i>²" }
 };
+const HERO = "img/hero-cl9.webp";          // fotografia de pe prima pagină
 const ILU_REZ = { II: "img/u-rezumat-2.webp" }, ILU_EV = "img/u-evaluare.webp";
 const iluPag = (h, tip) => tip === "rezumat" ? ILU_REZ[capPag(h).nr] : tip === "evaluare" ? ILU_EV : "";
 const ILU_CAP = { c2: "2-1", c3: "3-1" };
@@ -245,7 +246,7 @@ function paginaAcasa() {
   const nrTeme = M.capitole.reduce((s, c) => s + c.teme.length, 0);
   const teme = toateTemele(), medie = teme.length ? Math.round(teme.reduce((s, t) => s + progresTema(t.id), 0) / teme.length) : 0;
   view.innerHTML = `
-  <section class="hero"><div class="w">
+  <section class="hero cu-foto"><img class="hfoto" src="${HERO}" alt=""><div class="hvoal"></div><div class="w">
     <div>
       <span class="pill"><i></i>Manual interactiv · clasa a IX-a</span>
       <h1>Fizica <span class="gtext">clasei a IX-a</span></h1>
@@ -259,13 +260,6 @@ function paginaAcasa() {
         <a class="btn primary" href="#${ult || "tema-" + primaTema().id}">${ult && titluUlt ? "Continuă: " + esc(titluUlt.titlu) : "Începe cu tema " + primaTema().nr} →</a>
         <a class="btn ghost" href="#parcurs">Parcursul meu</a>
       </div>
-    </div>
-    <div class="scene">
-      <canvas id="heroCanvas" width="640" height="480" aria-label="Animație: o planetă pe orbită, liniile câmpului electric dintre două sarcini și o particulă încărcată în câmp magnetic"></canvas>
-      <span class="fchip" style="left:0;top:2%"><i style="background:#1d5fd0">F</i><span><small>Atracția universală</small>F = γ · m<sub>1</sub>m<sub>2</sub> / r<sup>2</sup></span></span>
-      <span class="fchip" style="right:2%;top:4%"><i style="background:#0d9488">E</i><span><small>Câmpul electric</small>E = F / q</span></span>
-      <span class="fchip" style="right:2%;top:36%"><i style="background:#f06d1a">F</i><span><small>Legea lui Coulomb</small>F = k · |q<sub>1</sub>||q<sub>2</sub>| / r<sup>2</sup></span></span>
-      <span class="fchip" style="left:0;bottom:2%"><i style="background:#16a34a">F</i><span><small>Forța lorentziană</small>F = q · <b class="mi" style="font-weight:inherit;font-size:1.15em">𝓋</b> · B</span></span>
     </div>
   </div></section>
   <div class="w">
@@ -287,7 +281,6 @@ function paginaAcasa() {
   const n = document.getElementById("nume"), c = document.getElementById("clasa");
   n.oninput = () => { P.nume = n.value; salveaza(); }; c.oninput = () => { P.clasa = c.value; salveaza(); };
   view.querySelectorAll(".gc").forEach((b) => b.onclick = () => document.getElementById("cap-" + b.dataset.cap).scrollIntoView({ behavior: "smooth" }));
-  porneste(document.getElementById("heroCanvas"), "hero");
   view.querySelectorAll("canvas[data-art]").forEach((cv) => { try { window.SIMS.arta(cv, cv.dataset.art, cv.dataset.k); } catch (e) {} });
 }
 function sectiuneCapitol(c) {

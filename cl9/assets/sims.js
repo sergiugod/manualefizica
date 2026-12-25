@@ -74,6 +74,7 @@ function tragere(P, fn) {
 }
 /* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
 const FOTO = {
+  spRadio: "img/t31-radio.webp", spMicro: "img/t33-cuptor.webp", spIr: "img/t33-termoviziune.webp", spViz: "img/t33-curcubeu.webp", spUv: "img/t33-minerale.webp", spX: "img/t33-radiografie.webp", spG: "img/t33-gama.webp",
   laser: "img/t28-cer.webp",
   bancInd: "img/s-banc-inductie.webp",
   polMagnet: "img/s-pol-magnet.webp", masaNeagra: "img/s-masa-neagra.webp",
@@ -995,8 +996,9 @@ S.vitezaLumina = (el) => {
 S.spectru = (el) => {
   const C = culori(), box = cutie(el, "Simulare: scara undelor electromagnetice");
   indemn(box, "Trage indicatorul de-a lungul scării sau apasă pe un domeniu și citește proprietățile lui.");
-  const P = panza(box, 640, 170, "Scara undelor electromagnetice, de la undele radio la razele gama");
-  const r = afisaj(box, [["d", "Domeniul"], ["l", "λ"], ["nu", "ν"], ["s", "Sursa"], ["a", "Aplicații"]]);
+  const P = panza(box, 640, 300, "Scara undelor electromagnetice, de la undele radio la razele gama");
+  const r = afisaj(box, [["d", "Domeniul"], ["l", "λ"], ["nu", "ν"], ["m", "λ este cât"], ["s", "Sursa"], ["a", "Aplicații"]]);
+  ["d", "m", "s", "a"].forEach((k) => Object.assign(r[k].style, { fontSize: "13px", letterSpacing: "-.02em", lineHeight: "1.3", whiteSpace: "normal" }));
   const INFO = {
     "unde radio": ["antene, circuite oscilante", "radio, televiziune, comunicații"],
     "microunde": ["antene speciale, magnetroane", "radar, telefonie mobilă, Wi-Fi, cuptor cu microunde"],
@@ -1008,17 +1010,30 @@ S.spectru = (el) => {
   };
   const lg = (X) => 3 - (X - 20) / 600 * 17;          // poziția pe scară -> lg(λ/m): de la 10³ m la 10⁻¹⁴ m
   let X = 300;
-  tragere(P, { start: (a, b) => b > 40 && b < 130, muta: (a) => { X = Math.max(20, Math.min(620, a)); }, lasa: () => {} });
-  return bucla(P.c, () => {
-    const x = P.x; x.clearRect(0, 0, 640, 170);
-    for (let i = 20; i < 620; i += 2) { const l = Math.pow(10, lg(i)), d = domeniu(l); x.fillStyle = d === "lumină vizibilă" ? culoareLambda(l) : { "unde radio": "#3b4d78", "microunde": "#4a5f92", "radiație infraroșie": "#8c3b2a", "radiație ultravioletă": "#6a43a8", "raze X": "#36508a", "radiație gama": "#263a66" }[d]; x.fillRect(i, 60, 2, 50); }
-    [[3, "1 km"], [0, "1 m"], [-3, "1 mm"], [-6, "1 μm"], [-9, "1 nm"], [-12, "1 pm"]].forEach(([e, t]) => { const px = 20 + (3 - e) / 17 * 600; linie(x, px, 110, px, 120, C.muted, 1); text(x, t, px, 136, C.muted, "center", "600 12px Inter, sans-serif"); });
-    sageata(x, 200, 156, 440, 156, C.muted, 2); text(x, "λ scade, ν crește", 320, 150, C.muted, "center", "600 12px Inter, sans-serif");
-    const l = Math.pow(10, lg(X)), d = domeniu(l);
-    linie(x, X, 46, X, 116, "#fff", 3); x.fillStyle = "#fff"; x.beginPath(); x.moveTo(X, 52); x.lineTo(X - 8, 38); x.lineTo(X + 8, 38); x.fill();
-    text(x, d, Math.max(80, Math.min(560, X)), 28, C.ink, "center", "700 14px Inter, sans-serif");
-    const T = (s) => (window.I18N ? window.I18N.t(s) : s);
-    r.d.textContent = T(d); r.l.textContent = sci(l, 2) + " m"; r.nu.textContent = sci(C0 / l, 2) + " Hz"; r.s.textContent = T(INFO[d][0]); r.a.textContent = T(INFO[d][1]);
+  tragere(P, { start: (a, b) => b > 180, muta: (a) => { X = Math.max(20, Math.min(620, a)); }, lasa: () => {} });
+  // fotografia domeniului: [cheia, de unde începe decupajul pe verticală]
+  const IMGD = { "unde radio": ["spRadio", 250], "microunde": ["spMicro", 170], "radiație infraroșie": ["spIr", 190], "lumină vizibilă": ["spViz", 60], "radiație ultravioletă": ["spUv", 230], "raze X": ["spX", 180], "radiație gama": ["spG", 191] };
+  Object.values(IMGD).forEach(([k]) => foto(k));
+  const CUL = { "unde radio": "#5f7fc0", "microunde": "#86a0dc", "radiație infraroșie": "#c94a30", "radiație ultravioletă": "#8a4fd6", "raze X": "#4f78cc", "radiație gama": "#e0b400" };
+  // obiecte cu dimensiunea apropiată de λ, pentru puterile lui 10 de la 10³ m la 10⁻¹⁴ m
+  const CAT = ["un deal", "un stadion", "o casă", "un copil", "un măr", "o unghie", "vârful unui creion", "grosimea unui fir de păr", "o celulă", "o bacterie", "un virus", "membrana unei celule", "o moleculă", "un atom", "de 10 ori mai puțin decât un atom", "de 100 de ori mai puțin decât un atom", "de 1000 de ori mai puțin decât un atom", "un nucleu atomic"];
+  const f12 = "700 12.5px Inter, system-ui, sans-serif", HF = 180; let fz = 0;
+  return bucla(P.c, (dt) => {
+    const x = P.x, l = Math.pow(10, lg(X)), d = domeniu(l), T = (s) => (window.I18N ? window.I18N.t(s) : s);
+    x.clearRect(0, 0, 640, 300); const g = x.createLinearGradient(0, 0, 0, 300); g.addColorStop(0, "#1b2f5c"); g.addColorStop(1, "#070d1f"); x.fillStyle = g; x.fillRect(0, 0, 640, 300);
+    const im = foto(IMGD[d][0]); if (im) x.drawImage(im, 0, IMGD[d][1], 1344, 378, 0, 0, 640, HF);
+    x.fillStyle = "rgba(5,12,32,.35)"; x.fillRect(0, 0, 640, HF);
+    // unda, desenată schematic: perioada desenată scade de la 300 px la 7 px
+    const per = 300 * Math.pow(7 / 300, (X - 20) / 600); fz = (fz + Math.min(dt, .05) * 60 / per) % 1;
+    x.beginPath(); for (let i = 0; i <= 640; i += Math.min(3, per / 12)) { const y = 104 - 34 * Math.sin(2 * Math.PI * (i / per - fz)); i ? x.lineTo(i, y) : x.moveTo(i, y); }
+    x.lineJoin = "round"; x.strokeStyle = "rgba(5,14,40,.7)"; x.lineWidth = per < 14 ? 3 : 7; x.stroke(); x.strokeStyle = d === "lumină vizibilă" ? culoareLambda(l) : "#7ee0f5"; x.lineWidth = per < 14 ? 1.6 : 3.4; x.stroke();
+    textF(x, d, 16, 30, "#fff", "left", "800 20px Inter, system-ui, sans-serif"); textF(x, "unda este desenată schematic", 628, 170, "#dbe8ff", "right", f12);
+    // scara
+    for (let i = 20; i < 620; i += 1) { const li = Math.pow(10, lg(i)), q = domeniu(li); x.fillStyle = CUL[q] || culoareLambda(li); x.fillRect(i, 206, Math.min(2.5, 620 - i), 32); }
+    [[3, "1 km"], [0, "1 m"], [-3, "1 mm"], [-6, "1 μm"], [-9, "1 nm"], [-12, "1 pm"]].forEach(([k, t]) => { const px = 20 + (3 - k) / 17 * 600; linie(x, px, 238, px, 247, "#fff", 2); textF(x, t, px, 263, "#fff", px < 40 ? "left" : "center", f12); });
+    sageata(x, 200, 290, 440, 290, "#ffb020", 2.5); textF(x, "λ scade, ν crește", 320, 282, "#fff", "center", f12);
+    linie(x, X, 202, X, 242, "#071024", 5); linie(x, X, 202, X, 242, "#fff", 2.5); x.fillStyle = "#fff"; x.strokeStyle = "#071024"; x.lineWidth = 2; x.beginPath(); x.moveTo(X, 206); x.lineTo(X - 10, 187); x.lineTo(X + 10, 187); x.closePath(); x.stroke(); x.fill();
+    r.d.textContent = T(d); r.l.textContent = sci(l, 2) + " m"; r.nu.textContent = sci(C0 / l, 2) + " Hz"; r.m.textContent = T(CAT[Math.min(17, Math.round(3 - lg(X)))]); r.s.textContent = T(INFO[d][0]); r.a.textContent = T(INFO[d][1]);
   });
 };
 

@@ -221,15 +221,15 @@ T["3-3"] = {
   intro: "Undele radio, lumina, razele X și razele gama sunt de aceeași natură: toate sunt unde electromagnetice. Ele diferă doar prin lungimea de undă, dar această diferență le schimbă complet proprietățile. Afli cum este alcătuită scara undelor electromagnetice și unde se folosește fiecare domeniu.",
   invata: [
     { t: "p", h: "Toate undele electromagnetice se propagă în vid cu aceeași viteză și transportă energie. Ele se deosebesc prin <b>lungimea de undă</b> (și deci prin frecvență). Lungimile de undă cunoscute sunt cuprinse între circa 10<sup>−14</sup>&nbsp;m și sute de kilometri. Ordonate după lungimea de undă, undele formează <b>scara (spectrul) undelor electromagnetice</b>." },
-    { t: "fig", id: "spectru", cap: "Scara undelor electromagnetice: de la stânga la dreapta lungimea de undă scade, iar frecvența crește.",
+    { t: "fig", id: "foto-spectru", foto: "img/t33-spectru.webp", alt: "Șapte fotografii pentru cele șapte domenii ale scării undelor electromagnetice, sub o undă tot mai deasă", cap: "Scara undelor electromagnetice: de la stânga la dreapta lungimea de undă scade, iar frecvența crește (schemă, nu este la scară). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 12, y: 33, t: "Undele radio", d: "Lungimi de undă de la circa 1&nbsp;mm până la sute de kilometri. Se obțin cu circuite oscilante și antene.", k: ["radio"] },
-        { x: 30, y: 33, t: "Microundele", d: "Lungimi de undă de la circa 1&nbsp;mm la 30&nbsp;cm. Sunt folosite de radare, telefoane mobile, rețele Wi-Fi și cuptoare cu microunde.", k: ["micro"] },
-        { x: 45, y: 33, t: "Radiația infraroșie", d: "Între 1&nbsp;mm și 0,76&nbsp;μm. O emit toate corpurile încălzite; o simțim ca pe o căldură.", k: ["ir"] },
-        { x: 54.5, y: 33, t: "Lumina vizibilă", d: "Între 0,76&nbsp;μm (roșu) și 0,38&nbsp;μm (violet). Este singurul domeniu pe care îl percepe ochiul.", k: ["viz"] },
-        { x: 64, y: 33, t: "Radiația ultravioletă", d: "Între 0,38&nbsp;μm și circa 10<sup>−9</sup>&nbsp;m. O emite Soarele; în doze mici produce bronzul, în doze mari arde pielea.", k: ["uv"] },
-        { x: 78, y: 33, t: "Razele X (Röntgen)", d: "Între circa 10<sup>−8</sup>&nbsp;m și 10<sup>−11</sup>&nbsp;m. Trec prin țesuturile moi și sunt oprite de oase și de metale.", k: ["x"] },
-        { x: 92, y: 33, t: "Radiația gama", d: "Sub 10<sup>−11</sup>&nbsp;m. Este emisă de nucleele atomice; are cea mai mare putere de pătrundere și o oprește doar un strat gros de plumb sau beton.", k: ["g"] }
+        { x: 8.7, y: 27.8, t: "Undele radio", d: "Lungimi de undă de la circa 1&nbsp;mm până la sute de kilometri. Se obțin cu circuite oscilante și antene.", k: ["radio"] },
+        { x: 22.5, y: 27.8, t: "Microundele", d: "Lungimi de undă de la circa 1&nbsp;mm la 30&nbsp;cm. Sunt folosite de radare, telefoane mobile, rețele Wi-Fi și cuptoare cu microunde.", k: ["micro"] },
+        { x: 36.2, y: 27.8, t: "Radiația infraroșie", d: "Între 1&nbsp;mm și 0,76&nbsp;μm. O emit toate corpurile încălzite; o simțim ca pe o căldură.", k: ["ir"] },
+        { x: 50.0, y: 27.8, t: "Lumina vizibilă", d: "Între 0,76&nbsp;μm (roșu) și 0,38&nbsp;μm (violet). Este singurul domeniu pe care îl percepe ochiul.", k: ["viz"] },
+        { x: 63.8, y: 27.8, t: "Radiația ultravioletă", d: "Între 0,38&nbsp;μm și circa 10<sup>−9</sup>&nbsp;m. O emite Soarele; în doze mici produce bronzul, în doze mari arde pielea.", k: ["uv"] },
+        { x: 77.5, y: 27.8, t: "Razele X (Röntgen)", d: "Între circa 10<sup>−8</sup>&nbsp;m și 10<sup>−11</sup>&nbsp;m. Trec prin țesuturile moi și sunt oprite de oase și de metale.", k: ["x"] },
+        { x: 91.3, y: 27.8, t: "Radiația gama", d: "Sub 10<sup>−11</sup>&nbsp;m. Este emisă de nucleele atomice; are cea mai mare putere de pătrundere și o oprește doar un strat gros de plumb sau beton.", k: ["g"] }
       ] },
     { t: "sim", nume: "spectru" },
     { t: "def", titlu: "Scara undelor electromagnetice", h: "<p>Cu cât <b>lungimea de undă este mai mică</b> (frecvența mai mare), cu atât unda:</p><p>• poartă mai multă energie;</p><p>• pătrunde mai ușor prin substanțe;</p><p>• acționează mai puternic asupra organismelor vii.</p><p>Undele cu lungime de undă mare se propagă mai ușor pe distanțe mari, ocolesc obstacolele și sunt potrivite pentru comunicații.</p>" },
@@ -238,11 +238,59 @@ T["3-3"] = {
       opt: ["Undele radio", "Lumina roșie", "Razele ultraviolete", "Razele gama"], c: 3,
       ex: "Razele gama au lungimi de undă sub 10<sup>−11</sup>&nbsp;m, cele mai mici de pe scară.",
       indiciu: "Gândește-te care radiație are cea mai mare putere de pătrundere." },
+    { t: "fig", id: "foto-cuptor", foto: "img/t33-cuptor.webp", alt: "Un cuptor cu microunde cu ușa închisă, în care se află un bol cu supă", cap: "Microundele încălzesc mâncarea. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 25.3, y: 38.4, t: "Sita metalică din ușă", d: "Găurile au circa 1&nbsp;mm, iar microundele au lungimea de undă de aproximativ 12&nbsp;cm: nu pot trece. Lumina are lungimea de undă mult mai mică și trece, de aceea vedem mâncarea.", k: ["sita"] },
+        { x: 43.9, y: 58.2, t: "Mâncarea", d: "Câmpul electric variabil rotește mereu moleculele de apă, iar mâncarea se încălzește.", k: ["supa"] },
+        { x: 72.9, y: 7.9, t: "Carcasa metalică", d: "Pereții metalici reflectă microundele și le țin în interior. Cuptorul nu se folosește cu ușa deteriorată.", k: ["cutie"] }
+      ] },
+    { t: "fig", id: "foto-termoviziune", foto: "img/t33-termoviziune.webp", alt: "O casă noaptea, în culori false: ferestrele galbene, pereții și acoperișul albastru-violet", cap: "O casă văzută cu camera de termoviziune (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 55.1, y: 37.7, t: "Zonele calde", d: "Ferestrele emit mai multă radiație infraroșie: pe aici casa pierde căldură.", k: ["cald"] },
+        { x: 40.6, y: 51.6, t: "Pereții reci", d: "Emit mai puțină radiație infraroșie, deci căldura rămâne în casă.", k: ["rece"] },
+        { x: 56.5, y: 25.1, t: "Acoperișul", d: "Este rece la exterior: podul este bine izolat termic.", k: ["acop"] },
+        { x: 13.4, y: 14.6, t: "Culorile", d: "Nu sunt culori reale. Ochiul nu vede radiația infraroșie, iar camera îi atribuie culori: galben pentru cald, albastru pentru rece.", k: ["cul"] }
+      ] },
+    { t: "fig", id: "foto-telecomanda", foto: "img/t33-telecomanda.webp", alt: "O telecomandă neagră pe o masă; la capătul din față luminează slab o diodă mică", cap: "Telecomanda trimite comenzi prin radiație infraroșie. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 58.8, y: 74.1, t: "Dioda", d: "Emite impulsuri de radiație infraroșie. Ochiul nu le vede, dar camera multor telefoane le arată ca pe o lumină violetă.", k: ["dioda"] },
+        { x: 92.3, y: 74.1, t: "Radiația infraroșie", d: "Duce comanda până la televizor. Aici este desenată schematic.", k: ["raza"] },
+        { x: 33.5, y: 30.4, t: "Butoanele", d: "Fiecare buton trimite alt șir de impulsuri. <b>Experiment:</b> privește dioda prin camera telefonului și apasă un buton.", k: ["but"] }
+      ] },
+    { t: "fig", id: "foto-curcubeu", foto: "img/t33-curcubeu.webp", alt: "Un curcubeu întreg deasupra unei văi verzi cu un sat, pe fundalul norilor întunecați", cap: "Curcubeul: picăturile de ploaie despart lumina albă a Soarelui în culori. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 29.8, y: 13.2, t: "Roșu, 0,76&nbsp;μm", d: "Se află la marginea exterioară. Are cea mai mare lungime de undă din lumina vizibilă.", k: ["ros"] },
+        { x: 37.2, y: 34.7, t: "Violet, 0,38&nbsp;μm", d: "Se află la marginea interioară. Are cea mai mică lungime de undă.", k: ["vio"] },
+        { x: 50.0, y: 43.7, t: "Picăturile de ploaie", d: "Fiecare picătură refractă lumina și o descompune în culori, ca o prismă. Soarele se află în spatele privitorului.", k: ["nori"] },
+        { x: 91.1, y: 17.2, t: "Al doilea curcubeu", d: "Este mai slab și are culorile în ordine inversă, pentru că lumina s-a reflectat de două ori în picături.", k: ["doi"] }
+      ] },
     { t: "ret", titlu: "Lumina vizibilă", h: "<p>Ochiul percepe undele cu lungimea între <b>0,38&nbsp;μm</b> (violet) și <b>0,76&nbsp;μm</b> (roșu). Între ele se află culorile curcubeului: roșu, oranj, galben, verde, albastru, indigo, violet.</p><p>Lumina albă a Soarelui este un amestec al tuturor acestor culori.</p>" },
-    { t: "ist", titlu: "Wilhelm Conrad Röntgen (1845–1923)", h: "Fizician german. În 1895 a descoperit o radiație necunoscută care trecea prin hârtie, lemn și prin mâna omului, lăsând pe placa fotografică umbra oaselor. A numit-o raze X. În 1901 a primit primul Premiu Nobel pentru fizică." },
+    { t: "fig", id: "foto-minerale", foto: "img/t33-minerale.webp", alt: "O lampă cu lumină violetă și mai multe pietre care strălucesc verde, portocaliu, roz și galben", cap: "Radiația ultravioletă face unele minerale să strălucească. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 15.6, y: 23.8, t: "Lampa cu ultraviolete", d: "Emite radiație ultravioletă, invizibilă, și puțină lumină violetă, pe care o vedem.", k: ["lampa"] },
+        { x: 24.6, y: 56.9, t: "Radiația ultravioletă", d: "Cade pe minerale și le transmite energie.", k: ["raze"] },
+        { x: 55.1, y: 58.2, t: "Mineralele", d: "Absorb radiația ultravioletă și emit lumină vizibilă. Fenomenul se numește fluorescență și ajută la verificarea bancnotelor.", k: ["min"] },
+        { x: 89.3, y: 26.5, t: "Protecția", d: "Nu privi direct spre lampă: ultravioletele pot vătăma ochii și pielea.", k: ["pro"] }
+      ] },
+    { t: "fig", id: "foto-radiografie", foto: "img/t33-radiografie.webp", alt: "Radiografia unei mâini: oasele sunt albe, țesuturile moi gri, fundalul negru", cap: "Radiografia unei mâini, făcută cu raze X. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 55.1, y: 62.2, t: "Oasele", d: "Conțin calciu și absorb puternic razele X. Pe imagine rămân albe.", k: ["os"] },
+        { x: 40.2, y: 52.9, t: "Țesuturile moi", d: "Pielea și mușchii absorb puțin razele X, de aceea se văd gri.", k: ["tes"] },
+        { x: 82.6, y: 45.0, t: "Fundalul", d: "Aici razele X au ajuns neoprite, iar imaginea este neagră.", k: ["fon"] },
+        { x: 39.4, y: 41.0, t: "Articulațiile", d: "Între oase se află cartilaj, care lasă razele să treacă. Medicul vede astfel dacă un os este rupt sau deplasat.", k: ["art"] }
+      ] },
+    { t: "ist", img: "img/savant-rontgen.webp", sursa: "Fotografie: Erwin Hanfstaengl, Frankfurt pe Main", titlu: "Wilhelm Conrad Röntgen (1845–1923)", h: "Fizician german. În 1895 a descoperit o radiație necunoscută care trecea prin hârtie, lemn și prin mâna omului, lăsând pe placa fotografică umbra oaselor. A numit-o raze X. În 1901 a primit primul Premiu Nobel pentru fizică." },
     { t: "exemplu", enunt: "Determină frecvența luminii verzi cu lungimea de undă de 0,5&nbsp;μm.",
       seDa: [`${q("lam")} = 0,5&nbsp;μm`, `${q("c")} = ${C}`], si: [`${q("lam")} = ${s("5", -7, "m")}`],
       pasi: [`${q("nu")} = ${fr(q("c"), q("lam"))} = ${fr(`3${p10(8)}&nbsp;m/s`, `5${p10(-7)}&nbsp;m`)} = ${s("6", 14, "Hz")}`], r: `${q("nu")} = ${s("6", 14, "Hz")}` },
+    { t: "fig", id: "foto-radioterapie", foto: "img/t33-radioterapie.webp", alt: "O sală de spital cu un aparat alb de radioterapie și o masă pentru pacient", cap: "Aparat de radioterapie: radiația distruge celulele tumorii. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 59.5, y: 33.1, t: "Capul aparatului", d: "De aici iese fasciculul. Acest aparat, un accelerator, produce raze X de energie foarte mare. Alte aparate folosesc raze gama, emise de nucleele de cobalt.", k: ["cap"] },
+        { x: 58.0, y: 50.9, t: "Fasciculul", d: "Este invizibil; aici este desenat schematic. Pătrunde adânc în corp.", k: ["fas"] },
+        { x: 18.6, y: 33.1, t: "Brațul rotitor", d: "Se rotește în jurul pacientului. Fasciculele din toate direcțiile se întâlnesc în tumoare, iar țesuturile sănătoase primesc mai puțină radiație.", k: ["brat"] },
+        { x: 71.4, y: 68.8, t: "Masa", d: "Pacientul stă nemișcat, așezat cu precizie de milimetri.", k: ["masa"] },
+        { x: 84.1, y: 41.0, t: "Pereții", d: "Sunt din beton gros, pentru a opri radiația. În timpul tratamentului personalul stă în altă încăpere.", k: ["perete"] }
+      ] },
     { t: "ext", titlu: "Aplicații și protecție", h: "Radiația infraroșie este folosită în camerele de termoviziune și în telecomenzi. Ultravioletele dezinfectează apa și aerul, dar pot arde pielea și ochii: de aceea vara folosim cremă de protecție și ochelari de soare. Razele X sunt folosite în radiografie, iar razele gama în tratarea tumorilor și în sterilizarea instrumentelor medicale. Lucrul cu razele X și gama cere ecrane de protecție din plumb." },
     { t: "marimi", lista: ["lam", "nu", "c"] },
     { t: "concepte", lista: ["scara undelor electromagnetice", "unde radio", "microunde", "radiație infraroșie", "lumina vizibilă", "radiație ultravioletă", "raze X", "radiație gama"] }

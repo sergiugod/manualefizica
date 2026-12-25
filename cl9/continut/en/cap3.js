@@ -221,15 +221,15 @@ T["3-3"] = {
   intro: "Radio waves, light, X-rays and gamma rays are of the same nature: they are all electromagnetic waves. They differ only in wavelength, but this difference changes their properties completely. You will learn how the electromagnetic spectrum is arranged and where each range is used.",
   invata: [
     { t: "p", h: "All electromagnetic waves travel through a vacuum at the same speed and carry energy. They differ in <b>wavelength</b> (and therefore in frequency). Known wavelengths range from about 10<sup>−14</sup>&nbsp;m to hundreds of kilometres. Arranged by wavelength, the waves form the <b>electromagnetic spectrum</b>." },
-    { t: "fig", id: "spectru", cap: "The electromagnetic spectrum: from left to right the wavelength decreases and the frequency increases.",
+    { t: "fig", id: "foto-spectru", foto: "img/t33-spectru.webp", alt: "Seven photographs for the seven ranges of the electromagnetic spectrum, below a wave that gets denser", cap: "The electromagnetic spectrum: from left to right the wavelength decreases and the frequency increases (diagram, not to scale). Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 12, y: 33, t: "Radio waves", d: "Wavelengths from about 1&nbsp;mm up to hundreds of kilometres. They are produced with oscillating circuits and aerials.", k: ["radio"] },
-        { x: 30, y: 33, t: "Microwaves", d: "Wavelengths from about 1&nbsp;mm to 30&nbsp;cm. They are used by radars, mobile phones, Wi-Fi networks and microwave ovens.", k: ["micro"] },
-        { x: 45, y: 33, t: "Infrared radiation", d: "From 1&nbsp;mm to 0.76&nbsp;μm. All warm bodies emit it; we feel it as heat.", k: ["ir"] },
-        { x: 54.5, y: 33, t: "Visible light", d: "From 0.76&nbsp;μm (red) to 0.38&nbsp;μm (violet). It is the only range the eye can detect.", k: ["viz"] },
-        { x: 64, y: 33, t: "Ultraviolet radiation", d: "From 0.38&nbsp;μm to about 10<sup>−9</sup>&nbsp;m. The Sun emits it; in small doses it causes a tan, in large doses it burns the skin.", k: ["uv"] },
-        { x: 78, y: 33, t: "X-rays (Röntgen rays)", d: "From about 10<sup>−8</sup>&nbsp;m to 10<sup>−11</sup>&nbsp;m. They pass through soft tissue and are stopped by bones and metals.", k: ["x"] },
-        { x: 92, y: 33, t: "Gamma radiation", d: "Below 10<sup>−11</sup>&nbsp;m. It is emitted by atomic nuclei; it is the most penetrating and only a thick layer of lead or concrete stops it.", k: ["g"] }
+        { x: 8.7, y: 27.8, t: "Radio waves", d: "Wavelengths from about 1&nbsp;mm up to hundreds of kilometres. They are produced with oscillating circuits and aerials.", k: ["radio"] },
+        { x: 22.5, y: 27.8, t: "Microwaves", d: "Wavelengths from about 1&nbsp;mm to 30&nbsp;cm. They are used by radars, mobile phones, Wi-Fi networks and microwave ovens.", k: ["micro"] },
+        { x: 36.2, y: 27.8, t: "Infrared radiation", d: "From 1&nbsp;mm to 0.76&nbsp;μm. All warm bodies emit it; we feel it as heat.", k: ["ir"] },
+        { x: 50.0, y: 27.8, t: "Visible light", d: "From 0.76&nbsp;μm (red) to 0.38&nbsp;μm (violet). It is the only range the eye can detect.", k: ["viz"] },
+        { x: 63.8, y: 27.8, t: "Ultraviolet radiation", d: "From 0.38&nbsp;μm to about 10<sup>−9</sup>&nbsp;m. The Sun emits it; in small doses it causes a tan, in large doses it burns the skin.", k: ["uv"] },
+        { x: 77.5, y: 27.8, t: "X-rays (Röntgen rays)", d: "From about 10<sup>−8</sup>&nbsp;m to 10<sup>−11</sup>&nbsp;m. They pass through soft tissue and are stopped by bones and metals.", k: ["x"] },
+        { x: 91.3, y: 27.8, t: "Gamma radiation", d: "Below 10<sup>−11</sup>&nbsp;m. It is emitted by atomic nuclei; it is the most penetrating and only a thick layer of lead or concrete stops it.", k: ["g"] }
       ] },
     { t: "sim", nume: "spectru" },
     { t: "def", titlu: "The electromagnetic spectrum", h: "<p>The <b>shorter the wavelength</b> (the higher the frequency), the more the wave:</p><p>• carries energy;</p><p>• penetrates matter easily;</p><p>• affects living organisms.</p><p>Long-wavelength waves travel more easily over large distances, bend round obstacles and are suitable for communication.</p>" },
@@ -238,11 +238,59 @@ T["3-3"] = {
       opt: ["Radio waves", "Red light", "Ultraviolet rays", "Gamma rays"], c: 3,
       ex: "Gamma rays have wavelengths below 10<sup>−11</sup>&nbsp;m, the shortest on the spectrum.",
       indiciu: "Think about which radiation is the most penetrating." },
+    { t: "fig", id: "foto-cuptor", foto: "img/t33-cuptor.webp", alt: "A microwave oven with the door closed and a bowl of soup inside", cap: "Microwaves heat food. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 25.3, y: 38.4, t: "The metal mesh in the door", d: "The holes are about 1&nbsp;mm wide, while the microwaves have a wavelength of about 12&nbsp;cm: they cannot get through. Light has a much shorter wavelength and passes, so we can see the food.", k: ["sita"] },
+        { x: 43.9, y: 58.2, t: "The food", d: "The changing electric field keeps turning the water molecules, and the food heats up.", k: ["supa"] },
+        { x: 72.9, y: 7.9, t: "The metal case", d: "The metal walls reflect the microwaves and keep them inside. Never use an oven with a damaged door.", k: ["cutie"] }
+      ] },
+    { t: "fig", id: "foto-termoviziune", foto: "img/t33-termoviziune.webp", alt: "A house at night in false colours: yellow windows, blue and violet walls and roof", cap: "A house seen by a thermal camera (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 55.1, y: 37.7, t: "Warm areas", d: "The windows emit more infrared radiation: this is where the house loses heat.", k: ["cald"] },
+        { x: 40.6, y: 51.6, t: "Cold walls", d: "They emit less infrared radiation, so the heat stays in the house.", k: ["rece"] },
+        { x: 56.5, y: 25.1, t: "The roof", d: "It is cold on the outside: the loft is well insulated.", k: ["acop"] },
+        { x: 13.4, y: 14.6, t: "The colours", d: "These are not real colours. The eye cannot see infrared radiation, so the camera assigns colours to it: yellow for warm, blue for cold.", k: ["cul"] }
+      ] },
+    { t: "fig", id: "foto-telecomanda", foto: "img/t33-telecomanda.webp", alt: "A black remote control on a table; a small diode glows faintly at its front end", cap: "A remote control sends commands by infrared radiation. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 58.8, y: 74.1, t: "The diode", d: "It emits pulses of infrared radiation. The eye cannot see them, but many phone cameras show them as violet light.", k: ["dioda"] },
+        { x: 92.3, y: 74.1, t: "Infrared radiation", d: "It carries the command to the TV set. Here it is drawn schematically.", k: ["raza"] },
+        { x: 33.5, y: 30.4, t: "The buttons", d: "Each button sends a different series of pulses. <b>Experiment:</b> look at the diode through a phone camera and press a button.", k: ["but"] }
+      ] },
+    { t: "fig", id: "foto-curcubeu", foto: "img/t33-curcubeu.webp", alt: "A complete rainbow over a green valley with a village, against dark clouds", cap: "A rainbow: raindrops separate white sunlight into colours. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 29.8, y: 13.2, t: "Red, 0.76&nbsp;μm", d: "It is on the outer edge. It has the longest wavelength in visible light.", k: ["ros"] },
+        { x: 37.2, y: 34.7, t: "Violet, 0.38&nbsp;μm", d: "It is on the inner edge. It has the shortest wavelength.", k: ["vio"] },
+        { x: 50.0, y: 43.7, t: "Raindrops", d: "Each drop refracts the light and splits it into colours, like a prism. The Sun is behind the observer.", k: ["nori"] },
+        { x: 91.1, y: 17.2, t: "The second rainbow", d: "It is fainter and its colours are in reverse order, because the light was reflected twice inside the drops.", k: ["doi"] }
+      ] },
     { t: "ret", titlu: "Visible light", h: "<p>The eye detects waves with wavelengths from <b>0.38&nbsp;μm</b> (violet) to <b>0.76&nbsp;μm</b> (red). Between them lie the colours of the rainbow: red, orange, yellow, green, blue, indigo, violet.</p><p>White sunlight is a mixture of all these colours.</p>" },
-    { t: "ist", titlu: "Wilhelm Conrad Röntgen (1845–1923)", h: "German physicist. In 1895 he discovered an unknown radiation that passed through paper, wood and a person's hand, leaving the shadow of the bones on a photographic plate. He called it X-rays. In 1901 he received the first Nobel Prize in Physics." },
+    { t: "fig", id: "foto-minerale", foto: "img/t33-minerale.webp", alt: "A lamp with violet light and several stones glowing green, orange, pink and yellow", cap: "Ultraviolet radiation makes some minerals glow. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 15.6, y: 23.8, t: "The ultraviolet lamp", d: "It emits invisible ultraviolet radiation and a little violet light, which we can see.", k: ["lampa"] },
+        { x: 24.6, y: 56.9, t: "Ultraviolet radiation", d: "It falls on the minerals and gives them energy.", k: ["raze"] },
+        { x: 55.1, y: 58.2, t: "The minerals", d: "They absorb ultraviolet radiation and emit visible light. This is called fluorescence and it helps to check banknotes.", k: ["min"] },
+        { x: 89.3, y: 26.5, t: "Protection", d: "Do not look straight at the lamp: ultraviolet can harm the eyes and skin.", k: ["pro"] }
+      ] },
+    { t: "fig", id: "foto-radiografie", foto: "img/t33-radiografie.webp", alt: "X-ray image of a hand: white bones, grey soft tissue, black background", cap: "An X-ray image of a hand. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 55.1, y: 62.2, t: "Bones", d: "They contain calcium and absorb X-rays strongly. They stay white in the image.", k: ["os"] },
+        { x: 40.2, y: 52.9, t: "Soft tissue", d: "Skin and muscles absorb few X-rays, so they look grey.", k: ["tes"] },
+        { x: 82.6, y: 45.0, t: "Background", d: "Here the X-rays arrived without being stopped, and the image is black.", k: ["fon"] },
+        { x: 39.4, y: 41.0, t: "Joints", d: "Between the bones there is cartilage, which lets the rays through. This is how a doctor can see whether a bone is broken or displaced.", k: ["art"] }
+      ] },
+    { t: "ist", img: "img/savant-rontgen.webp", sursa: "Photograph: Erwin Hanfstaengl, Frankfurt am Main", titlu: "Wilhelm Conrad Röntgen (1845–1923)", h: "German physicist. In 1895 he discovered an unknown radiation that passed through paper, wood and a person's hand, leaving the shadow of the bones on a photographic plate. He called it X-rays. In 1901 he received the first Nobel Prize in Physics." },
     { t: "exemplu", enunt: "Find the frequency of green light with a wavelength of 0.5&nbsp;μm.",
       seDa: [`${q("lam")} = 0.5&nbsp;μm`, `${q("c")} = ${C}`], si: [`${q("lam")} = ${s("5", -7, "m")}`],
       pasi: [`${q("nu")} = ${fr(q("c"), q("lam"))} = ${fr(`3${p10(8)}&nbsp;m/s`, `5${p10(-7)}&nbsp;m`)} = ${s("6", 14, "Hz")}`], r: `${q("nu")} = ${s("6", 14, "Hz")}` },
+    { t: "fig", id: "foto-radioterapie", foto: "img/t33-radioterapie.webp", alt: "A hospital room with a white radiotherapy machine and a patient table", cap: "A radiotherapy machine: radiation destroys tumour cells. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 59.5, y: 33.1, t: "The machine head", d: "The beam comes out here. This machine, an accelerator, produces X-rays of very high energy. Other machines use gamma rays emitted by cobalt nuclei.", k: ["cap"] },
+        { x: 58.0, y: 50.9, t: "The beam", d: "It is invisible; here it is drawn schematically. It goes deep into the body.", k: ["fas"] },
+        { x: 18.6, y: 33.1, t: "The rotating arm", d: "It turns around the patient. The beams from all directions meet in the tumour, while healthy tissue receives less radiation.", k: ["brat"] },
+        { x: 71.4, y: 68.8, t: "The table", d: "The patient lies still, positioned to within millimetres.", k: ["masa"] },
+        { x: 84.1, y: 41.0, t: "The walls", d: "They are made of thick concrete to stop the radiation. During treatment the staff stay in another room.", k: ["perete"] }
+      ] },
     { t: "ext", titlu: "Uses and protection", h: "Infrared radiation is used in thermal imaging cameras and remote controls. Ultraviolet disinfects water and air, but it can burn the skin and eyes: that is why in summer we use sun cream and sunglasses. X-rays are used in radiography, and gamma rays in treating tumours and sterilising medical instruments. Work with X-rays and gamma rays needs protective lead screens." },
     { t: "marimi", lista: ["lam", "nu", "c"] },
     { t: "concepte", lista: ["electromagnetic spectrum", "radio waves", "microwaves", "infrared radiation", "visible light", "ultraviolet radiation", "X-rays", "gamma radiation"] }

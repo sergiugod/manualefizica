@@ -74,6 +74,7 @@ function tragere(P, fn) {
 }
 /* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
 const FOTO = {
+  laser: "img/t28-cer.webp",
   bancInd: "img/s-banc-inductie.webp",
   polMagnet: "img/s-pol-magnet.webp", masaNeagra: "img/s-masa-neagra.webp",
   busola: "img/s-busola.webp", ramaLemn: "img/s-rama-lemn.webp",
@@ -963,24 +964,29 @@ S.undaLambda = (el) => {
 
 /* ---------- 3.2 Cât timp merge lumina ---------- */
 S.vitezaLumina = (el) => {
+  ["laser", "pamant", "luna", "soare", "marte", "jupiter"].forEach(foto);
   const C = culori(), box = cutie(el, "Simulare: cât timp călătorește lumina");
   indemn(box, "Alege ținta și trimite semnalul. Animația este încetinită, dar timpul afișat este cel real.");
   const P = panza(box, 640, 200, "Un semnal luminos pleacă de pe Pământ spre o țintă aleasă");
   const T = [["Luna", 3.84e8], ["Soarele", 1.5e11], ["Marte (cel mai aproape)", 7.8e10], ["Jupiter", 6.3e11], ["Proxima Centauri", 4.0e16]];
   const r = afisaj(box, [["r", "Distanța"], ["t", "Timpul de propagare"], ["m", "Pe ecran"]]);
   const ctl = controale(box, `<label>Ținta <select class="inp" data-k="t">${T.map((x, i) => `<option value="${i}">${x[0]}</option>`).join("")}</select></label><button class="btn" data-k="go">Trimite semnalul</button>`);
+  Object.assign(r.m.style, { fontSize: "13px", letterSpacing: "-.02em", lineHeight: "1.25", whiteSpace: "normal" });
   const S1 = ctl.querySelector('[data-k="t"]'); let u = -1;
   ctl.querySelector('[data-k="go"]').onclick = () => { u = 0; };
   S1.onchange = () => { u = -1; };
   return bucla(P.c, (dt) => {
     const [nume, d] = T[+S1.value], t = d / C0;
     if (u >= 0 && u < 1) u = Math.min(1, u + dt / 2.5);
-    const x = P.x; x.clearRect(0, 0, 640, 200);
-    pamant(x, 60, 100, 28);
-    const tx = 580; if (+S1.value === 1) sfera(x, tx, 100, 30, "#fff3b0", "#f59e0b"); else if (+S1.value === 4) sfera(x, tx, 100, 12, "#ffd4d4", "#e04444"); else sfera(x, tx, 100, +S1.value === 0 ? 16 : 22, "#e8e2d4", +S1.value === 2 ? "#c1440e" : "#a7988a");
-    linie(x, 92, 100, tx - 34, 100, C.line, 1.5, true);
-    text(x, nume, tx, 160, C.ink, "center", "600 13px Inter, sans-serif");
-    if (u >= 0) { const px = 92 + (tx - 126) * u; linie(x, 92, 100, px, 100, "#ffd166", 3); disc(x, px, 100, 6, "#fff3b0"); }
+    const x = P.x, k = +S1.value, tx = 560, R = [26, 62, 34, 52, 15][k], gx = 106, ex = tx - R - 4; x.clearRect(0, 0, 640, 200); x.fillStyle = "#050a18"; x.fillRect(0, 0, 640, 200);
+    const cer = foto("laser"); if (cer) x.drawImage(cer, 0, 120, 1344, 420, 0, 0, 640, 200);
+    linie(x, gx, 100, ex, 100, "rgba(255,255,255,.55)", 1.6, true);
+    if (u >= 0) { const px = gx + (ex - gx) * u; linie(x, gx, 100, px, 100, "rgba(94,255,140,.35)", 10); linie(x, gx, 100, px, 100, "#5dff8f", 3.4); const g = x.createRadialGradient(px, 100, 1, px, 100, 16); g.addColorStop(0, "#fff"); g.addColorStop(0.35, "rgba(120,255,160,.9)"); g.addColorStop(1, "rgba(94,255,140,0)"); x.fillStyle = g; x.beginPath(); x.arc(px, 100, 16, 0, PI2); x.fill(); }
+    const pa = foto("pamant"); if (pa) x.drawImage(pa, 24, 62, 76, 76); else pamant(x, 62, 100, 38);
+    const im = foto(["luna", "soare", "marte", "jupiter"][k] || "luna");
+    if (k === 4) { const g = x.createRadialGradient(tx, 100, 2, tx, 100, 42); g.addColorStop(0, "#fff1e6"); g.addColorStop(0.28, "#ff8a5c"); g.addColorStop(0.45, "rgba(230,70,40,.55)"); g.addColorStop(1, "rgba(230,70,40,0)"); x.fillStyle = g; x.beginPath(); x.arc(tx, 100, 42, 0, PI2); x.fill(); }
+    else if (im) { const q = k === 1 ? R * 1.3 : R; x.drawImage(im, tx - q, 100 - q, 2 * q, 2 * q); }
+    textF(x, "Pământul", 62, 162, "#fff", "center"); textF(x, nume, k === 2 ? 632 : tx, 186, "#fff", k === 2 ? "right" : "center");
     r.r.textContent = sci(d, 2) + " m"; r.t.textContent = durata(t); r.m.textContent = u < 0 ? "—" : u < 1 ? "semnalul este pe drum" : "semnalul a ajuns";
   });
 };

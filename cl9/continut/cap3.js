@@ -43,6 +43,12 @@ T["3-1"] = {
         { x: 37.2, y: 62.2, t: "Suporturile de sticlă", d: "Sticla este izolator: sarcinile nu se scurg în masă.", k: ["sticla"] },
         { x: 85.6, y: 74.1, t: "Firele", d: "Leagă tijele la bobina de inducție, care dă tensiunea foarte mare.", k: ["fire"] }
       ] },
+    { t: "fig", id: "foto-rezonator", foto: "img/t31-rezonator.webp", alt: "Un inel de cupru cu două bile de alamă, între care sare o scânteie foarte mică", cap: "Rezonatorul lui Hertz: „antena” care a recepționat unda. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 76.6, y: 39.7, t: "Inelul de cupru", d: "Când unda ajunge la inel, câmpurile ei variabile pun în mișcare electronii din metal.", k: ["inel"] },
+        { x: 58.8, y: 7.9, t: "Intervalul cu scânteia", d: "Este foarte mic, sub un milimetru. Scânteia apare fără nicio baterie: energia a fost adusă de undă.", k: ["gol"] },
+        { x: 71.4, y: 91.3, t: "Suportul", d: "Hertz muta și rotea inelul prin încăpere. Așa a aflat unde este unda mai puternică și cum este orientat câmpul ei electric.", k: ["sup"] }
+      ] },
     { t: "fig", id: "foto-hertz", foto: "img/t29-fond.webp", alt: "O bobină legată la un vibrator vertical, unde care pornesc spre dreapta și un inel de cupru cu o mică scânteie", cap: "Schema experimentului lui Hertz: vibratorul emite unda, rezonatorul o recepționează. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
         { x: 14.1, y: 66.1, t: "Bobina de inducție", d: "Creează o tensiune foarte mare între cele două bile ale vibratorului.", k: ["bob"] },
@@ -54,6 +60,13 @@ T["3-1"] = {
     { t: "exemplu", enunt: "Un post de radio emite unde cu lungimea de 300&nbsp;m. Determină frecvența și perioada oscilațiilor din undă.",
       seDa: [`${q("lam")} = 300&nbsp;m`, `${q("c")} = ${C}`], si: ["datele sunt în SI"],
       pasi: [`${q("nu")} = ${fr(q("c"), q("lam"))} = ${fr(`3${p10(8)}&nbsp;m/s`, "300&nbsp;m")} = ${s("1", 6, "Hz")} = 1&nbsp;MHz`, `${q("Tu")} = ${fr("1", q("nu"))} = ${fr("1", `10<sup>6</sup>&nbsp;Hz`)} = ${s("1", -6, "s")} = 1&nbsp;μs`], r: `${q("nu")} = 1&nbsp;MHz; ${q("Tu")} = 1&nbsp;μs` },
+    { t: "fig", id: "foto-aparat", foto: "img/t31-aparat.webp", alt: "Un aparat de radio din lemn, cu antenă, pe o masă lângă fereastră", cap: "Un aparat de radio vechi: undele radio devin sunet. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 81.8, y: 25.1, t: "Antena", d: "Undele radio pun în mișcare electronii din metal: apare un curent foarte slab, cu aceeași frecvență.", k: ["ant"] },
+        { x: 95.2, y: 7.9, t: "Undele radio", d: "Sunt trimise de posturile de radio. Nu se văd; aici sunt desenate schematic.", k: ["unde"] },
+        { x: 52.1, y: 84.7, t: "Butonul de acord și scala", d: "Din toate undele primite, aparatul alege o singură frecvență, cea a postului dorit.", k: ["acord"] },
+        { x: 52.1, y: 30.4, t: "Difuzorul", d: "Transformă curentul electric amplificat în sunet.", k: ["dif"] }
+      ] },
     { t: "fig", id: "foto-radio", foto: "img/t31-radio.webp", alt: "Un șir de antene mari, albe, îndreptate spre cer, la amurg", cap: "Radiotelescoapele recepționează unde radio venite din Univers. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
         { x: 92.3, y: 17.2, t: "Undele radio", d: "Vin de la stele și galaxii cu viteza luminii. Nu se văd; aici direcția lor este desenată schematic.", k: ["unde"] },
@@ -103,22 +116,49 @@ T["3-2"] = {
   intro: "Lumina pare să ajungă instantaneu: aprinzi becul și camera se luminează imediat. Totuși lumina are o viteză finită. Afli cum au reușit fizicienii să măsoare o viteză atât de mare și de ce viteza luminii este una dintre cele mai importante constante ale naturii.",
   invata: [
     { t: "p", h: "Galileo Galilei a încercat primul să măsoare viteza luminii. Doi observatori cu felinare stăteau pe două dealuri: primul descoperea felinarul, iar al doilea își descoperea felinarul imediat ce vedea lumina primului. Timpul măsurat era, de fapt, timpul de reacție al oamenilor. Galilei a concluzionat că lumina se propagă foarte repede, dar n-a putut-o măsura." },
-    { t: "fig", id: "roemer", cap: "Metoda lui Roemer: când Pământul se îndepărtează de Jupiter, eclipsa satelitului Io se vede mai târziu.",
+    { t: "fig", id: "foto-felinar", foto: "img/t32-felinar.webp", alt: "Un felinar aprins pe un zid de piatră și altul foarte mic, pe un deal îndepărtat, noaptea", cap: "Încercarea lui Galilei: două felinare pe două dealuri. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 30, y: 50, t: "Soarele", d: "Pământul se rotește în jurul lui pe o orbită cu diametrul de circa 300 de milioane de kilometri.", k: ["soare"] },
-        { x: 47, y: 29, t: "Pământul aproape de Jupiter", d: "Eclipsele lui Io se observă la timpul calculat.", k: ["p1"] },
-        { x: 9.9, y: 64, t: "Pământul departe de Jupiter", d: "Lumina are de parcurs în plus diametrul orbitei Pământului, iar eclipsa se vede cu aproximativ 22 de minute mai târziu.", k: ["p2"] },
-        { x: 85, y: 34, t: "Jupiter și satelitul Io", d: "Io intră periodic în umbra lui Jupiter. Aceste eclipse sunt un ceas cosmic foarte precis.", k: ["jup"] }
+        { x: 22.3, y: 55.6, t: "Primul felinar", d: "Primul observator descoperă felinarul și începe să măsoare timpul.", k: ["a"] },
+        { x: 86.3, y: 42.3, t: "Al doilea felinar", d: "Al doilea observator își descoperă felinarul când vede lumina primului.", k: ["b"] },
+        { x: 59.5, y: 58.2, t: "Drumul luminii", d: "Dacă dealurile sunt la 1,5 km, lumina merge și se întoarce în 0,00001 s. Omul reacționează de zeci de mii de ori mai lent.", k: ["drum"] }
       ] },
-    { t: "ist", titlu: "Ole Roemer (1644–1710)", h: "Astronom danez. În 1676 a observat că eclipsele satelitului Io al lui Jupiter întârzie atunci când Pământul se află mai departe de Jupiter. A explicat întârzierea prin timpul de propagare a luminii și a obținut prima valoare a vitezei ei, de circa 220&nbsp;000&nbsp;km/s." },
+    { t: "fig", id: "foto-jupiter", foto: "img/t32-jupiter.webp", alt: "Planeta Jupiter și micul satelit gălbui Io, luminate din stânga", cap: "Jupiter și satelitul Io: „ceasul” folosit de Roemer. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 16.3, y: 60.8, t: "Satelitul Io", d: "Face o rotație în jurul lui Jupiter în aproximativ 42,5 ore, mereu la fel.", k: ["io"] },
+        { x: 66.9, y: 15.9, t: "Jupiter", d: "Cea mai mare planetă a Sistemului solar. Se află de circa 5 ori mai departe de Soare decât Pământul.", k: ["jup"] },
+        { x: 94.5, y: 50.4, t: "Umbra lui Jupiter", d: "Când Io intră în umbră, nu mai este luminat de Soare și dispare: este o eclipsă.", k: ["umbra"] },
+        { x: 8.9, y: 18.5, t: "Lumina Soarelui", d: "Vine din stânga, de aceea umbra se află în dreapta planetei.", k: ["soare"] }
+      ] },
+    { t: "fig", id: "foto-roemer", foto: "img/t28-cer.webp", alt: "Soarele, orbita Pământului cu două poziții ale Pământului și Jupiter cu satelitul Io; lumina de la Io ajunge la ambele poziții", cap: "Metoda lui Roemer: când Pământul este mai departe de Jupiter, eclipsa satelitului Io se vede mai târziu (schemă, nu este la scară). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 29.8, y: 68.8, t: "Soarele", d: "Pământul se rotește în jurul lui pe o orbită cu diametrul de circa 300 de milioane de kilometri.", k: ["soare"] },
+        { x: 52.1, y: 33.1, t: "Pământul aproape de Jupiter", d: "Eclipsele lui Io se observă la timpul calculat.", k: ["p1"] },
+        { x: 11.2, y: 82.0, t: "Pământul departe de Jupiter", d: "Lumina are de parcurs în plus diametrul orbitei Pământului, iar eclipsa se vede cu aproximativ 22 de minute mai târziu.", k: ["p2"] },
+        { x: 78.9, y: 23.8, t: "Jupiter și satelitul Io", d: "Io intră periodic în umbra lui Jupiter. Aceste eclipse sunt un ceas cosmic foarte precis.", k: ["jup"] }
+      ] },
+    { t: "ist", img: "img/savant-roemer.webp", sursa: "După un portret de Jacob Coning, circa 1700", titlu: "Ole Roemer (1644–1710)", h: "Astronom danez. În 1676 a observat că eclipsele satelitului Io al lui Jupiter întârzie atunci când Pământul se află mai departe de Jupiter. A explicat întârzierea prin timpul de propagare a luminii și a obținut prima valoare a vitezei ei, de circa 220&nbsp;000&nbsp;km/s." },
     { t: "p", h: "Metoda lui Roemer este <b>astronomică</b>: ea folosește distanțe foarte mari, pe care lumina le parcurge în câteva minute. Pe Pământ distanțele sunt mici, de aceea în <b>metodele de laborator</b> se măsoară intervale de timp foarte scurte, cu roți dințate sau oglinzi care se rotesc repede." },
     { t: "p", h: "În 1849 Armand Fizeau a trimis un fascicul de lumină printre dinții unei roți care se rotea, spre o oglindă aflată la peste 8&nbsp;km. Lumina reflectată se întorcea tot printre dinți. La o anumită viteză de rotație, roata se rotea cât lumina mergea dus-întors, iar lumina întâlnea un dinte. Fizeau a obținut 313&nbsp;000&nbsp;km/s." },
-    { t: "fig", id: "michelson", cap: "Metoda lui Michelson: prisma octogonală se rotește cu 1/8 de rotație cât timp lumina parcurge distanța 2l.",
+    { t: "fig", id: "foto-roata", foto: "img/t32-roata.webp", alt: "O roată de alamă cu mulți dinți, pe un ax orizontal", cap: "Roata dințată a lui Fizeau. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 9, y: 55, t: "Sursa de lumină", d: "Fasciculul cade pe o față a prismei de oglinzi.", k: ["sursa"] },
-        { x: 30, y: 50, t: "Prisma octogonală", d: "Are 8 fețe-oglindă și se rotește foarte repede. Lumina se vede în lunetă doar când, în timpul drumului dus-întors, prisma s-a rotit exact cu o față (1/8 de rotație).", k: ["prisma"] },
-        { x: 85, y: 50, t: "Oglinda îndepărtată", d: "În experimentul lui Michelson se afla pe un munte, la distanța l = 35&nbsp;km.", k: ["oglinda"] },
-        { x: 30, y: 15, t: "Luneta", d: "Observatorul vede lumina întoarsă după reflexia pe altă față a prismei.", k: ["luneta"] }
+        { x: 71.4, y: 18.5, t: "Dinții și golurile", d: "Roata lui Fizeau avea 720 de dinți. Fasciculul de lumină trecea printr-un gol dintre doi dinți.", k: ["dinti"] },
+        { x: 12.6, y: 14.8, t: "Lumina care pleacă", d: "Merge spre oglinda aflată la peste 8 km.", k: ["raza"] },
+        { x: 91.5, y: 17.2, t: "Lumina care se întoarce", d: "Dacă între timp în locul golului a ajuns un dinte, lumina este oprită și observatorul nu o mai vede.", k: ["int"] },
+        { x: 50.0, y: 86.0, t: "Rotația", d: "Din viteza de rotație se află timpul în care roata s-a rotit cu jumătate de pas, adică timpul în care lumina a mers dus-întors.", k: ["rot"] }
+      ] },
+    { t: "ist", img: "img/savant-fizeau.webp", sursa: "Fotografie: Eugène Pirou, 1883", titlu: "Armand Hippolyte Fizeau (1819–1896)", h: "Fizician francez. În 1849 a măsurat viteza luminii pe Pământ, printr-o metodă de laborator, cu ajutorul unei roți dințate. În 1845, împreună cu Léon Foucault, a fotografiat Soarele." },
+    { t: "fig", id: "foto-michelson", foto: "img/t29-fond.webp", alt: "O prismă cu opt fețe-oglindă; lumina vine de sus, merge la oglinda îndepărtată și se întoarce pe altă față, apoi în lunetă", cap: "Metoda lui Michelson: prisma octogonală se rotește cu 1/8 de rotație cât timp lumina parcurge distanța 2l. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 37.9, y: 10.6, t: "Sursa de lumină", d: "Fasciculul cade pe o față a prismei de oglinzi.", k: ["sursa"] },
+        { x: 13.4, y: 29.1, t: "Prisma octogonală", d: "Are 8 fețe-oglindă și se rotește foarte repede. Lumina se vede în lunetă doar când, în timpul drumului dus-întors, prisma s-a rotit exact cu o față (1/8 de rotație).", k: ["prisma"] },
+        { x: 96.0, y: 39.7, t: "Oglinda îndepărtată", d: "În experimentul lui Michelson se afla pe un munte, la distanța l = 35&nbsp;km.", k: ["oglinda"] },
+        { x: 37.9, y: 89.9, t: "Luneta", d: "Observatorul vede lumina întoarsă după reflexia pe altă față a prismei.", k: ["luneta"] }
+      ] },
+    { t: "fig", id: "foto-munte", foto: "img/t32-munte.webp", alt: "O oglindă rotundă pe un trepied, lângă o casă de piatră, pe un vârf de munte", cap: "Stația cu oglindă de pe munte (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 34.5, y: 58.2, t: "Oglinda", d: "Trimite lumina înapoi exact spre locul de unde a venit.", k: ["ogl"] },
+        { x: 14.9, y: 29.1, t: "Stația", d: "Pe munte aerul este mai curat, iar lumina ajunge mai departe.", k: ["stat"] },
+        { x: 78.1, y: 33.1, t: "Distanța", d: "Pentru o viteză exactă trebuie cunoscută foarte precis și distanța l. Ea a fost măsurată cu o eroare de câțiva centimetri.", k: ["dist"] }
       ] },
     { t: "fbox", titlu: "vitezei luminii (metoda lui Michelson)", f: `${q("c")} = ${fr(`2${q("l", "<i>l</i>")}`, q("t"))} = 16 · ${q("l", "<i>l</i>")} · ${q("nrot")}`, q: ["c", "t", "nrot"],
       forme: { nrot: `${q("nrot")} = ${fr(q("c"), `16 ${q("l", "<i>l</i>")}`)}` },
@@ -126,11 +166,18 @@ T["3-2"] = {
     { t: "exemplu", enunt: "Michelson a așezat oglinda la distanța de 35&nbsp;km, iar lumina se vedea în lunetă când prisma făcea 32&nbsp;138 de rotații pe minut. Ce valoare a vitezei luminii a obținut?",
       seDa: ["<i>l</i> = 35&nbsp;km", `${q("nrot")} = 32&nbsp;138&nbsp;rot/min`], si: [`<i>l</i> = ${s("3,5", 4, "m")}`, `${q("nrot")} = ${fr("32 138", "60")}&nbsp;rot/s ≈ 535,6&nbsp;rot/s`],
       pasi: [`${q("t")} = ${fr("1", `8${q("nrot")}`)} = ${fr("1", "8 × 535,6")}&nbsp;s ≈ ${s("2,334", -4, "s")}`, `${q("c")} = ${fr("2<i>l</i>", q("t"))} = ${fr(`7${p10(4)}&nbsp;m`, `2,334${p10(-4)}&nbsp;s`)} ≈ ${s("3,0", 8, "m/s")}`], r: `${q("c")} ≈ 300&nbsp;000&nbsp;km/s` },
+    { t: "ist", img: "img/savant-michelson.webp", sursa: "Fotografie color: Auguste Léon, 1921", titlu: "Albert Abraham Michelson (1852–1931)", h: "Fizician american, laureat al Premiului Nobel (1907). A măsurat viteza luminii cu o precizie tot mai mare, folosind oglinzi care se roteau foarte repede." },
     { t: "def", titlu: "Viteza luminii", h: `<p>Măsurările precise de astăzi au dat pentru viteza luminii în vid valoarea <b>c = 299&nbsp;792,458&nbsp;km/s</b>. În probleme se folosește valoarea rotunjită:</p><p style="text-align:center"><b>c ≈ 300&nbsp;000&nbsp;km/s = ${C}</b>.</p><p>Cu aceeași viteză se propagă în vid <b>toate</b> undele electromagnetice. Aceasta a confirmat ideea lui Maxwell că lumina este o undă electromagnetică.</p>` },
     { t: "stop", q: "De ce Galilei nu a putut măsura viteza luminii cu felinarele?",
       opt: ["Felinarele erau prea slabe", "Lumina parcurgea distanța într-un timp mult mai mic decât timpul de reacție al oamenilor", "Lumina nu se propagă prin aer", "Dealurile erau prea apropiate pentru a se vedea"], c: 1,
       ex: "Lumina parcurge câțiva kilometri în câteva milionimi de secundă, iar omul reacționează în zecimi de secundă.",
       indiciu: "Compară timpul în care lumina trece câțiva kilometri cu timpul de reacție al omului." },
+    { t: "fig", id: "foto-laser", foto: "img/t32-laser.webp", alt: "Un observator astronomic noaptea, din care pornește o rază laser verde spre cer", cap: "Astăzi lumina este folosită ca „ruletă”: laserul măsoară distanța până la Lună. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 35.7, y: 39.7, t: "Raza laser", d: "Observatorul trimite impulsuri foarte scurte de lumină.", k: ["raza"] },
+        { x: 62.5, y: 13.2, t: "Luna", d: "Pe ea au fost lăsate oglinzi speciale, care întorc lumina. Impulsul se întoarce după aproximativ 2,6 s.", k: ["luna"] },
+        { x: 47.6, y: 62.2, t: "Telescopul", d: "Prinde puțina lumină întoarsă. Din timpul măsurat și viteza luminii se află distanța cu precizie de centimetri.", k: ["cup"] }
+      ] },
     { t: "sim", nume: "vitezaLumina" },
     { t: "ext", titlu: "Pentru curioși", h: "Distanțele dintre stele se măsoară în <b>ani-lumină</b>. Un an-lumină este distanța parcursă de lumină într-un an, aproape 9,5 mii de miliarde de kilometri. Lumina celei mai apropiate stele după Soare, Proxima Centauri, vine la noi în circa 4,2 ani." },
     { t: "marimi", lista: ["c", "t", "r", "nrot"] },

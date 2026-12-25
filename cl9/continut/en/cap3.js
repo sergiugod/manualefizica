@@ -43,6 +43,12 @@ T["3-1"] = {
         { x: 37.2, y: 62.2, t: "The glass supports", d: "Glass is an insulator: the charges do not leak into the table.", k: ["sticla"] },
         { x: 85.6, y: 74.1, t: "The wires", d: "They connect the rods to the induction coil, which supplies the very high voltage.", k: ["fire"] }
       ] },
+    { t: "fig", id: "foto-rezonator", foto: "img/t31-rezonator.webp", alt: "A copper ring with two brass balls and a tiny spark jumping between them", cap: "Hertz's resonator: the “antenna” that received the wave. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 76.6, y: 39.7, t: "The copper ring", d: "When the wave reaches the ring, its changing fields set the electrons in the metal in motion.", k: ["inel"] },
+        { x: 58.8, y: 7.9, t: "The gap with the spark", d: "It is very small, less than a millimetre. The spark appears without any battery: the wave brought the energy.", k: ["gol"] },
+        { x: 71.4, y: 91.3, t: "The stand", d: "Hertz moved and turned the ring around the room. That is how he found where the wave is stronger and how its electric field is directed.", k: ["sup"] }
+      ] },
     { t: "fig", id: "foto-hertz", foto: "img/t29-fond.webp", alt: "A coil connected to a vertical oscillator, waves going to the right and a copper ring with a tiny spark", cap: "Diagram of Hertz's experiment: the oscillator emits the wave and the resonator receives it. Move the mouse over the numbers or tap them.",
       pts: [
         { x: 14.1, y: 66.1, t: "Induction coil", d: "It produces a very high voltage between the two balls of the oscillator.", k: ["bob"] },
@@ -54,6 +60,13 @@ T["3-1"] = {
     { t: "exemplu", enunt: "A radio station broadcasts waves 300&nbsp;m long. Find the frequency and the period of the oscillations in the wave.",
       seDa: [`${q("lam")} = 300&nbsp;m`, `${q("c")} = ${C}`], si: ["the data are in SI units"],
       pasi: [`${q("nu")} = ${fr(q("c"), q("lam"))} = ${fr(`3${p10(8)}&nbsp;m/s`, "300&nbsp;m")} = ${s("1", 6, "Hz")} = 1&nbsp;MHz`, `${q("Tu")} = ${fr("1", q("nu"))} = ${fr("1", `10<sup>6</sup>&nbsp;Hz`)} = ${s("1", -6, "s")} = 1&nbsp;μs`], r: `${q("nu")} = 1&nbsp;MHz; ${q("Tu")} = 1&nbsp;μs` },
+    { t: "fig", id: "foto-aparat", foto: "img/t31-aparat.webp", alt: "A wooden radio with an antenna on a table by the window", cap: "An old radio set: radio waves become sound. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 81.8, y: 25.1, t: "The antenna", d: "Radio waves set the electrons in the metal in motion: a very weak current of the same frequency appears.", k: ["ant"] },
+        { x: 95.2, y: 7.9, t: "Radio waves", d: "They are sent by radio stations. They are invisible; here they are drawn schematically.", k: ["unde"] },
+        { x: 52.1, y: 84.7, t: "The tuning knob and dial", d: "Out of all the waves received, the radio selects a single frequency, that of the station you want.", k: ["acord"] },
+        { x: 52.1, y: 30.4, t: "The loudspeaker", d: "It turns the amplified electric current into sound.", k: ["dif"] }
+      ] },
     { t: "fig", id: "foto-radio", foto: "img/t31-radio.webp", alt: "A row of large white dishes pointing at the sky at dusk", cap: "Radio telescopes receive radio waves from the Universe. Move the mouse over the numbers or tap them.",
       pts: [
         { x: 92.3, y: 17.2, t: "Radio waves", d: "They come from stars and galaxies at the speed of light. They are invisible; here their direction is drawn schematically.", k: ["unde"] },
@@ -103,22 +116,49 @@ T["3-2"] = {
   intro: "Light seems to arrive instantly: you switch on the lamp and the room lights up at once. Yet light has a finite speed. You will learn how physicists managed to measure such a huge speed and why the speed of light is one of the most important constants of nature.",
   invata: [
     { t: "p", h: "Galileo Galilei was the first to try to measure the speed of light. Two observers with lanterns stood on two hills: the first uncovered his lantern, and the second uncovered his as soon as he saw the light of the first. The time measured was in fact the people's reaction time. Galileo concluded that light travels very fast, but he could not measure its speed." },
-    { t: "fig", id: "roemer", cap: "Rømer's method: when the Earth moves away from Jupiter, the eclipse of the moon Io is seen later.",
+    { t: "fig", id: "foto-felinar", foto: "img/t32-felinar.webp", alt: "A lit lantern on a stone wall and another tiny one on a distant hill at night", cap: "Galileo's attempt: two lanterns on two hills. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 30, y: 50, t: "The Sun", d: "The Earth goes round it on an orbit about 300 million kilometres across.", k: ["soare"] },
-        { x: 47, y: 29, t: "The Earth close to Jupiter", d: "The eclipses of Io are seen at the calculated time.", k: ["p1"] },
-        { x: 9.9, y: 64, t: "The Earth far from Jupiter", d: "The light has to travel an extra distance equal to the diameter of the Earth's orbit, and the eclipse is seen about 22 minutes later.", k: ["p2"] },
-        { x: 85, y: 34, t: "Jupiter and its moon Io", d: "Io regularly passes into Jupiter's shadow. These eclipses are a very precise cosmic clock.", k: ["jup"] }
+        { x: 22.3, y: 55.6, t: "The first lantern", d: "The first observer uncovers the lantern and starts timing.", k: ["a"] },
+        { x: 86.3, y: 42.3, t: "The second lantern", d: "The second observer uncovers his lantern when he sees the light of the first.", k: ["b"] },
+        { x: 59.5, y: 58.2, t: "The path of the light", d: "If the hills are 1.5 km apart, light goes there and back in 0.00001 s. A person reacts tens of thousands of times more slowly.", k: ["drum"] }
       ] },
-    { t: "ist", titlu: "Ole Rømer (1644–1710)", h: "Danish astronomer. In 1676 he noticed that the eclipses of Jupiter's moon Io are delayed when the Earth is farther from Jupiter. He explained the delay by the time light takes to travel and obtained the first value of its speed, about 220&nbsp;000&nbsp;km/s." },
+    { t: "fig", id: "foto-jupiter", foto: "img/t32-jupiter.webp", alt: "The planet Jupiter and the small yellowish moon Io, lit from the left", cap: "Jupiter and its moon Io: the “clock” used by Rømer. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 16.3, y: 60.8, t: "The moon Io", d: "It goes once round Jupiter in about 42.5 hours, always the same.", k: ["io"] },
+        { x: 66.9, y: 15.9, t: "Jupiter", d: "The largest planet of the Solar System. It is about 5 times farther from the Sun than the Earth.", k: ["jup"] },
+        { x: 94.5, y: 50.4, t: "Jupiter's shadow", d: "When Io enters the shadow, the Sun no longer lights it and it disappears: this is an eclipse.", k: ["umbra"] },
+        { x: 8.9, y: 18.5, t: "Sunlight", d: "It comes from the left, so the shadow is on the right of the planet.", k: ["soare"] }
+      ] },
+    { t: "fig", id: "foto-roemer", foto: "img/t28-cer.webp", alt: "The Sun, the Earth's orbit with two positions of the Earth, and Jupiter with its moon Io; light from Io reaches both positions", cap: "Rømer's method: when the Earth is farther from Jupiter, the eclipse of the moon Io is seen later (diagram, not to scale). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 29.8, y: 68.8, t: "The Sun", d: "The Earth goes round it on an orbit about 300 million kilometres across.", k: ["soare"] },
+        { x: 52.1, y: 33.1, t: "The Earth close to Jupiter", d: "The eclipses of Io are seen at the calculated time.", k: ["p1"] },
+        { x: 11.2, y: 82.0, t: "The Earth far from Jupiter", d: "The light has to travel an extra distance equal to the diameter of the Earth's orbit, and the eclipse is seen about 22 minutes later.", k: ["p2"] },
+        { x: 78.9, y: 23.8, t: "Jupiter and its moon Io", d: "Io regularly passes into Jupiter's shadow. These eclipses are a very precise cosmic clock.", k: ["jup"] }
+      ] },
+    { t: "ist", img: "img/savant-roemer.webp", sursa: "After a portrait by Jacob Coning, about 1700", titlu: "Ole Rømer (1644–1710)", h: "Danish astronomer. In 1676 he noticed that the eclipses of Jupiter's moon Io are delayed when the Earth is farther from Jupiter. He explained the delay by the time light takes to travel and obtained the first value of its speed, about 220&nbsp;000&nbsp;km/s." },
     { t: "p", h: "Rømer's method is an <b>astronomical</b> one: it uses very large distances, which light covers in a few minutes. On Earth distances are small, so <b>laboratory methods</b> measure very short time intervals using toothed wheels or mirrors that spin fast." },
     { t: "p", h: "In 1849 Armand Fizeau sent a beam of light between the teeth of a spinning wheel towards a mirror more than 8&nbsp;km away. The reflected light came back, again between the teeth. At a certain speed of rotation the wheel turned just enough while the light went there and back, and the light hit a tooth. Fizeau obtained 313&nbsp;000&nbsp;km/s." },
-    { t: "fig", id: "michelson", cap: "Michelson's method: the octagonal prism turns through 1/8 of a revolution while the light travels the distance 2l.",
+    { t: "fig", id: "foto-roata", foto: "img/t32-roata.webp", alt: "A brass wheel with many teeth on a horizontal axle", cap: "Fizeau's toothed wheel. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 9, y: 55, t: "Light source", d: "The beam falls on one face of the mirror prism.", k: ["sursa"] },
-        { x: 30, y: 50, t: "Octagonal prism", d: "It has 8 mirror faces and spins very fast. The light is seen in the telescope only when, during the trip there and back, the prism has turned by exactly one face (1/8 of a revolution).", k: ["prisma"] },
-        { x: 85, y: 50, t: "Distant mirror", d: "In Michelson's experiment it stood on a mountain, at a distance l = 35&nbsp;km.", k: ["oglinda"] },
-        { x: 30, y: 15, t: "Telescope", d: "The observer sees the returning light after it is reflected by another face of the prism.", k: ["luneta"] }
+        { x: 71.4, y: 18.5, t: "Teeth and gaps", d: "Fizeau's wheel had 720 teeth. The beam of light passed through a gap between two teeth.", k: ["dinti"] },
+        { x: 12.6, y: 14.8, t: "The outgoing light", d: "It goes to the mirror more than 8 km away.", k: ["raza"] },
+        { x: 91.5, y: 17.2, t: "The returning light", d: "If a tooth has meanwhile taken the place of the gap, the light is stopped and the observer no longer sees it.", k: ["int"] },
+        { x: 50.0, y: 86.0, t: "The rotation", d: "The speed of rotation gives the time in which the wheel turned by half a step, that is, the time in which the light went there and back.", k: ["rot"] }
+      ] },
+    { t: "ist", img: "img/savant-fizeau.webp", sursa: "Photo: Eugène Pirou, 1883", titlu: "Armand Hippolyte Fizeau (1819–1896)", h: "French physicist. In 1849 he measured the speed of light on Earth by a laboratory method, using a toothed wheel. In 1845, together with Léon Foucault, he photographed the Sun." },
+    { t: "fig", id: "foto-michelson", foto: "img/t29-fond.webp", alt: "A prism with eight mirror faces; light comes from above, goes to the distant mirror and returns to another face, then into the telescope", cap: "Michelson's method: the octagonal prism turns through 1/8 of a revolution while the light travels the distance 2l. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 37.9, y: 10.6, t: "Light source", d: "The beam falls on one face of the mirror prism.", k: ["sursa"] },
+        { x: 13.4, y: 29.1, t: "Octagonal prism", d: "It has 8 mirror faces and spins very fast. The light is seen in the telescope only when, during the trip there and back, the prism has turned by exactly one face (1/8 of a revolution).", k: ["prisma"] },
+        { x: 96.0, y: 39.7, t: "Distant mirror", d: "In Michelson's experiment it stood on a mountain, at a distance l = 35&nbsp;km.", k: ["oglinda"] },
+        { x: 37.9, y: 89.9, t: "Telescope", d: "The observer sees the returning light after it is reflected by another face of the prism.", k: ["luneta"] }
+      ] },
+    { t: "fig", id: "foto-munte", foto: "img/t32-munte.webp", alt: "A round mirror on a tripod next to a stone hut on a mountain summit", cap: "The mirror station on the mountain (illustration). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 34.5, y: 58.2, t: "The mirror", d: "It sends the light back exactly to where it came from.", k: ["ogl"] },
+        { x: 14.9, y: 29.1, t: "The station", d: "On a mountain the air is cleaner and the light travels farther.", k: ["stat"] },
+        { x: 78.1, y: 33.1, t: "The distance", d: "For an accurate speed, the distance l must also be known very precisely. It was measured with an error of a few centimetres.", k: ["dist"] }
       ] },
     { t: "fbox", titlu: "for the speed of light (Michelson's method)", f: `${q("c")} = ${fr(`2${q("l", "<i>l</i>")}`, q("t"))} = 16 · ${q("l", "<i>l</i>")} · ${q("nrot")}`, q: ["c", "t", "nrot"],
       forme: { nrot: `${q("nrot")} = ${fr(q("c"), `16 ${q("l", "<i>l</i>")}`)}` },
@@ -126,11 +166,18 @@ T["3-2"] = {
     { t: "exemplu", enunt: "Michelson placed the mirror 35&nbsp;km away, and the light was seen in the telescope when the prism made 32&nbsp;138 revolutions per minute. What value of the speed of light did he obtain?",
       seDa: ["<i>l</i> = 35&nbsp;km", `${q("nrot")} = 32&nbsp;138&nbsp;rev/min`], si: [`<i>l</i> = ${s("3.5", 4, "m")}`, `${q("nrot")} = ${fr("32 138", "60")}&nbsp;rev/s ≈ 535.6&nbsp;rev/s`],
       pasi: [`${q("t")} = ${fr("1", `8${q("nrot")}`)} = ${fr("1", "8 × 535.6")}&nbsp;s ≈ ${s("2.334", -4, "s")}`, `${q("c")} = ${fr("2<i>l</i>", q("t"))} = ${fr(`7${p10(4)}&nbsp;m`, `2.334${p10(-4)}&nbsp;s`)} ≈ ${s("3.0", 8, "m/s")}`], r: `${q("c")} ≈ 300&nbsp;000&nbsp;km/s` },
+    { t: "ist", img: "img/savant-michelson.webp", sursa: "Colour photo: Auguste Léon, 1921", titlu: "Albert Abraham Michelson (1852–1931)", h: "American physicist, Nobel Prize winner (1907). He measured the speed of light with ever greater precision, using mirrors that rotated very fast." },
     { t: "def", titlu: "The speed of light", h: `<p>Today's precise measurements give the speed of light in a vacuum as <b>c = 299&nbsp;792.458&nbsp;km/s</b>. In problems the rounded value is used:</p><p style="text-align:center"><b>c ≈ 300&nbsp;000&nbsp;km/s = ${C}</b>.</p><p><b>All</b> electromagnetic waves travel through a vacuum at this same speed. This confirmed Maxwell's idea that light is an electromagnetic wave.</p>` },
     { t: "stop", q: "Why could Galileo not measure the speed of light with lanterns?",
       opt: ["The lanterns were too weak", "The light covered the distance in a time much shorter than the people's reaction time", "Light does not travel through air", "The hills were too close to be seen"], c: 1,
       ex: "Light travels a few kilometres in a few millionths of a second, while a person reacts in tenths of a second.",
       indiciu: "Compare the time light takes to cover a few kilometres with a person's reaction time." },
+    { t: "fig", id: "foto-laser", foto: "img/t32-laser.webp", alt: "An astronomical observatory at night sending a green laser beam into the sky", cap: "Today light is used as a “tape measure”: a laser measures the distance to the Moon. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 35.7, y: 39.7, t: "The laser beam", d: "The observatory sends very short pulses of light.", k: ["raza"] },
+        { x: 62.5, y: 13.2, t: "The Moon", d: "Special mirrors that return the light were left there. The pulse comes back after about 2.6 s.", k: ["luna"] },
+        { x: 47.6, y: 62.2, t: "The telescope", d: "It catches the little light that returns. The measured time and the speed of light give the distance to within centimetres.", k: ["cup"] }
+      ] },
     { t: "sim", nume: "vitezaLumina" },
     { t: "ext", titlu: "For the curious", h: "Distances between stars are measured in <b>light-years</b>. A light-year is the distance light travels in one year, almost 9.5 thousand billion kilometres. Light from the nearest star after the Sun, Proxima Centauri, takes about 4.2 years to reach us." },
     { t: "marimi", lista: ["c", "t", "r", "nrot"] },

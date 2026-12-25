@@ -74,6 +74,7 @@ function tragere(P, fn) {
 }
 /* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
 const FOTO = {
+  busola: "img/s-busola.webp", ramaLemn: "img/s-rama-lemn.webp",
   spatiu: "img/t21-spatiu.webp", masa: "img/s-masa.webp", elevB: "img/s-elev-b.webp", elevF: "img/s-elev-f.webp",
   plumb: "img/s-plumb.webp", pamant: "img/s-pamant.webp", luna: "img/s-luna.webp", soare: "img/s-soare.webp", sferaR: "img/s-sfera-r.webp", sferaA: "img/s-sfera-a.webp", sferaM: "img/s-sfera-m.webp", etalon: "img/s-etalon.webp", stativ: "img/t11-stativ.webp", bilaOtel: "img/s-bila-otel.webp",
   mercur: "img/s-mercur.webp", venus: "img/s-venus.webp", marte: "img/s-marte.webp", jupiter: "img/s-jupiter.webp", saturn: "img/s-saturn.webp", uranus: "img/s-uranus.webp", neptun: "img/s-neptun.webp"
@@ -545,7 +546,15 @@ S.campE = (el) => {
 };
 
 /* ---------- 2.6 Câmpul magnetic al unui conductor rectiliniu ---------- */
+/* Busola reală: corp de alamă și ac magnetic (nordul roșu); a = direcția nordului */
+function busolaF(x, cx, cy, a, R) {
+  const i = foto("busola"); if (i) x.drawImage(i, cx - R, cy - R, 2 * R, 2 * R); else disc(x, cx, cy, R, "#f3f3ee");
+  const l = R * 0.72, h = R * 0.17; x.save(); x.translate(cx, cy); x.rotate(a);
+  [["#d8372a", 1], ["#2460c4", -1]].forEach(([c, s]) => { x.fillStyle = c; x.beginPath(); x.moveTo(s * l, 0); x.lineTo(0, -h); x.lineTo(0, h); x.fill(); });
+  x.restore(); disc(x, cx, cy, Math.max(1.2, R * 0.08), "#caa04a");
+}
 S.campB = (el) => {
+  ["busola"].forEach(foto);
   const C = culori(), box = cutie(el, "Simulare: câmpul magnetic al conductorului parcurs de curent");
   indemn(box, "Privește conductorul de sus. Pornește curentul, schimbă-i sensul și trage busola mare prin jur.");
   const P = panza(box, 640, 300, "Conductor perpendicular pe desen, înconjurat de busole");
@@ -555,25 +564,28 @@ S.campB = (el) => {
   let sens = 1, pr = [420, 150];             // sens 1: curentul iese din desen (spre noi)
   ctl.querySelector('[data-k="s"]').onclick = () => { sens = -sens; };
   const CX = 320, CY = 150, PXM = 1000;      // 100 px = 10 cm
-  tragere(P, { start: (a, b) => Math.hypot(a - pr[0], b - pr[1]) < 26, muta: (a, b) => { pr = [Math.max(20, Math.min(620, a)), Math.max(20, Math.min(280, b))]; }, lasa: () => {} });
+  tragere(P, { start: (a, b) => Math.hypot(a - pr[0], b - pr[1]) < 26, muta: (a, b) => { const d = Math.hypot(a - 320, b - 150) || 1, k = Math.max(1, 46 / d); pr = [Math.max(28, Math.min(612, 320 + (a - 320) * k)), Math.max(28, Math.min(272, 150 + (b - 150) * k))]; }, lasa: () => {} });
   const unghi = (px, py, I) => { if (!I) return -Math.PI / 2; const a = Math.atan2(py - CY, px - CX); return a - sens * Math.PI / 2; };
   return bucla(P.c, () => {
     const I = +SI.value; ctl.querySelector('[data-v="I"]').textContent = I;
     const x = P.x; x.clearRect(0, 0, 640, 300);
-    if (I) [50, 95, 140].forEach((R) => { x.strokeStyle = "rgba(126,224,245,.28)"; x.lineWidth = 1.5; x.beginPath(); x.arc(CX, CY, R, 0, PI2); x.stroke();
-      const a = Math.PI / 4, px = CX + R * Math.cos(a), py = CY + R * Math.sin(a), t = a - sens * Math.PI / 2; sageata(x, px, py, px + 14 * Math.cos(t), py + 14 * Math.sin(t), C.sky, 2); });
-    for (let i = 0; i < 12; i++) for (const R of [70, 120]) { const a = i * PI2 / 12 + (R > 100 ? 0.26 : 0), px = CX + R * Math.cos(a), py = CY + R * Math.sin(a); busola(x, px, py, unghi(px, py, I), 10); }
-    sfera(x, CX, CY, 16, "#ffcf9a", "#b8601c");
-    if (sens > 0) disc(x, CX, CY, 4, "#1b1b1b"); else { linie(x, CX - 7, CY - 7, CX + 7, CY + 7, "#1b1b1b", 3); linie(x, CX + 7, CY - 7, CX - 7, CY + 7, "#1b1b1b", 3); }
-    busola(x, pr[0], pr[1], unghi(pr[0], pr[1], I), 20);
+    const gf = x.createRadialGradient(320, 150, 20, 320, 150, 400); gf.addColorStop(0, "#1b2f5c"); gf.addColorStop(1, "#070d1f"); x.fillStyle = gf; x.fillRect(0, 0, 640, 300);
+    if (I) [40, 95, 143].forEach((R) => { x.strokeStyle = "rgba(90,209,239,.75)"; x.lineWidth = 1.8; x.beginPath(); x.arc(CX, CY, R, 0, PI2); x.stroke();
+      [0, 1, 2].forEach((k) => { const a = k * PI2 / 3 + 0.2, px = CX + R * Math.cos(a), py = CY + R * Math.sin(a), t = a - sens * Math.PI / 2; x.save(); x.translate(px, py); x.rotate(t); x.fillStyle = "#5ad1ef"; x.beginPath(); x.moveTo(9, 0); x.lineTo(-6, -6); x.lineTo(-2, 0); x.lineTo(-6, 6); x.fill(); x.restore(); }); });
+    for (let i = 0; i < 12; i++) for (const R of [70, 120]) { const a = i * PI2 / 12 + (R > 100 ? 0.26 : 0), px = CX + R * Math.cos(a), py = CY + R * Math.sin(a); if (Math.hypot(px - pr[0], py - pr[1]) > 40) busolaF(x, px, py, unghi(px, py, I), 14); }
+    sfera(x, CX, CY, 18, "#ffd3a6", "#a4501a");
+    if (I) {
+    if (sens > 0) disc(x, CX, CY, 4, "#1b1b1b"); else { linie(x, CX - 7, CY - 7, CX + 7, CY + 7, "#1b1b1b", 3); linie(x, CX + 7, CY - 7, CX - 7, CY + 7, "#1b1b1b", 3); } }
+    busolaF(x, pr[0], pr[1], unghi(pr[0], pr[1], I), 27);
     const d = Math.max(16, Math.hypot(pr[0] - CX, pr[1] - CY)) / PXM, B = I ? MU0 * I / (PI2 * d) : 0;
-    text(x, sens > 0 ? "curentul iese din desen" : "curentul intră în desen", 16, 288, C.muted, "left", "600 13px Inter, sans-serif");
+    if (I) textF(x, sens > 0 ? "curentul iese din desen" : "curentul intră în desen", 14, 288);
     r.I.textContent = I + " A"; r.r.textContent = fmt(d * 100, 1) + " cm"; r.B.textContent = B ? sci(B) + " T" : "0 T";
   });
 };
 
 /* ---------- 2.6 Interacțiunea a două conductoare paralele ---------- */
 S.conductoare = (el) => {
+  ["ramaLemn"].forEach(foto);
   const C = culori(), box = cutie(el, "Simulare: interacțiunea conductoarelor paralele");
   indemn(box, "Schimbă intensitățile curenților, distanța și sensul curentului din conductorul 2.");
   const P = panza(box, 640, 290, "Două conductoare paralele parcurse de curent, care se atrag sau se resping");
@@ -587,22 +599,24 @@ S.conductoare = (el) => {
     t += dt;
     const I1 = v("i1"), I2 = v("i2"), rc = v("r"), l = v("l"), rm = rc / 100, F = MU0 * I1 * I2 * l / (PI2 * rm), B = MU0 * I1 / (PI2 * rm), atr = s2 > 0;
     ["i1", "i2", "r"].forEach((k) => ctl.querySelector(`[data-v="${k}"]`).textContent = v(k));
-    const x = P.x; x.clearRect(0, 0, 640, 290);
-    const gap = 40 + rc * 6, XA = 320 - gap / 2, XB = 320 + gap / 2, Y0 = 34, Y1 = 256, ym = (Y0 + Y1) / 2;
+    const x = P.x; x.clearRect(0, 0, 640, 290); const fd = foto("ramaLemn"); if (fd) x.drawImage(fd, 0, 0, 640, 290);
+    const gap = 40 + rc * 6, XA = 320 - gap / 2, XB = 320 + gap / 2, Y0 = 32, Y1 = 230, ym = (Y0 + Y1) / 2;
     const ind = I1 && I2 ? Math.min(14, 4 + F * 1500) * (atr ? 1 : -1) : 0;
     const fir = (X, sgn, I, s) => {
-      x.strokeStyle = "#e8a25a"; x.lineWidth = 6; x.lineCap = "round"; x.beginPath(); x.moveTo(X, Y0); x.quadraticCurveTo(X + sgn * ind * 2, ym, X, Y1); x.stroke();
-      if (I) for (let k = 0; k < 6; k++) { const u = ((k / 6 + s * t * (0.05 + I / 300)) % 1 + 1) % 1, yy = Y1 - u * (Y1 - Y0), xx = X + sgn * ind * 2 * 2 * (1 - u) * u; disc(x, xx, yy, 3, "#fff6c2"); }
-      if (I) sageata(x, X - sgn * 22, s > 0 ? 170 : 90, X - sgn * 22, s > 0 ? 90 : 170, C.ink, 2.5);
+      [[13, "#6b3420", 0], [11, "#b8694a", 0], [4, "#dc9a78", -2]].forEach(([w, c, d]) => { x.strokeStyle = c; x.lineWidth = w; x.lineCap = "butt"; x.beginPath(); x.moveTo(X + d, Y0 - 6); x.lineTo(X + d, Y0); x.quadraticCurveTo(X + d + sgn * ind * 2, ym, X + d, Y1); x.lineTo(X + d, Y1 + 6); x.stroke(); });
+      [[Y0 - 20, 24], [Y1 - 4, 24]].forEach(([y, h]) => { const g = x.createLinearGradient(X - 10, 0, X + 10, 0); g.addColorStop(0, "#7d6328"); g.addColorStop(0.4, "#e3c77c"); g.addColorStop(1, "#7a5f25"); cutieR(x, X - 10, y, 20, h, 2, g, null); disc(x, X, y + h / 2, 3.4, "#5c4517"); });
+      if (I) for (let k = 0; k < 6; k++) { const u = ((k / 6 + s * t * (0.05 + I / 300)) % 1 + 1) % 1, yy = Y1 - u * (Y1 - Y0), xx = X + sgn * ind * 2 * 2 * (1 - u) * u; disc(x, xx, yy, 4, "#4a2412"); disc(x, xx, yy, 3, "#ffe680"); }
+      if (I) sageata(x, X - sgn * 38, s > 0 ? 212 : 150, X - sgn * 38, s > 0 ? 150 : 212, "#c2410c", 4);
     };
     fir(XA, 1, I1, 1); fir(XB, -1, I2, s2);
-    text(x, "I₁", XA - 46, 136, C.ink, "center", "italic 700 17px 'Times New Roman', serif"); text(x, "I₂", XB + 46, 136, C.ink, "center", "italic 700 17px 'Times New Roman', serif");
+    if (I1) textF(x, "I₁", XA - 60, 188, "#ffc08f", "center", "italic 700 20px 'Times New Roman', serif"); if (I2) textF(x, "I₂", XB + 60, 188, "#ffc08f", "center", "italic 700 20px 'Times New Roman', serif");
     if (I1 && I2) {
-      const L = Math.max(8, Math.min(gap / 2 - 8, 10 + F * 9000)), d = atr ? 1 : -1;
-      sageata(x, XA + ind, ym, XA + ind + d * L, ym, C.sky, 4); sageata(x, XB - ind, ym, XB - ind - d * L, ym, C.sky, 4);
+      const L = Math.max(8, Math.min(80, 14 + F * 9000)), d = atr ? 1 : -1;
+      const dy = atr && 2 * L + 20 > gap - 2 * ind ? 1 : 0;   // la distanțe mici săgețile se desenează una sub alta, ca lungimea lor să rămână corectă
+      [[XA + ind, d, dy && -34], [XB - ind, -d, dy && -4]].forEach(([X, e, h]) => { const u = X + e * 8; sageata(x, u, ym + h, u + e * L, ym + h, "#1d5fd0", 5); textF(x, "F", dy ? u + e * (L + 13) : u + e * L / 2, ym + h + (dy ? 6 : -13), "#8fd3ff", "center", "italic 700 19px 'Times New Roman', serif"); });
     }
-    linie(x, XA, Y1 + 18, XB, Y1 + 18, C.line, 1.5, true);
-    text(x, "r = " + rc + " cm", 320, Y1 + 32, C.muted, "center", "600 13px Inter, sans-serif");
+    linieF(x, XA, 262, XB, 262, "#fff", 1.6); [XA, XB].forEach((X) => linieF(x, X, 257, X, 267, "#fff", 1.6));
+    textF(x, "r = " + rc + " cm", 320, 282, "#fff", "center");
     r.B.textContent = I1 ? sci(B) + " T" : "0 T"; r.F.textContent = I1 && I2 ? sci(F) + " N" : "0 N";
     r.t.textContent = !(I1 && I2) ? "nu există" : atr ? "atracție" : "respingere";
   });

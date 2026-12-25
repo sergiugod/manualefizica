@@ -544,11 +544,19 @@ T["2-6"] = {
   invata: [
     { t: "p", h: "Din clasele a VI-a și a VIII-a știi că în jurul magneților există un câmp magnetic. Ca și celelalte câmpuri, el se reprezintă prin linii de câmp, a căror formă se află cu ajutorul acului magnetic. Sensul liniilor coincide cu sensul în care arată polul nord al acului. În exteriorul unui magnet liniile ies din polul nord și intră în polul sud." },
     { t: "ist", titlu: "Hans Christian Ørsted (1777–1851) și André-Marie Ampère (1775–1836)", h: "În 1820 Ørsted a observat că acul magnetic se rotește lângă un conductor parcurs de curent: curentul electric creează câmp magnetic. În același an Ampère a arătat că interacțiunile magnetice sunt de fapt interacțiuni ale curenților electrici." },
-    { t: "fig", id: "firB", cap: "Câmpul magnetic al unui conductor rectiliniu parcurs de curent.",
+    { t: "fig", id: "foto-oersted", foto: "img/t26-oersted.webp", alt: "O busolă sub un fir de cupru întins, o baterie și un întrerupător", cap: "Experimentul lui Ørsted: acul magnetic se rotește sub conductorul parcurs de curent. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 28, y: 88, t: "Conductorul cu curentul I", d: "Curentul este orientat în sus. Câmpul magnetic există în jurul conductorului cât timp prin el trece curent.", k: ["fir"] },
-        { x: 43, y: 50, t: "Liniile câmpului", d: "Sunt cercuri concentrice, aflate în plane perpendiculare pe conductor, cu centrul pe conductor. Privite de sus, pentru curentul orientat în sus, ele au sensul invers acelor de ceasornic.", k: ["linii"] },
-        { x: 57.2, y: 18, t: "Regula burghiului (a mâinii drepte)", d: "Dacă burghiul înaintează în sensul curentului, sensul rotirii mânerului arată sensul liniilor. La fel, dacă cuprinzi conductorul cu mâna dreaptă cu degetul mare în sensul curentului, celelalte degete arată sensul liniilor.", k: ["regula"] }
+        { x: 87.1, y: 46.3, t: "Conductorul cu curentul I", d: "Întrerupătorul este închis și prin conductor trece curent, aici de la stânga la dreapta.", k: ["cur"] },
+        { x: 58.8, y: 69.5, t: "Acul magnetic", d: "Se rotește până ajunge aproape perpendicular pe conductor. Polul nord N arată sensul câmpului de sub conductor. Dacă se schimbă sensul curentului, acul se rotește în partea opusă.", k: ["ac"] },
+        { x: 35.0, y: 56.2, t: "Poziția fără curent", d: "Înainte de a închide circuitul, acul stă paralel cu conductorul, așezat pe direcția nord–sud. Linia întreruptă arată această poziție.", k: ["ini"] },
+        { x: 55.1, y: 25.1, t: "Bateria și întrerupătorul", d: "Când circuitul se deschide, curentul încetează, iar acul revine la direcția nord–sud. Deci câmpul este creat de curent.", k: ["sur"] }
+      ] },
+    { t: "fig", id: "foto-fir", foto: "img/t26-fir.webp", alt: "Pilitură de fier așezată în cercuri pe un carton străbătut de un fir vertical de cupru", cap: "Pilitura de fier arată liniile câmpului magnetic din jurul unui conductor parcurs de curent. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 59.5, y: 15.9, t: "Conductorul cu curentul I", d: "Curentul este orientat în sus. Câmpul magnetic există în jurul conductorului cât timp prin el trece curent.", k: ["fir"] },
+        { x: 41.7, y: 24.3, t: "Regula burghiului (a mâinii drepte)", d: "Dacă burghiul înaintează în sensul curentului, sensul rotirii mânerului arată sensul liniilor. La fel, dacă cuprinzi conductorul cu mâna dreaptă cu degetul mare în sensul curentului, celelalte degete arată sensul liniilor.", k: ["reg"] },
+        { x: 71.4, y: 52.9, t: "Liniile câmpului", d: "Sunt cercuri concentrice, aflate în plane perpendiculare pe conductor, cu centrul pe conductor. Privite de sus, pentru curentul orientat în sus, ele au sensul invers acelor de ceasornic.", k: ["lin"] },
+        { x: 29.8, y: 39.7, t: "Pilitura de fier", d: "În câmp, firicelele se magnetizează și se așază de-a lungul liniilor. Ele arată forma liniilor, dar nu și sensul lor.", k: ["gr"] }
       ] },
     { t: "def", titlu: "Câmpul magnetic al curentului", h: "<p>Liniile câmpului magnetic al unui conductor rectiliniu sunt <b>cercuri concentrice</b> cu centrul pe conductor. Sensul lor se află cu <b>regula mâinii drepte</b> (sau a burghiului): degetul mare întins arată sensul curentului, iar celelalte degete, care cuprind conductorul, arată sensul liniilor câmpului magnetic.</p>" },
     { t: "sim", nume: "campB" },
@@ -557,14 +565,21 @@ T["2-6"] = {
       forme: { I: `${q("I")} = ${fr(`2π · ${q("r")} · ${q("B")}`, q("mu0"))}`, r: `${q("r")} = ${fr(`${q("mu0")} · ${q("I")}`, `2π · ${q("B")}`)}` },
       nota: `Constanta magnetică ${q("mu0")} = ${MU0}. Formula este scrisă pentru vid; în aer valoarea este practic aceeași.` },
     { t: "p", h: `În interiorul unui solenoid (o bobină lungă) câmpul magnetic este practic uniform, iar inducția lui este ${q("B")} = ${fr(`${q("mu0")}${q("Ns")}${q("I")}`, q("l"))}, unde ${q("Ns")} este numărul de spire, iar ${q("l")} lungimea solenoidului.` },
+    { t: "fig", id: "foto-bobina", foto: "img/t26-bobina.webp", alt: "O bobină din sârmă groasă de cupru înfășurată pe un tub transparent", cap: "Câmpul magnetic al unui solenoid: uniform în interior, ca al unui magnet bară în exterior. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 50.0, y: 50.0, t: "Câmpul din interior", d: "Liniile sunt paralele și la distanțe egale: câmpul este practic uniform. Lângă capete el devine mai slab.", k: ["int"] },
+        { x: 50.0, y: 74.1, t: "Câmpul din exterior", d: "Liniile ies din polul nord și intră în polul sud, ca la un magnet bară. Sunt linii închise.", k: ["ext"] },
+        { x: 22.3, y: 79.4, t: "Sensul curentului", d: "În partea din față a spirelor, curentul coboară. Dacă degetele mâinii drepte cuprind bobina în sensul curentului, degetul mare arată sensul câmpului din interior.", k: ["cur"] },
+        { x: 96.4, y: 39.7, t: "Polii bobinei", d: "Capătul din care ies liniile este polul nord N, celălalt este polul sud S. Dacă se schimbă sensul curentului, polii se schimbă între ei.", k: ["pol"] }
+      ] },
     { t: "p", h: `Din clasa a VIII-a știi că asupra unui conductor parcurs de curent, aflat într-un câmp magnetic perpendicular pe el, acționează <b>forța electromagnetică</b> ${q("F")} = ${q("B")}${q("I")}${q("l")}, unde ${q("l")} este lungimea porțiunii de conductor aflate în câmp.` },
     { t: "fbox", titlu: "forței electromagnetice", f: `${q("F")} = ${q("B")} · ${q("I")} · ${q("l")}`, q: ["F", "B", "I", "l"],
       forme: { B: `${q("B")} = ${fr(q("F"), `${q("I")} · ${q("l")}`)}`, I: `${q("I")} = ${fr(q("F"), `${q("B")} · ${q("l")}`)}` } },
     { t: "p", h: "Două conductoare parcurse de curent, aflate unul lângă altul, interacționează: fiecare se află în câmpul magnetic al celuilalt. Ampère a stabilit experimental:" },
-    { t: "fig", id: "conductoare", cap: "Interacțiunea a două conductoare paralele parcurse de curent.",
+    { t: "fig", id: "foto-benzi", foto: "img/t26-benzi.webp", alt: "Două benzi subțiri de cupru într-o ramă de lemn: în stânga se curbează una spre alta, în dreapta se depărtează", cap: "Interacțiunea a două conductoare paralele parcurse de curent. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 25, y: 67.9, t: "Curenți de același sens", d: "Conductoarele se atrag: forțele sunt orientate unul spre altul și sunt egale în modul.", k: ["atr"] },
-        { x: 75, y: 67.9, t: "Curenți de sensuri opuse", d: "Conductoarele se resping: forțele sunt orientate în afară.", k: ["resp"] }
+        { x: 25.0, y: 27.8, t: "Curenți de același sens", d: "Conductoarele se atrag: forțele sunt orientate unul spre altul și sunt egale în modul. Benzile sunt subțiri și flexibile, de aceea se curbează; în desen curbarea este mărită.", k: ["atr"] },
+        { x: 75.0, y: 27.8, t: "Curenți de sensuri opuse", d: "Conductoarele se resping: forțele sunt orientate în afară și sunt egale în modul.", k: ["resp"] }
       ] },
     { t: "def", titlu: "Interacțiunea conductoarelor paralele", h: `<p>Conductoarele paralele parcurse de curenți <b>de același sens se atrag</b>, iar cele parcurse de curenți <b>de sensuri opuse se resping</b>.</p><p>Primul conductor creează în locul celui de-al doilea câmpul ${q("B")} = ${fr(`${q("mu0")}${q("I1")}`, `2π${q("r")}`)}, iar acest câmp acționează asupra lui cu forța ${q("F")} = ${q("B")}${q("I2")}${q("l")}.</p>` },
     { t: "fbox", titlu: "forței de interacțiune a conductoarelor paralele", f: `${q("F")} = ${fr(`${q("mu0")} · ${q("I1")} · ${q("I2")} · ${q("l")}`, `2π · ${q("r")}`)}`, q: ["F", "mu0", "I1", "I2", "l", "r"] },
@@ -580,6 +595,12 @@ T["2-6"] = {
       seDa: [`${q("I1")} = 25&nbsp;A`, `${q("I2")} = 30&nbsp;A`, `${q("l")} = 2&nbsp;m`, `${q("r")} = 25&nbsp;cm`], si: [`${q("r")} = 0,25&nbsp;m`],
       pasi: [`${q("F")} = ${fr(`${q("mu0")}${q("I1")}${q("I2")}${q("l")}`, `2π${q("r")}`)} = ${fr(`4π${p10(-7)} × 25 × 30 × 2`, "2π × 0,25")}&nbsp;N = ${s("1,2", -3, "N")}`], r: `${q("F")} = ${s("1,2", -3, "N")}; conductoarele se atrag` },
     { t: "ext", titlu: "Pentru curioși", h: "Până în anul 2019 unitatea curentului, amperul, era definită chiar prin această interacțiune: 1&nbsp;A este curentul care, trecând prin două conductoare paralele aflate în vid la 1&nbsp;m unul de altul, produce o forță de 2·10<sup>−7</sup>&nbsp;N pe fiecare metru de conductor." },
+    { t: "fig", id: "foto-macara", foto: "img/t26-macara.webp", alt: "Un electromagnet rotund, suspendat de o macara, ține bucăți de fier vechi", cap: "Electromagnetul unei macarale ridică fier vechi. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 71.4, y: 46.3, t: "Electromagnetul", d: "Conține o bobină cu multe spire și un miez de fier, care întărește mult câmpul magnetic.", k: ["mag"] },
+        { x: 57.3, y: 26.5, t: "Cablurile electrice", d: "Prin ele ajunge curentul la bobină. Când macaragiul întrerupe curentul, câmpul aproape dispare, iar fierul cade.", k: ["cab"] },
+        { x: 24.6, y: 58.2, t: "Fierul vechi", d: "Fierul și multe oțeluri se magnetizează și sunt atrase. Cuprul și aluminiul nu sunt atrase, de aceea electromagnetul ajută și la sortarea metalelor.", k: ["fier"] }
+      ] },
     { t: "ext", titlu: "Lucrare de laborator pe FizicaLab", h: `Câmpul magnetic al curentului poate fi întărit cu un miez de fier: așa se obține electromagnetul. În laboratorul virtual FizicaLab poți cerceta de ce depinde forța de atracție a unui electromagnet: <a href="https://sergiugod.github.io/fizicalab/lucrari/cl9-ll1.html" target="_blank" rel="noopener">Forța de atracție a electromagnetului ↗</a>.` },
     { t: "ret", titlu: "Reține", h: `<p>Curentul electric creează în jurul conductorului un câmp magnetic; liniile lui sunt cercuri concentrice, iar sensul se află cu regula mâinii drepte. Inducția câmpului conductorului rectiliniu ${q("B")} = ${fr(`${q("mu0")}${q("I")}`, `2π${q("r")}`)} se măsoară în tesla.</p><p>Conductoarele paralele cu curenți de același sens se atrag, iar cele cu curenți de sensuri opuse se resping: ${q("F")} = ${fr(`${q("mu0")}${q("I1")}${q("I2")}${q("l")}`, `2π${q("r")}`)}.</p>` },
     { t: "marimi", lista: ["B", "I", "I1", "I2", "r", "l", "Ns", "mu0", "F"] },

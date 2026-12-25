@@ -544,11 +544,19 @@ T["2-6"] = {
   invata: [
     { t: "p", h: "You know from grades 6 and 8 that there is a magnetic field around magnets. Like the other fields, it is shown by field lines, whose shape is found with a compass needle. The direction of the lines is the direction in which the north pole of the needle points. Outside a magnet the lines leave the north pole and enter the south pole." },
     { t: "ist", titlu: "Hans Christian Ørsted (1777–1851) and André-Marie Ampère (1775–1836)", h: "In 1820 Ørsted noticed that a compass needle turns near a wire carrying a current: electric current creates a magnetic field. In the same year Ampère showed that magnetic interactions are in fact interactions of electric currents." },
-    { t: "fig", id: "firB", cap: "The magnetic field of a straight wire carrying a current.",
+    { t: "fig", id: "foto-oersted", foto: "img/t26-oersted.webp", alt: "A compass under a stretched copper wire, a battery and a switch", cap: "Ørsted's experiment: the magnetic needle turns under a current-carrying wire. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 28, y: 88, t: "Wire with current I", d: "The current flows upwards. The magnetic field exists around the wire as long as a current flows through it.", k: ["fir"] },
-        { x: 43, y: 50, t: "Field lines", d: "They are concentric circles in planes perpendicular to the wire, with their centre on the wire. Seen from above, for a current flowing upwards, they run anticlockwise.", k: ["linii"] },
-        { x: 57.2, y: 18, t: "The corkscrew (right-hand) rule", d: "If a corkscrew moves forward in the direction of the current, the direction in which its handle turns shows the direction of the lines. In the same way, if you grip the wire with your right hand with the thumb in the direction of the current, the other fingers show the direction of the lines.", k: ["regula"] }
+        { x: 87.1, y: 46.3, t: "The wire with current I", d: "The switch is closed and a current flows through the wire, here from left to right.", k: ["cur"] },
+        { x: 58.8, y: 69.5, t: "The magnetic needle", d: "It turns until it is almost perpendicular to the wire. The north pole N shows the direction of the field under the wire. If the current is reversed, the needle turns the other way.", k: ["ac"] },
+        { x: 35.0, y: 56.2, t: "The position without current", d: "Before the circuit is closed, the needle is parallel to the wire, which is placed along the north–south direction. The dashed line shows this position.", k: ["ini"] },
+        { x: 55.1, y: 25.1, t: "The battery and the switch", d: "When the circuit is opened, the current stops and the needle returns to the north–south direction. So the field is created by the current.", k: ["sur"] }
+      ] },
+    { t: "fig", id: "foto-fir", foto: "img/t26-fir.webp", alt: "Iron filings arranged in circles on a card with a vertical copper wire passing through it", cap: "Iron filings show the magnetic field lines around a current-carrying wire. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 59.5, y: 15.9, t: "The wire with current I", d: "The current is directed upwards. The magnetic field exists around the wire as long as a current flows through it.", k: ["fir"] },
+        { x: 41.7, y: 24.3, t: "The corkscrew (right-hand) rule", d: "If a corkscrew advances in the direction of the current, the direction in which its handle turns gives the direction of the lines. Likewise, if you grip the wire with your right hand with the thumb along the current, the other fingers show the direction of the lines.", k: ["reg"] },
+        { x: 71.4, y: 52.9, t: "The field lines", d: "They are concentric circles in planes perpendicular to the wire, centred on the wire. Seen from above, for a current directed upwards, they run anticlockwise.", k: ["lin"] },
+        { x: 29.8, y: 39.7, t: "The iron filings", d: "In the field the filings become magnetised and line up along the lines. They show the shape of the lines but not their direction.", k: ["gr"] }
       ] },
     { t: "def", titlu: "The magnetic field of a current", h: "<p>The magnetic field lines of a straight wire are <b>concentric circles</b> with their centre on the wire. Their direction is found with the <b>right-hand rule</b> (or the corkscrew rule): the outstretched thumb shows the direction of the current, and the other fingers, gripping the wire, show the direction of the magnetic field lines.</p>" },
     { t: "sim", nume: "campB" },
@@ -557,14 +565,21 @@ T["2-6"] = {
       forme: { I: `${q("I")} = ${fr(`2π · ${q("r")} · ${q("B")}`, q("mu0"))}`, r: `${q("r")} = ${fr(`${q("mu0")} · ${q("I")}`, `2π · ${q("B")}`)}` },
       nota: `The magnetic constant ${q("mu0")} = ${MU0}. The formula is written for a vacuum; in air the value is practically the same.` },
     { t: "p", h: `Inside a solenoid (a long coil) the magnetic field is practically uniform, and its induction is ${q("B")} = ${fr(`${q("mu0")}${q("Ns")}${q("I")}`, q("l"))}, where ${q("Ns")} is the number of turns and ${q("l")} the length of the solenoid.` },
+    { t: "fig", id: "foto-bobina", foto: "img/t26-bobina.webp", alt: "A coil of thick copper wire wound around a transparent tube", cap: "The magnetic field of a solenoid: uniform inside, like that of a bar magnet outside. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 50.0, y: 50.0, t: "The field inside", d: "The lines are parallel and equally spaced: the field is practically uniform. It is weaker near the ends.", k: ["int"] },
+        { x: 50.0, y: 74.1, t: "The field outside", d: "The lines leave the north pole and enter the south pole, as for a bar magnet. They are closed lines.", k: ["ext"] },
+        { x: 22.3, y: 79.4, t: "The direction of the current", d: "On the front side of the turns, the current flows downwards. If the fingers of the right hand curl around the coil in the direction of the current, the thumb shows the direction of the field inside.", k: ["cur"] },
+        { x: 96.4, y: 39.7, t: "The poles of the coil", d: "The end where the lines come out is the north pole N, the other end is the south pole S. If the current is reversed, the poles swap.", k: ["pol"] }
+      ] },
     { t: "p", h: `You know from grade 8 that a wire carrying a current in a magnetic field perpendicular to it is acted on by the <b>electromagnetic force</b> ${q("F")} = ${q("B")}${q("I")}${q("l")}, where ${q("l")} is the length of the part of the wire inside the field.` },
     { t: "fbox", titlu: "of the electromagnetic force", f: `${q("F")} = ${q("B")} · ${q("I")} · ${q("l")}`, q: ["F", "B", "I", "l"],
       forme: { B: `${q("B")} = ${fr(q("F"), `${q("I")} · ${q("l")}`)}`, I: `${q("I")} = ${fr(q("F"), `${q("B")} · ${q("l")}`)}` } },
     { t: "p", h: "Two wires carrying currents placed side by side interact: each is in the magnetic field of the other. Ampère established by experiment:" },
-    { t: "fig", id: "conductoare", cap: "Interaction of two parallel wires carrying currents.",
+    { t: "fig", id: "foto-benzi", foto: "img/t26-benzi.webp", alt: "Two thin copper strips in a wooden frame: on the left they bend towards each other, on the right they move apart", cap: "The interaction of two parallel current-carrying conductors. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 25, y: 67.9, t: "Currents in the same direction", d: "The wires attract: the forces point towards each other and are equal in size.", k: ["atr"] },
-        { x: 75, y: 67.9, t: "Currents in opposite directions", d: "The wires repel: the forces point outwards.", k: ["resp"] }
+        { x: 25.0, y: 27.8, t: "Currents in the same direction", d: "The conductors attract: the forces point towards each other and have equal magnitudes. The strips are thin and flexible, so they bend; the bending is exaggerated in the picture.", k: ["atr"] },
+        { x: 75.0, y: 27.8, t: "Currents in opposite directions", d: "The conductors repel: the forces point outwards and have equal magnitudes.", k: ["resp"] }
       ] },
     { t: "def", titlu: "Interaction of parallel wires", h: `<p>Parallel wires with currents <b>in the same direction attract</b>, and those with currents <b>in opposite directions repel</b>.</p><p>The first wire creates at the place of the second the field ${q("B")} = ${fr(`${q("mu0")}${q("I1")}`, `2π${q("r")}`)}, and this field acts on it with the force ${q("F")} = ${q("B")}${q("I2")}${q("l")}.</p>` },
     { t: "fbox", titlu: "of the interaction force of parallel wires", f: `${q("F")} = ${fr(`${q("mu0")} · ${q("I1")} · ${q("I2")} · ${q("l")}`, `2π · ${q("r")}`)}`, q: ["F", "mu0", "I1", "I2", "l", "r"] },
@@ -580,6 +595,12 @@ T["2-6"] = {
       seDa: [`${q("I1")} = 25&nbsp;A`, `${q("I2")} = 30&nbsp;A`, `${q("l")} = 2&nbsp;m`, `${q("r")} = 25&nbsp;cm`], si: [`${q("r")} = 0.25&nbsp;m`],
       pasi: [`${q("F")} = ${fr(`${q("mu0")}${q("I1")}${q("I2")}${q("l")}`, `2π${q("r")}`)} = ${fr(`4π${p10(-7)} × 25 × 30 × 2`, "2π × 0.25")}&nbsp;N = ${s("1.2", -3, "N")}`], r: `${q("F")} = ${s("1.2", -3, "N")}; the wires attract` },
     { t: "ext", titlu: "For the curious", h: "Until 2019 the unit of current, the ampere, was defined by this very interaction: 1&nbsp;A is the current that, flowing through two parallel wires 1&nbsp;m apart in a vacuum, produces a force of 2·10<sup>−7</sup>&nbsp;N on each metre of wire." },
+    { t: "fig", id: "foto-macara", foto: "img/t26-macara.webp", alt: "A round electromagnet hanging from a crane holds pieces of scrap iron", cap: "A crane's electromagnet lifts scrap iron. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 71.4, y: 46.3, t: "The electromagnet", d: "It contains a coil with many turns and an iron core, which makes the magnetic field much stronger.", k: ["mag"] },
+        { x: 57.3, y: 26.5, t: "The electric cables", d: "They carry the current to the coil. When the crane operator switches the current off, the field almost disappears and the iron falls.", k: ["cab"] },
+        { x: 24.6, y: 58.2, t: "The scrap iron", d: "Iron and many steels become magnetised and are attracted. Copper and aluminium are not attracted, so the electromagnet also helps to sort metals.", k: ["fier"] }
+      ] },
     { t: "ext", titlu: "Laboratory work on FizicaLab", h: `The magnetic field of a current can be strengthened with an iron core: this is how an electromagnet is made. In the FizicaLab virtual laboratory you can investigate what the pulling force of an electromagnet depends on: <a href="https://sergiugod.github.io/fizicalab/lucrari/cl9-ll1.html" target="_blank" rel="noopener">The pulling force of an electromagnet ↗</a>.` },
     { t: "ret", titlu: "Remember", h: `<p>An electric current creates a magnetic field around the wire; its lines are concentric circles, and their direction is found with the right-hand rule. The induction of the field of a straight wire ${q("B")} = ${fr(`${q("mu0")}${q("I")}`, `2π${q("r")}`)} is measured in teslas.</p><p>Parallel wires with currents in the same direction attract, and those with currents in opposite directions repel: ${q("F")} = ${fr(`${q("mu0")}${q("I1")}${q("I2")}${q("l")}`, `2π${q("r")}`)}.</p>` },
     { t: "marimi", lista: ["B", "I", "I1", "I2", "r", "l", "Ns", "mu0", "F"] },

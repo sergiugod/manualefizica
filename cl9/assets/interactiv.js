@@ -469,30 +469,21 @@ F["foto-fulger"] = () => peste("ffg", `<g data-k="nor"><path class="inel" d="M60
 F["foto-plasma"] = () => peste("fpm", `<g data-k="el"><circle class="inel" cx="803" cy="395" r="90"/></g><g data-k="fir"><path class="inel" d="M728 318 Q 640 220 540 200 M806 306 Q 800 180 820 60 M880 440 Q 990 470 1080 470" style="stroke-width:7"/></g><g data-k="deg"><circle class="inel" cx="1110" cy="294" r="54" style="stroke:#ffb020"/></g>`);
 
 /* 2.6 Câmpul magnetic al conductorului rectiliniu și regula burghiului */
-F.firB = () => {
-  const cerc = (rx, ry, cls) => `<ellipse class="${cls}" cx="200" cy="150" rx="${rx}" ry="${ry}" style="fill:none;stroke-width:2"/>`;
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Liniile câmpului magnetic al unui conductor rectiliniu sunt cercuri concentrice; sensul lor se află cu regula burghiului">${def("fb")}
-  <g data-k="fir"><line x1="200" y1="20" x2="200" y2="285" stroke="#e8a25a" stroke-width="8" stroke-linecap="round"/>${fv("fb", "k", 228, 250, 228, 60)}<text class="tx it" x="244" y="70">I</text></g>
-  <g data-k="linii">${cerc(60, 20, "st4")}${cerc(110, 36, "st4")}${cerc(160, 52, "st4")}
-    <line class="st4" x1="168" y1="170" x2="188" y2="170" marker-end="url(#fbb)" style="stroke-width:2"/>
-    <line class="st4" x1="146" y1="186" x2="166" y2="186" marker-end="url(#fbb)" style="stroke-width:2"/><line class="st4" x1="120" y1="202" x2="140" y2="202" marker-end="url(#fbb)" style="stroke-width:2"/></g>
-  <g data-k="regula"><text class="tx" x="430" y="60">Regula mâinii drepte:</text>
-    <text class="tx sm" x="430" y="90">degetul mare arată sensul</text><text class="tx sm" x="430" y="110">curentului, iar celelalte degete,</text><text class="tx sm" x="430" y="130">care cuprind conductorul, arată</text><text class="tx sm" x="430" y="150">sensul liniilor câmpului magnetic.</text>
-    <ellipse cx="560" cy="220" rx="60" ry="18" style="fill:none;stroke:var(--c5);stroke-width:3"/>${fv("fb", "k", 560, 272, 560, 176)}<text class="tx it" x="572" y="190">I</text>${fv("fb", "r", 540, 238, 580, 238)}<text class="tx sm" x="626" y="246">rotirea</text></g></svg>`;
-};
+/* ===== Tema 2.6 ===== */
+const arcE = (cx, cy, rx, ry, a0, a1) => { const L = [], n = 120; for (let i = 0; i <= n; i++) { const u = (a0 + (a1 - a0) * i / n) * Math.PI / 180; L.push([cx + rx * Math.cos(u), cy + ry * Math.sin(u)]); } return L; };
+const drum = (L) => "M" + L.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(" L ");
+const linF = (L, c, w = 5) => `<path d="${drum(L)}" fill="none" stroke="rgba(5,14,40,.55)" stroke-width="${w + 4}" stroke-linecap="round"/><path d="${drum(L)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const varfF = (L, f, c, k = 1.5) => varfE(L, f, c).replace(' transform="', ' stroke="rgba(5,14,40,.6)" stroke-width="2.5" transform="').replace(/\) rotate\(([^)]*)\)/, `) rotate($1) scale(${k})`);
+/* curentul urcă; privite de sus, liniile au sens invers acelor de ceasornic */
+F["foto-fir"] = () => { const e = [[113, 61], [178, 97], [246, 135]].map(([a, b]) => arcE(672, 357, a, b, -90 - 700 / a, -450 + 700 / a)); return peste("ffr", `<g data-k="lin">${e.map((L) => linF(L, "#1d8fe0")).join("")}${e.map((L) => varfF(L, .5, "#1d8fe0")).join("")}</g><g data-k="fir">${sg("ffr", "M726 300 V 60", "c5")}${etI(758, 92, "I")}</g><g data-k="reg">${(() => { const L = arcE(672, 184, 86, 26, -112, -428); return linF(L, "#d2300f", 6) + varfF(L, .6, "#d2300f", 1.7); })()}</g><g data-k="gr"><ellipse class="inel" cx="672" cy="357" rx="286" ry="158" style="stroke:#ffb020"/></g>`); };
+F["foto-oersted"] = () => peste("fos", `<g data-k="cur">${sg("fos", "M930 350 H 1130", "c5")}${etI(1020, 332, "I")}</g><g data-k="ini"><path d="M508 457 H 836" stroke="#0d1a33" stroke-width="5" stroke-dasharray="16 11" fill="none"/></g><g data-k="ac">${[["N", 738, 366, "#d8372a"], ["S", 596, 572, "#2460c4"]].map(([t, x, y, c]) => `<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" stroke="#fff" stroke-width="7" paint-order="stroke" style="font:900 44px Inter,system-ui,sans-serif">${t}</text>`).join("")}<path class="inel" d="M698 350 L 634 594" style="stroke:#ffb020;stroke-width:9"/></g><g data-k="sur"><path class="inel" d="M150 20 H 640 V 280 H 150 Z M820 40 H 1215 V 320 H 820 Z"/></g>`);
+F["foto-bobina"] = () => { const c = (s) => { const L = []; for (let i = 0; i <= 80; i++) { const t = i / 80, u = 1 - t, Y = s < 0 ? [322, 60, 60, 322] : [434, 690, 690, 434], X = [1236, 1400, -56, 108]; L.push([u ** 3 * X[0] + 3 * u * u * t * X[1] + 3 * u * t * t * X[2] + t ** 3 * X[3], u ** 3 * Y[0] + 3 * u * u * t * Y[1] + 3 * u * t * t * Y[2] + t ** 3 * Y[3]]); } return L; };
+  return peste("fbb", `<g data-k="int">${[322, 378, 434].map((y) => { const L = Array.from({ length: 61 }, (_, i) => [108 + i * 18.8, y]); return linF(L, "#1d8fe0") + varfF(L, .3, "#1d8fe0") + varfF(L, .72, "#1d8fe0"); }).join("")}</g><g data-k="ext">${[-1, 1].map((s) => linF(c(s), "#1d8fe0", 4) + varfF(c(s), .5, "#1d8fe0")).join("")}</g><g data-k="cur">${sg("fbb", "M212 560 V 500", "c5")}${[[440, 540], [600, 700], [762, 860]].map(([x]) => sg("fbb", `M${x - 6} 300 L ${x + 6} 466`, "c5")).join("")}${etI(244, 560, "I")}</g><g data-k="pol">${[["N", 1296, 396, "#d8372a"], ["S", 48, 396, "#2460c4"]].map(([t, x, y, k]) => `<text x="${x}" y="${y}" text-anchor="middle" fill="${k}" stroke="#fff" stroke-width="8" paint-order="stroke" style="font:900 60px Inter,system-ui,sans-serif">${t}</text>`).join("")}</g>`); };
+F["foto-benzi"] = () => { const S = (cx, s, k, t) => { const m = s > 0 ? 65 : 125, f = s > 0 ? 1 : -1, a = m - 14 * f; return `<g data-k="${k}"><rect x="${cx - 220}" y="12" width="440" height="48" rx="14" fill="rgba(8,16,38,.82)"/>${et(cx, 46, t)}${sg("fbz", `M${cx - 150} 590 V 480`, "c5")}${sg("fbz", s > 0 ? `M${cx + 150} 590 V 480` : `M${cx + 150} 480 V 590`, "c5")}${etI(cx - 176, 552, "I" + "₁")}${etI(cx + 178, 552, "I" + "₂")}${sg("fbz", `M${cx - a} 368 H ${cx - a + 48 * f}`, "")}${sg("fbz", `M${cx + a} 368 H ${cx + a - 48 * f}`, "")}${s > 0 ? etI(cx - 30, 336, "F") + etI(cx + 30, 336, "F") : etI(cx - 164, 336, "F") + etI(cx + 164, 336, "F")}</g>`; };
+  return peste("fbz", S(336, 1, "atr", LB("se atrag", "притягиваются", "attract")) + S(1008, -1, "resp", LB("se resping", "отталкиваются", "repel"))); };
+F["foto-macara"] = () => peste("fmc", `<g data-k="mag"><path class="inel" d="M412 330 Q 670 250 926 330 V 405 Q 670 440 412 405 Z"/></g><g data-k="cab"><path class="inel" d="M604 0 Q 608 120 690 200 Q 736 236 738 290" style="stroke:#d2500f"/></g><g data-k="fier"><path class="inel" d="M350 420 Q 670 470 1010 420 L 1000 500 Q 860 620 640 660 Q 480 600 350 480 Z" style="stroke:#1d8fe0"/></g>`);
 
 /* 2.6 Interacțiunea conductoarelor paralele */
-F.conductoare = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Conductoarele parcurse de curenți de același sens se atrag, cele cu curenți de sensuri opuse se resping">${def("cd")}
-  <line class="st2 dash ghost" x1="360" y1="20" x2="360" y2="260"/>
-  <g data-k="atr"><text class="tx" x="180" y="30" text-anchor="middle">același sens: se atrag</text>
-    <line x1="120" y1="50" x2="120" y2="250" stroke="#e8a25a" stroke-width="7" stroke-linecap="round"/><line x1="240" y1="50" x2="240" y2="250" stroke="#e8a25a" stroke-width="7" stroke-linecap="round"/>
-    ${fv("cd", "k", 98, 245, 98, 185)}${fv("cd", "k", 262, 245, 262, 185)}<text class="tx it" x="60" y="222">${si("I", "1", "")}</text><text class="tx it" x="272" y="222">${si("I", "2", "")}</text>
-    ${fv("cd", "r", 120, 150, 170, 150)}${fv("cd", "r", 240, 150, 190, 150)}<text class="tx it" x="180" y="134" text-anchor="middle">F</text>
-    <line class="st2" x1="120" y1="268" x2="240" y2="268"/><text class="tx it" x="180" y="262" text-anchor="middle">r</text></g>
-  <g data-k="resp"><text class="tx" x="540" y="30" text-anchor="middle">sensuri opuse: se resping</text>
-    <line x1="480" y1="50" x2="480" y2="250" stroke="#e8a25a" stroke-width="7" stroke-linecap="round"/><line x1="600" y1="50" x2="600" y2="250" stroke="#e8a25a" stroke-width="7" stroke-linecap="round"/>
-    ${fv("cd", "k", 458, 245, 458, 185)}${fv("cd", "k", 622, 185, 622, 245)}<text class="tx it" x="420" y="222">${si("I", "1", "")}</text><text class="tx it" x="632" y="222">${si("I", "2", "")}</text>
-    ${fv("cd", "r", 480, 150, 430, 150)}${fv("cd", "r", 600, 150, 650, 150)}<text class="tx it" x="540" y="134" text-anchor="middle">F</text></g></svg>`;
 
 /* 2.7 Regula mâinii stângi pentru forța lorentziană */
 F.manaStanga = () => {

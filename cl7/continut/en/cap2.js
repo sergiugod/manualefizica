@@ -271,7 +271,7 @@ T["2-3"] = {
     { t: "ext", titlu: "For the curious", h: "A body can also be in balance under forces that are not collinear: a chandelier hanging from three chains, a bridge hanging from cables. Then too the resultant of all the forces is zero, but how to add them is learnt later." },
     { t: "ret", titlu: "Remember", h: `<p>Forces balance when their resultant is zero: ${q("R")} = 0. Then the body stays at rest or moves in a straight line at constant speed.</p><p>If the resultant is not zero, the velocity of the body changes.</p>` },
     { t: "marimi", lista: ["R", "G", "T", "N"] },
-    { t: "concepte", lista: ["balanced forces", "resultant equal to zero", "rest", "uniform motion in a straight line"] }
+    { t: "concepte", lista: ["balanced forces", "resultant equal to zero", "rest", "straight line at constant speed"] }
   ],
   intrebari: [
     { id: "q1", tip: "unic", text: "The forces acting on a body balance. What can be said about the body?",

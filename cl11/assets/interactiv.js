@@ -417,7 +417,7 @@ IX.cauta = (rad, termen) => {
   const cuv = fara(termen).split(" ").filter(Boolean); if (!cuv.length) return null;
   const re = (lista) => new RegExp("(^| )" + lista.map(tulpina).join("[\\p{L}\\p{N}]* "), "u");
   const fraza = re(cuv), unu = re([cuv[0]]);
-  const grupuri = ["b", ".fb-h, h4, figcaption", "p, li"];
+  const grupuri = ["b", ".fb-h, h4, figcaption", "p, li, .fb-n"];
   for (const r of [fraza, unu]) for (const sel of grupuri)
     for (const el of rad.querySelectorAll(sel)) { if (el.closest(".cpt-card")) continue; if (r.test(fara(el.textContent))) return el; }
   return null;

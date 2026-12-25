@@ -101,9 +101,18 @@ const xPag = (h) => { const c = capPag(h); return (c.extra || []).find((x) => x.
 const crumbCap = (h) => `Capitolul ${capPag(h).nr}`;
 const chipMan = (p) => M.manualUrl ? `<a class="chip k" href="${M.manualUrl}">Manualul, p. ${p}</a>` : `<span class="chip k">Manualul, p. ${p}</span>`;
 const primaTema = () => (toateTemele()[0] || { id: "" });
+/* Fotografiile temelor: pe cartonașe, pe casetele capitolelor și în antetul temei.
+   Tema fără fotografie păstrează schița animată. f = formula de pe cartonaș */
+const ILU = {
+  "2-1": { s: "img/u-2-1.webp", f: "<i>F</i> = <i>γ</i> · <i>m</i><sub>1</sub> · <i>m</i><sub>2</sub> : <i>r</i>²" }
+};
+const ILU_REZ = {}, ILU_EV = "";
+const iluPag = (h, tip) => tip === "rezumat" ? ILU_REZ[capPag(h).nr] : tip === "evaluare" ? ILU_EV : "";
+const ILU_CAP = { c2: "2-1" };
+const artTema = (cheie, art, k) => { const i = ILU[cheie]; return i ? `<img class="ph" src="${i.s}" alt="" loading="lazy">${i.f ? `<span class="phf${i.p || ""}">${i.f}</span>` : ""}` : `<canvas data-art="${art}" data-k="${k}" width="320" height="180" aria-hidden="true"></canvas>`; };
 const capInfo = (c) => CAP[c.id] || CAP.c1;
 function bandaSus(o) {               // banda bleumarin de sus a paginilor interioare
-  return `<header class="lhead"><div class="w">
+  return `<header class="lhead">${o.img ? `<img class="lfoto" src="${o.img}" alt="">` : ""}<div class="w">
     <div class="crumb"><a href="../">Acasă</a> / <a href="#">Cuprins</a>${o.crumb ? " / " + o.crumb : ""}</div>
     ${o.nav || ""}
     <h1>${o.h1}</h1>${o.p ? `<p>${o.p}</p>` : ""}
@@ -267,7 +276,7 @@ function paginaAcasa() {
     </div>
     <section class="sec">
       <div class="sh"><div><div class="kick">Cuprins</div><h2>Alege <span>capitolul</span></h2><p>Fiecare temă are explicații, simulări, întrebări cu verificare și probleme rezolvate pas cu pas.</p></div></div>
-      <div class="gsel">${M.capitole.map((c) => `<button class="gc" data-cap="${c.id}" style="background:${capInfo(c).g}"><span class="n">${c.teme.length} teme</span><small>CAPITOLUL</small><strong>${c.nr}</strong><em>${esc(c.titlu)}</em></button>`).join("")}</div>
+      <div class="gsel">${M.capitole.map((c) => `<button class="gc" data-cap="${c.id}" style="background:${capInfo(c).g}">${ILU_CAP[c.id] ? `<img class="gi" src="${ILU[ILU_CAP[c.id]].s}" alt="">` : ""}<span class="n">${c.teme.length} teme</span><small>CAPITOLUL</small><strong>${c.nr}</strong><em>${esc(c.titlu)}</em></button>`).join("")}</div>
     </section>
     ${M.capitole.map(sectiuneCapitol).join("")}
     <section class="sec">
@@ -287,22 +296,22 @@ function sectiuneCapitol(c) {
     const art = ci.arta[j % ci.arta.length];
     if (t.pg && M.pagini[t.pg]) {
       const pg = M.pagini[t.pg], lab = pg.lab && P.lab[pg.lab];
-      return `<a class="lc tema-card" href="#${t.pg}" style="--k:${ci.k}"><div class="art"><canvas data-art="${art}" data-k="${ci.k}" width="320" height="180" aria-hidden="true"></canvas><span class="no"><small>TEMA</small><b>${t.nr}</b></span>${lab && lab.gata ? '<span class="st ok">✓ realizată</span>' : ""}</div>
+      return `<a class="lc tema-card" href="#${t.pg}" style="--k:${ci.k}"><div class="art">${artTema(t.nr.replace(".", "-"), art, ci.k)}<span class="no"><small>TEMA</small><b>${t.nr}</b></span>${lab && lab.gata ? '<span class="st ok">✓ realizată</span>' : ""}</div>
         <div class="cb"><span class="meta">Capitolul ${c.nr} · manual p. ${t.p}</span><h3>${esc(t.titlu)}</h3><p>${esc(pg.desc || "Lucrare de laborator pe FizicaLab")}</p></div></a>`;
     }
     if (c.gata && t.id && M.teme[t.id]) {
       const p = progresTema(t.id), d = M.teme[t.id];
-      return `<a class="lc tema-card" href="#tema-${t.id}" style="--k:${ci.k}"><div class="art"><canvas data-art="${art}" data-k="${ci.k}" width="320" height="180" aria-hidden="true"></canvas><span class="no"><small>TEMA</small><b>${t.nr}</b></span>${p >= 100 ? '<span class="st ok">✓ gata</span>' : p ? `<span class="st">${p}%</span>` : ""}</div>
+      return `<a class="lc tema-card" href="#tema-${t.id}" style="--k:${ci.k}"><div class="art">${artTema(t.nr.replace(".", "-"), art, ci.k)}<span class="no"><small>TEMA</small><b>${t.nr}</b></span>${p >= 100 ? '<span class="st ok">✓ gata</span>' : p ? `<span class="st">${p}%</span>` : ""}</div>
         <div class="cb"><span class="meta">Capitolul ${c.nr} · manual p. ${t.p}</span><h3>${esc(t.titlu)}</h3><p>${d.intrebari.length} întrebări · ${d.probleme.length} probleme${d.lab ? " · laborator" : ""}</p><div class="prg">${bara(p)}<span>${p}%</span></div></div></a>`;
     }
-    return `<div class="lc tema-card off" style="--k:${ci.k}"><div class="art"><canvas data-art="${art}" data-k="${ci.k}" width="320" height="180" aria-hidden="true"></canvas><span class="no"><small>TEMA</small><b>${t.nr}</b></span><span class="st">în pregătire</span></div>
+    return `<div class="lc tema-card off" style="--k:${ci.k}"><div class="art">${artTema(t.nr.replace(".", "-"), art, ci.k)}<span class="no"><small>TEMA</small><b>${t.nr}</b></span><span class="st">în pregătire</span></div>
       <div class="cb"><span class="meta">Capitolul ${c.nr}</span><h3>${esc(t.titlu)}</h3></div></div>`;
   }).join("");
   const extra = (c.extra || []).map((x, j) => {
     const r = P.teste[x.id], pg = M.pagini[x.id], lab = pg && pg.lab && P.lab[pg.lab];
     const st = r ? `<span class="st ok">${fmt(r.best, 1)} / ${r.max} p</span>` : lab && lab.gata ? '<span class="st ok">✓ realizată</span>' : "";
     const desc = pg && pg.tip === "rezumat" ? "Cartonașe, formule și autoevaluare" : pg && pg.tip === "evaluare" ? `${pg.timp} min · 25 de puncte` : (pg && pg.desc) || "Lucrare de laborator pe FizicaLab";
-    return `<a class="lc tema-card" href="#${x.id}" style="--k:var(--orange)"><div class="art"><canvas data-art="${pg && pg.tip === "lab" ? "lab" : (ci.extra || [])[j] || "rezumat"}" data-k="${ci.k}" width="320" height="180" aria-hidden="true"></canvas>${st}</div>
+    return `<a class="lc tema-card" href="#${x.id}" style="--k:var(--orange)"><div class="art">${pg && iluPag(x.id, pg.tip) ? `<img class="ph" src="${iluPag(x.id, pg.tip)}" alt="" loading="lazy">` : `<canvas data-art="${pg && pg.tip === "lab" ? "lab" : (ci.extra || [])[j] || "rezumat"}" data-k="${ci.k}" width="320" height="180" aria-hidden="true"></canvas>`}${st}</div>
       <div class="cb"><span class="meta" style="color:var(--orange)">Capitolul ${c.nr} · p. ${x.p}</span><h3>${esc(x.titlu)}</h3><p>${desc}</p></div></a>`;
   }).join("");
   return `<section class="sec cap" id="cap-${c.id}"><div class="fbar"><div class="badge"><b style="background:${ci.k}">Capitolul ${c.nr}</b><span style="font-size:20px;font-weight:800;color:var(--ink)">${esc(c.titlu)}</span></div>${c.gata ? "" : '<span class="tag">în pregătire</span>'}</div>
@@ -319,6 +328,7 @@ function paginaTema(id) {
   const rs = RS()[id];
   const sect = [["s-invata", "Învață", ""], d.lab && ["s-lab", "Laborator", ""], ["s-intrebari", "Întrebări", d.intrebari.length], ["s-probleme", "Probleme", d.probleme.length], rs && rs.jocuri.length && ["s-online", "Jocuri online", rs.jocuri.length]].filter(Boolean);
   view.innerHTML = bandaSus({
+    img: (ILU[id] || {}).s,
     crumb: `Capitolul ${m.cap.nr}. ${esc(m.cap.titlu)}`,
     nav: navSus("tema-" + id),
     h1: `${m.tema.nr}. <span class="gtext">${esc(m.tema.titlu)}</span>`,
@@ -393,7 +403,7 @@ function leagaBlocuri(rad) {
     if (b.t === "fbox") IX.leagaFbox(el, b);
     else if (b.t === "fig") IX.leagaFig(el, b);
     else if (b.t === "stop") IX.leagaStop(el, b);
-    else if (b.t === "def") IX.leagaDef(el);
+    else if (b.t === "def" || b.t === "ret") IX.leagaDef(el);
     else if (b.t === "concepte") IX.leagaConcepte(el, el.closest(".col-t") || rad);
   });
 }
@@ -407,7 +417,7 @@ function bloc(b) {
   switch (b.t) {
     case "p": return `<div class="card"><p class="txt">${b.h}</p></div>`;
     case "def": case "ret": case "ist": case "exp": case "ext":
-      return `<div class="box ${b.t}"${b.t === "def" ? ` data-b="${reg(b)}"` : ""}><h4>${titluBox(b)}</h4>${b.h}</div>`;
+      return `<div class="box ${b.t}"${b.t === "def" || b.t === "ret" ? ` data-b="${reg(b)}"` : ""}><h4>${titluBox(b)}</h4>${b.img ? `<div class="savant"><figure><img src="${b.img}" alt="${esc(b.titlu)}" loading="lazy"><figcaption>${b.sursa || ""}</figcaption></figure><div>${b.h}</div></div>` : b.h}</div>`;
     case "formula": return `<div class="formula">${b.h}</div>`;
     case "sim": return `<div class="sim-mount" data-sim="${b.nume}"></div>`;
     case "fbox": return `<div data-b="${reg(b)}">${IX.fbox(b)}</div>`;

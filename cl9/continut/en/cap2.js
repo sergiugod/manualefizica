@@ -18,13 +18,19 @@ const pa = (x) => `(${x})<sup>2</sup>`;
 T["2-1"] = {
   intro: "An apple falls to the Earth, the Moon goes round the Earth and the Earth goes round the Sun. Newton realised that all these motions have the same cause: bodies attract one another. You will find out what the attractive force depends on and why we do not feel it between the objects around us.",
   invata: [
-    { t: "p", h: `Any body that has mass attracts any other body that has mass. The attraction between two apples on a table exists, but it is so small that we do not notice it. When one of the bodies is very massive, like the Earth or the Sun, the attraction becomes important: it keeps the atmosphere near the Earth, the Moon in its orbit and the planets around the Sun. This interaction is called <span class="gl" data-d="The mutual attraction of all bodies that have mass.">universal gravitation</span> (gravitational attraction).` },
-    { t: "fig", id: "newton", cap: "Two bodies attract each other with forces equal in size and opposite in direction.",
+    { t: "fig", id: "foto-mar", foto: "img/t21-mar.webp", alt: "A red apple falling in an orchard, with the Moon in the sky", cap: "The apple falls and the Moon stays in its orbit: both are attracted by the Earth. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 15.6, y: 27, t: `The body of mass ${q("m1")}`, d: "The first body. The force with which it is attracted acts on it and points towards the second body.", k: ["c1"] },
-        { x: 81.7, y: 31.5, t: `The body of mass ${q("m2")}`, d: "The second body is attracted towards the first with a force of the same size.", k: ["c2"] },
-        { x: 54, y: 87, t: `Distance ${q("r")}`, d: "It is measured between the centres of the bodies (for spherical bodies or bodies that are very small compared with the distance between them).", k: ["r"] },
-        { x: 48.6, y: 46, t: `The forces ${F12} and ${F21}`, d: "They are equal in size, opposite in direction, act along the line joining the centres and act on different bodies.", k: ["f"] }
+        { x: 39.4, y: 43.7, t: "The apple", d: "Not only does the Earth attract the apple: the apple also attracts the Earth, with an equal force. The motion of the Earth cannot be noticed because its mass is huge.", k: ["mar"] },
+        { x: 29.8, y: 68.8, t: "The weight G", d: "This is the force of universal gravitation with which the Earth attracts the apple. It points towards the centre of the Earth, that is, vertically downwards.", k: ["g"] },
+        { x: 88.5, y: 13.5, t: "The Moon", d: "It is attracted by the Earth too. It does not fall to the Earth because it moves fast along its orbit: the attraction keeps bending its path.", k: ["luna"] }
+      ] },
+    { t: "p", h: `Any body that has mass attracts any other body that has mass. The attraction between two apples on a table exists, but it is so small that we do not notice it. When one of the bodies is very massive, like the Earth or the Sun, the attraction becomes important: it keeps the atmosphere near the Earth, the Moon in its orbit and the planets around the Sun. This interaction is called <span class="gl" data-d="The mutual attraction of all bodies that have mass.">universal gravitation</span> (gravitational attraction).` },
+    { t: "fig", id: "newton", foto: "img/t21-spatiu.webp", alt: "The Earth and the Moon against the sky, with the forces of attraction", cap: "The Earth and the Moon attract each other with forces equal in size and opposite in direction. Sizes and distance are not to scale. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 13.4, y: 26.5, t: `The body of mass ${q("m1")}`, d: "The first body. The force with which it is attracted acts on it and points towards the second body.", k: ["c1"] },
+        { x: 86.3, y: 35.7, t: `The body of mass ${q("m2")}`, d: "The second body is attracted towards the first with a force of the same size.", k: ["c2"] },
+        { x: 59.5, y: 81.0, t: `Distance ${q("r")}`, d: "It is measured between the centres of the bodies (for spherical bodies or bodies that are very small compared with the distance between them).", k: ["r"] },
+        { x: 50.2, y: 38.4, t: `The forces ${F12} and ${F21}`, d: "They are equal in size, opposite in direction, act along the line joining the centres and act on different bodies.", k: ["f"] }
       ] },
     { t: "def", titlu: "The law of universal gravitation", h: `<p>Two point bodies attract each other with a force <b>directly proportional to the product of their masses</b> and <b>inversely proportional to the square of the distance</b> between them.</p><p>The law holds for bodies whose sizes are small compared with the distance between them, and for spherical bodies; then ${q("r")} is the distance between the centres.</p>` },
     { t: "fbox", titlu: "law of universal gravitation", f: `${q("F")} = ${q("gam")} · ${fr(`${q("m1")} · ${q("m2")}`, `${q("r")}<sup>2</sup>`)}`, q: ["F", "gam", "m1", "m2", "r"],
@@ -35,24 +41,30 @@ T["2-1"] = {
       opt: ["It has halved", "It is 4 times smaller", "It has not changed", "It is 4 times greater"], c: 1,
       ex: "The force is inversely proportional to the square of the distance: 2<sup>2</sup> = 4, so the force becomes 4 times smaller.",
       indiciu: "In the formula the distance is squared and in the denominator." },
-    { t: "fig", id: "cavendish", cap: "Diagram of Cavendish's torsion balance.",
+    { t: "fig", id: "cavendish", foto: "img/t21-balanta.webp", alt: "A torsion balance with two small balls and two large lead balls", cap: "The torsion balance used by Cavendish. In the corner, the same balance seen from above; the turning of the rod is greatly enlarged. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 50, y: 20, t: "The thin fibre", d: "The rod with the small balls hangs from a very thin fibre, which twists even under very small forces.", k: ["fir"] },
-        { x: 25, y: 46.7, t: "The small balls", d: "They are fixed to the ends of a light rod.", k: ["tija"] },
-        { x: 33.3, y: 80, t: "The large lead balls", d: "They attract the small balls; the rod turns slightly and the fibre twists.", k: ["mari", "f"] },
-        { x: 54.4, y: 35.7, t: "The mirror and the light ray", d: "The mirror fixed to the fibre reflects the light ray. The movement of the ray on a distant screen shows the very small angle of twist.", k: ["oglinda"] }
+        { x: 46.1, y: 33.1, t: "The thin fibre", d: "The rod with the small balls hangs from a very thin fibre, which twists even under very small forces.", k: ["fir"] },
+        { x: 32.4, y: 78.0, t: "The small balls", d: "They are fixed to the ends of a light rod.", k: ["tija"] },
+        { x: 14.9, y: 58.2, t: "The large lead balls", d: "One stands in front of the rod and the other behind it. They attract the small balls in opposite directions, so the rod turns slightly and the fibre twists.", k: ["mari", "f"] },
+        { x: 55.4, y: 60.2, t: "The mirror and the light ray", d: "The mirror fixed to the fibre reflects the light ray. The movement of the ray on a distant screen shows the very small angle of twist.", k: ["oglinda"] }
       ] },
-    { t: "ist", titlu: "Isaac Newton (1642–1727) and Henry Cavendish (1731–1810)", h: "Newton stated the law of universal gravitation in 1687. The value of the constant γ was measured only in 1798, by Cavendish, with the torsion balance. Knowing γ, scientists could calculate the mass of the Earth, which is why Cavendish's experiment is also called “weighing the Earth”." },
+    { t: "ist", img: "img/savant-newton.webp", sursa: "Isaac Newton · Godfrey Kneller, 1689", titlu: "Isaac Newton (1642–1727) and Henry Cavendish (1731–1810)", h: "Newton stated the law of universal gravitation in 1687. The value of the constant γ was measured only in 1798, by Cavendish, with the torsion balance. Knowing γ, scientists could calculate the mass of the Earth, which is why Cavendish's experiment is also called “weighing the Earth”." },
     { t: "sim", nume: "gravitatie" },
     { t: "exemplu", enunt: "Two pupils with masses of 50&nbsp;kg and 60&nbsp;kg stand 1&nbsp;m apart. With what force do they attract each other?",
       seDa: [`${q("m1")} = 50&nbsp;kg`, `${q("m2")} = 60&nbsp;kg`, `${q("r")} = 1&nbsp;m`, `${q("gam")} = ${GAM}`], si: ["the data are in SI units"],
       pasi: [`${q("F")} = ${q("gam")} · ${fr(`${q("m1")} · ${q("m2")}`, `${q("r")}<sup>2</sup>`)}`, `${q("F")} = 6.67${p10(-11)} × ${fr("50 × 60", "1<sup>2</sup>")}&nbsp;N ≈ ${s("2", -7, "N")}`],
-      r: `${q("F")} ≈ ${s("2", -7, "N")}: a force several million times smaller than the weight of an ant.` },
+      r: `${q("F")} ≈ ${s("2", -7, "N")}: a force more than a hundred times smaller than the weight of an ant.` },
     { t: "exemplu", enunt: "Find the mass of the Earth, given that at its surface g = 9.8&nbsp;N/kg and the Earth's radius is 6400&nbsp;km.",
       seDa: [`${q("g")} = 9.8&nbsp;N/kg`, `${q("R")} = 6400&nbsp;km`, `${q("gam")} = ${GAM}`], si: [`${q("R")} = ${s("6.4", 6, "m")}`],
       pasi: [`A body of mass ${q("m")} at the surface is attracted with the force ${q("m")}${q("g")} = ${q("gam")}${fr(`${q("M")}${q("m")}`, `${q("R")}<sup>2</sup>`)}, so ${q("M")} = ${fr(`${q("g")}${q("R")}<sup>2</sup>`, q("gam"))}`, `${q("M")} = ${fr(`9.8 × ${pa(`6.4${p10(6)}`)}`, `6.67${p10(-11)}`)}&nbsp;kg ≈ ${s("6", 24, "kg")}`],
       r: `${q("M")} ≈ ${s("6", 24, "kg")}` },
     { t: "ext", titlu: "For the curious", h: "Tides are caused by the Moon's attraction: the ocean water on the side facing the Moon is pulled more strongly than the Earth as a whole, and the water level rises and falls twice a day. The Sun also produces tides, but about half as large." },
+    { t: "fig", id: "foto-maree", foto: "img/t21-maree.webp", alt: "A harbour at high tide with boats afloat and at low tide with boats on the sand", cap: "The same harbour at high tide and at low tide: the water level changes because of the Moon's attraction. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 13.4, y: 79.4, t: "High tide", d: "The water level is high and the boats float near the edge of the quay.", k: ["flux"] },
+        { x: 81.8, y: 71.4, t: "Low tide", d: "The water has gone out and the boats rest on the sandy bottom. The level usually starts to rise again after about 6 hours.", k: ["reflux"] },
+        { x: 94.0, y: 55.6, t: "The difference in level", d: "The seaweed on the wall shows how high the water reaches at high tide. In some places on Earth the difference is more than 10&nbsp;m.", k: ["dif"] }
+      ] },
     { t: "ret", titlu: "Remember", h: `<p>All bodies that have mass attract each other. The force of universal gravitation ${q("F")} = ${q("gam")}${fr(`${q("m1")}${q("m2")}`, `${q("r")}<sup>2</sup>`)} grows with the masses of the bodies and falls with the square of the distance between them.</p><p>The forces with which two bodies attract each other are equal in size and opposite in direction. The gravitational constant is very small: ${q("gam")} = ${GAM}.</p>` },
     { t: "marimi", lista: ["F", "gam", "m1", "m2", "r"] },
     { t: "concepte", lista: ["universal gravitation", "law of universal gravitation", "gravitational constant", "torsion balance", "distance between the centres"] }

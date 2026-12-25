@@ -542,7 +542,7 @@ const D = {"Acasă":"Главная",
 const t = (s) => I.t(s);
 const pl = (n, a, b, c) => { n = Math.abs(+String(n).replace(",", ".")); const d = n % 10, s = n % 100; return Number.isInteger(n) ? (d === 1 && s !== 11 ? a : d >= 2 && d <= 4 && (s < 12 || s > 14) ? b : c) : b; };
 const UN = { "kg/m³": "кг/м³", "cm³": "см³", "m³": "м³", "N/kg": "Н/кг", "N/m": "Н/м", "m/s": "м/с", kHz: "кГц", Hz: "Гц", mJ: "мДж", ms: "мс", cm: "см", km: "км", kg: "кг", min: "мин", dB: "дБ", J: "Дж", m: "м", s: "с", g: "г", N: "Н" };
-const RE_UN = /(\d[\s  ]?|,\s|\(|\/\s?)(kg\/m³|cm³|m³|N\/kg|N\/m|m\/s|kHz|Hz|mJ|ms|cm|km|kg|min|dB|J|m|s|g|N)(?![\p{L}\/³])(?!\s*=)/gu;
+const RE_UN = /([⁰¹²³⁴⁵⁶⁷⁸⁹]\s|\d[\s  ]?|,\s|\(|\/\s?)(kg\/m³|cm³|m³|N\/kg|N\/m|m\/s|kHz|Hz|mJ|ms|cm|km|kg|min|dB|J|m|s|g|N)(?![\p{L}\/³])(?!\s*=)/gu;
 const unitati = (s) => s.replace(RE_UN, (m, a, u) => a + UN[u]);
 const R = [
   [/^Clasa a ([IVX0-9]+)-a$/, (m, n) => `${{ VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12 }[n] || n} класс`],
@@ -1257,7 +1257,7 @@ I.adauga({
 "5 mSv":"5 мЗв"
 }, [
  [/^Textul, întrebările și problemele sunt originale, redactate pe baza programei și a manualului oficial: ([\s\S]+)$/, (m, a) => `Текст, вопросы и задачи оригинальные, составлены на основе программы и официального учебника: ${a}`],
- [/^([−\-]?[\d,]+(?:·10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻−]+)?) (m|s|Hz|kg|km|J|mSv|Gy|h|min)$/, (m, a, u) => `${a} ${({ m: "м", s: "с", Hz: "Гц", kg: "кг", km: "км", J: "Дж", mSv: "мЗв", Gy: "Гр", h: "ч", min: "мин" })[u]}`],
+ [/^([−\-]?[\d,]+(?:·10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻−]+)?) (m|s|Hz|kg|km|J|mSv|Gy|h|min|N|C|T|m\/s|N\/C|N\/kg)$/, (m, a, u) => `${a} ${({ m: "м", s: "с", Hz: "Гц", kg: "кг", km: "км", J: "Дж", mSv: "мЗв", Gy: "Гр", h: "ч", min: "мин", N: "Н", C: "Кл", T: "Тл", "m/s": "м/с", "N/C": "Н/Кл", "N/kg": "Н/кг" })[u]}`],
  [/^([\d,]+) (km|m) \((?:exemplu|пример)\)$/, (m, a, u) => `${a} ${u === "km" ? "км" : "м"} (пример)`],
  [/^([\d,]+) × (?:raza de acțiune|радиус действия)$/, (m, a) => `${a} × радиус действия`],
  [/^(.+) \(([A-Z][a-z]?)\)$/, (m, a, s) => { const r = I.t(a); return r === a ? null : `${r} (${s})`; }]

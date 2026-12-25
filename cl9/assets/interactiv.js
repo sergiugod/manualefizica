@@ -82,7 +82,9 @@ IX.q = (k, s) => `<span class="mq" data-q="${k}" tabindex="0">${s || Q[k].s}</sp
 /* Fracție cu numărătorul și numitorul scrise drept (simbolurile se scriu cursiv cu q sau <i>). */
 IX.fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
 /* Radical: √ cu bara deasupra expresiei. */
-IX.rad = (x) => `<span class="sq"><span class="sq-s">√</span><span class="sq-in">${x}</span></span>`;
+IX.rad = (x) => /class="fr/.test(x)   // peste o fracție, semnul radicalului se întinde pe toată înălțimea ei
+  ? `<span class="sq sq-f"><svg class="sq-g" viewBox="0 0 20 100" preserveAspectRatio="none" role="img" aria-label="√"><path d="M1 62 L6 57 L12 97 L20 1" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><span class="sq-in">${x}</span></span>`
+  : `<span class="sq"><span class="sq-s">√</span><span class="sq-in">${x}</span></span>`;
 /* Valoare numerică + unitate, cu spațiu inseparabil (Anexa 2, regula 5). */
 IX.u = (v, u) => `${v}&nbsp;${u}`;
 
@@ -155,10 +157,52 @@ IX.fig = (b) => {
   const svg = (IX.FIG[b.id] || (() => ""))();
   const pts = (b.pts || []).map((p, j) => `<button type="button" class="hsp" style="left:${p.x}%;top:${p.y}%" data-j="${j}" aria-label="${esc(p.t.replace(/<[^>]+>/g, ""))}">${j + 1}</button>`).join("");
   const pasi = b.pasi ? `<div class="fig-pasi"><button type="button" class="btn alt" data-p="-1" aria-label="Pasul anterior">‹</button><div class="fig-pt" aria-live="polite"></div><button type="button" class="btn primary" data-p="1" aria-label="Pasul următor">›</button></div>` : "";
+  if (b.foto) return `<figure class="fig foto" data-fig="${b.id}"><div class="fig-in"><div class="fcad"><img src="${b.foto}" alt="${esc(b.alt || "")}" width="1344" height="${b.h || 756}" loading="lazy">${svg}${pts}</div><div class="hbox" role="status" hidden></div></div>
+    <figcaption><b>${window.I18N ? window.I18N.t(`Fig. ${nrFig}.`) : `Fig. ${nrFig}.`}</b> ${b.cap}</figcaption></figure>`;
   return `<figure class="fig" data-fig="${b.id}"><div class="fig-in">${svg}${pts}</div>
     <figcaption><b>${window.I18N ? window.I18N.t(`Fig. ${nrFig}.`) : `Fig. ${nrFig}.`}</b> ${b.cap}</figcaption>${b.pts ? `<div class="fig-info">${b.indemn || "Apasă pe numere ca să afli ce arată fiecare parte a desenului."}</div>` : ""}${pasi}</figure>`;
 };
+/* Fotografie cu puncte: explicația apare într-o casetă lângă punct, la trecerea cu mouse-ul, la atingere sau cu tasta Tab.
+   Un clic păstrează caseta deschisă; se închide cu încă un clic, cu un clic în afara punctelor sau cu Esc. */
+IX.leagaFoto = (el, b) => {
+  const cadru = el.querySelector(".fig-in"), cas = el.querySelector(".hbox"), hs = [...el.querySelectorAll(".hsp")];
+  let fixat = -1, ceas = 0;
+  const arata = (j) => {
+    clearTimeout(ceas);
+    const p = b.pts[j];
+    cas.innerHTML = `<b>${p.t}</b>${p.d}`; cas.hidden = false;
+    hs.forEach((x, i) => x.classList.toggle("on", i === j));
+    el.querySelectorAll("[data-k]").forEach((g) => g.classList.toggle("hl", (p.k || []).includes(g.dataset.k)));
+    if (getComputedStyle(cas).position !== "absolute") { cas.style.left = cas.style.top = ""; return; }   // ecran îngust: caseta stă sub imagine
+    const W = cadru.clientWidth, H = cadru.clientHeight, w = cas.offsetWidth, h = cas.offsetHeight, px = p.x / 100 * W, py = p.y / 100 * H, m = 8, r = 24;
+    /* locul casetei: dintre pozițiile din jurul punctului se alege cea care acoperă cel mai puțin din desen */
+    const C = cadru.getBoundingClientRect(), ob = [...cadru.querySelectorAll(".hsp, .et, .scr, .hl .sg, .hl .inel")].map((n) => { const q = n.getBoundingClientRect(); return [q.left - C.left, q.top - C.top, q.right - C.left, q.bottom - C.top, n.closest(".hl") ? 3 : 1]; });
+    let bun = null;
+    for (const [x0, y0] of [[px + r, py - h / 2], [px - r - w, py - h / 2], [px - w / 2, py + r], [px - w / 2, py - r - h], [px + r, py + r], [px - r - w, py + r], [px + r, py - r - h], [px - r - w, py - r - h], [m, m], [W - w - m, m], [m, H - h - m], [W - w - m, H - h - m]]) {
+      const x = Math.max(m, Math.min(W - w - m, x0)), y = Math.max(m, Math.min(H - h - m, y0));
+      let c = 0.02 * Math.hypot(x + w / 2 - px, y + h / 2 - py);
+      for (const [a, s, d, j2, g] of ob) { const lx = Math.min(x + w, d) - Math.max(x, a), ly = Math.min(y + h, j2) - Math.max(y, s); if (lx > 0 && ly > 0) c += g * (20 + 100 * lx * ly / Math.max(1, (d - a) * (j2 - s))); }
+      if (x < px + 15 && x + w > px - 15 && y < py + 15 && y + h > py - 15) c += 1e4;      // nu acoperă punctul însuși
+      if (!bun || c < bun[2]) bun = [x, y, c];
+    }
+    cas.style.left = bun[0] + "px"; cas.style.top = bun[1] + "px";
+  };
+  const ascunde = () => { clearTimeout(ceas); fixat = -1; cas.hidden = true; hs.forEach((x) => x.classList.remove("on")); el.querySelectorAll("[data-k]").forEach((g) => g.classList.remove("hl")); };
+  const pleaca = () => { clearTimeout(ceas); ceas = setTimeout(() => fixat >= 0 ? arata(fixat) : ascunde(), 180); };
+  hs.forEach((h, j) => {
+    h.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") arata(j); });
+    h.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") pleaca(); });
+    h.addEventListener("focus", () => { if (h.matches(":focus-visible")) arata(j); });
+    h.addEventListener("blur", () => { if (fixat < 0) pleaca(); });
+    h.onclick = (e) => { e.stopPropagation(); if (fixat === j) ascunde(); else { fixat = j; arata(j); } };
+  });
+  cas.addEventListener("pointerenter", () => clearTimeout(ceas));
+  cas.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") pleaca(); });
+  cadru.addEventListener("click", (e) => { if (!cas.contains(e.target)) ascunde(); });
+  el.addEventListener("keydown", (e) => { if (e.key === "Escape") ascunde(); });
+};
 IX.leagaFig = (el, b) => {
+  if (b.foto) return IX.leagaFoto(el, b);
   const info = el.querySelector(".fig-info");
   el.querySelectorAll(".hsp").forEach((h) => h.onclick = () => {
     const p = b.pts[+h.dataset.j];
@@ -314,24 +358,45 @@ const si = (a, b, cls = "c5") => `<tspan class="${cls}">${a}</tspan><tspan class
 const sq = (x, y, s, r = 18) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${s > 0 ? "#d9473a" : "#2f6fd6"}"/><text class="tx" x="${x}" y="${y + 7}" text-anchor="middle" style="fill:#fff;font-size:22px;font-weight:900">${s > 0 ? "+" : "−"}</text>`;
 const planeta = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#2f86d6"/><ellipse cx="${x - r * 0.3}" cy="${y - r * 0.2}" rx="${r * 0.32}" ry="${r * 0.2}" fill="#4fb36a" opacity=".85"/><ellipse cx="${x + r * 0.35}" cy="${y + r * 0.25}" rx="${r * 0.22}" ry="${r * 0.28}" fill="#4fb36a" opacity=".85"/>`;
 
-/* 2.1 Legea atracției universale */
-F.newton = () => `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-label="Două corpuri se atrag cu forțe egale în modul și opuse ca sens, orientate pe dreapta care unește centrele">${def("nw")}
-  <g data-k="c1"><circle cx="160" cy="120" r="52" fill="#2f86d6"/><text class="tx it" x="160" y="128" text-anchor="middle" style="fill:#fff">${si("m", "1", "")}</text></g>
-  <g data-k="c2"><circle cx="540" cy="120" r="34" fill="#e07b39"/><text class="tx it" x="540" y="128" text-anchor="middle" style="fill:#fff">${si("m", "2", "")}</text></g>
-  <g data-k="r"><line class="st2 dash" x1="160" y1="200" x2="540" y2="200"/><line class="st2" x1="160" y1="188" x2="160" y2="212"/><line class="st2" x1="540" y1="188" x2="540" y2="212"/><text class="tx it" x="350" y="232" text-anchor="middle">r</text></g>
-  <g data-k="f">${fv("nw", "r", 160, 120, 290, 120)}${fv("nw", "r", 540, 120, 410, 120)}
-    <text class="tx it" x="258" y="100" text-anchor="middle">${si("F", "12")}</text><text class="tx it" x="444" y="100" text-anchor="middle">${si("F", "21")}</text></g></svg>`;
-
-/* 2.1 Balanța de torsiune a lui Cavendish (schemă) */
-F.cavendish = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Balanța de torsiune: o tijă cu două bile mici atârnă de un fir subțire, lângă două bile mari de plumb">${def("cv")}
-  <rect class="fl-c" x="250" y="14" width="220" height="14" rx="4"/>
-  <g data-k="fir"><line class="st1" style="stroke-width:1.5" x1="360" y1="28" x2="360" y2="150"/></g>
-  <g data-k="oglinda"><rect x="352" y="96" width="16" height="22" rx="2" fill="#9fd0ff" stroke="#2f6fd6" stroke-width="2"/><line class="st3 dash" x1="352" y1="107" x2="110" y2="62"/><line class="st3 dash" x1="352" y1="107" x2="110" y2="80"/><text class="tx sm" x="20" y="48">raza de lumină</text></g>
-  <g data-k="tija"><line class="st1" x1="210" y1="160" x2="510" y2="140"/><circle cx="210" cy="160" r="12" fill="#9aa7bb"/><circle cx="510" cy="140" r="12" fill="#9aa7bb"/></g>
-  <g data-k="mari"><circle cx="190" cy="214" r="34" fill="#5d6b80"/><circle cx="530" cy="86" r="34" fill="#5d6b80"/></g>
-  <g data-k="f">${fv("cv", "r", 210, 160, 203, 186)}${fv("cv", "r", 510, 140, 517, 114)}</g>
-  <text class="tx sm" x="120" y="270">bila mare de plumb</text><text class="tx sm" x="540" y="140">bila mare</text><text class="tx sm" x="236" y="186">bila mică</text></svg>`;
-
+/* ---------- Fotografii cu desen exact deasupra (viewBox 1344 × 756): sg = săgeată sau linie, et = etichetă, LB = text în limba paginii ---------- */
+const LB = (ro, ru, en) => ({ ru, en }[document.documentElement.lang] || ro);
+const peste = (id, h, H = 756) => `<svg viewBox="0 0 1344 ${H}" class="peste" aria-hidden="true"><defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>${h}</svg>`;
+const sg = (id, d, c = "", cap = "e") => `<path class="umb" d="${d}"/><path class="sg ${c}" d="${d}" ${cap === "2" ? `marker-start="url(#${id})"` : ""} ${cap ? `marker-end="url(#${id})"` : ""}/>`;
+const et = (x, y, t, a = "middle") => `<text class="et" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const etI = (x, y, t, a = "middle") => et(x, y, `<tspan style="font:italic 700 38px 'Times New Roman',serif">${t}</tspan>`, a);   // simbolul unei mărimi, cu litere înclinate
+/* zonă pe care caseta cu explicația se ferește s-o acopere */
+const feri = (x, y, w, h) => `<rect class="scr" x="${x}" y="${y}" width="${w}" height="${h}" style="fill:none"/>`;
+const jos8 = (t) => `<tspan dy="8" font-size="70%">${t}</tspan>`;
+const IMG = (n, x, y, w, h, extra = "") => `<image href="img/${n}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" ${extra}/>`;
+/* graficele se desenează exact, ca în caiet, pe fotografia foii (foaia: x 150–1194, y 28–730) */
+const Cr = "#1b2438", Ga = "#c9d6e8";                                       // creionul și pătrățelele
+const tC = (x, y, t, a = "middle", st = "") => `<text x="${x}" y="${y}" text-anchor="${a}" fill="${Cr}" style="font:600 24px Inter,system-ui,sans-serif;${st}">${t}</text>`;
+const tI = (x, y, t, a = "start", c = Cr) => `<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" style="font:italic 700 32px 'Times New Roman',serif">${t}</text>`;
+const lC = (x1, y1, x2, y2, c = Cr, g = 3, x = "") => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${g}" ${x}/>`;
+const foaie = (id, h) => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${Cr}"/></marker></defs>${h}`;
+const patr = (x0, x1, y0, y1, dx, dy) => { let h = ""; for (let x = x0; x <= x1 + 1; x += dx) h += lC(x, y0, x, y1, Ga, 1.5); for (let y = y1; y >= y0 - 1; y -= dy) h += lC(x0, y, x1, y, Ga, 1.5); return h; };
+/* ===== Tema 2.1 ===== */
+F["foto-mar"] = () => peste("f9m", `<g data-k="g">${sg("f9m", "M450 412 V 560", "c5")}<circle cx="450" cy="412" r="8" fill="#fff"/>${etI(476, 556, "G", "start")}</g><g data-k="mar"><circle class="inel" cx="450" cy="412" r="94"/></g>
+  <g data-k="luna"><circle class="inel" cx="1110" cy="102" r="56"/>${sg("f9m", "M1106 152 L 1090 236", "")}${etI(1060, 214, "F", "end")}</g>`);
+/* Pământul și Luna: forțe egale în modul, de-a lungul dreptei care unește centrele */
+F.newton = () => { const x1 = 300, x2 = 1050, y = 330, j = (t) => jos8(t), f = (n) => `<tspan style="font:italic 700 40px 'Times New Roman',serif">F</tspan>${j(n)}`; return peste("f9n", `
+  <path d="M${x1} ${y} H ${x2}" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-dasharray="5 11"/>
+  <g data-k="c1">${IMG("s-pamant", x1 - 168, y - 168, 336, 336)}<circle class="inel" cx="${x1}" cy="${y}" r="182"/></g><g data-k="c2">${IMG("s-luna", x2 - 78, y - 78, 156, 156)}<circle class="inel" cx="${x2}" cy="${y}" r="92"/></g>
+  <g data-k="f">${sg("f9n", `M${x1} ${y} H ${x1 + 255}`, "c5")}${sg("f9n", `M${x2} ${y} H ${x2 - 255}`, "c5")}<circle cx="${x1}" cy="${y}" r="8" fill="#fff"/><circle cx="${x2}" cy="${y}" r="8" fill="#fff"/>${et(x1 + 225, y - 28, f("12"))}${et(x2 - 225, y - 28, f("21"))}</g>
+  ${et(x1 - 66, y - 50, `<tspan style="font:italic 700 40px 'Times New Roman',serif">m</tspan>${j("1")}`)}${et(x2, y - 100, `<tspan style="font:italic 700 40px 'Times New Roman',serif">m</tspan>${j("2")}`)}
+  <g data-k="r"><path d="M${x1} ${y + 176} V 588 M${x2} ${y + 86} V 588" stroke="#fff" stroke-width="3" stroke-dasharray="8 8" opacity=".8"/>${sg("f9n", `M${x1 + 3} 574 H ${x2 - 3}`, "", "2")}${etI((x1 + x2) / 2, 556, "r")}</g>`); };
+/* Balanța de torsiune: fotografia și, în colț, vederea de sus, unde se văd forțele și răsucirea (mult mărită) */
+F.cavendish = () => { const X = 1117, Y = 208, a = 9 * Math.PI / 180, L = 128, c = L * Math.cos(a), s = L * Math.sin(a), b = (x, y, r, o = 1) => IMG("s-plumb", x - r, y - r, 2 * r, 2 * r, `opacity="${o}"`); return peste("f9c", `${feri(900, 16, 430, 384)}
+  <g data-k="fir"><path class="inel" d="M671 122 V 430" style="stroke:#ffb020;stroke-width:8"/></g><g data-k="tija"><circle class="inel" cx="436" cy="516" r="34" style="stroke:#38d3ff"/><circle class="inel" cx="934" cy="516" r="36" style="stroke:#38d3ff"/></g>
+  <g data-k="mari"><circle class="inel" cx="318" cy="512" r="98"/><circle class="inel" cx="1004" cy="505" r="82"/></g><g data-k="oglinda"><rect class="inel" x="642" y="420" width="60" height="66" rx="8" style="stroke:#ffb020"/></g>
+  <rect x="900" y="16" width="430" height="384" rx="18" fill="rgba(10,20,45,.9)"/><text x="${X}" y="50" text-anchor="middle" fill="#cfe0ff" style="font:700 25px Inter,system-ui,sans-serif">${LB("văzut de sus", "вид сверху", "seen from above")}</text>
+  <path d="M${X - L} ${Y} H ${X + L}" stroke="#cfd8e3" stroke-width="3" stroke-dasharray="8 7" opacity=".55"/>${b(X - L, Y, 17, .3)}${b(X + L, Y, 17, .3)}
+  <g data-k="mari">${b(X - L - 8, Y + 86, 42)}${b(X + L + 8, Y - 86, 42)}<circle class="inel" cx="${X - L - 8}" cy="${Y + 86}" r="48"/><circle class="inel" cx="${X + L + 8}" cy="${Y - 86}" r="48"/></g>
+  <g data-k="tija"><path d="M${X - c} ${Y + s} L ${X + c} ${Y - s}" stroke="#e2b77c" stroke-width="8" stroke-linecap="round"/>${b(X - c, Y + s, 17)}${b(X + c, Y - s, 17)}</g>
+  <g data-k="f">${sg("f9c", `M${X - c} ${Y + s - 4} v 48`, "c5")}${sg("f9c", `M${X + c} ${Y - s + 4} v -48`, "c5")}${etI(X - c + 40, Y + s + 44, "F")}${etI(X + c - 40, Y - s - 22, "F")}</g>
+  <g data-k="oglinda"><path d="M${X} 384 V ${Y + 8}" stroke="#ff5a4d" stroke-width="4"/><path d="M${X} ${Y + 6} L ${(X + 172 * Math.tan(2 * a)).toFixed(1)} ${Y + 178}" stroke="#ff5a4d" stroke-width="4" marker-end="url(#f9c)"/><rect x="${X - 24}" y="${Y - 4}" width="48" height="9" rx="2" fill="#dff1ff" stroke="#6fa8d6" stroke-width="2" transform="rotate(-9 ${X} ${Y})"/></g><circle cx="${X}" cy="${Y}" r="5" fill="#ffb020"/>`); };
+F["foto-maree"] = () => peste("f9t", `<g data-k="flux"><path class="inel" d="M112 402 L 196 520 L 312 690" style="stroke:#38d3ff;stroke-width:8"/></g>${et(336, 60, LB("flux", "прилив", "high tide"))}${et(1008, 60, LB("reflux", "отлив", "low tide"))}
+  <g data-k="reflux"><path class="inel" d="M866 330 L 1080 440 L 1340 590" style="stroke:#ffb020;stroke-width:8"/></g><g data-k="dif">${sg("f9t", "M1216 330 V 500", "c5", "2")}</g>`);
 /* 2.2 Sistemul solar */
 F.sistemSolar = () => {
   const P = [["Mercur", 98, 5, "#b08d6c"], ["Venus", 130, 8, "#e3b061"], ["Pământul", 166, 8, "#2f86d6"], ["Marte", 200, 6, "#d65a2f"], ["Jupiter", 312, 22, "#d19a5c"], ["Saturn", 420, 18, "#e1c07f"], ["Uranus", 520, 12, "#5ccbd8"], ["Neptun", 612, 12, "#3e63d6"]];
@@ -478,7 +543,7 @@ F.undaEM = () => {
 
 
 /* ===== Desenele capitolului III „Unde electromagnetice. Interacțiuni nucleare” ===== */
-const bila = (x, y, r, c, t, tc = "#fff") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>${t ? `<text class="tx" x="${x}" y="${y + r * 0.42}" text-anchor="middle" style="fill:${tc};font-size:${Math.round(r * 1.15)}px;font-weight:800">${t}</text>` : ""}`;
+const bila = (x, y, r, c, t, tc = "#fff") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>${t ? `<text class="tx" x="${x}" y="${(+y + r * 0.42).toFixed(1)}" text-anchor="middle" style="fill:${tc};font-size:${Math.round(r * 1.15)}px;font-weight:800">${t}</text>` : ""}`;
 const PRO = "#d9473a", NEUC = "#8a97ad", ELC = "#2f6fd6";
 const arcS = (cx, cy, r, a1, a2, cls, st = "") => { const p = (a) => [(cx + r * Math.cos(a)).toFixed(1), (cy + r * Math.sin(a)).toFixed(1)]; const [x1, y1] = p(a1), [x2, y2] = p(a2); return `<path class="${cls}" style="fill:none;${st}" d="M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}"/>`; };
 /* nucleu desenat din bile: lista [dx, dy, "p" sau "n"] */

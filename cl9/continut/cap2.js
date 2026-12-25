@@ -18,13 +18,19 @@ const pa = (x) => `(${x})<sup>2</sup>`;
 T["2-1"] = {
   intro: "Mărul cade spre Pământ, Luna se rotește în jurul Pământului, iar Pământul în jurul Soarelui. Newton a înțeles că toate aceste mișcări au aceeași cauză: corpurile se atrag unele pe altele. Afli de ce depinde forța de atracție și de ce nu o simțim între obiectele din jur.",
   invata: [
-    { t: "p", h: `Orice corp care are masă atrage orice alt corp care are masă. Atracția dintre două mere de pe masă există, dar este atât de mică încât nu o observăm. Când unul dintre corpuri este foarte masiv, ca Pământul sau Soarele, atracția devine importantă: ea ține atmosfera lângă Pământ, Luna pe orbită și planetele în jurul Soarelui. Această interacțiune se numește <span class="gl" data-d="Atracția reciprocă a tuturor corpurilor care au masă.">atracție universală</span> (gravitațională).` },
-    { t: "fig", id: "newton", cap: "Două corpuri se atrag cu forțe egale în modul și opuse ca sens.",
+    { t: "fig", id: "foto-mar", foto: "img/t21-mar.webp", alt: "Un măr roșu care cade într-o livadă, iar pe cer se vede Luna", cap: "Mărul cade, iar Luna rămâne pe orbită: ambele sunt atrase de Pământ. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 15.6, y: 27, t: `Corpul cu masa ${q("m1")}`, d: "Primul corp. Forța cu care el este atras este aplicată lui și este orientată spre al doilea corp.", k: ["c1"] },
-        { x: 81.7, y: 31.5, t: `Corpul cu masa ${q("m2")}`, d: "Al doilea corp este atras spre primul cu o forță de același modul.", k: ["c2"] },
-        { x: 54, y: 87, t: `Distanța ${q("r")}`, d: "Se măsoară între centrele corpurilor (pentru corpuri sferice sau foarte mici față de distanța dintre ele).", k: ["r"] },
-        { x: 48.6, y: 46, t: `Forțele ${F12} și ${F21}`, d: "Sunt egale în modul, au sensuri opuse, sunt orientate pe dreapta care unește centrele și sunt aplicate unor corpuri diferite.", k: ["f"] }
+        { x: 39.4, y: 43.7, t: "Mărul", d: "Nu numai Pământul atrage mărul: și mărul atrage Pământul, cu o forță la fel de mare. Mișcarea Pământului nu se observă, fiindcă masa lui este uriașă.", k: ["mar"] },
+        { x: 29.8, y: 68.8, t: "Forța de greutate G", d: "Este forța de atracție universală cu care Pământul atrage mărul. Ea este orientată spre centrul Pământului, adică vertical în jos.", k: ["g"] },
+        { x: 88.5, y: 13.5, t: "Luna", d: "Este atrasă și ea de Pământ. Nu cade pe Pământ, deoarece se mișcă repede pe orbită: atracția îi curbează mereu drumul.", k: ["luna"] }
+      ] },
+    { t: "p", h: `Orice corp care are masă atrage orice alt corp care are masă. Atracția dintre două mere de pe masă există, dar este atât de mică încât nu o observăm. Când unul dintre corpuri este foarte masiv, ca Pământul sau Soarele, atracția devine importantă: ea ține atmosfera lângă Pământ, Luna pe orbită și planetele în jurul Soarelui. Această interacțiune se numește <span class="gl" data-d="Atracția reciprocă a tuturor corpurilor care au masă.">atracție universală</span> (gravitațională).` },
+    { t: "fig", id: "newton", foto: "img/t21-spatiu.webp", alt: "Pământul și Luna pe fundalul cerului, cu forțele de atracție", cap: "Pământul și Luna se atrag cu forțe egale în modul și opuse ca sens. Mărimile și distanța nu sunt la scară. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 13.4, y: 26.5, t: `Corpul cu masa ${q("m1")}`, d: "Primul corp. Forța cu care el este atras este aplicată lui și este orientată spre al doilea corp.", k: ["c1"] },
+        { x: 86.3, y: 35.7, t: `Corpul cu masa ${q("m2")}`, d: "Al doilea corp este atras spre primul cu o forță de același modul.", k: ["c2"] },
+        { x: 59.5, y: 81.0, t: `Distanța ${q("r")}`, d: "Se măsoară între centrele corpurilor (pentru corpuri sferice sau foarte mici față de distanța dintre ele).", k: ["r"] },
+        { x: 50.2, y: 38.4, t: `Forțele ${F12} și ${F21}`, d: "Sunt egale în modul, au sensuri opuse, sunt orientate pe dreapta care unește centrele și sunt aplicate unor corpuri diferite.", k: ["f"] }
       ] },
     { t: "def", titlu: "Legea atracției universale", h: `<p>Două corpuri punctiforme se atrag cu o forță <b>direct proporțională cu produsul maselor</b> lor și <b>invers proporțională cu pătratul distanței</b> dintre ele.</p><p>Legea este valabilă pentru corpurile ale căror dimensiuni sunt mici în comparație cu distanța dintre ele și pentru corpurile sferice; atunci ${q("r")} este distanța dintre centre.</p>` },
     { t: "fbox", titlu: "legii atracției universale", f: `${q("F")} = ${q("gam")} · ${fr(`${q("m1")} · ${q("m2")}`, `${q("r")}<sup>2</sup>`)}`, q: ["F", "gam", "m1", "m2", "r"],
@@ -35,24 +41,30 @@ T["2-1"] = {
       opt: ["A scăzut de 2 ori", "A scăzut de 4 ori", "Nu s-a schimbat", "A crescut de 4 ori"], c: 1,
       ex: "Forța este invers proporțională cu pătratul distanței: 2<sup>2</sup> = 4, deci forța scade de 4 ori.",
       indiciu: "În formulă distanța apare la pătrat, la numitor." },
-    { t: "fig", id: "cavendish", cap: "Schema balanței de torsiune folosite de Cavendish.",
+    { t: "fig", id: "cavendish", foto: "img/t21-balanta.webp", alt: "O balanță de torsiune cu două bile mici și două sfere mari de plumb", cap: "Balanța de torsiune folosită de Cavendish. În colț, aceeași balanță văzută de sus; rotirea tijei este mult mărită. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 50, y: 20, t: "Firul subțire", d: "Tija cu bilele mici atârnă de un fir foarte subțire, care se răsucește chiar și sub acțiunea unor forțe foarte mici.", k: ["fir"] },
-        { x: 25, y: 46.7, t: "Bilele mici", d: "Sunt fixate la capetele unei tije ușoare.", k: ["tija"] },
-        { x: 33.3, y: 80, t: "Bilele mari de plumb", d: "Atrag bilele mici; tija se rotește puțin, iar firul se răsucește.", k: ["mari", "f"] },
-        { x: 54.4, y: 35.7, t: "Oglinda și raza de lumină", d: "Oglinda fixată pe fir întoarce raza de lumină. Deplasarea razei pe un ecran îndepărtat arată unghiul foarte mic de răsucire.", k: ["oglinda"] }
+        { x: 46.1, y: 33.1, t: "Firul subțire", d: "Tija cu bilele mici atârnă de un fir foarte subțire, care se răsucește chiar și sub acțiunea unor forțe foarte mici.", k: ["fir"] },
+        { x: 32.4, y: 78.0, t: "Bilele mici", d: "Sunt fixate la capetele unei tije ușoare.", k: ["tija"] },
+        { x: 14.9, y: 58.2, t: "Bilele mari de plumb", d: "Una stă în fața tijei, iar cealaltă în spatele ei. Ele atrag bilele mici în sensuri opuse, de aceea tija se rotește puțin, iar firul se răsucește.", k: ["mari", "f"] },
+        { x: 55.4, y: 60.2, t: "Oglinda și raza de lumină", d: "Oglinda fixată pe fir întoarce raza de lumină. Deplasarea razei pe un ecran îndepărtat arată unghiul foarte mic de răsucire.", k: ["oglinda"] }
       ] },
-    { t: "ist", titlu: "Isaac Newton (1642–1727) și Henry Cavendish (1731–1810)", h: "Newton a formulat legea atracției universale în 1687. Valoarea constantei γ a fost măsurată abia în 1798 de Cavendish, cu balanța de torsiune. Cunoscând γ, oamenii de știință au putut calcula masa Pământului, de aceea experimentul lui Cavendish este numit și „cântărirea Pământului”." },
+    { t: "ist", img: "img/savant-newton.webp", sursa: "Isaac Newton · Godfrey Kneller, 1689", titlu: "Isaac Newton (1642–1727) și Henry Cavendish (1731–1810)", h: "Newton a formulat legea atracției universale în 1687. Valoarea constantei γ a fost măsurată abia în 1798 de Cavendish, cu balanța de torsiune. Cunoscând γ, oamenii de știință au putut calcula masa Pământului, de aceea experimentul lui Cavendish este numit și „cântărirea Pământului”." },
     { t: "sim", nume: "gravitatie" },
     { t: "exemplu", enunt: "Doi elevi, cu masele de 50&nbsp;kg și 60&nbsp;kg, stau la distanța de 1&nbsp;m unul de altul. Cu ce forță se atrag?",
       seDa: [`${q("m1")} = 50&nbsp;kg`, `${q("m2")} = 60&nbsp;kg`, `${q("r")} = 1&nbsp;m`, `${q("gam")} = ${GAM}`], si: ["datele sunt în SI"],
       pasi: [`${q("F")} = ${q("gam")} · ${fr(`${q("m1")} · ${q("m2")}`, `${q("r")}<sup>2</sup>`)}`, `${q("F")} = 6,67${p10(-11)} × ${fr("50 × 60", "1<sup>2</sup>")}&nbsp;N ≈ ${s("2", -7, "N")}`],
-      r: `${q("F")} ≈ ${s("2", -7, "N")}: o forță de câteva milioane de ori mai mică decât greutatea unei furnici.` },
+      r: `${q("F")} ≈ ${s("2", -7, "N")}: o forță de peste o sută de ori mai mică decât greutatea unei furnici.` },
     { t: "exemplu", enunt: "Determină masa Pământului, știind că la suprafața lui g = 9,8&nbsp;N/kg, iar raza Pământului este 6400&nbsp;km.",
       seDa: [`${q("g")} = 9,8&nbsp;N/kg`, `${q("R")} = 6400&nbsp;km`, `${q("gam")} = ${GAM}`], si: [`${q("R")} = ${s("6,4", 6, "m")}`],
       pasi: [`Corpul de masă ${q("m")} de la suprafață este atras cu forța ${q("m")}${q("g")} = ${q("gam")}${fr(`${q("M")}${q("m")}`, `${q("R")}<sup>2</sup>`)}, de unde ${q("M")} = ${fr(`${q("g")}${q("R")}<sup>2</sup>`, q("gam"))}`, `${q("M")} = ${fr(`9,8 × ${pa(`6,4${p10(6)}`)}`, `6,67${p10(-11)}`)}&nbsp;kg ≈ ${s("6", 24, "kg")}`],
       r: `${q("M")} ≈ ${s("6", 24, "kg")}` },
     { t: "ext", titlu: "Pentru curioși", h: "Mareele sunt produse de atracția Lunii: apa oceanului din partea dinspre Lună este atrasă mai puternic decât Pământul în ansamblu, iar nivelul apei crește și scade de două ori pe zi. Soarele produce și el maree, dar de aproximativ două ori mai mici." },
+    { t: "fig", id: "foto-maree", foto: "img/t21-maree.webp", alt: "Un port la flux, cu bărcile pe apă, și la reflux, cu bărcile pe nisip", cap: "Același port la flux și la reflux: nivelul apei se schimbă din cauza atracției Lunii. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 13.4, y: 79.4, t: "Fluxul", d: "Nivelul apei este ridicat, iar bărcile plutesc lângă marginea cheiului.", k: ["flux"] },
+        { x: 81.8, y: 71.4, t: "Refluxul", d: "Apa s-a retras, iar bărcile stau pe fundul nisipos. De obicei, după aproximativ 6 ore nivelul crește din nou.", k: ["reflux"] },
+        { x: 94.0, y: 55.6, t: "Diferența de nivel", d: "Algele de pe zid arată până unde ajunge apa la flux. În unele locuri de pe Pământ diferența depășește 10&nbsp;m.", k: ["dif"] }
+      ] },
     { t: "ret", titlu: "Reține", h: `<p>Toate corpurile care au masă se atrag. Forța de atracție universală ${q("F")} = ${q("gam")}${fr(`${q("m1")}${q("m2")}`, `${q("r")}<sup>2</sup>`)} crește odată cu masele corpurilor și scade cu pătratul distanței dintre ele.</p><p>Forțele cu care se atrag două corpuri sunt egale în modul și opuse ca sens. Constanta atracției universale este foarte mică: ${q("gam")} = ${GAM}.</p>` },
     { t: "marimi", lista: ["F", "gam", "m1", "m2", "r"] },
     { t: "concepte", lista: ["atracție universală", "legea atracției universale", "constanta atracției universale", "balanța de torsiune", "distanța dintre centre"] }

@@ -982,24 +982,55 @@ T["3-10"] = {
   intro: "Nuclear radiation cannot be seen, heard or felt, but it can harm the body. Yet it is used to treat diseases and to breed new varieties of plants. You will learn how radiation affects living things, how the radiation dose is measured and what you need to do to protect yourself.",
   invata: [
     { t: "p", h: "There is always a <b>natural background radiation</b> on Earth: cosmic radiation and radioactive substances in the soil, in building materials, in the air and even in our own bodies. Living things have adapted to this background. Danger arises when the radiation is much stronger than the natural background." },
+    { t: "fig", id: "foto-fond", foto: "img/t310-fond.webp", alt: "A stone house in a valley with granite mountains under a starry sky", cap: "The sources of the natural radioactive background (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 46.1, y: 17.2, t: "Cosmic radiation", d: "It comes from space and from the Sun. The atmosphere protects us, so in the mountains and on a plane the dose is higher than at sea level.", k: ["cer"] },
+        { x: 64.0, y: 50.3, t: "The rocks", d: "Granite contains traces of uranium, thorium and potassium-40, which are radioactive.", k: ["mun"] },
+        { x: 24.6, y: 70.1, t: "The house", d: "Stone, brick and concrete also contain small amounts of radioactive substances.", k: ["casa"] },
+        { x: 53.6, y: 83.3, t: "The soil", d: "Radon, a radioactive gas without smell, comes out of it. It gathers in basements and closed rooms, so airing them is important.", k: ["sol"] }
+      ] },
     { t: "def", titlu: "How radiation affects the body", h: "<p>Nuclear radiation is <b>ionising</b>: it knocks electrons out of atoms and breaks up molecules in living cells. Damaged cells may die or divide wrongly.</p><p>The most sensitive cells are those that divide often: bone marrow, blood, skin, mucous membranes. Large doses cause <b>radiation sickness</b>, and smaller doses received over a long time can cause serious illnesses many years later.</p>" },
     { t: "fbox", titlu: "of the absorbed radiation dose", f: `${q("D")} = ${fr(q("Eab"), q("m"))}`, q: ["D", "Eab", "m"],
       forme: { Eab: `${q("Eab")} = ${q("D")} · ${q("m")}`, m: `${q("m")} = ${fr(q("Eab"), q("D"))}` },
       nota: `The SI unit is the gray: 1&nbsp;Gy = 1&nbsp;J/kg. The old unit, the roentgen, is also used: 1&nbsp;R ≈ 0.01&nbsp;Gy.` },
+    { t: "ist", titlu: "Louis Harold Gray (1905–1965)", h: "English physicist. He studied how radiation acts on living cells and linked its effect to the energy absorbed by each kilogram of tissue. The unit of absorbed dose, the <b>gray</b>, is named after him." },
     { t: "fbox", titlu: "of the effective biological dose", f: `${q("Ab")} = ${q("kf")} · ${q("D")}`, q: ["Ab", "kf", "D"],
       forme: { D: `${q("D")} = ${fr(q("Ab"), q("kf"))}` },
       nota: `The SI unit is the sievert (Sv). The quality factor ${q("kf")} is 1 for γ rays and X-rays and reaches 20 for α particles.` },
+    { t: "ist", img: "img/savant-sievert.webp", titlu: "Rolf Sievert (1896–1966)", h: "Swedish physicist. He built devices that could accurately measure the dose received by patients and doctors, and contributed to the first rules of radiation protection. The unit of the effective biological dose, the <b>sievert</b>, is named after him." },
     { t: "ret", titlu: "Doses for comparison", h: "<p>Natural background radiation: about <b>0.002&nbsp;Gy per year</b>; together with man-made sources, up to 0.0035&nbsp;Gy per year.</p><p>Permitted yearly dose for people who work with radiation sources: <b>0.05&nbsp;Gy</b>.</p><p>Permitted effective biological dose for the public: <b>5&nbsp;mSv per year</b>.</p><p>A dose of a few grays received in a short time is fatal.</p>" },
     { t: "p", h: "The effective biological dose is measured in <b>sieverts</b> (Sv). Ordinary doses are small, so the millisievert is used: 1&nbsp;mSv = 0.001&nbsp;Sv." },
-    { t: "fig", id: "protectie", cap: "How far α, β and γ radiation penetrate.",
+    { t: "fig", id: "foto-dozimetru", foto: "img/t310-dozimetru.webp", alt: "A gloved hand holds a yellow dosimeter near an abandoned building", cap: "A dosimeter: the device that measures radiation (illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 7.6, y: 50, t: "Radioactive source", d: "It emits α, β and γ radiation.", k: ["sursa"] },
-        { x: 34, y: 50, t: "Sheet of paper", d: "It stops α particles. Human skin stops them too, but substances that emit α particles are very dangerous if they get inside the body with the air or with food.", k: ["hartie"] },
-        { x: 56, y: 50, t: "Aluminium plate", d: "A few millimetres of aluminium stop β radiation.", k: ["al"] },
-        { x: 80, y: 50, t: "Layer of lead", d: "Only a thick layer of lead or concrete weakens γ radiation strongly.", k: ["pb"] }
+        { x: 43.5, y: 19.8, t: "The detector", d: "In it the radiation ionises atoms, and the device counts the electric pulses that appear.", k: ["det"] },
+        { x: 49.3, y: 42.1, t: "The screen", d: "It shows the dose rate, that is, the dose received in one hour, usually in microsieverts per hour.", k: ["ecr"] },
+        { x: 65.5, y: 68.8, t: "The glove", d: "It stops α particles and keeps radioactive dust off the skin. γ rays pass through it.", k: ["man"] },
+        { x: 75.1, y: 22.5, t: "The contaminated area", d: "After an accident radioactive substances stay in the soil for a long time. The half-life of caesium-137 is 30 years.", k: ["zona"] }
+      ] },
+    { t: "fig", id: "foto-protectie", foto: "img/t29-fond.webp", alt: "A source gives off α, β and γ radiation: paper stops α, aluminium stops β, lead weakens γ", cap: "The penetrating power of α, β and γ radiation (diagram). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 5.6, y: 19.8, t: "Radioactive source", d: "It emits α, β and γ radiation.", k: ["sursa"] },
+        { x: 35.0, y: 6.6, t: "Sheet of paper", d: "It stops α particles. Human skin stops them too, but substances that emit α particles are very dangerous if they get inside the body with the air or with food.", k: ["hartie"] },
+        { x: 54.3, y: 6.6, t: "Aluminium plate", d: "A few millimetres of aluminium stop β radiation.", k: ["al"] },
+        { x: 77.4, y: 6.6, t: "Layer of lead", d: "Only a thick layer of lead or concrete weakens γ radiation strongly.", k: ["pb"] }
+      ] },
+    { t: "fig", id: "foto-celula", foto: "img/t310-celula.webp", alt: "Through a thick window two mechanical arms are seen holding a metal container; their handles are outside the chamber", cap: "A chamber for work with highly radioactive substances (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 43.9, y: 33.1, t: "The window", d: "It is tens of centimetres thick and contains lead, which weakens γ rays.", k: ["geam"] },
+        { x: 51.3, y: 70.8, t: "The container", d: "The radioactive substance is kept here. Its thick walls stop most of the radiation.", k: ["cont"] },
+        { x: 13.1, y: 51.6, t: "The handles", d: "The worker stands outside, behind the wall, and moves the mechanical arms from here.", k: ["man"] },
+        { x: 54.3, y: 33.1, t: "The mechanical arms", d: "They repeat the movements of the hands. The worker is thus far from the source and behind a shield.", k: ["brat"] }
       ] },
     { t: "sim", nume: "doza" },
     { t: "def", titlu: "Rules for protection", h: "<p>1. The best protection is to <b>leave the contaminated area quickly</b> or move as far from the source as you can: radiation weakens with distance.</p><p>2. If you cannot leave, take shelter in a building with thick walls, preferably in the basement, and close the doors and windows. A wooden house reduces the dose 4–10 times, a stone house 10–50 times, and a basement 5–100 times.</p><p>3. On the way, use any cover and protect your airways with a handkerchief or a damp cloth.</p><p>4. Follow the instructions of the authorities and use only water and food that have been checked.</p><p>The dose is measured with special instruments called <b>dosimeters</b>.</p>" },
+    { t: "fig", id: "foto-adapost", foto: "img/t310-adapost.webp", alt: "A two-storey brick house cut open; below it, a basement with thick concrete walls, a metal door and shelves", cap: "Where to take shelter: a section through a house (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 55.1, y: 17.2, t: "The upper floor and the attic", d: "They are the least safe places: radioactive dust settles on the roof.", k: ["et"] },
+        { x: 14.9, y: 33.1, t: "The brick walls", d: "They reduce the dose tens of times. Stay as far as possible from windows and outer walls.", k: ["zid"] },
+        { x: 34.8, y: 74.1, t: "The basement", d: "It is the safest place: the concrete and the soil around protect it. The door closes tightly.", k: ["sub"] },
+        { x: 43.9, y: 66.1, t: "The supplies", d: "Water and food must be in closed containers, so that no radioactive dust gets on them.", k: ["apa"] },
+        { x: 72.5, y: 66.1, t: "The ventilation", d: "Air from outside must be filtered. Without a filter, the ventilation is switched off.", k: ["aer"] }
+      ] },
     { t: "stop", q: "You are in the street and an accident with a release of radioactive substances is announced. What is the best thing to do?",
       opt: ["Watch what is happening from an open spot", "Leave the area quickly, or go into a building with thick walls and close the windows", "Drink water from the nearby well", "Stay where I am, because the radiation cannot be felt"], c: 1,
       ex: "Distance and thick walls reduce the dose. Water and food that have not been checked can contain radioactive substances.",
@@ -1008,6 +1039,19 @@ T["3-10"] = {
       seDa: [`${q("m")} = 60&nbsp;kg`, `${q("Eab")} = 0.6&nbsp;J`, `${q("kf")} = 1 (γ radiation)`], si: ["the data are in SI units"],
       pasi: [`${q("D")} = ${fr(q("Eab"), q("m"))} = ${fr("0.6&nbsp;J", "60&nbsp;kg")} = 0.01&nbsp;Gy`, `${q("Ab")} = ${q("kf")}${q("D")} = 1 × 0.01 = 0.01&nbsp;Sv = 10&nbsp;mSv`], r: `${q("D")} = 0.01&nbsp;Gy; ${q("Ab")} = 10&nbsp;mSv` },
     { t: "ext", titlu: "Radiation serving people", h: "Irradiating seeds with small doses has produced new plant varieties. In medicine the isotope cobalt-60 is used to treat tumours, iodine-131 to treat the thyroid gland, and phosphorus-32 for diagnosis. Radiation sterilises medical instruments and some foods." },
+    { t: "fig", id: "foto-seminte", foto: "img/t310-seminte.webp", alt: "Two glass trays of green wheat: tall plants on the left, shorter plants on the right; seeds beside them", cap: "An ordinary variety and a new one obtained by irradiation (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 32.7, y: 41.0, t: "The ordinary variety", d: "It has a tall stem, which wind and rain easily flatten to the ground.", k: ["v"] },
+        { x: 70.7, y: 48.9, t: "The new variety", d: "It has a short stem and resists wind better. There are over 3300 plant varieties in the world obtained through mutations, most of them by irradiation.", k: ["n"] },
+        { x: 81.5, y: 83.3, t: "The seeds", d: "Radiation causes changes in their heredity. For several years scientists select the plants with useful features. The plants do not become radioactive.", k: ["s"] }
+      ] },
+    { t: "fig", id: "foto-medicina", foto: "img/t310-medicina.webp", alt: "A patient table and a large round machine with two detectors, screens and a window to the control room", cap: "A nuclear medicine room with a gamma camera (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 35.0, y: 66.1, t: "The table", d: "The patient receives a very small amount of a radioactive substance, usually technetium-99m, with a half-life of 6 hours.", k: ["masa"] },
+        { x: 55.8, y: 38.4, t: "The detectors", d: "They do not give off radiation. They record the γ rays coming out of the patient's body.", k: ["det"] },
+        { x: 23.4, y: 43.7, t: "The screen", d: "It shows where the substance has gathered. This is how a diseased thyroid gland, heart or bones are seen.", k: ["ecr"] },
+        { x: 7.4, y: 42.3, t: "The control room", d: "The staff stay here, far from the source and behind a shield, because they carry out many examinations a day.", k: ["cam"] }
+      ] },
     { t: "marimi", lista: ["D", "Eab", "m", "Ab", "kf"] },
     { t: "concepte", lista: ["natural background radiation", "ionising radiation", "absorbed radiation dose", "gray", "effective biological dose", "sievert", "dosimeter", "rules for protection"] }
   ],

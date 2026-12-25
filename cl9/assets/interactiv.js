@@ -776,14 +776,26 @@ F["foto-tokamak"] = () => peste("fto", `<g data-k="pl"><path class="inel" d="M44
 F["foto-nebuloasa"] = () => peste("fne", `<g data-k="st"><circle class="inel" cx="790" cy="330" r="62" style="stroke:#fff"/><circle class="inel" cx="484" cy="470" r="52" style="stroke:#fff"/></g><g data-k="pr"><path class="inel" d="M680 430 L 780 430 L 770 600 L 700 640 Z" style="stroke:#ffd166"/></g>`);
 
 /* 3.10 Puterea de pătrundere a radiațiilor */
-F.protectie = () => `<svg viewBox="0 0 720 240" class="ilus" role="img" aria-label="Hârtia oprește radiația α, aluminiul oprește radiația β, plumbul gros slăbește radiația γ">${def("pr")}
-  <g data-k="sursa"><rect x="20" y="70" width="70" height="100" rx="8" fill="#7b8aa8"/>${bila(58, 120, 9, "#f59e0b")}</g>
-  ${fv("pr", "r", 90, 74, 238, 74)}<text class="tx it c5" x="150" y="62">α</text>
-  ${fv("pr", "b", 90, 120, 394, 120)}<text class="tx it c4" x="150" y="110">β</text>
-  <line class="st3" style="stroke-width:3" x1="90" y1="166" x2="560" y2="166"/><line class="st3" style="stroke-width:3;opacity:.4" x1="600" y1="166" x2="690" y2="166" marker-end="url(#prk)"/><text class="tx it" x="150" y="158">γ</text>
-  <g data-k="hartie"><rect x="242" y="40" width="6" height="160" fill="#f3efe0" stroke="#b9ad86"/><text class="tx sm" x="245" y="222" text-anchor="middle">hârtie</text></g>
-  <g data-k="al"><rect x="397" y="40" width="14" height="160" fill="#c9d1dc" stroke="#7b8aa8"/><text class="tx sm" x="404" y="222" text-anchor="middle">aluminiu</text></g>
-  <g data-k="pb"><rect x="560" y="40" width="40" height="160" fill="#55607a"/><text class="tx sm" x="580" y="222" text-anchor="middle">plumb</text></g></svg>`;
+/* ===== Tema 3.10 ===== */
+F["foto-protectie"] = () => { const pl = (x, w, g, y0 = 110, y1 = 640, d = 26) => `<path d="M${x + w} ${y0} l${d} -${d} V${y1 - d} l-${d} ${d} Z" fill="${g[2]}"/><path d="M${x} ${y0} l${d} -${d} h${w} l-${d} ${d} Z" fill="${g[0]}"/><rect x="${x}" y="${y0}" width="${w}" height="${y1 - y0}" fill="${g[1]}"/>`;
+  const a4 = (x, y) => P36(x - 12, y - 12, 15) + N36(x + 12, y - 12, 15) + N36(x - 12, y + 12, 15) + P36(x + 12, y + 12, 15);
+  return peste("fpr", `${DEF36}<defs><linearGradient id="g310s" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#98a3b6"/><stop offset=".5" stop-color="#4b566b"/><stop offset="1" stop-color="#222b3b"/></linearGradient><linearGradient id="g310a" x1="0" x2="1"><stop offset="0" stop-color="#8f9bad"/><stop offset=".4" stop-color="#eef3f9"/><stop offset="1" stop-color="#8f9bad"/></linearGradient><linearGradient id="g310p" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8b93a3"/><stop offset=".35" stop-color="#5a6272"/><stop offset="1" stop-color="#333a48"/></linearGradient></defs>
+  <g data-k="sursa"><rect x="40" y="110" width="190" height="530" rx="22" fill="url(#g310s)" stroke="#0b1326" stroke-width="4"/>${[200, 375, 550].map((y) => `<rect x="150" y="${y - 24}" width="82" height="48" fill="#070d1c"/>`).join("")}<circle cx="150" cy="375" r="26" fill="#ffd166" opacity=".35"/><circle cx="150" cy="375" r="13" fill="#ffe9a8"/><circle cx="150" cy="200" r="13" fill="#ffe9a8"/><circle cx="150" cy="550" r="13" fill="#ffe9a8"/></g>
+  <g data-k="gama">${linF(undaL([[240, 550], [930, 550]], 17, 46), "#ffd166", 5)}</g>
+  <g data-k="beta">${sgL(300, 375, 690, 375, "#6ff0dd", 3)}${[290, 390, 560, 650].map((x) => E36(x, 375, 15)).join("")}</g>
+  <g data-k="alfa">${sgL(300, 200, 440, 200, "#ff9b8f", 3)}${a4(290, 200)}${a4(372, 200)}</g>
+  <g data-k="hartie">${pl(450, 7, ["#fff", "#f6f1e2", "#ddd3b8"])}</g><g data-k="al">${pl(700, 26, ["#fff", "url(#g310a)", "#76839a"])}</g>
+  <g data-k="pb">${pl(930, 170, ["#a7afbd", "url(#g310p)", "#262c38"])}</g>
+  <g opacity=".55">${linF(undaL([[1128, 550], [1290, 550]], 7, 46), "#ffd166", 3)}</g>
+  ${linF([[457, 375], [500, 375]], "#6ff0dd", 3)}
+  ${litP("α", 330, 158, "#d8322f", 50)}${litP("β", 340, 335, "#0f8f80", 50)}${litP("γ", 340, 508, "#c27a00", 50)}
+  ${et(456, 700, LB("hârtie", "бумага", "paper"))}${et(716, 700, LB("aluminiu", "алюминий", "aluminium"))}${et(1024, 700, LB("plumb", "свинец", "lead"))}`); };
+F["foto-dozimetru"] = () => peste("fdz", `<g data-k="ecr"><path class="inel" d="M578 282 L 712 252 L 748 344 L 610 382 Z" style="stroke:#fff"/></g><g data-k="det"><path class="inel" d="M536 118 Q 580 86 618 100 L 642 186 L 566 212 Z" style="stroke:#7ee0f5"/></g>`);
+F["foto-fond"] = () => peste("fnd", `<g data-k="casa"><path class="inel" d="M116 474 L 226 412 L 400 398 L 480 464 L 520 520 L 506 580 L 306 612 L 130 580 Z" style="stroke:#ffd166"/></g>`);
+F["foto-celula"] = () => peste("fcl", `<g data-k="geam"><path class="inel" d="M326 42 L 1030 136 L 1024 600 L 340 712 Z" style="stroke:#fff"/></g><g data-k="cont"><path class="inel" d="M618 484 H 680 V 588 H 618 Z" style="stroke:#d2500f"/></g><g data-k="man"><path class="inel" d="M112 308 L 256 310 L 256 466 L 176 530 L 124 530 Z M1086 322 L 1240 300 L 1262 460 L 1230 470 L 1090 424 Z" style="stroke:#1d5fd0"/></g>`);
+F["foto-adapost"] = () => peste("fad", `<g data-k="sub"><path class="inel" d="M394 432 L 1078 426 L 1080 626 L 860 640 L 640 662 L 396 676 Z" style="stroke:#ffd166"/></g>`);
+F["foto-medicina"] = () => peste("fmd", `<g data-k="det"><path class="inel" d="M648 262 L 850 246 L 874 300 L 850 322 L 660 334 Z M700 470 L 840 462 L 872 500 L 840 534 L 706 530 Z" style="stroke:#d2500f"/></g><g data-k="masa"><path class="inel" d="M198 512 L 690 444 L 740 470 L 736 500 L 260 610 L 200 576 Z" style="stroke:#1d5fd0"/></g>`);
+F["foto-seminte"] = () => peste("fsm", `<g data-k="v"><path class="inel" d="M150 170 L 420 140 L 756 190 L 700 500 L 210 510 Z" style="stroke:#1d5fd0"/></g><g data-k="n"><path class="inel" d="M724 300 L 1010 262 L 1164 330 L 1120 450 L 760 460 Z" style="stroke:#d2500f"/></g>`);
 
 /* ===== Desenele capitolului I „Optica geometrică” (clasa a IX-a) ===== */
 const cota = (x1, x2, y, t) => `<path class="st2" d="M${x1} ${y - 8} V${y + 8} M${x2} ${y - 8} V${y + 8}"/><line class="st2" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/><text class="tx it" x="${(x1 + x2) / 2}" y="${y - 10}" text-anchor="middle">${t}</text>`;

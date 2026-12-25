@@ -1169,6 +1169,8 @@ I.adauga({
 "nucleele se resping, fuziunile sunt foarte rare":"the nuclei repel each other, fusions are very rare",
 "unele nuclee se unesc":"some nuclei join",
 "fuziuni foarte dese":"very frequent fusions",
+"μSv pe oră":"μSv per hour",
+"limita anuală: 5 mSv":"annual limit: 5 mSv",
 "particule α":"α particles",
 "desenul nu este la scară":"not to scale",
 "nucleul":"nucleus",

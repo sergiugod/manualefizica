@@ -74,6 +74,7 @@ function tragere(P, fn) {
 }
 /* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
 const FOTO = {
+  curte: "img/t310-curte.webp", dozim: "img/s-dozimetru.webp",
   undeRadio: "img/t34-unde.webp", satelit: "img/s-satelit.webp",
   spRadio: "img/t31-radio.webp", spMicro: "img/t33-cuptor.webp", spIr: "img/t33-termoviziune.webp", spViz: "img/t33-curcubeu.webp", spUv: "img/t33-minerale.webp", spX: "img/t33-radiografie.webp", spG: "img/t33-gama.webp",
   laser: "img/t28-cer.webp",
@@ -1341,28 +1342,59 @@ S.fuziune = (el) => {
 
 /* ---------- 3.10 Doza de radiație: distanța, ecranul, timpul ---------- */
 S.doza = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: cum micșorăm doza de radiație");
+  const box = cutie(el, "Simulare: cum micșorăm doza de radiație");
   indemn(box, "Schimbă distanța până la sursă, adăpostul și timpul petrecut. Valorile sunt orientative, pentru o sursă γ.");
-  const P = panza(box, 640, 200, "Un om la o anumită distanță de o sursă de radiație, cu sau fără adăpost");
+  const P = panza(box, 640, 360, "Un om la o anumită distanță de o sursă de radiație, cu sau fără adăpost");
   const r = afisaj(box, [["h", "Doza pe oră"], ["D", "Doza în timpul ales"], ["c", "Față de limita anuală (5 mSv)"]]);
   const AD = [["fără adăpost", 1], ["casă de lemn (de 7 ori mai puțin)", 7], ["casă de piatră (de 30 de ori mai puțin)", 30], ["subsol (de 50 de ori mai puțin)", 50]];
   const ctl = controale(box, `${rng("r", "Distanța, m", 1, 10, 0.5, 2)}${rng("t", "Timpul, ore", 0.5, 12, 0.5, 2)}<label>Adăpostul <select class="inp" data-k="a">${AD.map((x, i) => `<option value="${i}">${x[0]}</option>`).join("")}</select></label>`);
   const SR = ctl.querySelector('[data-k="r"]'), STm = ctl.querySelector('[data-k="t"]'), SA = ctl.querySelector('[data-k="a"]');
-  let t = 0;
+  const SX = 40, SOL = 282, M = 38;                                                // locul sursei, nivelul solului, pixeli pentru un metru
+  let R = [], cat = 0;
+  SA.addEventListener("change", () => { SR.min = SA.value === "0" ? 1 : 2; if (+SR.value < +SR.min) SR.value = SR.min; });   // casa nu poate sta peste sursă
+  const casa = (x, px, tip) => {                                                   // casa secționată: se vede grosimea pereților
+    const w = tip === 1 ? 5 : 13, L = 40, y0 = SOL - 84, zid = tip === 1 ? ["#c08a52", "#7a4d22"] : ["#a9a498", "#6d685d"];
+    x.fillStyle = "#e9dcc3"; x.fillRect(px - L, y0, 2 * L, 84);
+    for (const s of [-1, 1]) { const a = s < 0 ? px - L : px + L - w; x.fillStyle = zid[0]; x.fillRect(a, y0, w, 84); x.strokeStyle = zid[1]; x.lineWidth = 1; for (let q = 0; q < 84; q += tip === 1 ? 7 : 12) { x.beginPath(); x.moveTo(a, y0 + q); x.lineTo(a + w, y0 + q); x.stroke(); if (tip > 1) { const m = a + (q / 12 % 2 ? 4 : 9); x.beginPath(); x.moveTo(m, y0 + q); x.lineTo(m, y0 + q + 12); x.stroke(); } } x.strokeRect(a, y0, w, 84); }
+    const g = x.createLinearGradient(0, y0 - 34, 0, y0); g.addColorStop(0, tip === 1 ? "#8a5a2c" : "#a5452f"); g.addColorStop(1, tip === 1 ? "#5f3b18" : "#6f2a1b"); x.fillStyle = g; x.beginPath(); x.moveTo(px - L - 8, y0 + 2); x.lineTo(px, y0 - 34); x.lineTo(px + L + 8, y0 + 2); x.closePath(); x.fill();
+  };
   return bucla(P.c, (dt) => {
-    t += dt;
-    const d = +SR.value, ore = +STm.value, f = AD[+SA.value][1], h = 2 / (d * d) / f, D = h * ore;   // mSv pe oră la 1 m: 2
+    dt = Math.min(dt, .05);
+    const d = +SR.value, ore = +STm.value, tip = +SA.value, f = AD[tip][1], h = 2 / (d * d) / f, D = h * ore;   // mSv pe oră la 1 m: 2
     ctl.querySelector('[data-v="r"]').textContent = fx(d, 1); ctl.querySelector('[data-v="t"]').textContent = fx(ore, 1);
-    const x = P.x; x.clearRect(0, 0, 640, 200);
-    const sx = 50, px = 50 + d * 52;
-    sfera(x, sx, 100, 14, "#fff3b0", "#f59e0b");
-    for (let k = 0; k < 14; k++) { const a = k * PI2 / 14 + t * 0.3, len = 20 + ((t * 80 + k * 17) % 90); linie(x, sx + 18 * Math.cos(a), 100 + 18 * Math.sin(a), sx + len * Math.cos(a), 100 + len * Math.sin(a), "rgba(255,209,102,.35)", 2); }
-    if (f > 1) { x.fillStyle = "rgba(142,163,196,.35)"; x.fillRect(px - 34, 50, 10 + Math.log(f) * 3, 110); }
-    disc(x, px, 70, 9, C.ink); linie(x, px, 79, px, 120, C.ink, 4); linie(x, px, 120, px - 10, 150, C.ink, 4); linie(x, px, 120, px + 10, 150, C.ink, 4); linie(x, px - 14, 92, px + 14, 92, C.ink, 4);
-    linie(x, sx, 175, px, 175, C.muted, 1.5); text(x, fx(d, 1) + " m", (sx + px) / 2, 192, C.muted, "center", "600 12px Inter, sans-serif");
-    const bar = Math.min(1, D / 5); x.fillStyle = C.line; x.fillRect(580, 30, 26, 140); x.fillStyle = D > 5 ? C.bad : C.ok; x.fillRect(580, 170 - 140 * bar, 26, 140 * bar); text(x, "5 mSv", 593, 22, C.muted, "center", "600 11px Inter, sans-serif");
-    r.h.textContent = fmt(h, 3) + " mSv"; r.D.textContent = fmt(D, 3) + " mSv";
-    r.c.textContent = fmt(D / 5 * 100, 1) + " %";
+    const x = P.x, px = SX + d * M, jos = tip === 3 ? 356 : SOL, fo = foto("curte"), om = foto("elevF"), dz = foto("dozim");
+    if (fo) x.drawImage(fo, 0, 0, 640, 360); else { x.fillStyle = "#cfd8e2"; x.fillRect(0, 0, 640, 360); }
+    if (tip === 3) {
+      x.fillStyle = "#6b4a2f"; x.fillRect(0, SOL, 640, 78); x.fillStyle = "#54381f"; for (let i = 0; i < 60; i++) x.fillRect((i * 97) % 640, SOL + 6 + (i * 31) % 70, 4 + i % 4, 3);
+      x.fillStyle = "#8d8f92"; x.fillRect(px - 48, SOL, 96, 78); x.fillStyle = "#cfc6b4"; x.fillRect(px - 38, SOL + 7, 76, 67);
+    }
+    if (tip) casa(x, px, tip === 1 ? 1 : 2);
+    if (om) x.drawImage(om, px - 7, jos - 68, 68 * om.width / om.height, 68);
+    // sursa: container de metal deschis, cu semnul ☢ desenat
+    const g = x.createLinearGradient(SX - 16, 0, SX + 16, 0); g.addColorStop(0, "#3f4a5c"); g.addColorStop(.4, "#c5cedb"); g.addColorStop(1, "#3f4a5c"); x.fillStyle = g; x.fillRect(SX - 16, SOL - 34, 32, 34); x.strokeStyle = "#1b2438"; x.lineWidth = 1.5; x.strokeRect(SX - 16, SOL - 34, 32, 34);
+    disc(x, SX, SOL - 16, 11, "#ffd21f"); x.fillStyle = "#111"; for (let i = 0; i < 3; i++) { const a = -Math.PI / 2 + Math.PI + i * PI2 / 3; x.beginPath(); x.moveTo(SX, SOL - 16); x.arc(SX, SOL - 16, 9, a - .52, a + .52); x.fill(); } disc(x, SX, SOL - 16, 3, "#ffd21f"); disc(x, SX, SOL - 16, 1.8, "#111");
+    const lu = x.createRadialGradient(SX, SOL - 38, 1, SX, SOL - 38, 24); lu.addColorStop(0, "rgba(255,240,170,.95)"); lu.addColorStop(1, "rgba(255,190,40,0)"); x.fillStyle = lu; x.fillRect(SX - 24, SOL - 62, 48, 48);
+    // fotonii γ: pleacă în toate direcțiile; pereții lasă să treacă doar unul din f
+    cat += dt * 46; while (cat > 1) { cat--; const a = -Math.PI * 1.02 + Math.random() * Math.PI * 1.24; R.push({ x: SX, y: SOL - 38, a: Math.cos(a), b: Math.sin(a), z: 0, k: Math.random() < 1 / f }); }
+    const x0 = px - (tip === 3 ? 48 : 40), x1 = px + (tip === 3 ? 48 : 40);
+    R = R.filter((q) => {
+      q.x += q.a * 230 * dt; q.y += q.b * 230 * dt; if (q.st) return (q.st -= dt) > 0;
+      if (tip && !q.z && q.x > x0 && q.x < x1 && q.y > SOL - 88) { q.z = 1; if (!q.k) { q.st = .18; q.a = q.b = 0; return true; } }
+      if (q.y > SOL && !(tip === 3 && q.z)) return Math.random() < (tip === 3 ? .8 : 1) && q.y < 358;
+      if (q.x > px - 4 && q.x < px + 8 && q.y > jos - 66 && q.y < jos && Math.random() < .5) { q.st = .25; q.a = q.b = 0; q.om = 1; return true; }
+      return q.x > -20 && q.x < 660 && q.y > -20;
+    });
+    for (const q of R) {
+      if (q.st) { disc(x, q.x, q.y, q.om ? 5 : 3.5, q.om ? "rgba(255,60,40,.85)" : "rgba(255,190,40,.8)"); continue; }
+      x.beginPath(); for (let i = 0; i <= 14; i++) { const s = -i * 1.5, u = 3 * Math.sin(i * .95), X = q.x + q.a * s - q.b * u, Y = q.y + q.b * s + q.a * u; i ? x.lineTo(X, Y) : x.moveTo(X, Y); }
+      x.strokeStyle = "rgba(90,40,0,.45)"; x.lineWidth = 3.6; x.stroke(); x.strokeStyle = "#ffb300"; x.lineWidth = 2; x.stroke();
+    }
+    const yc = tip === 3 ? SOL - 100 : 312; if (tip !== 3) { linieF(x, SX, yc, px, yc, "#fff", 2); linieF(x, SX, yc - 6, SX, yc + 6, "#fff", 2); linieF(x, px, yc - 6, px, yc + 6, "#fff", 2); textF(x, fx(d, 1) + " m", (SX + px) / 2, yc + 22, "#fff", "center"); } else textF(x, fx(d, 1) + " m", 12, 24, "#fff");
+    // dozimetrul din mâna omului, mărit
+    x.save(); x.beginPath(); x.roundRect(476, 8, 156, 146, 12); x.clip(); if (dz) x.drawImage(dz, 476, 8, 156, 146); x.restore(); x.strokeStyle = "#fff"; x.lineWidth = 3; x.beginPath(); x.roundRect(476, 8, 156, 146, 12); x.stroke();
+    x.save(); x.translate(476 + 172 * .503, 8 + 115 * .503); x.rotate(-.22); x.fillStyle = "#0d2413"; x.textAlign = "center"; x.font = "800 18px 'JetBrains Mono', ui-monospace, monospace"; x.fillText(fmt(h * 1000, 1), 0, 3); x.font = "700 10px Inter, system-ui, sans-serif"; x.fillText(window.I18N ? window.I18N.t("μSv pe oră") : "μSv pe oră", 1, 15); x.restore();
+    const b = Math.min(1, D / 5), c = D > 5 ? "#e5382f" : D > 1 ? "#f59e0b" : "#22a45d"; x.fillStyle = "rgba(5,14,40,.78)"; x.beginPath(); x.roundRect(476, 162, 156, 42, 9); x.fill(); text(x, "limita anuală: 5 mSv", 554, 178, "#fff", "center", "700 12px Inter, system-ui, sans-serif"); x.fillStyle = "#33415e"; x.fillRect(486, 186, 136, 10); x.fillStyle = c; x.fillRect(486, 186, 136 * b, 10);
+    r.h.textContent = fmt(h, 4) + " mSv"; r.D.textContent = fmt(D, 3) + " mSv"; r.c.textContent = fmt(D / 5 * 100, 1) + " %"; r.c.style.color = D > 5 ? "#d92d20" : "";
   });
 };
 

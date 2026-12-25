@@ -982,24 +982,55 @@ T["3-10"] = {
   intro: "Radiațiile nucleare nu se văd, nu se aud și nu se simt, dar pot vătăma organismul. Totuși ele sunt folosite pentru a trata boli și a obține soiuri noi de plante. Afli cum acționează radiațiile asupra organismelor vii, cum se măsoară doza de radiație și ce trebuie să faci pentru a te proteja.",
   invata: [
     { t: "p", h: "Pe Pământ există mereu un <b>fond radioactiv natural</b>: radiația cosmică, substanțele radioactive din sol, din materialele de construcție, din aer și chiar din corpul nostru. Organismele vii s-au adaptat la acest fond. Pericolul apare atunci când radiația este mult mai puternică decât fondul natural." },
+    { t: "fig", id: "foto-fond", foto: "img/t310-fond.webp", alt: "O casă de piatră într-o vale cu munți de granit, sub un cer plin de stele", cap: "Sursele fondului radioactiv natural (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 46.1, y: 17.2, t: "Radiația cosmică", d: "Vine din spațiu și de la Soare. Atmosfera ne apără, de aceea la munte și în avion doza este mai mare decât la nivelul mării.", k: ["cer"] },
+        { x: 64.0, y: 50.3, t: "Rocile", d: "Granitul conține urme de uraniu, toriu și potasiu-40, elemente radioactive.", k: ["mun"] },
+        { x: 24.6, y: 70.1, t: "Casa", d: "Piatra, cărămida și betonul conțin și ele puține substanțe radioactive.", k: ["casa"] },
+        { x: 53.6, y: 83.3, t: "Solul", d: "Din el iese radonul, un gaz radioactiv fără miros. Se adună în subsoluri și în camere închise, de aceea aerisirea este importantă.", k: ["sol"] }
+      ] },
     { t: "def", titlu: "Acțiunea radiațiilor asupra organismului", h: "<p>Radiațiile nucleare sunt <b>ionizante</b>: ele scot electroni din atomi și rup moleculele din celulele vii. Celulele vătămate pot muri sau se pot divide greșit.</p><p>Cele mai sensibile sunt celulele care se divid des: măduva osoasă, sângele, pielea, mucoasele. Dozele mari provoacă <b>boala de iradiere</b>, iar dozele mai mici, primite timp îndelungat, pot provoca boli grave după mulți ani.</p>" },
     { t: "fbox", titlu: "dozei de radiație absorbite", f: `${q("D")} = ${fr(q("Eab"), q("m"))}`, q: ["D", "Eab", "m"],
       forme: { Eab: `${q("Eab")} = ${q("D")} · ${q("m")}`, m: `${q("m")} = ${fr(q("Eab"), q("D"))}` },
       nota: `Unitatea în SI este grayul: 1&nbsp;Gy = 1&nbsp;J/kg. Se folosește și unitatea veche röntgen: 1&nbsp;R ≈ 0,01&nbsp;Gy.` },
+    { t: "ist", titlu: "Louis Harold Gray (1905–1965)", h: "Fizician englez. A studiat cum acționează radiațiile asupra celulelor vii și a legat efectul lor de energia absorbită de fiecare kilogram de țesut. În cinstea lui unitatea dozei absorbite se numește <b>gray</b>." },
     { t: "fbox", titlu: "dozei biologice efective", f: `${q("Ab")} = ${q("kf")} · ${q("D")}`, q: ["Ab", "kf", "D"],
       forme: { D: `${q("D")} = ${fr(q("Ab"), q("kf"))}` },
       nota: `Unitatea în SI este sievertul (Sv). Factorul de calitate ${q("kf")} este 1 pentru razele γ și X și ajunge la 20 pentru particulele α.` },
+    { t: "ist", img: "img/savant-sievert.webp", titlu: "Rolf Sievert (1896–1966)", h: "Fizician suedez. A construit aparate cu care se putea măsura exact doza primită de bolnavi și de medici și a contribuit la primele reguli de protecție împotriva radiațiilor. Unitatea dozei biologice efective, <b>sievertul</b>, îi poartă numele." },
     { t: "ret", titlu: "Doze de comparație", h: "<p>Fondul radioactiv natural: circa <b>0,002&nbsp;Gy pe an</b>; împreună cu sursele create de om, până la 0,0035&nbsp;Gy pe an.</p><p>Doza anuală admisibilă pentru persoanele care lucrează cu surse de radiații: <b>0,05&nbsp;Gy</b>.</p><p>Doza biologică efectivă admisibilă pentru populație: <b>5&nbsp;mSv pe an</b>.</p><p>O doză de câțiva gray primită într-un timp scurt este mortală.</p>" },
     { t: "p", h: "Doza biologică efectivă se măsoară în <b>sievert</b> (Sv). Dozele obișnuite sunt mici, de aceea se folosește milisievertul: 1&nbsp;mSv = 0,001&nbsp;Sv." },
-    { t: "fig", id: "protectie", cap: "Puterea de pătrundere a radiațiilor α, β și γ.",
+    { t: "fig", id: "foto-dozimetru", foto: "img/t310-dozimetru.webp", alt: "O mână cu mănușă ține un dozimetru galben lângă o clădire părăsită", cap: "Un dozimetru: aparatul care măsoară radiația (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 7.6, y: 50, t: "Sursa radioactivă", d: "Emite radiații α, β și γ.", k: ["sursa"] },
-        { x: 34, y: 50, t: "Foaia de hârtie", d: "Oprește particulele α. Și pielea omului le oprește, dar substanțele care emit α sunt foarte periculoase dacă ajung în interiorul corpului, cu aerul sau cu hrana.", k: ["hartie"] },
-        { x: 56, y: 50, t: "Placa de aluminiu", d: "Câțiva milimetri de aluminiu opresc radiația β.", k: ["al"] },
-        { x: 80, y: 50, t: "Stratul de plumb", d: "Doar un strat gros de plumb sau de beton slăbește puternic radiația γ.", k: ["pb"] }
+        { x: 43.5, y: 19.8, t: "Detectorul", d: "În el radiația ionizează atomii, iar aparatul numără impulsurile electrice apărute.", k: ["det"] },
+        { x: 49.3, y: 42.1, t: "Ecranul", d: "Arată debitul dozei, adică doza primită într-o oră, de obicei în microsieverți pe oră.", k: ["ecr"] },
+        { x: 65.5, y: 68.8, t: "Mănușa", d: "Oprește particulele α și nu lasă praful radioactiv să ajungă pe piele. Razele γ trec prin ea.", k: ["man"] },
+        { x: 75.1, y: 22.5, t: "Zona contaminată", d: "După un accident substanțele radioactive rămân mult timp în sol. Cesiul-137 are timpul de înjumătățire de 30 de ani.", k: ["zona"] }
+      ] },
+    { t: "fig", id: "foto-protectie", foto: "img/t29-fond.webp", alt: "O sursă trimite radiații α, β și γ: hârtia oprește α, aluminiul oprește β, plumbul slăbește γ", cap: "Puterea de pătrundere a radiațiilor α, β și γ (schemă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 5.6, y: 19.8, t: "Sursa radioactivă", d: "Emite radiații α, β și γ.", k: ["sursa"] },
+        { x: 35.0, y: 6.6, t: "Foaia de hârtie", d: "Oprește particulele α. Și pielea omului le oprește, dar substanțele care emit α sunt foarte periculoase dacă ajung în interiorul corpului, cu aerul sau cu hrana.", k: ["hartie"] },
+        { x: 54.3, y: 6.6, t: "Placa de aluminiu", d: "Câțiva milimetri de aluminiu opresc radiația β.", k: ["al"] },
+        { x: 77.4, y: 6.6, t: "Stratul de plumb", d: "Doar un strat gros de plumb sau de beton slăbește puternic radiația γ.", k: ["pb"] }
+      ] },
+    { t: "fig", id: "foto-celula", foto: "img/t310-celula.webp", alt: "Printr-un geam gros se văd două brațe mecanice care țin un container metalic; mânerele lor sunt în afara camerei", cap: "O cameră pentru lucrul cu substanțe foarte radioactive (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 43.9, y: 33.1, t: "Geamul", d: "Are zeci de centimetri grosime și conține plumb, care slăbește razele γ.", k: ["geam"] },
+        { x: 51.3, y: 70.8, t: "Containerul", d: "Aici se păstrează substanța radioactivă. Pereții lui groși opresc cea mai mare parte a radiației.", k: ["cont"] },
+        { x: 13.1, y: 51.6, t: "Mânerele", d: "Omul stă afară, în spatele peretelui, și mișcă de aici brațele mecanice.", k: ["man"] },
+        { x: 54.3, y: 33.1, t: "Brațele mecanice", d: "Repetă mișcările mâinilor. Astfel omul se află departe de sursă și în spatele unui ecran.", k: ["brat"] }
       ] },
     { t: "sim", nume: "doza" },
     { t: "def", titlu: "Regulile de protecție", h: "<p>1. Cea mai bună protecție este să <b>părăsești rapid zona contaminată</b> sau să te îndepărtezi cât mai mult de sursă: radiația slăbește odată cu distanța.</p><p>2. Dacă nu poți pleca, adăpostește-te într-o clădire cu pereți groși, de preferat în subsol, și închide ușile și ferestrele. O casă de lemn micșorează doza de 4–10 ori, una de piatră de 10–50 de ori, iar un subsol de 5–100 de ori.</p><p>3. Pe drum folosește orice acoperământ și protejează căile respiratorii cu o batistă sau o cârpă umedă.</p><p>4. Urmează indicațiile autorităților și folosește doar apa și hrana verificate.</p><p>Doza se măsoară cu instrumente speciale, numite <b>dozimetre</b>.</p>" },
+    { t: "fig", id: "foto-adapost", foto: "img/t310-adapost.webp", alt: "O casă de cărămidă cu două etaje, secționată; dedesubt, un subsol cu pereți groși din beton, ușă metalică și rafturi", cap: "Unde te adăpostești: casa văzută în secțiune (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 55.1, y: 17.2, t: "Etajul și podul", d: "Sunt locurile cel mai puțin sigure: praful radioactiv se depune pe acoperiș.", k: ["et"] },
+        { x: 14.9, y: 33.1, t: "Pereții de cărămidă", d: "Micșorează doza de zeci de ori. Stai cât mai departe de ferestre și de pereții exteriori.", k: ["zid"] },
+        { x: 34.8, y: 74.1, t: "Subsolul", d: "Este cel mai sigur loc: îl apără betonul și pământul din jur. Ușa se închide etanș.", k: ["sub"] },
+        { x: 43.9, y: 66.1, t: "Rezervele", d: "Apa și hrana trebuie să fie în vase închise, ca să nu ajungă pe ele praf radioactiv.", k: ["apa"] },
+        { x: 72.5, y: 66.1, t: "Ventilația", d: "Aerul de afară trebuie filtrat. Fără filtru, ventilația se oprește.", k: ["aer"] }
+      ] },
     { t: "stop", q: "Ești pe stradă și se anunță un accident cu eliberare de substanțe radioactive. Care este cea mai bună acțiune?",
       opt: ["Să privesc de pe un loc deschis ce se întâmplă", "Să mă îndepărtez rapid de zonă sau să intru într-o clădire cu pereți groși și să închid ferestrele", "Să beau apă din fântâna din apropiere", "Să rămân pe loc, pentru că radiația nu se simte"], c: 1,
       ex: "Distanța și pereții groși micșorează doza. Apa și hrana neverificate pot conține substanțe radioactive.",
@@ -1008,6 +1039,19 @@ T["3-10"] = {
       seDa: [`${q("m")} = 60&nbsp;kg`, `${q("Eab")} = 0,6&nbsp;J`, `${q("kf")} = 1 (radiația γ)`], si: ["datele sunt în SI"],
       pasi: [`${q("D")} = ${fr(q("Eab"), q("m"))} = ${fr("0,6&nbsp;J", "60&nbsp;kg")} = 0,01&nbsp;Gy`, `${q("Ab")} = ${q("kf")}${q("D")} = 1 × 0,01 = 0,01&nbsp;Sv = 10&nbsp;mSv`], r: `${q("D")} = 0,01&nbsp;Gy; ${q("Ab")} = 10&nbsp;mSv` },
     { t: "ext", titlu: "Radiațiile în folosul omului", h: "Iradierea semințelor cu doze mici a dat soiuri noi de plante. În medicină, izotopul cobalt-60 este folosit pentru tratarea tumorilor, iodul-131 pentru tratarea glandei tiroide, iar fosforul-32 pentru diagnosticare. Radiațiile sterilizează instrumentele medicale și unele alimente." },
+    { t: "fig", id: "foto-seminte", foto: "img/t310-seminte.webp", alt: "Două vase de sticlă cu grâu verde: în stânga plante înalte, în dreapta plante mai scunde; alături, semințe", cap: "Soi obișnuit și soi nou, obținut prin iradiere (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 32.7, y: 41.0, t: "Soiul obișnuit", d: "Are tulpina înaltă, pe care vântul și ploaia o culcă ușor la pământ.", k: ["v"] },
+        { x: 70.7, y: 48.9, t: "Soiul nou", d: "Are tulpina scurtă și rezistă mai bine la vânt. În lume există peste 3300 de soiuri de plante obținute prin mutații, cele mai multe prin iradiere.", k: ["n"] },
+        { x: 81.5, y: 83.3, t: "Semințele", d: "Radiația produce schimbări în ereditatea lor. Oamenii de știință aleg timp de mai mulți ani plantele cu însușiri folositoare. Plantele nu devin radioactive.", k: ["s"] }
+      ] },
+    { t: "fig", id: "foto-medicina", foto: "img/t310-medicina.webp", alt: "O masă pentru pacient și un aparat mare rotund cu două detectoare, ecrane și un geam spre camera de comandă", cap: "Cabinet de medicină nucleară cu o gama-cameră (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 35.0, y: 66.1, t: "Masa", d: "Pacientul primește o cantitate foarte mică de substanță radioactivă, de obicei tehnețiu-99m, care se înjumătățește în 6 ore.", k: ["masa"] },
+        { x: 55.8, y: 38.4, t: "Detectoarele", d: "Nu emit radiații. Ele înregistrează razele γ care ies din corpul pacientului.", k: ["det"] },
+        { x: 23.4, y: 43.7, t: "Ecranul", d: "Arată unde s-a adunat substanța. Așa se văd glanda tiroidă, inima sau oasele bolnave.", k: ["ecr"] },
+        { x: 7.4, y: 42.3, t: "Camera de comandă", d: "Personalul stă aici, departe de sursă și în spatele unui ecran, pentru că face multe examinări pe zi.", k: ["cam"] }
+      ] },
     { t: "marimi", lista: ["D", "Eab", "m", "Ab", "kf"] },
     { t: "concepte", lista: ["fond radioactiv natural", "radiații ionizante", "doza de radiație absorbită", "gray", "doza biologică efectivă", "sievert", "dozimetru", "reguli de protecție"] }
   ],

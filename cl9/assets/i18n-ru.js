@@ -1184,6 +1184,8 @@ I.adauga({
 "nucleele se resping, fuziunile sunt foarte rare":"ядра отталкиваются, слияния очень редки",
 "unele nuclee se unesc":"некоторые ядра соединяются",
 "fuziuni foarte dese":"слияния очень часты",
+"μSv pe oră":"мкЗв в час",
+"limita anuală: 5 mSv":"годовой предел: 5 мЗв",
 "particule α":"α-частицы",
 "desenul nu este la scară":"масштаб не соблюдён",
 "nucleul":"ядро",

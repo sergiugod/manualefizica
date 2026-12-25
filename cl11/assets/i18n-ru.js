@@ -1499,7 +1499,7 @@ I.exersare.C1 = {
 
 /* ---------- Clasa a XI-a, capitolul IV „Electrostatica”: interfața, simulările, lucrarea și exersarea ---------- */
 {
-const U11 = { "kV/m": "кВ/м", "V/m": "В/м", "N/C": "Н/Кл", "J/m³": "Дж/м³", "m/s²": "м/с²", "m/s": "м/с", kV: "кВ", mV: "мВ", V: "В", μF: "мкФ", nF: "нФ", pF: "пФ", mF: "мФ", F: "Ф", μC: "мкКл", nC: "нКл", pC: "пКл", mC: "мКл", C: "Кл", μJ: "мкДж", mJ: "мДж", keV: "кэВ", eV: "эВ", J: "Дж", mm: "мм", "cm²": "см²", cm: "см", km: "км", "m²": "м²", m: "м", μs: "мкс", ns: "нс", ms: "мс", s: "с", N: "Н", kg: "кг" };
+const U11 = { "kV/m": "кВ/м", "V/m": "В/м", "N/C": "Н/Кл", "J/m³": "Дж/м³", "m/s²": "м/с²", "m/s": "м/с", kV: "кВ", mV: "мВ", V: "В", μF: "мкФ", nF: "нФ", pF: "пФ", mF: "мФ", F: "Ф", μC: "мкКл", nC: "нКл", pC: "пКл", mC: "мКл", C: "Кл", μJ: "мкДж", mJ: "мДж", keV: "кэВ", eV: "эВ", J: "Дж", mm: "мм", "cm²": "см²", cm: "см", km: "км", "m²": "м²", m: "м", μs: "мкс", ns: "нс", ms: "мс", s: "с", N: "Н", kg: "кг", mW: "мВт", kW: "кВт", W: "Вт", mA: "мА", kA: "кА", A: "А", "kΩ": "кОм", "Ω": "Ом" };
 I.adauga({
 "câmpul a două sarcini":"поле двух зарядов",
 "câmpul condensatorului":"поле конденсатора",
@@ -1562,6 +1562,9 @@ I.adauga({
 "fără câmp: doar mișcare haotică":"без поля: только хаотическое движение",
 "Δq, C":"Δq, Кл",
 "Δt, s":"Δt, с",
+"Puterea P = IU":"Мощность P = IU",
+"în realitate un astfel de fir s-ar topi":"в действительности такой провод расплавился бы",
+"curentul iese din grafic":"ток выходит за пределы графика",
 "suport izolator":"изолирующая подставка",
 "numărul de electroni":"число электронов",
 "Simulare: două sfere metalice identice se ating":"Симуляция: соприкосновение двух одинаковых металлических шаров",
@@ -1779,7 +1782,7 @@ I.adauga({
   [/^Capitolul ([IVX0-9]+) · (manual )?p\. (\S+) · (.+)$/, (m, n, man, p, x) => `Глава ${n} · ${man ? "учебник, с." : "с."} ${p} · ${I.t(x)}`],
   [/^(aer|petrol|sticlă|alcool|apă|parafină|porțelan) \(εr = ([\d,.]+)\)$/, (m, a, n) => `${I.t(a)} (εr = ${n.replace(".", ",")})`],
   [/^([\d,.]+) \/ (\d+) p$/, (m, a, b) => `${a} / ${b} б.`],
-  [/^(?![\s\S]*[ăâîșțşţĂÂÎȘȚŞŢ])(?=[\s\S]*[\d⁰¹²³⁴⁵⁶⁷⁸⁹][\s  ]?(?:kV\/m|V\/m|N\/C|J\/m³|m\/s²|m\/s|kV|mV|V|μF|nF|pF|mF|F|μC|nC|pC|mC|C|μJ|mJ|keV|eV|J|mm|cm²|cm|km|m²|m|μs|ns|ms|s|N|kg)(?![\p{L}\/]))[\s\S]*$/u, (m) => { const r = m.replace(/([\d⁰¹²³⁴⁵⁶⁷⁸⁹][\s  ]?)(kV\/m|V\/m|N\/C|J\/m³|m\/s²|m\/s|kV|mV|V|μF|nF|pF|mF|F|μC|nC|pC|mC|C|μJ|mJ|keV|eV|J|mm|cm²|cm|km|m²|m|μs|ns|ms|s|N|kg)(?![\p{L}\/])/gu, (x, a, u) => a + U11[u]); return /[A-Za-z]{3,}/.test(m.replace(/(kV\/m|keV)/g, '')) ? null : r; }]
+  [/^(?![\s\S]*[ăâîșțşţĂÂÎȘȚŞŢ])(?=[\s\S]*[\d⁰¹²³⁴⁵⁶⁷⁸⁹][\s  ]?(?:kV\/m|V\/m|N\/C|J\/m³|m\/s²|m\/s|kV|mV|V|μF|nF|pF|mF|F|μC|nC|pC|mC|C|μJ|mJ|keV|eV|J|mm|cm²|cm|km|m²|m|μs|ns|ms|s|N|kg|mW|kW(?!·)|W|mA|kA|A|kΩ|Ω(?!·))(?![\p{L}\/]))[\s\S]*$/u, (m) => { const r = m.replace(/([\d⁰¹²³⁴⁵⁶⁷⁸⁹][\s  ]?)(kV\/m|V\/m|N\/C|J\/m³|m\/s²|m\/s|kV|mV|V|μF|nF|pF|mF|F|μC|nC|pC|mC|C|μJ|mJ|keV|eV|J|mm|cm²|cm|km|m²|m|μs|ns|ms|s|N|kg|mW|kW(?!·)|W|mA|kA|A|kΩ|Ω(?!·))(?![\p{L}\/])/gu, (x, a, u) => a + U11[u]); return /[A-Za-z]{3,}/.test(m.replace(/(kV\/m|keV)/g, '')) ? null : r; }]
 ]);
 Object.assign(I.marimi, {
   q0: { n: "пробный заряд", un: "кулон", u: "Кл", d: "небольшой положительный заряд, внесённый в поле, чтобы его исследовать; он не меняет изучаемое поле" },

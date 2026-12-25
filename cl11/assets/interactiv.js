@@ -761,6 +761,26 @@ F["foto-sursa"] = () => { const fir = (d) => `<path d="${d}" fill="none" stroke=
   <g data-k="r"><rect x="160" y="290" width="80" height="190" rx="22" fill="url(#rz51)" stroke="#5c4420" stroke-width="3"/><path d="M160 335 H240" stroke="#7a3b1d" stroke-width="13"/><path d="M160 370 H240" stroke="#1b1b1b" stroke-width="13"/><path d="M160 405 H240" stroke="#b8321f" stroke-width="13"/><path d="M160 446 H240" stroke="#c9a227" stroke-width="9"/>${etI(290, 398, "R")}</g>
   <g data-k="sursa"><rect x="712" y="126" width="536" height="530" rx="30" fill="rgba(126,224,245,.07)" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="12 10"/>${IMG("s-placa-sus", 750, 188, 460, 44)}${IMG("s-placa-jos", 750, 554, 460, 44)}${pm}</g>
   <g data-k="fsec">${sgL(980, 358, 980, 250, "#ff9a4d", 9)}${etI(1040, 300, "F" + `<tspan dy="8" style="font-size:.62em">sec</tspan>`)}</g><g data-k="fc">${sgL(980, 420, 980, 486, "#7ee0f5", 9)}${etI(1030, 480, "F" + jos8("C"))}</g>${Q41(980, 389, 32, 1)}`); };
+/* ===== Tema 5.2 ===== */
+F["foto-resou"] = () => peste("fre2", `<g data-k="sp"><ellipse class="inel" cx="668" cy="300" rx="252" ry="112" style="stroke:#ffd166"/></g>`);
+F["foto-fire"] = () => { const w = (y0, x1, x2, y, r, i) => `<g data-k="l">${sgL((x1 + x2) / 2, y0, x1 + 16, y0, "#7ee0f5", 4)}${sgL((x1 + x2) / 2, y0, x2 - 16, y0, "#7ee0f5", 4)}${etI((x1 + x2) / 2 - (i > 1 ? 130 : 0), y0 - 14, "l" + jos8(i))}</g>${etI(x2 + 70, y, r)}`;
+  return peste("ffi2", `${DEF36}${w(248, 448, 896, 290, "R" + jos8("1"), "1")}${w(342, 168, 1176, 352, "", "2")}${etI(1262, 392, "R" + jos8("2"))}${etI(1290, 490, "R" + jos8("3"))}${etI(672, 716, "R" + jos8("2") + `<tspan dy="-8"> &gt; R</tspan>` + jos8("1") + `<tspan dy="-8">;  R</tspan>` + jos8("3") + `<tspan dy="-8"> &lt; R</tspan>` + jos8("2"))}<g data-k="s"><path class="inel" d="M150 462 H 1196 V 490 H 150 Z" style="stroke:#d2500f"/></g>`); };
+F["foto-grupari"] = () => { const f = (x, y, t) => et(x, y, t);
+  return peste("fgr2", `${DEF36}<g data-k="s">${[200, 417, 633].map((x, i) => etI(x, 338, "R" + jos8(i + 1))).join("")}${sgL(46, 440, 130, 440, "#ff9a4d", 7)}${etI(158, 452, "I")}${sgL(700, 440, 784, 440, "#ff9a4d", 7)}${f(417, 172, LB("în serie: același curent I", "последовательно: один ток I", "in series: the same current I"))}${etI(417, 552, "U = U₁ + U₂ + U₃")}${etI(417, 612, "R = R₁ + R₂ + R₃")}</g>
+  <path d="M842 60 V 700" stroke="rgba(255,255,255,.3)" stroke-width="3" stroke-dasharray="10 10"/>
+  <g data-k="p">${[286, 380, 471].map((y, i) => etI(1240, y + 10, "I" + jos8(i + 1))).join("")}${[286, 380, 471].map((y, i) => etI(866, y + 12, "R" + jos8(i + 1))).join("")}${sgL(907, 104, 907, 178, "#ff9a4d", 7)}${etI(878, 150, "I")}${sgL(1183, 578, 1183, 642, "#ff9a4d", 7)}${etI(1214, 622, "I")}${f(1100, 66, LB("în paralel: aceeași U", "параллельно: то же U", "in parallel: same U"))}${etI(1030, 622, "I = I₁ + I₂ + I₃")}${etI(1080, 700, "1/R = 1/R₁ + 1/R₂ + 1/R₃")}</g>`); };
+const axe52 = (a, b) => `<g data-k="axe">${sgL(140, 650, 1270, 650, "#fff", 5)}${sgL(140, 650, 140, 50, "#fff", 5)}${etI(1262, 704, a)}${etI(196, 78, b)}${et(112, 690, "0")}</g>`, pct52 = (d, c = "#ffd166") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="4" stroke-dasharray="14 10"/>`;
+F["foto-grafic-iu"] = () => peste("fgi2", `${DEF36}${axe52("U", "I")}<g data-k="r1">${linF([[140, 650], [790, 105]], "#7ee0f5", 8)}${etI(840, 116, "R" + jos8("1"))}</g><g data-k="r2">${linF([[140, 650], [1180, 430]], "#ff9a4d", 8)}${etI(1226, 430, "R" + jos8("2"))}</g><g data-k="pt">${pct52("M520 650 V331 H140")}<circle cx="520" cy="331" r="12" fill="#fff"/><circle cx="520" cy="570" r="9" fill="#fff"/>${pct52("M520 570 H140", "rgba(255,255,255,.6)")}${etI(96, 342, "I" + jos8("1"))}${etI(96, 580, "I" + jos8("2"))}</g>`);
+F["foto-grafic-ui"] = () => { const y = (x) => 150 + (x - 140) * .5102; return peste("fgu2", `${DEF36}${axe52("I", "U")}<g data-k="em">${pct52(`M140 150 L300 ${y(300)}`, "#7ee0f5")}<circle cx="140" cy="150" r="12" fill="#fff"/>${etI(96, 162, "ℰ")}</g><g data-k="lin">${linF([[300, y(300)], [900, y(900)]], "#7ee0f5", 8)}${[[400, "1"], [800, "2"]].map(([x, i]) => `${pct52(`M${x} 650 V${y(x)} H140`)}<circle cx="${x}" cy="${y(x)}" r="10" fill="#fff"/>${etI(94, y(x) + 12, "U" + jos8(i))}${etI(x, 704, "I" + jos8(i))}`).join("")}${etI(930, 210, "r = (U₁ − U₂) / (I₂ − I₁)")}</g><g data-k="sc">${pct52(`M900 ${y(900)} L1120 650`, "#ff9a4d")}<circle cx="1120" cy="650" r="12" fill="#ff9a4d"/>${etI(1110, 704, "I" + jos8("sc"))}</g>`); };
+F["foto-grafic-p"] = () => { let p = [], e = []; for (let i = 0; i <= 100; i += 2) { const R = i / 10, x = 140 + R * 105; p.push([x, 650 - 480 * 4 * R / ((R + 1) * (R + 1))]); e.push([x, 650 - 480 * R / (R + 1)]); }
+  return peste("fgp2", `${DEF36}${axe52("R", "P, η")}<g data-k="p">${linF(p, "#ff9a4d", 8)}${etI(1160, 440, "P")}</g><g data-k="eta">${linF(e, "#7ee0f5", 7)}${etI(1160, 190, "η")}</g><g data-k="max">${pct52("M245 650 V170 H140")}<circle cx="245" cy="170" r="12" fill="#fff"/>${etI(245, 704, "R = r")}${et(430, 130, "η = 50 %")}</g>`); };
+F["foto-aparate"] = () => peste("fap2", `${[[250, 240, LB("2200 W", "2200 Вт", "2200 W")], [440, 318, LB("900 W", "900 Вт", "900 W")], [850, 176, LB("2400 W", "2400 Вт", "2400 W")], [1150, 200, LB("1800 W", "1800 Вт", "1800 W")]].map(([x, y, t]) => et(x, y, t)).join("")}`);
+F["foto-contor"] = () => peste("fco2", `<g data-k="d"><text x="716" y="262" text-anchor="middle" style="font:700 50px 'Courier New',monospace;fill:#18241c">${LB("1284,6", "1284,6", "1284.6")}</text><text x="806" y="284" text-anchor="middle" style="font:700 19px Inter,sans-serif;fill:#18241c">${LB("kW·h", "кВт·ч", "kW·h")}</text></g>`);
+F["foto-sigurante"] = () => peste("fsg2", `<g data-k="m"><path class="inel" d="M848 314 H 892 V 442 H 848 Z" style="stroke:#d2500f"/></g>`);
+F["foto-intreg"] = () => { const f = (d, c) => `<path d="${d}" fill="none" stroke="rgba(5,8,16,.55)" stroke-width="15" transform="translate(5 9)" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round"/><path d="${d}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2.5" transform="translate(0 -2.5)"/>`;
+  return peste("fin2", `${DEF36}<g data-k="fir">${f("M308 392 C 350 210 640 190 715 420", "#c22a22")}${f("M856 440 C 890 620 640 610 592 448", "#c22a22")}${f("M406 488 C 380 610 130 600 108 460", "#c22a22")}</g><g data-k="v">${f("M1074 440 C 1060 720 430 730 404 494", "#2a62b8")}${f("M1218 440 C 1370 60 640 40 590 438", "#2a62b8")}</g>
+  <g data-k="a"><path d="M817 378 L 836 326" stroke="#c81e14" stroke-width="4"/>${et(800, 368, "A")}</g><g data-k="nv"><path d="M1134 382 L 1160 332" stroke="#c81e14" stroke-width="4"/>${et(1104, 374, "V")}</g>
+  <g data-k="i">${sgL(400, 236, 520, 214, "#ff9a4d", 7)}${etI(450, 200, "I")}</g><g data-k="sursa">${etI(196, 336, "ℰ, r")}</g>${etI(498, 354, "R")}`); };
 /* ===== Desenele capitolului V „Electrocinetica” =====
    Curentul (sensul convențional) este roșu, electronii și câmpul sunt albaștri. */
 const rz5 = (x, y, w = 60, h = 22) => `<rect x="${x}" y="${y - h / 2}" width="${w}" height="${h}" rx="2" class="fl-w" style="stroke:var(--s1);stroke-width:3"/>`;
@@ -772,70 +792,6 @@ const batH5 = (x, y) => `<line class="st1" x1="${x}" y1="${y - 24}" x2="${x}" y2
 const ap5 = (x, y, l) => `<circle cx="${x}" cy="${y}" r="17" class="fl-w" style="stroke:var(--s1);stroke-width:3"/><text class="tx" x="${x}" y="${y + 6}" text-anchor="middle" style="font-weight:800">${l}</text>`;
 const fir5 = (pts) => `<polyline class="st1" style="stroke-width:2.5" points="${pts}"/>`;
 const el5 = (x, y) => `<circle cx="${x}" cy="${y}" r="8" fill="#2f6fd6"/><text class="tx" x="${x}" y="${y + 5}" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:900">−</text>`;
-
-/* 5.2 Rezistența conductorului: l, S, ρ */
-F.rezFir = () => `<svg viewBox="0 0 720 250" class="ilus" role="img" aria-label="Un fir cu lungimea l, aria secțiunii S, din substanța cu rezistivitatea ρ">
-  <g data-k="rho"><rect x="120" y="100" width="440" height="50" rx="25" class="fl-w"/><text class="tx it" x="340" y="133" text-anchor="middle">ρ</text></g>
-  <g data-k="s"><ellipse cx="560" cy="125" rx="12" ry="25" class="fl-w" style="stroke-width:2.5"/><line class="st2" x1="574" y1="125" x2="606" y2="125"/><text class="tx it" x="614" y="132">S</text></g>
-  <g data-k="l"><line class="st1" style="stroke-width:1.5" x1="120" y1="185" x2="560" y2="185"/><line class="st1" style="stroke-width:1.5" x1="120" y1="176" x2="120" y2="194"/><line class="st1" style="stroke-width:1.5" x1="560" y1="176" x2="560" y2="194"/><text class="tx it" x="340" y="214" text-anchor="middle">l</text></g>
-  <text class="tx" x="340" y="60" text-anchor="middle">R = ρ · l / S</text></svg>`;
-
-/* 5.2 Graficul I(U) pentru doi conductori */
-F.graficIU = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Graficele intensității în funcție de tensiune pentru doi conductori: dreapta mai înclinată corespunde rezistenței mai mici">${def("gi")}
-  <line class="st1" style="stroke-width:2" x1="80" y1="250" x2="650" y2="250" marker-end="url(#gik)"/><line class="st1" style="stroke-width:2" x1="80" y1="250" x2="80" y2="30" marker-end="url(#gik)"/>
-  <text class="tx" x="640" y="276">U, V</text><text class="tx" x="94" y="38">I, A</text>
-  <g data-k="r1"><line class="st5" x1="80" y1="250" x2="420" y2="60"/><text class="tx it" x="432" y="60">${si("R", "1")}</text></g>
-  <g data-k="r2"><line class="st4" x1="80" y1="250" x2="620" y2="170"/><text class="tx it" x="630" y="168">${si("R", "2", "c4")}</text></g>
-  <g data-k="pt"><line class="st2 dash" x1="300" y1="127" x2="300" y2="250"/><line class="st2 dash" x1="300" y1="127" x2="80" y2="127"/><circle cx="300" cy="127" r="6" class="fl-k"/><text class="tx it" x="300" y="276" text-anchor="middle">U</text><text class="tx it" x="62" y="134" text-anchor="end">I</text></g></svg>`;
-
-/* 5.2 Gruparea rezistoarelor */
-F.grupariR = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Rezistoare grupate în serie și în paralel">${def("gr")}
-  <text class="tx sm" x="30" y="30">a)</text><text class="tx sm" x="390" y="30">b)</text>
-  <g data-k="s">${fir5("30,110 70,110")}${rz5(70, 110)}${fir5("130,110 150,110")}${rz5(150, 110)}${fir5("210,110 230,110")}${rz5(230, 110)}${fir5("290,110 330,110")}
-    <text class="tx it" x="100" y="90" text-anchor="middle">${si("R", "1", "")}</text><text class="tx it" x="180" y="90" text-anchor="middle">${si("R", "2", "")}</text><text class="tx it" x="260" y="90" text-anchor="middle">${si("R", "3", "")}</text>
-    ${fv("gr", "r", 36, 140, 86, 140)}<text class="tx it" x="100" y="147" style="fill:var(--c5)">I</text>
-    <text class="tx sm" x="190" y="200" text-anchor="middle">aceeași intensitate I</text><text class="tx sm" x="190" y="228" text-anchor="middle">U = U₁ + U₂ + U₃</text><text class="tx sm" x="190" y="256" text-anchor="middle">Rₛ = R₁ + R₂ + R₃</text></g>
-  <g data-k="p">${fir5("390,120 420,120")}${fir5("420,70 420,170")}${fir5("660,70 660,170")}${fir5("660,120 690,120")}
-    ${fir5("420,70 510,70")}${rz5(510, 70)}${fir5("570,70 660,70")}${fir5("420,120 510,120")}${rz5(510, 120)}${fir5("570,120 660,120")}${fir5("420,170 510,170")}${rz5(510, 170)}${fir5("570,170 660,170")}
-    <circle cx="420" cy="120" r="5" class="fl-k"/><circle cx="660" cy="120" r="5" class="fl-k"/>
-    <text class="tx it" x="584" y="54">${si("R", "1", "")}</text><text class="tx it" x="584" y="104">${si("R", "2", "")}</text><text class="tx it" x="584" y="154">${si("R", "3", "")}</text>
-    <text class="tx sm" x="540" y="214" text-anchor="middle">aceeași tensiune U</text><text class="tx sm" x="540" y="242" text-anchor="middle">I = I₁ + I₂ + I₃</text><text class="tx sm" x="540" y="270" text-anchor="middle">1/Rₚ = 1/R₁ + 1/R₂ + 1/R₃</text></g></svg>`;
-
-/* 5.2 Circuitul întreg: sursa cu ℰ și r, rezistorul R, voltmetrul și ampermetrul */
-F.circuitIntreg = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Circuitul întreg: sursa cu tensiunea electromotoare și rezistența interioară, rezistorul exterior, voltmetrul și ampermetrul">${def("ci")}
-  <g data-k="sursa"><rect x="280" y="196" width="140" height="68" rx="10" class="st2 dash"/>${fir5("120,230 320,230")}${batH5(320, 230)}${fir5("336,230 360,230")}${rz5(360, 230, 40, 20)}${fir5("400,230 560,230")}
-    <text class="tx it" x="328" y="288" text-anchor="middle">ℰ</text><text class="tx it" x="380" y="288" text-anchor="middle">r</text><text class="tx sm" x="306" y="214">+</text><text class="tx sm" x="344" y="214">−</text></g>
-  <g data-k="r">${fir5("120,230 120,70 290,70")}${rz5(290, 70, 100)}${fir5("390,70 560,70 560,133")}${fir5("560,167 560,230")}<text class="tx it" x="340" y="46" text-anchor="middle">R</text></g>
-  <g data-k="v">${fir5("250,70 250,130 323,130")}${fir5("357,130 430,130 430,70")}${ap5(340, 130, "V")}<circle cx="250" cy="70" r="4" class="fl-k"/><circle cx="430" cy="70" r="4" class="fl-k"/><text class="tx sm" x="452" y="135">U = IR</text></g>
-  <g data-k="a">${ap5(560, 150, "A")}</g>
-  <g data-k="i">${fv("ci", "r", 250, 230, 180, 230)}${fv("ci", "r", 120, 190, 120, 120)}${fv("ci", "r", 150, 70, 215, 70)}<text class="tx it" x="182" y="216" style="fill:var(--c5)">I</text></g>
-  <text class="tx sm" x="470" y="262">u = Ir</text>
-  <g data-k="f"><text class="tx" x="220" y="185" text-anchor="middle">I = ℰ / (R + r)</text></g></svg>`;
-
-/* 5.2 și lucrarea 1: graficul U(I) pentru o sursă */
-F.graficUIs = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Tensiunea la bornele sursei scade liniar cu intensitatea curentului: dreapta taie axa U în ℰ și axa I în intensitatea de scurtcircuit">${def("gu")}
-  <line class="st1" style="stroke-width:2" x1="80" y1="250" x2="660" y2="250" marker-end="url(#guk)"/><line class="st1" style="stroke-width:2" x1="80" y1="250" x2="80" y2="30" marker-end="url(#guk)"/>
-  <text class="tx" x="650" y="276">I, A</text><text class="tx" x="94" y="38">U, V</text>
-  <g data-k="em"><line class="st5 dash" x1="80" y1="70" x2="160" y2="100"/><circle cx="80" cy="70" r="6" class="fl-k"/><text class="tx it" x="64" y="77" text-anchor="end">ℰ</text></g>
-  <g data-k="lin"><line class="st5" x1="160" y1="100" x2="480" y2="220"/>
-    <line class="st2 dash" x1="200" y1="115" x2="200" y2="250"/><line class="st2 dash" x1="200" y1="115" x2="80" y2="115"/><circle cx="200" cy="115" r="5" class="fl-k"/>
-    <line class="st2 dash" x1="400" y1="190" x2="400" y2="250"/><line class="st2 dash" x1="400" y1="190" x2="80" y2="190"/><circle cx="400" cy="190" r="5" class="fl-k"/>
-    <text class="tx it" x="64" y="122" text-anchor="end">${si("U", "1", "")}</text><text class="tx it" x="64" y="197" text-anchor="end">${si("U", "2", "")}</text>
-    <text class="tx it" x="196" y="276" text-anchor="middle">${si("I", "1", "")}</text><text class="tx it" x="396" y="276" text-anchor="middle">${si("I", "2", "")}</text>
-    <text class="tx sm" x="430" y="120">r = (U₁ − U₂) / (I₂ − I₁)</text></g>
-  <g data-k="sc"><line class="st5 dash" x1="480" y1="220" x2="560" y2="250"/><circle cx="560" cy="250" r="6" class="fl-k"/><text class="tx it" x="560" y="284" text-anchor="middle">${si("I", "sc", "")}</text></g></svg>`;
-
-/* 5.2 Puterea în circuitul exterior și randamentul în funcție de R */
-F.graficP = () => {
-  let p = "", e = "";
-  for (let i = 0; i <= 96; i++) { const R = i / 10, x = 80 + R * 60, yP = 250 - 180 * 4 * R / ((R + 1) * (R + 1)), yE = 250 - 180 * R / (R + 1); p += `${i ? " L" : "M"}${x.toFixed(1)} ${yP.toFixed(1)}`; e += `${i ? " L" : "M"}${x.toFixed(1)} ${yE.toFixed(1)}`; }
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Puterea din circuitul exterior este maximă când rezistența exterioară este egală cu rezistența interioară; randamentul crește cu rezistența exterioară">${def("gp")}
-  <line class="st1" style="stroke-width:2" x1="80" y1="250" x2="680" y2="250" marker-end="url(#gpk)"/><line class="st1" style="stroke-width:2" x1="80" y1="250" x2="80" y2="30" marker-end="url(#gpk)"/>
-  <text class="tx it" x="684" y="276" text-anchor="end">R</text><text class="tx" x="94" y="38">P, η</text>
-  <g data-k="p"><path class="st5" style="fill:none" d="${p}"/><text class="tx it" x="640" y="196" style="fill:var(--c5)">P</text></g>
-  <g data-k="eta"><path class="st4" style="fill:none" d="${e}"/><text class="tx it" x="640" y="80" style="fill:var(--c4)">η</text></g>
-  <g data-k="max"><line class="st2 dash" x1="140" y1="70" x2="140" y2="250"/><line class="st2 dash" x1="140" y1="70" x2="80" y2="70"/><circle cx="140" cy="70" r="6" class="fl-k"/><text class="tx it" x="140" y="276" text-anchor="middle">r</text><text class="tx it" x="64" y="77" text-anchor="end">${si("P", "max", "")}</text><text class="tx sm" x="160" y="62">η = 50 %</text></g></svg>`;
-};
 
 /* 5.3 Multimetrul digital și legarea lui în circuit */
 F.multimetru11 = () => `<svg viewBox="0 0 640 420" class="ilus" role="img" aria-label="Multimetrul digital: ecranul, comutatorul și bornele; ampermetrul se leagă în serie, iar voltmetrul în paralel">${def("mm")}

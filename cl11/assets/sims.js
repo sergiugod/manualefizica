@@ -196,7 +196,7 @@ function incheiere(zona, st, rezHtml, extra) {
 const FOTO = {
   fond41: "img/t41-fond.webp",
   masa41: "img/t41-masa.webp", sferaS: "img/s-sfera-suport.webp", sferaM: "img/s-sfera-metal.webp", placaS: "img/s-placa-sticla.webp", tubS: "img/s-tub-stins.webp", tubA: "img/s-tub-aprins.webp",
-  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", pamantS: "img/s-pamant.webp",
+  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", rezistor: "img/s-rezistor.webp", pamantS: "img/s-pamant.webp",
   placaSus: "img/s-placa-sus.webp", placaJos: "img/s-placa-jos.webp"
 };
 const _foto = {};
@@ -1890,83 +1890,92 @@ S.curent = (el) => {
 };
 
 /* ---------- 5.2 Legea lui Ohm și rezistența firului ---------- */
+/* 5.2: fir cu contur, rezistor din fotografie, afișaj digital, graficul pe fundal închis */
+function fir52(x, pts, col = "#d5dbe6", w = 4) { fire(x, pts, "rgba(5,14,40,.7)", w + 4); fire(x, pts, col, w); }
+function rez52(x, X, Y, w, et, h = w * .42) { const im = foto("rezistor"); if (im) x.drawImage(im, X, Y - h / 2, w, h); else cutieR(x, X, Y - h / 2, w, h, 6, "#d9c9a3"); if (et) textF(x, et, X + w / 2, Y - h / 2 - 7, "#fff", "center", "italic 700 17px 'Times New Roman', serif"); }
+function lcd52(x, X, Y, w, h, s, col = "#0f2415") { cutieR(x, X, Y, w, h, 5, "#b9cfae", "#1b1f27"); text(x, TR(s), X + w - 7, Y + h / 2 + 6, col, "right", "800 16px 'Courier New', monospace"); }
+function axe52(x, GX, GY, GW, GH, nx, ny, a, b, mx, my, ly = null) {
+  cutieR(x, GX - 40, GY - GH - 28, GW + 62, GH + 56, 12, "rgba(6,16,44,.72)", "rgba(255,255,255,.22)");
+  for (let k = 0; k <= nx; k++) { linie(x, GX + k / nx * GW, GY, GX + k / nx * GW, GY - GH, "rgba(255,255,255,.14)", 1); textF(x, fmt(k * mx / nx, 1), GX + k / nx * GW, GY + 15, "#d6e2f7", "center", "700 11px Inter, sans-serif"); }
+  for (let k = 0; k <= ny; k++) { linie(x, GX, GY - k / ny * GH, GX + GW, GY - k / ny * GH, "rgba(255,255,255,.14)", 1); if (k && my) textF(x, fmt(k * my / ny, 1), GX - 6, GY - k / ny * GH + 4, "#d6e2f7", "right", "700 11px Inter, sans-serif"); }
+  linie(x, GX, GY, GX + GW + 6, GY, "#fff", 2); linie(x, GX, GY, GX, GY - GH - 6, "#fff", 2); textF(x, a, GX + GW + 14, GY - 8, "#fff", "right", "800 12px Inter, sans-serif"); if (b) textF(x, b, GX + 7, GY - GH - 12, "#fff", "left", "800 12px Inter, sans-serif");
+}
+
 S.ohm = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: legea lui Ohm și rezistența unui fir");
+  const box = cutie(el, "Simulare: legea lui Ohm și rezistența unui fir");
   indemn(box, "Alege substanța firului, lungimea, aria secțiunii și tensiunea. Rezistența nu se schimbă când schimbi tensiunea: crește doar curentul.");
-  const P = panza(box, 640, 260, "Un fir conectat la o sursă reglabilă și graficul intensității în funcție de tensiune");
-  const r = afisaj(box, [["r", "Rezistența R = ρl/S"], ["i", "Intensitatea I = U/R"]]);
-  const MAT = [["nicrom", 1.1e-6], ["nichelină", 4.2e-7], ["fier", 1.0e-7], ["aluminiu", 2.8e-8], ["cupru", 1.7e-8]];
+  const P = panza(box, 640, 340, "Un fir conectat la o sursă reglabilă și graficul intensității în funcție de tensiune");
+  const r = afisaj(box, [["r", "Rezistența R = ρl/S"], ["i", "Intensitatea I = U/R"], ["p", "Puterea P = IU"]]);
+  const MAT = [["nicrom", 1.1e-6, ["#e8eaee", "#8d929c", "#4b4f58"]], ["nichelină", 4.2e-7, ["#f1ead6", "#a79f86", "#5b5542"]], ["fier", 1.0e-7, ["#d9dce2", "#747a86", "#33363e"]], ["aluminiu", 2.8e-8, ["#ffffff", "#c3c9d4", "#7d8490"]], ["cupru", 1.7e-8, ["#ffd0ac", "#c9713c", "#6a3215"]]];
   const ctl = controale(box, `<label>Substanța <select data-k="m">${MAT.map(([n, v], i) => `<option value="${i}">${n} (ρ = ${sci(v)} Ω·m)</option>`).join("")}</select></label>${rng("l", "l, m", 1, 10, 1, 4)}${rng("s", "S, mm²", 0.1, 1, 0.1, 0.5)}${rng("u", "U, V", 0, 12, 0.5, 6)}`);
   const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  let faza = 0;
+  let faza = 0, cald = 0;
   return bucla(P.c, (dt) => {
-    const rho = MAT[+g("m").value][1], l = +g("l").value, S2 = +g("s").value * 1e-6, U = +g("u").value, R = rho * l / S2, I = U / R, x = P.x;
+    const M = MAT[+g("m").value], rho = M[1], l = +g("l").value, S2 = +g("s").value * 1e-6, U = +g("u").value, R = rho * l / S2, I = U / R, Pw = I * U, x = P.x;
     ctl.querySelector('[data-v="l"]').textContent = l; ctl.querySelector('[data-v="s"]').textContent = fmt(+g("s").value, 1); ctl.querySelector('[data-v="u"]').textContent = fmt(U, 1);
-    faza += Math.min(I, 5) * 40 * dt;
-    x.clearRect(0, 0, 640, 260);
-    // firul: lungimea desenată crește cu l, grosimea cu aria
-    const L = 60 + 22 * l, th = 4 + 10 * Math.sqrt(+g("s").value), X0 = 40, X1 = X0 + L;
-    fire(x, [[X0, 130], [X0, 60], [X1, 60], [X1, 130]], C.ink, 2);
-    x.save(); x.strokeStyle = ["#c084fc", "#9ca3af", "#94a3b8", "#cbd5e1", "#f59e0b"][+g("m").value]; x.lineWidth = th; x.lineCap = "round"; x.beginPath(); x.moveTo(X0 + 10, 130); x.lineTo(X1 - 10, 130); x.stroke(); x.restore();
-    fire(x, [[X0, 130], [X0 + 10, 130]], C.ink, 2); fire(x, [[X1 - 10, 130], [X1, 130]], C.ink, 2);
-    batC(x, X0 + L / 2 - 6, 60, C);
-    if (U > 0) curgere(x, [[X0 + L / 2 - 30, 60], [X0, 60], [X0, 130], [X1, 130], [X1, 60], [X0 + L / 2 + 20, 60]], faza, C.acc);
-    text(x, "l = " + l + " m", X0 + L / 2, 165, C.muted, "center", "700 13px Inter, sans-serif"); text(x, "U = " + fmt(U, 1) + " V", X0 + L / 2, 34, C.muted, "center", "700 13px Inter, sans-serif");
+    faza += Math.min(I, 6) * 34 * dt; cald += (Math.max(0, Math.min(1, (Pw / l - 40) / 90)) - cald) * (1 - Math.exp(-dt * 4));
+    const bg = foto("fond41"); if (bg) x.drawImage(bg, 0, 0, 640, 340); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 340); }
+    // firul între doi suporți izolatori: lungimea desenată crește cu l, grosimea cu aria secțiunii
+    const Lp = 70 + 19 * l, th = 5 + 12 * Math.sqrt(+g("s").value), xm = 158, X0 = xm - Lp / 2, X1 = xm + Lp / 2, Y = 78;
+    fir52(x, [[96, 262], [96, 296], [12, 296], [12, Y], [X0, Y]], "#e0574a"); fir52(x, [[222, 262], [222, 296], [304, 296], [304, Y], [X1, Y]], "#5b93e6");
+    [X0, X1].forEach((a) => { const gg = x.createLinearGradient(a - 9, 0, a + 9, 0); gg.addColorStop(0, "#6f8299"); gg.addColorStop(.4, "#e8f2fb"); gg.addColorStop(1, "#54667c"); cutieR(x, a - 9, Y + 4, 18, 40, 4, gg); disc(x, a, Y, 9, "#c9ced8"); disc(x, a, Y, 5, "#767d8a"); });
+    if (cald > .02) { x.save(); x.shadowColor = `rgba(255,${90 + 90 * cald | 0},40,${cald})`; x.shadowBlur = 26 * cald; x.fillStyle = `rgba(255,110,40,${cald * .6})`; x.fillRect(X0 + 6, Y - th / 2, Lp - 12, th); x.restore(); }
+    const mg = x.createLinearGradient(0, Y - th / 2, 0, Y + th / 2); M[2].forEach((c, i) => mg.addColorStop([.15, .5, 1][i], c)); x.fillStyle = mg; x.fillRect(X0 + 4, Y - th / 2, Lp - 8, th);
+    if (cald > .02) { const hg = x.createLinearGradient(0, Y - th / 2, 0, Y + th / 2); hg.addColorStop(0, `rgba(255,90,30,${cald * .85})`); hg.addColorStop(.45, `rgba(255,${150 + 90 * cald | 0},${60 + 100 * cald | 0},${cald * .95})`); hg.addColorStop(1, `rgba(200,40,10,${cald * .85})`); x.fillStyle = hg; x.fillRect(X0 + 4, Y - th / 2, Lp - 8, th); }
+    if (U > 0) curgere(x, [[96, 296], [12, 296], [12, Y], [X0, Y], [X1, Y], [304, Y], [304, 296], [222, 296]], faza, "#ffd166", 26, 3);
+    sageataF(x, xm, 34, X0 + 6, 34, "#7ee0f5", 2.5); sageataF(x, xm, 34, X1 - 6, 34, "#7ee0f5", 2.5); textF(x, "l = " + l + " m", xm, 24, "#7ee0f5", "center", "800 14px Inter, sans-serif");
+    if (Pw / l > 300) textF(x, "în realitate un astfel de fir s-ar topi", xm, 146, "#ffb1a6", "center", "800 13px Inter, sans-serif");
+    // sursa reglabilă
+    cutieR(x, 48, 164, 222, 104, 12, "#2b303b", "#626a79"); lcd52(x, 62, 178, 92, 34, fmt(U, 1) + " V"); lcd52(x, 164, 178, 92, 34, (I >= 100 ? fmt(I, 0) : fmt(I, 2)) + " A", I > 20 ? "#a3150c" : "#0f2415");
+    disc(x, 96, 244, 11, "#d8322f"); disc(x, 96, 244, 5, "#6d0c12"); disc(x, 222, 244, 11, "#2f6fd0"); disc(x, 222, 244, 5, "#0c2a63"); textF(x, "+", 122, 251, "#ff9b8f", "center", "900 18px Inter, sans-serif"); textF(x, "−", 196, 251, "#8fc2ff", "center", "900 18px Inter, sans-serif");
     // graficul I(U)
-    const GX = 330, GY = 230, GW = 280, GH = 190, Im = 5;
-    linie(x, GX, GY, GX + GW + 10, GY, C.ink, 1.5); linie(x, GX, GY, GX, GY - GH - 10, C.ink, 1.5);
-    text(x, "U, V", GX + GW + 8, GY + 18, C.ink, "right", "700 12px Inter, sans-serif"); text(x, "I, A", GX + 6, GY - GH - 12, C.ink, "left", "700 12px Inter, sans-serif");
-    for (let k = 0; k <= 12; k += 3) text(x, String(k), GX + k / 12 * GW, GY + 16, C.muted, "center", "600 11px Inter, sans-serif");
-    for (let k = 1; k <= 5; k++) text(x, String(k), GX - 6, GY - k / Im * GH + 4, C.muted, "right", "600 11px Inter, sans-serif");
-    const Uc = Math.min(12, Im * R);
-    linie(x, GX, GY, GX + Uc / 12 * GW, GY - Math.min(Im, 12 / R) / Im * GH, C.acc, 2.5);
-    if (I <= Im) { disc(x, GX + U / 12 * GW, GY - I / Im * GH, 6, C.ink); linie(x, GX + U / 12 * GW, GY - I / Im * GH, GX + U / 12 * GW, GY, C.line, 1, true); }
-    else text(x, TR("curentul iese din grafic"), GX + GW / 2, GY - GH + 10, C.bad, "center", "700 12px Inter, sans-serif");
-    r.r.textContent = (R < 0.1 ? sci(R, 2) : fmt(R, 2)) + OHM; r.i.textContent = (I > 1e3 ? sci(I, 2) : fmt(I, 3)) + " A" + (I > 20 ? " · " + TR("aproape de scurtcircuit") : "");
+    const GX = 368, GY = 296, GW = 240, GH = 236, Im = 5; axe52(x, GX, GY, GW, GH, 4, 5, "U, V", "I, A", 12, 5);
+    const Uc = Math.min(12, Im * R); linieF(x, GX, GY, GX + Uc / 12 * GW, GY - Math.min(Im, 12 / R) / Im * GH, "#7ee0f5", 4);
+    if (I <= Im) { const px = GX + U / 12 * GW, py = GY - I / Im * GH; linie(x, px, py, px, GY, "#ffd166", 2, true); linie(x, px, py, GX, py, "#ffd166", 2, true); disc(x, px, py, 7, "#ff9a4d"); disc(x, px, py, 3, "#fff"); }
+    else textF(x, "curentul iese din grafic", GX + GW / 2 + 8, GY - 26, "#ffb1a6", "center", "800 13px Inter, sans-serif");
+    r.r.textContent = (R < 0.1 ? sci(R, 2) : fmt(R, 2)) + OHM; r.i.textContent = (I > 1e3 ? sci(I, 2) : fmt(I, 2)) + " A"; r.p.textContent = I > 20 ? TR("aproape de scurtcircuit") : fmt(Pw, 1) + " W";
   });
 };
 
 /* ---------- 5.2 Gruparea rezistoarelor ---------- */
 S.grupareR = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: gruparea rezistoarelor în serie și în paralel");
+  const box = cutie(el, "Simulare: gruparea rezistoarelor în serie și în paralel");
   indemn(box, "Alege rezistențele, tensiunea și modul de grupare. Punctele arată cât de repede circulă sarcina în fiecare ramură.");
-  const P = panza(box, 640, 250, "Două rezistoare legate în serie sau în paralel la o sursă");
+  const P = panza(box, 640, 320, "Două rezistoare legate în serie sau în paralel la o sursă");
   const r = afisaj(box, [["e", "Rezistența echivalentă"], ["i", "Curenții I₁ și I₂"], ["u", "Tensiunile U₁ și U₂"]]);
   const ctl = controale(box, `${rng("a", "R₁, Ω", 1, 20, 1, 4)}${rng("b", "R₂, Ω", 1, 20, 1, 12)}${rng("u", "U, V", 2, 24, 2, 12)}<label>Gruparea <select data-k="m"><option value="s">în serie</option><option value="p">în paralel</option></select></label>`);
   const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
   let f1 = 0, f2 = 0;
   return bucla(P.c, (dt) => {
-    const R1 = +g("a").value, R2 = +g("b").value, U = +g("u").value, par = g("m").value === "p", x = P.x;
+    const R1 = +g("a").value, R2 = +g("b").value, U = +g("u").value, par = g("m").value === "p", x = P.x, OR = "#ffb35c", CY = "#7ee0f5";
     ["a", "b", "u"].forEach((k) => (ctl.querySelector(`[data-v="${k}"]`).textContent = g(k).value));
-    const Re = par ? R1 * R2 / (R1 + R2) : R1 + R2, I = U / Re, I1 = par ? U / R1 : I, I2 = par ? U / R2 : I;
-    f1 += I1 * 30 * dt; f2 += I2 * 30 * dt;
-    x.clearRect(0, 0, 640, 250);
-    batC(x, 54, 125, C); text(x, "U = " + U + " V", 60, 170, C.muted, "center", "700 13px Inter, sans-serif");
+    const Re = par ? R1 * R2 / (R1 + R2) : R1 + R2, I = U / Re, I1 = par ? U / R1 : I, I2 = par ? U / R2 : I, v = (i) => 90 * i / (i + 4);
+    f1 += v(I1) * dt; f2 += v(I2) * dt;
+    const bg = foto("fond41"); if (bg) x.drawImage(bg, 0, 0, 640, 320); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 320); }
+    const et = (s, a, b, c = "#fff") => textF(x, s, a, b, c, "center", "800 14px Inter, sans-serif");
     if (!par) {
-      fire(x, [[54, 107], [54, 50], [600, 50], [600, 210], [66, 210], [66, 125]], C.ink, 2);
-      rzC(x, 200, 50, 90, C, "R₁"); rzC(x, 390, 50, 90, C, "R₂");
-      curgere(x, [[54, 107], [54, 50], [200, 50]], f1, C.acc); curgere(x, [[290, 50], [390, 50]], f1 - 4, C.acc); curgere(x, [[480, 50], [600, 50], [600, 210], [66, 210], [66, 136]], f1 - 8, C.acc);
-      text(x, TR("același curent I"), 340, 236, C.acc, "center", "700 13px Inter, sans-serif");
+      fir52(x, [[70, 118], [70, 70], [580, 70], [580, 262], [70, 262], [70, 204]]); curgere(x, [[70, 118], [70, 70], [580, 70], [580, 262], [70, 262], [70, 204]], f1, OR, 26, 3.4);
+      rez52(x, 170, 70, 120, "R₁ = " + R1 + " Ω"); rez52(x, 390, 70, 120, "R₂ = " + R2 + " Ω");
+      et("U₁ = " + fmt(I1 * R1, 1) + " V", 230, 122, "#ffd166"); et("U₂ = " + fmt(I2 * R2, 1) + " V", 450, 122, "#ffd166"); et("I = " + fmt(I, 2) + " A", 340, 246, OR);
+      // tensiunile împart lungimea barei
+      const w = 330, a = w * R1 / (R1 + R2); cutieR(x, 175, 156, a, 26, 4, "#d9803a"); cutieR(x, 175 + a, 156, w - a, 26, 4, "#2f86b8"); if (a > 34) et("U₁", 175 + a / 2, 174); if (w - a > 34) et("U₂", 175 + a + (w - a) / 2, 174); et("U = U₁ + U₂ = " + U + " V", 340, 206);
+      et("același curent I", 340, 296, OR);
     } else {
-      fire(x, [[54, 107], [54, 50], [200, 50]], C.ink, 2); fire(x, [[66, 136], [66, 210], [200, 210]], C.ink, 2);
-      fire(x, [[200, 50], [200, 210]], C.ink, 2); fire(x, [[520, 90], [520, 170]], C.ink, 2);
-      fire(x, [[200, 90], [320, 90]], C.ink, 2); fire(x, [[410, 90], [520, 90]], C.ink, 2); fire(x, [[200, 170], [320, 170]], C.ink, 2); fire(x, [[410, 170], [520, 170]], C.ink, 2);
-      fire(x, [[520, 130], [600, 130], [600, 230], [200, 230], [200, 210]], C.ink, 2);
-      rzC(x, 320, 90, 90, C, "R₁"); rzC(x, 320, 170, 90, C, "R₂");
-      disc(x, 200, 130, 4, C.ink); disc(x, 520, 130, 4, C.ink);
-      curgere(x, [[200, 90], [320, 90]], f1, C.acc); curgere(x, [[410, 90], [520, 90]], f1, C.acc);
-      curgere(x, [[200, 170], [320, 170]], f2, C.sky); curgere(x, [[410, 170], [520, 170]], f2, C.sky);
-      text(x, TR("aceeași tensiune U"), 365, 30, C.acc, "center", "700 13px Inter, sans-serif");
+      fir52(x, [[70, 118], [70, 52], [190, 52], [190, 206]]); fir52(x, [[190, 100], [500, 100]]); fir52(x, [[190, 206], [500, 206]]); fir52(x, [[500, 100], [500, 270], [70, 270], [70, 204]]);
+      curgere(x, [[70, 118], [70, 52], [190, 52], [190, 100]], (f1 + f2) / 2, "#ffd166", 26, 3.6); curgere(x, [[190, 100], [500, 100], [500, 206]], f1, OR, 26, 3.4); curgere(x, [[190, 100], [190, 206], [500, 206]], f2, CY, 26, 3.4); curgere(x, [[500, 206], [500, 270], [70, 270], [70, 204]], (f1 + f2) / 2, "#ffd166", 26, 3.6);
+      rez52(x, 285, 100, 120, "R₁ = " + R1 + " Ω"); rez52(x, 285, 206, 120, "R₂ = " + R2 + " Ω"); disc(x, 190, 100, 6, "#fff"); disc(x, 500, 206, 6, "#fff");
+      et("I₁ = " + fmt(I1, 2) + " A", 568, 106, OR); et("I₂ = " + fmt(I2, 2) + " A", 568, 212, CY); et("I = I₁ + I₂ = " + fmt(I, 2) + " A", 300, 298, "#ffd166"); et("aceeași tensiune U", 345, 34, "#fff");
     }
-    r.e.textContent = fmt(Re, 2) + OHM; r.i.textContent = fmt(I1, 2) + " A; " + fmt(I2, 2) + " A"; r.u.textContent = fmt(I1 * R1, 2) + " V; " + fmt(I2 * R2, 2) + " V";
+    baterie46(x, 70, 161, U + " V");
+    r.e.textContent = fmt(Re, 2) + OHM; r.i.textContent = fmt(I1, 2) + "; " + fmt(I2, 2) + " A"; r.u.textContent = fmt(I1 * R1, 1) + "; " + fmt(I2 * R2, 1) + " V";
   });
 };
 
 /* ---------- 5.2 Legea lui Ohm pentru circuitul întreg, puterea și randamentul ---------- */
 S.circuitIntreg = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: circuitul întreg, puterea și randamentul");
+  const box = cutie(el, "Simulare: circuitul întreg, puterea și randamentul");
   indemn(box, "Schimbă rezistența exterioară R. Urmărește cum scade tensiunea la borne când crește curentul și pentru ce valoare a lui R puterea din consumator este maximă.");
-  const P = panza(box, 640, 270, "Circuit cu sursă, rezistență interioară și consumator, alături de graficul puterii în funcție de rezistența exterioară");
+  const P = panza(box, 640, 340, "Circuit cu sursă, rezistență interioară și consumator, alături de graficul puterii în funcție de rezistența exterioară");
   const r = afisaj(box, [["i", "I = ℰ/(R + r)"], ["u", "U = IR; u = Ir"], ["p", "Puterea P = I²R"], ["e", "Randamentul η"]]);
   const ctl = controale(box, `${rng("e", "ℰ, V", 1.5, 12, 0.5, 6)}${rng("r", "r, Ω", 0.5, 4, 0.5, 1)}${rng("R", "R, Ω", 0, 20, 0.5, 4)}`);
   const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
@@ -1974,28 +1983,26 @@ S.circuitIntreg = (el) => {
   return bucla(P.c, (dt) => {
     const E = +g("e").value, ri = +g("r").value, R = +g("R").value, I = E / (R + ri), U = I * R, P2 = I * I * R, eta = R / (R + ri), x = P.x;
     ["e", "r", "R"].forEach((k) => (ctl.querySelector(`[data-v="${k}"]`).textContent = fmt(+g(k).value, 1)));
-    faza += Math.min(I, 8) * 22 * dt;
-    x.clearRect(0, 0, 640, 270);
-    // circuitul
-    fire(x, [[40, 220], [40, 60], [120, 60]], C.ink, 2); fire(x, [[210, 60], [280, 60], [280, 220], [190, 220]], C.ink, 2); fire(x, [[134, 220], [40, 220]], C.ink, 2);
-    if (R > 0) rzC(x, 120, 60, 90, C, "R"); else { fire(x, [[120, 60], [210, 60]], C.bad, 3); text(x, TR("scurtcircuit"), 165, 44, C.bad, "center", "800 13px Inter, sans-serif"); }
-    batC(x, 122, 220, C); rzC(x, 150, 220, 40, C, null, 14); text(x, "ℰ, r", 150, 252, C.muted, "center", "italic 700 14px 'Times New Roman', serif");
-    x.save(); x.setLineDash([4, 4]); x.strokeStyle = C.muted; x.strokeRect(108, 196, 92, 48); x.restore();
-    curgere(x, [[110, 220], [40, 220], [40, 60], [120, 60]], faza, C.acc); curgere(x, [[210, 60], [280, 60], [280, 220], [190, 220]], faza, C.acc);
-    // graficul P(R)
-    const GX = 340, GY = 240, GW = 270, GH = 190, Rm = 20, Pm = E * E / (4 * ri);
-    linie(x, GX, GY, GX + GW + 8, GY, C.ink, 1.5); linie(x, GX, GY, GX, GY - GH - 10, C.ink, 1.5);
-    text(x, "R, Ω", GX + GW + 6, GY + 18, C.ink, "right", "700 12px Inter, sans-serif"); text(x, "P", GX + 8, GY - GH - 8, C.acc, "left", "italic 700 14px 'Times New Roman', serif");
-    for (let k = 0; k <= 20; k += 5) text(x, String(k), GX + k / Rm * GW, GY + 16, C.muted, "center", "600 11px Inter, sans-serif");
-    x.save(); x.strokeStyle = C.acc; x.lineWidth = 2.5; x.beginPath();
-    for (let k = 0; k <= 200; k++) { const RR = k / 10, pp = E * E * RR / ((RR + ri) * (RR + ri)), X = GX + RR / Rm * GW, Y = GY - pp / Pm * GH * 0.9; k ? x.lineTo(X, Y) : x.moveTo(X, Y); }
-    x.stroke(); x.restore();
-    x.save(); x.strokeStyle = C.sky; x.lineWidth = 2; x.setLineDash([6, 4]); x.beginPath();
-    for (let k = 0; k <= 200; k++) { const RR = k / 10, X = GX + RR / Rm * GW, Y = GY - RR / (RR + ri) * GH * 0.9; k ? x.lineTo(X, Y) : x.moveTo(X, Y); }
-    x.stroke(); x.restore(); text(x, "η", GX + GW - 4, GY - GH * 0.9 + 14, C.sky, "right", "italic 700 14px 'Times New Roman', serif");
-    const Xm = GX + ri / Rm * GW; linie(x, Xm, GY, Xm, GY - GH * 0.9, C.line, 1, true); text(x, "R = r", Xm, GY - GH * 0.9 - 8, C.muted, "center", "700 11px Inter, sans-serif");
-    disc(x, GX + R / Rm * GW, GY - P2 / Pm * GH * 0.9, 6, C.ink);
-    r.i.textContent = fmt(I, 2) + " A"; r.u.textContent = fmt(U, 2) + " V; " + fmt(I * ri, 2) + " V"; r.p.textContent = fmt(P2, 2) + " W" + (Math.abs(R - ri) < 0.01 ? " (max)" : ""); r.e.textContent = fmt(100 * eta, 1) + " %";
+    faza += 110 * I / (I + 3) * dt;
+    const bg = foto("fond41"); if (bg) x.drawImage(bg, 0, 0, 640, 340); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 340); }
+    // circuitul: sursa (ℰ și r) în chenar, consumatorul R sus, voltmetrul pe bornele sursei
+    const sc = R === 0; fir52(x, [[60, 170], [60, 52], [290, 52], [290, 300], [60, 300], [60, 262]], sc ? "#ff7a6b" : "#d5dbe6");
+    x.save(); x.setLineDash([7, 5]); x.strokeStyle = "rgba(255,255,255,.6)"; x.lineWidth = 2; x.beginPath(); if (x.roundRect) x.roundRect(16, 118, 196, 200, 12); else x.rect(16, 118, 196, 200); x.stroke(); x.restore();
+    curgere(x, [[60, 170], [60, 52], [290, 52], [290, 300], [60, 300], [60, 262]], faza, "#ffd166", 26, 3.4);
+    if (sc) textF(x, "scurtcircuit", 175, 36, "#ffb1a6", "center", "800 15px Inter, sans-serif"); else rez52(x, 122, 52, 106, "R = " + fmt(R, 1) + " Ω");
+    baterie46(x, 60, 216, "ℰ"); rez52(x, 112, 300, 72, "r = " + fmt(ri, 1) + " Ω");
+    textF(x, "ℰ = " + fmt(E, 1) + " V", 148, 222, "#fff", "center", "800 14px Inter, sans-serif");
+    fir52(x, [[60, 100], [100, 100]], "#5b93e6", 3); fir52(x, [[206, 100], [290, 100]], "#5b93e6", 3); cutieR(x, 98, 82, 110, 36, 6, "#2b303b", "#626a79"); lcd52(x, 103, 87, 100, 26, fmt(U, 2) + " V");
+    // ampermetrul
+    disc(x, 290, 200, 19, "#23262e"); disc(x, 290, 200, 16, "#f6f1e2"); text(x, "A", 290, 206, "#1a1a1a", "center", "900 16px Inter, sans-serif"); textF(x, fmt(I, 2) + " A", 266, 250, "#ffd166", "right", "800 14px Inter, sans-serif");
+    // graficele P(R) și η(R)
+    const GX = 364, GY = 296, GW = 246, GH = 220, Rm = 20, Pm = E * E / (4 * ri), H = GH * .92; axe52(x, GX, GY, GW, GH, 4, 4, "R, Ω", null, 20, 0);
+    const cb = (f, c, w) => { x.strokeStyle = c; x.lineWidth = w; x.lineJoin = "round"; x.beginPath(); for (let k = 0; k <= 200; k++) { const RR = k / 10, X = GX + RR / Rm * GW, Y = GY - f(RR) * H; k ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.stroke(); };
+    const fp = (q) => 4 * ri * q / ((q + ri) * (q + ri)), fe = (q) => q / (q + ri); cb(fe, "#7ee0f5", 3); cb(fp, "#ff9a4d", 4);
+    const Xm = GX + ri / Rm * GW; linie(x, Xm, GY, Xm, GY - H, "rgba(255,255,255,.6)", 1.5, true); textF(x, "R = r", Xm + 4, GY - H - 9, "#fff", "left", "800 12px Inter, sans-serif");
+    textF(x, "P", GX + GW - 4, GY - fp(20) * H - 10, "#ff9a4d", "right", "italic 700 18px 'Times New Roman', serif"); textF(x, "η", GX + GW - 4, GY - fe(20) * H - 8, "#7ee0f5", "right", "italic 700 18px 'Times New Roman', serif");
+    const px = GX + R / Rm * GW; disc(x, px, GY - fe(R) * H, 6, "#7ee0f5"); disc(x, px, GY - fp(R) * H, 8, "#ff9a4d"); disc(x, px, GY - fp(R) * H, 3.5, "#fff");
+    r.i.textContent = fmt(I, 2) + " A"; r.u.textContent = fmt(U, 2) + "; " + fmt(I * ri, 2) + " V"; r.p.textContent = fmt(P2, 2) + " W"; r.e.textContent = fmt(100 * eta, 1) + " %";
   });
 };
 

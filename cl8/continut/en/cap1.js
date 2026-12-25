@@ -166,27 +166,41 @@ const hm = q("h", "<i>h</i><sub>max</sub>"), vm = q("v", '<span class="mi">𝓋<
 T["1-2"] = {
   intro: "Why does a pendulum stop by itself after a while, while the pendulum of a mechanical clock keeps going for days? The answer lies in the forces acting on the oscillator and in its energy.",
   invata: [
-    { t: "fig", id: "liberefortate", cap: "Two kinds of oscillations: a pendulum left to itself and a swing pushed rhythmically.",
-      indemn: "Tap the numbers to see how the two oscillations differ.",
+    { t: "fig", id: "pendulLiber", foto: "img/t11-stativ.webp", alt: "A pendulum on a laboratory stand with the forces acting on the bob", cap: "Free oscillations: the pendulum is pulled aside only once and released. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 37.9, y: 66.7, t: "Free oscillations", d: "The pendulum was pulled aside only once and then left alone. From now on it oscillates by itself, without anyone pushing it.", k: ["lib"] },
-        { x: 28.7, y: 81.7, t: "Forces inside the system", d: "The weight of the bob and the tension of the thread act inside the pendulum–Earth system. They bring the bob back towards the equilibrium position.", k: ["fint"] },
-        { x: 73.5, y: 71.7, t: "Periodic external force", d: "Someone pushes the swing at equal time intervals. This force comes from outside the system and repeats periodically.", k: ["fext"] },
-        { x: 90, y: 56.7, t: "Forced oscillations", d: "As long as it is pushed rhythmically, the swing oscillates without stopping.", k: ["leagan"] }
+        { x: 69.9, y: 63.5, t: "Free oscillations", d: "The pendulum was pulled aside only once and then left alone. From now on it oscillates by itself, without anyone pushing it.", k: ["lib"] },
+        { x: 59.5, y: 79.4, t: "Forces inside the system", d: "The weight of the bob and the tension of the thread act inside the pendulum–Earth system. They bring the bob back towards the equilibrium position.", k: ["fint"] }
       ] },
     { t: "p", h: "Pull a pendulum out of its equilibrium position and let it go. It oscillates only because of the forces inside the system: the weight of the bob and the tension of the thread. Nobody pushes it from outside any more." },
+    { t: "fig", id: "foto-impins", foto: "img/t12-impins.webp", alt: "An adult pushing a child on a swing", cap: "Forced oscillations: the swing is pushed rhythmically. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 29.4, y: 28.4, t: "Periodic external force F", d: "The adult pushes the swing at equal time intervals. The force acts only while the hands touch the swing. It comes from outside the system and repeats periodically.", k: ["fext"] },
+        { x: 58.8, y: 68.8, t: "Forced oscillations", d: "As long as it is pushed rhythmically, the swing oscillates without stopping, on both sides of the equilibrium position O.", k: ["leagan"] }
+      ] },
     { t: "def", titlu: "Free and forced oscillations", h: "<p><b>Free oscillations</b> take place only under the forces inside the system, without periodic external forces.</p><p><b>Forced oscillations</b> take place under an external force that changes periodically. Examples: a swing pushed rhythmically, the needle of a sewing machine, the membrane of a loudspeaker, the piston of an engine.</p>" },
+    { t: "fig", id: "foto-cusut", foto: "img/t12-cusut.webp", alt: "The needle of a sewing machine above blue fabric", cap: "The needle of a sewing machine performs forced oscillations. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 60.3, y: 46.3, t: "The needle", d: "It rises and falls with the same amplitude all the time, as long as the machine is running.", k: ["ac"] },
+        { x: 41.7, y: 7.9, t: "The mechanism of the machine", d: "The motor acts on the needle through the mechanism inside. This is the periodic external action.", k: ["mec"] },
+        { x: 75.1, y: 89.9, t: "The seam", d: "The fabric moves forward by the same distance after every oscillation, so the stitches are equal.", k: ["cus"] }
+      ] },
     { t: "stop", q: "A parent pushes the child's swing every time it comes back towards them. What kind of oscillations does the swing make?",
       opt: ["Free", "Forced", "They are not oscillations"], c: 1,
       ex: "The parent's force comes from outside the system and repeats at equal time intervals. The oscillations are forced.",
       indiciu: "Ask yourself whether a force from outside, which repeats, acts on the swing." },
     { t: "exp", titlu: "Try it at home", h: "Drop a basketball and a ping-pong ball from the same height. Which one stops sooner? What would you have to do so that the ping-pong ball always bounces to the same height? Try tapping it lightly with your palm or a paddle at every bounce: that is a periodic external force." },
-    { t: "p", h: `In reality, <span class="gl" data-d="Forces that oppose motion: air resistance, friction at the point of suspension.">resistive forces</span> also act on the pendulum. Because of them, the amplitude of free oscillations decreases gradually until the motion stops. Such oscillations are called <b>damped oscillations</b>. If the resistance is small, the decrease in amplitude is hardly noticeable over a short time.` },
-    { t: "fig", id: "amortizat", cap: "Graph of the displacement of a real pendulum: damped oscillations.",
+    { t: "fig", id: "foto-mingi", foto: "img/t12-mingi.webp", alt: "Two hands holding a basketball and a ping-pong ball at the same height", cap: "The home experiment: the two balls are held at the same height. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 19.5, y: 17.3, t: "The amplitude decreases", d: "The dotted lines join the maxima. Each oscillation is a little smaller than the one before.", k: ["inv"] },
-        { x: 46.9, y: 18, t: "The period stays the same", d: `Although the amplitude decreases, the duration of one complete oscillation stays the same: here ${q("T")} = 2&nbsp;s.`, k: ["per"] },
-        { x: 83.4, y: 63, t: "The oscillations die out", d: "After a while the amplitude becomes so small that the pendulum seems to be at rest in the equilibrium position.", k: ["inv"] }
+        { x: 46.1, y: 62.2, t: "The same height h", d: "Release the balls at the same moment, without pushing them. Compare how high they rise after each bounce.", k: ["h"] },
+        { x: 35.5, y: 53.8, t: "The basketball", d: "It is heavy and elastic. Count how many times it bounces before it stops.", k: ["b"] },
+        { x: 69.9, y: 62.2, t: "The ping-pong ball", d: "It is very light. Then try tapping it lightly at every bounce so that it always rises to the same height.", k: ["p"] }
+      ] },
+    { t: "p", h: `In reality, <span class="gl" data-d="Forces that oppose motion: air resistance, friction at the point of suspension.">resistive forces</span> also act on the pendulum. Because of them, the amplitude of free oscillations decreases gradually until the motion stops. Such oscillations are called <b>damped oscillations</b>. If the resistance is small, the decrease in amplitude is hardly noticeable over a short time.` },
+    { t: "fig", id: "amortizat", foto: "img/t16-foaie.webp", alt: "Graph of damped oscillations on a notebook page", cap: "Graph of the displacement of a real pendulum: damped oscillations. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 24.6, y: 17.2, t: "The amplitude decreases", d: "The dotted lines join the maxima. Each oscillation is a little smaller than the one before.", k: ["inv"] },
+        { x: 47.6, y: 19.8, t: "The period stays the same", d: `Although the amplitude decreases, the duration of one complete oscillation stays the same: here ${q("T")} = 2&nbsp;s.`, k: ["per"] },
+        { x: 77.4, y: 63.5, t: "The oscillations die out", d: "After a while the amplitude becomes so small that the pendulum seems to be at rest in the equilibrium position.", k: ["inv"] }
       ] },
     { t: "ret", titlu: "Remember", h: "The free oscillations of a real oscillator die out gradually: they are damped. Forced oscillations last as long as the periodic external force acts." },
     { t: "p", h: `To pull the bob out of the equilibrium position, we lift it a little. In this way we give it <b>potential energy</b>. It depends on the mass of the bob and on its height above the equilibrium position.` },
@@ -197,14 +211,13 @@ T["1-2"] = {
     { t: "fbox", titlu: "for kinetic energy", f: `${q("Ec")} = ${fr(`${q("m")} · ${v2}`, "2")}`, q: ["Ec", "m", "v"],
       forme: { v: `${q("v")} = ${rad(fr(`2 · ${q("Ec")}`, q("m")))}`, m: `${q("m")} = ${fr(`2 · ${q("Ec")}`, v2)}` },
       nota: "Speed is squared: if the speed doubles, the kinetic energy becomes 4 times larger." },
-    { t: "fig", id: "energiePoz", cap: "The energy of the pendulum in different positions. The bars show how much of the energy is potential and how much is kinetic.",
-      indemn: "Tap the numbers and watch how the bars change.",
+    { t: "fig", id: "energiePoz", foto: "img/t11-stativ.webp", alt: "A pendulum in four positions and the bars of its energies", cap: "The energy of the pendulum in different positions. The bars show how much of the energy is potential and how much is kinetic. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 25, y: 48, t: "Extreme position A", d: `The bob stops for a moment: ${q("v")} = 0, so ${q("Ec")} = 0. The height is maximum, so all the energy is potential.`, k: ["A"] },
-        { x: 35.3, y: 61.4, t: "An intermediate position", d: "The bob is moving down. Part of the potential energy has already turned into kinetic energy.", k: ["M"] },
-        { x: 58.1, y: 72.5, t: "Equilibrium position O", d: `The height is zero, so ${q("Ep")} = 0. The speed is maximum, so all the energy is kinetic.`, k: ["O"] },
-        { x: 75, y: 48, t: "Extreme position B", d: "The bob has risen on the opposite side to the same height. The kinetic energy has turned back into potential energy.", k: ["B"] },
-        { x: 89.7, y: 82.6, t: `Maximum height ${hm}`, d: "The difference in level between the extreme position and the equilibrium position.", k: ["h"] }
+        { x: 29.0, y: 67.5, t: "Extreme position A", d: `The bob stops for a moment: ${q("v")} = 0, so ${q("Ec")} = 0. The height is maximum, so all the energy is potential.`, k: ["A"] },
+        { x: 46.7, y: 63.5, t: "An intermediate position", d: "The bob is moving down. Part of the potential energy has already turned into kinetic energy.", k: ["M"] },
+        { x: 56.5, y: 78.0, t: "Equilibrium position O", d: `The height is zero, so ${q("Ep")} = 0. The speed is maximum, so all the energy is kinetic.`, k: ["O"] },
+        { x: 68.8, y: 52.2, t: "Extreme position B", d: "The bob has risen on the opposite side to the same height. The kinetic energy has turned back into potential energy.", k: ["B"] },
+        { x: 89.3, y: 66.8, t: `Maximum height ${hm}`, d: "The difference in level between the extreme position and the equilibrium position.", k: ["h"] }
       ] },
     { t: "sim", nume: "energie" },
     { t: "def", titlu: "The law of conservation of mechanical energy", h: `<p>The sum of the potential energy and the kinetic energy is called the <b>mechanical energy</b> of the oscillator.</p><p>If energy losses are neglected, the mechanical energy stays <b>constant</b>: potential and kinetic energy turn into each other, but their sum does not change.</p>` },
@@ -220,12 +233,12 @@ T["1-2"] = {
       indiciu: "In the equilibrium position all the energy has become kinetic." },
     { t: "marimi", lista: ["m", "g", "h", "Ep", "Ec", "E", "v"] },
     { t: "p", h: `We can also show the energies on a <b>graph</b> against time. The curves of potential and kinetic energy rise and fall, one while the other decreases, and the line of mechanical energy stays horizontal.` },
-    { t: "fig", id: "graficE", cap: `The energies of a pendulum with period ${q("T")} = 2&nbsp;s, without losses.`,
+    { t: "fig", id: "graficE", foto: "img/t16-foaie.webp", alt: "Graph of the energies on a notebook page", cap: `The energies of a pendulum with period ${q("T")} = 2&nbsp;s, without losses. Move the mouse over the numbers or tap them.`,
       pts: [
-        { x: 15.3, y: 34.6, t: `Potential energy ${q("Ep")}`, d: "It is maximum when the bob is in an extreme position: at 0&nbsp;s, 1&nbsp;s and 2&nbsp;s", k: ["Ep"] },
-        { x: 24.1, y: 34.6, t: `Kinetic energy ${q("Ec")}`, d: "It is maximum when the bob passes through the equilibrium position: at 0.5&nbsp;s and 1.5&nbsp;s", k: ["Ec"] },
-        { x: 85.6, y: 21.4, t: `Mechanical energy ${q("E")}`, d: "The sum of the two energies stays the same at every moment: here 50&nbsp;mJ.", k: ["E"] },
-        { x: 41.7, y: 53.4, t: "The crossing points", d: "At these moments potential and kinetic energy are equal, each being half of the mechanical energy.", k: ["Ep", "Ec"] }
+        { x: 50.6, y: 33.7, t: `Potential energy ${q("Ep")}`, d: "It is maximum when the bob is in an extreme position: at 0&nbsp;s, 1&nbsp;s and 2&nbsp;s", k: ["Ep"] },
+        { x: 33.9, y: 33.7, t: `Kinetic energy ${q("Ec")}`, d: "It is maximum when the bob passes through the equilibrium position: at 0.5&nbsp;s and 1.5&nbsp;s", k: ["Ec"] },
+        { x: 84.1, y: 28.4, t: `Mechanical energy ${q("E")}`, d: "The sum of the two energies stays the same at every moment: here 50&nbsp;mJ.", k: ["E"] },
+        { x: 29.2, y: 56.5, t: "The crossing points", d: "At these moments potential and kinetic energy are equal, each being half of the mechanical energy.", k: ["Ep", "Ec"] }
       ] },
     { t: "stop", q: `The period of a pendulum is ${q("T")} = 2&nbsp;s. How many times in one period does its kinetic energy become maximum?`,
       opt: ["Once", "Twice", "Four times"], c: 1,
@@ -238,8 +251,26 @@ T["1-2"] = {
         `${vm} = ${rad("2 × 10&nbsp;N/kg × 0.2&nbsp;m")} = ${rad("4&nbsp;m²/s²")} = 2&nbsp;m/s`, `${q("E")} = ${q("m")} · ${q("g")} · ${hm}; &nbsp; ${q("E")} = 0.2&nbsp;kg × 10&nbsp;N/kg × 0.2&nbsp;m = 0.4&nbsp;J`],
       r: `${vm} = 2&nbsp;m/s; ${q("E")} = 0.4&nbsp;J` },
     { t: "p", h: "<b>Applications.</b> Oscillations are used in pendulum clocks, in seismographs (instruments that record earthquakes), in musical instruments, in sewing machines, in pumps and engines. A swing and a rocking chair are oscillators too." },
+    { t: "fig", id: "foto-seismograf", foto: "img/t12-seismograf.webp", alt: "A drum seismograph with a pen and the record of an earthquake", cap: "A seismograph records the oscillations of the ground on paper that moves uniformly. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 41.7, y: 58.2, t: "The drum with paper", d: "It turns uniformly, driven by a motor.", k: ["tam"] },
+        { x: 45.4, y: 39.7, t: "The pen", d: "It draws the oscillations on the paper. It is at the end of the line: the most recent record is written here.", k: ["pen"] },
+        { x: 71.1, y: 62.8, t: "The earthquake", d: "The oscillations grew suddenly, then their amplitude decreased gradually, as in damped oscillations. Read the trace from right to left, towards the pen.", k: ["cut"] }
+      ] },
     { t: "ist", titlu: "From history", h: "In 1851, the French physicist <b>Léon Foucault</b> (1819 – 1868) hung a pendulum 67&nbsp;m long in the Panthéon in Paris. The plane in which the pendulum swung slowly turned relative to the floor, which showed that the Earth rotates about its axis." },
+    { t: "fig", id: "foto-foucault", foto: "img/t12-foucault.webp", alt: "A large brass sphere hanging on a long wire above a round platform", cap: "A Foucault pendulum hanging in a tall hall. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 41.7, y: 33.1, t: "The very long wire", d: "In the Panthéon the wire was 67&nbsp;m long. The longer the wire, the slower the pendulum swings and the longer it keeps going.", k: ["fir"] },
+        { x: 37.1, y: 69.0, t: "The heavy sphere", d: "It has a large mass, so air resistance stops it very slowly.", k: ["bila"] },
+        { x: 78.9, y: 74.1, t: "The platform", d: "It turns together with the Earth. That is why, seen from the hall, the plane in which the pendulum swings slowly turns relative to the floor.", k: ["pod"] }
+      ] },
     { t: "ext", titlu: "Going further: oscillations and buildings", h: "Gusts of wind, waves or earthquakes can act periodically on bridges, tall buildings and offshore platforms. The forced oscillations produced in this way can grow dangerously large. That is why engineers calculate these effects at the design stage and follow safety rules." },
+    { t: "fig", id: "foto-podul", foto: "img/t12-pod.webp", alt: "A long suspension bridge over a river on a windy day", cap: "Wind can produce forced oscillations of a suspension bridge. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 38.7, y: 19.8, t: "Gusts of wind", d: "They act on the bridge as an external force. They are dangerous when they repeat rhythmically.", k: ["vant"] },
+        { x: 64.0, y: 71.4, t: "The bridge deck", d: "It can oscillate up and down. Engineers make it stiff enough to keep the amplitude of the oscillations small.", k: ["tab"] },
+        { x: 22.3, y: 37.0, t: "The cables", d: "They hold the deck through vertical hangers and pass its weight on to the towers.", k: ["cab"] }
+      ] },
     { t: "concepte", lista: ["free oscillations", "forced oscillations", "damped oscillations", "potential energy", "kinetic energy", "mechanical energy", "conservation of mechanical energy"] }
   ],
   intrebari: [

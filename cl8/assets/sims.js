@@ -311,7 +311,7 @@ S.pendul = (el) => {
 /* ---------- Energia sistemului oscilant (tema 1.2) ---------- */
 S.energie = (el) => {
   const C = culori(el), box = cutie(el, "Simulare: transformarea energiei pendulului (m = 100 g)");
-  const P = panza(box, 640, 300, "Pendul și transformarea energiei potențiale în energie cinetică");
+  const P = panza(box, 640, 326, "Pendul și transformarea energiei potențiale în energie cinetică");
   const ctl = controale(box, `<label><input type="radio" name="em" value="i" checked> Fără frecare (ideal)</label>
     <label><input type="radio" name="em" value="f"> Cu frecare (oscilații amortizate)</label>
     <label><input type="radio" name="em" value="o"> Oscilații forțate</label>
@@ -327,13 +327,14 @@ S.energie = (el) => {
   const reia = () => { thA = th0; fi = fi0; Q = 0; W = 0; };
   indemn(box, "Trage bila cu cursorul ca s-o ridici la înălțimea dorită (cel mult 10 cm), apoi las-o liberă.");
   tragere(P, {
-    start: (x, y) => y > 20,
-    muta: (x, y) => { tras = Math.max(-MAXT, Math.min(MAXT, Math.atan2(x - 320, y - 20))); },
+    start: (x, y) => y > 44,
+    muta: (x, y) => { tras = Math.max(-MAXT, Math.min(MAXT, Math.atan2(x - 332, y - 44))); },
     lasa: () => {
       th0 = Math.max(MINT, Math.abs(tras)); fi0 = tras < 0 ? Math.PI : 0;
       E0 = m * g * L * (1 - Math.cos(th0)) * 1000; tras = null; reia();
     }
   });
+  ["stativ", "bilaOtel"].forEach(foto);
   reia();
   ctl.querySelectorAll("input").forEach((i) => i.onchange = () => { mod = i.value; reia(); });
   ctl.querySelector('[data-k="r"]').onclick = reia;
@@ -345,17 +346,20 @@ S.energie = (el) => {
     if (tras === null && mod === "o") { const e1 = Emec(); thA += (th0 - thA) * (1 - Math.exp(-0.8 * dt)); W += Emec() - e1; }
     const th = thA * Math.cos(fi), h = L * (1 - Math.cos(th));
     const Ep = m * g * h * 1000, E = Emec(), Ec = Math.max(0, E - Ep);
-    const x = P.x; x.clearRect(0, 0, 640, 300);
-    const px = 320, py = 20, lpx = 230, ylow = py + lpx, thS = tras === null ? th0 : Math.abs(tras), yh = py + lpx * Math.cos(thS);
-    linie(x, 120, ylow + 13, 520, ylow + 13, C.line, 1, true); text(x, "h = 0", 528, ylow + 17, C.muted);
-    if (ylow - yh > 14) { linie(x, 120, yh + 13, 520, yh + 13, C.line, 1, true); text(x, "h = " + fmt(L * (1 - Math.cos(thS)) * 100, 1) + " cm", 528, yh + 17, C.muted); }
-    const [bx, by] = deseneazaPendul(x, C, px, py, lpx, th);
-    if (mod === "o" && Math.cos(fi) > 0.97) {     // împingerea periodică
-      x.save(); x.fillStyle = C.ok; x.beginPath(); x.moveTo(bx + 40, by); x.lineTo(bx + 20, by - 8); x.lineTo(bx + 20, by + 8); x.fill(); x.restore();
-      linie(x, bx + 70, by, bx + 22, by, C.ok, 3); text(x, "împingere", bx + 46, by - 14, C.ok, "center");
+    const x = P.x; x.clearRect(0, 0, 640, 326);
+    const px = 332, py = 44, lpx = 218, ylow = py + lpx, thS = tras === null ? th0 : Math.abs(tras), yh = py + lpx * Math.cos(thS), fo = "700 15px Inter, system-ui, sans-serif";
+    stativF(x, 640, 326, px, py, 0.4763);
+    linie(x, 206, ylow, 490, ylow, "rgba(13,26,51,.8)", 1.8, true); textF(x, "h = 0", 498, ylow + 5, "#fff", "left", fo);
+    if (ylow - yh > 14) { linie(x, 206, yh, 490, yh, "rgba(13,26,51,.8)", 1.8, true); textF(x, "h = " + fmt(L * (1 - Math.cos(thS)) * 100, 1) + " cm", 498, yh + 1, "#ffd166", "left", fo); }
+    linie(x, px, py, px, ylow + 18, "rgba(13,26,51,.6)", 1.4, true);
+    for (const s of [-1, 1]) pendulF(x, px, py, lpx, s * thA, 12, 0.28);
+    const [bx, by] = pendulF(x, px, py, lpx, th, 14);
+    if (mod === "o" && tras === null && Math.cos(fi) > 0.97) {     // împingerea periodică
+      linie(x, bx + 78, by, bx + 20, by, "rgba(5,14,40,.7)", 7); sageata(x, bx + 78, by, bx + 18, by, "#4ade80", 4.5); textF(x, "împingere", bx + 50, by - 34, "#bbf7d0", "center", fo);
     }
-    const v = Math.sqrt(2 * Ec / 1000 / m);
-    text(x, "v = " + fmt(v, 2) + " m/s", 20, 30, C.ink); text(x, "h = " + fmt(h * 100, 1) + " cm", 20, 52, C.ink);
+    const v = Math.sqrt(2 * Ec / 1000 / m), sv = -Math.sign(Math.sin(fi)), lv = v * 42;
+    if (tras === null && v > 0.15) { const x2 = bx + sv * lv * Math.cos(th), y2 = by - sv * lv * Math.sin(th); linie(x, bx, by, x2, y2, "rgba(5,14,40,.6)", 7); sageata(x, bx, by, x2, y2, "#38bdf8", 4.4); textF(x, "𝓋", x2 + sv * 12, y2 + 6, "#bae6fd", "center", "700 20px 'Fiz Viteza', serif"); }
+    textF(x, "𝓋 = " + fmt(v, 2) + " m/s", 452, 60, "#bae6fd", "left", "700 18px Inter, 'Fiz Viteza', system-ui, sans-serif"); textF(x, "h = " + fmt(h * 100, 1) + " cm", 452, 88, "#ffd166", "left", "700 18px Inter, system-ui, sans-serif");
     const set = (k, val) => { bars.querySelector(`[data-b="${k}"]`).style.width = Math.min(100, 100 * val / E0) + "%"; bars.querySelector(`[data-t="${k}"]`).textContent = fmt(val, 1) + " mJ"; };
     set("Ep", Ep); set("Ec", Ec); set("E", E); set("Q", Q);
     nota.textContent = tras !== null ? `Ai ridicat bila la h = ${fmt(h * 100, 1)} cm și i-ai comunicat energia potențială Ep = ${fmt(Ep, 1)} mJ. Acum las-o liberă.` :

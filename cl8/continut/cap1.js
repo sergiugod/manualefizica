@@ -170,27 +170,41 @@ const hm = q("h", "<i>h</i><sub>max</sub>"), vm = q("v", '<span class="mi">𝓋<
 T["1-2"] = {
   intro: "De ce un pendul se oprește singur după un timp, iar pendulul unui ceas mecanic merge zile întregi? Răspunsul ține de forțele care acționează asupra oscilatorului și de energia lui.",
   invata: [
-    { t: "fig", id: "liberefortate", cap: "Două feluri de oscilații: pendulul lăsat liber și leagănul împins ritmic.",
-      indemn: "Apasă pe numere ca să vezi prin ce se deosebesc cele două oscilații.",
+    { t: "fig", id: "pendulLiber", foto: "img/t11-stativ.webp", alt: "Un pendul pe un stativ de laborator, cu forțele care acționează asupra bilei", cap: "Oscilații libere: pendulul abătut o singură dată și lăsat liber. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 37.9, y: 66.7, t: "Oscilații libere", d: "Pendulul a fost abătut o singură dată și lăsat în pace. De acum oscilează singur, fără să-l mai împingă cineva.", k: ["lib"] },
-        { x: 28.7, y: 81.7, t: "Forțele din sistem", d: "Greutatea bilei și forța de tensiune a firului acționează în interiorul sistemului pendul–Pământ. Ele readuc bila spre poziția de echilibru.", k: ["fint"] },
-        { x: 73.5, y: 71.7, t: "Forța exterioară periodică", d: "Cineva împinge leagănul la intervale egale de timp. Această forță vine din afara sistemului și se repetă periodic.", k: ["fext"] },
-        { x: 90, y: 56.7, t: "Oscilații forțate", d: "Cât timp este împins ritmic, leagănul oscilează fără să se oprească.", k: ["leagan"] }
+        { x: 69.9, y: 63.5, t: "Oscilații libere", d: "Pendulul a fost abătut o singură dată și lăsat în pace. De acum oscilează singur, fără să-l mai împingă cineva.", k: ["lib"] },
+        { x: 59.5, y: 79.4, t: "Forțele din sistem", d: "Greutatea bilei și forța de tensiune a firului acționează în interiorul sistemului pendul–Pământ. Ele readuc bila spre poziția de echilibru.", k: ["fint"] }
       ] },
     { t: "p", h: "Scoate un pendul din poziția de echilibru și lasă-l liber. El oscilează doar datorită forțelor din interiorul sistemului: greutatea bilei și tensiunea firului. Nimeni nu-l mai împinge din afară." },
+    { t: "fig", id: "foto-impins", foto: "img/t12-impins.webp", alt: "Un adult împinge un copil într-un leagăn", cap: "Oscilații forțate: leagănul este împins ritmic. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 29.4, y: 28.4, t: "Forța exterioară periodică F", d: "Adultul împinge leagănul la intervale egale de timp. Forța acționează numai cât mâinile ating leagănul. Ea vine din afara sistemului și se repetă periodic.", k: ["fext"] },
+        { x: 58.8, y: 68.8, t: "Oscilații forțate", d: "Cât timp este împins ritmic, leagănul oscilează fără să se oprească, de o parte și de alta a poziției de echilibru O.", k: ["leagan"] }
+      ] },
     { t: "def", titlu: "Oscilații libere și forțate", h: "<p><b>Oscilațiile libere</b> au loc numai sub acțiunea forțelor din interiorul sistemului, fără forțe exterioare periodice.</p><p><b>Oscilațiile forțate</b> au loc sub acțiunea unei forțe exterioare care se schimbă periodic. Exemple: leagănul împins ritmic, acul mașinii de cusut, membrana unui difuzor, pistonul unui motor.</p>" },
+    { t: "fig", id: "foto-cusut", foto: "img/t12-cusut.webp", alt: "Acul unei mașini de cusut deasupra unei pânze albastre", cap: "Acul mașinii de cusut efectuează oscilații forțate. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 60.3, y: 46.3, t: "Acul", d: "Urcă și coboară mereu cu aceeași amplitudine, cât timp mașina funcționează.", k: ["ac"] },
+        { x: 41.7, y: 7.9, t: "Mecanismul mașinii", d: "Motorul acționează asupra acului prin mecanismul din interior. Aceasta este acțiunea exterioară periodică.", k: ["mec"] },
+        { x: 75.1, y: 89.9, t: "Cusătura", d: "Pânza înaintează la fel după fiecare oscilație, de aceea împunsăturile sunt egale.", k: ["cus"] }
+      ] },
     { t: "stop", q: "Un părinte împinge leagănul copilului de fiecare dată când acesta revine spre el. Ce fel de oscilații face leagănul?",
       opt: ["Libere", "Forțate", "Nu sunt oscilații"], c: 1,
       ex: "Forța părintelui vine din afara sistemului și se repetă la intervale egale de timp. Oscilațiile sunt forțate.",
       indiciu: "Întreabă-te dacă asupra leagănului acționează o forță din afară care se repetă." },
     { t: "exp", titlu: "Experimentează acasă", h: "Lasă o minge de baschet și una de ping-pong să cadă de la aceeași înălțime. Care se oprește mai repede? Ce ar trebui să faci ca mingea de ping-pong să sară mereu la aceeași înălțime? Încearcă să o lovești ușor cu palma sau cu o paletă, la fiecare săritură: asta este o forță exterioară periodică." },
-    { t: "p", h: `În realitate, asupra pendulului acționează și <span class="gl" data-d="Forțe care se opun mișcării: rezistența aerului, frecarea în punctul de suspensie.">forțele de rezistență</span>. Din cauza lor, amplitudinea oscilațiilor libere scade treptat, până când mișcarea încetează. Astfel de oscilații se numesc <b>oscilații amortizate</b>. Dacă rezistența este mică, pe un interval scurt de timp micșorarea amplitudinii aproape nu se observă.` },
-    { t: "fig", id: "amortizat", cap: "Graficul elongației unui pendul real: oscilații amortizate.",
+    { t: "fig", id: "foto-mingi", foto: "img/t12-mingi.webp", alt: "Două mâini țin la aceeași înălțime o minge de baschet și una de ping-pong", cap: "Experimentul de acasă: cele două mingi, ținute la aceeași înălțime. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 19.5, y: 17.3, t: "Amplitudinea scade", d: "Liniile punctate unesc maximele. Fiecare oscilație este puțin mai mică decât cea dinainte.", k: ["inv"] },
-        { x: 46.9, y: 18, t: "Perioada rămâne aceeași", d: `Deși amplitudinea scade, durata unei oscilații complete rămâne aceeași: aici ${q("T")} = 2&nbsp;s.`, k: ["per"] },
-        { x: 83.4, y: 63, t: "Oscilațiile se sting", d: "După un timp amplitudinea devine atât de mică încât pendulul pare oprit în poziția de echilibru.", k: ["inv"] }
+        { x: 46.1, y: 62.2, t: "Aceeași înălțime h", d: "Lasă mingile libere în același moment, fără să le împingi. Compară înălțimea la care urcă după fiecare săritură.", k: ["h"] },
+        { x: 35.5, y: 53.8, t: "Mingea de baschet", d: "Este grea și elastică. Numără câte sărituri face până se oprește.", k: ["b"] },
+        { x: 69.9, y: 62.2, t: "Mingea de ping-pong", d: "Este foarte ușoară. Încearcă apoi s-o lovești ușor la fiecare săritură, ca să urce mereu la aceeași înălțime.", k: ["p"] }
+      ] },
+    { t: "p", h: `În realitate, asupra pendulului acționează și <span class="gl" data-d="Forțe care se opun mișcării: rezistența aerului, frecarea în punctul de suspensie.">forțele de rezistență</span>. Din cauza lor, amplitudinea oscilațiilor libere scade treptat, până când mișcarea încetează. Astfel de oscilații se numesc <b>oscilații amortizate</b>. Dacă rezistența este mică, pe un interval scurt de timp micșorarea amplitudinii aproape nu se observă.` },
+    { t: "fig", id: "amortizat", foto: "img/t16-foaie.webp", alt: "Graficul oscilațiilor amortizate pe o foaie de caiet", cap: "Graficul elongației unui pendul real: oscilații amortizate. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 24.6, y: 17.2, t: "Amplitudinea scade", d: "Liniile punctate unesc maximele. Fiecare oscilație este puțin mai mică decât cea dinainte.", k: ["inv"] },
+        { x: 47.6, y: 19.8, t: "Perioada rămâne aceeași", d: `Deși amplitudinea scade, durata unei oscilații complete rămâne aceeași: aici ${q("T")} = 2&nbsp;s.`, k: ["per"] },
+        { x: 77.4, y: 63.5, t: "Oscilațiile se sting", d: "După un timp amplitudinea devine atât de mică încât pendulul pare oprit în poziția de echilibru.", k: ["inv"] }
       ] },
     { t: "ret", titlu: "Reține", h: "Oscilațiile libere ale unui oscilator real se sting treptat: sunt amortizate. Oscilațiile forțate durează cât timp acționează forța exterioară periodică." },
     { t: "p", h: `Ca să abatem bila din poziția de echilibru, o ridicăm puțin. Astfel îi comunicăm <b>energie potențială</b>. Ea depinde de masa bilei și de înălțimea la care se află față de poziția de echilibru.` },
@@ -201,14 +215,13 @@ T["1-2"] = {
     { t: "fbox", titlu: "energiei cinetice", f: `${q("Ec")} = ${fr(`${q("m")} · ${v2}`, "2")}`, q: ["Ec", "m", "v"],
       forme: { v: `${q("v")} = ${rad(fr(`2 · ${q("Ec")}`, q("m")))}`, m: `${q("m")} = ${fr(`2 · ${q("Ec")}`, v2)}` },
       nota: "Viteza apare la pătrat: dacă viteza se dublează, energia cinetică crește de 4 ori." },
-    { t: "fig", id: "energiePoz", cap: "Energia pendulului în diferite poziții. Barele arată cât din energie este potențială și cât este cinetică.",
-      indemn: "Apasă pe numere și urmărește cum se schimbă barele.",
+    { t: "fig", id: "energiePoz", foto: "img/t11-stativ.webp", alt: "Un pendul în patru poziții și barele energiilor lui", cap: "Energia pendulului în diferite poziții. Barele arată cât din energie este potențială și cât este cinetică. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 25, y: 48, t: "Poziția extremă A", d: `Bila se oprește o clipă: ${q("v")} = 0, deci ${q("Ec")} = 0. Înălțimea este maximă, deci toată energia este potențială.`, k: ["A"] },
-        { x: 35.3, y: 61.4, t: "O poziție intermediară", d: "Bila coboară. O parte din energia potențială s-a transformat deja în energie cinetică.", k: ["M"] },
-        { x: 58.1, y: 72.5, t: "Poziția de echilibru O", d: `Înălțimea este zero, deci ${q("Ep")} = 0. Viteza este maximă, deci toată energia este cinetică.`, k: ["O"] },
-        { x: 75, y: 48, t: "Poziția extremă B", d: "Bila a urcat în partea opusă până la aceeași înălțime. Energia cinetică s-a transformat din nou în energie potențială.", k: ["B"] },
-        { x: 89.7, y: 82.6, t: `Înălțimea maximă ${hm}`, d: "Diferența de nivel dintre poziția extremă și poziția de echilibru.", k: ["h"] }
+        { x: 29.0, y: 67.5, t: "Poziția extremă A", d: `Bila se oprește o clipă: ${q("v")} = 0, deci ${q("Ec")} = 0. Înălțimea este maximă, deci toată energia este potențială.`, k: ["A"] },
+        { x: 46.7, y: 63.5, t: "O poziție intermediară", d: "Bila coboară. O parte din energia potențială s-a transformat deja în energie cinetică.", k: ["M"] },
+        { x: 56.5, y: 78.0, t: "Poziția de echilibru O", d: `Înălțimea este zero, deci ${q("Ep")} = 0. Viteza este maximă, deci toată energia este cinetică.`, k: ["O"] },
+        { x: 68.8, y: 52.2, t: "Poziția extremă B", d: "Bila a urcat în partea opusă până la aceeași înălțime. Energia cinetică s-a transformat din nou în energie potențială.", k: ["B"] },
+        { x: 89.3, y: 66.8, t: `Înălțimea maximă ${hm}`, d: "Diferența de nivel dintre poziția extremă și poziția de echilibru.", k: ["h"] }
       ] },
     { t: "sim", nume: "energie" },
     { t: "def", titlu: "Legea conservării energiei mecanice", h: `<p>Suma energiei potențiale și a energiei cinetice se numește <b>energia mecanică</b> a oscilatorului.</p><p>Dacă pierderile de energie se neglijează, energia mecanică rămâne <b>constantă</b>: energia potențială și cea cinetică se transformă una în alta, dar suma lor nu se schimbă.</p>` },
@@ -224,12 +237,12 @@ T["1-2"] = {
       indiciu: "În poziția de echilibru toată energia a devenit cinetică." },
     { t: "marimi", lista: ["m", "g", "h", "Ep", "Ec", "E", "v"] },
     { t: "p", h: `Putem reprezenta și energiile pe un <b>grafic</b> în funcție de timp. Curbele energiei potențiale și cinetice urcă și coboară, una când cealaltă scade, iar linia energiei mecanice rămâne orizontală.` },
-    { t: "fig", id: "graficE", cap: `Energiile unui pendul cu perioada ${q("T")} = 2&nbsp;s, fără pierderi.`,
+    { t: "fig", id: "graficE", foto: "img/t16-foaie.webp", alt: "Graficul energiilor pe o foaie de caiet", cap: `Energiile unui pendul cu perioada ${q("T")} = 2&nbsp;s, fără pierderi. Treci cu mouse-ul peste numere sau atinge-le.`,
       pts: [
-        { x: 15.3, y: 34.6, t: `Energia potențială ${q("Ep")}`, d: "Este maximă în momentele în care bila se află într-o poziție extremă: la 0&nbsp;s, 1&nbsp;s și 2&nbsp;s", k: ["Ep"] },
-        { x: 24.1, y: 34.6, t: `Energia cinetică ${q("Ec")}`, d: "Este maximă când bila trece prin poziția de echilibru: la 0,5&nbsp;s și 1,5&nbsp;s", k: ["Ec"] },
-        { x: 85.6, y: 21.4, t: `Energia mecanică ${q("E")}`, d: "Suma celor două energii rămâne aceeași în orice moment: aici 50&nbsp;mJ.", k: ["E"] },
-        { x: 41.7, y: 53.4, t: "Punctele de intersecție", d: "În aceste momente energia potențială și cea cinetică sunt egale, fiecare cu jumătate din energia mecanică.", k: ["Ep", "Ec"] }
+        { x: 50.6, y: 33.7, t: `Energia potențială ${q("Ep")}`, d: "Este maximă în momentele în care bila se află într-o poziție extremă: la 0&nbsp;s, 1&nbsp;s și 2&nbsp;s", k: ["Ep"] },
+        { x: 33.9, y: 33.7, t: `Energia cinetică ${q("Ec")}`, d: "Este maximă când bila trece prin poziția de echilibru: la 0,5&nbsp;s și 1,5&nbsp;s", k: ["Ec"] },
+        { x: 84.1, y: 28.4, t: `Energia mecanică ${q("E")}`, d: "Suma celor două energii rămâne aceeași în orice moment: aici 50&nbsp;mJ.", k: ["E"] },
+        { x: 29.2, y: 56.5, t: "Punctele de intersecție", d: "În aceste momente energia potențială și cea cinetică sunt egale, fiecare cu jumătate din energia mecanică.", k: ["Ep", "Ec"] }
       ] },
     { t: "stop", q: `Perioada unui pendul este ${q("T")} = 2&nbsp;s. De câte ori într-o perioadă energia lui cinetică devine maximă?`,
       opt: ["O dată", "De două ori", "De patru ori"], c: 1,
@@ -242,8 +255,26 @@ T["1-2"] = {
         `${vm} = ${rad("2 × 10&nbsp;N/kg × 0,2&nbsp;m")} = ${rad("4&nbsp;m²/s²")} = 2&nbsp;m/s`, `${q("E")} = ${q("m")} · ${q("g")} · ${hm}; &nbsp; ${q("E")} = 0,2&nbsp;kg × 10&nbsp;N/kg × 0,2&nbsp;m = 0,4&nbsp;J`],
       r: `${vm} = 2&nbsp;m/s; ${q("E")} = 0,4&nbsp;J` },
     { t: "p", h: "<b>Aplicații.</b> Oscilațiile sunt folosite în ceasurile cu pendul, în seismografe (aparate care înregistrează cutremurele), în instrumentele muzicale, în mașinile de cusut, în pompe și motoare. Scrânciobul și balansoarul sunt și ele oscilatori." },
+    { t: "fig", id: "foto-seismograf", foto: "img/t12-seismograf.webp", alt: "Un seismograf cu tambur, peniță și o înregistrare a unui cutremur", cap: "Seismograful înregistrează oscilațiile solului pe o hârtie care se mișcă uniform. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 41.7, y: 58.2, t: "Tamburul cu hârtie", d: "Se rotește uniform, pus în mișcare de un motor.", k: ["tam"] },
+        { x: 45.4, y: 39.7, t: "Penița", d: "Trasează pe hârtie oscilațiile. Ea se află la capătul liniei: aici se scrie înregistrarea cea mai recentă.", k: ["pen"] },
+        { x: 71.1, y: 62.8, t: "Cutremurul", d: "Oscilațiile au crescut brusc, apoi amplitudinea lor a scăzut treptat, ca la oscilațiile amortizate. Citește urma de la dreapta spre peniță.", k: ["cut"] }
+      ] },
     { t: "ist", titlu: "Din istorie", h: "În 1851, fizicianul francez <b>Léon Foucault</b> (1819 – 1868) a suspendat în Panteonul din Paris un pendul cu lungimea de 67&nbsp;m. Planul în care oscila pendulul se rotea încet față de podea, ceea ce a demonstrat că Pământul se rotește în jurul axei sale." },
+    { t: "fig", id: "foto-foucault", foto: "img/t12-foucault.webp", alt: "O sferă mare de alamă atârnă de un fir lung deasupra unei platforme rotunde", cap: "Un pendul de tip Foucault, suspendat într-o sală înaltă. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 41.7, y: 33.1, t: "Firul foarte lung", d: "La Panteon, firul avea 67&nbsp;m. Cu cât firul este mai lung, cu atât pendulul oscilează mai rar și mai mult timp.", k: ["fir"] },
+        { x: 37.1, y: 69.0, t: "Sfera grea", d: "Are masă mare, de aceea rezistența aerului o oprește foarte încet.", k: ["bila"] },
+        { x: 78.9, y: 74.1, t: "Platforma", d: "Se rotește împreună cu Pământul. De aceea, văzut din sală, planul în care oscilează pendulul se întoarce încet față de podea.", k: ["pod"] }
+      ] },
     { t: "ext", titlu: "Extindere: oscilațiile și construcțiile", h: "Rafalele de vânt, valurile sau cutremurele pot acționa periodic asupra podurilor, clădirilor înalte și platformelor marine. Oscilațiile forțate apărute astfel se pot amplifica periculos. De aceea inginerii calculează aceste efecte la proiectare și respectă normele de securitate." },
+    { t: "fig", id: "foto-podul", foto: "img/t12-pod.webp", alt: "Un pod suspendat lung peste un râu, într-o zi cu vânt", cap: "Vântul poate produce oscilații forțate ale unui pod suspendat. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 38.7, y: 19.8, t: "Rafalele de vânt", d: "Acționează asupra podului ca o forță exterioară. Sunt periculoase când se repetă ritmic.", k: ["vant"] },
+        { x: 64.0, y: 71.4, t: "Tablierul podului", d: "Poate oscila în sus și în jos. Inginerii îl fac destul de rigid, ca amplitudinea oscilațiilor să rămână mică.", k: ["tab"] },
+        { x: 22.3, y: 37.0, t: "Cablurile", d: "Susțin tablierul prin tiranți verticali și îi transmit greutatea spre turnuri.", k: ["cab"] }
+      ] },
     { t: "concepte", lista: ["oscilații libere", "oscilații forțate", "oscilații amortizate", "energie potențială", "energie cinetică", "energie mecanică", "conservarea energiei mecanice"] }
   ],
   intrebari: [

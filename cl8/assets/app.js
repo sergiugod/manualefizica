@@ -97,7 +97,8 @@ const primaTema = () => (toateTemele()[0] || { id: "" });
 /* Fotografiile temelor: pe cartonașe, pe casetele capitolelor și în antetul temei.
    Tema fără fotografie păstrează schița animată. f = formula de pe cartonaș */
 const ILU = {
-  "1-1": { s: "img/u-1-1.webp", f: "<i>ν</i> = 1 : <i>T</i>" }
+  "1-1": { s: "img/u-1-1.webp", f: "<i>ν</i> = 1 : <i>T</i>" },
+  "1-2": { s: "img/u-1-2.webp", f: "<i>E</i> = <i>E</i><sub>p</sub> + <i>E</i><sub>c</sub>" }
 };
 const ILU_REZ = {}, ILU_EV = "";
 const iluPag = (h, tip) => tip === "rezumat" ? ILU_REZ[capPag(h).nr] : tip === "evaluare" ? ILU_EV : "";

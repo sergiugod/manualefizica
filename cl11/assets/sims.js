@@ -196,7 +196,7 @@ function incheiere(zona, st, rezHtml, extra) {
 const FOTO = {
   fond41: "img/t41-fond.webp",
   masa41: "img/t41-masa.webp", sferaS: "img/s-sfera-suport.webp", sferaM: "img/s-sfera-metal.webp", placaS: "img/s-placa-sticla.webp", tubS: "img/s-tub-stins.webp", tubA: "img/s-tub-aprins.webp",
-  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", rezistor: "img/s-rezistor.webp", pamantS: "img/s-pamant.webp",
+  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", rezistor: "img/s-rezistor.webp", multim: "img/s-multimetru.webp", comut: "img/s-comutator.webp", pamantS: "img/s-pamant.webp",
   placaSus: "img/s-placa-sus.webp", placaJos: "img/s-placa-jos.webp"
 };
 const _foto = {};
@@ -2008,9 +2008,9 @@ S.circuitIntreg = (el) => {
 
 /* ---------- 5.3 Multimetrul digital ---------- */
 S.multimetru = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: măsurări cu multimetrul digital");
+  const box = cutie(el, "Simulare: măsurări cu multimetrul digital");
   indemn(box, "În circuit sunt o baterie de 9 V și rezistoarele R₁ = 100 Ω și R₂ = 200 Ω, legate în serie. Alege mărimea, domeniul și locul în care pui sondele, apoi citește ecranul.");
-  const P = panza(box, 640, 260, "Circuitul cu baterie și două rezistoare, multimetrul și ecranul lui");
+  const P = panza(box, 640, 370, "Circuitul cu baterie și două rezistoare, multimetrul și ecranul lui");
   const r = afisaj(box, [["s", "Ce se întâmplă"]]);
   const DOM = { V: [["200 mV", 0.2, 1, "mV", 1e3], ["2 V", 2, 3, "V", 1], ["20 V", 20, 2, "V", 1], ["200 V", 200, 1, "V", 1]],
     A: [["20 mA", 0.02, 2, "mA", 1e3], ["200 mA", 0.2, 1, "mA", 1e3], ["10 A", 10, 2, "A", 1]],
@@ -2021,10 +2021,12 @@ S.multimetru = (el) => {
     <label>Bateria <select data-k="b"><option value="1">în circuit</option><option value="0">scoasă din circuit</option></select></label>`);
   const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
   const dom = () => { const f = g("f").value; g("d").innerHTML = DOM[f].map((d, i) => `<option value="${i}">${d[0]}</option>`).join(""); g("d").value = String(DOM[f].length - 1); };
-  dom(); g("f").onchange = dom;
-  let faza = 0;
+  dom(); g("d").value = "2"; g("f").onchange = dom; r.s.style.cssText = "white-space:normal;font:600 15px/1.45 Inter,system-ui,sans-serif;display:block;min-height:44px";
+  let faza = 0, rot = 0, T = 0; const S0 = {};
+  const cablu = (x, a, b, col) => { const d = () => { x.beginPath(); x.moveTo(a[0], a[1]); x.bezierCurveTo(a[2], a[3], b[2], b[3], b[0], b[1]); }; x.lineCap = "round"; x.strokeStyle = "rgba(5,10,28,.65)"; x.lineWidth = 9; d(); x.stroke(); x.strokeStyle = col; x.lineWidth = 5; d(); x.stroke(); x.lineCap = "butt"; };
+  const sonda = (x, px, py, u, col) => { x.save(); x.translate(px, py); x.rotate(u); linie(x, 0, 0, 0, 14, "#dfe4ec", 3); cutieR(x, -5, 13, 10, 40, 4, col, "rgba(5,10,28,.7)"); cutieR(x, -8, 20, 16, 5, 2, col, "rgba(5,10,28,.7)"); x.restore(); };
   return bucla(P.c, (dt) => {
-    const f = g("f").value, d = DOM[f][+g("d").value], c = g("c").value, bat = g("b").value === "1", x = P.x;
+    const f = g("f").value, d = DOM[f][+g("d").value], c = g("c").value, bat = g("b").value === "1", x = P.x; T += dt;
     let val = null, mes = "", curent = 0, ars = false;
     if (f === "V") {
       if (!bat) { val = 0; mes = TR("Bateria este scoasă: în circuit nu există tensiune."); }
@@ -2034,7 +2036,7 @@ S.multimetru = (el) => {
     } else if (f === "A") {
       if (!bat) { val = 0; mes = TR("Fără baterie prin circuit nu trece curent."); }
       else if (c === "s") { val = 0.03; curent = 0.03; mes = TR("Ampermetrul legat în serie arată curentul din circuit: I = 9 V / 300 Ω = 30 mA."); }
-      else if (c === "p") { val = 0.045; curent = 0.045; mes = TR("Greșit! Ampermetrul legat în paralel scurtcircuitează rezistorul R₁, iar curentul crește la 45 mA."); }
+      else if (c === "p") { val = 0.04500001; curent = 0.045; mes = TR("Greșit! Ampermetrul legat în paralel scurtcircuitează rezistorul R₁, iar curentul crește la 45 mA."); }
       else { ars = true; mes = TR("Scurtcircuit! Ampermetrul legat direct la bornele bateriei are rezistența foarte mică, iar siguranța lui se arde."); }
     } else {
       if (bat) { val = NaN; mes = TR("Rezistența nu se măsoară cu bateria în circuit: scoate mai întâi bateria."); }
@@ -2049,25 +2051,28 @@ S.multimetru = (el) => {
     else if (val === null || isNaN(val)) ecr = "Err";
     else if (Math.abs(val) > d[1] || !isFinite(val)) { ecr = "1"; mes += " " + TR("Pe ecran apare „1”: valoarea depășește domeniul ales."); }
     else ecr = fx(val * d[4], d[2]);
-    x.clearRect(0, 0, 640, 260);
+    const bg = foto("fond41"); if (bg) x.drawImage(bg, 0, 0, 640, 370); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 370); }
     // circuitul
-    fire(x, [[70, 200], [40, 200], [40, 60], [130, 60]], C.ink, 2); fire(x, [[220, 60], [255, 60]], C.ink, 2);
-    if (c !== "s") fire(x, [[255, 60], [300, 60]], C.ink, 2);
-    fire(x, [[390, 60], [430, 60], [430, 200], [96, 200]], C.ink, 2);
-    rzC(x, 130, 60, 90, C, "R₁"); rzC(x, 300, 60, 90, C, "R₂");
-    if (bat) batC(x, 72, 200, C); else { fire(x, [[70, 200], [96, 200]], "rgba(0,0,0,0)", 2); text(x, TR("bateria scoasă"), 84, 230, C.muted, "center", "700 12px Inter, sans-serif"); disc(x, 70, 200, 3, C.ink); disc(x, 96, 200, 3, C.ink); }
-    if (curent > 0 && !ars) curgere(x, [[60, 200], [40, 200], [40, 60], [130, 60]], faza, C.acc);
-    // sondele
-    const sp = c === "p" ? [[130, 60], [220, 60]] : c === "b" ? [[70, 200], [96, 200]] : [[255, 60], [300, 60]];
-    const M = [560, 150];
-    fire(x, [sp[0], [sp[0][0], sp[0][1] + (c === "b" ? 35 : -30)], [M[0] - 14, M[1] + 40]], "#ff6b6b", 2.5);
-    fire(x, [sp[1], [sp[1][0], sp[1][1] + (c === "b" ? 35 : -30)], [M[0] + 14, M[1] + 40]], "#cbd5e1", 2.5);
-    disc(x, sp[0][0], sp[0][1], 4, "#ff6b6b"); disc(x, sp[1][0], sp[1][1], 4, "#cbd5e1");
-    cutieR(x, M[0] - 60, 20, 120, 190, 14, "#f59e0b", null); cutieR(x, M[0] - 52, 28, 104, 174, 10, "#1f2937", null);
-    cutieR(x, M[0] - 44, 38, 88, 46, 4, ars ? "#7f1d1d" : "#c7d9c0", null);
-    text(x, ecr, M[0] + 38, 72, "#1f2937", "right", "700 24px 'Courier New', monospace");
-    text(x, ars ? "" : d[3], M[0] + 40, 100, "#e5e7eb", "right", "700 12px Inter, sans-serif");
-    text(x, (f === "O" ? "Ω " : f + "⎓ ") + d[0], M[0], 130, "#facc15", "center", "700 13px Inter, sans-serif");
+    const L = [[50, 160], [50, 70], [216, 70]], D = [[250, 70], [396, 70], [396, 318], [50, 318], [50, 246]];
+    fir52(x, L); fir52(x, D); if (c !== "s") fir52(x, [[214, 70], [252, 70]]);
+    if (curent > 0 && !ars) { if (c === "s") { curgere(x, L, faza, "#ffd166", 26, 3.4); curgere(x, D, faza, "#ffd166", 26, 3.4); } else curgere(x, [...L, ...D], faza, "#ffd166", 26, 3.4); }
+    rez52(x, 86, 70, 100, "R₁ = 100 Ω"); rez52(x, 278, 70, 100, "R₂ = 200 Ω");
+    if (bat) baterie46(x, 50, 206, "9 V"); else { x.save(); x.globalAlpha = .35; x.translate(150, 206); x.rotate(.5); baterie46(x, 0, 0, "9 V"); x.restore(); textF(x, "bateria scoasă", 150, 276, "#d6e2f7", "center", "700 13px Inter, sans-serif"); disc(x, 50, 160, 5, "#fff"); disc(x, 50, 246, 5, "#fff"); }
+    if (c === "s") { disc(x, 216, 70, 5, "#fff"); disc(x, 250, 70, 5, "#fff"); }
+    // multimetrul: fotografia, comutatorul rotit, domeniile și ecranul
+    const X = 436, Y = 6, k = .555, im = foto("multim"); if (im) x.drawImage(im, X, Y, 336 * k, 636 * k); else cutieR(x, X, Y, 336 * k, 636 * k, 18, "#262b35", "#f0a92a");
+    const kx = X + 167 * k, ky = Y + 357 * k, n = DOM[f].length, ung = (i) => (i - (n - 1) / 2) * (n > 3 ? .62 : .72), tinta = ung(+g("d").value); rot += (tinta - rot) * (1 - Math.exp(-dt * 10));
+    const ko = foto("comut"); x.save(); x.translate(kx, ky); x.rotate(rot); if (ko) x.drawImage(ko, -78 * k, -78 * k, 156 * k, 156 * k); x.restore();
+    DOM[f].forEach((q, i) => { const u = ung(i), a = i === +g("d").value; textF(x, q[0].replace(/ .*/, ""), kx + 60 * Math.sin(u), ky - 60 * Math.cos(u) + 5, a ? "#ffd166" : "#c6cedd", "center", (a ? "900 14px" : "700 11px") + " Inter, sans-serif"); });
+    textF(x, d[0].replace(/^\S+ /, "") + (f === "O" ? "" : " ⎓"), kx, ky + 62, "#ffd166", "center", "800 13px Inter, sans-serif");
+    if (ars) { x.fillStyle = `rgba(190,40,30,${.45 + .3 * Math.sin(T * 9)})`; x.fillRect(X + 61 * k, Y + 84 * k, 216 * k, 104 * k); }
+    text(x, ecr === "1" || ars || ecr === "Err" ? ecr : ecr + " " + d[3], ecr === "1" ? X + 84 * k : X + 268 * k, Y + 150 * k, "#16211b", ecr === "1" ? "center" : "right", "800 19px 'Courier New', monospace");
+    // sondele: neagra în COM, roșia în VΩmA sau în 10A
+    const amp = f === "A" && d[1] >= 10, sy = Y + 528 * k, sN = X + 167 * k, sR = X + (amp ? 83 : 250) * k;
+    ["10A", "COM", "VΩmA"].forEach((s, i) => text(x, s, X + (83 + 83.5 * i) * k, sy - 20, "#e8edf6", "center", "800 9px Inter, sans-serif"));
+    const p = c === "p" ? [[78, 70, -.12], [196, 70, .12]] : c === "b" ? [[50, 148, -1.25], [50, 262, -1.75]] : [[218, 70, .12], [248, 70, -.12]];
+    [[p[1], sN, "#2a2e38", 26], [p[0], sR, "#d8322f", 0]].forEach(([q, s, col, e]) => { const ex = q[0] - 53 * Math.sin(q[2]), ey = q[1] + 53 * Math.cos(q[2]); cablu(x, [ex, ey, ex - 90 * Math.sin(q[2]), ey + 90 * Math.cos(q[2])], [s, sy, s - 10, sy + 90 - e], col === "#2a2e38" ? "#4a5160" : col); disc(x, s, sy, 7, col); sonda(x, q[0], q[1], q[2], col); disc(x, q[0], q[1], 4, "#fff"); });
+    if (ars) for (let i = 0; i < 7; i++) { const u = Math.random() * PI2, l = 10 + Math.random() * 16; linie(x, 50, 148, 50 + l * Math.cos(u), 148 + l * Math.sin(u), "#fff2a8", 2); }
     r.s.textContent = mes;
   });
 };

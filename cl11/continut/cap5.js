@@ -279,30 +279,66 @@ T["5-2"] = {
 T["5-3"] = {
   intro: "Cântarul din magazin, termometrul din farmacie, cronometrul de la ora de sport: tot mai multe aparate de măsurat afișează direct cifrele. La fizică cel mai des folosit este multimetrul digital. Afli ce avantaje au aparatele digitale și ce reguli trebuie să respecți ca să măsori corect și fără să strici aparatul.",
   invata: [
+    { t: "fig", id: "foto-digitale", foto: "img/t53-aparate.webp", alt: "Un cântar de bucătărie, un termometru medical, un cronometru și un tensiometru, toate cu ecran", cap: "Aparate digitale din viața de zi cu zi (imagine ilustrativă, valorile sunt exemple). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 13.4, y: 46.3, t: "Cântarul", d: "Arată masa în grame. Rezoluția obișnuită este de 1&nbsp;g.", k: ["a"] },
+        { x: 41.1, y: 62.2, t: "Termometrul", d: "Un senzor din vârf își schimbă rezistența odată cu temperatura, iar un circuit electronic calculează temperatura.", k: ["a"] },
+        { x: 51.3, y: 62.2, t: "Cronometrul", d: "Arată sutimi de secundă, dar degetul care apasă întârzie cu 0,1–0,2&nbsp;s. Multe cifre nu înseamnă întotdeauna precizie mare.", k: ["a"] },
+        { x: 75.1, y: 68.8, t: "Tensiometrul", d: "Arată presiunea sângelui, cea maximă și cea minimă, și pulsul.", k: ["a"] }
+      ] },
     { t: "p", h: `Aparatele <b>digitale</b> transformă automat valoarea măsurată, care se schimbă continuu, într-un număr afișat pe ecran. Rezultatul ajunge în memoria aparatului, iar un bloc electronic stabilește ce cifră și în ce loc trebuie aprinsă pe ecran.` },
+    { t: "fig", id: "foto-ac", foto: "img/t53-ac.webp", alt: "Un voltmetru vechi cu ac și un multimetru digital, unul lângă altul", cap: "Aceeași tensiune, citită pe un aparat cu ac și pe unul digital (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 41.7, y: 52.9, t: "Aparatul cu ac", d: "Trebuie să citești poziția acului între două diviziuni. Aici se poate spune doar „circa 6,4&nbsp;V”.", k: ["ac"] },
+        { x: 63.2, y: 44.3, t: "Aparatul digital", d: "Arată direct 6,42&nbsp;V. Nu apar erori de citire.", k: ["dig"] },
+        { x: 26.2, y: 51.9, t: "Paralaxa", d: "Dacă privești acul din lateral, îl vezi în alt loc de pe scală. De aceea unele aparate au sub scală o oglindă: citești când acul își acoperă imaginea.", k: ["p"] }
+      ] },
     { t: "def", titlu: "Avantajele aparatelor digitale", h: `<p>1) <b>Citirea este obiectivă și comodă</b>: aparatul nu are scală, deci dispar erorile de citire și de paralaxă.</p><p>2) <b>Precizia este mare</b> și crește cu numărul de cifre afișate.</p><p>3) <b>Măsurarea este rapidă</b>, până la sute de măsurări pe secundă.</p><p>4) Rezultatele se pot <b>transmite la distanță</b> și la calculator, unde se prelucrează cu programe speciale.</p>` },
     { t: "p", h: `<b>Multimetrul</b> digital măsoară tensiunea și intensitatea curentului continuu și alternativ, rezistența, uneori și capacitatea; poate testa diodele și semnalizează sonor un circuit întreg. Cu un <b>comutator rotativ</b> alegi mărimea măsurată și <b>domeniul</b> (diapazonul), adică valoarea maximă pe care o poate măsura aparatul în poziția dată.` },
-    { t: "fig", id: "multimetru11", cap: "Multimetrul digital și legarea lui în circuit.",
+    { t: "fig", id: "foto-multimetru", foto: "img/t53-multimetru.webp", alt: "Un multimetru digital galben, cu ecran, comutator rotativ și trei borne; în stânga legat ca ampermetru, în dreapta ca voltmetru", cap: "Multimetrul digital și legarea lui în circuit. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 6, y: 16.7, t: "Ecranul", d: "Afișează valoarea măsurată. Cifra „1” în stânga arată că valoarea depășește domeniul ales, iar semnul „−” arată că sondele sunt legate invers.", k: ["ecr"] },
-        { x: 6, y: 51.2, t: "Comutatorul", d: "Alege mărimea (V⎓ tensiune continuă, V~ tensiune alternativă, A⎓ intensitate, Ω rezistență) și domeniul de măsurare. OFF oprește aparatul.", k: ["com"] },
-        { x: 6, y: 87.1, t: "Bornele", d: "Sonda neagră intră în borna COM, cea roșie în borna VΩmA. Pentru curenți mari sonda roșie se mută în borna 10A.", k: ["borne"] },
-        { x: 54, y: 50, t: "Ca ampermetru", d: "Multimetrul se leagă în serie, după ce circuitul a fost întrerupt în acel loc.", k: ["a"] },
-        { x: 92, y: 14, t: "Ca voltmetru", d: "Multimetrul se leagă în paralel cu porțiunea de circuit pe care măsori tensiunea.", k: ["v"] }
+        { x: 40.6, y: 26.5, t: "Ecranul", d: "Afișează valoarea măsurată. Cifra „1” în stânga arată că valoarea depășește domeniul ales, iar semnul „−” arată că sondele sunt legate invers.", k: ["ecr"] },
+        { x: 43.5, y: 64.8, t: "Comutatorul", d: "Alege mărimea (V⎓ tensiune continuă, V~ tensiune alternativă, A⎓ intensitate, Ω rezistență) și domeniul de măsurare. OFF oprește aparatul.", k: ["com"] },
+        { x: 50.0, y: 84.7, t: "Bornele", d: "Sonda neagră intră în borna COM, cea roșie în borna VΩmA. Pentru curenți mari sonda roșie se mută în borna 10A.", k: ["borne"] },
+        { x: 6.0, y: 23.8, t: "Ca ampermetru", d: "Multimetrul se leagă în serie, după ce circuitul a fost întrerupt în acel loc.", k: ["a"] },
+        { x: 89.3, y: 7.9, t: "Ca voltmetru", d: "Multimetrul se leagă în paralel cu porțiunea de circuit pe care măsori tensiunea.", k: ["v"] }
       ] },
     { t: "def", titlu: "Regulile de măsurare a tensiunii", h: `<p>1) Alege sectorul tensiunii continue (V⎓) sau alternative (V~).</p><p>2) Dacă nu știi cât de mare este tensiunea, începe cu <b>domeniul cel mai mare</b> și coboară apoi spre cel potrivit.</p><p>3) Leagă sondele <b>în paralel</b> cu porțiunea de circuit. La tensiunea continuă respectă polaritatea: altfel pe ecran apare semnul minus.</p><p><b>Nu atinge părțile metalice ale sondelor</b> și verifică dacă izolația lor nu este deteriorată.</p>` },
+    { t: "fig", id: "foto-bat-masura", foto: "img/t53-baterie.webp", alt: "Două mâini ating cu sondele capetele unei baterii", cap: "Măsurăm tensiunea unei baterii (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 18.6, y: 31.1, t: "Sonda roșie", d: "Atinge borna pozitivă.", k: ["r"] },
+        { x: 81.1, y: 24.5, t: "Sonda neagră", d: "Atinge borna negativă. Dacă le schimbi între ele, pe ecran apare semnul minus.", k: ["n"] },
+        { x: 21.6, y: 45.6, t: "Degetele", d: "Rămân pe partea din plastic, în spatele gulerului. Vârful metalic nu se atinge niciodată, mai ales la tensiuni mari.", k: ["dg"] },
+        { x: 38.3, y: 9.5, t: "Ecranul", d: "O baterie nouă de 1,5&nbsp;V arată de obicei puțin mai mult, circa 1,6&nbsp;V.", k: ["ecr"] }
+      ] },
     { t: "def", titlu: "Regulile de măsurare a intensității curentului", h: `<p>1) Alege sectorul A⎓ sau A~ și domeniul cel mai mare, dacă nu știi valoarea curentului.</p><p>2) Întrerupe circuitul și leagă multimetrul <b>în serie</b> cu consumatorul.</p><p><b>Nu lega niciodată multimetrul în regim de ampermetru direct la bornele bateriei sau la priză</b>: rezistența lui este foarte mică și se produce un scurtcircuit.</p>` },
     { t: "def", titlu: "Regulile de măsurare a rezistenței", h: `<p>1) Alege sectorul Ω și domeniul în care se află valoarea aproximativă a rezistenței; dacă ecranul arată „1”, treci la un domeniu mai mare.</p><p>2) <b>Deconectează sursa</b> circuitului și desfă un capăt al rezistorului, ca celelalte elemente să nu influențeze rezultatul.</p><p>3) Nu atinge concomitent cu degetele ambele sonde și capetele rezistorului: aparatul ar măsura gruparea în paralel a rezistorului cu corpul tău.</p>` },
+    { t: "fig", id: "foto-rez-masura", foto: "img/t53-rezistor.webp", alt: "Un rezistor cu inele colorate, atins la capete de două sonde", cap: "Măsurăm un rezistor scos din circuit (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 49.9, y: 39.7, t: "Inelele colorate", d: "Maro = 1, negru = 0, roșu = două zerouri: 10 × 100 = 1000&nbsp;Ω. Inelul auriu arată abaterea admisă, ±5&nbsp;%.", k: ["cod"] },
+        { x: 30.5, y: 68.8, t: "Capetele libere", d: "Rezistorul nu este legat la nimic. În circuit s-ar măsura și celelalte elemente legate în paralel cu el.", k: ["l"] },
+        { x: 37.0, y: 13.5, t: "Ecranul", d: "0,998&nbsp;kΩ = 998&nbsp;Ω: valoarea se află în limitele admise.", k: ["ecr"] }
+      ] },
     { t: "sim", nume: "multimetru" },
     { t: "stop", q: "Vrei să măsori tensiunea unei baterii pe care scrie 1,5&nbsp;V. Multimetrul are domeniile 200&nbsp;mV, 2&nbsp;V, 20&nbsp;V și 200&nbsp;V. Ce domeniu alegi?",
       opt: ["200&nbsp;mV", "2&nbsp;V", "20&nbsp;V", "200&nbsp;V"], c: 1,
       ex: "Domeniul de 2&nbsp;V cuprinde valoarea de 1,5&nbsp;V și dă cele mai multe cifre după virgulă, adică precizia cea mai mare.",
       indiciu: "Alege cel mai mic domeniu care este totuși mai mare decât valoarea măsurată." },
     { t: "p", h: `<b>Rezoluția</b> unui aparat digital este cea mai mică schimbare a valorii pe care o poate arăta: o unitate a ultimei cifre. De exemplu, pe domeniul de 20&nbsp;V un multimetru cu patru cifre arată 12,48&nbsp;V, iar rezoluția este 0,01&nbsp;V. Producătorul indică eroarea aparatului sub forma ±(a&nbsp;% din valoarea citită + n unități ale ultimei cifre).` },
-    { t: "exemplu", enunt: "Pe domeniul de 20&nbsp;V multimetrul afișează 12,48&nbsp;V. În instrucțiunea lui scrie că eroarea este ±(0,5&nbsp;% + 2 cifre). Determină eroarea absolută a măsurării și scrie rezultatul.",
+    { t: "exemplu", titlu: "Problemă rezolvată: eroarea multimetrului", enunt: "Pe domeniul de 20&nbsp;V multimetrul afișează 12,48&nbsp;V. În instrucțiunea lui scrie că eroarea este ±(0,5&nbsp;% + 2 cifre). Determină eroarea absolută a măsurării și scrie rezultatul.",
       seDa: ["U = 12,48&nbsp;V", "a = 0,5&nbsp;%", "n = 2; rezoluția 0,01&nbsp;V"], si: ["datele sunt în SI"],
       pasi: ["Partea procentuală: 0,005 × 12,48&nbsp;V ≈ 0,062&nbsp;V", "Cele 2 unități ale ultimei cifre: 2 × 0,01&nbsp;V = 0,02&nbsp;V", "ΔU ≈ 0,062 + 0,02 ≈ 0,08&nbsp;V"], r: "U = (12,48 ± 0,08)&nbsp;V" },
     { t: "ext", titlu: "Pentru curioși", h: "Multimetrele obișnuite din școală au trei cifre și jumătate: pot afișa cel mult 1999 de unități, de aceea domeniile lor sunt 200&nbsp;mV, 2&nbsp;V, 20&nbsp;V, 200&nbsp;V. Rezistența interioară a unui multimetru în regim de voltmetru este de circa 10&nbsp;MΩ, iar în regim de ampermetru de câțiva ohmi sau chiar mai puțin, pe domeniile mari." },
+    { t: "p", uz: 1, h: `<b>Din viața de zi cu zi: aparatele digitale și rezoluția lor</b> <table class="tab"><tr><th>Aparatul</th><th>Ce măsoară</th><th>Rezoluția obișnuită</th></tr><tr><td>Cântarul de bucătărie</td><td>masa</td><td>1&nbsp;g</td></tr><tr><td>Termometrul medical</td><td>temperatura</td><td>0,1&nbsp;°C</td></tr><tr><td>Cronometrul</td><td>timpul</td><td>0,01&nbsp;s</td></tr><tr><td>Tensiometrul</td><td>presiunea sângelui</td><td>1&nbsp;mmHg</td></tr><tr><td>Multimetrul, pe domeniul de 20&nbsp;V</td><td>tensiunea</td><td>0,01&nbsp;V</td></tr></table>` },
+    { t: "exemplu", titlu: "Problemă rezolvată: de ce contează domeniul", enunt: `Tensiunea aceleiași baterii este măsurată pe două domenii: pe 2&nbsp;V multimetrul arată 1,523&nbsp;V, iar pe 200&nbsp;V arată 1,5&nbsp;V. Eroarea aparatului este ±(0,5&nbsp;% + 2 cifre). Compară erorile celor două măsurări.`,
+      seDa: [`<i>U</i><sub>1</sub> = 1,523&nbsp;V`, `<i>U</i><sub>2</sub> = 1,5&nbsp;V`], si: [`datele sunt în SI`],
+      pasi: [`Pe domeniul de 2&nbsp;V rezoluția este 0,001&nbsp;V: Δ<i>U</i><sub>1</sub> = 0,005 × 1,523 + 2 × 0,001 ≈ 0,01&nbsp;V`, `Pe domeniul de 200&nbsp;V rezoluția este 0,1&nbsp;V: Δ<i>U</i><sub>2</sub> = 0,005 × 1,5 + 2 × 0,1 ≈ 0,2&nbsp;V`, `Eroarea este de circa 20 de ori mai mare pe domeniul nepotrivit.`], r: `<i>U</i><sub>1</sub> = (1,52 ± 0,01)&nbsp;V; <i>U</i><sub>2</sub> = (1,5 ± 0,2)&nbsp;V` },
+    { t: "exemplu", titlu: "Problemă rezolvată: verificăm o baterie veche", enunt: `Un multimetru arată la bornele unei baterii 1,50&nbsp;V. Când la baterie se leagă un rezistor de 10&nbsp;Ω, multimetrul arată 1,25&nbsp;V. Ce rezistență interioară are bateria? (Curentul prin voltmetru se neglijează.)`,
+      seDa: [`${q("emf")} = 1,50&nbsp;V`, `${q("U")} = 1,25&nbsp;V`, `${q("Rr")} = 10&nbsp;Ω`], si: [`datele sunt în SI`],
+      pasi: [`Fără consumator voltmetrul arată practic tensiunea electromotoare: ${q("emf")} = 1,50&nbsp;V.`, `${q("I")} = ${fr(`${q("U")}`, `${q("Rr")}`)} = ${fr(`1,25`, `10`)}&nbsp;A = 0,125&nbsp;A`, `<i>r</i> = ${fr(`${q("emf")} − ${q("U")}`, `${q("I")}`)} = ${fr(`0,25`, `0,125`)}&nbsp;Ω = 2&nbsp;Ω`, `O baterie nouă are rezistența interioară de câteva zecimi de ohm. De aceea o baterie se verifică cu un consumator legat, nu în gol.`], r: `<i>r</i> = 2&nbsp;Ω` },
+    { t: "exemplu", titlu: "Problemă rezolvată: este bun rezistorul?", enunt: `Inelele colorate ale unui rezistor sunt maro, negru, roșu și auriu, adică 10 × 100&nbsp;Ω cu abaterea admisă de ±5&nbsp;%. Pe domeniul de 2&nbsp;kΩ multimetrul arată 0,998. Este bun rezistorul?`,
+      seDa: [`<i>R</i><sub>n</sub> = 1000&nbsp;Ω`, `abaterea ±5&nbsp;%`, `<i>R</i><sub>m</sub> = 0,998&nbsp;kΩ`], si: [`<i>R</i><sub>m</sub> = 998&nbsp;Ω`],
+      pasi: [`Abaterea admisă: 0,05 × 1000&nbsp;Ω = 50&nbsp;Ω, deci rezistența poate fi între 950&nbsp;Ω și 1050&nbsp;Ω.`, `Abaterea reală: 1000 − 998 = 2&nbsp;Ω, adică 0,2&nbsp;%.`], r: `da, abaterea este de numai 0,2&nbsp;%` },
     { t: "ret", titlu: "Reține", h: "<p>Ampermetrul se leagă în serie, voltmetrul în paralel. Începe cu domeniul cel mai mare, apoi alege-l pe cel mai mic care cuprinde valoarea. Rezistența se măsoară cu sursa deconectată.</p><p>Sonda neagră în COM, cea roșie în VΩmA (sau în 10A pentru curenți mari). „1” pe ecran înseamnă depășirea domeniului, „−” înseamnă polaritate inversă.</p>" },
     { t: "marimi", lista: ["U", "I", "Rr", "RA", "RV"] },
     { t: "concepte", lista: ["aparat digital", "multimetru", "comutator rotativ", "domeniul de măsurare", "borna COM", "rezoluția"] }

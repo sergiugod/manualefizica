@@ -279,30 +279,66 @@ T["5-2"] = {
 T["5-3"] = {
   intro: "The scales in a shop, the thermometer at the pharmacy, the stopwatch in PE class: more and more measuring instruments show the digits directly. In physics the most used one is the digital multimeter. You find out what advantages digital instruments have and which rules you must follow to measure correctly without damaging the instrument.",
   invata: [
+    { t: "fig", id: "foto-digitale", foto: "img/t53-aparate.webp", alt: "A kitchen scale, a medical thermometer, a stopwatch and a blood pressure monitor, all with displays", cap: "Digital instruments in everyday life (illustrative image, the values are examples). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 13.4, y: 46.3, t: "The scale", d: "It shows the mass in grams. The usual resolution is 1&nbsp;g.", k: ["a"] },
+        { x: 41.1, y: 62.2, t: "The thermometer", d: "A sensor in the tip changes its resistance with temperature and an electronic circuit works out the temperature.", k: ["a"] },
+        { x: 51.3, y: 62.2, t: "The stopwatch", d: "It shows hundredths of a second, but the finger that presses it is 0.1–0.2&nbsp;s late. Many digits do not always mean high accuracy.", k: ["a"] },
+        { x: 75.1, y: 68.8, t: "The blood pressure monitor", d: "It shows the highest and lowest blood pressure and the pulse.", k: ["a"] }
+      ] },
     { t: "p", h: `<b>Digital</b> instruments automatically turn the measured value, which changes continuously, into a number shown on the screen. The result goes into the instrument's memory, and an electronic unit decides which digit to light up and where on the screen.` },
+    { t: "fig", id: "foto-ac", foto: "img/t53-ac.webp", alt: "An old needle voltmeter and a digital multimeter side by side", cap: "The same voltage read on a needle instrument and on a digital one (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 41.7, y: 52.9, t: "The needle instrument", d: "You have to read the position of the needle between two marks. Here you can only say “about 6.4&nbsp;V”.", k: ["ac"] },
+        { x: 63.2, y: 44.3, t: "The digital instrument", d: "It shows 6.42&nbsp;V directly. There are no reading errors.", k: ["dig"] },
+        { x: 26.2, y: 51.9, t: "Parallax", d: "If you look at the needle from the side, you see it at another place on the scale. That is why some instruments have a mirror under the scale: you read when the needle covers its image.", k: ["p"] }
+      ] },
     { t: "def", titlu: "Advantages of digital instruments", h: `<p>1) <b>Reading is objective and convenient</b>: the instrument has no scale, so reading and parallax errors disappear.</p><p>2) <b>The precision is high</b> and grows with the number of digits shown.</p><p>3) <b>Measuring is fast</b>, up to hundreds of measurements per second.</p><p>4) The results can be <b>sent over a distance</b> and to a computer, where they are processed with special programs.</p>` },
     { t: "p", h: `The digital <b>multimeter</b> measures direct and alternating voltage and current, resistance and sometimes capacitance; it can test diodes and beeps when a circuit is unbroken. With a <b>rotary switch</b> you choose the quantity measured and the <b>range</b>, that is, the largest value the instrument can measure in that position.` },
-    { t: "fig", id: "multimetru11", cap: "The digital multimeter and how it is connected in a circuit.",
+    { t: "fig", id: "foto-multimetru", foto: "img/t53-multimetru.webp", alt: "A yellow digital multimeter with a display, a rotary switch and three sockets; connected as an ammeter on the left and as a voltmeter on the right", cap: "The digital multimeter and how it is connected in a circuit. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 6, y: 16.7, t: "The screen", d: "It shows the measured value. The digit “1” on the left means the value exceeds the chosen range, and the “−” sign means the probes are connected the wrong way round.", k: ["ecr"] },
-        { x: 6, y: 51.2, t: "The switch", d: "It selects the quantity (V⎓ direct voltage, V~ alternating voltage, A⎓ current, Ω resistance) and the measuring range. OFF switches the instrument off.", k: ["com"] },
-        { x: 6, y: 87.1, t: "The sockets", d: "The black probe goes into the COM socket, the red one into the VΩmA socket. For large currents the red probe is moved to the 10A socket.", k: ["borne"] },
-        { x: 54, y: 50, t: "As an ammeter", d: "The multimeter is connected in series, after the circuit has been broken at that point.", k: ["a"] },
-        { x: 92, y: 14, t: "As a voltmeter", d: "The multimeter is connected in parallel with the section of the circuit across which you measure the voltage.", k: ["v"] }
+        { x: 40.6, y: 26.5, t: "The screen", d: "It shows the measured value. The digit “1” on the left means the value exceeds the chosen range, and the “−” sign means the probes are connected the wrong way round.", k: ["ecr"] },
+        { x: 43.5, y: 64.8, t: "The switch", d: "It selects the quantity (V⎓ direct voltage, V~ alternating voltage, A⎓ current, Ω resistance) and the measuring range. OFF switches the instrument off.", k: ["com"] },
+        { x: 50.0, y: 84.7, t: "The sockets", d: "The black probe goes into the COM socket, the red one into the VΩmA socket. For large currents the red probe is moved to the 10A socket.", k: ["borne"] },
+        { x: 6.0, y: 23.8, t: "As an ammeter", d: "The multimeter is connected in series, after the circuit has been broken at that point.", k: ["a"] },
+        { x: 89.3, y: 7.9, t: "As a voltmeter", d: "The multimeter is connected in parallel with the section of the circuit across which you measure the voltage.", k: ["v"] }
       ] },
     { t: "def", titlu: "Rules for measuring voltage", h: `<p>1) Choose the direct (V⎓) or alternating (V~) voltage sector.</p><p>2) If you do not know how large the voltage is, start with the <b>largest range</b> and then go down to the right one.</p><p>3) Connect the probes <b>in parallel</b> with the section of the circuit. For direct voltage respect the polarity: otherwise a minus sign appears on the screen.</p><p><b>Do not touch the metal parts of the probes</b> and check that their insulation is not damaged.</p>` },
+    { t: "fig", id: "foto-bat-masura", foto: "img/t53-baterie.webp", alt: "Two hands touching the ends of a battery with probes", cap: "Measuring the voltage of a battery (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 18.6, y: 31.1, t: "The red probe", d: "It touches the positive terminal.", k: ["r"] },
+        { x: 81.1, y: 24.5, t: "The black probe", d: "It touches the negative terminal. If you swap them, a minus sign appears on the display.", k: ["n"] },
+        { x: 21.6, y: 45.6, t: "The fingers", d: "They stay on the plastic part, behind the collar. Never touch the metal tip, especially at high voltages.", k: ["dg"] },
+        { x: 38.3, y: 9.5, t: "The display", d: "A new 1.5&nbsp;V battery usually shows a little more, about 1.6&nbsp;V.", k: ["ecr"] }
+      ] },
     { t: "def", titlu: "Rules for measuring current", h: `<p>1) Choose the A⎓ or A~ sector and the largest range if you do not know the value of the current.</p><p>2) Break the circuit and connect the multimeter <b>in series</b> with the load.</p><p><b>Never connect the multimeter in ammeter mode directly to the terminals of a battery or to a socket</b>: its resistance is very small and a short circuit occurs.</p>` },
     { t: "def", titlu: "Rules for measuring resistance", h: `<p>1) Choose the Ω sector and the range that contains the approximate value of the resistance; if the screen shows “1”, move to a larger range.</p><p>2) <b>Disconnect the source</b> of the circuit and free one end of the resistor, so that the other elements do not affect the result.</p><p>3) Do not touch both probes and the ends of the resistor with your fingers at the same time: the instrument would measure the parallel combination of the resistor and your body.</p>` },
+    { t: "fig", id: "foto-rez-masura", foto: "img/t53-rezistor.webp", alt: "A resistor with coloured bands touched at its ends by two probes", cap: "Measuring a resistor taken out of the circuit (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 49.9, y: 39.7, t: "The coloured bands", d: "Brown = 1, black = 0, red = two zeros: 10 × 100 = 1000&nbsp;Ω. The gold band shows the tolerance, ±5&nbsp;%.", k: ["cod"] },
+        { x: 30.5, y: 68.8, t: "The free ends", d: "The resistor is not connected to anything. In a circuit you would also measure the other elements in parallel with it.", k: ["l"] },
+        { x: 37.0, y: 13.5, t: "The display", d: "0.998&nbsp;kΩ = 998&nbsp;Ω: the value is within the allowed limits.", k: ["ecr"] }
+      ] },
     { t: "sim", nume: "multimetru" },
     { t: "stop", q: "You want to measure the voltage of a battery marked 1.5&nbsp;V. The multimeter has the ranges 200&nbsp;mV, 2&nbsp;V, 20&nbsp;V and 200&nbsp;V. Which range do you choose?",
       opt: ["200&nbsp;mV", "2&nbsp;V", "20&nbsp;V", "200&nbsp;V"], c: 1,
       ex: "The 2&nbsp;V range contains the value 1.5&nbsp;V and gives the most digits after the decimal point, that is, the highest precision.",
       indiciu: "Choose the smallest range that is still larger than the measured value." },
     { t: "p", h: `The <b>resolution</b> of a digital instrument is the smallest change of the value it can show: one unit of the last digit. For example, on the 20&nbsp;V range a four-digit multimeter shows 12.48&nbsp;V, and the resolution is 0.01&nbsp;V. The manufacturer gives the instrument's error as ±(a&nbsp;% of the reading + n units of the last digit).` },
-    { t: "exemplu", enunt: "On the 20&nbsp;V range the multimeter shows 12.48&nbsp;V. Its manual says the error is ±(0.5&nbsp;% + 2 digits). Find the absolute error of the measurement and write the result.",
+    { t: "exemplu", titlu: "Solved problem: the error of the multimeter", enunt: "On the 20&nbsp;V range the multimeter shows 12.48&nbsp;V. Its manual says the error is ±(0.5&nbsp;% + 2 digits). Find the absolute error of the measurement and write the result.",
       seDa: ["U = 12.48&nbsp;V", "a = 0.5&nbsp;%", "n = 2; resolution 0.01&nbsp;V"], si: ["the data are in SI units"],
       pasi: ["Percentage part: 0.005 × 12.48&nbsp;V ≈ 0.062&nbsp;V", "The 2 units of the last digit: 2 × 0.01&nbsp;V = 0.02&nbsp;V", "ΔU ≈ 0.062 + 0.02 ≈ 0.08&nbsp;V"], r: "U = (12.48 ± 0.08)&nbsp;V" },
     { t: "ext", titlu: "For the curious", h: "Ordinary school multimeters have three and a half digits: they can show at most 1999 units, so their ranges are 200&nbsp;mV, 2&nbsp;V, 20&nbsp;V, 200&nbsp;V. The internal resistance of a multimeter in voltmeter mode is about 10&nbsp;MΩ, and in ammeter mode a few ohms or even less on the large ranges." },
+    { t: "p", uz: 1, h: `<b>From everyday life: digital instruments and their resolution</b> <table class="tab"><tr><th>Instrument</th><th>What it measures</th><th>Usual resolution</th></tr><tr><td>Kitchen scale</td><td>mass</td><td>1&nbsp;g</td></tr><tr><td>Medical thermometer</td><td>temperature</td><td>0.1&nbsp;°C</td></tr><tr><td>Stopwatch</td><td>time</td><td>0.01&nbsp;s</td></tr><tr><td>Blood pressure monitor</td><td>blood pressure</td><td>1&nbsp;mmHg</td></tr><tr><td>Multimeter on the 20&nbsp;V range</td><td>voltage</td><td>0.01&nbsp;V</td></tr></table>` },
+    { t: "exemplu", titlu: "Solved problem: why the range matters", enunt: `The voltage of the same battery is measured on two ranges: on 2&nbsp;V the multimeter shows 1.523&nbsp;V and on 200&nbsp;V it shows 1.5&nbsp;V. The error of the device is ±(0.5&nbsp;% + 2 digits). Compare the errors of the two measurements.`,
+      seDa: [`<i>U</i><sub>1</sub> = 1.523&nbsp;V`, `<i>U</i><sub>2</sub> = 1.5&nbsp;V`], si: [`the data are in SI units`],
+      pasi: [`On the 2&nbsp;V range the resolution is 0.001&nbsp;V: Δ<i>U</i><sub>1</sub> = 0.005 × 1.523 + 2 × 0.001 ≈ 0.01&nbsp;V`, `On the 200&nbsp;V range the resolution is 0.1&nbsp;V: Δ<i>U</i><sub>2</sub> = 0.005 × 1.5 + 2 × 0.1 ≈ 0.2&nbsp;V`, `The error is about 20 times larger on the unsuitable range.`], r: `<i>U</i><sub>1</sub> = (1.52 ± 0.01)&nbsp;V; <i>U</i><sub>2</sub> = (1.5 ± 0.2)&nbsp;V` },
+    { t: "exemplu", titlu: "Solved problem: testing an old battery", enunt: `A multimeter shows 1.50&nbsp;V at the terminals of a battery. When a 10&nbsp;Ω resistor is connected to the battery, it shows 1.25&nbsp;V. What is the internal resistance of the battery? (Neglect the current through the voltmeter.)`,
+      seDa: [`${q("emf")} = 1.50&nbsp;V`, `${q("U")} = 1.25&nbsp;V`, `${q("Rr")} = 10&nbsp;Ω`], si: [`the data are in SI units`],
+      pasi: [`With no load the voltmeter shows practically the electromotive force: ${q("emf")} = 1.50&nbsp;V.`, `${q("I")} = ${fr(`${q("U")}`, `${q("Rr")}`)} = ${fr(`1.25`, `10`)}&nbsp;A = 0.125&nbsp;A`, `<i>r</i> = ${fr(`${q("emf")} − ${q("U")}`, `${q("I")}`)} = ${fr(`0.25`, `0.125`)}&nbsp;Ω = 2&nbsp;Ω`, `A new battery has an internal resistance of a few tenths of an ohm. That is why a battery is tested with a load connected, not without one.`], r: `<i>r</i> = 2&nbsp;Ω` },
+    { t: "exemplu", titlu: "Solved problem: is the resistor good?", enunt: `The coloured bands of a resistor are brown, black, red and gold, that is 10 × 100&nbsp;Ω with a tolerance of ±5&nbsp;%. On the 2&nbsp;kΩ range the multimeter shows 0.998. Is the resistor good?`,
+      seDa: [`<i>R</i><sub>n</sub> = 1000&nbsp;Ω`, `tolerance ±5&nbsp;%`, `<i>R</i><sub>m</sub> = 0.998&nbsp;kΩ`], si: [`<i>R</i><sub>m</sub> = 998&nbsp;Ω`],
+      pasi: [`Allowed deviation: 0.05 × 1000&nbsp;Ω = 50&nbsp;Ω, so the resistance can be between 950&nbsp;Ω and 1050&nbsp;Ω.`, `Actual deviation: 1000 − 998 = 2&nbsp;Ω, that is 0.2&nbsp;%.`], r: `yes, the deviation is only 0.2&nbsp;%` },
     { t: "ret", titlu: "Remember", h: "<p>The ammeter is connected in series, the voltmeter in parallel. Start with the largest range, then choose the smallest one that contains the value. Resistance is measured with the source disconnected.</p><p>Black probe in COM, red one in VΩmA (or in 10A for large currents). “1” on the screen means the range is exceeded, “−” means reversed polarity.</p>" },
     { t: "marimi", lista: ["U", "I", "Rr", "RA", "RV"] },
     { t: "concepte", lista: ["digital instrument", "multimeter", "rotary switch", "measuring range", "COM socket", "resolution"] }

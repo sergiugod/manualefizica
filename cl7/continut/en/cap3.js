@@ -563,12 +563,12 @@ T["3-6"] = {
       ] },
     { t: "sim", nume: "plutire" },
     { t: "p", h: "A steel ship floats because it has a hollow hull full of air: it displaces a large volume of water, whose weight balances the force of gravity on the ship. The depth to which the ship sinks is marked on it by the <b>waterline</b>. A <b>submarine</b> dives by filling its tanks with water and comes up by pushing the water out with compressed air. Archimedes' law holds for gases too: <b>hot-air balloons</b> and helium balloons rise because the Archimedes force from the air is greater than the force of gravity on them." },
-    { t: "fig", id: "foto-navaplut", foto: "img/t36-nava.webp", alt: "The ship floats: the Archimedes force balances the force of gravity on it.", cap: "The ship floats: the Archimedes force balances the force of gravity on it. Move the mouse over the numbers or tap them.",
+    { t: "fig", id: "foto-navaplut", foto: "img/t36-navaplut.webp", alt: "The ship floats: the Archimedes force balances the force of gravity on it.", cap: "The ship floats: the Archimedes force balances the force of gravity on it. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 40, y: 49, t: "The waterline", d: "It shows how deep the ship may sink into the water. With a larger load, the ship sits deeper.", k: ["l"] },
-        { x: 70, y: 30, t: "The hollow hull", d: "There is a lot of air inside, so the average density of the ship is lower than that of water.", k: ["c"] },
-        { x: 38, y: 83, t: "The submerged part", d: "It displaces a large volume of water.", k: ["v"] },
-        { x: 94, y: 82, t: "The forces", d: "The weight of the displaced water equals the force of gravity on the ship with its load: F<sub>A</sub> = G.", k: ["f"] }
+        { x: 91, y: 56, t: "The waterline", d: "It shows how deep the ship may sink into the water. With a larger load, the ship sits deeper.", k: ["l"] },
+        { x: 15, y: 62, t: "The hollow hull", d: "There is a lot of air inside, so the average density of the ship is lower than that of water.", k: ["c"] },
+        { x: 42, y: 94, t: "The submerged part", d: "It is under the water (the dashed outline shows it approximately) and displaces a large volume of water.", k: ["v"] },
+        { x: 61, y: 85, t: "The forces", d: "The weight of the displaced water equals the force of gravity on the ship with its load: F<sub>A</sub> = G.", k: ["f"] }
       ] },
     { t: "exemplu", enunt: "An aluminium cube (2700&nbsp;kg/m³) with an edge of 4&nbsp;cm hangs from a dynamometer and is fully immersed in water. Find the Archimedes force, the weight of the cube in air and the dynamometer reading in water. (g = 10&nbsp;N/kg)",
       seDa: ["a = 4&nbsp;cm", `${rc} = 2700&nbsp;kg/m³`, `${rl} = 1000&nbsp;kg/m³`, g10], si: ["a = 0.04&nbsp;m"],

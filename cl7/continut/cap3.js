@@ -563,12 +563,12 @@ T["3-6"] = {
       ] },
     { t: "sim", nume: "plutire" },
     { t: "p", h: "Nava de oțel plutește pentru că are un corp gol, plin cu aer: ea dezlocuiește un volum mare de apă, a cărui pondere echilibrează greutatea navei. Adâncimea până la care nava se afundă este marcată pe ea prin <b>linia de plutire</b>. <b>Submarinul</b> se scufundă umplându-și rezervoarele cu apă și iese la suprafață scoțând apa cu aer comprimat. Legea lui Arhimede este valabilă și pentru gaze: <b>baloanele cu aer cald</b> sau cu heliu urcă pentru că forța Arhimede din partea aerului este mai mare decât greutatea lor." },
-    { t: "fig", id: "foto-navaplut", foto: "img/t36-nava.webp", alt: "Nava plutește: forța Arhimede echilibrează greutatea ei.", cap: "Nava plutește: forța Arhimede echilibrează greutatea ei. Treci cu mouse-ul peste numere sau atinge-le.",
+    { t: "fig", id: "foto-navaplut", foto: "img/t36-navaplut.webp", alt: "Nava plutește: forța Arhimede echilibrează greutatea ei.", cap: "Nava plutește: forța Arhimede echilibrează greutatea ei. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 40, y: 49, t: "Linia de plutire", d: "Arată până unde se poate cufunda nava. Cu încărcătura mai mare, nava se afundă mai mult.", k: ["l"] },
-        { x: 70, y: 30, t: "Corpul gol", d: "În interior este mult aer, de aceea densitatea medie a navei este mai mică decât a apei.", k: ["c"] },
-        { x: 38, y: 83, t: "Partea cufundată", d: "Dezlocuiește un volum mare de apă.", k: ["v"] },
-        { x: 94, y: 82, t: "Forțele", d: "Ponderea apei dezlocuite este egală cu greutatea navei cu tot cu încărcătură: F<sub>A</sub> = G.", k: ["f"] }
+        { x: 91, y: 56, t: "Linia de plutire", d: "Arată până unde se poate cufunda nava. Cu încărcătura mai mare, nava se afundă mai mult.", k: ["l"] },
+        { x: 15, y: 62, t: "Corpul gol", d: "În interior este mult aer, de aceea densitatea medie a navei este mai mică decât a apei.", k: ["c"] },
+        { x: 42, y: 94, t: "Partea cufundată", d: "Se află sub apă (conturul punctat o arată aproximativ) și dezlocuiește un volum mare de apă.", k: ["v"] },
+        { x: 61, y: 85, t: "Forțele", d: "Ponderea apei dezlocuite este egală cu greutatea navei cu tot cu încărcătură: F<sub>A</sub> = G.", k: ["f"] }
       ] },
     { t: "exemplu", enunt: "Un cub de aluminiu (2700&nbsp;kg/m³) cu muchia de 4&nbsp;cm este suspendat de un dinamometru și cufundat complet în apă. Determină forța Arhimede, ponderea cubului în aer și indicația dinamometrului în apă. (g = 10&nbsp;N/kg)",
       seDa: ["a = 4&nbsp;cm", `${rc} = 2700&nbsp;kg/m³`, `${rl} = 1000&nbsp;kg/m³`, g10], si: ["a = 0,04&nbsp;m"],

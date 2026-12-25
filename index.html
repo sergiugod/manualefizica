@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manuale interactive de fizică</title>
 <meta name="description" content="Manuale interactive de fizică pentru gimnaziu și liceu: teorie, simulări, întrebări și probleme cu verificare, progres salvat în browser.">
-<script src="cl8/assets/i18n.js?v=47"></script>
+<script src="cl8/assets/i18n.js?v=48"></script>
 <script>
   /* linkurile vechi (#tema-1-1 etc.) duc la manualul clasei a VIII-a */
   (function(){var h=location.hash.slice(1);if(/^(tema-|c\d-|parcurs)/.test(h))location.replace("cl8/#"+h);})();
@@ -32,7 +32,9 @@
   /* butonul spre laboratorul virtual, evidențiat */
   .hub-hero .btn.lab{font-size:18px;min-height:56px;padding:14px 26px;border-radius:16px;color:#fff;background:linear-gradient(110deg,#f59e0b,#ea580c);box-shadow:0 0 0 4px rgba(255,176,32,.28),0 18px 34px -14px rgba(234,88,12,.95);transition:transform .15s,box-shadow .15s}
   .hub-hero .btn.lab:hover{transform:translateY(-2px);box-shadow:0 0 0 6px rgba(255,176,32,.38),0 22px 38px -14px rgba(234,88,12,1)}
-  .hub-hero .w>div>:not(h1){max-width:560px}
+  .hub-hero .btn.ghid{font-size:17px;min-height:56px;padding:14px 24px;border-radius:16px;background:#fff;color:#0a1a44}
+  .hub-hero .btn.ghid:hover{transform:translateY(-2px)}
+  .hub-hero .w>div>:not(h1){max-width:600px}
   @media(max-width:640px){.hub-hero h1{font-size:clamp(24px,8.6vw,48px);letter-spacing:-1px}}
   @media(max-width:640px){html[lang=ru] .hub-hero h1{font-size:clamp(20px,7vw,40px)}}
   @media(max-width:980px){.hub-hero .ov{background:linear-gradient(180deg,rgba(8,20,54,.92),rgba(10,26,68,.85))}}
@@ -56,9 +58,6 @@
   .man .mf img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
   a.man.cu-foto:hover .mf img{transform:scale(1.06)}
   .man.cu-foto .cl{width:54px;height:54px;border-radius:15px;font-size:21px;margin-top:-34px;position:relative;box-shadow:0 0 0 4px var(--card)}
-  .fl{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:22px;border-radius:22px;color:#fff;text-decoration:none;background:radial-gradient(600px 200px at 90% -20%,#1e4fb0 0,transparent 60%),linear-gradient(100deg,#0a1a44,#10306c);box-shadow:var(--sh)}
-  .fl img{width:64px;height:64px;border-radius:16px;background:#fff;padding:6px}
-  .fl div{flex:1 1 260px}.fl h3{margin:0;font-size:21px;font-weight:900}.fl p{margin:4px 0 0;color:#c9d8f6}
 </style>
 <!-- Statistici de vizitare (GoatCounter, fără cookie): fiecare pagină și fiecare temă (#) se numără separat -->
 <script>
@@ -89,6 +88,7 @@ window.goatcounter = { no_onload: true };
       <a href="#gimnaziu">Gimnaziu</a>
       <a href="#liceu">Liceu</a>
       <a href="https://sergiugod.github.io/fizicalab/">Laboratoare</a>
+      <a href="ghid.html">Ghid</a>
     </nav>
     <div class="right">
       <div class="lgs notr" role="group" aria-label="Limba"><button type="button" data-limba="ro" lang="ro" title="Română">RO</button><button type="button" data-limba="ru" lang="ru" title="Русский">RU</button><button type="button" data-limba="en" lang="en" title="English">EN</button></div>
@@ -107,21 +107,13 @@ window.goatcounter = { no_onload: true };
       <p class="lead">Alege clasa. Fiecare manual are teorie cu formule explicate, figuri interactive, simulări, întrebări și probleme cu verificare. Progresul rămâne în browserul tău.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
         <a class="btn lab" href="https://sergiugod.github.io/fizicalab/" target="_blank" rel="noopener">Laboratorul virtual FizicaLab ↗</a>
+        <a class="btn ghid" href="ghid.html">📖 Ghid de utilizare</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="cum-lucrezi" style="padding-top:34px"><div class="w">
-  <div class="sh"><div><div class="kick">Cum lucrezi</div><h2>Trei pași la <span>fiecare temă</span></h2></div></div>
-  <div class="modes">
-    <div class="card md"><div class="h"><span class="num" style="background:var(--teal)">1</span><div><small>Învață</small><h3>Citește și experimentează</h3></div></div><p>Textul temei, definițiile și simulările în care schimbi mărimile și vezi ce se întâmplă.</p></div>
-    <div class="card md"><div class="h"><span class="num" style="background:var(--orange)">2</span><div><small>Exersează</small><h3>Întrebări și probleme</h3></div></div><p>Verificare imediată, indicii și rezolvări complete în formatul Se dă / SI / Rezolvare.</p></div>
-    <div class="card md dark"><div class="h"><span class="num" style="background:#16b0d4">3</span><div><small>Verifică-te</small><h3>Evaluare și laborator</h3></div></div><p>Evaluarea sumativă pe 25 de puncte și lucrările de laborator virtuale ale capitolului.</p></div>
-  </div>
-</div></section>
-
-<section class="band" id="gimnaziu"><div class="w">
+<section class="band" id="gimnaziu" style="padding-top:34px"><div class="w">
   <div class="sh"><div><div class="kick">Gimnaziu</div><h2>Clasele <span>VI–IX</span></h2></div></div>
   <div class="mgrid" id="g-gim"></div>
 </div></section>
@@ -131,12 +123,14 @@ window.goatcounter = { no_onload: true };
   <div class="mgrid" id="g-lic"></div>
 </div></section>
 
-<section class="band"><div class="w">
-  <a class="fl" href="https://sergiugod.github.io/fizicalab/" target="_blank" rel="noopener">
-    <img src="img/favicon-64.png" alt="">
-    <div><h3>Lucrări de laborator în FizicaLab</h3><p>Lucrările de laborator din manuale au fișe complete în laboratorul virtual FizicaLab.</p></div>
-    <span class="btn alt">Deschide FizicaLab ↗</span>
-  </a>
+<section class="band" id="cum-lucrezi"><div class="w">
+  <div class="sh"><div><div class="kick">Cum lucrezi</div><h2>Trei pași la <span>fiecare temă</span></h2></div></div>
+  <div class="modes">
+    <div class="card md"><div class="h"><span class="num" style="background:var(--teal)">1</span><div><small>Învață</small><h3>Citește și experimentează</h3></div></div><p>Textul temei, definițiile și simulările în care schimbi mărimile și vezi ce se întâmplă.</p></div>
+    <div class="card md"><div class="h"><span class="num" style="background:var(--orange)">2</span><div><small>Exersează</small><h3>Întrebări și probleme</h3></div></div><p>Verificare imediată, indicii și rezolvări complete în formatul Se dă / SI / Rezolvare.</p></div>
+    <div class="card md dark"><div class="h"><span class="num" style="background:#16b0d4">3</span><div><small>Verifică-te</small><h3>Evaluare și laborator</h3></div></div><p>Evaluarea sumativă pe 25 de puncte și lucrările de laborator virtuale ale capitolului.</p></div>
+  </div>
+  <p style="margin:18px 0 0"><a class="btn primary" href="ghid.html">Deschide ghidul complet →</a></p>
 </div></section>
 </main>
 

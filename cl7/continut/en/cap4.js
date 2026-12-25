@@ -224,12 +224,17 @@ T["4-3"] = {
   invata: [
     { t: "p", h: "A hammer striking a nail drives it into the wood, flowing water turns the mill wheel, a raised pile driver drives a stake into the ground. In all these cases bodies can do mechanical work on other bodies." },
     { t: "def", titlu: "Mechanical energy", h: "<p>The physical quantity that expresses the ability of a body to do mechanical work is called <b>mechanical energy</b>. Energy, like mechanical work, is measured in joules (J).</p><p>The energy that bodies have because of their motion is called <b>kinetic energy</b> (energy of motion).</p>" },
-    { t: "p", h: "What does kinetic energy depend on? We let two iron balls roll down the same inclined plane from the same height so that they hit a wooden block. The farther the block moves, the more work the ball has done on it." },
-    { t: "fig", id: "cinetica", cap: "Two balls with different masses hit the same block at the same speed. Tap the numbers.",
+    { t: "fig", id: "foto-demolare", foto: "img/t43-demolare.webp", alt: "The wrecking ball has mechanical energy: it can do mechanical work.", cap: "The wrecking ball has mechanical energy: it can do mechanical work. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 10, y: 26, t: "The small ball", d: "Its mass is smaller. When it hits the block, it moves it over the distance d<sub>1</sub>.", k: ["a"] },
-        { x: 10, y: 74, t: "The large ball", d: "Its mass is greater and it starts from the same height, so it hits the block at the same speed. The block moves a greater distance d<sub>2</sub>: the large ball has more kinetic energy.", k: ["b"] },
-        { x: 92, y: 50, t: "Distance travelled by the block", d: "The work done on the block is the greater, the farther the block moves. This is how we compare the kinetic energies of the balls.", k: ["a", "b"] }
+        { x: 49, y: 72, t: "The moving ball", d: "It has a large mass and it moves, so it has energy. On impact, part of it is passed to the wall.", k: ["b"] },
+        { x: 91, y: 30, t: "The wall", d: "The ball acts on the bricks with a force and moves them, so it does mechanical work.", k: ["z"] }
+      ] },
+    { t: "p", h: "What does kinetic energy depend on? We let two iron balls roll down the same inclined plane from the same height so that they hit a wooden block. The farther the block moves, the more work the ball has done on it." },
+    { t: "fig", id: "cinetica", foto: "img/t43-bile.webp", h: 756, cap: "Two balls with different masses hit the same block at the same speed. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 17, y: 8, t: "The small ball", d: "Its mass is smaller. When it hits the block, it moves it over the distance d<sub>1</sub>.", k: ["a"] },
+        { x: 18, y: 57, t: "The large ball", d: "Its mass is greater and it starts from the same height, so it hits the block at the same speed. The block moves a greater distance d<sub>2</sub>: the large ball has more kinetic energy.", k: ["b"] },
+        { x: 44, y: 92.5, t: "Distance travelled by the block", d: "The work done on the block is the greater, the farther the block moves. This is how we compare the kinetic energies of the balls.", k: ["a", "b"] }
       ] },
     { t: "p", h: "If we let the same ball roll from different heights, it hits the block at different speeds. The faster ball moves the block farther. Kinetic energy is the greater, the greater the <b>mass</b> and the <b>speed</b> of the body." },
     { t: "fbox", titlu: "of kinetic energy", f: `${Ec} = ${fr(`${m} · ${v2}`, "2")}`, q: ["Ec", "m", "v"],
@@ -239,11 +244,11 @@ T["4-3"] = {
       ex: "The speed is 2 times greater, and kinetic energy depends on the square of the speed: 2 × 2 = 4.",
       indiciu: "In the formula for kinetic energy the speed is squared." },
     { t: "p", h: `Bodies can have energy without moving. A body of mass ${m}, raised to the height ${h} above the ground, can fall, and the force of gravity then does the work ${L} = ${G} · ${h} = ${m} · ${g} · ${h}. The raised body has energy because of its position.` },
-    { t: "fig", id: "potentiala", cap: "The pile driver raised above the stake. Tap the numbers.",
+    { t: "fig", id: "potentiala", foto: "img/t43-berbec.webp", h: 756, cap: "The pile driver raised above the stake. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 50, y: 24, t: "The raised pile driver", d: "The heavy body is raised to the height h above the stake. The body–Earth system has potential energy.", k: ["corp"] },
-        { x: 50, y: 78, t: "The stake", d: "When the pile driver falls, the force of gravity does work, and the pile driver hits the stake and drives it into the ground.", k: ["tarus"] },
-        { x: 72, y: 54, t: "Height", d: "The higher the pile driver is raised, the greater its potential energy and the deeper the stake goes.", k: ["h"] }
+        { x: 34, y: 32, t: "The raised pile driver", d: "The heavy body is raised to the height h above the stake. The body–Earth system has potential energy.", k: ["corp"] },
+        { x: 42, y: 78, t: "The stake", d: "When the pile driver falls, the force of gravity does work, and the pile driver hits the stake and drives it into the ground.", k: ["tarus"] },
+        { x: 75, y: 54, t: "Height", d: "The higher the pile driver is raised, the greater its potential energy and the deeper the stake goes.", k: ["h"] }
       ] },
     { t: "def", titlu: "Potential energy", h: "<p>The energy that a body has because of its position relative to the Earth is called <b>gravitational potential energy</b> (energy of position). It characterises the body–Earth system.</p>" },
     { t: "fbox", titlu: "of potential energy", f: `${Ep} = ${m} · ${g} · ${h}`, q: ["Ep", "m", "g", "h"],
@@ -255,6 +260,12 @@ T["4-3"] = {
       seDa: [`${m} = 0.45&nbsp;kg`, `${v} = 20&nbsp;m/s`], si: ["the data are in SI"],
       pasi: [`${Ec} = ${fr(`${m} · ${v2}`, "2")} = ${fr("0.45&nbsp;kg × (20&nbsp;m/s)²", "2")} = ${fr("0.45 × 400", "2")}&nbsp;J = 90&nbsp;J`],
       r: `${Ec} = 90&nbsp;J` },
+    { t: "fig", id: "foto-mingefotbal", foto: "img/t43-minge.webp", alt: "The football in flight has kinetic energy.", cap: "The football in flight has kinetic energy. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 29, y: 52, t: "The mass of the ball", d: "m = 0.45 kg. At the same speed, a ball with twice the mass would have twice the kinetic energy.", k: ["m"] },
+        { x: 84, y: 60, t: "The speed of the ball", d: "<span class=\"mi\">𝓋</span> = 20 m/s = 72 km/h. If the speed doubled, the kinetic energy would become 4 times greater.", k: ["v"] },
+        { x: 6, y: 12, t: "The kinetic energy", d: "E<sub>c</sub> = 0.45 × 20² : 2 = 90 J. The ball received this energy when it was kicked.", k: ["e"] }
+      ] },
     { t: "exemplu", enunt: "At what height above the ground is a lamp with a mass of 8&nbsp;kg if its potential energy is 480&nbsp;J? (g = 10&nbsp;N/kg)",
       seDa: [`${m} = 8&nbsp;kg`, `${Ep} = 480&nbsp;J`, g10], si: ["the data are in SI"],
       pasi: [`${h} = ${fr(Ep, `${m} · ${g}`)} = ${fr("480&nbsp;J", "8&nbsp;kg × 10&nbsp;N/kg")} = 6&nbsp;m`],

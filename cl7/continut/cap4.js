@@ -224,12 +224,17 @@ T["4-3"] = {
   invata: [
     { t: "p", h: "Un ciocan care lovește un cui îl împinge în lemn, apa care curge pune în mișcare roata morii, berbecul ridicat bate țărușul în pământ. În toate aceste cazuri corpurile pot efectua lucru mecanic asupra altor corpuri." },
     { t: "def", titlu: "Energia mecanică", h: "<p>Mărimea fizică ce exprimă proprietatea unui corp de a efectua lucru mecanic se numește <b>energie mecanică</b>. Energia se măsoară, ca și lucrul mecanic, în jouli (J).</p><p>Energia pe care o au corpurile datorită mișcării lor se numește <b>energie cinetică</b> (energie de mișcare).</p>" },
-    { t: "p", h: "De ce depinde energia cinetică? Lăsăm două bile de fier să se rostogolească de pe același plan înclinat, de la aceeași înălțime, astfel încât să lovească o bară de lemn. Cu cât bara se deplasează mai departe, cu atât bila a efectuat un lucru mai mare asupra ei." },
-    { t: "fig", id: "cinetica", cap: "Două bile cu mase diferite lovesc aceeași bară, cu aceeași viteză. Apasă pe numere.",
+    { t: "fig", id: "foto-demolare", foto: "img/t43-demolare.webp", alt: "Bila de demolare are energie mecanică: ea poate efectua lucru mecanic.", cap: "Bila de demolare are energie mecanică: ea poate efectua lucru mecanic. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 10, y: 26, t: "Bila mică", d: "Are masa mai mică. Lovind bara, o deplasează pe distanța d<sub>1</sub>.", k: ["a"] },
-        { x: 10, y: 74, t: "Bila mare", d: "Are masa mai mare și pornește de la aceeași înălțime, deci lovește bara cu aceeași viteză. Bara se deplasează pe o distanță d<sub>2</sub> mai mare: bila mare are energie cinetică mai mare.", k: ["b"] },
-        { x: 92, y: 50, t: "Distanța parcursă de bară", d: "Lucrul efectuat asupra barei este cu atât mai mare cu cât bara se deplasează mai departe. Așa comparăm energiile cinetice ale bilelor.", k: ["a", "b"] }
+        { x: 49, y: 72, t: "Bila în mișcare", d: "Are masă mare și se mișcă, deci are energie. La ciocnire o parte din ea este cedată zidului.", k: ["b"] },
+        { x: 91, y: 30, t: "Zidul", d: "Bila acționează asupra cărămizilor cu o forță și le deplasează, deci efectuează lucru mecanic.", k: ["z"] }
+      ] },
+    { t: "p", h: "De ce depinde energia cinetică? Lăsăm două bile de fier să se rostogolească de pe același plan înclinat, de la aceeași înălțime, astfel încât să lovească o bară de lemn. Cu cât bara se deplasează mai departe, cu atât bila a efectuat un lucru mai mare asupra ei." },
+    { t: "fig", id: "cinetica", foto: "img/t43-bile.webp", h: 756, cap: "Două bile cu mase diferite lovesc aceeași bară, cu aceeași viteză. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 17, y: 8, t: "Bila mică", d: "Are masa mai mică. Lovind bara, o deplasează pe distanța d<sub>1</sub>.", k: ["a"] },
+        { x: 18, y: 57, t: "Bila mare", d: "Are masa mai mare și pornește de la aceeași înălțime, deci lovește bara cu aceeași viteză. Bara se deplasează pe o distanță d<sub>2</sub> mai mare: bila mare are energie cinetică mai mare.", k: ["b"] },
+        { x: 44, y: 92.5, t: "Distanța parcursă de bară", d: "Lucrul efectuat asupra barei este cu atât mai mare cu cât bara se deplasează mai departe. Așa comparăm energiile cinetice ale bilelor.", k: ["a", "b"] }
       ] },
     { t: "p", h: "Dacă lăsăm aceeași bilă să coboare de la înălțimi diferite, ea lovește bara cu viteze diferite. Bila mai rapidă deplasează bara mai departe. Energia cinetică este cu atât mai mare cu cât sunt mai mari <b>masa</b> și <b>viteza</b> corpului." },
     { t: "fbox", titlu: "energiei cinetice", f: `${Ec} = ${fr(`${m} · ${v2}`, "2")}`, q: ["Ec", "m", "v"],
@@ -239,11 +244,11 @@ T["4-3"] = {
       ex: "Viteza este de 2 ori mai mare, iar energia cinetică depinde de pătratul vitezei: 2 × 2 = 4.",
       indiciu: "În formula energiei cinetice viteza este la pătrat." },
     { t: "p", h: `Corpurile pot avea energie și fără să se miște. Un corp cu masa ${m}, ridicat la înălțimea ${h} deasupra solului, poate cădea, iar forța de greutate efectuează atunci lucrul ${L} = ${G} · ${h} = ${m} · ${g} · ${h}. Corpul ridicat are energie datorită poziției sale.` },
-    { t: "fig", id: "potentiala", cap: "Berbecul ridicat deasupra țărușului. Apasă pe numere.",
+    { t: "fig", id: "potentiala", foto: "img/t43-berbec.webp", h: 756, cap: "Berbecul ridicat deasupra țărușului. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 50, y: 24, t: "Berbecul ridicat", d: "Corpul greu este ridicat la înălțimea h deasupra țărușului. Sistemul corp–Pământ are energie potențială.", k: ["corp"] },
-        { x: 50, y: 78, t: "Țărușul", d: "Când berbecul cade, forța de greutate efectuează lucru, iar berbecul lovește țărușul și îl bate în pământ.", k: ["tarus"] },
-        { x: 72, y: 54, t: "Înălțimea", d: "Cu cât berbecul este ridicat mai sus, cu atât energia lui potențială este mai mare și țărușul intră mai adânc.", k: ["h"] }
+        { x: 34, y: 32, t: "Berbecul ridicat", d: "Corpul greu este ridicat la înălțimea h deasupra țărușului. Sistemul corp–Pământ are energie potențială.", k: ["corp"] },
+        { x: 42, y: 78, t: "Țărușul", d: "Când berbecul cade, forța de greutate efectuează lucru, iar berbecul lovește țărușul și îl bate în pământ.", k: ["tarus"] },
+        { x: 75, y: 54, t: "Înălțimea", d: "Cu cât berbecul este ridicat mai sus, cu atât energia lui potențială este mai mare și țărușul intră mai adânc.", k: ["h"] }
       ] },
     { t: "def", titlu: "Energia potențială", h: "<p>Energia pe care o are un corp datorită poziției sale față de Pământ se numește <b>energie potențială gravitațională</b> (energie de poziție). Ea caracterizează sistemul corp–Pământ.</p>" },
     { t: "fbox", titlu: "energiei potențiale", f: `${Ep} = ${m} · ${g} · ${h}`, q: ["Ep", "m", "g", "h"],
@@ -255,6 +260,12 @@ T["4-3"] = {
       seDa: [`${m} = 0,45&nbsp;kg`, `${v} = 20&nbsp;m/s`], si: ["datele sunt în SI"],
       pasi: [`${Ec} = ${fr(`${m} · ${v2}`, "2")} = ${fr("0,45&nbsp;kg × (20&nbsp;m/s)²", "2")} = ${fr("0,45 × 400", "2")}&nbsp;J = 90&nbsp;J`],
       r: `${Ec} = 90&nbsp;J` },
+    { t: "fig", id: "foto-mingefotbal", foto: "img/t43-minge.webp", alt: "Mingea de fotbal în zbor are energie cinetică.", cap: "Mingea de fotbal în zbor are energie cinetică. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 29, y: 52, t: "Masa mingii", d: "m = 0,45 kg. La aceeași viteză, o minge cu masa de două ori mai mare ar avea energia cinetică de două ori mai mare.", k: ["m"] },
+        { x: 84, y: 60, t: "Viteza mingii", d: "<span class=\"mi\">𝓋</span> = 20 m/s = 72 km/h. Dacă viteza s-ar dubla, energia cinetică ar crește de 4 ori.", k: ["v"] },
+        { x: 6, y: 12, t: "Energia cinetică", d: "E<sub>c</sub> = 0,45 × 20² : 2 = 90 J. Această energie i-a fost transmisă mingii la lovire.", k: ["e"] }
+      ] },
     { t: "exemplu", enunt: "La ce înălțime față de sol se află un felinar cu masa de 8&nbsp;kg, dacă energia lui potențială este 480&nbsp;J? (g = 10&nbsp;N/kg)",
       seDa: [`${m} = 8&nbsp;kg`, `${Ep} = 480&nbsp;J`, g10], si: ["datele sunt în SI"],
       pasi: [`${h} = ${fr(Ep, `${m} · ${g}`)} = ${fr("480&nbsp;J", "8&nbsp;kg × 10&nbsp;N/kg")} = 6&nbsp;m`],

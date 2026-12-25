@@ -659,23 +659,17 @@ F["foto-urcus"] = () => peste("fur", `<g data-k="f">${sg("fur", "M862 496 L 1060
 F["foto-scari"] = () => { const j = LB("J", "Дж", "J"), w = LB("W", "Вт", "W"), n = niu(); return peste("fsr", `<g data-k="g">${sg("fsr", "M590 360 V 560", "cV")}<circle cx="590" cy="360" r="7" fill="#fff"/>${et(566, 562, `G = 500 ${n}`, "end")}</g>
   <g data-k="h"><path d="M900 312 H 1240 M420 702 H 1240" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/>${sg("fsr", "M1150 314 V 700", "c5", "2")}${et(1130, 470, "h", "end")}</g><g data-k="p">${et(24, 262, `L = 4500 ${j}`, "start")}${et(24, 322, `P = 300 ${w}`, "start")}<rect class="inel" x="12" y="212" width="290" height="132" rx="14"/></g>`); };
 
-/* 4.3 Energia cinetică: bilele lovesc bara, care se deplasează */
-F.cinetica = () => {
-  const rand = (y, r, d, k, et) => `<g data-k="${k}"><path class="st1" d="M40 ${y - 70} L230 ${y} H690"/><circle class="fl-k" cx="${70}" cy="${y - 70 + 11 - r}" r="${r}"/>
-    <rect class="fl-y ghost" x="300" y="${y - 30}" width="40" height="30" rx="3"/><rect class="fl-y" x="${300 + d}" y="${y - 30}" width="40" height="30" rx="3"/>
-    ${cota(320, 320 + d, y + 40, k === "a" ? "d₁" : "d₂")}<text class="tx sm" x="60" y="${y + 20}">${et}</text></g>`;
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Bila cu masa mai mare, lansată de la aceeași înălțime, deplasează bara pe o distanță mai mare">
-  ${rand(118, 10, 110, "a", "bila mică (m₁)")}${rand(258, 17, 300, "b", "bila mare (m₂ > m₁)")}</svg>`;
-};
+/* 4.3 Energia cinetică: două bile, de la aceeași înălțime, împing bara pe distanțe diferite */
+F.cinetica = () => { const jos = (t) => `<tspan dy="8" font-size="70%">${t}</tspan>`, r = (y, k, i, x, cy, raza, d, m) => `<g data-k="${k}"><path d="M178 ${y + 137} L 448 ${y + 300}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/><circle class="inel" cx="${x}" cy="${cy}" r="${raza + 7}"/>${et(x + raza + 124, cy + 4, m, "start")}
+    <path d="M517 ${y + 334} V ${y + 368} M${517 + d} ${y + 334} V ${y + 368}" stroke="#fff" stroke-width="3"/>${sg("fcn", `M519 ${y + 352} H ${515 + d}`, "c5", "2")}${et(517 + d + 16, y + 362, `d${jos(i)}`, "start")}<rect class="inel" x="${511 + d}" y="${y + 252}" width="152" height="82" rx="8"/></g>`;
+  return peste("fcn", `${r(0, "a", 1, 130, 89, 20, 150, `m${jos(1)}`)}${r(378, "b", 2, 141, 450, 40, 520, `m${jos(2)}<tspan dy="-8"> &gt; m</tspan>${jos(1)}`)}`); };
 
 /* 4.3 Energia potențială: berbecul ridicat deasupra țărușului */
-F.potentiala = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Un berbec ridicat la înălțimea h deasupra unui țăruș are energie potențială">${def("po")}
-  <line class="st1" style="stroke-width:6" x1="300" y1="20" x2="300" y2="250"/><line class="st1" style="stroke-width:6" x1="420" y1="20" x2="420" y2="250"/><line class="st1" style="stroke-width:6" x1="290" y1="22" x2="430" y2="22"/>
-  <line class="st2" x1="360" y1="22" x2="360" y2="58"/>
-  <g data-k="corp"><rect class="fl-k" x="320" y="58" width="80" height="52" rx="5"/>${fv("po", "r", 360, 84, 360, 150)}${lbl(372, 146, "G", "")}</g>
-  <g data-k="tarus"><polygon class="fl-y" points="345,212 375,212 368,262 352,262"/></g>
-  ${solH(60, 660, 250)}
-  <g data-k="h">${cotaV(470, 110, 212, "h")}<line class="st2 dash" x1="400" y1="110" x2="478" y2="110"/><line class="st2 dash" x1="375" y1="212" x2="478" y2="212"/></g></svg>`;
+F.potentiala = () => peste("fpo", `<g data-k="corp"><path class="inel" d="M552 176 H 640 L 672 112 L 706 176 H 792 V 300 H 746 V 357 H 598 V 300 H 552 Z" style="stroke-linejoin:round"/>${sg("fpo", "M672 240 V 420", "cV")}<circle cx="672" cy="240" r="7" fill="#fff"/>${et(648, 420, "G", "end")}</g>
+  <g data-k="tarus"><rect class="inel" x="608" y="452" width="126" height="272" rx="10"/></g>
+  <g data-k="h"><path d="M750 357 H 910 M734 460 H 910" stroke="#ffb020" stroke-width="3" stroke-dasharray="9 7"/>${sg("fpo", "M888 359 V 458", "c5", "2")}${et(912, 422, "h", "start")}${et(1110, 130, `E<tspan dy="8" font-size="70%">p</tspan><tspan dy="-8"> = m · g · h</tspan>`)}</g>`);
+F["foto-demolare"] = () => peste("fdm", `<g data-k="b"><circle class="inel" cx="852" cy="414" r="142"/>${sg("fdm", "M852 414 H 1030", "")}<circle cx="852" cy="414" r="7" fill="#fff"/>${et(920, 392, VM)}</g><g data-k="z"><path class="inel" d="M880 110 L 1040 90 L 1100 230 L 1110 420 L 1060 600 L 900 650 L 960 540 L 1000 400 L 960 270 Z" style="stroke-linejoin:round"/></g>`);
+F["foto-mingefotbal"] = () => { const k = LB("kg", "кг", "kg"), v = LB("m/s", "м/с", "m/s"), j = LB("J", "Дж", "J"); return peste("fmn", `<g data-k="m"><circle class="inel" cx="672" cy="377" r="182"/>${et(390, 330, `m = ${zec(0.45)} ${k}`)}</g><g data-k="v">${sg("fmn", "M672 377 H 1080", "")}<circle cx="672" cy="377" r="8" fill="#fff"/>${et(1010, 350, `${VM} = 20 ${v}`)}</g><g data-k="e">${et(250, 104, `E<tspan dy="8" font-size="70%">c</tspan><tspan dy="-8"> = 90 ${j}</tspan>`)}<rect class="inel" x="130" y="56" width="240" height="78" rx="14"/></g>`); };
 
 /* 4.4 Discul lui Maxwell: energia potențială se transformă în energie cinetică și invers */
 F.maxwell = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Discul suspendat pe două fire coboară rotindu-se și urcă din nou aproape la aceeași înălțime">

@@ -79,7 +79,7 @@ const FOTO = {
   autobuz: "img/s-autobuz.webp", elev: "img/s-elev.webp", tei: "img/s-tei.webp", autoSus: "img/s-auto-sus.webp",
   pieton: "img/s-pieton.webp", bicicleta: "img/s-bicicleta.webp", auto: "img/s-auto.webp", locomotiva: "img/s-locomotiva.webp",
   deformare: "img/s-deformare.webp", lemn: "img/s-lemn.webp", resortSpire: "img/s-resort-spire.webp", resortJos: "img/s-resort-jos.webp",
-  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", macarale: "img/t42-macarale.webp", cubPin: "img/s-cub-pin.webp", cubStejar: "img/s-cub-stejar.webp", cubGheata: "img/s-cub-gheata.webp", cubCaramida: "img/s-cub-caramida.webp", cubAluminiu: "img/s-cub-aluminiu.webp", cubFier: "img/s-cub-fier.webp", motocicleta: "img/s-motocicleta.webp", cilindru: "img/s-cilindru.webp", munte: "img/s-munte.webp", acvariu: "img/s-acvariu.webp", caramida: "img/s-caramida.webp", nisip: "img/s-nisip.webp", birou: "img/s-birou.webp", creion: "img/s-creion.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
+  plastBila: "img/s-plast-bila.webp", plastDisc: "img/s-plast-disc.webp", mana: "img/s-mana.webp", cladire: "img/s-cladire.webp", bilaOtel: "img/s-bila-otel.webp", macarale: "img/t42-macarale.webp", cubPin: "img/s-cub-pin.webp", cubStejar: "img/s-cub-stejar.webp", cubGheata: "img/s-cub-gheata.webp", cubCaramida: "img/s-cub-caramida.webp", cubAluminiu: "img/s-cub-aluminiu.webp", cubFier: "img/s-cub-fier.webp", motocicleta: "img/s-motocicleta.webp", cilindru: "img/s-cilindru.webp", munte: "img/s-munte.webp", acvariu: "img/s-acvariu.webp", caramida: "img/s-caramida.webp", nisip: "img/s-nisip.webp", birou: "img/s-birou.webp", creion: "img/s-creion.webp", bloc: "img/s-bloc.webp", smirghel: "img/s-smirghel.webp", gheata: "img/s-gheata.webp", masa: "img/s-masa.webp", locPamant: "img/s-loc-pamant.webp", locLuna: "img/s-loc-luna.webp", locMarte: "img/s-loc-marte.webp", locJupiter: "img/s-loc-jupiter.webp", lada: "img/s-lada.webp", depozit: "img/s-depozit.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -1131,7 +1131,7 @@ S.putere = (el) => {
 S.energie = (el) => {
   const C = culori(), box = cutie(el, "Simulare: energia mecanică");
   indemn(box, "Schimbă masa, viteza și înălțimea corpului. Urmărește cum se schimbă energia cinetică și energia potențială.");
-  const P = panza(box, 640, 280, "Un corp la o înălțime deasupra solului, care se mișcă cu o viteză");
+  const P = panza(box, 640, 360, "Un corp la o înălțime deasupra solului, care se mișcă cu o viteză");
   const ctl = controale(box, `<label>Masa <input type="range" data-k="m" min="0.5" max="5" step="0.5" value="2"> <span data-k="mv">2 kg</span></label>
     <label>Viteza <input type="range" data-k="v" min="0" max="10" step="1" value="4"> <span data-k="vv">4 m/s</span></label>
     <label>Înălțimea <input type="range" data-k="h" min="0" max="10" step="1" value="5"> <span data-k="hv">5 m</span></label>`);
@@ -1141,24 +1141,33 @@ S.energie = (el) => {
   q("m").oninput = (e) => { m = +e.target.value; q("mv").textContent = fmt(m, 1) + " kg"; };
   q("v").oninput = (e) => { v = +e.target.value; q("vv").textContent = fmt(v, 0) + " m/s"; };
   q("h").oninput = (e) => { h = +e.target.value; q("hv").textContent = fmt(h, 0) + " m"; };
-  const Y0 = 250, KH = 18, X1 = 40, X2 = 360;
+  const Y0 = 316, KH = 22.2, X1 = 58, X2 = 392;   // 22,2 px = 1 m
+  ["cladire", "bilaOtel"].forEach(foto);
   return bucla(P.c, (dt) => {
-    poz = (poz + dt * v * 18) % (X2 - X1 - 40);
+    poz = (poz + dt * v * KH) % (X2 - X1 - 50);
     const Ec = m * v * v / 2, Ep = m * 10 * h, E = Ec + Ep;
-    const x = P.x; x.clearRect(0, 0, 640, 280);
-    podea(x, C, 20, 400, Y0);
-    const yp = Y0 - h * KH;
-    if (h > 0) { linie(x, X1, yp, X2, yp, C.muted, 3); linie(x, 380, yp, 380, Y0, C.muted, 1, true); text(x, "h = " + fmt(h, 0) + " m", 386, (yp + Y0) / 2 + 5, C.muted); }
-    const lat = 16 + m * 4, bx = X1 + 20 + poz;
-    cutieR(x, bx - lat / 2, yp - lat, lat, lat, 4, BRUN, null);
-    if (v > 0) { sageata(x, bx, yp - lat - 10, bx + 12 + v * 5, yp - lat - 10, C.sky, 3); text(x, "𝓋", bx + 16 + v * 5, yp - lat - 6, C.sky); }
+    const x = P.x, bg = foto("cladire"), bl = foto("bilaOtel"); x.clearRect(0, 0, 640, 360);
+    if (bg) x.drawImage(bg, 0, 0, 640, 360);
+    for (let n = 0; n <= 10; n += 2) { const y = Y0 - n * KH; linie(x, 34, y, 44, y, "#fff", 2); textF(x, String(n), 30, y + 4, "#fff", "right", "700 12px Inter, sans-serif"); }
+    textF(x, document.documentElement.lang === "ru" ? "м" : "m", 26, Y0 - 10 * KH - 14, "#fff", "center", "700 12px Inter, sans-serif"); linie(x, 44, Y0, 44, Y0 - 10 * KH, "#fff", 2);
+    // schela: dulapul de lemn pe care se rostogolește bila, la înălțimea h
+    const yp = Y0 - h * KH, lat = 24 * Math.cbrt(m / 5), bx = X1 + 25 + poz;
+    if (h > 0) {
+      for (const p of [X1 + 6, X2 - 6]) { linie(x, p, yp, p, Y0, "#4b535e", 4); linie(x, p - 1, yp, p - 1, Y0, "#aeb6bf", 1.4); }
+      const g = x.createLinearGradient(0, yp, 0, yp + 9); g.addColorStop(0, "#e6bd84"); g.addColorStop(1, "#8a5f2e"); x.fillStyle = g; x.fillRect(X1, yp, X2 - X1, 9);
+      linie(x, X2 - 26, yp + 12, X2 - 26, Y0 - 2, "rgba(5,14,40,.6)", 5); linie(x, X2 - 26, yp + 12, X2 - 26, Y0 - 2, "#ffb020", 2.4); textF(x, "h = " + fmt(h, 0) + " m", X2 - 34, (yp + Y0) / 2 + 9, "#ffd166", "right", "800 15px Inter, sans-serif");
+    }
+    x.fillStyle = "rgba(20,15,10,.4)"; x.beginPath(); x.ellipse(bx, yp + 1, lat * 0.8, 3, 0, 0, PI2); x.fill();
+    if (bl) x.drawImage(bl, bx - lat, yp - 2 * lat, 2 * lat, 2 * lat);
+    if (v > 0) { const x2 = bx + 14 + v * 7; linie(x, bx, yp - lat, x2, yp - lat, "rgba(5,14,40,.6)", 7); sageata(x, bx, yp - lat, x2, yp - lat, "#38bdf8", 4.4); disc(x, bx, yp - lat, 3.4, "#fff"); textF(x, "𝓋", x2 + 12, yp - lat + 5, "#7dd3fc", "center", "700 20px 'Fiz Viteza', serif"); }
     // barele: aceeași scară pentru toate trei
-    const Y = 250, Kb = 200 / 750, bar = (bx2, val, col, et) => {
-      x.fillStyle = col; x.fillRect(bx2, Y - val * Kb, 46, val * Kb);
-      text(x, et, bx2 + 23, Y + 18, C.ink, "center"); text(x, fmt(val, 0) + " J", bx2 + 23, Y - val * Kb - 6, C.ink, "center");
+    x.fillStyle = "rgba(10,20,45,.74)"; x.beginPath(); x.roundRect(418, 60, 208, 288, 14); x.fill();
+    const Y = 316, Kb = 210 / 750, bar = (bx2, val, col, et) => {
+      x.fillStyle = col; x.beginPath(); x.roundRect(bx2, Y - val * Kb, 46, val * Kb, [5, 5, 0, 0]); x.fill();
+      text(x, et, bx2 + 23, Y + 20, "#fff", "center", "italic 700 17px 'Times New Roman', serif"); text(x, fmt(val, 0) + " J", bx2 + 23, Y - val * Kb - 7, "#fff", "center", "800 14px Inter, sans-serif");
     };
-    linie(x, 430, Y, 620, Y, C.muted, 2);
-    bar(440, Ec, C.sky, "Ec"); bar(506, Ep, C.acc, "Ep"); bar(572, E, C.ok, "E");
+    linie(x, 430, Y, 614, Y, "#cfd8e3", 2);
+    bar(438, Ec, "#38bdf8", "Ec"); bar(499, Ep, "#ffb020", "Ep"); bar(560, E, "#4ade80", "E");
     r.Ec.textContent = fmt(Ec, 0) + " J"; r.Ep.textContent = fmt(Ep, 0) + " J"; r.E.textContent = fmt(E, 0) + " J";
   });
 };

@@ -17,12 +17,12 @@ T["4-1"] = {
   intro: "You climb the stairs, carry the bag from the shop, push the trolley: in all these cases a force moves a body. Physicists say that the force does mechanical work. You will learn when mechanical work is done, how to calculate it and why it can be positive, zero or negative.",
   invata: [
     { t: "p", h: "To set a body in motion, you have to act on it with a force: the horse pulls the cart, the locomotive pulls the wagons, you push the trolley. The force that sets the body in motion and pulls or pushes it is called the <b>traction force</b>. If the traction force stops acting, friction gradually stops the body." },
-    { t: "fig", id: "lucru", cap: "The traction force moves the crate over the distance d, in its own direction.",
+    { t: "fig", id: "lucru", foto: "img/t41-lada.webp", h: 756, cap: "The traction force moves the crate over the distance d, in its own direction. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 19, y: 55, t: "Initial position", d: "The crate was here before the force moved it. The faded drawing shows where it started.", k: ["start"] },
-        { x: 80, y: 63, t: "Traction force", d: "The force F is applied to the crate and points in the direction of motion. It moves the crate, so it does mechanical work.", k: ["forta"] },
-        { x: 42, y: 90, t: "Distance travelled", d: "The distance d is the path travelled by the crate along the direction of the force, from the initial position to the final one.", k: ["dist"] },
-        { x: 78, y: 33, t: "Speed of the crate", d: "The crate moves in the same direction as the force. Its velocity has the same direction as the force.", k: ["viteza"] }
+        { x: 20, y: 67, t: "Initial position", d: "The crate was here before the force moved it. The faded drawing shows where it started.", k: ["start"] },
+        { x: 70, y: 59, t: "Traction force", d: "The force F is applied to the crate and points in the direction of motion. It moves the crate, so it does mechanical work.", k: ["forta"] },
+        { x: 35, y: 92, t: "Distance travelled", d: "The distance d is the path travelled by the crate along the direction of the force, from the initial position to the final one.", k: ["dist"] },
+        { x: 59, y: 29, t: "Speed of the crate", d: "The crate moves in the same direction as the force. Its velocity has the same direction as the force.", k: ["viteza"] }
       ] },
     { t: "def", titlu: "Mechanical work", h: `<p><b>Mechanical work</b> ${L} done by a constant force that moves a body in its own direction is the physical quantity equal to the product of the magnitude of the force and the distance travelled by the body.</p>` },
     { t: "fbox", titlu: "of mechanical work", f: `${L} = ${F} · ${d}`, q: ["L", "F", "d"],
@@ -34,18 +34,24 @@ T["4-1"] = {
       ex: "L = F · d = 25&nbsp;N × 4&nbsp;m = 100&nbsp;J.",
       indiciu: "Multiply the force by the distance." },
     { t: "p", h: "A force does not always do mechanical work. If the body does not move, the work is zero: a person holding a sack motionless on their back gets tired but does no mechanical work. The work also depends on the direction of the force relative to the motion." },
-    { t: "fig", id: "semnLucru", cap: "The same motion, three different forces. Tap the numbers.",
+    { t: "fig", id: "foto-sac", foto: "img/t41-sac.webp", alt: "The man holds the sack still: he gets tired but does no mechanical work.", cap: "The man holds the sack still: he gets tired but does no mechanical work. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 36, y: 52, t: "Force in the direction of motion", d: "The traction force points the same way as the velocity of the body. It helps the motion, and its work is positive: L = F · d.", k: ["poz"] },
-        { x: 56, y: 85, t: "Force perpendicular to the motion", d: "The force of gravity points vertically down, while the body moves horizontally. A force perpendicular to the direction of motion does no mechanical work: L = 0.", k: ["zero"] },
-        { x: 68, y: 63, t: "Force opposite to the motion", d: "The friction force is applied to the body at the contact surface and points opposite to the motion. It slows the body down, and its work is negative: L = −F<sub>f</sub> · d.", k: ["neg"] }
+        { x: 67, y: 8, t: "The man's force", d: "The man supports the sack with an upward force equal in value to the force of gravity on the sack.", k: ["f"] },
+        { x: 38, y: 24, t: "The force of gravity on the sack", d: "It points vertically down.", k: ["g"] },
+        { x: 62, y: 92, t: "The distance is zero", d: "The sack does not move, so d = 0 and L = F · 0 = 0. The tiredness comes from the effort of the muscles.", k: ["d"] }
+      ] },
+    { t: "fig", id: "semnLucru", foto: "img/t41-semn.webp", h: 756, cap: "The same motion, three different forces. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 40, y: 59, t: "Force in the direction of motion", d: "The traction force points the same way as the velocity of the body. It helps the motion, and its work is positive: L = F · d.", k: ["poz"] },
+        { x: 27, y: 89, t: "Force perpendicular to the motion", d: "The force of gravity points vertically down, while the body moves horizontally. A force perpendicular to the direction of motion does no mechanical work: L = 0.", k: ["zero"] },
+        { x: 6, y: 69, t: "Force opposite to the motion", d: "The friction force is applied to the body at the contact surface and points opposite to the motion. It slows the body down, and its work is negative: L = −F<sub>f</sub> · d.", k: ["neg"] }
       ] },
     { t: "def", titlu: "Sign of mechanical work", h: "<p>The work of a force is <b>positive</b> when the force points in the direction of motion (the traction force).</p><p>The work of a force is <b>zero</b> when the force is perpendicular to the direction of motion or when the body does not move.</p><p>The work of a force is <b>negative</b> when the force points opposite to the motion (the friction force, the air resistance force).</p>" },
     { t: "p", h: `The force of gravity does mechanical work when the body goes up or down. If a body of weight ${G} rises to the height ${h}, the force of gravity is opposite to the motion and ${LG} = −${G} · ${h}. When the body comes down from the same height, the force of gravity points in the direction of motion and ${LG} = ${G} · ${h}.` },
-    { t: "fig", id: "lucruG", cap: "The force of gravity going up and coming down. Tap the numbers.",
+    { t: "fig", id: "lucruG", foto: "img/t41-macara.webp", h: 756, cap: "The force of gravity going up and coming down. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 34, y: 22, t: "Going up", d: "The body rises, and the force of gravity points down, opposite to the velocity. The work of the force of gravity is negative: L = −G · h.", k: ["urca"] },
-        { x: 78, y: 22, t: "Coming down", d: "The body comes down, and the force of gravity points the same way as the velocity. Its work is positive: L = G · h.", k: ["coboara"] }
+        { x: 35, y: 14, t: "Going up", d: "The body rises, and the force of gravity points down, opposite to the velocity. The work of the force of gravity is negative: L = −G · h.", k: ["urca"] },
+        { x: 66, y: 14, t: "Coming down", d: "The body comes down, and the force of gravity points the same way as the velocity. Its work is positive: L = G · h.", k: ["coboara"] }
       ] },
     { t: "sim", nume: "lucru" },
     { t: "exemplu", enunt: "A stone with a mass of 0.2&nbsp;kg is thrown vertically upward and rises 5&nbsp;m. Find the work of the force of gravity: a) going up; b) coming down to the launch point. (g = 10&nbsp;N/kg)",
@@ -53,6 +59,12 @@ T["4-1"] = {
       pasi: [`${G} = ${m} · ${g} = 0.2&nbsp;kg × 10&nbsp;N/kg = 2&nbsp;N`, `a) Going up, the force of gravity is opposite to the motion: ${LG} = −${G} · ${h} = −2&nbsp;N × 5&nbsp;m = −10&nbsp;J`, `b) Coming down, the force of gravity points in the direction of motion: ${LG} = ${G} · ${h} = 2&nbsp;N × 5&nbsp;m = 10&nbsp;J`],
       r: `a) ${LG} = −10&nbsp;J; b) ${LG} = 10&nbsp;J` },
     { t: "exp", titlu: "Experiment at home", h: "Tie a rubber band to a notebook and pull the notebook evenly across the table for 50&nbsp;cm, then for 1&nbsp;m. Watch how much the rubber band stretches. Put a book on the notebook and repeat. In which case did you do the most mechanical work? Explain why." },
+    { t: "fig", id: "foto-elastic", foto: "img/t41-elastic.webp", alt: "The notebook and the book are pulled uniformly with a rubber band.", cap: "The notebook and the book are pulled uniformly with a rubber band. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 59, y: 31, t: "The force of the rubber band", d: "The more the rubber band stretches, the greater the force you pull with. Its work is positive.", k: ["f"] },
+        { x: 9, y: 90, t: "The force of friction", d: "It is opposite to the motion. The book placed on the notebook increases it, and its work is negative.", k: ["r"] },
+        { x: 80, y: 87, t: "The distance", d: "With the same force, over twice the distance you do twice as much mechanical work.", k: ["d"] }
+      ] },
     { t: "ret", titlu: "Remember", h: `<p>The mechanical work of a constant force that moves a body in its own direction is ${L} = ${F} · ${d}; [${L}] = J = N · m.</p><p>The work is positive when the force points in the direction of motion, zero when the force is perpendicular to the motion and negative when the force is opposite to the motion.</p>` },
     { t: "marimi", lista: ["L", "F", "d"] },
     { t: "concepte", lista: ["traction force", "mechanical work", "joule", "kilojoule", "positive work", "zero work", "negative work"] }

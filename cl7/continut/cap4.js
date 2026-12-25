@@ -17,12 +17,12 @@ T["4-1"] = {
   intro: "Urci scările, duci sacoșa de la magazin, împingi căruciorul: în toate aceste cazuri o forță deplasează un corp. Fizicienii spun că forța efectuează un lucru mecanic. Afli când se efectuează lucru mecanic, cum se calculează și de ce el poate fi pozitiv, nul sau negativ.",
   invata: [
     { t: "p", h: "Ca să pui un corp în mișcare, trebuie să acționezi asupra lui cu o forță: calul trage căruța, locomotiva trage vagoanele, tu împingi căruciorul. Forța care pune corpul în mișcare și îl trage sau îl împinge se numește <b>forță de tracțiune</b>. Dacă forța de tracțiune încetează să acționeze, frecarea oprește treptat corpul." },
-    { t: "fig", id: "lucru", cap: "Forța de tracțiune deplasează lada pe distanța d, în sensul ei.",
+    { t: "fig", id: "lucru", foto: "img/t41-lada.webp", h: 756, cap: "Forța de tracțiune deplasează lada pe distanța d, în sensul ei. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 19, y: 55, t: "Poziția inițială", d: "Lada se afla aici înainte ca forța să o deplaseze. Desenul șters arată unde a pornit.", k: ["start"] },
-        { x: 80, y: 63, t: "Forța de tracțiune", d: "Forța F este aplicată lăzii și este orientată în sensul mișcării. Ea deplasează lada, deci efectuează lucru mecanic.", k: ["forta"] },
-        { x: 42, y: 90, t: "Distanța parcursă", d: "Distanța d este drumul parcurs de ladă pe direcția și în sensul forței, de la poziția inițială la cea finală.", k: ["dist"] },
-        { x: 78, y: 33, t: "Viteza lăzii", d: "Lada se mișcă în același sens în care este orientată forța. Viteza ei are aceeași direcție și același sens ca forța.", k: ["viteza"] }
+        { x: 20, y: 67, t: "Poziția inițială", d: "Lada se afla aici înainte ca forța să o deplaseze. Desenul șters arată unde a pornit.", k: ["start"] },
+        { x: 70, y: 59, t: "Forța de tracțiune", d: "Forța F este aplicată lăzii și este orientată în sensul mișcării. Ea deplasează lada, deci efectuează lucru mecanic.", k: ["forta"] },
+        { x: 35, y: 92, t: "Distanța parcursă", d: "Distanța d este drumul parcurs de ladă pe direcția și în sensul forței, de la poziția inițială la cea finală.", k: ["dist"] },
+        { x: 59, y: 29, t: "Viteza lăzii", d: "Lada se mișcă în același sens în care este orientată forța. Viteza ei are aceeași direcție și același sens ca forța.", k: ["viteza"] }
       ] },
     { t: "def", titlu: "Lucrul mecanic", h: `<p><b>Lucrul mecanic</b> ${L} efectuat de o forță constantă, care deplasează un corp pe direcția și în sensul ei, este mărimea fizică egală cu produsul dintre valoarea forței și distanța parcursă de corp.</p>` },
     { t: "fbox", titlu: "lucrului mecanic", f: `${L} = ${F} · ${d}`, q: ["L", "F", "d"],
@@ -34,18 +34,24 @@ T["4-1"] = {
       ex: "L = F · d = 25&nbsp;N × 4&nbsp;m = 100&nbsp;J.",
       indiciu: "Înmulțește forța cu distanța." },
     { t: "p", h: "O forță nu efectuează întotdeauna lucru mecanic. Dacă corpul nu se deplasează, lucrul este nul: omul care ține nemișcat un sac în spinare obosește, dar nu efectuează lucru mecanic. Lucrul depinde și de orientarea forței față de mișcare." },
-    { t: "fig", id: "semnLucru", cap: "Aceeași mișcare, trei forțe diferite. Apasă pe numere.",
+    { t: "fig", id: "foto-sac", foto: "img/t41-sac.webp", alt: "Omul ține sacul nemișcat: obosește, dar nu efectuează lucru mecanic.", cap: "Omul ține sacul nemișcat: obosește, dar nu efectuează lucru mecanic. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 36, y: 52, t: "Forța în sensul mișcării", d: "Forța de tracțiune are același sens ca viteza corpului. Ea ajută mișcarea, iar lucrul ei este pozitiv: L = F · d.", k: ["poz"] },
-        { x: 56, y: 85, t: "Forța perpendiculară pe mișcare", d: "Forța de greutate este orientată vertical în jos, iar corpul se mișcă orizontal. Forța perpendiculară pe direcția mișcării nu efectuează lucru mecanic: L = 0.", k: ["zero"] },
-        { x: 68, y: 63, t: "Forța opusă mișcării", d: "Forța de frecare este aplicată corpului pe suprafața de contact și este orientată în sens opus mișcării. Ea încetinește corpul, iar lucrul ei este negativ: L = −F<sub>f</sub> · d.", k: ["neg"] }
+        { x: 67, y: 8, t: "Forța omului", d: "Omul susține sacul cu o forță orientată în sus, egală ca valoare cu greutatea sacului.", k: ["f"] },
+        { x: 38, y: 24, t: "Greutatea sacului", d: "Este orientată vertical în jos.", k: ["g"] },
+        { x: 62, y: 92, t: "Distanța este zero", d: "Sacul nu se deplasează, deci d = 0 și L = F · 0 = 0. Oboseala vine din efortul mușchilor.", k: ["d"] }
+      ] },
+    { t: "fig", id: "semnLucru", foto: "img/t41-semn.webp", h: 756, cap: "Aceeași mișcare, trei forțe diferite. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 40, y: 59, t: "Forța în sensul mișcării", d: "Forța de tracțiune are același sens ca viteza corpului. Ea ajută mișcarea, iar lucrul ei este pozitiv: L = F · d.", k: ["poz"] },
+        { x: 27, y: 89, t: "Forța perpendiculară pe mișcare", d: "Forța de greutate este orientată vertical în jos, iar corpul se mișcă orizontal. Forța perpendiculară pe direcția mișcării nu efectuează lucru mecanic: L = 0.", k: ["zero"] },
+        { x: 6, y: 69, t: "Forța opusă mișcării", d: "Forța de frecare este aplicată corpului pe suprafața de contact și este orientată în sens opus mișcării. Ea încetinește corpul, iar lucrul ei este negativ: L = −F<sub>f</sub> · d.", k: ["neg"] }
       ] },
     { t: "def", titlu: "Semnul lucrului mecanic", h: "<p>Lucrul forței este <b>pozitiv</b> când forța are sensul mișcării (forța de tracțiune).</p><p>Lucrul forței este <b>nul</b> când forța este perpendiculară pe direcția mișcării sau când corpul nu se deplasează.</p><p>Lucrul forței este <b>negativ</b> când forța are sens opus mișcării (forța de frecare, forța de rezistență a aerului).</p>" },
     { t: "p", h: `Forța de greutate efectuează lucru mecanic atunci când corpul urcă sau coboară. Dacă un corp cu greutatea ${G} urcă la înălțimea ${h}, forța de greutate este opusă mișcării și ${LG} = −${G} · ${h}. Când corpul coboară de la aceeași înălțime, forța de greutate are sensul mișcării și ${LG} = ${G} · ${h}.` },
-    { t: "fig", id: "lucruG", cap: "Forța de greutate la urcare și la coborâre. Apasă pe numere.",
+    { t: "fig", id: "lucruG", foto: "img/t41-macara.webp", h: 756, cap: "Forța de greutate la urcare și la coborâre. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 34, y: 22, t: "Urcarea", d: "Corpul urcă, iar forța de greutate este orientată în jos, opus vitezei. Lucrul forței de greutate este negativ: L = −G · h.", k: ["urca"] },
-        { x: 78, y: 22, t: "Coborârea", d: "Corpul coboară, iar forța de greutate are sensul vitezei. Lucrul ei este pozitiv: L = G · h.", k: ["coboara"] }
+        { x: 35, y: 14, t: "Urcarea", d: "Corpul urcă, iar forța de greutate este orientată în jos, opus vitezei. Lucrul forței de greutate este negativ: L = −G · h.", k: ["urca"] },
+        { x: 66, y: 14, t: "Coborârea", d: "Corpul coboară, iar forța de greutate are sensul vitezei. Lucrul ei este pozitiv: L = G · h.", k: ["coboara"] }
       ] },
     { t: "sim", nume: "lucru" },
     { t: "exemplu", enunt: "O piatră cu masa de 0,2&nbsp;kg este aruncată vertical în sus și urcă 5&nbsp;m. Determină lucrul forței de greutate: a) la urcare; b) la coborâre până la punctul de lansare. (g = 10&nbsp;N/kg)",
@@ -53,6 +59,12 @@ T["4-1"] = {
       pasi: [`${G} = ${m} · ${g} = 0,2&nbsp;kg × 10&nbsp;N/kg = 2&nbsp;N`, `a) La urcare forța de greutate este opusă mișcării: ${LG} = −${G} · ${h} = −2&nbsp;N × 5&nbsp;m = −10&nbsp;J`, `b) La coborâre forța de greutate are sensul mișcării: ${LG} = ${G} · ${h} = 2&nbsp;N × 5&nbsp;m = 10&nbsp;J`],
       r: `a) ${LG} = −10&nbsp;J; b) ${LG} = 10&nbsp;J` },
     { t: "exp", titlu: "Experimentează acasă", h: "Leagă un elastic de un caiet și trage caietul uniform pe masă pe 50&nbsp;cm, apoi pe 1&nbsp;m. Observă cât se întinde elasticul. Pune o carte peste caiet și repetă. În ce caz ai efectuat cel mai mare lucru mecanic? Explică de ce." },
+    { t: "fig", id: "foto-elastic", foto: "img/t41-elastic.webp", alt: "Caietul și cartea trase uniform cu un elastic.", cap: "Caietul și cartea trase uniform cu un elastic. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 59, y: 31, t: "Forța elasticului", d: "Cu cât elasticul se întinde mai mult, cu atât forța cu care tragi este mai mare. Lucrul ei este pozitiv.", k: ["f"] },
+        { x: 9, y: 90, t: "Forța de frecare", d: "Este opusă mișcării. Cartea așezată peste caiet o mărește, iar lucrul ei este negativ.", k: ["r"] },
+        { x: 80, y: 87, t: "Distanța", d: "La aceeași forță, pe o distanță de două ori mai mare efectuezi un lucru mecanic de două ori mai mare.", k: ["d"] }
+      ] },
     { t: "ret", titlu: "Reține", h: `<p>Lucrul mecanic al unei forțe constante care deplasează corpul în sensul ei este ${L} = ${F} · ${d}; [${L}] = J = N · m.</p><p>Lucrul este pozitiv când forța are sensul mișcării, nul când forța este perpendiculară pe mișcare și negativ când forța este opusă mișcării.</p>` },
     { t: "marimi", lista: ["L", "F", "d"] },
     { t: "concepte", lista: ["forță de tracțiune", "lucrul mecanic", "joule", "kilojoule", "lucru pozitiv", "lucru nul", "lucru negativ"] }

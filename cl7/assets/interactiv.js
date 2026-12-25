@@ -629,33 +629,22 @@ const cota = (x1, x2, y, t) => `<path class="st2" d="M${x1} ${y - 8} V${y + 8} M
 const cotaV = (x, y1, y2, t) => `<path class="st2" d="M${x - 8} ${y1} H${x + 8} M${x - 8} ${y2} H${x + 8}"/><line class="st2" x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/><text class="tx it" x="${x + 14}" y="${(y1 + y2) / 2 + 8}">${t}</text>`;
 const solH = (x1, x2, y) => `<line class="st1" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>${Array.from({ length: Math.floor((x2 - x1) / 24) }, (_, i) => `<line class="hatch" x1="${x1 + 12 + i * 24}" y1="${y + 2}" x2="${x1 + i * 24}" y2="${y + 14}"/>`).join("")}`;
 
-/* 4.1 Forța de tracțiune deplasează corpul pe distanța d */
-F.lucru = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="O ladă trasă pe masă de forța de tracțiune parcurge distanța d în sensul forței">${def("lu")}
-  ${solH(30, 690, 200)}
-  <g data-k="start"><rect class="fl-y ghost" x="80" y="130" width="110" height="70" rx="4"/>${fv("lu", "r", 190, 165, 270, 165)}<text class="tx it c5 ghost" x="232" y="152" text-anchor="middle">F</text></g>
-  <g data-k="corp"><rect class="fl-y" x="420" y="130" width="110" height="70" rx="4"/></g>
-  <g data-k="forta">${fv("lu", "r", 530, 165, 610, 165)}<text class="tx it c5" x="572" y="152" text-anchor="middle">F</text></g>
-  <g data-k="dist">${cota(135, 475, 245, "d")}</g>
-  <g data-k="viteza">${fv("lu", "b", 475, 108, 535, 108)}<text class="tx it c4" x="505" y="96" text-anchor="middle"><tspan class="mi">𝓋</tspan></text></g></svg>`;
-
+/* 4.1 Forța de tracțiune deplasează lada pe distanța d */
+F.lucru = () => peste("flu", `<g data-k="start"><path class="inel" d="M118 313 L 213 293 H 422 V 520 L 389 566 H 124 Z" style="stroke-linejoin:round"/></g>
+  <g data-k="forta">${sg("flu", "M836 380 H 1000", "c5")}<circle cx="836" cy="380" r="7" fill="#fff"/>${et(925, 356, ind("F", "t"))}</g>
+  <g data-k="dist"><path d="M124 580 V 668 M524 580 V 668" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/>${sg("flu", "M126 640 H 522", "c6", "2")}${et(324, 624, "d")}</g>
+  <g data-k="viteza">${sg("flu", "M600 240 H 750", "")}${et(675, 218, VM)}</g>`);
 /* 4.1 Semnul lucrului mecanic: forța în sensul mișcării, perpendiculară, opusă */
-F.semnLucru = () => {
-  const panou = (x, k, forta, et) => `<g data-k="${k}">${solH(x - 100, x + 100, 210)}<rect class="fl-y" x="${x - 45}" y="150" width="90" height="60" rx="4"/>
-    ${fv("sl", "b", x, 120, x + 60, 120)}<text class="tx it c4" x="${x + 70}" y="126"><tspan class="mi">𝓋</tspan></text>${forta}<text class="tx" x="${x}" y="290" text-anchor="middle">${et}</text></g>`;
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Forța în sensul mișcării efectuează lucru pozitiv, forța perpendiculară nu efectuează lucru, forța de frecare efectuează lucru negativ">${def("sl")}
-  ${panou(120, "poz", `${fv("sl", "r", 165, 180, 225, 180)}${lbl(190, 168, "F", "t")}`, "L &gt; 0")}
-  ${panou(360, "zero", `${fv("sl", "r", 360, 180, 360, 250)}${lbl(372, 248, "G", "")}`, "L = 0")}
-  ${panou(600, "neg", `${fv("sl", "r", 600, 204, 530, 204)}${lbl(536, 238, "F", "f", "end")}`, "L &lt; 0")}</svg>`;
-};
-
+F.semnLucru = () => { const rand = (y, k, cul, t) => `<rect class="inel" x="560" y="${y - 40}" width="470" height="56" rx="12"/><circle cx="592" cy="${y - 12}" r="10" fill="${cul}" stroke="#fff" stroke-width="3"/>${et(618, y, t, "start")}`, j = (i) => `<tspan dy="8" font-size="70%">${i}</tspan>`;
+  return peste("fsl", `${sg("fsl", "M210 235 H 340", "c6")}${et(275, 213, VM)}
+  <g data-k="poz">${sg("fsl", "M436 380 H 600", "c5")}<circle cx="436" cy="380" r="7" fill="#fff"/>${et(610, 352, ind("F", "t"))}${rand(100, "poz", "#ff9f1c", `L = F${j("t")}<tspan dy="-8"> · d &gt; 0</tspan>`)}</g>
+  <g data-k="zero">${sg("fsl", "M255 440 V 650", "")}<circle cx="255" cy="440" r="7" fill="#fff"/>${et(280, 646, "G", "start")}${rand(170, "zero", "#22c3f3", "L = 0")}</g>
+  <g data-k="neg">${sg("fsl", "M225 564 H 70", "cV")}<circle cx="225" cy="564" r="7" fill="#fff"/>${et(70, 610, ind("F", "f"))}${rand(240, "neg", "#ff5a4d", `L = −F${j("f")}<tspan dy="-8"> · d &lt; 0</tspan>`)}</g>`); };
 /* 4.1 Lucrul forței de greutate la urcare și la coborâre */
-F.lucruG = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="La urcare forța de greutate efectuează lucru negativ, la coborâre lucru pozitiv">${def("lg")}
-  ${solH(40, 680, 270)}
-  <g data-k="urca"><circle class="fl-y" cx="200" cy="120" r="20"/>${fv("lg", "b", 200, 100, 200, 46)}<text class="tx it c4" x="214" y="62"><tspan class="mi">𝓋</tspan></text>
-    ${fv("lg", "r", 200, 120, 200, 176)}${lbl(212, 172, "G", "")}${cotaV(110, 120, 270, "h")}<text class="tx sm" x="200" y="22" text-anchor="middle">urcare: L = −G · h</text></g>
-  <g data-k="coboara"><circle class="fl-y" cx="520" cy="120" r="20"/>${fv("lg", "b", 520, 140, 520, 194)}<text class="tx it c4" x="534" y="196"><tspan class="mi">𝓋</tspan></text>
-    ${fv("lg", "r", 520, 120, 520, 176)}${lbl(490, 172, "G", "", "end")}${cotaV(610, 120, 270, "h")}<text class="tx sm" x="520" y="22" text-anchor="middle">coborâre: L = G · h</text></g></svg>`;
-
+F.lucruG = () => peste("flg", `<g data-k="urca">${sg("flg", "M430 350 V 205", "c5")}${et(456, 250, VM, "start")}${sg("flg", "M320 493 V 690", "cV")}<circle cx="320" cy="493" r="7" fill="#fff"/>${et(344, 680, "G", "start")}${et(170, 90, "L = −G · h")}<rect class="inel" x="132" y="374" width="402" height="238" rx="8"/></g>
+  <g data-k="coboara">${sg("flg", "M1150 590 V 735", "c5")}${et(1176, 700, VM, "start")}${sg("flg", "M1025 493 V 690", "cV")}<circle cx="1025" cy="493" r="7" fill="#fff"/>${et(1000, 680, "G", "end")}${et(1175, 90, "L = G · h")}<rect class="inel" x="810" y="374" width="402" height="238" rx="8"/></g>`);
+F["foto-sac"] = () => peste("fsc", `<g data-k="f">${sg("fsc", "M770 150 V 30", "")}<circle cx="770" cy="150" r="7" fill="#fff"/>${et(796, 70, "F", "start")}</g><g data-k="g">${sg("fsc", "M585 110 V 230", "cV")}<circle cx="585" cy="110" r="7" fill="#fff"/>${et(560, 236, "G", "end")}</g><g data-k="d">${et(1010, 620, "d = 0")}${et(1010, 676, "L = 0")}<ellipse class="inel" cx="668" cy="700" rx="125" ry="48"/></g>`);
+F["foto-elastic"] = () => peste("fel", `<g data-k="f">${sg("fel", "M745 306 L 905 277", "c5")}<circle cx="745" cy="306" r="7" fill="#fff"/>${et(830, 344, "F")}</g><g data-k="r">${sg("fel", "M330 608 L 175 634", "cV")}<circle cx="330" cy="608" r="7" fill="#fff"/>${et(240, 680, ind("F", "f"))}</g><g data-k="d">${sg("fel", "M620 672 L 1010 602", "c6")}${et(830, 690, "d")}</g>`);
 /* 4.2 Același lucru, timpi diferiți */
 F.putere = () => {
   const mac = (x, k, t, rap) => `<g data-k="${k}"><rect class="fl-c" x="${x - 70}" y="262" width="140" height="14" rx="3"/><line class="st1" style="stroke-width:6" x1="${x - 50}" y1="262" x2="${x - 50}" y2="40"/><line class="st1" style="stroke-width:5" x1="${x - 60}" y1="44" x2="${x + 40}" y2="44"/>

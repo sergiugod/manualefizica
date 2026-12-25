@@ -514,11 +514,11 @@ T["3-6"] = {
   intro: "În apă îți poți ridica ușor prietenul, iar o navă de oțel de mii de tone plutește. Asupra corpurilor din lichid acționează o forță orientată în sus. Afli cât de mare este această forță și de ce unele corpuri plutesc, iar altele se scufundă.",
   invata: [
     { t: "p", h: "Când intri în apă, te simți mai ușor. Să verificăm cu dinamometrul. O piatră suspendată de dinamometru, în aer, îl face să arate 3&nbsp;N. Când o cufundăm în apă, dinamometrul arată doar 1,8&nbsp;N. Ponderea pietrei s-a micșorat, pentru că apa o împinge în sus." },
-    { t: "fig", id: "arhDin", cap: "Același corp cântărit în aer și în apă.",
+    { t: "fig", id: "arhDin", foto: "img/t36-cantarire.webp", h: 756, cap: "Același corp cântărit în aer și în apă. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 13, y: 60, t: "Corpul în aer", d: "Dinamometrul arată ponderea corpului în aer, P<sub>1</sub> = 3&nbsp;N.", k: ["aer"] },
-        { x: 57, y: 70, t: "Corpul în apă", d: "Dinamometrul arată mai puțin: P<sub>2</sub> = 1,8&nbsp;N. Resortul este întins mai puțin.", k: ["apa"] },
-        { x: 78, y: 50, t: "Forța Arhimede", d: "Apa împinge corpul vertical în sus cu forța F<sub>A</sub> = 3&nbsp;N − 1,8&nbsp;N = 1,2&nbsp;N. Forța este aplicată corpului.", k: ["fa"] }
+        { x: 13, y: 70, t: "Corpul în aer", d: "Dinamometrul arată ponderea corpului în aer, P<sub>1</sub> = 3&nbsp;N.", k: ["aer"] },
+        { x: 84, y: 74, t: "Corpul în apă", d: "Dinamometrul arată mai puțin: P<sub>2</sub> = 1,8&nbsp;N. Resortul este întins mai puțin.", k: ["apa"] },
+        { x: 60, y: 62, t: "Forța Arhimede", d: "Apa împinge corpul vertical în sus cu forța F<sub>A</sub> = 3&nbsp;N − 1,8&nbsp;N = 1,2&nbsp;N. Forța este aplicată corpului.", k: ["fa"] }
       ] },
     { t: "def", titlu: "Forța Arhimede", h: `<p>Asupra corpurilor cufundate într-un lichid (sau gaz) acționează o forță orientată vertical în sus, numită <b>forța Arhimede</b> ${FA}.</p><p>Ea se determină măsurând de două ori ponderea corpului, în aer și în lichid, și calculând diferența.</p>` },
     { t: "fbox", titlu: "forței Arhimede (cu dinamometrul)", f: `${FA} = ${P1} − ${P2}`, q: ["FA", "P1", "P2"],
@@ -542,11 +542,11 @@ T["3-6"] = {
       indiciu: "Apare densitatea corpului în formula forței Arhimede?" },
     { t: "sim", nume: "arhimede" },
     { t: "p", h: `Asupra unui corp din lichid acționează două forțe: forța de greutate ${G}, orientată în jos, și forța Arhimede ${FA}, orientată în sus. Comparându-le aflăm ce se întâmplă cu corpul.` },
-    { t: "fig", id: "plutire", cap: "Plutirea corpurilor. Apasă pe numere.",
+    { t: "fig", id: "plutire", foto: "img/s-acvariu.webp", h: 756, cap: "Plutirea corpurilor. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 8, y: 45, t: "G > F<sub>A</sub>", d: "Greutatea este mai mare decât forța Arhimede. Corpul coboară la fundul vasului. Așa se întâmplă când densitatea corpului este mai mare decât a lichidului.", k: ["a"] },
-        { x: 42, y: 45, t: "G = F<sub>A</sub>", d: "Forțele se echilibrează. Corpul plutește în interiorul lichidului, la orice adâncime. Densitatea corpului este egală cu a lichidului.", k: ["b"] },
-        { x: 75, y: 45, t: "Plutire la suprafață", d: "Densitatea corpului este mai mică decât a lichidului. Corpul urcă și plutește la suprafață, cufundat doar parțial: forța Arhimede asupra părții cufundate este egală cu greutatea corpului. Ea este aplicată în centrul părții cufundate.", k: ["c"] }
+        { x: 20, y: 69, t: "G > F<sub>A</sub>", d: "Greutatea este mai mare decât forța Arhimede. Corpul coboară la fundul vasului. Așa se întâmplă când densitatea corpului este mai mare decât a lichidului.", k: ["a"] },
+        { x: 35, y: 50, t: "G = F<sub>A</sub>", d: "Forțele se echilibrează. Corpul plutește în interiorul lichidului, la orice adâncime. Densitatea corpului este egală cu a lichidului.", k: ["b"] },
+        { x: 50, y: 50, t: "Plutire la suprafață", d: "Densitatea corpului este mai mică decât a lichidului. Corpul urcă și plutește la suprafață, cufundat doar parțial: forța Arhimede asupra părții cufundate este egală cu greutatea corpului. Ea este aplicată în centrul părții cufundate.", k: ["c"] }
       ] },
     { t: "def", titlu: "Condițiile de plutire", h: "<p>Dacă <b>ρ<sub>c</sub> > ρ<sub>l</sub></b>, corpul se scufundă.</p><p>Dacă <b>ρ<sub>c</sub> = ρ<sub>l</sub></b>, corpul plutește în interiorul lichidului.</p><p>Dacă <b>ρ<sub>c</sub> < ρ<sub>l</sub></b>, corpul plutește la suprafață, cufundat parțial.</p>" },
     { t: "p", h: `Pentru un corp care plutește la suprafață, forța Arhimede este egală cu greutatea lui: ${rl} · ${g} · ${Vd} = ${rc} · ${g} · ${Vc}. De aici aflăm ce parte din corp se află în lichid.` },
@@ -556,13 +556,31 @@ T["3-6"] = {
       opt: ["o zecime", "jumătate", "nouă zecimi", "tot blocul"], c: 2,
       ex: "V<sub>d</sub> : V<sub>c</sub> = 900 : 1000 = 0,9. De aceea din ghețari (aisberguri) se vede doar o mică parte.",
       indiciu: "Folosește raportul densităților." },
+    { t: "fig", id: "foto-aisberg", foto: "img/t36-aisberg.webp", alt: "Un aisberg: deasupra apei se vede doar o mică parte din volumul lui.", cap: "Un aisberg: deasupra apei se vede doar o mică parte din volumul lui. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 72, y: 20, t: "Deasupra apei", d: "Aproximativ o zecime din volumul gheții.", k: ["s"] },
+        { x: 73, y: 66, t: "Sub apă", d: "Aproximativ nouă zecimi din volum. Apa dezlocuită de această parte cântărește cât tot aisbergul.", k: ["j"] }
+      ] },
     { t: "sim", nume: "plutire" },
     { t: "p", h: "Nava de oțel plutește pentru că are un corp gol, plin cu aer: ea dezlocuiește un volum mare de apă, a cărui pondere echilibrează greutatea navei. Adâncimea până la care nava se afundă este marcată pe ea prin <b>linia de plutire</b>. <b>Submarinul</b> se scufundă umplându-și rezervoarele cu apă și iese la suprafață scoțând apa cu aer comprimat. Legea lui Arhimede este valabilă și pentru gaze: <b>baloanele cu aer cald</b> sau cu heliu urcă pentru că forța Arhimede din partea aerului este mai mare decât greutatea lor." },
+    { t: "fig", id: "foto-navaplut", foto: "img/t36-nava.webp", alt: "Nava plutește: forța Arhimede echilibrează greutatea ei.", cap: "Nava plutește: forța Arhimede echilibrează greutatea ei. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 40, y: 49, t: "Linia de plutire", d: "Arată până unde se poate cufunda nava. Cu încărcătura mai mare, nava se afundă mai mult.", k: ["l"] },
+        { x: 70, y: 30, t: "Corpul gol", d: "În interior este mult aer, de aceea densitatea medie a navei este mai mică decât a apei.", k: ["c"] },
+        { x: 38, y: 83, t: "Partea cufundată", d: "Dezlocuiește un volum mare de apă.", k: ["v"] },
+        { x: 94, y: 82, t: "Forțele", d: "Ponderea apei dezlocuite este egală cu greutatea navei cu tot cu încărcătură: F<sub>A</sub> = G.", k: ["f"] }
+      ] },
     { t: "exemplu", enunt: "Un cub de aluminiu (2700&nbsp;kg/m³) cu muchia de 4&nbsp;cm este suspendat de un dinamometru și cufundat complet în apă. Determină forța Arhimede, ponderea cubului în aer și indicația dinamometrului în apă. (g = 10&nbsp;N/kg)",
       seDa: ["a = 4&nbsp;cm", `${rc} = 2700&nbsp;kg/m³`, `${rl} = 1000&nbsp;kg/m³`, g10], si: ["a = 0,04&nbsp;m"],
       pasi: [`${Vc} = a³ = (0,04&nbsp;m)³ = 0,000064&nbsp;m³ = ${Vd}`, `${FA} = ${rl} · ${g} · ${Vd} = 1000&nbsp;kg/m³ × 10&nbsp;N/kg × 0,000064&nbsp;m³ = 0,64&nbsp;N`, `${P1} = ${rc} · ${Vc} · ${g} = 2700&nbsp;kg/m³ × 0,000064&nbsp;m³ × 10&nbsp;N/kg ≈ 1,73&nbsp;N`, `${P2} = ${P1} − ${FA} = 1,728&nbsp;N − 0,64&nbsp;N ≈ 1,09&nbsp;N`],
       r: `${FA} = 0,64&nbsp;N; ${P1} ≈ 1,73&nbsp;N; ${P2} ≈ 1,09&nbsp;N` },
     { t: "exp", titlu: "Experimentează acasă", h: "Pune un ou crud într-un pahar cu apă: oul se scufundă. Scoate-l, dizolvă în apă câteva linguri de sare și pune oul din nou. Ce observi? Toarnă apoi încet apă dulce deasupra apei sărate: oul poate rămâne „suspendat” la mijloc. Explică cu ajutorul condițiilor de plutire." },
+    { t: "fig", id: "foto-ou", foto: "img/t36-ou.webp", alt: "Oul în apă dulce, între apă dulce și apă sărată, în apă foarte sărată. Compară cu ce ai obținut.", cap: "Oul în apă dulce, între apă dulce și apă sărată, în apă foarte sărată. Compară cu ce ai obținut. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 26, y: 28, t: "Apă dulce", d: "Densitatea oului este mai mare decât a apei: G > F<sub>A</sub>, deci oul se scufundă.", k: ["a"] },
+        { x: 50.5, y: 28, t: "Apă dulce peste apă sărată", d: "Oul se scufundă în apa dulce, dar plutește pe apa sărată de jos, care este mai densă. Rămâne la mijloc.", k: ["b"] },
+        { x: 75, y: 28, t: "Apă foarte sărată", d: "Sarea mărește densitatea apei peste cea a oului, deci oul plutește la suprafață.", k: ["c"] }
+      ] },
     { t: "ret", titlu: "Reține", h: `<p>Legea lui Arhimede: asupra corpului cufundat în lichid sau gaz acționează o forță orientată vertical în sus, egală cu ponderea fluidului dezlocuit: ${FA} = ${rl} · ${g} · ${Vd}. Cu dinamometrul: ${FA} = ${P1} − ${P2}.</p><p>Corpul se scufundă dacă ρ<sub>c</sub> > ρ<sub>l</sub>, plutește în interiorul lichidului dacă ρ<sub>c</sub> = ρ<sub>l</sub> și plutește la suprafață dacă ρ<sub>c</sub> < ρ<sub>l</sub>.</p>` },
     { t: "marimi", lista: ["FA", "P1", "P2", "rhol", "Vd", "Vc", "rhoc"] },
     { t: "concepte", lista: ["forța Arhimede", "legea lui Arhimede", "lichidul dezlocuit", "condițiile de plutire", "linia de plutire", "submarinul", "baloanele cu aer cald"] }

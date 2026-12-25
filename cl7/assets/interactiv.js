@@ -368,6 +368,32 @@ const sol = (x1, x2, y) => { let h = `<line class="st1" x1="${x1}" y1="${y}" x2=
 
 /* 2.2 Compunerea forțelor coliniare, pas cu pas */
 
+/* 3.6 Forța Arhimede. Dinamometrul: 36 px pe newton, scala 0–5 N */
+const dinam = (id, x, F, extra) => { const y0 = 74, yp = y0 + F * 36, h = yp + 226; let g = ""; for (let n = 0; n <= 25; n++) { const y = y0 + n * 7.2, z = n % 5 === 0; g += `<path d="M${x - 14} ${y} h ${z ? 16 : 9}" stroke="#1b2438" stroke-width="${z ? 2.4 : 1.3}"/>${z ? `<text x="${x - 20}" y="${y + 6}" text-anchor="end" fill="#1b2438" style="font:700 17px Inter,system-ui,sans-serif">${n / 5}</text>` : ""}`; }
+  return `<rect x="${x + 7}" y="${yp}" width="6" height="${h - yp}" fill="url(#${id})"/><path d="M${x + 10} 24 V 48" stroke="#8a929c" stroke-width="7"/><rect x="${x - 50}" y="48" width="100" height="236" rx="12" fill="url(#${id})" stroke="#4b535e" stroke-width="2"/><rect x="${x - 43}" y="56" width="86" height="216" rx="7" fill="#fbfbf8"/>${g}
+  <image href="img/s-resort-spire.webp" x="${x - 6}" y="58" width="32" height="${yp - 58}" preserveAspectRatio="none"/><rect x="${x + 7}" y="${yp}" width="6" height="${282 - yp}" fill="url(#${id})"/><path d="M${x - 16} ${yp} l 12 -6 h 32 v 12 h -32 z" fill="#e02424"/><image href="img/s-piatra.webp" x="${x + 10 - 87}" y="${h - 6}" width="178"/>${extra || ""}`; };
+F.arhDin = () => { const u = niu(), f = (v) => zec(v); return peste("fad", `<defs>${hg("fadm")}</defs><rect x="180" y="14" width="900" height="13" rx="4" fill="#8a929c" stroke="#4b535e" stroke-width="2"/>
+  <g data-k="aer">${dinam("fadm", 300, 3)}${et(388, 192, `P<tspan dy="8" font-size="70%">1</tspan><tspan dy="-8"> = 3 ${u}</tspan>`, "start")}<ellipse class="inel" cx="312" cy="552" rx="112" ry="76"/></g>
+  <g data-k="apa">${dinam("fadm", 940, 1.8)}<rect x="661" y="306" width="562" height="357" fill="#2f8fd6" fill-opacity=".34"/><path d="M661 306 H 1223" stroke="#e6f5ff" stroke-width="4" stroke-opacity=".8"/>${et(1028, 150, `P<tspan dy="8" font-size="70%">2</tspan><tspan dy="-8"> = ${f(1.8)} ${u}</tspan>`, "start")}<ellipse class="inel" cx="952" cy="510" rx="112" ry="76"/></g>
+  <g data-k="fa">${sg("fad", "M912 512 v -92", "")}${et(890, 440, ind("F", "A"), "end")}<circle cx="912" cy="512" r="7" fill="#fff"/></g>`); };
+/* De ce apare forța Arhimede: săgețile sunt proporționale cu adâncimea (0,36 px pe px) */
+F.arhimede = () => { const X0 = 306, X1 = 496, Y1 = 370, Y2 = 560, S0 = 250, xm = 401, K = .36, f1 = (Y1 - S0) * K, f2 = (Y2 - S0) * K, fl = (465 - S0) * K, p = (x, y) => `<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#0a1a44" stroke-width="2"/>`;
+  return `<svg viewBox="0 0 1344 756" class="ilus peste" role="img" aria-label="Apa apasă mai tare pe fața de jos a corpului decât pe fața de sus; diferența este forța Arhimede"><defs><marker id="fah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker><clipPath id="fahc"><rect width="1344" height="756" rx="18"/></clipPath></defs><g clip-path="url(#fahc)"><image href="img/s-acvariu.webp" width="1344" height="756"/></g>
+  <g data-k="corp"><image href="img/s-cub-aluminiu.webp" x="${X0}" y="${Y1}" width="190" height="190" preserveAspectRatio="none"/></g><rect x="121" y="${S0}" width="563" height="414" fill="#2f8fd6" fill-opacity=".34"/><path d="M121 ${S0} H 684" stroke="#e6f5ff" stroke-width="4" stroke-opacity=".8"/>
+  <g data-k="adanc"><path d="M150 ${Y1} H ${X0} M205 ${Y2} H ${X0}" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/>${sg("fah", `M168 ${S0 + 2} V ${Y1 - 2}`, "c5", "2")}${et(184, 322, ind("h", 1), "start")}${sg("fah", `M236 ${S0 + 2} V ${Y2 - 2}`, "c5", "2")}${et(252, 470, ind("h", 2), "start")}</g>
+  <g data-k="f1">${sg("fah", `M${xm} ${Y1} v ${f1}`, "cV")}${p(xm, Y1)}${et(xm + 22, Y1 + 36, ind("F", 1), "start")}</g><g data-k="f2">${sg("fah", `M${xm} ${Y2} v ${-f2}`, "cV")}${p(xm, Y2)}${et(xm + 22, Y2 - 30, ind("F", 2), "start")}${et(1010, 380, `F<tspan dy="8" font-size="70%">2</tspan><tspan dy="-8"> > F</tspan><tspan dy="8" font-size="70%">1</tspan>`)}</g>
+  <g data-k="lat">${sg("fah", `M${X0} 465 h ${fl}`, "c6")}${sg("fah", `M${X1} 465 h ${-fl}`, "c6")}${p(X0, 465)}${p(X1, 465)}</g>
+  <g data-k="fa">${sg("fah", `M${xm} 465 v ${-(f2 - f1)}`, "")}${p(xm, 465)}${et(xm + 24, 424, ind("F", "A"), "start")}${et(1010, 380, `F<tspan dy="8" font-size="70%">A</tspan><tspan dy="-8"> = F</tspan><tspan dy="8" font-size="70%">2</tspan><tspan dy="-8"> − F</tspan><tspan dy="8" font-size="70%">1</tspan>`)}</g></svg>`; };
+/* Plutirea: pentru al doilea și al treilea corp săgețile sunt la aceeași scară; la fier G este scurtată */
+F.plutire = () => { const c = (k, img, x, y, G, ya, fa, t, r) => `<g data-k="${k}">${sg("fpl", `M${x + 12} ${y + 55} v ${G}`, "cV")}${sg("fpl", `M${x - 12} ${ya} v ${-fa}`, "")}<circle cx="${x + 12}" cy="${y + 55}" r="6" fill="#fff"/><circle cx="${x - 12}" cy="${ya}" r="6" fill="#fff"/>${et(860, r, t, "start")}<rect class="inel" x="${x - 66}" y="${y - 10}" width="132" height="130" rx="12" style="stroke:#ffb020"/></g>`, cub = (n, x, y) => `<image href="img/s-cub-${n}.webp" x="${x - 55}" y="${y}" width="110" height="110" preserveAspectRatio="none"/>`, FA = `F<tspan dy="8" font-size="70%">A</tspan>`, r = (o) => `ρ<tspan dy="8" font-size="70%">c</tspan><tspan dy="-8"> ${o} ρ</tspan><tspan dy="8" font-size="70%">l</tspan>`;
+  return peste("fpl", `${cub("fier", 200, 553)}${cub("neutru", 402, 400)}${cub("pin", 604, 195)}<rect x="121" y="250" width="563" height="414" fill="#2f8fd6" fill-opacity=".34"/><path d="M121 250 H 684" stroke="#e6f5ff" stroke-width="4" stroke-opacity=".8"/>
+  ${c("a", "fier", 200, 553, 130, 608, 90, `G > ${FA}<tspan dy="-8" dx="34">${r("&gt;")}</tspan>`, 220)}${c("b", "neutru", 402, 400, 90, 455, 90, `G = ${FA}<tspan dy="-8" dx="34">${r("=")}</tspan>`, 330)}${c("c", "pin", 604, 195, 45, 277, 45, `G = ${FA}<tspan dy="-8" dx="34">${r("&lt;")}</tspan>`, 440)}
+  ${[[200, 220], [402, 330], [604, 440]].map(([x, y], i) => `<image href="img/s-cub-${["fier", "neutru", "pin"][i]}.webp" x="790" y="${y - 38}" width="50" height="50"/>`).join("")}`); };
+F["foto-aisberg"] = () => peste("fai", `<path d="M390 312 H 950" stroke="#ffb020" stroke-width="5" stroke-dasharray="14 10"/><g data-k="s">${et(1010, 220, "≈ 1/10", "start")}<path class="inel" d="M424 246 L 596 70 L 740 100 L 915 205 L 920 250 Z" style="stroke-linejoin:round"/></g><g data-k="j">${et(1010, 430, "≈ 9/10", "start")}<path class="inel" d="M414 322 L 930 322 L 880 470 L 800 610 L 682 700 L 560 630 L 450 440 Z" style="stroke-linejoin:round"/></g>`);
+F["foto-navaplut"] = () => peste("fnv", `<g data-k="l"><path d="M622 396 Q 940 398 1206 385" fill="none" stroke="#ffb020" stroke-width="6"/><path class="inel" d="M622 396 Q 940 398 1206 385" style="stroke-width:12"/></g><g data-k="c"><path class="inel" d="M552 262 L 800 270 L 850 300 L 1222 345 L 1206 386 L 622 398 Z" style="stroke-linejoin:round"/></g>
+  <g data-k="v"><path class="inel" d="M606 476 L 616 540 L 556 570 L 560 625 L 630 655 L 1130 545 L 1188 472" style="stroke:#ffb020;stroke-linejoin:round"/></g><g data-k="f">${sg("fnv", "M900 560 V 420", "")}${sg("fnv", "M930 330 V 470", "cV")}<circle cx="900" cy="560" r="7" fill="#fff"/><circle cx="930" cy="330" r="7" fill="#fff"/>${et(878, 486, ind("F", "A"), "end")}${et(954, 462, "G", "start")}</g>`);
+F["foto-ou"] = () => peste("fou", ["a", "b", "c"].map((k, i) => { const x = [342, 672, 1002][i], y = [570, 462, 362][i]; return `<g data-k="${k}">${i === 1 ? `<path d="M563 482 H 782" stroke="#1d5fd0" stroke-width="3" stroke-dasharray="9 7"/>` : ""}<ellipse class="inel" cx="${x}" cy="${y}" rx="98" ry="80"/>${et(x, 726, [LB("apă dulce", "пресная вода", "fresh water"), LB("dulce peste sărată", "пресная над солёной", "fresh over salt"), LB("apă sărată", "солёная вода", "salt water")][i])}</g>`; }).join("")).replace('class="', 'class="mic-et ');
+
 /* 3.5 Vase comunicante. Sisteme hidraulice */
 F.vase = () => {
   const VC = "M369 215 H441 V545 Q442 571 470 571 V626 H440 Q372 624 370 540 Z M440 571 H915 V626 H440 Z M552 215 H580 V575 H552 Z M751 215 H804 L724 575 H667 Z M912 215 H970 V540 Q968 622 905 626 V571 Q914 566 914 540 Z M870 326 A72 72 0 1 1 1014 326 A72 72 0 1 1 870 326 Z";
@@ -591,42 +617,10 @@ const lbl = (x, y, a, b, anc = "start", cls = "c5") => `<text class="tx it" x="$
 /* 3.5 Frâna hidraulică */
 
 /* 3.6 Corpul cântărit în aer și în apă */
-F.arhDin = () => {
-  const dinam = (x, top, ext, txt) => `<rect class="fl-w" x="${x - 22}" y="${top}" width="44" height="104" rx="8"/><path class="st4" d="${zig(x, top + 8, top + 30 + ext, 8, 8)}"/>
-    <line class="st5" style="stroke-width:3" x1="${x - 16}" y1="${top + 30 + ext}" x2="${x + 16}" y2="${top + 30 + ext}"/><text class="tx" x="${x + 32}" y="${top + 40 + ext}">${txt}</text>`;
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Corpul suspendat de dinamometru arată mai puțin în apă decât în aer">${def("ad")}
-  ${tavan(60, 660, 20)}
-  <g data-k="aer">${dinam(150, 24, 50, "3 N")}<line class="st1" x1="150" y1="128" x2="150" y2="160"/><rect class="fl-k" x="125" y="160" width="50" height="46" rx="6"/>
-    ${fv("ad", "r", 150, 183, 150, 243)}${lbl(162, 240, "G", "")}<text class="tx sm" x="150" y="290" text-anchor="middle">în aer</text></g>
-  <g data-k="apa">${dinam(460, 24, 20, "1,8 N")}<line class="st1" x1="460" y1="128" x2="460" y2="178"/>
-    ${apa(391, 150, 138, 119)}<path class="st1" d="M390 120 V270 H530 V120"/><rect class="fl-k" x="435" y="178" width="50" height="46" rx="6"/>
-    ${fv("ad", "r", 460, 201, 460, 261)}${lbl(448, 258, "G", "", "end")}<text class="tx sm" x="460" y="290" text-anchor="middle">în apă</text></g>
-  <g data-k="fa">${fv("ad", "b", 460, 201, 460, 177)}${lbl(474, 172, "F", "A", "start", "c4")}</g></svg>`;
-};
 
 /* 3.6 Cauza forței Arhimede, pas cu pas */
-F.arhimede = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Apa apasă mai tare pe fața de jos a corpului decât pe fața de sus; diferența este forța Arhimede">${def("ar")}
-  ${apa(121, 50, 478, 229)}<path class="st1" d="M120 30 V280 H600 V30"/><line class="st2" x1="121" y1="50" x2="599" y2="50"/>
-  <g data-k="corp"><rect class="fl-y" x="300" y="110" width="120" height="120" rx="3"/><text class="tx sm" x="440" y="236">S</text></g>
-  <g data-k="adanc"><line class="st2 dash" x1="190" y1="110" x2="300" y2="110"/><line class="st2 dash" x1="150" y1="230" x2="300" y2="230"/>
-    <line class="st5" x1="200" y1="52" x2="200" y2="108"/>${lbl(206, 88, "h", "1")}<line class="st5" x1="160" y1="52" x2="160" y2="228"/>${lbl(166, 150, "h", "2")}</g>
-  <g data-k="f1">${fv("ar", "r", 360, 110, 360, 130)}${lbl(372, 136, "F", "1")}</g>
-  <g data-k="f2">${fv("ar", "r", 360, 230, 360, 170)}${lbl(372, 214, "F", "2")}</g>
-  <g data-k="lat">${fv("ar", "k", 300, 170, 330, 170)}${fv("ar", "k", 420, 170, 390, 170)}</g>
-  <g data-k="fa">${fv("ar", "b", 360, 170, 360, 130)}${lbl(372, 150, "F", "A", "start", "c4")}</g></svg>`;
 
 /* 3.6 Plutirea corpurilor */
-F.plutire = () => {
-  const vas = (x) => `${apa(x + 1, 70, 158, 179)}<path class="st1" d="M${x} 40 V250 H${x + 160} V40"/>`;
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Corpul se scufundă, plutește în interiorul lichidului sau plutește la suprafață">${def("pl")}
-  <g data-k="a">${vas(40)}<rect class="fl-k" x="100" y="120" width="40" height="40" rx="4"/>${fv("pl", "r", 120, 140, 120, 210)}${fv("pl", "b", 120, 140, 120, 105)}
-    ${lbl(132, 206, "G", "")}${lbl(132, 112, "F", "A", "start", "c4")}<text class="tx sm" x="120" y="276" text-anchor="middle">se scufundă</text></g>
-  <g data-k="b">${vas(280)}<rect class="fl-y" x="340" y="140" width="40" height="40" rx="4"/>${fv("pl", "r", 360, 160, 360, 212)}${fv("pl", "b", 360, 160, 360, 108)}
-    ${lbl(372, 208, "G", "")}${lbl(372, 116, "F", "A", "start", "c4")}<text class="tx sm" x="360" y="276" text-anchor="middle">plutește în interior</text></g>
-  <g data-k="c">${vas(520)}<rect class="fl-g" style="opacity:.9" x="570" y="52" width="60" height="54" rx="4"/><rect class="st2" x="570" y="52" width="60" height="54" rx="4"/>
-    ${fv("pl", "r", 600, 79, 600, 128)}${fv("pl", "b", 600, 88, 600, 39)}${lbl(612, 126, "G", "")}${lbl(612, 32, "F", "A", "start", "c4")}<text class="tx sm" x="600" y="276" text-anchor="middle">plutește la suprafață</text></g>
-  <text class="tx sm" x="120" y="296" text-anchor="middle">ρ<tspan dy="4" font-size="10">c</tspan><tspan dy="-4"> &gt; ρ</tspan><tspan dy="4" font-size="10">l</tspan></text><text class="tx sm" x="360" y="296" text-anchor="middle">ρ<tspan dy="4" font-size="10">c</tspan><tspan dy="-4"> = ρ</tspan><tspan dy="4" font-size="10">l</tspan></text><text class="tx sm" x="600" y="296" text-anchor="middle">ρ<tspan dy="4" font-size="10">c</tspan><tspan dy="-4"> &lt; ρ</tspan><tspan dy="4" font-size="10">l</tspan></text></svg>`;
-};
 
 
 /* ===== Desenele capitolului 4 „Lucrul mecanic, puterea și energia mecanică” (clasa a VII-a) ===== */

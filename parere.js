@@ -182,7 +182,7 @@
     });
     p.appendChild(document.createTextNode(t("foot") + " ")); p.appendChild(a); fw.appendChild(p);
     /* pe pagina de start: caseta din partea de sus, sub butoanele claselor */
-    var bt = !MANUAL && document.querySelector('.hub-hero a.btn.ghost');
+    var bt = !MANUAL && document.querySelector('.hub-hero a.btn.lab');
     if (bt && bt.parentNode) {
       var box = document.createElement("div"); box.className = "pbox notr"; box.setAttribute("translate", "no");
       var bb = document.createElement("b"); bb.textContent = "💬 " + t("h");

@@ -29,6 +29,9 @@
   .hub-hero .w{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:44px;padding-bottom:54px}
   .hub-hero h1{white-space:nowrap;font-size:clamp(26px,5.2vw,68px)}
   .hub-hero .lead{max-width:54ch}
+  /* butonul spre laboratorul virtual, evidențiat */
+  .hub-hero .btn.lab{font-size:18px;min-height:56px;padding:14px 26px;border-radius:16px;color:#fff;background:linear-gradient(110deg,#f59e0b,#ea580c);box-shadow:0 0 0 4px rgba(255,176,32,.28),0 18px 34px -14px rgba(234,88,12,.95);transition:transform .15s,box-shadow .15s}
+  .hub-hero .btn.lab:hover{transform:translateY(-2px);box-shadow:0 0 0 6px rgba(255,176,32,.38),0 22px 38px -14px rgba(234,88,12,1)}
   .hub-hero .w>div>:not(h1){max-width:560px}
   @media(max-width:640px){.hub-hero h1{font-size:clamp(24px,8.6vw,48px);letter-spacing:-1px}}
   @media(max-width:640px){html[lang=ru] .hub-hero h1{font-size:clamp(20px,7vw,40px)}}
@@ -103,7 +106,7 @@ window.goatcounter = { no_onload: true };
       <h1>Manuale interactive <span class="gtext">de fizică</span></h1>
       <p class="lead">Alege clasa. Fiecare manual are teorie cu formule explicate, figuri interactive, simulări, întrebări și probleme cu verificare. Progresul rămâne în browserul tău.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
-        <a class="btn ghost" href="https://sergiugod.github.io/fizicalab/" target="_blank" rel="noopener">Laboratorul virtual FizicaLab ↗</a>
+        <a class="btn lab" href="https://sergiugod.github.io/fizicalab/" target="_blank" rel="noopener">Laboratorul virtual FizicaLab ↗</a>
       </div>
     </div>
   </div>
@@ -136,11 +139,11 @@ window.goatcounter = { no_onload: true };
 <script>
 /* Lista manualelor: „gata” are link; celelalte sunt în pregătire */
 var MANUALE = [
-  { cl: "VI", niv: "gim", t: "Teorie, simulări și exerciții după manualul clasei. Apare în curând.", g: "linear-gradient(150deg,#16b0d4,#1d5fd0)", img: "img/clasa-6.webp" },
+  { cl: "VI", niv: "gim", t: "Teorie, simulări și exerciții după manualul clasei. Apare în curând.", g: "linear-gradient(150deg,#16b0d4,#1d5fd0)", img: "img/clasa-6.webp?2" },
   { cl: "VII", niv: "gim", t: "Mișcarea și repausul, interacțiuni, statica fluidelor, lucrul mecanic și energia, echilibrul de rotație", g: "linear-gradient(150deg,#14b8a6,#0d9488)", url: "cl7/", cheie: "fiz7-progres-v1", img: "img/clasa-7.webp" },
   { cl: "VIII", niv: "gim", t: "Oscilații și unde mecanice, fenomene termice, electrocinetica, efectul magnetic al curentului", g: "linear-gradient(150deg,#fb923c,#f06d1a)", url: "cl8/", cheie: "fiz8-progres-v1", img: "img/clasa-8.webp" },
   { cl: "IX", niv: "gim", t: "Optica geometrică, interacțiuni prin câmpuri, unde electromagnetice, atomul și nucleul, radioactivitatea, fisiunea și fuziunea", g: "linear-gradient(150deg,#8b5cf6,#6c4ad6)", url: "cl9/", cheie: "fiz9-progres-v1", img: "img/clasa-9.webp" },
-  { cl: "X", niv: "lic", t: "Teorie, simulări și exerciții după manualul clasei. Apare în curând.", g: "linear-gradient(150deg,#1e3a8a,#0b1d4a)", img: "img/clasa-10.webp" },
+  { cl: "X", niv: "lic", t: "Teorie, simulări și exerciții după manualul clasei. Apare în curând.", g: "linear-gradient(150deg,#1e3a8a,#0b1d4a)", img: "img/clasa-10.webp?2" },
   { cl: "XI", niv: "lic", t: "Gazul ideal, termodinamica, lichidele și solidele, electrostatica, electrocinetica, curentul în diferite medii; profil real și umanist", g: "linear-gradient(150deg,#0ea5e9,#0369a1)", url: "cl11/", cheie: "fiz11-progres-v1", img: "img/clasa-11.webp" },
   { cl: "XII", niv: "lic", t: "Electromagnetismul: câmpul magnetic, forța Lorentz, inducția electromagnetică, autoinducția; profil real și umanist", g: "linear-gradient(150deg,#e11d48,#9f1239)", url: "cl12/", cheie: "fiz12-progres-v1", img: "img/clasa-12.webp" }
 ];
@@ -161,6 +164,6 @@ document.getElementById("themeBtn").onclick = function () {
   r.dataset.theme = d ? "light" : "dark"; try { localStorage.setItem("fiz8-tema", r.dataset.theme); } catch (e) {}
 };
 </script>
-<script src="parere.js?v=6" defer></script>
+<script src="parere.js?v=7" defer></script>
 </body>
 </html>

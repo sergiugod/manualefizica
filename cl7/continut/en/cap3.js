@@ -514,11 +514,11 @@ T["3-6"] = {
   intro: "In water you can easily lift a friend, and a steel ship of thousands of tonnes floats. A force pointing upwards acts on bodies in a liquid. You will learn how large this force is and why some bodies float while others sink.",
   invata: [
     { t: "p", h: "When you go into water, you feel lighter. Let us check with a dynamometer. A stone hanging from a dynamometer in air makes it read 3&nbsp;N. When we dip it into water, the dynamometer reads only 1.8&nbsp;N. The stone's weight has decreased, because the water pushes it upwards." },
-    { t: "fig", id: "arhDin", cap: "The same body weighed in air and in water.",
+    { t: "fig", id: "arhDin", foto: "img/t36-cantarire.webp", h: 756, cap: "The same body weighed in air and in water. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 13, y: 60, t: "The body in air", d: "The dynamometer shows the weight of the body in air, P<sub>1</sub> = 3&nbsp;N.", k: ["aer"] },
-        { x: 57, y: 70, t: "The body in water", d: "The dynamometer shows less: P<sub>2</sub> = 1.8&nbsp;N. The spring is stretched less.", k: ["apa"] },
-        { x: 78, y: 50, t: "The Archimedes force", d: "The water pushes the body vertically upwards with the force F<sub>A</sub> = 3&nbsp;N − 1.8&nbsp;N = 1.2&nbsp;N. The force is applied to the body.", k: ["fa"] }
+        { x: 13, y: 70, t: "The body in air", d: "The dynamometer shows the weight of the body in air, P<sub>1</sub> = 3&nbsp;N.", k: ["aer"] },
+        { x: 84, y: 74, t: "The body in water", d: "The dynamometer shows less: P<sub>2</sub> = 1.8&nbsp;N. The spring is stretched less.", k: ["apa"] },
+        { x: 60, y: 62, t: "The Archimedes force", d: "The water pushes the body vertically upwards with the force F<sub>A</sub> = 3&nbsp;N − 1.8&nbsp;N = 1.2&nbsp;N. The force is applied to the body.", k: ["fa"] }
       ] },
     { t: "def", titlu: "The Archimedes force", h: `<p>A force pointing vertically upwards acts on bodies immersed in a liquid (or a gas). It is called the <b>Archimedes force</b> ${FA}.</p><p>It is found by measuring the weight of the body twice, in air and in the liquid, and working out the difference.</p>` },
     { t: "fbox", titlu: "the Archimedes force (with a dynamometer)", f: `${FA} = ${P1} − ${P2}`, q: ["FA", "P1", "P2"],
@@ -542,11 +542,11 @@ T["3-6"] = {
       indiciu: "Is the density of the body in the formula for the Archimedes force?" },
     { t: "sim", nume: "arhimede" },
     { t: "p", h: `Two forces act on a body in a liquid: the force of gravity ${G}, pointing down, and the Archimedes force ${FA}, pointing up. By comparing them we find out what happens to the body.` },
-    { t: "fig", id: "plutire", cap: "How bodies float. Tap the numbers.",
+    { t: "fig", id: "plutire", foto: "img/s-acvariu.webp", h: 756, cap: "How bodies float. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 8, y: 45, t: "G > F<sub>A</sub>", d: "The force of gravity is greater than the Archimedes force. The body sinks to the bottom of the container. This happens when the density of the body is greater than that of the liquid.", k: ["a"] },
-        { x: 42, y: 45, t: "G = F<sub>A</sub>", d: "The forces balance. The body floats inside the liquid, at any depth. The density of the body equals that of the liquid.", k: ["b"] },
-        { x: 75, y: 45, t: "Floating at the surface", d: "The density of the body is less than that of the liquid. The body rises and floats at the surface, only partly immersed: the Archimedes force on the immersed part equals the force of gravity on the body. It is applied at the centre of the immersed part.", k: ["c"] }
+        { x: 20, y: 69, t: "G > F<sub>A</sub>", d: "The force of gravity is greater than the Archimedes force. The body sinks to the bottom of the container. This happens when the density of the body is greater than that of the liquid.", k: ["a"] },
+        { x: 35, y: 50, t: "G = F<sub>A</sub>", d: "The forces balance. The body floats inside the liquid, at any depth. The density of the body equals that of the liquid.", k: ["b"] },
+        { x: 50, y: 50, t: "Floating at the surface", d: "The density of the body is less than that of the liquid. The body rises and floats at the surface, only partly immersed: the Archimedes force on the immersed part equals the force of gravity on the body. It is applied at the centre of the immersed part.", k: ["c"] }
       ] },
     { t: "def", titlu: "Conditions for floating", h: "<p>If <b>ρ<sub>c</sub> > ρ<sub>l</sub></b>, the body sinks.</p><p>If <b>ρ<sub>c</sub> = ρ<sub>l</sub></b>, the body floats inside the liquid.</p><p>If <b>ρ<sub>c</sub> < ρ<sub>l</sub></b>, the body floats at the surface, partly immersed.</p>" },
     { t: "p", h: `For a body floating at the surface, the Archimedes force equals the force of gravity: ${rl} · ${g} · ${Vd} = ${rc} · ${g} · ${Vc}. From this we find what part of the body is in the liquid.` },
@@ -556,13 +556,31 @@ T["3-6"] = {
       opt: ["one tenth", "half", "nine tenths", "the whole block"], c: 2,
       ex: "V<sub>d</sub> : V<sub>c</sub> = 900 : 1000 = 0.9. That is why only a small part of an iceberg can be seen.",
       indiciu: "Use the ratio of the densities." },
+    { t: "fig", id: "foto-aisberg", foto: "img/t36-aisberg.webp", alt: "An iceberg: only a small part of its volume is seen above the water.", cap: "An iceberg: only a small part of its volume is seen above the water. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 72, y: 20, t: "Above the water", d: "About one tenth of the volume of the ice.", k: ["s"] },
+        { x: 73, y: 66, t: "Under the water", d: "About nine tenths of the volume. The water displaced by this part weighs as much as the whole iceberg.", k: ["j"] }
+      ] },
     { t: "sim", nume: "plutire" },
     { t: "p", h: "A steel ship floats because it has a hollow hull full of air: it displaces a large volume of water, whose weight balances the force of gravity on the ship. The depth to which the ship sinks is marked on it by the <b>waterline</b>. A <b>submarine</b> dives by filling its tanks with water and comes up by pushing the water out with compressed air. Archimedes' law holds for gases too: <b>hot-air balloons</b> and helium balloons rise because the Archimedes force from the air is greater than the force of gravity on them." },
+    { t: "fig", id: "foto-navaplut", foto: "img/t36-nava.webp", alt: "The ship floats: the Archimedes force balances the force of gravity on it.", cap: "The ship floats: the Archimedes force balances the force of gravity on it. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 40, y: 49, t: "The waterline", d: "It shows how deep the ship may sink into the water. With a larger load, the ship sits deeper.", k: ["l"] },
+        { x: 70, y: 30, t: "The hollow hull", d: "There is a lot of air inside, so the average density of the ship is lower than that of water.", k: ["c"] },
+        { x: 38, y: 83, t: "The submerged part", d: "It displaces a large volume of water.", k: ["v"] },
+        { x: 94, y: 82, t: "The forces", d: "The weight of the displaced water equals the force of gravity on the ship with its load: F<sub>A</sub> = G.", k: ["f"] }
+      ] },
     { t: "exemplu", enunt: "An aluminium cube (2700&nbsp;kg/m³) with an edge of 4&nbsp;cm hangs from a dynamometer and is fully immersed in water. Find the Archimedes force, the weight of the cube in air and the dynamometer reading in water. (g = 10&nbsp;N/kg)",
       seDa: ["a = 4&nbsp;cm", `${rc} = 2700&nbsp;kg/m³`, `${rl} = 1000&nbsp;kg/m³`, g10], si: ["a = 0.04&nbsp;m"],
       pasi: [`${Vc} = a³ = (0.04&nbsp;m)³ = 0.000064&nbsp;m³ = ${Vd}`, `${FA} = ${rl} · ${g} · ${Vd} = 1000&nbsp;kg/m³ × 10&nbsp;N/kg × 0.000064&nbsp;m³ = 0.64&nbsp;N`, `${P1} = ${rc} · ${Vc} · ${g} = 2700&nbsp;kg/m³ × 0.000064&nbsp;m³ × 10&nbsp;N/kg ≈ 1.73&nbsp;N`, `${P2} = ${P1} − ${FA} = 1.728&nbsp;N − 0.64&nbsp;N ≈ 1.09&nbsp;N`],
       r: `${FA} = 0.64&nbsp;N; ${P1} ≈ 1.73&nbsp;N; ${P2} ≈ 1.09&nbsp;N` },
     { t: "exp", titlu: "Experiment", h: "Put a raw egg into a glass of water: the egg sinks. Take it out, dissolve a few spoonfuls of salt in the water and put the egg back in. What do you see? Then slowly pour fresh water on top of the salt water: the egg can stay \"hanging\" in the middle. Explain using the conditions for floating." },
+    { t: "fig", id: "foto-ou", foto: "img/t36-ou.webp", alt: "The egg in fresh water, between fresh and salt water, and in very salty water. Compare with your result.", cap: "The egg in fresh water, between fresh and salt water, and in very salty water. Compare with your result. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 26, y: 28, t: "Fresh water", d: "The density of the egg is greater than that of water: G > F<sub>A</sub>, so the egg sinks.", k: ["a"] },
+        { x: 50.5, y: 28, t: "Fresh water over salt water", d: "The egg sinks in the fresh water but floats on the denser salt water below. It stays in the middle.", k: ["b"] },
+        { x: 75, y: 28, t: "Very salty water", d: "Salt raises the density of the water above that of the egg, so the egg floats at the surface.", k: ["c"] }
+      ] },
     { t: "ret", titlu: "Remember", h: `<p>Archimedes' law: a body immersed in a liquid or a gas is acted on by a force pointing vertically upwards, equal to the weight of the fluid it displaces: ${FA} = ${rl} · ${g} · ${Vd}. With a dynamometer: ${FA} = ${P1} − ${P2}.</p><p>A body sinks if ρ<sub>c</sub> > ρ<sub>l</sub>, floats inside the liquid if ρ<sub>c</sub> = ρ<sub>l</sub> and floats at the surface if ρ<sub>c</sub> < ρ<sub>l</sub>.</p>` },
     { t: "marimi", lista: ["FA", "P1", "P2", "rhol", "Vd", "Vc", "rhoc"] },
     { t: "concepte", lista: ["Archimedes force", "Archimedes' law", "displaced liquid", "conditions for floating", "waterline", "submarine", "hot-air balloons"] }

@@ -688,6 +688,7 @@ S.lorentz = (el) => {
 
 /* ---------- 2.8 Câmpul magnetic al Pământului și vântul solar ---------- */
 S.magnetosfera = (el) => {
+  ["spatiu", "soare", "pamant"].forEach(foto);
   const C = culori(), box = cutie(el, "Simulare: câmpul magnetic al Pământului ne apără de vântul solar");
   indemn(box, "Oprește și pornește câmpul magnetic al Pământului și urmărește particulele venite de la Soare.");
   const P = panza(box, 640, 320, "Particulele vântului solar ocolesc Pământul; unele ajung la poli și produc aurore polare");
@@ -698,25 +699,26 @@ S.magnetosfera = (el) => {
   const bC = ctl.querySelector('[data-k="c"]');
   bC.onclick = () => { on = !on; bC.textContent = on ? "Oprește câmpul magnetic" : "Pornește câmpul magnetic"; };
   ctl.querySelector('[data-k="z"]').onclick = () => { nd = np = ns = 0; };
-  const dipol = (L, s) => { const pts = []; for (let t = 0.2; t <= Math.PI - 0.2; t += 0.04) { const rr = L * Math.sin(t) * Math.sin(t); if (rr < ER) continue; pts.push([EX + s * rr * Math.sin(t), EY - rr * Math.cos(t)]); } return pts; };
+  const dipol = (L, s) => { const pts = []; for (let t = 0.2; t <= Math.PI - 0.2; t += 0.04) { const rr = L * Math.sin(t) * Math.sin(t); if (rr < ER) continue; const X = s * rr * Math.sin(t); pts.push([EX + (X < 0 ? -104 * Math.tanh(-X / 104) : X * 1.1 + X * X * 0.0015), EY - rr * Math.cos(t)]); } return pts; };
   const linii = [];
   [52, 78, 110, 150, 210].forEach((L) => [1, -1].forEach((s) => linii.push(dipol(L, s))));
   return bucla(P.c, (dt) => {
     const d = Math.min(dt, 0.04);
-    acum += d; while (acum > 0.06) { acum -= 0.06; part.push({ x: -5, y: 20 + Math.random() * 280, vx: 120 + Math.random() * 40, vy: 0, st: 0 }); }
+    acum += d; while (acum > 0.06) { acum -= 0.06; part.push({ x: -5, y: 20 + Math.random() * 280, vx: 120 + Math.random() * 40, vy: 0, st: 0, q: Math.random() < 0.5 }); }
     const x = P.x; x.clearRect(0, 0, 640, 320);
-    const gs = x.createRadialGradient(-60, 160, 20, -60, 160, 140); gs.addColorStop(0, "#fff3b0"); gs.addColorStop(0.4, "#ffb020"); gs.addColorStop(1, "rgba(255,140,0,0)");
-    x.fillStyle = gs; x.fillRect(0, 0, 100, 320);
+    x.fillStyle = "#050a18"; x.fillRect(0, 0, 640, 320); const st = foto("spatiu"), so = foto("soare"), pa = foto("pamant");
+    if (st) { x.globalAlpha = 0.55; x.drawImage(st, 0, 0, 640, 320); x.globalAlpha = 1; }
+    if (so) x.drawImage(so, -165, 40, 240, 240);
     if (on) {
-      linii.forEach((L) => { x.strokeStyle = "rgba(126,224,245,.35)"; x.lineWidth = 1.3; x.beginPath(); L.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke(); });
-      x.strokeStyle = "rgba(95,227,154,.25)"; x.lineWidth = 9; [dipol(60, 1), dipol(60, -1), dipol(105, 1), dipol(105, -1)].forEach((L) => { x.beginPath(); L.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke(); });
-      x.strokeStyle = "rgba(255,209,102,.35)"; x.lineWidth = 2; x.setLineDash([6, 6]); x.beginPath(); x.arc(EX, EY, RB, Math.PI * 0.55, Math.PI * 1.45); x.stroke(); x.setLineDash([]);
+      linii.forEach((L) => { x.strokeStyle = "rgba(90,209,239,.75)"; x.lineWidth = 1.5; x.beginPath(); L.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke(); });
+      x.lineCap = "round"; [[dipol(56, 1), 0], [dipol(56, -1), 0], [dipol(92, 1), 1], [dipol(92, -1), 1]].forEach(([L, k]) => { x.strokeStyle = k ? "rgba(61,220,132,.32)" : "rgba(255,159,67,.42)"; x.lineWidth = k ? 13 : 9; x.beginPath(); L.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke(); });
+      x.strokeStyle = "rgba(255,255,255,.6)"; x.lineWidth = 2; x.setLineDash([6, 6]); x.beginPath(); x.arc(EX, EY, RB, Math.PI * 0.55, Math.PI * 1.45); x.stroke(); x.setLineDash([]);
     }
     part = part.filter((p) => {
       if (p.st === 2) {   // particula prinsă coboară spre pol
         p.u += d * 0.9; const k = Math.min(1, p.u), tx = EX + (p.x0 - EX) * (1 - k), ty = p.pol * (ER - 2) + EY;
         const yy = p.y0 + (ty - p.y0) * k, xx = tx + Math.sin(p.u * 30) * 6 * (1 - k);
-        disc(x, xx, yy, 2.2, "#ffd166");
+        disc(x, xx, yy, 2.4, p.q ? "#ff8f7a" : "#8fc2ff");
         if (k >= 1) { aur[p.pol > 0 ? 1 : 0] = Math.min(1, aur[p.pol > 0 ? 1 : 0] + 0.25); np++; return false; } return true;
       }
       p.x += p.vx * d; p.y += p.vy * d;
@@ -729,16 +731,15 @@ S.magnetosfera = (el) => {
         if (!p.dev) { p.dev = 1; nd++; }
       }
       if (!on && dist < ER) { ns++; loviri.push([EX + dx / dist * ER, EY + dy / dist * ER, 1]); return false; }
-      disc(x, p.x, p.y, 2, "#ffd166");
+      disc(x, p.x, p.y, 2.4, p.q ? "#ff8f7a" : "#8fc2ff");
       return p.x < 660 && p.y > -10 && p.y < 330;
     });
-    pamant(x, EX, EY, ER);
+    if (pa) x.drawImage(pa, EX - ER, EY - ER, 2 * ER, 2 * ER); else pamant(x, EX, EY, ER);
     loviri = loviri.filter((l) => { l[2] -= d * 1.5; disc(x, l[0], l[1], 6 * l[2] + 1, `rgba(255,90,90,${Math.max(0, l[2])})`); return l[2] > 0; });
     aur = aur.map((a) => Math.max(0, a - d * 0.25));
-    [[-1, aur[0]], [1, aur[1]]].forEach(([s, a]) => { if (a > 0.01) { x.fillStyle = `rgba(95,227,154,${0.25 + 0.6 * a})`; x.beginPath(); x.ellipse(EX, EY + s * (ER + 2), 16, 5, 0, 0, PI2); x.fill(); } });
-    text(x, "vântul solar", 20, 22, "#ffd166", "left", "700 13px Inter, sans-serif");
-    text(x, "Pământul", EX, EY + ER + 22, C.ink, "center", "700 13px Inter, sans-serif");
-    if (on) { text(x, "aurora polară", EX + 22, EY - ER - 8, C.ok, "left", "600 12px Inter, sans-serif"); text(x, "centurile de radiație", EX + 120, 300, C.ok, "center", "600 12px Inter, sans-serif"); }
+    [[-1, aur[0]], [1, aur[1]]].forEach(([s, a]) => { if (a > 0.01) { x.fillStyle = `rgba(95,227,154,${0.25 + 0.6 * a})`; x.beginPath(); x.ellipse(EX, EY + s * (ER - 2), 17, 6, 0, 0, PI2); x.fill(); } });
+    textF(x, "vântul solar", 92, 24, "#ffd166"); textF(x, "Pământul", EX, EY + ER + 20, "#fff", "center");
+    if (on) { textF(x, "aurora polară", EX + 14, EY - ER - 10, "#5dff8f", "left", "700 13px Inter, sans-serif"); textF(x, "centurile de radiație", 630, 308, "#ffc58a", "right", "700 13px Inter, sans-serif"); }
     r.d.textContent = nd; r.p.textContent = np; r.s.textContent = ns;
   });
 };

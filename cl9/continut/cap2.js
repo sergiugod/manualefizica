@@ -750,26 +750,63 @@ T["2-8"] = {
   invata: [
     { t: "p", h: "Pământul se află la aproximativ 150 de milioane de kilometri de Soare și se mișcă în jurul lui cu viteza de aproximativ 30&nbsp;km/s, parcurgând orbita în circa 365 de zile. Deosebim patru învelișuri ale Pământului: <b>litosfera</b>, <b>hidrosfera</b>, <b>atmosfera</b> și <b>biosfera</b>. În interiorul planetei se află scoarța, mantaua, nucleul lichid și nucleul solid." },
     { t: "p", h: "Nucleul lichid al Pământului conduce bine curentul electric. La rotirea Pământului în jurul axei, nucleele formează un fel de dinam electric uriaș, care creează câmpul magnetic al planetei. Câmpul nu este constant: valoarea și direcția lui se schimbă lent în timp." },
-    { t: "ist", titlu: "William Gilbert (1544–1603)", h: "Medic la curtea regală a Angliei. În cartea „Despre magnet” (1600) a descris circa 600 de experimente cu magneți și a comparat comportarea acului magnetic lângă o sferă magnetizată cu comportarea busolei pe Pământ. Concluzia lui: Pământul este un magnet uriaș." },
-    { t: "fig", id: "poli", cap: "Polii magnetici și polii geografici ai Pământului nu coincid.",
+    { t: "fig", id: "foto-structura", foto: "img/t28-structura.webp", alt: "Pământul cu o parte decupată: se văd scoarța, mantaua, nucleul lichid și nucleul solid", cap: "Interiorul Pământului. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 70, y: 50, t: "Liniile câmpului magnetic", d: "Seamănă cu liniile câmpului unui magnet bară. Acul busolei se orientează de-a lungul lor.", k: ["linii"] },
-        { x: 47.2, y: 87.3, t: "Polii geografici", d: "Punctele prin care trece axa de rotație a Pământului.", k: ["geo"] },
-        { x: 45, y: 33, t: "Polii magnetici", d: "Lângă Polul Nord geografic se află polul sud magnetic. De aceea polul nord al acului busolei, atras de el, arată spre nord.", k: ["mag"] }
+        { x: 28.3, y: 33.1, t: "Scoarța", d: "Învelișul solid de la suprafață. Este foarte subțire: în medie câteva zeci de kilometri sub continente și mai puțin sub oceane.", k: ["scoarta"] },
+        { x: 64.7, y: 33.1, t: "Mantaua", d: "Cel mai voluminos strat, format din roci fierbinți.", k: ["manta"] },
+        { x: 57.3, y: 39.7, t: "Nucleul lichid", d: "Este format mai ales din fier topit, care conduce bine curentul electric. Mișcarea lui creează câmpul magnetic al Pământului.", k: ["lichid"] },
+        { x: 51.3, y: 46.3, t: "Nucleul solid", d: "Se află în centru. Este format mai ales din fier și rămâne solid din cauza presiunii enorme, deși este foarte fierbinte.", k: ["solid"] }
+      ] },
+    { t: "ist", titlu: "William Gilbert (1544–1603)", h: "Medic la curtea regală a Angliei. În cartea „Despre magnet” (1600) a descris circa 600 de experimente cu magneți și a comparat comportarea acului magnetic lângă o sferă magnetizată cu comportarea busolei pe Pământ. Concluzia lui: Pământul este un magnet uriaș." },
+    { t: "fig", id: "foto-gilbert", foto: "img/t28-gilbert.webp", alt: "O sferă neagră de magnetit pe un suport de lemn, înconjurată de busole mici, lângă o lumânare și foi vechi", cap: "Experimentul lui Gilbert: ace magnetice în jurul unei sfere magnetizate. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 44.6, y: 55.6, t: "Sfera magnetizată", d: "Gilbert a cioplit o sferă din magnetit, un mineral magnetic natural, și a folosit-o ca model al Pământului.", k: ["sf"] },
+        { x: 74.4, y: 43.7, t: "Acele magnetice", d: "Fiecare ac se așază de-a lungul liniilor câmpului sferei. La „ecuator” acele sunt paralele cu axa sferei, iar lângă poli se înclină spre sferă. La fel se comportă acul magnetic pe Pământ.", k: ["ac"] },
+        { x: 55.1, y: 34.9, t: "Polii sferei", d: "Polul nord al acelor (roșu) este atras de polul sud al sferei.", k: ["pol"] }
+      ] },
+    { t: "fig", id: "foto-poli", foto: "img/t28-cer.webp", alt: "Pământul este un magnet uriaș: polul sud magnetic se află lângă polul nord geografic", cap: "Polii magnetici și polii geografici ai Pământului nu coincid. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 84.1, y: 50.0, t: "Liniile câmpului magnetic", d: "Seamănă cu liniile câmpului unui magnet bară. Acul busolei se orientează de-a lungul lor.", k: ["linii"] },
+        { x: 47.6, y: 79.4, t: "Polii geografici", d: "Punctele prin care trece axa de rotație a Pământului.", k: ["geo"] },
+        { x: 55.1, y: 39.7, t: "Polii magnetici", d: "Lângă Polul Nord geografic se află polul sud magnetic. De aceea polul nord al acului busolei, atras de el, arată spre nord. Magnetul bară este doar un model: în Pământ nu există un astfel de magnet.", k: ["mag"] }
+      ] },
+    { t: "fig", id: "foto-busola", foto: "img/t28-busola.webp", alt: "O busolă de alamă pe o piatră acoperită cu mușchi, în pădure", cap: "Busola în natură: acul se așază de-a lungul câmpului magnetic al Pământului. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 65.5, y: 43.7, t: "Polul nord al acului", d: "Capătul roșu arată spre nord, pentru că este atras de polul sud magnetic al Pământului, aflat lângă Polul Nord geografic.", k: ["N"] },
+        { x: 34.7, y: 58.2, t: "Polul sud al acului", d: "Capătul alb arată spre sud.", k: ["S"] },
+        { x: 71.4, y: 26.5, t: "Direcția nord", d: "Busola arată nordul magnetic, care diferă puțin de cel geografic. Ține busola orizontal și departe de obiecte de fier, magneți și telefon.", k: ["nord"] }
       ] },
     { t: "def", titlu: "Câmpul magnetic al Pământului", h: `<p>Pământul este un magnet uriaș. <b>Polul sud magnetic</b> se află lângă Polul Nord geografic, iar <b>polul nord magnetic</b> lângă Polul Sud geografic. Polii magnetici nu coincid cu cei geografici și se deplasează lent.</p><p>La suprafața Pământului inducția câmpului magnetic este de aproximativ ${s("5", -5, "T")} și scade odată cu depărtarea de planetă.</p>` },
     { t: "def", titlu: "Magnetosfera și vântul solar", h: "<p>Câmpul magnetic al Pământului formează în jurul planetei un înveliș numit <b>magnetosferă</b>. Împreună cu ionosfera (stratul cel mai înalt al atmosferei, până la 1300&nbsp;km), ea ne apără de <b>vântul solar</b>: fluxul de particule încărcate (protoni și electroni) emise de Soare, mai ales în timpul erupțiilor solare.</p><p>Particulele vântului solar se mișcă cu viteze de 400–1000&nbsp;km/s și ajung la Pământ în 1–2 zile după erupție. Când ele ajung în câmpul magnetic al Pământului, îi schimbă caracteristicile: au loc <b>furtuni magnetice</b>.</p>" },
-    { t: "fig", id: "magnetosfera", cap: "Magnetosfera Pământului și centurile de radiație (schemă).",
+    { t: "fig", id: "foto-soare", foto: "img/t28-soare.webp", alt: "Marginea Soarelui cu o erupție uriașă de plasmă spre dreapta", cap: "O erupție solară aruncă în spațiu particule încărcate. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 8, y: 40, t: "Vântul solar", d: "Particule încărcate emise de Soare, cu viteze de sute de kilometri pe secundă.", k: ["vant"] },
-        { x: 39, y: 50, t: "Limita magnetosferei", d: "Din partea Soarelui vântul solar comprimă câmpul magnetic al Pământului; majoritatea particulelor îl ocolesc.", k: ["front"] },
-        { x: 80, y: 50, t: "Liniile câmpului", d: "Pe partea opusă Soarelui câmpul este întins într-o „coadă” lungă.", k: ["linii"] },
-        { x: 75.7, y: 92, t: "Centurile de radiație", d: "Particulele încărcate captate de câmp formează centura interioară (500–5000&nbsp;km) și cea exterioară (6000–30 000&nbsp;km).", k: ["cent"] },
-        { x: 56.3, y: 33.3, t: "Aurorele polare", d: "Particulele care pătrund de-a lungul liniilor câmpului ajung în atmosferă lângă poli.", k: ["aur"] }
+        { x: 12.8, y: 52.9, t: "Regiunile active", d: "Aici câmpul magnetic al Soarelui este foarte intens.", k: ["pete"] },
+        { x: 49.1, y: 43.7, t: "Erupția", d: "Plasma este aruncată în spațiu cu viteze uriașe.", k: ["er"] },
+        { x: 78.9, y: 33.1, t: "Vântul solar", d: "Este format mai ales din protoni și electroni. Particulele ajung la Pământ în câteva zile.", k: ["vant"] }
+      ] },
+    { t: "fig", id: "foto-magnetosfera", foto: "img/t28-cer.webp", alt: "Vântul solar comprimă câmpul magnetic al Pământului din partea Soarelui; centurile de radiație înconjoară Pământul", cap: "Magnetosfera Pământului și centurile de radiație (schemă; distanțele nu sunt la scară). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 19.8, y: 26.5, t: "Vântul solar", d: "Particule încărcate emise de Soare, cu viteze de sute de kilometri pe secundă.", k: ["vant"] },
+        { x: 31.2, y: 74.1, t: "Limita magnetosferei", d: "Din partea Soarelui vântul solar comprimă câmpul magnetic al Pământului; majoritatea particulelor îl ocolesc.", k: ["front"] },
+        { x: 80.4, y: 50.0, t: "Liniile câmpului", d: "Pe partea opusă Soarelui câmpul este întins într-o „coadă” lungă.", k: ["linii"] },
+        { x: 59.5, y: 63.5, t: "Centurile de radiație", d: "Particulele încărcate captate de câmp formează centura interioară (500–5000&nbsp;km, portocaliu) și cea exterioară (6000–30 000&nbsp;km, verde).", k: ["cent"] },
+        { x: 47.6, y: 35.7, t: "Aurorele polare", d: "Particulele care pătrund de-a lungul liniilor câmpului ajung în atmosferă lângă poli.", k: ["aur"] }
       ] },
     { t: "p", h: "Particulele încărcate care intră în câmpul magnetic al Pământului sunt deviate de forța lorentziană. Majoritatea ocolesc planeta, iar o parte sunt captate și formează <b>centurile de radiație</b>: centura interioară, între 500 și 5000&nbsp;km, și centura exterioară, între 6000 și 30 000&nbsp;km deasupra suprafeței." },
     { t: "sim", nume: "magnetosfera" },
     { t: "def", titlu: "Aurorele polare", h: "<p>Particulele vântului solar, ghidate de liniile câmpului magnetic, pătrund în atmosferă în apropierea polilor. Ciocnindu-se cu atomii și moleculele din ionosferă, ele îi aduc în stare de excitare, iar aceștia emit lumină. Pe cerul nopții apar benzi roșii, albastre sau verzi-gălbui: <b>aurorele polare</b>.</p><p>Aurora boreală se observă între 60° și 80° latitudine nordică, iar aurora australă între 60° și 80° latitudine sudică.</p>" },
+    { t: "fig", id: "foto-aurora", foto: "img/t28-aurora.webp", alt: "Aurore verzi și roșii pe cerul nopții, deasupra unor munți cu zăpadă și a unui lac", cap: "Aurora polară deasupra unui lac de munte. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 47.6, y: 43.7, t: "Lumina verde", d: "Este emisă de oxigen la înălțimi de aproximativ 100–150 km.", k: ["verde"] },
+        { x: 55.1, y: 11.9, t: "Lumina roșie", d: "Este emisă tot de oxigen, dar mai sus, la peste 200 km.", k: ["rosu"] },
+        { x: 84.1, y: 26.5, t: "Razele", d: "Dungile luminoase urmează liniile câmpului magnetic al Pământului.", k: ["linii"] }
+      ] },
+    { t: "fig", id: "foto-oval", foto: "img/t28-oval.webp", alt: "Pământul noaptea, văzut de pe orbită, cu un inel verde de aurore", cap: "Aurora boreală văzută din spațiu formează un inel în jurul polului magnetic. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 61.0, y: 68.8, t: "Inelul aurorelor", d: "Particulele coboară de-a lungul liniilor câmpului, care intră în atmosferă pe un inel în jurul polului magnetic. De aceea aurora se vede rar departe de poli.", k: ["ov"] },
+        { x: 87.8, y: 42.3, t: "Atmosfera", d: "Se vede ca un strat subțire și albastru la marginea Pământului.", k: ["atm"] },
+        { x: 56.5, y: 49.2, t: "Regiunea polară", d: "În interiorul inelului aurorele sunt mai slabe și mai rare.", k: ["pol"] }
+      ] },
     { t: "stop", q: "De ce aurorele polare se văd mai ales aproape de poli, nu la ecuator?",
       opt: ["Pentru că la poli este mai frig", "Pentru că liniile câmpului magnetic conduc particulele spre regiunile polare", "Pentru că la poli Soarele luminează mai puternic", "Pentru că la ecuator nu există atmosferă"], c: 1,
       ex: "Particulele încărcate se mișcă de-a lungul liniilor câmpului magnetic, care coboară spre Pământ în regiunile polare.",

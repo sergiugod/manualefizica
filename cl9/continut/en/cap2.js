@@ -750,26 +750,63 @@ T["2-8"] = {
   invata: [
     { t: "p", h: "The Earth is about 150 million kilometres from the Sun and moves round it at about 30&nbsp;km/s, completing its orbit in about 365 days. We distinguish four shells of the Earth: the <b>lithosphere</b>, the <b>hydrosphere</b>, the <b>atmosphere</b> and the <b>biosphere</b>. Inside the planet are the crust, the mantle, the liquid core and the solid core." },
     { t: "p", h: "The Earth's liquid core conducts electric current well. As the Earth turns on its axis, the cores form a kind of huge electric dynamo, which creates the planet's magnetic field. The field is not constant: its size and direction slowly change over time." },
-    { t: "ist", titlu: "William Gilbert (1544–1603)", h: "Physician at the royal court of England. In his book “On the Magnet” (1600) he described about 600 experiments with magnets and compared the behaviour of a compass needle near a magnetised sphere with the behaviour of a compass on the Earth. His conclusion: the Earth is a huge magnet." },
-    { t: "fig", id: "poli", cap: "The Earth's magnetic and geographic poles do not coincide.",
+    { t: "fig", id: "foto-structura", foto: "img/t28-structura.webp", alt: "The Earth with a part cut away, showing the crust, the mantle, the liquid core and the solid core", cap: "The interior of the Earth. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 70, y: 50, t: "Magnetic field lines", d: "They look like the field lines of a bar magnet. The compass needle lines up along them.", k: ["linii"] },
-        { x: 47.2, y: 87.3, t: "Geographic poles", d: "The points through which the Earth's axis of rotation passes.", k: ["geo"] },
-        { x: 45, y: 33, t: "Magnetic poles", d: "Near the geographic North Pole lies the magnetic south pole. That is why the north pole of the compass needle, attracted by it, points north.", k: ["mag"] }
+        { x: 28.3, y: 33.1, t: "The crust", d: "The solid outer shell. It is very thin: on average a few tens of kilometres under the continents and less under the oceans.", k: ["scoarta"] },
+        { x: 64.7, y: 33.1, t: "The mantle", d: "The largest layer by volume, made of hot rock.", k: ["manta"] },
+        { x: 57.3, y: 39.7, t: "The liquid core", d: "It is mostly molten iron, which conducts electricity well. Its motion creates the Earth's magnetic field.", k: ["lichid"] },
+        { x: 51.3, y: 46.3, t: "The solid core", d: "It lies at the centre. It is mostly iron and stays solid because of the enormous pressure, although it is very hot.", k: ["solid"] }
+      ] },
+    { t: "ist", titlu: "William Gilbert (1544–1603)", h: "Physician at the royal court of England. In his book “On the Magnet” (1600) he described about 600 experiments with magnets and compared the behaviour of a compass needle near a magnetised sphere with the behaviour of a compass on the Earth. His conclusion: the Earth is a huge magnet." },
+    { t: "fig", id: "foto-gilbert", foto: "img/t28-gilbert.webp", alt: "A black magnetite sphere on a wooden stand, surrounded by small compasses, next to a candle and old sheets", cap: "Gilbert's experiment: magnetic needles around a magnetised sphere. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 44.6, y: 55.6, t: "The magnetised sphere", d: "Gilbert carved a sphere from magnetite, a naturally magnetic mineral, and used it as a model of the Earth.", k: ["sf"] },
+        { x: 74.4, y: 43.7, t: "The magnetic needles", d: "Each needle lines up along the field lines of the sphere. At the “equator” the needles are parallel to the axis of the sphere, and near the poles they tilt towards it. A magnetic needle behaves in the same way on the Earth.", k: ["ac"] },
+        { x: 55.1, y: 34.9, t: "The poles of the sphere", d: "The north pole of the needles (red) is attracted by the south pole of the sphere.", k: ["pol"] }
+      ] },
+    { t: "fig", id: "foto-poli", foto: "img/t28-cer.webp", alt: "The Earth is a huge magnet: the magnetic south pole lies near the geographic north pole", cap: "The Earth's magnetic and geographic poles do not coincide. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 84.1, y: 50.0, t: "Magnetic field lines", d: "They look like the field lines of a bar magnet. The compass needle lines up along them.", k: ["linii"] },
+        { x: 47.6, y: 79.4, t: "Geographic poles", d: "The points through which the Earth's axis of rotation passes.", k: ["geo"] },
+        { x: 55.1, y: 39.7, t: "Magnetic poles", d: "Near the geographic North Pole lies the magnetic south pole. That is why the north pole of the compass needle, attracted by it, points north. The bar magnet is only a model: there is no such magnet inside the Earth.", k: ["mag"] }
+      ] },
+    { t: "fig", id: "foto-busola", foto: "img/t28-busola.webp", alt: "A brass compass on a moss-covered rock in a forest", cap: "A compass in nature: the needle lines up along the Earth's magnetic field. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 65.5, y: 43.7, t: "The north pole of the needle", d: "The red end points north because it is attracted by the Earth's magnetic south pole, which lies near the geographic North Pole.", k: ["N"] },
+        { x: 34.7, y: 58.2, t: "The south pole of the needle", d: "The white end points south.", k: ["S"] },
+        { x: 71.4, y: 26.5, t: "The north direction", d: "The compass shows magnetic north, which differs slightly from geographic north. Hold the compass level and away from iron objects, magnets and your phone.", k: ["nord"] }
       ] },
     { t: "def", titlu: "The Earth's magnetic field", h: `<p>The Earth is a huge magnet. The <b>magnetic south pole</b> is near the geographic North Pole, and the <b>magnetic north pole</b> near the geographic South Pole. The magnetic poles do not coincide with the geographic ones and slowly move.</p><p>At the Earth's surface the magnetic induction is about ${s("5", -5, "T")} and decreases with distance from the planet.</p>` },
     { t: "def", titlu: "The magnetosphere and the solar wind", h: "<p>The Earth's magnetic field forms a shell around the planet called the <b>magnetosphere</b>. Together with the ionosphere (the highest layer of the atmosphere, up to 1300&nbsp;km), it protects us from the <b>solar wind</b>: the stream of charged particles (protons and electrons) given off by the Sun, especially during solar flares.</p><p>The particles of the solar wind move at speeds of 400–1000&nbsp;km/s and reach the Earth 1–2 days after a flare. When they reach the Earth's magnetic field, they change its features: <b>magnetic storms</b> occur.</p>" },
-    { t: "fig", id: "magnetosfera", cap: "The Earth's magnetosphere and the radiation belts (diagram).",
+    { t: "fig", id: "foto-soare", foto: "img/t28-soare.webp", alt: "The edge of the Sun with a huge eruption of plasma to the right", cap: "A solar eruption throws charged particles into space. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 8, y: 40, t: "The solar wind", d: "Charged particles given off by the Sun, at speeds of hundreds of kilometres per second.", k: ["vant"] },
-        { x: 39, y: 50, t: "The edge of the magnetosphere", d: "On the Sun's side the solar wind squeezes the Earth's magnetic field; most particles go round it.", k: ["front"] },
-        { x: 80, y: 50, t: "Field lines", d: "On the side away from the Sun the field is stretched into a long “tail”.", k: ["linii"] },
-        { x: 75.7, y: 92, t: "The radiation belts", d: "Charged particles trapped by the field form the inner belt (500–5000&nbsp;km) and the outer belt (6000–30 000&nbsp;km).", k: ["cent"] },
-        { x: 56.3, y: 33.3, t: "The polar lights", d: "Particles that come in along the field lines reach the atmosphere near the poles.", k: ["aur"] }
+        { x: 12.8, y: 52.9, t: "Active regions", d: "Here the Sun's magnetic field is very strong.", k: ["pete"] },
+        { x: 49.1, y: 43.7, t: "The eruption", d: "Plasma is thrown into space at enormous speeds.", k: ["er"] },
+        { x: 78.9, y: 33.1, t: "The solar wind", d: "It is made mostly of protons and electrons. The particles reach the Earth in a few days.", k: ["vant"] }
+      ] },
+    { t: "fig", id: "foto-magnetosfera", foto: "img/t28-cer.webp", alt: "The solar wind squeezes the Earth's magnetic field on the Sun's side; the radiation belts surround the Earth", cap: "The Earth's magnetosphere and the radiation belts (diagram; distances not to scale). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 19.8, y: 26.5, t: "The solar wind", d: "Charged particles given off by the Sun, at speeds of hundreds of kilometres per second.", k: ["vant"] },
+        { x: 31.2, y: 74.1, t: "The edge of the magnetosphere", d: "On the Sun's side the solar wind squeezes the Earth's magnetic field; most particles go round it.", k: ["front"] },
+        { x: 80.4, y: 50.0, t: "Field lines", d: "On the side away from the Sun the field is stretched into a long “tail”.", k: ["linii"] },
+        { x: 59.5, y: 63.5, t: "The radiation belts", d: "Charged particles trapped by the field form the inner belt (500–5000&nbsp;km, orange) and the outer belt (6000–30 000&nbsp;km, green).", k: ["cent"] },
+        { x: 47.6, y: 35.7, t: "The polar lights", d: "Particles that come in along the field lines reach the atmosphere near the poles.", k: ["aur"] }
       ] },
     { t: "p", h: "Charged particles that enter the Earth's magnetic field are deflected by the Lorentz force. Most of them go round the planet, and some are trapped and form the <b>radiation belts</b>: the inner belt, between 500 and 5000&nbsp;km, and the outer belt, between 6000 and 30 000&nbsp;km above the surface." },
     { t: "sim", nume: "magnetosfera" },
     { t: "def", titlu: "The polar lights", h: "<p>The particles of the solar wind, guided by the magnetic field lines, enter the atmosphere near the poles. Colliding with the atoms and molecules of the ionosphere, they put them into an excited state, and these give off light. Red, blue or yellow-green bands appear in the night sky: the <b>polar lights</b>.</p><p>The northern lights are seen between 60° and 80° north latitude, and the southern lights between 60° and 80° south latitude.</p>" },
+    { t: "fig", id: "foto-aurora", foto: "img/t28-aurora.webp", alt: "Green and red auroras in the night sky over snowy mountains and a lake", cap: "The polar lights over a mountain lake. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 47.6, y: 43.7, t: "Green light", d: "It is emitted by oxygen at heights of about 100–150 km.", k: ["verde"] },
+        { x: 55.1, y: 11.9, t: "Red light", d: "It is also emitted by oxygen, but higher up, above 200 km.", k: ["rosu"] },
+        { x: 84.1, y: 26.5, t: "The rays", d: "The bright streaks follow the lines of the Earth's magnetic field.", k: ["linii"] }
+      ] },
+    { t: "fig", id: "foto-oval", foto: "img/t28-oval.webp", alt: "The Earth at night seen from orbit, with a green ring of aurora", cap: "Seen from space, the northern lights form a ring around the magnetic pole. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 61.0, y: 68.8, t: "The auroral ring", d: "The particles come down along the field lines, which enter the atmosphere in a ring around the magnetic pole. That is why the aurora is rarely seen far from the poles.", k: ["ov"] },
+        { x: 87.8, y: 42.3, t: "The atmosphere", d: "It appears as a thin blue layer at the edge of the Earth.", k: ["atm"] },
+        { x: 56.5, y: 49.2, t: "The polar region", d: "Inside the ring, auroras are fainter and rarer.", k: ["pol"] }
+      ] },
     { t: "stop", q: "Why are the polar lights seen mostly near the poles and not at the equator?",
       opt: ["Because it is colder at the poles", "Because the magnetic field lines guide the particles towards the polar regions", "Because the Sun shines more strongly at the poles", "Because there is no atmosphere at the equator"], c: 1,
       ex: "Charged particles move along the magnetic field lines, which come down to the Earth in the polar regions.",

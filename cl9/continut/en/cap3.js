@@ -538,27 +538,76 @@ T["3-6"] = {
   invata: [
     { t: "p", h: `The charge of the nucleus is a multiple of the elementary charge: ${q("Q")} = ${q("Z")}${q("e")}. The number ${q("Z")} is called the <b>atomic number</b> or <b>charge number</b> and is the same as the element's number in the periodic table. A neutral atom also has ${q("Z")} electrons around the nucleus.` },
     { t: "def", titlu: "What the atomic nucleus is made of", h: `<p>The nucleus is made of two kinds of particles, called <b>nucleons</b>:</p><p>• the <b>proton</b> (p) has a positive charge +e and a mass about 1836 times that of the electron;</p><p>• the <b>neutron</b> (n) has no electric charge, and its mass is almost equal to that of the proton.</p><p>The number of protons in the nucleus is ${q("Z")}, and the total number of nucleons is the <b>mass number</b> ${q("A")}.</p>` },
+    { t: "fig", id: "foto-nuclee", foto: "img/t36-nuclee.webp", alt: "A cluster of red and blue balls of the same size", cap: "The atomic nucleus, made of protons and neutrons (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 50.0, y: 43.7, t: "The proton", d: "The red balls stand for protons, with charge +e.", k: ["p"] },
+        { x: 61.0, y: 37.0, t: "The neutron", d: "The blue balls stand for neutrons, which have no charge. Their mass is almost equal to that of protons.", k: ["n"] },
+        { x: 74.4, y: 74.1, t: "The size", d: "The diameter of the nucleus is of the order of 10<sup>−15</sup>–10<sup>−14</sup>&nbsp;m, tens of thousands of times smaller than that of the atom.", k: ["r"] },
+        { x: 14.9, y: 26.5, t: "The mass number", d: "<span class='mi'>A</span> is the number of all the balls, and <span class='mi'>Z</span> is the number of red ones.", k: ["tot"] }
+      ] },
     { t: "fbox", titlu: "of the number of neutrons", f: `${q("Nn")} = ${q("A")} − ${q("Z")}`, q: ["Nn", "A", "Z"],
       forme: { A: `${q("A")} = ${q("Z")} + ${q("Nn")}`, Z: `${q("Z")} = ${q("A")} − ${q("Nn")}` },
       nota: `The nucleus of element X is written ${nu("A", "Z", "X")}: the mass number at the top, the atomic number at the bottom. For example, ${nu(16, 8, "O")} has 8 protons and 16 − 8 = 8 neutrons.` },
-    { t: "fig", id: "nucleu", cap: "The lithium atom: the nucleus has 3 protons and 4 neutrons, and 3 electrons move around it.",
+    { t: "fig", id: "foto-litiu", foto: "img/t29-fond.webp", alt: "A nucleus of 3 red and 4 blue balls with three electrons on orbits; the symbol of lithium next to it", cap: "The lithium atom: the nucleus has 3 protons and 4 neutrons, and 3 electrons move around it (diagram, not to scale). Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 50, y: 41.5, t: "The nucleus", d: "It contains 3 protons and 4 neutrons: Z = 3, A = 7. It is written ⁷₃Li.", k: ["nucleu"] },
-        { x: 5.6, y: 90.8, t: "The proton", d: "A particle with a charge +e = +1.6·10<sup>−19</sup>&nbsp;C.", k: ["p"] },
-        { x: 20.8, y: 90.8, t: "The neutron", d: "A particle with no electric charge and a mass almost equal to that of the proton.", k: ["n"] },
-        { x: 76.2, y: 28.5, t: "The electrons", d: "A neutral atom has as many electrons as the nucleus has protons.", k: ["el"] }
+        { x: 59.5, y: 31.7, t: "The nucleus", d: "It contains 3 protons and 4 neutrons: Z = 3, A = 7. It is written ⁷₃Li.", k: ["nucleu"] },
+        { x: 8.9, y: 83.3, t: "The proton", d: "A particle with a charge +e = +1.6·10<sup>−19</sup>&nbsp;C.", k: ["p"] },
+        { x: 31.2, y: 83.3, t: "The neutron", d: "A particle with no electric charge and a mass almost equal to that of the proton.", k: ["n"] },
+        { x: 80.4, y: 22.5, t: "The electrons", d: "A neutral atom has as many electrons as the nucleus has protons.", k: ["el"] }
       ] },
     { t: "sim", nume: "nucleu" },
     { t: "def", titlu: "Isotopes", h: `<p><b>Isotopes</b> are atoms of the same chemical element whose nuclei have the same number of protons but a different number of neutrons.</p><p>Hydrogen has three isotopes: <b>protium</b> ${nu(1, 1, "H")} (no neutrons), <b>deuterium</b> ${nu(2, 1, "H")} (one neutron) and <b>tritium</b> ${nu(3, 1, "H")} (two neutrons). Uranium has, for example, the isotopes ${nu(235, 92, "U")} and ${nu(238, 92, "U")}.</p><p>Isotopes have the same chemical properties but different masses.</p>` },
-    { t: "ist", titlu: "The discovery of the proton and the neutron", h: `In 1919 Rutherford bombarded nitrogen with α particles and saw hydrogen nuclei flying out of the nuclei. He called them <b>protons</b>. In 1932 James Chadwick studied the radiation that appears when beryllium is bombarded with α particles: fields did not deflect it, but it knocked protons out of paraffin wax. It was made of neutral particles, the <b>neutrons</b>. Also in 1932 Werner Heisenberg and Dmitri Ivanenko proposed the proton–neutron model of the nucleus.` },
+    { t: "fig", id: "foto-izotopi", foto: "img/t29-fond.webp", alt: "Three hydrogen atoms: the first nucleus has one proton, the second a proton and a neutron, the third a proton and two neutrons", cap: "The isotopes of hydrogen (diagram, not to scale). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 8.9, y: 15.9, t: "Protium", d: "Its nucleus is a single proton. Almost all the hydrogen in nature is protium.", k: ["h1"] },
+        { x: 41.1, y: 15.9, t: "Deuterium", d: "It has one proton and one neutron. Its mass is twice as large. Water made with deuterium is called heavy water.", k: ["h2"] },
+        { x: 73.2, y: 15.9, t: "Tritium", d: "It has one proton and two neutrons. It is radioactive and is found in nature only in very small amounts.", k: ["h3"] }
+      ] },
+    { t: "fig", id: "foto-apa", foto: "img/t36-apa.webp", alt: "Two glasses of water: in the first the ice cube floats, in the second it lies on the bottom", cap: "A cube of ordinary ice and a cube of heavy-water ice in glasses of ordinary water. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 22.3, y: 39.7, t: "Ordinary ice", d: "It floats: its density is 0.92&nbsp;g/cm³, less than that of water.", k: ["us"] },
+        { x: 77.4, y: 71.4, t: "Heavy-water ice", d: "It sinks: its density is about 1.02&nbsp;g/cm³, more than that of the water in the glass.", k: ["greu"] },
+        { x: 50.0, y: 55.6, t: "The water in the glasses", d: "It is ordinary water with a density of 1&nbsp;g/cm³.", k: ["apa"] },
+        { x: 87.8, y: 26.5, t: "Why are they different?", d: "In heavy water, hydrogen is replaced by deuterium. The molecule has 20 nucleons instead of 18, so it is heavier, but its chemical properties are almost the same.", k: ["cum"] }
+      ] },
+    { t: "ist", titlu: "The discovery of the proton", h: "In 1919 Ernest Rutherford bombarded nitrogen with α particles and saw hydrogen nuclei flying out of the nuclei. He called them <b>protons</b>." },
+    { t: "fig", id: "foto-chadwick", foto: "img/t36-chadwick.webp", alt: "On a laboratory table: a brass cylinder, a white block of paraffin wax and a metal chamber; arrows show the path of the particles", cap: "Chadwick's experiment of 1932 (illustrative image; the particles are drawn schematically). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 24.6, y: 31.7, t: "The cylinder", d: "It contains a source of α particles (polonium) and a beryllium plate. The α particles hit the beryllium nuclei.", k: ["cil"] },
+        { x: 44.6, y: 39.7, t: "The neutrons", d: "They come out of the beryllium. They have no charge, so fields do not deflect them and they cannot be observed directly.", k: ["neu"] },
+        { x: 55.1, y: 46.3, t: "The paraffin wax", d: "It contains a lot of hydrogen. The neutrons collide with protons, which have almost the same mass, and knock them out of the wax.", k: ["par"] },
+        { x: 64.0, y: 74.1, t: "The protons", d: "They have a positive charge, so they can be detected.", k: ["pro"] },
+        { x: 78.9, y: 48.9, t: "The ionisation chamber", d: "It detects the protons. From their energy Chadwick found that the neutron has almost the same mass as the proton.", k: ["cam"] }
+      ] },
+    { t: "ist", img: "img/savant-chadwick.webp", sursa: "Photograph: Los Alamos National Laboratory, circa 1945", titlu: "James Chadwick (1891–1974)", h: "British physicist, a student of Rutherford. In 1932 he studied the radiation that appears when beryllium is bombarded with α particles: fields did not deflect it, but it knocked protons out of paraffin wax. It was made of neutral particles, the <b>neutrons</b>. In 1935 he received the Nobel Prize in Physics." },
+    { t: "ist", img: "img/savant-heisenberg.webp", sursa: "Photograph: Bundesarchiv, Bild 183-R57262, CC BY-SA 3.0", titlu: "Werner Heisenberg (1901–1976)", h: "German physicist. In 1932, after the discovery of the neutron, Heisenberg and, independently, Dmitri Ivanenko proposed the <b>proton–neutron model</b> of the nucleus. Heisenberg is one of the creators of quantum mechanics, for which he received the 1932 Nobel Prize in Physics." },
     { t: "stop", q: `How many neutrons are in the nucleus ${nu(27, 13, "Al")}?`,
       opt: ["13", "14", "27", "40"], c: 1,
       ex: "N = A − Z = 27 − 13 = 14.",
       indiciu: "The mass number is the number of all the nucleons." },
     { t: "def", titlu: "Nuclear forces", h: "<p>The protons in the nucleus repel each other electrostatically, and yet the nucleus does not fall apart. <b>Nuclear forces</b> act between the nucleons:</p><p>• they are forces of attraction, about 100 times stronger than electrostatic forces;</p><p>• they act only over very small distances, of the order of the size of the nucleus (about 10<sup>−15</sup>&nbsp;m), so they have a <b>short range</b>;</p><p>• they act in the same way between a proton and a proton, between a neutron and a neutron and between a proton and a neutron.</p>" },
+    { t: "fig", id: "foto-forte", foto: "img/t29-fond.webp", alt: "At the top two touching protons with large arrows inwards and small ones outwards; at the bottom two separated protons with arrows outwards only", cap: "Forces between two protons: in the nucleus and farther apart (diagram). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 34.6, y: 17.2, t: "The nuclear force", d: "It pulls the protons towards each other. It is about 100 times larger than the electric repulsion (the arrows are not to scale).", k: ["fn"] },
+        { x: 37.2, y: 39.7, t: "Electric repulsion", d: "It appears because both protons have a positive charge.", k: ["fe"] },
+        { x: 50.0, y: 7.9, t: "In the nucleus", d: "At distances of about 10<sup>−15</sup>&nbsp;m the nuclear attraction wins, so the nucleus does not break up.", k: ["aproape"] },
+        { x: 50.0, y: 62.8, t: "Farther apart", d: "The nuclear force disappears and the protons only repel each other.", k: ["departe"] }
+      ] },
+    { t: "fig", id: "foto-bile", foto: "img/t36-bile.webp", alt: "A cluster of red and blue magnetic balls on a table and two separate balls", cap: "Magnetic balls help to understand a short range of action. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 24.6, y: 22.5, t: "The balls in the cluster", d: "They hold tightly to each other, like nucleons in a nucleus.", k: ["ghem"] },
+        { x: 68.5, y: 56.9, t: "The separate balls", d: "A few centimetres away the attraction is too weak to move them. In the same way, the nuclear force acts only between neighbouring nucleons.", k: ["sing"] },
+        { x: 87.8, y: 23.8, t: "What is different?", d: "Nuclear forces are not magnetic. They are much larger and act in the same way between any nucleons.", k: ["dif"] }
+      ] },
     { t: "exemplu", enunt: `Find the number of protons, neutrons and electrons in the atom ${nu(56, 26, "Fe")}.`,
       seDa: [`${q("A")} = 56`, `${q("Z")} = 26`], si: ["quantities without units"],
       pasi: [`protons: ${q("Z")} = 26`, `neutrons: ${q("Nn")} = ${q("A")} − ${q("Z")} = 56 − 26 = 30`, "electrons (neutral atom): 26"], r: "26 protons, 30 neutrons, 26 electrons" },
+    { t: "fig", id: "foto-stea", foto: "img/t36-stea.webp", alt: "A small blue-white star, two opposite beams of light and a coloured nebula around it", cap: "A neutron star (artist's impression). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 55.1, y: 52.9, t: "The neutron star", d: "It is made mostly of neutrons. Its mass is larger than the Sun's, but it is only about 20&nbsp;km across.", k: ["st"] },
+        { x: 64.0, y: 17.2, t: "The beams", d: "The star spins very fast and the beams sweep through space like the light of a lighthouse. When they reach us we see pulses: the star is called a pulsar.", k: ["fas"] },
+        { x: 24.6, y: 68.8, t: "The nebula", d: "It is the gas thrown into space when the original star exploded.", k: ["neb"] }
+      ] },
     { t: "ext", titlu: "For the curious", h: "The density of nuclear matter is huge: a needle tip filled with nuclear matter would weigh as much as a large ship. Such densities exist in neutron stars, the remains of stars that exploded." },
     { t: "marimi", lista: ["Z", "A", "Nn", "Q", "e"] },
     { t: "concepte", lista: ["atomic nucleus", "proton", "neutron", "nucleons", "atomic number", "mass number", "isotopes", "nuclear forces"] }

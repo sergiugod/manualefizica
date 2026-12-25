@@ -1167,6 +1167,7 @@ I.adauga({
 "Fasciculul":"Пучок",
 "larg":"широкий",
 "îngust, spre nucleu":"узкий, к ядру",
+"nu se întâlnește":"не встречается",
 "particule α":"α-частицы",
 "desenul nu este la scară":"масштаб не соблюдён",
 "nucleul":"ядро",

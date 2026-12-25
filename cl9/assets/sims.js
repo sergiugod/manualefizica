@@ -1135,24 +1135,33 @@ const NUME = ["", "hidrogen", "heliu", "litiu", "beriliu", "bor", "carbon", "azo
 S.nucleu = (el) => {
   const C = culori(), box = cutie(el, "Simulare: construiește un nucleu");
   indemn(box, "Adaugă sau scoate protoni și neutroni. Urmărește cum se schimbă elementul și izotopul.");
-  const P = panza(box, 640, 240, "Nucleul unui atom construit din protoni și neutroni");
+  const P = panza(box, 640, 300, "Nucleul unui atom construit din protoni și neutroni");
   const r = afisaj(box, [["e", "Elementul"], ["z", "Z (protoni)"], ["n", "N (neutroni)"], ["a", "A (nucleoni)"], ["s", "În natură"]]);
   const ctl = controale(box, `<button class="btn" data-k="p+">+ proton</button><button class="btn alt" data-k="p-">− proton</button><button class="btn" data-k="n+">+ neutron</button><button class="btn alt" data-k="n-">− neutron</button>`);
+  ["e", "s"].forEach((q) => Object.assign(r[q].style, { fontSize: "13px", letterSpacing: "-.02em", lineHeight: "1.3", whiteSpace: "normal" }));
   let Z = 3, N = 4;
   const STAB = { "1-0": 1, "1-1": 1, "1-2": 2, "2-1": 1, "2-2": 1, "3-3": 1, "3-4": 1, "4-5": 1, "4-6": 2, "5-5": 1, "5-6": 1, "6-6": 1, "6-7": 1, "6-8": 2, "7-7": 1, "7-8": 1, "8-8": 1, "8-9": 1, "8-10": 1, "9-10": 1, "10-10": 1, "10-11": 1, "10-12": 1 };
   ctl.querySelectorAll("button").forEach((b) => b.onclick = () => { const k = b.dataset.k; if (k === "p+") Z = Math.min(10, Z + 1); if (k === "p-") Z = Math.max(1, Z - 1); if (k === "n+") N = Math.min(12, N + 1); if (k === "n-") N = Math.max(0, N - 1); });
+  // locurile nucleonilor: noduri ale unei rețele compacte, de la centru spre margine, rotite apoi încet
+  const LOC = []; for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) for (let c = -3; c <= 3; c++) if ((a + b + c) % 2 === 0) LOC.push([a, b, c]);
+  const cen = (q) => (q[0] - .28) ** 2 + (q[1] - .22) ** 2 + (q[2] - .17) ** 2; LOC.sort((p, q) => cen(p) - cen(q));
+  const bilaN = (x, px, py, R, c, s) => { const g = x.createRadialGradient(px - R * .35, py - R * .4, R * .1, px, py, R); g.addColorStop(0, c[0]); g.addColorStop(.5, c[1]); g.addColorStop(1, c[2]); x.fillStyle = g; x.beginPath(); x.arc(px, py, R, 0, PI2); x.fill(); if (s) { x.fillStyle = "#fff"; x.font = "900 " + R * 1.45 + "px Inter, system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(s, px, py + .5); x.textBaseline = "alphabetic"; } };
+  const CP = ["#ffc4bb", "#d8322f", "#6d0c12"], CN = ["#b9d6ff", "#2f6fd0", "#0c2a63"], CE = ["#eafffb", "#19b8a6", "#07554d"], X0 = 220, Y0 = 146;
   let t = 0;
   return bucla(P.c, (dt) => {
-    t += dt; const x = P.x; x.clearRect(0, 0, 640, 240);
-    const tot = Z + N, bile = [];
-    for (let i = 0; i < tot; i++) { const a = i * 2.39996, rr = 13 * Math.sqrt(i); bile.push([200 + rr * Math.cos(a), 120 + rr * Math.sin(a)]); }
-    // protonii și neutronii alternează cât se poate
-    let pz = Z, nn = N; bile.forEach(([a, b], i) => { const pr = (i % 2 === 0 && pz > 0) || nn === 0; if (pr) pz--; else nn--; sfera(x, a, b, 12, pr ? "#ff9b8f" : "#d6deea", pr ? "#c7362b" : "#7b8aa8"); if (pr) text(x, "+", a, b + 5, "#fff", "center", "800 14px Inter, sans-serif"); });
-    for (let i = 0; i < Z; i++) { const a = t * (0.8 + i * 0.07) + i * PI2 / Z, rx = 110 + (i % 3) * 26, ry = 60 + (i % 3) * 16; disc(x, 200 + rx * Math.cos(a), 120 + ry * Math.sin(a), 5, "#5aa8ff"); }
-    const s = SIMB[Z], k = STAB[Z + "-" + N];
-    text(x, String(Z + N), 470, 92, C.ink, "right", "700 22px 'Times New Roman', serif"); text(x, String(Z), 470, 150, C.ink, "right", "700 22px 'Times New Roman', serif");
-    text(x, s, 476, 140, C.ink, "left", "700 64px 'Times New Roman', serif");
-    r.e.textContent = (window.I18N ? window.I18N.t(NUME[Z]) : NUME[Z]) + " (" + s + ")"; r.z.textContent = Z; r.n.textContent = N; r.a.textContent = Z + N;
+    t += Math.min(dt, .05); const x = P.x, tot = Z + N, bg = x.createRadialGradient(X0, Y0, 20, X0, Y0, 430); bg.addColorStop(0, "#1d3364"); bg.addColorStop(1, "#060b1a"); x.fillStyle = bg; x.fillRect(0, 0, 640, 300);
+    // electronii: 2 pe primul strat, ceilalți pe al doilea
+    const el = []; for (let i = 0; i < Z; i++) { const st = i < 2 ? 0 : 1, nr = st ? Z - 2 : Math.min(2, Z), a = t * (st ? .55 : .9) + (st ? i - 2 : i) * PI2 / nr; el.push([X0 + [118, 178][st] * Math.cos(a), Y0 + [62, 104][st] * Math.sin(a)]); }
+    for (let st = 0; st < (Z > 2 ? 2 : 1); st++) { x.strokeStyle = "rgba(111,207,194,.55)"; x.lineWidth = 1.4; x.beginPath(); x.ellipse(X0, Y0, [118, 178][st], [62, 104][st], 0, 0, PI2); x.stroke(); }
+    const ca = Math.cos(t * .35), sa = Math.sin(t * .35), cb = Math.cos(.5), sb = Math.sin(.5), D = 18.5; let sx = 0, sy = 0, sz = 0; for (let i = 0; i < tot; i++) { sx += LOC[i][0]; sy += LOC[i][1]; sz += LOC[i][2]; }
+    let pz = Z, nn = N; const B = []; for (let i = 0; i < tot; i++) { const pr = nn === 0 || (pz > 0 && pz / (pz + nn) >= (i % 2 ? .5001 : .4)); if (pr) pz--; else nn--; const a = LOC[i][0] - sx / tot, b = LOC[i][1] - sy / tot, c = LOC[i][2] - sz / tot, u = a * ca + c * sa, w = -a * sa + c * ca; B.push([X0 + u * D, Y0 + (b * cb - w * sb) * D, b * sb + w * cb, pr]); }
+    B.sort((p, q) => p[2] - q[2]).forEach(([a, b, , pr]) => bilaN(x, a, b, 15, pr ? CP : CN, pr ? "+" : ""));
+    el.forEach(([a, b]) => bilaN(x, a, b, 6.5, CE, "−"));
+    [[CP, "+", "proton"], [CN, "", "neutron"], [CE, "−", "electron"]].forEach(([c, s, n], i) => { bilaN(x, 24 + i * 118, 280, i === 2 ? 6.5 : 9, c, s); textF(x, n, 40 + i * 118, 285); });
+    textF(x, "desenul nu este la scară", 628, 285, "#dbe8ff", "right", "700 12.5px Inter, system-ui, sans-serif");
+    const s = SIMB[Z], k = STAB[Z + "-" + N]; x.fillStyle = "#fff"; x.textAlign = "right"; x.font = "700 40px 'Times New Roman', serif"; x.fillText(String(Z + N), 508, 100); x.fillText(String(Z), 508, 168); x.textAlign = "left"; x.font = "700 100px 'Times New Roman', serif"; x.fillText(s, 514, 158);
+    textF(x, k === 1 ? "izotop stabil" : k === 2 ? "izotop radioactiv" : "nu se întâlnește", 530, 212, k === 1 ? "#7ee787" : k === 2 ? "#ffd166" : "#ff9b8f", "center");
+    r.e.textContent = (window.I18N ? window.I18N.t(NUME[Z]) : NUME[Z]) + " (\u200b" + s + ")"; r.z.textContent = Z; r.n.textContent = N; r.a.textContent = Z + N;
     const st = k === 1 ? "izotop stabil" : k === 2 ? "izotop radioactiv" : "nu se întâlnește (prea instabil)";
     r.s.textContent = window.I18N ? window.I18N.t(st) : st;
   });

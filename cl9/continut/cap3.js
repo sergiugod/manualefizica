@@ -538,27 +538,76 @@ T["3-6"] = {
   invata: [
     { t: "p", h: `Sarcina nucleului este un multiplu al sarcinii elementare: ${q("Q")} = ${q("Z")}${q("e")}. Numărul ${q("Z")} se numește <b>număr de ordine</b> sau <b>număr de sarcină</b> și coincide cu numărul de ordine al elementului în tabelul lui Mendeleev. Atomul neutru are în jurul nucleului tot ${q("Z")} electroni.` },
     { t: "def", titlu: "Constituenții nucleului atomic", h: `<p>Nucleul este format din două feluri de particule, numite <b>nucleoni</b>:</p><p>• <b>protonul</b> (p) are sarcina pozitivă +e și masa de circa 1836 de ori mai mare decât a electronului;</p><p>• <b>neutronul</b> (n) nu are sarcină electrică, iar masa lui este aproape egală cu a protonului.</p><p>Numărul protonilor din nucleu este ${q("Z")}, iar numărul total de nucleoni este <b>numărul de masă</b> ${q("A")}.</p>` },
+    { t: "fig", id: "foto-nuclee", foto: "img/t36-nuclee.webp", alt: "Un ghem de bile roșii și albastre de aceeași mărime", cap: "Nucleul atomic, format din protoni și neutroni (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 50.0, y: 43.7, t: "Protonul", d: "Bilele roșii reprezintă protonii, cu sarcina +e.", k: ["p"] },
+        { x: 61.0, y: 37.0, t: "Neutronul", d: "Bilele albastre reprezintă neutronii, fără sarcină. Masa lor este aproape egală cu a protonilor.", k: ["n"] },
+        { x: 74.4, y: 74.1, t: "Dimensiunea", d: "Diametrul nucleului este de ordinul 10<sup>−15</sup>–10<sup>−14</sup>&nbsp;m, de zeci de mii de ori mai mic decât al atomului.", k: ["r"] },
+        { x: 14.9, y: 26.5, t: "Numărul de masă", d: "<span class='mi'>A</span> este numărul tuturor bilelor, iar <span class='mi'>Z</span> este numărul celor roșii.", k: ["tot"] }
+      ] },
     { t: "fbox", titlu: "numărului de neutroni", f: `${q("Nn")} = ${q("A")} − ${q("Z")}`, q: ["Nn", "A", "Z"],
       forme: { A: `${q("A")} = ${q("Z")} + ${q("Nn")}`, Z: `${q("Z")} = ${q("A")} − ${q("Nn")}` },
       nota: `Nucleul elementului X se notează ${nu("A", "Z", "X")}: sus numărul de masă, jos numărul de ordine. De exemplu, ${nu(16, 8, "O")} are 8 protoni și 16 − 8 = 8 neutroni.` },
-    { t: "fig", id: "nucleu", cap: "Atomul de litiu: nucleul are 3 protoni și 4 neutroni, iar în jurul lui se mișcă 3 electroni.",
+    { t: "fig", id: "foto-litiu", foto: "img/t29-fond.webp", alt: "Un nucleu din 3 bile roșii și 4 albastre, cu trei electroni pe orbite; alături notarea litiului", cap: "Atomul de litiu: nucleul are 3 protoni și 4 neutroni, iar în jurul lui se mișcă 3 electroni (schemă, nu este la scară). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 50, y: 41.5, t: "Nucleul", d: "Conține 3 protoni și 4 neutroni: Z = 3, A = 7. Notarea lui este ⁷₃Li.", k: ["nucleu"] },
-        { x: 5.6, y: 90.8, t: "Protonul", d: "Particulă cu sarcina +e = +1,6·10<sup>−19</sup>&nbsp;C.", k: ["p"] },
-        { x: 20.8, y: 90.8, t: "Neutronul", d: "Particulă fără sarcină electrică, cu masa aproape egală cu a protonului.", k: ["n"] },
-        { x: 76.2, y: 28.5, t: "Electronii", d: "Atomul neutru are tot atâția electroni câți protoni are nucleul.", k: ["el"] }
+        { x: 59.5, y: 31.7, t: "Nucleul", d: "Conține 3 protoni și 4 neutroni: Z = 3, A = 7. Notarea lui este ⁷₃Li.", k: ["nucleu"] },
+        { x: 8.9, y: 83.3, t: "Protonul", d: "Particulă cu sarcina +e = +1,6·10<sup>−19</sup>&nbsp;C.", k: ["p"] },
+        { x: 31.2, y: 83.3, t: "Neutronul", d: "Particulă fără sarcină electrică, cu masa aproape egală cu a protonului.", k: ["n"] },
+        { x: 80.4, y: 22.5, t: "Electronii", d: "Atomul neutru are tot atâția electroni câți protoni are nucleul.", k: ["el"] }
       ] },
     { t: "sim", nume: "nucleu" },
     { t: "def", titlu: "Izotopii", h: `<p><b>Izotopii</b> sunt atomii aceluiași element chimic ale căror nuclee au același număr de protoni, dar număr diferit de neutroni.</p><p>Hidrogenul are trei izotopi: <b>protiul</b> ${nu(1, 1, "H")} (fără neutroni), <b>deuteriul</b> ${nu(2, 1, "H")} (un neutron) și <b>tritiul</b> ${nu(3, 1, "H")} (doi neutroni). Uraniul are, de exemplu, izotopii ${nu(235, 92, "U")} și ${nu(238, 92, "U")}.</p><p>Izotopii au aceleași proprietăți chimice, dar mase diferite.</p>` },
-    { t: "ist", titlu: "Descoperirea protonului și a neutronului", h: `În 1919 Rutherford a bombardat azotul cu particule α și a observat că din nuclee zboară nuclee de hidrogen. Le-a numit <b>protoni</b>. În 1932 James Chadwick a studiat radiația care apare când beriliul este bombardat cu particule α: ea nu era deviată de câmpuri, dar scotea protoni din parafină. Era formată din particule neutre, <b>neutronii</b>. Tot în 1932 Werner Heisenberg și Dmitri Ivanenko au propus modelul protono-neutronic al nucleului.` },
+    { t: "fig", id: "foto-izotopi", foto: "img/t29-fond.webp", alt: "Trei atomi de hidrogen: nucleul primului are un proton, al doilea un proton și un neutron, al treilea un proton și doi neutroni", cap: "Izotopii hidrogenului (schemă, nu este la scară). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 8.9, y: 15.9, t: "Protiul", d: "Are nucleul format dintr-un singur proton. Aproape tot hidrogenul din natură este protiu.", k: ["h1"] },
+        { x: 41.1, y: 15.9, t: "Deuteriul", d: "Are un proton și un neutron. Masa lui este de două ori mai mare. Apa cu deuteriu se numește apă grea.", k: ["h2"] },
+        { x: 73.2, y: 15.9, t: "Tritiul", d: "Are un proton și doi neutroni. Este radioactiv și se găsește în natură doar în cantități foarte mici.", k: ["h3"] }
+      ] },
+    { t: "fig", id: "foto-apa", foto: "img/t36-apa.webp", alt: "Două pahare cu apă: în primul cubul de gheață plutește, în al doilea stă pe fund", cap: "Un cub de gheață obișnuită și unul de gheață din apă grea, în pahare cu apă obișnuită. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 22.3, y: 39.7, t: "Gheața obișnuită", d: "Plutește: are densitatea de 0,92&nbsp;g/cm³, mai mică decât a apei.", k: ["us"] },
+        { x: 77.4, y: 71.4, t: "Gheața din apă grea", d: "Se scufundă: are densitatea de circa 1,02&nbsp;g/cm³, mai mare decât a apei din pahar.", k: ["greu"] },
+        { x: 50.0, y: 55.6, t: "Apa din pahare", d: "Este apă obișnuită, cu densitatea de 1&nbsp;g/cm³.", k: ["apa"] },
+        { x: 87.8, y: 26.5, t: "De unde vine diferența?", d: "În apa grea hidrogenul este înlocuit cu deuteriu. Molecula are 20 de nucleoni în loc de 18, deci este mai grea, dar proprietățile chimice sunt aproape aceleași.", k: ["cum"] }
+      ] },
+    { t: "ist", titlu: "Descoperirea protonului", h: "În 1919 Ernest Rutherford a bombardat azotul cu particule α și a observat că din nuclee zboară nuclee de hidrogen. Le-a numit <b>protoni</b>." },
+    { t: "fig", id: "foto-chadwick", foto: "img/t36-chadwick.webp", alt: "Pe o masă de laborator: un cilindru de alamă, un bloc alb de parafină și o cameră metalică; săgeți arată drumul particulelor", cap: "Experimentul lui Chadwick din 1932 (imagine ilustrativă; particulele sunt desenate schematic). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 24.6, y: 31.7, t: "Cilindrul", d: "Conține o sursă de particule α (poloniu) și o placă de beriliu. Particulele α lovesc nucleele de beriliu.", k: ["cil"] },
+        { x: 44.6, y: 39.7, t: "Neutronii", d: "Ies din beriliu. Nu au sarcină, de aceea câmpurile nu îi deviază și nu îi putem observa direct.", k: ["neu"] },
+        { x: 55.1, y: 46.3, t: "Parafina", d: "Conține mult hidrogen. Neutronii se ciocnesc cu protonii, care au aproape aceeași masă, și îi scot din parafină.", k: ["par"] },
+        { x: 64.0, y: 74.1, t: "Protonii", d: "Au sarcină pozitivă, deci pot fi înregistrați.", k: ["pro"] },
+        { x: 78.9, y: 48.9, t: "Camera de ionizare", d: "Înregistrează protonii. Din energia lor Chadwick a aflat că neutronul are aproape aceeași masă ca protonul.", k: ["cam"] }
+      ] },
+    { t: "ist", img: "img/savant-chadwick.webp", sursa: "Fotografie: Los Alamos National Laboratory, circa 1945", titlu: "James Chadwick (1891–1974)", h: "Fizician britanic, elev al lui Rutherford. În 1932 a studiat radiația care apare când beriliul este bombardat cu particule α: ea nu era deviată de câmpuri, dar scotea protoni din parafină. Era formată din particule neutre, <b>neutronii</b>. În 1935 a primit Premiul Nobel pentru fizică." },
+    { t: "ist", img: "img/savant-heisenberg.webp", sursa: "Fotografie: Bundesarchiv, Bild 183-R57262, CC BY-SA 3.0", titlu: "Werner Heisenberg (1901–1976)", h: "Fizician german. În 1932, după descoperirea neutronului, Heisenberg și, independent de el, Dmitri Ivanenko au propus <b>modelul protono-neutronic</b> al nucleului. Heisenberg este unul dintre creatorii mecanicii cuantice, pentru care a primit Premiul Nobel pentru fizică pe anul 1932." },
     { t: "stop", q: `Câți neutroni are nucleul ${nu(27, 13, "Al")}?`,
       opt: ["13", "14", "27", "40"], c: 1,
       ex: "N = A − Z = 27 − 13 = 14.",
       indiciu: "Numărul de masă este numărul tuturor nucleonilor." },
     { t: "def", titlu: "Forțele nucleare", h: "<p>Protonii din nucleu se resping electrostatic, și totuși nucleul nu se dezmembrează. Între nucleoni acționează <b>forțele nucleare</b>:</p><p>• sunt forțe de atracție, de circa 100 de ori mai mari decât forțele electrostatice;</p><p>• acționează doar la distanțe foarte mici, de ordinul dimensiunilor nucleului (circa 10<sup>−15</sup>&nbsp;m), adică au <b>rază mică de acțiune</b>;</p><p>• acționează la fel între proton și proton, între neutron și neutron și între proton și neutron.</p>" },
+    { t: "fig", id: "foto-forte", foto: "img/t29-fond.webp", alt: "Sus doi protoni lipiți, cu săgeți mari spre interior și mici spre exterior; jos doi protoni depărtați, numai cu săgeți spre exterior", cap: "Forțele dintre doi protoni: în nucleu și la distanță mai mare (schemă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 34.6, y: 17.2, t: "Forța nucleară", d: "Atrage protonii unul spre altul. Este de circa 100 de ori mai mare decât respingerea electrică (săgețile nu sunt la scară).", k: ["fn"] },
+        { x: 37.2, y: 39.7, t: "Respingerea electrică", d: "Apare pentru că ambii protoni au sarcină pozitivă.", k: ["fe"] },
+        { x: 50.0, y: 7.9, t: "În nucleu", d: "La distanțe de circa 10<sup>−15</sup>&nbsp;m învinge atracția nucleară, de aceea nucleul nu se dezmembrează.", k: ["aproape"] },
+        { x: 50.0, y: 62.8, t: "La distanță mai mare", d: "Forța nucleară dispare, iar protonii doar se resping.", k: ["departe"] }
+      ] },
+    { t: "fig", id: "foto-bile", foto: "img/t36-bile.webp", alt: "Un ghem de bile magnetice roșii și albastre pe o masă și două bile separate", cap: "Bilele magnetice ajută la înțelegerea razei mici de acțiune. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 24.6, y: 22.5, t: "Bilele lipite", d: "Se țin strâns una de alta, ca nucleonii din nucleu.", k: ["ghem"] },
+        { x: 68.5, y: 56.9, t: "Bilele depărtate", d: "La câțiva centimetri atracția este prea slabă ca să le miște. La fel, forța nucleară acționează numai între nucleonii vecini.", k: ["sing"] },
+        { x: 87.8, y: 23.8, t: "Ce este diferit?", d: "Forțele nucleare nu sunt magnetice. Ele sunt mult mai mari și acționează la fel între orice nucleoni.", k: ["dif"] }
+      ] },
     { t: "exemplu", enunt: `Determină numărul de protoni, de neutroni și de electroni din atomul ${nu(56, 26, "Fe")}.`,
       seDa: [`${q("A")} = 56`, `${q("Z")} = 26`], si: ["mărimi fără unitate de măsură"],
       pasi: [`protoni: ${q("Z")} = 26`, `neutroni: ${q("Nn")} = ${q("A")} − ${q("Z")} = 56 − 26 = 30`, "electroni (atom neutru): 26"], r: "26 de protoni, 30 de neutroni, 26 de electroni" },
+    { t: "fig", id: "foto-stea", foto: "img/t36-stea.webp", alt: "O stea mică albastră-albă, două fascicule luminoase opuse și o nebuloasă colorată în jur", cap: "O stea neutronică (imagine artistică). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 55.1, y: 52.9, t: "Steaua neutronică", d: "Este formată mai ales din neutroni. Are masă mai mare decât a Soarelui, dar diametrul de numai circa 20&nbsp;km.", k: ["st"] },
+        { x: 64.0, y: 17.2, t: "Fasciculele", d: "Steaua se rotește foarte repede, iar fasciculele mătură spațiul ca lumina unui far. Când ajung la noi, vedem pulsuri: steaua se numește pulsar.", k: ["fas"] },
+        { x: 24.6, y: 68.8, t: "Nebuloasa", d: "Este gazul aruncat în spațiu când a explodat steaua inițială.", k: ["neb"] }
+      ] },
     { t: "ext", titlu: "Pentru curioși", h: "Densitatea substanței din nucleu este uriașă: un vârf de ac umplut cu substanță nucleară ar cântări cât un vapor mare. Astfel de densități există în stelele neutronice, rămășițe ale unor stele care au explodat." },
     { t: "marimi", lista: ["Z", "A", "Nn", "Q", "e"] },
     { t: "concepte", lista: ["nucleul atomic", "proton", "neutron", "nucleoni", "numărul de ordine", "numărul de masă", "izotopi", "forțe nucleare"] }

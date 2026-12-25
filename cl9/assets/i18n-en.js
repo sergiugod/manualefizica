@@ -1152,6 +1152,7 @@ I.adauga({
 "Fasciculul":"Beam",
 "larg":"wide",
 "îngust, spre nucleu":"narrow, towards the nucleus",
+"nu se întâlnește":"does not occur",
 "particule α":"α particles",
 "desenul nu este la scară":"not to scale",
 "nucleul":"nucleus",

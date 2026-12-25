@@ -1080,30 +1080,35 @@ S.rutherford = (el) => {
   const P = panza(box, 640, 300, "Particule α deviate de nucleul unui atom");
   const r = afisaj(box, [["a", "Aproape nedeviate (< 10°)"], ["b", "Deviate (10°–90°)"], ["c", "Întoarse (> 90°)"]]);
   const ctl = controale(box, `<label>Modelul <select class="inp" data-k="m"><option value="r">planetar (Rutherford)</option><option value="t">Thomson</option></select></label>
-    <label>Atomul <select class="inp" data-k="z"><option value="79">aur (Z = 79)</option><option value="47">argint (Z = 47)</option><option value="13">aluminiu (Z = 13)</option></select></label><button class="btn alt" data-k="r">Reia numărătoarea</button>`);
-  const SM = ctl.querySelector('[data-k="m"]'), SZ = ctl.querySelector('[data-k="z"]');
+    <label>Atomul <select class="inp" data-k="z"><option value="79">aur (Z = 79)</option><option value="47">argint (Z = 47)</option><option value="13">aluminiu (Z = 13)</option></select></label><label>Fasciculul <select class="inp" data-k="f"><option value="120">larg</option><option value="16">îngust, spre nucleu</option></select></label><button class="btn alt" data-k="r">Reia numărătoarea</button>`);
+  const SM = ctl.querySelector('[data-k="m"]'), SZ = ctl.querySelector('[data-k="z"]'), SF = ctl.querySelector('[data-k="f"]');
   const cx = 330, cy = 150, RT = 80; let parts = [], urme = [], n = [0, 0, 0], tn = 0, fe = 0;
   const reset = () => { parts = []; urme = []; n = [0, 0, 0]; };
-  ctl.querySelector('[data-k="r"]').onclick = reset; SM.onchange = reset; SZ.onchange = reset;
-  return bucla(P.c, (dt) => {
-    const Z = +SZ.value, thom = SM.value === "t", K = 1.6 * Z;
-    tn += dt; if (tn > 0.09) { tn = 0; const b = (Math.random() - 0.5) * 2 * 120; parts.push({ x: 0, y: cy + b, vx: 240, vy: 0, tr: [[0, cy + b]] }); }
+  ctl.querySelector('[data-k="r"]').onclick = reset; SM.onchange = reset; SZ.onchange = reset; SF.onchange = reset;
+  // un pas de calcul: particule noi, forța de respingere, numărarea celor care au ieșit din cadru
+  const pas = (dt) => {
+    const Z = +SZ.value, thom = SM.value === "t", K = 86400 * Z / 79;
+    const lat = +SF.value, T0 = lat > 50 ? 0.022 : 0.07; tn += dt; while (tn > T0) { tn -= T0; const b = (Math.random() - 0.5) * 2 * lat; parts.push({ x: 0, y: cy + b, vx: 240, vy: 0, tr: [[0, cy + b]] }); }
     for (const p of parts) {
-      for (let s = 0; s < 6; s++) {
-        const h = dt / 6, dx = p.x - cx, dy = p.y - cy, d = Math.max(3, Math.hypot(dx, dy));
-        const F = thom ? (d < RT ? K * 20 * d / (RT * RT * RT) : 0) : K * 4 / (d * d);   // Thomson: sarcina împrăștiată, forță mică; Rutherford: sarcina concentrată în nucleu
-        p.vx += F * dx / d * h * 60; p.vy += F * dy / d * h * 60;
-        const v = Math.hypot(p.vx, p.vy); p.vx *= 240 / v; p.vy *= 240 / v;       // energia se păstrează: viteza în modul rămâne aceeași
-        p.x += p.vx * h; p.y += p.vy * h;
+      // forța de respingere dintre particula α și sarcina pozitivă: nucleu punctiform (k/d²) sau sferă încărcată uniform (k·d/R³)
+      for (let rest = dt, s = 0; rest > 1e-6 && s < 400; s++) {
+        const dx = p.x - cx, dy = p.y - cy, d = Math.max(.4, Math.hypot(dx, dy)), h = Math.min(rest, thom ? .01 : Math.max(.0004, d / 240 * .06));
+        const F = thom ? (d < RT ? K * d / (RT * RT * RT) : 0) : (d < 128 ? K / (d * d) : 0);
+        p.vx += F * dx / d * h; p.vy += F * dy / d * h; p.x += p.vx * h; p.y += p.vy * h; rest -= h;
       }
       p.tr.push([p.x, p.y]);
     }
     parts = parts.filter((p) => {
       if (p.x > -10 && p.x < 650 && p.y > -10 && p.y < 310) return true;
       const a = Math.abs(Math.atan2(p.vy, p.vx)) * 180 / Math.PI; n[a < 10 ? 0 : a < 90 ? 1 : 2]++;
-      if (a >= 10) { urme.push(p.tr); if (urme.length > 25) urme.shift(); }
+      if (a >= 10) { urme.push(p.tr); if (urme.length > 14) urme.shift(); }
       return false;
     });
+  };
+  return bucla(P.c, (dt) => {
+    if (!parts.length && !n[0]) for (let i = 0; i < 90; i++) pas(1 / 30);      // la pornire fasciculul a ajuns deja la atom
+    pas(Math.min(dt, .05));
+    const thom = SM.value === "t";
     const x = P.x, g0 = x.createRadialGradient(cx, cy, 20, cx, cy, 420); g0.addColorStop(0, "#1d3364"); g0.addColorStop(1, "#060b1a"); x.fillStyle = g0; x.fillRect(0, 0, 640, 300);
     const bila = (px, py, R, a, b, c, s) => { const g = x.createRadialGradient(px - R * .35, py - R * .4, R * .1, px, py, R); g.addColorStop(0, a); g.addColorStop(.5, b); g.addColorStop(1, c); x.fillStyle = g; x.beginPath(); x.arc(px, py, R, 0, PI2); x.fill(); if (s) { x.fillStyle = "#fff"; x.font = "900 " + R * 1.6 + "px Inter, system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(s, px, py + .5); x.textBaseline = "alphabetic"; } };
     if (thom) {
@@ -1117,7 +1122,7 @@ S.rutherford = (el) => {
     }
     x.lineJoin = "round";
     for (const tr of urme) { x.strokeStyle = "rgba(255,143,128,.55)"; x.lineWidth = 1.6; x.beginPath(); tr.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); }
-    for (const p of parts) { x.strokeStyle = "rgba(255,209,102,.45)"; x.lineWidth = 2; x.beginPath(); p.tr.slice(-14).forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); bila(p.x, p.y, 4.5, "#fff3cf", "#ffb020", "#8a4300"); }
+    for (const p of parts) { const dv = Math.abs(p.vy) > 42 || p.vx < 0; x.strokeStyle = dv ? "#ff6b5e" : "rgba(255,209,102,.4)"; x.lineWidth = dv ? 3 : 1.6; x.beginPath(); p.tr.slice(dv ? -60 : -9).forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); x.fillStyle = dv ? "#ff6b5e" : "#ffb020"; x.beginPath(); x.arc(p.x, p.y, dv ? 5 : 3.6, 0, PI2); x.fill(); x.fillStyle = "rgba(255,255,255,.8)"; x.beginPath(); x.arc(p.x - 1.1, p.y - 1.2, 1.2, 0, PI2); x.fill(); }
     textF(x, "particule α", 12, 24); textF(x, thom ? "modelul lui Thomson" : "nucleul", thom ? cx : cx + 14, thom ? cy - RT - 12 : cy - 16, "#fff", thom ? "center" : "left");
     textF(x, "desenul nu este la scară", 630, 290, "#dbe8ff", "right", "700 12.5px Inter, system-ui, sans-serif");
     r.a.textContent = n[0]; r.b.textContent = n[1]; r.c.textContent = n[2];

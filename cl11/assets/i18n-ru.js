@@ -1523,6 +1523,7 @@ I.adauga({
 "Fizica 11, pagina de start a manualului":"Физика 11, главная страница учебника",
 "Animație: liniile câmpului electric dintre două sarcini și un condensator plan":"Анимация: силовые линии электрического поля двух зарядов и плоского конденсатора",
 "Fizică clasa a XI-a · Manual interactiv":"Физика 11 класс · Интерактивный учебник",
+"trec electroni":"переходят электроны",
 "suport izolator":"изолирующая подставка",
 "numărul de electroni":"число электронов",
 "Simulare: două sfere metalice identice se ating":"Симуляция: соприкосновение двух одинаковых металлических шаров",

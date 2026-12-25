@@ -17,41 +17,74 @@ const sb = (a, b) => `<i>${a}</i><sub>${b}</sub>`;
 T["4-1"] = {
   intro: "Fulgerul, scânteia care sare când atingi clanța după ce ai mers pe covor, praful care se lipește de ecran: toate au aceeași cauză, sarcinile electrice. Recapitulezi ce este sarcina electrică, afli de ce ea nu apare și nu dispare și cum se calculează forța cu care interacționează două sarcini.",
   invata: [
+    { t: "fig", id: "foto-fulger", foto: "img/t41-fulger.webp", alt: "Un fulger ramificat coboară dintr-un nor întunecat pe un deal, noaptea", cap: "Fulgerul este o descărcare electrică uriașă (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 35.0, y: 43.7, t: "Canalul fulgerului", d: "Aerul de aici se încălzește până la aproape 30&nbsp;000&nbsp;°C și luminează. El se dilată brusc, iar noi auzim tunetul.", k: ["can"] },
+        { x: 67.0, y: 39.7, t: "Norul", d: "Cristalele de gheață și picăturile se ciocnesc și se electrizează. De obicei partea de jos a norului capătă sarcină negativă.", k: ["nor"] },
+        { x: 41.7, y: 80.7, t: "Pământul", d: "Sub nor se adună, prin influență, sarcini pozitive. Un fulger transportă de obicei câțiva coulombi sau zeci de coulombi.", k: ["sol"] }
+      ] },
     { t: "p", h: `Corpurile obișnuite sunt neutre: au tot atâția electroni câți protoni. Prin frecare, prin contact sau prin influență electronii pot trece de pe un corp pe altul. Corpul care a <b>primit</b> electroni capătă sarcină <b>negativă</b>, iar corpul care a <b>pierdut</b> electroni capătă sarcină <b>pozitivă</b>. Acest proces se numește <span class="gl" data-d="Procesul prin care un corp capătă sarcină electrică.">electrizare</span>.` },
+    { t: "fig", id: "foto-ebonita", foto: "img/t41-ebonita.webp", alt: "Un baston negru de ebonită pe o blană gri, cu bucățele de hârtie lipite de capătul lui", cap: "Electrizarea prin frecare: bastonul de ebonită și blana (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 31.2, y: 42.3, t: "Bastonul de ebonită", d: "A primit electroni de la blană, deci are sarcină negativă.", k: ["bas"] },
+        { x: 24.6, y: 68.8, t: "Blana", d: "A pierdut electroni, deci are sarcină pozitivă, egală în modul cu sarcina bastonului.", k: ["bl"] },
+        { x: 67.3, y: 60.2, t: "Bucățelele de hârtie", d: "Sunt neutre, dar bastonul deplasează puțin sarcinile din moleculele lor. Partea apropiată devine pozitivă și este atrasă.", k: ["har"] }
+      ] },
     { t: "def", titlu: "Sarcina electrică", h: `<p><b>Sarcina electrică</b> ${q("q")} este mărimea fizică ce caracterizează proprietatea particulelor și a corpurilor de a interacționa electric. Unitatea ei în SI este <b>coulombul</b> (C).</p><p>Sarcina este <b>discretă</b>: orice sarcină este un multiplu întreg al <b>sarcinii elementare</b> ${q("e")} = ${EL}, sarcina protonului (pozitivă) sau a electronului (negativă).</p>` },
     { t: "fbox", titlu: "sarcinii unui corp", f: `${q("q")} = ${q("Ne")} · ${q("e")}`, q: ["q", "Ne", "e"], forme: { Ne: `${q("Ne")} = ${fr(`|${q("q")}|`, q("e"))}` }, nota: `${q("Ne")} este numărul de electroni primiți sau pierduți de corp.` },
+    { t: "fig", id: "foto-electroscop", foto: "img/t41-electroscop.webp", alt: "Un electroscop cu bilă de alamă și două foițe metalice depărtate într-o cutie rotundă cu geam", cap: "Electroscopul arată dacă un corp este electrizat (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 56.5, y: 11.9, t: "Bila", d: "Când o atingem cu un corp electrizat, primește o parte din sarcina lui.", k: ["bila"] },
+        { x: 56.0, y: 29.4, t: "Inelul izolator", d: "Nu lasă sarcina să treacă de pe tijă pe cutia metalică.", k: ["izo"] },
+        { x: 50.0, y: 62.2, t: "Foițele", d: "Primesc sarcini de același semn și se resping. Cu cât sarcina este mai mare, cu atât se depărtează mai mult.", k: ["foi"] },
+        { x: 62.5, y: 55.6, t: "Cutia", d: "Apără foițele de curenții de aer.", k: ["cutie"] }
+      ] },
     { t: "p", h: `Când electrizăm un corp, nu „fabricăm” sarcină: o mutăm de pe un corp pe altul. Bastonul de ebonită frecat de blană capătă sarcină negativă, iar blana capătă o sarcină pozitivă exact de același modul. Un sistem de corpuri se numește <span class="gl" data-d="Sistem în care nu intră și din care nu ies particule încărcate.">izolat electric</span> dacă în el nu intră și din el nu ies particule încărcate.` },
     { t: "def", titlu: "Legea conservării sarcinii electrice", h: `<p>Într-un sistem izolat electric, <b>suma algebrică a sarcinilor rămâne constantă</b>, oricare ar fi procesele din interiorul sistemului:</p><p style="text-align:center">${q("q1")} + ${q("q2")} + … + ${sb("q", "n")} = const.</p>` },
     { t: "sim", nume: "contact" },
+    { t: "fig", id: "foto-scanteie", foto: "img/t41-scanteie.webp", alt: "O scânteie violetă sare între vârful unei chei și o clanță metalică", cap: "Scânteia dintre o cheie și clanță (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 22.3, y: 52.9, t: "Cheia", d: "Când mergi pe covor, corpul tău se electrizează. Dacă atingi clanța mai întâi cu o cheie, scânteia sare de pe metal și nu o simți în deget.", k: ["ch"] },
+        { x: 49.1, y: 31.7, t: "Scânteia", d: "Aerul devine conductor când câmpul electric ajunge la circa 3 milioane de volți pe metru.", k: ["sc"] },
+        { x: 67.0, y: 39.7, t: "Clanța", d: "Este din metal. Prin ea sarcina se împrăștie, iar corpul tău se descarcă.", k: ["cl"] }
+      ] },
     { t: "stop", q: "Două sfere metalice identice au sarcinile +8&nbsp;nC și −2&nbsp;nC. Ce sarcină are fiecare după ce le atingem una de alta și le depărtăm?",
       opt: ["+5&nbsp;nC", "+3&nbsp;nC", "+6&nbsp;nC", "−3&nbsp;nC"], c: 1,
       ex: "Suma sarcinilor se păstrează: +8 − 2 = +6&nbsp;nC. Sferele sunt identice, deci sarcina se împarte egal: câte +3&nbsp;nC.",
       indiciu: "Adună sarcinile cu semnele lor și împarte suma la două." },
-    { t: "fig", id: "sarcini", cap: "Interacțiunea sarcinilor electrice.",
+    { t: "fig", id: "foto-sarcini", foto: "img/t41-fond.webp", alt: "Sarcinile de același semn se resping, sarcinile de semne opuse se atrag", cap: "Interacțiunea sarcinilor electrice. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 25, y: 48, t: "Același semn", d: "Două sarcini pozitive sau două sarcini negative se resping: fiecare forță este orientată de la cealaltă sarcină.", k: ["resp"] },
-        { x: 75, y: 56, t: "Semne opuse", d: "Sarcina pozitivă și cea negativă se atrag: forțele sunt orientate una spre alta, egale în modul și aplicate unor corpuri diferite.", k: ["atr"] }
+        { x: 24.2, y: 53.6, t: "Același semn", d: "Două sarcini pozitive sau două sarcini negative se resping: fiecare forță este orientată de la cealaltă sarcină.", k: ["resp"] },
+        { x: 75.1, y: 79.4, t: "Semne opuse", d: "Sarcina pozitivă și cea negativă se atrag: forțele sunt orientate una spre alta, egale în modul și aplicate unor corpuri diferite.", k: ["atr"] }
       ] },
     { t: "def", titlu: "Legea lui Coulomb", h: `<p>Două sarcini <b>punctiforme</b> aflate în repaus interacționează cu o forță direct proporțională cu produsul modulelor sarcinilor și invers proporțională cu pătratul distanței dintre ele. Forța este orientată pe dreapta care unește sarcinile.</p><p>Sarcina este punctiformă dacă dimensiunile corpului sunt mici în comparație cu distanța până la celelalte corpuri încărcate.</p>` },
+    { t: "fig", id: "foto-balanta", foto: "img/t41-balanta.webp", alt: "Un cilindru de sticlă cu un tub înalt deasupra; înăuntru, o tijă orizontală cu o bilă atârnă de un fir", cap: "Balanța de torsiune cu care Coulomb a măsurat forța electrică (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 44.6, y: 9.3, t: "Capul de torsiune", d: "Se rotește și răsucește firul cu un unghi cunoscut.", k: ["cap"] },
+        { x: 53.1, y: 33.1, t: "Firul", d: "Este foarte subțire. Când tija se rotește, el se răsucește, iar din unghiul de răsucire se află forța.", k: ["fir"] },
+        { x: 47.6, y: 70.1, t: "Tija cu bila mobilă", d: "Bila electrizată este respinsă și rotește tija. La celălalt capăt se află o contragreutate.", k: ["mob"] },
+        { x: 59.5, y: 70.1, t: "Bila fixă", d: "Are o sarcină de același semn. Coulomb a schimbat distanța dintre bile și a văzut că forța scade cu pătratul distanței.", k: ["fix"] },
+        { x: 38.7, y: 74.1, t: "Scala", d: "Pe ea se citește unghiul cu care s-a rotit tija.", k: ["sca"] }
+      ] },
+    { t: "ist", img: "img/savant-coulomb.webp", sursa: "Portret după un tablou de Hippolyte Lecomte", titlu: "Charles Augustin de Coulomb (1736–1806)", h: "Inginer și fizician francez. În 1785 a măsurat cu o balanță de torsiune construită de el forțele de interacțiune dintre bile electrizate și a stabilit legea care îi poartă numele. Unitatea sarcinii electrice se numește coulomb în onoarea lui." },
     { t: "fbox", titlu: "legii lui Coulomb", f: `${q("F")} = ${q("kc")} · ${fr(`|${q("q1")}| · |${q("q2")}|`, `${q("epsr")} · ${q("r")}<sup>2</sup>`)}`, q: ["F", "kc", "q1", "q2", "epsr", "r"],
       forme: { r: `${q("r")} = ${rad(fr(`${q("kc")} · |${q("q1")}| · |${q("q2")}|`, `${q("epsr")} · ${q("F")}`))}`, q1: `|${q("q1")}| = ${fr(`${q("epsr")} · ${q("F")} · ${q("r")}<sup>2</sup>`, `${q("kc")} · |${q("q2")}|`)}` },
       nota: `${q("kc")} = ${fr("1", `4π${q("eps0")}`)} = ${KC}, unde ${q("eps0")} = ${EPS} este constanta electrică. În vid și, practic, în aer ${q("epsr")} = 1.` },
     { t: "p", h: `<b>Permitivitatea relativă</b> ${q("epsr")} arată de câte ori forța de interacțiune a sarcinilor într-un mediu este mai mică decât în vid: ${q("epsr")} = ${fr(q("F0"), q("F"))}. Pentru petrol ${q("epsr")} ≈ 2,1, pentru sticlă 6–10, pentru apă 81.` },
     { t: "sim", nume: "coulomb" },
     { t: "p", h: `Dacă asupra unei sarcini acționează mai multe sarcini, fiecare acționează asupra ei ca și cum celelalte n-ar exista. Forța rezultantă este <b>suma vectorială</b> a forțelor: ${q("F")} = ${sb("F", "1")} + ${sb("F", "2")} + … Acesta este <b>principiul suprapunerii</b> (superpoziției) forțelor.` },
-    { t: "fig", id: "suprapunere", cap: "Forța rezultantă se află cu regula paralelogramului.",
+    { t: "fig", id: "foto-suprapunere", foto: "img/t41-fond.webp", alt: "Asupra sarcinii q0 acționează două forțe; rezultanta lor se află cu regula paralelogramului", cap: "Forța rezultantă se află cu regula paralelogramului. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 22.9, y: 78, t: `Sarcina pozitivă ${q("q1")}`, d: "Ea respinge sarcina pozitivă q₀, deci forța F₁ este orientată de la q₁ spre q₀ și mai departe.", k: ["q1", "f1"] },
-        { x: 84.1, y: 78, t: `Sarcina negativă ${q("q2")}`, d: "Ea atrage sarcina pozitivă q₀, deci forța F₂ este orientată de la q₀ spre q₂.", k: ["q2", "f2"] },
-        { x: 53.5, y: 32, t: `Sarcina ${q("q0")}`, d: "Ambele forțe sunt aplicate în punctul în care se află această sarcină.", k: ["q0"] },
-        { x: 71.4, y: 21, t: "Rezultanta", d: "Este diagonala paralelogramului construit pe vectorii F₁ și F₂. Aici sarcinile q₁ și q₂ au modulele egale și sunt la aceeași distanță de q₀, deci rezultanta este paralelă cu dreapta q₁q₂.", k: ["rez"] }
+        { x: 19.3, y: 66.1, t: `Sarcina pozitivă ${q("q1")}`, d: "Ea respinge sarcina pozitivă q₀, deci forța F₁ este orientată de la q₁ spre q₀ și mai departe.", k: ["q1", "f1"] },
+        { x: 80.7, y: 66.1, t: `Sarcina negativă ${q("q2")}`, d: "Ea atrage sarcina pozitivă q₀, deci forța F₂ este orientată de la q₀ spre q₂.", k: ["q2", "f2"] },
+        { x: 47.6, y: 23.8, t: `Sarcina ${q("q0")}`, d: "Ambele forțe sunt aplicate în punctul în care se află această sarcină.", k: ["q0"] },
+        { x: 67.0, y: 33.1, t: "Rezultanta", d: "Este diagonala paralelogramului construit pe vectorii F₁ și F₂. Aici sarcinile q₁ și q₂ au modulele egale și sunt la aceeași distanță de q₀, deci rezultanta este paralelă cu dreapta q₁q₂.", k: ["rez"] }
       ] },
     { t: "exemplu", enunt: "Pe o dreaptă se află sarcina q₁ = +4&nbsp;nC, la 10&nbsp;cm de ea sarcina q₂ = −2&nbsp;nC, iar la încă 10&nbsp;cm, după q₂, sarcina q₀ = +1&nbsp;nC. Determină forța rezultantă care acționează asupra sarcinii q₀ (în vid).",
       seDa: [`${q("q1")} = +4&nbsp;nC`, `${q("q2")} = −2&nbsp;nC`, `${q("q0")} = +1&nbsp;nC`, `${sb("r", "1")} = 20&nbsp;cm; ${sb("r", "2")} = 10&nbsp;cm`], si: [`${q("q1")} = ${s("4", -9, "C")}; |${q("q2")}| = ${s("2", -9, "C")}; ${q("q0")} = ${s("1", -9, "C")}`, `${sb("r", "1")} = 0,2&nbsp;m; ${sb("r", "2")} = 0,1&nbsp;m`],
       pasi: [`${sb("F", "1")} = ${q("kc")}${fr(`${q("q1")}${q("q0")}`, `${sb("r", "1")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`4${p10(-9)} × 1${p10(-9)}`, "0,2<sup>2</sup>")}&nbsp;N = ${s("9", -7, "N")}, respingere: orientată de la A spre C`,
         `${sb("F", "2")} = ${q("kc")}${fr(`|${q("q2")}|${q("q0")}`, `${sb("r", "2")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`2${p10(-9)} × 1${p10(-9)}`, "0,1<sup>2</sup>")}&nbsp;N = ${s("1,8", -6, "N")}, atracție: orientată de la C spre B`,
         `Forțele au sensuri opuse: ${q("F")} = ${sb("F", "2")} − ${sb("F", "1")} = ${s("1,8", -6, "N")} − ${s("0,9", -6, "N")} = ${s("9", -7, "N")}`], r: `${q("F")} = ${s("9", -7, "N")}, orientată spre sarcina q₂` },
-    { t: "ist", titlu: "Charles Augustin de Coulomb (1736–1806)", h: "Inginer și fizician francez. În 1785 a măsurat cu o balanță de torsiune construită de el forțele de interacțiune dintre bile electrizate și a stabilit legea care îi poartă numele. Unitatea sarcinii electrice se numește coulomb în onoarea lui." },
     { t: "ext", titlu: "Pentru curioși", h: `În atomul de hidrogen electronul se află la aproximativ ${s("5,3", -11, "m")} de proton. Forța electrică dintre ei este de circa ${s("8", -8, "N")}, de aproximativ 10<sup>39</sup> de ori mai mare decât atracția lor gravitațională. De aceea forțele electrice țin laolaltă atomii și moleculele, iar forțele gravitaționale domină abia în lumea corpurilor cerești, care sunt practic neutre.` },
     { t: "ret", titlu: "Reține", h: `<p>Sarcina este discretă: ${q("q")} = ${q("Ne")}${q("e")}, cu ${q("e")} = ${EL}. Într-un sistem izolat suma algebrică a sarcinilor este constantă.</p><p>Legea lui Coulomb: ${q("F")} = ${q("kc")}${fr(`|${q("q1")}||${q("q2")}|`, `${q("epsr")}${q("r")}<sup>2</sup>`)}. Forțele mai multor sarcini se adună vectorial.</p>` },
     { t: "marimi", lista: ["q", "Ne", "e", "F", "q1", "q2", "kc", "eps0", "epsr", "r"] },

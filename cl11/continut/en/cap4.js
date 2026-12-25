@@ -17,41 +17,74 @@ const sb = (a, b) => `<i>${a}</i><sub>${b}</sub>`;
 T["4-1"] = {
   intro: "Lightning, the spark that jumps when you touch a door handle after walking on a carpet, the dust that sticks to a screen: they all have the same cause, electric charges. You will review what electric charge is, learn why it is neither created nor destroyed and how to calculate the force with which two charges interact.",
   invata: [
+    { t: "fig", id: "foto-fulger", foto: "img/t41-fulger.webp", alt: "A branched lightning bolt comes down from a dark cloud onto a hill at night", cap: "Lightning is a huge electric discharge (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 35.0, y: 43.7, t: "The lightning channel", d: "The air here is heated to almost 30,000&nbsp;°C and glows. It expands suddenly, and we hear thunder.", k: ["can"] },
+        { x: 67.0, y: 39.7, t: "The cloud", d: "Ice crystals and droplets collide and become charged. Usually the lower part of the cloud gets a negative charge.", k: ["nor"] },
+        { x: 41.7, y: 80.7, t: "The ground", d: "Positive charges gather under the cloud by electrostatic induction. A lightning bolt usually carries a few coulombs or tens of coulombs.", k: ["sol"] }
+      ] },
     { t: "p", h: `Ordinary bodies are neutral: they have as many electrons as protons. By friction, by contact or by induction, electrons can move from one body to another. The body that has <b>gained</b> electrons acquires a <b>negative</b> charge, and the body that has <b>lost</b> electrons acquires a <b>positive</b> charge. This process is called <span class="gl" data-d="The process by which a body acquires an electric charge.">electrification</span>.` },
+    { t: "fig", id: "foto-ebonita", foto: "img/t41-ebonita.webp", alt: "A black ebonite rod on grey fur, with small pieces of paper stuck to its end", cap: "Charging by friction: the ebonite rod and the fur (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 31.2, y: 42.3, t: "The ebonite rod", d: "It has received electrons from the fur, so it is negatively charged.", k: ["bas"] },
+        { x: 24.6, y: 68.8, t: "The fur", d: "It has lost electrons, so it is positively charged; its charge equals that of the rod in magnitude.", k: ["bl"] },
+        { x: 67.3, y: 60.2, t: "The pieces of paper", d: "They are neutral, but the rod slightly shifts the charges in their molecules. The near side becomes positive and is attracted.", k: ["har"] }
+      ] },
     { t: "def", titlu: "Electric charge", h: `<p><b>Electric charge</b> ${q("q")} is the physical quantity that describes the property of particles and bodies to interact electrically. Its SI unit is the <b>coulomb</b> (C).</p><p>Charge is <b>discrete</b>: any charge is a whole multiple of the <b>elementary charge</b> ${q("e")} = ${EL}, the charge of the proton (positive) or of the electron (negative).</p>` },
     { t: "fbox", titlu: "of a body's charge", f: `${q("q")} = ${q("Ne")} · ${q("e")}`, q: ["q", "Ne", "e"], forme: { Ne: `${q("Ne")} = ${fr(`|${q("q")}|`, q("e"))}` }, nota: `${q("Ne")} is the number of electrons gained or lost by the body.` },
+    { t: "fig", id: "foto-electroscop", foto: "img/t41-electroscop.webp", alt: "An electroscope with a brass ball and two metal leaves spread apart in a round case with glass", cap: "An electroscope shows whether a body is charged (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 56.5, y: 11.9, t: "The ball", d: "When a charged body touches it, it receives part of its charge.", k: ["bila"] },
+        { x: 56.0, y: 29.4, t: "The insulating ring", d: "It does not let the charge pass from the rod to the metal case.", k: ["izo"] },
+        { x: 50.0, y: 62.2, t: "The leaves", d: "They receive charges of the same sign and repel each other. The larger the charge, the farther apart they move.", k: ["foi"] },
+        { x: 62.5, y: 55.6, t: "The case", d: "It protects the leaves from air currents.", k: ["cutie"] }
+      ] },
     { t: "p", h: `When we electrify a body, we do not "make" charge: we move it from one body to another. An ebonite rod rubbed with fur acquires a negative charge, and the fur acquires a positive charge of exactly the same magnitude. A system of bodies is called <span class="gl" data-d="A system that no charged particles enter or leave.">electrically isolated</span> if no charged particles enter or leave it.` },
     { t: "def", titlu: "Law of conservation of electric charge", h: `<p>In an electrically isolated system <b>the algebraic sum of the charges remains constant</b>, whatever processes take place inside the system:</p><p style="text-align:center">${q("q1")} + ${q("q2")} + … + ${sb("q", "n")} = const.</p>` },
     { t: "sim", nume: "contact" },
+    { t: "fig", id: "foto-scanteie", foto: "img/t41-scanteie.webp", alt: "A violet spark jumps between the tip of a key and a metal handle", cap: "A spark between a key and a door handle (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 22.3, y: 52.9, t: "The key", d: "When you walk on a carpet, your body becomes charged. If you touch the handle with a key first, the spark jumps from the metal and you do not feel it in your finger.", k: ["ch"] },
+        { x: 49.1, y: 31.7, t: "The spark", d: "Air becomes a conductor when the electric field reaches about 3 million volts per metre.", k: ["sc"] },
+        { x: 67.0, y: 39.7, t: "The handle", d: "It is made of metal. The charge spreads through it, and your body is discharged.", k: ["cl"] }
+      ] },
     { t: "stop", q: "Two identical metal spheres have charges of +8&nbsp;nC and −2&nbsp;nC. What charge does each have after we touch them together and separate them?",
       opt: ["+5&nbsp;nC", "+3&nbsp;nC", "+6&nbsp;nC", "−3&nbsp;nC"], c: 1,
       ex: "The sum of the charges is conserved: +8 − 2 = +6&nbsp;nC. The spheres are identical, so the charge is shared equally: +3&nbsp;nC each.",
       indiciu: "Add the charges with their signs and divide the sum by two." },
-    { t: "fig", id: "sarcini", cap: "Interaction of electric charges.",
+    { t: "fig", id: "foto-sarcini", foto: "img/t41-fond.webp", alt: "Like charges repel, unlike charges attract", cap: "Interaction of electric charges. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 25, y: 48, t: "Same sign", d: "Two positive or two negative charges repel each other: each force points away from the other charge.", k: ["resp"] },
-        { x: 75, y: 56, t: "Opposite signs", d: "A positive and a negative charge attract each other: the forces point towards each other, are equal in magnitude and act on different bodies.", k: ["atr"] }
+        { x: 24.2, y: 53.6, t: "Same sign", d: "Two positive or two negative charges repel each other: each force points away from the other charge.", k: ["resp"] },
+        { x: 75.1, y: 79.4, t: "Opposite signs", d: "A positive and a negative charge attract each other: the forces point towards each other, are equal in magnitude and act on different bodies.", k: ["atr"] }
       ] },
     { t: "def", titlu: "Coulomb's law", h: `<p>Two <b>point</b> charges at rest interact with a force directly proportional to the product of the magnitudes of the charges and inversely proportional to the square of the distance between them. The force acts along the line joining the charges.</p><p>A charge is a point charge if the size of the body is small compared with the distance to the other charged bodies.</p>` },
+    { t: "fig", id: "foto-balanta", foto: "img/t41-balanta.webp", alt: "A glass cylinder with a tall tube on top; inside, a horizontal rod with a ball hangs from a wire", cap: "The torsion balance with which Coulomb measured the electric force (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 44.6, y: 9.3, t: "The torsion head", d: "It is turned to twist the wire by a known angle.", k: ["cap"] },
+        { x: 53.1, y: 33.1, t: "The wire", d: "It is very thin. When the rod turns, the wire twists, and the force is found from the angle of twist.", k: ["fir"] },
+        { x: 47.6, y: 70.1, t: "The rod with the moving ball", d: "The charged ball is repelled and turns the rod. A counterweight is at the other end.", k: ["mob"] },
+        { x: 59.5, y: 70.1, t: "The fixed ball", d: "It has a charge of the same sign. Coulomb changed the distance between the balls and saw that the force falls with the square of the distance.", k: ["fix"] },
+        { x: 38.7, y: 74.1, t: "The scale", d: "The angle through which the rod has turned is read on it.", k: ["sca"] }
+      ] },
+    { t: "ist", img: "img/savant-coulomb.webp", sursa: "Portrait after a painting by Hippolyte Lecomte", titlu: "Charles-Augustin de Coulomb (1736–1806)", h: "French engineer and physicist. In 1785, with a torsion balance he built himself, he measured the forces between electrified balls and established the law that bears his name. The unit of electric charge is called the coulomb in his honour." },
     { t: "fbox", titlu: "of Coulomb's law", f: `${q("F")} = ${q("kc")} · ${fr(`|${q("q1")}| · |${q("q2")}|`, `${q("epsr")} · ${q("r")}<sup>2</sup>`)}`, q: ["F", "kc", "q1", "q2", "epsr", "r"],
       forme: { r: `${q("r")} = ${rad(fr(`${q("kc")} · |${q("q1")}| · |${q("q2")}|`, `${q("epsr")} · ${q("F")}`))}`, q1: `|${q("q1")}| = ${fr(`${q("epsr")} · ${q("F")} · ${q("r")}<sup>2</sup>`, `${q("kc")} · |${q("q2")}|`)}` },
       nota: `${q("kc")} = ${fr("1", `4π${q("eps0")}`)} = ${KC}, where ${q("eps0")} = ${EPS} is the electric constant. In vacuum and, in practice, in air ${q("epsr")} = 1.` },
     { t: "p", h: `<b>The relative permittivity</b> ${q("epsr")} shows how many times smaller the force between charges is in a medium than in vacuum: ${q("epsr")} = ${fr(q("F0"), q("F"))}. For petroleum ${q("epsr")} ≈ 2.1, for glass 6–10, for water 81.` },
     { t: "sim", nume: "coulomb" },
     { t: "p", h: `If several charges act on a charge, each acts on it as if the others did not exist. The resultant force is the <b>vector sum</b> of the forces: ${q("F")} = ${sb("F", "1")} + ${sb("F", "2")} + … This is the <b>superposition principle</b> for forces.` },
-    { t: "fig", id: "suprapunere", cap: "The resultant force is found with the parallelogram rule.",
+    { t: "fig", id: "foto-suprapunere", foto: "img/t41-fond.webp", alt: "Two forces act on charge q0; their resultant is found with the parallelogram rule", cap: "The resultant force is found with the parallelogram rule. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 22.9, y: 78, t: `Positive charge ${q("q1")}`, d: "It repels the positive charge q₀, so the force F₁ points from q₁ towards q₀ and beyond.", k: ["q1", "f1"] },
-        { x: 84.1, y: 78, t: `Negative charge ${q("q2")}`, d: "It attracts the positive charge q₀, so the force F₂ points from q₀ towards q₂.", k: ["q2", "f2"] },
-        { x: 53.5, y: 32, t: `Charge ${q("q0")}`, d: "Both forces act at the point where this charge is.", k: ["q0"] },
-        { x: 71.4, y: 21, t: "Resultant", d: "It is the diagonal of the parallelogram built on the vectors F₁ and F₂. Here the charges q₁ and q₂ have equal magnitudes and are at the same distance from q₀, so the resultant is parallel to the line q₁q₂.", k: ["rez"] }
+        { x: 19.3, y: 66.1, t: `Positive charge ${q("q1")}`, d: "It repels the positive charge q₀, so the force F₁ points from q₁ towards q₀ and beyond.", k: ["q1", "f1"] },
+        { x: 80.7, y: 66.1, t: `Negative charge ${q("q2")}`, d: "It attracts the positive charge q₀, so the force F₂ points from q₀ towards q₂.", k: ["q2", "f2"] },
+        { x: 47.6, y: 23.8, t: `Charge ${q("q0")}`, d: "Both forces act at the point where this charge is.", k: ["q0"] },
+        { x: 67.0, y: 33.1, t: "Resultant", d: "It is the diagonal of the parallelogram built on the vectors F₁ and F₂. Here the charges q₁ and q₂ have equal magnitudes and are at the same distance from q₀, so the resultant is parallel to the line q₁q₂.", k: ["rez"] }
       ] },
     { t: "exemplu", enunt: "On a straight line there is a charge q₁ = +4&nbsp;nC, 10&nbsp;cm from it a charge q₂ = −2&nbsp;nC, and another 10&nbsp;cm further, beyond q₂, a charge q₀ = +1&nbsp;nC. Find the resultant force on the charge q₀ (in vacuum).",
       seDa: [`${q("q1")} = +4&nbsp;nC`, `${q("q2")} = −2&nbsp;nC`, `${q("q0")} = +1&nbsp;nC`, `${sb("r", "1")} = 20&nbsp;cm; ${sb("r", "2")} = 10&nbsp;cm`], si: [`${q("q1")} = ${s("4", -9, "C")}; |${q("q2")}| = ${s("2", -9, "C")}; ${q("q0")} = ${s("1", -9, "C")}`, `${sb("r", "1")} = 0.2&nbsp;m; ${sb("r", "2")} = 0.1&nbsp;m`],
       pasi: [`${sb("F", "1")} = ${q("kc")}${fr(`${q("q1")}${q("q0")}`, `${sb("r", "1")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`4${p10(-9)} × 1${p10(-9)}`, "0.2<sup>2</sup>")}&nbsp;N = ${s("9", -7, "N")}, repulsion: pointing from A towards C`,
         `${sb("F", "2")} = ${q("kc")}${fr(`|${q("q2")}|${q("q0")}`, `${sb("r", "2")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`2${p10(-9)} × 1${p10(-9)}`, "0.1<sup>2</sup>")}&nbsp;N = ${s("1.8", -6, "N")}, attraction: pointing from C towards B`,
         `The forces point in opposite directions: ${q("F")} = ${sb("F", "2")} − ${sb("F", "1")} = ${s("1.8", -6, "N")} − ${s("0.9", -6, "N")} = ${s("9", -7, "N")}`], r: `${q("F")} = ${s("9", -7, "N")}, pointing towards the charge q₂` },
-    { t: "ist", titlu: "Charles-Augustin de Coulomb (1736–1806)", h: "French engineer and physicist. In 1785, with a torsion balance he built himself, he measured the forces between electrified balls and established the law that bears his name. The unit of electric charge is called the coulomb in his honour." },
     { t: "ext", titlu: "For the curious", h: `In the hydrogen atom the electron is about ${s("5.3", -11, "m")} from the proton. The electric force between them is about ${s("8", -8, "N")}, about 10<sup>39</sup> times greater than their gravitational attraction. That is why electric forces hold atoms and molecules together, while gravitational forces dominate only in the world of celestial bodies, which are practically neutral.` },
     { t: "ret", titlu: "Remember", h: `<p>Charge is discrete: ${q("q")} = ${q("Ne")}${q("e")}, with ${q("e")} = ${EL}. In an isolated system the algebraic sum of the charges is constant.</p><p>Coulomb's law: ${q("F")} = ${q("kc")}${fr(`|${q("q1")}||${q("q2")}|`, `${q("epsr")}${q("r")}<sup>2</sup>`)}. The forces of several charges add as vectors.</p>` },
     { t: "marimi", lista: ["q", "Ne", "e", "F", "q1", "q2", "kc", "eps0", "epsr", "r"] },

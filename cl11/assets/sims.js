@@ -192,36 +192,57 @@ function incheiere(zona, st, rezHtml, extra) {
   };
 }
 
+/* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
+const FOTO = {
+  masa41: "img/t41-masa.webp", sferaS: "img/s-sfera-suport.webp"
+};
+const _foto = {};
+function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
+/* Text cu contur închis, lizibil peste fotografie */
+function textF(x, s, px, py, culoare = "#fff", al = "left", font = "700 14px Inter, system-ui, sans-serif") {
+  if (window.I18N) s = window.I18N.t(s);
+  x.save(); x.font = font; x.textAlign = al; x.lineJoin = "round"; x.lineWidth = 4; x.strokeStyle = "rgba(5,14,40,.85)"; x.strokeText(s, px, py); x.fillStyle = culoare; x.fillText(s, px, py); x.restore();
+}
+function linieF(x, x1, y1, x2, y2, col, g = 3, pct = false) { linie(x, x1, y1, x2, y2, "rgba(5,14,40,.6)", g + 2.5, pct); linie(x, x1, y1, x2, y2, col, g, pct); }
+function sageataF(x, x1, y1, x2, y2, col, w = 5) { sageata(x, x1, y1, x2 + Math.sign(x2 - x1) * 2, y2, "rgba(5,14,40,.6)", w + 4); sageata(x, x1, y1, x2, y2, col, w); }
+/* bilă cu volum și semn: s > 0 roșie „+”, s < 0 albastră „−”, 0 metalică */
+function bila41(x, cx, cy, r, s) {
+  const k = s > 0 ? ["#ffc4bb", "#d8322f", "#6d0c12"] : s < 0 ? ["#b9d6ff", "#2f6fd0", "#0c2a63"] : ["#fff", "#aab4c4", "#4a5468"], g = x.createRadialGradient(cx - r * .35, cy - r * .4, r * .1, cx, cy, r);
+  k.forEach((c, i) => g.addColorStop(i / 2, c)); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, PI2); x.fill();
+  if (s) { x.fillStyle = "#fff"; x.font = `900 ${r * 1.5}px Inter, system-ui, sans-serif`; x.textAlign = "center"; x.fillText(s > 0 ? "+" : "−", cx, cy + r * .53); }
+}
+
 /* ---------- 2.4 Legea lui Coulomb ---------- */
 S.coulomb = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: interacțiunea a două sarcini electrice");
+  const box = cutie(el, "Simulare: interacțiunea a două sarcini electrice");
   indemn(box, "Schimbă sarcinile și mediul, apoi trage sarcina din dreapta ca să modifici distanța.");
-  const P = panza(box, 640, 230, "Două sarcini electrice punctiforme care se atrag sau se resping");
+  const P = panza(box, 640, 360, "Două sarcini electrice punctiforme care se atrag sau se resping");
   const r = afisaj(box, [["r", "Distanța r"], ["e", "Mediul (εr)"], ["F", "Forța F"], ["t", "Interacțiunea"]]);
   const ctl = controale(box, `${rng("q1", "q₁, μC", -5, 5, 1, 3)}${rng("q2", "q₂, μC", -5, 5, 1, -2)}
     <label>Mediul <select data-k="e"><option value="1">vid sau aer</option><option value="2.1">petrol</option><option value="81">apă</option></select></label>`);
   const Q1 = ctl.querySelector('[data-k="q1"]'), Q2 = ctl.querySelector('[data-k="q2"]'), SE = ctl.querySelector('[data-k="e"]');
-  const X1 = 140, Y = 105, PXM = 500;     // 500 px = 1 m
-  let x2 = 290;
-  tragere(P, { start: (a, b) => Math.abs(a - x2) < 35 && Math.abs(b - Y) < 40, muta: (a) => { x2 = Math.max(X1 + 50, Math.min(610, a)); }, lasa: () => {} });
-  return bucla(P.c, () => {
+  const X1 = 130, Y = 170, PXM = 500, R = 20;                                      // 500 px = 1 m
+  let x2 = 330, t = 0;
+  tragere(P, { start: (a, b) => Math.abs(a - x2) < 38 && Math.abs(b - Y) < 45, muta: (a) => { x2 = Math.max(X1 + 50, Math.min(600, a)); }, lasa: () => {} });
+  const suport = (x, cx) => { const g = x.createLinearGradient(cx - 5, 0, cx + 5, 0); g.addColorStop(0, "rgba(210,230,245,.35)"); g.addColorStop(.35, "rgba(255,255,255,.75)"); g.addColorStop(1, "rgba(150,180,205,.35)"); x.fillStyle = g; x.fillRect(cx - 4, Y + R - 2, 8, 304 - Y - R); const b = x.createLinearGradient(0, 298, 0, 314); b.addColorStop(0, "#4b505a"); b.addColorStop(1, "#0d0f13"); x.fillStyle = b; x.beginPath(); x.ellipse(cx, 306, 30, 9, 0, 0, PI2); x.fill(); };
+  return bucla(P.c, (dt) => {
+    t += dt;
     const q1 = +Q1.value, q2 = +Q2.value, er = +SE.value, rr = (x2 - X1) / PXM, F = KC * Math.abs(q1 * q2) * 1e-12 / (er * rr * rr);
     ctl.querySelector('[data-v="q1"]').textContent = (q1 > 0 ? "+" : "") + q1; ctl.querySelector('[data-v="q2"]').textContent = (q2 > 0 ? "+" : "") + q2;
-    const x = P.x; x.clearRect(0, 0, 640, 230);
-    if (er > 1) { x.fillStyle = er > 10 ? "rgba(90,168,255,.18)" : "rgba(255,209,102,.12)"; x.fillRect(0, 0, 640, 230); text(x, er > 10 ? "apă" : "petrol", 620, 24, C.muted, "right", "600 13px Inter, sans-serif"); }
-    linie(x, X1, Y + 60, x2, Y + 60, C.line, 1.5, true); linie(x, X1, Y + 52, X1, Y + 68, C.line, 1.5); linie(x, x2, Y + 52, x2, Y + 68, C.line, 1.5);
-    text(x, "r = " + fx(rr, 2) + " m", (X1 + x2) / 2, Y + 86, C.ink, "center");
-    const atr = q1 * q2 < 0, L = Math.max(5, Math.min(110, atr ? (x2 - X1) / 2 - 26 : 110, 60 * F / 0.4));
-    if (q1 * q2 !== 0) {
-      const s = atr ? 1 : -1;
-      sageata(x, X1, Y, X1 + s * L, Y, C.acc, 4); sageata(x, x2, Y, x2 - s * L, Y, C.acc, 4);
+    const x = P.x, bg = foto("masa41"); if (bg) x.drawImage(bg, 0, 0, 640, 360); else { x.fillStyle = "#24364a"; x.fillRect(0, 0, 640, 360); }
+    suport(x, X1); suport(x, x2);
+    if (er > 1) {                                                                  // vasul de sticlă cu lichid
+      x.fillStyle = er > 10 ? "rgba(60,150,230,.30)" : "rgba(255,205,90,.24)"; x.beginPath(); x.moveTo(24, 66); for (let i = 24; i <= 616; i += 8) x.lineTo(i, 66 + 1.6 * Math.sin(i * .05 + t * 2)); x.lineTo(616, 326); x.lineTo(24, 326); x.closePath(); x.fill();
+      linie(x, 24, 66, 616, 66, "rgba(255,255,255,.55)", 1.5); x.strokeStyle = "rgba(225,242,255,.75)"; x.lineWidth = 3; x.beginPath(); x.moveTo(22, 44); x.lineTo(22, 328); x.lineTo(618, 328); x.lineTo(618, 44); x.stroke();
+      textF(x, er > 10 ? "apă" : "petrol", 604, 90, "#fff", "right");
     }
-    sarcina(x, X1, Y, q1, 18); sarcina(x, x2, Y, q2, 18);
-    if (q1 === 0) { x.strokeStyle = C.muted; x.lineWidth = 2; x.beginPath(); x.arc(X1, Y, 18, 0, PI2); x.stroke(); }
-    if (q2 === 0) { x.strokeStyle = C.muted; x.lineWidth = 2; x.beginPath(); x.arc(x2, Y, 18, 0, PI2); x.stroke(); }
-    text(x, "q₁", X1, Y - 30, C.muted, "center", "italic 700 15px 'Times New Roman', serif"); text(x, "q₂", x2, Y - 30, C.muted, "center", "italic 700 15px 'Times New Roman', serif");
-    r.r.textContent = fx(rr, 2) + " m"; r.e.textContent = String(er); r.F.textContent = q1 * q2 === 0 ? "0 N" : sci(F) + " N";
-    r.t.textContent = q1 * q2 === 0 ? "nu există" : atr ? "atracție" : "respingere";
+    const atr = q1 * q2 < 0, L = Math.max(12, Math.min(120, atr ? (x2 - X1) / 2 - R - 4 : 90, 60 * F / 0.4));
+    if (q1 * q2 !== 0) { const s = atr ? 1 : -1; sageataF(x, X1 + s * R, Y, X1 + s * (R + L), Y, "#ffd166"); sageataF(x, x2 - s * R, Y, x2 - s * (R + L), Y, "#ffd166"); const f = "italic 700 18px 'Times New Roman', serif"; if (L > 14) { textF(x, "F", X1 + s * (R + L / 2), Y - 12, "#ffd166", "center", f); textF(x, "F", x2 - s * (R + L / 2), Y - 12, "#ffd166", "center", f); } }
+    bila41(x, X1, Y, R, q1); bila41(x, x2, Y, R, q2);
+    const f = "italic 700 18px 'Times New Roman', serif"; textF(x, "q₁", X1, Y - 32, "#fff", "center", f); textF(x, "q₂", x2, Y - 32, "#fff", "center", f);
+    linieF(x, X1, 232, x2, 232, "#fff", 2); linieF(x, X1, 225, X1, 239, "#fff", 2); linieF(x, x2, 225, x2, 239, "#fff", 2); textF(x, "r = " + fx(rr, 2) + " m", (X1 + x2) / 2, 256, "#fff", "center");
+    r.r.textContent = fx(rr, 2) + " m"; r.e.textContent = fmt(er, 1); r.F.textContent = q1 * q2 === 0 ? "0 N" : sci(F) + " N";
+    r.t.textContent = TR(q1 * q2 === 0 ? "nu există" : atr ? "atracție" : "respingere");
   });
 };
 
@@ -1196,38 +1217,32 @@ S.hero = (c) => {
 
 /* ---------- 4.1 Conservarea sarcinii: contactul a două sfere identice ---------- */
 S.contact = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: două sfere metalice identice se ating");
+  const box = cutie(el, "Simulare: două sfere metalice identice se ating");
   indemn(box, "Alege sarcinile sferelor și apasă „Pune în contact”. Urmărește suma sarcinilor înainte și după contact.");
-  const P = panza(box, 640, 240, "Două sfere metalice pe suporturi izolatoare, înainte și după contact");
-  const r = afisaj(box, [["s1", "Suma înainte"], ["s2", "Suma după"], ["q", "Sarcina fiecărei sfere după"], ["n", "Electroni transferați"]]);
+  const P = panza(box, 640, 360, "Două sfere metalice pe suporturi izolatoare, înainte și după contact");
+  const r = afisaj(box, [["s1", "Suma înainte"], ["s2", "Suma după"], ["q", "Sarcina fiecărei sfere după"], ["n", "Electroni transferați"]]); Object.assign(r.n.style, { fontSize: "14px", lineHeight: "1.3", whiteSpace: "normal" });
   const ctl = controale(box, `${rng("q1", "q₁, nC", -8, 8, 1, 6)}${rng("q2", "q₂, nC", -8, 8, 1, -2)}<button class="btn" data-k="c">Pune în contact</button><button class="btn alt" data-k="r">Reia</button>`);
   const Q1 = ctl.querySelector('[data-k="q1"]'), Q2 = ctl.querySelector('[data-k="q2"]'), bC = ctl.querySelector('[data-k="c"]');
-  let faza = 0, u = 0, a1 = 0, a2 = 0;          // 0: separate; 1: se apropie; 2: depărtate după contact
+  const K = 640 / 1344, X1 = 190, D0 = 268, RS = 42, Y = 88;                      // sferele din fotografie, la scara pânzei
+  let faza = 0, u = 0, a1 = 0, a2 = 0;                                            // 0: separate; 1: apropiere, contact, depărtare; 2: gata
   const reia = () => { faza = 0; u = 0; Q1.disabled = Q2.disabled = false; bC.disabled = false; };
   bC.onclick = () => { if (faza) return; a1 = +Q1.value; a2 = +Q2.value; faza = 1; u = 0; Q1.disabled = Q2.disabled = true; bC.disabled = true; };
   ctl.querySelector('[data-k="r"]').onclick = reia;
-  const semne = (x, cx, cy, q) => {
-    const n = Math.min(10, Math.round(Math.abs(q)));
-    for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i * PI2 / Math.max(n, 1); text(x, q > 0 ? "+" : "−", cx + 26 * Math.cos(a), cy + 26 * Math.sin(a) + 5, q > 0 ? "#c7362b" : "#1f5fbf", "center", "900 15px Inter, sans-serif"); }
-  };
+  const semne = (x, cx, q) => { const n = Math.min(8, Math.round(Math.abs(q))); for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i * PI2 / n; bila41(x, cx + 29 * Math.cos(a), Y + 29 * Math.sin(a), 8, Math.sign(q)); } };
+  const fq = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + fmt(Math.abs(v), 1) + " nC";
   return bucla(P.c, (dt) => {
-    const q1 = faza ? a1 : +Q1.value, q2 = faza ? a2 : +Q2.value, qf = (q1 + q2) / 2;
+    const q1 = faza ? a1 : +Q1.value, q2 = faza ? a2 : +Q2.value, qf = (q1 + q2) / 2, tr = q1 - qf;   // tr > 0: sfera 1 primește electroni
     ctl.querySelector('[data-v="q1"]').textContent = (q1 > 0 ? "+" : "") + q1; ctl.querySelector('[data-v="q2"]').textContent = (q2 > 0 ? "+" : "") + q2;
-    if (faza === 1) { u += dt / 1.2; if (u >= 2) { u = 2; faza = 2; } }
-    const ap = faza === 1 ? (u < 1 ? u : 2 - u) : 0, dupa = faza === 2 || (faza === 1 && u >= 1);
-    const X1 = 200, X2 = 440 - 160 * ap, Y = 110, x = P.x;
-    x.clearRect(0, 0, 640, 240);
-    [X1, X2].forEach((cx) => { x.fillStyle = "#55607a"; x.fillRect(cx - 4, Y + 40, 8, 70); x.fillRect(cx - 34, Y + 108, 68, 8); });
-    sfera(x, X1, Y, 40, "#e8f0ff", "#7b8aa8"); sfera(x, X2, Y, 40, "#e8f0ff", "#7b8aa8");
-    semne(x, X1, Y, dupa ? qf : q1); semne(x, X2, Y, dupa ? qf : q2);
-    text(x, "1", X1, Y - 52, C.muted, "center", "700 15px Inter, sans-serif"); text(x, "2", X2, Y - 52, C.muted, "center", "700 15px Inter, sans-serif");
-    const tr = q1 - qf;                         // > 0: sfera 1 primește electroni de la sfera 2
-    if (faza === 1 && u > 0.85 && u < 1.15 && tr !== 0) {
-      const dir = tr > 0 ? -1 : 1;              // electronii merg spre sfera care pierde sarcină pozitivă
-      for (let i = 0; i < 3; i++) { const px = (X1 + X2) / 2 + dir * ((performance.now() / 8 + i * 12) % 36 - 18); disc(x, px, Y, 3.5, "#5aa8ff"); }
-    }
-    text(x, TR("suport izolator"), 320, 232, C.muted, "center", "600 13px Inter, sans-serif");
-    const fq = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + fmt(Math.abs(v), 1) + " nC";
+    if (faza === 1) { u += dt; if (u >= 3) faza = 2; }
+    const lin = (t) => t * t * (3 - 2 * t), ap = faza !== 1 ? 0 : u < .9 ? lin(u / .9) : u < 2.1 ? 1 : lin((3 - u) / .9), m = faza === 2 ? 1 : faza === 1 ? Math.max(0, Math.min(1, (u - .95) / 1.05)) : 0, dupa = m >= 1;
+    const X2 = X1 + D0 - (D0 - 2 * RS + 1) * ap, x = P.x, bg = foto("masa41"), sf = foto("sferaS"), c1 = q1 - tr * m, c2 = q2 + tr * m;
+    if (bg) x.drawImage(bg, 0, 0, 640, 360); else { x.fillStyle = "#24364a"; x.fillRect(0, 0, 640, 360); }
+    for (const cx of [X2, X1]) { if (sf) x.drawImage(sf, cx - 126 * K, 80 * K, 260 * K, 642 * K); else { sfera(x, cx, Y, RS, "#e8f0ff", "#7b8aa8"); x.fillStyle = "#8fa0b5"; x.fillRect(cx - 6, Y + RS, 12, 170); } }
+    semne(x, X1, c1); semne(x, X2, c2);
+    if (ap === 1 && m > 0 && m < 1 && tr) { const s = tr > 0 ? -1 : 1, xm = (X1 + X2) / 2; for (let i = 0; i < 4; i++) { const w = ((u * 1.6 + i / 4) % 1) - .5; bila41(x, xm + s * w * 62, Y + (i % 2 ? 5 : -5), 6, -1); } textF(x, "trec electroni", xm, 156, "#8fd3ff", "center"); }
+    const f = "800 17px Inter, system-ui, sans-serif", cl = (v) => Math.abs(v) < .05 ? "#fff" : v > 0 ? "#ffb3a8" : "#a9cdff"; if (ap < .5) { textF(x, fq(dupa ? qf : q1), X1, 156, cl(dupa ? qf : q1), "center", f); textF(x, fq(dupa ? qf : q2), X2, 156, cl(dupa ? qf : q2), "center", f); }
+    textF(x, "1", X1, 26, "#fff", "center", f); textF(x, "2", X2, 26, "#fff", "center", f);
+    if (ap < .3) textF(x, "suport izolator", X1 + 24, 215, "#dbe8ff", "left", "700 13px Inter, system-ui, sans-serif");
     r.s1.textContent = fq(q1 + q2); r.s2.textContent = dupa ? fq(2 * qf) : "—"; r.q.textContent = dupa ? fq(qf) : "—";
     r.n.textContent = dupa ? (tr === 0 ? "0" : sci(Math.abs(tr) * 1e-9 / QE) + " (" + TR(tr > 0 ? "de pe sfera 2 pe sfera 1" : "de pe sfera 1 pe sfera 2") + ")") : "—";
   });

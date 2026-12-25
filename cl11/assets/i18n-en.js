@@ -1508,6 +1508,7 @@ I.adauga({
 "Fizica 11, pagina de start a manualului":"Physics 11, the textbook's start page",
 "Animație: liniile câmpului electric dintre două sarcini și un condensator plan":"Animation: electric field lines of two charges and of a parallel-plate capacitor",
 "Fizică clasa a XI-a · Manual interactiv":"Physics Year 11 · Interactive textbook",
+"trec electroni":"electrons are moving",
 "suport izolator":"insulating stand",
 "numărul de electroni":"number of electrons",
 "Simulare: două sfere metalice identice se ating":"Simulation: two identical metal spheres touch",

@@ -309,10 +309,52 @@ IX.fig = (b) => {
   const svg = (IX.FIG[b.id] || (() => ""))();
   const pts = (b.pts || []).map((p, j) => `<button type="button" class="hsp" style="left:${p.x}%;top:${p.y}%" data-j="${j}" aria-label="${esc(p.t.replace(/<[^>]+>/g, ""))}">${j + 1}</button>`).join("");
   const pasi = b.pasi ? `<div class="fig-pasi"><button type="button" class="btn alt" data-p="-1" aria-label="Pasul anterior">‹</button><div class="fig-pt" aria-live="polite"></div><button type="button" class="btn primary" data-p="1" aria-label="Pasul următor">›</button></div>` : "";
+  if (b.foto) return `<figure class="fig foto" data-fig="${b.id}"><div class="fig-in"><div class="fcad"><img src="${b.foto}" alt="${esc(b.alt || "")}" width="1344" height="${b.h || 756}" loading="lazy">${svg}${pts}</div><div class="hbox" role="status" hidden></div></div>
+    <figcaption><b>${window.I18N ? window.I18N.t(`Fig. ${nrFig}.`) : `Fig. ${nrFig}.`}</b> ${b.cap}</figcaption></figure>`;
   return `<figure class="fig" data-fig="${b.id}"><div class="fig-in">${svg}${pts}</div>
     <figcaption><b>${window.I18N ? window.I18N.t(`Fig. ${nrFig}.`) : `Fig. ${nrFig}.`}</b> ${b.cap}</figcaption>${b.pts ? `<div class="fig-info">${b.indemn || "Apasă pe numere ca să afli ce arată fiecare parte a desenului."}</div>` : ""}${pasi}</figure>`;
 };
+/* Fotografie cu puncte: explicația apare într-o casetă lângă punct, la trecerea cu mouse-ul, la atingere sau cu tasta Tab.
+   Un clic păstrează caseta deschisă; se închide cu încă un clic, cu un clic în afara punctelor sau cu Esc. */
+IX.leagaFoto = (el, b) => {
+  const cadru = el.querySelector(".fig-in"), cas = el.querySelector(".hbox"), hs = [...el.querySelectorAll(".hsp")];
+  let fixat = -1, ceas = 0;
+  const arata = (j) => {
+    clearTimeout(ceas);
+    const p = b.pts[j];
+    cas.innerHTML = `<b>${p.t}</b>${p.d}`; cas.hidden = false;
+    hs.forEach((x, i) => x.classList.toggle("on", i === j));
+    el.querySelectorAll("[data-k]").forEach((g) => g.classList.toggle("hl", (p.k || []).includes(g.dataset.k)));
+    if (getComputedStyle(cas).position !== "absolute") { cas.style.left = cas.style.top = ""; return; }   // ecran îngust: caseta stă sub imagine
+    const W = cadru.clientWidth, H = cadru.clientHeight, w = cas.offsetWidth, h = cas.offsetHeight, px = p.x / 100 * W, py = p.y / 100 * H, m = 8, r = 24;
+    /* locul casetei: dintre pozițiile din jurul punctului se alege cea care acoperă cel mai puțin din desen */
+    const C = cadru.getBoundingClientRect(), ob = [...cadru.querySelectorAll(".hsp, .et, .scr, .hl .sg, .hl .inel")].map((n) => { const q = n.getBoundingClientRect(); return [q.left - C.left, q.top - C.top, q.right - C.left, q.bottom - C.top, n.closest(".hl") ? 3 : 1]; });
+    let bun = null;
+    for (const [x0, y0] of [[px + r, py - h / 2], [px - r - w, py - h / 2], [px - w / 2, py + r], [px - w / 2, py - r - h], [px + r, py + r], [px - r - w, py + r], [px + r, py - r - h], [px - r - w, py - r - h], [m, m], [W - w - m, m], [m, H - h - m], [W - w - m, H - h - m]]) {
+      const x = Math.max(m, Math.min(W - w - m, x0)), y = Math.max(m, Math.min(H - h - m, y0));
+      let c = 0.02 * Math.hypot(x + w / 2 - px, y + h / 2 - py);
+      for (const [a, s, d, j2, g] of ob) { const lx = Math.min(x + w, d) - Math.max(x, a), ly = Math.min(y + h, j2) - Math.max(y, s); if (lx > 0 && ly > 0) c += g * (20 + 100 * lx * ly / Math.max(1, (d - a) * (j2 - s))); }
+      if (x < px + 15 && x + w > px - 15 && y < py + 15 && y + h > py - 15) c += 1e4;      // nu acoperă punctul însuși
+      if (!bun || c < bun[2]) bun = [x, y, c];
+    }
+    cas.style.left = bun[0] + "px"; cas.style.top = bun[1] + "px";
+  };
+  const ascunde = () => { clearTimeout(ceas); fixat = -1; cas.hidden = true; hs.forEach((x) => x.classList.remove("on")); el.querySelectorAll("[data-k]").forEach((g) => g.classList.remove("hl")); };
+  const pleaca = () => { clearTimeout(ceas); ceas = setTimeout(() => fixat >= 0 ? arata(fixat) : ascunde(), 180); };
+  hs.forEach((h, j) => {
+    h.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") arata(j); });
+    h.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") pleaca(); });
+    h.addEventListener("focus", () => { if (h.matches(":focus-visible")) arata(j); });
+    h.addEventListener("blur", () => { if (fixat < 0) pleaca(); });
+    h.onclick = (e) => { e.stopPropagation(); if (fixat === j) ascunde(); else { fixat = j; arata(j); } };
+  });
+  cas.addEventListener("pointerenter", () => clearTimeout(ceas));
+  cas.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") pleaca(); });
+  cadru.addEventListener("click", (e) => { if (!cas.contains(e.target)) ascunde(); });
+  el.addEventListener("keydown", (e) => { if (e.key === "Escape") ascunde(); });
+};
 IX.leagaFig = (el, b) => {
+  if (b.foto) return IX.leagaFoto(el, b);
   const info = el.querySelector(".fig-info");
   el.querySelectorAll(".hsp").forEach((h) => h.onclick = () => {
     const p = b.pts[+h.dataset.j];
@@ -468,15 +510,47 @@ const si = (a, b, cls = "c5") => `<tspan class="${cls}">${a}</tspan><tspan class
 const sq = (x, y, s, r = 18) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${s > 0 ? "#d9473a" : "#2f6fd6"}"/><text class="tx" x="${x}" y="${y + 7}" text-anchor="middle" style="fill:#fff;font-size:22px;font-weight:900">${s > 0 ? "+" : "−"}</text>`;
 const planeta = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#2f86d6"/><ellipse cx="${x - r * 0.3}" cy="${y - r * 0.2}" rx="${r * 0.32}" ry="${r * 0.2}" fill="#4fb36a" opacity=".85"/><ellipse cx="${x + r * 0.35}" cy="${y + r * 0.25}" rx="${r * 0.22}" ry="${r * 0.28}" fill="#4fb36a" opacity=".85"/>`;
 
+/* ---------- Fotografii cu desen exact deasupra (viewBox 1344 × 756): sg = săgeată sau linie, et = etichetă, LB = text în limba paginii ---------- */
+const LB = (ro, ru, en) => ({ ru, en }[document.documentElement.lang] || ro);
+const peste = (id, h, H = 756) => `<svg viewBox="0 0 1344 ${H}" class="peste" aria-hidden="true"><defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>${h}</svg>`;
+const sg = (id, d, c = "", cap = "e") => `<path class="umb" d="${d}"/><path class="sg ${c}" d="${d}" ${cap === "2" ? `marker-start="url(#${id})"` : ""} ${cap ? `marker-end="url(#${id})"` : ""}/>`;
+const et = (x, y, t, a = "middle") => `<text class="et" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const etI = (x, y, t, a = "middle") => et(x, y, `<tspan style="font:italic 700 38px 'Times New Roman',serif">${t}</tspan>`, a);   // simbolul unei mărimi, cu litere înclinate
+/* zonă pe care caseta cu explicația se ferește s-o acopere */
+const feri = (x, y, w, h) => `<rect class="scr" x="${x}" y="${y}" width="${w}" height="${h}" style="fill:none"/>`;
+const jos8 = (t) => `<tspan dy="8" font-size="70%">${t}</tspan>`;
+const IMG = (n, x, y, w, h, extra = "") => `<image href="img/${n}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" ${extra}/>`;
+const arcE = (cx, cy, rx, ry, a0, a1) => { const L = [], n = 120; for (let i = 0; i <= n; i++) { const u = (a0 + (a1 - a0) * i / n) * Math.PI / 180; L.push([cx + rx * Math.cos(u), cy + ry * Math.sin(u)]); } return L; };
+const drum = (L) => "M" + L.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(" L ");
+const linF = (L, c, w = 5) => `<path d="${drum(L)}" fill="none" stroke="rgba(5,14,40,.55)" stroke-width="${w + 4}" stroke-linecap="round"/><path d="${drum(L)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const varfE = (L, f, c = "#5ad1ef") => { const i = Math.max(2, Math.min(L.length - 3, Math.round(L.length * f))), [a, b] = L[i - 2], [x, y] = L[i + 2], u = Math.atan2(y - b, x - a) * 180 / Math.PI; return `<path d="M15 0 L -10 -10 L -4 0 L -10 10 Z" fill="${c}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${u.toFixed(1)})"/>`; };
+const varfF = (L, f, c, k = 1.5) => varfE(L, f, c).replace(' transform="', ' stroke="rgba(5,14,40,.6)" stroke-width="2.5" transform="').replace(/\) rotate\(([^)]*)\)/, `) rotate($1) scale(${k})`);
+const sgL = (x1, y1, x2, y2, c = "#fff", w = 5) => { const d = Math.hypot(x2 - x1, y2 - y1), p = (q) => [x2 - (x2 - x1) * q / d, y2 - (y2 - y1) * q / d]; return linF([[x1, y1], p(14)], c, w) + varfF([20, 15, 10, 5, 0].map(p), .5, c, 1.8); };
+const sferaG = (id, a, b, c) => `<radialGradient id="${id}" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
+const particula = (x, y, r, g, s) => `<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="url(#${g})" stroke="rgba(5,14,40,.55)" stroke-width="2"/>${s ? `<text x="${x.toFixed(1)}" y="${(y + r * .52).toFixed(1)}" text-anchor="middle" fill="#fff" style="font:900 ${r * 1.5}px Inter,system-ui,sans-serif">${s}</text>` : ""}</g>`;
+const DEF36 = `<defs>${sferaG("g36p", "#ffc4bb", "#d8322f", "#6d0c12")}${sferaG("g36n", "#b9d6ff", "#2f6fd0", "#0c2a63")}${sferaG("g36e", "#eafffb", "#19b8a6", "#07554d")}</defs>`;
+const P36 = (x, y, r) => particula(x, y, r, "g36p", "+"), N36 = (x, y, r) => particula(x, y, r, "g36n", ""), E36 = (x, y, r = 17) => particula(x, y, r, "g36e", "−");
+
 /* 2.1 Legea atracției universale */
-F.sarcini = () => `<svg viewBox="0 0 720 250" class="ilus" role="img" aria-label="Sarcinile de același semn se resping, sarcinile de semne opuse se atrag">${def("sc")}
-  <line class="st2 dash ghost" x1="360" y1="20" x2="360" y2="230"/>
-  <g data-k="resp"><text class="tx" x="180" y="36" text-anchor="middle">de același semn: se resping</text>
-    ${fv("sc", "r", 110, 120, 40, 120)}${fv("sc", "r", 250, 120, 320, 120)}${sq(110, 120, 1)}${sq(250, 120, 1)}
-    ${fv("sc", "r", 110, 200, 40, 200)}${fv("sc", "r", 250, 200, 320, 200)}${sq(110, 200, -1)}${sq(250, 200, -1)}</g>
-  <g data-k="atr"><text class="tx" x="540" y="36" text-anchor="middle">de semne opuse: se atrag</text>
-    ${fv("sc", "r", 450, 140, 510, 140)}${fv("sc", "r", 630, 140, 570, 140)}${sq(450, 140, 1)}${sq(630, 140, -1)}
-    <line class="st2 dash" x1="450" y1="200" x2="630" y2="200"/><text class="tx it" x="540" y="222" text-anchor="middle">r</text></g></svg>`;
+/* ===== Tema 4.1 ===== */
+const Q41 = (x, y, r, s) => particula(x, y, r, s > 0 ? "g36p" : "g36n", s > 0 ? "+" : "−");       // sarcină: roșie „+”, albastră „−”
+const eq = (l, i) => l + jos8(i);
+F["foto-sarcini"] = () => { const per = (y, s) => sgL(180, y, 70, y, "#ffd166", 7) + sgL(470, y, 580, y, "#ffd166", 7) + Q41(205, y, 40, s) + Q41(445, y, 40, s);
+  return peste("fsc", `${DEF36}<path d="M672 120 V 690" stroke="#fff" stroke-width="3" stroke-dasharray="10 12" opacity=".4"/>
+  ${et(325, 84, LB("același semn: se resping", "один знак: отталкиваются", "same sign: they repel"))}${et(1010, 84, LB("semne opuse: se atrag", "разные знаки: притягиваются", "opposite signs: they attract"))}
+  <g data-k="resp">${per(270, 1)}${per(540, -1)}${etI(110, 236, "F")}${etI(540, 236, "F")}${etI(110, 506, "F")}${etI(540, 506, "F")}</g>
+  <g data-k="atr">${sgL(850, 340, 960, 340, "#ffd166", 7)}${sgL(1170, 340, 1060, 340, "#ffd166", 7)}${Q41(820, 340, 44, 1)}${Q41(1200, 340, 44, -1)}${etI(916, 306, "F")}${etI(1104, 306, "F")}
+  <path d="M820 440 V 492 M1200 440 V 492 M820 466 H 1200" stroke="#fff" stroke-width="3.5"/>${etI(1010, 520, "r")}</g>`); };
+F["foto-suprapunere"] = () => { const A = [260, 590], B = [1084, 590], O = [672, 250], P1 = [819, 129], P2 = [819, 371], R = [966, 250], l = (p, q) => `<path d="M${p} L${q}" stroke="#fff" stroke-width="3" stroke-dasharray="10 10" opacity=".5"/>`;
+  return peste("fsu", `${DEF36}${l(A, O)}${l(O, B)}<g data-k="rez">${l(P1, R)}${l(P2, R)}${sgL(...O, ...R, "#7ee787", 9)}${etI(1002, 262, "F")}</g>
+  <g data-k="f1">${sgL(...O, ...P1, "#ff9b8f", 8)}${etI(800, 100, eq("F", "1"))}</g><g data-k="f2">${sgL(...O, ...P2, "#8fd3ff", 8)}${etI(800, 424, eq("F", "2"))}</g>
+  <g data-k="q0">${Q41(...O, 34, 1)}${etI(606, 240, eq("q", "0"))}</g><g data-k="q1">${Q41(...A, 44, 1)}${etI(170, 604, eq("q", "1"))}</g><g data-k="q2">${Q41(...B, 44, -1)}${etI(1176, 604, eq("q", "2"))}</g>`); };
+F["foto-fulger"] = () => peste("ffg", `<g data-k="can"><path class="inel" d="M440 140 L 484 140 L 452 300 L 500 400 L 480 590 L 430 590 L 440 420 L 400 300 Z" style="stroke:#ffd166"/></g>`);
+F["foto-ebonita"] = () => peste("feb", `<g data-k="bas"><path class="inel" d="M100 180 Q 50 200 64 260 Q 78 300 110 300 L 1030 580 Q 1096 560 1094 480 Q 1086 420 1040 406 Z" style="stroke:#7ee0f5"/></g><g data-k="har"><path class="inel" d="M786 360 L 880 330 L 1086 400 L 1050 460 L 990 600 L 840 560 Z" style="stroke:#ffd166"/></g>`);
+F["foto-electroscop"] = () => peste("fel", `<g data-k="bila"><circle class="inel" cx="674" cy="105" r="54" style="stroke:#fff"/></g><g data-k="foi"><path class="inel" d="M672 384 L 600 510 L 746 514 Z" style="stroke:#7ee0f5"/></g><g data-k="izo"><rect class="inel" x="632" y="200" width="82" height="46" rx="8" style="stroke:#7ee787"/></g>`);
+F["foto-balanta"] = () => peste("fba", `<g data-k="fir"><path class="inel" d="M654 118 H 690 V 552 H 654 Z" style="stroke:#d2500f"/></g><g data-k="mob"><path class="inel" d="M588 560 L 732 532 L 744 556 L 620 598 L 590 598 Z" style="stroke:#1d5fd0"/></g><g data-k="fix"><circle class="inel" cx="753" cy="547" r="20" style="stroke:#c2185b"/></g><g data-k="cap"><rect class="inel" x="620" y="26" width="112" height="96" rx="10" style="stroke:#7a3cc4"/></g>`);
+F["foto-scanteie"] = () => peste("fsn", `<g data-k="sc"><path class="inel" d="M580 340 L 650 280 L 710 290 L 790 380 L 700 530 L 630 490 Z" style="stroke:#ffd166"/></g>`);
+
 
 /* 2.5 Spectrele liniilor de câmp electric (pe pași) */
 F.campE = () => {
@@ -503,14 +577,6 @@ const placa = (x, y, w, h, s) => {
 };
 
 /* 4.1 Principiul suprapunerii forțelor */
-F.suprapunere = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Asupra sarcinii q0 acționează două forțe; rezultanta lor se află cu regula paralelogramului">${def("sp")}
-  <g data-k="q1">${sq(140, 220, 1)}<text class="tx it" x="140" y="268" text-anchor="middle">${si("q", "1", "")}</text></g>
-  <g data-k="q2">${sq(580, 220, -1)}<text class="tx it" x="580" y="268" text-anchor="middle">${si("q", "2", "")}</text></g>
-  <line class="st2 dash ghost" x1="140" y1="220" x2="360" y2="90"/><line class="st2 dash ghost" x1="580" y1="220" x2="360" y2="90"/>
-  <g data-k="f1">${fv("sp", "r", 360, 90, 437, 44)}<text class="tx it" x="420" y="30" text-anchor="middle">${si("F", "1")}</text></g>
-  <g data-k="f2">${fv("sp", "r", 360, 90, 437, 136)}<text class="tx it" x="436" y="166" text-anchor="middle">${si("F", "2")}</text></g>
-  <g data-k="rez"><line class="st2 dash" x1="437" y1="44" x2="514" y2="90"/><line class="st2 dash" x1="437" y1="136" x2="514" y2="90"/>${fv("sp", "k", 360, 90, 514, 90)}<text class="tx it" x="536" y="98">F</text></g>
-  <g data-k="q0">${sq(360, 90, 1, 13)}<text class="tx it" x="336" y="70" text-anchor="middle">${si("q", "0", "")}</text></g></svg>`;
 
 /* 4.2 Intensitatea câmpului: orientarea vectorului E */
 F.intensitate = () => `<svg viewBox="0 0 720 250" class="ilus" role="img" aria-label="Vectorul intensității câmpului este orientat de la sarcina pozitivă și spre sarcina negativă">${def("it")}

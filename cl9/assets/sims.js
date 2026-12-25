@@ -74,6 +74,7 @@ function tragere(P, fn) {
 }
 /* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
 const FOTO = {
+  undeRadio: "img/t34-unde.webp", satelit: "img/s-satelit.webp",
   spRadio: "img/t31-radio.webp", spMicro: "img/t33-cuptor.webp", spIr: "img/t33-termoviziune.webp", spViz: "img/t33-curcubeu.webp", spUv: "img/t33-minerale.webp", spX: "img/t33-radiografie.webp", spG: "img/t33-gama.webp",
   laser: "img/t28-cer.webp",
   bancInd: "img/s-banc-inductie.webp",
@@ -1041,40 +1042,34 @@ S.spectru = (el) => {
 S.radioUnde = (el) => {
   const C = culori(), box = cutie(el, "Simulare: cum se propagă undele radio");
   indemn(box, "Alege lungimea de undă și urmărește unde ajunge semnalul emis de antenă.");
-  const P = panza(box, 640, 260, "Undele radio de diferite lungimi se propagă diferit în jurul Pământului");
+  const P = panza(box, 640, 300, "Undele radio de diferite lungimi se propagă diferit în jurul Pământului");
   const B = [["unde lungi (1–10 km)", 3000], ["unde medii (100–1000 m)", 300], ["unde scurte (10–100 m)", 30], ["unde ultrascurte (sub 10 m)", 3]];
   const r = afisaj(box, [["l", "λ"], ["nu", "ν"], ["p", "Cum se propagă"]]);
+  Object.assign(r.p.style, { fontSize: "13px", letterSpacing: "-.02em", lineHeight: "1.3", whiteSpace: "normal" }); ["undeRadio", "satelit"].forEach(foto);
   const ctl = controale(box, `<label>Banda <select class="inp" data-k="b">${B.map((x, i) => `<option value="${i}">${x[0]}</option>`).join("")}</select></label>`);
   const SB = ctl.querySelector('[data-k="b"]'); let t = 0;
   SB.onchange = () => { t = 0; };
-  const cx = 320, cy = 520, R = 330, RI = 440;                // Pământul și ionosfera (cercuri concentrice)
-  const pe = (a, rr) => [cx + rr * Math.sin(a), cy - rr * Math.cos(a)];
+  const K = 640 / 1344, sol = (x) => (414 + (x / K - 330) ** 2 / 7240 - 60) * K, iono = (x) => sol(x) - 88, A = 170;   // orizontul din fotografie și stratul ionosferei
+  // drumul undei pentru fiecare bandă, perioada și amplitudinea desenate, culoarea
+  const pas = (x1, x2, f) => Array.from({ length: 41 }, (_, i) => { const x = x1 + (x2 - x1) * i / 40; return [x, f(x)]; });
+  const lipit = pas(A + 6, 606, (x) => sol(x) - 11), Z = [[A, sol(A) - 30], [278, iono(278) + 12], [386, sol(386) - 2], [494, iono(494) + 12], [600, sol(600) - 26]];
+  const D = [[lipit, 40, 9, "#ffd166", .35], [lipit, 26, 8, "#ffb066", .6], [Z, 15, 6, "#7ee787", .25], [[[A, sol(A) - 30], [330, 34]], 7, 4, "#5ad1ef", 0]];
+  const MSG = ["ocolesc suprafața Pământului", "ocolesc suprafața Pământului", "se reflectă de ionosferă și de Pământ", "trec prin ionosferă în spațiul cosmic"];
+  const turn = (x, px, h) => { const y = sol(px); for (const [c, g] of [["#0a1630", 6], ["#fff", 2.4]]) { x.strokeStyle = c; x.lineWidth = g; x.lineCap = "round"; x.beginPath(); x.moveTo(px - 7, y + 3); x.lineTo(px, y - h); x.lineTo(px + 7, y + 3); x.moveTo(px - 4.5, y - h * .28); x.lineTo(px + 4.5, y - h * .28); x.stroke(); } };
   return bucla(P.c, (dt) => {
-    t = (t + dt * 0.35) % 1.25;
-    const i = +SB.value, l = B[i][1], x = P.x; x.clearRect(0, 0, 640, 260);
-    x.strokeStyle = "rgba(126,224,245,.22)"; x.lineWidth = 22; x.beginPath(); x.arc(cx, cy, RI, -Math.PI / 2 - 0.9, -Math.PI / 2 + 0.9); x.stroke();
-    text(x, "ionosfera", 70, 112, C.muted, "left", "600 12px Inter, sans-serif");
-    sfera(x, cx, cy, R, "#3b82f6", "#0b3d73");
-    const [ax, ay] = pe(-0.45, R); linie(x, ax, ay, ax - 4, ay - 22, C.ink, 2.5);
-    const u = Math.min(1, t);
-    x.strokeStyle = "#ffd166"; x.lineWidth = 3; x.beginPath();
-    let msg = "";
-    if (i <= 1) {                                       // undele lungi și medii ocolesc suprafața
-      for (let k = 0; k <= 60 * u; k++) { const [px, py] = pe(-0.45 + k / 60 * 0.95, R + 10); k ? x.lineTo(px, py) : x.moveTo(px, py); }
-      msg = "ocolesc suprafața Pământului";
-    } else if (i === 2) {                               // undele scurte: reflexii repetate
-      const pts = [[-0.45, R + 4], [-0.17, RI - 12], [0.11, R + 4], [0.39, RI - 12], [0.67, R + 4]];
-      const n = (pts.length - 1) * u;
-      for (let k = 0; k <= n; k += 0.02) { const j = Math.floor(k), f = k - j, A = pts[j], Bp = pts[Math.min(j + 1, pts.length - 1)]; const [px, py] = pe(A[0] + (Bp[0] - A[0]) * f, A[1] + (Bp[1] - A[1]) * f); k ? x.lineTo(px, py) : x.moveTo(px, py); }
-      msg = "se reflectă de ionosferă și de Pământ";
-    } else {                                            // undele ultrascurte trec prin ionosferă
-      const [x1, y1] = pe(-0.45, R + 4); x.moveTo(x1, y1); x.lineTo(x1 + (380 - x1) * u, y1 + (-10 - y1) * u);
-      msg = "trec prin ionosferă în spațiul cosmic";
-    }
-    x.stroke();
-    if (i === 3) { sfera(x, 380, 14, 7, "#e8f0ff", "#8ea3c4"); }
-    r.l.textContent = (l >= 1000 ? fx(l / 1000, 0) + " km" : fx(l, 0) + " m") + " (" + (window.I18N ? window.I18N.t("exemplu") : "exemplu") + ")";
-    r.nu.textContent = sci(C0 / l, 2) + " Hz"; r.p.textContent = window.I18N ? window.I18N.t(msg) : msg;
+    t += Math.min(dt, .05);
+    const i = +SB.value, l = B[i][1], x = P.x, [L, per, am, col, sl] = D[i], u = Math.min(1, t / 2.4), T = (s) => (window.I18N ? window.I18N.t(s) : s);
+    x.clearRect(0, 0, 640, 300); x.fillStyle = "#050a18"; x.fillRect(0, 0, 640, 300); const im = foto("undeRadio"); if (im) x.drawImage(im, 0, 60, 1344, 630, 0, 0, 640, 300);
+    x.strokeStyle = "rgba(177,139,255,.42)"; x.lineWidth = 24; x.beginPath(); for (let q = -10; q <= 650; q += 10) q > -10 ? x.lineTo(q, iono(q)) : x.moveTo(q, iono(q)); x.stroke();
+    textF(x, "ionosfera", 14, iono(40) + 5);
+    let tot = 0; for (let k = 1; k < L.length; k++) tot += Math.hypot(L[k][0] - L[k - 1][0], L[k][1] - L[k - 1][1]);
+    x.beginPath(); let s = 0, gata = false;
+    for (let k = 1; k < L.length && !gata; k++) { const [x1, y1] = L[k - 1], [x2, y2] = L[k], d = Math.hypot(x2 - x1, y2 - y1); for (let q = 0; q < d; q += .8) { const w = s + q; if (w > tot * u) { gata = true; break; } const f = Math.sin(2 * Math.PI * (w - t * 45) / per) * am * (1 - sl * w / tot) * Math.min(1, w / 14), X = x1 + (x2 - x1) * q / d - (y2 - y1) / d * f, Y = y1 + (y2 - y1) * q / d + (x2 - x1) / d * f; w ? x.lineTo(X, Y) : x.moveTo(X, Y); } s += d; }
+    x.lineJoin = "round"; x.lineCap = "round"; x.strokeStyle = "rgba(5,14,40,.75)"; x.lineWidth = i === 3 ? 4.5 : 6; x.stroke(); x.strokeStyle = col; x.lineWidth = i === 3 ? 2 : 3; x.stroke();
+    turn(x, A, 30); turn(x, 604, 26); textF(x, "emițător", A, sol(A) + 24, "#fff", "center"); textF(x, "receptor", 598, sol(604) + 24, "#fff", "center");
+    const sa = foto("satelit"); if (sa) x.drawImage(sa, 298, 6, 82, 30); textF(x, "satelit", 390, 26);
+    if (u >= 1) { const [px, py] = i === 3 ? [339, 21] : [604, sol(604) - 26], R = 12 + (t * 14) % 14; x.strokeStyle = "rgba(126,231,135," + (1 - (R - 12) / 14).toFixed(2) + ")"; x.lineWidth = 3; x.beginPath(); x.arc(px, py, R, 0, PI2); x.stroke(); }
+    r.l.textContent = (l >= 1000 ? fx(l / 1000, 0) + " km" : fx(l, 0) + " m") + " (" + T("exemplu") + ")"; r.nu.textContent = sci(C0 / l, 2) + " Hz"; r.p.textContent = T(MSG[i]);
   });
 };
 

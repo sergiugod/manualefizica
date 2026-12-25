@@ -333,13 +333,19 @@ T["3-4"] = {
   intro: "Ascultăm radioul în mașină, vorbim la telefon cu prietenii din alt oraș și vedem transmisii în direct de pe alt continent. Toate acestea sunt posibile datorită undelor radio. Afli cum se împart undele radio după lungimea de undă și de ce unele ocolesc Pământul, iar altele pleacă în spațiul cosmic.",
   invata: [
     { t: "p", h: "<b>Undele radio</b> sunt undele electromagnetice cu lungimea de undă mai mare de circa 1&nbsp;mm. Ele sunt emise de antenele în care oscilează curenți electrici de frecvență înaltă și sunt recepționate de alte antene, în care produc curenți foarte slabi, amplificați apoi de aparat." },
-    { t: "def", titlu: "Clasificarea undelor radio", h: "<p><b>Unde foarte lungi</b>: zeci de kilometri.</p><p><b>Unde lungi</b>: de la 10<sup>4</sup>&nbsp;m la 10<sup>3</sup>&nbsp;m.</p><p><b>Unde medii</b>: de la 10<sup>3</sup>&nbsp;m la 10<sup>2</sup>&nbsp;m.</p><p><b>Unde scurte</b>: de la 100&nbsp;m la 10&nbsp;m.</p><p><b>Unde ultrascurte</b>: metrice (10&nbsp;m – 1&nbsp;m), decimetrice și centimetrice.</p>" },
-    { t: "fig", id: "ionosfera", cap: "Propagarea undelor radio: undele lungi ocolesc Pământul, cele scurte se reflectă de ionosferă, cele ultrascurte trec prin ea.",
+    { t: "fig", id: "foto-turn", foto: "img/t34-turn.webp", alt: "Un turn metalic înalt cu antene rotunde și antene-panou, pe un deal, la apus", cap: "Un turn de telecomunicații cu mai multe feluri de antene. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 34.7, y: 10.5, t: "Ionosfera", d: "Stratul superior al atmosferei, la 100–300&nbsp;km înălțime, în care aerul este ionizat de radiația Soarelui. Ea reflectă undele radio cu lungimea mai mare de 10&nbsp;m.", k: ["iono"] },
-        { x: 27.8, y: 74, t: "Undele lungi și medii", d: "Lungimea de undă de peste 100&nbsp;m: ocolesc suprafața Pământului (se propagă de-a lungul ei).", k: ["lungi"] },
-        { x: 57.5, y: 41.2, t: "Undele scurte", d: "Între 10&nbsp;m și 100&nbsp;m: se reflectă de ionosferă și de suprafața Pământului, de mai multe ori, și pot ajunge pe partea opusă a planetei.", k: ["scurte"] },
-        { x: 36.3, y: 34, t: "Undele ultrascurte", d: "Sub 10&nbsp;m: trec prin ionosferă în spațiul cosmic. Se folosesc pentru legătura cu sateliții și navele cosmice, iar pe Pământ doar în limita vizibilității directe.", k: ["us"] }
+        { x: 41.7, y: 46.3, t: "Antenele parabolice", d: "Trimit microunde într-un fascicul îngust spre alt turn. Așa se leagă orașele între ele fără cablu.", k: ["par"] },
+        { x: 58.0, y: 15.2, t: "Antenele-panou", d: "Sunt antene de telefonie mobilă: fiecare acoperă o parte din zona din jur.", k: ["pan"] },
+        { x: 67.0, y: 47.6, t: "Înălțimea", d: "Undele ultrascurte nu ocolesc Pământul. Cu cât antena este mai sus, cu atât se „vede” mai departe.", k: ["inalt"] }
+      ] },
+    { t: "def", titlu: "Clasificarea undelor radio", h: "<p><b>Unde foarte lungi</b>: zeci de kilometri.</p><p><b>Unde lungi</b>: de la 10<sup>4</sup>&nbsp;m la 10<sup>3</sup>&nbsp;m.</p><p><b>Unde medii</b>: de la 10<sup>3</sup>&nbsp;m la 10<sup>2</sup>&nbsp;m.</p><p><b>Unde scurte</b>: de la 100&nbsp;m la 10&nbsp;m.</p><p><b>Unde ultrascurte</b>: metrice (10&nbsp;m – 1&nbsp;m), decimetrice și centimetrice.</p>" },
+    { t: "fig", id: "foto-ionosfera", foto: "img/t34-unde.webp", alt: "Pământul văzut din spațiu; de la o antenă pornesc trei feluri de unde: de-a lungul suprafeței, reflectate de ionosferă și spre un satelit", cap: "Propagarea undelor radio: undele lungi ocolesc Pământul, cele scurte se reflectă de ionosferă, cele ultrascurte trec prin ea (schemă, nu este la scară). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 22.3, y: 31.2, t: "Ionosfera", d: "Stratul superior al atmosferei, la 100–300&nbsp;km înălțime, în care aerul este ionizat de radiația Soarelui. Ea reflectă undele radio cu lungimea mai mare de 10&nbsp;m.", k: ["iono"] },
+        { x: 18.2, y: 72.1, t: "Undele lungi și medii", d: "Lungimea de undă de peste 100&nbsp;m: ocolesc suprafața Pământului (se propagă de-a lungul ei).", k: ["lungi"] },
+        { x: 73.3, y: 53.6, t: "Undele scurte", d: "Între 10&nbsp;m și 100&nbsp;m: se reflectă de ionosferă și de suprafața Pământului, de mai multe ori, și pot ajunge pe partea opusă a planetei.", k: ["scurte"] },
+        { x: 41.7, y: 15.9, t: "Undele ultrascurte", d: "Sub 10&nbsp;m: trec prin ionosferă în spațiul cosmic. Se folosesc pentru legătura cu sateliții și navele cosmice, iar pe Pământ doar în limita vizibilității directe.", k: ["us"] }
       ] },
     { t: "sim", nume: "radioUnde" },
     { t: "ret", titlu: "Cum se propagă undele radio", h: "<p>1. Undele cu λ &gt; 100&nbsp;m <b>ocolesc</b> Pământul.</p><p>2. Undele cu 10&nbsp;m &lt; λ &lt; 100&nbsp;m se <b>reflectă de ionosferă</b>: cu ele se poate comunica pe orice distanță de pe Pământ.</p><p>3. Undele cu λ &lt; 10&nbsp;m <b>trec prin ionosferă</b>: ele servesc pentru televiziune, telefonie mobilă, radiolocație și comunicații cosmice.</p>" },
@@ -347,11 +353,39 @@ T["3-4"] = {
       opt: ["Unde lungi", "Unde medii", "Unde scurte", "Unde ultrascurte"], c: 3,
       ex: "Doar undele cu lungimea mai mică de 10&nbsp;m trec prin ionosferă spre spațiul cosmic.",
       indiciu: "Care unde nu sunt reflectate de ionosferă?" },
-    { t: "ist", titlu: "Inventatorii radioului", h: "În 1895 Alexandr Popov a construit un aparat care recepționa undele electromagnetice și a înregistrat descărcările de fulger. În același timp Guglielmo Marconi a realizat transmisii fără fir tot mai departe: în 1899 peste Canalul Mânecii, între Anglia și Franța, iar în 1901 peste Oceanul Atlantic. În 1909 Marconi a primit Premiul Nobel pentru fizică." },
+    { t: "ist", img: "img/savant-popov.webp", sursa: "Fotografie de epocă", titlu: "Aleksandr Popov (1859–1906)", h: "Fizician rus. În 1895 a construit un aparat care recepționa undele electromagnetice și a înregistrat cu el descărcările de fulger." },
+    { t: "ist", img: "img/savant-marconi.webp", sursa: "Fotografie: Pach Brothers, 1908", titlu: "Guglielmo Marconi (1874–1937)", h: "Inventator italian. A realizat transmisii fără fir la distanțe tot mai mari: în 1899 peste Canalul Mânecii, între Anglia și Franța, iar în 1901 peste Oceanul Atlantic. În 1909 a primit Premiul Nobel pentru fizică, împreună cu Karl Ferdinand Braun." },
     { t: "p", h: "<b>Radiolocația (radarul)</b> folosește microundele: antena trimite impulsuri scurte, iar acestea se reflectă de avioane, nave sau nori. Din timpul în care impulsul se întoarce se calculează distanța până la obiect. Radarele dirijează traficul aerian, arată furtunile și măsoară viteza mașinilor." },
+    { t: "fig", id: "foto-radar", foto: "img/t34-radar.webp", alt: "Antena curbată a unui radar pe un turn metalic și un avion alb care zboară pe cer senin", cap: "Radarul din aeroport află distanța până la avion. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 9.7, y: 26.5, t: "Antena radarului", d: "Se rotește și cercetează cerul în toate direcțiile. Emite impulsuri scurte și primește ecoul lor.", k: ["ant"] },
+        { x: 46.1, y: 19.8, t: "Impulsul trimis", d: "Se propagă cu viteza luminii, <span class='mi'>c</span> = 3·10<sup>8</sup>&nbsp;m/s.", k: ["trimis"] },
+        { x: 48.4, y: 36.4, t: "Impulsul reflectat", d: "Este mult mai slab. Distanța este <span class='mi'>c</span> · <span class='mi'>t</span> : 2, pentru că impulsul merge dus-întors. Exemplu: <span class='mi'>t</span> = 0,0002&nbsp;s înseamnă 30&nbsp;km.", k: ["intors"] },
+        { x: 91.5, y: 26.5, t: "Avionul", d: "Suprafața lui metalică reflectă undele radio. Fiecare rotație a antenei arată noua lui poziție.", k: ["avion"] }
+      ] },
     { t: "exemplu", enunt: "Un post de radio emite pe frecvența de 101,5&nbsp;MHz. Determină lungimea de undă și domeniul din care face parte.",
       seDa: [`${q("nu")} = 101,5&nbsp;MHz`], si: [`${q("nu")} = ${s("1,015", 8, "Hz")}`],
       pasi: [`${q("lam")} = ${fr(q("c"), q("nu"))} = ${fr(`3${p10(8)}`, `1,015${p10(8)}`)}&nbsp;m ≈ 2,96&nbsp;m`, "1&nbsp;m < λ < 10&nbsp;m: unde ultrascurte metrice."], r: `${q("lam")} ≈ 2,96&nbsp;m; unde ultrascurte` },
+    { t: "fig", id: "foto-masina", foto: "img/t34-masina.webp", alt: "Bordul unei mașini cu aparat de radio; prin parbriz se vede un drum de țară", cap: "Radioul din mașină recepționează unde ultrascurte. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 40.9, y: 70.1, t: "Aparatul de radio", d: "Transformă undele prinse de antenă în sunet. Pentru postul din exemplu lungimea de undă este de aproape 3&nbsp;m.", k: ["aparat"] },
+        { x: 55.1, y: 78.0, t: "Butonul", d: "Cu el alegi frecvența postului dorit.", k: ["buton"] },
+        { x: 51.3, y: 42.3, t: "La drum lung", d: "După câteva zeci de kilometri postul se aude tot mai slab: undele ultrascurte ajung puțin dincolo de orizont. Atunci cauți același post pe altă frecvență.", k: ["drum"] }
+      ] },
+    { t: "fig", id: "foto-satelit", foto: "img/t34-satelit.webp", alt: "Un satelit cu panouri solare lungi și două antene, iar în colțul din stânga jos Pământul", cap: "Satelitul de comunicații primește semnalul și îl trimite mai departe (schemă, nu este la scară). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 32.7, y: 68.8, t: "Semnalul care urcă", d: "O stație de pe Pământ trimite programul spre satelit cu unde ultrascurte, care trec prin ionosferă.", k: ["urca"] },
+        { x: 49.1, y: 82.7, t: "Semnalul care coboară", d: "Satelitul amplifică semnalul și îl trimite spre Pământ, pe altă frecvență.", k: ["coboara"] },
+        { x: 75.1, y: 68.8, t: "Antenele", d: "Sunt îndreptate mereu spre Pământ.", k: ["ant"] },
+        { x: 28.3, y: 25.1, t: "Panourile solare", d: "Transformă lumina Soarelui în energie electrică pentru aparatele satelitului.", k: ["pan"] },
+        { x: 87.8, y: 80.7, t: "Distanța", d: "Un satelit geostaționar se află la circa 36&nbsp;000&nbsp;km deasupra ecuatorului. Semnalul parcurge această distanță în 0,12&nbsp;s.", k: ["dist"] }
+      ] },
+    { t: "fig", id: "foto-antena", foto: "img/t34-antena.webp", alt: "O antenă de satelit albă prinsă de peretele unei case; undele se reflectă de disc spre capul receptor", cap: "Antena parabolică adună undele venite de la satelit. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 32.7, y: 31.7, t: "Discul", d: "Reflectă undele, ca o oglindă concavă, și le adună într-un singur loc. Un disc mai mare prinde mai multă energie.", k: ["disc"] },
+        { x: 75.1, y: 14.6, t: "Undele de la satelit", d: "Vin de foarte departe, de aceea sunt practic paralele. Aici sunt desenate schematic.", k: ["raze"] },
+        { x: 74.4, y: 52.9, t: "Capul receptor", d: "Se află în focar, unde se strâng undele. Transformă semnalul foarte slab în semnal electric.", k: ["cap"] }
+      ] },
     { t: "ext", titlu: "Pentru curioși", h: "Sateliții geostaționari se află la circa 36&nbsp;000&nbsp;km deasupra ecuatorului și se rotesc odată cu Pământul, de aceea par nemișcați pe cer. Antena de televiziune prin satelit este îndreptată mereu spre același punct de pe cer." },
     { t: "marimi", lista: ["lam", "nu", "c", "t"] },
     { t: "concepte", lista: ["unde radio", "unde lungi", "unde medii", "unde scurte", "unde ultrascurte", "ionosfera", "radiolocația", "antenă"] }

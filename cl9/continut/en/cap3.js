@@ -333,13 +333,19 @@ T["3-4"] = {
   intro: "We listen to the radio in the car, talk on the phone with friends in another city and watch live broadcasts from another continent. All this is possible thanks to radio waves. You will learn how radio waves are divided by wavelength and why some go round the Earth while others go off into space.",
   invata: [
     { t: "p", h: "<b>Radio waves</b> are electromagnetic waves with wavelengths longer than about 1&nbsp;mm. They are emitted by aerials in which high-frequency currents oscillate, and picked up by other aerials, in which they produce very weak currents that the receiver then amplifies." },
-    { t: "def", titlu: "Classification of radio waves", h: "<p><b>Very long waves</b>: tens of kilometres.</p><p><b>Long waves</b>: from 10<sup>4</sup>&nbsp;m to 10<sup>3</sup>&nbsp;m.</p><p><b>Medium waves</b>: from 10<sup>3</sup>&nbsp;m to 10<sup>2</sup>&nbsp;m.</p><p><b>Short waves</b>: from 100&nbsp;m to 10&nbsp;m.</p><p><b>Ultrashort waves</b>: metre waves (10&nbsp;m – 1&nbsp;m), decimetre and centimetre waves.</p>" },
-    { t: "fig", id: "ionosfera", cap: "How radio waves travel: long waves go round the Earth, short waves are reflected by the ionosphere, ultrashort waves pass through it.",
+    { t: "fig", id: "foto-turn", foto: "img/t34-turn.webp", alt: "A tall metal tower with round dishes and panel aerials on a hill at sunset", cap: "A telecommunications tower with several kinds of aerials. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 34.7, y: 10.5, t: "The ionosphere", d: "The upper layer of the atmosphere, 100–300&nbsp;km high, where the air is ionised by the Sun's radiation. It reflects radio waves longer than 10&nbsp;m.", k: ["iono"] },
-        { x: 27.8, y: 74, t: "Long and medium waves", d: "Wavelength above 100&nbsp;m: they go round the Earth's surface (they travel along it).", k: ["lungi"] },
-        { x: 57.5, y: 41.2, t: "Short waves", d: "Between 10&nbsp;m and 100&nbsp;m: they are reflected many times by the ionosphere and by the Earth's surface, and can reach the opposite side of the planet.", k: ["scurte"] },
-        { x: 36.3, y: 34, t: "Ultrashort waves", d: "Below 10&nbsp;m: they pass through the ionosphere into space. They are used to communicate with satellites and spacecraft, and on Earth only within the line of sight.", k: ["us"] }
+        { x: 41.7, y: 46.3, t: "Dish aerials", d: "They send microwaves in a narrow beam to another tower. This is how towns are linked without cables.", k: ["par"] },
+        { x: 58.0, y: 15.2, t: "Panel aerials", d: "These are mobile phone aerials: each one covers part of the surrounding area.", k: ["pan"] },
+        { x: 67.0, y: 47.6, t: "The height", d: "Ultrashort waves do not go round the Earth. The higher the aerial, the farther it can “see”.", k: ["inalt"] }
+      ] },
+    { t: "def", titlu: "Classification of radio waves", h: "<p><b>Very long waves</b>: tens of kilometres.</p><p><b>Long waves</b>: from 10<sup>4</sup>&nbsp;m to 10<sup>3</sup>&nbsp;m.</p><p><b>Medium waves</b>: from 10<sup>3</sup>&nbsp;m to 10<sup>2</sup>&nbsp;m.</p><p><b>Short waves</b>: from 100&nbsp;m to 10&nbsp;m.</p><p><b>Ultrashort waves</b>: metre waves (10&nbsp;m – 1&nbsp;m), decimetre and centimetre waves.</p>" },
+    { t: "fig", id: "foto-ionosfera", foto: "img/t34-unde.webp", alt: "The Earth from space; three kinds of waves leave an aerial: along the surface, reflected by the ionosphere and towards a satellite", cap: "How radio waves travel: long waves go round the Earth, short waves are reflected by the ionosphere, ultrashort waves pass through it (diagram, not to scale). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 22.3, y: 31.2, t: "The ionosphere", d: "The upper layer of the atmosphere, 100–300&nbsp;km high, where the air is ionised by the Sun's radiation. It reflects radio waves longer than 10&nbsp;m.", k: ["iono"] },
+        { x: 18.2, y: 72.1, t: "Long and medium waves", d: "Wavelength above 100&nbsp;m: they go round the Earth's surface (they travel along it).", k: ["lungi"] },
+        { x: 73.3, y: 53.6, t: "Short waves", d: "Between 10&nbsp;m and 100&nbsp;m: they are reflected many times by the ionosphere and by the Earth's surface, and can reach the opposite side of the planet.", k: ["scurte"] },
+        { x: 41.7, y: 15.9, t: "Ultrashort waves", d: "Below 10&nbsp;m: they pass through the ionosphere into space. They are used to communicate with satellites and spacecraft, and on Earth only within the line of sight.", k: ["us"] }
       ] },
     { t: "sim", nume: "radioUnde" },
     { t: "ret", titlu: "How radio waves travel", h: "<p>1. Waves with λ &gt; 100&nbsp;m <b>go round</b> the Earth.</p><p>2. Waves with 10&nbsp;m &lt; λ &lt; 100&nbsp;m are <b>reflected by the ionosphere</b>: with them you can communicate over any distance on Earth.</p><p>3. Waves with λ &lt; 10&nbsp;m <b>pass through the ionosphere</b>: they are used for television, mobile phones, radar and space communication.</p>" },
@@ -347,11 +353,39 @@ T["3-4"] = {
       opt: ["Long waves", "Medium waves", "Short waves", "Ultrashort waves"], c: 3,
       ex: "Only waves shorter than 10&nbsp;m pass through the ionosphere into space.",
       indiciu: "Which waves are not reflected by the ionosphere?" },
-    { t: "ist", titlu: "The inventors of radio", h: "In 1895 Alexander Popov built a device that received electromagnetic waves and recorded lightning discharges. At the same time Guglielmo Marconi made wireless transmissions over ever greater distances: in 1899 across the English Channel, between England and France, and in 1901 across the Atlantic Ocean. In 1909 Marconi received the Nobel Prize in Physics." },
+    { t: "ist", img: "img/savant-popov.webp", sursa: "Photograph from the period", titlu: "Alexander Popov (1859–1906)", h: "Russian physicist. In 1895 he built a device that received electromagnetic waves and used it to record lightning discharges." },
+    { t: "ist", img: "img/savant-marconi.webp", sursa: "Photograph: Pach Brothers, 1908", titlu: "Guglielmo Marconi (1874–1937)", h: "Italian inventor. He made wireless transmissions over ever greater distances: in 1899 across the English Channel, between England and France, and in 1901 across the Atlantic Ocean. In 1909 he received the Nobel Prize in Physics together with Karl Ferdinand Braun." },
     { t: "p", h: "<b>Radar</b> uses microwaves: the aerial sends short pulses, which are reflected by aeroplanes, ships or clouds. From the time the pulse takes to come back, the distance to the object is calculated. Radars guide air traffic, show storms and measure the speed of cars." },
+    { t: "fig", id: "foto-radar", foto: "img/t34-radar.webp", alt: "The curved aerial of a radar on a metal tower and a white aeroplane in a clear sky", cap: "Airport radar finds the distance to an aeroplane. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 9.7, y: 26.5, t: "The radar aerial", d: "It turns and scans the sky in all directions. It sends short pulses and receives their echo.", k: ["ant"] },
+        { x: 46.1, y: 19.8, t: "The pulse sent out", d: "It travels at the speed of light, <span class='mi'>c</span> = 3·10<sup>8</sup>&nbsp;m/s.", k: ["trimis"] },
+        { x: 48.4, y: 36.4, t: "The reflected pulse", d: "It is much weaker. The distance is <span class='mi'>c</span> · <span class='mi'>t</span> : 2, because the pulse travels there and back. Example: <span class='mi'>t</span> = 0.0002&nbsp;s means 30&nbsp;km.", k: ["intors"] },
+        { x: 91.5, y: 26.5, t: "The aeroplane", d: "Its metal surface reflects radio waves. Each turn of the aerial shows its new position.", k: ["avion"] }
+      ] },
     { t: "exemplu", enunt: "A radio station broadcasts at a frequency of 101.5&nbsp;MHz. Find the wavelength and the range it belongs to.",
       seDa: [`${q("nu")} = 101.5&nbsp;MHz`], si: [`${q("nu")} = ${s("1.015", 8, "Hz")}`],
       pasi: [`${q("lam")} = ${fr(q("c"), q("nu"))} = ${fr(`3${p10(8)}`, `1.015${p10(8)}`)}&nbsp;m ≈ 2.96&nbsp;m`, "1&nbsp;m < λ < 10&nbsp;m: ultrashort metre waves."], r: `${q("lam")} ≈ 2.96&nbsp;m; ultrashort waves` },
+    { t: "fig", id: "foto-masina", foto: "img/t34-masina.webp", alt: "A car dashboard with a radio; a country road is seen through the windscreen", cap: "A car radio receives ultrashort waves. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 40.9, y: 70.1, t: "The radio", d: "It turns the waves caught by the aerial into sound. For the station in the example the wavelength is almost 3&nbsp;m.", k: ["aparat"] },
+        { x: 55.1, y: 78.0, t: "The knob", d: "You use it to choose the frequency of the station you want.", k: ["buton"] },
+        { x: 51.3, y: 42.3, t: "On a long journey", d: "After a few tens of kilometres the station gets weaker: ultrashort waves reach only a little beyond the horizon. Then you look for the same station on another frequency.", k: ["drum"] }
+      ] },
+    { t: "fig", id: "foto-satelit", foto: "img/t34-satelit.webp", alt: "A satellite with long solar panels and two aerials, with the Earth in the lower left corner", cap: "A communications satellite receives the signal and sends it on (diagram, not to scale). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 32.7, y: 68.8, t: "The signal going up", d: "A station on Earth sends the programme to the satellite by ultrashort waves, which pass through the ionosphere.", k: ["urca"] },
+        { x: 49.1, y: 82.7, t: "The signal coming down", d: "The satellite amplifies the signal and sends it to Earth at a different frequency.", k: ["coboara"] },
+        { x: 75.1, y: 68.8, t: "The aerials", d: "They always point towards the Earth.", k: ["ant"] },
+        { x: 28.3, y: 25.1, t: "The solar panels", d: "They turn sunlight into electrical energy for the satellite's equipment.", k: ["pan"] },
+        { x: 87.8, y: 80.7, t: "The distance", d: "A geostationary satellite is about 36&nbsp;000&nbsp;km above the equator. The signal covers this distance in 0.12&nbsp;s.", k: ["dist"] }
+      ] },
+    { t: "fig", id: "foto-antena", foto: "img/t34-antena.webp", alt: "A white satellite dish on a house wall; the waves are reflected by the dish to the receiver head", cap: "A satellite dish collects the waves coming from the satellite. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 32.7, y: 31.7, t: "The dish", d: "It reflects the waves like a concave mirror and collects them in one place. A larger dish catches more energy.", k: ["disc"] },
+        { x: 75.1, y: 14.6, t: "Waves from the satellite", d: "They come from very far away, so they are practically parallel. Here they are drawn schematically.", k: ["raze"] },
+        { x: 74.4, y: 52.9, t: "The receiver head", d: "It is at the focus, where the waves meet. It turns the very weak signal into an electric signal.", k: ["cap"] }
+      ] },
     { t: "ext", titlu: "For the curious", h: "Geostationary satellites are about 36&nbsp;000&nbsp;km above the equator and turn together with the Earth, so they seem to stand still in the sky. A satellite TV dish always points at the same spot in the sky." },
     { t: "marimi", lista: ["lam", "nu", "c", "t"] },
     { t: "concepte", lista: ["radio waves", "long waves", "medium waves", "short waves", "ultrashort waves", "ionosphere", "radar", "aerial"] }

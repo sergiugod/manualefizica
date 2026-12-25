@@ -542,31 +542,71 @@ T["4-6"] = {
   intro: "Blițul aparatului foto, defibrilatorul, tastatura cu taste capacitive și aproape orice placă electronică folosesc condensatoare. Afli ce este capacitatea electrică, cum este construit condensatorul plan și de ce depinde capacitatea lui.",
   invata: [
     { t: "p", h: `Dacă îi dăm unui conductor izolat sarcini tot mai mari, potențialul lui crește proporțional. Raportul dintre sarcină și potențial nu depinde de sarcină, ci doar de forma și dimensiunile conductorului și de mediul din jur. El caracterizează capacitatea conductorului de a acumula sarcină.` },
+    { t: "fig", id: "foto-placa", foto: "img/t46-placa.webp", alt: "Condensatoare cilindrice și condensatoare ceramice în formă de disc pe o placă electronică verde", cap: "Condensatoare pe o placă electronică (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 29.3, y: 56.9, t: "Condensatoare electrolitice", d: "Au capacitate mare: de la câțiva microfarazi la mii de microfarazi.", k: ["el"] },
+        { x: 52.2, y: 62.2, t: "Condensatoare ceramice", d: "Sunt mici și au capacitate mică, de ordinul picofarazilor și al nanofarazilor.", k: ["cer"] },
+        { x: 60.7, y: 86.0, t: "Piese lipite direct pe placă", d: "Printre aceste piese minuscule se află și condensatoare. Un telefon are sute de astfel de condensatoare.", k: ["smd"] }
+      ] },
     { t: "def", titlu: "Condensatorul și capacitatea lui", h: `<p><b>Condensatorul</b> este un sistem de două conductoare (<b>armături</b>) separate de un strat de dielectric. Când îl conectăm la o sursă, armăturile capătă sarcini egale în modul și de semne opuse, +${q("q")} și −${q("q")}; ${q("q")} se numește sarcina condensatorului.</p><p><b>Capacitatea</b> condensatorului este raportul dintre sarcina lui și tensiunea dintre armături. Unitatea în SI este <b>faradul</b>: 1&nbsp;F = 1&nbsp;C/V.</p>` },
     { t: "fbox", titlu: "capacității electrice", f: `${q("C")} = ${fr(q("q"), q("U"))}`, q: ["C", "q", "U"], forme: { q: `${q("q")} = ${q("C")} · ${q("U")}`, U: `${q("U")} = ${fr(q("q"), q("C"))}` }, nota: "Faradul este o unitate foarte mare. În practică se folosesc 1&nbsp;μF = 10<sup>−6</sup>&nbsp;F, 1&nbsp;nF = 10<sup>−9</sup>&nbsp;F, 1&nbsp;pF = 10<sup>−12</sup>&nbsp;F." },
-    { t: "fig", id: "condPlan", cap: "Condensatorul plan și simbolul lui.",
+    { t: "fig", id: "foto-defib", foto: "img/t46-defib.webp", alt: "Un defibrilator portabil cu doi electrozi cu mâner, pe un cărucior de spital", cap: "Defibrilatorul are înăuntru un condensator (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 38.4, y: 24.2, t: "Armăturile", d: "Două plăci metalice paralele, cu aria S; una are sarcina +q, cealaltă −q.", k: ["arm", "s"] },
-        { x: 14, y: 52, t: "Distanța d", d: "Distanța dintre armături este mică în comparație cu dimensiunile lor, de aceea câmpul dintre ele este omogen.", k: ["d"] },
-        { x: 69.5, y: 47.6, t: "Dielectricul", d: "Spațiul dintre armături poate fi umplut cu un dielectric de permitivitate εr: hârtie, mică, ceramică, aer.", k: ["diel"] },
-        { x: 55.2, y: 50.6, t: "Câmpul", d: "Este concentrat între armături și orientat de la armătura pozitivă spre cea negativă.", k: ["e"] },
-        { x: 85, y: 50, t: "Simbolul condensatorului", d: "Două linii paralele, în schemele electrice.", k: ["simb"] }
+        { x: 50.6, y: 44.3, t: "Aparatul", d: "Condensatorul din interior se încarcă în câteva secunde și se descarcă în câteva milisecunde.", k: ["cor"] },
+        { x: 61.2, y: 40.3, t: "Butonul rotativ", d: "Cu el medicul alege energia descărcării.", k: ["b"] },
+        { x: 36.5, y: 21.8, t: "Electrozii", d: "Se pun pe pieptul pacientului. Descărcarea ajută inima să-și reia ritmul normal.", k: ["pad"] }
+      ] },
+    { t: "fig", id: "foto-condPlan", foto: "img/t46-plan.webp", alt: "Două plăci metalice rotunde, față în față, pe suporturi izolatoare, cu semne și săgeți adăugate", cap: "Condensatorul plan și simbolul lui. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 37.6, y: 35.7, t: "Armăturile", d: "Două plăci metalice paralele, cu aria S; una are sarcina +q, cealaltă −q.", k: ["arm", "s"] },
+        { x: 48.3, y: 82.0, t: "Distanța d", d: "Distanța dintre armături este mică în comparație cu dimensiunile lor, de aceea câmpul dintre ele este omogen.", k: ["d"] },
+        { x: 48.3, y: 7.9, t: "Dielectricul", d: "Spațiul dintre armături poate fi umplut cu un dielectric de permitivitate εr: hârtie, mică, ceramică, aer.", k: ["diel"] },
+        { x: 48.3, y: 33.1, t: "Câmpul", d: "Este concentrat între armături și orientat de la armătura pozitivă spre cea negativă.", k: ["e"] },
+        { x: 94.5, y: 26.5, t: "Simbolul condensatorului", d: "Două linii paralele, în schemele electrice.", k: ["simb"] }
       ] },
     { t: "fbox", titlu: "capacității condensatorului plan", f: `${q("C")} = ${fr(`${q("eps0")} · ${q("epsr")} · ${q("S")}`, q("d"))}`, q: ["C", "eps0", "epsr", "S", "d"], forme: { S: `${q("S")} = ${fr(`${q("C")}${q("d")}`, `${q("eps0")}${q("epsr")}`)}`, d: `${q("d")} = ${fr(`${q("eps0")}${q("epsr")}${q("S")}`, q("C"))}` }, nota: `${q("eps0")} = ${EPS}. Capacitatea crește cu aria armăturilor, scade când distanța dintre ele crește și crește de ${q("epsr")} ori când spațiul dintre armături se umple cu dielectric: ${q("C")} = ${q("epsr")}${q("C0")}.` },
     { t: "sim", nume: "condensator" },
+    { t: "fig", id: "foto-tasta", foto: "img/t46-tasta.webp", alt: "O tastatură neagră cu o tastă scoasă, sub care se vede mecanismul", cap: "Tastatură cu taste capacitive (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 50.7, y: 53.2, t: "Mecanismul de sub tastă", d: "Când apeși tasta, distanța dintre armături scade, iar capacitatea crește. Circuitul observă schimbarea și află ce tastă ai apăsat.", k: ["mec"] },
+        { x: 35.7, y: 45.0, t: "Tasta scoasă", d: "Este doar un capac din plastic.", k: ["cap"] },
+        { x: 81.8, y: 56.9, t: "Celelalte taste", d: "Fiecare tastă are propriul condensator.", k: ["al"] }
+      ] },
     { t: "stop", q: "Distanța dintre armăturile unui condensator plan a fost micșorată de 2 ori, iar între ele s-a introdus parafină (εr = 2,2). De câte ori a crescut capacitatea?",
       opt: ["De 1,1 ori", "De 2,2 ori", "De 4,4 ori", "De 8,8 ori"], c: 2,
       ex: "C ∝ εr/d: 2 × 2,2 = 4,4.", indiciu: "Fiecare schimbare mărește capacitatea; înmulțește factorii." },
     { t: "p", h: `<b>Tipuri de condensatoare.</b> După dielectric: cu aer, cu hârtie, cu mică, ceramice, electrolitice. Condensatorul cu hârtie are armături din folii lungi de staniol, separate de hârtie parafinată și rulate. La condensatorul <b>variabil</b> (din receptoarele radio) se schimbă aria suprafeței armăturilor aflate față în față. Fiecare condensator are o <b>tensiune de străpungere</b>: la o tensiune mai mare dielectricul se străpunge și condensatorul se strică.` },
+    { t: "fig", id: "foto-tipuri", foto: "img/t46-tipuri.webp", alt: "Patru condensatoare unul lângă altul: electrolitic, ceramic, cu peliculă de plastic și cu mică", cap: "Tipuri de condensatoare (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 19.5, y: 41.0, t: "Electrolitic", d: "Dielectricul este un strat foarte subțire de oxid, de aceea capacitatea este mare. Are borne „+” și „−”: dacă este legat invers, se strică.", k: ["a"] },
+        { x: 38.5, y: 42.3, t: "Ceramic", d: "Dielectricul este un disc de ceramică.", k: ["b"] },
+        { x: 59.0, y: 42.3, t: "Cu peliculă de plastic", d: "Între armături are folii subțiri de plastic. A înlocuit condensatorul cu hârtie.", k: ["c"] },
+        { x: 79.3, y: 43.7, t: "Cu mică", d: "Mica se desface în foițe subțiri și rezistă la tensiuni mari.", k: ["d"] }
+      ] },
+    { t: "fig", id: "foto-hartieC", foto: "img/t46-hartie.webp", alt: "Un condensator cu hârtie parțial derulat: două benzi de folie metalică și două benzi de hârtie parafinată", cap: "Condensatorul cu hârtie, desfăcut (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 24.6, y: 50.9, t: "Prima armătură", d: "Este o bandă lungă de folie metalică.", k: ["f1"] },
+        { x: 22.3, y: 62.7, t: "Hârtia parafinată", d: "Este dielectricul. Ea ține cele două folii la distanță foarte mică, fără să se atingă.", k: ["h"] },
+        { x: 35.7, y: 71.4, t: "A doua armătură", d: "Este cealaltă bandă de folie. Are sarcină egală și de semn opus.", k: ["f2"] },
+        { x: 75.1, y: 33.1, t: "Ruloul", d: "Benzile lungi au arie mare, dar rulate ocupă puțin loc: așa capacitatea este mai mare.", k: ["r"] },
+        { x: 90.9, y: 62.7, t: "Terminalul", d: "Este firul prin care armătura se leagă la circuit.", k: ["t"] }
+      ] },
+    { t: "fig", id: "foto-variabil", foto: "img/t46-variabil.webp", alt: "Un condensator variabil cu plăci metalice paralele, unele pe un ax care se rotește", cap: "Condensator variabil cu aer (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 23.1, y: 62.2, t: "Axul", d: "Se rotește cu un buton, de exemplu când cauți un post de radio.", k: ["ax"] },
+        { x: 58.8, y: 35.7, t: "Plăcile mobile", d: "Se rotesc odată cu axul și intră mai mult sau mai puțin între plăcile fixe. Se schimbă aria S aflată față în față, deci și capacitatea.", k: ["mob"] },
+        { x: 41.7, y: 35.7, t: "Plăcile fixe", d: "Între ele și plăcile mobile este aer: el este dielectricul.", k: ["fix"] },
+        { x: 29.4, y: 28.4, t: "Izolatorul ceramic", d: "Separă plăcile fixe de carcasă și de plăcile mobile.", k: ["cer"] }
+      ] },
     { t: "exemplu", enunt: "Un condensator plan are armături cu aria de 64&nbsp;cm², la distanța de 0,5&nbsp;mm, iar între ele este o placă de sticlă cu εr = 6. El este încărcat la 9&nbsp;V și deconectat de la sursă. Determină sarcina condensatorului, apoi tensiunea și intensitatea câmpului după ce placa de sticlă este scoasă.",
       seDa: [`${q("S")} = 64&nbsp;cm²`, `${q("d")} = 0,5&nbsp;mm`, `${q("epsr")} = 6`, `${q("U")} = 9&nbsp;V`], si: [`${q("S")} = ${s("6,4", -3, "m²")}; ${q("d")} = ${s("5", -4, "m")}`],
       pasi: [`${q("C")} = ${fr(`${q("eps0")}${q("epsr")}${q("S")}`, q("d"))} = ${fr(`8,85${p10(-12)} × 6 × 6,4${p10(-3)}`, `5${p10(-4)}`)}&nbsp;F ≈ ${s("6,8", -10, "F")}`, `${q("q")} = ${q("C")}${q("U")} = 6,8${p10(-10)} × 9&nbsp;C ≈ ${s("6,12", -9, "C")}`,
         `Condensatorul este deconectat, deci sarcina rămâne aceeași, iar capacitatea scade de 6 ori: ${q("U")}′ = ${fr(q("q"), `${q("C")}/6`)} = 6${q("U")} = 54&nbsp;V`, `${q("E")}′ = ${fr(`${q("U")}′`, q("d"))} = ${fr("54&nbsp;V", `5${p10(-4)}&nbsp;m`)} = ${s("1,08", 5, "V/m")}`], r: `${q("q")} ≈ 6,12&nbsp;nC; ${q("U")}′ = 54&nbsp;V; ${q("E")}′ = 108&nbsp;kV/m` },
     { t: "def", real: true, titlu: "Gruparea condensatoarelor", h: `<p><b>În paralel:</b> armăturile de același fel sunt unite între ele. Toate condensatoarele au <b>aceeași tensiune</b>, iar sarcina totală este suma sarcinilor: capacitățile se adună.</p><p><b>În serie:</b> armătura unui condensator este unită cu o singură armătură a celui următor. Toate condensatoarele au <b>aceeași sarcină</b>, iar tensiunea totală este suma tensiunilor: se adună valorile inverse ale capacităților. Capacitatea grupării în serie este mai mică decât cea mai mică dintre capacități.</p>` },
-    { t: "fig", real: true, id: "grupareC", cap: "Gruparea condensatoarelor în paralel și în serie.",
+    { t: "fig", real: true, id: "foto-grupare", foto: "img/t41-fond.webp", alt: "Trei condensatoare legate în paralel și trei condensatoare legate în serie", cap: "Gruparea condensatoarelor în paralel și în serie. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 23.6, y: 50, t: "Gruparea în paralel", d: "Armăturile de sus sunt unite între ele, la fel și cele de jos: U₁ = U₂ = U₃ = U, iar q = q₁ + q₂ + q₃.", k: ["par"] },
-        { x: 75.7, y: 50, t: "Gruparea în serie", d: "Condensatoarele sunt legate unul după altul: q₁ = q₂ = q₃ = q, iar U = U₁ + U₂ + U₃.", k: ["ser"] }
+        { x: 4.5, y: 8.7, t: "Gruparea în paralel", d: "Armăturile de sus sunt unite între ele, la fel și cele de jos: U₁ = U₂ = U₃ = U, iar q = q₁ + q₂ + q₃.", k: ["par"] },
+        { x: 55.1, y: 8.7, t: "Gruparea în serie", d: "Condensatoarele sunt legate unul după altul: q₁ = q₂ = q₃ = q, iar U = U₁ + U₂ + U₃.", k: ["ser"] }
       ] },
     { t: "fbox", real: true, titlu: "grupării în paralel", f: `${q("Cp")} = ${q("C1")} + ${q("C2")} + … + ${sb("C", "n")}`, q: ["Cp", "C1", "C2"] },
     { t: "fbox", real: true, titlu: "grupării în serie", f: `${fr("1", q("Cs"))} = ${fr("1", q("C1"))} + ${fr("1", q("C2"))} + … + ${fr("1", sb("C", "n"))}`, q: ["Cs", "C1", "C2"], forme: { Cs: `pentru două condensatoare: ${q("Cs")} = ${fr(`${q("C1")}${q("C2")}`, `${q("C1")} + ${q("C2")}`)}` } },

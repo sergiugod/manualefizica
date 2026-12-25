@@ -542,31 +542,71 @@ T["4-6"] = {
   intro: "Camera flashes, defibrillators, keyboards with capacitive keys and almost every circuit board use capacitors. You will learn what capacitance is, how a parallel-plate capacitor is built and what its capacitance depends on.",
   invata: [
     { t: "p", h: `If we give an isolated conductor ever larger charges, its potential rises in proportion. The ratio of charge to potential does not depend on the charge, only on the shape and size of the conductor and on the surrounding medium. It describes the conductor's ability to store charge.` },
+    { t: "fig", id: "foto-placa", foto: "img/t46-placa.webp", alt: "Cylindrical capacitors and ceramic disc capacitors on a green circuit board", cap: "Capacitors on a circuit board (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 29.3, y: 56.9, t: "Electrolytic capacitors", d: "They have a large capacitance: from a few microfarads to thousands of microfarads.", k: ["el"] },
+        { x: 52.2, y: 62.2, t: "Ceramic capacitors", d: "They are small and have a small capacitance, of the order of picofarads and nanofarads.", k: ["cer"] },
+        { x: 60.7, y: 86.0, t: "Parts soldered directly onto the board", d: "Among these tiny parts there are capacitors too. A phone has hundreds of them.", k: ["smd"] }
+      ] },
     { t: "def", titlu: "The capacitor and its capacitance", h: `<p>A <b>capacitor</b> is a system of two conductors (<b>plates</b>) separated by a layer of dielectric. When it is connected to a source, the plates acquire charges equal in magnitude and opposite in sign, +${q("q")} and −${q("q")}; ${q("q")} is called the charge of the capacitor.</p><p>The <b>capacitance</b> of a capacitor is the ratio of its charge to the voltage between the plates. The SI unit is the <b>farad</b>: 1&nbsp;F = 1&nbsp;C/V.</p>` },
     { t: "fbox", titlu: "of capacitance", f: `${q("C")} = ${fr(q("q"), q("U"))}`, q: ["C", "q", "U"], forme: { q: `${q("q")} = ${q("C")} · ${q("U")}`, U: `${q("U")} = ${fr(q("q"), q("C"))}` }, nota: "The farad is a very large unit. In practice we use 1&nbsp;μF = 10<sup>−6</sup>&nbsp;F, 1&nbsp;nF = 10<sup>−9</sup>&nbsp;F, 1&nbsp;pF = 10<sup>−12</sup>&nbsp;F." },
-    { t: "fig", id: "condPlan", cap: "The parallel-plate capacitor and its symbol.",
+    { t: "fig", id: "foto-defib", foto: "img/t46-defib.webp", alt: "A portable defibrillator with two paddles on a hospital trolley", cap: "A defibrillator has a capacitor inside (illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 38.4, y: 24.2, t: "The plates", d: "Two parallel metal plates of area S; one carries the charge +q, the other −q.", k: ["arm", "s"] },
-        { x: 14, y: 52, t: "The distance d", d: "The distance between the plates is small compared with their size, so the field between them is uniform.", k: ["d"] },
-        { x: 69.5, y: 47.6, t: "The dielectric", d: "The space between the plates can be filled with a dielectric of permittivity εr: paper, mica, ceramic, air.", k: ["diel"] },
-        { x: 55.2, y: 50.6, t: "The field", d: "It is concentrated between the plates and points from the positive plate to the negative one.", k: ["e"] },
-        { x: 85, y: 50, t: "The capacitor symbol", d: "Two parallel lines in circuit diagrams.", k: ["simb"] }
+        { x: 50.6, y: 44.3, t: "The device", d: "The capacitor inside charges in a few seconds and discharges in a few milliseconds.", k: ["cor"] },
+        { x: 61.2, y: 40.3, t: "The dial", d: "The doctor uses it to choose the energy of the discharge.", k: ["b"] },
+        { x: 36.5, y: 21.8, t: "The paddles", d: "They are placed on the patient's chest. The discharge helps the heart return to its normal rhythm.", k: ["pad"] }
+      ] },
+    { t: "fig", id: "foto-condPlan", foto: "img/t46-plan.webp", alt: "Two round metal plates facing each other on insulating stands, with signs and arrows added", cap: "The parallel-plate capacitor and its symbol. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 37.6, y: 35.7, t: "The plates", d: "Two parallel metal plates of area S; one carries the charge +q, the other −q.", k: ["arm", "s"] },
+        { x: 48.3, y: 82.0, t: "The distance d", d: "The distance between the plates is small compared with their size, so the field between them is uniform.", k: ["d"] },
+        { x: 48.3, y: 7.9, t: "The dielectric", d: "The space between the plates can be filled with a dielectric of permittivity εr: paper, mica, ceramic, air.", k: ["diel"] },
+        { x: 48.3, y: 33.1, t: "The field", d: "It is concentrated between the plates and points from the positive plate to the negative one.", k: ["e"] },
+        { x: 94.5, y: 26.5, t: "The capacitor symbol", d: "Two parallel lines in circuit diagrams.", k: ["simb"] }
       ] },
     { t: "fbox", titlu: "of the capacitance of a parallel-plate capacitor", f: `${q("C")} = ${fr(`${q("eps0")} · ${q("epsr")} · ${q("S")}`, q("d"))}`, q: ["C", "eps0", "epsr", "S", "d"], forme: { S: `${q("S")} = ${fr(`${q("C")}${q("d")}`, `${q("eps0")}${q("epsr")}`)}`, d: `${q("d")} = ${fr(`${q("eps0")}${q("epsr")}${q("S")}`, q("C"))}` }, nota: `${q("eps0")} = ${EPS}. The capacitance grows with the area of the plates, falls when the distance between them increases and grows ${q("epsr")} times when the space between the plates is filled with a dielectric: ${q("C")} = ${q("epsr")}${q("C0")}.` },
     { t: "sim", nume: "condensator" },
+    { t: "fig", id: "foto-tasta", foto: "img/t46-tasta.webp", alt: "A black keyboard with one key removed, showing the mechanism under it", cap: "A keyboard with capacitive keys (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 50.7, y: 53.2, t: "The mechanism under the key", d: "When you press the key, the distance between the plates decreases and the capacitance grows. The circuit notices the change and finds out which key you pressed.", k: ["mec"] },
+        { x: 35.7, y: 45.0, t: "The removed key", d: "It is only a plastic cap.", k: ["cap"] },
+        { x: 81.8, y: 56.9, t: "The other keys", d: "Each key has its own capacitor.", k: ["al"] }
+      ] },
     { t: "stop", q: "The distance between the plates of a parallel-plate capacitor was halved, and paraffin (εr = 2.2) was put between them. How many times has the capacitance increased?",
       opt: ["1.1 times", "2.2 times", "4.4 times", "8.8 times"], c: 2,
       ex: "C ∝ εr/d: 2 × 2.2 = 4.4.", indiciu: "Each change increases the capacitance; multiply the factors." },
     { t: "p", h: `<b>Types of capacitor.</b> By dielectric: air, paper, mica, ceramic, electrolytic. A paper capacitor has plates made of long strips of foil, separated by waxed paper and rolled up. In a <b>variable</b> capacitor (in radio receivers) the area of the plates facing each other changes. Every capacitor has a <b>breakdown voltage</b>: at a higher voltage the dielectric breaks down and the capacitor is ruined.` },
+    { t: "fig", id: "foto-tipuri", foto: "img/t46-tipuri.webp", alt: "Four capacitors side by side: electrolytic, ceramic, plastic film and mica", cap: "Types of capacitors (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 19.5, y: 41.0, t: "Electrolytic", d: "The dielectric is a very thin oxide layer, so the capacitance is large. It has “+” and “−” terminals: connected the wrong way round, it is damaged.", k: ["a"] },
+        { x: 38.5, y: 42.3, t: "Ceramic", d: "The dielectric is a ceramic disc.", k: ["b"] },
+        { x: 59.0, y: 42.3, t: "Plastic film", d: "It has thin plastic films between the plates. It has replaced the paper capacitor.", k: ["c"] },
+        { x: 79.3, y: 43.7, t: "Mica", d: "Mica splits into thin sheets and withstands high voltages.", k: ["d"] }
+      ] },
+    { t: "fig", id: "foto-hartieC", foto: "img/t46-hartie.webp", alt: "A partly unrolled paper capacitor: two strips of metal foil and two strips of waxed paper", cap: "A paper capacitor taken apart (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 24.6, y: 50.9, t: "The first plate", d: "It is a long strip of metal foil.", k: ["f1"] },
+        { x: 22.3, y: 62.7, t: "The waxed paper", d: "It is the dielectric. It keeps the two foils a very small distance apart, without touching.", k: ["h"] },
+        { x: 35.7, y: 71.4, t: "The second plate", d: "It is the other strip of foil. It has an equal charge of opposite sign.", k: ["f2"] },
+        { x: 75.1, y: 33.1, t: "The roll", d: "The long strips have a large area but take up little room when rolled: this makes the capacitance larger.", k: ["r"] },
+        { x: 90.9, y: 62.7, t: "The lead", d: "It is the wire that connects the plate to the circuit.", k: ["t"] }
+      ] },
+    { t: "fig", id: "foto-variabil", foto: "img/t46-variabil.webp", alt: "A variable capacitor with parallel metal plates, some of them on a rotating shaft", cap: "A variable air capacitor (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 23.1, y: 62.2, t: "The shaft", d: "It is turned with a knob, for example when you look for a radio station.", k: ["ax"] },
+        { x: 58.8, y: 35.7, t: "The moving plates", d: "They turn with the shaft and slide more or less between the fixed ones. The overlapping area S changes, and so does the capacitance.", k: ["mob"] },
+        { x: 41.7, y: 35.7, t: "The fixed plates", d: "Between them and the moving plates there is air: it is the dielectric.", k: ["fix"] },
+        { x: 29.4, y: 28.4, t: "The ceramic insulator", d: "It separates the fixed plates from the frame and from the moving plates.", k: ["cer"] }
+      ] },
     { t: "exemplu", enunt: "A parallel-plate capacitor has plates of area 64&nbsp;cm², 0.5&nbsp;mm apart, with a glass slab of εr = 6 between them. It is charged to 9&nbsp;V and disconnected from the source. Find the charge of the capacitor, then the voltage and the field strength after the glass slab is taken out.",
       seDa: [`${q("S")} = 64&nbsp;cm²`, `${q("d")} = 0.5&nbsp;mm`, `${q("epsr")} = 6`, `${q("U")} = 9&nbsp;V`], si: [`${q("S")} = ${s("6.4", -3, "m²")}; ${q("d")} = ${s("5", -4, "m")}`],
       pasi: [`${q("C")} = ${fr(`${q("eps0")}${q("epsr")}${q("S")}`, q("d"))} = ${fr(`8.85${p10(-12)} × 6 × 6.4${p10(-3)}`, `5${p10(-4)}`)}&nbsp;F ≈ ${s("6.8", -10, "F")}`, `${q("q")} = ${q("C")}${q("U")} = 6.8${p10(-10)} × 9&nbsp;C ≈ ${s("6.12", -9, "C")}`,
         `The capacitor is disconnected, so the charge stays the same, while the capacitance falls 6 times: ${q("U")}′ = ${fr(q("q"), `${q("C")}/6`)} = 6${q("U")} = 54&nbsp;V`, `${q("E")}′ = ${fr(`${q("U")}′`, q("d"))} = ${fr("54&nbsp;V", `5${p10(-4)}&nbsp;m`)} = ${s("1.08", 5, "V/m")}`], r: `${q("q")} ≈ 6.12&nbsp;nC; ${q("U")}′ = 54&nbsp;V; ${q("E")}′ = 108&nbsp;kV/m` },
     { t: "def", real: true, titlu: "Combining capacitors", h: `<p><b>In parallel:</b> plates of the same kind are joined together. All the capacitors have <b>the same voltage</b>, and the total charge is the sum of the charges: the capacitances add.</p><p><b>In series:</b> a plate of one capacitor is joined to only one plate of the next. All the capacitors carry <b>the same charge</b>, and the total voltage is the sum of the voltages: the reciprocals of the capacitances add. The capacitance of a series combination is smaller than the smallest of the capacitances.</p>` },
-    { t: "fig", real: true, id: "grupareC", cap: "Capacitors in parallel and in series.",
+    { t: "fig", real: true, id: "foto-grupare", foto: "img/t41-fond.webp", alt: "Three capacitors in parallel and three capacitors in series", cap: "Capacitors in parallel and in series. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 23.6, y: 50, t: "Parallel combination", d: "The upper plates are joined together, and so are the lower ones: U₁ = U₂ = U₃ = U, and q = q₁ + q₂ + q₃.", k: ["par"] },
-        { x: 75.7, y: 50, t: "Series combination", d: "The capacitors are connected one after another: q₁ = q₂ = q₃ = q, and U = U₁ + U₂ + U₃.", k: ["ser"] }
+        { x: 4.5, y: 8.7, t: "Parallel combination", d: "The upper plates are joined together, and so are the lower ones: U₁ = U₂ = U₃ = U, and q = q₁ + q₂ + q₃.", k: ["par"] },
+        { x: 55.1, y: 8.7, t: "Series combination", d: "The capacitors are connected one after another: q₁ = q₂ = q₃ = q, and U = U₁ + U₂ + U₃.", k: ["ser"] }
       ] },
     { t: "fbox", real: true, titlu: "of a parallel combination", f: `${q("Cp")} = ${q("C1")} + ${q("C2")} + … + ${sb("C", "n")}`, q: ["Cp", "C1", "C2"] },
     { t: "fbox", real: true, titlu: "of a series combination", f: `${fr("1", q("Cs"))} = ${fr("1", q("C1"))} + ${fr("1", q("C2"))} + … + ${fr("1", sb("C", "n"))}`, q: ["Cs", "C1", "C2"], forme: { Cs: `for two capacitors: ${q("Cs")} = ${fr(`${q("C1")}${q("C2")}`, `${q("C1")} + ${q("C2")}`)}` } },

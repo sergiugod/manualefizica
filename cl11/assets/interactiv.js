@@ -655,35 +655,29 @@ F["foto-sare"] = () => peste("fsa", "");
 F["foto-microfon"] = () => peste("fmc", `<g data-k="or"><ellipse class="inel" cx="331" cy="412" rx="80" ry="112" transform="rotate(-14 331 412)" style="stroke:#7ee0f5"/></g>`);
 
 /* 4.6 Condensatorul plan */
-F.condPlan = () => {
-  let l = ""; for (let i = 0; i < 6; i++) l += lc("cp", 170 + i * 50, 104, 170 + i * 50, 186);
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Condensator plan: două plăci paralele de arie S, la distanța d, între ele un dielectric">${def("cp")}
-  <g data-k="arm"><path d="M120 92 L420 92 L470 62 L170 62 Z" fill="#d9473a" opacity=".85"/><path d="M120 212 L420 212 L470 182 L170 182 Z" fill="#2f6fd6" opacity=".85"/>
-    <text class="tx" x="100" y="86" style="fill:#d9473a;font-weight:900">+q</text><text class="tx" x="100" y="230" style="fill:#2f6fd6;font-weight:900">−q</text></g>
-  <g data-k="s"><text class="tx it" x="300" y="84" text-anchor="middle" style="fill:#fff">S</text></g>
-  <g data-k="diel"><path d="M120 196 L420 196 L470 166 L470 76 L420 106 L120 106 Z" class="fl-y" opacity=".18"/><text class="tx it" x="520" y="140">${si("ε", "r", "")}</text></g>
-  <g data-k="e">${l}<text class="tx it" x="440" y="146" style="fill:var(--c4)">E</text></g>
-  <g data-k="d"><line class="st1" style="stroke-width:1.5" x1="96" y1="98" x2="96" y2="206"/><line class="st1" style="stroke-width:1.5" x1="86" y1="98" x2="106" y2="98"/><line class="st1" style="stroke-width:1.5" x1="86" y1="206" x2="106" y2="206"/><text class="tx it" x="72" y="160">d</text></g>
-  <g data-k="simb"><line class="st1" x1="600" y1="110" x2="600" y2="190"/><line class="st1" x1="626" y1="110" x2="626" y2="190"/><line class="st1" x1="560" y1="150" x2="600" y2="150"/><line class="st1" x1="626" y1="150" x2="666" y2="150"/><text class="tx sm" x="613" y="222" text-anchor="middle">simbolul</text></g>
-  <text class="tx sm" x="300" y="270" text-anchor="middle">C = ε₀εrS/d</text></svg>`;
-};
+/* ===== Tema 4.6 ===== */
+const semn46 = (x, y, s, f = 34) => `<text x="${x}" y="${y}" text-anchor="middle" fill="#fff" stroke="rgba(5,14,40,.7)" stroke-width="5" paint-order="stroke" style="font:900 ${f}px Inter,sans-serif">${s > 0 ? "+" : "−"}</text>`;
+F["foto-condPlan"] = () => peste("fcp", `<g data-k="arm"><path d="M572 51 Q 600 130 600 295 Q 600 460 572 538 Q 550 440 550 295 Q 550 140 572 51 Z" fill="#d8322f" opacity=".42"/><path d="M725 51 Q 753 130 752 295 Q 752 460 725 538 Q 698 440 697 295 Q 697 140 725 51 Z" fill="#2f6fd0" opacity=".45"/>${[130, 210, 290, 370, 450].map((y) => semn46(575, y + 12, 1) + semn46(725, y + 12, -1)).join("")}${etI(505, 120, "+q")}${etI(800, 120, "−q")}${etI(505, 215, "S")}</g>
+  <g data-k="diel"><rect x="602" y="86" width="94" height="418" fill="#7ee0f5" opacity=".13"/></g>
+  <g data-k="e">${[130, 190, 400, 460].map((y) => sgL(606, y, 692, y, "#7ee0f5", 6)).join("")}${etI(649, 360, "E")}</g>
+  <g data-k="d"><path d="M601 545 V 592 M697 545 V 592 M601 570 H 697" stroke="rgba(5,14,40,.6)" stroke-width="9"/><path d="M601 545 V 592 M697 545 V 592 M601 570 H 697" stroke="#fff" stroke-width="4"/>${etI(649, 556, "d")}</g>
+  <g data-k="simb"><rect x="1010" y="40" width="290" height="190" rx="18" fill="rgba(5,14,40,.82)" stroke="rgba(255,255,255,.35)" stroke-width="2"/><path d="M1050 122 H 1140 M1170 122 H 1260" stroke="#fff" stroke-width="6"/><path d="M1140 76 V 168 M1170 76 V 168" stroke="#fff" stroke-width="9"/>${etI(1155, 214, "C")}</g>`);
+F["foto-grupare"] = () => { const W = (d) => `<path d="${d}" fill="none" stroke="#e8f0ff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const or = (x, y, n) => `<rect x="${x - 58}" y="${y - 24}" width="116" height="13" rx="4" fill="#d8322f" stroke="#ffc4bb" stroke-width="2"/><rect x="${x - 58}" y="${y + 11}" width="116" height="13" rx="4" fill="#2f6fd0" stroke="#b9d6ff" stroke-width="2"/>${[-36, 36].map((k) => semn46(x + k, y - 32, 1, 30) + semn46(x + k, y + 50, -1, 30)).join("")}${etI(x + 88, y + 12, "C" + jos8(n))}`;
+  const ve = (x, y, n) => `<rect x="${x - 24}" y="${y - 58}" width="13" height="116" rx="4" fill="#d8322f" stroke="#ffc4bb" stroke-width="2"/><rect x="${x + 11}" y="${y - 58}" width="13" height="116" rx="4" fill="#2f6fd0" stroke="#b9d6ff" stroke-width="2"/>${[-34, 40].map((k) => semn46(x - 40, y + k, 1, 30) + semn46(x + 40, y + k, -1, 30)).join("")}${etI(x, y - 78, "C" + jos8(n))}`;
+  const cap = (x, y, s) => `<circle cx="${x}" cy="${y}" r="17" fill="${s > 0 ? "#d8322f" : "#2f6fd0"}" stroke="#fff" stroke-width="3"/>${semn46(x, y + 11, s, 30)}`;
+  const sub = (n) => jos8(n) + `<tspan dy="-8">&#8203;</tspan>`, inv = (n) => `1/C${sub(n)}`;
+  return peste("fgr", `<g data-k="par">${et(330, 70, LB("în paralel", "параллельно", "in parallel"))}${W("M60 170 H 560 M60 520 H 560")}${[170, 340, 510].map((x) => W(`M${x} 170 V 320 M${x} 369 V 520`)).join("")}${[170, 340, 510].map((x, i) => or(x, 345, String(i + 1))).join("")}${cap(60, 170, 1)}${cap(60, 520, -1)}${etI(330, 610, `C${sub("p")} = C${sub("1")} + C${sub("2")} + C${sub("3")}`)}${et(330, 672, LB("aceeași tensiune U", "одинаковое напряжение U", "the same voltage U"))}</g>
+  <path d="M672 50 V 700" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-dasharray="10 10"/>
+  <g data-k="ser">${et(1010, 70, LB("în serie", "последовательно", "in series"))}${W("M720 345 H 806 M854 345 H 986 M1034 345 H 1166 M1214 345 H 1300")}${[830, 1010, 1190].map((x, i) => ve(x, 345, String(i + 1))).join("")}${cap(720, 345, 1)}${cap(1300, 345, -1)}${etI(1010, 610, `${inv("s")} = ${inv("1")} + ${inv("2")} + ${inv("3")}`)}${et(1010, 672, LB("aceeași sarcină q", "одинаковый заряд q", "the same charge q"))}</g>`); };
+F["foto-placa"] = () => peste("fpl", `<g data-k="el"><path class="inel" d="M322 330 Q 330 294 394 294 Q 462 296 466 332 L 474 548 Q 440 580 394 574 Q 344 572 330 546 Z" style="stroke:#7ee0f5"/></g><g data-k="cer"><ellipse class="inel" cx="702" cy="470" rx="52" ry="60" style="stroke:#ffd166"/></g><g data-k="smd"><path class="inel" d="M636 724 L 900 570 L 996 588 L 1000 622 L 716 756 L 640 756 Z" style="stroke:#fff"/></g>`);
+F["foto-tipuri"] = () => peste("ftp", "");
+F["foto-hartieC"] = () => peste("fhc", `<g data-k="f1"><path class="inel" d="M80 338 L 380 330 L 620 230 L 890 320 L 890 340 L 700 318 L 480 420 L 190 452 L 110 430 Z" style="stroke:#d8322f"/></g><g data-k="f2"><path class="inel" d="M166 520 L 460 480 L 740 384 L 1010 440 L 1030 470 L 830 480 L 600 580 L 310 632 L 210 610 Z" style="stroke:#2f6fd0"/></g>`);
+F["foto-variabil"] = () => peste("fva", `<g data-k="mob"><path class="inel" d="M694 176 L 820 152 Q 888 260 888 388 L 816 412 Q 700 330 694 176 Z" style="stroke:#d2500f"/></g>`);
+F["foto-defib"] = () => peste("fdf", `<g data-k="cor"><path class="inel" d="M474 262 L 870 222 L 900 540 L 560 610 L 500 590 Z" style="stroke:#d2500f"/></g>`);
+F["foto-tasta"] = () => peste("fts", `<g data-k="mec"><circle class="inel" cx="682" cy="402" r="60" style="stroke:#ffd166"/></g>`);
 
 /* 4.6 c* Gruparea condensatoarelor */
-F.grupareC = () => {
-  const cv = (x, y) => `<line class="st1" x1="${x - 7}" y1="${y - 22}" x2="${x - 7}" y2="${y + 22}"/><line class="st1" x1="${x + 7}" y1="${y - 22}" x2="${x + 7}" y2="${y + 22}"/>`;
-  const ch = (x, y) => `<line class="st1" x1="${x - 22}" y1="${y - 7}" x2="${x + 22}" y2="${y - 7}"/><line class="st1" x1="${x - 22}" y1="${y + 7}" x2="${x + 22}" y2="${y + 7}"/>`;
-  return `<svg viewBox="0 0 720 270" class="ilus" role="img" aria-label="Condensatoare grupate în paralel și în serie">
-  <g data-k="par"><text class="tx" x="170" y="30" text-anchor="middle">în paralel</text>
-    <line class="st2" x1="60" y1="70" x2="280" y2="70"/><line class="st2" x1="60" y1="200" x2="280" y2="200"/>
-    ${[100, 170, 240].map((x) => `<line class="st2" x1="${x}" y1="70" x2="${x}" y2="128"/><line class="st2" x1="${x}" y1="142" x2="${x}" y2="200"/>${ch(x, 135)}`).join("")}
-    <text class="tx it" x="118" y="120">${si("C", "1", "")}</text><text class="tx it" x="188" y="120">${si("C", "2", "")}</text><text class="tx it" x="258" y="120">${si("C", "3", "")}</text>
-    <text class="tx sm" x="170" y="236" text-anchor="middle">U este aceeași; Cp = C₁ + C₂ + C₃</text></g>
-  <line class="st2 dash ghost" x1="360" y1="20" x2="360" y2="250"/>
-  <g data-k="ser"><text class="tx" x="545" y="30" text-anchor="middle">în serie</text>
-    <line class="st2" x1="400" y1="135" x2="433" y2="135"/>${cv(440, 135)}<line class="st2" x1="447" y1="135" x2="508" y2="135"/>${cv(515, 135)}<line class="st2" x1="522" y1="135" x2="583" y2="135"/>${cv(590, 135)}<line class="st2" x1="597" y1="135" x2="690" y2="135"/>
-    <text class="tx it" x="440" y="100" text-anchor="middle">${si("C", "1", "")}</text><text class="tx it" x="515" y="100" text-anchor="middle">${si("C", "2", "")}</text><text class="tx it" x="590" y="100" text-anchor="middle">${si("C", "3", "")}</text>
-    <text class="tx sm" x="545" y="236" text-anchor="middle">q este aceeași; 1/Cs = 1/C₁ + 1/C₂ + 1/C₃</text></g></svg>`;
-};
 
 /* 4.7 Energia condensatorului: aria de sub graficul U(q) */
 F.energieGraf = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Graficul tensiunii în funcție de sarcină este o dreaptă; aria triunghiului este energia condensatorului">${def("eg")}

@@ -1428,31 +1428,43 @@ S.dielectric = (el) => {
 };
 
 /* ---------- 4.6 Condensatorul plan ---------- */
+/* baterie desenată cu volum: borna „+” sus */
+function baterie46(x, cx, cy, eticheta) {
+  const g = x.createLinearGradient(cx - 19, 0, cx + 19, 0); [["#2a3346", 0], ["#8794ad", .35], ["#3a455d", .7], ["#151b29", 1]].forEach(([c, p]) => g.addColorStop(p, c));
+  cutieR(x, cx - 7, cy - 46, 14, 10, 3, "#d9dee8", null); x.fillStyle = g; cutieR(x, cx - 19, cy - 38, 38, 76, 5, g, "rgba(5,14,40,.6)");
+  const h = x.createLinearGradient(cx - 19, 0, cx + 19, 0); [["#7a3a08", 0], ["#ffb35c", .35], ["#b4600f", 1]].forEach(([c, p]) => h.addColorStop(p, c)); cutieR(x, cx - 19, cy - 38, 38, 24, 5, h, null);
+  textF(x, "+", cx, cy - 20, "#fff", "center", "900 17px Inter, sans-serif"); textF(x, "−", cx, cy + 32, "#fff", "center", "900 17px Inter, sans-serif"); if (eticheta) textF(x, eticheta, cx, cy + 6, "#fff", "center", "800 12px Inter, system-ui, sans-serif");
+}
 S.condensator = (el) => {
   const C = culori(), box = cutie(el, "Simulare: capacitatea condensatorului plan");
-  indemn(box, "Schimbă aria armăturilor, distanța dintre ele, dielectricul și tensiunea. Urmărește capacitatea, sarcina și intensitatea câmpului.");
-  const P = panza(box, 640, 280, "Condensator plan conectat la o sursă de tensiune");
-  const r = afisaj(box, [["c", "Capacitatea C = ε₀εrS/d"], ["q", "Sarcina q = CU"], ["e", "Intensitatea E = U/d"]]);
-  const MED = [["aer", 1], ["parafină", 2.2], ["porțelan", 5], ["sticlă", 7]];
-  const ctl = controale(box, `${rng("s", "S, cm²", 50, 400, 10, 200)}${rng("d", "d, mm", 1, 10, 0.5, 4)}<label>Dielectricul <select data-k="m">${MED.map(([n, e], i) => `<option value="${i}">${n} (εr = ${fmt(e, 1)})</option>`).join("")}</select></label>${rng("u", "U, V", 0, 200, 10, 100)}`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  return bucla(P.c, () => {
-    const S2 = +g("s").value * 1e-4, d = +g("d").value * 1e-3, er = MED[+g("m").value][1], U = +g("u").value;
-    const Cc = EPS0 * er * S2 / d, q = Cc * U, E = U / d, x = P.x;
+  indemn(box, "Schimbă aria armăturilor, distanța dintre ele, dielectricul și tensiunea. Apoi deconectează sursa: sarcina nu se mai schimbă, dar tensiunea se schimbă.");
+  const P = panza(box, 640, 300, "Condensator plan conectat la o sursă de tensiune");
+  const r = afisaj(box, [["c", "Capacitatea C = ε₀εrS/d"], ["q", "Sarcina q = CU"], ["u", "Tensiunea U = q/C"], ["e", "Intensitatea E = U/d"]]);
+  const MED = [["aer", 1], ["parafină", 2.2], ["porțelan", 5], ["sticlă", 7]], TINT = [null, "245,240,220", "255,250,240", "126,224,210"];
+  const ctl = controale(box, `<label>Sursa <select data-k="k"><option value="1">conectată</option><option value="0">deconectată</option></select></label>${rng("s", "S, cm²", 50, 400, 10, 200)}${rng("d", "d, mm", 1, 10, 0.5, 4)}<label>Dielectricul <select data-k="m">${MED.map(([n, e], i) => `<option value="${i}">${n} (εr = ${fmt(e, 1)})</option>`).join("")}</select></label>${rng("u", "U, V", 0, 200, 10, 100)}`);
+  const g = (k) => ctl.querySelector(`[data-k="${k}"]`); let q = 0, sw = 1, tt = 0;
+  return bucla(P.c, (dt) => {
+    const S2 = +g("s").value * 1e-4, d = +g("d").value * 1e-3, m = +g("m").value, er = MED[m][1], leg = g("k").value === "1", Cc = EPS0 * er * S2 / d;
+    if (leg) q = Cc * +g("u").value; g("u").disabled = !leg; g("u").closest("label").style.opacity = leg ? "" : ".45";
+    const U = q / Cc, E = U / d, x = P.x; sw += ((leg ? 1 : 0) - sw) * Math.min(1, dt * 8); tt += dt;
     ["s", "d", "u"].forEach((k) => (ctl.querySelector(`[data-v="${k}"]`).textContent = fmt(+g(k).value, k === "d" ? 1 : 0)));
-    x.clearRect(0, 0, 640, 280);
-    const Lp = 160 + 260 * Math.sqrt(S2 / 0.04), gap = 30 + 14 * d * 1000, X1 = 290 - Lp / 2, X2 = 290 + Lp / 2, Y1 = 140 - gap / 2, Y2 = 140 + gap / 2;
-    if (er > 1) { x.fillStyle = `rgba(126,224,245,${(0.06 + er * 0.025).toFixed(2)})`; x.fillRect(X1, Y1, Lp, gap); }
-    const n = q > 0 ? Math.max(1, Math.min(16, Math.round(4 * (Math.log10(q) + 10)))) : 0;     // numărul de semne crește cu sarcina
-    cutieR(x, X1, Y1 - 6, Lp, 8, 3, "#c7362b", null); cutieR(x, X1, Y2 - 2, Lp, 8, 3, "#1f5fbf", null);
-    for (let i = 0; i < n; i++) { const xx = X1 + 10 + i * (Lp - 20) / Math.max(n - 1, 1); text(x, "+", xx, Y1 - 12, "#ff9b8f", "center", "900 13px Inter, sans-serif"); text(x, "−", xx, Y2 + 22, "#8fc2ff", "center", "900 13px Inter, sans-serif"); }
-    if (U > 0) { const m = Math.max(2, Math.min(12, Math.round(E / 4000))); for (let i = 0; i < m; i++) { const xx = X1 + 14 + i * (Lp - 28) / Math.max(m - 1, 1); sageata(x, xx, Y1 + 4, xx, Y2 - 4, C.sky, 2); } }
-    // sursa și firele
-    linie(x, X2, Y1 - 2, 590, Y1 - 2, C.ink, 2); linie(x, X2, Y2 + 2, 590, Y2 + 2, C.ink, 2); linie(x, 590, Y1 - 2, 590, 120, C.ink, 2); linie(x, 590, Y2 + 2, 590, 160, C.ink, 2);
-    linie(x, 570, 120, 610, 120, C.ink, 3); linie(x, 580, 134, 600, 134, C.ink, 5); text(x, "+", 618, 126, "#ff9b8f", "left", "900 14px Inter, sans-serif");
-    linie(x, 590, 134, 590, 160, C.ink, 2); text(x, "U = " + U + " V", 600, 175, C.muted, "center", "700 13px Inter, sans-serif");
-    linie(x, X1 - 18, Y1, X1 - 18, Y2, C.muted, 1.5); text(x, "d", X1 - 26, 146, C.muted, "right", "italic 700 16px 'Times New Roman', serif");
-    r.c.textContent = sci(Cc) + " F"; r.q.textContent = sci(q) + " C"; r.e.textContent = sci(E) + " V/m";
+    const bg = foto("fond41"); if (bg) x.drawImage(bg, 0, 0, 640, 300); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 300); }
+    const Lp = 110 + 210 * Math.sqrt(S2 / 0.04), k = Math.sqrt(S2 / 0.04), DX = 24 + 34 * k, DY = 14 + 20 * k, gap = 18 + 12.5 * d * 1000, X1 = 235 - (Lp + DX) / 2, X2 = X1 + Lp, Y1 = 162 - gap / 2 + DY / 4, Y2 = Y1 + gap;
+    const placa = (y, c1, c2, c3) => { const f = (p, c) => { x.beginPath(); p.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.closePath(); x.fillStyle = c; x.fill(); };
+      const gr = x.createLinearGradient(X1, y, X2 + DX, y - DY); gr.addColorStop(0, c1); gr.addColorStop(.45, "#f3f6fb"); gr.addColorStop(1, c2); f([[X1, y], [X2, y], [X2 + DX, y - DY], [X1 + DX, y - DY]], gr); f([[X1, y], [X2, y], [X2, y + 7], [X1, y + 7]], c3); f([[X2, y], [X2 + DX, y - DY], [X2 + DX, y - DY + 7], [X2, y + 7]], c2); };
+    // firele și sursa
+    const YS = Y1 - DY / 2 + 3, YJ = Y2 - DY / 2 + 3, XF = X2 + DX / 2; [[4, "rgba(5,14,40,.6)"], [0, "#c9d3e6"]].forEach(([p, c]) => { const w = 3 + p; linie(x, XF, YS, 470, YS, c, w); linie(x, 470, YS, 470, 40, c, w); linie(x, 470, 40, 500, 40, c, w); linie(x, 540, 40, 590, 40, c, w); linie(x, 590, 40, 590, 106, c, w); linie(x, 590, 188, 590, 270, c, w); linie(x, 590, 270, 470, 270, c, w); linie(x, 470, 270, 470, YJ, c, w); linie(x, 470, YJ, XF, YJ, c, w); linie(x, 500, 40, 500 + 40 * Math.cos((1 - sw) * 0.75), 40 - 40 * Math.sin((1 - sw) * 0.75), p ? c : "#ffd166", w + 1); });
+    disc(x, 500, 40, 4.5, "#ffd166"); disc(x, 540, 40, 4.5, "#ffd166"); baterie46(x, 590, 150, leg ? TR(fmt(U, 0) + " V") : "");
+    placa(Y2, "#8fb4ea", "#2f5fa8", "#2f6fd0");
+    if (m) { const t = TINT[m], a = m === 3 ? .22 : .5; x.fillStyle = `rgba(${t},${a})`; x.beginPath(); x.moveTo(X1, Y1 + 7); x.lineTo(X2, Y1 + 7); x.lineTo(X2, Y2); x.lineTo(X1, Y2); x.fill(); x.fillStyle = `rgba(${t},${a * .7})`; x.beginPath(); x.moveTo(X2, Y1 + 7); x.lineTo(X2 + DX, Y1 + 7 - DY); x.lineTo(X2 + DX, Y2 - DY); x.lineTo(X2, Y2); x.fill(); x.strokeStyle = `rgba(${t},.9)`; x.lineWidth = 1.2; x.strokeRect(X1, Y1 + 7, Lp, gap - 7); }
+    if (E > 1) { const n = Math.max(2, Math.min(15, Math.round(Math.sqrt(E / 1000)) + 1)); for (let i = 0; i < n; i++) { const xx = X1 + 14 + i * (Lp - 28) / (n - 1); sageata(x, xx, Y1 + 9, xx, Y2 - 2, m === 1 || m === 2 ? "#0f6f93" : "#7ee0f5", 2.2); } }
+    placa(Y1, "#f0a49b", "#a3322c", "#d8322f");
+    const n = q > 0 ? Math.max(1, Math.min(16, Math.round(4 * (Math.log10(q) + 10)))) : 0;             // numărul de semne crește cu sarcina
+    for (let i = 0; i < n; i++) { const f = (i + .5) / n, xx = X1 + 12 + f * (Lp - 24) + DX * (i % 2 ? .62 : .3), yo = DY * (i % 2 ? .62 : .3); bila41(x, xx, Y1 - yo, 6, 1); bila41(x, X1 + 12 + f * (Lp - 24), Y2 + 14, 6, -1); }
+    linieF(x, X1 - 16, Y1 + 7, X1 - 16, Y2, "#fff", 2); linieF(x, X1 - 21, Y1 + 7, X1 - 11, Y1 + 7, "#fff", 2); linieF(x, X1 - 21, Y2, X1 - 11, Y2, "#fff", 2); textF(x, "d", X1 - 28, (Y1 + Y2) / 2 + 8, "#fff", "center", "italic 700 18px 'Times New Roman', serif");
+    textF(x, "S", X1 + DX + Lp / 2, Y1 - DY + -8, "#fff", "center", "italic 700 18px 'Times New Roman', serif");
+    textF(x, "U = " + TR(fmt(U, U < 10 ? 1 : 0) + " V"), 235, 288, "#ffd166", "center", "800 15px Inter, system-ui, sans-serif");
+    r.c.textContent = sci(Cc) + " F"; r.q.textContent = sci(q) + " C"; r.u.textContent = fmt(U, U < 10 ? 1 : 0) + " V"; r.e.textContent = sci(E) + " V/m"; [r.c, r.q, r.e].forEach((o) => { o.style.fontSize = "15px"; });
   });
 };
 
@@ -1460,31 +1472,36 @@ S.condensator = (el) => {
 S.grupare = (el) => {
   const C = culori(), box = cutie(el, "Simulare: gruparea condensatoarelor în paralel și în serie");
   indemn(box, "Alege capacitățile și modul de grupare. La gruparea în paralel tensiunea este aceeași, iar la gruparea în serie sarcina este aceeași.");
-  const P = panza(box, 640, 250, "Două condensatoare grupate în paralel sau în serie, conectate la o sursă");
+  const P = panza(box, 640, 290, "Două condensatoare grupate în paralel sau în serie, conectate la o sursă");
   const r = afisaj(box, [["c", "Capacitatea echivalentă"], ["q", "Sarcinile q₁ și q₂"], ["u", "Tensiunile U₁ și U₂"]]);
   const ctl = controale(box, `${rng("c1", "C₁, μF", 1, 10, 1, 2)}${rng("c2", "C₂, μF", 1, 10, 1, 6)}${rng("u", "U, V", 2, 24, 2, 12)}<label>Gruparea <select data-k="m"><option value="p">în paralel</option><option value="s">în serie</option></select></label>`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  const cond = (x, cx, cy, et, col) => { linie(x, cx - 6, cy - 24, cx - 6, cy + 24, col, 5); linie(x, cx + 6, cy - 24, cx + 6, cy + 24, col, 5); text(x, et, cx, cy - 32, C.ink, "center", "italic 700 16px 'Times New Roman', serif"); };
+  const g = (k) => ctl.querySelector(`[data-k="${k}"]`), IT = "italic 700 19px 'Times New Roman', serif", B = "800 13px Inter, system-ui, sans-serif";
   return bucla(P.c, () => {
-    const c1 = +g("c1").value, c2 = +g("c2").value, U = +g("u").value, par = g("m").value === "p";
+    const c1 = +g("c1").value, c2 = +g("c2").value, U = +g("u").value, par = g("m").value === "p", x = P.x;
     ["c1", "c2", "u"].forEach((k) => (ctl.querySelector(`[data-v="${k}"]`).textContent = g(k).value));
-    const Ce = par ? c1 + c2 : c1 * c2 / (c1 + c2), q1 = par ? c1 * U : Ce * U, q2 = par ? c2 * U : Ce * U, U1 = q1 / c1, U2 = q2 / c2, x = P.x;
-    x.clearRect(0, 0, 640, 250);
-    const col = C.ink;
-    // sursa în stânga
-    linie(x, 60, 105, 60, 145, col, 3); linie(x, 72, 115, 72, 135, col, 5); text(x, "U", 66, 175, C.muted, "center", "italic 700 16px 'Times New Roman', serif");
+    const Ce = par ? c1 + c2 : c1 * c2 / (c1 + c2), q1 = par ? c1 * U : Ce * U, q2 = par ? c2 * U : Ce * U, U1 = q1 / c1, U2 = q2 / c2;
+    const bg = foto("fond41"); if (bg) x.drawImage(bg, 0, 0, 640, 290); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 290); }
+    const fir = (L) => { linieF(x, L[0], L[1], L[2], L[3], "#c9d3e6", 3); }, nr = (q) => Math.max(1, Math.round(9 * Math.sqrt(q / 240))), W = (c) => 36 + 7 * c;     // armăturile sunt mai late la capacitate mai mare
     if (par) {
-      linie(x, 60, 105, 60, 50, col, 2); linie(x, 60, 50, 500, 50, col, 2); linie(x, 72, 125, 72, 210, col, 2); linie(x, 72, 210, 500, 210, col, 2);
-      [[250, c1, "C₁"], [430, c2, "C₂"]].forEach(([cx, , et], i) => { linie(x, cx, 50, cx, 106, col, 2); linie(x, cx, 154, cx, 210, col, 2); x.save(); x.translate(cx, 130); x.rotate(Math.PI / 2); cond(x, 0, 0, "", i ? "#5fe39a" : "#ffb066"); x.restore(); text(x, et, cx + 34, 136, C.ink, "left", "italic 700 16px 'Times New Roman', serif"); });
-      text(x, TR("aceeași tensiune U"), 340, 238, C.acc, "center", "700 13px Inter, sans-serif");
+      [[80, 40, 460, 40], [80, 236, 460, 236], [80, 40, 80, 100], [80, 178, 80, 236]].forEach(fir);
+      [[235, c1, q1, "C₁", "q₁"], [460, c2, q2, "C₂", "q₂"]].forEach(([cx, c, q, e, eq1]) => {
+        fir([cx, 40, cx, 122]); fir([cx, 152, cx, 236]); const w = W(c), n = nr(q); cutieR(x, cx - w / 2, 118, w, 8, 3, "#d8322f", "#ffc4bb"); cutieR(x, cx - w / 2, 150, w, 8, 3, "#2f6fd0", "#b9d6ff");
+        for (let i = 0; i < n; i++) { const xx = cx + (i - (n - 1) / 2) * Math.min(12, (w - 8) / n); bila41(x, xx, 110, 5.5, 1); bila41(x, xx, 166, 5.5, -1); }
+        textF(x, e, cx + 58, 128, "#fff", "left", IT); textF(x, eq1 + " = " + TR(fmt(q, 0) + " μC"), cx + 58, 150, "#ffd166", "left", B);
+      });
+      textF(x, "aceeași tensiune U", 340, 272, "#7ee787", "center", "800 15px Inter, system-ui, sans-serif");
     } else {
-      linie(x, 60, 105, 60, 60, col, 2); linie(x, 60, 60, 600, 60, col, 2); linie(x, 600, 60, 600, 200, col, 2); linie(x, 72, 135, 72, 200, col, 2);
-      linie(x, 72, 200, 600, 200, col, 2);
-      x.clearRect(244, 196, 24, 8); x.clearRect(424, 196, 24, 8);
-      cond(x, 256, 200, "C₁", "#ffb066"); cond(x, 436, 200, "C₂", "#5fe39a");
-      text(x, TR("aceeași sarcină q"), 340, 238, C.acc, "center", "700 13px Inter, sans-serif");
+      [[80, 100, 80, 90], [80, 90, 600, 90], [600, 90, 600, 236], [600, 236, 80, 236], [80, 178, 80, 236]].forEach(fir);
+      [[250, c1, U1, "C₁", "U₁"], [450, c2, U2, "C₂", "U₂"]].forEach(([cx, c, u, e, eu], i) => {
+        const h = W(c), n = nr(q1); if (bg) x.drawImage(bg, (cx - 10) * bg.width / 640, 80 * bg.height / 290, 20 * bg.width / 640, 20 * bg.height / 290, cx - 10, 80, 20, 20);
+        cutieR(x, cx - 18, 90 - h / 2, 8, h, 3, "#d8322f", "#ffc4bb"); cutieR(x, cx + 10, 90 - h / 2, 8, h, 3, "#2f6fd0", "#b9d6ff");
+        for (let k = 0; k < n; k++) { const y = 90 + (k - (n - 1) / 2) * Math.min(12, (h - 8) / n); bila41(x, cx - 25, y, 5.5, 1); bila41(x, cx + 25, y, 5.5, -1); }
+        textF(x, e, cx, 168, "#fff", "center", IT); textF(x, eu + " = " + TR(fmt(u, 2) + " V"), cx, 192, "#ffd166", "center", B);
+      });
+      textF(x, "aceeași sarcină q", 340, 272, "#7ee787", "center", "800 15px Inter, system-ui, sans-serif");
     }
-    r.c.textContent = fmt(Ce, 2) + " μF"; r.q.textContent = fmt(q1, 1) + " μC; " + fmt(q2, 1) + " μC"; r.u.textContent = fmt(U1, 2) + " V; " + fmt(U2, 2) + " V";
+    baterie46(x, 80, 140, TR(U + " V"));
+    r.c.textContent = fmt(Ce, 2) + " μF"; r.q.textContent = fmt(q1, 1) + " μC; " + fmt(q2, 1) + " μC"; r.u.textContent = fmt(U1, 2) + " V; " + fmt(U2, 2) + " V"; [r.q, r.u].forEach((o) => { o.style.fontSize = "14px"; });
   });
 };
 

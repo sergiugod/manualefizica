@@ -873,13 +873,53 @@ T["4-8"] = {
 T["4-9"] = {
   intro: "Even a single conductor, far from other bodies, can store charge. You will learn what the capacitance of a conducting sphere depends on and how large the capacitance of the whole Earth is.",
   invata: [
+    { t: "fig", id: "foto-vdg", foto: "img/t49-vdg.webp", alt: "A Van de Graaff generator with a shiny metal sphere on a transparent column", cap: "The Van de Graaff generator: its sphere is an isolated conductor (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 47.6, y: 19.8, t: "The sphere", d: "It is far from other bodies and insulated from the Earth. The charge sits on its outer surface.", k: ["sf"] },
+        { x: 52.5, y: 50.9, t: "The column", d: "It is made of insulating plastic, so the charge does not pass to the Earth.", k: ["col"] },
+        { x: 48.4, y: 72.1, t: "The belt", d: "It carries charge from the bottom to the top. The potential of the sphere rises until the air around it breaks down and a spark appears.", k: ["cur"] }
+      ] },
     { t: "def", titlu: "Capacitance of an isolated conductor", h: `<p>The capacitance of an isolated conductor is the ratio of its charge to its potential (with the potential of very distant points taken as zero): ${q("C")} = ${q("q")}/${q("phi")}. It depends on the shape and size of the conductor and on the surrounding medium, but not on the charge.</p>` },
+    { t: "fig", id: "foto-vase", foto: "img/t49-vase.webp", alt: "Two glass cylinders, one narrow and one wide, with water at the same level", cap: "A comparison: two vessels with water at the same level (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 45.1, y: 39.9, t: "The water level", d: "It is like the potential φ. It is the same in both vessels.", k: ["niv"] },
+        { x: 32.7, y: 62.2, t: "The narrow vessel", d: "It needs little water to reach this level. A conductor with a small capacitance behaves like this.", k: ["lat"] },
+        { x: 62.7, y: 62.2, t: "The wide vessel", d: "It needs more water for the same level. A conductor with a large capacitance behaves like this: at the same potential it has more charge.", k: ["lat"] }
+      ] },
     { t: "p", h: `For a sphere of radius ${q("Rs")}, the potential is ${q("phi")} = ${q("q")}/(4π${q("eps0")}${q("epsr")}${q("Rs")}). Dividing the charge by the potential gives the capacitance of the sphere: it is proportional to the radius.` },
     { t: "fbox", titlu: "of the capacitance of a conducting sphere", f: `${q("C")} = 4π${q("eps0")}${q("epsr")}${q("Rs")}`, q: ["C", "eps0", "epsr", "Rs"], forme: { Rs: `${q("Rs")} = ${fr(q("C"), `4π${q("eps0")}${q("epsr")}`)}` }, nota: `In air: ${q("C")} = ${fr(q("Rs"), q("kc"))}, that is, about ${s("1.11", -10, "F")} for every metre of radius.` },
+    { t: "fig", id: "foto-sfere", foto: "img/t49-sfere.webp", alt: "Three metal spheres of different sizes on insulating glass stands", cap: "The capacitance of a sphere in air grows in proportion to its radius (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 21.8, y: 47.6, t: "The small sphere", d: "With a radius of 6&nbsp;cm the capacitance is only 6.7&nbsp;pF.", k: ["raza"] },
+        { x: 50.0, y: 44.3, t: "The medium sphere", d: "With a radius of 10&nbsp;cm the capacitance is 11&nbsp;pF. Every centimetre of radius adds about 1.1&nbsp;pF.", k: ["raza"] },
+        { x: 22.0, y: 63.5, t: "The glass stand", d: "It insulates the sphere from the Earth. Without it the charge would leak away.", k: ["st"] }
+      ] },
     { t: "sim", nume: "sferaC" },
+    { t: "fig", id: "foto-pamant", foto: "img/t49-pamant.webp", alt: "The Earth seen from space with its radius marked, and an electrolytic capacitor beside it", cap: "The Earth as a conducting sphere: its capacitance is that of an ordinary capacitor. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 52.1, y: 39.7, t: "The Earth", d: "Its capacitance is much larger than that of bodies in the laboratory. That is why its potential practically does not change when we give it charge.", k: ["p"] },
+        { x: 19.3, y: 43.7, t: "The electrolytic capacitor", d: "A capacitor the size of a finger can have the same capacitance, because its plates are very close together.", k: ["co"] },
+        { x: 71.4, y: 35.7, t: "The radius of the Earth", d: "C = R/k = 6.4·10⁶ : 9·10⁹ F ≈ 7.1·10⁻⁴ F.", k: ["raza"] }
+      ] },
     { t: "p", h: `Even the Earth, with a radius of 6400&nbsp;km, has a capacitance of only about 710&nbsp;μF, like an ordinary electrolytic capacitor. A parallel-plate air capacitor of the same capacitance, with its plates 0.05&nbsp;mm apart, would have a plate area of about 4000&nbsp;m². That is why capacitors, with their closely spaced plates, store far more charge than isolated conductors of the same size.` },
-    { t: "exemplu", enunt: "Find the capacitance of the Earth, treating it as a conducting sphere of radius 6400&nbsp;km.",
+    { t: "exemplu", titlu: "Solved problem: the capacitance of the Earth", enunt: "Find the capacitance of the Earth, treating it as a conducting sphere of radius 6400&nbsp;km.",
       seDa: [`${q("Rs")} = 6400&nbsp;km`], si: [`${q("Rs")} = ${s("6.4", 6, "m")}`], pasi: [`${q("C")} = ${fr(q("Rs"), q("kc"))} = ${fr(`6.4${p10(6)}`, `9${p10(9)}`)}&nbsp;F ≈ ${s("7.1", -4, "F")}`], r: `${q("C")} ≈ 710&nbsp;μF` },
+    { t: "fig", id: "foto-ecran", foto: "img/t49-ecran.webp", alt: "A finger touching the screen of a phone lying on a table", cap: "A touchscreen senses the capacitance of the finger (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 47.6, y: 41.0, t: "The finger", d: "It is a conductor. When it comes close to the screen, it slightly changes the capacitance of the electrodes at that place.", k: ["deg"] },
+        { x: 64.0, y: 52.9, t: "The grid of electrodes", d: "Under the glass there are transparent electrodes in rows and columns (drawn here). The phone measures the capacitance at every crossing and finds where the finger is.", k: ["gr"] },
+        { x: 9.7, y: 31.7, t: "The human body", d: "It is a conductor with a capacitance of about 100&nbsp;pF. An ordinary glove keeps the finger too far away, so the screen does not respond.", k: ["om"] }
+      ] },
+    { t: "p", uz: 1, h: `<b>From everyday life: the capacitance of things around us</b> <table class="tab"><tr><th>Body</th><th>Approximate capacitance</th><th>What we notice</th></tr><tr><td>The sphere of a school Van de Graaff generator</td><td>10&nbsp;pF</td><td>it reaches hundreds of thousands of volts with only a few microcoulombs</td></tr><tr><td>The human body</td><td>100&nbsp;pF</td><td>after walking on a carpet it reaches thousands of volts and a spark jumps</td></tr><tr><td>A car on rubber tyres</td><td>hundreds of pF</td><td>you sometimes get a shock when you touch the door</td></tr><tr><td>The Earth</td><td>710&nbsp;μF</td><td>through earthing it takes the charge, and its potential practically does not change</td></tr></table>` },
+    { t: "exemplu", titlu: "Solved problem: the Van de Graaff generator", enunt: `The sphere of a laboratory Van de Graaff generator has a radius of 12&nbsp;cm. Air breaks down when the field strength reaches 3·10<sup>6</sup>&nbsp;V/m. What is the capacitance of the sphere, and what are the highest potential and the largest charge it can have?`,
+      seDa: [`${q("Rs")} = 12&nbsp;cm`, `${q("E")} = 3·10<sup>6</sup>&nbsp;V/m`], si: [`${q("Rs")} = 0.12&nbsp;m`],
+      pasi: [`${q("C")} = ${fr(`${q("Rs")}`, `${q("kc")}`)} = ${fr(`0.12`, `9·10<sup>9</sup>`)}&nbsp;F ≈ 1.33·10<sup>−11</sup>&nbsp;F`, `At the surface of the sphere ${q("E")} = ${fr(`${q("kc")}${q("q")}`, `${q("Rs")}<sup>2</sup>`)} and ${q("phi")} = ${fr(`${q("kc")}${q("q")}`, `${q("Rs")}`)}, so ${q("phi")} = ${q("E")}${q("Rs")} = 3·10<sup>6</sup> × 0.12&nbsp;V = 3.6·10<sup>5</sup>&nbsp;V`, `${q("q")} = ${q("C")}${q("phi")} = 1.33·10<sup>−11</sup> × 3.6·10<sup>5</sup>&nbsp;C ≈ 4.8·10<sup>−6</sup>&nbsp;C`], r: `${q("C")} ≈ 13.3&nbsp;pF; ${q("phi")} = 360&nbsp;kV; ${q("q")} ≈ 4.8&nbsp;μC` },
+    { t: "exemplu", titlu: "Solved problem: a person as an isolated conductor", enunt: `The human body has a capacitance of about 100&nbsp;pF. After walking on a synthetic carpet, a person is at a potential of 8&nbsp;kV. What charge has built up on the body? What radius would a sphere of the same capacitance have?`,
+      seDa: [`${q("C")} = 100&nbsp;pF`, `${q("phi")} = 8&nbsp;kV`], si: [`${q("C")} = 10<sup>−10</sup>&nbsp;F`, `${q("phi")} = 8000&nbsp;V`],
+      pasi: [`${q("q")} = ${q("C")}${q("phi")} = 10<sup>−10</sup> × 8000&nbsp;C = 8·10<sup>−7</sup>&nbsp;C`, `${q("Rs")} = ${q("kc")}${q("C")} = 9·10<sup>9</sup> × 10<sup>−10</sup>&nbsp;m = 0.9&nbsp;m`], r: `${q("q")} = 0.8&nbsp;μC; ${q("Rs")} = 0.9&nbsp;m` },
+    { t: "exemplu", titlu: "Solved problem: two spheres joined by a wire", enunt: `A metal sphere of radius 10&nbsp;cm has a charge of 8&nbsp;nC. It is joined by a long thin wire to an uncharged sphere of radius 30&nbsp;cm, placed far away. What potential is reached and what charge does each sphere have?`,
+      seDa: [`<i>R</i><sub>1</sub> = 10&nbsp;cm`, `<i>R</i><sub>2</sub> = 30&nbsp;cm`, `${q("q")} = 8&nbsp;nC`], si: [`<i>R</i><sub>1</sub> = 0.1&nbsp;m`, `<i>R</i><sub>2</sub> = 0.3&nbsp;m`, `${q("q")} = 8·10<sup>−9</sup>&nbsp;C`],
+      pasi: [`Once joined, the spheres have the same potential and the total charge is conserved: ${q("q")} = (<i>C</i><sub>1</sub> + <i>C</i><sub>2</sub>)${q("phi")}.`, `${q("phi")} = ${fr(`${q("kc")}${q("q")}`, `<i>R</i><sub>1</sub> + <i>R</i><sub>2</sub>`)} = ${fr(`9·10<sup>9</sup> × 8·10<sup>−9</sup>`, `0.4`)}&nbsp;V = 180&nbsp;V`, `<i>q</i><sub>1</sub> = ${fr(`<i>R</i><sub>1</sub>${q("phi")}`, `${q("kc")}`)} = ${fr(`0.1 × 180`, `9·10<sup>9</sup>`)}&nbsp;C = 2·10<sup>−9</sup>&nbsp;C`, `<i>q</i><sub>2</sub> = ${q("q")} − <i>q</i><sub>1</sub> = 6·10<sup>−9</sup>&nbsp;C`, `The sphere with 3 times the radius takes 3 times the charge. For the same reason an earthed body gives practically all its charge to the Earth.`], r: `${q("phi")} = 180&nbsp;V; <i>q</i><sub>1</sub> = 2&nbsp;nC; <i>q</i><sub>2</sub> = 6&nbsp;nC` },
     { t: "ret", titlu: "Remember", h: `<p>Capacitance of an isolated conductor: ${q("C")} = ${q("q")}/${q("phi")}. Sphere: ${q("C")} = 4π${q("eps0")}${q("epsr")}${q("Rs")}, proportional to the radius.</p>` },
     { t: "marimi", lista: ["C", "q", "phi", "Rs", "eps0", "epsr"] },
     { t: "concepte", lista: ["isolated conductor", "capacitance of a sphere"] }

@@ -713,6 +713,17 @@ F["foto-tava"] = () => { let l = ""; [.2, .4, .6, .8].forEach((t, i) => { const 
 F["foto-ecg"] = () => peste("fec8", `<g data-k="el"><path class="inel" d="M400 350 H 464 V 518 H 400 Z M796 214 H 858 V 342 H 796 Z" style="stroke:#d2500f"/></g>`);
 F["foto-liniar"] = () => peste("fli8", `<g data-k="cos"><path class="inel" d="M690 220 L 750 216 L 790 300 L 812 560 L 706 578 L 690 440 L 612 340 L 616 306 L 678 296 Z" style="stroke:#ffd166"/></g>`);
 
+/* ===== Tema 4.9 ===== */
+F["foto-vdg"] = () => peste("fvd9", `<g data-k="sf"><circle class="inel" cx="672" cy="181" r="125" style="stroke:#ffd166"/></g>`);
+F["foto-vase"] = () => peste("fva9", `${DEF36}<g data-k="niv"><path d="M250 302 H 1100" stroke="#d2500f" stroke-width="5" stroke-dasharray="16 10"/>${et(1190, 296, LB("același nivel", "один уровень", "same level"))}</g>
+  <g data-k="lat">${sgL(440, 715, 344, 715, "#ffd166", 5)}${sgL(440, 715, 536, 715, "#ffd166", 5)}${sgL(843, 715, 678, 715, "#ffd166", 5)}${sgL(843, 715, 1008, 715, "#ffd166", 5)}</g>`);
+F["foto-sfere"] = () => peste("fsf9", `${DEF36}${[[293, 328, 57, LB("R = 6 cm", "R = 6 см", "R = 6 cm"), LB("C ≈ 6,7 pF", "C ≈ 6,7 пФ", "C ≈ 6.7 pF"), 212], [672, 287, 95, LB("R = 10 cm", "R = 10 см", "R = 10 cm"), LB("C ≈ 11 pF", "C ≈ 11 пФ", "C ≈ 11 pF"), 130], [1060, 235, 146, LB("R = 15,5 cm", "R = 15,5 см", "R = 15.5 cm"), LB("C ≈ 17 pF", "C ≈ 17 пФ", "C ≈ 17 pF"), 34]].map(([x, y, r, a, b, t]) => `<g data-k="raza">${sgL(x, y, x + r * .8, y - r * .56, "#ffd166", 5)}<circle cx="${x}" cy="${y}" r="6" fill="#ffd166"/></g>${et(x, t + 32, a)}${et(x, 722, b)}`).join("")}`);
+F["foto-pamant"] = () => peste("fpa9", `${DEF36}<g data-k="raza">${sgL(830, 378, 1078, 176, "#ffd166", 6)}<circle cx="830" cy="378" r="8" fill="#ffd166"/>${et(850, 440, LB("R = 6400 km", "R = 6400 км", "R = 6400 km"))}</g>
+  <g data-k="co">${IMG("s-cond", 172, 210, 176, 290)}${et(260, 560, LB("C ≈ 710 μF", "C ≈ 710 мкФ", "C ≈ 710 μF"))}</g>`);
+F["foto-ecran"] = () => { let g = ""; const A = [300, 490], B = [600, 610], D = [1130, 300], E = [850, 215], mix = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t].map((v) => v.toFixed(0));
+  for (let i = 1; i < 12; i++) g += `M${mix(A, E, i / 12)} L${mix(B, D, i / 12)} `; for (let i = 1; i < 6; i++) g += `M${mix(A, B, i / 6)} L${mix(E, D, i / 6)} `;
+  return peste("fec9", `<defs><clipPath id="deg9"><path d="M0 0 H1344 V756 H0 Z M470 200 L570 330 Q 640 408 700 408 Q 736 404 734 368 Q 700 310 620 215 L 560 130 Z" clip-rule="evenodd"/></clipPath></defs><g data-k="gr" clip-path="url(#deg9)"><path d="${g}" stroke="rgba(255,255,255,.55)" stroke-width="2.5" fill="none"/></g>`); };
+
 /* 4.10 Devierea electronului în câmpul condensatorului */
 F.deviere = () => {
   const k = 60 / (360 * 360); let d = "M60 150 L200 150";

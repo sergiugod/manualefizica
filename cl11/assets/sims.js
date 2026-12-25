@@ -195,7 +195,8 @@ function incheiere(zona, st, rezHtml, extra) {
 /* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
 const FOTO = {
   fond41: "img/t41-fond.webp",
-  masa41: "img/t41-masa.webp", sferaS: "img/s-sfera-suport.webp", sferaM: "img/s-sfera-metal.webp", placaS: "img/s-placa-sticla.webp", tubS: "img/s-tub-stins.webp", tubA: "img/s-tub-aprins.webp"
+  masa41: "img/t41-masa.webp", sferaS: "img/s-sfera-suport.webp", sferaM: "img/s-sfera-metal.webp", placaS: "img/s-placa-sticla.webp", tubS: "img/s-tub-stins.webp", tubA: "img/s-tub-aprins.webp",
+  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", pamantS: "img/s-pamant.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -1616,24 +1617,40 @@ S.echipot = (el) => {
 
 /* ---------- 4.9 Capacitatea sferei conductoare izolate ---------- */
 S.sferaC = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: capacitatea unei sfere conductoare izolate");
-  indemn(box, "Mută glisorul ca să schimbi raza sferei, de la o bilă până la Pământ. Capacitatea crește proporțional cu raza: C = 4πε₀R.");
-  const P = panza(box, 640, 230, "Sferă conductoare izolată de rază variabilă");
-  const r = afisaj(box, [["r", "Raza R"], ["c", "Capacitatea C"], ["q", "Sarcina pentru φ = 1000 V"]]);
-  const ctl = controale(box, rng("r", "Raza (scara logaritmică)", -2, 6.8, 0.1, -1));
-  const SR = ctl.querySelector('[data-k="r"]');
-  const exemple = [[-2, "o bilă de 1 cm"], [-1, "o sferă de 10 cm"], [0, "o sferă de 1 m"], [4, "un deal (10 km)"], [6.8, "Pământul"]];
-  return bucla(P.c, () => {
-    const e = +SR.value, R = e >= 6.8 ? 6.37e6 : Math.pow(10, e), Cc = 4 * Math.PI * EPS0 * R, x = P.x;
-    ctl.querySelector('[data-v="r"]').textContent = R >= 1000 ? fmt(R / 1000, 0) + " km" : R >= 1 ? fmt(R, 1) + " m" : fmt(R * 100, 1) + " cm";
-    x.clearRect(0, 0, 640, 230);
-    const rp = 14 + (e + 2) / 8.8 * 86;
-    if (e >= 6.8) pamant(x, 220, 115, rp); else sfera(x, 220, 115, rp, "#e8f0ff", "#7b8aa8");
-    x.fillStyle = "#55607a"; if (e < 6.8) { x.fillRect(216, 115 + rp, 8, Math.max(4, 112 - rp)); }
-    const ex = exemple.reduce((b, a) => (Math.abs(a[0] - e) < Math.abs(b[0] - e) ? a : b));
-    text(x, TR(ex[1]), 400, 80, C.ink, "left", "700 16px Inter, sans-serif");
-    text(x, "C = 4πε₀R", 400, 120, C.acc, "left", "italic 700 20px 'Times New Roman', serif");
-    r.r.textContent = R >= 1 ? sci(R) + " m" : fmt(R, 2) + " m"; r.c.textContent = sci(Cc) + " F"; r.q.textContent = sci(Cc * 1000) + " C";
+  const box = cutie(el, "Simulare: capacitatea unui conductor izolat");
+  indemn(box, "Schimbă raza sferei, sarcina și mediul. Vasul din dreapta arată același lucru cu apă: lățimea este capacitatea, apa turnată este sarcina, iar nivelul este potențialul. La sfârșit alege Pământul.");
+  const P = panza(box, 640, 320, "O sferă metalică încărcată și un vas cu apă, comparația pentru capacitate, sarcină și potențial");
+  const r = afisaj(box, [["c", "Capacitatea C"], ["q", "Sarcina q"], ["p", "Potențialul φ = q/C"]]);
+  const ctl = controale(box, `<label>Conductorul <select data-k="s"><option value="s">sferă metalică</option><option value="p">Pământul</option></select></label><label>Mediul (εr) <select data-k="m"><option value="1">aer</option><option value="2.1">petrol</option></select></label>` + rng("r", "Raza, cm", 5, 30, 1, 10) + rng("q", "Sarcina, nC", 0, 20, 1, 10));
+  const $ = (k) => ctl.querySelector(`[data-k="${k}"]`), sel = $("s"), med = $("m"), SR = $("r"), SQ = $("q");
+  let rp = null, w = 33, h = 0, T = 0;
+  return bucla(P.c, (dt) => {
+    const pam = sel.value === "p"; med.disabled = SR.disabled = pam; if (pam) med.value = "1";
+    const er = +med.value, cm = +SR.value, q = +SQ.value * 1e-9, R = pam ? 6.4e6 : cm / 100, Cc = er * R / KC, ph = q / Cc, x = P.x; T += dt;
+    ctl.querySelector('[data-v="r"]').textContent = pam ? "—" : fmt(cm, 0); ctl.querySelector('[data-v="q"]').textContent = fmt(+SQ.value, 0);
+    const tR = pam ? 92 : cm * 2.8, tW = pam ? 292 : 3.3 * cm * er, tH = pam ? 0 : ph / 3600 * 190, a = rp === null ? 1 : 1 - Math.exp(-dt * 9);
+    rp = (rp === null ? tR : rp) + (tR - (rp === null ? tR : rp)) * a; w += (tW - w) * a; h += (tH - h) * a;
+    const bg = foto("fond41"); if (bg) x.drawImage(bg, 0, 0, 640, 320); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 320); }
+    // conductorul
+    const cx = 150, cy = pam ? 150 : 190 - rp;
+    if (!pam && er > 1) { const g = x.createLinearGradient(0, 12, 0, 308); g.addColorStop(0, "rgba(222,190,96,.30)"); g.addColorStop(1, "rgba(196,150,54,.42)"); cutieR(x, 14, 12, 272, 296, 10, g, "rgba(255,226,150,.55)"); }
+    const sup = foto("sup49"), sf = foto("sfera49"), pm = foto("pamantS");
+    if (!pam && sup) x.drawImage(sup, cx - 31, cy + rp - 1, 62, 118);
+    const im = pam ? pm : sf; if (im) x.drawImage(im, cx - rp, cy - rp, 2 * rp, 2 * rp); else sfera(x, cx, cy, rp, "#e8f0ff", "#7b8aa8");
+    const n = Math.round(+SQ.value); for (let i = 0; i < n; i++) { const u = i * PI2 / n - Math.PI / 2, d = rp - 1; textF(x, "+", cx + d * Math.cos(u), cy + d * Math.sin(u) + 6, "#ff7a6b", "center", "900 17px Inter, sans-serif"); }
+    if (!pam) { linieF(x, cx, cy, cx + rp * .72, cy - rp * .5, "#ffd166", 2.5); disc(x, cx, cy, 2.5, "#ffd166"); if (rp > 45) textF(x, "R = " + fmt(cm, 0) + " cm", cx, cy + 24, "#ffd166", "center", "800 14px Inter, sans-serif"); else textF(x, "R = " + fmt(cm, 0) + " cm", cx + Math.max(rp, 20) + 8, cy + 5, "#ffd166", "left", "800 13px Inter, sans-serif"); }
+    else textF(x, "R = 6400 km", cx, 268, "#ffd166", "center", "800 14px Inter, sans-serif");
+    // vasul cu apă
+    const X = 470, Y1 = 262, Y0 = 56, ya = Y1 - h;
+    const ap = x.createLinearGradient(X - w / 2, 0, X + w / 2, 0); ap.addColorStop(0, "rgba(60,150,205,.85)"); ap.addColorStop(.35, "rgba(140,215,245,.8)"); ap.addColorStop(1, "rgba(45,125,185,.88)");
+    if (q > 0) { x.fillStyle = ap; x.fillRect(X - w / 2, Math.min(ya, Y1 - 1.5), w, Math.max(1.5, h)); x.fillStyle = "rgba(210,242,255,.95)"; x.beginPath(); x.ellipse(X, ya, w / 2, Math.min(5, w / 12), 0, 0, PI2); x.fill(); }
+    x.strokeStyle = "rgba(225,240,255,.9)"; x.lineWidth = 3; x.lineJoin = "round"; x.beginPath(); x.moveTo(X - w / 2, Y0); x.lineTo(X - w / 2, Y1); x.lineTo(X + w / 2, Y1); x.lineTo(X + w / 2, Y0); x.stroke();
+    x.strokeStyle = "rgba(255,255,255,.35)"; x.lineWidth = 2; x.beginPath(); x.moveTo(X - w / 2 + Math.min(7, w / 4), Y0 + 6); x.lineTo(X - w / 2 + Math.min(7, w / 4), Y1 - 8); x.stroke();
+    if (h > 6) { const xs = X + w / 2 + 12; sageataF(x, xs, Y1, xs, ya, "#ff9a4d", 3); textF(x, "φ", xs + 8, (Y1 + ya) / 2 + 6, "#ff9a4d", "left", "italic 700 19px 'Times New Roman', serif"); }
+    if (w > 24) { sageataF(x, X, Y1 + 14, X - w / 2, Y1 + 14, "#7ee787", 2.5); sageataF(x, X, Y1 + 14, X + w / 2, Y1 + 14, "#7ee787", 2.5); }
+    textF(x, "C", X, Y1 + 36, "#7ee787", "center", "italic 700 19px 'Times New Roman', serif");
+    textF(x, pam ? "vas uriaș: nivelul aproape nu crește" : "aceeași apă, alt vas: alt nivel", X, 34, "#fff", "center", "700 13px Inter, sans-serif");
+    r.c.textContent = pam ? "711 μF" : fmt(Cc * 1e12, 1) + " pF"; r.q.textContent = fmt(+SQ.value, 0) + " nC"; r.p.textContent = pam ? sci(ph) + " V" : fmt(ph, 0) + " V";
   });
 };
 

@@ -873,13 +873,53 @@ T["4-8"] = {
 T["4-9"] = {
   intro: "Și un singur conductor, departe de alte corpuri, poate acumula sarcină. Afli de ce depinde capacitatea unei sfere conductoare și cât de mare este capacitatea întregului Pământ.",
   invata: [
+    { t: "fig", id: "foto-vdg", foto: "img/t49-vdg.webp", alt: "Un generator Van de Graaff cu o sferă metalică lucioasă pe o coloană transparentă", cap: "Generatorul Van de Graaff: sfera lui este un conductor izolat (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 47.6, y: 19.8, t: "Sfera", d: "Este departe de alte corpuri și izolată de Pământ. Sarcina se așază pe suprafața ei exterioară.", k: ["sf"] },
+        { x: 52.5, y: 50.9, t: "Coloana", d: "Este din plastic izolator, de aceea sarcina nu trece în Pământ.", k: ["col"] },
+        { x: 48.4, y: 72.1, t: "Cureaua", d: "Transportă sarcina de jos în sus. Potențialul sferei crește până când aerul din jur se străpunge și apare scânteia.", k: ["cur"] }
+      ] },
     { t: "def", titlu: "Capacitatea conductorului izolat", h: `<p>Capacitatea unui conductor izolat este raportul dintre sarcina lui și potențialul lui (cu potențialul punctelor foarte îndepărtate luat zero): ${q("C")} = ${q("q")}/${q("phi")}. Ea depinde de forma și dimensiunile conductorului și de mediul din jur, dar nu de sarcină.</p>` },
+    { t: "fig", id: "foto-vase", foto: "img/t49-vase.webp", alt: "Doi cilindri de sticlă, unul îngust și unul larg, cu apă până la același nivel", cap: "Comparație: două vase cu apă până la același nivel (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 45.1, y: 39.9, t: "Nivelul apei", d: "Seamănă cu potențialul φ. În ambele vase este același.", k: ["niv"] },
+        { x: 32.7, y: 62.2, t: "Vasul îngust", d: "Îi trebuie puțină apă ca să ajungă la acest nivel. Așa se comportă un conductor cu capacitate mică.", k: ["lat"] },
+        { x: 62.7, y: 62.2, t: "Vasul larg", d: "Pentru același nivel îi trebuie mai multă apă. Așa se comportă un conductor cu capacitate mare: la același potențial are mai multă sarcină.", k: ["lat"] }
+      ] },
     { t: "p", h: `Pentru o sferă cu raza ${q("Rs")}, potențialul este ${q("phi")} = ${q("q")}/(4π${q("eps0")}${q("epsr")}${q("Rs")}). Împărțind sarcina la potențial obținem capacitatea sferei: ea este proporțională cu raza.` },
     { t: "fbox", titlu: "capacității sferei conductoare", f: `${q("C")} = 4π${q("eps0")}${q("epsr")}${q("Rs")}`, q: ["C", "eps0", "epsr", "Rs"], forme: { Rs: `${q("Rs")} = ${fr(q("C"), `4π${q("eps0")}${q("epsr")}`)}` }, nota: `În aer: ${q("C")} = ${fr(q("Rs"), q("kc"))}, adică aproximativ ${s("1,11", -10, "F")} pentru fiecare metru de rază.` },
+    { t: "fig", id: "foto-sfere", foto: "img/t49-sfere.webp", alt: "Trei sfere metalice de mărimi diferite pe suporturi izolatoare de sticlă", cap: "Capacitatea unei sfere aflate în aer crește proporțional cu raza (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 21.8, y: 47.6, t: "Sfera mică", d: "La raza de 6&nbsp;cm capacitatea este de numai 6,7&nbsp;pF.", k: ["raza"] },
+        { x: 50.0, y: 44.3, t: "Sfera mijlocie", d: "La o rază de 10&nbsp;cm capacitatea este de 11&nbsp;pF. Fiecare centimetru de rază adaugă circa 1,1&nbsp;pF.", k: ["raza"] },
+        { x: 22.0, y: 63.5, t: "Suportul de sticlă", d: "Izolează sfera de Pământ. Fără el sarcina s-ar scurge.", k: ["st"] }
+      ] },
     { t: "sim", nume: "sferaC" },
+    { t: "fig", id: "foto-pamant", foto: "img/t49-pamant.webp", alt: "Pământul văzut din spațiu, cu raza marcată, și un condensator electrolitic alături", cap: "Pământul ca o sferă conductoare: capacitatea lui este cât a unui condensator obișnuit. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 52.1, y: 39.7, t: "Pământul", d: "Are capacitatea mult mai mare decât corpurile din laborator. De aceea potențialul lui practic nu se schimbă când îi transmitem sarcină.", k: ["p"] },
+        { x: 19.3, y: 43.7, t: "Condensatorul electrolitic", d: "Un condensator cât un deget poate avea aceeași capacitate, deoarece armăturile lui sunt foarte apropiate.", k: ["co"] },
+        { x: 71.4, y: 35.7, t: "Raza Pământului", d: "C = R/k = 6,4·10⁶ : 9·10⁹ F ≈ 7,1·10⁻⁴ F.", k: ["raza"] }
+      ] },
     { t: "p", h: `Chiar și Pământul, cu raza de 6400&nbsp;km, are o capacitate de numai aproximativ 710&nbsp;μF, cât un condensator electrolitic obișnuit. Un condensator plan cu aer de aceeași capacitate, cu armăturile la 0,05&nbsp;mm una de alta, ar avea aria armăturilor de circa 4000&nbsp;m². Iată de ce condensatoarele, cu armături apropiate, acumulează mult mai multă sarcină decât conductoarele izolate de aceleași dimensiuni.` },
-    { t: "exemplu", enunt: "Determină capacitatea Pământului, considerându-l o sferă conductoare cu raza de 6400&nbsp;km.",
+    { t: "exemplu", titlu: "Problemă rezolvată: capacitatea Pământului", enunt: "Determină capacitatea Pământului, considerându-l o sferă conductoare cu raza de 6400&nbsp;km.",
       seDa: [`${q("Rs")} = 6400&nbsp;km`], si: [`${q("Rs")} = ${s("6,4", 6, "m")}`], pasi: [`${q("C")} = ${fr(q("Rs"), q("kc"))} = ${fr(`6,4${p10(6)}`, `9${p10(9)}`)}&nbsp;F ≈ ${s("7,1", -4, "F")}`], r: `${q("C")} ≈ 710&nbsp;μF` },
+    { t: "fig", id: "foto-ecran", foto: "img/t49-ecran.webp", alt: "Un deget atinge ecranul unui telefon așezat pe masă", cap: "Ecranul tactil simte capacitatea degetului (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 47.6, y: 41.0, t: "Degetul", d: "Este conductor. Când se apropie de ecran, schimbă puțin capacitatea electrozilor din acel loc.", k: ["deg"] },
+        { x: 64.0, y: 52.9, t: "Rețeaua de electrozi", d: "Sub sticlă se află electrozi transparenți, așezați în rânduri și coloane (aici desenați). Telefonul măsoară capacitatea la fiecare intersecție și află unde este degetul.", k: ["gr"] },
+        { x: 9.7, y: 31.7, t: "Corpul omului", d: "Este un conductor cu capacitatea de circa 100&nbsp;pF. O mănușă obișnuită ține degetul prea departe, de aceea ecranul nu răspunde.", k: ["om"] }
+      ] },
+    { t: "p", uz: 1, h: `<b>Din viața de zi cu zi: ce capacitate au corpurile din jur</b> <table class="tab"><tr><th>Corpul</th><th>Capacitatea aproximativă</th><th>Ce observăm</th></tr><tr><td>Sfera generatorului Van de Graaff din clasă</td><td>10&nbsp;pF</td><td>ajunge la sute de mii de volți cu numai câțiva microcoulombi</td></tr><tr><td>Corpul omului</td><td>100&nbsp;pF</td><td>după mersul pe covor ajunge la mii de volți și sare o scânteie</td></tr><tr><td>Automobilul pe anvelope de cauciuc</td><td>sute de pF</td><td>uneori te curentezi când atingi portiera</td></tr><tr><td>Pământul</td><td>710&nbsp;μF</td><td>la împământare primește sarcina, iar potențialul lui practic nu se schimbă</td></tr></table>` },
+    { t: "exemplu", titlu: "Problemă rezolvată: generatorul Van de Graaff", enunt: `Sfera unui generator Van de Graaff din laborator are raza de 12&nbsp;cm. Aerul se străpunge când intensitatea câmpului ajunge la 3·10<sup>6</sup>&nbsp;V/m. Ce capacitate are sfera, până la ce potențial și cu ce sarcină maximă poate fi încărcată?`,
+      seDa: [`${q("Rs")} = 12&nbsp;cm`, `${q("E")} = 3·10<sup>6</sup>&nbsp;V/m`], si: [`${q("Rs")} = 0,12&nbsp;m`],
+      pasi: [`${q("C")} = ${fr(`${q("Rs")}`, `${q("kc")}`)} = ${fr(`0,12`, `9·10<sup>9</sup>`)}&nbsp;F ≈ 1,33·10<sup>−11</sup>&nbsp;F`, `La suprafața sferei ${q("E")} = ${fr(`${q("kc")}${q("q")}`, `${q("Rs")}<sup>2</sup>`)}, iar ${q("phi")} = ${fr(`${q("kc")}${q("q")}`, `${q("Rs")}`)}, deci ${q("phi")} = ${q("E")}${q("Rs")} = 3·10<sup>6</sup> × 0,12&nbsp;V = 3,6·10<sup>5</sup>&nbsp;V`, `${q("q")} = ${q("C")}${q("phi")} = 1,33·10<sup>−11</sup> × 3,6·10<sup>5</sup>&nbsp;C ≈ 4,8·10<sup>−6</sup>&nbsp;C`], r: `${q("C")} ≈ 13,3&nbsp;pF; ${q("phi")} = 360&nbsp;kV; ${q("q")} ≈ 4,8&nbsp;μC` },
+    { t: "exemplu", titlu: "Problemă rezolvată: omul ca un conductor izolat", enunt: `Corpul unui om are capacitatea de aproximativ 100&nbsp;pF. După ce merge pe un covor sintetic, omul are potențialul de 8&nbsp;kV. Ce sarcină s-a acumulat pe corp? Ce rază ar avea o sferă cu aceeași capacitate?`,
+      seDa: [`${q("C")} = 100&nbsp;pF`, `${q("phi")} = 8&nbsp;kV`], si: [`${q("C")} = 10<sup>−10</sup>&nbsp;F`, `${q("phi")} = 8000&nbsp;V`],
+      pasi: [`${q("q")} = ${q("C")}${q("phi")} = 10<sup>−10</sup> × 8000&nbsp;C = 8·10<sup>−7</sup>&nbsp;C`, `${q("Rs")} = ${q("kc")}${q("C")} = 9·10<sup>9</sup> × 10<sup>−10</sup>&nbsp;m = 0,9&nbsp;m`], r: `${q("q")} = 0,8&nbsp;μC; ${q("Rs")} = 0,9&nbsp;m` },
+    { t: "exemplu", titlu: "Problemă rezolvată: două sfere legate cu un fir", enunt: `O sferă metalică cu raza de 10&nbsp;cm are sarcina de 8&nbsp;nC. Ea se leagă printr-un fir lung și subțire cu o sferă neîncărcată cu raza de 30&nbsp;cm, aflată departe. Ce potențial se stabilește și ce sarcină are fiecare sferă?`,
+      seDa: [`<i>R</i><sub>1</sub> = 10&nbsp;cm`, `<i>R</i><sub>2</sub> = 30&nbsp;cm`, `${q("q")} = 8&nbsp;nC`], si: [`<i>R</i><sub>1</sub> = 0,1&nbsp;m`, `<i>R</i><sub>2</sub> = 0,3&nbsp;m`, `${q("q")} = 8·10<sup>−9</sup>&nbsp;C`],
+      pasi: [`După legare sferele au același potențial, iar sarcina totală se păstrează: ${q("q")} = (<i>C</i><sub>1</sub> + <i>C</i><sub>2</sub>)${q("phi")}.`, `${q("phi")} = ${fr(`${q("kc")}${q("q")}`, `<i>R</i><sub>1</sub> + <i>R</i><sub>2</sub>`)} = ${fr(`9·10<sup>9</sup> × 8·10<sup>−9</sup>`, `0,4`)}&nbsp;V = 180&nbsp;V`, `<i>q</i><sub>1</sub> = ${fr(`<i>R</i><sub>1</sub>${q("phi")}`, `${q("kc")}`)} = ${fr(`0,1 × 180`, `9·10<sup>9</sup>`)}&nbsp;C = 2·10<sup>−9</sup>&nbsp;C`, `<i>q</i><sub>2</sub> = ${q("q")} − <i>q</i><sub>1</sub> = 6·10<sup>−9</sup>&nbsp;C`, `Sfera cu raza de 3 ori mai mare ia de 3 ori mai multă sarcină. Din același motiv, un corp legat la Pământ îi cedează practic toată sarcina.`], r: `${q("phi")} = 180&nbsp;V; <i>q</i><sub>1</sub> = 2&nbsp;nC; <i>q</i><sub>2</sub> = 6&nbsp;nC` },
     { t: "ret", titlu: "Reține", h: `<p>Capacitatea conductorului izolat: ${q("C")} = ${q("q")}/${q("phi")}. Sfera: ${q("C")} = 4π${q("eps0")}${q("epsr")}${q("Rs")}, proporțională cu raza.</p>` },
     { t: "marimi", lista: ["C", "q", "phi", "Rs", "eps0", "epsr"] },
     { t: "concepte", lista: ["conductor izolat", "capacitatea sferei"] }

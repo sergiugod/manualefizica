@@ -2079,36 +2079,32 @@ S.multimetru = (el) => {
 
 /* ---------- 5.4 (e) Teoremele lui Kirchhoff ---------- */
 S.kirchhoff = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: curenții dintr-un circuit ramificat");
+  const box = cutie(el, "Simulare: curenții dintr-un circuit ramificat");
   indemn(box, "Schimbă tensiunile electromotoare și rezistențele. Sensurile alese sunt cele din figura temei; dacă un curent iese negativ, săgeata se întoarce.");
-  const P = panza(box, 640, 260, "Circuit ramificat cu două surse și trei rezistoare");
+  const P = panza(box, 640, 350, "Circuit ramificat cu două surse și trei rezistoare");
   const r = afisaj(box, [["i1", "I₁"], ["i2", "I₂"], ["i3", "I₃"], ["n", "Nodul A: I₁ + I₃ − I₂"]]);
   const ctl = controale(box, `${rng("e1", "ℰ₁, V", 0, 12, 1, 12)}${rng("e2", "ℰ₂, V", 0, 12, 1, 6)}${rng("a", "R₁, Ω", 1, 10, 1, 2)}${rng("b", "R₂, Ω", 1, 10, 1, 4)}${rng("c", "R₃, Ω", 1, 10, 1, 2)}`);
   const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
   let f1 = 0, f2 = 0, f3 = 0;
+  const rezV = (x, X, Y, w) => { x.save(); x.translate(X, Y); x.rotate(Math.PI / 2); rez52(x, -w / 2, 0, w); x.restore(); };
   return bucla(P.c, (dt) => {
     const E1 = +g("e1").value, E2 = +g("e2").value, R1 = +g("a").value, R2 = +g("b").value, R3 = +g("c").value, x = P.x;
     ["e1", "e2", "a", "b", "c"].forEach((k) => (ctl.querySelector(`[data-v="${k}"]`).textContent = g(k).value));
-    const det = (R1 + R2) * (R2 + R3) - R2 * R2, I1 = (E1 * (R2 + R3) - R2 * E2) / det, I3 = ((R1 + R2) * E2 - R2 * E1) / det, I2 = I1 + I3;
-    f1 += I1 * 30 * dt; f2 += I2 * 30 * dt; f3 += I3 * 30 * dt;
-    x.clearRect(0, 0, 640, 260);
-    const XL = 100, XM = 320, XR = 540, YT = 50, YB = 220;
-    fire(x, [[XL, YT], [XR, YT]], C.ink, 2); fire(x, [[XL, YB], [XR, YB]], C.ink, 2);
-    [XL, XR].forEach((X) => { fire(x, [[X, YT], [X, 95]], C.ink, 2); fire(x, [[X, 111], [X, 140]], C.ink, 2); fire(x, [[X, 190], [X, YB]], C.ink, 2); });
-    fire(x, [[XM, YT], [XM, 110]], C.ink, 2); fire(x, [[XM, 160], [XM, YB]], C.ink, 2);
-    // sursele (placa lungă + sus) și rezistoarele verticale
-    [[XL, "ℰ₁"], [XR, "ℰ₂"]].forEach(([X, et]) => { linie(x, X - 18, 95, X + 18, 95, C.ink, 3); linie(x, X - 10, 111, X + 10, 111, C.ink, 6); text(x, et, X - 26, 108, C.ink, "right", "italic 700 15px 'Times New Roman', serif"); });
-    [[XL, 140, "R₁"], [XM, 110, "R₂"], [XR, 140, "R₃"]].forEach(([X, Y, et]) => { cutieR(x, X - 10, Y, 20, 50, 3, "#13233f", C.ink); text(x, et, X + 18, Y + 30, C.ink, "left", "italic 700 15px 'Times New Roman', serif"); });
-    disc(x, XM, YT, 5, C.ink); disc(x, XM, YB, 5, C.ink); text(x, "A", XM - 10, YT - 10, C.ink, "right", "700 14px Inter, sans-serif"); text(x, "B", XM - 10, YB + 20, C.ink, "right", "700 14px Inter, sans-serif");
-    // curgerea: sensul real al fiecărui curent
-    curgere(x, [[XL, YB], [XL, YT], [XM, YT]], f1, C.acc); curgere(x, [[XM, YT], [XM, YB]], f2, C.acc); curgere(x, [[XR, YB], [XR, YT], [XM, YT]], f3, C.acc);
-    const sg = (X, Y, v, oriz, et) => {
-      const s = v >= 0 ? 1 : -1, L = 22;
-      if (oriz) sageata(x, X - s * L * (oriz === "st" ? -1 : 1), Y, X + s * L * (oriz === "st" ? -1 : 1), Y, C.acc, 3); else sageata(x, X, Y - s * L, X, Y + s * L, C.acc, 3);
-      text(x, et + " = " + fmt(Math.abs(v), 2) + " A", oriz ? X : X + 18, oriz ? Y - 14 : Y + 4, C.acc, oriz ? "center" : "left", "700 12px Inter, sans-serif");
-    };
-    sg(210, YT, I1, "dr", "I₁"); sg(430, YT, I3, "st", "I₃"); sg(XM, 80, I2, null, "I₂");
-    r.i1.textContent = fmt(I1, 3) + " A"; r.i2.textContent = fmt(I2, 3) + " A"; r.i3.textContent = fmt(I3, 3) + " A"; r.n.textContent = fmt(I1 + I3 - I2, 3) + " A";
+    const det = (R1 + R2) * (R2 + R3) - R2 * R2, z = (q) => Math.abs(q) < 1e-9 ? 0 : q, I1 = z((E1 * (R2 + R3) - R2 * E2) / det), I3 = z(((R1 + R2) * E2 - R2 * E1) / det), I2 = z(I1 + I3), v = (i) => 100 * i / (Math.abs(i) + 2);
+    f1 += v(I1) * dt; f2 += v(I2) * dt; f3 += v(I3) * dt;
+    const bg = foto("fond41"); if (bg) x.drawImage(bg, 0, 0, 640, 350); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 350); }
+    const XL = 96, XM = 320, XR = 544, YT = 62, YB = 306, c1 = "#ff9a4d", c2 = "#7ee787", c3 = "#7ee0f5";
+    fir52(x, [[XL, YT], [XR, YT], [XR, YB], [XL, YB], [XL, YT]]); fir52(x, [[XM, YT], [XM, YB]]);
+    curgere(x, [[XM, YB], [XL, YB], [XL, YT], [XM, YT]], f1, c1, 26, 3.6); curgere(x, [[XM, YT], [XM, YB]], f2, c2, 26, 3.6); curgere(x, [[XM, YB], [XR, YB], [XR, YT], [XM, YT]], f3, c3, 26, 3.6);
+    baterie46(x, XL, 134, E1 + " V"); baterie46(x, XR, 134, E2 + " V"); rezV(x, XL, 238, 88); rezV(x, XM, 206, 100); rezV(x, XR, 238, 88);
+    const et = (s, a, b, c = "#fff", al = "center") => textF(x, s, a, b, c, al, "800 14px Inter, sans-serif"), lt = (s, a, b, al) => textF(x, s, a, b, "#fff", al, "italic 700 17px 'Times New Roman', serif");
+    lt("ℰ₁", XL - 28, 140, "right"); lt("ℰ₂", XR + 28, 140, "left"); lt("R₁ = " + R1 + " Ω", XL + 30, 244, "left"); lt("R₂ = " + R2 + " Ω", XM + 32, 212, "left"); lt("R₃ = " + R3 + " Ω", XR - 30, 244, "right");
+    [[YT, "A", -14], [YB, "B", 26]].forEach(([Y, s, d]) => { x.fillStyle = "rgba(255,209,102,.35)"; x.beginPath(); x.arc(XM, Y, 13, 0, PI2); x.fill(); disc(x, XM, Y, 7, "#ffd166"); et(s, XM, Y + d - (d < 0 ? 4 : 0), "#ffd166"); });
+    // săgeata arată sensul real; lungimea ei crește cu intensitatea
+    const L = (i) => 16 + 22 * Math.abs(i) / (Math.abs(i) + 1.5), sag = (X, Y, dx, dy, i, c) => { if (!i) return; const s = Math.sign(i), l = L(i); sageataF(x, X - s * dx * l, Y - s * dy * l, X + s * dx * l, Y + s * dy * l, c, 5); };
+    sag(208, YT, 1, 0, I1, c1); et("I₁ = " + fmt(Math.abs(I1), 2) + " A", 208, 34, c1); sag(432, YT, -1, 0, I3, c3); et("I₃ = " + fmt(Math.abs(I3), 2) + " A", 432, 34, c3); sag(XM, 112, 0, 1, I2, c2); et("I₂ = " + fmt(Math.abs(I2), 2) + " A", XM + 18, 118, c2, "left");
+    if (I1 < 0 && E1 > 0) et("sursa ℰ₁ se încarcă", 208, 338, "#ffd166"); if (I3 < 0 && E2 > 0) et("sursa ℰ₂ se încarcă", 432, 338, "#ffd166");
+    r.i1.textContent = fmt(I1, 2) + " A"; r.i2.textContent = fmt(I2, 2) + " A"; r.i3.textContent = fmt(I3, 2) + " A"; r.n.textContent = fmt(z(I1 + I3 - I2), 2) + " A";
   });
 };
 

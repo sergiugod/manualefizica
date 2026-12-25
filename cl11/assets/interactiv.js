@@ -777,6 +777,22 @@ F["foto-ac"] = () => peste("fac3", `<g data-k="ac"><path d="M478 432 L 506 268" 
 const mica53 = (x, y, t) => `<rect x="${x - 150}" y="${y - 48}" width="300" height="84" rx="14" fill="#262b35" stroke="#f0a92a" stroke-width="7"/><rect x="${x - 132}" y="${y - 32}" width="264" height="52" rx="6" fill="#b9cfae"/>${lcd53(x + 122, y + 10, t, 42, "end")}`;
 F["foto-bat-masura"] = () => peste("fbm3", `<g data-k="ecr">${mica53(690, 100, LB("1,56 V", "1,56 В", "1.56 V"))}</g>${et(498, 556, "+")}${et(836, 470, "−")}`);
 F["foto-rez-masura"] = () => peste("frm3", `<g data-k="ecr">${mica53(672, 130, LB("0,998 kΩ", "0,998 кОм", "0.998 kΩ"))}</g><g data-k="cod">${[[622, 372, "1"], [656, 364, "0"], [688, 356, "×100"], [738, 342, "±5%"]].map(([x, y, t], i) => `<path d="M${x} ${y} V ${520 + i % 2 * 44}" stroke="#ffd166" stroke-width="3"/>${et(x + [-18, 0, 30, 34][i], 556 + i % 2 * 44, t)}`).join("")}</g>`);
+/* ===== Tema 5.4 ===== */
+const batV54 = (x, y, h = 124) => `<rect x="${x - 9}" y="${y - h / 2 - 10}" width="18" height="12" fill="#d9dee8"/><rect x="${x - 27}" y="${y - h / 2}" width="54" height="${h}" rx="7" fill="#2f3a50" stroke="#0a1230" stroke-width="3"/><rect x="${x - 27}" y="${y - h / 2}" width="54" height="${h * .3}" rx="7" fill="#e08a2c"/>${semn46(x, y - h / 2 + 32, 1, 38)}${semn46(x, y + h / 2 - 12, -1, 38)}`;
+const rezV54 = (x, y, w = 170) => `<g transform="rotate(90 ${x} ${y})">${IMG("s-rezistor", x - w / 2, y - w * .212, w, w * .424)}</g>`;
+F["foto-placa"] = () => peste("fpl4", "");
+F["foto-kirchhoff"] = () => { const L = 260, M = 672, R = 1084, T = 130, B = 640, och = (x, t) => `<path d="M${x - 62} 400 A62 62 0 1 1 ${x} 462" fill="none" stroke="#7ee0f5" stroke-width="6"/>${sgL(x + 26, 456, x - 14, 463, "#7ee0f5", 6)}${etI(x, 412, t)}`;
+  return peste("fki4", `${DEF36}<g data-k="ram">${fir53(`M${L} ${T} H ${R} V ${B} H ${L} Z M${M} ${T} V ${B}`)}${batV54(L, 256)}${batV54(R, 256)}${rezV54(L, 480)}${rezV54(M, 400)}${rezV54(R, 480)}${etI(L - 78, 268, "ℰ" + jos8("1"))}${etI(L - 78, 492, "R" + jos8("1"))}${etI(M + 74, 412, "R" + jos8("2"))}${etI(R + 78, 268, "ℰ" + jos8("2"))}${etI(R + 78, 492, "R" + jos8("3"))}</g>
+  <g data-k="nod"><circle cx="${M}" cy="${T}" r="13" fill="#ffd166"/><circle cx="${M}" cy="${B}" r="13" fill="#ffd166"/>${et(M, T - 28, "A")}${et(M, B + 52, "B")}</g>
+  <g data-k="i">${sgL(390, T, 500, T, "#ff9a4d", 9)}${etI(445, T - 26, "I" + jos8("1"))}${sgL(954, T, 844, T, "#ff9a4d", 9)}${etI(899, T - 26, "I" + jos8("3"))}${sgL(M, 190, M, 290, "#ff9a4d", 9)}${etI(M + 44, 250, "I" + jos8("2"))}</g><g data-k="och">${och(466, "I")}${och(878, "II")}</g>`); };
+F["foto-rau"] = () => peste("fra4", `${DEF36}<g data-k="a">${sgL(262, 92, 262, 160, "#ff9a4d", 10)}${etI(316, 122, "I" + jos8("1"))}</g><g data-k="r">${sgL(236, 300, 330, 440, "#ff9a4d", 10)}${etI(232, 420, "I" + jos8("2"))}${sgL(720, 236, 880, 300, "#ff9a4d", 10)}${etI(836, 234, "I" + jos8("3"))}</g><g data-k="b">${sgL(1130, 612, 1240, 690, "#ff9a4d", 10)}${etI(1236, 628, "I" + jos8("1"))}</g>${etI(420, 700, "I" + jos8("1") + `<tspan dy="-8"> = I</tspan>` + jos8("2") + `<tspan dy="-8"> + I</tspan>` + jos8("3"))}`);
+F["foto-munte"] = () => peste("fmu4", `${DEF36}<g data-k="cr"><path d="M402 86 Q 470 112 560 120 Q 640 140 700 128 Q 800 160 890 184" fill="none" stroke="#ffd166" stroke-width="5" stroke-dasharray="14 10"/></g><g data-k="sus">${sgL(196, 470, 120, 330, "#7ee787", 10)}${et(150, 520, LB("+600 m", "+600 м", "+600 m"))}</g><g data-k="jos">${sgL(1090, 392, 1050, 520, "#ff9a4d", 10)}${et(1150, 520, LB("−600 m", "−600 м", "−600 m"))}</g>${et(672, 724, LB("+600 m − 600 m = 0", "+600 м − 600 м = 0", "+600 m − 600 m = 0"))}`);
+F["foto-lanterna"] = () => peste("fla4", `${DEF36}<g data-k="b">${[338, 608, 878].map((x) => et(x - 30, 392, LB("1,5 V", "1,5 В", "1.5 V"))).join("")}${[338, 608, 878].map((x) => semn46(x + 95, 392, 1, 36) + semn46(x - 104, 390, -1, 36)).join("")}</g>${sgL(500, 210, 820, 210, "#ff9a4d", 8)}${etI(860, 222, "I")}${et(610, 580, LB("1,5 V + 1,5 V + 1,5 V = 4,5 V", "1,5 В + 1,5 В + 1,5 В = 4,5 В", "1.5 V + 1.5 V + 1.5 V = 4.5 V"))}`);
+F["foto-extern"] = () => peste("fex4", `${[205, 322, 440, 560].map((y) => et(590, y + 10, LB("3,7 V", "3,7 В", "3.7 V"))).join("")}<g data-k="m">${semn46(347, 268, -1, 46)}${semn46(347, 502, -1, 46)}</g><g data-k="p">${semn46(832, 268, 1, 46)}${semn46(832, 502, 1, 46)}</g>${et(600, 702, LB("împreună: tot 3,7 V, dar sarcina este de 4 ori mai mare", "вместе: те же 3,7 В, но заряд в 4 раза больше", "together: still 3.7 V, but 4 times the charge"))}`);
+F["foto-cabluri"] = () => peste("fca4", "");
+F["foto-surse-g"] = () => { const bO = (x, y) => bat53(x, y), r = (x, y) => IMG("s-rezistor", x - 78, y - 33, 156, 66);
+  return peste("fsu4", `${DEF36}<g data-k="s">${fir53("M80 230 H 580 V 520 H 80 Z")}${[180, 330, 480].map((x) => bO(x, 230)).join("")}${r(330, 520)}${etI(330, 470, "R")}${sgL(580, 330, 580, 420, "#ff9a4d", 8)}${etI(616, 390, "I")}${et(330, 140, LB("în serie", "последовательно", "in series"))}${etI(330, 640, "ℰ" + jos8("s") + `<tspan dy="-8"> = nℰ;  r</tspan>` + jos8("s") + `<tspan dy="-8"> = nr</tspan>`)}</g><path d="M690 90 V 690" stroke="rgba(255,255,255,.3)" stroke-width="3" stroke-dasharray="10 10"/>
+  <g data-k="p">${fir53("M800 200 H 1260 V 560 H 800 Z M800 300 H 1260 M800 400 H 1260")}${[200, 300, 400].map((y) => bO(1030, y)).join("")}${r(1030, 560)}${etI(1030, 512, "R")}${sgL(1260, 440, 1260, 520, "#ff9a4d", 8)}${etI(1296, 490, "I")}${et(1030, 140, LB("în paralel", "параллельно", "in parallel"))}${etI(1030, 660, "ℰ" + jos8("p") + `<tspan dy="-8"> = ℰ;  r</tspan>` + jos8("p") + `<tspan dy="-8"> = r/m</tspan>`)}</g>`); };
 /* ===== Tema 5.2 ===== */
 F["foto-resou"] = () => peste("fre2", `<g data-k="sp"><ellipse class="inel" cx="668" cy="300" rx="252" ry="112" style="stroke:#ffd166"/></g>`);
 F["foto-fire"] = () => { const w = (y0, x1, x2, y, r, i) => `<g data-k="l">${sgL((x1 + x2) / 2, y0, x1 + 16, y0, "#7ee0f5", 4)}${sgL((x1 + x2) / 2, y0, x2 - 16, y0, "#7ee0f5", 4)}${etI((x1 + x2) / 2 - (i > 1 ? 130 : 0), y0 - 14, "l" + jos8(i))}</g>${etI(x2 + 70, y, r)}`;
@@ -808,28 +824,6 @@ const batH5 = (x, y) => `<line class="st1" x1="${x}" y1="${y - 24}" x2="${x}" y2
 const ap5 = (x, y, l) => `<circle cx="${x}" cy="${y}" r="17" class="fl-w" style="stroke:var(--s1);stroke-width:3"/><text class="tx" x="${x}" y="${y + 6}" text-anchor="middle" style="font-weight:800">${l}</text>`;
 const fir5 = (pts) => `<polyline class="st1" style="stroke-width:2.5" points="${pts}"/>`;
 const el5 = (x, y) => `<circle cx="${x}" cy="${y}" r="8" fill="#2f6fd6"/><text class="tx" x="${x}" y="${y + 5}" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:900">−</text>`;
-
-/* 5.4 (e) Circuit ramificat: noduri, ramuri, ochiuri */
-F.kirchhoff = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Circuit ramificat cu două surse: nodurile A și B, trei ramuri și două ochiuri parcurse în sensul acelor de ceasornic">${def("kf")}
-  <g data-k="ram">${fir5("120,60 600,60")}${fir5("120,240 600,240")}${fir5("120,60 120,110")}${batV5(120, 110)}${fir5("120,126 120,160")}${rzV5(120, 160)}${fir5("120,210 120,240")}
-    ${fir5("360,60 360,125")}${rzV5(360, 125)}${fir5("360,175 360,240")}
-    ${fir5("600,60 600,110")}${batV5(600, 110)}${fir5("600,126 600,160")}${rzV5(600, 160)}${fir5("600,210 600,240")}
-    <text class="tx it" x="90" y="122" text-anchor="end">${si("ℰ", "1", "")}</text><text class="tx it" x="90" y="192" text-anchor="end">${si("R", "1", "")}</text><text class="tx it" x="384" y="156">${si("R", "2", "")}</text>
-    <text class="tx it" x="630" y="122">${si("ℰ", "2", "")}</text><text class="tx it" x="630" y="192">${si("R", "3", "")}</text></g>
-  <g data-k="nod"><circle cx="360" cy="60" r="6" class="fl-k"/><circle cx="360" cy="240" r="6" class="fl-k"/><text class="tx" x="348" y="46" text-anchor="end">A</text><text class="tx" x="348" y="270" text-anchor="end">B</text></g>
-  <g data-k="i">${fv("kf", "r", 170, 60, 230, 60)}${fv("kf", "r", 550, 60, 490, 60)}${fv("kf", "r", 360, 80, 360, 116)}
-    <text class="tx it" x="200" y="46" text-anchor="middle">${si("I", "1")}</text><text class="tx it" x="520" y="46" text-anchor="middle">${si("I", "3")}</text><text class="tx it" x="320" y="104" text-anchor="middle">${si("I", "2")}</text></g>
-  <g data-k="och"><path class="st4" style="fill:none;stroke-width:2" d="M200 150 A40 40 0 1 1 240 190" marker-end="url(#kfb)"/><text class="tx" x="240" y="156" text-anchor="middle" style="fill:var(--c4)">I</text>
-    <path class="st4" style="fill:none;stroke-width:2" d="M440 150 A40 40 0 1 1 480 190" marker-end="url(#kfb)"/><text class="tx" x="480" y="156" text-anchor="middle" style="fill:var(--c4)">II</text></g></svg>`;
-
-/* 5.4 (e) Gruparea surselor identice */
-F.surseG = () => `<svg viewBox="0 0 720 270" class="ilus" role="img" aria-label="Surse identice grupate în serie și în paralel">
-  <text class="tx sm" x="30" y="30">a)</text><text class="tx sm" x="400" y="30">b)</text>
-  <g data-k="s">${fir5("40,90 90,90")}${batH5(90, 90)}${fir5("106,90 160,90")}${batH5(160, 90)}${fir5("176,90 230,90")}${batH5(230, 90)}${fir5("246,90 300,90 300,170 210,170")}${rz5(150, 170)}${fir5("150,170 40,170 40,90")}
-    <text class="tx it" x="180" y="205" text-anchor="middle">R</text><text class="tx sm" x="170" y="240" text-anchor="middle">ℰₛ = nℰ;  rₛ = nr</text></g>
-  <g data-k="p">${fir5("430,60 430,170")}${fir5("640,60 640,170")}
-    ${fir5("430,60 520,60")}${batH5(520, 60)}${fir5("536,60 640,60")}${fir5("430,115 520,115")}${batH5(520, 115)}${fir5("536,115 640,115")}${fir5("430,170 520,170")}${batH5(520, 170)}${fir5("536,170 640,170")}
-    ${fir5("430,170 430,215 500,215")}${rz5(500, 215)}${fir5("560,215 640,215 640,170")}<text class="tx it" x="580" y="244">R</text><text class="tx sm" x="535" y="264" text-anchor="middle">ℰₚ = ℰ;  rₚ = r/m</text></g></svg>`;
 
 /* 5.5 (e) Șuntul ampermetrului și rezistența adițională a voltmetrului */
 F.suntAd = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Șuntul se leagă în paralel cu ampermetrul, iar rezistența adițională în serie cu voltmetrul">${def("sa")}

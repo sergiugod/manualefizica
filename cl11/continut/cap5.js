@@ -380,28 +380,77 @@ T["5-3"] = {
 T["5-4"] = {
   intro: "Instalația electrică a unei clădiri sau circuitul unui telefon nu este un simplu inel: conductoarele se ramifică, iar uneori în ramuri diferite sunt mai multe surse. Cu două reguli simple, teoremele lui Kirchhoff, se pot calcula curenții din orice circuit ramificat.",
   invata: [
-    { t: "def", titlu: "Elementele unui circuit ramificat", h: `<p><b>Nodul</b> este punctul în care se unesc cel puțin trei conductoare. <b>Ramura</b> este porțiunea de circuit dintre două noduri vecine; prin toate elementele unei ramuri trece același curent. <b>Ochiul de rețea</b> este orice contur închis format din ramuri.</p><p>Porțiunea de circuit care conține o sursă se numește <b>neomogenă</b>. Pentru ea legea lui Ohm generalizată este ${q("I")}(${q("Rr")} + ${q("rin")}) = φ<sub>A</sub> − φ<sub>B</sub> + ${q("emf")}.</p>` },
-    { t: "fig", id: "kirchhoff", cap: "Circuit ramificat cu două surse: două noduri, trei ramuri, două ochiuri distincte.",
+    { t: "fig", id: "foto-placa", foto: "img/t54-placa.webp", alt: "O placă electronică verde cu trasee de cupru, cipuri și rezistoare mici", cap: "O placă electronică este un circuit cu sute de noduri și ramuri (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 54.9, y: 13.3, t: "Nodul A", d: "În nodul A intră curenții I₁ și I₃ și iese curentul I₂: I₁ + I₃ = I₂. Ecuația pentru nodul B este aceeași, deci nu aduce informație nouă.", k: ["nod"] },
-        { x: 20.8, y: 90, t: "Ramurile", d: "Sunt trei ramuri între nodurile A și B: cu sursa ℰ₁ și rezistorul R₁, cu rezistorul R₂ și cu sursa ℰ₂ și rezistorul R₃.", k: ["ram"] },
-        { x: 33.3, y: 70, t: "Ochiurile", d: "Ochiurile I și II sunt parcurse în sensul acelor de ceasornic. Sensul de parcurgere se alege arbitrar, dar se păstrează în tot ochiul.", k: ["och"] },
-        { x: 94, y: 28, t: "Sensurile curenților", d: "Sensurile curenților se aleg la început arbitrar. Dacă din calcul o intensitate iese negativă, curentul real are sens opus.", k: ["i"] }
+        { x: 19.7, y: 35.7, t: "Cipul", d: "Conține milioane de elemente legate între ele.", k: ["a"] },
+        { x: 46.1, y: 31.1, t: "Traseele de cupru", d: "Sunt „firele” plăcii. Punctul în care se unesc cel puțin trei trasee este un nod.", k: ["a"] },
+        { x: 65.5, y: 62.2, t: "Rezistoarele", d: "Fiecare se află într-o ramură a circuitului. Inginerii calculează curenții cu teoremele lui Kirchhoff, folosind calculatorul.", k: ["a"] }
+      ] },
+    { t: "def", titlu: "Elementele unui circuit ramificat", h: `<p><b>Nodul</b> este punctul în care se unesc cel puțin trei conductoare. <b>Ramura</b> este porțiunea de circuit dintre două noduri vecine; prin toate elementele unei ramuri trece același curent. <b>Ochiul de rețea</b> este orice contur închis format din ramuri.</p><p>Porțiunea de circuit care conține o sursă se numește <b>neomogenă</b>. Pentru ea legea lui Ohm generalizată este ${q("I")}(${q("Rr")} + ${q("rin")}) = φ<sub>A</sub> − φ<sub>B</sub> + ${q("emf")}.</p>` },
+    { t: "fig", id: "foto-kirchhoff", foto: "img/t41-fond.webp", alt: "Circuit ramificat cu două surse, trei rezistoare, nodurile A și B și două ochiuri", cap: "Circuit ramificat cu două surse: două noduri, trei ramuri, două ochiuri distincte. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 53.9, y: 11.4, t: "Nodul A", d: "În nodul A intră curenții I₁ și I₃ și iese curentul I₂: I₁ + I₃ = I₂. Ecuația pentru nodul B este aceeași, deci nu aduce informație nouă.", k: ["nod"] },
+        { x: 24.6, y: 78.8, t: "Ramurile", d: "Sunt trei ramuri între nodurile A și B: cu sursa ℰ₁ și rezistorul R₁, cu rezistorul R₂ și cu sursa ℰ₂ și rezistorul R₃.", k: ["ram"] },
+        { x: 34.7, y: 68.8, t: "Ochiurile", d: "Ochiurile I și II sunt parcurse în sensul acelor de ceasornic. Sensul de parcurgere se alege arbitrar, dar se păstrează în tot ochiul.", k: ["och"] },
+        { x: 75.1, y: 10.6, t: "Sensurile curenților", d: "Sensurile curenților se aleg la început arbitrar. Dacă din calcul o intensitate iese negativă, curentul real are sens opus.", k: ["i"] }
       ] },
     { t: "def", titlu: "Prima teoremă a lui Kirchhoff", h: `<p><b>Suma algebrică a intensităților curenților care se întâlnesc într-un nod este nulă</b>: Σ${q("I")} = 0. Curenții care intră în nod se iau cu semnul plus, cei care ies, cu semnul minus.</p><p>Teorema exprimă legea conservării sarcinii electrice. Pentru un circuit cu n noduri ea dă n − 1 ecuații independente.</p>` },
+    { t: "fig", id: "foto-rau", foto: "img/t54-rau.webp", alt: "Un râu văzut de sus, care se desparte în două brațe în jurul unei insule verzi", cap: "Comparație: râul se desparte în jurul insulei și se unește din nou (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 25.7, y: 29.8, t: "Aici râul se desparte", d: "Este ca un nod: câtă apă vine într-o secundă, atâta pleacă prin cele două brațe.", k: ["a"] },
+        { x: 47.6, y: 63.5, t: "Insula", d: "Cele două brațe sunt ca două ramuri. Prin brațul mai larg trece mai multă apă, la fel cum prin ramura cu rezistență mai mică trece un curent mai mare.", k: ["r"] },
+        { x: 79.6, y: 75.4, t: "Aici brațele se unesc", d: "Al doilea nod: debitul devine din nou cel de la început.", k: ["b"] }
+      ] },
     { t: "def", titlu: "A doua teoremă a lui Kirchhoff", h: `<p><b>Pentru orice ochi de rețea, suma algebrică a produselor dintre intensitățile curenților și rezistențele ramurilor este egală cu suma algebrică a tensiunilor electromotoare</b> din acest ochi: Σ${q("I")}${q("Rr")} = Σ${q("emf")}.</p><p>Produsul IR se ia cu plus dacă sensul curentului coincide cu sensul de parcurgere a ochiului. ℰ se ia cu plus dacă, la parcurgere, treci prin sursă de la borna negativă la cea pozitivă. Teorema exprimă legea conservării energiei.</p>` },
+    { t: "fig", id: "foto-munte", foto: "img/t54-munte.webp", alt: "Un traseu de munte care pleacă de la o cabană, urcă pe creastă și coboară înapoi", cap: "Comparație: un traseu închis pe munte (imagine ilustrativă, înălțimile sunt un exemplu). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 31.5, y: 84, t: "Cabana", d: "De aici pornești și aici te întorci. Înălțimea finală este egală cu cea inițială.", k: ["c"] },
+        { x: 17.9, y: 39.7, t: "Urcarea", d: "Seamănă cu trecerea prin sursă de la minus la plus: potențialul crește cu ℰ.", k: ["sus"] },
+        { x: 47.6, y: 22.8, t: "Creasta", d: "Punctul cel mai înalt corespunde potențialului cel mai mare.", k: ["cr"] },
+        { x: 73.3, y: 58.2, t: "Coborârea", d: "Seamănă cu trecerea prin rezistoare în sensul curentului: potențialul scade cu IR. Pe tot ochiul, creșterile și scăderile se compensează.", k: ["jos"] }
+      ] },
+    { t: "ist", img: "img/savant-kirchhoff.webp", sursa: "Portret ilustrativ", titlu: "Gustav Robert Kirchhoff (1824–1887)", h: "Fizician german. A formulat cele două teoreme în 1845, când era încă student. Mai târziu, împreună cu chimistul Robert Bunsen, a pus bazele analizei spectrale și a descoperit elementele chimice cesiu și rubidiu." },
     { t: "sim", nume: "kirchhoff" },
-    { t: "exemplu", enunt: "În circuitul din figură ℰ₁ = 12&nbsp;V, ℰ₂ = 6&nbsp;V, R₁ = 2&nbsp;Ω, R₂ = 4&nbsp;Ω, R₃ = 2&nbsp;Ω (rezistențele interioare sunt incluse în R₁ și R₃). Determină intensitățile curenților.",
+    { t: "exemplu", titlu: "Problemă rezolvată: circuitul cu două surse", enunt: "În circuitul din figură ℰ₁ = 12&nbsp;V, ℰ₂ = 6&nbsp;V, R₁ = 2&nbsp;Ω, R₂ = 4&nbsp;Ω, R₃ = 2&nbsp;Ω (rezistențele interioare sunt incluse în R₁ și R₃). Determină intensitățile curenților.",
       seDa: [`${sb("ℰ", "1")} = 12&nbsp;V; ${sb("ℰ", "2")} = 6&nbsp;V`, `${q("R1")} = 2${O}; ${q("R2")} = 4${O}; ${sb("R", "3")} = 2${O}`], si: ["datele sunt în SI"],
       pasi: [`Nodul A: ${q("I1")} + ${sb("I", "3")} = ${q("I2")}`, `Ochiul I: ${q("I1")}${q("R1")} + ${q("I2")}${q("R2")} = ${sb("ℰ", "1")} ⇒ 2${q("I1")} + 4${q("I2")} = 12`, `Ochiul II: ${sb("I", "3")}${sb("R", "3")} + ${q("I2")}${q("R2")} = ${sb("ℰ", "2")} ⇒ 2${sb("I", "3")} + 4${q("I2")} = 6`, `Înlocuind ${q("I2")}: 3${q("I1")} + 2${sb("I", "3")} = 6 și 2${q("I1")} + 3${sb("I", "3")} = 3 ⇒ ${q("I1")} = 2,4&nbsp;A; ${sb("I", "3")} = −0,6&nbsp;A; ${q("I2")} = 1,8&nbsp;A`, "Semnul minus arată că prin ramura a treia curentul circulă de sus în jos: sursa ℰ₂ se încarcă."],
       r: `${q("I1")} = 2,4&nbsp;A; ${q("I2")} = 1,8&nbsp;A; ${sb("I", "3")} = 0,6&nbsp;A, în sens opus celui ales` },
     { t: "p", h: `<b>Gruparea surselor.</b> Din teoremele lui Kirchhoff rezultă cum se comportă mai multe surse identice (${q("emf")}, ${q("rin")}) legate împreună la un consumator ${q("Rr")}.` },
-    { t: "fig", id: "surseG", cap: "Surse identice grupate: a) în serie; b) în paralel.",
+    { t: "fig", id: "foto-surse-g", foto: "img/t41-fond.webp", alt: "Trei surse identice legate în serie și trei surse identice legate în paralel, fiecare grupare cu un rezistor", cap: "Surse identice grupate: a) în serie; b) în paralel. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 25.7, y: 20, t: "În serie", d: "n surse identice în serie se comportă ca o sursă cu ℰ de n ori mai mare și cu r de n ori mai mare. Așa se obțin tensiuni mai mari, de exemplu bateria de 4,5&nbsp;V din trei elemente.", k: ["s"] },
-        { x: 94.4, y: 42, t: "În paralel", d: "m surse identice în paralel au aceeași ℰ, iar rezistența interioară scade de m ori. Curentul de scurtcircuit crește de m ori, deci scurtcircuitul este și mai periculos.", k: ["p"] }
+        { x: 8.2, y: 19.8, t: "În serie", d: "n surse identice în serie se comportă ca o sursă cu ℰ de n ori mai mare și cu r de n ori mai mare. Așa se obțin tensiuni mai mari, de exemplu bateria de 4,5&nbsp;V din trei elemente.", k: ["s"] },
+        { x: 92.0, y: 18.5, t: "În paralel", d: "m surse identice în paralel au aceeași ℰ, iar rezistența interioară scade de m ori. Curentul de scurtcircuit crește de m ori, deci scurtcircuitul este și mai periculos.", k: ["p"] }
+      ] },
+    { t: "fig", id: "foto-lanterna", foto: "img/t54-lanterna.webp", alt: "O lanternă tăiată de-a lungul ei, cu trei baterii una după alta", cap: "Trei baterii în serie într-o lanternă (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 40.2, y: 62.2, t: "Bateriile", d: "Plusul fiecăreia atinge minusul următoarei, iar tensiunile electromotoare se adună.", k: ["b"] },
+        { x: 12.6, y: 47.6, t: "Arcul", d: "Apasă bateriile și face contactul electric cu minusul.", k: ["r"] },
+        { x: 85.6, y: 39.7, t: "Becul", d: "Primește aproape 4,5&nbsp;V. Curentul se întoarce la minus prin corpul metalic al lanternei.", k: ["l"] }
+      ] },
+    { t: "fig", id: "foto-extern", foto: "img/t54-extern.webp", alt: "O baterie externă desfăcută, cu patru elemente cilindrice unite prin benzi metalice", cap: "Patru elemente în paralel într-o baterie externă (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 25.8, y: 50.9, t: "Banda din stânga", d: "Unește bornele negative ale celor patru elemente.", k: ["m"] },
+        { x: 61.9, y: 50.9, t: "Banda din dreapta", d: "Unește bornele pozitive. Tensiunea rămâne 3,7&nbsp;V, dar fiecare element dă numai un sfert din curent.", k: ["p"] },
+        { x: 74.4, y: 39.7, t: "Placa electronică", d: "Ridică tensiunea la 5&nbsp;V și oprește încărcarea la timp. Nu desface o baterie cu litiu: se poate aprinde!", k: ["c"] }
       ] },
     { t: "fbox", titlu: "curentului la gruparea surselor", f: `${q("I")} = ${fr(`n${q("emf")}`, `${q("Rr")} + n${q("rin")}`)} &nbsp;(serie); &nbsp; ${q("I")} = ${fr(q("emf"), `${q("Rr")} + ${q("rin")}/m`)} &nbsp;(paralel)`, q: ["I", "emf", "Rr", "rin"], nota: "În ambele cazuri curentul prin același consumator este mai mare decât cu o singură sursă." },
+    { t: "fig", id: "foto-cabluri", foto: "img/t54-cabluri.webp", alt: "Două automobile față în față, cu capotele ridicate, legate prin două cabluri", cap: "Pornirea unui automobil cu ajutorul altuia (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 49.1, y: 49.2, t: "Cablul roșu", d: "Unește plusul cu plusul.", k: ["r"] },
+        { x: 47.6, y: 63.5, t: "Cablul negru", d: "Pornește de la minusul acumulatorului bun și se prinde de o piesă metalică a celuilalt motor, departe de acumulator.", k: ["n"] },
+        { x: 80.7, y: 58.2, t: "Acumulatorul bun", d: "Este legat în paralel cu cel descărcat: tensiunea rămâne de circa 12&nbsp;V, dar curentul disponibil crește.", k: ["a"] },
+        { x: 37.2, y: 42.3, t: "Atenție", d: "Legarea inversă produce scântei puternice și poate distruge acumulatoarele. Se face numai de un adult care cunoaște instrucțiunea automobilului.", k: ["a"] }
+      ] },
+    { t: "p", uz: 1, h: `<b>Din viața de zi cu zi: cum sunt grupate sursele</b> <table class="tab"><tr><th>Dispozitivul</th><th>Gruparea</th><th>Ce obținem</th></tr><tr><td>Telecomanda</td><td>2 baterii de 1,5&nbsp;V în serie</td><td>3&nbsp;V</td></tr><tr><td>Acumulatorul de automobil</td><td>6 elemente de 2&nbsp;V în serie</td><td>12&nbsp;V</td></tr><tr><td>Bateria externă pentru telefon</td><td>4 elemente de 3,7&nbsp;V în paralel</td><td>3,7&nbsp;V și sarcină de 4 ori mai mare</td></tr><tr><td>Automobilul electric</td><td>circa 100 de grupe în serie, fiecare cu elemente în paralel</td><td>circa 400&nbsp;V și sarcină mare</td></tr></table>` },
+    { t: "exemplu", titlu: "Problemă rezolvată: lanterna și bateria pusă invers", enunt: `O lanternă are trei baterii în serie, fiecare cu tensiunea electromotoare de 1,5&nbsp;V și rezistența interioară de 0,2&nbsp;Ω. Becul are rezistența de 8,4&nbsp;Ω. Ce curent trece prin bec? Dar dacă una dintre baterii este pusă invers?`,
+      seDa: [`<i>n</i> = 3`, `${q("emf")} = 1,5&nbsp;V`, `${q("rin")} = 0,2&nbsp;Ω`, `${q("Rr")} = 8,4&nbsp;Ω`], si: [`datele sunt în SI`],
+      pasi: [`<i>I</i><sub>1</sub> = ${fr(`<i>n</i>${q("emf")}`, `${q("Rr")} + <i>n</i>${q("rin")}`)} = ${fr(`4,5`, `8,4 + 0,6`)}&nbsp;A = 0,5&nbsp;A`, `Bateria inversată intră în sumă cu minus: 1,5 + 1,5 − 1,5 = 1,5&nbsp;V, iar rezistențele interioare rămân toate trei.`, `<i>I</i><sub>2</sub> = ${fr(`1,5`, `8,4 + 0,6`)}&nbsp;A ≈ 0,17&nbsp;A`, `Curentul scade de 3 ori, deci puterea scade de 9 ori: becul abia luminează.`], r: `<i>I</i><sub>1</sub> = 0,5&nbsp;A; <i>I</i><sub>2</sub> ≈ 0,17&nbsp;A` },
+    { t: "exemplu", titlu: "Problemă rezolvată: bateria externă", enunt: `O baterie externă are patru elemente identice în paralel, fiecare cu tensiunea electromotoare de 3,7&nbsp;V, rezistența interioară de 0,04&nbsp;Ω și sarcina de 2,5&nbsp;A·h. Consumatorul are rezistența de 3,69&nbsp;Ω. Ce curent trece prin consumator și prin fiecare element? Cât timp poate funcționa consumatorul?`,
+      seDa: [`<i>m</i> = 4`, `${q("emf")} = 3,7&nbsp;V`, `${q("rin")} = 0,04&nbsp;Ω`, `${q("Rr")} = 3,69&nbsp;Ω`, `<i>q</i><sub>1</sub> = 2,5&nbsp;A·h`], si: [`<i>q</i><sub>1</sub> = 9000&nbsp;C`],
+      pasi: [`${q("I")} = ${fr(`${q("emf")}`, `${q("Rr")} + ${q("rin")}/<i>m</i>`)} = ${fr(`3,7`, `3,69 + 0,01`)}&nbsp;A = 1&nbsp;A`, `Prin fiecare element: <i>I</i><sub>1</sub> = ${q("I")} : <i>m</i> = 0,25&nbsp;A`, `<i>t</i> = ${fr(`<i>m</i><i>q</i><sub>1</sub>`, `${q("I")}`)} = ${fr(`36&nbsp;000`, `1`)}&nbsp;s = 36&nbsp;000&nbsp;s`], r: `${q("I")} = 1&nbsp;A; <i>I</i><sub>1</sub> = 0,25&nbsp;A; <i>t</i> = 10&nbsp;h` },
+    { t: "exemplu", titlu: "Problemă rezolvată: pornirea cu cabluri", enunt: `Un acumulator bun (${q("emf")} = 12,6&nbsp;V, rezistența 0,02&nbsp;Ω) este legat prin cabluri la unul descărcat (11,4&nbsp;V, 0,04&nbsp;Ω): plus la plus, minus la minus. Demarorul nu este pornit, iar rezistența cablurilor se neglijează. Ce curent trece prin cabluri și ce tensiune este la borne?`,
+      seDa: [`<i>ℰ</i><sub>1</sub> = 12,6&nbsp;V; <i>r</i><sub>1</sub> = 0,02&nbsp;Ω`, `<i>ℰ</i><sub>2</sub> = 11,4&nbsp;V; <i>r</i><sub>2</sub> = 0,04&nbsp;Ω`], si: [`datele sunt în SI`],
+      pasi: [`Parcurgem ochiul format din cele două surse. Prin a doua sursă trecem de la plus la minus, deci <i>ℰ</i><sub>2</sub> intră cu minus: ${q("I")}(<i>r</i><sub>1</sub> + <i>r</i><sub>2</sub>) = <i>ℰ</i><sub>1</sub> − <i>ℰ</i><sub>2</sub>.`, `${q("I")} = ${fr(`12,6 − 11,4`, `0,02 + 0,04`)}&nbsp;A = 20&nbsp;A`, `<i>U</i> = <i>ℰ</i><sub>1</sub> − ${q("I")}<i>r</i><sub>1</sub> = 12,6 − 0,4 = 12,2&nbsp;V`, `Acumulatorul descărcat se încarcă. Dacă plusul s-ar lega la minus, tensiunile s-ar aduna, iar curentul ar fi de (12,6 + 11,4) : 0,06 = 400&nbsp;A: foarte periculos!`], r: `${q("I")} = 20&nbsp;A; <i>U</i> = 12,2&nbsp;V` },
     { t: "ret", titlu: "Reține", h: `<p>Nodul: Σ${q("I")} = 0 (conservarea sarcinii). Ochiul: Σ${q("I")}${q("Rr")} = Σ${q("emf")} (conservarea energiei). Sensurile se aleg arbitrar; o intensitate negativă arată sensul real opus.</p><p>Surse identice în serie: n${q("emf")}, n${q("rin")}; în paralel: ${q("emf")}, ${q("rin")}/m.</p>` },
     { t: "marimi", lista: ["I", "emf", "Rr", "rin"] },
     { t: "concepte", lista: ["nod", "ramură", "ochi de rețea", "porțiune neomogenă", "prima teoremă a lui Kirchhoff", "a doua teoremă a lui Kirchhoff", "gruparea surselor"] }

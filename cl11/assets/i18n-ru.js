@@ -1565,6 +1565,8 @@ I.adauga({
 "Puterea P = IU":"Мощность P = IU",
 "în realitate un astfel de fir s-ar topi":"в действительности такой провод расплавился бы",
 "curentul iese din grafic":"ток выходит за пределы графика",
+"sursa ℰ₁ se încarcă":"источник ℰ₁ заряжается",
+"sursa ℰ₂ se încarcă":"источник ℰ₂ заряжается",
 "suport izolator":"изолирующая подставка",
 "numărul de electroni":"число электронов",
 "Simulare: două sfere metalice identice se ating":"Симуляция: соприкосновение двух одинаковых металлических шаров",

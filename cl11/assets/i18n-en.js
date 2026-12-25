@@ -1549,6 +1549,8 @@ I.adauga({
 "Puterea P = IU":"Power P = IU",
 "în realitate un astfel de fir s-ar topi":"in reality such a wire would melt",
 "curentul iese din grafic":"the current is off the graph",
+"sursa ℰ₁ se încarcă":"the source ℰ₁ is charging",
+"sursa ℰ₂ se încarcă":"the source ℰ₂ is charging",
 "suport izolator":"insulating stand",
 "numărul de electroni":"number of electrons",
 "Simulare: două sfere metalice identice se ating":"Simulation: two identical metal spheres touch",

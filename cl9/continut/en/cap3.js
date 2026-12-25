@@ -36,17 +36,31 @@ T["3-1"] = {
       opt: ["It has doubled", "It has halved", "It has not changed", "It has become 4 times smaller"], c: 1,
       ex: "λ = c/ν, and the speed c is the same for all electromagnetic waves. If ν doubles, λ halves.",
       indiciu: "The speed in a vacuum does not change." },
-    { t: "fig", id: "hertz", cap: "Diagram of Hertz's experiment: the oscillator emits the wave and the resonator receives it.",
+    { t: "fig", id: "foto-vibrator", foto: "img/t31-vibrator.webp", alt: "Two brass rods with balls on glass supports; a spark jumps between the middle balls", cap: "Hertz's oscillator: the first “antenna” to emit electromagnetic waves. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 15, y: 18, t: "Induction coil", d: "It produces a very high voltage between the two balls of the oscillator.", k: ["bob"] },
-        { x: 30, y: 52, t: "The oscillator", d: "Two rods with balls, separated by a small air gap. When the voltage becomes high enough, a spark jumps between the balls and the charges begin to oscillate very fast.", k: ["vib"] },
-        { x: 54, y: 30, t: "The electromagnetic wave", d: "It starts at the oscillator and travels in all directions perpendicular to the rods.", k: ["unda"] },
-        { x: 82, y: 52, t: "The resonator", d: "A wire ring with a very small gap. When the wave reaches it, a spark jumps across the gap: the wave has been received.", k: ["rez"] }
+        { x: 21.6, y: 22.5, t: "The large spheres", d: "Electric charges of opposite signs collect on them.", k: ["sfere"] },
+        { x: 49.3, y: 30.7, t: "The air gap", d: "When the voltage is high enough, the air starts to conduct and a spark jumps. Through it the charges oscillate millions of times per second and the oscillator emits waves.", k: ["gol"] },
+        { x: 37.2, y: 62.2, t: "The glass supports", d: "Glass is an insulator: the charges do not leak into the table.", k: ["sticla"] },
+        { x: 85.6, y: 74.1, t: "The wires", d: "They connect the rods to the induction coil, which supplies the very high voltage.", k: ["fire"] }
       ] },
-    { t: "ist", titlu: "Heinrich Hertz (1857–1894)", h: "German physicist. In 1886–1888 he produced experimentally the electromagnetic waves predicted by Maxwell. He showed that they are reflected and refracted, travel at the speed of light and are transverse. The unit of frequency, the hertz, is named after him." },
+    { t: "fig", id: "foto-hertz", foto: "img/t29-fond.webp", alt: "A coil connected to a vertical oscillator, waves going to the right and a copper ring with a tiny spark", cap: "Diagram of Hertz's experiment: the oscillator emits the wave and the resonator receives it. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 14.1, y: 66.1, t: "Induction coil", d: "It produces a very high voltage between the two balls of the oscillator.", k: ["bob"] },
+        { x: 38.7, y: 18.5, t: "The oscillator", d: "Two rods with balls, separated by a small air gap. When the voltage becomes high enough, a spark jumps between the balls and the charges begin to oscillate very fast.", k: ["vib"] },
+        { x: 56.5, y: 26.5, t: "The electromagnetic wave", d: "It starts at the oscillator and travels in all directions perpendicular to the rods.", k: ["unda"] },
+        { x: 93.0, y: 39.7, t: "The resonator", d: "A wire ring with a very small gap. When the wave reaches it, a spark jumps across the gap: the wave has been received.", k: ["rez"] }
+      ] },
+    { t: "ist", img: "img/savant-hertz.webp", sursa: "Photo: Robert Krewaldt", titlu: "Heinrich Hertz (1857–1894)", h: "German physicist. In 1886–1888 he produced experimentally the electromagnetic waves predicted by Maxwell. He showed that they are reflected and refracted, travel at the speed of light and are transverse. The unit of frequency, the hertz, is named after him." },
     { t: "exemplu", enunt: "A radio station broadcasts waves 300&nbsp;m long. Find the frequency and the period of the oscillations in the wave.",
       seDa: [`${q("lam")} = 300&nbsp;m`, `${q("c")} = ${C}`], si: ["the data are in SI units"],
       pasi: [`${q("nu")} = ${fr(q("c"), q("lam"))} = ${fr(`3${p10(8)}&nbsp;m/s`, "300&nbsp;m")} = ${s("1", 6, "Hz")} = 1&nbsp;MHz`, `${q("Tu")} = ${fr("1", q("nu"))} = ${fr("1", `10<sup>6</sup>&nbsp;Hz`)} = ${s("1", -6, "s")} = 1&nbsp;μs`], r: `${q("nu")} = 1&nbsp;MHz; ${q("Tu")} = 1&nbsp;μs` },
+    { t: "fig", id: "foto-radio", foto: "img/t31-radio.webp", alt: "A row of large white dishes pointing at the sky at dusk", cap: "Radio telescopes receive radio waves from the Universe. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 92.3, y: 17.2, t: "Radio waves", d: "They come from stars and galaxies at the speed of light. They are invisible; here their direction is drawn schematically.", k: ["unde"] },
+        { x: 92.3, y: 58.2, t: "The dish antenna", d: "Its surface reflects the waves, like a concave mirror.", k: ["ant"] },
+        { x: 74.4, y: 41.0, t: "The focus", d: "The reflected waves gather here and a sensitive receiver records them.", k: ["focar"] },
+        { x: 35.7, y: 56.9, t: "The row of dishes", d: "The signals of all the dishes are combined. Together they work as one much larger telescope.", k: ["sir"] }
+      ] },
     { t: "ext", titlu: "For the curious", h: "The first wireless radio signal across the Atlantic Ocean was sent in 1901 by Guglielmo Marconi. Today the same kind of waves, at much higher frequencies, carry phone calls, images from satellites and the Wi-Fi signal in your home." },
     { t: "marimi", lista: ["lam", "nu", "Tu", "ups", "c", "E", "B"] },
     { t: "concepte", lista: ["electromagnetic wave", "transverse wave", "wavelength", "frequency", "period", "Hertz oscillator", "resonator"] }

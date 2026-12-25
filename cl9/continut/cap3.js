@@ -36,17 +36,31 @@ T["3-1"] = {
       opt: ["A crescut de 2 ori", "A scăzut de 2 ori", "Nu s-a schimbat", "A scăzut de 4 ori"], c: 1,
       ex: "λ = c/ν, iar viteza c este aceeași pentru toate undele electromagnetice. Dacă ν crește de 2 ori, λ scade de 2 ori.",
       indiciu: "Viteza de propagare în vid nu se schimbă." },
-    { t: "fig", id: "hertz", cap: "Schema experimentului lui Hertz: vibratorul emite unda, rezonatorul o recepționează.",
+    { t: "fig", id: "foto-vibrator", foto: "img/t31-vibrator.webp", alt: "Două tije de alamă cu bile, pe suporturi de sticlă; o scânteie sare între bilele din mijloc", cap: "Vibratorul lui Hertz: prima „antenă” care a emis unde electromagnetice. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 15, y: 18, t: "Bobina de inducție", d: "Creează o tensiune foarte mare între cele două bile ale vibratorului.", k: ["bob"] },
-        { x: 30, y: 52, t: "Vibratorul", d: "Două tije cu bile, separate de un mic interval cu aer. Când tensiunea devine destul de mare, între bile sare o scânteie și sarcinile încep să oscileze foarte repede.", k: ["vib"] },
-        { x: 54, y: 30, t: "Unda electromagnetică", d: "Pornește de la vibrator și se propagă în toate direcțiile perpendiculare pe tije.", k: ["unda"] },
-        { x: 82, y: 52, t: "Rezonatorul", d: "Un inel de sârmă cu un interval foarte mic. Când unda ajunge la el, în interval sare o scânteie: unda a fost recepționată.", k: ["rez"] }
+        { x: 21.6, y: 22.5, t: "Sferele mari", d: "Pe ele se adună sarcini electrice de semne opuse.", k: ["sfere"] },
+        { x: 49.3, y: 30.7, t: "Intervalul cu aer", d: "Când tensiunea este destul de mare, aerul începe să conducă și sare o scânteie. Prin ea sarcinile oscilează de milioane de ori pe secundă, iar vibratorul emite unde.", k: ["gol"] },
+        { x: 37.2, y: 62.2, t: "Suporturile de sticlă", d: "Sticla este izolator: sarcinile nu se scurg în masă.", k: ["sticla"] },
+        { x: 85.6, y: 74.1, t: "Firele", d: "Leagă tijele la bobina de inducție, care dă tensiunea foarte mare.", k: ["fire"] }
       ] },
-    { t: "ist", titlu: "Heinrich Hertz (1857–1894)", h: "Fizician german. În 1886–1888 a obținut experimental undele electromagnetice prezise de Maxwell. A arătat că ele se reflectă, se refractă, au viteza luminii și sunt transversale. Unitatea de măsură a frecvenței, hertzul, îi poartă numele." },
+    { t: "fig", id: "foto-hertz", foto: "img/t29-fond.webp", alt: "O bobină legată la un vibrator vertical, unde care pornesc spre dreapta și un inel de cupru cu o mică scânteie", cap: "Schema experimentului lui Hertz: vibratorul emite unda, rezonatorul o recepționează. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 14.1, y: 66.1, t: "Bobina de inducție", d: "Creează o tensiune foarte mare între cele două bile ale vibratorului.", k: ["bob"] },
+        { x: 38.7, y: 18.5, t: "Vibratorul", d: "Două tije cu bile, separate de un mic interval cu aer. Când tensiunea devine destul de mare, între bile sare o scânteie și sarcinile încep să oscileze foarte repede.", k: ["vib"] },
+        { x: 56.5, y: 26.5, t: "Unda electromagnetică", d: "Pornește de la vibrator și se propagă în toate direcțiile perpendiculare pe tije.", k: ["unda"] },
+        { x: 93.0, y: 39.7, t: "Rezonatorul", d: "Un inel de sârmă cu un interval foarte mic. Când unda ajunge la el, în interval sare o scânteie: unda a fost recepționată.", k: ["rez"] }
+      ] },
+    { t: "ist", img: "img/savant-hertz.webp", sursa: "Fotografie: Robert Krewaldt", titlu: "Heinrich Hertz (1857–1894)", h: "Fizician german. În 1886–1888 a obținut experimental undele electromagnetice prezise de Maxwell. A arătat că ele se reflectă, se refractă, au viteza luminii și sunt transversale. Unitatea de măsură a frecvenței, hertzul, îi poartă numele." },
     { t: "exemplu", enunt: "Un post de radio emite unde cu lungimea de 300&nbsp;m. Determină frecvența și perioada oscilațiilor din undă.",
       seDa: [`${q("lam")} = 300&nbsp;m`, `${q("c")} = ${C}`], si: ["datele sunt în SI"],
       pasi: [`${q("nu")} = ${fr(q("c"), q("lam"))} = ${fr(`3${p10(8)}&nbsp;m/s`, "300&nbsp;m")} = ${s("1", 6, "Hz")} = 1&nbsp;MHz`, `${q("Tu")} = ${fr("1", q("nu"))} = ${fr("1", `10<sup>6</sup>&nbsp;Hz`)} = ${s("1", -6, "s")} = 1&nbsp;μs`], r: `${q("nu")} = 1&nbsp;MHz; ${q("Tu")} = 1&nbsp;μs` },
+    { t: "fig", id: "foto-radio", foto: "img/t31-radio.webp", alt: "Un șir de antene mari, albe, îndreptate spre cer, la amurg", cap: "Radiotelescoapele recepționează unde radio venite din Univers. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 92.3, y: 17.2, t: "Undele radio", d: "Vin de la stele și galaxii cu viteza luminii. Nu se văd; aici direcția lor este desenată schematic.", k: ["unde"] },
+        { x: 92.3, y: 58.2, t: "Antena parabolică", d: "Suprafața ei reflectă undele, ca o oglindă concavă.", k: ["ant"] },
+        { x: 74.4, y: 41.0, t: "Focarul", d: "Undele reflectate se adună aici, iar un receptor sensibil le înregistrează.", k: ["focar"] },
+        { x: 35.7, y: 56.9, t: "Șirul de antene", d: "Semnalele tuturor antenelor se combină. Ele lucrează împreună ca un singur telescop, mult mai mare.", k: ["sir"] }
+      ] },
     { t: "ext", titlu: "Pentru curioși", h: "Primul semnal radio fără fir peste Oceanul Atlantic a fost transmis în 1901 de Guglielmo Marconi. Astăzi aceleași unde, cu frecvențe mult mai mari, poartă convorbirile telefonice, imaginile de la sateliți și semnalul Wi-Fi din casa ta." },
     { t: "marimi", lista: ["lam", "nu", "Tu", "ups", "c", "E", "B"] },
     { t: "concepte", lista: ["undă electromagnetică", "undă transversală", "lungimea de undă", "frecvența", "perioada", "vibratorul lui Hertz", "rezonator"] }

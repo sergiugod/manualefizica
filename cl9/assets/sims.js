@@ -942,19 +942,21 @@ S.undaLambda = (el) => {
   const P = panza(box, 640, 220, "O undă electromagnetică a cărei lungime de undă se schimbă cu frecvența");
   const r = afisaj(box, [["nu", "Frecvența ν"], ["l", "Lungimea de undă λ"], ["T", "Perioada T"], ["d", "Domeniul"]]);
   const ctl = controale(box, `<label>Frecvența (scară logaritmică) <input type="range" data-k="f" min="0" max="100" step="1" value="30"></label>`);
+  Object.assign(r.d.style, { fontSize: "13.5px", letterSpacing: "-.02em", lineHeight: "1.25", whiteSpace: "normal" });   // numele domeniului încape în casetă
   const F = ctl.querySelector('[data-k="f"]'); let t = 0;
   return bucla(P.c, (dt) => {
     t += dt;
     const f = +F.value, nu = Math.pow(10, 4 + f * 0.15), l = C0 / nu, dom = domeniu(l);
-    const x = P.x; x.clearRect(0, 0, 640, 220);
-    const px = 260 - f * 2.3, col = dom === "lumină vizibilă" ? culoareLambda(l) : C.sky;          // lungimea de undă desenată (în pixeli)
-    linie(x, 20, 110, 620, 110, C.line, 1);
-    x.strokeStyle = col; x.lineWidth = 3; x.beginPath();
-    for (let i = 0; i <= 600; i += 2) { const y = 110 - 60 * Math.sin(PI2 * (i / px) - t * 4); i ? x.lineTo(20 + i, y) : x.moveTo(20, y); }
-    x.stroke();
+    const x = P.x; x.clearRect(0, 0, 640, 220); const gf = x.createRadialGradient(320, 100, 20, 320, 110, 400); gf.addColorStop(0, "#1b2f5c"); gf.addColorStop(1, "#070d1f"); x.fillStyle = gf; x.fillRect(0, 0, 640, 220);
+    const px = 260 - f * 2.3, col = dom === "lumină vizibilă" ? culoareLambda(l) : "#ffb020";          // lungimea de undă desenată (în pixeli)
+    linie(x, 10, 110, 612, 110, "#fff", 2); sageata(x, 600, 110, 634, 110, "#fff", 3);
+    const und = () => { x.beginPath(); for (let i = 0; i <= 580; i += 1) { const y = 110 - 62 * Math.sin(PI2 * (i / px) - t * 4); i ? x.lineTo(20 + i, y) : x.moveTo(20, y); } };
+    und(); x.lineTo(600, 110); x.lineTo(20, 110); x.closePath(); x.globalAlpha = 0.18; x.fillStyle = col; x.fill(); x.globalAlpha = 1;
+    if (px > 90) for (let i = 10; i < 580; i += 20) { const h = 62 * Math.sin(PI2 * (i / px) - t * 4); if (Math.abs(h) > 14) sageata(x, 20 + i, 110, 20 + i, 110 - h, col, 1.8); }
+    und(); x.lineJoin = "round"; x.strokeStyle = col; x.globalAlpha = 0.3; x.lineWidth = 8; x.stroke(); x.globalAlpha = 1; x.lineWidth = 3.2; x.stroke();
     const ph = (t * 4 / PI2 * px) % px, x0 = 20 + ((px / 4 + ph) % px);   // primul maxim vizibil
-    if (x0 + px < 620) { linie(x, x0, 40, x0, 190, C.muted, 1, true); linie(x, x0 + px, 40, x0 + px, 190, C.muted, 1, true); sageata(x, x0 + px / 2, 200, x0, 200, C.acc, 2); sageata(x, x0 + px / 2, 200, x0 + px, 200, C.acc, 2); text(x, "λ", x0 + px / 2, 194, C.acc, "center", "italic 700 18px 'Times New Roman', serif"); }
-    text(x, dom, 620, 24, C.ink, "right", "700 14px Inter, sans-serif");
+    if (x0 + px < 600) { linie(x, x0, 40, x0, 196, "rgba(255,255,255,.7)", 1.3, true); linie(x, x0 + px, 40, x0 + px, 196, "rgba(255,255,255,.7)", 1.3, true); sageata(x, x0 + px / 2, 198, x0, 198, "#5ad1ef", 2.4); sageata(x, x0 + px / 2, 198, x0 + px, 198, "#5ad1ef", 2.4); textF(x, "λ", x0 + px / 2, 191, "#8fe3f7", "center", "italic 700 21px 'Times New Roman', serif"); }
+    textF(x, dom, 626, 26, "#fff", "right", "800 15px Inter, sans-serif");
     r.nu.textContent = sci(nu, 2) + " Hz"; r.l.textContent = sci(l, 2) + " m"; r.T.textContent = sci(1 / nu, 2) + " s"; r.d.textContent = window.I18N ? window.I18N.t(dom) : dom;
   });
 };

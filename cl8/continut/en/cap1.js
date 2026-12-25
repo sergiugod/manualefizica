@@ -91,7 +91,7 @@ T["1-1"] = {
       seDa: [`${q("N")} = 20`, `${q("t")} = 40&nbsp;s`], si: ["the data are in SI units"],
       pasi: [`${q("T")} = ${fr(q("t"), q("N"))}; &nbsp; ${q("T")} = ${fr("40&nbsp;s", "20")} = 2&nbsp;s`, `${q("nu")} = ${fr(q("N"), q("t"))}; &nbsp; ${q("nu")} = ${fr("20", "40&nbsp;s")} = 0.5&nbsp;Hz`, `Check: ${q("nu")} · ${q("T")} = 0.5&nbsp;Hz × 2&nbsp;s = 1 ✓`],
       r: `${q("T")} = 2&nbsp;s; ${q("nu")} = 0.5&nbsp;Hz` },
-    { t: "ist", titlu: "From history", h: "The unit of frequency is named after the German physicist <b>Heinrich Hertz</b> (1857 – 1894), who studied very fast electric oscillations and managed to produce them in the laboratory." },
+    { t: "ist", img: "img/savant-hertz.webp", sursa: "Photo: Robert Krewaldt", titlu: "From history", h: "The unit of frequency is named after the German physicist <b>Heinrich Hertz</b> (1857 – 1894), who studied very fast electric oscillations and managed to produce them in the laboratory." },
     { t: "concepte", lista: ["oscillatory motion", "oscillator", "simple pendulum", "spring pendulum", "displacement", "amplitude", "period", "frequency", "graph x(t)"] }
   ],
   lab: { nume: "lab1", titlu: "Laboratory work no. 1 (virtual)", scop: "Finding the period and frequency of the oscillations of a simple pendulum." },

@@ -94,7 +94,7 @@ T["1-1"] = {
       seDa: [`${q("N")} = 20`, `${q("t")} = 40&nbsp;s`], si: ["datele sunt în SI"],
       pasi: [`${q("T")} = ${fr(q("t"), q("N"))}; &nbsp; ${q("T")} = ${fr("40&nbsp;s", "20")} = 2&nbsp;s`, `${q("nu")} = ${fr(q("N"), q("t"))}; &nbsp; ${q("nu")} = ${fr("20", "40&nbsp;s")} = 0,5&nbsp;Hz`, `Verificare: ${q("nu")} · ${q("T")} = 0,5&nbsp;Hz × 2&nbsp;s = 1 ✓`],
       r: `${q("T")} = 2&nbsp;s; ${q("nu")} = 0,5&nbsp;Hz` },
-    { t: "ist", titlu: "Din istorie", h: "Unitatea de frecvență poartă numele fizicianului german <b>Heinrich Hertz</b> (1857 – 1894), care a studiat oscilațiile electrice foarte rapide și a reușit să le producă în laborator." },
+    { t: "ist", img: "img/savant-hertz.webp", sursa: "Fotografie: Robert Krewaldt", titlu: "Din istorie", h: "Unitatea de frecvență poartă numele fizicianului german <b>Heinrich Hertz</b> (1857 – 1894), care a studiat oscilațiile electrice foarte rapide și a reușit să le producă în laborator." },
     { t: "concepte", lista: ["mișcare oscilatorie", "oscilator", "pendul gravitațional", "pendul elastic", "elongație", "amplitudine", "perioadă", "frecvență", "grafic x(t)"] }
   ],
   lab: { nume: "lab1", titlu: "Lucrarea de laborator nr. 1 (virtuală)", scop: "Determinarea perioadei și frecvenței oscilațiilor unui pendul gravitațional." },

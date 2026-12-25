@@ -633,19 +633,26 @@ F["foto-telefon"] = () => peste("fte", "");
 F["foto-cablu"] = () => peste("fcb", `<g data-k="ecr"><path class="inel" d="M472 284 H 750 V 492 H 472 Z" style="stroke:#ffd166"/></g>`);
 
 /* 4.5* Polarizarea dielectricilor */
-F.dielectricP = () => {
-  const dp = (x, y, a) => { const c = Math.cos(a) * 13, s = Math.sin(a) * 13; return `<line class="st2" x1="${(x - c).toFixed(1)}" y1="${(y - s).toFixed(1)}" x2="${(x + c).toFixed(1)}" y2="${(y + s).toFixed(1)}"/><circle cx="${(x + c).toFixed(1)}" cy="${(y + s).toFixed(1)}" r="6" fill="#d9473a"/><circle cx="${(x - c).toFixed(1)}" cy="${(y - s).toFixed(1)}" r="6" fill="#2f6fd6"/>`; };
-  let haos = "", ord = "";
-  [[290, 80, 2.1], [350, 70, 0.6], [410, 90, 4.0], [300, 150, 5.2], [370, 140, 1.4], [420, 170, 3.1], [320, 210, 0.2], [390, 215, 2.6]].forEach(([x, y, a]) => { haos += dp(x, y, a); });
-  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) ord += dp(545 + i * 50, 85 + j * 60, (i - j) * 0.08);
-  return `<svg viewBox="0 0 720 290" class="ilus" role="img" aria-label="Moleculele nepolare devin dipoli în câmp; moleculele polare, orientate haotic, se orientează în lungul câmpului">${def("dl")}
-  <g data-k="nepol"><circle cx="70" cy="100" r="30" fill="#2f6fd6" opacity=".35"/><circle cx="70" cy="100" r="7" fill="#d9473a"/><text class="tx sm" x="70" y="158" text-anchor="middle">fără câmp</text>
-    <ellipse cx="160" cy="210" rx="38" ry="28" fill="#2f6fd6" opacity=".35"/><circle cx="176" cy="210" r="7" fill="#d9473a"/>${fv("dl", "b", 130, 262, 200, 262)}<text class="tx it" x="206" y="268" style="fill:var(--c4)">E</text><text class="tx sm" x="100" y="174">în câmp</text></g>
-  <line class="st2 dash ghost" x1="240" y1="20" x2="240" y2="270"/><line class="st2 dash ghost" x1="480" y1="20" x2="480" y2="270"/>
-  <g data-k="haos">${haos}<text class="tx sm" x="360" y="262" text-anchor="middle">molecule polare fără câmp</text></g>
-  <g data-k="ord"><rect x="510" y="50" width="170" height="180" class="fl-c" opacity=".6"/>${ord}${fv("dl", "b", 540, 252, 640, 252)}<text class="tx it" x="650" y="258" style="fill:var(--c4)">E</text></g>
-  <g data-k="leg"><text class="tx" x="500" y="146" text-anchor="middle" style="fill:#2f6fd6;font-weight:900">−</text><text class="tx" x="500" y="186" text-anchor="middle" style="fill:#2f6fd6;font-weight:900">−</text><text class="tx" x="692" y="146" text-anchor="middle" style="fill:#d9473a;font-weight:900">+</text><text class="tx" x="692" y="186" text-anchor="middle" style="fill:#d9473a;font-weight:900">+</text><text class="tx sm" x="595" y="36" text-anchor="middle">sarcini legate la suprafață</text></g></svg>`;
-};
+/* ===== Tema 4.5 ===== */
+/* dipol: capătul albastru „−” și capătul roșu „+”, rotit cu unghiul a */
+const dip45 = (x, y, a, d = 20, r = 15) => { const c = Math.cos(a) * d, s = Math.sin(a) * d; return `<path d="M${(x - c).toFixed(1)} ${(y - s).toFixed(1)} L${(x + c).toFixed(1)} ${(y + s).toFixed(1)}" stroke="#dfe7f5" stroke-width="9"/>${Q41(x - c, y - s, r, -1)}${Q41(x + c, y + s, r, 1)}`; };
+F["foto-dielectric"] = () => {
+  const fara = LB("fără câmp", "без поля", "no field"), cu = LB("în câmp", "в поле", "in a field"), E = (x, y) => sgL(x, y, x + 120, y, "#7ee0f5", 7) + etI(x + 148, y + 12, "E");
+  const nor = (x, y, w, h) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="#5b9bff" opacity=".38"/><ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="none" stroke="#a9ccff" stroke-width="4"/>`;
+  let ha = "", or = "", lg = "";
+  [[490, 170, 2.1], [610, 150, .6], [740, 190, 4], [520, 290, 5.2], [650, 280, 1.4], [760, 320, 3.1], [480, 420, .2], [610, 410, 2.6], [735, 450, 5.6], [530, 540, 3.7], [665, 550, 1]].forEach(([x, y, a]) => { ha += dip45(x, y, a); });
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 5; j++) or += dip45(1002 + i * 76, 170 + j * 94, (i - j) * .07, 17, 13);
+  for (let j = 0; j < 5; j++) lg += `<circle cx="946" cy="${170 + j * 94}" r="17" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>` + Q41(946, 170 + j * 94, 13, -1) + `<circle cx="1208" cy="${170 + j * 94}" r="17" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>` + Q41(1208, 170 + j * 94, 13, 1);
+  const pl = (x, s) => `<rect x="${x}" y="90" width="26" height="530" rx="6" fill="${s > 0 ? "#d8322f" : "#2f6fd0"}" stroke="${s > 0 ? "#ffc4bb" : "#b9d6ff"}" stroke-width="2.5"/>${[130, 230, 330, 430, 530].map((y) => `<text x="${x + 13}" y="${y + 36}" text-anchor="middle" fill="#fff" style="font:900 30px Inter,sans-serif">${s > 0 ? "+" : "−"}</text>`).join("")}`;
+  return peste("fdi", `${DEF36}<g data-k="nepol">${nor(200, 190, 88, 88)}${Q41(200, 190, 22, 1)}${et(200, 326, fara)}${nor(180, 470, 106, 80)}${Q41(214, 470, 22, 1)}${et(200, 600, cu)}${E(110, 668)}</g>
+  <path d="M405 70 V 690 M835 70 V 690" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-dasharray="10 10"/>
+  <g data-k="haos">${ha}${et(620, 668, fara)}</g>
+  ${pl(866, 1)}${pl(1262, -1)}${IMG("s-placa-sticla", 918, 90, 318, 530)}<g data-k="ord">${or}${et(960, 680, cu)}${E(1070, 668)}</g><g data-k="leg">${lg}</g>`); };
+F["foto-izolatori"] = () => peste("fiz", `<g data-k="cor"><path class="inel" d="M560 235 H 780 L 856 310 L 866 700 L 830 740 H 512 L 480 700 L 486 310 Z" style="stroke:#7ee0f5"/></g><g data-k="met"><path class="inel" d="M556 160 Q 672 118 786 160 V 236 Q 672 180 556 242 Z" style="stroke:#ffd166"/></g>`);
+F["foto-hartie"] = () => peste("fha", `<g data-k="lip"><path class="inel" d="M260 262 L 1100 250 L 1100 420 L 640 424 L 262 392 Z" style="stroke:#d2500f"/></g>`);
+F["foto-materiale"] = () => { const e = (x, t) => etI(x, 588, `ε<tspan dy="9" style="font-size:.66em">r</tspan><tspan dy="-9"> = ${t}</tspan>`); return peste("fmt", `${e(176, LB("2,7", "2,7", "2.7"))}${e(424, LB("4,4–6,8", "4,4–6,8", "4.4–6.8"))}${e(680, "5")}${e(918, LB("2,2", "2,2", "2.2"))}${e(1172, "6–10")}`); };
+F["foto-sare"] = () => peste("fsa", "");
+F["foto-microfon"] = () => peste("fmc", `<g data-k="or"><ellipse class="inel" cx="331" cy="412" rx="80" ry="112" transform="rotate(-14 331 412)" style="stroke:#7ee0f5"/></g>`);
 
 /* 4.6 Condensatorul plan */
 F.condPlan = () => {

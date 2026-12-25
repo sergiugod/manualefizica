@@ -447,23 +447,56 @@ T["4-5"] = {
   intro: "Apa slăbește de 81 de ori interacțiunea a două sarcini, iar o foaie de hârtie între armăturile unui condensator îi mărește capacitatea. Afli ce se întâmplă în interiorul unui dielectric adus în câmp electric.",
   invata: [
     { t: "p", h: `<span class="gl" data-d="Substanță care practic nu conduce curentul electric: nu are particule încărcate libere.">Dielectricii</span> (izolatoarele) nu au particule încărcate libere: electronii sunt legați de atomii și moleculele lor. De aceea, într-un dielectric sarcinile nu se pot deplasa pe distanțe mari, dar se pot deplasa puțin în interiorul fiecărei molecule.` },
-    { t: "def", titlu: "Molecule polare și nepolare", h: `<p>În moleculele <b>nepolare</b> (H₂, O₂, N₂, CH₄) centrul sarcinilor pozitive coincide cu centrul sarcinilor negative. În câmp electric norul electronic se deplasează puțin în sens opus lui ${q("E")}, iar molecula devine un mic <b>dipol</b>.</p><p>Moleculele <b>polare</b> (H₂O, HCl, NH₃) sunt dipoli chiar și fără câmp: centrele sarcinilor lor nu coincid. Fără câmp dipolii sunt orientați haotic; în câmp ei se rotesc și se orientează în lungul liniilor.</p>` },
-    { t: "fig", id: "dielectricP", cap: "Polarizarea moleculelor nepolare și orientarea moleculelor polare.",
+    { t: "fig", id: "foto-izolatori", foto: "img/t45-izolatori.webp", alt: "Trei izolatori mari de porțelan maro cu cabluri metalice prinse sus", cap: "Izolatori de porțelan într-o stație electrică (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 17.5, y: 47.9, t: "Moleculă nepolară", d: "Fără câmp centrele sarcinilor coincid; în câmp nucleul se deplasează în sensul lui E, iar norul electronic în sens opus.", k: ["nepol"] },
-        { x: 50, y: 50, t: "Molecule polare fără câmp", d: "Sunt dipoli, dar orientați haotic, de aceea câmpurile lor se compensează.", k: ["haos"] },
-        { x: 82, y: 50, t: "Molecule polare în câmp", d: "Dipolii se orientează cu capătul pozitiv în sensul lui E.", k: ["ord"] },
-        { x: 92.9, y: 59.4, t: "Sarcinile legate", d: "Pe fețele dielectricului apar sarcini necompensate: negative spre placa pozitivă și pozitive spre placa negativă. Ele nu pot fi separate de dielectric.", k: ["leg"] }
+        { x: 70.7, y: 6.1, t: "Cablul", d: "Este conductor: are electroni liberi și se află la tensiune înaltă.", k: ["fir"] },
+        { x: 50.0, y: 23.3, t: "Capul metalic", d: "Prinde cablul de izolator.", k: ["met"] },
+        { x: 50.0, y: 66.1, t: "Porțelanul", d: "Este dielectric. Electronii lui sunt legați de atomi, de aceea curentul nu ajunge de la cablu la suport.", k: ["cor"] },
+        { x: 63.7, y: 45.0, t: "Marginile late", d: "Lungesc drumul pe suprafață și țin uscată partea de dedesubt când plouă.", k: ["cor"] }
+      ] },
+    { t: "def", titlu: "Molecule polare și nepolare", h: `<p>În moleculele <b>nepolare</b> (H₂, O₂, N₂, CH₄) centrul sarcinilor pozitive coincide cu centrul sarcinilor negative. În câmp electric norul electronic se deplasează puțin în sens opus lui ${q("E")}, iar molecula devine un mic <b>dipol</b>.</p><p>Moleculele <b>polare</b> (H₂O, HCl, NH₃) sunt dipoli chiar și fără câmp: centrele sarcinilor lor nu coincid. Fără câmp dipolii sunt orientați haotic; în câmp ei se rotesc și se orientează în lungul liniilor.</p>` },
+    { t: "fig", id: "foto-dielectric", foto: "img/t41-fond.webp", alt: "Molecule nepolare și polare, fără câmp și în câmp electric; pe fețele dielectricului dintre două plăci apar sarcini legate", cap: "Polarizarea moleculelor nepolare și orientarea moleculelor polare. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 23.8, y: 50.0, t: "Moleculă nepolară", d: "Fără câmp centrele sarcinilor coincid; în câmp nucleul se deplasează în sensul lui E, iar norul electronic în sens opus.", k: ["nepol"] },
+        { x: 52.1, y: 14.6, t: "Molecule polare fără câmp", d: "Sunt dipoli, dar orientați haotic, de aceea câmpurile lor se compensează.", k: ["haos"] },
+        { x: 80.4, y: 15.9, t: "Molecule polare în câmp", d: "Dipolii se orientează cu capătul pozitiv în sensul lui E.", k: ["ord"] },
+        { x: 92.9, y: 50.0, t: "Sarcinile legate", d: "Pe fețele dielectricului apar sarcini necompensate: negative spre placa pozitivă și pozitive spre placa negativă. Ele nu pot fi separate de dielectric.", k: ["leg"] }
       ] },
     { t: "def", titlu: "Polarizarea dielectricului", h: `<p>Apariția sarcinilor legate pe suprafața unui dielectric adus în câmp electric se numește <b>polarizare</b>. Câmpul sarcinilor legate este opus câmpului exterior, de aceea câmpul din dielectric este mai slab decât în vid. Spre deosebire de conductor, câmpul din dielectric nu devine nul.</p>` },
+    { t: "fig", id: "foto-hartie", foto: "img/t45-hartie.webp", alt: "Un pieptene de plastic ținut deasupra mesei atrage bucățele de hârtie", cap: "Hârtia nu este încărcată, dar este atrasă de pieptene (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 37.2, y: 14.8, t: "Pieptenele", d: "S-a încărcat electric prin frecare cu părul uscat.", k: ["p"] },
+        { x: 74.4, y: 39.7, t: "Hârtia atrasă", d: "În câmpul pieptenelui hârtia se polarizează. Fața apropiată are sarcină legată de semn opus și este atrasă mai puternic decât este respinsă fața îndepărtată.", k: ["lip"] },
+        { x: 41.7, y: 83.3, t: "Hârtia de pe masă", d: "Este mai departe, unde câmpul este mai slab, iar forța nu ajunge ca s-o ridice.", k: ["m"] }
+      ] },
     { t: "fbox", titlu: "câmpului în dielectric", f: `${q("E")} = ${fr(q("E0"), q("epsr"))}`, q: ["E", "E0", "epsr"], forme: { epsr: `${q("epsr")} = ${fr(q("E0"), q("E"))}` }, nota: "Permitivitatea relativă arată de câte ori câmpul din dielectric este mai slab decât câmpul exterior (din vid)." },
     { t: "sim", nume: "dielectric" },
     { t: "p", h: `<b>Permitivitatea relativă a unor substanțe:</b> <table class="tab"><tr><th>Substanța</th><th>εr</th><th>Substanța</th><th>εr</th></tr><tr><td>vid</td><td>1</td><td>chihlimbar</td><td>2,7</td></tr><tr><td>aer</td><td>1,0006</td><td>porțelan</td><td>4,4–6,8</td></tr><tr><td>petrol</td><td>2,1</td><td>cuarț</td><td>5</td></tr><tr><td>parafină</td><td>2,2</td><td>sticlă</td><td>6–10</td></tr><tr><td>ulei de transformator</td><td>2,2</td><td>alcool</td><td>25,8</td></tr><tr><td>glicerină</td><td>43</td><td>apă</td><td>81</td></tr></table>` },
+    { t: "fig", id: "foto-materiale", foto: "img/t45-materiale.webp", alt: "Pe masă: o bucată de chihlimbar, o ceașcă de porțelan, un cristal de cuarț, un bloc de parafină și o placă de sticlă", cap: "Permitivitatea relativă a câtorva dielectrici (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 13.1, y: 55.6, t: "Chihlimbar", d: "Câmpul din el este de 2,7 ori mai slab decât în vid.", k: ["a"] },
+        { x: 29.8, y: 54.2, t: "Porțelan", d: "Valoarea depinde de compoziție.", k: ["b"] },
+        { x: 51.3, y: 51.6, t: "Cuarț", d: "Câmpul din el este de 5 ori mai slab decât în vid.", k: ["c"] },
+        { x: 68.3, y: 54.2, t: "Parafină", d: "Are cea mai mică permitivitate dintre aceste cinci materiale: slăbește câmpul cel mai puțin.", k: ["d"] },
+        { x: 87.2, y: 46.3, t: "Sticlă", d: "Slăbește câmpul de 6–10 ori, în funcție de tipul de sticlă.", k: ["e"] }
+      ] },
     { t: "p", h: `Câmpul unei sarcini punctiforme într-un dielectric și forța de interacțiune a două sarcini sunt de ${q("epsr")} ori mai mici decât în vid: ${q("E")} = ${q("kc")}|${q("Q")}|/(${q("epsr")}${q("r")}<sup>2</sup>) și ${q("F")} = ${q("kc")}|${q("q1")}||${q("q2")}|/(${q("epsr")}${q("r")}<sup>2</sup>). Permitivitatea mare a apei explică de ce sărurile se dizolvă în ea: atracția dintre ionii cristalului scade de 81 de ori.` },
+    { t: "fig", id: "foto-sare", foto: "img/t45-sare.webp", alt: "Cristale de sare cad într-un pahar cu apă și se dizolvă", cap: "Sarea se dizolvă în apă (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 47.6, y: 25.1, t: "Cristalul de sare", d: "Este format din ioni Na⁺ și Cl⁻ care se atrag puternic.", k: ["cr"] },
+        { x: 24.6, y: 74.1, t: "Apa", d: "Moleculele ei sunt polare, iar εr = 81. Atracția dintre ioni devine de 81 de ori mai slabă.", k: ["apa"] },
+        { x: 65.5, y: 80.7, t: "Dizolvarea", d: "Moleculele de apă înconjoară ionii și îi desprind de cristal unul câte unul.", k: ["io"] }
+      ] },
     { t: "stop", q: "Câmpul dintre armăturile unui condensator este de 2000&nbsp;V/m. Între armături se introduce o placă de sticlă cu εr = 8. Care este câmpul în sticlă (sarcina pe armături rămâne aceeași)?",
       opt: ["16 000&nbsp;V/m", "2000&nbsp;V/m", "250&nbsp;V/m", "0"], c: 2,
       ex: "E = E₀/εr = 2000/8 = 250&nbsp;V/m.", indiciu: "Câmpul în dielectric este mai slab de εr ori." },
     { t: "ext", titlu: "Pentru curioși", h: "Filtrul electrostatic de la coșurile termocentralelor folosește câmpul electric puternic dintre electrozi: particulele de fum se încarcă, sunt atrase de electrozi și se depun pe ei. Unele materiale, numite electreți, își păstrează polarizarea mult timp după ce câmpul este îndepărtat; ele se folosesc în microfoane și în filtrele măștilor de protecție." },
+    { t: "fig", id: "foto-microfon", foto: "img/t45-microfon.webp", alt: "O capsulă mică de microfon cu doi pini, lângă un disc metalic", cap: "Microfon cu electret (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 24.6, y: 54.5, t: "Capsula", d: "Înăuntru, sub pâsla neagră, este o membrană. Un strat de electret, care rămâne polarizat, creează mereu câmp electric.", k: ["or"] },
+        { x: 43.9, y: 33.1, t: "Pinii", d: "Sunetul mișcă membrana, distanța dintre armături se schimbă, iar la ieșire apare un semnal electric.", k: ["pi"] },
+        { x: 65.5, y: 52.9, t: "Discul metalic", d: "Are mărimea unei monede. Este pus alături ca să vezi cât de mică este capsula.", k: ["di"] }
+      ] },
     { t: "exemplu", enunt: "Două sarcini egale de câte 2&nbsp;nC se află în ulei de transformator (εr = 2,2) la 3&nbsp;cm una de alta. Determină forța de interacțiune și intensitatea câmpului creat de o sarcină în locul celeilalte.",
       seDa: [`${q("q1")} = ${q("q2")} = 2&nbsp;nC`, `${q("r")} = 3&nbsp;cm`, `${q("epsr")} = 2,2`], si: [`${q("q1")} = ${q("q2")} = ${s("2", -9, "C")}; ${q("r")} = 0,03&nbsp;m`],
       pasi: [`${q("F")} = ${q("kc")}${fr(`${q("q1")}${q("q2")}`, `${q("epsr")}${q("r")}<sup>2</sup>`)} = ${fr(`9${p10(9)} × 2${p10(-9)} × 2${p10(-9)}`, "2,2 × 0,03<sup>2</sup>")}&nbsp;N ≈ ${s("1,82", -5, "N")}`, `${q("E")} = ${fr(q("F"), q("q2"))} = ${fr(`1,82${p10(-5)}`, `2${p10(-9)}`)}&nbsp;V/m ≈ ${s("9,1", 3, "V/m")}`], r: `${q("F")} ≈ ${s("1,82", -5, "N")}; ${q("E")} ≈ 9,1&nbsp;kV/m` },

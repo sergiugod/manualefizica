@@ -195,7 +195,7 @@ function incheiere(zona, st, rezHtml, extra) {
 /* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
 const FOTO = {
   fond41: "img/t41-fond.webp",
-  masa41: "img/t41-masa.webp", sferaS: "img/s-sfera-suport.webp", sferaM: "img/s-sfera-metal.webp"
+  masa41: "img/t41-masa.webp", sferaS: "img/s-sfera-suport.webp", sferaM: "img/s-sfera-metal.webp", placaS: "img/s-placa-sticla.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -1384,33 +1384,46 @@ S.conductor = (el) => {
 /* ---------- 4.5* Dielectricul în câmp electrostatic ---------- */
 S.dielectric = (el) => {
   const C = culori(), box = cutie(el, "Simulare: polarizarea dielectricului");
-  indemn(box, "Alege dielectricul și intensitatea câmpului exterior. Moleculele polare se orientează în lungul câmpului, iar câmpul din dielectric scade de εr ori.");
-  const P = panza(box, 640, 290, "Dielectric cu molecule polare între armăturile unui condensator");
+  indemn(box, "Alege dielectricul și câmpul exterior. Moleculele polare se rotesc, iar cele nepolare se întind puțin. O parte din linii se termină pe sarcinile legate, de aceea câmpul din dielectric este mai slab de εr ori.");
+  const P = panza(box, 640, 290, "Dielectric între armăturile unui condensator");
   const r = afisaj(box, [["e0", "Câmpul exterior E₀"], ["er", "Permitivitatea εr"], ["e", "Câmpul în dielectric E = E₀/εr"]]);
   const MED = [["aer", 1.0006], ["petrol", 2.1], ["sticlă", 7], ["alcool", 25.8], ["apă", 81]];
-  const ctl = controale(box, `<label>Dielectricul <select data-k="m">${MED.map(([n, e], i) => `<option value="${i}"${i === 4 ? " selected" : ""}>${n} (εr = ${fmt(e, e < 2 ? 4 : 1)})</option>`).join("")}</select></label>${rng("e", "E₀, kV/m", 0, 10, 1, 6)}`);
+  const ctl = controale(box, `<label>Dielectricul <select data-k="m">${MED.map(([n, e], i) => `<option value="${i}"${i === 4 ? " selected" : ""}>${n} (εr = ${fmt(e, e < 2 ? 4 : 1)})</option>`).join("")}</select></label>${rng("e", "E₀, kV/m", 0, 10, 1, 6)}<button class="btn" data-k="go">Pornește câmpul din nou</button>`);
   const SM = ctl.querySelector('[data-k="m"]'), SE = ctl.querySelector('[data-k="e"]');
-  const mol = []; for (let i = 0; i < 9; i++) for (let j = 0; j < 5; j++) mol.push({ x: 150 + i * 42, y: 60 + j * 42, a: Math.random() * PI2, f: Math.random() * PI2 });
+  const XA = 60, XB = 580, X1 = 180, X2 = 460, Y1 = 22, Y2 = 248;                  // armăturile și dielectricul
+  const TINT = [null, "rgba(255,214,120,.16)", "rgba(126,224,220,.10)", "rgba(200,190,255,.14)", "rgba(90,170,255,.22)"];
+  const mol = []; for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) mol.push({ x: 224 + i * 48, y: 52 + j * 55, a: 0.7 + ((i * 7 + j * 11) % 12) * 0.5, f: i * 2.1 + j });
+  let u = 0, kv = 4; ctl.querySelector('[data-k="go"]').onclick = () => { u = -0.35; };
   return bucla(P.c, (dt, now) => {
-    const k = +SM.value, er = MED[k][1], E0 = +SE.value, x = P.x;
-    ctl.querySelector('[data-v="e"]').textContent = E0;
-    x.clearRect(0, 0, 640, 290);
-    placi(x, 100, 25, 540, 265, true, 9);
-    x.fillStyle = k ? "rgba(126,224,245,.10)" : "rgba(126,224,245,.03)"; x.fillRect(128, 32, 384, 226);
-    const ord = k ? Math.min(0.95, E0 / 10 * (k >= 3 ? 0.95 : 0.6)) : 0;   // gradul de orientare al moleculelor
-    mol.forEach((m) => {
-      const zg = Math.sin(now / 400 + m.f) * (1 - ord) * 1.2, tinta = 0;       // ținta: capătul + spre placa −, adică spre dreapta
-      let d = ((tinta - m.a + Math.PI) % PI2 + PI2) % PI2 - Math.PI;
-      m.a += d * ord * dt * 3 + zg * dt * 2;
-      if (k) dipol(x, m.x, m.y, m.a, 18); else disc(x, m.x, m.y, 2, "rgba(232,240,255,.25)");
-    });
-    if (k && E0) {   // sarcinile legate de la suprafața dielectricului
-      const n = Math.round(ord * 8);
-      for (let i = 0; i < n; i++) { const yy = 45 + i * 205 / Math.max(n - 1, 1); text(x, "−", 136, yy + 5, "#8fc2ff", "center", "900 13px Inter, sans-serif"); text(x, "+", 504, yy + 5, "#ff9b8f", "center", "900 13px Inter, sans-serif"); }
+    const k = +SM.value, er = MED[k][1], E0 = +SE.value, x = P.x, polar = k >= 3;
+    ctl.querySelector('[data-v="e"]').textContent = E0; if (k !== kv) { kv = k; u = -0.15; }
+    u = E0 > 0 ? Math.min(1, u + dt * 0.5) : Math.max(0, u - dt * 1.2);
+    const f = u <= 0 ? 0 : u * u * (3 - 2 * u), ef = 1 - (1 - 1 / er) * f, E = E0 * ef;    // câmpul scade pe măsură ce dielectricul se polarizează
+    const bg = foto("fond41"); if (bg) x.drawImage(bg, 0, 0, 640, 290); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 290); }
+    cutieR(x, XA - 12, 16, 12, 238, 3, "#d8322f", "#ffc4bb"); cutieR(x, XB, 16, 12, 238, 3, "#2f6fd0", "#b9d6ff");
+    if (k) { x.fillStyle = TINT[k]; x.fillRect(X1, Y1, X2 - X1, Y2 - Y1); const sp = foto("placaS"); if (sp) x.drawImage(sp, X1, Y1, X2 - X1, Y2 - Y1); }
+    // liniile: o parte trec prin dielectric, celelalte se termină pe sarcinile legate „−” și pornesc din nou de pe „+”
+    const N = 2 * E0, tr = k ? Math.round(N * ef) : N;
+    for (let i = 0; i < N; i++) {
+      const y = 34 + (i + 0.5) * 204 / N, trece = Math.floor((i + 1) * tr / N) > Math.floor(i * tr / N);
+      text(x, "+", XA - 6, y + 5, "#fff", "center", "900 12px Inter, sans-serif"); text(x, "−", XB + 6, y + 4, "#fff", "center", "900 12px Inter, sans-serif");
+      if (trece) { linie(x, XA, y, XB, y, "rgba(126,224,245,.75)", 1.8); sageata(x, 312, y, 322, y, "#7ee0f5", 1.8); }
+      else { linie(x, XA, y, X1, y, "rgba(126,224,245,.75)", 1.8); linie(x, X2, y, XB, y, "rgba(126,224,245,.75)", 1.8); }
+      sageata(x, 112, y, 122, y, "#7ee0f5", 1.8); sageata(x, 522, y, 532, y, "#7ee0f5", 1.8);
     }
-    const E = E0 / er, L = (v) => 14 + 46 * v / 10;
-    if (E0) { sageata(x, 20, 140, 20 + L(E0), 140, C.sky, 3); text(x, "E₀", 22, 128, C.sky, "left", "italic 700 16px 'Times New Roman', serif"); sageata(x, 300, 280, 300 + Math.max(4, L(E)), 280, C.acc, 3); text(x, "E", 290, 284, C.acc, "right", "italic 700 16px 'Times New Roman', serif"); }
-    r.e0.textContent = fmt(E0, 0) + " kV/m"; r.er.textContent = fmt(er, er < 2 ? 4 : 1); r.e.textContent = sci(E, 2) + " kV/m";
+    if (k) mol.forEach((m) => {
+      const zg = Math.sin(now / 500 + m.f);
+      if (polar) {
+        const o = E0 ? f * (0.75 + 0.02 * E0) : 0, d = ((-m.a + Math.PI) % PI2 + PI2) % PI2 - Math.PI, a = m.a + d * o + zg * 0.22 * (1 - 0.5 * o), c = Math.cos(a) * 9, s = Math.sin(a) * 9;
+        linie(x, m.x - c, m.y - s, m.x + c, m.y + s, "#dfe7f5", 4); bila41(x, m.x - c, m.y - s, 7, -1); bila41(x, m.x + c, m.y + s, 7, 1);
+      } else {
+        const s = f * (1.5 + 0.35 * E0);                 // nucleul spre dreapta, norul electronic spre stânga
+        x.beginPath(); x.ellipse(m.x - s, m.y, 16 + s * 0.6, 15, 0, 0, PI2); x.fillStyle = "rgba(91,155,255,.42)"; x.fill(); x.strokeStyle = "#a9ccff"; x.lineWidth = 1.5; x.stroke(); bila41(x, m.x + s, m.y, 6, 1);
+      }
+    });
+    if (k) for (let i = 0; i < N; i++) if (!(Math.floor((i + 1) * tr / N) > Math.floor(i * tr / N))) { const y = 34 + (i + 0.5) * 204 / N; bila41(x, X1 + 8, y, 6, -1); bila41(x, X2 - 8, y, 6, 1); }
+    if (E0) { textF(x, "E₀ = " + TR(E0 + " kV/m"), 120, 276, "#7ee0f5", "center", "800 13px Inter, system-ui, sans-serif"); textF(x, "E = " + TR(fmt(E, E < 1 ? 3 : 1) + " kV/m"), 320, 276, "#ffd166", "center", "800 14px Inter, system-ui, sans-serif"); }
+    r.e0.textContent = fmt(E0, 0) + " kV/m"; r.er.textContent = fmt(er, er < 2 ? 4 : 1); r.e.textContent = fmt(E, E < 1 ? 3 : 1) + " kV/m";
   });
 };
 

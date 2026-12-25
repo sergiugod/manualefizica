@@ -1517,6 +1517,8 @@ I.adauga({
 "Apasă „Pornește câmpul din nou” și urmărește electronii: ei se deplasează spre stânga până când câmpul din interior devine nul. În modul „sferă încărcată” urmărește graficele E(r) și φ(r).":"Press “Switch the field on again” and watch the electrons: they move to the left until the field inside becomes zero. In the “charged sphere” mode follow the graphs E(r) and φ(r).",
 "Pornește câmpul din nou":"Switch the field on again",
 "se schimbă":"is changing",
+"Alege dielectricul și câmpul exterior. Moleculele polare se rotesc, iar cele nepolare se întind puțin. O parte din linii se termină pe sarcinile legate, de aceea câmpul din dielectric este mai slab de εr ori.":"Choose the dielectric and the external field. Polar molecules turn, while non-polar ones stretch slightly. Some of the lines end on the bound charges, so the field in the dielectric is εr times weaker.",
+"Dielectric între armăturile unui condensator":"A dielectric between the plates of a capacitor",
 "suport izolator":"insulating stand",
 "numărul de electroni":"number of electrons",
 "Simulare: două sfere metalice identice se ating":"Simulation: two identical metal spheres touch",

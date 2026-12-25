@@ -447,23 +447,56 @@ T["4-5"] = {
   intro: "Water weakens the interaction of two charges 81 times, and a sheet of paper between the plates of a capacitor increases its capacitance. You will learn what happens inside a dielectric placed in an electric field.",
   invata: [
     { t: "p", h: `<span class="gl" data-d="A substance that practically does not conduct electric current: it has no free charged particles.">Dielectrics</span> (insulators) have no free charged particles: the electrons are bound to their atoms and molecules. So in a dielectric charges cannot move over large distances, but they can shift slightly within each molecule.` },
-    { t: "def", titlu: "Polar and non-polar molecules", h: `<p>In <b>non-polar</b> molecules (H₂, O₂, N₂, CH₄) the centre of positive charge coincides with the centre of negative charge. In an electric field the electron cloud shifts slightly opposite to ${q("E")}, and the molecule becomes a small <b>dipole</b>.</p><p><b>Polar</b> molecules (H₂O, HCl, NH₃) are dipoles even without a field: the centres of their charges do not coincide. Without a field the dipoles point randomly; in a field they turn and line up along the field lines.</p>` },
-    { t: "fig", id: "dielectricP", cap: "Polarisation of non-polar molecules and alignment of polar molecules.",
+    { t: "fig", id: "foto-izolatori", foto: "img/t45-izolatori.webp", alt: "Three large brown porcelain insulators with metal cables attached at the top", cap: "Porcelain insulators in an electrical substation (illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 17.5, y: 47.9, t: "Non-polar molecule", d: "Without a field the charge centres coincide; in a field the nucleus shifts in the direction of E, and the electron cloud the opposite way.", k: ["nepol"] },
-        { x: 50, y: 50, t: "Polar molecules without a field", d: "They are dipoles, but randomly oriented, so their fields cancel.", k: ["haos"] },
-        { x: 82, y: 50, t: "Polar molecules in a field", d: "The dipoles turn with their positive end in the direction of E.", k: ["ord"] },
-        { x: 92.9, y: 59.4, t: "Bound charges", d: "Uncompensated charges appear on the faces of the dielectric: negative facing the positive plate and positive facing the negative plate. They cannot be separated from the dielectric.", k: ["leg"] }
+        { x: 70.7, y: 6.1, t: "The cable", d: "It is a conductor: it has free electrons and is at a high voltage.", k: ["fir"] },
+        { x: 50.0, y: 23.3, t: "The metal cap", d: "It fixes the cable to the insulator.", k: ["met"] },
+        { x: 50.0, y: 66.1, t: "The porcelain", d: "It is a dielectric. Its electrons are bound to atoms, so no current gets from the cable to the support.", k: ["cor"] },
+        { x: 63.7, y: 45.0, t: "The wide rims", d: "They lengthen the path along the surface and keep the underside dry when it rains.", k: ["cor"] }
+      ] },
+    { t: "def", titlu: "Polar and non-polar molecules", h: `<p>In <b>non-polar</b> molecules (H₂, O₂, N₂, CH₄) the centre of positive charge coincides with the centre of negative charge. In an electric field the electron cloud shifts slightly opposite to ${q("E")}, and the molecule becomes a small <b>dipole</b>.</p><p><b>Polar</b> molecules (H₂O, HCl, NH₃) are dipoles even without a field: the centres of their charges do not coincide. Without a field the dipoles point randomly; in a field they turn and line up along the field lines.</p>` },
+    { t: "fig", id: "foto-dielectric", foto: "img/t41-fond.webp", alt: "Non-polar and polar molecules without a field and in an electric field; bound charges appear on the faces of the dielectric between two plates", cap: "Polarisation of non-polar molecules and alignment of polar molecules. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 23.8, y: 50.0, t: "Non-polar molecule", d: "Without a field the charge centres coincide; in a field the nucleus shifts in the direction of E, and the electron cloud the opposite way.", k: ["nepol"] },
+        { x: 52.1, y: 14.6, t: "Polar molecules without a field", d: "They are dipoles, but randomly oriented, so their fields cancel.", k: ["haos"] },
+        { x: 80.4, y: 15.9, t: "Polar molecules in a field", d: "The dipoles turn with their positive end in the direction of E.", k: ["ord"] },
+        { x: 92.9, y: 50.0, t: "Bound charges", d: "Uncompensated charges appear on the faces of the dielectric: negative facing the positive plate and positive facing the negative plate. They cannot be separated from the dielectric.", k: ["leg"] }
       ] },
     { t: "def", titlu: "Polarisation of a dielectric", h: `<p>The appearance of bound charges on the surface of a dielectric placed in an electric field is called <b>polarisation</b>. The field of the bound charges is opposite to the external field, so the field in the dielectric is weaker than in vacuum. Unlike in a conductor, the field in a dielectric does not become zero.</p>` },
+    { t: "fig", id: "foto-hartie", foto: "img/t45-hartie.webp", alt: "A plastic comb held above a table attracts small pieces of paper", cap: "The paper is not charged, yet the comb attracts it (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 37.2, y: 14.8, t: "The comb", d: "It became charged by rubbing against dry hair.", k: ["p"] },
+        { x: 74.4, y: 39.7, t: "The attracted paper", d: "In the field of the comb the paper is polarised. Its near side has a bound charge of opposite sign and is attracted more strongly than the far side is repelled.", k: ["lip"] },
+        { x: 41.7, y: 83.3, t: "The paper on the table", d: "It is further away, where the field is weaker, and the force is not enough to lift it.", k: ["m"] }
+      ] },
     { t: "fbox", titlu: "of the field in a dielectric", f: `${q("E")} = ${fr(q("E0"), q("epsr"))}`, q: ["E", "E0", "epsr"], forme: { epsr: `${q("epsr")} = ${fr(q("E0"), q("E"))}` }, nota: "The relative permittivity shows how many times weaker the field in the dielectric is than the external field (in vacuum)." },
     { t: "sim", nume: "dielectric" },
     { t: "p", h: `<b>Relative permittivity of some substances:</b> <table class="tab"><tr><th>Substance</th><th>εr</th><th>Substance</th><th>εr</th></tr><tr><td>vacuum</td><td>1</td><td>amber</td><td>2.7</td></tr><tr><td>air</td><td>1.0006</td><td>porcelain</td><td>4.4–6.8</td></tr><tr><td>petroleum</td><td>2.1</td><td>quartz</td><td>5</td></tr><tr><td>paraffin</td><td>2.2</td><td>glass</td><td>6–10</td></tr><tr><td>transformer oil</td><td>2.2</td><td>alcohol</td><td>25.8</td></tr><tr><td>glycerine</td><td>43</td><td>water</td><td>81</td></tr></table>` },
+    { t: "fig", id: "foto-materiale", foto: "img/t45-materiale.webp", alt: "On a table: a piece of amber, a porcelain cup, a quartz crystal, a block of paraffin and a sheet of glass", cap: "The relative permittivity of a few dielectrics (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 13.1, y: 55.6, t: "Amber", d: "The field in it is 2.7 times weaker than in vacuum.", k: ["a"] },
+        { x: 29.8, y: 54.2, t: "Porcelain", d: "The value depends on its composition.", k: ["b"] },
+        { x: 51.3, y: 51.6, t: "Quartz", d: "The field in it is 5 times weaker than in vacuum.", k: ["c"] },
+        { x: 68.3, y: 54.2, t: "Paraffin", d: "It has the lowest permittivity of these five materials: it weakens the field the least.", k: ["d"] },
+        { x: 87.2, y: 46.3, t: "Glass", d: "It weakens the field 6–10 times, depending on the type of glass.", k: ["e"] }
+      ] },
     { t: "p", h: `The field of a point charge in a dielectric and the force between two charges are ${q("epsr")} times smaller than in vacuum: ${q("E")} = ${q("kc")}|${q("Q")}|/(${q("epsr")}${q("r")}<sup>2</sup>) and ${q("F")} = ${q("kc")}|${q("q1")}||${q("q2")}|/(${q("epsr")}${q("r")}<sup>2</sup>). The high permittivity of water explains why salts dissolve in it: the attraction between the ions of the crystal drops 81 times.` },
+    { t: "fig", id: "foto-sare", foto: "img/t45-sare.webp", alt: "Salt crystals fall into a glass of water and dissolve", cap: "Salt dissolves in water (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 47.6, y: 25.1, t: "The salt crystal", d: "It is made of Na⁺ and Cl⁻ ions that attract each other strongly.", k: ["cr"] },
+        { x: 24.6, y: 74.1, t: "The water", d: "Its molecules are polar and εr = 81. The attraction between the ions becomes 81 times weaker.", k: ["apa"] },
+        { x: 65.5, y: 80.7, t: "Dissolving", d: "Water molecules surround the ions and pull them off the crystal one by one.", k: ["io"] }
+      ] },
     { t: "stop", q: "The field between the plates of a capacitor is 2000&nbsp;V/m. A glass slab with εr = 8 is inserted between the plates. What is the field in the glass (the charge on the plates stays the same)?",
       opt: ["16 000&nbsp;V/m", "2000&nbsp;V/m", "250&nbsp;V/m", "0"], c: 2,
       ex: "E = E₀/εr = 2000/8 = 250&nbsp;V/m.", indiciu: "The field in the dielectric is εr times weaker." },
     { t: "ext", titlu: "For the curious", h: "The electrostatic precipitator in the chimneys of power stations uses the strong electric field between electrodes: smoke particles become charged, are attracted to the electrodes and settle on them. Some materials, called electrets, keep their polarisation long after the field is removed; they are used in microphones and in the filters of protective masks." },
+    { t: "fig", id: "foto-microfon", foto: "img/t45-microfon.webp", alt: "A small microphone capsule with two pins next to a metal disc", cap: "An electret microphone (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 24.6, y: 54.5, t: "The capsule", d: "Inside, under the black felt, there is a membrane. A layer of electret, which stays polarised, produces an electric field all the time.", k: ["or"] },
+        { x: 43.9, y: 33.1, t: "The pins", d: "Sound moves the membrane, the distance between the plates changes, and an electric signal appears at the output.", k: ["pi"] },
+        { x: 65.5, y: 52.9, t: "The metal disc", d: "It is the size of a coin. It is placed there to show how small the capsule is.", k: ["di"] }
+      ] },
     { t: "exemplu", enunt: "Two equal charges of 2&nbsp;nC each are in transformer oil (εr = 2.2), 3&nbsp;cm apart. Find the force between them and the strength of the field created by one charge at the position of the other.",
       seDa: [`${q("q1")} = ${q("q2")} = 2&nbsp;nC`, `${q("r")} = 3&nbsp;cm`, `${q("epsr")} = 2.2`], si: [`${q("q1")} = ${q("q2")} = ${s("2", -9, "C")}; ${q("r")} = 0.03&nbsp;m`],
       pasi: [`${q("F")} = ${q("kc")}${fr(`${q("q1")}${q("q2")}`, `${q("epsr")}${q("r")}<sup>2</sup>`)} = ${fr(`9${p10(9)} × 2${p10(-9)} × 2${p10(-9)}`, "2.2 × 0.03<sup>2</sup>")}&nbsp;N ≈ ${s("1.82", -5, "N")}`, `${q("E")} = ${fr(q("F"), q("q2"))} = ${fr(`1.82${p10(-5)}`, `2${p10(-9)}`)}&nbsp;V/m ≈ ${s("9.1", 3, "V/m")}`], r: `${q("F")} ≈ ${s("1.82", -5, "N")}; ${q("E")} ≈ 9.1&nbsp;kV/m` },

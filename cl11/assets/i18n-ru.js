@@ -1532,6 +1532,8 @@ I.adauga({
 "Apasă „Pornește câmpul din nou” și urmărește electronii: ei se deplasează spre stânga până când câmpul din interior devine nul. În modul „sferă încărcată” urmărește graficele E(r) și φ(r).":"Нажми «Включить поле снова» и следи за электронами: они смещаются влево, пока поле внутри не станет равным нулю. В режиме «заряженный шар» смотри графики E(r) и φ(r).",
 "Pornește câmpul din nou":"Включить поле снова",
 "se schimbă":"меняется",
+"Alege dielectricul și câmpul exterior. Moleculele polare se rotesc, iar cele nepolare se întind puțin. O parte din linii se termină pe sarcinile legate, de aceea câmpul din dielectric este mai slab de εr ori.":"Выбери диэлектрик и внешнее поле. Полярные молекулы поворачиваются, а неполярные немного вытягиваются. Часть линий заканчивается на связанных зарядах, поэтому поле в диэлектрике слабее в εr раз.",
+"Dielectric între armăturile unui condensator":"Диэлектрик между обкладками конденсатора",
 "suport izolator":"изолирующая подставка",
 "numărul de electroni":"число электронов",
 "Simulare: două sfere metalice identice se ating":"Симуляция: соприкосновение двух одинаковых металлических шаров",

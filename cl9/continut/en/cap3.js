@@ -429,18 +429,46 @@ T["3-5"] = {
   invata: [
     { t: "p", h: "The idea that matter is made of tiny particles arose in ancient Greece: Democritus (5th century BC) called them <b>atoms</b>. In the 19th century John Dalton and Amedeo Avogadro showed that atoms and molecules really exist and used them to explain chemical reactions. Yet the atom was still thought of as an indivisible ball." },
     { t: "p", h: "In 1897 Joseph John Thomson discovered the <b>electron</b>, a negatively charged particle almost 2000 times lighter than the lightest atom. Electrons could be taken out of any substance, so they are part of all atoms. The atom is neutral, so it must also contain a positive charge equal to that of the electrons." },
-    { t: "fig", id: "modeleAtom", cap: "Thomson's model (left) and Rutherford's planetary model (right).",
+    { t: "fig", id: "foto-catod", foto: "img/t35-catod.webp", alt: "A glass tube with a narrow neck and a round bulb on a wooden stand; a thin beam reaches a green spot", cap: "The kind of tube in which Thomson studied cathode rays (illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 14, y: 30, t: "Thomson's model (1903)", d: "The atom is a sphere with the positive charge spread evenly through it, with electrons \"stuck\" in it like raisins in a cake.", k: ["thomson"] },
-        { x: 77.5, y: 57, t: "The nucleus", d: "All the positive charge and almost all the mass of the atom are concentrated in the nucleus, about 10<sup>−14</sup>&nbsp;m across.", k: ["nucleu"] },
-        { x: 85.7, y: 37, t: "The electrons", d: "They orbit the nucleus at distances of about 10<sup>−10</sup>&nbsp;m, like planets around the Sun.", k: ["el"] }
+        { x: 14.7, y: 41.0, t: "The cathode", d: "It is connected to the negative terminal of the supply. Cathode rays, which are a stream of electrons, come out of it. The air in the tube is very thin.", k: ["catod"] },
+        { x: 35.7, y: 43.7, t: "The beam", d: "With no voltage on the plates the beam goes straight. The blue line shows its path when the plates are charged.", k: ["raza"] },
+        { x: 58.8, y: 56.9, t: "The charged plates", d: "The beam bends towards the positive plate. Thomson concluded that cathode rays are made of negatively charged particles.", k: ["placi"] },
+        { x: 87.8, y: 30.4, t: "The green spot", d: "The glass glows where the electrons hit it. The shift of the spot shows how much the beam is deflected.", k: ["pata"] }
       ] },
-    { t: "fig", id: "rutherford", cap: "Rutherford's experiment: α particles pass through a thin gold foil.",
+    { t: "ist", img: "img/savant-thomson.webp", sursa: "Photograph: Bain News Service", titlu: "Joseph John Thomson (1856–1940)", h: "British physicist, head of the Cavendish Laboratory in Cambridge. In 1897, while studying cathode rays, he discovered the electron. In 1906 he received the Nobel Prize in Physics. Ernest Rutherford was his student." },
+    { t: "fig", id: "foto-cozonac", foto: "img/t35-cozonac.webp", alt: "A sliced cake with raisins spread through it; minus signs are drawn on the raisins and plus signs in the dough", cap: "Thomson's model is like a cake with raisins. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 8, y: 50, t: "Source of α particles", d: "A sample of polonium in a lead cylinder with a narrow opening. A thin beam of positively charged α particles comes out of it.", k: ["sursa"] },
-        { x: 48, y: 50, t: "Gold foil", d: "It is only a few hundred layers of atoms thick.", k: ["folie"] },
-        { x: 82, y: 50, t: "The screen", d: "It is coated with zinc sulfide: where an α particle hits it, a faint flash appears, which can be seen through a microscope.", k: ["ecran"] },
-        { x: 61.9, y: 15.4, t: "Strongly deflected particles", d: "Very few particles are deflected through large angles, and some even bounce back.", k: ["dev"] }
+        { x: 25.3, y: 62.2, t: "The crumb", d: "It stands for the positive charge, spread evenly through the whole atom.", k: ["poz"] },
+        { x: 74.4, y: 39.7, t: "The raisins", d: "They stand for the electrons, with negative charge. Their total charge is equal in size to the positive charge.", k: ["neg"] },
+        { x: 87.8, y: 21.2, t: "What the model cannot explain", d: "If the positive charge were spread out, α particles could not be turned back. Rutherford's experiment showed that some do come back.", k: ["lim"] }
+      ] },
+    { t: "fig", id: "foto-modele", foto: "img/t29-fond.webp", alt: "On the left a red sphere with electrons in it; on the right a small nucleus and three electrons on orbits", cap: "Thomson's model (left) and Rutherford's planetary model (right), diagram. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 9.7, y: 17.2, t: "Thomson's model (1903)", d: "The atom is a sphere with the positive charge spread evenly through it, with electrons \"stuck\" in it like raisins in a cake.", k: ["thomson"] },
+        { x: 77.4, y: 39.7, t: "The nucleus", d: "All the positive charge and almost all the mass of the atom are concentrated in the nucleus, about 10<sup>−14</sup>&nbsp;m across.", k: ["nucleu"] },
+        { x: 92.3, y: 33.1, t: "The electrons", d: "They orbit the nucleus at distances of about 10<sup>−10</sup>&nbsp;m, like planets around the Sun.", k: ["el"] }
+      ] },
+    { t: "fig", id: "foto-foita", foto: "img/t35-foita.webp", alt: "A thin, slightly wrinkled gold foil held in a brass frame", cap: "The gold foil from the experiment (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 49.9, y: 43.7, t: "The gold foil", d: "It is much thinner than a hair: only a few hundred layers of atoms.", k: ["aur"] },
+        { x: 71.4, y: 26.5, t: "The frame", d: "It holds the foil flat and vertical in the path of the beam.", k: ["rama"] },
+        { x: 18.6, y: 33.1, t: "Why gold?", d: "Gold can be beaten into extremely thin sheets. Its nucleus also has a large charge (Z = 79) and strongly repels α particles.", k: ["dece"] }
+      ] },
+    { t: "fig", id: "foto-rutherford", foto: "img/t29-fond.webp", alt: "A source in a lead block sends α particles to a gold foil; around it is a circular screen on which flashes appear", cap: "Rutherford's experiment seen from above (diagram): α particles pass through a thin gold foil. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 6.7, y: 35.7, t: "Source of α particles", d: "A sample of polonium in a lead cylinder with a narrow opening. A thin beam of positively charged α particles comes out of it.", k: ["sursa"] },
+        { x: 48.4, y: 33.1, t: "Gold foil", d: "It is only a few hundred layers of atoms thick.", k: ["folie"] },
+        { x: 71.8, y: 68.8, t: "The screen", d: "It is coated with zinc sulfide: where an α particle hits it, a faint flash appears, which can be seen through a microscope.", k: ["ecran"] },
+        { x: 63.2, y: 7.9, t: "Strongly deflected particles", d: "Very few particles are deflected through large angles, and some even bounce back.", k: ["dev"] }
+      ] },
+    { t: "fig", id: "foto-lab", foto: "img/t35-lab.webp", alt: "An old laboratory table with a round brass chamber with a glass lid, a microscope and an air pump", cap: "The apparatus of Rutherford, Geiger and Marsden (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 35.7, y: 37.0, t: "The vacuum chamber", d: "The air is pumped out, because just a few centimetres of air stop α particles.", k: ["cam"] },
+        { x: 29.8, y: 82.0, t: "The microscope", d: "Through it Geiger and Marsden counted the faint flashes on the screen in the dark. The microscope was turned around the foil.", k: ["mic"] },
+        { x: 54.3, y: 45.0, t: "The gold foil", d: "It is at the centre of the chamber, in the path of the particles.", k: ["foita"] },
+        { x: 41.7, y: 42.3, t: "The source", d: "A narrow beam of α particles comes out of its tube.", k: ["sursa"] },
+        { x: 81.1, y: 26.5, t: "The pump", d: "It removes the air from the chamber.", k: ["pompa"] }
       ] },
     { t: "sim", nume: "rutherford" },
     { t: "def", titlu: "Rutherford's conclusions (1911)", h: "<p>1. Most α particles pass through the foil almost without changing direction: <b>the atom is mostly empty</b>.</p><p>2. A few particles are strongly deflected: they pass very close to a large positive charge concentrated in a very small volume, called the <b>nucleus</b>.</p><p>3. The nucleus holds almost all the mass of the atom; its radius is about 10<sup>−14</sup>&nbsp;m, 10&nbsp;000 times smaller than the radius of the atom (10<sup>−10</sup>&nbsp;m).</p>" },
@@ -449,10 +477,24 @@ T["3-5"] = {
       ex: "The nucleus takes up a very small part of the atom's volume, so few particles pass close to it.",
       indiciu: "Compare the radius of the nucleus with the radius of the atom." },
     { t: "def", titlu: "The planetary model of the atom", h: "<p>At the centre of the atom is the positively charged <b>nucleus</b>, and the <b>electrons</b> orbit around it. The charge of the nucleus is equal in size to the charge of all the electrons, so the atom is neutral.</p><p>The electrons are held near the nucleus by the force of electrostatic attraction (Coulomb's law).</p>" },
-    { t: "ist", titlu: "Ernest Rutherford and Niels Bohr", h: "Ernest Rutherford (1871–1937), a British physicist born in New Zealand, proposed the planetary model of the atom in 1911. The Danish physicist Niels Bohr (1885–1962) completed it in 1913 with <b>Bohr's postulates</b>: electrons can move only on certain allowed orbits, on which they emit no energy; the atom emits or absorbs light only when the electron passes from one orbit to another. In 1915 Arnold Sommerfeld added elliptical orbits." },
+    { t: "fig", id: "foto-atom", foto: "img/t35-atom.webp", alt: "A brass model under a glass dome: red and blue balls in the centre and rings with small balls around them", cap: "A model of the atom: useful, but not to scale. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 50.0, y: 30.4, t: "The nucleus", d: "The balls in the centre show the nucleus. You will learn what it is made of in the next topic.", k: ["n"] },
+        { x: 35.0, y: 43.7, t: "The rings", d: "They show the orbits of the electrons as Rutherford imagined them.", k: ["o"] },
+        { x: 61.8, y: 26.5, t: "The small balls", d: "They stand for the electrons. In a neutral atom their total charge is equal in size to the charge of the nucleus.", k: ["b"] },
+        { x: 81.8, y: 39.7, t: "What the model does not show", d: "If the nucleus were as big as in this model, the electrons would be hundreds of metres away.", k: ["l"] }
+      ] },
+    { t: "ist", img: "img/savant-rutherford.webp", sursa: "Photograph: Bain News Service", titlu: "Ernest Rutherford (1871–1937)", h: "British physicist born in New Zealand. In 1911 he proposed the planetary model of the atom, based on the experiments of his co-workers Hans Geiger and Ernest Marsden. He had received the Nobel Prize in Chemistry in 1908." },
+    { t: "ist", img: "img/savant-bohr.webp", sursa: "Photograph: AB Lagrelius &amp; Westphal, circa 1922", titlu: "Niels Bohr (1885–1962)", h: "Danish physicist. In 1913 he completed the planetary model with <b>Bohr's postulates</b>: electrons can move only on certain allowed orbits, on which they emit no energy; the atom emits or absorbs light only when the electron passes from one orbit to another. In 1915 Arnold Sommerfeld added elliptical orbits. Bohr received the Nobel Prize in Physics in 1922." },
     { t: "exemplu", enunt: `In the hydrogen atom the electron orbits the proton at a distance of ${s("5.3", -11, "m")}. With what force do the electron and the nucleus attract each other?`,
       seDa: [`${q("r")} = ${s("5.3", -11, "m")}`, `${q("e")} = ${EL}`, `${q("kc")} = ${s("9", 9, "N·m²/C²")}`], si: ["the data are in SI units"],
       pasi: [`${q("F")} = ${q("kc")}${fr(`${q("e")}<sup>2</sup>`, `${q("r")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`(1.6${p10(-19)})<sup>2</sup>`, `(5.3${p10(-11)})<sup>2</sup>`)}&nbsp;N ≈ ${s("8.2", -8, "N")}`], r: `${q("F")} ≈ ${s("8.2", -8, "N")}` },
+    { t: "fig", id: "foto-stadion", foto: "img/t35-stadion.webp", alt: "A stadium seen from above; a small dot is marked at the centre of the pitch and three electrons in the stands", cap: "An atom enlarged to the size of a stadium. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 53.6, y: 45.0, t: "The nucleus", d: "It would be the size of a pea at the centre of the pitch. Yet almost all the mass of the atom is in it.", k: ["nucleu"] },
+        { x: 81.8, y: 17.2, t: "The electrons", d: "They would move around the stands, about 100&nbsp;m from the nucleus.", k: ["el"] },
+        { x: 31.2, y: 43.7, t: "Empty space", d: "There is nothing between the nucleus and the electrons. This is why most α particles pass through the atom without being deflected.", k: ["gol"] }
+      ] },
     { t: "ext", titlu: "For the curious", h: "If an atom were enlarged to the size of a football stadium, the nucleus would be the size of a pea in the middle of the pitch, and the electrons would move somewhere in the stands. All the rest of the space is empty." },
     { t: "marimi", lista: ["F", "e", "r", "kc", "Z"] },
     { t: "concepte", lista: ["atom", "electron", "Thomson's model", "Rutherford's experiment", "α particles", "atomic nucleus", "planetary model of the atom", "Bohr's postulates"] }

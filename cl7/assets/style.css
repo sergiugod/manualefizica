@@ -660,3 +660,13 @@ body.ev-on .lgs{display:none}
 /* radical peste o fracție */
 .sq.sq-f{display:inline-flex;align-items:stretch;vertical-align:middle}
 .sq-g{width:.62em;height:auto;align-self:stretch;flex:none;overflow:visible}
+
+/* Textul din casete, aliniat pe ambele părți */
+.lead,.txt,.box,.box p,.box li,.card>p,.savant>div,.hbox,.fig figcaption,.fig-info,.fig-pt,.expl{text-align:justify;text-justify:inter-word;hyphens:auto;hyphenate-limit-chars:8 3 3}
+.pan .lead,.pan .txt{max-width:none}
+.box h4,.box .btn,.box .formula,.box .rez,.box .rez p,.savant figcaption,.box table,.hbox b:first-child,.fig-pt small,.ev-voal .card>p,.lhead .lead,.hero .lead{text-align:left;hyphens:manual}
+.box .formula,.ev-voal .card>p,.box table.tab td,.box table.tab th{text-align:center}
+.fr,.mi,.nuc,.q,sub,sup{hyphens:manual}
+.box h4 .lbl{flex:none}
+.fb-n{text-align:justify;text-align-last:center;hyphens:auto}
+.stopq p,.stopq .fbk{text-align:justify;hyphens:auto}

@@ -429,18 +429,46 @@ T["3-5"] = {
   invata: [
     { t: "p", h: "Ideea că substanța este formată din particule mici a apărut în Grecia antică: Democrit (secolul V î.Hr.) le-a numit <b>atomi</b>. În secolul al XIX-lea John Dalton și Amedeo Avogadro au arătat că atomii și moleculele există cu adevărat și au explicat cu ajutorul lor reacțiile chimice. Totuși atomul era considerat o bilă indivizibilă." },
     { t: "p", h: "În 1897 Joseph John Thomson a descoperit <b>electronul</b>, o particulă cu sarcină negativă, de aproape 2000 de ori mai ușoară decât cel mai ușor atom. Electronii puteau fi scoși din orice substanță, deci ei fac parte din toți atomii. Atomul este neutru, de aceea în el trebuie să existe și o sarcină pozitivă, egală cu cea a electronilor." },
-    { t: "fig", id: "modeleAtom", cap: "Modelul lui Thomson (stânga) și modelul planetar al lui Rutherford (dreapta).",
+    { t: "fig", id: "foto-catod", foto: "img/t35-catod.webp", alt: "Un tub de sticlă cu gât îngust și un balon rotund pe un suport de lemn; un fascicul subțire ajunge la o pată verde", cap: "Tubul în care Thomson a cercetat razele catodice (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 14, y: 30, t: "Modelul lui Thomson (1903)", d: "Atomul este o sferă cu sarcina pozitivă distribuită uniform, în care sunt „înfipți” electronii, ca stafidele într-un cozonac.", k: ["thomson"] },
-        { x: 77.5, y: 57, t: "Nucleul", d: "Toată sarcina pozitivă și aproape toată masa atomului sunt concentrate în nucleu, de circa 10<sup>−14</sup>&nbsp;m.", k: ["nucleu"] },
-        { x: 85.7, y: 37, t: "Electronii", d: "Se rotesc în jurul nucleului la distanțe de circa 10<sup>−10</sup>&nbsp;m, ca planetele în jurul Soarelui.", k: ["el"] }
+        { x: 14.7, y: 41.0, t: "Catodul", d: "Este legat la polul negativ al sursei. Din el ies razele catodice, adică un flux de electroni. În tub aerul este foarte rarefiat.", k: ["catod"] },
+        { x: 35.7, y: 43.7, t: "Fasciculul", d: "Fără tensiune pe plăci, fasciculul merge drept. Linia albastră arată drumul lui când plăcile sunt încărcate.", k: ["raza"] },
+        { x: 58.8, y: 56.9, t: "Plăcile încărcate", d: "Fasciculul se abate spre placa pozitivă. Thomson a dedus că razele catodice sunt formate din particule cu sarcină negativă.", k: ["placi"] },
+        { x: 87.8, y: 30.4, t: "Pata verde", d: "Sticla luminează în locul în care lovesc electronii. După deplasarea petei se măsoară abaterea fasciculului.", k: ["pata"] }
       ] },
-    { t: "fig", id: "rutherford", cap: "Experimentul lui Rutherford: particulele α trec printr-o foiță subțire de aur.",
+    { t: "ist", img: "img/savant-thomson.webp", sursa: "Fotografie: Bain News Service", titlu: "Joseph John Thomson (1856–1940)", h: "Fizician britanic, conducătorul Laboratorului Cavendish din Cambridge. În 1897, studiind razele catodice, a descoperit electronul. În 1906 a primit Premiul Nobel pentru fizică. Ernest Rutherford a fost elevul lui." },
+    { t: "fig", id: "foto-cozonac", foto: "img/t35-cozonac.webp", alt: "Un cozonac tăiat, cu stafide răspândite în miez; peste stafide sunt desenate semnele minus, iar în miez semnele plus", cap: "Modelul lui Thomson seamănă cu un cozonac cu stafide. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 8, y: 50, t: "Sursa de particule α", d: "Un preparat de poloniu într-un cilindru de plumb cu un orificiu îngust. Din el iese un fascicul subțire de particule α, cu sarcină pozitivă.", k: ["sursa"] },
-        { x: 48, y: 50, t: "Foița de aur", d: "Grosimea ei este de numai câteva sute de straturi de atomi.", k: ["folie"] },
-        { x: 82, y: 50, t: "Ecranul", d: "Este acoperit cu sulfură de zinc: în locul în care lovește o particulă α apare o scânteiere slabă, care se vede la microscop.", k: ["ecran"] },
-        { x: 61.9, y: 15.4, t: "Particule deviate puternic", d: "Foarte puține particule sunt deviate la unghiuri mari, iar unele chiar se întorc înapoi.", k: ["dev"] }
+        { x: 25.3, y: 62.2, t: "Miezul", d: "Reprezintă sarcina pozitivă, răspândită uniform în tot atomul.", k: ["poz"] },
+        { x: 74.4, y: 39.7, t: "Stafidele", d: "Reprezintă electronii, cu sarcină negativă. Sarcina lor totală este egală în modul cu sarcina pozitivă.", k: ["neg"] },
+        { x: 87.8, y: 21.2, t: "Ce nu explică modelul", d: "Dacă sarcina pozitivă ar fi răspândită, particulele α nu ar putea fi întoarse din drum. Experimentul lui Rutherford a arătat că unele se întorc.", k: ["lim"] }
+      ] },
+    { t: "fig", id: "foto-modele", foto: "img/t29-fond.webp", alt: "La stânga o sferă roșie cu electroni în ea; la dreapta un nucleu mic și trei electroni pe orbite", cap: "Modelul lui Thomson (stânga) și modelul planetar al lui Rutherford (dreapta), în schemă. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 9.7, y: 17.2, t: "Modelul lui Thomson (1903)", d: "Atomul este o sferă cu sarcina pozitivă distribuită uniform, în care sunt „înfipți” electronii, ca stafidele într-un cozonac.", k: ["thomson"] },
+        { x: 77.4, y: 39.7, t: "Nucleul", d: "Toată sarcina pozitivă și aproape toată masa atomului sunt concentrate în nucleu, de circa 10<sup>−14</sup>&nbsp;m.", k: ["nucleu"] },
+        { x: 92.3, y: 33.1, t: "Electronii", d: "Se rotesc în jurul nucleului la distanțe de circa 10<sup>−10</sup>&nbsp;m, ca planetele în jurul Soarelui.", k: ["el"] }
+      ] },
+    { t: "fig", id: "foto-foita", foto: "img/t35-foita.webp", alt: "O foiță subțire de aur, puțin șifonată, prinsă într-o ramă de alamă", cap: "Foița de aur din experiment (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 49.9, y: 43.7, t: "Foița de aur", d: "Este mult mai subțire decât un fir de păr: are doar câteva sute de straturi de atomi.", k: ["aur"] },
+        { x: 71.4, y: 26.5, t: "Rama", d: "Ține foița întinsă și verticală, în calea fasciculului.", k: ["rama"] },
+        { x: 18.6, y: 33.1, t: "De ce aur?", d: "Aurul se poate întinde în foi extrem de subțiri. În plus, nucleul lui are sarcină mare (Z = 79) și respinge puternic particulele α.", k: ["dece"] }
+      ] },
+    { t: "fig", id: "foto-rutherford", foto: "img/t29-fond.webp", alt: "O sursă într-un bloc de plumb trimite particule α spre o foiță de aur; în jur este un ecran circular pe care apar scânteieri", cap: "Experimentul lui Rutherford văzut de sus (schemă): particulele α trec printr-o foiță subțire de aur. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 6.7, y: 35.7, t: "Sursa de particule α", d: "Un preparat de poloniu într-un cilindru de plumb cu un orificiu îngust. Din el iese un fascicul subțire de particule α, cu sarcină pozitivă.", k: ["sursa"] },
+        { x: 48.4, y: 33.1, t: "Foița de aur", d: "Grosimea ei este de numai câteva sute de straturi de atomi.", k: ["folie"] },
+        { x: 71.8, y: 68.8, t: "Ecranul", d: "Este acoperit cu sulfură de zinc: în locul în care lovește o particulă α apare o scânteiere slabă, care se vede la microscop.", k: ["ecran"] },
+        { x: 63.2, y: 7.9, t: "Particule deviate puternic", d: "Foarte puține particule sunt deviate la unghiuri mari, iar unele chiar se întorc înapoi.", k: ["dev"] }
+      ] },
+    { t: "fig", id: "foto-lab", foto: "img/t35-lab.webp", alt: "O masă de laborator veche cu o cameră rotundă de alamă cu capac de sticlă, un microscop și o pompă de aer", cap: "Aparatul lui Rutherford, Geiger și Marsden (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 35.7, y: 37.0, t: "Camera vidată", d: "Aerul este scos din ea, pentru că particulele α sunt oprite de numai câțiva centimetri de aer.", k: ["cam"] },
+        { x: 29.8, y: 82.0, t: "Microscopul", d: "Prin el Geiger și Marsden numărau, în întuneric, scânteierile slabe de pe ecran. Microscopul se rotea în jurul foiței.", k: ["mic"] },
+        { x: 54.3, y: 45.0, t: "Foița de aur", d: "Se află în centrul camerei, în calea particulelor.", k: ["foita"] },
+        { x: 41.7, y: 42.3, t: "Sursa", d: "Din tubul ei iese un fascicul îngust de particule α.", k: ["sursa"] },
+        { x: 81.1, y: 26.5, t: "Pompa", d: "Scoate aerul din cameră.", k: ["pompa"] }
       ] },
     { t: "sim", nume: "rutherford" },
     { t: "def", titlu: "Concluziile lui Rutherford (1911)", h: "<p>1. Cele mai multe particule α trec prin foiță aproape fără să-și schimbe direcția: <b>atomul este în cea mai mare parte gol</b>.</p><p>2. Puține particule sunt deviate puternic: ele trec foarte aproape de o sarcină pozitivă mare, concentrată într-un volum foarte mic, numit <b>nucleu</b>.</p><p>3. Nucleul conține aproape toată masa atomului; raza lui este de circa 10<sup>−14</sup>&nbsp;m, de 10&nbsp;000 de ori mai mică decât raza atomului (10<sup>−10</sup>&nbsp;m).</p>" },
@@ -449,10 +477,24 @@ T["3-5"] = {
       ex: "Nucleul ocupă o parte foarte mică din volumul atomului, de aceea puține particule trec aproape de el.",
       indiciu: "Compară raza nucleului cu raza atomului." },
     { t: "def", titlu: "Modelul planetar al atomului", h: "<p>În centrul atomului se află <b>nucleul</b>, încărcat pozitiv, iar în jurul lui se rotesc <b>electronii</b>. Sarcina nucleului este egală în modul cu sarcina tuturor electronilor, de aceea atomul este neutru.</p><p>Electronii sunt ținuți lângă nucleu de forța de atracție electrostatică (legea lui Coulomb).</p>" },
-    { t: "ist", titlu: "Ernest Rutherford și Niels Bohr", h: "Ernest Rutherford (1871–1937), fizician britanic născut în Noua Zeelandă, a propus în 1911 modelul planetar al atomului. Fizicianul danez Niels Bohr (1885–1962) l-a completat în 1913 prin <b>postulatele lui Bohr</b>: electronii se pot mișca doar pe anumite orbite permise, pe care nu emit energie; atomul emite sau absoarbe lumină doar când electronul trece de pe o orbită pe alta. În 1915 Arnold Sommerfeld a adăugat orbitele eliptice." },
+    { t: "fig", id: "foto-atom", foto: "img/t35-atom.webp", alt: "O machetă de alamă sub un clopot de sticlă: bile roșii și albastre în centru și inele cu bile mici în jur", cap: "O machetă a atomului: utilă, dar nu la scară. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 50.0, y: 30.4, t: "Nucleul", d: "Bilele din centru arată nucleul. Vei afla la tema următoare din ce este format.", k: ["n"] },
+        { x: 35.0, y: 43.7, t: "Inelele", d: "Arată orbitele electronilor, așa cum le-a imaginat Rutherford.", k: ["o"] },
+        { x: 61.8, y: 26.5, t: "Bilele mici", d: "Reprezintă electronii. În atomul neutru sarcina lor totală este egală în modul cu sarcina nucleului.", k: ["b"] },
+        { x: 81.8, y: 39.7, t: "Ce nu arată macheta", d: "Dacă nucleul ar fi cât cel din machetă, electronii s-ar afla la sute de metri de el.", k: ["l"] }
+      ] },
+    { t: "ist", img: "img/savant-rutherford.webp", sursa: "Fotografie: Bain News Service", titlu: "Ernest Rutherford (1871–1937)", h: "Fizician britanic născut în Noua Zeelandă. În 1911 a propus modelul planetar al atomului, pornind de la experimentele lui Hans Geiger și Ernest Marsden, colaboratorii săi. În 1908 primise Premiul Nobel pentru chimie." },
+    { t: "ist", img: "img/savant-bohr.webp", sursa: "Fotografie: AB Lagrelius &amp; Westphal, circa 1922", titlu: "Niels Bohr (1885–1962)", h: "Fizician danez. În 1913 a completat modelul planetar prin <b>postulatele lui Bohr</b>: electronii se pot mișca doar pe anumite orbite permise, pe care nu emit energie; atomul emite sau absoarbe lumină doar când electronul trece de pe o orbită pe alta. În 1915 Arnold Sommerfeld a adăugat orbitele eliptice. Bohr a primit Premiul Nobel pentru fizică în 1922." },
     { t: "exemplu", enunt: `În atomul de hidrogen electronul se rotește în jurul protonului la distanța de ${s("5,3", -11, "m")}. Cu ce forță se atrag electronul și nucleul?`,
       seDa: [`${q("r")} = ${s("5,3", -11, "m")}`, `${q("e")} = ${EL}`, `${q("kc")} = ${s("9", 9, "N·m²/C²")}`], si: ["datele sunt în SI"],
       pasi: [`${q("F")} = ${q("kc")}${fr(`${q("e")}<sup>2</sup>`, `${q("r")}<sup>2</sup>`)} = 9${p10(9)} × ${fr(`(1,6${p10(-19)})<sup>2</sup>`, `(5,3${p10(-11)})<sup>2</sup>`)}&nbsp;N ≈ ${s("8,2", -8, "N")}`], r: `${q("F")} ≈ ${s("8,2", -8, "N")}` },
+    { t: "fig", id: "foto-stadion", foto: "img/t35-stadion.webp", alt: "Un stadion văzut de sus; în centrul terenului este marcat un punct mic, iar pe tribune trei electroni", cap: "Un atom mărit până la dimensiunile unui stadion. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 53.6, y: 45.0, t: "Nucleul", d: "Ar fi cât o boabă de mazăre în centrul terenului. Totuși aproape toată masa atomului este în el.", k: ["nucleu"] },
+        { x: 81.8, y: 17.2, t: "Electronii", d: "S-ar mișca în zona tribunelor, la circa 100&nbsp;m de nucleu.", k: ["el"] },
+        { x: 31.2, y: 43.7, t: "Spațiul gol", d: "Între nucleu și electroni nu este nimic. De aceea cele mai multe particule α trec prin atom fără să fie deviate.", k: ["gol"] }
+      ] },
     { t: "ext", titlu: "Pentru curioși", h: "Dacă am mări un atom până la dimensiunile unui stadion de fotbal, nucleul ar fi cât o boabă de mazăre în centrul terenului, iar electronii s-ar mișca undeva în tribune. Restul spațiului este gol." },
     { t: "marimi", lista: ["F", "e", "r", "kc", "Z"] },
     { t: "concepte", lista: ["atom", "electron", "modelul lui Thomson", "experimentul lui Rutherford", "particule α", "nucleul atomic", "modelul planetar al atomului", "postulatele lui Bohr"] }

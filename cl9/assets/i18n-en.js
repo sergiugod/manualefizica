@@ -1149,6 +1149,8 @@ I.adauga({
 "unde ultrascurte (sub 10 m)":"ultrashort waves (below 10 m)",
 "Undele lungi ocolesc Pământul, undele scurte se reflectă de ionosferă, undele ultrascurte trec în spațiul cosmic":"Long waves go round the Earth, short waves are reflected by the ionosphere, ultrashort waves pass into space",
 "Undele radio de diferite lungimi se propagă diferit în jurul Pământului":"Radio waves of different lengths travel differently around the Earth",
+"particule α":"α particles",
+"desenul nu este la scară":"not to scale",
 "nucleul":"nucleus",
 "nucleu":"nucleus",
 "modelul lui Thomson":"Thomson's model",

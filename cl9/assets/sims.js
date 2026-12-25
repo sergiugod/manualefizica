@@ -1082,7 +1082,7 @@ S.rutherford = (el) => {
   const ctl = controale(box, `<label>Modelul <select class="inp" data-k="m"><option value="r">planetar (Rutherford)</option><option value="t">Thomson</option></select></label>
     <label>Atomul <select class="inp" data-k="z"><option value="79">aur (Z = 79)</option><option value="47">argint (Z = 47)</option><option value="13">aluminiu (Z = 13)</option></select></label><button class="btn alt" data-k="r">Reia numărătoarea</button>`);
   const SM = ctl.querySelector('[data-k="m"]'), SZ = ctl.querySelector('[data-k="z"]');
-  const cx = 330, cy = 150, RT = 80; let parts = [], urme = [], n = [0, 0, 0], tn = 0;
+  const cx = 330, cy = 150, RT = 80; let parts = [], urme = [], n = [0, 0, 0], tn = 0, fe = 0;
   const reset = () => { parts = []; urme = []; n = [0, 0, 0]; };
   ctl.querySelector('[data-k="r"]').onclick = reset; SM.onchange = reset; SZ.onchange = reset;
   return bucla(P.c, (dt) => {
@@ -1104,12 +1104,22 @@ S.rutherford = (el) => {
       if (a >= 10) { urme.push(p.tr); if (urme.length > 25) urme.shift(); }
       return false;
     });
-    const x = P.x; x.clearRect(0, 0, 640, 300);
-    if (thom) { x.fillStyle = "rgba(255,143,128,.18)"; x.beginPath(); x.arc(cx, cy, RT, 0, PI2); x.fill(); x.strokeStyle = "rgba(255,143,128,.5)"; x.lineWidth = 1.5; x.stroke(); }
-    else { for (const rr of [40, 70, 100]) { x.strokeStyle = C.line; x.lineWidth = 1; x.beginPath(); x.arc(cx, cy, rr, 0, PI2); x.stroke(); } disc(x, cx, cy, 5, "#ff8f80"); }
-    for (const tr of urme) { x.strokeStyle = "rgba(255,209,102,.35)"; x.lineWidth = 1.5; x.beginPath(); tr.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); }
-    for (const p of parts) disc(x, p.x, p.y, 3, "#ffd166");
-    text(x, thom ? "modelul lui Thomson" : "nucleul", cx, thom ? cy - RT - 10 : cy - 14, C.muted, "center", "600 12px Inter, sans-serif");
+    const x = P.x, g0 = x.createRadialGradient(cx, cy, 20, cx, cy, 420); g0.addColorStop(0, "#1d3364"); g0.addColorStop(1, "#060b1a"); x.fillStyle = g0; x.fillRect(0, 0, 640, 300);
+    const bila = (px, py, R, a, b, c, s) => { const g = x.createRadialGradient(px - R * .35, py - R * .4, R * .1, px, py, R); g.addColorStop(0, a); g.addColorStop(.5, b); g.addColorStop(1, c); x.fillStyle = g; x.beginPath(); x.arc(px, py, R, 0, PI2); x.fill(); if (s) { x.fillStyle = "#fff"; x.font = "900 " + R * 1.6 + "px Inter, system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(s, px, py + .5); x.textBaseline = "alphabetic"; } };
+    if (thom) {
+      const g = x.createRadialGradient(cx - 28, cy - 30, 8, cx, cy, RT); g.addColorStop(0, "rgba(255,200,190,.6)"); g.addColorStop(.65, "rgba(229,90,85,.42)"); g.addColorStop(1, "rgba(150,30,40,.6)"); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, RT, 0, PI2); x.fill();
+      x.fillStyle = "rgba(255,255,255,.8)"; x.font = "900 15px Inter, system-ui, sans-serif"; x.textAlign = "center"; [[-50, -30], [0, -58], [48, -34], [-8, -4], [58, 16], [-56, 26], [-18, 58], [32, 56]].forEach(([a, b]) => x.fillText("+", cx + a, cy + b + 5));
+      [[-28, -38], [26, -26], [-34, 8], [14, 22], [44, 38], [-4, 40]].forEach(([a, b]) => bila(cx + a, cy + b, 6.5, "#bfe0ff", "#2f7fe0", "#0d3478", "−"));
+    } else {
+      [0, 60, 120].forEach((u, i) => { const R = u * Math.PI / 180, rx = 128, ry = 44; x.strokeStyle = "rgba(143,180,234,.5)"; x.lineWidth = 1.3; x.beginPath(); x.ellipse(cx, cy, rx, ry, R, 0, PI2); x.stroke();
+        fe += dt * .5; const q = fe + i * 2.1, a = rx * Math.cos(q), b = ry * Math.sin(q); bila(cx + a * Math.cos(R) - b * Math.sin(R), cy + a * Math.sin(R) + b * Math.cos(R), 6, "#bfe0ff", "#2f7fe0", "#0d3478", "−"); });
+      const g = x.createRadialGradient(cx, cy, 2, cx, cy, 26); g.addColorStop(0, "rgba(255,143,128,.8)"); g.addColorStop(1, "rgba(255,143,128,0)"); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, 26, 0, PI2); x.fill(); bila(cx, cy, 7, "#ffd0c8", "#e5484d", "#7a1016", "+");
+    }
+    x.lineJoin = "round";
+    for (const tr of urme) { x.strokeStyle = "rgba(255,143,128,.55)"; x.lineWidth = 1.6; x.beginPath(); tr.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); }
+    for (const p of parts) { x.strokeStyle = "rgba(255,209,102,.45)"; x.lineWidth = 2; x.beginPath(); p.tr.slice(-14).forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); bila(p.x, p.y, 4.5, "#fff3cf", "#ffb020", "#8a4300"); }
+    textF(x, "particule α", 12, 24); textF(x, thom ? "modelul lui Thomson" : "nucleul", thom ? cx : cx + 14, thom ? cy - RT - 12 : cy - 16, "#fff", thom ? "center" : "left");
+    textF(x, "desenul nu este la scară", 630, 290, "#dbe8ff", "right", "700 12.5px Inter, system-ui, sans-serif");
     r.a.textContent = n[0]; r.b.textContent = n[1]; r.c.textContent = n[2];
   });
 };

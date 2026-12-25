@@ -95,11 +95,11 @@ window.goatcounter = { no_onload: true };
       <h1>Manuale interactive <span class="gtext">de fizică</span></h1>
       <p class="lead">Alege clasa. Fiecare manual are teorie cu formule explicate, figuri interactive, simulări, întrebări și probleme cu verificare. Progresul rămâne în browserul tău.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
-        <a class="btn primary" href="cl7/">Deschide clasa a VII-a</a>
-        <a class="btn primary" href="cl8/">Deschide clasa a VIII-a</a>
-        <a class="btn primary" href="cl9/">Deschide clasa a IX-a</a>
-        <a class="btn primary" href="cl11/">Deschide clasa a XI-a</a>
-        <a class="btn primary" href="cl12/">Deschide clasa a XII-a</a>
+        <a class="btn primary" href="cl7/" style="background:linear-gradient(150deg,#14b8a6,#0d9488)">Deschide clasa a VII-a</a>
+        <a class="btn primary" href="cl8/" style="background:linear-gradient(150deg,#fb923c,#f06d1a)">Deschide clasa a VIII-a</a>
+        <a class="btn primary" href="cl9/" style="background:linear-gradient(150deg,#8b5cf6,#6c4ad6)">Deschide clasa a IX-a</a>
+        <a class="btn primary" href="cl11/" style="background:linear-gradient(150deg,#0ea5e9,#0369a1)">Deschide clasa a XI-a</a>
+        <a class="btn primary" href="cl12/" style="background:linear-gradient(150deg,#e11d48,#9f1239)">Deschide clasa a XII-a</a>
         <a class="btn ghost" href="https://sergiugod.github.io/fizicalab/" target="_blank" rel="noopener">Laboratorul virtual FizicaLab ↗</a>
       </div>
     </div>
@@ -133,13 +133,13 @@ window.goatcounter = { no_onload: true };
 <script>
 /* Lista manualelor: „gata” are link; celelalte sunt în pregătire */
 var MANUALE = [
-  { cl: "VI", niv: "gim", t: "Teorie, simulări și exerciții după manualul clasei. Apare în curând.", g: "linear-gradient(135deg,#22c55e,#0d9488)" },
-  { cl: "VII", niv: "gim", t: "Mișcarea și repausul, interacțiuni, statica fluidelor, lucrul mecanic și energia, echilibrul de rotație", g: "linear-gradient(135deg,#14b8a6,#0284c7)", url: "cl7/", cheie: "fiz7-progres-v1", img: "img/clasa-7.webp", cap: "1, 2, 3, 4 și 5" },
-  { cl: "VIII", niv: "gim", t: "Oscilații și unde mecanice, fenomene termice, electrocinetica, efectul magnetic al curentului", g: "linear-gradient(135deg,#16b0d4,#1d5fd0)", url: "cl8/", cheie: "fiz8-progres-v1", img: "img/clasa-8.webp", teme: 23, cap: "I, II, III și IV" },
-  { cl: "IX", niv: "gim", t: "Optica geometrică, interacțiuni prin câmpuri, unde electromagnetice, atomul și nucleul, radioactivitatea, fisiunea și fuziunea", g: "linear-gradient(135deg,#3b82f6,#1e3a8a)", url: "cl9/", cheie: "fiz9-progres-v1", img: "img/clasa-9.webp", cap: "I, II și III" },
-  { cl: "X", niv: "lic", t: "Teorie, simulări și exerciții după manualul clasei. Apare în curând.", g: "linear-gradient(135deg,#0ea5e9,#0f766e)" },
-  { cl: "XI", niv: "lic", t: "Gazul ideal, termodinamica, lichidele și solidele, electrostatica, electrocinetica, curentul în diferite medii; profil real și umanist", g: "linear-gradient(135deg,#f59e0b,#ea580c)", url: "cl11/", cheie: "fiz11-progres-v1", img: "img/clasa-11.webp", cap: "I, II, III, IV, V și VI" },
-  { cl: "XII", niv: "lic", t: "Electromagnetismul: câmpul magnetic, forța Lorentz, inducția electromagnetică, autoinducția; profil real și umanist", g: "linear-gradient(135deg,#1d5fd0,#0b1d4a)", url: "cl12/", cheie: "fiz12-progres-v1", img: "img/clasa-12.webp", cap: "1" }
+  { cl: "VI", niv: "gim", t: "Teorie, simulări și exerciții după manualul clasei. Apare în curând.", g: "linear-gradient(150deg,#16b0d4,#1d5fd0)" },
+  { cl: "VII", niv: "gim", t: "Mișcarea și repausul, interacțiuni, statica fluidelor, lucrul mecanic și energia, echilibrul de rotație", g: "linear-gradient(150deg,#14b8a6,#0d9488)", url: "cl7/", cheie: "fiz7-progres-v1", img: "img/clasa-7.webp", cap: "1, 2, 3, 4 și 5" },
+  { cl: "VIII", niv: "gim", t: "Oscilații și unde mecanice, fenomene termice, electrocinetica, efectul magnetic al curentului", g: "linear-gradient(150deg,#fb923c,#f06d1a)", url: "cl8/", cheie: "fiz8-progres-v1", img: "img/clasa-8.webp", teme: 23, cap: "I, II, III și IV" },
+  { cl: "IX", niv: "gim", t: "Optica geometrică, interacțiuni prin câmpuri, unde electromagnetice, atomul și nucleul, radioactivitatea, fisiunea și fuziunea", g: "linear-gradient(150deg,#8b5cf6,#6c4ad6)", url: "cl9/", cheie: "fiz9-progres-v1", img: "img/clasa-9.webp", cap: "I, II și III" },
+  { cl: "X", niv: "lic", t: "Teorie, simulări și exerciții după manualul clasei. Apare în curând.", g: "linear-gradient(150deg,#1e3a8a,#0b1d4a)" },
+  { cl: "XI", niv: "lic", t: "Gazul ideal, termodinamica, lichidele și solidele, electrostatica, electrocinetica, curentul în diferite medii; profil real și umanist", g: "linear-gradient(150deg,#0ea5e9,#0369a1)", url: "cl11/", cheie: "fiz11-progres-v1", img: "img/clasa-11.webp", cap: "I, II, III, IV, V și VI" },
+  { cl: "XII", niv: "lic", t: "Electromagnetismul: câmpul magnetic, forța Lorentz, inducția electromagnetică, autoinducția; profil real și umanist", g: "linear-gradient(150deg,#e11d48,#9f1239)", url: "cl12/", cheie: "fiz12-progres-v1", img: "img/clasa-12.webp", cap: "1" }
 ];
 function progres(m) {
   try { var p = JSON.parse(localStorage.getItem(m.cheie) || "{}"), n = 0, it = p.itemi || {}; for (var k in it) if (it[k] && it[k].ok) n++; return n; } catch (e) { return 0; }

@@ -1,0 +1,38 @@
+/* Culorile claselor, aceleași ca în FizicaLab (home.js, CC). Fiecare manual are <html data-cl="7">, „8”…
+   --ac culoarea clasei; --g1, --g2 gradientul; --h1, --h2 nuanțele închise ale antetului; --ad nuanța pentru modul de noapte; --at nuanța deschisă a titlului */
+[data-cl="6"]{--ac:#1d5fd0;--g1:#16b0d4;--g2:#1d5fd0;--h1:#0a1f4d;--h2:#12408f;--ad:#7cb8ff;--at:#bfe3ff}
+[data-cl="7"]{--ac:#0d9488;--g1:#14b8a6;--g2:#0d9488;--h1:#053b38;--h2:#0a665f;--ad:#5eead4;--at:#a7f3e4}
+[data-cl="8"]{--ac:#d9590f;--g1:#fb923c;--g2:#f06d1a;--h1:#5a2207;--h2:#a8420c;--ad:#fdba74;--at:#ffd9ae}
+[data-cl="9"]{--ac:#6c4ad6;--g1:#8b5cf6;--g2:#6c4ad6;--h1:#261356;--h2:#4a2fa3;--ad:#c4b5fd;--at:#ddd0ff}
+[data-cl="10"]{--ac:#2c4fa3;--g1:#1e3a8a;--g2:#0b1d4a;--h1:#081436;--h2:#132e6e;--ad:#9db7f5;--at:#c9d8f6}
+[data-cl="11"]{--ac:#0284c7;--g1:#0ea5e9;--g2:#0369a1;--h1:#06324d;--h2:#075985;--ad:#7dd3fc;--at:#bae6fd}
+[data-cl="12"]{--ac:#be123c;--g1:#e11d48;--g2:#9f1239;--h1:#4c0519;--h2:#8b1034;--ad:#fda4af;--at:#ffd0d8}
+html[data-cl]{--at-text:var(--ac)}html[data-cl][data-theme=dark]{--at-text:var(--ad)}
+@media (prefers-color-scheme:dark){html[data-cl]:not([data-theme=light]){--at-text:var(--ad)}}
+/* bara de sus */
+html[data-cl] .top{border-bottom:3px solid var(--g2)}
+html[data-cl] .brand svg stop:first-child{stop-color:var(--g1)}html[data-cl] .brand svg stop:last-child{stop-color:var(--g2)}
+html[data-cl] .brand div span,html[data-cl] .kick,html[data-cl] .sh h2 span{color:var(--at-text)}
+html[data-cl] .links a.on{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--at-text)}
+html[data-cl] .lgs button[aria-pressed=true],html[data-cl]:not(.prof-on) body:not(.prof-on) .accb{background:linear-gradient(135deg,var(--g1),var(--ac))}
+html[data-cl="8"] .prof-on .accb,html[data-cl="8"].prof-on .accb{background:linear-gradient(135deg,#1e3a8a,#0b1d4a)}
+/* antetul temei, al rezumatului, al evaluării și al lucrării */
+html[data-cl] .lhead{background:radial-gradient(900px 320px at 88% -40%,var(--g1) 0,transparent 62%),linear-gradient(100deg,var(--h1),var(--h2) 58%,var(--ac))}
+html[data-cl] .lhead p{color:rgba(255,255,255,.86)}html[data-cl] .crumb{color:var(--at)}html[data-cl] .crumb a{color:#fff}
+html[data-cl] :is(.lhead,.hero) .gtext{background:linear-gradient(95deg,#fff,var(--at) 60%,var(--ad));-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-cl] .chip.k{background:#fff;color:var(--ac);border-color:#fff}
+html[data-cl] .tabs button{color:#fff}html[data-cl] .tabs button.on,html[data-cl] .splitb[aria-pressed=true]{background:#fff;color:var(--h2)}html[data-cl] .tabs button.on b{background:var(--ac);color:#fff}
+html[data-cl] .tabs.mini{background:var(--h2);border-color:var(--h2)}
+html[data-cl] .ltile{background:#fff;color:var(--ac);box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}html[data-cl] .ltile em{border-top-color:color-mix(in srgb,var(--ac) 30%,transparent)}html[data-cl] .ltile.urg strong{color:#dc2626}
+/* prima pagină a manualului */
+html[data-cl] .hero{background:radial-gradient(900px 420px at 80% -10%,var(--g1) 0,transparent 60%),linear-gradient(100deg,var(--h1),var(--h2) 60%,var(--ac))}
+html[data-cl] .hero.cu-foto{background:var(--h1)}
+html[data-cl] .hero .hvoal{background:linear-gradient(90deg,color-mix(in srgb,var(--h1) 96%,transparent) 0%,color-mix(in srgb,var(--h1) 88%,transparent) 32%,color-mix(in srgb,var(--h2) 40%,transparent) 62%,color-mix(in srgb,var(--h2) 10%,transparent) 100%),linear-gradient(0deg,color-mix(in srgb,var(--h1) 55%,transparent),transparent 40%)}
+@media(max-width:980px){html[data-cl] .hero .hvoal{background:linear-gradient(180deg,color-mix(in srgb,var(--h1) 90%,transparent),color-mix(in srgb,var(--h1) 72%,transparent))}}
+/* butoane, bare de progres */
+html[data-cl] .btn.primary,html[data-cl] .totop,html[data-cl] .scor{background:linear-gradient(110deg,var(--g1),var(--ac));box-shadow:0 12px 26px -14px var(--ac)}
+html[data-cl] .hero .btn.primary{background:#fff;color:var(--ac)}
+html[data-cl] .bar i{background:linear-gradient(90deg,var(--g1),var(--g2))}
+/* comutatorul de profil din antetul claselor XI și XII */
+html[data-cl] .hero .lgs button[aria-pressed=true]{background:#fff;color:var(--h2)}
+@media(min-width:1101px) and (max-width:1400px){html[data-cl="11"] .hs,html[data-cl="12"] .hs{width:150px}html[data-cl="11"] .links a,html[data-cl="12"] .links a{padding:8px 8px}}

@@ -956,19 +956,65 @@ T["4-10"] = {
     { t: "fbox", titlu: "accelerației particulei", f: `${q("a")} = ${fr(`|${q("q")}|${q("E")}`, q("m"))}`, q: ["a", "q", "E", "m"], nota: "Pentru particula pozitivă accelerația are sensul lui E, iar pentru cea negativă (electronul) sensul opus." },
     { t: "p", h: `<b>Accelerarea în lungul liniilor.</b> Dacă particula intră în câmp paralel cu liniile, ea se mișcă rectiliniu uniform accelerat sau încetinit. Lucrul câmpului ${q("q")}${q("U")} schimbă energia cinetică: ${q("m")}${q("v")}<sup>2</sup>/2 − ${q("m")}${q("v0")}<sup>2</sup>/2 = ${q("q")}${q("U")}.` },
     { t: "fbox", titlu: "vitezei după trecerea tensiunii U", f: `${q("v")} = ${rad(`${q("v0")}<sup>2</sup> + ${fr(`2${q("q")}${q("U")}`, q("m"))}`)}`, q: ["v", "v0", "q", "U", "m"] },
-    { t: "p", h: `<b>Devierea.</b> Dacă particula intră perpendicular pe liniile câmpului, cu viteza ${q("v0")}, mișcarea ei seamănă cu a unui corp aruncat orizontal în câmpul gravitațional: în lungul plăcilor viteza rămâne ${q("v0")}, iar perpendicular pe ele particula se mișcă uniform accelerat. Traiectoria este un arc de <b>parabolă</b>.` },
-    { t: "fig", id: "deviere", cap: "Electronul este deviat spre placa pozitivă.",
+    { t: "fig", id: "foto-accel", foto: "img/t410-accel.webp", alt: "Un tunel lung cu un șir de secțiuni din cupru ale unui accelerator", cap: "Un accelerator liniar de particule (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 50, y: 25, t: "Plăcile condensatorului", d: "Placa de sus este pozitivă, cea de jos negativă: câmpul E este orientat în jos.", k: ["placi", "e"] },
-        { x: 10.5, y: 48.8, t: `Viteza inițială ${q("v0")}`, d: "Electronul intră în câmp paralel cu plăcile.", k: ["v0"] },
-        { x: 51.7, y: 35.4, t: "Forța F", d: "Asupra electronului forța este opusă lui E, adică în sus, spre placa pozitivă. Ea este constantă în tot spațiul dintre plăci.", k: ["f"] },
-        { x: 78, y: 45, t: "Devierea y", d: "La ieșire electronul s-a deplasat cu y = at²/2, unde t = l/v₀; apoi se mișcă rectiliniu.", k: ["y", "tr"] }
+        { x: 38.7, y: 55.6, t: "Secțiunea acceleratoare", d: "În ea câmpul electric împinge particula înainte. După fiecare secțiune energia particulei crește.", k: ["t"] },
+        { x: 4.5, y: 60.2, t: "Tubul cu vid", d: "Aerul este scos, ca particulele să nu se ciocnească de molecule.", k: ["v"] },
+        { x: 73.3, y: 50.9, t: "Șirul de secțiuni", d: "Particula primește energie pas cu pas. Așa ajunge la energii mari fără o singură tensiune uriașă.", k: ["sens"] }
+      ] },
+    { t: "fig", id: "foto-micro", foto: "img/t410-micro.webp", alt: "Un microscop electronic cu o coloană metalică înaltă și un monitor cu imaginea unui grăunte de polen", cap: "Microscopul electronic (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 42.6, y: 14.6, t: "Tunul electronic", d: "Aici electronii sunt accelerați de o tensiune de zeci sau sute de mii de volți.", k: ["t"] },
+        { x: 42.6, y: 52.9, t: "Coloana cu vid", d: "Fasciculul coboară prin ea și este concentrat pe probă.", k: ["col"] },
+        { x: 69.6, y: 59.5, t: "Imaginea", d: "Un grăunte de polen mărit de mii de ori. Microscopul electronic arată detalii mult mai mici decât cel optic.", k: ["m"] }
+      ] },
+    { t: "p", h: `<b>Devierea.</b> Dacă particula intră perpendicular pe liniile câmpului, cu viteza ${q("v0")}, mișcarea ei seamănă cu a unui corp aruncat orizontal în câmpul gravitațional: în lungul plăcilor viteza rămâne ${q("v0")}, iar perpendicular pe ele particula se mișcă uniform accelerat. Traiectoria este un arc de <b>parabolă</b>.` },
+    { t: "fig", id: "foto-bila", foto: "img/t410-bila.webp", alt: "Șapte poziții ale unei bile care cade de pe masă pe un arc de parabolă", cap: "O bilă aruncată orizontal, fotografiată la intervale de timp egale (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 54.7, y: 25.9, t: "Pe orizontală", d: "Distanțele parcurse în timpi egali sunt egale: viteza orizontală nu se schimbă. La fel se mișcă electronul în lungul plăcilor.", k: ["oriz"] },
+        { x: 64.0, y: 82.7, t: "Pe verticală", d: "Forța de greutate este constantă, deci mișcarea este uniform accelerată. La electron rolul ei îl are forța electrică F = eE.", k: ["g"] },
+        { x: 74.4, y: 62.2, t: "Parabola", d: "Cele două mișcări împreună dau un arc de parabolă, atât pentru bilă, cât și pentru electron.", k: ["d"] }
+      ] },
+    { t: "fig", id: "foto-deviere", foto: "img/t41-fond.webp", alt: "Un electron intră între două plăci metalice și este deviat spre placa pozitivă pe un arc de parabolă", cap: "Electronul este deviat spre placa pozitivă. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 71.4, y: 24.6, t: "Plăcile condensatorului", d: "Placa de sus este pozitivă, cea de jos negativă: câmpul E este orientat în jos.", k: ["placi"] },
+        { x: 11.2, y: 56.9, t: `Viteza inițială ${q("v0")}`, d: "Electronul intră în câmp paralel cu plăcile.", k: ["v0"] },
+        { x: 45.5, y: 31.5, t: "Forța F", d: "Asupra electronului forța este opusă lui E, adică în sus, spre placa pozitivă. Ea este constantă în tot spațiul dintre plăci.", k: ["f"] },
+        { x: 86.3, y: 27.1, t: "Devierea y", d: "La ieșire electronul s-a deplasat cu y = at²/2, unde t = l/v₀; apoi se mișcă rectiliniu.", k: ["y"] }
       ] },
     { t: "sim", nume: "particula" },
-    { t: "ext", titlu: "Pentru curioși", h: "În osciloscop, fasciculul de electroni trece printre două perechi de plăci: una îl deviază pe orizontală, cealaltă pe verticală. Tensiunile aplicate plăcilor „desenează” pe ecran graficul semnalului studiat. Pe același principiu funcționau și televizoarele cu tub catodic." },
-    { t: "exemplu", enunt: `Ce accelerație capătă un proton și un electron în câmpul omogen cu intensitatea de 100&nbsp;V/m? (mₚ = ${MPR}, mₑ = ${MEL})`,
+    { t: "fig", id: "foto-jet", foto: "img/t410-jet.webp", alt: "O duză trimite un șir de picături de cerneală printre două plăci metalice, iar picăturile sunt deviate în sus", cap: "Imprimanta industrială cu jet de cerneală (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 8.9, y: 50.3, t: "Duza", d: "Împrăștie cerneala în picături mici. La ieșire ele primesc sarcină negativă.", k: ["d"] },
+        { x: 53.9, y: 33.1, t: "Plăcile de deviere", d: "Câmpul dintre plăci împinge picăturile încărcate spre placa pozitivă, pe un arc de parabolă.", k: ["pl"] },
+        { x: 88.8, y: 44.3, t: "După plăci", d: "Picătura zboară aproape rectiliniu. Cu cât are sarcina mai mare, cu atât ajunge mai sus pe ambalaj.", k: ["dr"] }
+      ] },
+    { t: "fig", id: "foto-oscil", foto: "img/t410-oscil.webp", alt: "Un osciloscop vechi cu ecran verde pe care se vede o sinusoidă", cap: "Osciloscopul arată cum se schimbă o tensiune în timp (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 45.4, y: 34.4, t: "Ecranul", d: "Fasciculul de electroni lovește ecranul, iar punctul lovit luminează. Mișcându-se repede, punctul desenează o curbă.", k: ["ec"] },
+        { x: 64.7, y: 60.2, t: "Butoanele", d: "Cu ele schimbăm câți volți și câte milisecunde corespund unei diviziuni de pe ecran.", k: ["b"] }
+      ] },
+    { t: "fig", id: "foto-tub", foto: "img/t410-tub.webp", alt: "Un tub catodic de sticlă cu tun electronic, plăci de deviere și ecran", cap: "Tubul catodic al osciloscopului (imagine ilustrativă, fasciculul este desenat). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 24.6, y: 50.3, t: "Tunul electronic", d: "Un filament cald emite electroni, iar o tensiune de câteva mii de volți îi accelerează.", k: ["tun"] },
+        { x: 41.7, y: 58.2, t: "Plăcile de deviere", d: "O pereche deviază fasciculul pe orizontală, cealaltă pe verticală.", k: ["pl"] },
+        { x: 63.2, y: 50.5, t: "Fasciculul", d: "În tub este vid, de aceea electronii ajung la ecran fără să se ciocnească de aer.", k: ["fa"] },
+        { x: 84.1, y: 33.1, t: "Ecranul", d: "Este acoperit cu o substanță care luminează unde o lovesc electronii.", k: ["ec"] }
+      ] },
+    { t: "ext", titlu: "Pentru curioși", h: "În osciloscop, fasciculul de electroni trece printre două perechi de plăci: una îl deviază pe orizontală, cealaltă pe verticală. Tensiunile aplicate plăcilor „desenează” pe ecran graficul semnalului studiat. Și televizoarele vechi aveau tub catodic, dar în ele fasciculul era deviat cu câmpul magnetic al unor bobine." },
+    { t: "exemplu", titlu: "Problemă rezolvată: protonul și electronul", enunt: `Ce accelerație capătă un proton și un electron în câmpul omogen cu intensitatea de 100&nbsp;V/m? (mₚ = ${MPR}, mₑ = ${MEL})`,
       seDa: [`${q("E")} = 100&nbsp;V/m`, `${q("e")} = ${EL}`], si: ["datele sunt în SI"],
       pasi: [`Protonul: ${q("a")} = ${fr(`${q("e")}${q("E")}`, "mₚ")} = ${fr(`1,6${p10(-19)} × 100`, `1,67${p10(-27)}`)}&nbsp;m/s² ≈ ${s("9,58", 9, "m/s²")}`, `Electronul: ${q("a")} = ${fr(`1,6${p10(-17)}`, `9,1${p10(-31)}`)}&nbsp;m/s² ≈ ${s("1,76", 13, "m/s²")}, de aproape 1840 de ori mai mare, deoarece masa lui este mult mai mică`], r: `${s("9,58", 9, "m/s²")} și ${s("1,76", 13, "m/s²")}` },
+    { t: "p", uz: 1, h: `<b>Din viața de zi cu zi: unde câmpul electric dirijează particule</b> <table class="tab"><tr><th>Dispozitivul</th><th>Particulele</th><th>Ce face câmpul electric</th></tr><tr><td>Osciloscopul cu tub catodic</td><td>electroni</td><td>deviază fasciculul și desenează graficul tensiunii</td></tr><tr><td>Aparatul de radiografie</td><td>electroni</td><td>îi accelerează la zeci de mii de volți; când lovesc metalul apar raze X</td></tr><tr><td>Acceleratorul medical</td><td>electroni</td><td>le dă energie mare, folosită la tratarea tumorilor</td></tr><tr><td>Imprimanta industrială, care scrie data pe ambalaje</td><td>picături de cerneală încărcate</td><td>deviază fiecare picătură spre locul ei</td></tr></table>` },
+    { t: "exemplu", titlu: "Problemă rezolvată: electronul din osciloscop", enunt: `În tubul unui osciloscop, electronii pornesc din repaus și sunt accelerați de o tensiune de 2&nbsp;kV. Ce energie cinetică și ce viteză capătă un electron? (${q("m")} = 9,1·10<sup>−31</sup>&nbsp;kg)`,
+      seDa: [`${q("U")} = 2&nbsp;kV`, `${q("v0")} = 0`, `${q("e")} = 1,6·10<sup>−19</sup>&nbsp;C`], si: [`${q("U")} = 2000&nbsp;V`],
+      pasi: [`Lucrul câmpului trece în energie cinetică: <i>E</i><sub>c</sub> = ${q("e")}${q("U")} = 1,6·10<sup>−19</sup> × 2000&nbsp;J = 3,2·10<sup>−16</sup>&nbsp;J`, `${q("v")}<sup>2</sup> = ${fr(`2<i>E</i><sub>c</sub>`, `${q("m")}`)} = ${fr(`6,4·10<sup>−16</sup>`, `9,1·10<sup>−31</sup>`)}&nbsp;m²/s² ≈ 7,03·10<sup>14</sup>&nbsp;m²/s²`, `${q("v")} ≈ 2,65·10<sup>7</sup>&nbsp;m/s`], r: `<i>E</i><sub>c</sub> = 3,2·10<sup>−16</sup>&nbsp;J; ${q("v")} ≈ 2,65·10<sup>7</sup>&nbsp;m/s` },
+    { t: "exemplu", titlu: "Problemă rezolvată: cât urcă punctul de pe ecran", enunt: `Electronii accelerați de tensiunea de 2&nbsp;kV intră apoi paralel între două plăci de deviere cu lungimea de 4&nbsp;cm, aflate la 1&nbsp;cm una de alta. Între plăci tensiunea este de 50&nbsp;V, iar ecranul se află la 20&nbsp;cm de capătul plăcilor. Cu cât se deplasează punctul luminos pe ecran?`,
+      seDa: [`<i>U</i><sub>0</sub> = 2&nbsp;kV`, `${q("U")} = 50&nbsp;V`, `${q("l")} = 4&nbsp;cm`, `${q("d")} = 1&nbsp;cm`, `<i>l</i><sub>1</sub> = 20&nbsp;cm`], si: [`<i>U</i><sub>0</sub> = 2000&nbsp;V`, `${q("l")} = 0,04&nbsp;m`, `${q("d")} = 0,01&nbsp;m`, `<i>l</i><sub>1</sub> = 0,2&nbsp;m`],
+      pasi: [`Din accelerare: ${q("m")}${q("v0")}<sup>2</sup> = 2${q("e")}<i>U</i><sub>0</sub>. Între plăci ${q("a")} = ${fr(`${q("e")}${q("U")}`, `${q("m")}${q("d")}`)}, iar ${q("t")} = ${fr(`${q("l")}`, `${q("v0")}`)}.`, `<i>y</i><sub>1</sub> = ${fr(`${q("a")}${q("t")}<sup>2</sup>`, `2`)} = ${fr(`${q("U")}${q("l")}<sup>2</sup>`, `4${q("d")}<i>U</i><sub>0</sub>`)} = ${fr(`50 × 0,04<sup>2</sup>`, `4 × 0,01 × 2000`)}&nbsp;m = 10<sup>−3</sup>&nbsp;m`, `După plăci electronul merge rectiliniu, sub un unghi cu tangenta tg α = ${fr(`2<i>y</i><sub>1</sub>`, `${q("l")}`)} = 0,05.`, `<i>y</i><sub>2</sub> = <i>l</i><sub>1</sub> · tg α = 0,2 × 0,05&nbsp;m = 0,01&nbsp;m`, `Deplasarea pe ecran: <i>y</i><sub>1</sub> + <i>y</i><sub>2</sub> = 0,011&nbsp;m`], r: `11&nbsp;mm` },
+    { t: "exemplu", titlu: "Problemă rezolvată: picătura de cerneală", enunt: `Într-o imprimantă industrială o picătură cu masa de 10<sup>−10</sup>&nbsp;kg și sarcina de 2·10<sup>−13</sup>&nbsp;C intră cu viteza de 20&nbsp;m/s între plăci cu lungimea de 2&nbsp;cm, unde câmpul are intensitatea de 10<sup>6</sup>&nbsp;V/m. Cu cât este deviată la ieșirea dintre plăci? Se poate neglija forța de greutate?`,
+      seDa: [`${q("m")} = 10<sup>−10</sup>&nbsp;kg`, `${q("q")} = 2·10<sup>−13</sup>&nbsp;C`, `${q("v0")} = 20&nbsp;m/s`, `${q("l")} = 2&nbsp;cm`, `${q("E")} = 10<sup>6</sup>&nbsp;V/m`], si: [`${q("l")} = 0,02&nbsp;m`],
+      pasi: [`${q("F")} = ${q("q")}${q("E")} = 2·10<sup>−13</sup> × 10<sup>6</sup>&nbsp;N = 2·10<sup>−7</sup>&nbsp;N`, `${q("a")} = ${fr(`${q("F")}`, `${q("m")}`)} = 2000&nbsp;m/s²; ${q("t")} = ${fr(`${q("l")}`, `${q("v0")}`)} = 10<sup>−3</sup>&nbsp;s`, `<i>y</i> = ${fr(`${q("a")}${q("t")}<sup>2</sup>`, `2`)} = ${fr(`2000 × 10<sup>−6</sup>`, `2`)}&nbsp;m = 10<sup>−3</sup>&nbsp;m`, `Forța de greutate este ${q("m")}${q("g")} ≈ 10<sup>−9</sup>&nbsp;N, de 200 de ori mai mică decât ${q("F")}, deci o putem neglija.`], r: `<i>y</i> = 1&nbsp;mm` },
     { t: "ret", titlu: "Reține", h: `<p>În câmp omogen particula are accelerația constantă ${q("a")} = |${q("q")}|${q("E")}/${q("m")}. În lungul liniilor ea este accelerată sau frânată: ${q("v")}<sup>2</sup> = ${q("v0")}<sup>2</sup> + 2${q("q")}${q("U")}/${q("m")}. Perpendicular pe linii ea este deviată pe un arc de parabolă.</p>` },
     { t: "marimi", lista: ["a", "q", "E", "m", "v", "v0", "U"] },
     { t: "concepte", lista: ["accelerarea particulelor", "devierea fasciculului", "tub catodic"] }

@@ -1557,6 +1557,7 @@ I.adauga({
 "Sarcina, nC":"Заряд, нКл",
 "vas uriaș: nivelul aproape nu crește":"огромный сосуд: уровень почти не растёт",
 "aceeași apă, alt vas: alt nivel":"та же вода, другой сосуд: другой уровень",
+"Alege particula și modul, apoi schimbă tensiunea. Protonul este împins în sensul lui E, iar electronul în sens opus. Săgeata portocalie este forța, cea galbenă este viteza.":"Выбери частицу и режим, затем меняй напряжение. Протон движется под действием силы в направлении E, а электрон — в противоположном. Оранжевая стрелка — сила, жёлтая — скорость.",
 "suport izolator":"изолирующая подставка",
 "numărul de electroni":"число электронов",
 "Simulare: două sfere metalice identice se ating":"Симуляция: соприкосновение двух одинаковых металлических шаров",

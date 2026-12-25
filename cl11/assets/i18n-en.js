@@ -1541,6 +1541,7 @@ I.adauga({
 "Sarcina, nC":"Charge, nC",
 "vas uriaș: nivelul aproape nu crește":"a huge vessel: the level hardly rises",
 "aceeași apă, alt vas: alt nivel":"the same water, another vessel: another level",
+"Alege particula și modul, apoi schimbă tensiunea. Protonul este împins în sensul lui E, iar electronul în sens opus. Săgeata portocalie este forța, cea galbenă este viteza.":"Choose the particle and the mode, then change the voltage. The proton is pushed in the direction of E and the electron in the opposite direction. The orange arrow is the force, the yellow one is the velocity.",
 "suport izolator":"insulating stand",
 "numărul de electroni":"number of electrons",
 "Simulare: două sfere metalice identice se ating":"Simulation: two identical metal spheres touch",

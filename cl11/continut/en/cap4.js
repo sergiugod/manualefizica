@@ -956,19 +956,65 @@ T["4-10"] = {
     { t: "fbox", titlu: "of the particle's acceleration", f: `${q("a")} = ${fr(`|${q("q")}|${q("E")}`, q("m"))}`, q: ["a", "q", "E", "m"], nota: "For a positive particle the acceleration is in the direction of E, and for a negative one (the electron) in the opposite direction." },
     { t: "p", h: `<b>Acceleration along the field lines.</b> If the particle enters the field parallel to the lines, it moves in a straight line with uniform acceleration or deceleration. The work of the field ${q("q")}${q("U")} changes the kinetic energy: ${q("m")}${q("v")}<sup>2</sup>/2 − ${q("m")}${q("v0")}<sup>2</sup>/2 = ${q("q")}${q("U")}.` },
     { t: "fbox", titlu: "of the speed after passing through the voltage U", f: `${q("v")} = ${rad(`${q("v0")}<sup>2</sup> + ${fr(`2${q("q")}${q("U")}`, q("m"))}`)}`, q: ["v", "v0", "q", "U", "m"] },
-    { t: "p", h: `<b>Deflection.</b> If the particle enters perpendicular to the field lines with speed ${q("v0")}, its motion is like that of a body thrown horizontally in the gravitational field: along the plates the speed stays ${q("v0")}, while perpendicular to them the particle moves with uniform acceleration. The path is an arc of a <b>parabola</b>.` },
-    { t: "fig", id: "deviere", cap: "The electron is deflected towards the positive plate.",
+    { t: "fig", id: "foto-accel", foto: "img/t410-accel.webp", alt: "A long tunnel with a row of copper accelerator sections", cap: "A linear particle accelerator (illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 50, y: 25, t: "The capacitor plates", d: "The upper plate is positive and the lower one negative: the field E points downwards.", k: ["placi", "e"] },
-        { x: 10.5, y: 48.8, t: `Initial speed ${q("v0")}`, d: "The electron enters the field parallel to the plates.", k: ["v0"] },
-        { x: 51.7, y: 35.4, t: "The force F", d: "The force on the electron is opposite to E, that is, upwards, towards the positive plate. It is constant throughout the space between the plates.", k: ["f"] },
-        { x: 78, y: 45, t: "The deflection y", d: "On leaving, the electron has moved by y = at²/2, where t = l/v₀; after that it moves in a straight line.", k: ["y", "tr"] }
+        { x: 38.7, y: 55.6, t: "An accelerating section", d: "In it the electric field pushes the particle forward. After each section the energy of the particle grows.", k: ["t"] },
+        { x: 4.5, y: 60.2, t: "The vacuum pipe", d: "The air is pumped out so that the particles do not collide with molecules.", k: ["v"] },
+        { x: 73.3, y: 50.9, t: "The row of sections", d: "The particle receives energy step by step. In this way it reaches high energies without one huge voltage.", k: ["sens"] }
+      ] },
+    { t: "fig", id: "foto-micro", foto: "img/t410-micro.webp", alt: "An electron microscope with a tall metal column and a monitor showing a pollen grain", cap: "An electron microscope (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 42.6, y: 14.6, t: "The electron gun", d: "Here the electrons are accelerated by a voltage of tens or hundreds of thousands of volts.", k: ["t"] },
+        { x: 42.6, y: 52.9, t: "The vacuum column", d: "The beam travels down it and is focused on the sample.", k: ["col"] },
+        { x: 69.6, y: 59.5, t: "The image", d: "A pollen grain magnified thousands of times. An electron microscope shows much smaller details than an optical one.", k: ["m"] }
+      ] },
+    { t: "p", h: `<b>Deflection.</b> If the particle enters perpendicular to the field lines with speed ${q("v0")}, its motion is like that of a body thrown horizontally in the gravitational field: along the plates the speed stays ${q("v0")}, while perpendicular to them the particle moves with uniform acceleration. The path is an arc of a <b>parabola</b>.` },
+    { t: "fig", id: "foto-bila", foto: "img/t410-bila.webp", alt: "Seven positions of a ball falling from a table along a parabolic arc", cap: "A ball thrown horizontally, photographed at equal time intervals (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 54.7, y: 25.9, t: "Horizontally", d: "The distances covered in equal times are equal: the horizontal velocity does not change. The electron moves along the plates in the same way.", k: ["oriz"] },
+        { x: 64.0, y: 82.7, t: "Vertically", d: "The force of gravity is constant, so the motion is uniformly accelerated. For the electron its role is played by the electric force F = eE.", k: ["g"] },
+        { x: 74.4, y: 62.2, t: "The parabola", d: "The two motions together give a parabolic arc, both for the ball and for the electron.", k: ["d"] }
+      ] },
+    { t: "fig", id: "foto-deviere", foto: "img/t41-fond.webp", alt: "An electron enters between two metal plates and is deflected towards the positive plate along a parabolic arc", cap: "The electron is deflected towards the positive plate. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 71.4, y: 24.6, t: "The capacitor plates", d: "The upper plate is positive and the lower one negative: the field E points downwards.", k: ["placi"] },
+        { x: 11.2, y: 56.9, t: `Initial speed ${q("v0")}`, d: "The electron enters the field parallel to the plates.", k: ["v0"] },
+        { x: 45.5, y: 31.5, t: "The force F", d: "The force on the electron is opposite to E, that is, upwards, towards the positive plate. It is constant throughout the space between the plates.", k: ["f"] },
+        { x: 86.3, y: 27.1, t: "The deflection y", d: "On leaving, the electron has moved by y = at²/2, where t = l/v₀; after that it moves in a straight line.", k: ["y"] }
       ] },
     { t: "sim", nume: "particula" },
-    { t: "ext", titlu: "For the curious", h: "In an oscilloscope the electron beam passes between two pairs of plates: one deflects it horizontally, the other vertically. The voltages applied to the plates \"draw\" the graph of the signal under study on the screen. Televisions with cathode-ray tubes worked on the same principle." },
-    { t: "exemplu", enunt: `What acceleration do a proton and an electron acquire in a uniform field of strength 100&nbsp;V/m? (mₚ = ${MPR}, mₑ = ${MEL})`,
+    { t: "fig", id: "foto-jet", foto: "img/t410-jet.webp", alt: "A nozzle sends a row of ink droplets between two metal plates and the droplets are deflected upwards", cap: "An industrial inkjet printer (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 8.9, y: 50.3, t: "The nozzle", d: "It breaks the ink into small droplets. On leaving it they receive a negative charge.", k: ["d"] },
+        { x: 53.9, y: 33.1, t: "The deflection plates", d: "The field between the plates pushes the charged droplets towards the positive plate along a parabolic arc.", k: ["pl"] },
+        { x: 88.8, y: 44.3, t: "After the plates", d: "The droplet flies almost in a straight line. The larger its charge, the higher it lands on the packaging.", k: ["dr"] }
+      ] },
+    { t: "fig", id: "foto-oscil", foto: "img/t410-oscil.webp", alt: "An old oscilloscope with a green screen showing a sine wave", cap: "An oscilloscope shows how a voltage changes with time (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 45.4, y: 34.4, t: "The screen", d: "The electron beam hits the screen and that spot glows. Moving quickly, the spot draws a curve.", k: ["ec"] },
+        { x: 64.7, y: 60.2, t: "The knobs", d: "With them we choose how many volts and how many milliseconds one division of the screen stands for.", k: ["b"] }
+      ] },
+    { t: "fig", id: "foto-tub", foto: "img/t410-tub.webp", alt: "A glass cathode-ray tube with an electron gun, deflection plates and a screen", cap: "The cathode-ray tube of an oscilloscope (illustrative image, the beam is drawn). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 24.6, y: 50.3, t: "The electron gun", d: "A hot filament emits electrons and a voltage of a few thousand volts accelerates them.", k: ["tun"] },
+        { x: 41.7, y: 58.2, t: "The deflection plates", d: "One pair deflects the beam horizontally, the other vertically.", k: ["pl"] },
+        { x: 63.2, y: 50.5, t: "The beam", d: "There is a vacuum in the tube, so the electrons reach the screen without colliding with air.", k: ["fa"] },
+        { x: 84.1, y: 33.1, t: "The screen", d: "It is coated with a substance that glows where the electrons hit it.", k: ["ec"] }
+      ] },
+    { t: "ext", titlu: "For the curious", h: "In an oscilloscope the electron beam passes between two pairs of plates: one deflects it horizontally, the other vertically. The voltages applied to the plates \"draw\" the graph of the signal under study on the screen. Old televisions also had a cathode-ray tube, but in them the beam was deflected by the magnetic field of coils." },
+    { t: "exemplu", titlu: "Solved problem: the proton and the electron", enunt: `What acceleration do a proton and an electron acquire in a uniform field of strength 100&nbsp;V/m? (mₚ = ${MPR}, mₑ = ${MEL})`,
       seDa: [`${q("E")} = 100&nbsp;V/m`, `${q("e")} = ${EL}`], si: ["the data are in SI units"],
       pasi: [`Proton: ${q("a")} = ${fr(`${q("e")}${q("E")}`, "mₚ")} = ${fr(`1.6${p10(-19)} × 100`, `1.67${p10(-27)}`)}&nbsp;m/s² ≈ ${s("9.58", 9, "m/s²")}`, `Electron: ${q("a")} = ${fr(`1.6${p10(-17)}`, `9.1${p10(-31)}`)}&nbsp;m/s² ≈ ${s("1.76", 13, "m/s²")}, almost 1840 times greater, because its mass is much smaller`], r: `${s("9.58", 9, "m/s²")} and ${s("1.76", 13, "m/s²")}` },
+    { t: "p", uz: 1, h: `<b>From everyday life: where an electric field steers particles</b> <table class="tab"><tr><th>Device</th><th>Particles</th><th>What the electric field does</th></tr><tr><td>A cathode-ray oscilloscope</td><td>electrons</td><td>it deflects the beam and draws the graph of the voltage</td></tr><tr><td>An X-ray machine</td><td>electrons</td><td>it accelerates them through tens of thousands of volts; when they hit the metal, X-rays appear</td></tr><tr><td>A medical accelerator</td><td>electrons</td><td>it gives them a large energy, used to treat tumours</td></tr><tr><td>An industrial printer that prints the date on packaging</td><td>charged ink droplets</td><td>it deflects each droplet to its place</td></tr></table>` },
+    { t: "exemplu", titlu: "Solved problem: the electron in an oscilloscope", enunt: `In the tube of an oscilloscope, electrons start from rest and are accelerated by a voltage of 2&nbsp;kV. What kinetic energy and what speed does an electron gain? (${q("m")} = 9.1·10<sup>−31</sup>&nbsp;kg)`,
+      seDa: [`${q("U")} = 2&nbsp;kV`, `${q("v0")} = 0`, `${q("e")} = 1.6·10<sup>−19</sup>&nbsp;C`], si: [`${q("U")} = 2000&nbsp;V`],
+      pasi: [`The work of the field becomes kinetic energy: <i>E</i><sub>c</sub> = ${q("e")}${q("U")} = 1.6·10<sup>−19</sup> × 2000&nbsp;J = 3.2·10<sup>−16</sup>&nbsp;J`, `${q("v")}<sup>2</sup> = ${fr(`2<i>E</i><sub>c</sub>`, `${q("m")}`)} = ${fr(`6.4·10<sup>−16</sup>`, `9.1·10<sup>−31</sup>`)}&nbsp;m²/s² ≈ 7.03·10<sup>14</sup>&nbsp;m²/s²`, `${q("v")} ≈ 2.65·10<sup>7</sup>&nbsp;m/s`], r: `<i>E</i><sub>c</sub> = 3.2·10<sup>−16</sup>&nbsp;J; ${q("v")} ≈ 2.65·10<sup>7</sup>&nbsp;m/s` },
+    { t: "exemplu", titlu: "Solved problem: how far the spot on the screen rises", enunt: `Electrons accelerated by a voltage of 2&nbsp;kV then enter parallel to two deflection plates 4&nbsp;cm long and 1&nbsp;cm apart. The voltage between the plates is 50&nbsp;V and the screen is 20&nbsp;cm from the end of the plates. How far does the bright spot move on the screen?`,
+      seDa: [`<i>U</i><sub>0</sub> = 2&nbsp;kV`, `${q("U")} = 50&nbsp;V`, `${q("l")} = 4&nbsp;cm`, `${q("d")} = 1&nbsp;cm`, `<i>l</i><sub>1</sub> = 20&nbsp;cm`], si: [`<i>U</i><sub>0</sub> = 2000&nbsp;V`, `${q("l")} = 0.04&nbsp;m`, `${q("d")} = 0.01&nbsp;m`, `<i>l</i><sub>1</sub> = 0.2&nbsp;m`],
+      pasi: [`From the acceleration: ${q("m")}${q("v0")}<sup>2</sup> = 2${q("e")}<i>U</i><sub>0</sub>. Between the plates ${q("a")} = ${fr(`${q("e")}${q("U")}`, `${q("m")}${q("d")}`)} and ${q("t")} = ${fr(`${q("l")}`, `${q("v0")}`)}.`, `<i>y</i><sub>1</sub> = ${fr(`${q("a")}${q("t")}<sup>2</sup>`, `2`)} = ${fr(`${q("U")}${q("l")}<sup>2</sup>`, `4${q("d")}<i>U</i><sub>0</sub>`)} = ${fr(`50 × 0.04<sup>2</sup>`, `4 × 0.01 × 2000`)}&nbsp;m = 10<sup>−3</sup>&nbsp;m`, `After the plates the electron moves in a straight line at an angle with tan α = ${fr(`2<i>y</i><sub>1</sub>`, `${q("l")}`)} = 0.05.`, `<i>y</i><sub>2</sub> = <i>l</i><sub>1</sub> · tan α = 0.2 × 0.05&nbsp;m = 0.01&nbsp;m`, `Displacement on the screen: <i>y</i><sub>1</sub> + <i>y</i><sub>2</sub> = 0.011&nbsp;m`], r: `11&nbsp;mm` },
+    { t: "exemplu", titlu: "Solved problem: the ink droplet", enunt: `In an industrial printer a droplet of mass 10<sup>−10</sup>&nbsp;kg and charge 2·10<sup>−13</sup>&nbsp;C enters at 20&nbsp;m/s between plates 2&nbsp;cm long, where the field strength is 10<sup>6</sup>&nbsp;V/m. How far is it deflected on leaving the plates? Can the force of gravity be neglected?`,
+      seDa: [`${q("m")} = 10<sup>−10</sup>&nbsp;kg`, `${q("q")} = 2·10<sup>−13</sup>&nbsp;C`, `${q("v0")} = 20&nbsp;m/s`, `${q("l")} = 2&nbsp;cm`, `${q("E")} = 10<sup>6</sup>&nbsp;V/m`], si: [`${q("l")} = 0.02&nbsp;m`],
+      pasi: [`${q("F")} = ${q("q")}${q("E")} = 2·10<sup>−13</sup> × 10<sup>6</sup>&nbsp;N = 2·10<sup>−7</sup>&nbsp;N`, `${q("a")} = ${fr(`${q("F")}`, `${q("m")}`)} = 2000&nbsp;m/s²; ${q("t")} = ${fr(`${q("l")}`, `${q("v0")}`)} = 10<sup>−3</sup>&nbsp;s`, `<i>y</i> = ${fr(`${q("a")}${q("t")}<sup>2</sup>`, `2`)} = ${fr(`2000 × 10<sup>−6</sup>`, `2`)}&nbsp;m = 10<sup>−3</sup>&nbsp;m`, `The force of gravity is ${q("m")}${q("g")} ≈ 10<sup>−9</sup>&nbsp;N, 200 times smaller than ${q("F")}, so it can be neglected.`], r: `<i>y</i> = 1&nbsp;mm` },
     { t: "ret", titlu: "Remember", h: `<p>In a uniform field the particle has a constant acceleration ${q("a")} = |${q("q")}|${q("E")}/${q("m")}. Along the lines it is accelerated or slowed down: ${q("v")}<sup>2</sup> = ${q("v0")}<sup>2</sup> + 2${q("q")}${q("U")}/${q("m")}. Perpendicular to the lines it is deflected along an arc of a parabola.</p>` },
     { t: "marimi", lista: ["a", "q", "E", "m", "v", "v0", "U"] },
     { t: "concepte", lista: ["acceleration of particles", "deflection of the beam", "cathode-ray tube"] }

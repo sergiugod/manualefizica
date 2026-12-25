@@ -196,7 +196,8 @@ function incheiere(zona, st, rezHtml, extra) {
 const FOTO = {
   fond41: "img/t41-fond.webp",
   masa41: "img/t41-masa.webp", sferaS: "img/s-sfera-suport.webp", sferaM: "img/s-sfera-metal.webp", placaS: "img/s-placa-sticla.webp", tubS: "img/s-tub-stins.webp", tubA: "img/s-tub-aprins.webp",
-  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", pamantS: "img/s-pamant.webp"
+  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", pamantS: "img/s-pamant.webp",
+  placaSus: "img/s-placa-sus.webp", placaJos: "img/s-placa-jos.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -1656,45 +1657,53 @@ S.sferaC = (el) => {
 
 /* ---------- 4.10 Particula încărcată în câmp electric omogen ---------- */
 S.particula = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: mișcarea particulei încărcate în câmp electric omogen");
-  indemn(box, "Alege particula și modul. Câmpul acționează asupra protonului în sensul lui E, iar asupra electronului în sens opus.");
-  const P = panza(box, 640, 300, "Particulă încărcată între armăturile unui condensator plan");
+  const box = cutie(el, "Simulare: mișcarea particulei încărcate în câmp electric omogen");
+  indemn(box, "Alege particula și modul, apoi schimbă tensiunea. Protonul este împins în sensul lui E, iar electronul în sens opus. Săgeata portocalie este forța, cea galbenă este viteza.");
+  const P = panza(box, 640, 320, "Particulă încărcată între armăturile unui condensator plan");
   const r = afisaj(box, [["a", "Accelerația a = qE/m"], ["v", "Viteza la ieșire"], ["y", "Rezultatul"]]);
   const ctl = controale(box, `<label>Particula <select data-k="p"><option value="e">electron</option><option value="p">proton</option></select></label><label>Modul <select data-k="m"><option value="a">accelerare din repaus</option><option value="d">deviere (intră paralel cu plăcile)</option></select></label>${rng("u", "U, V", 0, 200, 10, 100)}<button class="btn" data-k="s">Lansează</button>`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  let t = -1;
-  g("s").onclick = () => { t = 0; }; g("p").onchange = g("m").onchange = g("u").oninput = () => { t = -1; };
+  const g = (k) => ctl.querySelector(`[data-k="${k}"]`); g("m").value = "d";
+  const mic = r.y.previousElementSibling, et = (s) => { s = TR(s); s = s[0].toUpperCase() + s.slice(1); if (mic.textContent !== s) mic.textContent = s; };
+  let t = 0; g("s").onclick = g("p").onchange = g("m").onchange = () => { t = 0; };
   const D = 0.02, L = 0.05;                   // distanța dintre plăci 2 cm, lungimea plăcilor 5 cm
+  /* placă orizontală din fotografie; pe verticală este aceeași placă rotită */
+  const plac = (x, k, X, Y, w, h, rot) => { const im = foto(k); x.save(); x.translate(X, Y); if (rot) x.rotate(-Math.PI / 2); if (im) x.drawImage(im, 0, 0, w, h); else cutieR(x, 0, 0, w, h, 3, "#b8c2d0"); x.restore(); };
+  const semne = (x, s, f) => { for (let i = 0; i < 6; i++) { const [a, b] = f(i); textF(x, s > 0 ? "+" : "−", a, b + 6, s > 0 ? "#ff7a6b" : "#7db8ff", "center", "900 19px Inter, sans-serif"); } };
+  const lit = (x, s, a, b, c) => textF(x, s, a, b, c, "center", "italic 700 18px 'Times New Roman', serif");
   return bucla(P.c, (dt) => {
-    const el2 = g("p").value === "e", q = el2 ? -QE : QE, m = el2 ? ME : MP, U = +g("u").value, E = U / D, a = Math.abs(q) * E / m, mod = g("m").value, x = P.x;
-    ctl.querySelector('[data-v="u"]').textContent = U;
-    x.clearRect(0, 0, 640, 300);
-    if (mod === "a") {
+    const el2 = g("p").value === "e", q = el2 ? -QE : QE, m = el2 ? ME : MP, U = +g("u").value, E = U / D, a = Math.abs(q) * E / m, x = P.x, sg = el2 ? -1 : 1;
+    ctl.querySelector('[data-v="u"]').textContent = U; t += dt / 2.2; if (t > 1.45) t = 0;
+    const bg = foto("fond41"); if (bg) x.drawImage(bg, 0, 0, 640, 320); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 320); }
+    if (g("m").value === "a") {
       // plăcile verticale: stânga +, dreapta −; protonul pleacă de la +, electronul de la −
-      const XL = 140, XR = 500, sx = (XR - XL) / D;
-      placi(x, XL, 50, XR, 250, true, 8);
-      for (let j = 0; j < 4; j++) sageata(x, XL + 20, 80 + j * 46, XL + 60, 80 + j * 46, C.sky, 2);
-      const tf = Math.sqrt(2 * D / a), vf = Math.sqrt(2 * Math.abs(q) * U / m);
-      if (t >= 0) t += dt / 2.5;
-      const tau = Math.min(1, Math.max(0, t)), s = D * tau * tau, px = el2 ? XR - 12 - (s * sx - 24 * tau) : XL + 12 + (s * sx - 24 * tau);
-      if (U > 0) { sarcina(x, px, 150, el2 ? -1 : 1, 10); sageata(x, px, 150, px + (el2 ? -36 : 36), 150, C.acc, 3); }
-      r.a.textContent = sci(a) + " m/s²"; r.v.textContent = U ? sci(vf) + " m/s" : "0"; r.y.textContent = U ? TR("timpul de zbor") + ": " + sci(tf) + " s" : "—";
+      const XL = 140, XR = 500, YM = 160;
+      plac(x, "placaSus", XL - 26, 285, 250, 26, true); plac(x, "placaJos", XR, 285, 250, 26, true);
+      if (U > 0) { semne(x, 1, (i) => [XL - 42, 55 + i * 42]); semne(x, -1, (i) => [XR + 42, 55 + i * 42]);
+        for (let j = 0; j < 5; j++) { x.globalAlpha = .25 + .6 * U / 200; linieF(x, XL + 14, 70 + j * 45, XR - 16, 70 + j * 45, "#7ee0f5", 1.8); sageataF(x, 300, 70 + j * 45, 330, 70 + j * 45, "#7ee0f5", 1.8); x.globalAlpha = 1; } lit(x, "E", 470, 60, "#7ee0f5"); }
+      const A = el2 ? XR - 14 : XL + 14, w = (XR - XL - 28) * sg, tf = U ? Math.sqrt(2 * D / a) : 0, vf = Math.sqrt(2 * Math.abs(q) * U / m), tau = U ? Math.min(1, t) : 0;
+      for (let i = 0; i <= 8; i++) if (U && i / 8 <= tau) { x.globalAlpha = .4; bila41(x, A + w * i * i / 64, YM, 9, sg); x.globalAlpha = 1; }
+      const px = A + w * tau * tau; bila41(x, px, YM, 12, sg);
+      if (U) { sageataF(x, px, YM - 22, px + sg * (16 + 24 * U / 200), YM - 22, "#ff9a4d", 4); lit(x, "F", px, YM - 30, "#ff9a4d"); if (tau > .1) { sageataF(x, px, YM + 24, px + sg * 75 * tau * Math.sqrt(U / 200), YM + 24, "#ffd166", 4); lit(x, "v", px, YM + 46, "#ffd166"); } }
+      r.a.textContent = U ? sci(a) + " m/s²" : "0"; r.v.textContent = U ? sci(vf) + " m/s" : "0"; et("timpul de zbor"); r.y.textContent = U ? sci(tf) + " s" : "—";
     } else {
       // plăcile orizontale: sus +, jos −; E în jos; protonul deviază în jos, electronul în sus
-      const XL = 180, XR = 540, YT = 80, YB = 220, sx = (XR - XL) / L, sy = (YB - YT) / D, v0 = el2 ? 2e7 : 5e5;
-      placi(x, XL, YT, XR, YB, false, 9);
-      for (let i = 0; i < 6; i++) sageata(x, XL + 30 + i * 60, YT + 10, XL + 30 + i * 60, YB - 10, "rgba(126,224,245,.45)", 2);
-      sarcina(x, 50, 150, el2 ? -1 : 1, 9); linie(x, 60, 150, XL, 150, C.line, 1, true);
-      const tL = L / v0, sgn = el2 ? -1 : 1;                 // sgn = 1: deviere în jos, spre placa −
-      const yE = a * tL * tL / 2, lovit = yE > D / 2, tMax = lovit ? Math.sqrt(D / a) : tL;
-      x.strokeStyle = C.acc; x.lineWidth = 2.5; x.beginPath(); x.moveTo(60, 150);
-      for (let i = 0; i <= 60; i++) { const tt = tMax * i / 60, xx = XL + v0 * tt * sx, yy = 150 + sgn * a * tt * tt / 2 * sy; i ? x.lineTo(xx, yy) : x.lineTo(XL, 150); }
-      if (!lovit) { const vy = a * tL, k = vy / v0; x.lineTo(620, 150 + sgn * (yE * sy + k * (620 - XR) * sy / sx)); }
-      x.stroke();
-      if (t >= 0) { t += dt / 2; const tt = Math.min(t, 1) * tMax; disc(x, XL + v0 * tt * sx, 150 + sgn * a * tt * tt / 2 * sy, 6, el2 ? "#5aa8ff" : "#ff7a6b"); }
-      const vy = a * Math.min(tL, tMax);
-      r.a.textContent = sci(a) + " m/s²"; r.v.textContent = sci(Math.hypot(v0, vy)) + " m/s";
-      r.y.textContent = lovit ? TR("lovește placa") + (el2 ? " +" : " −") : TR("deviere la ieșire") + ": " + fmt(yE * 1000, 2) + " mm";
+      const XL = 170, XR = 470, YT = 78, YB = 242, YM = 160, XE = 590, sx = (XR - XL) / L, sy = (YB - YT) / D, v0 = el2 ? 2e7 : 5e5;
+      plac(x, "placaSus", XL, YT - 24, XR - XL, 24); plac(x, "placaJos", XL, YB, XR - XL, 24);
+      if (U > 0) { semne(x, 1, (i) => [XL + 25 + i * 50, YT - 38]); semne(x, -1, (i) => [XL + 25 + i * 50, YB + 40]);
+        for (let i = 0; i < 6; i++) { x.globalAlpha = .25 + .6 * U / 200; sageataF(x, XL + 25 + i * 50, YT + 8, XL + 25 + i * 50, YB - 6, "#7ee0f5", 1.8); x.globalAlpha = 1; } lit(x, "E", XR + 14, YB - 12, "#7ee0f5"); }
+      const tL = L / v0, yE = a * tL * tL / 2, lovit = yE > D / 2, tM = lovit ? Math.sqrt(D / a) : tL, kf = sg * a * tL / v0 * sy / sx;
+      const poz = (X) => { const tt = (X - XL) / sx / v0; return X <= XL ? YM : X <= XR ? YM + sg * a * tt * tt / 2 * sy : YM + sg * yE * sy + kf * (X - XR); };
+      const XF = lovit ? XL + v0 * tM * sx : XE, X0 = 48, px = X0 + (XF - X0) * Math.min(1, t), py = poz(px);
+      linieF(x, X0, YM, XE, YM, "rgba(255,255,255,.45)", 1.5, true);
+      const ec = x.createLinearGradient(XE, 0, XE + 14, 0); ec.addColorStop(0, "#d9efe0"); ec.addColorStop(1, "#6f8f80"); cutieR(x, XE, 28, 13, 264, 6, ec, "rgba(255,255,255,.5)"); textF(x, "ecran", XE + 4, 20, "#fff", "center", "700 12px Inter, sans-serif");
+      x.lineJoin = "round"; [["rgba(92,255,150,.25)", 9], ["#7dffb0", 2.6]].forEach(([c, w]) => { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); x.moveTo(X0, YM); for (let X = XL; X < XF; X += 5) x.lineTo(X, poz(X)); x.lineTo(XF, poz(XF)); x.stroke(); });
+      if (!lovit) { const yS = poz(XE); x.fillStyle = "rgba(92,255,150,.35)"; x.beginPath(); x.arc(XE + 2, yS, 13, 0, PI2); x.fill(); disc(x, XE + 2, yS, 5, "#c9ffdc"); }
+      if (px > XL && px < XR && U) { const h = 18 + 30 * U / 200; sageataF(x, px, py, px, py + sg * h, "#ff9a4d", 4); lit(x, "F", px - 14, py + sg * h * .7 + 5, "#ff9a4d"); }
+      if (px < XE - 40) { const pa = (poz(px + 1) - poz(px - 1)) / 2, n = Math.hypot(1, pa); sageataF(x, px, py, px + 46 / n, py + 46 * pa / n, "#ffd166", 4); lit(x, "v", px + 50 / n, py + 46 * pa / n - 10 * (sg > 0 ? 1 : -2.2), "#ffd166"); }
+      bila41(x, px, py, 11, sg);
+      const vy = a * tM;
+      r.a.textContent = U ? sci(a) + " m/s²" : "0"; r.v.textContent = sci(Math.hypot(v0, vy)) + " m/s";
+      et(lovit ? "lovește placa" : "deviere la ieșire"); r.y.textContent = lovit ? (el2 ? "+" : "−") : fmt(yE * 1000, 2) + " mm";
     }
   });
 };

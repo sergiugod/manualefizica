@@ -724,21 +724,25 @@ F["foto-ecran"] = () => { let g = ""; const A = [300, 490], B = [600, 610], D = 
   for (let i = 1; i < 12; i++) g += `M${mix(A, E, i / 12)} L${mix(B, D, i / 12)} `; for (let i = 1; i < 6; i++) g += `M${mix(A, B, i / 6)} L${mix(E, D, i / 6)} `;
   return peste("fec9", `<defs><clipPath id="deg9"><path d="M0 0 H1344 V756 H0 Z M470 200 L570 330 Q 640 408 700 408 Q 736 404 734 368 Q 700 310 620 215 L 560 130 Z" clip-rule="evenodd"/></clipPath></defs><g data-k="gr" clip-path="url(#deg9)"><path d="${g}" stroke="rgba(255,255,255,.55)" stroke-width="2.5" fill="none"/></g>`); };
 
-/* 4.10 Devierea electronului în câmpul condensatorului */
-F.deviere = () => {
-  const k = 60 / (360 * 360); let d = "M60 150 L200 150";
-  for (let x = 200; x <= 560; x += 10) d += ` L${x} ${(150 - k * (x - 200) * (x - 200)).toFixed(1)}`;
-  d += " L700 43";
-  let l = ""; for (let i = 0; i < 6; i++) l += lc("dv", 230 + i * 60, 72, 230 + i * 60, 228);
-  return `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Electronul intră paralel cu plăcile și este deviat spre placa pozitivă pe o traiectorie parabolică">${def("dv")}
-  <g data-k="placi">${placa(200, 54, 360, 10, 1)}${placa(200, 232, 360, 10, -1)}</g>
-  <g data-k="e" class="ghost">${l}</g><text class="tx it" x="574" y="200" style="fill:var(--c4)">E</text>
-  <g data-k="tr"><path class="drum" d="${d}"/></g>
-  <g data-k="v0"><circle cx="60" cy="150" r="9" fill="#2f6fd6"/>${fv("dv", "k", 72, 150, 140, 150)}<text class="tx it" x="96" y="138">${si("v", "0", "")}</text></g>
-  <g data-k="f"><circle cx="380" cy="${(150 - k * 180 * 180).toFixed(1)}" r="8" fill="#2f6fd6"/>${fv("dv", "r", 380, (150 - k * 180 * 180 - 10).toFixed(1), 380, (150 - k * 180 * 180 - 60).toFixed(1))}<text class="tx it" x="392" y="${(150 - k * 180 * 180 - 40).toFixed(1)}">F</text></g>
-  <g data-k="y"><line class="st2 dash" x1="560" y1="150" x2="680" y2="150"/><line class="st1" style="stroke-width:1.5" x1="572" y1="150" x2="572" y2="92"/><text class="tx it" x="582" y="128">y</text></g>
-  <g data-k="l"><line class="st1" style="stroke-width:1.5" x1="200" y1="264" x2="560" y2="264"/><text class="tx it" x="575" y="270">l</text></g></svg>`;
-};
+/* ===== Tema 4.10 ===== */
+F["foto-deviere"] = () => { const X0 = 340, X1 = 1000, Y = 376, k = 105 / ((X1 - X0) * (X1 - X0)), yf = (x) => Y - k * (x - X0) * (x - X0), xe = 1270, ye = yf(X1) - 210 / (X1 - X0) * (xe - X1); let d = `M70 ${Y} H${X0}`, l = "", pm = "";
+  for (let x = X0 + 20; x <= X1; x += 20) d += ` L${x} ${yf(x).toFixed(1)}`; d += ` L${xe} ${ye.toFixed(1)}`;
+  for (let i = 0; i < 6; i++) l += sgL(400 + i * 108, 226, 400 + i * 108, 520, "#7ee0f5", 4);
+  for (let i = 0; i < 7; i++) pm += semn46(385 + i * 95, 148, 1, 40) + semn46(385 + i * 95, 622, -1, 40);
+  const xf = 640, yq = yf(xf), xy = 1040;
+  return peste("fde10", `${DEF36}<g data-k="placi">${IMG("s-placa-sus", X0, 160, X1 - X0, 50)}${IMG("s-placa-jos", X0, 540, X1 - X0, 50)}${pm}</g><g data-k="e" opacity=".75">${l}</g>${etI(1015, 500, "E")}
+  <path d="M${X0} ${Y} H1290" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="12 10"/><g data-k="tr"><path d="${d}" fill="none" stroke="rgba(92,255,150,.3)" stroke-width="16"/><path d="${d}" fill="none" stroke="#7dffb0" stroke-width="5"/></g>
+  <g data-k="v0">${sgL(118, Y, 262, Y, "#ffd166", 7)}${Q41(92, Y, 22, -1)}${etI(200, Y - 22, "v" + jos8("0"))}</g>
+  <g data-k="f">${sgL(xf, yq, xf, yq - 105, "#ff9a4d", 8)}${Q41(xf, yq, 20, -1)}${etI(xf + 34, yq - 66, "F")}</g>
+  <g data-k="y">${sgL(xy, Y - 50, xy, yf(X1) - 6, "#ffd166", 4)}${sgL(xy, Y - 50, xy, Y, "#ffd166", 4)}${etI(xy + 30, Y - 40, "y")}</g>
+  <g data-k="l">${sgL(670, 690, X0 + 22, 690, "#ffd166", 4)}${sgL(670, 690, X1 - 22, 690, "#ffd166", 4)}${etI(670, 732, "l")}</g>`); };
+F["foto-tub"] = () => peste("ftu10", `<g data-k="fa"><path d="M446 384 L 1166 379" stroke="rgba(92,255,150,.28)" stroke-width="14"/><path d="M446 384 L 1166 379" stroke="#9dffc4" stroke-width="3.5"/><circle cx="1168" cy="379" r="13" fill="rgba(120,255,170,.75)"/></g><g data-k="pl"><path class="inel" d="M450 330 H 668 V 432 H 450 Z" style="stroke:#ffd166"/></g><g data-k="tun"><path class="inel" d="M276 322 H 446 V 440 H 276 Z" style="stroke:#ffd166"/></g>`);
+F["foto-bila"] = () => { let d = "M360 306", g = ""; for (let i = .5; i <= 6; i += .5) d += ` L${360 + 125 * i} ${(306 + 9.55 * i * i).toFixed(1)}`; for (let i = 1; i <= 6; i++) g += `M${360 + 125 * i} ${(306 + 9.55 * i * i - 30).toFixed(0)} V 180 `;
+  return peste("fbi10", `${DEF36}<path d="${d}" fill="none" stroke="#ffd166" stroke-width="4" stroke-dasharray="14 10"/><g data-k="oriz"><path d="M360 276 V180 ${g}" stroke="rgba(126,224,245,.6)" stroke-width="3" stroke-dasharray="8 8"/>${[0, 1, 2, 3, 4, 5].map((i) => sgL(366 + 125 * i, 196, 479 + 125 * i, 196, "#7ee0f5", 4)).join("")}</g><g data-k="g">${sgL(860, 480, 860, 590, "#ff9a4d", 7)}${etI(832, 560, "G")}</g>`); };
+F["foto-accel"] = () => peste("fac10", `${DEF36}<g data-k="sens">${sgL(330, 300, 620, 318, "#ffd166", 7)}</g>`);
+F["foto-micro"] = () => peste("fmi10", `${DEF36}<g data-k="col">${sgL(490, 120, 490, 470, "#d2500f", 7)}</g>`);
+F["foto-jet"] = () => peste("fje10", `${[0, 1, 2, 3, 4].map((i) => semn46(565 + i * 80, 218, 1, 36) + semn46(565 + i * 80, 564, -1, 36)).join("")}<path d="M560 381 H1320" stroke="rgba(255,255,255,.5)" stroke-width="3" stroke-dasharray="10 10"/>`);
+F["foto-oscil"] = () => peste("fos10", "");
 /* ===== Desenele capitolului V „Electrocinetica” =====
    Curentul (sensul convențional) este roșu, electronii și câmpul sunt albaștri. */
 const rz5 = (x, y, w = 60, h = 22) => `<rect x="${x}" y="${y - h / 2}" width="${w}" height="${h}" rx="2" class="fl-w" style="stroke:var(--s1);stroke-width:3"/>`;

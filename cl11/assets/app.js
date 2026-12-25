@@ -123,7 +123,7 @@ const chipMan = (p) => !p ? "" : M.manualUrl ? `<a class="chip k" href="${M.manu
 const primaTema = () => (toateTemele()[0] || { id: "" });
 /* Fotografiile temelor: pe cartonașe, pe casetele capitolelor și în antetul temei. Tema fără fotografie păstrează schița animată */
 const ILU = {
-  "4-1": { s: "img/u-4-1.webp" }, "4-2": { s: "img/u-4-2.webp" }, "4-3": { s: "img/u-4-3.webp" }, "4-4": { s: "img/u-4-4.webp" }, "4-5": { s: "img/u-4-5.webp" }, "4-6": { s: "img/u-4-6.webp" }, "4-7": { s: "img/u-4-7.webp" }, "4-8": { s: "img/u-4-8.webp" }, "4-9": { s: "img/u-4-9.webp" }
+  "4-1": { s: "img/u-4-1.webp" }, "4-2": { s: "img/u-4-2.webp" }, "4-3": { s: "img/u-4-3.webp" }, "4-4": { s: "img/u-4-4.webp" }, "4-5": { s: "img/u-4-5.webp" }, "4-6": { s: "img/u-4-6.webp" }, "4-7": { s: "img/u-4-7.webp" }, "4-8": { s: "img/u-4-8.webp" }, "4-9": { s: "img/u-4-9.webp" }, "4-10": { s: "img/u-4-10.webp" }
 };
 const HERO = "img/hero-cl11.webp";          // fotografia de pe prima pagină
 const ILU_CAP = { c4: "4-1" };

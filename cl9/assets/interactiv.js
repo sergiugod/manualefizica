@@ -748,13 +748,32 @@ F["foto-turbine"] = () => peste("ftb", `<g data-k="tur"><path class="inel" d="M3
 F["foto-centrala"] = () => peste("fce", `<g data-k="rea"><path class="inel" d="M408 440 V 360 Q 454 316 502 360 V 430 Z M540 480 V 382 Q 594 332 648 382 V 470 Z" style="stroke:#ffd166"/></g><g data-k="turn"><path class="inel" d="M866 264 H 1010 Q 996 400 1050 552 H 816 Q 876 400 866 264 Z M1036 246 H 1158 Q 1146 360 1180 480 H 1060 Z" style="stroke:#fff"/></g><g data-k="sala"><path class="inel" d="M640 384 L 700 364 L 790 374 V 432 L 700 440 L 648 430 Z" style="stroke:#7ee787"/></g>`);
 
 /* 3.9 Fuziunea deuteriului cu tritiul */
-F.fuziune = () => `<svg viewBox="0 0 720 260" class="ilus" role="img" aria-label="Deuteriul și tritiul se unesc într-un nucleu de heliu și un neutron">${def("fz")}
-  <g data-k="d">${ghem(72, 91, [[-10, 0, "p"], [10, 0, "n"]])}<text class="tx sm" x="72" y="62" text-anchor="middle">deuteriu</text></g>
-  <g data-k="t">${ghem(72, 182, [[-12, -6, "p"], [10, -8, "n"], [0, 12, "n"]])}<text class="tx sm" x="72" y="228" text-anchor="middle">tritiu</text></g>
-  <g data-k="ap">${fv("fz", "k", 100, 100, 270, 128)}${fv("fz", "k", 100, 176, 270, 142)}<path d="M302 106 l8 20 l20 -6 l-14 16 l16 12 l-22 0 l-4 20 l-8 -18 l-20 6 l12 -16 l-14 -12 l20 0 z" fill="#f59e0b"/></g>
-  <g data-k="he">${fv("fz", "k", 330, 124, 520, 90)}${ghem(562, 83, [[-11, -11, "p"], [11, -11, "n"], [-11, 11, "n"], [11, 11, "p"]])}<text class="tx sm" x="562" y="128" text-anchor="middle">heliu</text></g>
-  <g data-k="n">${fv("fz", "k", 330, 146, 568, 194)}${bila(590, 198, 11, NEUC)}<text class="tx sm" x="590" y="232" text-anchor="middle">neutron</text></g>
-  <text class="tx sm" x="300" y="210" text-anchor="middle">energie</text></svg>`;
+/* ===== Tema 3.9 ===== */
+F["foto-fuziune"] = () => peste("ffz", `${DEF36}<defs><radialGradient id="g39f"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd166" stop-opacity=".7"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient></defs>
+  <g data-k="d">${N36(190, 210, 34)}${P36(140, 210, 34)}${nucT(150, 330, 2, 1, "H", 60)}${et(210, 324, LB("deuteriu", "дейтерий", "deuterium"), "start")}</g>
+  <g data-k="t">${N36(166, 492, 34)}${N36(192, 536, 34)}${P36(140, 536, 34)}${nucT(150, 660, 3, 1, "H", 60)}${et(210, 654, LB("tritiu", "тритий", "tritium"), "start")}</g>
+  ${sgL(250, 196, 440, 270, "#fff", 6)}${sgL(250, 508, 430, 430, "#fff", 6)}
+  <g data-k="ap"><circle cx="600" cy="374" r="170" fill="url(#g39f)"/>${N36(604, 340, 32)}${P36(560, 350, 32)}${N36(634, 380, 32)}${N36(570, 404, 32)}${P36(612, 412, 32)}</g>
+  ${et(600, 580, LB("energie", "энергия", "energy"))}
+  ${sgL(760, 330, 930, 250, "#ffb020", 6)}
+  <g data-k="he">${P36(1010, 190, 34)}${N36(1060, 190, 34)}${N36(1010, 240, 34)}${P36(1060, 240, 34)}${nucT(1130, 220, 4, 2, "He", 60)}${et(1036, 330, LB("heliu", "гелий", "helium"))}</g>
+  ${sgL(760, 420, 1040, 540, "#8fd3ff", 6)}<g data-k="n">${N36(1090, 562, 34)}${nucT(1170, 580, 1, 0, "n", 60)}${et(1100, 654, LB("neutron", "нейтрон", "neutron"))}</g>`);
+F["foto-soare"] = () => peste("fso", `<g data-k="act"><ellipse class="inel" cx="690" cy="306" rx="82" ry="58" style="stroke:#fff"/><ellipse class="inel" cx="755" cy="488" rx="92" ry="54" style="stroke:#fff"/></g><g data-k="pro"><path class="inel" d="M888 270 Q 930 130 1010 138 Q 1084 160 1070 240 Q 1040 300 960 322 Z" style="stroke:#7ee0f5"/></g><g data-k="sup"><circle class="inel" cx="672" cy="378" r="304" style="stroke:#ffd166"/></g>`);
+F["foto-interior"] = () => { const cx = 672, cy = 378, R = 304, a0 = -.5, a1 = 1.9, p = (r, a) => `${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`;
+  const ban = (r0, r1, f) => `<path d="M${p(r1, a0)} A${r1} ${r1} 0 0 1 ${p(r1, a1)} L${p(r0, a1)} A${r0} ${r0} 0 0 0 ${p(r0, a0)} Z" fill="${f}"/>`;
+  const cel = Array.from({ length: 9 }, (_, i) => { const a = a0 + .15 + i * .2625, s = i % 2 ? 1 : -1, w = .105, x = (r, d) => p(r, a + s * d); return `<path d="M${x(222, -w)} L${x(284, -w)} Q${x(300, 0)} ${x(284, w)} L${x(232, w)}" fill="none" stroke="#fff1c9" stroke-width="4" opacity=".85" marker-end="url(#fin)"/>`; }).join("");
+  const raz = Array.from({ length: 8 }, (_, i) => { const a = a0 + .16 + i * .297; return linF(undaL([[cx + 92 * Math.cos(a), cy + 92 * Math.sin(a)], [cx + 200 * Math.cos(a), cy + 200 * Math.sin(a)]], 5, 27), "#fff7d0", 3); }).join("");
+  return peste("fin", `<defs><radialGradient id="g39c" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="80"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff6c2"/><stop offset="1" stop-color="#ffd84d"/></radialGradient><radialGradient id="g39r" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="213"><stop offset=".35" stop-color="#ffcf3f"/><stop offset="1" stop-color="#f58a1f"/></radialGradient><radialGradient id="g39k" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="304"><stop offset=".7" stop-color="#d9541a"/><stop offset="1" stop-color="#8f2408"/></radialGradient></defs>
+  <path d="M${cx} ${cy} L${p(R, a0)} A${R} ${R} 0 0 1 ${p(R, a1)} Z" fill="#3a0d03"/>
+  <g data-k="conv">${ban(213, R - 5, "url(#g39k)")}${cel}</g><g data-k="rad">${ban(76, 213, "url(#g39r)")}${raz}</g><g data-k="nuc"><circle cx="${cx}" cy="${cy}" r="80" fill="url(#g39c)" stroke="#fff" stroke-width="2"/></g>
+  <path d="M${p(R, a0)} L${p(78, a0)} M${p(78, a1)} L${p(R, a1)}" stroke="#ffe9b0" stroke-width="3" opacity=".8"/>
+  ${et(1000, 590, LB("15 milioane °C", "15 миллионов °C", "15 million °C"), "start")}${et(1000, 640, LB("în centru", "в центре", "at the centre"), "start")}<path d="M990 578 L 730 412" stroke="#fff" stroke-width="3"/>
+  ${et(330, 610, "6000 °C", "end")}${et(330, 660, LB("la suprafață", "на поверхности", "at the surface"), "end")}<path d="M344 604 L 440 550" stroke="#fff" stroke-width="3"/>`); };
+F["foto-glob"] = () => peste("fgl", `<g data-k="el"><circle class="inel" cx="672" cy="328" r="60" style="stroke:#ffd166"/></g><g data-k="st"><circle class="inel" cx="672" cy="298" r="246" style="stroke:#fff"/></g>`);
+F["foto-aurora"] = () => peste("fau", `<g data-k="ver"><path class="inel" d="M10 60 L 210 120 L 460 220 L 600 260 L 610 330 L 500 370 L 380 320 L 180 210 L 10 130 Z" style="stroke:#7ee787"/></g><g data-k="vio"><path class="inel" d="M330 40 L 470 60 L 580 250 L 500 230 L 370 160 Z" style="stroke:#e08cff"/></g>`);
+F["foto-ocean"] = () => peste("foc", `<g data-k="apa"><path class="inel" d="M532 296 Q 672 266 814 296 L 808 590 Q 672 664 540 590 Z" style="stroke:#1d5fd0"/></g>`);
+F["foto-tokamak"] = () => peste("fto", `<g data-k="pl"><path class="inel" d="M440 200 Q 300 260 326 400 Q 350 520 440 560 Z M906 190 Q 1040 260 1020 400 Q 990 520 906 550 Z" style="stroke:#fff"/></g><g data-k="col"><path class="inel" d="M452 200 Q 672 150 890 200 V 520 Q 672 580 452 520 Z" style="stroke:#7ee0f5"/></g><g data-k="div"><path class="inel" d="M290 610 Q 340 540 420 552 L 390 610 Q 480 700 672 706 Q 860 700 954 610 L 920 552 Q 1010 540 1058 620 Q 1010 750 672 752 Q 330 750 290 610 Z" style="stroke:#ffd166"/></g>`);
+F["foto-nebuloasa"] = () => peste("fne", `<g data-k="st"><circle class="inel" cx="790" cy="330" r="62" style="stroke:#fff"/><circle class="inel" cx="484" cy="470" r="52" style="stroke:#fff"/></g><g data-k="pr"><path class="inel" d="M680 430 L 780 430 L 770 600 L 700 640 Z" style="stroke:#ffd166"/></g>`);
 
 /* 3.10 Puterea de pătrundere a radiațiilor */
 F.protectie = () => `<svg viewBox="0 0 720 240" class="ilus" role="img" aria-label="Hârtia oprește radiația α, aluminiul oprește radiația β, plumbul gros slăbește radiația γ">${def("pr")}

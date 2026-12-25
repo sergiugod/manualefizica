@@ -872,27 +872,75 @@ T["3-9"] = {
   intro: "The Sun has been shining for billions of years. Where does it get so much energy? The answer lies in the lightest nuclei: when they join, a huge amount of energy is released. You will learn what thermonuclear reactions are, why they need temperatures of millions of degrees and what hopes people place in them.",
   invata: [
     { t: "def", titlu: "The thermonuclear reaction (fusion)", h: `<p>A <b>thermonuclear reaction</b> (fusion) is the joining of light nuclei into a heavier nucleus, along with the release of a large amount of energy.</p><p>Example: deuterium and tritium form helium and a neutron:</p><p style="text-align:center">${nu(2, 1, "H")} + ${nu(3, 1, "H")} → ${ALFA} + ${NEU}</p>` },
-    { t: "fig", id: "fuziune", cap: "Fusion of deuterium and tritium: a helium nucleus and a neutron are formed.",
+    { t: "fig", id: "foto-fuziune", foto: "img/t29-fond.webp", alt: "A deuterium nucleus and a tritium nucleus collide; a helium nucleus and a neutron leave the place of the collision", cap: "Fusion of deuterium and tritium (diagram): a helium nucleus and a neutron are formed. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 10, y: 35, t: "Deuterium", d: "One proton and one neutron.", k: ["d"] },
-        { x: 10, y: 70, t: "Tritium", d: "One proton and two neutrons.", k: ["t"] },
-        { x: 43.9, y: 50, t: "The nuclei come together", d: "The nuclei repel each other electrostatically. To come close enough for the nuclear forces to act, they must have very high speeds, which means the temperature must be tens of millions of degrees.", k: ["ap"] },
-        { x: 78, y: 32, t: "Helium nucleus", d: "2 protons and 2 neutrons, very stable.", k: ["he"] },
-        { x: 82, y: 76, t: "The neutron", d: "It flies off with high energy and carries away most of the energy released.", k: ["n"] }
+        { x: 12.4, y: 17.2, t: "Deuterium", d: "One proton and one neutron.", k: ["d"] },
+        { x: 12.4, y: 55.6, t: "Tritium", d: "One proton and two neutrons.", k: ["t"] },
+        { x: 44.6, y: 31.7, t: "The nuclei come together", d: "The nuclei repel each other electrostatically. To come close enough for the nuclear forces to act, they must have very high speeds, which means the temperature must be tens of millions of degrees.", k: ["ap"] },
+        { x: 77.1, y: 15.3, t: "Helium nucleus", d: "2 protons and 2 neutrons, very stable.", k: ["he"] },
+        { x: 81.1, y: 64.8, t: "The neutron", d: "It flies off with high energy and carries away most of the energy released.", k: ["n"] }
       ] },
     { t: "sim", nume: "fuziune" },
     { t: "p", h: "The nuclei repel each other electrostatically. To join, they must come very close, and for that they must collide at huge speeds. Nuclei have such speeds at temperatures of <b>tens of millions of degrees</b>, which is why the reactions are called thermonuclear. At such temperatures atoms lose all their electrons, and matter becomes <b>plasma</b>: a mixture of nuclei and free electrons." },
+    { t: "fig", id: "foto-glob", foto: "img/t39-glob.webp", alt: "A glass globe with violet glowing threads starting from the ball in the centre", cap: "The plasma globe: the glowing threads are plasma. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 50.0, y: 43.4, t: "The central electrode", d: "A high voltage is applied to it, which pulls electrons out of the gas atoms.", k: ["el"] },
+        { x: 61.0, y: 28.4, t: "The plasma threads", d: "Here the gas is ionised: it contains ions and free electrons, so it conducts current and glows.", k: ["fil"] },
+        { x: 74.4, y: 19.8, t: "The glass globe", d: "It contains noble gases at low pressure. Around the threads the gas stays cool. There is no fusion here: the temperature of the nuclei is far too low.", k: ["st"] }
+      ] },
+    { t: "fig", id: "foto-aurora", foto: "img/t39-aurora.webp", alt: "Green and violet bands of light in a starry sky above snowy mountains and a lake", cap: "The northern lights: plasma in the Earth's atmosphere (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 18.6, y: 23.8, t: "The green light", d: "It is given off by oxygen atoms hit by fast electrons, at a height of about 100–200&nbsp;km.", k: ["ver"] },
+        { x: 34.2, y: 17.2, t: "The violet light", d: "It is given off by nitrogen. Fast particles pull electrons out of the air molecules and partly turn the air into plasma.", k: ["vio"] },
+        { x: 64.0, y: 7.9, t: "The stars", d: "They are huge balls of plasma. Most of the visible matter in the Universe is plasma.", k: ["ste"] }
+      ] },
     { t: "ret", titlu: "Fusion and fission", h: "<p>In fusion the energy released per nucleon is about <b>4 times larger</b> than in the fission of uranium.</p><p>The fuel for fusion, deuterium, is plentiful in ocean water, and the product of the reaction, helium, is not radioactive.</p>" },
+    { t: "fig", id: "foto-ocean", foto: "img/t39-ocean.webp", alt: "A laboratory beaker of sea water on a rock at sunrise", cap: "Sea water contains deuterium, a fuel for fusion (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 50.0, y: 56.9, t: "The water in the beaker", d: "About one in 6500 hydrogen atoms is deuterium. One litre of water contains about 0.03&nbsp;g of deuterium.", k: ["apa"] },
+        { x: 14.9, y: 35.7, t: "The sea", d: "The deuterium in ocean water would be enough for millions of years.", k: ["mar"] },
+        { x: 14.9, y: 80.7, t: "The rock", d: "Rocks contain lithium. Neutrons turn it into tritium, which is almost absent in nature.", k: ["sta"] }
+      ] },
     { t: "stop", q: "Why does fusion need such high temperatures?",
       opt: ["So that the nuclei melt", "So that the nuclei are fast enough to overcome the electrostatic repulsion", "So that electrons are formed", "To slow the neutrons down"], c: 1,
       ex: "Only very fast nuclei come close enough for the nuclear forces to act.",
       indiciu: "The nuclei have charges of the same sign." },
     { t: "def", titlu: "The energy of the Sun and the stars", h: "<p>The Sun is made mostly of hydrogen (about 70%). Its surface temperature is about 6000&nbsp;°C, and at the centre it is about 15 million degrees. There, in thermonuclear reactions, hydrogen turns into helium.</p><p>The energy released at the centre of the Sun reaches the surface and is given off as light and heat. Almost all the energy on Earth comes from it.</p>" },
+    { t: "fig", id: "foto-soare", foto: "img/t39-soare.webp", alt: "The orange disc of the Sun with bright regions and a large arc of plasma at its edge", cap: "The Sun as seen through special instruments (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 41.7, y: 74.1, t: "The surface", d: "It is at about 6000&nbsp;°C. Light leaves from here and reaches the Earth in 8 minutes and 20 seconds.", k: ["sup"] },
+        { x: 51.3, y: 31.1, t: "The active regions", d: "Places with a very strong magnetic field. Sunspots and solar flares appear here.", k: ["act"] },
+        { x: 77.4, y: 14.6, t: "The prominence", d: "An arc of plasma held by the magnetic field. It can be several times larger than the Earth.", k: ["pro"] },
+        { x: 24.6, y: 28.4, t: "The corona", d: "The outer, very thin layer. It is visible to the naked eye only during a total eclipse. Never look directly at the Sun!", k: ["cor"] }
+      ] },
+    { t: "fig", id: "foto-interior", foto: "img/t39-soare.webp", alt: "The Sun with a part cut out: a bright white core in the centre, around it the yellow radiative zone and the reddish convective zone", cap: "A section through the Sun: where the energy is produced. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 50.0, y: 50.0, t: "The core", d: "Only here, at about 15 million degrees and a huge pressure, does hydrogen turn into helium.", k: ["nuc"] },
+        { x: 58.8, y: 66.1, t: "The radiative zone", d: "Energy passes through it as radiation, absorbed and emitted countless times. The way out takes tens of thousands of years.", k: ["rad"] },
+        { x: 69.6, y: 55.6, t: "The convective zone", d: "Hot plasma rises, cools and sinks, like water boiling in a pot.", k: ["conv"] },
+        { x: 38.7, y: 30.4, t: "The surface", d: "From here the energy leaves for space as light and heat.", k: ["sup"] }
+      ] },
+    { t: "ist", img: "img/savant-eddington.webp", sursa: "Photograph: Library of Congress", titlu: "Arthur Eddington (1882–1944)", h: "English astronomer and physicist. In 1920 he suggested that the Sun gets its energy from hydrogen nuclei joining into helium, long before people obtained such a reaction in the laboratory. He studied the inner structure of stars." },
+    { t: "ist", img: "img/savant-bethe.webp", sursa: "Photograph: Los Alamos National Laboratory", titlu: "Hans Bethe (1906–2005)", h: "German physicist who settled in the USA. In 1938–1939 he explained which nuclear reactions turn hydrogen into helium inside stars. He received the Nobel Prize in Physics for this in 1967." },
+    { t: "fig", id: "foto-nebuloasa", foto: "img/t39-nebuloasa.webp", alt: "Pink and blue gas clouds among stars, with a few very bright blue stars", cap: "A nebula where stars are born (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 14.9, y: 43.7, t: "The pink cloud", d: "It is ionised hydrogen, which glows because of the hot stars nearby.", k: ["hid"] },
+        { x: 64.7, y: 34.4, t: "The young stars", d: "A gas cloud is pulled together by gravity and heats up. When its centre reaches about 10 million degrees, fusion begins and the star lights up.", k: ["st"] },
+        { x: 54.3, y: 68.8, t: "The dark cloud", d: "It is made of cold gas and dust. New stars are born in such places.", k: ["pr"] },
+        { x: 74.4, y: 25.1, t: "The blue cloud", d: "Dust scatters the light of the stars. Blue light is scattered best.", k: ["alb"] }
+      ] },
     { t: "p", h: "On Earth people have been trying for decades to achieve <b>controlled fusion</b>. The hot plasma cannot touch the walls of any container, so it is held inside strong magnetic fields, in machines called tokamaks. Experimental machines have already produced fusion reactions, but a fusion power station that feeds current into the grid does not exist yet." },
+    { t: "fig", id: "foto-tokamak", foto: "img/t39-tokamak.webp", alt: "A ring-shaped chamber lined with metal tiles; pink plasma glows around the central column", cap: "Inside a tokamak (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 26.4, y: 43.7, t: "The plasma", d: "Only its cooler edge can be seen. The middle, at over 100 million degrees, gives off X-rays, which the eye cannot see.", k: ["pl"] },
+        { x: 50.0, y: 48.9, t: "The central column", d: "It hides a coil. Its changing magnetic field creates an electric current in the plasma and heats it.", k: ["col"] },
+        { x: 88.5, y: 47.6, t: "The walls", d: "The coils behind them create the magnetic field that keeps the plasma away from the tiles.", k: ["per"] },
+        { x: 50.0, y: 86.0, t: "The lower part", d: "The helium formed and the impurities are removed from the chamber here.", k: ["div"] }
+      ] },
     { t: "exemplu", enunt: `Identify the particle X in the reaction ${nu(2, 1, "H")} + ${nu(2, 1, "H")} → ${nu(3, 2, "He")} + X.`,
       seDa: ["fusion reaction"], si: ["quantities without units"],
       pasi: ["mass number: 2 + 2 = 3 + A &nbsp;⇒&nbsp; A = 1", "charge number: 1 + 1 = 2 + Z &nbsp;⇒&nbsp; Z = 0", "The particle with A = 1 and Z = 0 is the neutron."], r: `X is the neutron ${NEU}` },
-    { t: "ext", titlu: "For the curious", h: "The largest experimental fusion machine, ITER, is being built in France by 35 countries. Its aim is to show that fusion can produce ten times more energy than it uses to heat the plasma." },
+    { t: "ext", titlu: "For the curious", h: "The largest experimental fusion machine, ITER, is being built in France by 33 countries. Its aim is to show that fusion can produce ten times more energy than it uses to heat the plasma." },
     { t: "marimi", lista: ["A", "Z"] },
     { t: "concepte", lista: ["thermonuclear reaction", "fusion", "deuterium", "tritium", "plasma", "controlled fusion", "energy of the Sun"] }
   ],

@@ -872,27 +872,75 @@ T["3-9"] = {
   intro: "Soarele strălucește de miliarde de ani. De unde ia atâta energie? Răspunsul este în nucleele cele mai ușoare: când ele se unesc, se eliberează o energie uriașă. Afli ce sunt reacțiile termonucleare, de ce au nevoie de temperaturi de milioane de grade și ce speranțe leagă oamenii de ele.",
   invata: [
     { t: "def", titlu: "Reacția termonucleară (fuziunea)", h: `<p><b>Reacția termonucleară</b> (fuziunea) este unirea unor nuclee ușoare într-un nucleu mai greu, însoțită de eliberarea unei energii mari.</p><p>Exemplu: deuteriul și tritiul formează heliu și un neutron:</p><p style="text-align:center">${nu(2, 1, "H")} + ${nu(3, 1, "H")} → ${ALFA} + ${NEU}</p>` },
-    { t: "fig", id: "fuziune", cap: "Fuziunea deuteriului cu tritiul: se formează un nucleu de heliu și un neutron.",
+    { t: "fig", id: "foto-fuziune", foto: "img/t29-fond.webp", alt: "Un nucleu de deuteriu și unul de tritiu se ciocnesc; din locul ciocnirii pleacă un nucleu de heliu și un neutron", cap: "Fuziunea deuteriului cu tritiul (schemă): se formează un nucleu de heliu și un neutron. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 10, y: 35, t: "Deuteriul", d: "Un proton și un neutron.", k: ["d"] },
-        { x: 10, y: 70, t: "Tritiul", d: "Un proton și doi neutroni.", k: ["t"] },
-        { x: 43.9, y: 50, t: "Apropierea nucleelor", d: "Nucleele se resping electrostatic. Ca să se apropie până la distanța la care acționează forțele nucleare, ele trebuie să aibă viteze foarte mari, adică temperatura trebuie să fie de zeci de milioane de grade.", k: ["ap"] },
-        { x: 78, y: 32, t: "Nucleul de heliu", d: "2 protoni și 2 neutroni, foarte stabil.", k: ["he"] },
-        { x: 82, y: 76, t: "Neutronul", d: "Zboară cu energie mare și duce cea mai mare parte din energia eliberată.", k: ["n"] }
+        { x: 12.4, y: 17.2, t: "Deuteriul", d: "Un proton și un neutron.", k: ["d"] },
+        { x: 12.4, y: 55.6, t: "Tritiul", d: "Un proton și doi neutroni.", k: ["t"] },
+        { x: 44.6, y: 31.7, t: "Apropierea nucleelor", d: "Nucleele se resping electrostatic. Ca să se apropie până la distanța la care acționează forțele nucleare, ele trebuie să aibă viteze foarte mari, adică temperatura trebuie să fie de zeci de milioane de grade.", k: ["ap"] },
+        { x: 77.1, y: 15.3, t: "Nucleul de heliu", d: "2 protoni și 2 neutroni, foarte stabil.", k: ["he"] },
+        { x: 81.1, y: 64.8, t: "Neutronul", d: "Zboară cu energie mare și duce cea mai mare parte din energia eliberată.", k: ["n"] }
       ] },
     { t: "sim", nume: "fuziune" },
     { t: "p", h: "Nucleele se resping electrostatic. Ca să se unească, ele trebuie să se apropie foarte mult, iar pentru aceasta trebuie să se ciocnească cu viteze uriașe. Asemenea viteze au nucleele la temperaturi de <b>zeci de milioane de grade</b>, de aceea reacțiile se numesc termonucleare. La astfel de temperaturi atomii pierd toți electronii, iar substanța devine <b>plasmă</b>: un amestec de nuclee și electroni liberi." },
+    { t: "fig", id: "foto-glob", foto: "img/t39-glob.webp", alt: "Un glob de sticlă cu fire luminoase violete care pornesc din bila din centru", cap: "Globul cu plasmă: firele luminoase sunt plasmă. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 50.0, y: 43.4, t: "Electrodul din centru", d: "I se aplică o tensiune înaltă, care smulge electroni din atomii gazului.", k: ["el"] },
+        { x: 61.0, y: 28.4, t: "Firele de plasmă", d: "Aici gazul este ionizat: conține ioni și electroni liberi, de aceea conduce curentul și luminează.", k: ["fil"] },
+        { x: 74.4, y: 19.8, t: "Globul de sticlă", d: "Conține gaze nobile la presiune mică. În jurul firelor gazul rămâne rece. Aici nu are loc fuziunea: temperatura nucleelor este mult prea mică.", k: ["st"] }
+      ] },
+    { t: "fig", id: "foto-aurora", foto: "img/t39-aurora.webp", alt: "Fâșii verzi și violete de lumină pe cerul înstelat, deasupra unor munți cu zăpadă și a unui lac", cap: "Aurora boreală: plasmă în atmosfera Pământului (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 18.6, y: 23.8, t: "Lumina verde", d: "O emit atomii de oxigen loviți de electroni rapizi, la circa 100–200&nbsp;km înălțime.", k: ["ver"] },
+        { x: 34.2, y: 17.2, t: "Lumina violetă", d: "O emite azotul. Particulele rapide smulg electroni din moleculele aerului și îl transformă parțial în plasmă.", k: ["vio"] },
+        { x: 64.0, y: 7.9, t: "Stelele", d: "Sunt sfere uriașe de plasmă. Cea mai mare parte din substanța vizibilă a Universului este plasmă.", k: ["ste"] }
+      ] },
     { t: "ret", titlu: "Fuziunea și fisiunea", h: "<p>La fuziune energia eliberată ce revine unui nucleon este de circa <b>4 ori mai mare</b> decât la fisiunea uraniului.</p><p>Combustibilul fuziunii, deuteriul, se găsește din abundență în apa oceanelor, iar produsul reacției, heliul, nu este radioactiv.</p>" },
+    { t: "fig", id: "foto-ocean", foto: "img/t39-ocean.webp", alt: "Un pahar de laborator cu apă de mare pe o stâncă, la răsăritul Soarelui", cap: "Apa mării conține deuteriu, combustibil pentru fuziune (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 50.0, y: 56.9, t: "Apa din pahar", d: "Din circa 6500 de atomi de hidrogen, unul este deuteriu. Un litru de apă conține aproximativ 0,03&nbsp;g de deuteriu.", k: ["apa"] },
+        { x: 14.9, y: 35.7, t: "Marea", d: "Deuteriul din apa oceanelor ar ajunge pentru milioane de ani.", k: ["mar"] },
+        { x: 14.9, y: 80.7, t: "Stânca", d: "În roci se găsește litiu. Din el, sub acțiunea neutronilor, se obține tritiul, care în natură aproape că lipsește.", k: ["sta"] }
+      ] },
     { t: "stop", q: "De ce fuziunea are nevoie de temperaturi atât de mari?",
       opt: ["Ca să se topească nucleele", "Ca nucleele să aibă viteze destul de mari pentru a învinge respingerea electrostatică", "Ca să se formeze electroni", "Ca să se încetinească neutronii"], c: 1,
       ex: "Doar nucleele foarte rapide se apropie până la distanța la care acționează forțele nucleare.",
       indiciu: "Nucleele au sarcini de același semn." },
     { t: "def", titlu: "Energia Soarelui și a stelelor", h: "<p>Soarele este format în cea mai mare parte din hidrogen (circa 70%). La suprafață temperatura lui este de circa 6000&nbsp;°C, iar în centru de circa 15 milioane de grade. Acolo, prin reacții termonucleare, hidrogenul se transformă în heliu.</p><p>Energia eliberată în centrul Soarelui ajunge la suprafață și este emisă ca lumină și căldură. Din ea provine aproape toată energia de pe Pământ.</p>" },
+    { t: "fig", id: "foto-soare", foto: "img/t39-soare.webp", alt: "Discul portocaliu al Soarelui cu regiuni strălucitoare și un arc mare de plasmă la margine", cap: "Soarele, așa cum se vede prin instrumente speciale (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 41.7, y: 74.1, t: "Suprafața", d: "Are circa 6000&nbsp;°C. De aici pornește lumina, care ajunge la Pământ în 8 minute și 20 de secunde.", k: ["sup"] },
+        { x: 51.3, y: 31.1, t: "Regiunile active", d: "Locuri cu câmp magnetic foarte puternic. Aici apar petele și erupțiile solare.", k: ["act"] },
+        { x: 77.4, y: 14.6, t: "Protuberanța", d: "Un arc de plasmă ținut de câmpul magnetic. Poate fi de câteva ori mai mare decât Pământul.", k: ["pro"] },
+        { x: 24.6, y: 28.4, t: "Coroana", d: "Stratul exterior, foarte rarefiat. Cu ochiul liber se vede doar în timpul unei eclipse totale. Nu privi niciodată direct Soarele!", k: ["cor"] }
+      ] },
+    { t: "fig", id: "foto-interior", foto: "img/t39-soare.webp", alt: "Soarele cu o parte decupată: în centru nucleul alb strălucitor, în jur zona radiativă galbenă și zona convectivă roșiatică", cap: "Soarele în secțiune: unde se produce energia. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 50.0, y: 50.0, t: "Nucleul", d: "Numai aici, la circa 15 milioane de grade și la presiune uriașă, hidrogenul se transformă în heliu.", k: ["nuc"] },
+        { x: 58.8, y: 66.1, t: "Zona radiativă", d: "Energia trece prin ea ca radiație, absorbită și emisă de nenumărate ori. Drumul spre exterior durează zeci de mii de ani.", k: ["rad"] },
+        { x: 69.6, y: 55.6, t: "Zona convectivă", d: "Plasma fierbinte urcă, se răcește și coboară, ca apa care fierbe într-o oală.", k: ["conv"] },
+        { x: 38.7, y: 30.4, t: "Suprafața", d: "De aici energia pleacă în spațiu ca lumină și căldură.", k: ["sup"] }
+      ] },
+    { t: "ist", img: "img/savant-eddington.webp", sursa: "Fotografie: Biblioteca Congresului SUA", titlu: "Arthur Eddington (1882–1944)", h: "Astronom și fizician englez. În 1920 a presupus că Soarele își ia energia din unirea nucleelor de hidrogen în heliu, cu mult înainte ca oamenii să obțină o asemenea reacție în laborator. A studiat structura internă a stelelor." },
+    { t: "ist", img: "img/savant-bethe.webp", sursa: "Fotografie: Laboratorul Național Los Alamos", titlu: "Hans Bethe (1906–2005)", h: "Fizician german stabilit în SUA. În 1938–1939 a explicat ce reacții nucleare transformă hidrogenul în heliu în interiorul stelelor. Pentru aceasta a primit Premiul Nobel pentru fizică în 1967." },
+    { t: "fig", id: "foto-nebuloasa", foto: "img/t39-nebuloasa.webp", alt: "Nori roz și albaștri de gaz printre stele, cu câteva stele albastre foarte strălucitoare", cap: "O nebuloasă în care se nasc stele (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 14.9, y: 43.7, t: "Norul roz", d: "Este hidrogen ionizat, care luminează sub acțiunea stelelor fierbinți din apropiere.", k: ["hid"] },
+        { x: 64.7, y: 34.4, t: "Stelele tinere", d: "Un nor de gaz se strânge sub acțiunea gravitației și se încălzește. Când centrul ajunge la circa 10 milioane de grade, începe fuziunea și steaua se aprinde.", k: ["st"] },
+        { x: 54.3, y: 68.8, t: "Norul întunecat", d: "Este format din gaz rece și praf. În astfel de locuri se nasc stele noi.", k: ["pr"] },
+        { x: 74.4, y: 25.1, t: "Norul albastru", d: "Praful împrăștie lumina stelelor. Cel mai bine împrăștie lumina albastră.", k: ["alb"] }
+      ] },
     { t: "p", h: "Pe Pământ oamenii încearcă de zeci de ani să realizeze <b>fuziunea controlată</b>. Plasma fierbinte nu poate atinge pereții niciunui vas, de aceea este ținută în interiorul unor câmpuri magnetice puternice, în instalații numite tokamak. Instalațiile experimentale au produs deja reacții de fuziune, dar o centrală termonucleară care să dea curent în rețea nu există încă." },
+    { t: "fig", id: "foto-tokamak", foto: "img/t39-tokamak.webp", alt: "O cameră în formă de inel, căptușită cu plăci metalice; în jurul coloanei din mijloc strălucește plasma roz", cap: "Interiorul unui tokamak (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 26.4, y: 43.7, t: "Plasma", d: "Se vede doar marginea ei, mai rece. Mijlocul, cu peste 100 de milioane de grade, emite raze X, pe care ochiul nu le vede.", k: ["pl"] },
+        { x: 50.0, y: 48.9, t: "Coloana centrală", d: "Ascunde o bobină. Câmpul ei magnetic variabil creează curent electric în plasmă și o încălzește.", k: ["col"] },
+        { x: 88.5, y: 47.6, t: "Pereții", d: "Bobinele din spatele lor creează câmpul magnetic care ține plasma departe de plăci.", k: ["per"] },
+        { x: 50.0, y: 86.0, t: "Partea de jos", d: "Pe aici sunt scoase din cameră heliul format și impuritățile.", k: ["div"] }
+      ] },
     { t: "exemplu", enunt: `Determină particula X din reacția ${nu(2, 1, "H")} + ${nu(2, 1, "H")} → ${nu(3, 2, "He")} + X.`,
       seDa: ["reacția de fuziune"], si: ["mărimi fără unitate de măsură"],
       pasi: ["numărul de masă: 2 + 2 = 3 + A &nbsp;⇒&nbsp; A = 1", "numărul de sarcină: 1 + 1 = 2 + Z &nbsp;⇒&nbsp; Z = 0", "Particula cu A = 1 și Z = 0 este neutronul."], r: `X este neutronul ${NEU}` },
-    { t: "ext", titlu: "Pentru curioși", h: "Cea mai mare instalație de fuziune experimentală, ITER, se construiește în Franța de 35 de țări. Scopul ei este să arate că fuziunea poate produce de zece ori mai multă energie decât consumă pentru încălzirea plasmei." },
+    { t: "ext", titlu: "Pentru curioși", h: "Cea mai mare instalație de fuziune experimentală, ITER, se construiește în Franța de 33 de țări. Scopul ei este să arate că fuziunea poate produce de zece ori mai multă energie decât consumă pentru încălzirea plasmei." },
     { t: "marimi", lista: ["A", "Z"] },
     { t: "concepte", lista: ["reacție termonucleară", "fuziune", "deuteriu", "tritiu", "plasmă", "fuziune controlată", "energia Soarelui"] }
   ],

@@ -1260,37 +1260,82 @@ S.lant = (el) => {
 
 /* ---------- 3.9 Fuziunea: temperatura învinge respingerea ---------- */
 S.fuziune = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: fuziunea deuteriului cu tritiul (model simplificat)");
-  indemn(box, "Alege temperatura și ciocnește nucleele. La temperatură mică ele se resping, la temperatură mare se unesc.");
-  const P = panza(box, 640, 220, "Un nucleu de deuteriu și unul de tritiu se apropie unul de altul");
-  const r = afisaj(box, [["T", "Temperatura"], ["d", "Cea mai mică distanță"], ["e", "Rezultatul"]]);
-  const ctl = controale(box, `${rng("T", "Temperatura, milioane de grade", 1, 150, 1, 20)}<button class="btn" data-k="go">Ciocnește nucleele</button>`);
-  const ST = ctl.querySelector('[data-k="T"]');
-  let s = null, rez = "—", dmin = null;
-  ctl.querySelector('[data-k="go"]').onclick = () => { const T = +ST.value; s = { a: 60, b: 580, v: 40 + T * 2.2, fuz: false, t: 0, T }; dmin = 520; rez = "—"; };
-  const nuc = (x, cx, l) => l.forEach(([a, b, p]) => sfera(x, cx + a, 110 + b, 9, p ? "#ff9b8f" : "#d6deea", p ? "#c7362b" : "#7b8aa8"));
+  const box = cutie(el, "Simulare: fuziunea deuteriului cu tritiul (model simplificat)");
+  indemn(box, "Mută cursorul temperaturii și urmărește nucleele: la temperatură mică ele se resping, la temperatură mare se unesc. Apoi alege „Plasmă” și vezi cum crește numărul de reacții.");
+  const P = panza(box, 640, 300, "Nuclee de deuteriu și de tritiu se ciocnesc, se resping sau se unesc în heliu și un neutron");
+  const r = afisaj(box, [["T", "Temperatura"], ["f", "Fuziuni"], ["e", "Ce se întâmplă"]]);
+  Object.assign(r.e.style, { fontSize: "14px", letterSpacing: "-.02em", lineHeight: "1.3", whiteSpace: "normal" });
+  const ctl = controale(box, `<label>Ce privim <select class="inp" data-k="m"><option value="0">Două nuclee</option><option value="1">Plasmă</option></select></label>${rng("T", "Temperatura, milioane de grade", 10, 150, 5, 30)}<button class="btn" data-k="r">Reia</button>`);
+  const ST = ctl.querySelector('[data-k="T"]'), SM = ctl.querySelector('[data-k="m"]'), tr = (s) => window.I18N ? window.I18N.t(s) : s;
+  // desene pregătite o singură dată
+  const pin = (w, f) => { const c = document.createElement("canvas"); c.width = c.height = w * 3; const q = c.getContext("2d"); q.scale(3, 3); f(q); return c; };
+  const bl = (q, x, y, R, c, s) => { const g = q.createRadialGradient(x - R * .35, y - R * .4, R * .1, x, y, R); c.forEach((k, i) => g.addColorStop(i / 2, k)); q.fillStyle = g; q.beginPath(); q.arc(x, y, R, 0, PI2); q.fill(); if (s) { q.fillStyle = "#fff"; q.font = `900 ${R * 1.5}px Inter, system-ui, sans-serif`; q.textAlign = "center"; q.fillText("+", x, y + R * .52); } };
+  const CP = ["#ffc4bb", "#d8322f", "#6d0c12"], CN = ["#b9d6ff", "#2f6fd0", "#0c2a63"], CE = ["#eafffb", "#19b8a6", "#07554d"];
+  const LD = [[-.7, 0, 1], [.7, 0, 0]], LT = [[0, -.72, 0], [.72, .5, 0], [-.72, .5, 1]], LH = [[-.72, -.72, 1], [.72, -.72, 0], [-.72, .72, 0], [.72, .72, 1]], LN = [[0, 0, 0]];
+  const nuc = (L, R) => pin(R * 4, (q) => L.forEach(([a, b, p]) => bl(q, R * 2 + a * R, R * 2 + b * R, R, p ? CP : CN, p && R > 7)));
+  const G = [LD, LT, LH, LN].map((L) => nuc(L, 13)), M = [LD, LT, LH, LN].map((L) => nuc(L, 5)), EL = pin(8, (q) => bl(q, 4, 4, 2.6, CE));
+  const pune = (x, im, a, b, w) => x.drawImage(im, a - w / 2, b - w / 2, w, w);
+  // 1) două nuclee: energia crește proporțional cu temperatura, respingerea este invers proporțională cu pătratul distanței
+  const RA = 46, K = 4.14e6, D0 = 470, TP = 58;                    // RA: raza de acțiune a forțelor nucleare; TP: temperatura de la care nucleele o ating (în model)
+  let s, fis, msg, B, H, blz, ist, tt;
+  const lans = () => { const T = +ST.value, E = K / RA * T / TP; s = { d: D0, v: -Math.sqrt(Math.max(0, 2 * (E - K / D0))), t: 0, f: 0, m: D0 }; msg = "nucleele se apropie"; };
+  // 2) plasma: nuclee și electroni cu viteze întâmplătoare, ținute de câmpul magnetic într-un oval
+  const gs = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(PI2 * Math.random()), sig = () => 12 * Math.sqrt(+ST.value), CX = 320, CY = 137, RX = 262, RY = 102;
+  const nou = (k) => { const a = Math.random() * PI2, q = Math.sqrt(Math.random()) * .92; return { k, x: CX + RX * q * Math.cos(a), y: CY + RY * q * Math.sin(a), a: gs(), b: gs(), t: 0 }; };
+  const reset = () => { fis = 0; ist = []; tt = 0; H = []; blz = []; B = []; for (let i = 0; i < 60; i++) B.push(nou(i % 2)); for (let i = 0; i < 60; i++) B.push(nou(2)); lans(); };
+  reset(); ctl.querySelector('[data-k="r"]').onclick = reset; SM.onchange = reset; ST.addEventListener("input", () => { ist = []; tt = 0; if (SM.value === "0") lans(); });
+  const lum = (x, a, b, R, o) => { const g = x.createRadialGradient(a, b, 1, a, b, R); g.addColorStop(0, `rgba(255,250,220,${o})`); g.addColorStop(.4, `rgba(255,190,80,${o * .6})`); g.addColorStop(1, "rgba(255,120,30,0)"); x.fillStyle = g; x.fillRect(a - R, b - R, 2 * R, 2 * R); };
   return bucla(P.c, (dt) => {
-    const T = +ST.value; ctl.querySelector('[data-v="T"]').textContent = T;
-    const x = P.x; x.clearRect(0, 0, 640, 220);
-    if (s && !s.fuz) {
-      const d = s.b - s.a, Fr = 3.2e6 / (d * d);                     // respingerea crește când nucleele se apropie
-      s.v -= Fr * dt; s.a += s.v * dt / 2; s.b -= s.v * dt / 2; dmin = Math.min(dmin, d);
-      if (d < 26) { s.fuz = true; rez = "fuziune: heliu + neutron"; }
-      if (s.v < 0 && d > 520) { rez = "nucleele s-au respins"; s = null; }
+    dt = Math.min(dt, .05); const T = +ST.value, x = P.x; ctl.querySelector('[data-v="T"]').textContent = T;
+    const g = x.createRadialGradient(320, 150, 30, 320, 150, 400); g.addColorStop(0, "#173f70"); g.addColorStop(1, "#050f24"); x.fillStyle = g; x.fillRect(0, 0, 640, 300);
+    if (SM.value === "0") {
+      s.t += dt;
+      if (!s.f) {
+        for (let i = 0; i < 12 && !s.f; i++) { const h = dt / 12; s.v += K / (s.d * s.d) * h; s.d += s.v * h; s.m = Math.min(s.m, s.d); if (s.d <= RA) { s.f = 1; s.t = 0; fis++; msg = "fuziune: heliu + neutron"; } }
+        if (s.v > 0 && !s.f) msg = "nucleele s-au respins";
+        if (s.d > D0 && s.v > 0) lans();
+      }
+      if (s.f) {
+        const k = s.t * 60; lum(x, 320, 150, 60 + s.t * 160, Math.max(0, 1 - s.t * .9));
+        pune(x, G[2], 320 - k, 150, 52); pune(x, G[3], 320 + k * 4, 150, 52);                 // neutronul pleacă de 4 ori mai repede decât heliul
+        textF(x, "heliu", 320 - k, 204, "#fff", "center"); textF(x, "neutron", 320 + k * 4, 188, "#fff", "center"); if (s.t > .3) textF(x, "energie", 320, 90, "#ffd166", "center", "800 16px Inter, system-ui, sans-serif");
+        if (320 + k * 4 > 690) lans();
+      } else {
+        const a = 320 - s.d / 2, b = 320 + s.d / 2, F = Math.min(70, 9e5 / (s.d * s.d));
+        x.setLineDash([6, 6]); x.strokeStyle = "rgba(126,231,135,.75)"; x.lineWidth = 2; for (const q of [a, b]) { x.beginPath(); x.arc(q, 150, RA / 2, 0, PI2); x.stroke(); } x.setLineDash([]);
+        pune(x, G[0], a, 150, 52); pune(x, G[1], b, 150, 52);
+        if (F > 6) { sageata(x, a - 28, 150, a - 34 - F, 150, "#ffd166", 4); sageata(x, b + 28, 150, b + 34 + F, 150, "#ffd166", 4); }
+        textF(x, "deuteriu", a, 204, "#fff", "center"); textF(x, "tritiu", b, 204, "#fff", "center");
+        textF(x, "galben: forța de respingere electrostatică", 12, 24, "#ffd166", "left", "700 13px Inter, system-ui, sans-serif");
+        textF(x, "verde: distanța la care acționează forțele nucleare", 12, 288, "#7ee787", "left", "700 13px Inter, system-ui, sans-serif");
+      }
+      r.e.textContent = tr(msg);
+    } else {
+      const S0 = sig(); tt += dt;
+      x.save(); x.translate(CX, CY); x.scale(1, (RY + 16) / (RX + 16)); const q = x.createRadialGradient(0, 0, 40, 0, 0, RX + 16); q.addColorStop(0, `rgba(255,150,220,${.12 + T / 700})`); q.addColorStop(.85, `rgba(240,90,200,${.18 + T / 500})`); q.addColorStop(1, "rgba(200,60,220,0)"); x.fillStyle = q; x.beginPath(); x.arc(0, 0, RX + 16, 0, PI2); x.fill(); x.restore();
+      x.strokeStyle = "rgba(180,200,230,.75)"; x.lineWidth = 7; x.beginPath(); x.ellipse(CX, CY, 308, 129, 0, 0, PI2); x.stroke();
+      for (const n of B) {
+        const v = n.k === 2 ? S0 * 2.2 : S0; n.x += n.a * v * dt; n.y += n.b * v * dt; n.t += dt;
+        const ex = (n.x - CX) / RX, ey = (n.y - CY) / RY, e = ex * ex + ey * ey;
+        if (e > 1) { const nx = ex / RX, ny = ey / RY, l = Math.hypot(nx, ny), d = (n.a * nx + n.b * ny) / l; if (d > 0) { n.a -= 2 * d * nx / l; n.b -= 2 * d * ny / l; } const f = 1 / Math.sqrt(e); n.x = CX + (n.x - CX) * f; n.y = CY + (n.y - CY) * f; }
+      }
+      const V = B.filter((n) => n.k < 2);
+      for (let i = 0; i < V.length; i++) for (let j = i + 1; j < V.length; j++) {
+        const p = V[i], o = V[j]; if (p.z || o.z) continue; const dx = o.x - p.x, dy = o.y - p.y, d = Math.hypot(dx, dy); if (d > 15 || d < .01) continue;
+        const u = ((p.a - o.a) * dx + (p.b - o.b) * dy) / d; if (u <= 0) continue;
+        if (p.k !== o.k && u * S0 > 330) { p.z = o.z = 1; fis++; ist.push(tt); const X = (p.x + o.x) / 2, Y = (p.y + o.y) / 2, a = Math.random() * PI2; blz.push({ x: X, y: Y, t: 0 }); H.push({ k: 3, x: X, y: Y, a: 330 * Math.cos(a), b: 330 * Math.sin(a), t: 0 }, { k: 2, x: X, y: Y, a: -82 * Math.cos(a), b: -82 * Math.sin(a), t: 0 }); }
+        else { p.a -= u * dx / d; p.b -= u * dy / d; o.a += u * dx / d; o.b += u * dy / d; }    // ciocnire elastică
+      }
+      B = B.map((n) => n.z ? nou(n.k) : n);                                                     // locul nucleelor unite îl iau altele noi
+      for (const n of B) pune(x, n.k === 2 ? EL : M[n.k], n.x, n.y, n.k === 2 ? 8 : 20);
+      blz = blz.filter((z) => (z.t += dt) < .5); for (const z of blz) lum(x, z.x, z.y, 34 + z.t * 40, 1 - z.t * 2);
+      H = H.filter((n) => { n.t += dt; n.x += n.a * dt; n.y += n.b * dt; const e = ((n.x - CX) / RX) ** 2 + ((n.y - CY) / RY) ** 2; if (n.k === 2 && e > 1) { n.a *= -1; n.b *= -1; } return n.k === 3 ? n.x > -20 && n.x < 660 && n.y > -20 && n.y < 320 : n.t < 2.5; });
+      for (const n of H) { if (n.k === 3) { x.strokeStyle = "rgba(143,211,255,.6)"; x.lineWidth = 2.5; x.beginPath(); x.moveTo(n.x - n.a * .07, n.y - n.b * .07); x.lineTo(n.x, n.y); x.stroke(); } else x.globalAlpha = Math.max(0, 1 - n.t / 2.5); pune(x, M[n.k], n.x, n.y, 24); x.globalAlpha = 1; }
+      textF(x, "câmpul magnetic ține plasma departe de pereți", 320, 291, "#dbe8ff", "center", "700 12px Inter, system-ui, sans-serif");
+      ist = ist.filter((q) => tt - q < 6); const n = ist.length / Math.max(1, Math.min(6, tt));
+      r.e.textContent = tr(tt < 1 ? "nucleele se ciocnesc" : n < .3 ? "nucleele se resping, fuziunile sunt foarte rare" : n < 2 ? "unele nuclee se unesc" : "fuziuni foarte dese");
     }
-    if (s && s.fuz) {
-      s.t += dt; const k = s.t * 160, m = (s.a + s.b) / 2;
-      if (s.t < 0.35) { x.fillStyle = `rgba(255,209,102,${0.8 - s.t * 2})`; x.beginPath(); x.arc(m, 110, 20 + s.t * 120, 0, PI2); x.fill(); }
-      nuc(x, m - k * 0.4, [[-8, -8, 1], [8, -8, 0], [-8, 8, 0], [8, 8, 1]]); sfera(x, m + k * 1.6, 110, 9, "#d6deea", "#7b8aa8");
-      text(x, "He", m - k * 0.4, 146, C.ink, "center", "700 13px Inter, sans-serif"); text(x, "n", m + k * 1.6, 134, C.ink, "center", "700 13px Inter, sans-serif");
-      if (m + k * 1.6 > 700) s = null;
-    } else if (s) {
-      nuc(x, s.a, [[-8, 0, 1], [8, 0, 0]]); nuc(x, s.b, [[-8, -6, 1], [8, -6, 0], [0, 9, 0]]);
-      text(x, "D", s.a, 146, C.ink, "center", "700 13px Inter, sans-serif"); text(x, "T", s.b, 146, C.ink, "center", "700 13px Inter, sans-serif");
-    } else { nuc(x, 60, [[-8, 0, 1], [8, 0, 0]]); nuc(x, 580, [[-8, -6, 1], [8, -6, 0], [0, 9, 0]]); }
-    text(x, "distanța la care acționează forțele nucleare", 320, 205, C.muted, "center", "600 12px Inter, sans-serif"); linie(x, 307, 188, 333, 188, C.ok, 3);
-    r.T.textContent = T + " · 10⁶ °C"; r.d.textContent = dmin == null ? "—" : fx(Math.max(0, dmin) / 26, 1) + " × " + (window.I18N ? window.I18N.t("raza de acțiune") : "raza de acțiune");
-    r.e.textContent = window.I18N ? window.I18N.t(rez) : rez;
+    r.T.textContent = T + " · 10⁶ °C"; r.f.textContent = fis;
   });
 };
 

@@ -1842,35 +1842,50 @@ const OHM = " Ω";
 
 /* ---------- 5.1 Curentul electric și intensitatea lui ---------- */
 S.curent = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: intensitatea curentului electric");
-  indemn(box, "Alege intensitatea curentului și pornește cronometrul. Electronii se mișcă împotriva câmpului, iar sarcina care trece prin secțiune crește uniform în timp.");
-  const P = panza(box, 640, 230, "Un conductor cu electroni liberi care se deplasează sub acțiunea câmpului electric");
+  const box = cutie(el, "Simulare: intensitatea curentului electric");
+  indemn(box, "Schimbă intensitatea curentului. Electronii se mișcă împotriva câmpului, acul ampermetrului se deplasează, iar sarcina trecută prin secțiunea S crește uniform în timp. Mișcarea electronilor este arătată mult accelerat.");
+  const P = panza(box, 640, 340, "Un conductor cu electroni liberi care se deplasează sub acțiunea câmpului electric");
   const r = afisaj(box, [["t", "Timpul Δt"], ["q", "Sarcina Δq"], ["i", "I = Δq/Δt"]]);
-  const ctl = controale(box, `${rng("i", "I, A", 0, 3, 0.5, 1.5)}<button class="btn" data-k="p">Pornește cronometrul</button><button class="btn alt" data-k="z">De la zero</button>`);
+  const ctl = controale(box, `${rng("i", "I, A", 0, 3, 0.5, 1.5)}<button class="btn" data-k="p">Oprește cronometrul</button><button class="btn alt" data-k="z">De la zero</button>`);
   const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  let merge = false, t = 0, q = 0;
-  const E = []; for (let i = 0; i < 46; i++) E.push([40 + Math.random() * 560, 80 + Math.random() * 60, Math.random() * PI2]);
+  let merge = true, t = 0, q = 0, ac = 0;
+  const E = []; for (let i = 0; i < 40; i++) E.push([34 + i * 14.4, 68 + Math.random() * 56, Math.random() * PI2, 0.75 + Math.random() * 0.5]);
+  const ION = []; for (let i = 0; i < 23; i++) for (let j = 0; j < 3; j++) ION.push([40 + i * 24.5 + (j % 2) * 12, 72 + j * 24]);
   g("p").onclick = () => { merge = !merge; g("p").textContent = TR(merge ? "Oprește cronometrul" : "Pornește cronometrul"); };
-  g("z").onclick = () => { t = 0; q = 0; };
-  g("i").oninput = () => { t = 0; q = 0; };
+  g("z").onclick = g("i").oninput = () => { t = 0; q = 0; };
+  const lit = (x, s, a, b, c, al = "left") => textF(x, s, a, b, c, al, "italic 700 18px 'Times New Roman', serif");
   return bucla(P.c, (dt) => {
-    const I = +g("i").value, x = P.x; ctl.querySelector('[data-v="i"]').textContent = fmt(I, 1);
-    if (merge) { t += dt; q += I * dt; }
-    x.clearRect(0, 0, 640, 230);
-    cutieR(x, 30, 70, 580, 80, 40, "rgba(255,255,255,.06)", C.line);
-    x.save(); x.setLineDash([5, 5]); x.strokeStyle = C.muted; x.lineWidth = 2; x.beginPath(); x.ellipse(320, 110, 14, 40, 0, 0, PI2); x.stroke(); x.restore();
-    text(x, "S", 320, 62, C.muted, "center", "italic 700 16px 'Times New Roman', serif");
+    const I = +g("i").value, x = P.x; ctl.querySelector('[data-v="i"]').textContent = fmt(I, 1); ac += (I - ac) * (1 - Math.exp(-dt * 7));
+    if (merge) { t += dt; q += I * dt; } if (t > 20) { t = 0; q = 0; }
+    const bg = foto("fond41"); if (bg) x.drawImage(bg, 0, 0, 640, 340); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 340); }
+    // firul de cupru, desenat transparent: ionii rețelei și electronii liberi
+    const cu = x.createLinearGradient(0, 56, 0, 136); cu.addColorStop(0, "#6e3417"); cu.addColorStop(.25, "#e39a68"); cu.addColorStop(.5, "#b9683a"); cu.addColorStop(1, "#4a2110");
+    x.globalAlpha = .62; cutieR(x, 22, 56, 596, 80, 12, cu); x.globalAlpha = 1; x.strokeStyle = "rgba(255,205,165,.8)"; x.lineWidth = 2; x.beginPath(); if (x.roundRect) x.roundRect(22, 56, 596, 80, 12); else x.rect(22, 56, 596, 80); x.stroke();
+    const f = performance.now() / 90; ION.forEach(([a, b], i) => { x.globalAlpha = .55; sfera(x, a + Math.sin(f + i * 2.1) * .7, b + Math.cos(f * 1.1 + i) * .7, 7, "#ffd9b8", "#a4552a"); x.globalAlpha = 1; });
+    let trec = 0;
     E.forEach((e) => {
-      e[2] += dt * 6; e[0] -= I * 28 * dt + Math.cos(e[2]) * 0.6; e[1] += Math.sin(e[2] * 1.3) * 0.5;
-      if (e[0] < 40) e[0] += 560; if (e[0] > 600) e[0] -= 560; e[1] = Math.max(80, Math.min(140, e[1]));
-      disc(x, e[0], e[1], 5, "#5aa8ff"); text(x, "−", e[0], e[1] + 4, "#fff", "center", "900 10px Inter, sans-serif");
+      const v = e[0]; e[2] += dt * 7; e[0] -= I * 34 * e[3] * dt + Math.cos(e[2]) * 0.8; e[1] += Math.sin(e[2] * 1.3) * 0.6;
+      if (v >= 320 && e[0] < 320) trec = 1; if (e[0] < 32) e[0] += 576; if (e[0] > 608) e[0] -= 576; e[1] = Math.max(66, Math.min(126, e[1]));
+      bila41(x, e[0], e[1], 6, -1);
     });
-    if (I > 0) {
-      sageata(x, 200, 40, 440, 40, C.sky, 3); text(x, "E", 452, 46, C.sky, "left", "italic 700 17px 'Times New Roman', serif");
-      sageata(x, 200, 185, 440, 185, C.acc, 4); text(x, "I", 452, 191, C.acc, "left", "italic 700 17px 'Times New Roman', serif");
-      text(x, TR("electronii"), 120, 205, "#5aa8ff", "center", "700 12px Inter, sans-serif"); sageata(x, 150, 215, 90, 215, "#5aa8ff", 2);
-    } else text(x, TR("fără câmp: doar mișcare haotică"), 320, 195, C.muted, "center", "600 13px Inter, sans-serif");
-    r.t.textContent = fmt(t, 1) + " s"; r.q.textContent = fmt(q, 2) + " C"; r.i.textContent = t > 0.05 ? fmt(q / t, 2) + " A" : "—";
+    x.save(); x.setLineDash([6, 4]); x.strokeStyle = trec ? "#ffd166" : "#fff"; x.lineWidth = 2.5; x.fillStyle = "rgba(255,255,255,.10)"; x.beginPath(); x.ellipse(320, 96, 13, 44, 0, 0, PI2); x.fill(); x.stroke(); x.restore();
+    lit(x, "S", 320, 44, "#fff", "center");
+    if (I > 0) { sageataF(x, 390, 34, 540, 34, "#7ee0f5", 3); lit(x, "E", 548, 40, "#7ee0f5"); sageataF(x, 60, 34, 60 + 40 + I * 35, 34, "#ff9a4d", 4); lit(x, "I", 108 + I * 35, 40, "#ff9a4d"); }
+    else textF(x, "fără câmp: doar mișcare haotică", 160, 38, "#fff", "center", "700 13px Inter, sans-serif");
+    // ampermetrul
+    cutieR(x, 40, 158, 210, 168, 14, "#23262e", "#5b616e"); const cd = x.createLinearGradient(0, 168, 0, 280); cd.addColorStop(0, "#fffdf4"); cd.addColorStop(1, "#e6e0cf"); cutieR(x, 52, 168, 186, 118, 8, cd, "#0d0f14");
+    const ox = 145, oy = 276, un = (v) => Math.PI * (1.2 + .6 * v / 3 - 0) - 0; // de la 216° la 324°
+    for (let v = 0; v <= 3.001; v += .1) { const u = un(v), m = Math.abs(v * 2 - Math.round(v * 2)) < .01, R1 = 88, R2 = m ? 76 : 82; linie(x, ox + R1 * Math.cos(u), oy + R1 * Math.sin(u), ox + R2 * Math.cos(u), oy + R2 * Math.sin(u), "#1a1a1a", m ? 2 : 1); }
+    [0, 1, 2, 3].forEach((v) => { const u = un(v); text(x, String(v), ox + 65 * Math.cos(u), oy + 65 * Math.sin(u) + 5, "#1a1a1a", "center", "800 13px Inter, sans-serif"); });
+    text(x, "A", ox, oy - 26, "#1a1a1a", "center", "900 18px Inter, sans-serif"); { const u = un(ac); linie(x, ox, oy, ox + 82 * Math.cos(u), oy + 82 * Math.sin(u), "#d2311f", 2.5); } disc(x, ox, oy, 9, "#23262e");
+    bila41(x, 80, 308, 8, 1); bila41(x, 210, 308, 8, -1);
+    // graficul sarcinii
+    const gx = 330, gy = 304, gw = 270, gh = 128, X = (s) => gx + s / 20 * gw, Y = (c) => gy - c / 60 * gh; cutieR(x, 284, 158, 338, 172, 12, "rgba(6,16,44,.72)", "rgba(255,255,255,.22)");
+    for (let c = 0; c <= 60; c += 20) { linie(x, gx, Y(c), gx + gw, Y(c), "rgba(255,255,255,.16)", 1); textF(x, String(c), gx - 6, Y(c) + 4, "#d6e2f7", "right", "700 11px Inter, sans-serif"); }
+    for (let s = 5; s <= 20; s += 5) { linie(x, X(s), gy, X(s), gy - gh, "rgba(255,255,255,.16)", 1); textF(x, String(s), X(s), gy + 15, "#d6e2f7", "center", "700 11px Inter, sans-serif"); }
+    linie(x, gx, gy, gx, gy - gh - 6, "#fff", 2); linie(x, gx, gy, gx + gw + 6, gy, "#fff", 2); textF(x, "Δq, C", gx + 8, 174, "#fff", "left", "800 12px Inter, sans-serif"); textF(x, "Δt, s", gx + gw + 8, gy - 8, "#fff", "right", "800 12px Inter, sans-serif");
+    linieF(x, gx, gy, X(20), Y(20 * I), "rgba(255,154,77,.5)", 2, true); if (t > 0.05) { linieF(x, gx, gy, X(t), Y(q), "#ff9a4d", 4); disc(x, X(t), Y(q), 5, "#fff"); }
+    r.t.textContent = fmt(t, 1) + " s"; r.q.textContent = fmt(q, 1) + " C"; r.i.textContent = t > 0.3 ? fmt(q / t, 1) + " A" : "—";
   });
 };
 

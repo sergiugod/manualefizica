@@ -743,6 +743,24 @@ F["foto-accel"] = () => peste("fac10", `${DEF36}<g data-k="sens">${sgL(330, 300,
 F["foto-micro"] = () => peste("fmi10", `${DEF36}<g data-k="col">${sgL(490, 120, 490, 470, "#d2500f", 7)}</g>`);
 F["foto-jet"] = () => peste("fje10", `${[0, 1, 2, 3, 4].map((i) => semn46(565 + i * 80, 218, 1, 36) + semn46(565 + i * 80, 564, -1, 36)).join("")}<path d="M560 381 H1320" stroke="rgba(255,255,255,.5)" stroke-width="3" stroke-dasharray="10 10"/>`);
 F["foto-oscil"] = () => peste("fos10", "");
+/* ===== Tema 5.1 ===== */
+F["foto-circuit"] = () => { const sag = (a, b, c, d) => sgL(a, b, c, d, "#ff9a4d", 7);
+  return peste("fci1", `${DEF36}<g data-k="i">${sag(620, 218, 742, 226)}${sag(962, 288, 862, 312)}${sag(420, 620, 300, 622)}${etI(690, 196, "I")}${etI(905, 274, "I")}${etI(360, 664, "I")}</g>${semn46(520, 200, 1, 44)}${semn46(196, 362, -1, 44)}`); };
+F["foto-curent"] = () => { let e = ""; [[735, 335], [830, 420], [925, 350], [1090, 340], [1150, 425], [1035, 430]].forEach(([x, y]) => (e += sgL(x - 18, y, x - 62, y, "#8fd0ff", 5) + Q41(x, y, 17, -1)));
+  return peste("fcu1", `${DEF36}<g data-k="el">${e}</g><g data-k="s"><ellipse cx="985" cy="380" rx="26" ry="82" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="5" stroke-dasharray="13 9"/>${etI(985, 280, "S")}</g>
+  <g data-k="e">${sgL(740, 200, 1160, 200, "#7ee0f5", 7)}${etI(1194, 212, "E")}</g><g data-k="i">${sgL(740, 560, 1160, 560, "#ff9a4d", 9)}${etI(1194, 572, "I")}</g>${etI(60, 250, "φ" + jos8("1"))}${etI(1272, 392, "φ" + jos8("2"))}${etI(120, 560, "φ" + jos8("1") + `<tspan dy="-8"> &gt; φ</tspan>` + jos8("2"))}`); };
+F["foto-nod"] = () => { const a = (x1, y1, x2, y2, l, x, y, k) => `<g data-k="${k}">${sgL(x1, y1, x2, y2, "#ff9a4d", 10)}${etI(x, y, "I" + jos8(l))}</g>`;
+  return peste("fno1", `${DEF36}${a(230, 290, 520, 290, "1", 370, 262, "i1")}${a(800, 232, 1060, 132, "2", 890, 150, "i2")}${a(810, 545, 1080, 668, "3", 900, 660, "i3")}<g data-k="n"><circle class="inel" cx="672" cy="385" r="118" style="stroke:#ffd166"/></g>${etI(300, 640, "I" + jos8("1") + `<tspan dy="-8"> = I</tspan>` + jos8("2") + `<tspan dy="-8"> + I</tspan>` + jos8("3"))}`); };
+F["foto-apa"] = () => peste("fap1", `${DEF36}<g data-k="jos">${sgL(500, 250, 500, 340, "#1d5fd0", 8)}</g><g data-k="sus">${sgL(870, 540, 870, 250, "#d2500f", 9)}</g>`);
+F["foto-surse"] = () => peste("fsu1", `${[[140, 320, LB("1,5 V", "1,5 В", "1.5 V")], [276, 455, LB("3 V", "3 В", "3 V")], [515, 215, LB("12 V", "12 В", "12 V")], [890, 172, LB("18 V", "18 В", "18 V")], [1184, 262, LB("6 V", "6 В", "6 V")]].map(([x, y, t]) => et(x, y, t)).join("")}`);
+/* sursa: în interior forța secundară duce sarcina pozitivă de la borna − la borna + */
+F["foto-sursa"] = () => { const fir = (d) => `<path d="${d}" fill="none" stroke="#0a1230" stroke-width="13" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#c9d3e6" stroke-width="6" stroke-linejoin="round"/>`;
+  let pm = ""; for (let i = 0; i < 5; i++) pm += semn46(800 + i * 90, 168, 1, 38) + semn46(800 + i * 90, 640, -1, 38);
+  return peste("fsi1", `${DEF36}<defs><linearGradient id="rz51" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1dcb0"/><stop offset=".5" stop-color="#d9b678"/><stop offset="1" stop-color="#8f6b35"/></linearGradient></defs>
+  <g data-k="iext">${fir("M980 188 V 84 H 200 V 290")}${fir("M200 480 V 690 H 980 V 596")}${sgL(640, 46, 470, 46, "#ff9a4d", 8)}${sgL(120, 160, 120, 270, "#ff9a4d", 8)}${sgL(470, 730, 640, 730, "#ff9a4d", 8)}${etI(690, 60, "I")}</g>
+  <g data-k="r"><rect x="160" y="290" width="80" height="190" rx="22" fill="url(#rz51)" stroke="#5c4420" stroke-width="3"/><path d="M160 335 H240" stroke="#7a3b1d" stroke-width="13"/><path d="M160 370 H240" stroke="#1b1b1b" stroke-width="13"/><path d="M160 405 H240" stroke="#b8321f" stroke-width="13"/><path d="M160 446 H240" stroke="#c9a227" stroke-width="9"/>${etI(290, 398, "R")}</g>
+  <g data-k="sursa"><rect x="712" y="126" width="536" height="530" rx="30" fill="rgba(126,224,245,.07)" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="12 10"/>${IMG("s-placa-sus", 750, 188, 460, 44)}${IMG("s-placa-jos", 750, 554, 460, 44)}${pm}</g>
+  <g data-k="fsec">${sgL(980, 358, 980, 250, "#ff9a4d", 9)}${etI(1040, 300, "F" + `<tspan dy="8" style="font-size:.62em">sec</tspan>`)}</g><g data-k="fc">${sgL(980, 420, 980, 486, "#7ee0f5", 9)}${etI(1030, 480, "F" + jos8("C"))}</g>${Q41(980, 389, 32, 1)}`); };
 /* ===== Desenele capitolului V „Electrocinetica” =====
    Curentul (sensul convențional) este roșu, electronii și câmpul sunt albaștri. */
 const rz5 = (x, y, w = 60, h = 22) => `<rect x="${x}" y="${y - h / 2}" width="${w}" height="${h}" rx="2" class="fl-w" style="stroke:var(--s1);stroke-width:3"/>`;
@@ -754,31 +772,6 @@ const batH5 = (x, y) => `<line class="st1" x1="${x}" y1="${y - 24}" x2="${x}" y2
 const ap5 = (x, y, l) => `<circle cx="${x}" cy="${y}" r="17" class="fl-w" style="stroke:var(--s1);stroke-width:3"/><text class="tx" x="${x}" y="${y + 6}" text-anchor="middle" style="font-weight:800">${l}</text>`;
 const fir5 = (pts) => `<polyline class="st1" style="stroke-width:2.5" points="${pts}"/>`;
 const el5 = (x, y) => `<circle cx="${x}" cy="${y}" r="8" fill="#2f6fd6"/><text class="tx" x="${x}" y="${y + 5}" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:900">−</text>`;
-
-/* 5.1 Curentul într-un conductor */
-F.curentFir = () => {
-  let e = ""; [[110, 118], [190, 152], [260, 118], [330, 152], [410, 152], [480, 118], [550, 152], [620, 118]].forEach(([x, y]) => (e += el5(x, y)));
-  return `<svg viewBox="0 0 720 270" class="ilus" role="img" aria-label="Electronii liberi se mișcă împotriva câmpului, iar curentul are sensul câmpului">${def("cf")}
-  <g data-k="cond"><rect x="60" y="95" width="600" height="80" rx="40" class="fl-w"/><text class="tx it" x="20" y="142">${si("φ", "1", "")}</text><text class="tx it" x="672" y="142">${si("φ", "2", "")}</text></g>
-  <g data-k="el">${e}${fv("cf", "b", 178, 152, 146, 152)}${fv("cf", "b", 398, 152, 366, 152)}${fv("cf", "b", 608, 118, 576, 118)}</g>
-  <g data-k="s"><ellipse cx="360" cy="135" rx="16" ry="40" class="st2 dash" style="stroke-width:2.5"/><text class="tx it" x="360" y="86" text-anchor="middle">S</text></g>
-  <g data-k="e">${lc("cf", 200, 50, 520, 50)}<text class="tx it" x="536" y="57" style="fill:var(--c4)">E</text></g>
-  <g data-k="i">${fv("cf", "r", 200, 220, 520, 220)}<text class="tx it" x="536" y="227" style="fill:var(--c5)">I</text></g></svg>`;
-};
-
-/* 5.1 Sursa și forțele secundare */
-F.circuitSursa = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Circuitul închis cu sursă și consumator; în interiorul sursei forța secundară mută sarcina pozitivă spre borna pozitivă">${def("cs")}
-  <g data-k="sursa">${fir5("50,70 50,140")}${batV5(50, 140)}${fir5("50,156 50,240")}<text class="tx" x="84" y="138">+</text><text class="tx" x="84" y="168">−</text><circle cx="50" cy="148" r="34" class="st2 dash"/></g>
-  <g data-k="r">${fir5("50,70 150,70")}${rz5(150, 70, 100)}${fir5("250,70 350,70 350,240 50,240")}<text class="tx it" x="200" y="46" text-anchor="middle">R</text></g>
-  <g data-k="iext">${fv("cs", "r", 76, 70, 132, 70)}${fv("cs", "r", 350, 130, 350, 190)}${fv("cs", "r", 260, 240, 180, 240)}<text class="tx it" x="98" y="56" text-anchor="middle" style="fill:var(--c5)">I</text></g>
-  <line class="st2 dash ghost" x1="84" y1="148" x2="430" y2="155"/>
-  <g data-k="in"><rect x="430" y="50" width="260" height="210" rx="14" class="st2 dash"/>
-    <line x1="470" y1="80" x2="650" y2="80" style="stroke:#d9473a;stroke-width:8"/><line x1="470" y1="230" x2="650" y2="230" style="stroke:#2f6fd6;stroke-width:8"/>
-    <text class="tx" x="452" y="88" text-anchor="middle">+</text><text class="tx" x="452" y="238" text-anchor="middle">−</text>
-    <circle cx="560" cy="155" r="13" fill="#d9473a"/><text class="tx" x="560" y="162" text-anchor="middle" style="fill:#fff;font-weight:900">+</text>
-    <text class="tx sm" x="560" y="285" text-anchor="middle">în interiorul sursei</text></g>
-  <g data-k="fsec">${fv("cs", "r", 560, 140, 560, 96)}<text class="tx it" x="574" y="114">${si("F", "sec")}</text></g>
-  <g data-k="fc">${fv("cs", "k", 560, 170, 560, 214)}<text class="tx it" x="574" y="206">${si("F", "C", "")}</text></g></svg>`;
 
 /* 5.2 Rezistența conductorului: l, S, ρ */
 F.rezFir = () => `<svg viewBox="0 0 720 250" class="ilus" role="img" aria-label="Un fir cu lungimea l, aria secțiunii S, din substanța cu rezistivitatea ρ">

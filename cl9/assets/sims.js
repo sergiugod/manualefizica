@@ -74,6 +74,7 @@ function tragere(P, fn) {
 }
 /* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
 const FOTO = {
+  perete11: "img/t110-perete.webp",
   curte: "img/t310-curte.webp", dozim: "img/s-dozimetru.webp",
   undeRadio: "img/t34-unde.webp", satelit: "img/s-satelit.webp",
   spRadio: "img/t31-radio.webp", spMicro: "img/t33-cuptor.webp", spIr: "img/t33-termoviziune.webp", spViz: "img/t33-curcubeu.webp", spUv: "img/t33-minerale.webp", spX: "img/t33-radiografie.webp", spG: "img/t33-gama.webp",
@@ -1471,26 +1472,39 @@ function incheiere(zona, st, rezHtml, extra) {
 
 /* ---------- 1.1 Legile reflexiei ---------- */
 S.reflexie = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: legile reflexiei");
-  indemn(box, "Mută glisorul ca să schimbi unghiul de incidență. Raza reflectată face mereu cu perpendiculara același unghi ca raza incidentă.");
-  const P = panza(box, 640, 300, "O rază de lumină cade pe o oglindă plană și se reflectă");
-  const ctl = controale(box, rng("a", "Unghiul de incidență α, °", 0, 85, 1, 40));
+  const box = cutie(el, "Simulare: legile reflexiei");
+  indemn(box, "Trage laserul cu mouse-ul sau mută glisorul. Raza reflectată face mereu cu perpendiculara același unghi ca raza incidentă. Apoi pune hârtie în locul oglinzii.");
+  const P = panza(box, 640, 360, "O rază de lumină cade pe o oglindă plană și se reflectă");
+  const ctl = controale(box, rng("a", "Unghiul de incidență α, °", 0, 85, 1, 40) + `<label>Suprafața <select class="inp" data-k="s"><option value="0">oglindă netedă</option><option value="1">hârtie (aspră)</option></select></label>`);
   const r = afisaj(box, [["a", "Unghiul de incidență α"], ["b", "Unghiul de reflexie β"], ["ab", "Unghiul dintre raze"]]);
-  const A = ctl.querySelector('[data-k="a"]');
+  const A = ctl.querySelector('[data-k="a"]'), SS = ctl.querySelector('[data-k="s"]'), O = [320, 292], R = 200, tr = (s) => window.I18N ? window.I18N.t(s) : s;
+  const mv = (e) => { const b = P.c.getBoundingClientRect(), X = (e.clientX - b.left) * 640 / b.width - O[0], Y = O[1] - (e.clientY - b.top) * 360 / b.height; A.value = Math.max(0, Math.min(85, Math.atan2(-X, Math.max(1, Y)) / RAD)); };
+  P.c.style.cursor = "grab"; P.c.style.touchAction = "pan-y"; let tras = false;
+  P.c.addEventListener("pointerdown", (e) => { tras = true; try { P.c.setPointerCapture(e.pointerId); } catch (q) {} mv(e); }); P.c.addEventListener("pointermove", (e) => { if (tras) mv(e); }); ["pointerup", "pointercancel"].forEach((k) => P.c.addEventListener(k, () => { tras = false; }));
+  const pt = (d, q) => [O[0] + d * Math.sin(q * RAD), O[1] - d * Math.cos(q * RAD)];
+  const fas = (x, a, b, o = 1) => { x.lineCap = "round"; for (const [c, w] of [["rgba(255,40,40," + .22 * o + ")", 13], ["rgba(255,70,55," + o + ")", 4.5], ["rgba(255,235,230," + o + ")", 1.6]]) { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); } x.lineCap = "butt"; };
+  const varf = (x, a, b, t) => { const X = a[0] + (b[0] - a[0]) * t, Y = a[1] + (b[1] - a[1]) * t; x.save(); x.translate(X, Y); x.rotate(Math.atan2(b[1] - a[1], b[0] - a[0])); x.fillStyle = "#ffe3df"; x.strokeStyle = "rgba(5,14,40,.7)"; x.lineWidth = 2; x.beginPath(); x.moveTo(9, 0); x.lineTo(-7, -7); x.lineTo(-3, 0); x.lineTo(-7, 7); x.closePath(); x.stroke(); x.fill(); x.restore(); };
   return bucla(P.c, () => {
-    const a = +A.value, x = P.x, O = [320, 250], L = 210;
-    x.clearRect(0, 0, 640, 300);
-    x.fillStyle = "rgba(190,210,255,.15)"; x.fillRect(90, 250, 460, 14); linie(x, 90, 250, 550, 250, C.ink, 4);
-    for (let i = 0; i < 23; i++) linie(x, 96 + i * 20, 264, 86 + i * 20, 280, C.line, 1.5);
-    linie(x, O[0], O[1], O[0], 30, C.muted, 1.5, true);
-    const Sr = [O[0] - L * Math.sin(a * RAD), O[1] - L * Math.cos(a * RAD)], B = [O[0] + L * Math.sin(a * RAD), O[1] - L * Math.cos(a * RAD)];
-    cutieR(x, Sr[0] - 14, Sr[1] - 9, 28, 18, 4, "#5b6b8c", null);
-    raza(x, Sr[0], Sr[1], O[0], O[1]); raza(x, O[0], O[1], B[0], B[1]);
-    if (a > 0) { arcG(x, O[0], O[1], 48, -Math.PI / 2 - a * RAD, -Math.PI / 2, C.acc); arcG(x, O[0], O[1], 56, -Math.PI / 2, -Math.PI / 2 + a * RAD, C.sky); }
-    text(x, "α", O[0] - 70 * Math.sin(a * RAD / 2), O[1] - 70 * Math.cos(a * RAD / 2) + 5, C.acc, "center", "italic 700 20px 'Times New Roman', serif");
-    text(x, "β", O[0] + 76 * Math.sin(a * RAD / 2), O[1] - 76 * Math.cos(a * RAD / 2) + 5, C.sky, "center", "italic 700 20px 'Times New Roman', serif");
-    ctl.querySelector('[data-v="a"]').textContent = a + "°";
-    r.a.textContent = a + "°"; r.b.textContent = a + "°"; r.ab.textContent = 2 * a + "°";
+    const a = +A.value, dif = SS.value === "1", x = P.x, bg = foto("perete11");
+    if (bg) x.drawImage(bg, 0, 0, 640, 360); else { x.fillStyle = "#33404c"; x.fillRect(0, 0, 640, 360); }
+    // raportorul: discul optic cu gradații față de perpendiculară
+    x.fillStyle = "rgba(240,246,252,.13)"; x.strokeStyle = "rgba(240,246,252,.75)"; x.lineWidth = 1.5; x.beginPath(); x.arc(O[0], O[1], R, Math.PI, 0); x.closePath(); x.fill(); x.stroke();
+    for (let q = -90; q <= 90; q += 5) { const m = q % 10 === 0, p1 = pt(R, q), p2 = pt(R - (m ? 12 : 7), q); linie(x, p1[0], p1[1], p2[0], p2[1], "rgba(240,246,252,.85)", m ? 1.6 : 1); if (q % 30 === 0 && Math.abs(q) < 90) { const p = pt(R - 24, q); textF(x, Math.abs(q) + "°", p[0], p[1] + 5, "#fff", "center", "700 12px Inter, system-ui, sans-serif"); } }
+    linie(x, O[0], O[1], O[0], O[1] - R - 6, "rgba(255,255,255,.9)", 1.6, true);
+    // suprafața: oglindă sau hârtie
+    const g = x.createLinearGradient(0, O[1], 0, O[1] + 13);
+    if (dif) { g.addColorStop(0, "#fffdf4"); g.addColorStop(1, "#cfc7b0"); x.fillStyle = g; x.beginPath(); x.moveTo(100, O[1] + 12); for (let i = 0; i <= 110; i++) x.lineTo(100 + i * 4, O[1] + (i % 2 ? 0 : 2.6) + (i * 7 % 3) * .6); x.lineTo(540, O[1] + 12); x.closePath(); x.fill(); }
+    else { g.addColorStop(0, "#f4fcff"); g.addColorStop(.25, "#9cc3d8"); g.addColorStop(1, "#33495a"); x.fillStyle = g; x.fillRect(100, O[1], 440, 13); }
+    const Sr = pt(R + 6, -a), B = pt(R + 60, a);
+    fas(x, Sr, O); varf(x, Sr, O, .45);
+    if (!dif) { fas(x, O, B); varf(x, O, B, .4); }
+    else for (let i = -4; i <= 4; i++) { const q = i * 19 + 5 * Math.sin(i * 2.3), p = pt(150, q), k = .35 + .55 * Math.cos(q * RAD); fas(x, O, p, k * .8); varf(x, O, p, .8); }
+    x.save(); x.translate(Sr[0], Sr[1]); x.rotate((90 - a) * RAD + Math.PI); const l = x.createLinearGradient(0, -10, 0, 10); l.addColorStop(0, "#20252f"); l.addColorStop(.35, "#c3ccda"); l.addColorStop(1, "#171b23"); x.fillStyle = l; x.beginPath(); x.roundRect(4, -10, 46, 20, 5); x.fill(); x.fillStyle = "#d9a441"; x.fillRect(0, -6, 5, 12); x.restore();
+    disc(x, O[0], O[1], 9, "rgba(255,90,70,.45)"); disc(x, O[0], O[1], 3.5, "#fff");
+    if (a > 2) { x.lineWidth = 3; x.strokeStyle = "#ffd166"; x.beginPath(); x.arc(O[0], O[1], 62, -Math.PI / 2 - a * RAD, -Math.PI / 2); x.stroke(); if (!dif) { x.strokeStyle = "#7ee0f5"; x.beginPath(); x.arc(O[0], O[1], 70, -Math.PI / 2, -Math.PI / 2 + a * RAD); x.stroke(); }
+      const f = "italic 700 22px 'Times New Roman', serif", u = Math.max(a / 2, 11), p = pt(86, -u), q = pt(92, u); textF(x, "α", p[0], p[1] + 6, "#ffd166", "center", f); if (!dif) textF(x, "β", q[0], q[1] + 6, "#7ee0f5", "center", f); }
+    ctl.querySelector('[data-v="a"]').textContent = a + "°"; r.a.textContent = a + "°"; r.b.textContent = dif ? tr("diferit") : a + "°"; r.ab.textContent = dif ? tr("diferit") : 2 * a + "°";
+    textF(x, dif ? "reflexie difuză: lumina se împrăștie în toate direcțiile" : "reflexie regulată", 320, 346, "#fff", "center", "700 14px Inter, system-ui, sans-serif");
   });
 };
 

@@ -815,22 +815,36 @@ const arcU = (cx, cy, r, a1, a2) => arcS(cx, cy, r, a1 * Math.PI / 180, a2 * Mat
 const lblU = (cx, cy, r, a, t, cls = "tx it") => `<text class="${cls}" x="${(cx + r * Math.cos(a * Math.PI / 180)).toFixed(1)}" y="${(cy + r * Math.sin(a * Math.PI / 180) + 7).toFixed(1)}" text-anchor="middle">${t}</text>`;
 
 /* 1.1 Legile reflexiei */
-F.reflexie = () => `<svg viewBox="0 0 720 270" class="ilus" role="img" aria-label="Raza incidentă AO, raza reflectată OB și perpendiculara OC: unghiul de reflexie este egal cu unghiul de incidență">${def("rf")}
-  <g data-k="ogl"><line class="st1" style="stroke-width:4" x1="160" y1="220" x2="560" y2="220"/>${Array.from({ length: 20 }, (_, i) => `<line class="st2" x1="${168 + i * 20}" y1="222" x2="${158 + i * 20}" y2="236"/>`).join("")}<text class="tx" x="146" y="216" text-anchor="end">M</text><text class="tx" x="574" y="216">N</text></g>
-  <g data-k="norm">${norm(360, 40, 220)}<text class="tx" x="368" y="44">C</text><text class="tx" x="368" y="252">O</text></g>
-  <g data-k="inc">${rz("rf", 244.3, 82.1, 360, 220)}<text class="tx" x="232" y="74" text-anchor="end">A</text></g>
-  <g data-k="refl">${rz("rf", 360, 220, 475.7, 82.1)}<text class="tx" x="486" y="74">B</text></g>
-  <g data-k="alfa">${arcU(360, 220, 52, -130, -90)}${lblU(360, 220, 72, -112, "α")}</g>
-  <g data-k="beta">${arcU(360, 220, 52, -90, -50)}${lblU(360, 220, 72, -68, "β")}</g></svg>`;
+F["foto-reflexie"] = () => { const O = [672, 432], L = 430, U = 45, un = (r, a) => [O[0] + r * Math.sin(a * Math.PI / 180), O[1] - r * Math.cos(a * Math.PI / 180)], A = un(L, -U), B = un(L, U);
+  const fas = (P, Q, id) => `<path d="M${P} L${Q}" stroke="#ff2d2d" stroke-width="22" opacity=".18" stroke-linecap="round"/><path d="M${P} L${Q}" stroke="#ff5a4d" stroke-width="9" stroke-linecap="round"/><path d="M${P} L${Q}" stroke="#ffe3df" stroke-width="3" stroke-linecap="round"/>`;
+  const mij = (P, Q) => { const s = (t) => [P[0] + (Q[0] - P[0]) * t, P[1] + (Q[1] - P[1]) * t]; return varfF([.44, .455, .47, .485, .5].map(s), .5, "#ffd9d4", 2.2); };
+  const arc = (r, a, b, c) => { const p = un(r, a), q = un(r, b); return `<path d="M${p} A${r} ${r} 0 0 1 ${q}" fill="none" stroke="rgba(5,14,40,.6)" stroke-width="10"/><path d="M${p} A${r} ${r} 0 0 1 ${q}" fill="none" stroke="${c}" stroke-width="5"/>`; };
+  return peste("frf", `<defs><linearGradient id="g11l" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2b3140"/><stop offset=".35" stop-color="#b8c2d2"/><stop offset="1" stop-color="#1c212c"/></linearGradient></defs>
+  <g data-k="ogl"><path class="inel" d="M407 360 L 936 360 L 1017 514 L 328 514 Z" style="stroke:#8fd3ff"/></g>
+  <g data-k="norm">${linie11(O, un(390, 0))}</g>
+  <g data-k="inc">${fas(A, O)}${mij(A, O)}<g transform="translate(${A}) rotate(45)"><rect x="-120" y="-24" width="124" height="48" rx="10" fill="url(#g11l)" stroke="#0b1326" stroke-width="3"/><rect x="0" y="-13" width="14" height="26" fill="#d9a441"/></g></g>
+  <g data-k="refl">${fas(O, B)}${mij(O, B)}</g>
+  <g data-k="alfa">${arc(130, -U, 0, "#ffd166")}${litP("α", ...un(92, -23).map((v, i) => v + (i ? 14 : 0)), "#c27a00", 46)}</g><g data-k="beta">${arc(144, 0, U, "#7ee0f5")}${litP("β", ...un(100, 23).map((v, i) => v + (i ? 14 : 0)), "#0b76b8", 46)}</g>
+  <circle cx="${O[0]}" cy="${O[1]}" r="16" fill="#ff5a4d" opacity=".5"/><circle cx="${O[0]}" cy="${O[1]}" r="7" fill="#fff"/>
+  ${litP("A", 420, 96, "#c21f1f", 44)}${litP("B", B[0] + 34, B[1] + 6, "#c21f1f", 44)}${litP("C", 708, 60, "#33415e", 44)}${litP("O", 672, 494, "#33415e", 40)}`); };
+const linie11 = (P, Q, c = "#fff") => `<path d="M${P} L${Q}" stroke="rgba(5,14,40,.6)" stroke-width="8" stroke-dasharray="16 12"/><path d="M${P} L${Q}" stroke="${c}" stroke-width="4" stroke-dasharray="16 12"/>`;
 
 /* 1.1 Imaginea unei surse punctiforme în oglinda plană */
-F.oglindaPlana = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Razele reflectate de oglinda plană par să vină din punctul S1, aflat în spatele oglinzii la aceeași distanță ca sursa S">${def("op")}
-  <g data-k="ogl"><line class="st1" style="stroke-width:4" x1="360" y1="20" x2="360" y2="260"/>${Array.from({ length: 12 }, (_, i) => `<line class="st2" x1="362" y1="${28 + i * 20}" x2="376" y2="${18 + i * 20}"/>`).join("")}</g>
-  <g data-k="sursa"><circle cx="250" cy="100" r="9" fill="#f59e0b"/><text class="tx" x="244" y="82" text-anchor="end">S</text></g>
-  <g data-k="raze">${rz("op", 250, 100, 360, 60)}${rz("op", 250, 100, 360, 170)}</g>
-  <g data-k="refl">${rz("op", 360, 60, 228, 12)}${rz("op", 360, 170, 228, 254)}</g>
-  <g data-k="prel">${prel(360, 60, 470, 100)}${prel(360, 170, 470, 100)}<circle class="fl-k" cx="470" cy="100" r="5" style="opacity:.6"/><text class="tx" x="482" y="92">S<tspan dy="6" font-size="13">1</tspan></text></g>
-  <g data-k="dist"><line class="st2 dash" x1="250" y1="100" x2="470" y2="100"/>${cota(250, 360, 128, "d")}${cota(360, 470, 128, "d")}</g></svg>`;
+F["foto-oglindaPlana"] = () => { const S = [392, 250], S1 = [952, 250], X = 672, E = [[250, 520], [250, 630]], H = E.map((e) => [X, S1[1] + (e[1] - S1[1]) * (S1[0] - X) / (S1[0] - e[0])]);
+  const cot = (a, b) => `<path d="M${a} 128 V 172 M${b} 128 V 172 M${a} 150 H ${b}" stroke="#fff" stroke-width="3"/><text x="${(a + b) / 2}" y="136" text-anchor="middle" fill="#fff" style="font:italic 700 40px 'Times New Roman',serif">d</text>`;
+  return peste("fop", `<defs><radialGradient id="g11s"><stop offset="0" stop-color="#fffbe6"/><stop offset=".25" stop-color="#ffd166"/><stop offset="1" stop-color="#ff9d1a" stop-opacity="0"/></radialGradient><linearGradient id="g11o" x1="0" x2="1"><stop offset="0" stop-color="#f2fbff"/><stop offset=".3" stop-color="#9fc4d8"/><stop offset="1" stop-color="#40596b"/></linearGradient><radialGradient id="g11i"><stop offset="0" stop-color="#07101f"/><stop offset=".42" stop-color="#07101f"/><stop offset=".45" stop-color="#5b8fb0"/><stop offset="1" stop-color="#1f4a66"/></radialGradient></defs>
+  <g data-k="ogl"><rect x="${X}" y="40" width="20" height="676" rx="3" fill="url(#g11o)"/></g>
+  <g data-k="prel">${H.map((h) => linie11(h, S1, "#c9d6ea")).join("")}<circle cx="${S1[0]}" cy="${S1[1]}" r="62" fill="url(#g11s)" opacity=".45"/><circle cx="${S1[0]}" cy="${S1[1]}" r="13" fill="none" stroke="#ffd166" stroke-width="4" stroke-dasharray="7 5"/><text x="${S1[0] + 34}" y="${S1[1] - 20}" fill="#fff" style="font:italic 700 46px 'Times New Roman',serif">S<tspan dy="12" font-size="28">1</tspan></text></g>
+  <g data-k="raze">${H.map((h) => sgL(...S, X - 2, h[1], "#ffb020", 5)).join("")}</g>
+  <g data-k="refl">${H.map((h, i) => sgL(...h, E[i][0] + 34, E[i][1] + (i ? -8 : 14), "#7ee787", 5)).join("")}</g>
+  <g data-k="dist"><path d="M${S} H ${S1[0]}" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 8" opacity=".7"/>${cot(S[0], X)}${cot(X + 1, S1[0])}</g>
+  <g data-k="sursa"><circle cx="${S[0]}" cy="${S[1]}" r="66" fill="url(#g11s)"/><circle cx="${S[0]}" cy="${S[1]}" r="12" fill="#fffbe6"/><text x="${S[0] - 40}" y="${S[1] - 20}" text-anchor="end" fill="#fff" style="font:italic 700 46px 'Times New Roman',serif">S</text></g>
+  <g><path d="M288 575 Q 232 488 128 556 Q 176 650 288 575 Z" fill="#f4f6fa" stroke="#d9a583" stroke-width="7"/><ellipse cx="256" cy="572" rx="26" ry="40" fill="url(#g11i)"/><path d="M296 562 Q 230 462 118 540" fill="none" stroke="#7a4a30" stroke-width="7"/></g>
+  ${et(714, 696, LB("oglinda plană", "плоское зеркало", "plane mirror"), "start")}`); };
+F["foto-lac"] = () => peste("flc", `<g data-k="mun"><path class="inel" d="M126 164 L 240 124 L 420 104 L 520 124 L 660 200 L 870 198 L 1040 232 L 800 330 L 640 348 L 480 270 L 330 246 Z" style="stroke:#fff"/></g><g data-k="img"><path class="inel" d="M160 600 L 300 640 L 500 640 L 700 540 L 880 552 L 1030 512 L 800 410 L 620 404 L 480 500 Z" style="stroke:#7ee0f5"/></g>`);
+F["foto-lumanare"] = () => peste("flu", `<g data-k="lum"><path class="inel" d="M424 380 L 498 276 L 520 276 L 588 380 V 640 L 600 660 L 420 660 Z" style="stroke:#ffd166"/></g><g data-k="img"><path class="inel" d="M784 326 L 844 236 L 862 236 L 916 326 L 910 536 L 784 536 Z" style="stroke:#7ee0f5"/></g><g data-k="ogl"><path class="inel" d="M676 78 L 994 98 L 980 632 L 672 576 Z" style="stroke:#fff"/></g>`);
+F["foto-difuza"] = () => peste("fdf", `<g data-k="foi"><path class="inel" d="M168 284 Q 420 180 502 238 Q 620 170 816 188 L 1000 520 Q 760 510 622 602 Q 460 560 220 668 Z" style="stroke:#1d5fd0"/></g><g data-k="ogl"><ellipse class="inel" cx="1134" cy="262" rx="126" ry="156" transform="rotate(12 1134 262)" style="stroke:#ffd166"/></g>`);
+F["foto-bicicleta"] = () => peste("fbi", `<g data-k="cat">${[[1010, 418, 34], [1006, 516, 26], [680, 440, 22], [786, 492, 22]].map(([a, b, r]) => `<circle class="inel" cx="${a}" cy="${b}" r="${r}" style="stroke:#ffd166"/>`).join("")}</g><g data-k="ves"><path class="inel" d="M756 262 L 800 234 L 832 400 L 780 442 L 754 340 Z" style="stroke:#fff"/></g>`);
 
 /* 1.2 Refracția la trecerea din aer în sticlă */
 F.refractie = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="La trecerea din aer în sticlă raza se apropie de perpendiculară: unghiul de refracție este mai mic decât unghiul de incidență">${def("rr")}

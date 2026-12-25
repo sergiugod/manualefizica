@@ -19,14 +19,20 @@ T["1-1"] = {
   invata: [
     { t: "p", h: "Într-un mediu omogen și transparent lumina se propagă în linie dreaptă. Direcția ei o reprezentăm printr-o linie cu săgeată, numită <b>rază de lumină</b>. Când lumina ajunge la suprafața de separare a două medii, o parte din ea se întoarce în mediul din care a venit." },
     { t: "def", titlu: "Reflexia luminii", h: "<p><b>Reflexia luminii</b> este fenomenul de întoarcere a luminii în mediul din care a venit, la întâlnirea suprafeței de separare a două medii.</p>" },
-    { t: "fig", id: "reflexie", cap: "Raza incidentă AO, raza reflectată OB și perpendiculara OC ridicată în punctul de incidență O.",
+    { t: "fig", id: "foto-lac", foto: "img/t110-lac.webp", alt: "Munți cu zăpadă și brazi care se reflectă într-un lac liniștit", cap: "Un lac liniștit reflectă munții ca o oglindă (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 66.7, y: 81.5, t: "Suprafața reflectătoare", d: "Oglinda plană: o suprafață netedă care reflectă aproape toată lumina.", k: ["ogl"] },
-        { x: 42, y: 56, t: "Raza incidentă AO", d: "Raza care cade pe suprafață. Punctul O se numește punct de incidență.", k: ["inc"] },
-        { x: 58, y: 56, t: "Raza reflectată OB", d: "Raza care se întoarce de la suprafață în același mediu.", k: ["refl"] },
-        { x: 52.8, y: 33, t: "Perpendiculara OC", d: "Dreapta perpendiculară pe suprafață în punctul de incidență. Față de ea se măsoară unghiurile.", k: ["norm"] },
-        { x: 42.4, y: 75.9, t: `Unghiul de incidență ${q("alf")}`, d: "Unghiul dintre raza incidentă și perpendiculară, nu dintre rază și suprafață.", k: ["alfa"] },
-        { x: 57.6, y: 75.9, t: `Unghiul de reflexie ${q("bet")}`, d: "Unghiul dintre raza reflectată și perpendiculară. Este egal cu unghiul de incidență.", k: ["beta"] }
+        { x: 31.2, y: 26.5, t: "Muntele", d: "Lumina Soarelui se reflectă de la el în toate direcțiile. O parte ajunge direct la noi, alta cade pe apă.", k: ["mun"] },
+        { x: 44.6, y: 63.5, t: "Imaginea din apă", d: "Este răsturnată față de munte și puțin mai întunecată: apa reflectă doar o parte din lumină.", k: ["img"] },
+        { x: 67.0, y: 91.3, t: "Apa de lângă mal", d: "Aici privim aproape vertical, iar apa reflectă puțină lumină. De aceea se vede fundul lacului.", k: ["apa"] }
+      ] },
+    { t: "fig", id: "foto-reflexie", foto: "img/t110-masa.webp", alt: "O rază laser cade pe o oglindă așezată pe masă și se reflectă; unghiurile față de perpendiculară sunt egale", cap: "Raza incidentă AO, raza reflectată OB și perpendiculara OC ridicată în punctul de incidență O. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 67.0, y: 62.2, t: "Suprafața reflectătoare", d: "Oglinda plană: o suprafață netedă care reflectă aproape toată lumina.", k: ["ogl"] },
+        { x: 37.2, y: 27.2, t: "Raza incidentă AO", d: "Raza care cade pe suprafață. Punctul O se numește punct de incidență.", k: ["inc"] },
+        { x: 62.9, y: 27.2, t: "Raza reflectată OB", d: "Raza care se întoarce de la suprafață în același mediu.", k: ["refl"] },
+        { x: 50.0, y: 14.6, t: "Perpendiculara OC", d: "Dreapta perpendiculară pe suprafață în punctul de incidență. Față de ea se măsoară unghiurile.", k: ["norm"] },
+        { x: 44.3, y: 33.1, t: `Unghiul de incidență ${q("alf")}`, d: "Unghiul dintre raza incidentă și perpendiculară, nu dintre rază și suprafață.", k: ["alfa"] },
+        { x: 56.0, y: 31.7, t: `Unghiul de reflexie ${q("bet")}`, d: "Unghiul dintre raza reflectată și perpendiculară. Este egal cu unghiul de incidență.", k: ["beta"] }
       ] },
     { t: "ret", titlu: "Legile reflexiei luminii", h: "<p>1. Raza incidentă, raza reflectată și perpendiculara ridicată pe suprafață în punctul de incidență se află în același plan.</p><p>2. Unghiul de reflexie este egal cu unghiul de incidență: β = α.</p>" },
     { t: "sim", nume: "reflexie" },
@@ -38,20 +44,38 @@ T["1-1"] = {
       ex: "Unghiul de incidență se măsoară de la perpendiculară: α = 90° − 30° = 60°. Atunci β = α = 60°.",
       indiciu: "Unghiurile se măsoară de la perpendiculară, nu de la suprafață." },
     { t: "p", h: "Drumul razelor de lumină este reversibil: dacă raza cade pe oglindă pe direcția BO, ea se reflectă pe direcția OA. O suprafață netedă reflectă un fascicul paralel tot ca fascicul paralel; aceasta este <b>reflexia regulată</b>. Suprafețele aspre (hârtia, peretele, pânza) au mici denivelări orientate diferit și împrăștie lumina în toate direcțiile; aceasta este <b>reflexia difuză</b>. Datorită reflexiei difuze vedem obiectele care nu emit lumină, din orice loc al camerei." },
-    { t: "fig", id: "oglindaPlana", cap: "Razele reflectate de oglinda plană par să vină din punctul S₁, aflat în spatele oglinzii.",
+    { t: "fig", id: "foto-difuza", foto: "img/t110-difuza.webp", alt: "O carte deschisă cu pagini albe și o oglindă rotundă sub lumina unei lămpi", cap: "Reflexia difuză pe hârtie și reflexia regulată pe oglindă (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 31.7, y: 42.1, t: "Sursa de lumină S", d: "Un punct luminos aflat în fața oglinzii.", k: ["sursa"] },
-        { x: 42.4, y: 28.6, t: "Razele incidente", d: "Pornesc de la sursă în direcții diferite și cad pe oglindă.", k: ["raze"] },
-        { x: 40.8, y: 75.7, t: "Razele reflectate", d: "Se reflectă după legea β = α și ajung în ochiul observatorului.", k: ["refl"] },
-        { x: 57.6, y: 48.2, t: "Imaginea S₁", d: "Razele reflectate nu se intersectează, se intersectează doar <b>prelungirile</b> lor. De aceea imaginea este <b>virtuală</b>: nu poate fi obținută pe un ecran.", k: ["prel"] },
-        { x: 42.4, y: 53.6, t: "Distanțele până la oglindă", d: "Sursa și imaginea se află la aceeași distanță de oglindă, pe aceeași perpendiculară.", k: ["dist"] }
+        { x: 53.6, y: 47.6, t: "Hârtia", d: "Are fibre mici, orientate diferit, și împrăștie lumina în toate direcțiile. De aceea pagina se vede la fel de bine din orice loc.", k: ["foi"] },
+        { x: 84.1, y: 39.7, t: "Oglinda", d: "Reflectă lumina într-o singură direcție. În ea se vede imaginea lămpii.", k: ["ogl"] },
+        { x: 64.0, y: 6.6, t: "Lampa", d: "Este sursa de lumină. Hârtia și oglinda nu emit lumină, ci doar o reflectă.", k: ["lam"] }
+      ] },
+    { t: "fig", id: "foto-oglindaPlana", foto: "img/t29-fond.webp", alt: "Razele de la sursa S se reflectă de oglinda plană spre ochi; prelungirile lor se întâlnesc în S1, în spatele oglinzii", cap: "Razele reflectate de oglinda plană par să vină din punctul S₁, aflat în spatele oglinzii. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 24.6, y: 39.7, t: "Sursa de lumină S", d: "Un punct luminos aflat în fața oglinzii.", k: ["sursa"] },
+        { x: 41.7, y: 31.7, t: "Razele incidente", d: "Pornesc de la sursă în direcții diferite și cad pe oglindă.", k: ["raze"] },
+        { x: 32.7, y: 62.2, t: "Razele reflectate", d: "Se reflectă după legea β = α și ajung în ochiul observatorului.", k: ["refl"] },
+        { x: 70.8, y: 43.7, t: "Imaginea S₁", d: "Razele reflectate nu se intersectează, se intersectează doar <b>prelungirile</b> lor. De aceea imaginea este <b>virtuală</b>: nu poate fi obținută pe un ecran.", k: ["prel"] },
+        { x: 66.6, y: 14.3, t: "Distanțele până la oglindă", d: "Sursa și imaginea se află la aceeași distanță de oglindă, pe aceeași perpendiculară.", k: ["dist"] }
       ] },
     { t: "ret", titlu: "Imaginea în oglinda plană", h: "<p>Imaginea unui obiect în oglinda plană este <b>virtuală</b>, <b>dreaptă</b>, <b>de aceeași mărime</b> cu obiectul și <b>simetrică</b> cu obiectul față de oglindă: se află la aceeași distanță în spatele oglinzii. Stânga și dreapta își schimbă locul în imagine.</p>" },
+    { t: "fig", id: "foto-lumanare", foto: "img/t110-lumanare.webp", alt: "O lumânare aprinsă în fața unei oglinzi verticale în care se vede imaginea ei", cap: "Lumânarea și imaginea ei în oglinda plană (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 37.7, y: 74.1, t: "Lumânarea", d: "Este obiectul. Razele ei pornesc în toate direcțiile, iar o parte cad pe oglindă.", k: ["lum"] },
+        { x: 63.2, y: 59.5, t: "Imaginea", d: "Are aceeași mărime ca lumânarea. Pare mai mică doar pentru că este mai departe de noi. Dacă pui un ecran în spatele oglinzii, pe el nu apare nimic: imaginea este virtuală.", k: ["img"] },
+        { x: 69.9, y: 17.2, t: "Oglinda", d: "Este o placă de sticlă cu un strat subțire de argint sau de aluminiu pe spate, care reflectă lumina.", k: ["ogl"] }
+      ] },
     { t: "exemplu", enunt: "Unghiul dintre raza incidentă și raza reflectată este de 80°. Determină unghiul de incidență și unghiul dintre raza reflectată și suprafața oglinzii.",
       seDa: [`${q("alf")} + ${q("bet")} = 80°`], si: ["unghiurile se exprimă în grade"],
       pasi: [`Din legea reflexiei ${q("bet")} = ${q("alf")}, deci 2${q("alf")} = 80°, ${q("alf")} = 40°`, `Unghiul cu suprafața: 90° − ${q("bet")} = 90° − 40° = 50°`], r: `${q("alf")} = 40°; unghiul cu suprafața este de 50°` },
     { t: "ist", titlu: "Heron din Alexandria (sec. I)", h: "Matematician și inginer grec. A arătat că lumina care se reflectă de la o oglindă plană urmează drumul cel mai scurt dintre sursă și ochi, iar din această idee rezultă egalitatea unghiurilor de incidență și de reflexie." },
     { t: "ext", titlu: "Pentru curioși", h: "Reflectorii de pe bicicletă și de pe hainele cu benzi reflectorizante sunt formați din multe oglinzi mici așezate în unghi drept. Lumina farurilor se întoarce înapoi exact spre șofer, așa că biciclistul se vede noaptea de departe. Periscopul folosește două oglinzi plane înclinate la 45°." },
+    { t: "fig", id: "foto-bicicleta", foto: "img/t110-bicicleta.webp", alt: "O bicicletă pe marginea unui drum, noaptea; reflectoarele și vesta strălucesc în lumina farurilor", cap: "Elementele reflectorizante se văd noaptea de departe (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 79.0, y: 51.6, t: "Ochii de pisică", d: "Conțin multe oglinzi mici așezate în unghi drept. Lumina se reflectă de mai multe ori și se întoarce exact de unde a venit.", k: ["cat"] },
+        { x: 60.6, y: 38.4, t: "Vesta reflectorizantă", d: "Benzile ei conțin bile sau prisme foarte mici, care trimit lumina înapoi spre mașină.", k: ["ves"] },
+        { x: 43.9, y: 28.4, t: "Farurile", d: "Șoferul vede reflectoarele puternic luminate, pentru că ele trimit lumina farurilor înapoi spre mașina lui. Bicicleta are nevoie și de far, și de stop.", k: ["far"] }
+      ] },
     { t: "marimi", lista: ["alf", "bet"] },
     { t: "concepte", lista: ["reflexia luminii", "raza incidentă", "raza reflectată", "unghiul de incidență", "unghiul de reflexie", "reflexia difuză", "imaginea virtuală"] }
   ],

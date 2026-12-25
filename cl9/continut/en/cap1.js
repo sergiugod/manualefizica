@@ -19,14 +19,20 @@ T["1-1"] = {
   invata: [
     { t: "p", h: "In a uniform transparent medium light travels in a straight line. We show its direction with a line with an arrow, called a <b>light ray</b>. When light reaches the boundary between two media, part of it goes back into the medium it came from." },
     { t: "def", titlu: "Reflection of light", h: "<p><b>Reflection of light</b> is the return of light into the medium it came from when it meets the boundary between two media.</p>" },
-    { t: "fig", id: "reflexie", cap: "The incident ray AO, the reflected ray OB and the perpendicular OC drawn at the point of incidence O.",
+    { t: "fig", id: "foto-lac", foto: "img/t110-lac.webp", alt: "Snowy mountains and fir trees reflected in a calm lake", cap: "A calm lake reflects the mountains like a mirror (illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 66.7, y: 81.5, t: "The reflecting surface", d: "A plane mirror: a smooth surface that reflects almost all the light.", k: ["ogl"] },
-        { x: 42, y: 56, t: "The incident ray AO", d: "The ray that falls on the surface. Point O is called the point of incidence.", k: ["inc"] },
-        { x: 58, y: 56, t: "The reflected ray OB", d: "The ray that comes back from the surface into the same medium.", k: ["refl"] },
-        { x: 52.8, y: 33, t: "The perpendicular OC", d: "The line perpendicular to the surface at the point of incidence. The angles are measured from it.", k: ["norm"] },
-        { x: 42.4, y: 75.9, t: `Angle of incidence ${q("alf")}`, d: "The angle between the incident ray and the perpendicular, not between the ray and the surface.", k: ["alfa"] },
-        { x: 57.6, y: 75.9, t: `Angle of reflection ${q("bet")}`, d: "The angle between the reflected ray and the perpendicular. It equals the angle of incidence.", k: ["beta"] }
+        { x: 31.2, y: 26.5, t: "The mountain", d: "Sunlight is reflected from it in all directions. Part of it comes straight to us, part falls on the water.", k: ["mun"] },
+        { x: 44.6, y: 63.5, t: "The image in the water", d: "It is upside down and slightly darker: water reflects only part of the light.", k: ["img"] },
+        { x: 67.0, y: 91.3, t: "The water near the shore", d: "Here we look almost straight down, and the water reflects little light. That is why the bottom of the lake is visible.", k: ["apa"] }
+      ] },
+    { t: "fig", id: "foto-reflexie", foto: "img/t110-masa.webp", alt: "A laser ray falls on a mirror lying on a table and is reflected; the angles with the perpendicular are equal", cap: "The incident ray AO, the reflected ray OB and the perpendicular OC drawn at the point of incidence O. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 67.0, y: 62.2, t: "The reflecting surface", d: "A plane mirror: a smooth surface that reflects almost all the light.", k: ["ogl"] },
+        { x: 37.2, y: 27.2, t: "The incident ray AO", d: "The ray that falls on the surface. Point O is called the point of incidence.", k: ["inc"] },
+        { x: 62.9, y: 27.2, t: "The reflected ray OB", d: "The ray that comes back from the surface into the same medium.", k: ["refl"] },
+        { x: 50.0, y: 14.6, t: "The perpendicular OC", d: "The line perpendicular to the surface at the point of incidence. The angles are measured from it.", k: ["norm"] },
+        { x: 44.3, y: 33.1, t: `Angle of incidence ${q("alf")}`, d: "The angle between the incident ray and the perpendicular, not between the ray and the surface.", k: ["alfa"] },
+        { x: 56.0, y: 31.7, t: `Angle of reflection ${q("bet")}`, d: "The angle between the reflected ray and the perpendicular. It equals the angle of incidence.", k: ["beta"] }
       ] },
     { t: "ret", titlu: "The laws of reflection of light", h: "<p>1. The incident ray, the reflected ray and the perpendicular to the surface at the point of incidence lie in the same plane.</p><p>2. The angle of reflection equals the angle of incidence: β = α.</p>" },
     { t: "sim", nume: "reflexie" },
@@ -38,20 +44,38 @@ T["1-1"] = {
       ex: "The angle of incidence is measured from the perpendicular: α = 90° − 30° = 60°. Then β = α = 60°.",
       indiciu: "The angles are measured from the perpendicular, not from the surface." },
     { t: "p", h: "The path of light rays is reversible: if a ray falls on the mirror along BO, it is reflected along OA. A smooth surface reflects a parallel beam as a parallel beam; this is <b>regular reflection</b>. Rough surfaces (paper, a wall, cloth) have tiny bumps facing different ways and scatter light in all directions; this is <b>diffuse reflection</b>. Thanks to diffuse reflection we see objects that do not emit light from any place in the room." },
-    { t: "fig", id: "oglindaPlana", cap: "The rays reflected by the plane mirror seem to come from point S₁, behind the mirror.",
+    { t: "fig", id: "foto-difuza", foto: "img/t110-difuza.webp", alt: "An open book with white pages and a round mirror under the light of a lamp", cap: "Diffuse reflection from paper and regular reflection from a mirror (illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 31.7, y: 42.1, t: "The light source S", d: "A bright point in front of the mirror.", k: ["sursa"] },
-        { x: 42.4, y: 28.6, t: "The incident rays", d: "They leave the source in different directions and fall on the mirror.", k: ["raze"] },
-        { x: 40.8, y: 75.7, t: "The reflected rays", d: "They are reflected by the law β = α and reach the observer's eye.", k: ["refl"] },
-        { x: 57.6, y: 48.2, t: "The image S₁", d: "The reflected rays do not meet; only their <b>extensions</b> meet. That is why the image is <b>virtual</b>: it cannot be obtained on a screen.", k: ["prel"] },
-        { x: 42.4, y: 53.6, t: "Distances to the mirror", d: "The source and the image are at the same distance from the mirror, on the same perpendicular.", k: ["dist"] }
+        { x: 53.6, y: 47.6, t: "The paper", d: "Its tiny fibres point in different directions and scatter light everywhere. That is why the page is seen equally well from any place.", k: ["foi"] },
+        { x: 84.1, y: 39.7, t: "The mirror", d: "It reflects light in a single direction. The image of the lamp is seen in it.", k: ["ogl"] },
+        { x: 64.0, y: 6.6, t: "The lamp", d: "It is the light source. The paper and the mirror do not give off light, they only reflect it.", k: ["lam"] }
+      ] },
+    { t: "fig", id: "foto-oglindaPlana", foto: "img/t29-fond.webp", alt: "Rays from source S are reflected by the plane mirror towards the eye; their extensions meet at S1 behind the mirror", cap: "The rays reflected by the plane mirror seem to come from point S₁, behind the mirror. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 24.6, y: 39.7, t: "The light source S", d: "A bright point in front of the mirror.", k: ["sursa"] },
+        { x: 41.7, y: 31.7, t: "The incident rays", d: "They leave the source in different directions and fall on the mirror.", k: ["raze"] },
+        { x: 32.7, y: 62.2, t: "The reflected rays", d: "They are reflected by the law β = α and reach the observer's eye.", k: ["refl"] },
+        { x: 70.8, y: 43.7, t: "The image S₁", d: "The reflected rays do not meet; only their <b>extensions</b> meet. That is why the image is <b>virtual</b>: it cannot be obtained on a screen.", k: ["prel"] },
+        { x: 66.6, y: 14.3, t: "Distances to the mirror", d: "The source and the image are at the same distance from the mirror, on the same perpendicular.", k: ["dist"] }
       ] },
     { t: "ret", titlu: "The image in a plane mirror", h: "<p>The image of an object in a plane mirror is <b>virtual</b>, <b>upright</b>, <b>the same size</b> as the object and <b>symmetric</b> to the object with respect to the mirror: it is at the same distance behind the mirror. Left and right swap places in the image.</p>" },
+    { t: "fig", id: "foto-lumanare", foto: "img/t110-lumanare.webp", alt: "A lit candle in front of a vertical mirror in which its image is seen", cap: "A candle and its image in a plane mirror (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 37.7, y: 74.1, t: "The candle", d: "It is the object. Its rays leave in all directions, and some of them fall on the mirror.", k: ["lum"] },
+        { x: 63.2, y: 59.5, t: "The image", d: "It has the same size as the candle. It looks smaller only because it is farther from us. If you put a screen behind the mirror, nothing appears on it: the image is virtual.", k: ["img"] },
+        { x: 69.9, y: 17.2, t: "The mirror", d: "It is a sheet of glass with a thin layer of silver or aluminium on the back, which reflects the light.", k: ["ogl"] }
+      ] },
     { t: "exemplu", enunt: "The angle between the incident and the reflected rays is 80°. Find the angle of incidence and the angle between the reflected ray and the mirror surface.",
       seDa: [`${q("alf")} + ${q("bet")} = 80°`], si: ["the angles are given in degrees"],
       pasi: [`From the law of reflection ${q("bet")} = ${q("alf")}, so 2${q("alf")} = 80°, ${q("alf")} = 40°`, `Angle with the surface: 90° − ${q("bet")} = 90° − 40° = 50°`], r: `${q("alf")} = 40°; the angle with the surface is 50°` },
     { t: "ist", titlu: "Heron of Alexandria (1st century)", h: "Greek mathematician and engineer. He showed that light reflected by a plane mirror follows the shortest path between the source and the eye, and the equality of the angles of incidence and reflection follows from this idea." },
     { t: "ext", titlu: "For the curious", h: "The reflectors on a bicycle and on clothes with reflective strips are made of many tiny mirrors set at right angles. The light of car headlights goes back exactly towards the driver, so the cyclist can be seen from far away at night. A periscope uses two plane mirrors tilted at 45°." },
+    { t: "fig", id: "foto-bicicleta", foto: "img/t110-bicicleta.webp", alt: "A bicycle at the roadside at night; its reflectors and a vest shine in the headlights", cap: "Reflective elements are seen from far away at night (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 79.0, y: 51.6, t: "The reflectors", d: "They contain many small mirrors set at right angles. Light is reflected several times and goes back exactly where it came from.", k: ["cat"] },
+        { x: 60.6, y: 38.4, t: "The reflective vest", d: "Its strips contain very small beads or prisms that send the light back to the car.", k: ["ves"] },
+        { x: 43.9, y: 28.4, t: "The headlights", d: "The driver sees the reflectors shining brightly because they send the light of the headlights back to the car. A bicycle needs both a front light and a rear light.", k: ["far"] }
+      ] },
     { t: "marimi", lista: ["alf", "bet"] },
     { t: "concepte", lista: ["reflection of light", "incident ray", "reflected ray", "angle of incidence", "angle of reflection", "diffuse reflection", "virtual image"] }
   ],

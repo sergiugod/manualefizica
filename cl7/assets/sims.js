@@ -1297,48 +1297,87 @@ S.parghie = (el) => {
 /* ---------- Scripetele fix și scripetele mobil (tema 5.2) ---------- */
 S.scripete = (el) => {
   const C = culori(), box = cutie(el, "Simulare: scripetele");
-  indemn(box, "Alege scripetele și masa corpului, apoi trage de mâner. Compară forța activă cu greutatea și distanța parcursă de mână cu înălțimea la care urcă corpul.");
-  const P = panza(box, 640, 360, "Un corp ridicat cu un scripete fix sau cu un scripete mobil");
-  const ctl = controale(box, `<label>Scripetele <select data-k="t"><option value="fix">fix</option><option value="mobil" selected>mobil</option></select></label>
+  indemn(box, "Alege sistemul și numărul de scripeți mobili, apoi trage de inel. Compară forța activă cu greutatea și distanța parcursă de mână cu înălțimea la care urcă corpul.");
+  const P = panza(box, 640, 420, "Un corp ridicat cu diferite sisteme de scripeți");
+  const ctl = controale(box, `<label>Sistemul <select data-k="t"><option value="fix">un scripete fix</option><option value="mobil" selected>scripeți mobili</option><option value="mf">scripeți mobili + un scripete fix</option><option value="palan">palan: scripeți mobili + ficși</option></select></label>
+    <label>Scripeți mobili <select data-k="n"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></label>
     <label>Masa corpului <select data-k="m"><option value="0.2">200 g</option><option value="0.4" selected>400 g</option><option value="0.8">800 g</option></select></label><button class="btn alt" data-k="r">Reia</button>`);
-  const r = afisaj(box, [["F1", "Forța activă F1"], ["F2", "Forța rezistentă F2"], ["d", "Distanța parcursă de mână"], ["h", "Înălțimea la care urcă corpul"], ["L1", "Lucrul forței active"], ["L2", "Lucrul forței rezistente"]]);
+  const r = afisaj(box, [["F1", "Forța activă F1"], ["F2", "Forța rezistentă F2"], ["c", "Câștigul în forță F2 : F1"], ["d", "Distanța parcursă de mână"], ["h", "Înălțimea la care urcă corpul"], ["L1", "Lucrul forței active"], ["L2", "Lucrul forței rezistente"]]);
+  const nota = document.createElement("p"); nota.className = "small muted"; box.appendChild(nota);
+  const NOTE = {
+    fix: "Scripetele fix nu dă câștig în forță, dar schimbă sensul ei: tragem în jos, iar corpul urcă.",
+    mobil: "Fiecare scripete mobil atârnă de firul scripetelui următor și înjumătățește forța: câștigul este de 2, de 4 sau de 8 ori.",
+    mf: "Scripetele fix schimbă doar sensul forței: tragem în jos. Câștigul în forță îl dau numai scripeții mobili.",
+    palan: "Un singur fir trece pe rând peste toți scripeții. Corpul este ținut de 2, de 4 sau de 6 ramuri, deci câștigul este de 2, de 4 sau de 6 ori."
+  };
   ["suportLat", "scripeteR", "greutate"].forEach(foto);
-  const PX = 150;   // 150 px = 1 m; săgeata greutății are mereu 60 px, celelalte forțe la aceeași scară
-  let tip = "mobil", m = 0.4, d = 0, trage = false;
-  const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  q("t").onchange = (e) => { tip = e.target.value; d = 0; }; q("m").onchange = (e) => { m = +e.target.value; d = 0; }; q("r").onclick = () => { d = 0; };
-  const dmax = () => 0.6;   // cât poate parcurge mâna, în m
-  const mana = () => tip === "fix" ? [350, 178 + d * PX] : [350, 172 - d * PX];
+  const PX = 150, R = 18, YB = 64, YF = 106, DM = 0.8;   // 150 px = 1 m; YB: bara suportului; YF: axa scripeților ficși; DM: cât poate parcurge mâna, în m
+  const Y = { 1: [278], 2: [278, 215], 3: [278, 220, 165] };   // axele scripeților mobili la început, de jos în sus
+  let tip = "mobil", n = 1, m = 0.4, d = 0, trage = false;
+  const q = (k) => ctl.querySelector(`[data-k="${k}"]`), jos = () => tip !== "mobil";
+  const castig = (k) => tip === "fix" ? 1 : tip === "palan" ? 2 * k : 2 ** k;
+  q("t").onchange = (e) => { tip = e.target.value; d = 0; q("n").disabled = tip === "fix"; };
+  q("n").onchange = (e) => { n = +e.target.value; d = 0; }; q("m").onchange = (e) => { m = +e.target.value; d = 0; }; q("r").onclick = () => { d = 0; };
+  const xm = (i) => 210 + i * R, X0 = 126;   // xm: axa scripetelui mobil i din lanț; X0: capătul fixat al firului la palan
+  const y0m = () => jos() ? 150 : Y[n][n - 1] - 12;
+  const mana = () => [tip === "fix" ? 250 + R : tip === "mobil" ? xm(n - 1) + R : tip === "mf" ? xm(n - 1) + 3 * R : X0 + 4 * n * R, y0m() + (jos() ? 1 : -1) * d * PX];
   tragere(P, {
     start: (px, py) => { const [hx, hy] = mana(); return Math.hypot(px - hx, py - hy) < 34; },
-    muta: (px, py) => { const nou = tip === "fix" ? (py - 178) / PX : (172 - py) / PX; d = Math.max(d, Math.min(dmax(), nou)); trage = true; },
+    muta: (px, py) => { d = Math.max(d, Math.min(DM, (jos() ? 1 : -1) * (py - y0m()) / PX)); trage = true; },
     lasa: () => { trage = false; }
   });
   return bucla(P.c, () => {
-    const G = m * 10, F1 = tip === "fix" ? G : G / 2, h = tip === "fix" ? d : d / 2, KF = 60 / G;
-    const x = P.x, bg = foto("suportLat"), sc = foto("scripeteR"), gr = foto("greutate"), YB = 56; x.clearRect(0, 0, 640, 360);
-    if (bg) x.drawImage(bg, 0, 0, 640, 360);
-    const [hx, hy] = mana(), hg = 62 * Math.cbrt(m / 0.4), ser = "800 15px Inter, sans-serif";
-    const fir = (f) => { for (const [w, c] of [[4.4, "#1b2438"], [2.4, "#f6e7c4"]]) { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); f(); x.stroke(); } };
-    const roata = (cy, un) => { if (!sc) return; x.save(); x.translate(320, cy); x.rotate(un); x.drawImage(sc, -28, -28, 56, 56); disc(x, 0, -17, 2.6, "#e02424"); x.restore(); };   // punctul roșu arată că roata se rotește
-    const furca = (y1, y2) => { x.lineCap = "round"; linie(x, 320, y1, 320, y2, "#2b2f36", 8); linie(x, 320, y1, 320, y2, "#9aa3ad", 5); disc(x, 320, y1, 4.4, "#eef2f5"); x.lineCap = "butt"; };
-    const vf = (x1, y1, y2, c) => { linie(x, x1, y1, x1, y2, "rgba(5,14,40,.6)", 7); sageata(x, x1, y1, x1, y2, c, 4.4); disc(x, x1, y1, 3.6, "#fff"); };
-    const cota = (xc, y1, y2, x1, t, al) => { linie(x, xc, y1, x1, y1, "rgba(255,255,255,.8)", 1.4, true); linie(x, xc, y2, x1, y2, "rgba(255,255,255,.8)", 1.4, true); linie(x, xc, y1, xc, y2, "rgba(5,14,40,.6)", 5); linie(x, xc, y1, xc, y2, "#ffb020", 2.6); textF(x, t, xc + (al === "right" ? -9 : 9), (y1 + y2) / 2 + 5, "#ffd166", al, "800 14px Inter, sans-serif"); };
-    let xg, yg;   // cârligul de sus al greutății
+    const G = m * 10, k = castig(n), F1 = G / k, h = d / k, KF = 60 / G, dp = d * PX, hp = h * PX;
+    const x = P.x, bg = foto("suportLat"), sc = foto("scripeteR"), gr = foto("greutate"); x.clearRect(0, 0, 640, 420);
+    if (bg) x.drawImage(bg, -40, 0, 747, 420);
+    const [hx, hy] = mana(), hg = 60 * Math.cbrt(m / 0.4), ser = "800 14px Inter, sans-serif";
+    const fir = (f) => { for (const [w, c] of [[4.2, "#1b2438"], [2.2, "#f6e7c4"]]) { x.strokeStyle = c; x.lineWidth = w; x.lineJoin = "round"; x.beginPath(); f(); x.stroke(); } };
+    const roata = (cx, cy, un) => { if (!sc) return; x.save(); x.translate(cx, cy); x.rotate(un); x.drawImage(sc, 1.5 - R, 1.5 - R, 2 * R - 3, 2 * R - 3); disc(x, 0, -10, 2, "#e02424"); x.restore(); };   // punctul roșu arată că roata se rotește
+    const furca = (cx, y1, y2) => { x.lineCap = "round"; linie(x, cx, y1, cx, y2, "#2b2f36", 7); linie(x, cx, y1, cx, y2, "#9aa3ad", 4.2); disc(x, cx, y1, 3.6, "#eef2f5"); x.lineCap = "butt"; };
+    const vf = (x1, y1, y2, c) => { linie(x, x1, y1, x1, y2, "rgba(5,14,40,.6)", 7); sageata(x, x1, y1, x1, y2, c, 4); disc(x, x1, y1, 3.4, "#fff"); };
+    const cota = (xc, y1, y2, x1, t, al) => { linie(x, xc, y1, x1, y1, "rgba(255,255,255,.85)", 1.3, true); linie(x, xc, y2, x1, y2, "rgba(255,255,255,.85)", 1.3, true); linie(x, xc, y1, xc, y2, "rgba(5,14,40,.6)", 5); linie(x, xc, y1, xc, y2, "#ffb020", 2.6); textF(x, t, xc + (al === "right" ? -8 : 8), (y1 + y2) / 2 + 5, "#ffd166", al, "800 13px Inter, sans-serif"); };
+    let xg, yg, xs;   // cârligul de sus al greutății; marginea din stânga a sistemului
+    const prins = [];
     if (tip === "fix") {
-      xg = 290; yg = 228 - h * PX; fir(() => { x.moveTo(290, yg + 6); x.lineTo(290, 116); x.arc(320, 116, 30, Math.PI, 0); x.lineTo(350, hy - 9); }); roata(116, d * PX / 30); furca(116, YB + 3);
+      xg = 250 - R; yg = 246 - hp; xs = xg; fir(() => { x.moveTo(xg, yg + 6); x.lineTo(xg, YF); x.arc(250, YF, R, Math.PI, 0); x.lineTo(hx, hy - 9); }); roata(250, YF, dp / R); furca(250, YF, YB + 3);
+    } else if (tip === "palan") {
+      const yp = Y[1][0] - hp - 14, cm = (i) => X0 + (4 * i + 1) * R, cf = (i) => X0 + (4 * i + 3) * R;
+      fir(() => { x.moveTo(X0, YB); for (let i = 0; i < n; i++) { x.lineTo(cm(i) - R, yp); x.arc(cm(i), yp, R, Math.PI, 0, true); x.lineTo(cf(i) - R, YF); x.arc(cf(i), YF, R, Math.PI, 0); } x.lineTo(hx, hy - 9); }); prins.push(X0);
+      for (let i = 0; i < n; i++) { roata(cm(i), yp, -hp * (2 * i + 1) / R); roata(cf(i), YF, hp * (2 * i + 2) / R); furca(cf(i), YF, YB + 3); furca(cm(i), yp, yp + R + 9); }
+      xg = X0 + (2 * n - 1) * R; yg = yp + R + 8; xs = X0;
+      if (n > 1) { x.lineCap = "round"; linie(x, cm(0), yp + R + 9, cm(n - 1), yp + R + 9, "#2b2f36", 8); linie(x, cm(0), yp + R + 9, cm(n - 1), yp + R + 9, "#9aa3ad", 5); x.lineCap = "butt"; }
     } else {
-      const yp = 200 - h * PX; xg = 320; yg = yp + 36; fir(() => { x.moveTo(290, YB); x.lineTo(290, yp); x.arc(320, yp, 30, Math.PI, 0, true); x.lineTo(350, hy + 9); }); disc(x, 290, YB, 4.6, "#ffb020"); roata(yp, -h * PX / 30); furca(yp, yp + 38);
+      const ys = Y[n].map((y, i) => y - hp * 2 ** i);   // scripetele i urcă de 2^i ori mai mult decât corpul
+      ys.forEach((y, i) => { const cx = xm(i), ult = i === n - 1; prins.push(cx - R); fir(() => { x.moveTo(cx - R, YB); x.lineTo(cx - R, y); x.arc(cx, y, R, Math.PI, 0, true); if (!ult) x.lineTo(cx + R, ys[i + 1] + R + 8); else if (tip === "mf") { x.lineTo(cx + R, YF); x.arc(cx + 2 * R, YF, R, Math.PI, 0); x.lineTo(hx, hy - 9); } else x.lineTo(hx, hy + 9); }); });
+      ys.forEach((y, i) => { roata(xm(i), y, -hp * 2 ** i / R); furca(xm(i), y, y + R + 9); });
+      if (tip === "mf") { roata(xm(n - 1) + 2 * R, YF, dp / R); furca(xm(n - 1) + 2 * R, YF, YB + 3); }
+      xg = xm(0); yg = ys[0] + R + 8; xs = xg - R;
     }
+    prins.forEach((p) => disc(x, p, YB, 4, "#ffb020"));
     if (gr) x.drawImage(gr, xg - hg * 0.214, yg, hg * 0.428, hg);
     const yc = yg + hg / 2; vf(xg, yc, yc + G * KF, "#ff6b5e"); textF(x, "F2 = " + fmt(G, 1) + " N", xg - 16, yc + G * KF, "#ff9d92", "right", ser);
-    x.strokeStyle = "#0d1a33"; x.lineWidth = 7; x.beginPath(); x.arc(hx, hy, 10, 0, PI2); x.stroke(); x.strokeStyle = trage ? "#f0701a" : "#1d5fd0"; x.lineWidth = 4.4; x.beginPath(); x.arc(hx, hy, 10, 0, PI2); x.stroke();
-    if (trage || d > 0) { const s1 = tip === "fix" ? 1 : -1; vf(hx, hy, hy + s1 * F1 * KF, "#38bdf8"); textF(x, "F1 = " + fmt(F1, 1) + " N", hx + 18, hy + s1 * F1 * KF + (s1 > 0 ? 2 : 6), "#7dd3fc", "left", ser); }
-    if (d > 0.02) { cota(424, tip === "fix" ? 178 : 172, hy, hx + 12, "d = " + fmt(d, 2) + " m", "left"); const y0 = tip === "fix" ? 228 : 236; cota(192, y0, yg, xg - 8, "h = " + fmt(h, 2) + " m", "right"); }
-    if (d >= dmax() - 0.001) textF(x, "Apasă „Reia” ca să tragi din nou.", 320, 28, "#fff", "center", "700 15px Inter, sans-serif");
-    r.F1.textContent = trage || d > 0 ? fmt(F1, 1) + " N" : "0 N"; r.F2.textContent = fmt(G, 1) + " N";
+    x.strokeStyle = "#0d1a33"; x.lineWidth = 6.4; x.beginPath(); x.arc(hx, hy, 9, 0, PI2); x.stroke(); x.strokeStyle = trage ? "#f0701a" : "#1d5fd0"; x.lineWidth = 4; x.beginPath(); x.arc(hx, hy, 9, 0, PI2); x.stroke();
+    if (trage || d > 0) { const s1 = jos() ? 1 : -1, l = Math.max(12, F1 * KF); vf(hx, hy, hy + s1 * l, "#38bdf8"); textF(x, "F1 = " + fmt(F1, 2) + " N", hx + 17, hy + s1 * l + 5, "#7dd3fc", "left", ser); }
+    if (d > 0.02) { cota(hx + 28, y0m(), hy, hx + 12, "d = " + fmt(d, 2) + " m", "left"); cota(xs - (tip === "fix" ? 82 : 14), yg + hp, yg, xg - 8, "h = " + fmt(h, 2) + " m", "right"); }
+    // panoul de comparație: forța activă pentru 1, 2 și 3 scripeți mobili, față de greutate
+    x.fillStyle = "rgba(10,20,45,.86)"; x.beginPath(); x.roundRect(452, 14, 180, 392, 14); x.fill();
+    const unu = tip === "fix", B = unu ? [["F2", G, 1, "#ff6b5e", true], ["F1", G, 1, "#38bdf8", true]] : [["F2", G, 1, "#ff6b5e", true], ...[1, 2, 3].map((i) => [String(i), G / castig(i), castig(i), "#38bdf8", i === n])];
+    text(x, "Forța, în N", 542, 36, "#cfd8e3", "center", "700 13px Inter, sans-serif");
+    const YJ = 312, HB = 240, pas = unu ? 60 : 41, xb0 = 542 - pas * B.length / 2 + pas / 2;
+    linie(x, 460, YJ, 624, YJ, "#cfd8e3", 2);
+    B.forEach(([nu, F, c, col, act], i) => {
+      const cx = xb0 + i * pas, hb = HB * F / G; x.globalAlpha = act ? 1 : 0.45; x.fillStyle = col; x.beginPath(); x.roundRect(cx - 15, YJ - hb, 30, hb, [5, 5, 0, 0]); x.fill();
+      text(x, fmt(F, 2), cx, YJ - hb - 6, "#fff", "center", "800 13px Inter, sans-serif"); text(x, nu, cx, YJ + 19, "#fff", "center", /F/.test(nu) ? "italic 700 16px 'Times New Roman', serif" : "800 15px Inter, sans-serif");
+      if (nu !== "F2") text(x, (c > 1 ? c : "") + "h", cx, YJ + 76, "#ffd166", "center", "800 14px Inter, sans-serif"); x.globalAlpha = 1;
+      if (act && !unu && i) { x.strokeStyle = "#ffb020"; x.lineWidth = 2; x.beginPath(); x.roundRect(cx - 18, YJ + 4, 36, 20, 6); x.stroke(); }
+    });
+    if (!unu) text(x, "scripeți mobili", 562, YJ + 38, "#cfd8e3", "center", "600 12px Inter, sans-serif");
+    text(x, "mâna parcurge", 542, YJ + 58, "#ffd166", "center", "600 12px Inter, sans-serif");
+    if (d >= DM - 0.001) textF(x, "Apasă „Reia” ca să tragi din nou.", 230, 413, "#fff", "center", "700 14px Inter, sans-serif");
+    r.F1.textContent = fmt(F1, 2) + " N"; r.F2.textContent = fmt(G, 1) + " N"; r.c.textContent = String(k);
     r.d.textContent = fmt(d, 2) + " m"; r.h.textContent = fmt(h, 2) + " m";
     r.L1.textContent = fmt(F1 * d, 2) + " J"; r.L2.textContent = fmt(G * h, 2) + " J";
+    if (nota.dataset.t !== tip) { nota.dataset.t = tip; nota.textContent = NOTE[tip]; }
   });
 };
 

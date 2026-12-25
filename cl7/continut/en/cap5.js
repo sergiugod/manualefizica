@@ -57,8 +57,8 @@ T["5-1"] = {
     { t: "fig", id: "foto-ranga", foto: "img/t51-ranga.webp", alt: "The crowbar from the problem, not drawn to scale. The man's small force overcomes a force 4 times greater.", cap: "The crowbar from the problem, not drawn to scale. The man's small force overcomes a force 4 times greater. Move the mouse over the numbers or tap them.",
       pts: [
         { x: 63, y: 80, t: "The fulcrum", d: "The small rock under the bar. The bar turns about the point O.", k: ["o"] },
-        { x: 12, y: 41, t: "The effort force", d: "The man pushes down with F<sub>1</sub> = 200 N at the long end of the bar.", k: ["a"] },
-        { x: 78, y: 71, t: "The resistance force", d: "The stone presses on the short end with F<sub>2</sub> = 800 N, pointing down.", k: ["b"] },
+        { x: 12, y: 41, t: "The effort", d: "The man pushes down with F<sub>1</sub> = 200 N at the long end of the bar.", k: ["a"] },
+        { x: 78, y: 71, t: "The load", d: "The stone presses on the short end with F<sub>2</sub> = 800 N, pointing down.", k: ["b"] },
         { x: 52, y: 27.5, t: "The arms", d: "b<sub>1</sub> = 1.2 m and b<sub>2</sub> = 0.3 m. Check: 200 N × 1.2 m = 800 N × 0.3 m.", k: ["br"] }
       ] },
     { t: "p", h: "If a lever gives a gain in force, does it also give a gain in mechanical work? Let us see how far the ends of the lever move when it turns." },
@@ -136,17 +136,30 @@ T["5-2"] = {
   intro: "A flag rises up the pole when you pull the rope down, and a crane lifts concrete blocks with wheels that cables run over. These wheels are pulleys. You will learn how a fixed pulley differs from a movable pulley and what gain each one gives.",
   invata: [
     { t: "p", h: "A pulley is a wheel with a groove around its rim that can turn about an axle through its centre. A string or cable runs in the groove. A frame with a hook is attached to the axle." },
-    { t: "def", titlu: "The pulley", h: "<p>A <b>pulley</b> is a simple machine made of a wheel with a grooved rim that turns about an axle through its centre.</p><p>A pulley whose axle stays in place is called a <b>fixed pulley</b>. A pulley whose axle moves together with the body is called a <b>movable pulley</b>.</p>" },
-    { t: "fig", id: "scripeti", cap: "A fixed pulley and a movable pulley in balance. Tap the numbers.",
+    { t: "fig", id: "foto-carlig", foto: "img/t52-carlig.webp", alt: "The hook block of a crane: the wheels, the axle, the frame and the hook.", cap: "The hook block of a crane: the wheels, the axle, the frame and the hook. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 25, y: 9, t: "The axle of the fixed pulley", d: "The fixed pulley is attached to a support and its axle stays in place. The wheel only turns.", k: ["fix"] },
-        { x: 9, y: 72, t: "The load", d: "The body hangs on the string. The load F<sub>2</sub> equals the weight of the body.", k: ["f2a"] },
-        { x: 40, y: 80, t: "The effort on the fixed pulley", d: "We pull the string down with a force F<sub>1</sub> equal to F<sub>2</sub>. A fixed pulley gives no gain in force, but it changes the direction of the force.", k: ["f1a"] },
-        { x: 64, y: 9, t: "The fixed end of the string", d: "With a movable pulley one end of the string is tied to the support at point C.", k: ["c"] },
+        { x: 63, y: 17, t: "The grooved wheels", d: "Each cable runs in the groove around the rim of a wheel, so that it does not slip off.", k: ["r"] },
+        { x: 83, y: 31, t: "The axle", d: "It passes through the centre of the wheels. All the wheels turn about it.", k: ["a"] },
+        { x: 77, y: 54, t: "The frame", d: "The thick steel plates hold the axle and connect it to the hook.", k: ["f"] },
+        { x: 80, y: 83, t: "The hook", d: "The body to be lifted hangs from it. The whole block rises together with the body, so it is a movable pulley.", k: ["c"] }
+      ] },
+    { t: "def", titlu: "The pulley", h: "<p>A <b>pulley</b> is a simple machine made of a wheel with a grooved rim that turns about an axle through its centre.</p><p>A pulley whose axle stays in place is called a <b>fixed pulley</b>. A pulley whose axle moves together with the body is called a <b>movable pulley</b>.</p>" },
+    { t: "fig", id: "scripeti", foto: "img/t52-suport.webp", h: 756, cap: "A fixed pulley and a movable pulley in balance. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 41, y: 26, t: "The axle of the fixed pulley", d: "The fixed pulley is attached to a support and its axle stays in place. The wheel only turns.", k: ["fix"] },
+        { x: 18.5, y: 74, t: "The load", d: "The body hangs on the string. The load F<sub>2</sub> equals the weight of the body.", k: ["f2a"] },
+        { x: 46, y: 67, t: "The effort on the fixed pulley", d: "We pull the string down with a force F<sub>1</sub> equal to F<sub>2</sub>. A fixed pulley gives no gain in force, but it changes the direction of the force.", k: ["f1a"] },
+        { x: 51.5, y: 21, t: "The fixed end of the string", d: "With a movable pulley one end of the string is tied to the support at point C.", k: ["c"] },
         { x: 75, y: 52, t: "The movable pulley", d: "The body hangs from the pulley's axle. When we pull the string, the pulley rises with the body. The body is held by two parts of the string.", k: ["mobil"] },
-        { x: 80, y: 17, t: "The effort on the movable pulley", d: "Each part of the string holds half the weight, so the effort F<sub>1</sub> is half of F<sub>2</sub>.", k: ["f1b"] }
+        { x: 78, y: 26, t: "The effort on the movable pulley", d: "Each part of the string holds half the weight, so the effort F<sub>1</sub> is half of F<sub>2</sub>.", k: ["f1b"] }
       ] },
     { t: "def", titlu: "What each pulley does", h: `<p>A <b>fixed pulley</b> gives no gain in force. In balance ${F1} = ${F2}. It is used to change the direction of the effort: you pull down and the body goes up.</p><p>A <b>movable pulley</b> gives a gain in force of two. In balance the effort is half the load.</p>` },
+    { t: "fig", id: "foto-steag", foto: "img/t52-steag.webp", alt: "The flag is raised with a fixed pulley: the student pulls down and the flag goes up.", cap: "The flag is raised with a fixed pulley: the student pulls down and the flag goes up. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 44.5, y: 6, t: "The fixed pulley", d: "It is attached to the top of the pole. Its axle stays in place while the wheel turns.", k: ["s"] },
+        { x: 38, y: 77, t: "The effort", d: "The student pulls the rope down with the force F<sub>1</sub>. This is easier than pulling up.", k: ["a"] },
+        { x: 69, y: 36, t: "The load", d: "It is the force of gravity on the flag. If we neglect friction and the weight of the rope, F<sub>1</sub> = F<sub>2</sub>: there is no gain in force, only its direction changes.", k: ["b"] }
+      ] },
     { t: "fbox", titlu: "of the movable pulley", f: `${F1} = ${fr(F2, "2")}`, q: ["F1", "F2"],
       forme: { F2: `${F2} = 2 · ${F1}` }, nota: "The relation holds when the parts of the string are vertical and the weight of the pulley and friction are neglected." },
     { t: "stop", q: "A body weighing 80&nbsp;N is lifted steadily with a movable pulley. What force is applied to the end of the string?",
@@ -155,8 +168,8 @@ T["5-2"] = {
       indiciu: "The body is held by two parts of the string." },
     { t: "p", h: "The golden rule of mechanics also holds for the pulley. Watch how far the hand and the body move." },
     { t: "fig", id: "scripeteMobil", cap: "Movable pulley: the body rises by h and the hand rises by 2h. Use the arrows.", pasi: [
-        { t: "The body hangs on the movable pulley. The hand holds the free end of the string.", on: ["start"], ascunde: ["final"] },
-        { t: "We pull the string steadily. The body and the pulley rise to a height <b>h</b>.", on: ["final", "h"], ascunde: ["start"] },
+        { t: "The body hangs on the movable pulley. The hand holds the free end of the string.", on: ["start"], ascunde: ["final", "h", "dh"] },
+        { t: "We pull the string steadily. The body and the pulley rise to a height <b>h</b>.", on: ["final", "h"], ascunde: ["start", "dh"] },
         { t: "Each part of the string got shorter by h, so the hand rose by <b>2h</b>. We gained a factor of two in force but lost the same factor in distance: F<sub>1</sub> · 2h = F<sub>2</sub> · h.", on: ["final", "h", "dh"], ascunde: ["start"] }
       ] },
     { t: "def", titlu: "The golden rule for the pulley", h: `<p>With a movable pulley the end of the string moves twice as far as the body: ${d1} = 2${h}.</p><p>The work of the effort ${F1} · ${d1} = ${fr(F2, "2")} · 2${h} = ${F2} · ${h} equals the work of the load. A pulley gives no gain in mechanical work.</p>` },
@@ -167,6 +180,13 @@ T["5-2"] = {
       pasi: [`${F1} = ${fr(`${G} + ${Ps}`, "2")}, so ${G} = 2 · ${F1} − ${Ps} = 2 × 160&nbsp;N − 20&nbsp;N = 300&nbsp;N`, `${m} = ${fr(G, g)} = ${fr("300&nbsp;N", "10&nbsp;N/kg")} = 30&nbsp;kg`],
       r: `${m} = 30&nbsp;kg` },
     { t: "ext", titlu: "For the curious", h: "Cranes and gyms use systems of several pulleys called <b>block and tackle</b>. A block and tackle with two movable pulleys holds the body on four parts of the string and gives a gain in force of four. In return, the end of the string has to be pulled four times as far as the body rises." },
+    { t: "fig", id: "foto-palan", foto: "img/t52-palan.webp", alt: "A block and tackle with two fixed and two movable pulleys lifts an engine.", cap: "A block and tackle with two fixed and two movable pulleys lifts an engine. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 41, y: 31, t: "Four rope sections", d: "The load is shared by the four sections that hold the movable pulleys.", k: ["r"] },
+        { x: 41, y: 44, t: "The movable pulleys", d: "They rise together with the engine. When the engine rises by h, each section gets shorter by h.", k: ["m"] },
+        { x: 65, y: 34, t: "The effort", d: "The free end of the rope is pulled with F<sub>1</sub> = F<sub>2</sub> : 4, if we neglect friction and the weight of the pulleys. The end moves a distance of 4h.", k: ["a"] },
+        { x: 63, y: 86, t: "The load", d: "It is the force of gravity on the engine, F<sub>2</sub>.", k: ["b"] }
+      ] },
     { t: "exp", titlu: "Experiment at home", h: "Tie one end of a thread to a door handle, pass the thread under an empty spool with a small bag of sweets hanging from it, and pull the free end up through a rubber band. Compare how much the band stretches when you hold the bag directly and when you lift it with the spool. Measure how far the bag rises and how far your hand rises." },
     { t: "ret", titlu: "Remember", h: `<p>A fixed pulley gives no gain in force (${F1} = ${F2}), but it changes the direction of the force.</p><p>A movable pulley gives a gain in force of two (${F1} = ${fr(F2, "2")}), but the hand moves twice as far.</p><p>Pulleys give no gain in mechanical work.</p>` },
     { t: "marimi", lista: ["F1", "F2", "h", "d"] },

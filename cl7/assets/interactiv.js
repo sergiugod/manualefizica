@@ -734,34 +734,31 @@ F["foto-ranga"] = () => { const n = niu(), m = LB("m", "м", "m"), v = (x, y) =>
 F["foto-monede"] = () => peste("fmd", `<path d="M186 300 V 380 M671 300 V 330 M913 300 V 356" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/><g data-k="a">${sg("fmd", "M188 312 H 669", "c6", "2")}${et(428, 296, ind("b", 1))}${sg("fmd", "M186 402 V 472", "")}${et(210, 480, "F", "start")}<ellipse class="inel" cx="186" cy="393" rx="68" ry="34"/></g>
   <g data-k="b">${sg("fmd", "M673 312 H 911", "c6", "2")}${et(792, 296, ind("b", 2))}${sg("fmd", "M913 402 V 542", "cV")}${et(937, 540, "2F", "start")}<ellipse class="inel" cx="913" cy="389" rx="70" ry="38"/></g><g data-k="o">${pO(671, 446, "O", 44, 14)}<rect class="inel" x="636" y="436" width="72" height="172" rx="20"/></g>`);
 
-/* 5.2 Scripetele fix și scripetele mobil */
-F.scripeti = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Scripetele fix schimbă sensul forței; scripetele mobil dă câștig în forță de două ori">${def("sc")}
-  ${tavan(100, 600, 22)}
-  <line class="st2" x1="144" y1="70" x2="144" y2="190"/><line class="st2" x1="216" y1="70" x2="216" y2="196"/><path class="st2" d="M144 70 A36 36 0 0 1 216 70"/>
-  <g data-k="fix"><line class="st1" x1="180" y1="22" x2="180" y2="70"/><circle class="fl-c" cx="180" cy="70" r="36"/><circle class="fl-k" cx="180" cy="70" r="5"/></g>
-  <rect class="fl-y" x="114" y="190" width="60" height="50" rx="4"/><rect class="fl-k" x="208" y="196" width="16" height="10" rx="3"/>
-  <g data-k="f2a">${fv("sc", "r", 144, 215, 144, 275)}${lbl(154, 272, "F", "2")}</g>
-  <g data-k="f1a">${fv("sc", "r", 216, 206, 216, 266)}${lbl(226, 262, "F", "1")}</g>
-  <g data-k="c"><circle class="fl-k" cx="440" cy="22" r="5"/><text class="tx it" x="424" y="44" text-anchor="end">C</text></g>
-  <line class="st2" x1="512" y1="150" x2="512" y2="86"/>
-  <g data-k="mobil"><line class="st2" x1="440" y1="22" x2="440" y2="150"/><circle class="fl-c" cx="476" cy="150" r="36"/><path class="st2" d="M440 150 A36 36 0 0 0 512 150"/><circle class="fl-k" cx="476" cy="150" r="5"/><line class="st1" x1="476" y1="150" x2="476" y2="200"/></g>
-  <rect class="fl-k" x="504" y="76" width="16" height="10" rx="3"/>
-  <rect class="fl-y" x="446" y="200" width="60" height="50" rx="4"/>
-  <g data-k="f1b">${fv("sc", "r", 512, 76, 512, 46)}${lbl(522, 58, "F", "1")}</g>
-  ${fv("sc", "r", 476, 225, 476, 285)}${lbl(486, 282, "F", "2")}
-  <text class="tx sm" x="180" y="296" text-anchor="middle">F₁ = F₂</text><text class="tx sm" x="610" y="200" text-anchor="middle">F₁ = F₂ : 2</text></svg>`;
-
-/* 5.2 Scripetele mobil: corpul urcă cu h, mâna urcă cu 2h */
-F.scripeteMobil = () => {
-  const poz = (k, x, yp, yh) => `<g data-k="${k}">${tavan(x - 40, x + 60, 22)}<line class="st2" x1="${x}" y1="22" x2="${x}" y2="${yp}"/><line class="st2" x1="${x + 72}" y1="${yp}" x2="${x + 72}" y2="${yh + 10}"/><circle class="fl-k" cx="${x}" cy="22" r="4"/>
-    <circle class="fl-c" cx="${x + 36}" cy="${yp}" r="36"/><path class="st2" d="M${x} ${yp} A36 36 0 0 0 ${x + 72} ${yp}"/><circle class="fl-k" cx="${x + 36}" cy="${yp}" r="5"/><line class="st1" x1="${x + 36}" y1="${yp}" x2="${x + 36}" y2="${yp + 40}"/>
-    <rect class="fl-y" x="${x + 6}" y="${yp + 40}" width="60" height="40" rx="4"/><rect class="fl-k" x="${x + 64}" y="${yh}" width="16" height="10" rx="3"/>
-    ${fv("sm" + k, "r", x + 36, yp + 60, x + 36, yp + 110)}${fv("sm" + k, "r", x + 72, yh, x + 72, yh - 25)}</g>`;
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="La scripetele mobil corpul urcă cu h, iar capătul firului urcă cu 2h">${def("smstart")}${def("smfinal")}
-  ${poz("start", 180, 180, 150)}${poz("final", 440, 120, 30)}
-  <g data-k="h"><line class="st2 dash" x1="186" y1="260" x2="660" y2="260"/><line class="st2 dash" x1="446" y1="200" x2="660" y2="200"/>${cotaV(660, 200, 260, "h")}</g>
-  <g data-k="dh"><line class="st2 dash" x1="268" y1="150" x2="560" y2="150"/><line class="st2 dash" x1="528" y1="30" x2="560" y2="30"/>${cotaV(560, 30, 150, "2h")}</g></svg>`;
-};
+/* 5.2 Scripetele: roata, furca, firul, greutatea și inelul de care tragem */
+const SC = {
+  furca: (x, y1, y2) => `<path d="M${x} ${y1} V ${y2}" stroke="#2b2f36" stroke-width="15" stroke-linecap="round"/><path d="M${x} ${y1} V ${y2}" stroke="#8f98a3" stroke-width="10" stroke-linecap="round"/><circle cx="${x}" cy="${y1 > y2 ? y1 : y1}" r="9" fill="#eef2f5" stroke="#2b2f36" stroke-width="2.5"/>`,
+  roata: (x, y, r) => `<image href="img/s-scripete.webp" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}"/>`,
+  fir: (d) => `<path d="${d}" fill="none" stroke="#1b2438" stroke-width="7"/><path d="${d}" fill="none" stroke="#f6e7c4" stroke-width="4"/>`,
+  greu: (x, y, h) => `<image href="img/s-greutate.webp" x="${x - h * .214}" y="${y}" width="${h * .428}" height="${h}"/>`,
+  inel: (x, y) => `<circle cx="${x}" cy="${y}" r="15" fill="none" stroke="#0d1a33" stroke-width="10"/><circle cx="${x}" cy="${y}" r="15" fill="none" stroke="#f0701a" stroke-width="6"/>`,
+  // scripetele mobil: capătul fix la (x − r; 115), axa la (x; yp), mâna la (x + r; ym)
+  mobil: (id, x, r, yp, ym, F, gr) => `${SC.fir(`M${x - r} 118 V ${yp} A ${r} ${r} 0 0 0 ${x + r} ${yp} V ${ym + 15}`)}${SC.roata(x, yp, r - 4)}${SC.furca(x, yp, yp + r + 14)}${SC.greu(x, yp + r + 10, gr)}${SC.inel(x + r, ym)}${sg(id, `M${x} ${yp + r + 10 + gr / 2} v ${F}`, "cV")}<circle cx="${x}" cy="${yp + r + 10 + gr / 2}" r="6" fill="#fff"/>${sg(id, `M${x + r} ${ym} v ${-F / 2}`, "")}` };
+F.scripeti = () => peste("fsc", `${SC.fir("M378 400 V 250 A 62 62 0 0 1 502 250 V 395")}${SC.roata(440, 250, 58)}${SC.furca(440, 250, 122)}${SC.greu(378, 396, 122)}${SC.inel(502, 410)}
+  <g data-k="fix"><circle class="inel" cx="440" cy="250" r="72"/></g><g data-k="f2a">${sg("fsc", "M378 457 V 567", "cV")}<circle cx="378" cy="457" r="6" fill="#fff"/>${et(346, 566, ind("F", 2), "end")}</g><g data-k="f1a">${sg("fsc", "M502 410 V 520", "")}${et(526, 470, ind("F", 1), "start")}</g>
+  ${SC.mobil("fsc", 862, 62, 380, 250, 110, 122)}<g data-k="c"><circle cx="800" cy="118" r="10" fill="#ffb020" stroke="#0d1a33" stroke-width="3"/>${et(778, 168, "C", "end")}<circle class="inel" cx="800" cy="118" r="24"/></g>
+  <g data-k="mobil"><circle class="inel" cx="862" cy="380" r="72"/></g><g data-k="f1b">${et(950, 212, ind("F", 1), "start")}<path class="inel" d="M924 280 V 190" style="stroke-width:12"/></g>${et(884, 612, ind("F", 2), "start")}
+  ${et(440, 690, `F${jos5(1)}<tspan dy="-8"> = F</tspan>${jos5(2)}`)}${et(862, 690, `F${jos5(1)}<tspan dy="-8"> = F</tspan>${jos5(2)}<tspan dy="-8"> : 2</tspan>`)}`);
+/* 5.2 Scripetele mobil: corpul urcă cu h (100 px), mâna urcă cu 2h (200 px) */
+F.scripeteMobil = () => `<svg viewBox="0 0 1344 756" class="ilus peste" role="img" aria-label="La scripetele mobil corpul urcă cu h, iar capătul firului urcă cu 2h"><defs><marker id="fsm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker><clipPath id="fsmc"><rect width="1344" height="756" rx="18"/></clipPath></defs><g clip-path="url(#fsmc)"><image href="img/t52-suport.webp" width="1344" height="756"/></g>
+  <g data-k="h"><g opacity=".32">${SC.roata(640, 440, 58)}${SC.greu(640, 512, 112)}</g><path d="M505 440 H 640 M505 340 H 640" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/>${sg("fsm", "M520 438 V 342", "c5", "2")}${et(500, 400, "h", "end")}</g>
+  <g data-k="dh"><g opacity=".45">${SC.inel(702, 400)}</g><path d="M720 400 H 800 M720 200 H 800" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/>${sg("fsm", "M786 398 V 202", "c5", "2")}${et(806, 310, "2h", "start")}</g>
+  <g data-k="start">${SC.mobil("fsm", 640, 62, 440, 400, 90, 112)}${et(662, 664, ind("F", 2), "start")}${et(726, 366, ind("F", 1), "start")}</g><g data-k="final">${SC.mobil("fsm", 640, 62, 340, 200, 90, 112)}${et(662, 564, ind("F", 2), "start")}${et(726, 172, ind("F", 1), "start")}</g></svg>`;
+F["foto-carlig"] = () => peste("fcg", `<g data-k="r"><path class="inel" d="M800 150 L 940 108 L 952 325 L 850 352 L 792 280 Z" style="stroke-linejoin:round"/></g><g data-k="a"><circle class="inel" cx="1038" cy="214" r="48"/></g><g data-k="f"><path class="inel" d="M990 48 L 1072 90 L 1110 235 L 1072 480 L 1040 496 L 1000 488 L 926 190 Z" style="stroke-linejoin:round"/></g><g data-k="c"><ellipse class="inel" cx="948" cy="600" rx="100" ry="122"/></g>`);
+F["foto-steag"] = () => peste("fst", `<g data-k="s"><circle class="inel" cx="660" cy="54" r="24"/></g><g data-k="a">${sg("fst", "M602 484 L 586 604", "")}<circle cx="602" cy="484" r="6" fill="#fff"/>${et(610, 596, ind("F", 1), "start")}</g><g data-k="b">${sg("fst", "M785 270 V 391", "cV")}<circle cx="785" cy="270" r="6" fill="#fff"/>${et(806, 396, ind("F", 2), "start")}<path class="inel" d="M694 180 L 880 252 L 862 360 L 690 318 Z" style="stroke-linejoin:round"/></g>
+  ${et(1060, 190, `F${jos5(1)}<tspan dy="-8"> = F</tspan>${jos5(2)}`)}`);
+F["foto-palan"] = () => peste("fpa", `<path d="M720 140 L 806 332" stroke="#2b2118" stroke-width="9"/><path d="M720 140 L 806 332" stroke="#a98e6b" stroke-width="6"/><path d="M720 140 L 806 332" stroke="#5e4a33" stroke-width="6" stroke-dasharray="2 5"/>
+  <g data-k="r"><rect class="inel" x="618" y="176" width="108" height="100" rx="10"/>${[1, 2, 3, 4].map((n, i) => `<text class="scr" x="${[606, 652, 693, 736][i]}" y="246" text-anchor="middle" style="fill:#fff;stroke:#0d1a33;stroke-width:5px;paint-order:stroke;font-size:24px">${n}</text>`).join("")}</g><g data-k="m"><ellipse class="inel" cx="671" cy="318" rx="60" ry="52"/></g>
+  <g data-k="a">${sg("fpa", "M806 332 L 827 380", "")}<circle cx="806" cy="332" r="6" fill="#fff"/>${et(846, 372, `F${jos5(1)}<tspan dy="-8"> = F</tspan>${jos5(2)}<tspan dy="-8"> : 4</tspan>`, "start")}</g><g data-k="b">${sg("fpa", "M672 530 V 740", "cV")}<circle cx="672" cy="530" r="7" fill="#fff"/>${et(700, 740, ind("F", 2), "start")}</g>`);
 
 /* 5.3 Forțele pe planul înclinat neted (l = 420 px, h = 168 px, h : l = 0,4) */
 F.plan = () => {

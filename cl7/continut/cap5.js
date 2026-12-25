@@ -136,17 +136,30 @@ T["5-2"] = {
   intro: "Steagul urcă pe catarg când tragi frânghia în jos, iar macaraua ridică blocuri de beton cu ajutorul unor roți prin care trec cabluri. Aceste roți sunt scripeți. Afli prin ce se deosebesc scripetele fix și scripetele mobil și ce câștig dă fiecare.",
   invata: [
     { t: "p", h: "Scripetele este o roată cu un șanț pe margine, care se poate roti în jurul unui ax ce trece prin centrul ei. Prin șanț trece un fir sau un cablu. De ax este prinsă o furcă cu cârlig." },
-    { t: "def", titlu: "Scripetele", h: "<p><b>Scripetele</b> este un mecanism simplu alcătuit dintr-o roată cu canal pe margine, care se rotește în jurul axei ce trece prin centrul ei.</p><p>Scripetele a cărui axă stă pe loc se numește <b>scripete fix</b>. Scripetele a cărui axă se mișcă împreună cu corpul se numește <b>scripete mobil</b>.</p>" },
-    { t: "fig", id: "scripeti", cap: "Scripetele fix și scripetele mobil în echilibru. Apasă pe numere.",
+    { t: "fig", id: "foto-carlig", foto: "img/t52-carlig.webp", alt: "Blocul de scripeți al unei macarale: roțile, axa, furca și cârligul.", cap: "Blocul de scripeți al unei macarale: roțile, axa, furca și cârligul. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 25, y: 9, t: "Axa scripetelui fix", d: "Scripetele fix este prins de suport, iar axa lui stă pe loc. Roata doar se rotește.", k: ["fix"] },
-        { x: 9, y: 72, t: "Forța rezistentă", d: "Corpul atârnă de fir. Forța rezistentă F<sub>2</sub> este egală cu greutatea corpului.", k: ["f2a"] },
-        { x: 40, y: 80, t: "Forța activă la scripetele fix", d: "Tragem firul în jos cu forța F<sub>1</sub>, egală cu F<sub>2</sub>. Scripetele fix nu dă câștig în forță, dar schimbă direcția și sensul forței.", k: ["f1a"] },
-        { x: 64, y: 9, t: "Capătul fixat al firului", d: "La scripetele mobil un capăt al firului este legat de suport, în punctul C.", k: ["c"] },
+        { x: 63, y: 17, t: "Roțile cu canal", d: "Fiecare cablu trece prin canalul de pe marginea unei roți, ca să nu alunece.", k: ["r"] },
+        { x: 83, y: 31, t: "Axa", d: "Trece prin centrul roților. În jurul ei se rotesc toate roțile.", k: ["a"] },
+        { x: 77, y: 54, t: "Furca", d: "Plăcile groase de oțel țin axa și o leagă de cârlig.", k: ["f"] },
+        { x: 80, y: 83, t: "Cârligul", d: "De el se agață corpul care trebuie ridicat. Întregul bloc urcă împreună cu corpul, deci este un scripete mobil.", k: ["c"] }
+      ] },
+    { t: "def", titlu: "Scripetele", h: "<p><b>Scripetele</b> este un mecanism simplu alcătuit dintr-o roată cu canal pe margine, care se rotește în jurul axei ce trece prin centrul ei.</p><p>Scripetele a cărui axă stă pe loc se numește <b>scripete fix</b>. Scripetele a cărui axă se mișcă împreună cu corpul se numește <b>scripete mobil</b>.</p>" },
+    { t: "fig", id: "scripeti", foto: "img/t52-suport.webp", h: 756, cap: "Scripetele fix și scripetele mobil în echilibru. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 41, y: 26, t: "Axa scripetelui fix", d: "Scripetele fix este prins de suport, iar axa lui stă pe loc. Roata doar se rotește.", k: ["fix"] },
+        { x: 18.5, y: 74, t: "Forța rezistentă", d: "Corpul atârnă de fir. Forța rezistentă F<sub>2</sub> este egală cu greutatea corpului.", k: ["f2a"] },
+        { x: 46, y: 67, t: "Forța activă la scripetele fix", d: "Tragem firul în jos cu forța F<sub>1</sub>, egală cu F<sub>2</sub>. Scripetele fix nu dă câștig în forță, dar schimbă direcția și sensul forței.", k: ["f1a"] },
+        { x: 51.5, y: 21, t: "Capătul fixat al firului", d: "La scripetele mobil un capăt al firului este legat de suport, în punctul C.", k: ["c"] },
         { x: 75, y: 52, t: "Scripetele mobil", d: "Corpul atârnă de axa scripetelui. Când tragem de fir, scripetele urcă împreună cu corpul. Corpul este ținut de două ramuri ale firului.", k: ["mobil"] },
-        { x: 80, y: 17, t: "Forța activă la scripetele mobil", d: "Fiecare ramură a firului ține jumătate din greutate, deci forța activă F<sub>1</sub> este de două ori mai mică decât F<sub>2</sub>.", k: ["f1b"] }
+        { x: 78, y: 26, t: "Forța activă la scripetele mobil", d: "Fiecare ramură a firului ține jumătate din greutate, deci forța activă F<sub>1</sub> este de două ori mai mică decât F<sub>2</sub>.", k: ["f1b"] }
       ] },
     { t: "def", titlu: "Ce face fiecare scripete", h: `<p><b>Scripetele fix</b> nu dă câștig în forță. La echilibru ${F1} = ${F2}. El se folosește pentru a schimba direcția și sensul forței active: tragi în jos, iar corpul urcă.</p><p><b>Scripetele mobil</b> dă câștig în forță de două ori. La echilibru forța activă este de două ori mai mică decât forța rezistentă.</p>` },
+    { t: "fig", id: "foto-steag", foto: "img/t52-steag.webp", alt: "Steagul se ridică cu un scripete fix: elevul trage în jos, iar steagul urcă.", cap: "Steagul se ridică cu un scripete fix: elevul trage în jos, iar steagul urcă. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 44.5, y: 6, t: "Scripetele fix", d: "Este prins în vârful catargului. Axa lui stă pe loc, iar roata se rotește.", k: ["s"] },
+        { x: 38, y: 77, t: "Forța activă", d: "Elevul trage funia în jos cu forța F<sub>1</sub>. Este mai comod decât să tragă în sus.", k: ["a"] },
+        { x: 69, y: 36, t: "Forța rezistentă", d: "Este greutatea steagului. Dacă neglijăm frecarea și greutatea funiei, F<sub>1</sub> = F<sub>2</sub>: nu se câștigă în forță, se schimbă doar sensul ei.", k: ["b"] }
+      ] },
     { t: "fbox", titlu: "scripetelui mobil", f: `${F1} = ${fr(F2, "2")}`, q: ["F1", "F2"],
       forme: { F2: `${F2} = 2 · ${F1}` }, nota: "Relația este valabilă când ramurile firului sunt verticale, iar greutatea scripetelui și frecarea se neglijează." },
     { t: "stop", q: "Un corp cu greutatea de 80&nbsp;N este ridicat uniform cu un scripete mobil. Ce forță se aplică la capătul firului?",
@@ -155,8 +168,8 @@ T["5-2"] = {
       indiciu: "Corpul este ținut de două ramuri ale firului." },
     { t: "p", h: "Și pentru scripete se verifică regula de aur a mecanicii. Urmărește distanța parcursă de mână și de corp." },
     { t: "fig", id: "scripeteMobil", cap: "Scripetele mobil: corpul urcă cu h, iar mâna urcă cu 2h. Folosește săgețile.", pasi: [
-        { t: "Corpul atârnă de scripetele mobil. Mâna ține capătul liber al firului.", on: ["start"], ascunde: ["final"] },
-        { t: "Tragem uniform de fir. Corpul și scripetele urcă la înălțimea <b>h</b>.", on: ["final", "h"], ascunde: ["start"] },
+        { t: "Corpul atârnă de scripetele mobil. Mâna ține capătul liber al firului.", on: ["start"], ascunde: ["final", "h", "dh"] },
+        { t: "Tragem uniform de fir. Corpul și scripetele urcă la înălțimea <b>h</b>.", on: ["final", "h"], ascunde: ["start", "dh"] },
         { t: "Fiecare ramură a firului s-a scurtat cu h, deci mâna a urcat cu <b>2h</b>. S-a câștigat în forță de două ori, dar s-a pierdut în distanță tot de două ori: F<sub>1</sub> · 2h = F<sub>2</sub> · h.", on: ["final", "h", "dh"], ascunde: ["start"] }
       ] },
     { t: "def", titlu: "Regula de aur pentru scripete", h: `<p>La scripetele mobil capătul firului parcurge o distanță de două ori mai mare decât corpul: ${d1} = 2${h}.</p><p>Lucrul forței active ${F1} · ${d1} = ${fr(F2, "2")} · 2${h} = ${F2} · ${h} este egal cu lucrul forței rezistente. Scripetele nu dă câștig în lucru mecanic.</p>` },
@@ -167,6 +180,13 @@ T["5-2"] = {
       pasi: [`${F1} = ${fr(`${G} + ${Ps}`, "2")}, deci ${G} = 2 · ${F1} − ${Ps} = 2 × 160&nbsp;N − 20&nbsp;N = 300&nbsp;N`, `${m} = ${fr(G, g)} = ${fr("300&nbsp;N", "10&nbsp;N/kg")} = 30&nbsp;kg`],
       r: `${m} = 30&nbsp;kg` },
     { t: "ext", titlu: "Pentru curioși", h: "La macarale și în sălile de forță se folosesc sisteme de mai mulți scripeți, numite <b>palane</b>. Un palan cu doi scripeți mobili ține corpul pe patru ramuri de fir și dă câștig în forță de patru ori. În schimb, capătul firului trebuie tras pe o distanță de patru ori mai mare decât urcă corpul." },
+    { t: "fig", id: "foto-palan", foto: "img/t52-palan.webp", alt: "Un palan cu doi scripeți ficși și doi scripeți mobili ridică un motor.", cap: "Un palan cu doi scripeți ficși și doi scripeți mobili ridică un motor. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 41, y: 31, t: "Patru ramuri de funie", d: "Greutatea se împarte la cele patru ramuri care țin scripeții mobili.", k: ["r"] },
+        { x: 41, y: 44, t: "Scripeții mobili", d: "Urcă împreună cu motorul. Când motorul urcă cu h, fiecare ramură se scurtează cu h.", k: ["m"] },
+        { x: 65, y: 34, t: "Forța activă", d: "Se trage de capătul liber al funiei cu F<sub>1</sub> = F<sub>2</sub> : 4, dacă neglijăm frecarea și greutatea scripeților. Capătul parcurge distanța 4h.", k: ["a"] },
+        { x: 63, y: 86, t: "Forța rezistentă", d: "Este greutatea motorului, F<sub>2</sub>.", k: ["b"] }
+      ] },
     { t: "exp", titlu: "Experimentează acasă", h: "Leagă un capăt al unei ațe de clanța ușii, trece ața pe sub un mosor gol (sau pe sub creionul unei bobine) de care ai atârnat o pungă cu câteva bomboane, apoi trage în sus de capătul liber cu un elastic. Compară cât se întinde elasticul atunci când ții punga direct și atunci când o ridici cu mosorul. Măsoară cât urcă punga și cât urcă mâna." },
     { t: "ret", titlu: "Reține", h: `<p>Scripetele fix nu dă câștig în forță (${F1} = ${F2}), dar schimbă direcția și sensul forței.</p><p>Scripetele mobil dă câștig în forță de două ori (${F1} = ${fr(F2, "2")}), dar mâna parcurge o distanță de două ori mai mare.</p><p>Scripeții nu dau câștig în lucru mecanic.</p>` },
     { t: "marimi", lista: ["F1", "F2", "h", "d"] },

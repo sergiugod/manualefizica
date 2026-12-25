@@ -80,7 +80,9 @@ IX.q = (k, s) => `<span class="mq" data-q="${k}" tabindex="0">${s || Q[k].s}</sp
 /* Fracție cu numărătorul și numitorul scrise drept (simbolurile se scriu cursiv cu q sau <i>). */
 IX.fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
 /* Radical: √ cu bara deasupra expresiei. */
-IX.rad = (x) => `<span class="sq"><span class="sq-s">√</span><span class="sq-in">${x}</span></span>`;
+IX.rad = (x) => /class="fr/.test(x)   // peste o fracție, semnul radicalului se întinde pe toată înălțimea ei
+  ? `<span class="sq sq-f"><svg class="sq-g" viewBox="0 0 20 100" preserveAspectRatio="none" role="img" aria-label="√"><path d="M1 62 L6 57 L12 97 L20 1" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><span class="sq-in">${x}</span></span>`
+  : `<span class="sq"><span class="sq-s">√</span><span class="sq-in">${x}</span></span>`;
 /* Valoare numerică + unitate, cu spațiu inseparabil (Anexa 2, regula 5). */
 IX.u = (v, u) => `${v}&nbsp;${u}`;
 
@@ -672,22 +674,31 @@ F["foto-demolare"] = () => peste("fdm", `<g data-k="b"><circle class="inel" cx="
 F["foto-mingefotbal"] = () => { const k = LB("kg", "кг", "kg"), v = LB("m/s", "м/с", "m/s"), j = LB("J", "Дж", "J"); return peste("fmn", `<g data-k="m"><circle class="inel" cx="672" cy="377" r="182"/>${et(390, 330, `m = ${zec(0.45)} ${k}`)}</g><g data-k="v">${sg("fmn", "M672 377 H 1080", "")}<circle cx="672" cy="377" r="8" fill="#fff"/>${et(1010, 350, `${VM} = 20 ${v}`)}</g><g data-k="e">${et(250, 104, `E<tspan dy="8" font-size="70%">c</tspan><tspan dy="-8"> = 90 ${j}</tspan>`)}<rect class="inel" x="130" y="56" width="240" height="78" rx="14"/></g>`); };
 
 /* 4.4 Discul lui Maxwell: energia potențială se transformă în energie cinetică și invers */
-F.maxwell = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Discul suspendat pe două fire coboară rotindu-se și urcă din nou aproape la aceeași înălțime">
-  ${tavan(140, 580, 28)}<line class="st2 dash" x1="120" y1="252" x2="600" y2="252"/><text class="tx sm" x="608" y="256">O</text><text class="tx sm" x="96" y="256">O</text>
-  <g data-k="sus"><line class="st2" x1="230" y1="28" x2="230" y2="66"/><ellipse class="fl-y" cx="230" cy="80" rx="46" ry="14"/><circle class="fl-k" cx="230" cy="80" r="5"/>${cotaV(160, 80, 252, "h")}<text class="tx sm" x="198" y="122">E<tspan dy="4" font-size="10">p</tspan><tspan dy="-4"> maximă</tspan></text></g>
-  <g data-k="mijloc"><line class="st2" x1="380" y1="28" x2="380" y2="156"/><ellipse class="fl-y" cx="380" cy="170" rx="46" ry="14"/><circle class="fl-k" cx="380" cy="170" r="5"/><path class="arc" d="M340 150 A46 14 0 0 1 420 150"/><text class="tx sm" x="356" y="210">E<tspan dy="4" font-size="10">p</tspan><tspan dy="-4"> → E</tspan><tspan dy="4" font-size="10">c</tspan></text></g>
-  <g data-k="jos"><line class="st2" x1="520" y1="28" x2="520" y2="238"/><ellipse class="fl-y" cx="520" cy="252" rx="46" ry="14"/><circle class="fl-k" cx="520" cy="252" r="5"/><text class="tx sm" x="488" y="290">E<tspan dy="4" font-size="10">c</tspan><tspan dy="-4"> maximă</tspan></text></g></svg>`;
+F.maxwell = () => { const Y = [246, 373, 500], jos = (t) => `<tspan dy="8" font-size="70%">${t}</tspan>`,
+  disc = (y) => `<path d="M385 126 V ${y} M531 126 V ${y}" stroke="#2b2f36" stroke-width="5"/><path d="M385 126 V ${y} M531 126 V ${y}" stroke="#f3efe2" stroke-width="2.6"/><image href="img/s-maxwell.webp" x="363" y="${y - 102}" width="190" height="204"/>${[-1, 1].map((k) => `<path d="M${458 + 73 * k - 6} ${y - 6} h 12 M${458 + 73 * k - 6} ${y - 1} h 12 M${458 + 73 * k - 6} ${y + 4} h 12" stroke="#f3efe2" stroke-width="3.4"/>`).join("")}`,
+  bara = (x, f, c, t) => `<rect x="${x}" y="200" width="84" height="320" rx="8" fill="#0d1a33" fill-opacity=".28"/>${f ? `<rect x="${x}" y="${520 - 320 * f}" width="84" height="${320 * f}" rx="8" fill="${c}"/>` : ""}${et(x + 42, 566, `E${jos(t)}`)}`,
+  stare = (k, i, f, x) => `<g data-k="${k}">${disc(Y[i])}${bara(830, 1 - f, "#ffb020", "p")}${bara(980, f, "#38bdf8", "c")}${x}</g>`,
+  rot = (y, o) => `<path d="M${o > 0 ? 430 : 486} ${y + 118} Q 458 ${y + 134} ${o > 0 ? 486 : 430} ${y + 118}" fill="none" stroke="#fff" stroke-width="5" marker-end="url(#fmx)"/>`;
+  return `<svg viewBox="0 0 1344 756" class="ilus peste" role="img" aria-label="Discul suspendat pe două fire coboară rotindu-se și urcă din nou aproape la aceeași înălțime"><defs><marker id="fmx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker><clipPath id="fmxc"><rect width="1344" height="756" rx="18"/></clipPath></defs><g clip-path="url(#fmxc)"><image href="img/t44-stativ.webp" width="1344" height="756"/></g>
+  <path d="M190 500 H 700" stroke="#fff" stroke-width="3" stroke-dasharray="10 8"/>${et(172, 510, "O")}${et(722, 510, "O′")}
+  <path d="M200 246 H 350" stroke="#ffb020" stroke-width="3" stroke-dasharray="9 7"/>${sg("fmx", "M226 248 V 498", "c5", "2")}${et(204, 384, "h", "end")}
+  ${stare("sus", 0, 0, et(690, 250, `${VM} = 0`))}${stare("mijloc", 1, .5, `${sg("fmx", "M660 320 V 420", "")}${et(684, 380, VM, "start")}`)}${stare("jos", 2, 1, "")}</svg>`; };
 
 /* 4.4 Bila care cade: energia potențială scade, energia cinetică crește, suma rămâne aceeași */
-F.cadere = () => {
-  const poz = [[250, 0], [210, 0.2], [170, 0.4], [130, 0.6], [90, 0.8], [50, 1]].slice(0, 5);
-  const bare = (x, f) => `<rect class="fl-y" x="${x}" y="${250 - (1 - f) * 150}" width="22" height="${(1 - f) * 150}"/><rect class="bp" x="${x + 26}" y="${250 - f * 150}" width="22" height="${f * 150}"/>`;
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Bila care cade: energia potențială scade, energia cinetică crește, iar energia mecanică rămâne aceeași">
-  ${solH(40, 220, 262)}
-  <g data-k="bila">${[0, 0.25, 0.5, 0.75, 1].map((f, i) => `<circle class="fl-k${i ? " ghost" : ""}" cx="120" cy="${(40 + f * 206).toFixed(0)}" r="12"/><text class="tx sm" x="60" y="${(45 + f * 206).toFixed(0)}">${"abcde"[i]}</text>`).join("")}</g>
-  <g data-k="bare">${[0, 0.25, 0.5, 0.75, 1].map((f, i) => `${bare(270 + i * 86, f)}<text class="tx sm" x="${294 + i * 86}" y="276" text-anchor="middle">${"abcde"[i]}</text>`).join("")}<line class="st2 dash" x1="262" y1="100" x2="700" y2="100"/></g>
-  <g data-k="leg"><rect class="fl-y" x="300" y="22" width="16" height="16"/><text class="tx sm" x="322" y="35">E<tspan dy="4" font-size="10">p</tspan></text><rect class="bp" x="400" y="22" width="16" height="16"/><text class="tx sm" x="422" y="35">E<tspan dy="4" font-size="10">c</tspan></text><text class="tx sm" x="500" y="35">E = E<tspan dy="4" font-size="10">p</tspan><tspan dy="-4"> + E</tspan><tspan dy="4" font-size="10">c</tspan><tspan dy="-4"> = const</tspan></text></g></svg>`;
-};
+F.cadere = () => { const f = [0, .25, .5, .75, 1], jos = (t) => `<tspan dy="8" font-size="70%">${t}</tspan>`, y = (k) => 96 + k * 552, rr = (x, h, c) => h > 0 ? `<rect x="${x}" y="${640 - h}" width="54" height="${h}" rx="6" fill="${c}"/>` : "";
+  return peste("fcd", `<ellipse cx="176" cy="690" rx="50" ry="8" fill="rgba(20,15,10,.4)"/>
+  <g data-k="bila">${f.map((k, i) => `<image href="img/s-bila-otel.webp" x="136" y="${y(k) - 40}" width="80" height="80" opacity="${i ? .5 + .12 * i : 1}"/>${et(120, y(k) + 12, "abcde"[i], "end")}`).join("")}${sg("fcd", `M262 ${y(0)} V ${y(1)}`, "c5", "2")}${et(282, 384, "h", "start")}</g>
+  <g data-k="bare"><rect x="356" y="196" width="944" height="452" rx="14" fill="#0d1a33" fill-opacity=".5"/>${f.map((k, i) => `${rr(388 + i * 184, 400 * (1 - k), "#ffb020")}${rr(446 + i * 184, 400 * k, "#38bdf8")}${et(444 + i * 184, 694, "abcde"[i])}`).join("")}<path d="M366 240 H 1290" stroke="#fff" stroke-width="3" stroke-dasharray="10 8"/><path d="M366 640 H 1290" stroke="#fff" stroke-width="3"/></g>
+  <g data-k="leg"><rect x="372" y="78" width="30" height="30" rx="5" fill="#ffb020"/>${et(414, 104, `E${jos("p")}`, "start")}<rect x="502" y="78" width="30" height="30" rx="5" fill="#38bdf8"/>${et(544, 104, `E${jos("c")}`, "start")}${et(1262, 104, `E = E${jos("p")}<tspan dy="-8"> + E</tspan>${jos("c")}<tspan dy="-8"> = const.</tspan>`, "end")}</g>`); };
+F["foto-montagne"] = () => { const j = (t) => `<tspan dy="8" font-size="70%">${t}</tspan>`; return peste("fmg", `<path d="M90 690 H 1330" stroke="#ffb020" stroke-width="3" stroke-dasharray="10 8"/><g data-k="s"><path d="M560 160 H 800" stroke="#ffb020" stroke-width="3" stroke-dasharray="10 8"/><ellipse class="inel" cx="560" cy="180" rx="118" ry="72" transform="rotate(20 560 180)"/>${et(900, 120, `E${j("p")}<tspan dy="-8"> max</tspan>`, "start")}</g>
+  <g data-k="c">${sg("fmg", "M790 160 V 686", "c5", "2")}${et(812, 500, "h", "start")}${sg("fmg", "M690 262 L 752 372", "")}${et(724, 292, VM, "start")}</g><g data-k="j">${sg("fmg", "M1090 612 L 1240 646", "")}${et(1160, 596, VM)}${et(1120, 540, `E${j("c")}<tspan dy="-8"> max</tspan>`)}</g>`); };
+F["foto-mar"] = () => { const j = (t) => `<tspan dy="8" font-size="70%">${t}</tspan>`, m = LB("m", "м", "m"), u = LB("m/s", "м/с", "m/s"), mar = (y, o) => `<image href="img/s-mar.webp" x="790" y="${y - 26}" width="55" height="52" opacity="${o}"/>`; return peste("fmr", `<path d="M817 388 V 640" stroke="#fff" stroke-width="3" stroke-dasharray="8 9"/><path d="M850 360 H 1130 M850 552 H 990 M740 660 H 1130" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/>
+  <g data-k="a"><circle class="inel" cx="817" cy="360" r="38"/>${et(780, 330, `${VM}${j(0)}<tspan dy="-8"> = 0</tspan>`, "end")}${sg("fmr", "M1100 362 V 658", "c5", "2")}${et(1118, 500, `h${j(0)}<tspan dy="-8"> = 5 ${m}</tspan>`, "start")}</g>
+  <g data-k="b">${mar(552, .85)}<circle class="inel" cx="817" cy="552" r="38"/>${sg("fmr", "M817 552 V 626", "")}${et(778, 530, `${VM}${j(1)}<tspan dy="-8"> = 8 ${u}</tspan>`, "end")}${sg("fmr", "M960 554 V 658", "c5", "2")}${et(976, 618, `h${j(1)}<tspan dy="-8"> = ${zec(1.8)} ${m}</tspan>`, "start")}</g>
+  <g data-k="c">${mar(660, 1)}<circle class="inel" cx="817" cy="660" r="38"/>${sg("fmr", "M817 660 V 748", "")}${et(778, 700, `${VM} = 10 ${u}`, "end")}</g>`); };
+F["foto-penduldeacasa"] = () => { const j = (t) => `<tspan dy="8" font-size="70%">${t}</tspan>`, b = (x, y, o) => `<path d="M552 58 L ${x} ${y}" stroke="#fff" stroke-width="2.4" stroke-opacity="${o}"/><image href="img/s-bila-otel.webp" x="${x - 13}" y="${y - 13}" width="26" height="26" opacity="${o}"/>`; return peste("fpn", `<path d="M887 300 A 415 415 0 0 1 220 306" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="12 9"/><path d="M150 300 H 860" stroke="#ffb020" stroke-width="3" stroke-dasharray="10 8"/>
+  <g data-k="a"><circle class="inel" cx="887" cy="300" r="26"/>${et(800, 180, `E${j("p")}<tspan dy="-8"> max</tspan>`)}</g><g data-k="b">${b(552, 470, .95)}<circle class="inel" cx="552" cy="470" r="26"/>${sg("fpn", "M552 470 H 430", "")}${et(440, 446, VM)}${et(552, 630, `E${j("c")}<tspan dy="-8"> max</tspan>`)}</g>
+  <g data-k="c">${b(224, 312, .8)}<circle class="inel" cx="224" cy="312" r="26"/>${et(224, 384, `${VM} = 0`)}</g>`); };
 
 /* ===== Desenele capitolului 5 „Echilibrul de rotație” (clasa a VII-a) ===== */
 /* forțele pornesc din punctul de aplicație; lungimile săgeților respectă condiția de echilibru */

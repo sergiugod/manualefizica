@@ -238,7 +238,7 @@ T["4-3"] = {
       ] },
     { t: "p", h: "If we let the same ball roll from different heights, it hits the block at different speeds. The faster ball moves the block farther. Kinetic energy is the greater, the greater the <b>mass</b> and the <b>speed</b> of the body." },
     { t: "fbox", titlu: "of kinetic energy", f: `${Ec} = ${fr(`${m} · ${v2}`, "2")}`, q: ["Ec", "m", "v"],
-      forme: { m: `${m} = ${fr(`2 · ${Ec}`, v2)}` }, nota: "The speed appears squared in the formula: if the speed doubles, the kinetic energy increases 4 times." },
+      forme: { m: `${m} = ${fr(`2 · ${Ec}`, v2)}`, v: `${v} = ${rad(fr(`2 · ${Ec}`, m))}` }, nota: "The speed appears squared in the formula: if the speed doubles, the kinetic energy increases 4 times." },
     { t: "stop", q: "Two cars with the same mass travel at 60&nbsp;km/h and at 120&nbsp;km/h. How many times greater is the kinetic energy of the second car?",
       opt: ["2 times", "4 times", "60 times", "they are equal"], c: 1,
       ex: "The speed is 2 times greater, and kinetic energy depends on the square of the speed: 2 × 2 = 4.",
@@ -330,19 +330,25 @@ T["4-4"] = {
     { t: "p", h: "In nature and in technology we often see one kind of mechanical energy turning into another. This can be seen well with a disc fixed on an axle and hung from two threads, called Maxwell's wheel." },
     { t: "fig", id: "maxwell", cap: "Maxwell's wheel, step by step. Use the arrows.", pasi: [
         { t: "We wind the threads on the axle and raise the disc to the height h. We have done mechanical work, and the disc now has maximum potential energy. Its speed is zero, so its kinetic energy is zero.", on: ["sus"], ascunde: ["mijloc", "jos"] },
-        { t: "We release the disc. It goes down, spinning faster and faster: the potential energy decreases and the kinetic energy increases.", on: ["mijloc"], ascunde: ["jos"] },
-        { t: "At the lowest level (OO′) the potential energy is zero and the kinetic energy is maximum. Then the disc rises again almost to the initial height: the kinetic energy turns into potential energy.", on: ["jos"] }
+        { t: "We release the disc. It goes down, spinning faster and faster: the potential energy decreases and the kinetic energy increases.", on: ["mijloc"], ascunde: ["sus", "jos"] },
+        { t: "At the lowest level (OO′) the potential energy is zero and the kinetic energy is maximum. Then the disc rises again almost to the initial height: the kinetic energy turns into potential energy.", on: ["jos"], ascunde: ["sus", "mijloc"] }
       ] },
     { t: "p", h: "The disc does not rise exactly to the initial height, because a small part of the energy is lost through friction with the air and in the threads. If there were no friction, the disc would rise and fall forever, and its mechanical energy would stay the same." },
     { t: "def", titlu: "Law of conservation of mechanical energy", h: `<p>The mechanical energy of an <b>isolated system</b> of bodies in which no friction forces act is conserved: ${E} = ${Ec} + ${Ep} = const.</p><p>Mechanical energy can change from one form to another or pass from one body to another, but the sum of the kinetic and potential energies stays the same.</p>` },
+    { t: "fig", id: "foto-montagne", foto: "img/t44-montagne.webp", alt: "The train goes down: potential energy turns into kinetic energy.", cap: "The train goes down: potential energy turns into kinetic energy. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 53, y: 12, t: "At the top", d: "The train moves slowly: its potential energy is large and its kinetic energy is small.", k: ["s"] },
+        { x: 65, y: 48, t: "On the way down", d: "The height decreases and the speed increases: as much as the potential energy drops, the kinetic energy grows, if we neglect friction.", k: ["c"] },
+        { x: 96, y: 77, t: "At the bottom", d: "The speed is greatest, so the kinetic energy is maximum. Thanks to it the train can climb the next hill, which must be lower because part of the energy is lost to friction.", k: ["j"] }
+      ] },
     { t: "fbox", titlu: "of conservation of mechanical energy", f: `${Ec1} + ${Ep1} = ${Ec2} + ${Ep2}`, q: ["Ec", "Ep"],
       nota: "The indices 1 and 2 show any two positions of the same body, for example at the top and at the bottom." },
-    { t: "fig", id: "cadere", cap: "A ball falls freely from the height h, through the positions a, b, c, d and e. Tap the numbers.",
+    { t: "fig", id: "cadere", foto: "img/s-masa.webp", h: 756, cap: "A ball falls freely from the height h, through the positions a, b, c, d and e. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 26, y: 13, t: "Position a", d: "The ball is at rest at the height h. The potential energy is maximum, the kinetic energy is zero.", k: ["bila", "bare"] },
-        { x: 55, y: 55, t: "Positions b, c, d", d: "As the ball comes down, the potential energy decreases and the kinetic energy increases by the same amount. The yellow bar gets shorter, the blue bar grows.", k: ["bare"] },
-        { x: 90, y: 55, t: "Position e", d: "Just before reaching the ground the potential energy is zero, and the kinetic energy is maximum and equal to the potential energy at the start.", k: ["bare"] },
-        { x: 96, y: 8, t: "Mechanical energy", d: "The total height of the two bars is the same in all positions: the mechanical energy of the ball is conserved.", k: ["leg"] }
+        { x: 3.6, y: 13, t: "Position a", d: "The ball is at rest at the height h. The potential energy is maximum, the kinetic energy is zero.", k: ["bila", "bare"] },
+        { x: 60, y: 24, t: "Positions b, c, d", d: "As the ball comes down, the potential energy decreases and the kinetic energy increases by the same amount. The yellow bar gets shorter, the blue bar grows.", k: ["bare"] },
+        { x: 88, y: 24, t: "Position e", d: "Just before reaching the ground the potential energy is zero, and the kinetic energy is maximum and equal to the potential energy at the start.", k: ["bare"] },
+        { x: 97.3, y: 12, t: "Mechanical energy", d: "The total height of the two bars is the same in all positions: the mechanical energy of the ball is conserved.", k: ["leg"] }
       ] },
     { t: "stop", q: "A ball is thrown vertically upward. What energy does it have at the highest point of its path?",
       opt: ["only kinetic energy", "maximum potential energy and zero kinetic energy", "maximum kinetic energy", "no energy"], c: 1,
@@ -354,12 +360,24 @@ T["4-4"] = {
       seDa: [`${h0} = 5&nbsp;m`, `${v0} = 0`, `${h1} = 1.8&nbsp;m`, g10], si: ["the data are in SI"],
       pasi: [`Law of conservation of energy: ${m} · ${g} · ${h0} = ${fr(`${m} · ${v2}`, "2")}, so at the ground ${v} = ${rad(`2 · ${g} · ${h0}`)} = ${rad("2 × 10 × 5")}&nbsp;m/s = ${rad("100")}&nbsp;m/s = 10&nbsp;m/s`, `At the height ${h1}: ${m} · ${g} · ${h0} = ${fr(`${m} · ${v1}<sup>2</sup>`, "2")} + ${m} · ${g} · ${h1}, so ${v1} = ${rad(`2 · ${g} · (${h0} − ${h1})`)} = ${rad("2 × 10 × 3.2")}&nbsp;m/s = ${rad("64")}&nbsp;m/s = 8&nbsp;m/s`],
       r: `${v} = 10&nbsp;m/s; ${v1} = 8&nbsp;m/s` },
+    { t: "fig", id: "foto-mar", foto: "img/t44-mar.webp", alt: "The apple from the solved problem, in three positions.", cap: "The apple from the solved problem, in three positions. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 64.5, y: 42, t: "Leaving the branch", d: "At the height h<sub>0</sub> = 5 m the apple is at rest: <span class=\"mi\">𝓋</span><sub>0</sub> = 0. It has only potential energy.", k: ["a"] },
+        { x: 64.5, y: 68, t: "At 1.8 m above the ground", d: "Part of the potential energy has turned into kinetic energy: <span class=\"mi\">𝓋</span><sub>1</sub> = 8 m/s.", k: ["b"] },
+        { x: 64.5, y: 93, t: "On reaching the ground", d: "All the potential energy has turned into kinetic energy: <span class=\"mi\">𝓋</span> = 10 m/s.", k: ["c"] }
+      ] },
     { t: "exemplu", enunt: "A ball is thrown vertically upward at 10&nbsp;m/s. To what height does the ball rise if air resistance is neglected? (g = 10&nbsp;N/kg)",
       seDa: [`${v0} = 10&nbsp;m/s`, g10], si: ["the data are in SI"],
       pasi: [`At the bottom the ball has only kinetic energy, at the top only potential energy: ${fr(`${m} · ${v0}<sup>2</sup>`, "2")} = ${m} · ${g} · ${h}`, `${h} = ${fr(`${v0}<sup>2</sup>`, `2 · ${g}`)} = ${fr("(10&nbsp;m/s)²", "2 × 10&nbsp;N/kg")} = 5&nbsp;m`],
       r: `${h} = 5&nbsp;m` },
     { t: "ext", titlu: "For the curious", h: "In reality part of the mechanical energy always turns into heat through friction and air resistance. That is why the swing stops if we do not push it and the ball bounces lower and lower. The energy does not disappear: it passes into another form. This is the general law of conservation of energy, to whose discovery James Joule also contributed." },
     { t: "exp", titlu: "Experiment at home", h: "Tie a ball or a nut to a long thread and hang the thread from a door. Bring the ball up to your nose and let it go without pushing it. Stand still. Will the ball come back and hit you? Explain which energy transformations take place and why the ball does not rise higher than its starting point." },
+    { t: "fig", id: "foto-penduldeacasa", foto: "img/t44-pendul.webp", alt: "The ball released at the nose comes back, but no higher than where it started. Compare with your answer.", cap: "The ball released at the nose comes back, but no higher than where it started. Compare with your answer. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 62, y: 33, t: "The start", d: "The ball is at rest at the height h. The potential energy is maximum, the kinetic energy is zero.", k: ["a"] },
+        { x: 41, y: 71, t: "The lowest point", d: "The ball moves fastest here: the kinetic energy is maximum and the potential energy is minimum.", k: ["b"] },
+        { x: 12, y: 33, t: "The opposite end", d: "The ball stops for a moment at almost the same height, then comes back. Because of air friction it ends up slightly lower, so it does not touch you. Careful: do not push the ball and do not lean forward.", k: ["c"] }
+      ] },
     { t: "ret", titlu: "Remember", h: `<p>When bodies move, potential energy turns into kinetic energy and back.</p><p>The mechanical energy of an isolated system of bodies without friction is conserved: ${E} = ${Ec} + ${Ep} = const. A body falling without friction from the height ${h0} reaches the ground with the speed ${v} = ${rad(`2 · ${g} · ${h0}`)}.</p>` },
     { t: "marimi", lista: ["E", "Ec", "Ep", "v", "h"] },
     { t: "concepte", lista: ["energy transformation", "law of conservation of mechanical energy", "isolated system", "Maxwell's wheel", "friction"] }

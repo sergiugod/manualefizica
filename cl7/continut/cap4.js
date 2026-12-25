@@ -238,7 +238,7 @@ T["4-3"] = {
       ] },
     { t: "p", h: "Dacă lăsăm aceeași bilă să coboare de la înălțimi diferite, ea lovește bara cu viteze diferite. Bila mai rapidă deplasează bara mai departe. Energia cinetică este cu atât mai mare cu cât sunt mai mari <b>masa</b> și <b>viteza</b> corpului." },
     { t: "fbox", titlu: "energiei cinetice", f: `${Ec} = ${fr(`${m} · ${v2}`, "2")}`, q: ["Ec", "m", "v"],
-      forme: { m: `${m} = ${fr(`2 · ${Ec}`, v2)}` }, nota: "Viteza intră în formulă la pătrat: dacă viteza se dublează, energia cinetică crește de 4 ori." },
+      forme: { m: `${m} = ${fr(`2 · ${Ec}`, v2)}`, v: `${v} = ${rad(fr(`2 · ${Ec}`, m))}` }, nota: "Viteza intră în formulă la pătrat: dacă viteza se dublează, energia cinetică crește de 4 ori." },
     { t: "stop", q: "Două automobile cu aceeași masă merg cu 60&nbsp;km/h și cu 120&nbsp;km/h. De câte ori energia cinetică a celui de-al doilea este mai mare?",
       opt: ["de 2 ori", "de 4 ori", "de 60 de ori", "sunt egale"], c: 1,
       ex: "Viteza este de 2 ori mai mare, iar energia cinetică depinde de pătratul vitezei: 2 × 2 = 4.",
@@ -330,19 +330,25 @@ T["4-4"] = {
     { t: "p", h: "În natură și în tehnică se observă des cum un fel de energie mecanică se transformă în altul. Acest fenomen se vede bine cu un disc fixat pe un ax și suspendat de două fire, numit discul lui Maxwell." },
     { t: "fig", id: "maxwell", cap: "Discul lui Maxwell, pas cu pas. Folosește săgețile.", pasi: [
         { t: "Înfășurăm firele pe ax și ridicăm discul la înălțimea h. Am efectuat lucru mecanic, iar discul are acum energie potențială maximă. Viteza lui este zero, deci energia cinetică este zero.", on: ["sus"], ascunde: ["mijloc", "jos"] },
-        { t: "Eliberăm discul. El coboară rotindu-se tot mai repede: energia potențială scade, iar energia cinetică crește.", on: ["mijloc"], ascunde: ["jos"] },
-        { t: "La nivelul cel mai de jos (OO′) energia potențială este zero, iar energia cinetică este maximă. Apoi discul urcă din nou aproape până la înălțimea inițială: energia cinetică se transformă în energie potențială.", on: ["jos"] }
+        { t: "Eliberăm discul. El coboară rotindu-se tot mai repede: energia potențială scade, iar energia cinetică crește.", on: ["mijloc"], ascunde: ["sus", "jos"] },
+        { t: "La nivelul cel mai de jos (OO′) energia potențială este zero, iar energia cinetică este maximă. Apoi discul urcă din nou aproape până la înălțimea inițială: energia cinetică se transformă în energie potențială.", on: ["jos"], ascunde: ["sus", "mijloc"] }
       ] },
     { t: "p", h: "Discul nu urcă exact la înălțimea inițială, pentru că o mică parte din energie se pierde prin frecarea cu aerul și în fire. Dacă n-ar exista frecare, discul ar urca și ar coborî la nesfârșit, iar energia lui mecanică ar rămâne aceeași." },
     { t: "def", titlu: "Legea conservării energiei mecanice", h: `<p>Energia mecanică a unui <b>sistem izolat</b> de corpuri, în care nu acționează forțe de frecare, se conservă: ${E} = ${Ec} + ${Ep} = const.</p><p>Energia mecanică se poate transforma dintr-o formă în alta sau poate trece de la un corp la altul, dar suma energiilor cinetică și potențială rămâne aceeași.</p>` },
+    { t: "fig", id: "foto-montagne", foto: "img/t44-montagne.webp", alt: "Trenulețul coboară: energia potențială se transformă în energie cinetică.", cap: "Trenulețul coboară: energia potențială se transformă în energie cinetică. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 53, y: 12, t: "Sus", d: "Trenulețul se mișcă încet: energia potențială este mare, iar energia cinetică este mică.", k: ["s"] },
+        { x: 65, y: 48, t: "La coborâre", d: "Înălțimea scade, iar viteza crește: cât scade energia potențială, atât crește energia cinetică, dacă neglijăm frecarea.", k: ["c"] },
+        { x: 96, y: 77, t: "Jos", d: "Viteza este cea mai mare, deci energia cinetică este maximă. Datorită ei trenulețul poate urca dealul următor, care trebuie să fie mai scund, fiindcă o parte din energie se pierde prin frecare.", k: ["j"] }
+      ] },
     { t: "fbox", titlu: "conservării energiei mecanice", f: `${Ec1} + ${Ep1} = ${Ec2} + ${Ep2}`, q: ["Ec", "Ep"],
       nota: "Indicii 1 și 2 arată două poziții oarecare ale aceluiași corp, de exemplu sus și jos." },
-    { t: "fig", id: "cadere", cap: "O bilă cade liber de la înălțimea h, prin pozițiile a, b, c, d și e. Apasă pe numere.",
+    { t: "fig", id: "cadere", foto: "img/s-masa.webp", h: 756, cap: "O bilă cade liber de la înălțimea h, prin pozițiile a, b, c, d și e. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 26, y: 13, t: "Poziția a", d: "Bila este în repaus la înălțimea h. Energia potențială este maximă, energia cinetică este zero.", k: ["bila", "bare"] },
-        { x: 55, y: 55, t: "Pozițiile b, c, d", d: "Pe măsură ce bila coboară, energia potențială scade, iar energia cinetică crește cu tot atât. Bara galbenă se micșorează, bara albastră crește.", k: ["bare"] },
-        { x: 90, y: 55, t: "Poziția e", d: "Chiar înainte de atingerea solului energia potențială este zero, iar energia cinetică este maximă și egală cu energia potențială de la început.", k: ["bare"] },
-        { x: 96, y: 8, t: "Energia mecanică", d: "Înălțimea totală a celor două bare este aceeași în toate pozițiile: energia mecanică a bilei se conservă.", k: ["leg"] }
+        { x: 3.6, y: 13, t: "Poziția a", d: "Bila este în repaus la înălțimea h. Energia potențială este maximă, energia cinetică este zero.", k: ["bila", "bare"] },
+        { x: 60, y: 24, t: "Pozițiile b, c, d", d: "Pe măsură ce bila coboară, energia potențială scade, iar energia cinetică crește cu tot atât. Bara galbenă se micșorează, bara albastră crește.", k: ["bare"] },
+        { x: 88, y: 24, t: "Poziția e", d: "Chiar înainte de atingerea solului energia potențială este zero, iar energia cinetică este maximă și egală cu energia potențială de la început.", k: ["bare"] },
+        { x: 97.3, y: 12, t: "Energia mecanică", d: "Înălțimea totală a celor două bare este aceeași în toate pozițiile: energia mecanică a bilei se conservă.", k: ["leg"] }
       ] },
     { t: "stop", q: "O minge este aruncată vertical în sus. Ce energie are în punctul cel mai înalt al traiectoriei?",
       opt: ["doar energie cinetică", "energie potențială maximă și energie cinetică zero", "energie cinetică maximă", "nicio energie"], c: 1,
@@ -354,12 +360,24 @@ T["4-4"] = {
       seDa: [`${h0} = 5&nbsp;m`, `${v0} = 0`, `${h1} = 1,8&nbsp;m`, g10], si: ["datele sunt în SI"],
       pasi: [`Legea conservării energiei: ${m} · ${g} · ${h0} = ${fr(`${m} · ${v2}`, "2")}, deci la sol ${v} = ${rad(`2 · ${g} · ${h0}`)} = ${rad("2 × 10 × 5")}&nbsp;m/s = ${rad("100")}&nbsp;m/s = 10&nbsp;m/s`, `La înălțimea ${h1}: ${m} · ${g} · ${h0} = ${fr(`${m} · ${v1}<sup>2</sup>`, "2")} + ${m} · ${g} · ${h1}, deci ${v1} = ${rad(`2 · ${g} · (${h0} − ${h1})`)} = ${rad("2 × 10 × 3,2")}&nbsp;m/s = ${rad("64")}&nbsp;m/s = 8&nbsp;m/s`],
       r: `${v} = 10&nbsp;m/s; ${v1} = 8&nbsp;m/s` },
+    { t: "fig", id: "foto-mar", foto: "img/t44-mar.webp", alt: "Mărul din problema rezolvată, în trei poziții.", cap: "Mărul din problema rezolvată, în trei poziții. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 64.5, y: 42, t: "Desprinderea", d: "La înălțimea h<sub>0</sub> = 5 m mărul este în repaus: <span class=\"mi\">𝓋</span><sub>0</sub> = 0. Are numai energie potențială.", k: ["a"] },
+        { x: 64.5, y: 68, t: "La 1,8 m deasupra solului", d: "O parte din energia potențială s-a transformat în energie cinetică: <span class=\"mi\">𝓋</span><sub>1</sub> = 8 m/s.", k: ["b"] },
+        { x: 64.5, y: 93, t: "La atingerea solului", d: "Toată energia potențială s-a transformat în energie cinetică: <span class=\"mi\">𝓋</span> = 10 m/s.", k: ["c"] }
+      ] },
     { t: "exemplu", enunt: "O minge este aruncată vertical în sus cu viteza de 10&nbsp;m/s. Până la ce înălțime urcă mingea, dacă rezistența aerului se neglijează? (g = 10&nbsp;N/kg)",
       seDa: [`${v0} = 10&nbsp;m/s`, g10], si: ["datele sunt în SI"],
       pasi: [`Jos mingea are doar energie cinetică, sus doar energie potențială: ${fr(`${m} · ${v0}<sup>2</sup>`, "2")} = ${m} · ${g} · ${h}`, `${h} = ${fr(`${v0}<sup>2</sup>`, `2 · ${g}`)} = ${fr("(10&nbsp;m/s)²", "2 × 10&nbsp;N/kg")} = 5&nbsp;m`],
       r: `${h} = 5&nbsp;m` },
     { t: "ext", titlu: "Pentru curioși", h: "În realitate o parte din energia mecanică se transformă mereu în căldură, prin frecare și prin rezistența aerului. De aceea leagănul se oprește dacă nu-l împingem, iar mingea sare tot mai jos. Energia nu dispare: ea trece în altă formă. Aceasta este legea generală a conservării energiei, la descoperirea căreia a contribuit și James Joule." },
     { t: "exp", titlu: "Experimentează acasă", h: "Leagă o bilă sau o piuliță de un fir lung și agață firul de o ușă. Abate bila lângă nasul tău și las-o liberă, fără s-o împingi. Rămâi nemișcat. Se va întoarce bila să te lovească? Explică ce transformări de energie au loc și de ce bila nu urcă mai sus decât punctul de pornire." },
+    { t: "fig", id: "foto-penduldeacasa", foto: "img/t44-pendul.webp", alt: "Bila lăsată liberă din dreptul nasului se întoarce, dar nu mai sus decât a pornit. Compară cu răspunsul tău.", cap: "Bila lăsată liberă din dreptul nasului se întoarce, dar nu mai sus decât a pornit. Compară cu răspunsul tău. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 62, y: 33, t: "Pornirea", d: "Bila este în repaus la înălțimea h. Energia potențială este maximă, energia cinetică este zero.", k: ["a"] },
+        { x: 41, y: 71, t: "Punctul cel mai de jos", d: "Bila trece cel mai repede: energia cinetică este maximă, iar energia potențială este minimă.", k: ["b"] },
+        { x: 12, y: 33, t: "Capătul opus", d: "Bila se oprește o clipă, aproape la aceeași înălțime, apoi se întoarce. Din cauza frecării cu aerul ajunge puțin mai jos, deci nu te atinge. Atenție: nu împinge bila și nu te apleca înainte.", k: ["c"] }
+      ] },
     { t: "ret", titlu: "Reține", h: `<p>În mișcarea corpurilor energia potențială se transformă în energie cinetică și invers.</p><p>Energia mecanică a unui sistem izolat de corpuri, fără frecare, se conservă: ${E} = ${Ec} + ${Ep} = const. Un corp care cade fără frecare de la înălțimea ${h0} atinge solul cu viteza ${v} = ${rad(`2 · ${g} · ${h0}`)}.</p>` },
     { t: "marimi", lista: ["E", "Ec", "Ep", "v", "h"] },
     { t: "concepte", lista: ["transformarea energiei", "legea conservării energiei mecanice", "sistem izolat", "discul lui Maxwell", "frecare"] }

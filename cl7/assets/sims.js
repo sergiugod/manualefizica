@@ -892,23 +892,24 @@ S.presa = (el) => {
   return bucla(P.c, (dt) => {
     if (!prins && d1 > 0) d1 = Math.max(0, d1 - dt * 200);              // pistonul mic revine, supapa lasă uleiul din rezervor
     const F2 = F1 * s2 / s1, G = m * 10, pk = F1 / (s1 / 10000) / 1000, hb = Math.min(60, ridicat);
-    const x = P.x, bg = foto("depozit"), wa = 22 + s1 * 6, wb = 70 + s2 * 0.85, YC = 316, YB = 352, yb = Y0 - hb, ya = Y0 + d1; x.clearRect(0, 0, 640, 400);
+    const x = P.x, bg = foto("depozit"), wa = 22 + s1 * 6, wb = 70 + s2 * 0.85, YC = 316, YB = 352, yb = Y0 - hb, ya = Y0 + d1, yo = yb + 66;   // yo: nivelul uleiului sub pistonul mare
+    x.clearRect(0, 0, 640, 400);
     if (bg) x.drawImage(bg, 56, 0, 1210, 756, 0, 0, 640, 400);
     // uleiul: o singură formă, de la pistonul mic la cel mare
     const g = x.createLinearGradient(0, Y0, 0, YB); g.addColorStop(0, "#ffd470"); g.addColorStop(1, "#c98912"); x.fillStyle = "#20262e"; x.fillRect(XA - wa / 2, 150, wa, 200); x.fillRect(XB - wb / 2, 204, wb, 146); x.fillStyle = g;
-    x.beginPath(); x.moveTo(XA - wa / 2, ya); x.lineTo(XA + wa / 2, ya); x.lineTo(XA + wa / 2, YC); x.lineTo(XB - wb / 2, YC); x.lineTo(XB - wb / 2, yb); x.lineTo(XB + wb / 2, yb); x.lineTo(XB + wb / 2, YB); x.lineTo(XA - wa / 2, YB); x.closePath(); x.fill();
+    x.beginPath(); x.moveTo(XA - wa / 2, ya); x.lineTo(XA + wa / 2, ya); x.lineTo(XA + wa / 2, YC); x.lineTo(XB - wb / 2, YC); x.lineTo(XB - wb / 2, yo); x.lineTo(XB + wb / 2, yo); x.lineTo(XB + wb / 2, YB); x.lineTo(XA - wa / 2, YB); x.closePath(); x.fill();
     // pereții de oțel
     const per = (c, l) => { x.strokeStyle = c; x.lineWidth = l; x.lineJoin = "round"; x.lineCap = "butt"; x.beginPath(); x.moveTo(XA - wa / 2, 150); x.lineTo(XA - wa / 2, YB); x.lineTo(XB + wb / 2, YB); x.lineTo(XB + wb / 2, 204); x.moveTo(XA + wa / 2, 150); x.lineTo(XA + wa / 2, YC); x.lineTo(XB - wb / 2, YC); x.lineTo(XB - wb / 2, 204); x.stroke(); }; per("#39414c", 9); per("#aeb7c2", 5);
     // pistoanele, tija și mânerul
     const met = (x0, x1) => { const q = x.createLinearGradient(x0, 0, x1, 0); [[0, "#6b727c"], [.3, "#f3f6f8"], [.6, "#a3abb5"], [1, "#4d545e"]].forEach(([p, c]) => q.addColorStop(p, c)); return q; };
     x.fillStyle = met(XA - 5, XA + 5); x.fillRect(XA - 5, ya - 92, 10, 82); x.fillStyle = met(XA - wa / 2, XA + wa / 2); x.fillRect(XA - wa / 2 + 3, ya - 14, wa - 6, 14); x.fillStyle = prins ? "#ff8a3c" : "#f06d1a"; x.beginPath(); x.roundRect(XA - 32, ya - 102, 64, 12, 6); x.fill();
-    x.fillStyle = met(XB - wb / 2, XB + wb / 2); x.fillRect(XB - wb / 2 + 3, yb - 14, wb - 6, 14); x.fillRect(XB - 118, yb - 22, 236, 8);
+    x.fillStyle = met(XB - wb / 2, XB + wb / 2); x.fillRect(XB - wb / 2 + 3, yo - 14, wb - 6, 14); x.fillStyle = met(XB - 24, XB + 24); x.fillRect(XB - 24, yb - 14, 48, yo - yb); x.fillStyle = "#59626e"; x.beginPath(); x.roundRect(XB - 118, yb - 22, 236, 9, 3); x.fill();
     // corpul ridicat
     const [sp, lc] = m >= 1200 ? ["auto", 226] : m >= 500 ? ["motocicleta", 158] : ["lada", 104]; lateral(x, sp, XB + lc / 2, yb - 20, lc);
     // forțele: F1 pe mâner (în jos), F2 pe pistonul mare (în sus)
-    const vf = (x1, y1, y2, c) => { linie(x, x1, y1, x1, y2, "rgba(5,14,40,.6)", 8); sageata(x, x1, y1, x1, y2, c, 5); }, LF1 = Math.min(62, 14 + F1 * 0.16), LF2 = Math.min(yb - 16, 24 + F2 * 0.012);
+    const vf = (x1, y1, y2, c) => { linie(x, x1, y1, x1, y2, "rgba(5,14,40,.6)", 8); sageata(x, x1, y1, x1, y2, c, 5); }, LF1 = Math.min(62, 14 + F1 * 0.16), LF2 = Math.min(yo - 30, 40 + F2 * 0.013);
     vf(XA, ya - 104 - LF1, ya - 104, "#ffb020"); textF(x, "F₁ = " + fmt(F1, 0) + " N", XA + 16, Math.max(24, ya - 104 - LF1 / 2), "#ffb020", "left", "800 15px Inter, sans-serif");
-    vf(XB, yb, yb - LF2, "#38d3ff"); disc(x, XB, yb, 4.5, "#fff");
+    vf(XB, yo - 14, yo - 14 - LF2, "#38d3ff"); disc(x, XB, yo - 14, 4.5, "#fff");
     textF(x, "F₂ = " + fmt(F2, 0) + " N", 142, 244, "#38d3ff", "left", "800 17px Inter, sans-serif"); textF(x, "G = " + fmt(G, 0) + " N", 142, 270, "#ffb3a8", "left", "800 17px Inter, sans-serif"); 
     if (ridicat > 0.5) textF(x, "h = " + fmt(ridicat / 10, 1) + " cm", 142, 295, "#fff", "left", "700 15px Inter, sans-serif");
     textF(x, F2 >= G ? "Apasă pistonul mic în jos" : "F₂ este mai mică decât greutatea corpului", 320, 386, F2 >= G ? "#86efac" : "#ff9d92", "center", "700 16px Inter, sans-serif");

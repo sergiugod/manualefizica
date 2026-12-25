@@ -789,17 +789,58 @@ T["4-7"] = {
 T["4-8"] = {
   intro: "Field lines show the direction of the forces. There is also a second \"map\" of the field, which shows where the potential is the same. You will learn what equipotential surfaces are and how they lie relative to the field lines.",
   invata: [
-    { t: "def", titlu: "Equipotential surface", h: `<p>An <b>equipotential surface</b> is the set of points of a field that are at the same potential.</p>` },
-    { t: "p", h: `On an equipotential surface the voltage between any two points is zero, so <b>the work of the field when a charge moves along this surface is zero</b>. The force ${q("q0")}${q("E")} does no work only if it is perpendicular to the displacement. It follows that <b>field lines are perpendicular to equipotential surfaces</b> and point towards surfaces of lower potential.` },
-    { t: "fig", id: "echipotF", cap: "Equipotential surfaces (dotted) and field lines.",
+    { t: "fig", id: "foto-terase", foto: "img/t48-terase.webp", alt: "Green hills with curved terraces seen from above", cap: "Terraces on a hill: the height is the same all along each terrace (illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 28.5, y: 48, t: "Point charge", d: "The equipotential surfaces are concentric spheres centred on the charge (circles in the drawing), and the field lines are their radii.", k: ["q", "sp", "lp"] },
-        { x: 77, y: 48, t: "Uniform field", d: "The equipotential surfaces are parallel planes perpendicular to the field lines. At equal spacings the potential drops by the same amount: U = Ed.", k: ["lo", "po"] }
+        { x: 24.6, y: 52.6, t: "A terrace", d: "You walk along it without going up or down: the work of gravity is zero. In the same way, on an equipotential surface the work of the electric field is zero.", k: ["niv"] },
+        { x: 65.5, y: 51.6, t: "The path", d: "It goes from one terrace to another. Here the height changes and gravity does work.", k: ["pot"] },
+        { x: 75.1, y: 39.7, t: "The narrow terraces", d: "Where the hill is steeper, the terraces are narrower. In the same way, equipotential lines are closer together where the field is stronger.", k: ["des"] }
+      ] },
+    { t: "def", titlu: "Equipotential surface", h: `<p>An <b>equipotential surface</b> is the set of points of a field that are at the same potential.</p>` },
+    { t: "fig", id: "foto-harta", foto: "img/t48-harta.webp", alt: "An old topographic map with many contour lines and a compass on a wooden table", cap: "A topographic map is like a map of the potential (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 41.7, y: 31.1, t: "A contour line", d: "It joins places at the same height. An equipotential line joins points at the same potential.", k: ["c"] },
+        { x: 51.3, y: 58.9, t: "Lines close together", d: "The slope is steep. In an electric field, lines close together show a large field strength.", k: ["d"] },
+        { x: 73.3, y: 25.1, t: "Lines far apart", d: "The ground is gentler. In an electric field, lines far apart show a weak field.", k: ["r"] }
+      ] },
+    { t: "p", h: `On an equipotential surface the voltage between any two points is zero, so <b>the work of the field when a charge moves along this surface is zero</b>. The force ${q("q0")}${q("E")} does no work only if it is perpendicular to the displacement. It follows that <b>field lines are perpendicular to equipotential surfaces</b> and point towards surfaces of lower potential.` },
+    { t: "fig", id: "foto-echipot", foto: "img/t41-fond.webp", alt: "Equipotential spheres around a positive charge and equipotential planes in a uniform field, perpendicular to the field lines", cap: "Equipotential surfaces (dotted) and field lines. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 4.5, y: 8.2, t: "Point charge", d: "The equipotential surfaces are concentric spheres centred on the charge (circles in the drawing), and the field lines are their radii.", k: ["q", "sp", "lp"] },
+        { x: 55.7, y: 8.2, t: "Uniform field", d: "The equipotential surfaces are parallel planes perpendicular to the field lines. At equal spacings the potential drops by the same amount: U = Ed.", k: ["lo", "po"] }
       ] },
     { t: "sim", nume: "echipot" },
+    { t: "fig", id: "foto-tava", foto: "img/t48-tava.webp", alt: "A glass tray of water, two straight electrodes, a power supply and a multimeter", cap: "Looking for equipotential lines in a tray of water (illustrative image, the values are an example). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 26.2, y: 44, t: "The electrode", d: "It is made of metal, so all its points are at the same potential: here 10&nbsp;V, and 0 at the other electrode.", k: ["el"] },
+        { x: 52.1, y: 55.6, t: "The multimeter probe", d: "We move it through the water. The points where the device shows the same voltage are marked on the graph paper.", k: ["so"] },
+        { x: 67.0, y: 51.6, t: "The equipotential lines", d: "Between straight electrodes they are almost straight and parallel to the electrodes.", k: ["lin"] }
+      ] },
     { t: "p", h: `If we draw equipotential surfaces with the same potential step (for example, every 10&nbsp;V), they lie closer together where the field is stronger. The surface of any conductor in electrostatic equilibrium is an equipotential surface.` },
-    { t: "exemplu", enunt: "In a uniform field of strength 200&nbsp;V/m equipotential surfaces are drawn every 50&nbsp;V. How far apart are they?",
+    { t: "fig", id: "foto-ecg", foto: "img/t48-ecg.webp", alt: "A patient lying down with electrodes on the arm and leg, next to an ECG machine", cap: "An electrocardiogram: potential differences are measured on the skin (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 32.1, y: 57.7, t: "The electrode on the arm", d: "It is at the potential of the skin at that place.", k: ["el"] },
+        { x: 61.5, y: 36.5, t: "The electrode on the leg", d: "Between it and the one on the arm there is a voltage of about 1&nbsp;mV, which changes with every heartbeat.", k: ["el"] },
+        { x: 84.1, y: 44.3, t: "The ECG machine", d: "It amplifies the voltage and draws it against time. The doctor sees whether the heart beats normally.", k: ["ap"] }
+      ] },
+    { t: "fig", id: "foto-liniar", foto: "img/t48-linie.webp", alt: "A lineman in a silver suit in a bucket next to the wires of a high-voltage line", cap: "Working on a live line (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 55.1, y: 46.3, t: "The conductive suit", d: "It is made with metal fibres and connected to the wire. The suit and the wire are at the same potential, so no current passes through the body.", k: ["cos"] },
+        { x: 24.6, y: 45.0, t: "The wires of the line", d: "They are at a voltage of hundreds of thousands of volts relative to the ground.", k: ["f"] },
+        { x: 85.2, y: 17.2, t: "The insulator", d: "The whole voltage between the wire and the tower is across its ends.", k: ["iz"] },
+        { x: 80.4, y: 57.1, t: "The arm of the bucket", d: "It has an insulating section: the lineman is not connected to the ground. Only trained specialists work like this.", k: ["br"] }
+      ] },
+    { t: "exemplu", titlu: "Solved problem: surfaces every 50 V", enunt: "In a uniform field of strength 200&nbsp;V/m equipotential surfaces are drawn every 50&nbsp;V. How far apart are they?",
       seDa: [`${q("E")} = 200&nbsp;V/m`, `${q("U")} = 50&nbsp;V`], si: ["the data are in SI units"], pasi: [`${q("d")} = ${fr(q("U"), q("E"))} = ${fr("50&nbsp;V", "200&nbsp;V/m")} = 0.25&nbsp;m`], r: `${q("d")} = 25&nbsp;cm` },
+    { t: "p", uz: 1, h: `<b>From everyday life: where we meet equal potential</b> <table class="tab"><tr><th>Situation</th><th>What has the same potential</th><th>Why it matters</th></tr><tr><td>A bird on a power line</td><td>the wire and both feet</td><td>no current passes through its body</td></tr><tr><td>A car struck by lightning</td><td>the whole metal body</td><td>the passengers do not touch points at different potentials</td></tr><tr><td>An earthed washing machine</td><td>the casing and the Earth</td><td>if a wire touches the casing, the circuit breaker cuts the current</td></tr><tr><td>The patient's skin during an ECG</td><td>the points are not at the same potential</td><td>differences of about 1&nbsp;mV show how the heart beats</td></tr></table>` },
+    { t: "exemplu", titlu: "Solved problem: the tray of water", enunt: `In a tray of water two straight electrodes, 24&nbsp;cm apart, are connected to a 12&nbsp;V source. Students use a voltmeter to find equipotential lines every 2&nbsp;V. What is the field strength and how far apart are the lines? Treat the field as uniform.`,
+      seDa: [`<i>d</i><sub>0</sub> = 24&nbsp;cm`, `<i>U</i><sub>0</sub> = 12&nbsp;V`, `${q("U")} = 2&nbsp;V`], si: [`<i>d</i><sub>0</sub> = 0.24&nbsp;m`],
+      pasi: [`${q("E")} = ${fr(`<i>U</i><sub>0</sub>`, `<i>d</i><sub>0</sub>`)} = ${fr(`12&nbsp;V`, `0.24&nbsp;m`)} = 50&nbsp;V/m`, `${q("d")} = ${fr(`${q("U")}`, `${q("E")}`)} = ${fr(`2&nbsp;V`, `50&nbsp;V/m`)} = 0.04&nbsp;m`, `Between the electrodes 5 lines can be drawn: 10, 8, 6, 4 and 2&nbsp;V.`], r: `${q("E")} = 50&nbsp;V/m; ${q("d")} = 4&nbsp;cm` },
+    { t: "exemplu", titlu: "Solved problem: the fallen wire and the step voltage", enunt: `Near a high-voltage wire that has fallen to the ground, the potential of the soil drops by 400&nbsp;V for every metre away from the wire. What voltage appears between the feet of a person who takes an 80&nbsp;cm step towards the wire? And with a 10&nbsp;cm step? And if both feet are on the same equipotential line?`,
+      seDa: [`${q("E")} = 400&nbsp;V/m`, `<i>d</i><sub>1</sub> = 80&nbsp;cm`, `<i>d</i><sub>2</sub> = 10&nbsp;cm`], si: [`<i>d</i><sub>1</sub> = 0.8&nbsp;m`, `<i>d</i><sub>2</sub> = 0.1&nbsp;m`],
+      pasi: [`<i>U</i><sub>1</sub> = ${q("E")}<i>d</i><sub>1</sub> = 400 × 0.8&nbsp;V = 320&nbsp;V`, `<i>U</i><sub>2</sub> = ${q("E")}<i>d</i><sub>2</sub> = 400 × 0.1&nbsp;V = 40&nbsp;V`, `On the same equipotential line: <i>U</i><sub>3</sub> = 0.`, `Do not go near a fallen wire and call 112. If you are already close, move away with very small steps, without lifting your feet.`], r: `<i>U</i><sub>1</sub> = 320&nbsp;V; <i>U</i><sub>2</sub> = 40&nbsp;V; <i>U</i><sub>3</sub> = 0` },
+    { t: "exemplu", titlu: "Solved problem: the work from one surface to another", enunt: `A charge of 5&nbsp;nC moves from the 300&nbsp;V equipotential surface to the 100&nbsp;V one, then travels 20&nbsp;cm along the 100&nbsp;V surface. What work does the field do on each part?`,
+      seDa: [`${q("q")} = 5&nbsp;nC`, `${q("phi1")} = 300&nbsp;V`, `${q("phi2")} = 100&nbsp;V`], si: [`${q("q")} = 5·10<sup>−9</sup>&nbsp;C`],
+      pasi: [`<i>L</i><sub>1</sub> = ${q("q")}(${q("phi1")} − ${q("phi2")}) = 5·10<sup>−9</sup> × 200&nbsp;J = 10<sup>−6</sup>&nbsp;J`, `On the 100&nbsp;V surface the potential does not change, so <i>L</i><sub>2</sub> = 0 whatever the length of the path.`], r: `<i>L</i><sub>1</sub> = 1&nbsp;μJ; <i>L</i><sub>2</sub> = 0` },
     { t: "ret", titlu: "Remember", h: `<p>An equipotential surface joins points at the same potential. On it the work of the field is zero, and the field lines are perpendicular to it and point towards lower potentials.</p>` },
     { t: "marimi", lista: ["phi", "U", "E", "d", "L"] },
     { t: "concepte", lista: ["equipotential surface", "field lines"] }

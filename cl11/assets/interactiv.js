@@ -699,18 +699,19 @@ F["foto-tub"] = () => peste("ftb", "");
 F["foto-baterii47"] = () => peste("fb7", `<g data-k="cut"><path class="inel" d="M410 150 L 520 80 L 770 150 L 770 240 L 580 186 L 412 216 Z" style="stroke:#ffd166"/></g>`);
 
 /* 4.8 Suprafețele echipotențiale */
-F.echipotF = () => {
-  let r = "", c = "", h = "", v = "";
-  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + 0.39, cs = Math.cos(a), sn = Math.sin(a); r += lc("ep", (180 + 24 * cs).toFixed(1), (140 + 24 * sn).toFixed(1), (180 + 118 * cs).toFixed(1), (140 + 118 * sn).toFixed(1)); }
-  [44, 72, 104].forEach((rr) => { c += `<circle cx="180" cy="140" r="${rr}" class="st3 dash" style="fill:none;stroke-width:2"/>`; });
-  for (let j = 0; j < 5; j++) h += lc("ep", 430, 50 + j * 45, 680, 50 + j * 45);
-  [480, 560, 640].forEach((x) => { v += `<line class="st3 dash" style="stroke-width:2" x1="${x}" y1="30" x2="${x}" y2="250"/>`; });
-  return `<svg viewBox="0 0 720 290" class="ilus" role="img" aria-label="Suprafețele echipotențiale sunt sfere în jurul sarcinii punctiforme și plane perpendiculare pe linii în câmpul omogen">${def("ep")}
-  <g data-k="lp">${r}</g><g data-k="sp">${c}<text class="tx it" x="226" y="98" style="fill:var(--y)">${si("φ", "1", "")}</text><text class="tx it" x="258" y="64" style="fill:var(--y)">${si("φ", "2", "")}</text></g>
-  <g data-k="q">${sq(180, 140, 1, 16)}</g>
-  <line class="st2 dash ghost" x1="380" y1="20" x2="380" y2="270"/>
-  <g data-k="lo">${h}<text class="tx it" x="686" y="40" style="fill:var(--c4)">E</text></g><g data-k="po">${v}<text class="tx it" x="480" y="276" text-anchor="middle" style="fill:var(--y)">${si("φ", "1", "")}</text><text class="tx it" x="560" y="276" text-anchor="middle" style="fill:var(--y)">${si("φ", "2", "")}</text><text class="tx it" x="640" y="276" text-anchor="middle" style="fill:var(--y)">${si("φ", "3", "")}</text></g></svg>`;
-};
+/* ===== Tema 4.8 ===== */
+F["foto-echipot"] = () => { const X = 372, Y = 392, cer = [[112, "1"], [186, "2"], [276, "3"]], D = 'stroke="#ffd166" stroke-width="5" stroke-dasharray="15 11" fill="none"'; let r = "", h = "";
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + .39, c = Math.cos(a), s = Math.sin(a); r += sgL(X + 46 * c, Y + 46 * s, X + 318 * c, Y + 318 * s, "#7ee0f5", 5); }
+  for (let j = 0; j < 6; j++) h += sgL(760, 150 + j * 92, 1290, 150 + j * 92, "#7ee0f5", 5);
+  return peste("fec", `${DEF36}<g data-k="lp">${r}</g><g data-k="sp">${cer.map(([R, n]) => `<circle cx="${X}" cy="${Y}" r="${R}" ${D}/>${etI(X, Y - R - 10, "φ" + jos8(n))}`).join("")}</g><g data-k="q">${Q41(X, Y, 36, 1)}</g>
+  <path d="M708 40 V 716" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-dasharray="10 10"/>
+  <g data-k="lo">${h}${etI(1306, 128, "E")}</g><g data-k="po">${[[860, "1"], [1020, "2"], [1180, "3"]].map(([x, n]) => `<path d="M${x} 104 V 652" ${D}/>${etI(x, 84, "φ" + jos8(n))}`).join("")}${etI(1020, 712, "φ" + jos8("1") + `<tspan dy="-8"> &gt; φ</tspan>` + jos8("2") + `<tspan dy="-8"> &gt; φ</tspan>` + jos8("3"))}</g>`); };
+F["foto-terase"] = () => peste("fte8", `<g data-k="niv"><path d="M0 500 Q 120 440 250 415 Q 400 395 430 330 Q 440 300 400 280" fill="none" stroke="rgba(5,14,40,.6)" stroke-width="12"/><path d="M0 500 Q 120 440 250 415 Q 400 395 430 330 Q 440 300 400 280" fill="none" stroke="#ffd166" stroke-width="6"/></g>`);
+F["foto-harta"] = () => peste("fha8", "");
+F["foto-tava"] = () => { let l = ""; [.2, .4, .6, .8].forEach((t, i) => { const a = [404 + 634 * t, 268 + 60 * t], b = [205 + 850 * t, 540 + 128 * t]; l += `<path d="M${a} L${b}" stroke="rgba(5,14,40,.55)" stroke-width="10"/><path d="M${a} L${b}" stroke="#d2500f" stroke-width="5" stroke-dasharray="16 10"/>${et(b[0], b[1] - 14, LB(`${8 - 2 * i} V`, `${8 - 2 * i} В`, `${8 - 2 * i} V`))}`; });
+  return peste("fta8", `<g data-k="lin">${l}</g><g data-k="el">${et(330, 470, LB("10 V", "10 В", "10 V"))}${et(1006, 610, "0")}</g>`); };
+F["foto-ecg"] = () => peste("fec8", `<g data-k="el"><path class="inel" d="M400 350 H 464 V 518 H 400 Z M796 214 H 858 V 342 H 796 Z" style="stroke:#d2500f"/></g>`);
+F["foto-liniar"] = () => peste("fli8", `<g data-k="cos"><path class="inel" d="M690 220 L 750 216 L 790 300 L 812 560 L 706 578 L 690 440 L 612 340 L 616 306 L 678 296 Z" style="stroke:#ffd166"/></g>`);
 
 /* 4.10 Devierea electronului în câmpul condensatorului */
 F.deviere = () => {

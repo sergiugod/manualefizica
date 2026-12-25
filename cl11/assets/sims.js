@@ -1546,51 +1546,71 @@ S.energieC = (el) => {
 /* ---------- 4.8 Suprafețele echipotențiale ---------- */
 S.echipot = (el) => {
   const C = culori(), box = cutie(el, "Simulare: suprafețele echipotențiale");
-  indemn(box, "Alege sarcinile și trage punctul de probă. Liniile punctate unesc punctele cu același potențial; vectorul E este mereu perpendicular pe ele.");
+  indemn(box, "Alege sarcinile și trage punctul de probă. Apoi apasă „Mergi pe linia echipotențială”: vectorul E rămâne perpendicular pe drum, potențialul nu se schimbă, iar lucrul câmpului este zero.");
   const P = panza(box, 640, 320, "Linii echipotențiale și liniile de câmp ale unor sarcini");
-  const r = afisaj(box, [["p", "Potențialul în punctul de probă"], ["e", "Intensitatea câmpului E"]]);
-  const ctl = controale(box, `<label>Sarcinile <select data-k="s"><option value="p">o sarcină pozitivă</option><option value="d">două sarcini de semne opuse</option><option value="pp">două sarcini pozitive</option><option value="pl">două plăci încărcate</option></select></label>`);
+  const r = afisaj(box, [["p", "Potențialul în punctul de probă"], ["e", "Intensitatea câmpului E"], ["l", "Lucrul de la A, pentru q₀ = 1 nC"]]);
+  const ctl = controale(box, `<label>Sarcinile <select data-k="s"><option value="p">o sarcină pozitivă</option><option value="d">două sarcini de semne opuse</option><option value="pp">două sarcini pozitive</option><option value="pl">două plăci încărcate</option></select></label><button class="btn" data-k="go">Mergi pe linia echipotențială</button>`);
   const sel = ctl.querySelector('[data-k="s"]'), PXM = 1000, Q = 1e-9;   // 1000 px = 1 m; |Q| = 1 nC
   const off = document.createElement("canvas"); off.width = 640 * DPR; off.height = 320 * DPR;
-  let Z = [], probe = [450, 100];
+  let Z = [], probe = [420, 100], A = [420, 100], drum = null, urma = [];
   const phi = (px, py) => {
     if (sel.value === "pl") return px < 110 ? 400 : px > 530 ? 0 : 400 * (530 - px) / 420;
     let s = 0; Z.forEach(([zx, zy, q]) => { s += KC * q * Q / Math.max(0.006, Math.hypot(px - zx, py - zy) / PXM); }); return s;
   };
-  const camp = (px, py) => { const h = 1, ex = -(phi(px + h, py) - phi(px - h, py)) / (2 * h / PXM), ey = -(phi(px, py + h) - phi(px, py - h)) / (2 * h / PXM); return [ex, ey]; };
+  const camp = (px, py) => { const h = 0.5, ex = -(phi(px + h, py) - phi(px - h, py)) / (2 * h / PXM), ey = -(phi(px, py + h) - phi(px, py - h)) / (2 * h / PXM); return [ex, ey]; };
+  const eticheta = (o, s, px, py) => { o.font = "800 11px Inter, system-ui, sans-serif"; o.textAlign = "center"; o.lineJoin = "round"; o.lineWidth = 4; o.strokeStyle = "rgba(5,14,40,.9)"; o.strokeText(s, px, py); o.fillStyle = "#ffd166"; o.fillText(s, px, py); };
   const config = () => {
-    const s = sel.value;
+    const s = sel.value, pl = s === "pl", y0 = pl ? 40 : 0, y1 = pl ? 280 : 320;
     Z = s === "p" ? [[320, 160, 1]] : s === "d" ? [[230, 160, 1], [410, 160, -1]] : s === "pp" ? [[230, 160, 1], [410, 160, 1]] : [];
     const o = off.getContext("2d"); o.setTransform(DPR, 0, 0, DPR, 0, 0); o.clearRect(0, 0, 640, 320);
+    // liniile de câmp: pornesc de pe sarcinile pozitive și urmează vectorul E
+    if (pl) for (let j = 0; j < 7; j++) { const y = 58 + j * 34; linie(o, 112, y, 528, y, "rgba(126,224,245,.7)", 1.8); sageata(o, 200, y, 212, y, "#7ee0f5", 1.8); sageata(o, 440, y, 452, y, "#7ee0f5", 1.8); }
+    Z.filter((z) => z[2] > 0).forEach(([zx, zy]) => { const n = s === "p" ? 12 : 14; for (let i = 0; i < n; i++) {
+      const a = (i + 0.5) * PI2 / n; let px = zx + 15 * Math.cos(a), py = zy + 15 * Math.sin(a); const L = [[px, py]];
+      for (let k = 0; k < 700; k++) { const [ex, ey] = camp(px, py), m = Math.hypot(ex, ey); if (!m) break; px += 2 * ex / m; py += 2 * ey / m; L.push([px, py]); if (px < -40 || px > 680 || py < -160 || py > 480 || Z.some((z) => z[2] < 0 && Math.hypot(px - z[0], py - z[1]) < 14)) break; }
+      o.strokeStyle = "rgba(126,224,245,.7)"; o.lineWidth = 1.8; o.beginPath(); L.forEach(([u, v], j) => (j ? o.lineTo(u, v) : o.moveTo(u, v))); o.stroke();
+      const q = Math.min(26, L.length - 5); if (q > 2) sageata(o, L[q][0], L[q][1], L[q + 4][0], L[q + 4][1], "#7ee0f5", 1.8);
+    } });
     const N = 4, nx = 160, ny = 80, V = []; for (let j = 0; j <= ny; j++) { V.push([]); for (let i = 0; i <= nx; i++) V[j].push(phi(i * N, j * N)); }
-    const niv = s === "pl" ? [50, 100, 150, 200, 250, 300, 350] : s === "p" ? [60, 90, 135, 200, 300] : s === "pp" ? [130, 160, 200, 260, 350, 500] : [-300, -150, -75, -30, 0, 30, 75, 150, 300];
-    o.strokeStyle = "rgba(255,209,102,.75)"; o.lineWidth = 1.6; o.setLineDash([5, 4]);
+    const niv = pl ? [50, 100, 150, 200, 250, 300, 350] : s === "p" ? [60, 90, 135, 200, 300] : s === "pp" ? [130, 160, 200, 260, 350, 500] : [-300, -150, -75, -30, 0, 30, 75, 150, 300], scrie = [];
     niv.forEach((L) => {
-      o.beginPath();
-      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {                         // pătratele în care curba de nivel trece
-        const a = V[j][i] - L, b = V[j][i + 1] - L, c = V[j + 1][i + 1] - L, d = V[j + 1][i] - L, p = [];
+      let sus = null; o.strokeStyle = "#ffd166"; o.lineWidth = 1.8; o.setLineDash([6, 4]); o.beginPath();
+      for (let j = y0 / N; j < y1 / N; j++) for (let i = 0; i < nx; i++) {                         // pătratele în care curba de nivel trece
+        const a = V[j][i] - L || 1e-9, b = V[j][i + 1] - L || 1e-9, c = V[j + 1][i + 1] - L || 1e-9, d = V[j + 1][i] - L || 1e-9, p = [];
         const t = (u, v) => u / (u - v);
         if (a * b < 0) p.push([(i + t(a, b)) * N, j * N]);
         if (b * c < 0) p.push([(i + 1) * N, (j + t(b, c)) * N]);
         if (d * c < 0) p.push([(i + t(d, c)) * N, (j + 1) * N]);
         if (a * d < 0) p.push([i * N, (j + t(a, d)) * N]);
-        if (p.length >= 2) { o.moveTo(p[0][0], p[0][1]); o.lineTo(p[1][0], p[1][1]); if (p.length === 4) { o.moveTo(p[2][0], p[2][1]); o.lineTo(p[3][0], p[3][1]); } }
+        if (p.length >= 2) { o.moveTo(p[0][0], p[0][1]); o.lineTo(p[1][0], p[1][1]); if (p.length === 4) { o.moveTo(p[2][0], p[2][1]); o.lineTo(p[3][0], p[3][1]); } if (p[0][1] >= 12 && p[0][0] > 24 && p[0][0] < 616 && (!sus || p[0][1] < sus[1])) sus = p[0]; }
       }
-      o.stroke();
+      o.stroke(); o.setLineDash([]); if (sus) scrie.push([L, sus]);
     });
-    o.setLineDash([]);
+    scrie.forEach(([L, q]) => eticheta(o, TR(String(L).replace("-", "−") + " V"), q[0], pl ? 32 : q[1] + 4));
+    drum = null; urma = []; A = probe.slice();
   };
   sel.onchange = config; config();
-  tragere(P, { start: (a, b) => Math.hypot(a - probe[0], b - probe[1]) < 28, muta: (a, b) => { probe = [Math.max(10, Math.min(630, a)), Math.max(10, Math.min(310, b))]; }, lasa: () => {} });
-  return bucla(P.c, () => {
-    const x = P.x; x.clearRect(0, 0, 640, 320);
-    if (sel.value === "pl") { placi(x, 110, 40, 530, 280, true, 10); for (let j = 0; j < 6; j++) sageata(x, 130, 60 + j * 40, 170, 60 + j * 40, C.sky, 2); }
+  ctl.querySelector('[data-k="go"]').onclick = () => { A = probe.slice(); drum = { f: phi(A[0], A[1]), s: 0, sens: 1 }; urma = [A.slice()]; };
+  tragere(P, { start: (a, b) => { const ok = Math.hypot(a - probe[0], b - probe[1]) < 28; if (ok) { drum = null; urma = []; A = probe.slice(); } return ok; }, muta: (a, b) => { probe = [Math.max(10, Math.min(630, a)), Math.max(10, Math.min(310, b))]; }, lasa: () => {} });
+  return bucla(P.c, (dt) => {
+    const x = P.x, bg = foto("fond41"); if (bg) x.drawImage(bg, 0, 0, 640, 320); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 320); }
+    if (drum) for (let k = 0, n = Math.max(1, Math.round(dt * 110)); k < n && drum; k++) {        // pași de 1 px, perpendicular pe E
+      const [ex, ey] = camp(probe[0], probe[1]), E = Math.hypot(ex, ey); if (!E) { drum = null; break; }
+      let px = probe[0] - drum.sens * ey / E, py = probe[1] + drum.sens * ex / E;
+      const e2 = camp(px, py), E2 = Math.hypot(e2[0], e2[1]); if (E2) { const c = (phi(px, py) - drum.f) / E2 * PXM; px += c * e2[0] / E2; py += c * e2[1] / E2; }     // corecția care ține potențialul constant
+      const pl = sel.value === "pl", iese = px < 12 || px > 628 || py < (pl ? 46 : 12) || py > (pl ? 274 : 308);
+      if (iese) { if (drum.sens === 1 && drum.s < 4000) { drum.sens = -1; drum.s = 4000; continue; } drum = null; break; }
+      probe = [px, py]; drum.s++; urma.push(probe); if (drum.s > 40 && drum.s < 4000 && Math.hypot(px - A[0], py - A[1]) < 1.2) { drum = null; }
+    }
+    if (sel.value === "pl") { cutieR(x, 96, 40, 14, 240, 3, "#d8322f", "#ffc4bb"); cutieR(x, 530, 40, 14, 240, 3, "#2f6fd0", "#b9d6ff"); for (let j = 0; j < 7; j++) { text(x, "+", 103, 63 + j * 34, "#fff", "center", "900 14px Inter, sans-serif"); text(x, "−", 537, 63 + j * 34, "#fff", "center", "900 14px Inter, sans-serif"); } }
     x.drawImage(off, 0, 0, 640, 320);
-    Z.forEach(([zx, zy, s]) => sarcina(x, zx, zy, s, 14));
-    const [ex, ey] = camp(probe[0], probe[1]), E = Math.hypot(ex, ey), ph = phi(probe[0], probe[1]);
-    if (E > 0) { const L = Math.max(14, Math.min(80, 20 * Math.log10(E / 2))); sageata(x, probe[0], probe[1], probe[0] + L * ex / E, probe[1] + L * ey / E, C.acc, 3.5); text(x, "E", probe[0] + L * ex / E + 8, probe[1] + L * ey / E - 6, C.acc, "left", "italic 700 16px 'Times New Roman', serif"); }
-    disc(x, probe[0], probe[1], 6, "#ffd166");
-    r.p.textContent = fmt(ph, 0) + " V"; r.e.textContent = sci(E) + " V/m";
+    if (urma.length > 1) { x.strokeStyle = "#7ee787"; x.lineWidth = 4; x.lineJoin = "round"; x.beginPath(); urma.forEach(([u, v], i) => (i ? x.lineTo(u, v) : x.moveTo(u, v))); x.stroke(); }
+    Z.forEach(([zx, zy, s]) => bila41(x, zx, zy, 15, s));
+    const [ex, ey] = camp(probe[0], probe[1]), E = Math.hypot(ex, ey), ph = phi(probe[0], probe[1]), fA = phi(A[0], A[1]);
+    if (Math.hypot(probe[0] - A[0], probe[1] - A[1]) > 14 || urma.length > 1) { disc(x, A[0], A[1], 5, "#fff"); textF(x, "A", A[0] - 12, A[1] - 9, "#fff", "center", "800 14px Inter, sans-serif"); }
+    if (E > 0) { const L = Math.max(22, Math.min(80, 20 * Math.log10(E / 2))); sageataF(x, probe[0], probe[1], probe[0] + L * ex / E, probe[1] + L * ey / E, "#ff9a4d", 4); textF(x, "E", probe[0] + L * ex / E + 10, probe[1] + L * ey / E - 6, "#ff9a4d", "left", "italic 700 18px 'Times New Roman', serif"); }
+    bila41(x, probe[0], probe[1], 8, 1);
+    const W = 1e-9 * (fA - ph); r.p.textContent = fmt(ph, 0).replace(/^-0$/, "0") + " V"; r.e.textContent = sci(E) + " V/m"; r.l.textContent = Math.abs(fA - ph) < 0.4 ? "0 J" : sci(W) + " J";
   });
 };
 

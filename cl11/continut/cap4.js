@@ -789,17 +789,58 @@ T["4-7"] = {
 T["4-8"] = {
   intro: "Liniile de câmp arată direcția forțelor. Există și o a doua „hartă” a câmpului, care arată unde potențialul este același. Afli ce sunt suprafețele echipotențiale și cum sunt așezate față de liniile de câmp.",
   invata: [
-    { t: "def", titlu: "Suprafața echipotențială", h: `<p><b>Suprafața echipotențială</b> este locul geometric al punctelor câmpului care au același potențial.</p>` },
-    { t: "p", h: `Pe o suprafață echipotențială tensiunea dintre oricare două puncte este zero, deci <b>lucrul câmpului la deplasarea unei sarcini pe această suprafață este nul</b>. Forța ${q("q0")}${q("E")} nu efectuează lucru doar dacă este perpendiculară pe deplasare. Rezultă că <b>liniile de câmp sunt perpendiculare pe suprafețele echipotențiale</b> și sunt orientate spre suprafețele cu potențial mai mic.` },
-    { t: "fig", id: "echipotF", cap: "Suprafețele echipotențiale (punctat) și liniile de câmp.",
+    { t: "fig", id: "foto-terase", foto: "img/t48-terase.webp", alt: "Dealuri verzi cu terase curbate, văzute de sus", cap: "Terasele de pe deal: pe fiecare terasă înălțimea este aceeași (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 28.5, y: 48, t: "Sarcina punctiformă", d: "Suprafețele echipotențiale sunt sfere concentrice cu centrul în sarcină (în desen, cercuri), iar liniile de câmp sunt razele lor.", k: ["q", "sp", "lp"] },
-        { x: 77, y: 48, t: "Câmpul omogen", d: "Suprafețele echipotențiale sunt plane paralele, perpendiculare pe liniile de câmp. La distanțe egale între ele, potențialul scade cu aceeași valoare: U = Ed.", k: ["lo", "po"] }
+        { x: 24.6, y: 52.6, t: "O terasă", d: "Mergi pe ea fără să urci sau să cobori: lucrul forței de greutate este zero. La fel, pe o suprafață echipotențială lucrul câmpului electric este zero.", k: ["niv"] },
+        { x: 65.5, y: 51.6, t: "Cărarea", d: "Trece de la o terasă la alta. Aici înălțimea se schimbă, iar forța de greutate efectuează lucru.", k: ["pot"] },
+        { x: 75.1, y: 39.7, t: "Terasele înguste", d: "Acolo unde dealul este mai abrupt, terasele sunt mai înguste. La fel, liniile echipotențiale sunt mai apropiate unde câmpul este mai intens.", k: ["des"] }
+      ] },
+    { t: "def", titlu: "Suprafața echipotențială", h: `<p><b>Suprafața echipotențială</b> este locul geometric al punctelor câmpului care au același potențial.</p>` },
+    { t: "fig", id: "foto-harta", foto: "img/t48-harta.webp", alt: "O hartă topografică veche cu multe curbe de nivel și o busolă pe o masă de lemn", cap: "Harta topografică seamănă cu harta potențialului (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 41.7, y: 31.1, t: "Curba de nivel", d: "Unește locurile cu aceeași înălțime. Linia echipotențială unește punctele cu același potențial.", k: ["c"] },
+        { x: 51.3, y: 58.9, t: "Curbele dese", d: "Panta este mare. În câmpul electric liniile dese arată o intensitate mare.", k: ["d"] },
+        { x: 73.3, y: 25.1, t: "Curbele rare", d: "Terenul este mai lin. În câmpul electric liniile rare arată un câmp slab.", k: ["r"] }
+      ] },
+    { t: "p", h: `Pe o suprafață echipotențială tensiunea dintre oricare două puncte este zero, deci <b>lucrul câmpului la deplasarea unei sarcini pe această suprafață este nul</b>. Forța ${q("q0")}${q("E")} nu efectuează lucru doar dacă este perpendiculară pe deplasare. Rezultă că <b>liniile de câmp sunt perpendiculare pe suprafețele echipotențiale</b> și sunt orientate spre suprafețele cu potențial mai mic.` },
+    { t: "fig", id: "foto-echipot", foto: "img/t41-fond.webp", alt: "Sfere echipotențiale în jurul unei sarcini pozitive și plane echipotențiale într-un câmp omogen, perpendiculare pe liniile de câmp", cap: "Suprafețele echipotențiale (punctat) și liniile de câmp. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 4.5, y: 8.2, t: "Sarcina punctiformă", d: "Suprafețele echipotențiale sunt sfere concentrice cu centrul în sarcină (în desen, cercuri), iar liniile de câmp sunt razele lor.", k: ["q", "sp", "lp"] },
+        { x: 55.7, y: 8.2, t: "Câmpul omogen", d: "Suprafețele echipotențiale sunt plane paralele, perpendiculare pe liniile de câmp. La distanțe egale între ele, potențialul scade cu aceeași valoare: U = Ed.", k: ["lo", "po"] }
       ] },
     { t: "sim", nume: "echipot" },
+    { t: "fig", id: "foto-tava", foto: "img/t48-tava.webp", alt: "O tavă de sticlă cu apă, doi electrozi drepți, o sursă și un multimetru", cap: "Căutăm liniile echipotențiale într-o tavă cu apă (imagine ilustrativă, valorile sunt un exemplu). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 26.2, y: 44, t: "Electrodul", d: "Este din metal, deci toate punctele lui au același potențial: aici 10&nbsp;V, iar la celălalt electrod 0.", k: ["el"] },
+        { x: 52.1, y: 55.6, t: "Sonda multimetrului", d: "O mutăm prin apă. Punctele în care aparatul arată aceeași tensiune se însemnează pe hârtia milimetrică.", k: ["so"] },
+        { x: 67.0, y: 51.6, t: "Liniile echipotențiale", d: "Între electrozii drepți ele sunt aproape drepte și paralele cu electrozii.", k: ["lin"] }
+      ] },
     { t: "p", h: `Dacă desenăm suprafețele echipotențiale cu același pas de potențial (de exemplu, din 10 în 10&nbsp;V), ele sunt mai apropiate acolo unde câmpul este mai intens. Suprafața oricărui conductor aflat în echilibru electrostatic este o suprafață echipotențială.` },
-    { t: "exemplu", enunt: "Într-un câmp omogen cu intensitatea de 200&nbsp;V/m se desenează suprafețele echipotențiale din 50 în 50&nbsp;V. La ce distanță una de alta se află ele?",
+    { t: "fig", id: "foto-ecg", foto: "img/t48-ecg.webp", alt: "Un pacient întins, cu electrozi prinși la mână și la picior, lângă un electrocardiograf", cap: "Electrocardiograma: se măsoară diferențe de potențial pe piele (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 32.1, y: 57.7, t: "Electrodul de la mână", d: "Are potențialul pielii din acel loc.", k: ["el"] },
+        { x: 61.5, y: 36.5, t: "Electrodul de la picior", d: "Între el și cel de la mână apare o tensiune de circa 1&nbsp;mV, care se schimbă la fiecare bătaie a inimii.", k: ["el"] },
+        { x: 84.1, y: 44.3, t: "Electrocardiograful", d: "Amplifică tensiunea și o desenează în funcție de timp. Medicul vede dacă inima bate normal.", k: ["ap"] }
+      ] },
+    { t: "fig", id: "foto-liniar", foto: "img/t48-linie.webp", alt: "Un electrician în costum argintiu, într-o nacelă, lângă firele unei linii de înaltă tensiune", cap: "Lucru la o linie aflată sub tensiune (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 55.1, y: 46.3, t: "Costumul conductor", d: "Este făcut cu fibre metalice și legat la fir. Costumul și firul au același potențial, de aceea prin corp nu trece curent.", k: ["cos"] },
+        { x: 24.6, y: 45.0, t: "Firele liniei", d: "Se află la o tensiune de sute de mii de volți față de pământ.", k: ["f"] },
+        { x: 85.2, y: 17.2, t: "Izolatorul", d: "Între capetele lui este toată tensiunea dintre fir și stâlp.", k: ["iz"] },
+        { x: 80.4, y: 57.1, t: "Brațul nacelei", d: "Are o porțiune izolatoare: electricianul nu este legat de pământ. Așa lucrează numai specialiștii instruiți.", k: ["br"] }
+      ] },
+    { t: "exemplu", titlu: "Problemă rezolvată: suprafețe din 50 în 50 V", enunt: "Într-un câmp omogen cu intensitatea de 200&nbsp;V/m se desenează suprafețele echipotențiale din 50 în 50&nbsp;V. La ce distanță una de alta se află ele?",
       seDa: [`${q("E")} = 200&nbsp;V/m`, `${q("U")} = 50&nbsp;V`], si: ["datele sunt în SI"], pasi: [`${q("d")} = ${fr(q("U"), q("E"))} = ${fr("50&nbsp;V", "200&nbsp;V/m")} = 0,25&nbsp;m`], r: `${q("d")} = 25&nbsp;cm` },
+    { t: "p", uz: 1, h: `<b>Din viața de zi cu zi: unde întâlnim potențialul egal</b> <table class="tab"><tr><th>Situația</th><th>Ce are același potențial</th><th>De ce contează</th></tr><tr><td>Pasărea pe firul electric</td><td>firul și ambele picioare</td><td>prin corp nu trece curent</td></tr><tr><td>Mașina lovită de fulger</td><td>toată caroseria metalică</td><td>pasagerii nu ating puncte cu potențiale diferite</td></tr><tr><td>Mașina de spălat cu împământare</td><td>carcasa și Pământul</td><td>dacă un fir atinge carcasa, siguranța întrerupe curentul</td></tr><tr><td>Pielea pacientului la electrocardiogramă</td><td>punctele nu au același potențial</td><td>diferențele, de circa 1&nbsp;mV, arată cum bate inima</td></tr></table>` },
+    { t: "exemplu", titlu: "Problemă rezolvată: tava cu apă", enunt: `Într-o tavă cu apă doi electrozi drepți, aflați la 24&nbsp;cm unul de altul, sunt legați la o sursă de 12&nbsp;V. Elevii caută cu voltmetrul liniile echipotențiale din 2 în 2&nbsp;V. Ce intensitate are câmpul și la ce distanță una de alta sunt liniile? Câmpul se consideră omogen.`,
+      seDa: [`<i>d</i><sub>0</sub> = 24&nbsp;cm`, `<i>U</i><sub>0</sub> = 12&nbsp;V`, `${q("U")} = 2&nbsp;V`], si: [`<i>d</i><sub>0</sub> = 0,24&nbsp;m`],
+      pasi: [`${q("E")} = ${fr(`<i>U</i><sub>0</sub>`, `<i>d</i><sub>0</sub>`)} = ${fr(`12&nbsp;V`, `0,24&nbsp;m`)} = 50&nbsp;V/m`, `${q("d")} = ${fr(`${q("U")}`, `${q("E")}`)} = ${fr(`2&nbsp;V`, `50&nbsp;V/m`)} = 0,04&nbsp;m`, `Între electrozi se pot desena 5 linii: 10, 8, 6, 4 și 2&nbsp;V.`], r: `${q("E")} = 50&nbsp;V/m; ${q("d")} = 4&nbsp;cm` },
+    { t: "exemplu", titlu: "Problemă rezolvată: firul căzut și tensiunea de pas", enunt: `Lângă un fir de înaltă tensiune căzut la pământ, potențialul solului scade cu 400&nbsp;V la fiecare metru depărtare de fir. Ce tensiune apare între picioarele unui om care face un pas de 80&nbsp;cm spre fir? Dar la un pas de 10&nbsp;cm? Dar dacă ambele picioare sunt pe aceeași linie echipotențială?`,
+      seDa: [`${q("E")} = 400&nbsp;V/m`, `<i>d</i><sub>1</sub> = 80&nbsp;cm`, `<i>d</i><sub>2</sub> = 10&nbsp;cm`], si: [`<i>d</i><sub>1</sub> = 0,8&nbsp;m`, `<i>d</i><sub>2</sub> = 0,1&nbsp;m`],
+      pasi: [`<i>U</i><sub>1</sub> = ${q("E")}<i>d</i><sub>1</sub> = 400 × 0,8&nbsp;V = 320&nbsp;V`, `<i>U</i><sub>2</sub> = ${q("E")}<i>d</i><sub>2</sub> = 400 × 0,1&nbsp;V = 40&nbsp;V`, `Pe aceeași linie echipotențială: <i>U</i><sub>3</sub> = 0.`, `Nu te apropia de un fir căzut și sună la 112. Dacă ești deja aproape, îndepărtează-te cu pași foarte mici, fără să ridici tălpile.`], r: `<i>U</i><sub>1</sub> = 320&nbsp;V; <i>U</i><sub>2</sub> = 40&nbsp;V; <i>U</i><sub>3</sub> = 0` },
+    { t: "exemplu", titlu: "Problemă rezolvată: lucrul de la o suprafață la alta", enunt: `O sarcină de 5&nbsp;nC trece de pe suprafața echipotențială de 300&nbsp;V pe cea de 100&nbsp;V, apoi parcurge 20&nbsp;cm pe suprafața de 100&nbsp;V. Ce lucru efectuează câmpul pe fiecare porțiune?`,
+      seDa: [`${q("q")} = 5&nbsp;nC`, `${q("phi1")} = 300&nbsp;V`, `${q("phi2")} = 100&nbsp;V`], si: [`${q("q")} = 5·10<sup>−9</sup>&nbsp;C`],
+      pasi: [`<i>L</i><sub>1</sub> = ${q("q")}(${q("phi1")} − ${q("phi2")}) = 5·10<sup>−9</sup> × 200&nbsp;J = 10<sup>−6</sup>&nbsp;J`, `Pe suprafața de 100&nbsp;V potențialul nu se schimbă, deci <i>L</i><sub>2</sub> = 0, oricât de lung este drumul.`], r: `<i>L</i><sub>1</sub> = 1&nbsp;μJ; <i>L</i><sub>2</sub> = 0` },
     { t: "ret", titlu: "Reține", h: `<p>Suprafața echipotențială unește punctele cu același potențial. Pe ea lucrul câmpului este nul, iar liniile de câmp sunt perpendiculare pe ea și orientate spre potențiale mai mici.</p>` },
     { t: "marimi", lista: ["phi", "U", "E", "d", "L"] },
     { t: "concepte", lista: ["suprafață echipotențială", "linii de câmp"] }

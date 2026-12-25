@@ -241,6 +241,12 @@ T["2-3"] = {
   intro: "Pământul atrage mărul fără să-l atingă. Cum se transmite această acțiune? Afli ce este câmpul gravitațional, cum îl caracterizăm prin intensitate și de ce el slăbește pe măsură ce ne îndepărtăm de planetă.",
   invata: [
     { t: "p", h: `Toate corpurile din Univers se atrag, deși nu se ating. Interacțiunea are loc printr-o formă deosebită a materiei, pe care o creează în jurul său orice corp care are masă. Ea se numește <span class="gl" data-d="Forma de existență a materiei din jurul corpurilor, prin care se realizează atracția gravitațională.">câmp gravitațional</span>.` },
+    { t: "fig", id: "foto-satelit", foto: "img/t23-satelit.webp", alt: "Un satelit artificial deasupra Pământului", cap: "Câmpul gravitațional al Pământului acționează și în spațiu, asupra unui satelit. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 52.1, y: 33.1, t: "Satelitul", d: "Nu atinge Pământul și nu este legat de el, dar câmpul gravitațional acționează asupra lui și în vid.", k: ["sat"] },
+        { x: 58.0, y: 45.0, t: "Forța de atracție F", d: "Este orientată spre centrul Pământului. Fără ea, satelitul s-ar îndepărta în linie dreaptă.", k: ["f"] },
+        { x: 96.0, y: 22.5, t: "Mișcarea pe orbită", d: "Satelitul se mișcă foarte repede. Atracția îi curbează mereu drumul, de aceea el înconjoară Pământul și nu cade.", k: ["orb"] }
+      ] },
     { t: "def", titlu: "Câmpul gravitațional", h: "<p><b>Câmpul gravitațional</b> este forma de existență a materiei din jurul tuturor corpurilor, prin intermediul căreia se realizează atracția gravitațională.</p><p>Câmpul gravitațional este <b>atotpătrunzător</b>: el pătrunde prin orice substanță și nu poate fi ecranat.</p>" },
     { t: "def", titlu: "Intensitatea câmpului gravitațional", h: `<p><b>Intensitatea câmpului gravitațional</b> ${q("Gam")} este mărimea fizică vectorială egală numeric cu forța cu care câmpul acționează asupra unui corp de probă cu masa de 1&nbsp;kg, aflat în punctul dat.</p><p>Vectorul ${q("Gam")} are sensul forței de atracție: spre corpul care creează câmpul. Unitatea în SI: [${q("Gam")}] = N/kg.</p>` },
     { t: "fbox", titlu: "intensității câmpului gravitațional (definiția)", f: `${q("Gam")} = ${fr(q("F"), q("m"))}`, q: ["Gam", "F", "m"],
@@ -249,13 +255,13 @@ T["2-3"] = {
     { t: "fbox", titlu: "intensității câmpului gravitațional al unei planete", f: `${q("Gam")} = ${q("gam")} · ${fr(q("M"), `${q("r")}<sup>2</sup>`)}`, q: ["Gam", "gam", "M", "r"],
       forme: { M: `${q("M")} = ${fr(`${q("Gam")} · ${q("r")}<sup>2</sup>`, q("gam"))}`, r: `${q("r")} = ${rad(fr(`${q("gam")} · ${q("M")}`, q("Gam")))}` },
       nota: "Intensitatea nu depinde de masa corpului de probă: depinde doar de masa planetei și de distanța până la centrul ei." },
-    { t: "fig", id: "campGrav", cap: "Câmpul gravitațional al unei planete. Apasă pe numere.",
+    { t: "fig", id: "campGrav", foto: "img/t21-spatiu.webp", alt: "Pământul, liniile câmpului lui gravitațional și un satelit", cap: "Câmpul gravitațional al Pământului și un satelit aflat la înălțimea h. Mărimile nu sunt la scară. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 39, y: 15, t: "Liniile câmpului", d: "Câmpul se reprezintă prin linii orientate radial, spre centrul planetei. Ele sunt mai dese aproape de planetă, unde câmpul este mai puternic.", k: ["linii"] },
-        { x: 32, y: 36.7, t: "Planeta", d: `Creează câmpul gravitațional. Intensitatea câmpului depinde de masa ei ${q("M")}.`, k: ["pl"] },
-        { x: 29.9, y: 63.3, t: `Raza ${q("R")}`, d: "Raza planetei. Pentru Pământ R ≈ 6400&nbsp;km.", k: ["R"] },
-        { x: 55.6, y: 87.3, t: `Înălțimea ${q("h")}`, d: "Distanța de la suprafață până la corp. Distanța până la centru este r = R + h.", k: ["h"] },
-        { x: 68, y: 42.7, t: `Corpul de probă ${q("m")}`, d: "Asupra lui câmpul acționează cu forța F = m · Γ, orientată spre centrul planetei.", k: ["corp", "vec"] }
+        { x: 11.2, y: 17.2, t: "Liniile câmpului", d: "Câmpul se reprezintă prin linii orientate radial, spre centrul planetei. Ele sunt mai dese aproape de planetă, unde câmpul este mai puternic.", k: ["linii"] },
+        { x: 38.7, y: 39.7, t: "Planeta", d: `Creează câmpul gravitațional. Intensitatea câmpului depinde de masa ei ${q("M")}.`, k: ["pl"] },
+        { x: 19.0, y: 66.8, t: `Raza ${q("R")}`, d: "Raza planetei. Pentru Pământ R ≈ 6400&nbsp;km.", k: ["R"] },
+        { x: 51.3, y: 85.3, t: `Înălțimea ${q("h")}`, d: "Distanța de la suprafață până la corp. Distanța până la centru este r = R + h.", k: ["h"] },
+        { x: 75.1, y: 39.7, t: `Corpul de probă ${q("m")}`, d: "Asupra lui câmpul acționează cu forța F = m · Γ, orientată spre centrul planetei.", k: ["corp", "vec"] }
       ] },
     { t: "p", h: `La suprafața Pământului (${q("r")} = ${q("R")}) intensitatea câmpului gravitațional se notează cu ${q("g")}: ${q("g")} = ${q("gam")}${fr(q("M"), `${q("R")}<sup>2</sup>`)} ≈ 9,8&nbsp;N/kg. Forța de greutate, studiată în clasa a VII-a, este forța cu care Pământul atrage corpul: ${q("F")} = ${q("m")}${q("g")}.` },
     { t: "fbox", titlu: "intensității câmpului la înălțimea h", f: `${q("Gam")} = ${q("gam")} · ${fr(q("M"), `(${q("R")} + ${q("h")})<sup>2</sup>`)}`, q: ["Gam", "gam", "M", "R", "h"],
@@ -265,13 +271,32 @@ T["2-3"] = {
       ex: "Γ scade de 4 ori când distanța până la centru crește de 2 ori: r = 2R, deci h = r − R = R ≈ 6400&nbsp;km.",
       indiciu: "Intensitatea scade cu pătratul distanței până la centru, nu până la suprafață." },
     { t: "p", h: "Pe alte corpuri cerești intensitatea câmpului la suprafață este diferită: <b>Luna</b> ≈ 1,6&nbsp;N/kg, <b>Marte</b> ≈ 3,7&nbsp;N/kg, <b>Jupiter</b> ≈ 24,8&nbsp;N/kg. Planeta cu masă mai mare nu are neapărat un câmp mai intens: contează și raza ei." },
+    { t: "fig", id: "foto-astronaut", foto: "img/t23-astronaut.webp", alt: "Un astronaut în costum alb, în timpul unei sărituri pe Lună", cap: "Un astronaut sare pe Lună, unde câmpul gravitațional este mai slab decât pe Pământ. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 45.4, y: 52.9, t: "Forța de greutate G", d: "Pe Lună Γ ≈ 1,6&nbsp;N/kg, față de 9,8&nbsp;N/kg pe Pământ. Greutatea astronautului este aici de aproximativ 6 ori mai mică.", k: ["g"] },
+        { x: 71.4, y: 66.1, t: "Săritura", d: "Cu același efort, astronautul se ridică mai sus și coboară mai încet decât pe Pământ.", k: ["salt"] },
+        { x: 65.5, y: 13.2, t: "Masa astronautului", d: "Este aceeași pe Pământ și pe Lună. Se schimbă numai forța cu care îl atrage corpul ceresc.", k: ["om"] },
+        { x: 32.7, y: 22.5, t: "Pământul", d: "Atrage și el astronautul, dar de la aproximativ 384 000&nbsp;km. Aici câmpul lui este de sute de ori mai slab decât cel al Lunii.", k: ["pam"] }
+      ] },
     { t: "sim", nume: "campGrav" },
     { t: "exemplu", enunt: "Determină intensitatea câmpului gravitațional al Pământului la înălțimea de 1600&nbsp;km. (M = 6·10<sup>24</sup>&nbsp;kg, R = 6400&nbsp;km)",
       seDa: [`${q("h")} = 1600&nbsp;km`, `${q("M")} = ${s("6", 24, "kg")}`, `${q("R")} = 6400&nbsp;km`, `${q("gam")} = ${GAM}`], si: [`${q("r")} = ${q("R")} + ${q("h")} = 8000&nbsp;km = ${s("8", 6, "m")}`],
       pasi: [`${q("Gam")} = ${q("gam")}${fr(q("M"), `${q("r")}<sup>2</sup>`)} = 6,67${p10(-11)} × ${fr(`6${p10(24)}`, pa(`8${p10(6)}`))}&nbsp;N/kg ≈ 6,25&nbsp;N/kg`], r: `${q("Gam")} ≈ 6,25&nbsp;N/kg` },
     { t: "def", titlu: "Masa inertă și masa gravitațională", h: "<p>Masa unui corp poate fi definită în două moduri: ca măsură a inerției (<b>masă inertă</b>) și după forța cu care corpul este atras de alte corpuri (<b>masă gravitațională</b>). Experiențele arată că cele două sunt egale.</p><p><b>Masa</b> este mărimea fizică scalară care caracterizează proprietățile inerte și gravitaționale ale corpurilor.</p>" },
+    { t: "fig", id: "foto-ciocan", foto: "img/t23-ciocan.webp", alt: "Un ciocan și o pană care cad una lângă alta deasupra solului lunar", cap: "Pe Lună, ciocanul și pana cad la fel de repede. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 37.9, y: 39.7, t: "Ciocanul", d: "Are masă mare: Luna îl atrage cu o forță mai mare, dar și inerția lui este mai mare.", k: ["c"] },
+        { x: 66.2, y: 39.7, t: "Pana", d: "Este atrasă cu o forță mult mai mică, dar și inerția ei este mai mică în aceeași măsură. De aceea cade la fel ca ciocanul.", k: ["p"] },
+        { x: 81.1, y: 66.1, t: "Fără aer", d: "Pe Lună nu există atmosferă, care ar frâna pana. În 1971, astronautul David Scott a făcut acest experiment pe Lună: ciocanul și pana au atins solul în același moment.", k: ["umbra"] }
+      ] },
     { t: "p", h: `În lucrarea de laborator a temei determini ${q("g")} cu un <b>pendul gravitațional</b>: o bilă atârnată de un fir. Perioada oscilațiilor lui este ${q("T")} = 2π${rad(fr(q("l"), q("g")))}, de unde ${q("g")} = ${fr(`4π<sup>2</sup>${q("l")}`, `${q("T")}<sup>2</sup>`)}. Măsori lungimea firului și timpul a 10 oscilații complete.` },
     { t: "ext", titlu: "Pentru curioși", h: "Intensitatea câmpului gravitațional nu este aceeași pe toată suprafața Pământului: la poli este de aproximativ 9,83&nbsp;N/kg, iar la ecuator de 9,78&nbsp;N/kg, pentru că Pământul este puțin turtit la poli și se rotește. Sub munți și zăcăminte de minereuri dense ea crește puțin, ceea ce ajută geologii să caute zăcăminte." },
+    { t: "fig", id: "foto-geolog", foto: "img/t23-geolog.webp", alt: "Un geolog în vestă portocalie lângă un gravimetru așezat pe trepied", cap: "Un geolog măsoară intensitatea câmpului gravitațional cu un gravimetru. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 67.0, y: 46.3, t: "Gravimetrul", d: "Un aparat foarte sensibil, care măsoară schimbările mici ale intensității câmpului gravitațional de la un loc la altul.", k: ["grav"] },
+        { x: 41.7, y: 92.6, t: "Zăcământul dens", d: "Un zăcământ de minereu are densitatea mai mare decât rocile din jur, deci deasupra lui câmpul este puțin mai puternic.", k: ["zac"] },
+        { x: 75.1, y: 68.8, t: "Intensitatea Γ", d: "Diferențele sunt foarte mici, de obicei sub a zecea mia parte din Γ, de aceea nu le simțim.", k: ["gam"] }
+      ] },
     { t: "ret", titlu: "Reține", h: `<p>Orice corp care are masă creează în jurul său un câmp gravitațional. Intensitatea câmpului ${q("Gam")} = ${fr(q("F"), q("m"))} = ${q("gam")}${fr(q("M"), `${q("r")}<sup>2</sup>`)} se măsoară în N/kg și scade cu pătratul distanței până la centrul corpului.</p><p>La suprafața Pământului ${q("g")} ≈ 9,8&nbsp;N/kg; la înălțimea ${q("h")}: ${q("Gam")} = ${q("gam")}${fr(q("M"), `(${q("R")} + ${q("h")})<sup>2</sup>`)}.</p>` },
     { t: "marimi", lista: ["Gam", "g", "F", "m", "M", "r", "R", "h"] },
     { t: "concepte", lista: ["câmp gravitațional", "intensitatea câmpului gravitațional", "liniile câmpului", "atotpătrunzător", "masă inertă", "masă gravitațională", "pendul gravitațional"] }

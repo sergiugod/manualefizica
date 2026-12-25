@@ -413,18 +413,20 @@ F["foto-crater"] = () => peste("fcr", `<g data-k="d">${sg("fcr", "M160 330 L 123
 F["foto-asteroid"] = () => peste("fat", `<g data-k="fo"><path class="inel" d="M338 440 C 350 360 400 280 470 232 C 560 200 640 150 762 104 C 860 104 930 120 960 150 C 1010 210 1040 280 1036 330 C 1020 420 1000 480 930 530 C 850 590 760 640 720 654 C 640 650 560 676 522 668 C 460 640 420 600 400 580 C 360 520 340 480 338 440 Z"/></g><g data-k="cr"><circle class="inel" cx="568" cy="408" r="66" style="stroke:#ffb020"/><circle class="inel" cx="886" cy="176" r="62" style="stroke:#ffb020"/><circle class="inel" cx="436" cy="508" r="52" style="stroke:#ffb020"/></g><g data-k="alti">${[[74, 278], [1160, 615], [1238, 372], [247, 547]].map(([x, y]) => `<circle class="inel" cx="${x}" cy="${y}" r="20"/>`).join("")}</g><g data-k="lum">${sg("fat", "M80 120 L 300 214", "c5")}${et(96, 96, LB("lumina Soarelui", "свет Солнца", "sunlight"), "start")}</g>`);
 
 /* 2.3 Câmpul gravitațional al unei planete */
-F.campGrav = () => {
-  let l = ""; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, c = Math.cos(a), s = Math.sin(a); l += lc("cg", (200 + 160 * c).toFixed(1), (150 + 120 * s).toFixed(1), (200 + 86 * c).toFixed(1), (150 + 86 * s).toFixed(1)); }
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Liniile câmpului gravitațional al unei planete sunt orientate radial spre centrul ei">${def("cg")}
-  <g data-k="linii">${l}</g>
-  <g data-k="pl">${planeta(200, 150, 74)}</g>
-  <g data-k="R"><line class="st1" style="stroke-width:2" x1="200" y1="150" x2="148" y2="203"/><text class="tx it" x="162" y="194">R</text></g>
-  <g data-k="h"><line class="st2 dash" x1="274" y1="150" x2="520" y2="150"/><line class="st2" x1="274" y1="240" x2="460" y2="240"/><line class="st2" x1="274" y1="232" x2="274" y2="248"/><line class="st2" x1="460" y1="232" x2="460" y2="248"/><text class="tx it" x="367" y="268" text-anchor="middle">h</text>
-    <line class="st2" x1="200" y1="28" x2="460" y2="28"/><line class="st2" x1="200" y1="20" x2="200" y2="36"/><line class="st2" x1="460" y1="20" x2="460" y2="36"/><text class="tx it" x="330" y="22" text-anchor="middle">r = R + h</text></g>
-  <g data-k="corp"><rect class="fl-y" x="448" y="138" width="24" height="24" rx="4"/><text class="tx it" x="460" y="190" text-anchor="middle">m</text></g>
-  <g data-k="vec">${fv("cg", "r", 448, 150, 392, 150)}<text class="tx it" x="414" y="136" text-anchor="middle">F</text></g>
-  <text class="tx sm" x="560" y="120">Γ = F/m</text><text class="tx sm" x="560" y="146">Γ = γM/r²</text></svg>`;
-};
+/* ===== Tema 2.3 ===== */
+F.campGrav = () => { const X = 400, Y = 378, R = 150, S = 985, f = (v) => v.toFixed(1); let l = "";
+  for (let i = 0; i < 16; i++) { const a = (i + .5) * Math.PI / 8, c = Math.cos(a), s = Math.sin(a); l += `<path class="sg" d="M${f(X + 312 * c)} ${f(Y + 312 * s)} L ${f(X + 166 * c)} ${f(Y + 166 * s)}" marker-end="url(#fcg)" style="stroke-width:4.5"/>`; }
+  return peste("fcg", `<g data-k="linii">${l}</g><g data-k="pl">${IMG("s-pamant", X - R - 4, Y - R - 4, 2 * R + 8, 2 * R + 8)}<circle class="inel" cx="${X}" cy="${Y}" r="${R + 8}"/></g>
+  <path d="M${X} ${Y} H ${S}" stroke="rgba(255,255,255,.4)" stroke-width="3" stroke-dasharray="5 11"/>
+  <g data-k="R">${sg("fcg", `M${X} ${Y} L ${f(X - 104)} ${f(Y + 104)}`, "c6")}${etI(X - 28, Y + 78, "R")}</g><circle cx="${X}" cy="${Y}" r="7" fill="#fff"/>
+  <g data-k="h"><path d="M${X} ${Y - 4} V 34 M${S} ${Y - 70} V 34 M${X + R} ${Y + 8} V 712 M${S} ${Y + 70} V 712" stroke="#fff" stroke-width="2.6" stroke-dasharray="8 9" opacity=".7"/>${sg("fcg", `M${X + 3} 46 H ${S - 3}`, "cR", "2")}${etI((X + S) / 2, 92, "r = R + h")}${sg("fcg", `M${X + R + 3} 700 H ${S - 3}`, "cR", "2")}${etI((X + R + S) / 2, 684, "h")}</g>
+  <g data-k="corp">${IMG("s-satelit", S - 128, Y - 47, 256, 94)}<ellipse class="inel" cx="${S}" cy="${Y}" rx="142" ry="66"/></g>${etI(S + 20, Y + 92, "m")}
+  <g data-k="vec">${sg("fcg", `M${S - 12} ${Y} H ${S - 210}`, "c5")}<circle cx="${S - 12}" cy="${Y}" r="7" fill="#fff"/>${etI(S - 196, Y - 26, "F")}</g>`); };
+F["foto-satelit"] = () => peste("f3s", `<g data-k="sat"><ellipse class="inel" cx="950" cy="240" rx="318" ry="130" transform="rotate(16 950 240)"/></g><g data-k="f">${sg("f3s", "M908 240 L 866 402", "c5")}<circle cx="908" cy="240" r="8" fill="#fff"/>${etI(892, 408, "F", "start")}</g><g data-k="orb">${sg("f3s", "M1196 176 Q 1282 214 1330 280", "")}</g>`);
+F["foto-astronaut"] = () => peste("f3a", `<g data-k="g">${sg("f3a", "M662 330 V 470", "c5")}<circle cx="662" cy="330" r="8" fill="#fff"/>${etI(690, 470, "G", "start")}</g><g data-k="om"><path class="inel" d="M540 80 H 870 V 600 H 530 Z" style="stroke-linejoin:round"/></g><g data-k="salt">${sg("f3a", "M900 596 V 420", "cR")}</g><g data-k="pam"><circle class="inel" cx="344" cy="126" r="68"/></g>`);
+F["foto-ciocan"] = () => peste("f3c", `<g data-k="c">${sg("f3c", "M560 440 V 642", "c5")}<circle cx="560" cy="440" r="8" fill="#fff"/>${etI(586, 640, "F", "start")}</g><g data-k="p">${sg("f3c", "M786 370 V 414", "c5")}<circle cx="786" cy="370" r="7" fill="#0d1a33"/>${etI(810, 428, "F", "start")}</g>
+  <g data-k="c"><path class="inel" d="M440 412 L 590 100 L 650 112 L 600 440 L 640 500 L 610 540 L 500 512 Z" style="stroke-linejoin:round"/></g><g data-k="p"><ellipse class="inel" cx="790" cy="340" rx="78" ry="180"/></g>`);
+F["foto-geolog"] = () => peste("f3g", `<g data-k="grav"><rect class="inel" x="722" y="306" width="140" height="150" rx="14"/></g><g data-k="zac"><ellipse cx="800" cy="690" rx="240" ry="58" fill="rgba(255,176,32,.28)" stroke="#ffb020" stroke-width="4" stroke-dasharray="12 9"/>${et(1060, 700, LB("rocă densă", "плотная порода", "dense rock"), "start")}</g><g data-k="gam">${sg("f3g", "M950 440 V 620", "c5")}${etI(976, 600, "Γ", "start")}</g>`).replace('class="peste"', 'class="peste mic-et"');
 
 /* 2.4 Interacțiunea sarcinilor electrice */
 F.sarcini = () => `<svg viewBox="0 0 720 250" class="ilus" role="img" aria-label="Sarcinile de același semn se resping, sarcinile de semne opuse se atrag">${def("sc")}

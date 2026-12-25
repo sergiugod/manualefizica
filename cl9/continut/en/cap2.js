@@ -241,6 +241,12 @@ T["2-3"] = {
   intro: "The Earth attracts the apple without touching it. How is this action passed on? You will find out what a gravitational field is, how it is described by its intensity and why it weakens as we move away from the planet.",
   invata: [
     { t: "p", h: `All bodies in the Universe attract each other, even though they do not touch. The interaction takes place through a special form of matter that every body with mass creates around itself. It is called the <span class="gl" data-d="The form of existence of matter around bodies, through which gravitational attraction takes place.">gravitational field</span>.` },
+    { t: "fig", id: "foto-satelit", foto: "img/t23-satelit.webp", alt: "An artificial satellite above the Earth", cap: "The gravitational field of the Earth acts in space too, on a satellite. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 52.1, y: 33.1, t: "The satellite", d: "It does not touch the Earth and is not tied to it, but the gravitational field acts on it even in a vacuum.", k: ["sat"] },
+        { x: 58.0, y: 45.0, t: "The attractive force F", d: "It points towards the centre of the Earth. Without it, the satellite would move away in a straight line.", k: ["f"] },
+        { x: 96.0, y: 22.5, t: "Motion in orbit", d: "The satellite moves very fast. The attraction keeps bending its path, so it goes round the Earth and does not fall.", k: ["orb"] }
+      ] },
     { t: "def", titlu: "The gravitational field", h: "<p>The <b>gravitational field</b> is the form of existence of matter around all bodies, through which gravitational attraction takes place.</p><p>The gravitational field is <b>all-penetrating</b>: it passes through any substance and cannot be screened.</p>" },
     { t: "def", titlu: "Intensity of the gravitational field", h: `<p>The <b>intensity of the gravitational field</b> ${q("Gam")} is the vector physical quantity numerically equal to the force with which the field acts on a test body of mass 1&nbsp;kg placed at the given point.</p><p>The vector ${q("Gam")} has the direction of the attractive force: towards the body that creates the field. SI unit: [${q("Gam")}] = N/kg.</p>` },
     { t: "fbox", titlu: "of the intensity of the gravitational field (definition)", f: `${q("Gam")} = ${fr(q("F"), q("m"))}`, q: ["Gam", "F", "m"],
@@ -249,13 +255,13 @@ T["2-3"] = {
     { t: "fbox", titlu: "of the intensity of a planet's gravitational field", f: `${q("Gam")} = ${q("gam")} · ${fr(q("M"), `${q("r")}<sup>2</sup>`)}`, q: ["Gam", "gam", "M", "r"],
       forme: { M: `${q("M")} = ${fr(`${q("Gam")} · ${q("r")}<sup>2</sup>`, q("gam"))}`, r: `${q("r")} = ${rad(fr(`${q("gam")} · ${q("M")}`, q("Gam")))}` },
       nota: "The intensity does not depend on the mass of the test body: it depends only on the mass of the planet and the distance to its centre." },
-    { t: "fig", id: "campGrav", cap: "The gravitational field of a planet. Press the numbers.",
+    { t: "fig", id: "campGrav", foto: "img/t21-spatiu.webp", alt: "The Earth, the lines of its gravitational field and a satellite", cap: "The gravitational field of the Earth and a satellite at height h. Sizes are not to scale. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 39, y: 15, t: "Field lines", d: "The field is shown by lines pointing radially, towards the centre of the planet. They are closer together near the planet, where the field is stronger.", k: ["linii"] },
-        { x: 32, y: 36.7, t: "The planet", d: `It creates the gravitational field. The intensity of the field depends on its mass ${q("M")}.`, k: ["pl"] },
-        { x: 29.9, y: 63.3, t: `Radius ${q("R")}`, d: "The radius of the planet. For the Earth R ≈ 6400&nbsp;km.", k: ["R"] },
-        { x: 55.6, y: 87.3, t: `Height ${q("h")}`, d: "The distance from the surface to the body. The distance to the centre is r = R + h.", k: ["h"] },
-        { x: 68, y: 42.7, t: `Test body ${q("m")}`, d: "The field acts on it with the force F = m · Γ, directed towards the centre of the planet.", k: ["corp", "vec"] }
+        { x: 11.2, y: 17.2, t: "Field lines", d: "The field is shown by lines pointing radially, towards the centre of the planet. They are closer together near the planet, where the field is stronger.", k: ["linii"] },
+        { x: 38.7, y: 39.7, t: "The planet", d: `It creates the gravitational field. The intensity of the field depends on its mass ${q("M")}.`, k: ["pl"] },
+        { x: 19.0, y: 66.8, t: `Radius ${q("R")}`, d: "The radius of the planet. For the Earth R ≈ 6400&nbsp;km.", k: ["R"] },
+        { x: 51.3, y: 85.3, t: `Height ${q("h")}`, d: "The distance from the surface to the body. The distance to the centre is r = R + h.", k: ["h"] },
+        { x: 75.1, y: 39.7, t: `Test body ${q("m")}`, d: "The field acts on it with the force F = m · Γ, directed towards the centre of the planet.", k: ["corp", "vec"] }
       ] },
     { t: "p", h: `At the Earth's surface (${q("r")} = ${q("R")}) the intensity of the gravitational field is written as ${q("g")}: ${q("g")} = ${q("gam")}${fr(q("M"), `${q("R")}<sup>2</sup>`)} ≈ 9.8&nbsp;N/kg. The force of gravity, studied in grade 7, is the force with which the Earth attracts the body: ${q("F")} = ${q("m")}${q("g")}.` },
     { t: "fbox", titlu: "of the field intensity at height h", f: `${q("Gam")} = ${q("gam")} · ${fr(q("M"), `(${q("R")} + ${q("h")})<sup>2</sup>`)}`, q: ["Gam", "gam", "M", "R", "h"],
@@ -265,13 +271,32 @@ T["2-3"] = {
       ex: "Γ becomes 4 times smaller when the distance to the centre doubles: r = 2R, so h = r − R = R ≈ 6400&nbsp;km.",
       indiciu: "The intensity decreases with the square of the distance to the centre, not to the surface." },
     { t: "p", h: "On other celestial bodies the field intensity at the surface is different: <b>the Moon</b> ≈ 1.6&nbsp;N/kg, <b>Mars</b> ≈ 3.7&nbsp;N/kg, <b>Jupiter</b> ≈ 24.8&nbsp;N/kg. A planet with a larger mass does not necessarily have a stronger field: its radius matters too." },
+    { t: "fig", id: "foto-astronaut", foto: "img/t23-astronaut.webp", alt: "An astronaut in a white spacesuit during a jump on the Moon", cap: "An astronaut jumps on the Moon, where the gravitational field is weaker than on the Earth. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 45.4, y: 52.9, t: "The weight G", d: "On the Moon Γ ≈ 1.6&nbsp;N/kg, compared with 9.8&nbsp;N/kg on the Earth. The weight of the astronaut is about 6 times smaller here.", k: ["g"] },
+        { x: 71.4, y: 66.1, t: "The jump", d: "With the same effort, the astronaut rises higher and comes down more slowly than on the Earth.", k: ["salt"] },
+        { x: 65.5, y: 13.2, t: "The mass of the astronaut", d: "It is the same on the Earth and on the Moon. Only the force with which the celestial body attracts the astronaut changes.", k: ["om"] },
+        { x: 32.7, y: 22.5, t: "The Earth", d: "It attracts the astronaut too, but from about 384 000&nbsp;km away. Here its field is hundreds of times weaker than that of the Moon.", k: ["pam"] }
+      ] },
     { t: "sim", nume: "campGrav" },
     { t: "exemplu", enunt: "Find the intensity of the Earth's gravitational field at a height of 1600&nbsp;km. (M = 6·10<sup>24</sup>&nbsp;kg, R = 6400&nbsp;km)",
       seDa: [`${q("h")} = 1600&nbsp;km`, `${q("M")} = ${s("6", 24, "kg")}`, `${q("R")} = 6400&nbsp;km`, `${q("gam")} = ${GAM}`], si: [`${q("r")} = ${q("R")} + ${q("h")} = 8000&nbsp;km = ${s("8", 6, "m")}`],
       pasi: [`${q("Gam")} = ${q("gam")}${fr(q("M"), `${q("r")}<sup>2</sup>`)} = 6.67${p10(-11)} × ${fr(`6${p10(24)}`, pa(`8${p10(6)}`))}&nbsp;N/kg ≈ 6.25&nbsp;N/kg`], r: `${q("Gam")} ≈ 6.25&nbsp;N/kg` },
     { t: "def", titlu: "Inertial mass and gravitational mass", h: "<p>The mass of a body can be defined in two ways: as a measure of inertia (<b>inertial mass</b>) and by the force with which the body is attracted by other bodies (<b>gravitational mass</b>). Experiments show that the two are equal.</p><p><b>Mass</b> is the scalar physical quantity that describes the inertial and gravitational properties of bodies.</p>" },
+    { t: "fig", id: "foto-ciocan", foto: "img/t23-ciocan.webp", alt: "A hammer and a feather falling side by side above the lunar ground", cap: "On the Moon, a hammer and a feather fall equally fast. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 37.9, y: 39.7, t: "The hammer", d: "It has a large mass: the Moon attracts it with a larger force, but its inertia is larger too.", k: ["c"] },
+        { x: 66.2, y: 39.7, t: "The feather", d: "It is attracted with a much smaller force, but its inertia is smaller in the same proportion. That is why it falls just like the hammer.", k: ["p"] },
+        { x: 81.1, y: 66.1, t: "No air", d: "The Moon has no atmosphere to slow the feather down. In 1971 the astronaut David Scott did this experiment on the Moon: the hammer and the feather touched the ground at the same moment.", k: ["umbra"] }
+      ] },
     { t: "p", h: `In this topic's laboratory work you find ${q("g")} with a <b>simple pendulum</b>: a small ball hanging on a thread. Its period of oscillation is ${q("T")} = 2π${rad(fr(q("l"), q("g")))}, so ${q("g")} = ${fr(`4π<sup>2</sup>${q("l")}`, `${q("T")}<sup>2</sup>`)}. You measure the length of the thread and the time of 10 complete oscillations.` },
     { t: "ext", titlu: "For the curious", h: "The intensity of the gravitational field is not the same everywhere on the Earth's surface: at the poles it is about 9.83&nbsp;N/kg and at the equator 9.78&nbsp;N/kg, because the Earth is slightly flattened at the poles and rotates. Under mountains and deposits of dense ores it is slightly greater, which helps geologists look for deposits." },
+    { t: "fig", id: "foto-geolog", foto: "img/t23-geolog.webp", alt: "A geologist in an orange vest next to a gravimeter on a tripod", cap: "A geologist measures the intensity of the gravitational field with a gravimeter. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 67.0, y: 46.3, t: "The gravimeter", d: "A very sensitive instrument that measures small changes in the intensity of the gravitational field from place to place.", k: ["grav"] },
+        { x: 41.7, y: 92.6, t: "The dense deposit", d: "An ore deposit is denser than the rocks around it, so the field above it is slightly stronger.", k: ["zac"] },
+        { x: 75.1, y: 68.8, t: "The intensity Γ", d: "The differences are very small, usually less than one ten-thousandth of Γ, so we do not feel them.", k: ["gam"] }
+      ] },
     { t: "ret", titlu: "Remember", h: `<p>Every body that has mass creates a gravitational field around itself. The field intensity ${q("Gam")} = ${fr(q("F"), q("m"))} = ${q("gam")}${fr(q("M"), `${q("r")}<sup>2</sup>`)} is measured in N/kg and decreases with the square of the distance to the centre of the body.</p><p>At the Earth's surface ${q("g")} ≈ 9.8&nbsp;N/kg; at height ${q("h")}: ${q("Gam")} = ${q("gam")}${fr(q("M"), `(${q("R")} + ${q("h")})<sup>2</sup>`)}.</p>` },
     { t: "marimi", lista: ["Gam", "g", "F", "m", "M", "r", "R", "h"] },
     { t: "concepte", lista: ["gravitational field", "intensity of the gravitational field", "field lines", "all-penetrating", "inertial mass", "gravitational mass", "simple pendulum"] }

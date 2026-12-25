@@ -550,7 +550,9 @@ S.campE = (el) => {
 /* Busola reală: corp de alamă și ac magnetic (nordul roșu); a = direcția nordului */
 function busolaF(x, cx, cy, a, R) {
   const i = foto("busola"); if (i) x.drawImage(i, cx - R, cy - R, 2 * R, 2 * R); else disc(x, cx, cy, R, "#f3f3ee");
-  const l = R * 0.72, h = R * 0.17; x.save(); x.translate(cx, cy); x.rotate(a);
+  const lit = R > 24, l = R * (lit ? 0.44 : 0.72), h = R * (lit ? 0.12 : 0.17);   // pe busola mare încap și literele N și S
+  if (lit) [["N", "#d8372a", 1], ["S", "#2460c4", -1]].forEach(([s, c, k]) => { const f = Math.round(R * 0.38); text(x, s, cx + k * R * 0.6 * Math.cos(a), cy + k * R * 0.6 * Math.sin(a) + f * 0.36, c, "center", `900 ${f}px Inter, sans-serif`); });
+  x.save(); x.translate(cx, cy); x.rotate(a);
   [["#d8372a", 1], ["#2460c4", -1]].forEach(([c, s]) => { x.fillStyle = c; x.beginPath(); x.moveTo(s * l, 0); x.lineTo(0, -h); x.lineTo(0, h); x.fill(); });
   x.restore(); disc(x, cx, cy, Math.max(1.2, R * 0.08), "#caa04a");
 }
@@ -565,7 +567,7 @@ S.campB = (el) => {
   let sens = 1, pr = [420, 150];             // sens 1: curentul iese din desen (spre noi)
   ctl.querySelector('[data-k="s"]').onclick = () => { sens = -sens; };
   const CX = 320, CY = 150, PXM = 1000;      // 100 px = 10 cm
-  tragere(P, { start: (a, b) => Math.hypot(a - pr[0], b - pr[1]) < 26, muta: (a, b) => { const d = Math.hypot(a - 320, b - 150) || 1, k = Math.max(1, 46 / d); pr = [Math.max(28, Math.min(612, 320 + (a - 320) * k)), Math.max(28, Math.min(272, 150 + (b - 150) * k))]; }, lasa: () => {} });
+  tragere(P, { start: (a, b) => Math.hypot(a - pr[0], b - pr[1]) < 42, muta: (a, b) => { const d = Math.hypot(a - 320, b - 150) || 1, k = Math.max(1, 60 / d); pr = [Math.max(42, Math.min(598, 320 + (a - 320) * k)), Math.max(42, Math.min(258, 150 + (b - 150) * k))]; }, lasa: () => {} });
   const unghi = (px, py, I) => { if (!I) return -Math.PI / 2; const a = Math.atan2(py - CY, px - CX); return a - sens * Math.PI / 2; };
   return bucla(P.c, () => {
     const I = +SI.value; ctl.querySelector('[data-v="I"]').textContent = I;
@@ -573,11 +575,12 @@ S.campB = (el) => {
     const gf = x.createRadialGradient(320, 150, 20, 320, 150, 400); gf.addColorStop(0, "#1b2f5c"); gf.addColorStop(1, "#070d1f"); x.fillStyle = gf; x.fillRect(0, 0, 640, 300);
     if (I) [40, 95, 143].forEach((R) => { x.strokeStyle = "rgba(90,209,239,.75)"; x.lineWidth = 1.8; x.beginPath(); x.arc(CX, CY, R, 0, PI2); x.stroke();
       [0, 1, 2].forEach((k) => { const a = k * PI2 / 3 + 0.2, px = CX + R * Math.cos(a), py = CY + R * Math.sin(a), t = a - sens * Math.PI / 2; x.save(); x.translate(px, py); x.rotate(t); x.fillStyle = "#5ad1ef"; x.beginPath(); x.moveTo(9, 0); x.lineTo(-6, -6); x.lineTo(-2, 0); x.lineTo(-6, 6); x.fill(); x.restore(); }); });
-    for (let i = 0; i < 12; i++) for (const R of [70, 120]) { const a = i * PI2 / 12 + (R > 100 ? 0.26 : 0), px = CX + R * Math.cos(a), py = CY + R * Math.sin(a); if (Math.hypot(px - pr[0], py - pr[1]) > 40) busolaF(x, px, py, unghi(px, py, I), 14); }
+    for (let i = 0; i < 12; i++) for (const R of [70, 120]) { const a = i * PI2 / 12 + (R > 100 ? 0.26 : 0), px = CX + R * Math.cos(a), py = CY + R * Math.sin(a); if (Math.hypot(px - pr[0], py - pr[1]) > 55) busolaF(x, px, py, unghi(px, py, I), 14); }
     sfera(x, CX, CY, 18, "#ffd3a6", "#a4501a");
     if (I) {
     if (sens > 0) disc(x, CX, CY, 4, "#1b1b1b"); else { linie(x, CX - 7, CY - 7, CX + 7, CY + 7, "#1b1b1b", 3); linie(x, CX + 7, CY - 7, CX - 7, CY + 7, "#1b1b1b", 3); } }
-    busolaF(x, pr[0], pr[1], unghi(pr[0], pr[1], I), 27);
+    busolaF(x, pr[0], pr[1], unghi(pr[0], pr[1], I), 40);
+    [["N", "#d8372a", 0], ["S", "#2460c4", 1]].forEach(([s, c, k]) => { const Y = 262 + k * 24; x.fillStyle = c; x.beginPath(); x.moveTo(k ? 572 : 612, Y); x.lineTo(k ? 612 : 572, Y - 6); x.lineTo(k ? 612 : 572, Y + 6); x.fill(); textF(x, s, 620, Y + 6, "#fff", "left", "900 16px Inter, sans-serif"); });
     const d = Math.max(16, Math.hypot(pr[0] - CX, pr[1] - CY)) / PXM, B = I ? MU0 * I / (PI2 * d) : 0;
     if (I) textF(x, sens > 0 ? "curentul iese din desen" : "curentul intră în desen", 14, 288);
     r.I.textContent = I + " A"; r.r.textContent = fmt(d * 100, 1) + " cm"; r.B.textContent = B ? sci(B) + " T" : "0 T";
@@ -629,10 +632,10 @@ S.lorentz = (el) => {
   const C = culori(), box = cutie(el, "Simulare: particula încărcată în câmp magnetic și în câmp electric");
   indemn(box, "Alege câmpul și particula, apoi lansează particula și urmărește forța care o deviază.");
   const P = panza(box, 640, 320, "O particulă încărcată intră într-un câmp și își schimbă direcția mișcării");
-  const r = afisaj(box, [["q", "Sarcina particulei"], ["v", "Viteza v"], ["c", "Câmpul"], ["F", "Forța F"]]);
+  const r = afisaj(box, [["q", "Sarcina particulei"], ["v", "Viteza 𝓋"], ["c", "Câmpul"], ["F", "Forța F"]]);
   const ctl = controale(box, `<label>Câmpul <select data-k="m"><option value="b">magnetic (intră în desen)</option><option value="e">electric (între plăci)</option></select></label>
     <label>Particula <select data-k="p"><option value="1">proton</option><option value="-1">electron</option></select></label>
-    ${rng("v", "v, ·10⁶ m/s", 1, 5, 1, 3)}<span data-k="sb">${rng("B", "B, T", 0.01, 0.1, 0.01, 0.05)}</span><span data-k="se" hidden>${rng("E", "E, ·10⁴ N/C", 1, 5, 1, 2)}</span>
+    ${rng("v", "𝓋, ·10⁶ m/s", 1, 5, 1, 3)}<span data-k="sb">${rng("B", "B, T", 0.01, 0.1, 0.01, 0.05)}</span><span data-k="se" hidden>${rng("E", "E, ·10⁴ N/C", 1, 5, 1, 2)}</span>
     <button class="btn" data-k="l">Lansează</button>`);
   const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
   const lans = () => ({ x: 20, y: 160, vx: 1, vy: 0, urma: [], gata: 0 });
@@ -645,7 +648,7 @@ S.lorentz = (el) => {
     ctl.querySelector('[data-v="v"]').textContent = v; ctl.querySelector('[data-v="B"]').textContent = fx(B, 2); ctl.querySelector('[data-v="E"]').textContent = E;
     const F = mag ? QE * v * 1e6 * B : QE * E * 1e4;
     const x = P.x; x.clearRect(0, 0, 640, 320); const fd = foto(mag ? "polMagnet" : "masaNeagra"); if (fd) x.drawImage(fd, 0, 0, 640, 320);
-    const it = (s, X, Y, c, m = 18) => textF(x, s, X, Y, c, "left", `italic 700 ${m}px 'Times New Roman', serif`);
+    const it = (s, X, Y, c, m = 18) => textF(x, s, X, Y, c, "left", `italic 700 ${m}px 'Times New Roman', serif`), iv = (X, Y, c) => textF(x, "𝓋", X, Y, c, "left", "600 21px 'Fiz Viteza', 'Cambria Math', serif");
     if (mag) { for (let i = 170; i < 600; i += 38) for (let j = 32; j < 310; j += 38) text(x, "×", i, j + 5, "rgba(150,205,255,.8)", "center", "700 17px Inter, sans-serif"); it("B", 608, 302, "#8fd3ff"); }
     else {
       const placa = (y, c, s) => { const g = x.createLinearGradient(0, y, 0, y + 16); c.forEach((k, i) => g.addColorStop(i / 2, k)); cutieR(x, 176, y, 368, 16, 3, g, null); for (let i = 0; i < 12; i++) text(x, s, 195 + i * 30, y + 13, "#fff", "center", "900 15px Inter, sans-serif"); };
@@ -670,13 +673,13 @@ S.lorentz = (el) => {
     }
     [["rgba(5,14,40,.6)", 6], [q > 0 ? "#ff9b7a" : "#7ee0f5", 3]].forEach(([c, w]) => { x.strokeStyle = c; x.lineWidth = w; x.lineJoin = "round"; x.beginPath(); pt.urma.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke(); });
     if (!pt.gata) {
-      sageata(x, pt.x, pt.y, pt.x + pt.vx * 46, pt.y + pt.vy * 46, "#5ad1ef", 4); it("v", pt.x + pt.vx * 60 - 5, pt.y + pt.vy * 60 + 6, "#5ad1ef");
+      sageata(x, pt.x, pt.y, pt.x + pt.vx * 46, pt.y + pt.vy * 46, "#5ad1ef", 4); iv(pt.x + pt.vx * 60 - 5, pt.y + pt.vy * 60 + 6, "#5ad1ef");
       if (fx2 || fy2) { const m = Math.hypot(fx2, fy2); sageata(x, pt.x, pt.y, pt.x + fx2 / m * 40, pt.y + fy2 / m * 40, "#ffd166", 4); it("F", pt.x + fx2 / m * 54 - 5, pt.y + fy2 / m * 54 + 6, "#ffd166"); }
     }
     if (pt.gata !== 1) {
       const im = foto(q > 0 ? "sferaR" : "sferaA"), R = 13; if (im) x.drawImage(im, pt.x - R, pt.y - R, 2 * R, 2 * R); else disc(x, pt.x, pt.y, R, q > 0 ? "#d22" : "#25c"); text(x, q > 0 ? "+" : "−", pt.x, pt.y + 5.5, "#fff", "center", "900 16px Inter, sans-serif");
     }
-    it("v", 14, 282, "#5ad1ef"); textF(x, "viteza", 30, 282, "#5ad1ef"); it("F", 12, 306, "#ffd166"); textF(x, "forța", 30, 306, "#ffd166");
+    iv(14, 282, "#5ad1ef"); textF(x, "viteza", 30, 282, "#5ad1ef"); it("F", 12, 306, "#ffd166"); textF(x, "forța", 30, 306, "#ffd166");
     if (q < 0) textF(x, "electron: altă scară", 12, 24, "#fff", "left", "600 12px Inter, sans-serif");
     r.q.textContent = (q > 0 ? "+" : "−") + "1,6·10⁻¹⁹ C".replace(",", ZEC); r.v.textContent = v + "·10⁶ m/s";
     r.c.textContent = mag ? "B = " + fx(B, 2) + " T" : "E = " + E + "·10⁴ N/C"; r.F.textContent = sci(F) + " N";

@@ -10,7 +10,7 @@ const p10 = (e) => `·10<sup>${e < 0 ? "−" + -e : e}</sup>`;                 /
 const s = (m, e, u) => `${m}${p10(e)}${u ? "&nbsp;" + u : ""}`;             // 3·10⁸ m/s
 const U = (e, u) => `${p10(e)} ${u}`;                                        // unitatea unui răspuns cu putere
 const C = s("3", 8, "m/s");
-const n1 = q("nn", "<i>n</i><sub>1</sub>"), n2 = q("nn", "<i>n</i><sub>2</sub>"), v1 = q("vm", "<i>v</i><sub>1</sub>"), v2 = q("vm", "<i>v</i><sub>2</sub>");
+const n1 = q("nn", "<i>n</i><sub>1</sub>"), n2 = q("nn", "<i>n</i><sub>2</sub>"), v1 = q("vm", "<span class='mi'>𝓋</span><sub>1</sub>"), v2 = q("vm", "<span class='mi'>𝓋</span><sub>2</sub>");
 const sin = (x) => `sin&nbsp;${x}`, d0 = "<i>d</i><sub>0</sub>";
 
 /* ===================== 1.1 ===================== */
@@ -78,7 +78,7 @@ T["1-1"] = {
       rez: { seDa: [`${q("alf")} + ${q("bet")} = 70°`], si: ["unghiurile se exprimă în grade"], pasi: [`2${q("alf")} = 70°, ${q("alf")} = 35°`, `unghiul cu suprafața: 90° − 35° = 55°`], r: `${q("alf")} = 35°; 55°` } },
     { id: "p4", nivel: 2, text: "Un elev se apropie de o oglindă plană cu viteza de 0,5&nbsp;m/s. Cu ce viteză se apropie el de imaginea sa? Cu cât se micșorează distanța dintre elev și imagine în 4&nbsp;s?",
       cer: [{ l: "viteza de apropiere", u: "m/s", v: 1 }, { l: "micșorarea distanței", u: "m", v: 4 }], indiciu: "Imaginea se apropie de oglindă la fel de repede ca elevul.",
-      rez: { seDa: [`<i>v</i> = 0,5&nbsp;m/s`, `${q("t")} = 4&nbsp;s`], si: ["datele sunt în SI"], pasi: ["Elevul și imaginea se apropie de oglindă, fiecare cu 0,5&nbsp;m/s, deci unul de altul cu 0,5&nbsp;m/s + 0,5&nbsp;m/s = 1&nbsp;m/s", "În 4&nbsp;s: 1&nbsp;m/s × 4&nbsp;s = 4&nbsp;m"], r: "1&nbsp;m/s; 4&nbsp;m" } },
+      rez: { seDa: [`<span class='mi'>𝓋</span> = 0,5&nbsp;m/s`, `${q("t")} = 4&nbsp;s`], si: ["datele sunt în SI"], pasi: ["Elevul și imaginea se apropie de oglindă, fiecare cu 0,5&nbsp;m/s, deci unul de altul cu 0,5&nbsp;m/s + 0,5&nbsp;m/s = 1&nbsp;m/s", "În 4&nbsp;s: 1&nbsp;m/s × 4&nbsp;s = 4&nbsp;m"], r: "1&nbsp;m/s; 4&nbsp;m" } },
     { id: "p5", nivel: 2, text: "Unghiul de incidență a crescut de la 20° la 35°. Cu câte grade s-a mărit unghiul dintre raza incidentă și raza reflectată?",
       cer: [{ l: "creșterea unghiului dintre raze", u: "°", v: 30 }], indiciu: "Unghiul dintre raze este 2α.",
       rez: { seDa: [`${q("alf")}<sub>1</sub> = 20°`, `${q("alf")}<sub>2</sub> = 35°`], si: ["unghiurile se exprimă în grade"], pasi: ["La început: 2 × 20° = 40°", "La sfârșit: 2 × 35° = 70°", "Creșterea: 70° − 40° = 30°"], r: "30°" } },
@@ -144,7 +144,7 @@ T["1-2"] = {
     { id: "q2", tip: "af", text: "La trecerea din aer în sticlă unghiul de refracție este mai mic decât unghiul de incidență.", c: true, ex: "Adevărat: sticla este mai densă optic, raza se apropie de perpendiculară." },
     { id: "q3", tip: "unic", text: "Ce arată indicele absolut de refracție al unui mediu?", opt: ["De câte ori viteza luminii în vid este mai mare decât în mediu", "Cât de greu este mediul", "Unghiul de refracție", "Cât de multă lumină se reflectă"], c: 0, ex: "n = c/v." },
     { id: "q4", tip: "comp", text: "Raza cade perpendicular pe suprafața apei. Unghiul de refracție este de ___°.", num: true, c: [0], ex: "La α = 0° raza trece fără să-și schimbe direcția, deci γ = 0°." },
-    { id: "q5", tip: "unic", text: "În care mediu lumina se propagă cel mai încet?", opt: ["aer", "apă", "sticlă", "diamant"], c: 3, ex: "Diamantul are cel mai mare indice de refracție, 2,42, deci v = c/n este cea mai mică." },
+    { id: "q5", tip: "unic", text: "În care mediu lumina se propagă cel mai încet?", opt: ["aer", "apă", "sticlă", "diamant"], c: 3, ex: "Diamantul are cel mai mare indice de refracție, 2,42, deci 𝓋 = c/n este cea mai mică." },
     { id: "q6", tip: "af", text: "Reflexia totală poate avea loc la trecerea luminii din aer în apă.", c: false, ex: "Fals. Ea are loc doar la trecerea într-un mediu mai puțin dens optic, de exemplu din apă în aer." },
     { id: "q7", tip: "mult", text: "Bifează exemplele în care se folosește sau se observă reflexia totală.", opt: ["fibra optică", "strălucirea diamantului", "prismele din binoclu", "lupa"], c: [0, 1, 2], ex: "Lupa folosește refracția în lentilă, nu reflexia totală." },
     { id: "q8", tip: "unic", text: "Indicele de refracție al apei este 1,33. Unghiul-limită pentru trecerea din apă în aer este aproximativ:", opt: ["30°", "42°", "49°", "60°"], c: 2, ex: "sin α₀ = 1/1,33 ≈ 0,75, deci α₀ ≈ 49°." },
@@ -161,7 +161,7 @@ T["1-2"] = {
       cer: [{ l: q("gr"), u: "°", v: 22, tol: 0.03 }], indiciu: "sin γ = sin α / n; sin 30° = 0,5.",
       rez: { seDa: [`${q("alf")} = 30°`, `${q("nn")} = 1,33`], si: ["unghiurile se exprimă în grade"], pasi: [`${sin(q("gr"))} = ${fr(sin(q("alf")), q("nn"))} = ${fr("0,5", "1,33")} ≈ 0,376`, `${q("gr")} ≈ 22°`], r: `${q("gr")} ≈ 22°` } },
     { id: "p4", nivel: 2, text: "O rază trece din aer într-o placă de sticlă. Unghiul de incidență este de 50°, iar cel de refracție de 30°. Determină indicele de refracție al sticlei și viteza luminii în ea. (sin 50° ≈ 0,766)",
-      cer: [{ l: q("nn"), u: "", v: 1.53, tol: 0.02 }, { l: q("vm"), u: U(8, "m/s"), v: 1.96, tol: 0.02 }], indiciu: "n = sin α / sin γ, apoi v = c/n.",
+      cer: [{ l: q("nn"), u: "", v: 1.53, tol: 0.02 }, { l: q("vm"), u: U(8, "m/s"), v: 1.96, tol: 0.02 }], indiciu: "n = sin α / sin γ, apoi 𝓋 = c/n.",
       rez: { seDa: [`${q("alf")} = 50°`, `${q("gr")} = 30°`, `${q("c")} = ${C}`], si: ["datele sunt în SI"], pasi: [`${q("nn")} = ${fr(sin(q("alf")), sin(q("gr")))} = ${fr("0,766", "0,5")} ≈ 1,53`, `${q("vm")} = ${fr(q("c"), q("nn"))} = ${fr(`3${p10(8)}&nbsp;m/s`, "1,53")} ≈ ${s("1,96", 8, "m/s")}`], r: `${q("nn")} ≈ 1,53; ${q("vm")} ≈ ${s("1,96", 8, "m/s")}` } },
     { id: "p5", nivel: 2, text: "Determină unghiul-limită de reflexie totală pentru sticlă (n = 1,6) și pentru diamant (n = 2,42), la trecerea luminii în aer.",
       cer: [{ l: `${q("a0")} (sticlă)`, u: "°", v: 38.7, tol: 0.02 }, { l: `${q("a0")} (diamant)`, u: "°", v: 24.4, tol: 0.02 }], indiciu: "sin α₀ = 1/n.",
@@ -535,7 +535,7 @@ T["1-8"] = {
     { id: "q5", tip: "af", text: "Lumina monocromatică nu se descompune în prismă.", c: true, ex: "Adevărat: ea are o singură culoare." },
     { id: "q6", tip: "unic", text: "Cine a descompus primul lumina albă cu o prismă și a explicat fenomenul?", opt: ["Isaac Newton", "Heinrich Hertz", "James Maxwell", "Galileo Galilei"], c: 0, ex: "Newton, în 1666." },
     { id: "q7", tip: "mult", text: "Bifează fenomenele în care se observă dispersia luminii.", opt: ["curcubeul", "jocul de culori al diamantului", "ecoul", "umbra unui copac"], c: [0, 1], ex: "Ecoul ține de sunet, iar umbra de propagarea rectilinie a luminii." },
-    { id: "q8", tip: "unic", text: "Ce lumină se propagă cel mai repede în sticlă?", opt: ["Lumina roșie", "Lumina violetă", "Lumina verde", "Toate cu aceeași viteză"], c: 0, ex: "Lumina roșie are cel mai mic indice de refracție, iar v = c/n." },
+    { id: "q8", tip: "unic", text: "Ce lumină se propagă cel mai repede în sticlă?", opt: ["Lumina roșie", "Lumina violetă", "Lumina verde", "Toate cu aceeași viteză"], c: 0, ex: "Lumina roșie are cel mai mic indice de refracție, iar 𝓋 = c/n." },
     { id: "q9", tip: "pot", text: "Potrivește lumina cu comportarea ei în prismă.", st: ["lumina roșie", "lumina violetă", "lumina albă"], dr: ["se descompune în spectru", "se abate cel mai puțin", "se abate cel mai mult"], c: [1, 2, 0], ex: "Indicele de refracție crește de la roșu spre violet." }
   ],
   probleme: [

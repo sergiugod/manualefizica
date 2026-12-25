@@ -10,7 +10,7 @@ const p10 = (e) => `·10<sup>${e < 0 ? "−" + -e : e}</sup>`;                 /
 const s = (m, e, u) => `${String(m).replace(",", ".")}${p10(e)}${u ? "&nbsp;" + u : ""}`;             // 3·10⁸ m/s
 const U = (e, u) => `${p10(e)} ${u}`;                                        // unitatea unui răspuns cu putere
 const C = s("3", 8, "m/s");
-const n1 = q("nn", "<i>n</i><sub>1</sub>"), n2 = q("nn", "<i>n</i><sub>2</sub>"), v1 = q("vm", "<i>v</i><sub>1</sub>"), v2 = q("vm", "<i>v</i><sub>2</sub>");
+const n1 = q("nn", "<i>n</i><sub>1</sub>"), n2 = q("nn", "<i>n</i><sub>2</sub>"), v1 = q("vm", "<span class='mi'>𝓋</span><sub>1</sub>"), v2 = q("vm", "<span class='mi'>𝓋</span><sub>2</sub>");
 const sin = (x) => `sin&nbsp;${x}`, d0 = "<i>d</i><sub>0</sub>";
 
 /* ===================== 1.1 ===================== */
@@ -78,7 +78,7 @@ T["1-1"] = {
       rez: { seDa: [`${q("alf")} + ${q("bet")} = 70°`], si: ["the angles are given in degrees"], pasi: [`2${q("alf")} = 70°, ${q("alf")} = 35°`, `angle with the surface: 90° − 35° = 55°`], r: `${q("alf")} = 35°; 55°` } },
     { id: "p4", nivel: 2, text: "A student walks towards a plane mirror at 0.5&nbsp;m/s. At what speed does the student approach the image? By how much does the distance between the student and the image decrease in 4&nbsp;s?",
       cer: [{ l: "approach speed", u: "m/s", v: 1 }, { l: "decrease in distance", u: "m", v: 4 }], indiciu: "The image approaches the mirror as fast as the student.",
-      rez: { seDa: [`<i>v</i> = 0.5&nbsp;m/s`, `${q("t")} = 4&nbsp;s`], si: ["the data are in SI units"], pasi: ["The student and the image each approach the mirror at 0.5&nbsp;m/s, so they approach each other at 0.5&nbsp;m/s + 0.5&nbsp;m/s = 1&nbsp;m/s", "In 4&nbsp;s: 1&nbsp;m/s × 4&nbsp;s = 4&nbsp;m"], r: "1&nbsp;m/s; 4&nbsp;m" } },
+      rez: { seDa: [`<span class='mi'>𝓋</span> = 0.5&nbsp;m/s`, `${q("t")} = 4&nbsp;s`], si: ["the data are in SI units"], pasi: ["The student and the image each approach the mirror at 0.5&nbsp;m/s, so they approach each other at 0.5&nbsp;m/s + 0.5&nbsp;m/s = 1&nbsp;m/s", "In 4&nbsp;s: 1&nbsp;m/s × 4&nbsp;s = 4&nbsp;m"], r: "1&nbsp;m/s; 4&nbsp;m" } },
     { id: "p5", nivel: 2, text: "The angle of incidence grew from 20° to 35°. By how many degrees did the angle between the incident and the reflected rays grow?",
       cer: [{ l: "increase of the angle between the rays", u: "°", v: 30 }], indiciu: "The angle between the rays is 2α.",
       rez: { seDa: [`${q("alf")}<sub>1</sub> = 20°`, `${q("alf")}<sub>2</sub> = 35°`], si: ["the angles are given in degrees"], pasi: ["At first: 2 × 20° = 40°", "At the end: 2 × 35° = 70°", "Increase: 70° − 40° = 30°"], r: "30°" } },
@@ -144,7 +144,7 @@ T["1-2"] = {
     { id: "q2", tip: "af", text: "On passing from air into glass the angle of refraction is smaller than the angle of incidence.", c: true, ex: "True: glass is optically denser, the ray moves closer to the perpendicular." },
     { id: "q3", tip: "unic", text: "What does the absolute refractive index of a medium show?", opt: ["How many times the speed of light in vacuum is greater than in the medium", "How heavy the medium is", "The angle of refraction", "How much light is reflected"], c: 0, ex: "n = c/v." },
     { id: "q4", tip: "comp", text: "A ray falls perpendicularly on the surface of water. The angle of refraction is ___°.", num: true, c: [0], ex: "At α = 0° the ray passes without changing direction, so γ = 0°." },
-    { id: "q5", tip: "unic", text: "In which medium does light travel most slowly?", opt: ["air", "water", "glass", "diamond"], c: 3, ex: "Diamond has the greatest refractive index, 2.42, so v = c/n is the smallest." },
+    { id: "q5", tip: "unic", text: "In which medium does light travel most slowly?", opt: ["air", "water", "glass", "diamond"], c: 3, ex: "Diamond has the greatest refractive index, 2.42, so 𝓋 = c/n is the smallest." },
     { id: "q6", tip: "af", text: "Total internal reflection can happen when light passes from air into water.", c: false, ex: "False. It happens only on passing into an optically less dense medium, for example from water into air." },
     { id: "q7", tip: "mult", text: "Tick the examples in which total internal reflection is used or observed.", opt: ["optical fibre", "the sparkle of a diamond", "the prisms in binoculars", "a magnifying glass"], c: [0, 1, 2], ex: "A magnifying glass uses refraction in a lens, not total internal reflection." },
     { id: "q8", tip: "unic", text: "The refractive index of water is 1.33. The critical angle for light going from water into air is approximately:", opt: ["30°", "42°", "49°", "60°"], c: 2, ex: "sin α₀ = 1/1.33 ≈ 0.75, so α₀ ≈ 49°." },
@@ -161,7 +161,7 @@ T["1-2"] = {
       cer: [{ l: q("gr"), u: "°", v: 22, tol: 0.03 }], indiciu: "sin γ = sin α / n; sin 30° = 0.5.",
       rez: { seDa: [`${q("alf")} = 30°`, `${q("nn")} = 1.33`], si: ["the angles are given in degrees"], pasi: [`${sin(q("gr"))} = ${fr(sin(q("alf")), q("nn"))} = ${fr("0.5", "1.33")} ≈ 0.376`, `${q("gr")} ≈ 22°`], r: `${q("gr")} ≈ 22°` } },
     { id: "p4", nivel: 2, text: "A ray passes from air into a glass plate. The angle of incidence is 50° and the angle of refraction is 30°. Find the refractive index of the glass and the speed of light in it. (sin 50° ≈ 0.766)",
-      cer: [{ l: q("nn"), u: "", v: 1.53, tol: 0.02 }, { l: q("vm"), u: U(8, "m/s"), v: 1.96, tol: 0.02 }], indiciu: "n = sin α / sin γ, then v = c/n.",
+      cer: [{ l: q("nn"), u: "", v: 1.53, tol: 0.02 }, { l: q("vm"), u: U(8, "m/s"), v: 1.96, tol: 0.02 }], indiciu: "n = sin α / sin γ, then 𝓋 = c/n.",
       rez: { seDa: [`${q("alf")} = 50°`, `${q("gr")} = 30°`, `${q("c")} = ${C}`], si: ["the data are in SI units"], pasi: [`${q("nn")} = ${fr(sin(q("alf")), sin(q("gr")))} = ${fr("0.766", "0.5")} ≈ 1.53`, `${q("vm")} = ${fr(q("c"), q("nn"))} = ${fr(`3${p10(8)}&nbsp;m/s`, "1.53")} ≈ ${s("1.96", 8, "m/s")}`], r: `${q("nn")} ≈ 1.53; ${q("vm")} ≈ ${s("1.96", 8, "m/s")}` } },
     { id: "p5", nivel: 2, text: "Find the critical angle of total internal reflection for glass (n = 1.6) and for diamond (n = 2.42), for light passing into air.",
       cer: [{ l: `${q("a0")} (glass)`, u: "°", v: 38.7, tol: 0.02 }, { l: `${q("a0")} (diamond)`, u: "°", v: 24.4, tol: 0.02 }], indiciu: "sin α₀ = 1/n.",
@@ -535,7 +535,7 @@ T["1-8"] = {
     { id: "q5", tip: "af", text: "Monochromatic light is not split by a prism.", c: true, ex: "True: it has only one colour." },
     { id: "q6", tip: "unic", text: "Who first split white light with a prism and explained the phenomenon?", opt: ["Isaac Newton", "Heinrich Hertz", "James Maxwell", "Galileo Galilei"], c: 0, ex: "Newton, in 1666." },
     { id: "q7", tip: "mult", text: "Tick the phenomena in which dispersion of light is observed.", opt: ["rainbow", "the play of colours of a diamond", "an echo", "the shadow of a tree"], c: [0, 1], ex: "An echo is about sound, and a shadow is about the rectilinear propagation of light." },
-    { id: "q8", tip: "unic", text: "Which light travels fastest in glass?", opt: ["Red light", "Violet light", "Green light", "All at the same speed"], c: 0, ex: "Red light has the smallest refractive index, and v = c/n." },
+    { id: "q8", tip: "unic", text: "Which light travels fastest in glass?", opt: ["Red light", "Violet light", "Green light", "All at the same speed"], c: 0, ex: "Red light has the smallest refractive index, and 𝓋 = c/n." },
     { id: "q9", tip: "pot", text: "Match the light with how it behaves in a prism.", st: ["red light", "violet light", "white light"], dr: ["is split into a spectrum", "is deviated the least", "is deviated the most"], c: [1, 2, 0], ex: "The refractive index increases from red to violet." }
   ],
   probleme: [

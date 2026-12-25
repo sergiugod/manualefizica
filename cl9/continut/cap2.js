@@ -662,9 +662,10 @@ T["2-7"] = {
         { x: 22.3, y: 43.7, t: `Liniile câmpului ${q("B")}`, d: "Câmpul este orientat spre interiorul desenului (semnul ×). Liniile intră în palma mâinii stângi.", k: ["B"] },
         { x: 64.0, y: 79.4, t: `Palma mâinii stângi`, d: "Se așază astfel încât liniile câmpului să intre în palmă.", k: ["mana"] },
         { x: 88.5, y: 52.9, t: `Viteza ${q("v")}`, d: "Cele patru degete întinse arată sensul vitezei sarcinii pozitive. Pentru electron degetele se îndreaptă opus vitezei.", k: ["v"] },
-        { x: 55.1, y: 25.1, t: `Forța ${q("FL")}`, d: "Degetul mare, îndepărtat la 90°, arată sensul forței lorentziene.", k: ["F"] }
+        { x: 55.1, y: 25.1, t: `Forța ${q("FL")}`, d: "Degetul mare, îndepărtat la 90°, arată sensul forței lorentziene.", k: ["F"] },
+        { x: 94.9, y: 68.8, t: `Intensitatea curentului ${q("I")}`, d: "Sensul curentului coincide cu sensul mișcării sarcinilor pozitive. De aceea, pentru un conductor aflat în câmp, cele patru degete se așază în sensul curentului, iar degetul mare arată forța electromagnetică.", k: ["I"] }
       ] },
-    { t: "def", titlu: "Regula mâinii stângi", h: "<p>Palma mâinii stângi se așază astfel încât liniile câmpului magnetic să intre în ea, iar cele patru degete întinse să arate sensul mișcării <b>sarcinii pozitive</b>. Atunci degetul mare, îndepărtat la 90°, arată sensul forței lorentziene.</p><p>Pentru o sarcină <b>negativă</b> (electron), cele patru degete se îndreaptă <b>opus</b> vitezei.</p>" },
+    { t: "def", titlu: "Regula mâinii stângi", h: "<p>Palma mâinii stângi se așază astfel încât liniile câmpului magnetic să intre în ea, iar cele patru degete întinse să arate sensul mișcării <b>sarcinii pozitive</b>. Atunci degetul mare, îndepărtat la 90°, arată sensul forței lorentziene.</p><p>Pentru o sarcină <b>negativă</b> (electron), cele patru degete se îndreaptă <b>opus</b> vitezei.</p><p>Aceeași regulă se aplică unui <b>conductor parcurs de curent</b>: cele patru degete arată sensul curentului, iar degetul mare arată sensul forței electromagnetice.</p>" },
     { t: "fig", id: "foto-proton", foto: "img/t27-proton.webp", alt: "Polul rotund al unui electromagnet, văzut de sus, cu traiectoria în semicerc a unui proton", cap: "Un proton intră într-un câmp magnetic uniform, descrie un semicerc și iese din câmp. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
         { x: 68.8, y: 74.1, t: `Câmpul magnetic uniform`, d: "Este creat între polii unui electromagnet. Se vede numai polul de jos. Liniile câmpului intră în desen (semnul ×).", k: ["camp"] },

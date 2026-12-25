@@ -196,7 +196,7 @@ function incheiere(zona, st, rezHtml, extra) {
 const FOTO = {
   fond41: "img/t41-fond.webp",
   masa41: "img/t41-masa.webp", sferaS: "img/s-sfera-suport.webp", sferaM: "img/s-sfera-metal.webp", placaS: "img/s-placa-sticla.webp", tubS: "img/s-tub-stins.webp", tubA: "img/s-tub-aprins.webp",
-  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", rezistor: "img/s-rezistor.webp", multim: "img/s-multimetru.webp", comut: "img/s-comutator.webp", aparat: "img/s-aparat.webp", reostat: "img/t55-reostat-gol.webp", cursor: "img/s-cursor.webp", pamantS: "img/s-pamant.webp",
+  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", rezistor: "img/s-rezistor.webp", multim: "img/s-multimetru.webp", comut: "img/s-comutator.webp", aparat: "img/s-aparat.webp", reostat: "img/t55-reostat-gol.webp", cursor: "img/s-cursor.webp", spirala61: "img/t61-spirala.webp", spiralaR: "img/s-spirala.webp", vas61: "img/t61-vas.webp", magnetC: "img/s-magnet-cub.webp", pamantS: "img/s-pamant.webp",
   placaSus: "img/s-placa-sus.webp", placaJos: "img/s-placa-jos.webp"
 };
 const _foto = {};
@@ -2394,64 +2394,65 @@ function graf6(x, C, o) {
 
 /* ---------- 6.1 Rezistența conductorului metalic la încălzire ---------- */
 S.rezTemp = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: rezistența unui conductor metalic la încălzire");
+  const box = cutie(el, "Simulare: rezistența unui conductor metalic la încălzire");
   indemn(box, "Alege metalul și încălzește spirala. Rezistența crește liniar cu temperatura, curentul scade și becul luminează mai slab. Compară cu constantanul.");
-  const P = panza(box, 640, 260, "Un bec și o spirală metalică legate în serie la o sursă; spirala este încălzită de o flacără");
+  const P = panza(box, 640, 360, "Un bec și o spirală metalică legate în serie la o sursă; spirala este încălzită de o flacără");
   const r = afisaj(box, [["r", "R = R₀(1 + αt)"], ["i", "Intensitatea I"], ["k", "R/R₀"]]);
   const MAT = [["cupru", 4.3e-3], ["aluminiu", 3.9e-3], ["wolfram", 4.8e-3], ["oțel", 6e-3], ["constantan", 1e-5]];
-  const ctl = controale(box, `<label>Metalul <select data-k="m">${MAT.map(([n, a], i) => `<option value="${i}">${n} (α = ${sci(a)} K⁻¹)</option>`).join("")}</select></label>${rng("r0", "R₀, Ω", 5, 30, 1, 10)}${rng("t", "t, °C", 0, 800, 10, 0)}`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  const Ub = 12, Rb = 10;
-  let faza = 0;
+  const ctl = controale(box, `<label>Metalul <select data-k="m">${MAT.map(([n, a], i) => `<option value="${i}">${n} (α = ${sci(a)} K⁻¹)</option>`).join("")}</select></label>${rng("r0", "R₀, Ω", 5, 30, 1, 10)}${rng("t", "t, °C", 0, 600, 10, 200)}`);
+  const g = (k) => ctl.querySelector(`[data-k="${k}"]`), Ub = 12, Rb = 10, K = 640 / 1344;
+  let faza = 0, ts = 0;
   return bucla(P.c, (dt) => {
-    const [, a] = MAT[+g("m").value], R0 = +g("r0").value, t = +g("t").value, R = R0 * (1 + a * t), I = Ub / (Rb + R), I0 = Ub / (Rb + R0), x = P.x;
+    const [, a] = MAT[+g("m").value], R0 = +g("r0").value, t = +g("t").value, R = R0 * (1 + a * t), I = Ub / (Rb + R), x = P.x; ts += dt; faza += I * 50 * dt;
     ctl.querySelector('[data-v="r0"]').textContent = R0; ctl.querySelector('[data-v="t"]').textContent = t;
-    faza += I * 50 * dt;
-    x.clearRect(0, 0, 640, 260);
-    fire(x, [[40, 200], [40, 60], [120, 60]], C.ink, 2); fire(x, [[180, 60], [280, 60], [280, 200], [190, 200]], C.ink, 2); fire(x, [[166, 200], [40, 200]], C.ink, 2);
-    batC(x, 162, 200, C); text(x, "12 V", 168, 236, C.muted, "center", "700 12px Inter, sans-serif");
-    // becul: strălucirea crește cu puterea
-    const pw = Math.min(1, (I * I * Rb) / (I0 * I0 * Rb)), gl = x.createRadialGradient(150, 60, 3, 150, 60, 40);
-    gl.addColorStop(0, `rgba(255,230,140,${0.25 + 0.7 * pw})`); gl.addColorStop(1, "rgba(255,200,60,0)"); x.fillStyle = gl; x.beginPath(); x.arc(150, 60, 40, 0, PI2); x.fill();
-    disc(x, 150, 60, 16, `rgba(255,${200 + 40 * pw},${90 + 60 * pw},${0.35 + 0.6 * pw})`); x.strokeStyle = C.ink; x.lineWidth = 2; x.beginPath(); x.arc(150, 60, 16, 0, PI2); x.stroke();
-    // spirala, colorată după temperatură
-    const cul = t < 400 ? "#c0c7d4" : `rgb(255,${Math.max(60, 200 - (t - 400) / 3)},${Math.max(20, 120 - (t - 400) / 4)})`;
-    x.save(); x.strokeStyle = cul; x.lineWidth = 3; x.beginPath(); for (let k = 0; k <= 60; k++) { const yy = 90 + k * 1.5, xx = 280 + 12 * Math.sin(k * 0.8); k ? x.lineTo(xx, yy) : x.moveTo(xx, yy); } x.stroke(); x.restore();
-    if (t > 0) { const h = 10 + Math.min(30, t / 25); x.fillStyle = "rgba(255,160,40,.85)"; x.beginPath(); x.moveTo(266, 200); x.quadraticCurveTo(280, 200 - h * 2, 294, 200); x.fill(); }
-    text(x, "R", 306, 140, C.ink, "left", "italic 700 16px 'Times New Roman', serif");
-    curgere(x, [[40, 200], [40, 60], [134, 60]], faza, C.acc); curgere(x, [[166, 60], [280, 60], [280, 90]], faza, C.acc);
-    // graficul R(t)
-    const Rm = 30 * (1 + 6e-3 * 800);
-    graf6(x, C, { X: 360, Y: 230, W: 250, H: 190, xm: 800, ym: Rm, f: (u) => R0 * (1 + a * u), et: ["t, °C", "R, Ω"], pt: [t, R] });
-    r.r.textContent = fmt(R, 2) + OHM; r.i.textContent = fmt(I, 3) + " A"; r.k.textContent = fmt(R / R0, 3);
+    const bg = foto("spirala61"); if (bg) x.drawImage(bg, 0, 0, 640, 360); else { x.fillStyle = "#101a30"; x.fillRect(0, 0, 640, 360); }
+    // metalul începe să lumineze roșiatic abia pe la 500 °C
+    const ro = foto("spiralaR"), al = Math.max(0, Math.min(.85, (t - 460) / 165)); if (ro && al) { x.save(); x.globalAlpha = al; x.drawImage(ro, 230 * K, 240 * K, 884 * K, 92 * K); x.restore(); }
+    if (t > 0) { const h = 26 + t / 600 * 44 + 2 * Math.sin(ts * 13), fl = (w, hh, c1, c2) => { const q = x.createLinearGradient(0, 184, 0, 184 - hh); q.addColorStop(0, c1); q.addColorStop(1, c2); x.fillStyle = q; x.beginPath(); x.moveTo(320 - w, 184); x.bezierCurveTo(320 - w * 1.7, 184 - hh * .45, 320 - w * .3, 184 - hh * .75, 320, 184 - hh); x.bezierCurveTo(320 + w * .3, 184 - hh * .75, 320 + w * 1.7, 184 - hh * .45, 320 + w, 184); x.fill(); }; fl(9, h, "rgba(70,130,255,.9)", "rgba(120,170,255,.12)"); fl(5, h * .5, "rgba(190,230,255,.95)", "rgba(120,200,255,.35)"); }
+    const D = [[563, 112], [563, 36], [79, 36], [79, 112]]; fir52(x, D); curgere(x, D.slice().reverse(), -faza, "#ffd166", 26, 3);
+    x.save(); x.translate(160, 36); x.rotate(-Math.PI / 2); baterie46(x, 0, 0, ""); x.restore();
+    const et = (s, X, Y, c = "#fff", al2 = "center", z = 14) => textF(x, s, X, Y, c, al2, `800 ${z}px Inter, sans-serif`); et("12 V", 160, 76, "#ffd166");
+    const lum = Math.min(1, (I * I * Rb) / (.8 * .8 * Rb)), bx = 300, by = 36; { const q = x.createRadialGradient(bx, by, 4, bx, by, 62); q.addColorStop(0, `rgba(255,214,120,${.95 * lum})`); q.addColorStop(1, "rgba(255,190,80,0)"); x.fillStyle = q; x.fillRect(bx - 62, 0, 124, 100); }
+    cutieR(x, bx - 36, by - 11, 18, 22, 3, "#b9a26a", "#5c4d28"); x.fillStyle = `rgba(255,${225 + 25 * lum | 0},${150 + 90 * lum | 0},${.2 + .75 * lum})`; x.strokeStyle = "rgba(255,255,255,.8)"; x.lineWidth = 2; x.beginPath(); x.arc(bx + 4, by, 21, 0, PI2); x.fill(); x.stroke(); fire(x, [[bx - 18, by - 5], [bx + 2, by - 8], [bx + 8, by], [bx + 2, by + 8], [bx - 18, by + 5]], lum > .03 ? "#fff6d8" : "#8a6a3a", 2);
+    cutieR(x, 390, 14, 112, 44, 7, "#2b303b", "#626a79"); lcd52(x, 396, 20, 100, 32, fx(I, 2) + " A");
+    // graficul R(t) în dreapta, valorile în stânga
+    const X0 = 408, Y0 = 322, W = 190, H = 118, Rm = Math.max(R0 * 1.15, R0 * (1 + a * 600)) * 1.12, px = (u) => X0 + u / 600 * (W - 14), py = (v) => Y0 - v / Rm * H;
+    cutieR(x, 366, 176, 262, 174, 12, "rgba(6,16,44,.86)", "rgba(255,255,255,.22)");
+    linieF(x, X0, Y0, X0 + W, Y0, "#fff", 2); linieF(x, X0, Y0, X0, Y0 - H - 6, "#fff", 2); et("t, °C", X0 + W + 2, Y0 + 18, "#fff", "right", 12); et("R, Ω", X0 + 6, Y0 - H - 8, "#fff", "left", 12); et("0", X0 - 10, Y0 + 14, "#fff", "center", 12); et("300", px(300), Y0 + 18, "#d6e2f7", "center", 12);
+    linieF(x, px(0), py(R0), px(600), py(R0 * (1 + a * 600)), "#ff9a4d", 3); x.save(); x.setLineDash([5, 4]); linieF(x, px(t), py(R), px(t), Y0, "#ffd166", 1.5); linieF(x, px(t), py(R), X0, py(R), "#ffd166", 1.5); x.restore(); disc(x, px(t), py(R), 6, "#fff"); et(fmt(R0, 0), X0 - 6, py(R0) + 5, "#d6e2f7", "right", 12);
+    cutieR(x, 12, 266, 236, 82, 12, "rgba(6,16,44,.86)", "rgba(255,255,255,.22)"); et("t = " + t + " °C", 130, 296, "#ffd166", "center", 17); et("R = " + fmt(R, 1) + " Ω", 130, 328, "#ff9a4d", "center", 20);
+    r.r.textContent = fmt(R, 2) + " Ω"; r.i.textContent = fmt(I, 3) + " A"; r.k.textContent = fmt(R / R0, 3);
   });
 };
 
 /* ---------- 6.1* Supraconductibilitatea ---------- */
 S.supra = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: trecerea mercurului în starea supraconductoare");
-  indemn(box, "Răcește proba de mercur. La temperatura critică rezistența devine zero, iar câmpul magnetic este respins: magnetul plutește deasupra probei.");
-  const P = panza(box, 640, 250, "Graficul rezistenței mercurului în funcție de temperatură și un magnet deasupra unei probe răcite");
+  const box = cutie(el, "Simulare: trecerea în starea supraconductoare");
+  indemn(box, "Alege proba și răcește-o. La temperatura critică rezistența devine zero, iar câmpul magnetic este respins: magnetul plutește deasupra probei.");
+  const P = panza(box, 640, 360, "Graficul rezistenței în funcție de temperatură și un magnet deasupra unei probe răcite");
   const r = afisaj(box, [["t", "Temperatura T"], ["r", "Rezistența R"], ["s", "Starea"]]);
-  const ctl = controale(box, `${rng("t", "T, K", 1, 10, 0.05, 8)}`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`), TC = 4.15, Rn = (T) => 0.08 + 0.006 * T * T;
-  let h = 0, ts = 0;
+  const M = [{ n: "ceramică specială", tc: 98, a: 60, b: 150, st: 1, v: 130, pas: 30, R: (T) => .06 + .0016 * T }, { n: "mercur", tc: 4.15, a: 1, b: 10, st: .05, v: 8, pas: 2, R: (T) => .08 + .006 * T * T }];
+  const ctl = controale(box, `<label>Proba <select data-k="m">${M.map((m, i) => `<option value="${i}">${m.n}</option>`).join("")}</select></label>${rng("t", "T, K", 60, 150, 1, 130)}`), g = (k) => ctl.querySelector(`[data-k="${k}"]`), ST = g("t");
+  g("m").onchange = () => { const m = M[+g("m").value]; ST.min = m.a; ST.max = m.b; ST.step = m.st; ST.value = m.v; };
+  let h = 0, ts = 0; const K = 360 / 756, DX = 300 - 315 * K;
   return bucla(P.c, (dt) => {
-    const T = +g("t").value, sup = T < TC, R = sup ? 0 : Rn(T), x = P.x; ts += dt;
-    ctl.querySelector('[data-v="t"]').textContent = fmt(T, 2);
-    x.clearRect(0, 0, 640, 250);
-    graf6(x, C, { X: 50, Y: 220, W: 290, H: 170, xm: 10, ym: Rn(10), f: (u) => (u < TC ? 0 : Rn(u)), et: ["T, K", "R, Ω"], pt: [T, R] });
-    const tcx = 50 + TC / 10 * 290; linie(x, tcx, 220, tcx, 50, C.line, 1, true); text(x, "Tc = 4,15 K", tcx, 42, C.sky, "center", "700 12px Inter, sans-serif");
-    // proba și magnetul
-    h += ((sup ? 46 : 0) - h) * Math.min(1, dt * 3);
-    cutieR(x, 420, 170, 170, 30, 8, sup ? "rgba(90,209,239,.35)" : "rgba(255,255,255,.08)", C.ink);
-    text(x, TR("mercur"), 505, 190, C.ink, "center", "700 12px Inter, sans-serif");
-    const my = 152 - h + (sup ? Math.sin(ts * 2) * 2 : 0);
-    linie(x, 505, 20, 505, my - 16, sup ? "rgba(190,210,255,.25)" : C.ink, 1.5, sup);
-    cutieR(x, 480, my - 16, 25, 30, 3, "#ff8f80", null); cutieR(x, 505, my - 16, 25, 30, 3, "#5aa8ff", null);
-    text(x, "N", 492, my + 4, "#fff", "center", "800 12px Inter, sans-serif"); text(x, "S", 517, my + 4, "#fff", "center", "800 12px Inter, sans-serif");
-    if (sup) text(x, TR("magnetul levitează"), 505, 236, C.ok, "center", "700 12px Inter, sans-serif");
-    r.t.textContent = fmt(T, 2) + " K"; r.r.textContent = sup ? "0" : fmt(R, 3) + OHM; r.s.textContent = TR(sup ? "supraconductoare" : "normală");
+    const m = M[+g("m").value], T = +ST.value, sup = T < m.tc, R = sup ? 0 : m.R(T), x = P.x, z = m.tc < 10 ? 2 : 0; ts += dt; ctl.querySelector('[data-v="t"]').textContent = fmt(T, z);
+    h += ((sup ? 1 : 0) - h) * (1 - Math.exp(-dt * 4));
+    x.fillStyle = "#081226"; x.fillRect(0, 0, 640, 360); x.save(); x.beginPath(); x.rect(300, 0, 340, 360); x.clip();
+    const bg = foto("vas61"), mg = foto("magnetC"); if (bg) x.drawImage(bg, DX, 0, 640, 360); else cutieR(x, 380, 180, 180, 60, 8, "#222a36");
+    if (z) { const q = x.createLinearGradient(368, 0, 574, 0); q.addColorStop(0, "rgba(190,200,214,.55)"); q.addColorStop(.45, "rgba(240,244,250,.75)"); q.addColorStop(1, "rgba(150,160,176,.55)"); x.fillStyle = q; x.beginPath(); x.ellipse(DX + 672 * K, 403 * K, 214 * K, 46 * K, 0, 0, PI2); x.fill(); }
+    const jos = (1 - h) * 27 + (sup ? 1.6 * Math.sin(ts * 2) * h : 0); x.fillStyle = `rgba(0,0,0,${.55 - .25 * h})`; x.beginPath(); x.ellipse(DX + 672 * K, 405 * K - (1 - h) * 9, 54, 12, 0, 0, PI2); x.fill();
+    if (mg) x.drawImage(mg, DX + 555 * K, 142 * K + jos, 235 * K, 216 * K); else cutieR(x, 420, 75 + jos, 100, 90, 6, "#b9b2a6"); x.restore();
+    const et = (s, X, Y, c = "#fff", al = "center", q = 14) => textF(x, s, X, Y, c, al, `800 ${q}px Inter, sans-serif`), cx = DX + 672 * K;
+    et(sup ? "magnetul levitează" : "magnetul stă pe probă", cx, 40, sup ? "#7ee787" : "#ffd166", "center", 16); et(z ? "răcire cu heliu lichid" : "răcire cu azot lichid", cx, 346, "#fff", "center", 13);
+    // graficul
+    const X0 = 46, Y0 = 300, W = 224, H = 210, xm = z ? 10 : 150, Rm = m.R(xm) * 1.08, px = (u) => X0 + u / xm * W, py = (v) => Y0 - v / Rm * H;
+    linieF(x, X0, Y0, X0 + W + 12, Y0, "#fff", 2); linieF(x, X0, Y0, X0, Y0 - H - 14, "#fff", 2); et("T, K", X0 + W + 14, Y0 + 36, "#fff", "right", 13); et("R, Ω", X0 + 8, Y0 - H - 14, "#fff", "left", 13);
+    for (let u = 0; u <= xm; u += m.pas) { linieF(x, px(u), Y0 - 3, px(u), Y0 + 4, "#fff", 1.5); et(String(u), px(u), Y0 + 20, "#d6e2f7", "center", 12); }
+    x.save(); x.setLineDash([5, 4]); linieF(x, px(m.tc), Y0, px(m.tc), 66, "#7ee0f5", 1.5); x.restore(); et("Tc = " + fmt(m.tc, 2) + " K", px(m.tc), 56, "#7ee0f5", "center", 13);
+    linieF(x, px(0), Y0, px(m.tc), Y0, "#7ee0f5", 4); linieF(x, px(m.tc), Y0, px(m.tc), py(m.R(m.tc)), "#ff9a4d", 3); let u0 = m.tc; for (let i = 1; i <= 24; i++) { const u1 = m.tc + (xm - m.tc) * i / 24; linieF(x, px(u0), py(m.R(u0)), px(u1), py(m.R(u1)), "#ff9a4d", 3); u0 = u1; }
+    disc(x, px(T), py(R), 7, "#fff"); disc(x, px(T), py(R), 4, "#c7362b");
+    r.t.textContent = fmt(T, z) + " K"; r.r.textContent = sup ? "0" : fmt(R, 3) + " Ω"; r.s.textContent = TR(sup ? "supraconductoare" : "normală");
   });
 };
 

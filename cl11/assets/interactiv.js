@@ -852,35 +852,6 @@ const leg6 = (x1, y1, x2, y2, gol) => {
 };
 const axe6 = (p, x0, y0, x1, y1, ex, ey) => `<line class="st1" style="stroke-width:2" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" marker-end="url(#${p}k)"/><line class="st1" style="stroke-width:2" x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" marker-end="url(#${p}k)"/><text class="tx" x="${x1 - 6}" y="${y0 + 26}" text-anchor="end">${ex}</text><text class="tx" x="${x0 + 14}" y="${y1 + 8}">${ey}</text>`;
 
-/* 6.1 Experimentul Tolman–Stewart */
-F.tolman = () => {
-  let sp = ""; for (let x = 130; x <= 290; x += 16) sp += `<ellipse cx="${x}" cy="130" rx="9" ry="58" class="st1" style="stroke-width:2.5;stroke:#b9824f"/>`;
-  return `<svg viewBox="0 0 720 290" class="ilus" role="img" aria-label="Experimentul Tolman și Stewart: o bobină rotită rapid și oprită brusc; electronii își continuă mișcarea prin inerție și galvanometrul arată un curent scurt">${def("ts")}
-  <line class="st1" style="stroke-width:6" x1="40" y1="130" x2="420" y2="130"/>
-  <g data-k="rot"><path class="st5" style="fill:none" d="M78 82 A 22 48 0 1 1 78 178" marker-end="url(#tsr)"/><text class="tx it" x="50" y="70" text-anchor="middle">ω</text></g>
-  <g data-k="bob">${sp}<text class="tx sm" x="210" y="44" text-anchor="middle">bobina</text></g>
-  <g data-k="disc"><ellipse cx="350" cy="130" rx="8" ry="40" class="fl-w"/><ellipse cx="390" cy="130" rx="8" ry="40" class="fl-w"/><text class="tx sm" x="370" y="78" text-anchor="middle">discuri</text></g>
-  <g data-k="galv">${fir5("350,170 350,240 573,240")}${fir5("390,170 390,205 680,205 680,240 607,240")}${ap5(590, 240, "G")}<line class="st2" x1="340" y1="176" x2="360" y2="176"/><line class="st2" x1="380" y1="176" x2="400" y2="176"/></g>
-  <g data-k="in">${el5(180, 130)}${el5(240, 130)}${fv("ts", "b", 192, 152, 232, 152)}<text class="tx sm" x="210" y="216" text-anchor="middle">electronii continuă să se miște</text></g></svg>`;
-};
-
-/* 6.1 Rezistivitatea metalelor în funcție de temperatură */
-F.rhoT = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Rezistivitatea metalului crește liniar cu temperatura; rezistivitatea constantanului aproape nu se schimbă">${def("rt")}
-  ${axe6("rt", 80, 250, 660, 30, "t, °C", "ρ")}
-  <g data-k="graf"><line class="st5" x1="80" y1="190" x2="620" y2="70"/><text class="tx sm" x="560" y="66" text-anchor="end">metal pur</text></g>
-  <g data-k="rho0"><circle cx="80" cy="190" r="6" class="fl-k"/><text class="tx it" x="60" y="198" text-anchor="end">${si("ρ", "0", "")}</text></g>
-  <g data-k="pt"><line class="st2 dash" x1="400" y1="119" x2="400" y2="250"/><line class="st2 dash" x1="400" y1="119" x2="80" y2="119"/><circle cx="400" cy="119" r="6" class="fl-k"/><text class="tx it" x="400" y="276" text-anchor="middle">t</text><text class="tx it" x="62" y="126" text-anchor="end">ρ</text></g>
-  <g data-k="dr"><line class="st4" x1="420" y1="190" x2="420" y2="121"/><line class="st2 dash" x1="80" y1="190" x2="430" y2="190"/><text class="tx sm" x="432" y="160">Δρ = ρ₀αt</text></g>
-  <g data-k="const"><line class="st4" style="stroke-width:2" x1="80" y1="222" x2="620" y2="218"/><text class="tx sm" x="620" y="240" text-anchor="end">constantan</text></g></svg>`;
-
-/* 6.1 Supraconductibilitatea mercurului */
-F.supraR = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Rezistența mercurului scade lent la răcire, iar la temperatura critică de 4,15 K devine brusc zero">${def("sr")}
-  ${axe6("sr", 80, 240, 670, 30, "T, K", "R")}
-  ${[2, 4, 6, 8].map((t) => `<line class="st2" x1="${80 + t * 65}" y1="236" x2="${80 + t * 65}" y2="244"/><text class="tx sm" x="${80 + t * 65}" y="262" text-anchor="middle">${t}</text>`).join("")}
-  <g data-k="normal"><path class="st5" style="fill:none" d="M630 92 Q 470 120 350 152"/><text class="tx sm" x="560" y="86">starea normală</text></g>
-  <g data-k="tc"><line class="st5" x1="350" y1="152" x2="350" y2="238"/><text class="tx it" x="350" y="40" text-anchor="middle">${si("T", "C", "")}</text><line class="st2 dash" x1="350" y1="52" x2="350" y2="150"/></g>
-  <g data-k="supra"><line class="st4" style="stroke-width:6" x1="82" y1="238" x2="350" y2="238"/><text class="tx sm" x="210" y="222" text-anchor="middle">starea supraconductoare: R = 0</text></g></svg>`;
-
 /* 6.2 Rezistivitatea semiconductorului și a metalului în funcție de temperatură */
 F.rhoSemi = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Rezistivitatea semiconductorului scade la încălzire (curba 1), iar a metalului crește (curba 2)">${def("rs")}
   ${axe6("rs", 80, 240, 660, 30, "T", "ρ")}
@@ -1526,6 +1497,17 @@ F["foto-eroare"] = () => { let c = []; for (let i = 0; i <= 90; i++) { const q =
   return peste("fer6", `${DEF36}<g data-k="z"><rect x="${x(2 / 3)}" y="70" width="${1040 / 3}" height="580" fill="#7ee787" opacity=".16"/></g>${axe52("U", "")}${etI(236, 78, "ΔU/U")}<g data-k="c">${linF(c, "#ff9a4d", 8)}</g>${[[.2, "12,5 %"], [.5, "5 %"], [1, "2,5 %"]].map(([q, t]) => `${pct52(`M${x(q)} 650 V${y(q)} H140`)}<circle cx="${x(q)}" cy="${y(q)}" r="11" fill="#fff"/>${et(x(q) + 66, y(q) - 24, LB(t, t, t.replace(",", ".")))}`).join("")}${etI(x(1), 704, "U" + jos8("max"))}${et(620, 120, LB("clasa 2,5", "класс 2,5", "class 2.5"))}`); };
 F["foto-manometru"] = () => { const g = (v) => (145 + 269 * v / 4) * Math.PI / 180, u = g(2.2), p = (r, w = u) => `${(806 + r * Math.cos(w)).toFixed(1)} ${(412 + r * Math.sin(w)).toFixed(1)}`;
   return peste("fma6", `<g data-k="ac"><path d="M806 412 L ${p(80, g(2.3))} A 80 80 0 0 0 ${p(80, g(2.1))} Z" fill="#ff9a4d" opacity=".55"/><path d="M${p(-40)} L ${p(104)}" stroke="#16181d" stroke-width="7" stroke-linecap="round"/><circle cx="806" cy="412" r="13" fill="#6b655a" stroke="#2b2b2b" stroke-width="3"/></g>${[0, 1, 2, 3, 4].map((v) => `<text x="${(806 + 62 * Math.cos(g(v))).toFixed(0)}" y="${(412 + 62 * Math.sin(g(v)) + 6).toFixed(0)}" text-anchor="middle" style="font:800 19px Inter,sans-serif;fill:#1a1a1a">${v}</text>`).join("")}<text x="806" y="500" text-anchor="middle" style="font:800 20px Inter,sans-serif;fill:#1a1a1a">${LB("bar", "бар", "bar")}</text><g data-k="cl"><text x="806" y="524" text-anchor="middle" style="font:800 16px Inter,sans-serif;fill:#1a1a1a">${LB("2,5", "2,5", "2.5")}</text></g>${et(470, 660, LB("(2,2 ± 0,1) bar", "(2,2 ± 0,1) бар", "(2.2 ± 0.1) bar"))}`); };
+/* ===== Tema 6.1 ===== */
+const elc61 = (x, y, r = 17) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#2f6fd6" stroke="#fff" stroke-width="2.5"/><path d="M${x - r * .5} ${y} h ${r}" stroke="#fff" stroke-width="4"/>`;
+F["foto-riecke"] = () => peste("fri1", `${DEF36}<g data-k="cu">${et(672, 250, "Cu")}${et(672, 536, "Cu")}</g><g data-k="al">${et(672, 392, "Al")}</g><g data-k="i">${sgL(440, 250, 440, 500, "#ff9a4d", 9)}${etI(396, 390, "I")}</g><g data-k="e">${[250, 340, 430].map((y) => elc61(840, y) + sgL(840, y - 22, 840, y - 62, "#7ee0f5", 5)).join("")}</g>`);
+F["foto-tolman"] = () => { const c = (d) => `<path d="${d}" fill="none" stroke="rgba(5,8,16,.65)" stroke-width="13"/><path d="${d}" fill="none" stroke="#7ee0f5" stroke-width="7"/>`;
+  return peste("fto1", `${DEF36}<g data-k="galv">${c("M163 574 V 706 H 1181 V 574")}${ap53(672, 706, "G")}</g><g data-k="disc"><ellipse class="inel" cx="417" cy="332" rx="38" ry="182"/><ellipse class="inel" cx="926" cy="332" rx="38" ry="182"/></g><g data-k="bob"><rect class="inel" x="488" y="164" width="368" height="336" rx="12"/></g><g data-k="rot">${sgL(210, 236, 210, 420, "#7ee787", 9)}${etI(166, 260, "ω")}</g><g data-k="in">${[600, 740].map((x) => elc61(x, 262, 20) + sgL(x, 290, x, 390, "#7ee0f5", 8)).join("")}</g>`); };
+F["foto-rho-t"] = () => peste("frt1", `${DEF36}${axe52("t, °C", "ρ")}<g data-k="graf">${linF([[140, 480], [1150, 180]], "#ff9a4d", 8)}${et(1000, 150, LB("metal pur", "чистый металл", "pure metal"))}</g><g data-k="rho0"><circle cx="140" cy="480" r="12" fill="#fff"/>${etI(92, 490, "ρ" + jos8("0"))}</g><g data-k="pt">${pct52("M780 650 V290 H140")}<circle cx="780" cy="290" r="12" fill="#fff"/>${etI(780, 704, "t")}${etI(96, 300, "ρ")}</g><g data-k="dr">${pct52("M140 480 H 860", "rgba(255,255,255,.7)")}${sgL(830, 476, 830, 296, "#7ee787", 6)}${etI(950, 400, "Δρ = ρ" + jos8("0") + `<tspan dy="-8">αt</tspan>`)}</g><g data-k="const">${linF([[140, 590], [1150, 586]], "#7ee0f5", 6)}${et(1040, 564, LB("constantan", "константан", "constantan"))}</g>`);
+F["foto-filament"] = () => peste("ffi1", `${DEF36}<g data-k="f">${et(1090, 290, LB("2400 °C", "2400 °C", "2400 °C"))}${etI(1090, 350, "R ≈ 13R" + jos8("0"))}</g>`);
+F["foto-platina"] = () => peste("fpt1", `${DEF36}${et(1010, 620, LB("0 °C: 100 Ω", "0 °C: 100 Ом", "0 °C: 100 Ω"))}${et(1010, 680, LB("100 °C: 139 Ω", "100 °C: 139 Ом", "100 °C: 139 Ω"))}`);
+F["foto-supra-r"] = () => { const x = (T) => 140 + T * 128, y = (T) => 650 - 4.9 * (12 + 1.05 * T * T), p = []; for (let i = 0; i <= 40; i++) { const T = 4.15 + i * 3.85 / 40; p.push([x(T), y(T)]); }
+  return peste("fsr1", `${DEF36}${axe52("T, K", "R")}${[2, 4, 6, 8].map((T) => `<path d="M${x(T)} 640 v 20" stroke="#fff" stroke-width="4"/>${et(x(T), 700, T)}`).join("")}<g data-k="normal">${linF(p, "#ff9a4d", 8)}${et(850, 300, LB("starea normală", "нормальное состояние", "normal state"))}</g><g data-k="tc">${linF([[x(4.15), y(4.15)], [x(4.15), 646]], "#ff9a4d", 8)}${pct52(`M${x(4.15)} 130 V${y(4.15)}`)}${etI(x(4.15), 100, "T" + jos8("C") + `<tspan dy="-8"> = ${LB("4,15 K", "4,15 К", "4.15 K")}</tspan>`)}</g><g data-k="supra">${linF([[144, 646], [x(4.15), 646]], "#7ee0f5", 12)}${et(400, 610, LB("supraconductor: R = 0", "сверхпроводник: R = 0", "superconductor: R = 0"))}</g>`); };
+F["foto-magnet"] = () => peste("fmg1", `${DEF36}<g data-k="f">${sgL(520, 250, 520, 130, "#7ee787", 9)}${etI(476, 190, "F")}${sgL(824, 250, 824, 370, "#ff9a4d", 9)}${etI(868, 330, "G")}</g>`);
 /* ---------- Caseta „Unități de măsură în SI” ----------
    Se construiește singură din mărimile fiecărei teme (blocul „marimi”) și apare după ultima formulă.
    eq: cum se exprimă unitatea; tr: transformări utile; f: unitate fundamentală a SI; k: clasa de la care se arată eq. */

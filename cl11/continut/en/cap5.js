@@ -582,19 +582,58 @@ T["5-6"] = {
   intro: "On the scale of a laboratory ammeter you see, besides the numbers, a few small signs and a number, for example 2.5. They tell you how the instrument works, how it must be placed and how far you can rely on its reading. You find out what the accuracy class means and how to choose the range so that the error is as small as possible.",
   invata: [
     { t: "p", h: `Establishing the link between the measured quantity and the instrument's reading is called <b>calibration</b>. In analogue instruments the measured quantity produces a torque that turns the pointer, and a spiral spring balances it. The deflection angle depends on the value of the quantity, and this value is read on the scale.` },
+    { t: "fig", id: "foto-etalon", foto: "img/t56-etalon.webp", alt: "An electronic balance with glass walls and a box of brass weights", cap: "A precision balance is checked with standard weights (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 67.0, y: 82.0, t: "The standard weights", d: "Their mass is known very exactly. A 200&nbsp;g weight is placed on the balance and the device should show 200&nbsp;g.", k: ["g"] },
+        { x: 40.2, y: 80.7, t: "The balance", d: "If the reading differs, the device is adjusted. The glass walls protect it from draughts.", k: ["e"] },
+        { x: 72.2, y: 72.1, t: "The tweezers", d: "The weights are not touched by hand: finger marks change their mass.", k: ["p"] }
+      ] },
     { t: "def", titlu: "Sensitivity and scale division value", h: `<p>The <b>sensitivity</b> ${q("sens")} is the ratio of the increase in the pointer's deflection Δα (in divisions) to the increase in the measured quantity ΔX: ${q("sens")} = Δα/ΔX.</p><p>The <b>value of one division</b> ${q("cdiv")} = 1/${q("sens")} shows what value of the quantity corresponds to one division.</p>` },
     { t: "def", titlu: "Classification of electrical measuring instruments", h: `<p>by the <b>quantity measured</b>: ammeters, voltmeters, ohmmeters, wattmeters; by the <b>kind of current</b>: direct (⎓), alternating (~) or both; by the <b>operating principle</b>: magnetoelectric, electromagnetic, electrodynamic, thermal; by the <b>accuracy class</b>: 0.1; 0.2; 0.5; 1.0; 1.5; 2.5; 4.0.</p><p>The scale also shows the working position of the instrument (vertical, horizontal, inclined) and the insulation test voltage.</p>` },
+    { t: "fig", id: "foto-scala", foto: "img/t56-scala.webp", alt: "An old voltmeter with the needle in the middle of the scale", cap: "The signs on the scale of a voltmeter (illustrative image, the signs are drawn). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 64.4, y: 60.2, t: "The accuracy class", d: "1.5 means that the absolute error is 1.5&nbsp;% of 40&nbsp;V, that is 0.6&nbsp;V, wherever the needle is.", k: ["cl"] },
+        { x: 43.5, y: 43.7, t: "The reading", d: "The needle shows 20&nbsp;V. The result: U = (20.0 ± 0.6)&nbsp;V.", k: ["ac"] },
+        { x: 38.4, y: 58.2, t: "The signs", d: "From the left: direct current; the instrument is used with its scale vertical; the magnetoelectric principle (a horseshoe magnet).", k: ["s"] },
+        { x: 48.9, y: 74.5, t: "The adjusting screw", d: "It sets the needle to zero before measuring.", k: ["b"] }
+      ] },
     { t: "def", titlu: "Errors of measuring instruments", h: `<p>The <b>absolute error</b> is the modulus of the difference between the reading ${sb("X", "")} and the true value ${sb("X", "0")}: ${q("DX")} = |X − X₀|.</p><p>The ratio of the absolute error to the full scale ${q("Xm")} (the maximum value of the range), expressed as a percentage, is the <b>accuracy class</b> ${q("epsK")}. It is written on the instrument's scale.</p>` },
+    { t: "fig", id: "foto-tinte", foto: "img/t56-tinte.webp", alt: "Two targets: on the first the arrows are grouped in the centre, on the second they are scattered", cap: "A comparison: a precise instrument and a less precise one (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 31.2, y: 58.2, t: "An instrument of a good class", d: "The results are close to one another and to the true value, like the arrows in the centre.", k: ["b"] },
+        { x: 67.0, y: 43.7, t: "An instrument of a poor class", d: "The results can be far off. The average of several measurements helps, but only if the instrument does not always err in the same direction.", k: ["d"] }
+      ] },
     { t: "fbox", titlu: "absolute error of the instrument", f: `${q("DX")} = ${q("epsK")} · ${q("Xm")}`, q: ["DX", "epsK", "Xm"], forme: { epsK: `${q("epsK")} = ${fr(q("DX"), q("Xm"))}` }, nota: "The absolute error does not depend on the position of the pointer. The relative error of the reading, ΔX/X, is smaller the more the pointer deflects: choose the range at which the pointer comes as close as possible to the end of the scale." },
+    { t: "fig", id: "foto-eroare", foto: "img/t41-fond.webp", alt: "A graph: the relative error falls as the measured voltage approaches the end of the scale", cap: "The relative error of the reading for a class 2.5 instrument. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 22.3, y: 56.9, t: "The start of the scale", d: "The absolute error is the same, but the measured value is small. At one fifth of the scale the relative error is 12.5&nbsp;%.", k: ["c"] },
+        { x: 75.1, y: 39.7, t: "The last third", d: "Here the relative error is smallest, below 4&nbsp;%. Choose the range so that the needle reaches this zone.", k: ["z"] }
+      ] },
     { t: "sim", nume: "clasaPrecizie" },
     { t: "stop", q: "A class 2 voltmeter has the ranges 3&nbsp;V and 45&nbsp;V. You measure a voltage of about 2.4&nbsp;V. What is the absolute error of the measurement on the 45&nbsp;V range?",
       opt: ["0.06&nbsp;V", "0.9&nbsp;V", "0.048&nbsp;V", "2&nbsp;V"], c: 1,
       ex: "ΔU = 0.02 × 45&nbsp;V = 0.9&nbsp;V, that is, more than a third of the measured value. On the 3&nbsp;V range the error would be only 0.02 × 3 = 0.06&nbsp;V.",
       indiciu: "Multiply the accuracy class (as a decimal fraction) by the full scale of the range." },
     { t: "p", h: `If the accuracy class is not shown on the scale, the absolute error of the reading is taken as <b>half the value of the smallest division</b>. For example, a 100&nbsp;mA milliammeter with 50 divisions has a division of 2&nbsp;mA, so the reading error is 1&nbsp;mA.` },
-    { t: "exemplu", enunt: "A class 1.5 voltmeter has a 10&nbsp;V range and shows 6.0&nbsp;V. Find the absolute error and the relative error of this measurement.",
+    { t: "exemplu", titlu: "Solved problem: the error of a voltmeter", enunt: "A class 1.5 voltmeter has a 10&nbsp;V range and shows 6.0&nbsp;V. Find the absolute error and the relative error of this measurement.",
       seDa: [`${q("epsK")} = 1.5&nbsp;%`, `${q("Xm")} = 10&nbsp;V`, "U = 6.0&nbsp;V"], si: [`${q("epsK")} = 0.015`],
       pasi: [`ΔU = ${q("epsK")}${q("Xm")} = 0.015 × 10&nbsp;V = 0.15&nbsp;V`, `Relative error of the reading: ${fr("ΔU", "U")} = ${fr("0.15", "6.0")} = 0.025 = 2.5&nbsp;%`], r: "U = (6.00 ± 0.15)&nbsp;V; relative error 2.5&nbsp;%" },
+    { t: "fig", id: "foto-manometru", foto: "img/t56-manometru.webp", alt: "A hand holding a round pressure gauge connected to the valve of a wheel", cap: "Checking the pressure in a tyre (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 67.3, y: 33.1, t: "The needle", d: "It shows 2.2&nbsp;bar. The orange zone is the interval in which the pressure lies.", k: ["ac"] },
+        { x: 52.1, y: 74.1, t: "The class", d: "Class 2.5 with a 4&nbsp;bar scale: the error is 0.025 × 4 = 0.1&nbsp;bar.", k: ["cl"] },
+        { x: 33.5, y: 27.1, t: "The wheel valve", d: "The pressure is measured with a cold tyre. After a drive the air is warmer and the pressure rises.", k: ["v"] }
+      ] },
+    { t: "p", uz: 1, h: `<b>From everyday life: where instruments of different classes are used</b> <table class="tab"><tr><th>Class</th><th>Where it is used</th><th>Error on the 100&nbsp;V range</th></tr><tr><td>0.1 and 0.2</td><td>reference instruments used to check others</td><td>0.1–0.2&nbsp;V</td></tr><tr><td>0.5 and 1.0</td><td>laboratory measurements</td><td>0.5–1&nbsp;V</td></tr><tr><td>1.5 and 2.5</td><td>school instruments, electrical panels, pressure gauges</td><td>1.5–2.5&nbsp;V</td></tr><tr><td>4.0</td><td>simple indicators</td><td>4&nbsp;V</td></tr></table>` },
+    { t: "exemplu", titlu: "Solved problem: tyre pressure", enunt: `A class 2.5 pressure gauge has a scale from 0 to 4&nbsp;bar and shows 2.2&nbsp;bar. Between what limits is the pressure? Is it suitable if the car says 2.3&nbsp;bar? (1&nbsp;bar = 10<sup>5</sup>&nbsp;Pa)`,
+      seDa: [`class 2.5&nbsp;%`, `<i>p</i><sub>m</sub> = 4&nbsp;bar`, `<i>p</i> = 2.2&nbsp;bar`], si: [`${q("epsK")} = 0.025`, `<i>p</i><sub>m</sub> = 4·10<sup>5</sup>&nbsp;Pa`, `<i>p</i> = 2.2·10<sup>5</sup>&nbsp;Pa`],
+      pasi: [`Δ<i>p</i> = ${q("epsK")}<i>p</i><sub>m</sub> = 0.025 × 4·10<sup>5</sup>&nbsp;Pa = 10<sup>4</sup>&nbsp;Pa`, `The pressure is between 2.1·10<sup>5</sup>&nbsp;Pa and 2.3·10<sup>5</sup>&nbsp;Pa.`, `The recommended value is at the edge of the interval. The difference is no larger than the error of the gauge, so we cannot say for sure that the pressure is too low.`], r: `<i>p</i> = (2.2 ± 0.1)&nbsp;bar` },
+    { t: "exemplu", titlu: "Solved problem: which ammeter to choose", enunt: `We need to measure a current of about 0.8&nbsp;A. We have a class 0.5 ammeter with a 10&nbsp;A range and a class 1.5 one with a 1&nbsp;A range. Which gives the more accurate result?`,
+      seDa: [`class 0.5; 10&nbsp;A`, `class 1.5; 1&nbsp;A`, `<i>I</i> = 0.8&nbsp;A`], si: [`<i>ε</i><sub>1</sub> = 0.005; <i>ε</i><sub>2</sub> = 0.015`],
+      pasi: [`Δ<i>I</i><sub>1</sub> = 0.005 × 10&nbsp;A = 0.05&nbsp;A; ${fr(`Δ<i>I</i><sub>1</sub>`, `<i>I</i>`)} ≈ 6.3&nbsp;%`, `Δ<i>I</i><sub>2</sub> = 0.015 × 1&nbsp;A = 0.015&nbsp;A; ${fr(`Δ<i>I</i><sub>2</sub>`, `<i>I</i>`)} ≈ 1.9&nbsp;%`, `Here the right range matters more than the better class.`], r: `the second ammeter, with an error of 1.9&nbsp;%` },
+    { t: "exemplu", titlu: "Solved problem: the error of a power", enunt: `A class 1.5 voltmeter with a 15&nbsp;V range shows 12&nbsp;V, and a class 2.5 ammeter with a 1&nbsp;A range shows 0.8&nbsp;A. What is the power of the bulb and with what error was it found? (When multiplying, relative errors add up.)`,
+      seDa: [`<i>U</i> = 12&nbsp;V; <i>U</i><sub>m</sub> = 15&nbsp;V`, `<i>I</i> = 0.8&nbsp;A; <i>I</i><sub>m</sub> = 1&nbsp;A`], si: [`<i>ε</i><sub>U</sub> = 0.015; <i>ε</i><sub>I</sub> = 0.025`],
+      pasi: [`<i>P</i> = <i>U</i><i>I</i> = 12 × 0.8&nbsp;W = 9.6&nbsp;W`, `Δ<i>U</i> = 0.015 × 15&nbsp;V = 0.225&nbsp;V; ${fr(`Δ<i>U</i>`, `<i>U</i>`)} ≈ 0.019`, `Δ<i>I</i> = 0.025 × 1&nbsp;A = 0.025&nbsp;A; ${fr(`Δ<i>I</i>`, `<i>I</i>`)} ≈ 0.031`, `${fr(`Δ<i>P</i>`, `<i>P</i>`)} = 0.019 + 0.031 = 0.05; Δ<i>P</i> = 0.05 × 9.6&nbsp;W ≈ 0.5&nbsp;W`], r: `<i>P</i> = (9.6 ± 0.5)&nbsp;W` },
     { t: "ret", titlu: "Remember", h: `<p>${q("sens")} = Δα/ΔX; ${q("cdiv")} = 1/${q("sens")}. Accuracy class: ${q("epsK")} = ${q("DX")}/${q("Xm")}, so ${q("DX")} = ${q("epsK")}${q("Xm")}.</p><p>Choose the range at which the pointer deflects as much as possible. With no class shown, the error is half the smallest division.</p>` },
     { t: "marimi", lista: ["sens", "cdiv", "DX", "Xm", "epsK"] },
     { t: "concepte", lista: ["calibration", "sensitivity of the instrument", "value of one division", "accuracy class", "absolute error", "full scale"] }

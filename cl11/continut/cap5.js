@@ -582,19 +582,58 @@ T["5-6"] = {
   intro: "Pe scala unui ampermetru de laborator vezi, pe lângă cifre, câteva semne mici și un număr, de exemplu 2,5. Ele spun cum funcționează aparatul, cum trebuie așezat și cât de mult te poți baza pe indicația lui. Afli ce înseamnă clasa de precizie și cum alegi domeniul ca eroarea să fie cât mai mică.",
   invata: [
     { t: "p", h: `Stabilirea legăturii dintre mărimea măsurată și indicația aparatului se numește <b>etalonare</b>. În aparatele analogice mărimea măsurată produce un cuplu de forțe care rotește acul, iar un resort spiral îl echilibrează. Unghiul de deviație depinde de valoarea mărimii, iar pe scală se citește această valoare.` },
+    { t: "fig", id: "foto-etalon", foto: "img/t56-etalon.webp", alt: "O balanță electronică cu geamuri și o cutie cu greutăți din alamă", cap: "O balanță de precizie se verifică cu greutăți etalon (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 67.0, y: 82.0, t: "Greutățile etalon", d: "Masa lor este cunoscută foarte exact. Pe balanță se așază o greutate de 200&nbsp;g, iar aparatul trebuie să arate 200&nbsp;g.", k: ["g"] },
+        { x: 40.2, y: 80.7, t: "Balanța", d: "Dacă indicația diferă, aparatul se reglează. Geamurile o apără de curenții de aer.", k: ["e"] },
+        { x: 72.2, y: 72.1, t: "Penseta", d: "Greutățile nu se ating cu mâna: urmele de pe degete le schimbă masa.", k: ["p"] }
+      ] },
     { t: "def", titlu: "Sensibilitatea și valoarea diviziunii", h: `<p><b>Sensibilitatea</b> ${q("sens")} este raportul dintre creșterea deviației acului Δα (în diviziuni) și creșterea mărimii măsurate ΔX: ${q("sens")} = Δα/ΔX.</p><p><b>Valoarea unei diviziuni</b> ${q("cdiv")} = 1/${q("sens")} arată ce valoare a mărimii revine unei diviziuni.</p>` },
     { t: "def", titlu: "Clasificarea aparatelor electrice de măsurat", h: `<p>după <b>mărimea măsurată</b>: ampermetre, voltmetre, ohmmetre, wattmetre; după <b>natura curentului</b>: de curent continuu (⎓), alternativ (~) sau pentru ambele; după <b>principiul de funcționare</b>: magnetoelectrice, electromagnetice, electrodinamice, termice; după <b>clasa de precizie</b>: 0,1; 0,2; 0,5; 1,0; 1,5; 2,5; 4,0.</p><p>Pe scală se mai indică poziția de lucru a aparatului (verticală, orizontală, înclinată) și tensiunea de încercare a izolației.</p>` },
+    { t: "fig", id: "foto-scala", foto: "img/t56-scala.webp", alt: "Un voltmetru vechi cu acul la mijlocul scalei", cap: "Semnele de pe scala unui voltmetru (imagine ilustrativă, semnele sunt desenate). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 64.4, y: 60.2, t: "Clasa de precizie", d: "1,5 înseamnă că eroarea absolută este 1,5&nbsp;% din 40&nbsp;V, adică 0,6&nbsp;V, oriunde s-ar afla acul.", k: ["cl"] },
+        { x: 43.5, y: 43.7, t: "Indicația", d: "Acul arată 20&nbsp;V. Rezultatul: U = (20,0 ± 0,6)&nbsp;V.", k: ["ac"] },
+        { x: 38.4, y: 58.2, t: "Semnele", d: "De la stânga: curent continuu; aparatul se folosește cu scala verticală; principiul magnetoelectric (magnetul în formă de potcoavă).", k: ["s"] },
+        { x: 48.9, y: 74.5, t: "Șurubul de reglare", d: "Cu el se aduce acul la zero înainte de măsurare.", k: ["b"] }
+      ] },
     { t: "def", titlu: "Erorile aparatelor de măsurat", h: `<p><b>Eroarea absolută</b> este modulul diferenței dintre valoarea citită ${sb("X", "")} și valoarea adevărată ${sb("X", "0")}: ${q("DX")} = |X − X₀|.</p><p>Raportul dintre eroarea absolută și calibrul scalei ${q("Xm")} (valoarea maximă a domeniului), exprimat în procente, este <b>clasa de precizie</b> ${q("epsK")}. Ea se scrie pe scala aparatului.</p>` },
+    { t: "fig", id: "foto-tinte", foto: "img/t56-tinte.webp", alt: "Două ținte: pe prima săgețile sunt grupate în centru, pe a doua sunt împrăștiate", cap: "Comparație: aparatul precis și aparatul mai puțin precis (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 31.2, y: 58.2, t: "Aparatul de clasă bună", d: "Rezultatele sunt aproape unele de altele și de valoarea adevărată, ca săgețile din centru.", k: ["b"] },
+        { x: 67.0, y: 43.7, t: "Aparatul de clasă slabă", d: "Rezultatele se pot abate mult. Media mai multor măsurări ajută, dar numai dacă aparatul nu greșește mereu în aceeași parte.", k: ["d"] }
+      ] },
     { t: "fbox", titlu: "erorii absolute a aparatului", f: `${q("DX")} = ${q("epsK")} · ${q("Xm")}`, q: ["DX", "epsK", "Xm"], forme: { epsK: `${q("epsK")} = ${fr(q("DX"), q("Xm"))}` }, nota: "Eroarea absolută nu depinde de poziția acului. Eroarea relativă a citirii, ΔX/X, este cu atât mai mică cu cât acul deviază mai mult: alege domeniul la care acul ajunge cât mai aproape de capătul scalei." },
+    { t: "fig", id: "foto-eroare", foto: "img/t41-fond.webp", alt: "Un grafic: eroarea relativă scade când tensiunea măsurată se apropie de capătul scalei", cap: "Eroarea relativă a citirii pentru un aparat de clasa 2,5. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 22.3, y: 56.9, t: "Începutul scalei", d: "Eroarea absolută este aceeași, dar valoarea măsurată este mică. La o cincime din scală eroarea relativă este de 12,5&nbsp;%.", k: ["c"] },
+        { x: 75.1, y: 39.7, t: "Ultima treime", d: "Aici eroarea relativă este cea mai mică, sub 4&nbsp;%. Alege domeniul astfel încât acul să ajungă în această zonă.", k: ["z"] }
+      ] },
     { t: "sim", nume: "clasaPrecizie" },
     { t: "stop", q: "Un voltmetru de clasa 2 are domeniile 3&nbsp;V și 45&nbsp;V. Măsori o tensiune de aproximativ 2,4&nbsp;V. Ce eroare absolută are măsurarea pe domeniul de 45&nbsp;V?",
       opt: ["0,06&nbsp;V", "0,9&nbsp;V", "0,048&nbsp;V", "2&nbsp;V"], c: 1,
       ex: "ΔU = 0,02 × 45&nbsp;V = 0,9&nbsp;V, adică mai mult de o treime din valoarea măsurată. Pe domeniul de 3&nbsp;V eroarea ar fi doar 0,02 × 3 = 0,06&nbsp;V.",
       indiciu: "Înmulțește clasa de precizie (în fracție zecimală) cu calibrul domeniului." },
     { t: "p", h: `Dacă pe scală nu este indicată clasa de precizie, eroarea absolută a citirii se ia egală cu <b>jumătate din valoarea celei mai mici diviziuni</b>. De exemplu, un miliampermetru de 100&nbsp;mA cu 50 de diviziuni are diviziunea de 2&nbsp;mA, deci eroarea citirii este 1&nbsp;mA.` },
-    { t: "exemplu", enunt: "Un voltmetru de clasa 1,5 are domeniul de 10&nbsp;V și arată 6,0&nbsp;V. Determină eroarea absolută și eroarea relativă a acestei măsurări.",
+    { t: "exemplu", titlu: "Problemă rezolvată: eroarea unui voltmetru", enunt: "Un voltmetru de clasa 1,5 are domeniul de 10&nbsp;V și arată 6,0&nbsp;V. Determină eroarea absolută și eroarea relativă a acestei măsurări.",
       seDa: [`${q("epsK")} = 1,5&nbsp;%`, `${q("Xm")} = 10&nbsp;V`, "U = 6,0&nbsp;V"], si: [`${q("epsK")} = 0,015`],
       pasi: [`ΔU = ${q("epsK")}${q("Xm")} = 0,015 × 10&nbsp;V = 0,15&nbsp;V`, `Eroarea relativă a citirii: ${fr("ΔU", "U")} = ${fr("0,15", "6,0")} = 0,025 = 2,5&nbsp;%`], r: "U = (6,00 ± 0,15)&nbsp;V; eroarea relativă 2,5&nbsp;%" },
+    { t: "fig", id: "foto-manometru", foto: "img/t56-manometru.webp", alt: "O mână ține un manometru rotund legat la valva unei roți", cap: "Verificăm presiunea dintr-o anvelopă (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 67.3, y: 33.1, t: "Acul", d: "Arată 2,2&nbsp;bar. Zona portocalie este intervalul în care se află presiunea.", k: ["ac"] },
+        { x: 52.1, y: 74.1, t: "Clasa", d: "Clasa 2,5 la o scală de 4&nbsp;bar: eroarea este 0,025 × 4 = 0,1&nbsp;bar.", k: ["cl"] },
+        { x: 33.5, y: 27.1, t: "Valva roții", d: "Presiunea se măsoară cu anvelopa rece. După drum aerul este mai cald, iar presiunea crește.", k: ["v"] }
+      ] },
+    { t: "p", uz: 1, h: `<b>Din viața de zi cu zi: unde se folosesc aparatele de diferite clase</b> <table class="tab"><tr><th>Clasa</th><th>Unde se folosește</th><th>Eroarea pe domeniul de 100&nbsp;V</th></tr><tr><td>0,1 și 0,2</td><td>aparate etalon, cu care se verifică alte aparate</td><td>0,1–0,2&nbsp;V</td></tr><tr><td>0,5 și 1,0</td><td>măsurări de laborator</td><td>0,5–1&nbsp;V</td></tr><tr><td>1,5 și 2,5</td><td>aparate școlare, tablouri electrice, manometre</td><td>1,5–2,5&nbsp;V</td></tr><tr><td>4,0</td><td>indicatoare simple</td><td>4&nbsp;V</td></tr></table>` },
+    { t: "exemplu", titlu: "Problemă rezolvată: presiunea din anvelopă", enunt: `Un manometru de clasa 2,5 are scala de la 0 la 4&nbsp;bar și arată 2,2&nbsp;bar. Între ce limite se află presiunea? Este ea potrivită, dacă pe automobil scrie 2,3&nbsp;bar? (1&nbsp;bar = 10<sup>5</sup>&nbsp;Pa)`,
+      seDa: [`clasa 2,5&nbsp;%`, `<i>p</i><sub>m</sub> = 4&nbsp;bar`, `<i>p</i> = 2,2&nbsp;bar`], si: [`${q("epsK")} = 0,025`, `<i>p</i><sub>m</sub> = 4·10<sup>5</sup>&nbsp;Pa`, `<i>p</i> = 2,2·10<sup>5</sup>&nbsp;Pa`],
+      pasi: [`Δ<i>p</i> = ${q("epsK")}<i>p</i><sub>m</sub> = 0,025 × 4·10<sup>5</sup>&nbsp;Pa = 10<sup>4</sup>&nbsp;Pa`, `Presiunea se află între 2,1·10<sup>5</sup>&nbsp;Pa și 2,3·10<sup>5</sup>&nbsp;Pa.`, `Valoarea recomandată se află la limita intervalului. Diferența este mai mică sau egală cu eroarea aparatului, deci nu putem spune sigur că presiunea este prea mică.`], r: `<i>p</i> = (2,2 ± 0,1)&nbsp;bar` },
+    { t: "exemplu", titlu: "Problemă rezolvată: ce ampermetru alegem", enunt: `Trebuie să măsurăm un curent de circa 0,8&nbsp;A. Avem un ampermetru de clasa 0,5 cu domeniul de 10&nbsp;A și unul de clasa 1,5 cu domeniul de 1&nbsp;A. Care dă rezultatul mai precis?`,
+      seDa: [`clasa 0,5; 10&nbsp;A`, `clasa 1,5; 1&nbsp;A`, `<i>I</i> = 0,8&nbsp;A`], si: [`<i>ε</i><sub>1</sub> = 0,005; <i>ε</i><sub>2</sub> = 0,015`],
+      pasi: [`Δ<i>I</i><sub>1</sub> = 0,005 × 10&nbsp;A = 0,05&nbsp;A; ${fr(`Δ<i>I</i><sub>1</sub>`, `<i>I</i>`)} ≈ 6,3&nbsp;%`, `Δ<i>I</i><sub>2</sub> = 0,015 × 1&nbsp;A = 0,015&nbsp;A; ${fr(`Δ<i>I</i><sub>2</sub>`, `<i>I</i>`)} ≈ 1,9&nbsp;%`, `Domeniul potrivit contează aici mai mult decât clasa mai bună.`], r: `al doilea ampermetru, cu eroarea de 1,9&nbsp;%` },
+    { t: "exemplu", titlu: "Problemă rezolvată: eroarea unei puteri", enunt: `Un voltmetru de clasa 1,5 cu domeniul de 15&nbsp;V arată 12&nbsp;V, iar un ampermetru de clasa 2,5 cu domeniul de 1&nbsp;A arată 0,8&nbsp;A. Ce putere are becul și cu ce eroare a fost determinată? (La înmulțire erorile relative se adună.)`,
+      seDa: [`<i>U</i> = 12&nbsp;V; <i>U</i><sub>m</sub> = 15&nbsp;V`, `<i>I</i> = 0,8&nbsp;A; <i>I</i><sub>m</sub> = 1&nbsp;A`], si: [`<i>ε</i><sub>U</sub> = 0,015; <i>ε</i><sub>I</sub> = 0,025`],
+      pasi: [`<i>P</i> = <i>U</i><i>I</i> = 12 × 0,8&nbsp;W = 9,6&nbsp;W`, `Δ<i>U</i> = 0,015 × 15&nbsp;V = 0,225&nbsp;V; ${fr(`Δ<i>U</i>`, `<i>U</i>`)} ≈ 0,019`, `Δ<i>I</i> = 0,025 × 1&nbsp;A = 0,025&nbsp;A; ${fr(`Δ<i>I</i>`, `<i>I</i>`)} ≈ 0,031`, `${fr(`Δ<i>P</i>`, `<i>P</i>`)} = 0,019 + 0,031 = 0,05; Δ<i>P</i> = 0,05 × 9,6&nbsp;W ≈ 0,5&nbsp;W`], r: `<i>P</i> = (9,6 ± 0,5)&nbsp;W` },
     { t: "ret", titlu: "Reține", h: `<p>${q("sens")} = Δα/ΔX; ${q("cdiv")} = 1/${q("sens")}. Clasa de precizie: ${q("epsK")} = ${q("DX")}/${q("Xm")}, deci ${q("DX")} = ${q("epsK")}${q("Xm")}.</p><p>Alege domeniul la care acul deviază cât mai mult. Fără clasă indicată, eroarea este jumătate din cea mai mică diviziune.</p>` },
     { t: "marimi", lista: ["sens", "cdiv", "DX", "Xm", "epsK"] },
     { t: "concepte", lista: ["etalonare", "sensibilitatea aparatului", "valoarea unei diviziuni", "clasa de precizie", "eroarea absolută", "calibrul scalei"] }

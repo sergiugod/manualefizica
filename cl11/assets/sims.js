@@ -2182,27 +2182,31 @@ S.potentiometru = (el) => {
 
 /* ---------- 5.6 (e) Clasa de precizie și alegerea domeniului ---------- */
 S.clasaPrecizie = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: eroarea unui voltmetru analogic");
+  const box = cutie(el, "Simulare: eroarea unui voltmetru analogic");
   indemn(box, "Alege clasa de precizie și domeniul. Eroarea absolută depinde doar de clasă și de domeniu, dar eroarea relativă a citirii este mai mică când acul deviază mai mult.");
-  const P = panza(box, 640, 240, "Scala unui voltmetru analogic cu acul deviat");
+  const P = panza(box, 640, 360, "Scala unui voltmetru analogic cu acul deviat");
   const r = afisaj(box, [["d", "Eroarea absolută ΔU = εUmax"], ["e", "Eroarea relativă a citirii"], ["c", "Valoarea unei diviziuni"]]);
-  const ctl = controale(box, `<label>Clasa <select data-k="k"><option value="0.5">0,5</option><option value="1.5">1,5</option><option value="2.5" selected>2,5</option></select></label><label>Domeniul <select data-k="d"><option value="3">3 V</option><option value="15">15 V</option><option value="45">45 V</option></select></label>${rng("u", "U, V", 0.5, 40, 0.1, 2.4)}`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  return bucla(P.c, () => {
-    const k = +g("k").value / 100, Umax = +g("d").value, U = +g("u").value, x = P.x;
-    ctl.querySelector('[data-v="u"]').textContent = fmt(U, 1);
-    const dU = k * Umax, iese = U > Umax, fr2 = Math.min(U / Umax, 1.04);
-    x.clearRect(0, 0, 640, 240);
-    const CX = 320, CY = 225, R = 190, a0 = Math.PI * 1.15, a1 = Math.PI * 1.85;
-    x.fillStyle = "#f4f1e8"; x.beginPath(); x.moveTo(CX, CY); x.arc(CX, CY, R + 14, a0 - 0.06, a1 + 0.06); x.closePath(); x.fill();
-    for (let i = 0; i <= 30; i++) { const a = a0 + (a1 - a0) * i / 30, L2 = i % 5 ? 9 : 16; linie(x, CX + (R - L2) * Math.cos(a), CY + (R - L2) * Math.sin(a), CX + R * Math.cos(a), CY + R * Math.sin(a), "#1b2a44", i % 5 ? 1.5 : 2.2);
-      if (i % 10 === 0) text(x, fmt(Umax * i / 30, 1), CX + (R - 34) * Math.cos(a), CY + (R - 34) * Math.sin(a) + 4, "#1b2a44", "center", "700 13px Inter, sans-serif"); }
-    // zona de incertitudine în jurul acului
-    if (!iese) { const da = (a1 - a0) * dU / Umax, a = a0 + (a1 - a0) * fr2; x.fillStyle = "rgba(255,154,77,.35)"; x.beginPath(); x.moveTo(CX, CY); x.arc(CX, CY, R - 4, a - da, a + da); x.closePath(); x.fill(); }
-    text(x, "V", CX, CY - 60, "#1b2a44", "center", "800 18px Inter, sans-serif"); text(x, fmt(100 * k, 1), CX + 60, CY - 30, "#1b2a44", "center", "700 13px Inter, sans-serif");
-    const a = a0 + (a1 - a0) * fr2; linie(x, CX, CY, CX + (R - 8) * Math.cos(a), CY + (R - 8) * Math.sin(a), "#c7362b", 2.5); disc(x, CX, CY, 8, "#1b2a44");
-    if (iese) text(x, TR("Acul a ieșit din scală: alege un domeniu mai mare."), CX, 30, C.bad, "center", "800 14px Inter, sans-serif");
-    r.d.textContent = "± " + fmt(dU, 3) + " V"; r.e.textContent = iese ? "—" : fmt(100 * dU / U, 1) + " %"; r.c.textContent = fmt(Umax / 30, 2) + " V/div";
+  const ctl = controale(box, `<label>Clasa de precizie <select data-k="k"><option value="0.5">${fmt(.5, 1)}</option><option value="1.5">${fmt(1.5, 1)}</option><option value="2.5" selected>${fmt(2.5, 1)}</option></select></label><label>Domeniul <select data-k="d"><option value="3">3 V</option><option value="15">15 V</option><option value="45">45 V</option></select></label>${rng("u", "U, V", 0.5, 40, 0.1, 2.4)}`);
+  const g = (k) => ctl.querySelector(`[data-k="${k}"]`); let ac = 0;
+  return bucla(P.c, (dt) => {
+    const k = +g("k").value / 100, Um = +g("d").value, U = +g("u").value, x = P.x, dU = k * Um, iese = U > Um; ctl.querySelector('[data-v="u"]').textContent = fmt(U, 1);
+    ac += (Math.min(U / Um, 1.05) - ac) * (1 - Math.exp(-dt * 8));
+    const bg = foto("fond41"); if (bg) x.drawImage(bg, 0, 0, 640, 360); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 360); }
+    const s = .62, X = 14, Y = 8, im = foto("aparat"); if (im) x.drawImage(im, X, Y, 514 * s, 562 * s); else cutieR(x, X, Y, 319, 316, 14, "#e8ebef", "#222");
+    const CX = X + 256 * s, CY = Y + 410 * s, R = 172, a0 = Math.PI * 1.29, a1 = Math.PI * 1.71, u = (q) => a0 + (a1 - a0) * q, pt = (q, w) => [CX + w * Math.cos(u(q)), CY + w * Math.sin(u(q))];
+    if (!iese) { x.fillStyle = "rgba(255,130,50,.42)"; x.beginPath(); x.moveTo(CX, CY); x.arc(CX, CY, R, u(ac - k), u(ac + k)); x.closePath(); x.fill(); }
+    x.strokeStyle = "#1b2a44"; x.lineWidth = 2; x.beginPath(); x.arc(CX, CY, R, a0, a1); x.stroke();
+    for (let i = 0; i <= 30; i++) { const q = i / 30, m = i % 10 === 0, [a, b] = pt(q, R), [c, d] = pt(q, R + (m ? 14 : i % 5 ? 7 : 10)); linie(x, a, b, c, d, "#1b2a44", m ? 2.6 : 1.4); if (m) { const [p, w] = pt(q, R + 27); text(x, fmt(Um * q, 0), p, w + 5, "#1b2a44", "center", "800 14px Inter, sans-serif"); } }
+    text(x, "V", CX, CY - 62, "#1b2a44", "center", "900 26px Inter, sans-serif"); text(x, fmt(100 * k, 1), CX + 92, CY + 34, "#1b2a44", "center", "800 18px Inter, sans-serif"); text(x, "⎓", CX - 92, CY + 34, "#1b2a44", "center", "800 20px Inter, sans-serif");
+    { const [a, b] = pt(ac, R + 5); linie(x, CX, CY, a, b, "#c7362b", 3); } disc(x, CX, CY, 11, "#1b2a44");
+    // rezultatul și mărimea erorii relative
+    const et = (t, a, b, c = "#fff", f = "800 15px") => textF(x, t, a, b, c, "center", f + " Inter, sans-serif"), B0 = 370, B1 = 616, M = (B0 + B1) / 2; cutieR(x, 350, 24, 280, 312, 14, "rgba(6,16,44,.72)", "rgba(255,255,255,.22)");
+    if (iese) { et("Acul a ieșit din scală:", M, 160, "#ffb1a6"); et("alege un domeniu mai mare.", M, 184, "#ffb1a6"); }
+    else { const e = dU / U, col = e < .05 ? "#7ee787" : e < .15 ? "#ffd166" : "#ff7a6b", sc = (v) => B0 + (B1 - B0) * v / (2 * U), lo = Math.max(B0, sc(U - dU)), hi = Math.min(B1, sc(U + dU)), n = dU < .3 ? 3 : 2, uV = TR("1 V").slice(1);
+      et("U = (" + fx(U, n) + " ± " + fx(dU, n) + ")" + uV, M, 62, "#fff", "800 17px");
+      et("valoarea adevărată se află aici", M, 104, "#d6e2f7", "700 13px"); linieF(x, B0, 150, B1, 150, "#fff", 2); cutieR(x, lo, 136, Math.max(3, hi - lo), 28, 4, "rgba(255,154,77,.7)", "#ffb35c"); linieF(x, sc(U), 130, sc(U), 170, "#ff5a4d", 3); et(fx(U, n) + " V", sc(U), 190, "#ff9a4d", "800 13px");
+      et("eroarea relativă", M, 236, "#d6e2f7", "700 13px"); cutieR(x, B0, 250, B1 - B0, 22, 5, "rgba(255,255,255,.12)"); cutieR(x, B0, 250, Math.max(4, (B1 - B0) * Math.min(1, e / .5)), 22, 5, col); et(fmt(100 * e, 1) + " %", M, 306, col, "900 24px"); }
+    r.d.textContent = "± " + fmt(dU, 3) + " V"; r.e.textContent = iese ? "—" : fmt(100 * dU / U, 1) + " %"; r.c.textContent = fmt(Um / 30, 2) + " V";
   });
 };
 

@@ -380,7 +380,7 @@ T["5-3"] = {
 T["5-4"] = {
   intro: "The wiring of a building or the circuit of a phone is not a simple ring: the conductors branch, and sometimes there are several sources in different branches. With two simple rules, Kirchhoff's rules, the currents in any branched circuit can be calculated.",
   invata: [
-    { t: "fig", id: "foto-placa", foto: "img/t54-placa.webp", alt: "A green electronic board with copper tracks, chips and small resistors", cap: "An electronic board is a circuit with hundreds of junctions and branches (illustrative image). Move the mouse over the numbers or tap them.",
+    { t: "fig", id: "foto-placa54", foto: "img/t54-placa.webp", alt: "A green electronic board with copper tracks, chips and small resistors", cap: "An electronic board is a circuit with hundreds of junctions and branches (illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
         { x: 19.7, y: 35.7, t: "The chip", d: "It contains millions of elements joined together.", k: ["a"] },
         { x: 46.1, y: 31.1, t: "The copper tracks", d: "They are the “wires” of the board. A point where at least three tracks meet is a junction.", k: ["a"] },
@@ -402,7 +402,7 @@ T["5-4"] = {
         { x: 79.6, y: 75.4, t: "The branches join here", d: "The second junction: the flow is again the same as at the beginning.", k: ["b"] }
       ] },
     { t: "def", titlu: "Kirchhoff's second rule", h: `<p><b>For any loop, the algebraic sum of the products of the currents and the resistances of the branches equals the algebraic sum of the emfs</b> in that loop: Σ${q("I")}${q("Rr")} = Σ${q("emf")}.</p><p>The product IR is taken with a plus sign if the direction of the current coincides with the direction of traversal. ℰ is taken with a plus sign if, while traversing, you go through the source from the negative terminal to the positive one. The rule expresses the law of conservation of energy.</p>` },
-    { t: "fig", id: "foto-munte", foto: "img/t54-munte.webp", alt: "A mountain trail that starts at a hut, climbs to the ridge and comes back down", cap: "A comparison: a closed route in the mountains (illustrative image, the heights are an example). Move the mouse over the numbers or tap them.",
+    { t: "fig", id: "foto-munte54", foto: "img/t54-munte.webp", alt: "A mountain trail that starts at a hut, climbs to the ridge and comes back down", cap: "A comparison: a closed route in the mountains (illustrative image, the heights are an example). Move the mouse over the numbers or tap them.",
       pts: [
         { x: 31.5, y: 84, t: "The hut", d: "You start here and come back here. The final height equals the initial one.", k: ["c"] },
         { x: 17.9, y: 39.7, t: "The climb", d: "It is like passing through the source from minus to plus: the potential rises by ℰ.", k: ["sus"] },

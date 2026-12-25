@@ -2452,7 +2452,7 @@ S.supra = (el) => {
     x.save(); x.setLineDash([5, 4]); linieF(x, px(m.tc), Y0, px(m.tc), 66, "#7ee0f5", 1.5); x.restore(); et("Tc = " + fmt(m.tc, 2) + " K", px(m.tc), 56, "#7ee0f5", "center", 13);
     linieF(x, px(0), Y0, px(m.tc), Y0, "#7ee0f5", 4); linieF(x, px(m.tc), Y0, px(m.tc), py(m.R(m.tc)), "#ff9a4d", 3); let u0 = m.tc; for (let i = 1; i <= 24; i++) { const u1 = m.tc + (xm - m.tc) * i / 24; linieF(x, px(u0), py(m.R(u0)), px(u1), py(m.R(u1)), "#ff9a4d", 3); u0 = u1; }
     disc(x, px(T), py(R), 7, "#fff"); disc(x, px(T), py(R), 4, "#c7362b");
-    r.t.textContent = fmt(T, z) + " K"; r.r.textContent = sup ? "0" : fmt(R, 3) + " Ω"; r.s.textContent = TR(sup ? "supraconductoare" : "normală");
+    r.t.textContent = fmt(T, z) + " K"; r.r.textContent = sup ? "0" : fmt(R, 3) + " Ω"; r.s.textContent = TR(sup ? "supraconductoare" : "normală"); r.s.style.cssText = "font-size:.8em";
   });
 };
 

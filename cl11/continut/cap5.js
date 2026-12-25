@@ -380,7 +380,7 @@ T["5-3"] = {
 T["5-4"] = {
   intro: "Instalația electrică a unei clădiri sau circuitul unui telefon nu este un simplu inel: conductoarele se ramifică, iar uneori în ramuri diferite sunt mai multe surse. Cu două reguli simple, teoremele lui Kirchhoff, se pot calcula curenții din orice circuit ramificat.",
   invata: [
-    { t: "fig", id: "foto-placa", foto: "img/t54-placa.webp", alt: "O placă electronică verde cu trasee de cupru, cipuri și rezistoare mici", cap: "O placă electronică este un circuit cu sute de noduri și ramuri (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+    { t: "fig", id: "foto-placa54", foto: "img/t54-placa.webp", alt: "O placă electronică verde cu trasee de cupru, cipuri și rezistoare mici", cap: "O placă electronică este un circuit cu sute de noduri și ramuri (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
         { x: 19.7, y: 35.7, t: "Cipul", d: "Conține milioane de elemente legate între ele.", k: ["a"] },
         { x: 46.1, y: 31.1, t: "Traseele de cupru", d: "Sunt „firele” plăcii. Punctul în care se unesc cel puțin trei trasee este un nod.", k: ["a"] },
@@ -402,7 +402,7 @@ T["5-4"] = {
         { x: 79.6, y: 75.4, t: "Aici brațele se unesc", d: "Al doilea nod: debitul devine din nou cel de la început.", k: ["b"] }
       ] },
     { t: "def", titlu: "A doua teoremă a lui Kirchhoff", h: `<p><b>Pentru orice ochi de rețea, suma algebrică a produselor dintre intensitățile curenților și rezistențele ramurilor este egală cu suma algebrică a tensiunilor electromotoare</b> din acest ochi: Σ${q("I")}${q("Rr")} = Σ${q("emf")}.</p><p>Produsul IR se ia cu plus dacă sensul curentului coincide cu sensul de parcurgere a ochiului. ℰ se ia cu plus dacă, la parcurgere, treci prin sursă de la borna negativă la cea pozitivă. Teorema exprimă legea conservării energiei.</p>` },
-    { t: "fig", id: "foto-munte", foto: "img/t54-munte.webp", alt: "Un traseu de munte care pleacă de la o cabană, urcă pe creastă și coboară înapoi", cap: "Comparație: un traseu închis pe munte (imagine ilustrativă, înălțimile sunt un exemplu). Treci cu mouse-ul peste numere sau atinge-le.",
+    { t: "fig", id: "foto-munte54", foto: "img/t54-munte.webp", alt: "Un traseu de munte care pleacă de la o cabană, urcă pe creastă și coboară înapoi", cap: "Comparație: un traseu închis pe munte (imagine ilustrativă, înălțimile sunt un exemplu). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
         { x: 31.5, y: 84, t: "Cabana", d: "De aici pornești și aici te întorci. Înălțimea finală este egală cu cea inițială.", k: ["c"] },
         { x: 17.9, y: 39.7, t: "Urcarea", d: "Seamănă cu trecerea prin sursă de la minus la plus: potențialul crește cu ℰ.", k: ["sus"] },

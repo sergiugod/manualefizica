@@ -54,7 +54,7 @@ T["1-1"] = {
       pts: [
         { x: 24.6, y: 39.7, t: "The light source S", d: "A bright point in front of the mirror.", k: ["sursa"] },
         { x: 41.7, y: 31.7, t: "The incident rays", d: "They leave the source in different directions and fall on the mirror.", k: ["raze"] },
-        { x: 32.7, y: 62.2, t: "The reflected rays", d: "They are reflected by the law β = α and reach the observer's eye.", k: ["refl"] },
+        { x: 30.5, y: 52.9, t: "The reflected rays", d: "They are reflected by the law β = α and reach the observer's eye.", k: ["refl"] },
         { x: 70.8, y: 43.7, t: "The image S₁", d: "The reflected rays do not meet; only their <b>extensions</b> meet. That is why the image is <b>virtual</b>: it cannot be obtained on a screen.", k: ["prel"] },
         { x: 66.6, y: 14.3, t: "Distances to the mirror", d: "The source and the image are at the same distance from the mirror, on the same perpendicular.", k: ["dist"] }
       ] },

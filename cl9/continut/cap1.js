@@ -54,7 +54,7 @@ T["1-1"] = {
       pts: [
         { x: 24.6, y: 39.7, t: "Sursa de lumină S", d: "Un punct luminos aflat în fața oglinzii.", k: ["sursa"] },
         { x: 41.7, y: 31.7, t: "Razele incidente", d: "Pornesc de la sursă în direcții diferite și cad pe oglindă.", k: ["raze"] },
-        { x: 32.7, y: 62.2, t: "Razele reflectate", d: "Se reflectă după legea β = α și ajung în ochiul observatorului.", k: ["refl"] },
+        { x: 30.5, y: 52.9, t: "Razele reflectate", d: "Se reflectă după legea β = α și ajung în ochiul observatorului.", k: ["refl"] },
         { x: 70.8, y: 43.7, t: "Imaginea S₁", d: "Razele reflectate nu se intersectează, se intersectează doar <b>prelungirile</b> lor. De aceea imaginea este <b>virtuală</b>: nu poate fi obținută pe un ecran.", k: ["prel"] },
         { x: 66.6, y: 14.3, t: "Distanțele până la oglindă", d: "Sursa și imaginea se află la aceeași distanță de oglindă, pe aceeași perpendiculară.", k: ["dist"] }
       ] },

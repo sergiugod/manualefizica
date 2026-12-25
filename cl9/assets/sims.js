@@ -1171,26 +1171,35 @@ S.nucleu = (el) => {
 S.dezintegrare = (el) => {
   const C = culori(), box = cutie(el, "Simulare: dezintegrările α și β");
   indemn(box, "Alege nucleul și aplică dezintegrări. Pe diagramă: α deplasează nucleul cu 2 în jos și 2 la stânga, β cu 1 în sus și 1 la stânga.");
-  const P = panza(box, 640, 300, "Drumul nucleului pe diagrama numărul de neutroni – numărul de protoni");
+  const P = panza(box, 640, 340, "Drumul nucleului pe diagrama numărul de neutroni – numărul de protoni");
   const ST = [["U", 92, 238], ["Th", 90, 232], ["Ra", 88, 226], ["Rn", 86, 222], ["Bi", 83, 210], ["Tl", 81, 210]];
   const r = afisaj(box, [["x", "Nucleul"], ["z", "Z"], ["a", "A"], ["n", "N"], ["s", "Dezintegrări"]]);
   const ctl = controale(box, `<label>Nucleul inițial <select class="inp" data-k="s">${ST.map((x, i) => `<option value="${i}">${x[0]}-${x[2]}</option>`).join("")}</select></label><button class="btn" data-k="a">Dezintegrare α</button><button class="btn" data-k="b">Dezintegrare β</button><button class="btn alt" data-k="r">Reia</button>`);
-  const SS = ctl.querySelector('[data-k="s"]'); let drum = [], na = 0, nb = 0;
-  const reset = () => { const [, z, a] = ST[+SS.value]; drum = [[z, a]]; na = 0; nb = 0; };
+  const SS = ctl.querySelector('[data-k="s"]'); let drum = [], na = 0, nb = 0, ev = { t: 9, tip: "" };
+  const reset = () => { const [, z, a] = ST[+SS.value]; drum = [[z, a]]; na = 0; nb = 0; ev = { t: 9, tip: "" }; };
   reset(); SS.onchange = reset; ctl.querySelector('[data-k="r"]').onclick = reset;
-  ctl.querySelector('[data-k="a"]').onclick = () => { const [z, a] = drum[drum.length - 1]; if (z > 78 && drum.length < 18) { drum.push([z - 2, a - 4]); na++; } };
-  ctl.querySelector('[data-k="b"]').onclick = () => { const [z, a] = drum[drum.length - 1]; if (z < 92 && drum.length < 18) { drum.push([z + 1, a]); nb++; } };
-  return bucla(P.c, () => {
-    const x = P.x; x.clearRect(0, 0, 640, 300);
-    const N0 = 118, Z0 = 76, X = (n) => 70 + (n - N0) * 18, Y = (z) => 260 - (z - Z0) * 14;
-    for (let n = N0; n <= 148; n += 2) { linie(x, X(n), 40, X(n), 260, C.line, 1); if (n % 4 === 0) text(x, String(n), X(n), 280, C.muted, "center", "600 11px Inter, sans-serif"); }
-    for (let z = Z0; z <= 92; z += 1) { linie(x, 70, Y(z), 610, Y(z), z % 2 ? "rgba(190,210,255,.1)" : C.line, 1); if (z % 2 === 0) text(x, String(z), 60, Y(z) + 4, C.muted, "right", "600 11px Inter, sans-serif"); }
-    text(x, "N", 620, 280, C.muted, "center", "italic 700 15px 'Times New Roman', serif"); text(x, "Z", 40, 32, C.muted, "center", "italic 700 15px 'Times New Roman', serif");
+  ctl.querySelector('[data-k="a"]').onclick = () => { const [z, a] = drum[drum.length - 1]; if (z > 78 && drum.length < 18) { drum.push([z - 2, a - 4]); na++; ev = { t: 0, tip: "a" }; } };
+  ctl.querySelector('[data-k="b"]').onclick = () => { const [z, a] = drum[drum.length - 1]; if (z < 92 && drum.length < 18) { drum.push([z + 1, a]); nb++; ev = { t: 0, tip: "b" }; } };
+  const bilaN = (x, px, py, R, c, s) => { const g = x.createRadialGradient(px - R * .35, py - R * .4, R * .1, px, py, R); g.addColorStop(0, c[0]); g.addColorStop(.5, c[1]); g.addColorStop(1, c[2]); x.fillStyle = g; x.beginPath(); x.arc(px, py, R, 0, PI2); x.fill(); if (s) { x.fillStyle = "#fff"; x.font = "900 " + R * 1.45 + "px Inter, system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(s, px, py + .5); x.textBaseline = "alphabetic"; } };
+  const CP = ["#ffc4bb", "#d8322f", "#6d0c12"], CN = ["#b9d6ff", "#2f6fd0", "#0c2a63"], CE = ["#eafffb", "#19b8a6", "#07554d"], f12 = "700 12px Inter, system-ui, sans-serif";
+  return bucla(P.c, (dt) => {
+    ev.t += Math.min(dt, .05); const x = P.x, [z, a] = drum[drum.length - 1], cx = 112, cy = 128;
+    const bg = x.createRadialGradient(cx, cy, 20, cx, cy, 560); bg.addColorStop(0, "#1d3364"); bg.addColorStop(1, "#060b1a"); x.fillStyle = bg; x.fillRect(0, 0, 640, 340);
+    // nucleul: ghem de bile, tremură scurt după dezintegrare
+    const tr = ev.tip && ev.t < .5 ? Math.sin(ev.t * 70) * 3 * (1 - ev.t * 2) : 0, n = Math.round(a / 3.6), gl = x.createRadialGradient(cx, cy, 20, cx, cy, 96); gl.addColorStop(0, "rgba(255,214,150,.4)"); gl.addColorStop(1, "rgba(255,214,150,0)"); x.fillStyle = gl; x.fillRect(0, 0, 215, 230);
+    for (let i = n - 1; i >= 0; i--) { const u = i * 2.39996, q = 8.2 * Math.sqrt(i); bilaN(x, cx + tr + q * Math.cos(u), cy + q * Math.sin(u), 7.6, (i * 7) % 5 < 2 ? CP : CN); }
+    // particula emisă
+    if (ev.tip && ev.t < 2.2) { const d = 60 + ev.t * (ev.tip === "a" ? 45 : 95), u = -2.25, px = cx + d * Math.cos(u), py = cy + d * Math.sin(u); if (ev.tip === "a") { [[-6, -5, 1], [6, -4, 0], [-5, 6, 0], [6, 7, 1]].forEach(([p, q, k]) => bilaN(x, px + p, py + q, 7.6, k ? CP : CN, k ? "+" : "")); textF(x, "α", px + 18, py + 4, "#ff9a4d", "left", "800 18px Inter, system-ui, sans-serif"); } else { bilaN(x, px, py, 5.5, CE, "−"); textF(x, "β", px + 12, py + 4, "#5ad1ef", "left", "800 18px Inter, system-ui, sans-serif"); } }
+    x.fillStyle = "#fff"; x.textAlign = "right"; x.font = "700 24px 'Times New Roman', serif"; x.fillText(String(a), 100, 262); x.fillText(String(z), 100, 298); x.textAlign = "left"; x.font = "700 56px 'Times New Roman', serif"; x.fillText(SIMB[z], 104, 292); textF(x, "desenul nu este la scară", 12, 328, "#dbe8ff", "left", f12);
+    // diagrama N – Z
+    const N0 = 118, Z0 = 76, X = (q) => 262 + (q - N0) * 11.6, Y = (q) => 296 - (q - Z0) * 16;
+    x.fillStyle = "rgba(4,10,26,.55)"; x.beginPath(); x.roundRect(222, 12, 408, 318, 14); x.fill();
+    for (let q = N0; q <= 148; q += 2) { linie(x, X(q), Y(92), X(q), 296, "rgba(143,180,234,.28)", 1); if ((q - N0) % 4 === 2) textF(x, String(q), X(q), 314, "#dbe8ff", "center", f12); }
+    for (let q = Z0; q <= 92; q++) { linie(x, 262, Y(q), X(148), Y(q), q % 2 ? "rgba(143,180,234,.12)" : "rgba(143,180,234,.28)", 1); if (q % 2 === 0) textF(x, String(q), 255, Y(q) + 4, "#dbe8ff", "right", f12); }
+    textF(x, "N", 262, 316, "#fff", "center", "italic 700 17px 'Times New Roman', serif"); textF(x, "Z", 238, 32, "#fff", "center", "italic 700 17px 'Times New Roman', serif");
     for (let i = 1; i < drum.length; i++) { const [z1, a1] = drum[i - 1], [z2, a2] = drum[i]; sageata(x, X(a1 - z1), Y(z1), X(a2 - z2), Y(z2), z2 < z1 ? "#ff9a4d" : "#5ad1ef", 3); }
-    const [z, a] = drum[drum.length - 1];
-    drum.forEach(([zz, aa], i) => disc(x, X(aa - zz), Y(zz), i === drum.length - 1 ? 7 : 4, i === drum.length - 1 ? "#5fe39a" : "#e8f0ff"));
-    text(x, SIMB[z] + "-" + a, X(a - z) + 10, Y(z) - 10, C.ink, "left", "700 14px Inter, sans-serif");
-    text(x, "α", 520, 30, "#ff9a4d", "left", "700 16px Inter, sans-serif"); text(x, "β", 560, 30, "#5ad1ef", "left", "700 16px Inter, sans-serif");
+    drum.forEach(([zz, aa], i) => { const u = i === drum.length - 1; disc(x, X(aa - zz), Y(zz), u ? 8 : 4.5, "#0a1630"); disc(x, X(aa - zz), Y(zz), u ? 6.5 : 3.4, u ? "#5fe39a" : "#e8f0ff"); });
+    textF(x, SIMB[z] + "-" + a, X(a - z) + (a - z > 142 ? -12 : 12), Y(z) + (z < 78 ? 5 : 20), "#fff", a - z > 142 ? "right" : "left", "800 15px Inter, system-ui, sans-serif");
     r.x.textContent = SIMB[z] + "-" + a; r.z.textContent = z; r.a.textContent = a; r.n.textContent = a - z; r.s.textContent = na + " α, " + nb + " β";
   });
 };

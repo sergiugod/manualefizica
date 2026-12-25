@@ -649,27 +649,70 @@ T["3-6"] = {
 T["3-7"] = {
   intro: "Unele nuclee se transformă singure în alte nuclee și emit în acest timp radiații invizibile. Fenomenul a fost descoperit întâmplător, cu o placă fotografică uitată într-un sertar. Afli ce sunt radiațiile α, β și γ și după ce reguli se schimbă nucleul care le emite.",
   invata: [
-    { t: "ist", titlu: "Descoperirea radioactivității", h: "În 1896 Henri Becquerel a pus o sare de uraniu pe o placă fotografică învelită în hârtie neagră. După developare placa era înnegrită: uraniul emitea singur o radiație invizibilă, care trecea prin hârtie. Marie Skłodowska-Curie și Pierre Curie au descoperit apoi elemente mult mai active, poloniul și radiul. Fenomenul a fost numit <b>radioactivitate</b>." },
-    { t: "def", titlu: "Radioactivitatea", h: "<p><b>Radioactivitatea</b> este transformarea spontană a unor nuclee atomice în alte nuclee, însoțită de emisia unor radiații.</p><p>Radioactivitatea nu depinde de temperatură, presiune sau de compusul chimic în care se află elementul: ea este o proprietate a <b>nucleului</b>.</p>" },
-    { t: "fig", id: "alfaBeta", cap: "În câmp magnetic fasciculul radiației radioactive se desface în trei componente.",
+    { t: "fig", id: "foto-placa", foto: "img/t37-placa.webp", alt: "Un sertar deschis cu o placă învelită în hârtie neagră, pe care stau cristale, și o placă de sticlă cu două pete întunecate", cap: "Descoperirea lui Becquerel (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 50, y: 88, t: "Preparatul radioactiv", d: "Se află pe fundul unui canal îngust dintr-un bloc de plumb, de aceea radiația iese ca un fascicul îngust, în sus.", k: ["sursa"] },
-        { x: 24, y: 16, t: "Câmpul magnetic", d: "Liniile lui sunt perpendiculare pe planul desenului, orientate de la noi spre desen (×).", k: ["B"] },
-        { x: 44.9, y: 25.5, t: "Radiația α", d: "Este deviată puțin, spre stânga: particulele au sarcină pozitivă și masă mare. Sensul îl dă regula mâinii stângi.", k: ["a"] },
-        { x: 50, y: 13.3, t: "Radiația γ", d: "Nu este deviată: nu are sarcină electrică.", k: ["g"] },
-        { x: 60.8, y: 40.9, t: "Radiația β", d: "Este deviată puternic, în sens opus radiației α: particulele au sarcină negativă și masă foarte mică.", k: ["b"] }
+        { x: 29.8, y: 33.1, t: "Placa învelită", d: "Hârtia neagră nu lasă lumina să ajungă la placa fotografică.", k: ["inv"] },
+        { x: 45.4, y: 52.9, t: "Sarea de uraniu", d: "Cristalele stăteau chiar pe hârtie. Ele emit radiație fără să fie luminate.", k: ["sare"] },
+        { x: 74.4, y: 68.8, t: "Placa developată", d: "Petele au apărut în locurile unde fuseseră cristalele: radiația a trecut prin hârtie.", k: ["dev"] },
+        { x: 87.8, y: 23.8, t: "Sertarul", d: "Vremea era înnorată, iar Becquerel a amânat experimentul cu lumina Soarelui și a pus placa în sertar. A developat-o totuși și a observat petele.", k: ["sert"] }
+      ] },
+    { t: "ist", img: "img/savant-becquerel.webp", sursa: "Fotografie: Paul Nadar", titlu: "Henri Becquerel (1852–1908)", h: "Fizician francez. În 1896 a pus o sare de uraniu pe o placă fotografică învelită în hârtie neagră. După developare placa era înnegrită: uraniul emitea singur o radiație invizibilă, care trecea prin hârtie. Unitatea de măsură a activității radioactive, <b>becquerelul</b> (Bq), îi poartă numele." },
+    { t: "def", titlu: "Radioactivitatea", h: "<p><b>Radioactivitatea</b> este transformarea spontană a unor nuclee atomice în alte nuclee, însoțită de emisia unor radiații.</p><p>Radioactivitatea nu depinde de temperatură, presiune sau de compusul chimic în care se află elementul: ea este o proprietate a <b>nucleului</b>.</p>" },
+    { t: "fig", id: "foto-minereu", foto: "img/t37-minereu.webp", alt: "O piatră neagră cu pete galbene și un aparat vechi de alamă cu ac indicator și o sondă", cap: "Minereu de uraniu și un contor Geiger (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 24.6, y: 21.2, t: "Minereul de uraniu", d: "Nucleele de uraniu din el se dezintegrează spontan, fără nicio acțiune din afară.", k: ["min"] },
+        { x: 63.2, y: 80.7, t: "Sonda", d: "Conține un tub cu gaz. O particulă care intră în el ionizează gazul și produce un impuls de curent.", k: ["sonda"] },
+        { x: 82.6, y: 43.7, t: "Indicatorul", d: "Arată câte impulsuri se înregistrează într-o unitate de timp. Cu cât sunt mai multe, cu atât radiația este mai intensă.", k: ["cad"] }
+      ] },
+    { t: "fig", id: "foto-sopron", foto: "img/t37-sopron.webp", alt: "Un șopron de lemn cu mese lungi, vase de porțelan și baloane de sticlă; într-un vas mic luminează slab o substanță", cap: "Un laborator ca acela în care au lucrat soții Curie (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 53.6, y: 71.4, t: "Vasele", d: "Soții Curie au prelucrat câteva tone de minereu ca să obțină o zecime de gram de sare de radiu.", k: ["vase"] },
+        { x: 43.1, y: 82.7, t: "Sarea de radiu", d: "Luminează slab în întuneric, pentru că radiația excită substanța.", k: ["rad"] },
+        { x: 71.4, y: 14.6, t: "Șopronul", d: "Acoperișul lăsa să treacă ploaia, iar iarna era foarte frig. Aerisirea bună era totuși utilă, pentru că se degajau gaze toxice.", k: ["acop"] },
+        { x: 88.5, y: 82.0, t: "Pericolul", d: "Atunci nu se știa cât de dăunătoare este radiația. Marie Curie a murit de o boală a sângelui, provocată cel mai probabil de iradiere.", k: ["per"] }
+      ] },
+    { t: "ist", img: "img/savant-marie-curie.webp", sursa: "Fotografie, circa 1900", titlu: "Marie Skłodowska-Curie (1867–1934)", h: "Fiziciană și chimistă, născută la Varșovia, a lucrat în Franța. A introdus cuvântul <b>radioactivitate</b>. În 1898, împreună cu Pierre Curie, a descoperit două elemente mult mai active decât uraniul: poloniul, numit după Polonia, și radiul." },
+    { t: "ist", img: "img/savant-pierre-curie.webp", sursa: "Fotografie: Dujardin, circa 1906", titlu: "Pierre Curie (1859–1906)", h: "Fizician francez, soțul Mariei Skłodowska-Curie. A construit aparatele sensibile cu care au măsurat radiația. A primit Premiul Nobel pentru fizică în 1903, împreună cu soția sa și cu Henri Becquerel." },
+    { t: "fig", id: "foto-camp", foto: "img/t29-fond.webp", alt: "Un bloc de plumb cu un canal îngust; din el ies în sus trei fascicule: α deviat puțin spre stânga, γ drept, β deviat puternic spre dreapta", cap: "În câmp magnetic fasciculul radiației radioactive se desface în trei componente (schemă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 37.2, y: 79.4, t: "Preparatul radioactiv", d: "Se află pe fundul unui canal îngust dintr-un bloc de plumb, de aceea radiația iese ca un fascicul îngust, în sus.", k: ["sursa"] },
+        { x: 14.9, y: 46.3, t: "Câmpul magnetic", d: "Liniile lui sunt perpendiculare pe planul desenului, orientate de la noi spre desen (×). Polul S se află în spatele fasciculului, iar polul N, în fața noastră, nu este desenat.", k: ["B"] },
+        { x: 43.2, y: 33.1, t: "Radiația α", d: "Este deviată puțin, spre stânga: particulele au sarcină pozitivă și masă mare. Sensul îl dă regula mâinii stângi.", k: ["a"] },
+        { x: 53.6, y: 22.5, t: "Radiația γ", d: "Nu este deviată: nu are sarcină electrică.", k: ["g"] },
+        { x: 67.0, y: 25.1, t: "Radiația β", d: "Este deviată puternic, în sens opus radiației α: particulele au sarcină negativă și masă foarte mică.", k: ["b"] }
       ] },
     { t: "def", titlu: "Radiațiile α, β și γ", h: `<p><b>Radiația α</b> este un flux de nuclee de heliu ${ALFA}: 2 protoni și 2 neutroni, sarcina +2e. Este oprită de o foaie de hârtie.</p><p><b>Radiația β</b> este un flux de electroni rapizi, emiși de nucleu. Este oprită de o placă de aluminiu de câțiva milimetri.</p><p><b>Radiația γ</b> este o radiație electromagnetică cu lungimea de undă foarte mică. Nu are sarcină și este cea mai pătrunzătoare: o slăbesc doar straturile groase de plumb sau beton.</p>` },
+    { t: "fig", id: "foto-ecrane", foto: "img/t37-ecrane.webp", alt: "Trei ecrane pe o masă: hârtie, aluminiu, plumb; raza α se oprește la hârtie, β la aluminiu, γ trece și de plumb, dar slăbită", cap: "Ce oprește radiațiile α, β și γ (razele sunt desenate schematic). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 17.1, y: 29.8, t: "Radiația α", d: "Este oprită de o foaie de hârtie sau de stratul exterior al pielii. Devine periculoasă când substanța radioactivă ajunge în corp.", k: ["a"] },
+        { x: 17.1, y: 44.3, t: "Radiația β", d: "Trece prin hârtie, dar este oprită de o placă de aluminiu de câțiva milimetri.", k: ["b"] },
+        { x: 17.1, y: 58.9, t: "Radiația γ", d: "Trece prin hârtie și prin aluminiu. Un strat gros de plumb o slăbește, fără să o oprească total.", k: ["g"] },
+        { x: 94.5, y: 33.1, t: "Protecția", d: "Trei reguli: distanță mare, timp scurt și ecran potrivit.", k: ["pro"] }
+      ] },
     { t: "stop", q: "De ce radiația γ nu este deviată de câmpul magnetic?",
       opt: ["Pentru că se mișcă prea repede", "Pentru că nu are sarcină electrică", "Pentru că are masă prea mare", "Pentru că este absorbită de aer"], c: 1,
       ex: "Câmpul magnetic acționează doar asupra particulelor încărcate în mișcare. Radiația γ este o undă electromagnetică.",
       indiciu: "Amintește-ți asupra cui acționează forța lorentziană." },
     { t: "def", titlu: "Regulile deplasării (Soddy)", h: `<p>La <b>dezintegrarea α</b> nucleul pierde 2 protoni și 2 neutroni: numărul de ordine scade cu 2, iar numărul de masă scade cu 4. Elementul se deplasează cu <b>două căsuțe spre începutul</b> tabelului lui Mendeleev:</p><p style="text-align:center">${nu("A", "Z", "X")} → ${nu("A−4", "Z−2", "Y")} + ${ALFA}</p><p>La <b>dezintegrarea β</b> un neutron din nucleu se transformă în proton și emite un electron: numărul de ordine crește cu 1, iar numărul de masă nu se schimbă. Elementul se deplasează cu <b>o căsuță spre sfârșitul</b> tabelului:</p><p style="text-align:center">${nu("A", "Z", "X")} → ${nu("A", "Z+1", "Y")} + ${nu(0, "−1", "e")}</p>` },
+    { t: "fig", id: "foto-dezintegrari", foto: "img/t29-fond.webp", alt: "Sus un nucleu mare emite un grup de 2 protoni și 2 neutroni; jos un nucleu mic emite un electron", cap: "Dezintegrarea α a radiului și dezintegrarea β a carbonului-14 (schemă, nu este la scară). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 28.3, y: 14.6, t: "Dezintegrarea α", d: "Nucleul de radiu emite un nucleu de heliu, format din 2 protoni și 2 neutroni.", k: ["alfa"] },
+        { x: 35.7, y: 44.3, t: "Numerele la α", d: "Sus: 226 = 222 + 4. Jos: 88 = 86 + 2.", k: ["na"] },
+        { x: 28.3, y: 62.2, t: "Dezintegrarea β", d: "Un neutron din nucleul de carbon se transformă în proton, iar electronul format este emis.", k: ["beta"] },
+        { x: 35.7, y: 91.9, t: "Numerele la β", d: "Sus: 14 = 14 + 0. Jos: 6 = 7 + (−1). Se obține azotul.", k: ["nb"] }
+      ] },
+    { t: "ist", img: "img/savant-soddy.webp", sursa: "Fotografie: Bain News Service", titlu: "Frederick Soddy (1877–1956)", h: "Chimist britanic. A lucrat cu Ernest Rutherford și a arătat că prin dezintegrare un element se transformă în altul. În 1913 a formulat regulile deplasării și a introdus noțiunea de <b>izotop</b>. A primit Premiul Nobel pentru chimie pe anul 1921." },
     { t: "ret", titlu: "Conservarea sarcinii și a numărului de nucleoni", h: "<p>În orice transformare nucleară <b>suma numerelor de masă</b> (sus) și <b>suma numerelor de ordine</b> (jos) sunt aceleași înainte și după transformare.</p><p>Cu această regulă se poate afla nucleul care se obține.</p>" },
     { t: "sim", nume: "dezintegrare" },
     { t: "exemplu", enunt: `Nucleul de radiu ${nu(226, 88, "Ra")} suferă o dezintegrare α. Ce nucleu se obține? (Elementul cu Z = 86 este radonul, Rn.)`,
       seDa: [`${q("A")} = 226`, `${q("Z")} = 88`, "dezintegrare α"], si: ["mărimi fără unitate de măsură"],
       pasi: [`${q("Z")}′ = 88 − 2 = 86; &nbsp; ${q("A")}′ = 226 − 4 = 222`, `${nu(226, 88, "Ra")} → ${nu(222, 86, "Rn")} + ${ALFA}`, "Verificare: 226 = 222 + 4; 88 = 86 + 2."], r: `se obține radonul ${nu(222, 86, "Rn")}` },
+    { t: "fig", id: "foto-caiet", foto: "img/t37-caiet.webp", alt: "Un caiet vechi într-o cutie deschisă de plumb", cap: "Un caiet de laborator păstrat într-o cutie de plumb (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 51.3, y: 62.2, t: "Caietul", d: "Paginile s-au contaminat cu urme de radiu de pe mâinile și mesele din laborator.", k: ["c"] },
+        { x: 77.4, y: 33.1, t: "Cutia de plumb", d: "Slăbește radiația. Cine vrea să studieze caietele Mariei Curie semnează că își asumă riscul.", k: ["cut"] },
+        { x: 18.6, y: 74.1, t: "Cât va dura?", d: "Jumătate din nucleele de radiu-226 se dezintegrează în circa 1600 de ani, deci caietele vor rămâne radioactive încă multe secole.", k: ["timp"] }
+      ] },
     { t: "ext", titlu: "Pentru curioși", h: "Marie Skłodowska-Curie este singura persoană care a primit Premiul Nobel în două științe diferite: la fizică (1903, împreună cu Pierre Curie și Henri Becquerel) și la chimie (1911). Caietele ei de laborator sunt radioactive și astăzi și se păstrează în cutii de plumb." },
     { t: "marimi", lista: ["Z", "A", "Nn", "B"] },
     { t: "concepte", lista: ["radioactivitate", "radiația α", "radiația β", "radiația γ", "dezintegrarea α", "dezintegrarea β", "regulile deplasării", "conservarea sarcinii"] }

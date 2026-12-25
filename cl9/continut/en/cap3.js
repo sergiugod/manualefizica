@@ -649,27 +649,70 @@ T["3-6"] = {
 T["3-7"] = {
   intro: "Some nuclei change by themselves into other nuclei and give off invisible radiation as they do so. The effect was discovered by chance, with a photographic plate left in a drawer. You will learn what α, β and γ radiation are and by what rules the nucleus that emits them changes.",
   invata: [
-    { t: "ist", titlu: "The discovery of radioactivity", h: "In 1896 Henri Becquerel placed a uranium salt on a photographic plate wrapped in black paper. When it was developed, the plate had gone dark: uranium gave off an invisible radiation by itself, which passed through the paper. Marie Skłodowska-Curie and Pierre Curie then discovered far more active elements, polonium and radium. The effect was called <b>radioactivity</b>." },
-    { t: "def", titlu: "Radioactivity", h: "<p><b>Radioactivity</b> is the spontaneous change of some atomic nuclei into other nuclei, along with the emission of radiation.</p><p>Radioactivity does not depend on temperature, pressure or the chemical compound the element is in: it is a property of the <b>nucleus</b>.</p>" },
-    { t: "fig", id: "alfaBeta", cap: "In a magnetic field the beam of radioactive radiation splits into three parts.",
+    { t: "fig", id: "foto-placa", foto: "img/t37-placa.webp", alt: "An open drawer with a plate wrapped in black paper with crystals on it, and a glass plate with two dark spots", cap: "Becquerel's discovery (illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 50, y: 88, t: "Radioactive sample", d: "It sits at the bottom of a narrow channel in a lead block, so the radiation comes out as a narrow beam, upwards.", k: ["sursa"] },
-        { x: 24, y: 16, t: "Magnetic field", d: "Its field lines are perpendicular to the plane of the drawing, pointing away from us into the page (×).", k: ["B"] },
-        { x: 44.9, y: 25.5, t: "α radiation", d: "It is deflected slightly, to the left: the particles are positively charged and heavy. The direction is given by the left-hand rule.", k: ["a"] },
-        { x: 50, y: 13.3, t: "γ radiation", d: "It is not deflected: it has no electric charge.", k: ["g"] },
-        { x: 60.8, y: 40.9, t: "β radiation", d: "It is strongly deflected, in the opposite direction to α radiation: the particles are negatively charged and very light.", k: ["b"] }
+        { x: 29.8, y: 33.1, t: "The wrapped plate", d: "The black paper does not let light reach the photographic plate.", k: ["inv"] },
+        { x: 45.4, y: 52.9, t: "The uranium salt", d: "The crystals lay on the paper. They give off radiation without being lit.", k: ["sare"] },
+        { x: 74.4, y: 68.8, t: "The developed plate", d: "The spots appeared where the crystals had been: the radiation passed through the paper.", k: ["dev"] },
+        { x: 87.8, y: 23.8, t: "The drawer", d: "The weather was cloudy, so Becquerel put off his experiment with sunlight and placed the plate in a drawer. He developed it anyway and noticed the spots.", k: ["sert"] }
+      ] },
+    { t: "ist", img: "img/savant-becquerel.webp", sursa: "Photograph: Paul Nadar", titlu: "Henri Becquerel (1852–1908)", h: "French physicist. In 1896 he placed a uranium salt on a photographic plate wrapped in black paper. When it was developed, the plate had gone dark: uranium gave off an invisible radiation by itself, which passed through the paper. The unit of radioactivity, the <b>becquerel</b> (Bq), is named after him." },
+    { t: "def", titlu: "Radioactivity", h: "<p><b>Radioactivity</b> is the spontaneous change of some atomic nuclei into other nuclei, along with the emission of radiation.</p><p>Radioactivity does not depend on temperature, pressure or the chemical compound the element is in: it is a property of the <b>nucleus</b>.</p>" },
+    { t: "fig", id: "foto-minereu", foto: "img/t37-minereu.webp", alt: "A black stone with yellow patches and an old brass instrument with a needle and a probe", cap: "Uranium ore and a Geiger counter (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 24.6, y: 21.2, t: "The uranium ore", d: "The uranium nuclei in it decay by themselves, without any outside action.", k: ["min"] },
+        { x: 63.2, y: 80.7, t: "The probe", d: "It contains a tube with gas. A particle that enters it ionises the gas and produces a pulse of current.", k: ["sonda"] },
+        { x: 82.6, y: 43.7, t: "The indicator", d: "It shows how many pulses are recorded per unit of time. The more there are, the stronger the radiation.", k: ["cad"] }
+      ] },
+    { t: "fig", id: "foto-sopron", foto: "img/t37-sopron.webp", alt: "A wooden shed with long tables, porcelain bowls and glass flasks; a substance glows faintly in a small dish", cap: "A laboratory like the one where the Curies worked (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 53.6, y: 71.4, t: "The vessels", d: "The Curies processed several tonnes of ore to obtain one tenth of a gram of radium salt.", k: ["vase"] },
+        { x: 43.1, y: 82.7, t: "The radium salt", d: "It glows faintly in the dark, because the radiation excites the substance.", k: ["rad"] },
+        { x: 71.4, y: 14.6, t: "The shed", d: "The roof leaked and it was very cold in winter. Good ventilation was useful, though, because toxic gases were given off.", k: ["acop"] },
+        { x: 88.5, y: 82.0, t: "The danger", d: "At that time nobody knew how harmful radiation is. Marie Curie died of a blood disease, most probably caused by radiation.", k: ["per"] }
+      ] },
+    { t: "ist", img: "img/savant-marie-curie.webp", sursa: "Photograph, circa 1900", titlu: "Marie Skłodowska-Curie (1867–1934)", h: "Physicist and chemist, born in Warsaw, who worked in France. She introduced the word <b>radioactivity</b>. In 1898, together with Pierre Curie, she discovered two elements far more active than uranium: polonium, named after Poland, and radium." },
+    { t: "ist", img: "img/savant-pierre-curie.webp", sursa: "Photograph: Dujardin, circa 1906", titlu: "Pierre Curie (1859–1906)", h: "French physicist, husband of Marie Skłodowska-Curie. He built the sensitive instruments with which they measured the radiation. He received the 1903 Nobel Prize in Physics together with his wife and Henri Becquerel." },
+    { t: "fig", id: "foto-camp", foto: "img/t29-fond.webp", alt: "A lead block with a narrow channel; three beams come out upwards: α bent slightly to the left, γ straight, β bent strongly to the right", cap: "In a magnetic field the beam of radioactive radiation splits into three parts (diagram). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 37.2, y: 79.4, t: "Radioactive sample", d: "It sits at the bottom of a narrow channel in a lead block, so the radiation comes out as a narrow beam, upwards.", k: ["sursa"] },
+        { x: 14.9, y: 46.3, t: "Magnetic field", d: "Its field lines are perpendicular to the plane of the drawing, pointing away from us into the page (×). The S pole is behind the beam; the N pole, in front of us, is not shown.", k: ["B"] },
+        { x: 43.2, y: 33.1, t: "α radiation", d: "It is deflected slightly, to the left: the particles are positively charged and heavy. The direction is given by the left-hand rule.", k: ["a"] },
+        { x: 53.6, y: 22.5, t: "γ radiation", d: "It is not deflected: it has no electric charge.", k: ["g"] },
+        { x: 67.0, y: 25.1, t: "β radiation", d: "It is strongly deflected, in the opposite direction to α radiation: the particles are negatively charged and very light.", k: ["b"] }
       ] },
     { t: "def", titlu: "α, β and γ radiation", h: `<p><b>α radiation</b> is a stream of helium nuclei ${ALFA}: 2 protons and 2 neutrons, charge +2e. A sheet of paper stops it.</p><p><b>β radiation</b> is a stream of fast electrons emitted by the nucleus. An aluminium plate a few millimetres thick stops it.</p><p><b>γ radiation</b> is electromagnetic radiation with a very short wavelength. It has no charge and is the most penetrating: only thick layers of lead or concrete weaken it.</p>` },
+    { t: "fig", id: "foto-ecrane", foto: "img/t37-ecrane.webp", alt: "Three screens on a table: paper, aluminium, lead; the α ray stops at the paper, β at the aluminium, γ passes even through lead but weakened", cap: "What stops α, β and γ radiation (the rays are drawn schematically). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 17.1, y: 29.8, t: "α radiation", d: "It is stopped by a sheet of paper or by the outer layer of the skin. It becomes dangerous when the radioactive substance gets inside the body.", k: ["a"] },
+        { x: 17.1, y: 44.3, t: "β radiation", d: "It passes through paper but is stopped by an aluminium plate a few millimetres thick.", k: ["b"] },
+        { x: 17.1, y: 58.9, t: "γ radiation", d: "It passes through paper and aluminium. A thick layer of lead weakens it without stopping it completely.", k: ["g"] },
+        { x: 94.5, y: 33.1, t: "Protection", d: "Three rules: large distance, short time and a suitable screen.", k: ["pro"] }
+      ] },
     { t: "stop", q: "Why is γ radiation not deflected by the magnetic field?",
       opt: ["Because it moves too fast", "Because it has no electric charge", "Because its mass is too large", "Because it is absorbed by the air"], c: 1,
       ex: "A magnetic field acts only on moving charged particles. γ radiation is an electromagnetic wave.",
       indiciu: "Remember what the Lorentz force acts on." },
     { t: "def", titlu: "The displacement rules (Soddy)", h: `<p>In <b>α decay</b> the nucleus loses 2 protons and 2 neutrons: the atomic number decreases by 2 and the mass number by 4. The element moves <b>two places towards the start</b> of the periodic table:</p><p style="text-align:center">${nu("A", "Z", "X")} → ${nu("A−4", "Z−2", "Y")} + ${ALFA}</p><p>In <b>β decay</b> a neutron in the nucleus turns into a proton and emits an electron: the atomic number increases by 1 and the mass number does not change. The element moves <b>one place towards the end</b> of the table:</p><p style="text-align:center">${nu("A", "Z", "X")} → ${nu("A", "Z+1", "Y")} + ${nu(0, "−1", "e")}</p>` },
+    { t: "fig", id: "foto-dezintegrari", foto: "img/t29-fond.webp", alt: "At the top a large nucleus emits a group of 2 protons and 2 neutrons; at the bottom a small nucleus emits an electron", cap: "The α decay of radium and the β decay of carbon-14 (diagram, not to scale). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 28.3, y: 14.6, t: "α decay", d: "The radium nucleus emits a helium nucleus, made of 2 protons and 2 neutrons.", k: ["alfa"] },
+        { x: 35.7, y: 44.3, t: "The numbers in α decay", d: "Top: 226 = 222 + 4. Bottom: 88 = 86 + 2.", k: ["na"] },
+        { x: 28.3, y: 62.2, t: "β decay", d: "A neutron in the carbon nucleus turns into a proton, and the electron that forms is emitted.", k: ["beta"] },
+        { x: 35.7, y: 91.9, t: "The numbers in β decay", d: "Top: 14 = 14 + 0. Bottom: 6 = 7 + (−1). Nitrogen is obtained.", k: ["nb"] }
+      ] },
+    { t: "ist", img: "img/savant-soddy.webp", sursa: "Photograph: Bain News Service", titlu: "Frederick Soddy (1877–1956)", h: "British chemist. He worked with Ernest Rutherford and showed that in decay one element turns into another. In 1913 he stated the displacement rules and introduced the term <b>isotope</b>. He received the 1921 Nobel Prize in Chemistry." },
     { t: "ret", titlu: "Conservation of charge and of the number of nucleons", h: "<p>In any nuclear change the <b>sum of the mass numbers</b> (top) and the <b>sum of the atomic numbers</b> (bottom) are the same before and after the change.</p><p>With this rule you can find the nucleus that is produced.</p>" },
     { t: "sim", nume: "dezintegrare" },
     { t: "exemplu", enunt: `The radium nucleus ${nu(226, 88, "Ra")} undergoes α decay. What nucleus is produced? (The element with Z = 86 is radon, Rn.)`,
       seDa: [`${q("A")} = 226`, `${q("Z")} = 88`, "α decay"], si: ["quantities without units"],
       pasi: [`${q("Z")}′ = 88 − 2 = 86; &nbsp; ${q("A")}′ = 226 − 4 = 222`, `${nu(226, 88, "Ra")} → ${nu(222, 86, "Rn")} + ${ALFA}`, "Check: 226 = 222 + 4; 88 = 86 + 2."], r: `radon is produced: ${nu(222, 86, "Rn")}` },
+    { t: "fig", id: "foto-caiet", foto: "img/t37-caiet.webp", alt: "An old notebook in an open lead box", cap: "A laboratory notebook kept in a lead box (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 51.3, y: 62.2, t: "The notebook", d: "The pages were contaminated with traces of radium from hands and tables in the laboratory.", k: ["c"] },
+        { x: 77.4, y: 33.1, t: "The lead box", d: "It weakens the radiation. Anyone who wants to study Marie Curie's notebooks signs that they accept the risk.", k: ["cut"] },
+        { x: 18.6, y: 74.1, t: "How long will it last?", d: "Half of the radium-226 nuclei decay in about 1600 years, so the notebooks will stay radioactive for many centuries.", k: ["timp"] }
+      ] },
     { t: "ext", titlu: "For the curious", h: "Marie Skłodowska-Curie is the only person to have received the Nobel Prize in two different sciences: physics (1903, together with Pierre Curie and Henri Becquerel) and chemistry (1911). Her laboratory notebooks are still radioactive today and are kept in lead boxes." },
     { t: "marimi", lista: ["Z", "A", "Nn", "B"] },
     { t: "concepte", lista: ["radioactivity", "α radiation", "β radiation", "γ radiation", "α decay", "β decay", "displacement rules", "conservation of charge"] }

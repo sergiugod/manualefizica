@@ -301,16 +301,22 @@ T["6-3"] = {
   intro: "Sarea de bucătărie și apa distilată nu conduc curentul, dar soluția de sare îl conduce. Afli de ce, cine transportă sarcina prin soluții și cum se folosește curentul pentru a obține aluminiu, a purifica cuprul sau a acoperi un obiect cu un strat subțire de nichel ori de aur.",
   invata: [
     { t: "p", h: `<b>a. Disocierea electrolitică.</b> Substanțele (săruri, acizi, baze) ale căror soluții în apă sau în alte lichide conduc curentul electric se numesc <b>electroliți</b>. Sunt electroliți și unele substanțe topite. În molecula de NaCl atomul de sodiu cedează un electron atomului de clor: se formează ionii Na⁺ și Cl⁻. În apă interacțiunea cu moleculele de apă slăbește legătura dintre ioni, iar mișcarea termică desface moleculele în ioni.` },
+    { t: "fig", id: "foto-sare63", foto: "img/t63-sare.webp", alt: "Cristale cubice de sare cad într-un pahar cu apă și se dizolvă", cap: "Sarea se dizolvă în apă (imagine ilustrativă, ionii sunt desenați mult măriți). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 52.1, y: 14.6, t: "Cristalul de sare", d: "Este format din ioni Na⁺ și Cl⁻ așezați ordonat, legați puternic între ei. Uscat, nu conduce curentul.", k: ["c"] },
+        { x: 46.1, y: 79.4, t: "Dizolvarea", d: "Moleculele de apă desprind ionii de la suprafața cristalului. Firele subțiri din imagine sunt soluție mai concentrată.", k: ["d"] },
+        { x: 79.3, y: 74.1, t: "Ionii liberi", d: "În soluție ionii se mișcă haotic. Dacă apare un câmp electric, ei formează curentul.", k: ["i"] }
+      ] },
     { t: "def", titlu: "Disocierea electrolitică", h: `<p><b>Disocierea electrolitică</b> este descompunerea moleculelor substanței dizolvate în ioni de semne opuse.</p><p>Procesul invers, unirea ionilor de semne opuse în molecule neutre, se numește <b>recombinare</b>. În condiții neschimbate între cele două procese se stabilește un <b>echilibru dinamic</b>, iar concentrația ionilor este constantă. La încălzire echilibrul se stabilește la o concentrație mai mare a ionilor.</p>` },
     { t: "p", h: `Așadar purtătorii liberi de sarcină în electroliți sunt <b>ionii pozitivi și negativi</b>: electroliții au <b>conducție ionică</b>. Spre deosebire de metale și de semiconductoare, aici ionii transportă, pe lângă sarcină, și <b>substanță</b>.` },
-    { t: "fig", id: "electroliza", cap: "Baia electrolitică: ionii se deplasează spre electrozi.",
+    { t: "fig", id: "foto-baia63", foto: "img/t63-cuva.webp", alt: "Cuvă de sticlă cu soluție, un anod de cupru și un catod de oțel legați la o sursă; ionii se deplasează spre electrozi", cap: "Baia electrolitică: ionii se deplasează spre electrozi. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 30.6, y: 86.7, t: "Electrolitul", d: "Soluția conține ioni de ambele semne, care în lipsa câmpului se mișcă haotic.", k: ["sol"] },
-        { x: 55.6, y: 10, t: "Sursa", d: "Sursa creează câmpul electric dintre electrozi și menține curentul.", k: ["sursa"] },
-        { x: 33.3, y: 23.3, t: "Anodul", d: "Electrodul legat la polul pozitiv al sursei. Ionii negativi ajunși la el cedează electroni circuitului exterior.", k: ["anod"] },
-        { x: 66.7, y: 23.3, t: "Catodul", d: "Electrodul legat la polul negativ. Ionii pozitivi ajunși la el primesc electroni și devin atomi neutri, care se depun pe catod.", k: ["catod"] },
-        { x: 61.1, y: 50, t: "Cationii", d: "Ionii pozitivi se deplasează spre catod, de aceea se numesc cationi.", k: ["cat"] },
-        { x: 38.9, y: 73, t: "Anionii", d: "Ionii negativi se deplasează spre anod, de aceea se numesc anioni.", k: ["an"] }
+        { x: 74.4, y: 78.0, t: "Electrolitul", d: "Soluția conține ioni de ambele semne, care în lipsa câmpului se mișcă haotic.", k: ["sol"] },
+        { x: 50.0, y: 11.1, t: "Sursa", d: "Sursa creează câmpul electric dintre electrozi și menține curentul.", k: ["sursa"] },
+        { x: 33.3, y: 39.7, t: "Anodul", d: "Electrodul legat la polul pozitiv al sursei. Ionii negativi ajunși la el cedează electroni circuitului exterior.", k: ["anod"] },
+        { x: 66.7, y: 39.7, t: "Catodul", d: "Electrodul legat la polul negativ. Ionii pozitivi ajunși la el primesc electroni și devin atomi neutri, care se depun pe catod.", k: ["catod"] },
+        { x: 60.0, y: 50.9, t: "Cationii", d: "Ionii pozitivi se deplasează spre catod, de aceea se numesc cationi.", k: ["cat"] },
+        { x: 40.0, y: 43.7, t: "Anionii", d: "Ionii negativi se deplasează spre anod, de aceea se numesc anioni.", k: ["an"] }
       ] },
     { t: "def", titlu: "Electroliza", h: `<p>Vasul cu electrolit și doi electrozi se numește <b>baie electrolitică</b> (electrolizor). Electrodul legat la polul pozitiv este <b>anodul</b>, cel legat la polul negativ este <b>catodul</b>. Ionii pozitivi merg spre catod (<b>cationi</b>), iar ionii negativi spre anod (<b>anioni</b>).</p><p><b>Electroliza</b> este totalitatea proceselor electrochimice care au loc la electrozi când prin electrolit trece curentul. Substanțele formate se depun pe electrozi, rămân în soluție sau se degajă sub formă de gaz.</p>` },
     { t: "sim", nume: "electroliza" },
@@ -318,12 +324,54 @@ T["6-3"] = {
       opt: ["Sulf", "Cupru", "Oxigen", "Nimic"], c: 1,
       ex: "Ionii pozitivi Cu²⁺ merg spre catod, primesc câte doi electroni și se depun ca atomi de cupru.",
       indiciu: "Spre catod merg ionii pozitivi. Care ion al sulfatului de cupru este pozitiv?" },
+    { t: "fig", id: "foto-cheie63", foto: "img/t63-cheie.webp", alt: "O cheie de oțel și o placă de cupru într-un pahar cu soluție albastră; jumătatea de jos a cheii este acoperită cu cupru", cap: "Cuprarea unei chei de oțel (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 41.7, y: 74.1, t: "Cheia: catodul", d: "Este legată la polul negativ. Partea aflată în soluție se acoperă cu cupru.", k: ["c"] },
+        { x: 58.8, y: 62.2, t: "Placa de cupru: anodul", d: "Se dizolvă încet și trimite în soluție ioni Cu²⁺, de aceea soluția rămâne albastră.", k: ["a"] },
+        { x: 55.1, y: 46.6, t: "Ionii de cupru", d: "Merg spre cheie, primesc câte doi electroni și devin atomi.", k: ["i"] }
+      ] },
     { t: "p", h: `<b>b. Aplicații ale electrolizei.</b> <b>Electrometalurgia</b> obține metale din minereuri: aluminiul se obține prin electroliza bauxitei topite, între anozi de grafit și fundul băii, care este catodul; la fel se obțin sodiul, magneziul, beriliul. Prin <b>rafinare electrolitică</b> se purifică metalele: anodul este din cupru impur, catodul din cupru pur, iar soluția este de CuSO₄. Ionii Cu²⁺ se depun pe catod, ionii SO₄²⁻ dizolvă cuprul din anod, iar impuritățile cad pe fundul băii.` },
+    { t: "fig", id: "foto-aluminiu63", foto: "img/t63-aluminiu.webp", alt: "O hală lungă cu băi de electroliză; într-una se vede topitura portocalie", cap: "Obținerea aluminiului (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 47.3, y: 83.3, t: "Topitura", d: "Oxidul de aluminiu, obținut din bauxită, este dizolvat într-o sare topită, criolitul, la circa 960&nbsp;°C. Aluminiul lichid se adună pe fund, care este catodul.", k: ["t"] },
+        { x: 51.3, y: 41.0, t: "Barele groase", d: "Aduc un curent de sute de mii de amperi.", k: ["b"] },
+        { x: 40.6, y: 63.5, t: "Anozii", d: "Sunt din grafit și intră de sus în topitură. Se consumă treptat și trebuie înlocuiți.", k: ["a"] },
+        { x: 81.8, y: 43.7, t: "Șirul de băi", d: "Băile sunt legate în serie: prin toate trece același curent.", k: ["r"] }
+      ] },
+    { t: "fig", id: "foto-rafinare63", foto: "img/t63-rafinare.webp", alt: "Un rând de plăci mari de cupru ridicate de o macara deasupra unor cuve cu soluție albastră", cap: "Rafinarea electrolitică a cuprului (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 36.8, y: 51.6, t: "Catozii", d: "Plăci de cupru cu puritatea de circa 99,99&nbsp;%. Din ele se fac cablurile electrice.", k: ["c"] },
+        { x: 56.5, y: 79.4, t: "Soluția", d: "Conține sulfat de cupru și acid sulfuric.", k: ["s"] },
+        { x: 67.0, y: 91.3, t: "Cuvele", d: "În fiecare stau alternativ anozi din cupru impur și catozi. Din impuritățile căzute pe fund se scot aur și argint.", k: ["a"] }
+      ] },
     { t: "def", titlu: "Galvanostegia și galvanoplastia", h: `<p><b>Galvanostegia</b> este acoperirea obiectelor cu un strat subțire de metal care nu se corodează și le înfrumusețează: nichelare, cromare, argintare, aurire. Obiectul este catodul, iar anodul este din metalul care se depune.</p><p><b>Galvanoplastia</b> este obținerea prin electroliză a unor copii metalice ale obiectelor: un model de ceară acoperit cu grafit este catodul; stratul de metal depus formează un tipar.</p>` },
-    { t: "exemplu", enunt: "Printr-o baie cu soluție de CuSO₄ trece un curent de 2&nbsp;A timp de 10&nbsp;min. Câți ioni Cu²⁺ s-au depus pe catod?",
+    { t: "fig", id: "foto-galvano63", foto: "img/t63-galvano.webp", alt: "Un robinet cromat, un inel aurit, o lingură argintată și o cheie nichelată", cap: "Obiecte acoperite prin electroliză (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 18.6, y: 47.6, t: "Cromarea", d: "Un strat foarte subțire de crom peste nichel: tare, lucios, nu se corodează.", k: ["cr"] },
+        { x: 49.6, y: 52.9, t: "Aurirea", d: "Stratul de aur poate fi mai subțire decât un micrometru. Tot așa se auresc contactele electrice, pentru că aurul nu se oxidează.", k: ["au"] },
+        { x: 69.2, y: 31.7, t: "Argintarea", d: "Dă lingurii aspectul argintului. Cu timpul stratul se poate toci.", k: ["ag"] },
+        { x: 82.6, y: 48.9, t: "Nichelarea", d: "Nichelul apără de rugină, dar poate da alergii la contactul lung cu pielea.", k: ["ni"] }
+      ] },
+    { t: "exemplu", titlu: "Problemă rezolvată: ionii depuși pe catod", enunt: "Printr-o baie cu soluție de CuSO₄ trece un curent de 2&nbsp;A timp de 10&nbsp;min. Câți ioni Cu²⁺ s-au depus pe catod?",
       seDa: [`${q("I")} = 2&nbsp;A`, `${q("t")} = 10&nbsp;min`, `${q("val")} = 2`, `${q("e")} = ${EL}`], si: [`${q("t")} = 600&nbsp;s`],
       pasi: [`Sarcina transportată: ${q("q")} = ${q("I")}${q("t")} = 2 × 600&nbsp;C = 1200&nbsp;C`, `Fiecare ion are sarcina 2e, deci N = ${fr(q("q"), `2${q("e")}`)} = ${fr("1200", `3,2${p10(-19)}`)} = ${s("3,75", 21)}`], r: `N = ${s("3,75", 21)} ioni` },
     { t: "ext", titlu: "Pentru curioși", h: "Electroliza apei a fost observată în 1800 de Anthony Carlisle și William Nicholson, la câteva săptămâni după ce Alessandro Volta a construit prima pilă electrică. Legile cantitative ale electrolizei le-a stabilit Michael Faraday în 1833 (tema 6.8)." },
+    { t: "fig", id: "foto-acumulator63", foto: "img/t63-acumulator.webp", alt: "Un acumulator plat argintiu alături de un telefon deschis", cap: "Acumulatorul unui telefon (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 33.5, y: 48.9, t: "Acumulatorul", d: "În interior sunt foi foarte subțiri de electrozi, iar între ele un electrolit cu ioni de litiu. La descărcare ionii merg într-un sens, la încărcare se întorc.", k: ["e"] },
+        { x: 32.7, y: 19.8, t: "Banda de contact", d: "Pe ea se află și un mic circuit care oprește încărcarea la timp.", k: ["b"] },
+        { x: 62.5, y: 52.9, t: "Locul din telefon", d: "Nu îndoi, nu înțepa și nu încălzi un acumulator cu litiu: electrolitul se poate aprinde.", k: ["t"] }
+      ] },
+    { t: "p", uz: 1, h: `<b>Din viața de zi cu zi: electroliții și straturile metalice</b> <table class="tab"><tr><th>Unde</th><th>Electrolitul sau stratul</th><th>De ce contează</th></tr><tr><td>Robinetul din baie</td><td>strat de crom peste nichel</td><td>strălucește și nu se corodează</td></tr><tr><td>Cutia de conserve</td><td>oțel acoperit cu staniu</td><td>mâncarea nu atinge oțelul</td></tr><tr><td>Bateria telefonului</td><td>lichid cu ioni de litiu</td><td>ionii trec de la un electrod la altul la încărcare și la descărcare</td></tr><tr><td>Apa de la robinet</td><td>săruri dizolvate</td><td>conduce curentul: nu folosi aparate electrice cu mâinile ude</td></tr><tr><td>Corpul omului</td><td>soluții de săruri în sânge și în celule</td><td>de aceea curentul electric este periculos, dar tot așa se poate înregistra electrocardiograma</td></tr></table>` },
+    { t: "exemplu", titlu: "Problemă rezolvată: argintarea unei linguri", enunt: `O lingură se argintează la un curent de 0,5&nbsp;A timp de 32&nbsp;min. Fiecare ion Ag⁺ primește la catod un electron. Câți atomi de argint se depun și ce masă are stratul? Masa unui atom de argint este de 1,79·10<sup>−25</sup>&nbsp;kg.`,
+      seDa: [`<i>I</i> = 0,5&nbsp;A`, `<i>t</i> = 32&nbsp;min`, `<i>m</i><sub>0</sub> = 1,79·10<sup>−25</sup>&nbsp;kg`], si: [`<i>t</i> = 1920&nbsp;s`],
+      pasi: [`<i>q</i> = <i>I</i><i>t</i> = 0,5 × 1920&nbsp;C = 960&nbsp;C`, `<i>N</i> = ${fr(`<i>q</i>`, `<i>e</i>`)} = ${fr(`960`, `1,6·10<sup>−19</sup>`)} = 6·10<sup>21</sup>`, `<i>m</i> = <i>N</i><i>m</i><sub>0</sub> = 6·10<sup>21</sup> × 1,79·10<sup>−25</sup>&nbsp;kg ≈ 1,07·10<sup>−3</sup>&nbsp;kg`], r: `<i>N</i> = 6·10<sup>21</sup>; <i>m</i> ≈ 1,07&nbsp;g` },
+    { t: "exemplu", titlu: "Problemă rezolvată: de ce reciclăm dozele de aluminiu", enunt: `La obținerea aluminiului baia lucrează la tensiunea de 4,5&nbsp;V, iar fiecare ion Al³⁺ primește trei electroni. Un kilogram de aluminiu conține 2,23·10<sup>25</sup> atomi. Câtă energie electrică se consumă pentru 1&nbsp;kg de aluminiu? Cât timp ar lumina cu ea un bec LED de 10&nbsp;W?`,
+      seDa: [`<i>U</i> = 4,5&nbsp;V`, `<i>N</i> = 2,23·10<sup>25</sup>`, `<i>n</i> = 3`, `<i>P</i> = 10&nbsp;W`], si: [`datele sunt în SI`],
+      pasi: [`<i>q</i> = <i>N</i><i>n</i><i>e</i> = 2,23·10<sup>25</sup> × 3 × 1,6·10<sup>−19</sup>&nbsp;C ≈ 1,07·10<sup>7</sup>&nbsp;C`, `<i>W</i> = <i>q</i><i>U</i> ≈ 1,07·10<sup>7</sup> × 4,5&nbsp;J ≈ 4,8·10<sup>7</sup>&nbsp;J`, `<i>t</i> = ${fr(`<i>W</i>`, `<i>P</i>`)} = ${fr(`4,8·10<sup>7</sup>`, `10`)}&nbsp;s = 4,8·10<sup>6</sup>&nbsp;s`, `Sunt circa 13&nbsp;kWh, adică becul ar lumina aproape 56 de zile. Topirea dozelor vechi cere de vreo 20 de ori mai puțină energie.`], r: `<i>W</i> ≈ 4,8·10<sup>7</sup>&nbsp;J; circa 56 de zile` },
+    { t: "exemplu", titlu: "Problemă rezolvată: ionii din bateria telefonului", enunt: `Pe bateria unui telefon scrie 4000&nbsp;mA·h. Ce sarcină trece prin ea la o încărcare completă și câți ioni Li⁺ se mută de la un electrod la altul? În cât timp se încarcă la un curent constant de 2&nbsp;A?`,
+      seDa: [`<i>q</i> = 4000&nbsp;mA·h`, `<i>I</i> = 2&nbsp;A`], si: [`<i>q</i> = 4 × 3600&nbsp;C = 14&nbsp;400&nbsp;C`],
+      pasi: [`<i>N</i> = ${fr(`<i>q</i>`, `<i>e</i>`)} = ${fr(`14&nbsp;400`, `1,6·10<sup>−19</sup>`)} = 9·10<sup>22</sup>`, `<i>t</i> = ${fr(`<i>q</i>`, `<i>I</i>`)} = ${fr(`14&nbsp;400`, `2`)}&nbsp;s = 7200&nbsp;s`, `În realitate durează mai mult, fiindcă spre sfârșit telefonul micșorează curentul ca să protejeze bateria.`], r: `<i>q</i> = 14&nbsp;400&nbsp;C; <i>N</i> = 9·10<sup>22</sup>; <i>t</i> = 2&nbsp;h` },
     { t: "ret", titlu: "Reține", h: `<p>În electroliți purtătorii de sarcină sunt ionii, formați prin disociere electrolitică; curentul transportă și substanță.</p><p>Cationii merg spre catod (−), anionii spre anod (+). Electroliza se folosește la obținerea și purificarea metalelor, în galvanostegie și galvanoplastie.</p>` },
     { t: "marimi", lista: ["I", "q", "t", "e", "val"] },
     { t: "concepte", lista: ["electroliți", "disocierea electrolitică", "recombinare", "conducție ionică", "baie electrolitică", "anodul", "catodul", "electroliza", "rafinare electrolitică", "galvanostegia", "galvanoplastia"] }

@@ -301,16 +301,22 @@ T["6-3"] = {
   intro: "Table salt and distilled water do not conduct current, but salt solution does. You will find out why, what carries charge through solutions and how current is used to obtain aluminium, purify copper or coat an object with a thin layer of nickel or gold.",
   invata: [
     { t: "p", h: `<b>a. Electrolytic dissociation.</b> Substances (salts, acids, bases) whose solutions in water or other liquids conduct electric current are called <b>electrolytes</b>. Some molten substances are electrolytes too. In the NaCl molecule the sodium atom gives an electron to the chlorine atom: the ions Na⁺ and Cl⁻ are formed. In water, interaction with the water molecules weakens the bond between the ions, and thermal motion splits the molecules into ions.` },
+    { t: "fig", id: "foto-sare63", foto: "img/t63-sare.webp", alt: "Cubic salt crystals falling into a glass of water and dissolving", cap: "Salt dissolves in water (illustrative image, the ions are drawn greatly enlarged). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 52.1, y: 14.6, t: "The salt crystal", d: "It is made of Na⁺ and Cl⁻ ions in a regular order, strongly bound to one another. When dry, it does not conduct current.", k: ["c"] },
+        { x: 46.1, y: 79.4, t: "Dissolving", d: "Water molecules pull ions off the surface of the crystal. The fine streaks in the picture are a more concentrated solution.", k: ["d"] },
+        { x: 79.3, y: 74.1, t: "The free ions", d: "In the solution the ions move randomly. If an electric field appears, they form the current.", k: ["i"] }
+      ] },
     { t: "def", titlu: "Electrolytic dissociation", h: `<p><b>Electrolytic dissociation</b> is the splitting of the molecules of a dissolved substance into ions of opposite signs.</p><p>The reverse process, the joining of ions of opposite signs into neutral molecules, is called <b>recombination</b>. Under unchanged conditions a <b>dynamic equilibrium</b> is set up between the two processes, and the ion concentration is constant. When heated, the equilibrium is reached at a higher ion concentration.</p>` },
     { t: "p", h: `So the free charge carriers in electrolytes are <b>positive and negative ions</b>: electrolytes have <b>ionic conduction</b>. Unlike in metals and semiconductors, here the ions carry, besides charge, <b>matter</b> as well.` },
-    { t: "fig", id: "electroliza", cap: "The electrolytic bath: the ions move towards the electrodes.",
+    { t: "fig", id: "foto-baia63", foto: "img/t63-cuva.webp", alt: "A glass tank with a solution, a copper anode and a steel cathode connected to a source; the ions move to the electrodes", cap: "The electrolytic bath: the ions move towards the electrodes. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 30.6, y: 86.7, t: "The electrolyte", d: "The solution contains ions of both signs, which move randomly when there is no field.", k: ["sol"] },
-        { x: 55.6, y: 10, t: "The source", d: "The source creates the electric field between the electrodes and keeps the current going.", k: ["sursa"] },
-        { x: 33.3, y: 23.3, t: "The anode", d: "The electrode connected to the positive terminal of the source. Negative ions that reach it give electrons to the outer circuit.", k: ["anod"] },
-        { x: 66.7, y: 23.3, t: "The cathode", d: "The electrode connected to the negative terminal. Positive ions that reach it receive electrons and become neutral atoms, which are deposited on the cathode.", k: ["catod"] },
-        { x: 61.1, y: 50, t: "Cations", d: "Positive ions move towards the cathode, so they are called cations.", k: ["cat"] },
-        { x: 38.9, y: 73, t: "Anions", d: "Negative ions move towards the anode, so they are called anions.", k: ["an"] }
+        { x: 74.4, y: 78.0, t: "The electrolyte", d: "The solution contains ions of both signs, which move randomly when there is no field.", k: ["sol"] },
+        { x: 50.0, y: 11.1, t: "The source", d: "The source creates the electric field between the electrodes and keeps the current going.", k: ["sursa"] },
+        { x: 33.3, y: 39.7, t: "The anode", d: "The electrode connected to the positive terminal of the source. Negative ions that reach it give electrons to the outer circuit.", k: ["anod"] },
+        { x: 66.7, y: 39.7, t: "The cathode", d: "The electrode connected to the negative terminal. Positive ions that reach it receive electrons and become neutral atoms, which are deposited on the cathode.", k: ["catod"] },
+        { x: 60.0, y: 50.9, t: "Cations", d: "Positive ions move towards the cathode, so they are called cations.", k: ["cat"] },
+        { x: 40.0, y: 43.7, t: "Anions", d: "Negative ions move towards the anode, so they are called anions.", k: ["an"] }
       ] },
     { t: "def", titlu: "Electrolysis", h: `<p>A vessel with an electrolyte and two electrodes is called an <b>electrolytic bath</b> (electrolyser). The electrode connected to the positive terminal is the <b>anode</b>, the one connected to the negative terminal is the <b>cathode</b>. Positive ions go to the cathode (<b>cations</b>) and negative ions to the anode (<b>anions</b>).</p><p><b>Electrolysis</b> is the set of electrochemical processes that take place at the electrodes when current passes through an electrolyte. The substances formed are deposited on the electrodes, stay in the solution or are given off as gas.</p>` },
     { t: "sim", nume: "electroliza" },
@@ -318,12 +324,54 @@ T["6-3"] = {
       opt: ["Sulfur", "Copper", "Oxygen", "Nothing"], c: 1,
       ex: "The positive ions Cu²⁺ go to the cathode, each receive two electrons and are deposited as copper atoms.",
       indiciu: "Positive ions go to the cathode. Which ion of copper sulfate is positive?" },
+    { t: "fig", id: "foto-cheie63", foto: "img/t63-cheie.webp", alt: "A steel key and a copper plate in a beaker of blue solution; the lower part of the key is covered with copper", cap: "Copper-plating a steel key (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 41.7, y: 74.1, t: "The key: the cathode", d: "It is connected to the negative terminal. The part in the solution becomes covered with copper.", k: ["c"] },
+        { x: 58.8, y: 62.2, t: "The copper plate: the anode", d: "It dissolves slowly and sends Cu²⁺ ions into the solution, so the solution stays blue.", k: ["a"] },
+        { x: 55.1, y: 46.6, t: "The copper ions", d: "They move to the key, receive two electrons each and become atoms.", k: ["i"] }
+      ] },
     { t: "p", h: `<b>b. Uses of electrolysis.</b> <b>Electrometallurgy</b> obtains metals from ores: aluminium is obtained by electrolysis of molten bauxite between graphite anodes and the bottom of the bath, which is the cathode; sodium, magnesium and beryllium are obtained the same way. <b>Electrolytic refining</b> purifies metals: the anode is impure copper, the cathode pure copper and the solution CuSO₄. The Cu²⁺ ions are deposited on the cathode, the SO₄²⁻ ions dissolve the copper of the anode, and the impurities fall to the bottom of the bath.` },
+    { t: "fig", id: "foto-aluminiu63", foto: "img/t63-aluminiu.webp", alt: "A long hall with electrolysis cells; the orange melt can be seen in one of them", cap: "Obtaining aluminium (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 47.3, y: 83.3, t: "The melt", d: "Aluminium oxide, obtained from bauxite, is dissolved in a molten salt, cryolite, at about 960&nbsp;°C. The liquid aluminium gathers at the bottom, which is the cathode.", k: ["t"] },
+        { x: 51.3, y: 41.0, t: "The thick bars", d: "They bring a current of hundreds of thousands of amperes.", k: ["b"] },
+        { x: 40.6, y: 63.5, t: "The anodes", d: "They are made of graphite and enter the melt from above. They are gradually used up and must be replaced.", k: ["a"] },
+        { x: 81.8, y: 43.7, t: "The row of cells", d: "The cells are connected in series: the same current passes through all of them.", k: ["r"] }
+      ] },
+    { t: "fig", id: "foto-rafinare63", foto: "img/t63-rafinare.webp", alt: "A row of large copper plates lifted by a crane above tanks of blue solution", cap: "Electrolytic refining of copper (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 36.8, y: 51.6, t: "The cathodes", d: "Copper plates about 99.99&nbsp;% pure. Electric cables are made from them.", k: ["c"] },
+        { x: 56.5, y: 79.4, t: "The solution", d: "It contains copper sulfate and sulfuric acid.", k: ["s"] },
+        { x: 67.0, y: 91.3, t: "The tanks", d: "In each one anodes of impure copper alternate with cathodes. Gold and silver are extracted from the impurities that fall to the bottom.", k: ["a"] }
+      ] },
     { t: "def", titlu: "Electroplating and electroforming", h: `<p><b>Electroplating</b> is coating objects with a thin layer of a metal that does not corrode and makes them look better: nickel, chrome, silver or gold plating. The object is the cathode, and the anode is made of the metal being deposited.</p><p><b>Electroforming</b> is making metal copies of objects by electrolysis: a wax model coated with graphite is the cathode; the deposited layer of metal forms a mould.</p>` },
-    { t: "exemplu", enunt: "A current of 2&nbsp;A passes through a bath of CuSO₄ solution for 10&nbsp;min. How many Cu²⁺ ions have been deposited on the cathode?",
+    { t: "fig", id: "foto-galvano63", foto: "img/t63-galvano.webp", alt: "A chrome tap, a gold-plated ring, a silver-plated spoon and a nickel-plated key", cap: "Objects coated by electrolysis (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 18.6, y: 47.6, t: "Chromium plating", d: "A very thin layer of chromium over nickel: hard, shiny and free of corrosion.", k: ["cr"] },
+        { x: 49.6, y: 52.9, t: "Gold plating", d: "The gold layer can be thinner than a micrometre. Electrical contacts are gold-plated in the same way because gold does not oxidise.", k: ["au"] },
+        { x: 69.2, y: 31.7, t: "Silver plating", d: "It gives the spoon the look of silver. In time the layer can wear off.", k: ["ag"] },
+        { x: 82.6, y: 48.9, t: "Nickel plating", d: "Nickel protects against rust but can cause allergies in long contact with the skin.", k: ["ni"] }
+      ] },
+    { t: "exemplu", titlu: "Solved problem: the ions deposited on the cathode", enunt: "A current of 2&nbsp;A passes through a bath of CuSO₄ solution for 10&nbsp;min. How many Cu²⁺ ions have been deposited on the cathode?",
       seDa: [`${q("I")} = 2&nbsp;A`, `${q("t")} = 10&nbsp;min`, `${q("val")} = 2`, `${q("e")} = ${EL}`], si: [`${q("t")} = 600&nbsp;s`],
       pasi: [`Charge carried: ${q("q")} = ${q("I")}${q("t")} = 2 × 600&nbsp;C = 1200&nbsp;C`, `Each ion has the charge 2e, so N = ${fr(q("q"), `2${q("e")}`)} = ${fr("1200", `3.2${p10(-19)}`)} = ${s("3.75", 21)}`], r: `N = ${s("3.75", 21)} ions` },
     { t: "ext", titlu: "For the curious", h: "The electrolysis of water was observed in 1800 by Anthony Carlisle and William Nicholson, a few weeks after Alessandro Volta built the first electric battery. The quantitative laws of electrolysis were found by Michael Faraday in 1833 (topic 6.8)." },
+    { t: "fig", id: "foto-acumulator63", foto: "img/t63-acumulator.webp", alt: "A flat silvery battery next to an open phone", cap: "A phone battery (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 33.5, y: 48.9, t: "The battery", d: "Inside are very thin sheets of electrodes with an electrolyte containing lithium ions between them. When discharging, the ions move one way; when charging, they return.", k: ["e"] },
+        { x: 32.7, y: 19.8, t: "The contact strip", d: "It also carries a small circuit that stops the charging in time.", k: ["b"] },
+        { x: 62.5, y: 52.9, t: "Its place in the phone", d: "Do not bend, pierce or heat a lithium battery: the electrolyte can catch fire.", k: ["t"] }
+      ] },
+    { t: "p", uz: 1, h: `<b>From everyday life: electrolytes and metal coatings</b> <table class="tab"><tr><th>Where</th><th>Electrolyte or coating</th><th>Why it matters</th></tr><tr><td>Bathroom tap</td><td>chromium over nickel</td><td>it shines and does not corrode</td></tr><tr><td>Food can</td><td>steel coated with tin</td><td>the food does not touch the steel</td></tr><tr><td>Phone battery</td><td>a liquid with lithium ions</td><td>the ions move from one electrode to the other when charging and discharging</td></tr><tr><td>Tap water</td><td>dissolved salts</td><td>it conducts current: do not use electrical devices with wet hands</td></tr><tr><td>Human body</td><td>salt solutions in the blood and cells</td><td>this is why electric current is dangerous, but also why an electrocardiogram can be recorded</td></tr></table>` },
+    { t: "exemplu", titlu: "Solved problem: silver-plating a spoon", enunt: `A spoon is silver-plated at a current of 0.5&nbsp;A for 32&nbsp;min. Each Ag⁺ ion receives one electron at the cathode. How many silver atoms are deposited and what is the mass of the layer? The mass of a silver atom is 1.79·10<sup>−25</sup>&nbsp;kg.`,
+      seDa: [`<i>I</i> = 0.5&nbsp;A`, `<i>t</i> = 32&nbsp;min`, `<i>m</i><sub>0</sub> = 1.79·10<sup>−25</sup>&nbsp;kg`], si: [`<i>t</i> = 1920&nbsp;s`],
+      pasi: [`<i>q</i> = <i>I</i><i>t</i> = 0.5 × 1920&nbsp;C = 960&nbsp;C`, `<i>N</i> = ${fr(`<i>q</i>`, `<i>e</i>`)} = ${fr(`960`, `1.6·10<sup>−19</sup>`)} = 6·10<sup>21</sup>`, `<i>m</i> = <i>N</i><i>m</i><sub>0</sub> = 6·10<sup>21</sup> × 1.79·10<sup>−25</sup>&nbsp;kg ≈ 1.07·10<sup>−3</sup>&nbsp;kg`], r: `<i>N</i> = 6·10<sup>21</sup>; <i>m</i> ≈ 1.07&nbsp;g` },
+    { t: "exemplu", titlu: "Solved problem: why we recycle aluminium cans", enunt: `To obtain aluminium the cell works at 4.5&nbsp;V and each Al³⁺ ion receives three electrons. One kilogram of aluminium contains 2.23·10<sup>25</sup> atoms. How much electrical energy is used for 1&nbsp;kg of aluminium? How long could it light a 10&nbsp;W LED bulb?`,
+      seDa: [`<i>U</i> = 4.5&nbsp;V`, `<i>N</i> = 2.23·10<sup>25</sup>`, `<i>n</i> = 3`, `<i>P</i> = 10&nbsp;W`], si: [`the data are in SI units`],
+      pasi: [`<i>q</i> = <i>N</i><i>n</i><i>e</i> = 2.23·10<sup>25</sup> × 3 × 1.6·10<sup>−19</sup>&nbsp;C ≈ 1.07·10<sup>7</sup>&nbsp;C`, `<i>W</i> = <i>q</i><i>U</i> ≈ 1.07·10<sup>7</sup> × 4.5&nbsp;J ≈ 4.8·10<sup>7</sup>&nbsp;J`, `<i>t</i> = ${fr(`<i>W</i>`, `<i>P</i>`)} = ${fr(`4.8·10<sup>7</sup>`, `10`)}&nbsp;s = 4.8·10<sup>6</sup>&nbsp;s`, `That is about 13&nbsp;kWh: the bulb would shine for almost 56 days. Melting old cans needs about 20 times less energy.`], r: `<i>W</i> ≈ 4.8·10<sup>7</sup>&nbsp;J; about 56 days` },
+    { t: "exemplu", titlu: "Solved problem: the ions in a phone battery", enunt: `A phone battery is marked 4000&nbsp;mA·h. What charge passes through it during a full charge and how many Li⁺ ions move from one electrode to the other? How long does it take to charge at a constant current of 2&nbsp;A?`,
+      seDa: [`<i>q</i> = 4000&nbsp;mA·h`, `<i>I</i> = 2&nbsp;A`], si: [`<i>q</i> = 4 × 3600&nbsp;C = 14&nbsp;400&nbsp;C`],
+      pasi: [`<i>N</i> = ${fr(`<i>q</i>`, `<i>e</i>`)} = ${fr(`14&nbsp;400`, `1.6·10<sup>−19</sup>`)} = 9·10<sup>22</sup>`, `<i>t</i> = ${fr(`<i>q</i>`, `<i>I</i>`)} = ${fr(`14&nbsp;400`, `2`)}&nbsp;s = 7200&nbsp;s`, `In reality it takes longer, because towards the end the phone lowers the current to protect the battery.`], r: `<i>q</i> = 14&nbsp;400&nbsp;C; <i>N</i> = 9·10<sup>22</sup>; <i>t</i> = 2&nbsp;h` },
     { t: "ret", titlu: "Remember", h: `<p>In electrolytes the charge carriers are ions formed by electrolytic dissociation; the current also carries matter.</p><p>Cations go to the cathode (−), anions to the anode (+). Electrolysis is used to obtain and purify metals, in electroplating and in electroforming.</p>` },
     { t: "marimi", lista: ["I", "q", "t", "e", "val"] },
     { t: "concepte", lista: ["electrolytes", "electrolytic dissociation", "recombination", "ionic conduction", "electrolytic bath", "anode", "cathode", "electrolysis", "electrolytic refining", "electroplating", "electroforming"] }

@@ -196,7 +196,7 @@ function incheiere(zona, st, rezHtml, extra) {
 const FOTO = {
   fond41: "img/t41-fond.webp",
   masa41: "img/t41-masa.webp", sferaS: "img/s-sfera-suport.webp", sferaM: "img/s-sfera-metal.webp", placaS: "img/s-placa-sticla.webp", tubS: "img/s-tub-stins.webp", tubA: "img/s-tub-aprins.webp",
-  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", rezistor: "img/s-rezistor.webp", multim: "img/s-multimetru.webp", comut: "img/s-comutator.webp", aparat: "img/s-aparat.webp", reostat: "img/t55-reostat-gol.webp", cursor: "img/s-cursor.webp", spirala61: "img/t61-spirala.webp", spiralaR: "img/s-spirala.webp", vas61: "img/t61-vas.webp", magnetC: "img/s-magnet-cub.webp", termist62: "img/s-termistor.webp", fotorez62: "img/s-fotorezistor.webp", dioda62: "img/s-dioda.webp", pamantS: "img/s-pamant.webp",
+  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", rezistor: "img/s-rezistor.webp", multim: "img/s-multimetru.webp", comut: "img/s-comutator.webp", aparat: "img/s-aparat.webp", reostat: "img/t55-reostat-gol.webp", cursor: "img/s-cursor.webp", spirala61: "img/t61-spirala.webp", spiralaR: "img/s-spirala.webp", vas61: "img/t61-vas.webp", magnetC: "img/s-magnet-cub.webp", termist62: "img/s-termistor.webp", fotorez62: "img/s-fotorezistor.webp", dioda62: "img/s-dioda.webp", cuva63: "img/t63-cuva-sim.webp", elCu: "img/s-electrod-cu.webp", elOt: "img/s-electrod-ot.webp", pamantS: "img/s-pamant.webp",
   placaSus: "img/s-placa-sus.webp", placaJos: "img/s-placa-jos.webp"
 };
 const _foto = {};
@@ -2532,33 +2532,44 @@ S.dioda = (el) => {
 /* ---------- 6.3 Electroliza ---------- */
 const ELECTROLITI = [["CuSO₄ (cupru, n = 2)", 0.064, 2, "#c87533"], ["AgNO₃ (argint, n = 1)", 0.108, 1, "#d6dde8"], ["ZnSO₄ (zinc, n = 2)", 0.0654, 2, "#9ca3af"], ["NiSO₄ (nichel, n = 2)", 0.0587, 2, "#b8c4b0"]];
 S.electroliza = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: electroliza unei soluții de sare");
+  const box = cutie(el, "Simulare: electroliza unei soluții de sare");
   indemn(box, "Alege soluția și intensitatea curentului, apoi pornește electroliza. Ionii pozitivi merg spre catod, cei negativi spre anod, iar pe catod se depune metal.");
-  const P = panza(box, 640, 260, "O baie electrolitică cu anod și catod; ionii se deplasează spre electrozi, iar pe catod se depune un strat de metal");
+  const P = panza(box, 640, 360, "O baie electrolitică cu anod și catod; ionii se deplasează spre electrozi, iar pe catod se depune un strat de metal");
   const r = afisaj(box, [["t", "Timpul t"], ["q", "Sarcina q = It"], ["m", "Masa depusă m"]]);
   const ctl = controale(box, `<label>Soluția <select data-k="s">${ELECTROLITI.map((e, i) => `<option value="${i}">${e[0]}</option>`).join("")}</select></label>${rng("i", "I, A", 0.5, 5, 0.5, 2)}<button class="btn" data-k="p">Pornește</button><button class="btn alt" data-k="z">De la zero</button>`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  let merge = false, t = 0, q = 0;
-  const IONI = []; for (let i = 0; i < 28; i++) IONI.push([200 + Math.random() * 240, 110 + Math.random() * 120, i % 2 ? 1 : -1, Math.random() * PI2]);
-  g("p").onclick = () => { merge = !merge; g("p").textContent = TR(merge ? "Oprește" : "Pornește"); };
-  g("z").onclick = () => { t = 0; q = 0; }; g("s").onchange = () => { t = 0; q = 0; };
+  const g = (k) => ctl.querySelector(`[data-k="${k}"]`), AP = ["rgba(40,130,225,.40)", "rgba(190,215,240,.20)", "rgba(200,220,240,.20)", "rgba(40,190,120,.34)"], ION = ["Cu²⁺", "Ag⁺", "Zn²⁺", "Ni²⁺"], NEG = ["SO₄²⁻", "NO₃⁻", "SO₄²⁻", "SO₄²⁻"];
+  let merge = false, t = 0, q = 0, faza = 0, ist = [[0, 0]];
+  const IONI = []; for (let i = 0; i < 26; i++) IONI.push([148 + Math.random() * 150, 152 + Math.random() * 140, i % 2 ? 1 : -1, Math.random() * PI2]);
+  const zero = () => { t = 0; q = 0; ist = [[0, 0]]; };
+  g("p").onclick = () => { merge = !merge; g("p").textContent = TR(merge ? "Oprește" : "Pornește"); }; g("z").onclick = zero; g("s").onchange = zero;
   return bucla(P.c, (dt) => {
-    const [, M, n, col] = ELECTROLITI[+g("s").value], I = +g("i").value, k = M / (FARADAY * n), x = P.x;
+    const s = +g("s").value, [, M, n, col] = ELECTROLITI[s], I = +g("i").value, k = M / (FARADAY * n), x = P.x;
     ctl.querySelector('[data-v="i"]').textContent = fmt(I, 1);
-    if (merge) { t += dt * 60; q += I * dt * 60; }   // un minut pe secundă
-    const m = k * q;
-    x.clearRect(0, 0, 640, 260);
-    cutieR(x, 150, 90, 340, 150, 10, "rgba(90,168,255,.18)", C.ink);
-    cutieR(x, 170, 70, 22, 150, 3, "#d9473a", null); cutieR(x, 448, 70, 22, 150, 3, "#2f6fd6", null);
-    const st = Math.min(10, 1 + m * 400); x.fillStyle = col; x.fillRect(448 - st, 90, st, 128);
-    fire(x, [[181, 70], [181, 30], [312, 30]], C.ink, 2); batC(x, 314, 30, C); fire(x, [[326, 30], [459, 30], [459, 70]], C.ink, 2);
-    text(x, TR("anod (+)"), 181, 254, "#ff9b8f", "center", "700 12px Inter, sans-serif"); text(x, TR("catod (−)"), 459, 254, "#8fc2ff", "center", "700 12px Inter, sans-serif");
+    if (merge) { t += dt * 60; q += I * dt * 60; faza += (10 + I * 14) * dt; if (t - ist[ist.length - 1][0] > 20) ist.push([t, k * q]); }   // un minut pe secundă
+    const m = k * q, bg = foto("cuva63"); if (bg) x.drawImage(bg, 0, 0, 640, 360); else { x.fillStyle = "#101a2e"; x.fillRect(0, 0, 640, 360); cutieR(x, 20, 100, 403, 242, 4, null, "#8fd0d0"); }
+    const et = (z, X, Y, c = "#fff", al = "center", f = 14) => textF(x, z, X, Y, c, al, `800 ${f}px Inter, sans-serif`), XA = 104, XC = 340, W = 60, H = 214, Y0 = 62;
+    const D = [[XC, Y0 + 10], [XC, 30], [XA, 30], [XA, Y0 + 10]]; fir52(x, D); if (merge) curgere(x, D, faza, "#ffd166", 24, 3);
+    const placi = (v) => { x.save(); x.globalAlpha = v;
+    const a = foto("elCu"), c = foto("elOt"); if (a) x.drawImage(a, XA - W / 2, Y0, W, H); else cutieR(x, XA - W / 2, Y0 + 26, W, H - 26, 4, "#c87533"); if (c) x.drawImage(c, XC - W / 2, Y0, W, H); else cutieR(x, XC - W / 2, Y0 + 26, W, H - 26, 4, "#8a929c");
+    if (s) { x.save(); x.globalAlpha = .72 * v; cutieR(x, XA - W / 2, Y0 + 42, W, H - 43, 4, col); x.restore(); }   // anodul este din metalul care se depune
+    // stratul depus: întâi acoperă placa, apoi se îngroașă
+    const ap = Math.min(.9, m * 1000 / .8), gr = Math.min(11, m * 1000 * .55); if (m > 0) { x.save(); x.globalAlpha = ap * v; x.fillStyle = col; x.fillRect(XC - W / 2 - gr, 142, W + 2 * gr, H + Y0 - 142 + gr * .6); x.globalAlpha = ap * .55 * v; x.fillStyle = "#fff"; x.fillRect(XC - W / 2 - gr, 142, 3, H + Y0 - 142 + gr * .6); x.restore(); }
+    x.restore(); };
+    placi(1);
+    x.fillStyle = "rgba(170,220,255,.30)"; x.beginPath(); x.moveTo(53, 120); x.lineTo(389, 120); x.lineTo(416, 142); x.lineTo(26, 142); x.fill(); x.fillStyle = AP[s]; x.fillRect(26, 142, 390, 194);
+    x.save(); x.beginPath(); x.rect(0, 142, 440, 200); x.clip(); placi(.6); x.restore();   // plăcile se văd prin apă
     IONI.forEach((o) => {
-      o[3] += dt * 5; if (merge) o[0] += o[2] * I * 14 * dt; o[1] += Math.sin(o[3]) * 0.4;
-      if (o[0] > 440) o[0] = 200; if (o[0] < 200) o[0] = 440; o[1] = Math.max(104, Math.min(232, o[1]));
-      disc(x, o[0], o[1], 7, o[2] > 0 ? "#d9473a" : "#2f6fd6"); text(x, o[2] > 0 ? "+" : "−", o[0], o[1] + 4, "#fff", "center", "900 10px Inter, sans-serif");
+      o[3] += dt * 4; if (merge) o[0] += o[2] * (16 + I * 13) * dt; else o[0] += Math.cos(o[3] * 1.3) * 9 * dt; o[1] += Math.sin(o[3]) * .3;
+      if (o[0] > 298) o[0] = 146; if (o[0] < 144) o[0] = 296; o[1] = Math.max(158, Math.min(286, o[1])); bila41(x, o[0], o[1], 8, o[2]);
     });
-    text(x, "k = M/(Fn) = " + sci(k, 3) + " kg/C", 560, 120, C.muted, "center", "700 12px Inter, sans-serif");
+    x.save(); x.translate(168, 30); x.rotate(-Math.PI / 2); baterie46(x, 0, 0, ""); x.restore(); cutieR(x, 224, 9, 96, 42, 7, "#2b303b", "#626a79"); lcd52(x, 230, 15, 84, 30, fx(merge ? I : 0, 1) + " A");
+    et("anod (+)", XA, 322, "#ffb1a6"); et("catod (−)", XC, 322, "#a9d3ff"); et(ION[s] + " →", 222, 332, "#ffc4bb", "center", 13); et("← " + NEG[s], 222, 311, "#b9d6ff", "center", 13);
+    // masa depusă în timp
+    cutieR(x, 440, 14, 190, 332, 12, "rgba(6,16,44,.82)", "rgba(255,255,255,.3)"); et("masa depusă", 535, 38, "#d6e2f7", "center", 13); et(fmt(m * 1000, m * 1000 < 10 ? 2 : 1) + " g", 535, 64, "#ffd166", "center", 20);
+    const tm = [10, 20, 30, 60, 120, 240, 480, 960].find((v) => t / 60 <= v) || Math.ceil(t / 960) * 16, mm = [1, 2, 5, 10, 20, 50, 100, 200, 500].find((v) => m * 1000 <= v * .95) || Math.ceil(m * 1100), X1 = 484, Y1 = 274, GW = 132, GH = 172, px = (u) => X1 + u / 60 / tm * GW, py = (v) => Y1 - v * 1000 / mm * GH;
+    linieF(x, X1, Y1, X1 + GW + 6, Y1, "#fff", 2); linieF(x, X1, Y1, X1, Y1 - GH - 8, "#fff", 2); et("t, min", X1 + GW + 6, Y1 + 32, "#fff", "right", 12); et("m, g", X1 + 8, Y1 - GH - 2, "#fff", "left", 12); et("0", X1 - 8, Y1 + 14, "#d6e2f7", "center", 11); et(String(tm), X1 + GW, Y1 + 16, "#d6e2f7", "center", 11); et(String(tm / 2), X1 + GW / 2, Y1 + 16, "#d6e2f7", "center", 11); et(String(mm), X1 - 7, Y1 - GH + 5, "#d6e2f7", "right", 11); et(fmt(mm / 2, 1), X1 - 7, Y1 - GH / 2 + 5, "#d6e2f7", "right", 11);
+    const Q = ist.concat([[t, m]]); for (let i = 1; i < Q.length; i++) linieF(x, px(Q[i - 1][0]), py(Q[i - 1][1]), px(Q[i][0]), py(Q[i][1]), "#ff9a4d", 3); disc(x, px(t), py(m), 6, "#fff"); disc(x, px(t), py(m), 3.5, "#c7362b");
+    et("1 s = 1 min", 535, 334, "#d6e2f7", "center", 12);
     r.t.textContent = fmt(t / 60, 1) + " min"; r.q.textContent = fmt(q, 0) + " C"; r.m.textContent = fmt(m * 1000, 3) + " g";
   });
 };

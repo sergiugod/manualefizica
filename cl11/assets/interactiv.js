@@ -852,19 +852,6 @@ const leg6 = (x1, y1, x2, y2, gol) => {
 };
 const axe6 = (p, x0, y0, x1, y1, ex, ey) => `<line class="st1" style="stroke-width:2" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" marker-end="url(#${p}k)"/><line class="st1" style="stroke-width:2" x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" marker-end="url(#${p}k)"/><text class="tx" x="${x1 - 6}" y="${y0 + 26}" text-anchor="end">${ex}</text><text class="tx" x="${x0 + 14}" y="${y1 + 8}">${ey}</text>`;
 
-/* 6.3 Baia electrolitică */
-F.electroliza = () => {
-  let c = "", n = "";
-  [[300, 150], [340, 210], [380, 130], [420, 190]].forEach(([x, y]) => { c += ion6(x, y, 1) + fv("el", "r", x + 14, y, x + 40, y); });
-  [[310, 180], [360, 240], [400, 160], [430, 230]].forEach(([x, y]) => { n += ion6(x, y, -1) + fv("el", "b", x - 14, y, x - 40, y); });
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Baia electrolitică: ionii pozitivi se deplasează spre catod, ionii negativi spre anod">${def("el")}
-  <g data-k="sol"><rect x="170" y="100" width="380" height="180" rx="10" style="fill:#5aa8ff;opacity:.16"/><path class="st1" style="fill:none" d="M170 80 L170 280 L550 280 L550 80"/></g>
-  <g data-k="sursa">${fir5("240,70 240,30 350,30")}${batH5(350, 30)}${fir5("366,30 480,30 480,70")}<text class="tx sm" x="334" y="20">+</text><text class="tx sm" x="376" y="20">−</text></g>
-  <g data-k="anod"><rect x="228" y="70" width="24" height="170" rx="3" fill="#d9473a"/><text class="tx sm" x="160" y="130" text-anchor="end">anod (+)</text></g>
-  <g data-k="catod"><rect x="468" y="70" width="24" height="170" rx="3" fill="#2f6fd6"/><text class="tx sm" x="560" y="130">catod (−)</text></g>
-  <g data-k="cat">${c}</g><g data-k="an">${n}</g></svg>`;
-};
-
 /* 6.4 Ionizarea aerului de flacără */
 F.ionizareGaz = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Două discuri încărcate, legate la un electrometru; flacăra dintre ele ionizează aerul și electrometrul se descarcă">${def("ig")}
   <g data-k="disc"><ellipse cx="200" cy="130" rx="10" ry="70" fill="#d9473a"/><ellipse cx="330" cy="130" rx="10" ry="70" fill="#2f6fd6"/><text class="tx" x="180" y="56" text-anchor="middle">+</text><text class="tx" x="350" y="56" text-anchor="middle">−</text></g>
@@ -1484,6 +1471,16 @@ F["foto-punte"] = () => { const T = [520, 130], R = [760, 370], B = [520, 610], 
 F["foto-led"] = () => peste("fld62", `${DEF36}${semn46(612, 700, 1, 44)}${semn46(730, 700, -1, 44)}`);
 F["foto-incarcator"] = () => peste("fic62", "");
 F["foto-tren61"] = () => peste("ftr61", "");
+/* ===== Tema 6.3 ===== */
+F["foto-sare63"] = () => peste("fsa63", `${DEF36}<g data-k="i">${[[330, 540, 1], [398, 612, -1], [300, 670, -1], [390, 705, 1], [930, 560, -1], [1010, 610, 1], [940, 690, 1], [1030, 712, -1]].map(([x, y, s]) => `${Q41(x, y, 26, s)}`).join("")}${et(356, 500, "Na⁺")}${et(960, 510, "Cl⁻")}</g>`);
+F["foto-baia63"] = () => { const c = [[590, 262], [700, 342], [590, 424], [700, 506]], a = [[750, 300], [630, 384], [750, 464], [640, 552]];
+  return peste("fba63", `${DEF36}<g data-k="sursa">${fir53("M448 96 V 40 H 896 V 96")}<g transform="translate(1344 0) scale(-1 1)">${bat53(672, 40)}</g></g><g data-k="anod">${IMG("s-electrod-cu", 388, 74, 120, 428)}${et(170, 330, LB("anod (+)", "анод (+)", "anode (+)"))}</g><g data-k="catod">${IMG("s-electrod-ot", 836, 74, 120, 428)}${et(1204, 330, LB("catod (−)", "катод (−)", "cathode (−)"))}</g>
+  <g data-k="sol"><path d="M336 186 H 1010 L 1064 222 H 282 Z" fill="#7cc8ff" opacity=".38"/><path d="M282 222 H 1064 V 622 H 282 Z" fill="#2f8fe0" opacity=".33"/></g><g opacity=".55" clip-path="inset(148px 0 0 0)">${IMG("s-electrod-cu", 388, 74, 120, 428)}${IMG("s-electrod-ot", 836, 74, 120, 428)}</g><g data-k="cat">${c.map(([x, y]) => Q41(x, y, 24, 1) + sgL(x + 30, y, x + 86, y, "#ff9a4d", 6)).join("")}</g><g data-k="an">${a.map(([x, y]) => Q41(x, y, 24, -1) + sgL(x - 30, y, x - 86, y, "#7ee0f5", 6)).join("")}</g>`); };
+F["foto-cheie63"] = () => peste("fch63", `${DEF36}${semn46(500, 48, -1, 54)}${semn46(842, 48, 1, 54)}<g data-k="i">${[[690, 440], [682, 540]].map(([x, y]) => Q41(x, y, 20, 1) + sgL(x - 26, y, x - 66, y, "#ff9a4d", 6)).join("")}${et(672, 420 - 24, "Cu²⁺")}</g>`);
+F["foto-aluminiu63"] = () => peste("fal63", "");
+F["foto-rafinare63"] = () => peste("fra63", "");
+F["foto-galvano63"] = () => peste("fga63", "");
+F["foto-acumulator63"] = () => peste("fac63", "");
 /* ---------- Caseta „Unități de măsură în SI” ----------
    Se construiește singură din mărimile fiecărei teme (blocul „marimi”) și apare după ultima formulă.
    eq: cum se exprimă unitatea; tr: transformări utile; f: unitate fundamentală a SI; k: clasa de la care se arată eq. */

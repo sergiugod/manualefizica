@@ -77,7 +77,7 @@ const FOTO = {
   pahar6: "img/s-pahar6.webp", seringa6: "img/s-seringa6.webp", piston6: "img/s-piston6.webp",
   termo6: "img/s-termo6.webp", gheata6: "img/s-gheata6.webp", robinet6: "img/s-robinet6.webp", clasa6: "img/s-clasa6.webp", ceai6: "img/s-ceai6.webp", fierbe6: "img/s-fierbe6.webp", lapte6: "img/s-lapte6.webp", montaj6: "img/s-montaj6.webp", balon6: "img/s-balon6.webp", sticla6: "img/s-sticla6.webp",
   stativ6: "img/s-stativ6.webp", bila6: "img/s-bila6.webp", birou6: "img/s-birou6.webp", tubm6: "img/s-tubm6.webp",
-  masa6: "img/s-masa6.webp", electroscop6: "img/s-electroscop6.webp", electrometre6: "img/s-electrometre6.webp", pendul6: "img/s-pendul6.webp", masina6: "img/s-masina6.webp", furtuna06: "img/s-furtuna06.webp", furtuna16: "img/s-furtuna16.webp", magnet6: "img/s-magnet6.webp",
+  masa6: "img/s-masa6.webp", electroscop6: "img/s-electroscop6.webp", electrometre6: "img/s-electrometre6.webp", pendul6: "img/s-pendul6.webp", masina6: "img/s-masina6.webp", furtuna06: "img/s-furtuna06.webp", furtuna16: "img/s-furtuna16.webp", magnet6: "img/s-magnet6.webp", surse6: "img/s-surse6.webp", surse60: "img/s-surse60.webp", surse61: "img/s-surse61.webp", surse62: "img/s-surse62.webp", surse63: "img/s-surse63.webp", mar6: "img/s-mar6.webp", laser6: "img/s-laser6.webp", drum6: "img/s-drum6.webp",
   ccupru: "img/s-c-cupru6.webp", ccui: "img/s-c-cui6.webp", clingura: "img/s-c-lingura6.webp", cfolie: "img/s-c-folie6.webp", capa: "img/s-c-apa6.webp", cguma: "img/s-c-guma6.webp", csticla: "img/s-c-sticla6.webp", clemn: "img/s-c-lemn6.webp", crigla: "img/s-c-rigla6.webp", cportelan: "img/s-c-portelan6.webp"
 };
 const _foto = {};
@@ -859,6 +859,131 @@ S.camp6 = (el) => {
     x.save(); x.translate(bx, by); x.rotate(u); [["#1d5fd0", 1], ["#d8322f", -1]].forEach(([q, s]) => { x.fillStyle = q; x.beginPath(); x.moveTo(s * 27, 0); x.lineTo(0, 6.5); x.lineTo(0, -6.5); x.closePath(); x.fill(); }); disc(x, 0, 0, 3.4, "#a97c2e"); x.restore();
     const nv = Math.hypot(bx - CX - L * Math.cos(a), by - CY - L * Math.sin(a)), sv = Math.hypot(bx - CX + L * Math.cos(a), by - CY + L * Math.sin(a)), msg = Math.min(nv, sv) < 82 ? (sv < nv ? "Lângă polul S: capătul albastru (N) este atras." : "Lângă polul N: capătul albastru (N) este respins.") : "Trage busola mai aproape de un pol."; cutieR(x, 50, 384, 540, 30, 10, "rgba(8,20,48,.88)"); scris6(x, msg, 320, 405, "#ffd166", "center", 16);
     r.u.textContent = TR(sv < nv ? "spre polul S" : "dinspre polul N"); r.f.textContent = TR(F > 1.6 ? "foarte puternic" : F > .5 ? "puternic" : F > .18 ? "slab" : "foarte slab"); ["u", "f"].forEach((q) => { r[q].style.fontSize = ".85em"; });
+  });
+};
+/* ---------- 6.1 Patru surse de lumină într-o cameră întunecată ---------- */
+S.surse6 = (el) => {
+  const box = cutie(el, "Simulare: ce vezi pe întuneric?");
+  indemn(box, "Aprinde și stinge sursele. Apoi stinge tot și trage lumina zilei până la zero. Ce mai vezi?");
+  const P = panza(box, 640, 372, "O masă cu lumânare, bec, lanternă și lampă cu gaz, care se pot aprinde sau stinge într-o cameră întunecată");
+  const r = afisaj(box, [["n", "Surse aprinse"], ["v", "Se văd"], ["c", "Corpurile luminate"]]);
+  const N = ["Lumânarea", "Becul", "Lanterna", "Lampa cu gaz"], ctl = controale(box, `${N.map((n, i) => `<button class="btn alt" data-k="s${i}">${n}</button>`).join("")}${rng("z", "Lumina zilei, %", 0, 100, 5, 0)}`), g = (k) => ctl.querySelector(`[data-k="${k}"]`), on = [1, 0, 0, 0], a = [1, 0, 0, 0]; let am = 0, ts = 0;
+  const col = () => N.forEach((n, i) => { g("s" + i).classList.toggle("warm", !!on[i]); g("s" + i).classList.toggle("alt", !on[i]); g("s" + i).setAttribute("aria-pressed", !!on[i]); }); N.forEach((n, i) => { g("s" + i).onclick = () => { on[i] = on[i] ? 0 : 1; col(); }; }); col();
+  const X = [112, 246, 372, 532], Y = [118, 150, 262, 170];
+  manevre(P, ctl, [...N.map((n, i) => ({ apasa: "s" + i, at: () => [X[i], 306], zona: (x, y) => Math.abs(x - X[i]) < 56 && y > 40 && y < 300 })), { k: "z", sina: [24, 290, 24, 50], et: "ziua" }]);
+  return bucla(P.c, (dt) => {
+    const x = P.x, z = +g("z").value; dt = Math.min(dt, .05); ts += dt; am += (z / 100 - am) * (1 - Math.exp(-dt * 6)); on.forEach((v, i) => { a[i] += (v - a[i]) * (1 - Math.exp(-dt * 9)); }); ctl.querySelector('[data-v="z"]').textContent = z;
+    x.fillStyle = "#000"; x.fillRect(0, 0, 640, 372); const S0 = a[0] * .5 + a[1] * .8 + a[2] * .5 + a[3] * .5, b = Math.min(2.6, am * 2.6 + Math.min(1.15, S0)), im = foto("surse6"); if (im) { x.save(); x.globalCompositeOperation = "lighter"; for (let q = b; q > .01; q -= 1) { x.globalAlpha = Math.min(1, q); x.drawImage(im, 0, 0, 640, 333); }
+      a.forEach((v, i) => { const l = foto("surse6" + i); if (l && v > .01) { x.globalAlpha = v * (i === 0 || i === 3 ? .93 + .07 * Math.sin(ts * 11 + i) * Math.sin(ts * 7) : 1); x.drawImage(l, 0, 0, 640, 333); } }); x.restore(); }
+    const n = on.reduce((p, q) => p + q, 0), msg = !n && !z ? "Nu vezi nimic, deși obiectele sunt tot acolo!" : !n ? "Nicio sursă aprinsă: obiectele se văd fiindcă împrăștie lumina zilei." : "Sursa emite lumină, iar masa și celelalte obiecte o împrăștie."; x.fillStyle = "#0a1a3c"; x.fillRect(0, 333, 640, 39); scris6(x, msg, 320, 358, n || z ? "#ffd166" : "#ffb066", "center", 16);
+    r.n.textContent = "" + n; r.v.textContent = TR(!n && !z ? "nimic" : n ? "surse și corpuri luminate" : "numai corpuri luminate"); r.c.textContent = TR(b < .05 ? "nu se văd" : b < .7 ? "slab luminate" : "bine luminate"); ["v", "c"].forEach((k) => { r[k].style.fontSize = ".8em"; });
+  });
+};
+
+/* ---------- 6.1 Foi suprapuse în fața unui măr ---------- */
+S.straturi6 = (el) => {
+  const box = cutie(el, "Simulare: ce se vede prin foi?");
+  indemn(box, "Alege materialul și numărul de foi, apoi trage foile peste măr. Când îl vezi clar, când încețoșat și când deloc?");
+  const P = panza(box, 640, 372, "Un măr pe masă, peste care se trag foi din diferite materiale; alături, un aparat arată câtă lumină trece");
+  const r = afisaj(box, [["l", "Lumina care trece"], ["f", "Corpul este"], ["v", "Mărul se vede"]]);
+  const O = [["folie de plastic", .955, 0, "230,242,255", 0], ["sticlă mată", .86, 3, "236,240,240", 1], ["hârtie de calc", .7, 2.2, "240,238,228", 1], ["foaie de caiet", .42, 6, "250,250,250", 1], ["sticlă de ochelari de soare", .3, 0, "34,40,48", 0], ["carton", 0, 0, "176,132,84", 2]];
+  const ctl = controale(box, `<label>Materialul <select data-k="m">${O.map((o, i) => `<option value="${i}">${o[0]}</option>`).join("")}</select></label>${rng("n", "Câte foi", 1, 20, 1, 1)}${rng("p", "Cât acoperă, %", 0, 100, 5, 60)}`), g = (k) => ctl.querySelector(`[data-k="${k}"]`), mic = document.createElement("canvas"), mx = mic.getContext("2d");
+  const W = 412, H = 330, X0 = 14, Y0 = 0;
+  manevre(P, ctl, [{ k: "p", R: 40, at: () => [X0 + 12 + (W - 24) * +g("p").value / 100, 165], pune: (X) => 100 * (X - X0 - 12) / (W - 24) }, { k: "n", sina: [470, 300, 614, 300], et: () => TR("foi:") + " " + g("n").value, el: [542, 326, "center"] }, { next: "m", at: () => [466, 34], et: "alt material" }]);
+  return bucla(P.c, () => {
+    const x = P.x, o = O[+g("m").value], n = +g("n").value, p = +g("p").value / 100, T = Math.pow(o[1], n), B = o[2] * n; ctl.querySelector('[data-v="n"]').textContent = n; ctl.querySelector('[data-v="p"]').textContent = g("p").value; noapte6(x, 640, 372); const im = foto("mar6");
+    x.save(); x.beginPath(); x.rect(X0, Y0, W, H); x.clip(); if (im) x.drawImage(im, X0, Y0 - 17, W, 365); else { x.fillStyle = "#c79a62"; x.fillRect(X0, Y0, W, H); }
+    const w = 12 + (W - 24) * p; if (p > .005) { x.beginPath(); x.rect(X0, Y0, w, H); x.clip();
+      if (o[4] === 2) { x.fillStyle = "rgb(176,132,84)"; x.fillRect(X0, 0, W, H); for (let i = 0; i < 70; i++) { x.fillStyle = i % 2 ? "rgba(120,84,46,.12)" : "rgba(255,230,190,.10)"; x.fillRect(X0, i * 4.8, W, 2 + i % 3); } }
+      else { if (im && B > 0) { const k = Math.max(3, Math.round(W / (1 + B * 2.4))); mic.width = k; mic.height = Math.max(3, Math.round(k * 365 / W)); mx.imageSmoothingQuality = "high"; mx.drawImage(im, 0, 0, mic.width, mic.height); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high"; x.drawImage(mic, X0, -17, W, 365); }
+        const alb = o[4] ? Math.min(.985, 1 - Math.pow(.93, B) * Math.pow(o[1], .55 * n)) : Math.min(.9, 1 - Math.pow(o[0].startsWith("sti") ? .42 : .978, n)); x.fillStyle = `rgba(${o[3]},${alb})`; x.fillRect(X0, 0, W, H); if (o[4]) { x.fillStyle = `rgba(20,20,24,${.42 * (1 - T)})`; x.fillRect(X0, 0, W, H); } else for (let i = 0; i < Math.min(8, n); i++) { x.fillStyle = "rgba(255,255,255,.05)"; x.beginPath(); x.moveTo(X0 + 40 + i * 9, 0); x.lineTo(X0 + 110 + i * 9, 0); x.lineTo(X0 + 20 + i * 9, H); x.lineTo(X0 - 50 + i * 9, H); x.fill(); } } } x.restore();
+    if (p > .005) for (let i = Math.min(10, n) - 1; i >= 0; i--) linie(x, X0 + w + i * 2.2, 0, X0 + w + i * 2.2, H, i % 2 ? "rgba(255,255,255,.75)" : "rgba(60,70,90,.7)", 1.4);
+    // aparatul care măsoară lumina
+    scris6(x, "lumina care trece", 542, 74, "#fff", "center", 14); const R = 58, cy = 160; x.beginPath(); x.arc(542, cy, R + 8, Math.PI, 0); x.closePath(); x.fillStyle = "#f4f7fb"; x.fill(); x.strokeStyle = "#c9a24a"; x.lineWidth = 4; x.stroke(); for (let i = 0; i <= 10; i++) { const u = Math.PI + i * Math.PI / 10; linie(x, 542 + R * Math.cos(u), cy + R * Math.sin(u), 542 + (R - (i % 5 ? 7 : 13)) * Math.cos(u), cy + (R - (i % 5 ? 7 : 13)) * Math.sin(u), "#1b2438", i % 5 ? 1.3 : 2.4); } const u = Math.PI + T * Math.PI; linie(x, 542, cy, 542 + (R - 5) * Math.cos(u), cy + (R - 5) * Math.sin(u), "#d6262b", 3.4); disc(x, 542, cy, 6, "#1b2438"); scris6(x, fmt(T * 100, 0) + " %", 542, 196, "#ffd166", "center", 24);
+    for (let i = 0; i < 5; i++) { const y = 218 + i * 13; linie(x, 462, y, 534, y, "#ffe066", 3); cutieR(x, 538, y - 6, 6, 12, 1, `rgba(${o[3]},.9)`); x.globalAlpha = Math.max(.03, T); linie(x, 548, y, 620, y, "#ffe066", 3); x.globalAlpha = 1; }
+    const f = T < .01 ? 2 : o[4] === 0 ? 0 : 1, vz = T < .01 ? 2 : B < 1 ? (T < .12 ? 1 : 0) : B > 14 ? 2 : 1, msg = f === 2 ? "Lumina nu trece: mărul din spate nu se vede." : f ? "Lumina trece, dar se împrăștie: vezi doar o pată roșie." : T < .5 ? "Vezi clar, dar mai întunecat: o parte din lumină s-a oprit." : "Lumina trece, iar mărul se vede clar."; scris6(x, vz === 2 && f === 1 ? "Sunt prea multe foi: lumina abia mai trece." : msg, 320, 358, "#ffd166", "center", 16);
+    r.l.textContent = fmt(T * 100, 0) + " %"; r.f.textContent = TR(["transparent", "translucid", "opac"][f]); r.v.textContent = TR(["clar", "neclar", "deloc"][vz]); ["f", "v"].forEach((k) => { r[k].style.fontSize = ".9em"; });
+  });
+};
+
+/* ---------- 6.2 Trei cartoane cu găuri ---------- */
+S.cartoane6 = (el) => {
+  const box = cutie(el, "Simulare: aliniază găurile");
+  indemn(box, "Trage fiecare carton în sus sau în jos până când raza ajunge pe ecran. Cum trebuie să stea cele trei găuri?");
+  const P = panza(box, 640, 372, "Un laser, trei cartoane cu câte o gaură și un ecran; raza trece numai dacă găurile sunt pe aceeași dreaptă");
+  const r = afisaj(box, [["t", "Raza trece prin"], ["e", "Pe ecran"], ["n", "Încercări reușite"]]);
+  const ctl = controale(box, `${rng("1", "Cartonul 1", -80, 80, 2, 40)}${rng("2", "Cartonul 2", -80, 80, 2, -30)}${rng("3", "Cartonul 3", -80, 80, 2, 60)}${rng("l", "Înălțimea laserului", -60, 60, 2, 0)}<button class="btn alt" data-k="a">Amestecă</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`), XC = [226, 346, 466], Y0 = 176, p = [40, -30, 60]; let L = 0, bun = 0, era = false, fum = 0;
+  g("a").onclick = () => { ["1", "2", "3"].forEach((k) => { g(k).value = 2 * Math.round((Math.random() - .5) * 78); }); g("l").value = 2 * Math.round((Math.random() - .5) * 50); };
+  manevre(P, ctl, [{ k: "l", dir: "v", at: () => [40, Y0 + 58 - +g("l").value], pune: (X, Y) => Y0 + 58 - Y, zona: (X, Y) => X < 130 && Math.abs(Y - Y0 + +g("l").value) < 44 }, ...XC.map((X0, i) => ({ k: "" + (i + 1), dir: "v", at: () => [X0, Y0 + 72 - +g("" + (i + 1)).value], pune: (X, Y) => Y0 + 72 - Y, zona: (X, Y) => Math.abs(X - X0) < 32 && Math.abs(Y - Y0 + +g("" + (i + 1)).value) < 96 })), { apasa: "a", at: () => [30, 26], et: "amestecă" }]);
+  return bucla(P.c, (dt) => {
+    const x = P.x; fum += dt; [0, 1, 2].forEach((i) => { p[i] += (+g("" + (i + 1)).value - p[i]) * (1 - Math.exp(-dt * 14)); ctl.querySelector(`[data-v="${i + 1}"]`).textContent = fmt(+g("" + (i + 1)).value / 10, 1) + " cm"; }); L += (+g("l").value - L) * (1 - Math.exp(-dt * 14)); ctl.querySelector('[data-v="l"]').textContent = fmt(+g("l").value / 10, 1) + " cm";
+    const G = x.createLinearGradient(0, 0, 0, 372); G.addColorStop(0, "#10151c"); G.addColorStop(.8, "#1a2029"); G.addColorStop(.801, "#3a2a1c"); G.addColorStop(1, "#1c130c"); x.fillStyle = G; x.fillRect(0, 0, 640, 372);
+    const yl = Y0 - L, ok = p.map((v) => Math.abs(v - L) < 6.5), k = ok[0] ? (ok[1] ? (ok[2] ? 3 : 2) : 1) : 0, xe = k === 3 ? 590 : XC[k] - 5; if (k === 3 && !era) bun++; era = k === 3;
+    // laserul din fotografie
+    const im = foto("laser6"); linie(x, 62, yl + 30, 62, 300, "#6d7683", 7); if (im) { x.save(); x.beginPath(); if (x.roundRect) x.roundRect(6, yl - 44, 120, 78, 8); else x.rect(6, yl - 44, 120, 78); x.clip(); x.drawImage(im, -2, yl - 53.5, 138, 106); x.restore(); } else cutieR(x, 20, yl - 12, 100, 24, 5, "#222a35");
+    // ecranul
+    x.fillStyle = "#e9edf1"; x.beginPath(); x.moveTo(590, 60); x.lineTo(612, 46); x.lineTo(612, 306); x.lineTo(590, 298); x.closePath(); x.fill();
+    const raza = (a, b) => { x.save(); x.globalCompositeOperation = "lighter"; [["rgba(40,255,110,.12)", 13], ["rgba(60,255,130,.35)", 5], ["#b9ffd0", 1.8]].forEach(([c, w]) => linie(x, a, yl, b, yl, c, w)); x.restore(); };
+    const carton = (i) => { const X = XC[i], y = Y0 - p[i]; x.fillStyle = "rgba(0,0,0,.35)"; x.beginPath(); x.ellipse(X + 6, 302, 40, 7, 0, 0, PI2); x.fill(); linie(x, X, y + 80, X, 300, "#8b95a5", 5); const q = x.createLinearGradient(X - 24, 0, X + 24, 0); q.addColorStop(0, "#d9b27c"); q.addColorStop(1, "#a87a45"); x.beginPath(); x.moveTo(X - 22, y - 76); x.lineTo(X + 22, y - 92); x.lineTo(X + 22, y + 76); x.lineTo(X - 22, y + 92); x.closePath(); x.fillStyle = q; x.fill(); x.strokeStyle = "#6e4c26"; x.lineWidth = 1.5; x.stroke(); x.fillStyle = "#0c1016"; x.beginPath(); x.ellipse(X, y, 5, 8, 0, 0, PI2); x.fill(); scris6(x, "" + (i + 1), X, y - 48, "#fff", "center", 17); };
+    // segmentele razei se desenează în spatele cartoanelor următoare
+    for (let i = 0; i < 3; i++) { if (i <= k) raza(i ? XC[i - 1] : 122, XC[i]); carton(i); } if (k === 3) { raza(XC[2], 600); }
+    if (k < 3) { const h = x.createRadialGradient(xe - 6, yl, 1, xe - 6, yl, 16); h.addColorStop(0, "rgba(200,255,215,.95)"); h.addColorStop(1, "rgba(40,255,110,0)"); x.fillStyle = h; x.fillRect(xe - 24, yl - 18, 36, 36); } else { const h = x.createRadialGradient(601, yl, 1, 601, yl, 26); h.addColorStop(0, "#f2fff5"); h.addColorStop(.25, "rgba(60,255,120,.95)"); h.addColorStop(1, "rgba(40,255,110,0)"); x.fillStyle = h; x.fillRect(574, yl - 28, 54, 56); }
+    if (k === 3) linie(x, 130, yl - 14, 585, yl - 14, "rgba(255,224,102,.75)", 1.6, true);
+    scris6(x, "ecranul", 598, 34, "#fff", "center", 13); cutieR(x, 40, 332, 560, 32, 10, "rgba(8,20,48,.9)"); scris6(x, k === 3 ? "Găurile sunt pe aceeași dreaptă: lumina merge drept!" : ["Raza este oprită de cartonul 1.", "Raza este oprită de cartonul 2.", "Raza este oprită de cartonul 3."][k], 320, 354, k === 3 ? "#7ef0b0" : "#ffd166", "center", 16);
+    r.t.textContent = k + " / 3"; r.e.textContent = TR(k === 3 ? "pată verde" : "întuneric"); r.n.textContent = "" + bun; r.e.style.fontSize = ".9em";
+  });
+};
+
+/* ---------- 6.2 Fascicule: paralel, divergent, convergent ---------- */
+S.fascicule6 = (el) => {
+  const box = cutie(el, "Simulare: trei feluri de fascicule");
+  indemn(box, "Rotește inelul lanternei ca să deschizi sau să strângi fasciculul, apoi mută peretele. Cum se schimbă pata de lumină?");
+  const P = panza(box, 640, 372, "O lanternă care trimite un fascicul spre un perete mobil; razele sunt paralele, se depărtează sau se strâng");
+  const r = afisaj(box, [["f", "Fasciculul este"], ["l", "Distanța până la perete"], ["d", "Diametrul petei"]]);
+  const ctl = controale(box, `${rng("a", "Inelul lanternei, °", -10, 12, 1, 6)}${rng("l", "Distanța până la perete, cm", 20, 90, 1, 70)}`), g = (k) => ctl.querySelector(`[data-k="${k}"]`), X0 = 132, CY = 162, K = 5, R0 = 25; let A = 6, D = 70;       // 5 px = 1 cm; la ieșire fasciculul are 10 cm
+  manevre(P, ctl, [{ k: "l", at: () => [X0 + K * +g("l").value + 12, 322], pune: (X) => (X - 12 - X0) / K, zona: (X, Y) => Math.abs(X - X0 - 12 - K * +g("l").value) < 26 && Y > 20 && Y < 310 }, { k: "a", dir: "v", R: 40, at: () => [104, CY + 46 - 2.6 * (+g("a").value - 1)], pune: (X, Y) => 1 + (CY + 46 - Y) / 2.6, et: "inelul", ep: "s" }]);
+  return bucla(P.c, (dt) => {
+    const x = P.x; A += (+g("a").value - A) * (1 - Math.exp(-dt * 10)); D += (+g("l").value - D) * (1 - Math.exp(-dt * 12)); ctl.querySelector('[data-v="a"]').textContent = String(g("a").value).replace("-", "−"); ctl.querySelector('[data-v="l"]').textContent = g("l").value; const t = Math.tan(A * Math.PI / 180), h = (X) => R0 + (X - X0) * t, XW = X0 + K * D, hw = Math.max(2.2, Math.abs(h(XW)));
+    const G = x.createLinearGradient(0, 0, 0, 372); G.addColorStop(0, "#0c1118"); G.addColorStop(.82, "#171d27"); G.addColorStop(.821, "#38291b"); G.addColorStop(1, "#1b120b"); x.fillStyle = G; x.fillRect(0, 0, 640, 372);
+    // peretele
+    const w = x.createLinearGradient(XW, 0, XW + 26, 0); w.addColorStop(0, "#5a6270"); w.addColorStop(1, "#343b47"); x.fillStyle = w; x.beginPath(); x.moveTo(XW, 26); x.lineTo(XW + 26, 12); x.lineTo(XW + 26, 316); x.lineTo(XW, 306); x.closePath(); x.fill();
+    // fasciculul
+    const foc = t < 0 ? X0 - R0 / t : 1e9, pas = 4; x.save(); x.globalCompositeOperation = "lighter"; for (let X = X0; X < XW; X += pas) { const q = Math.max(1.6, Math.abs(h(X))), u = Math.min(.62, .3 * Math.sqrt(R0 / q)); x.fillStyle = `rgba(255,240,190,${u})`; x.fillRect(X, CY - q, Math.min(pas, XW - X), 2 * q); }
+    const al = Math.min(1, .95 * Math.sqrt(R0 / hw)), S1 = x.createRadialGradient(0, 0, 0, 0, 0, 1); S1.addColorStop(0, `rgba(255,250,225,${al})`); S1.addColorStop(.8, `rgba(255,240,190,${al * .8})`); S1.addColorStop(1, "rgba(255,240,190,0)"); x.save(); x.beginPath(); x.moveTo(XW, 26); x.lineTo(XW + 26, 12); x.lineTo(XW + 26, 316); x.lineTo(XW, 306); x.closePath(); x.clip(); x.translate(XW + 12, CY); x.scale(Math.max(3, Math.min(13, hw * .3)), hw * 1.08); x.fillStyle = S1; x.beginPath(); x.arc(0, 0, 1, 0, PI2); x.fill(); x.restore(); x.restore();
+    // razele
+    [-1, -.5, 0, .5, 1].forEach((s) => { const y0 = CY + s * R0, y1 = CY + s * h(XW); linie(x, X0, y0, XW, y1, s === 0 ? "rgba(255,120,40,.75)" : "rgba(255,150,60,.95)", s === 0 ? 1.4 : 2); const m = X0 + (XW - X0) * .32, ym = CY + s * h(m), an = Math.atan2(y1 - y0, XW - X0); x.save(); x.translate(m, ym); x.rotate(an); x.fillStyle = "#ff9f43"; x.beginPath(); x.moveTo(8, 0); x.lineTo(-4, -5); x.lineTo(-4, 5); x.closePath(); x.fill(); x.restore(); });
+    if (foc < XW) { disc(x, foc, CY, 5, "#fff"); scris6(x, "punctul de întâlnire", foc, CY - 44, "#fff", "center", 13); }
+    // lanterna
+    let L = x.createLinearGradient(0, CY - 20, 0, CY + 20); L.addColorStop(0, "#5a6473"); L.addColorStop(.35, "#2a313c"); L.addColorStop(1, "#0f1319"); cutieR(x, 8, CY - 17, 74, 34, 6, L); L = x.createLinearGradient(0, CY - 32, 0, CY + 32); L.addColorStop(0, "#7d8897"); L.addColorStop(.35, "#39424f"); L.addColorStop(1, "#151a21"); x.fillStyle = L; x.beginPath(); x.moveTo(80, CY - 17); x.lineTo(92, CY - 31); x.lineTo(128, CY - 31); x.lineTo(128, CY + 31); x.lineTo(92, CY + 31); x.lineTo(80, CY + 17); x.closePath(); x.fill(); for (let i = 0; i < 11; i++) { const y = CY - 28 + ((i * 5.6 + A * 2.6 + 90) % 56); linie(x, 94, y, 116, y, "rgba(255,255,255,.2)", 1.4); } x.fillStyle = "#fffbe0"; x.beginPath(); x.ellipse(129, CY, 4, R0 + 2, 0, 0, PI2); x.fill();
+    const d = 2 * hw / K, f = Math.abs(A) < .6 ? 0 : A > 0 ? 1 : 2; linie(x, X0, 290, XW, 290, "#ffd166", 1.6); [X0, XW].forEach((X) => linie(x, X, 284, X, 296, "#ffd166", 1.6)); scris6(x, fmt(D, 0) + " cm", (X0 + XW) / 2, 282, "#ffd166", "center", 14);
+    cutieR(x, 40, 338, 560, 30, 10, "rgba(8,20,48,.9)"); scris6(x, f === 0 ? "Raze paralele: pata nu se schimbă când muți peretele." : f === 1 ? "Raze care se depărtează: departe, pata este mare și slabă." : foc < XW ? "Razele s-au întâlnit, apoi au început să se depărteze." : "Razele se strâng spre un punct.", 320, 358, "#ffd166", "center", 16);
+    r.f.textContent = TR(["paralel", "divergent", "convergent"][f]); r.l.textContent = g("l").value + " cm"; r.d.textContent = fmt(d, 0) + " cm"; r.f.style.fontSize = ".9em";
+  });
+};
+
+/* ---------- 6.2 De la ce distanță te vede șoferul? ---------- */
+S.drum6 = (el) => {
+  const box = cutie(el, "Simulare: de la ce distanță te vede șoferul?");
+  indemn(box, "Alege hainele și pornește mașina. Ea merge cu 50 km/h și are nevoie de 28 m ca să se oprească. Apucă șoferul să frâneze?");
+  const P = panza(box, 640, 384, "Un drum noaptea, văzut din mașină; un pieton merge pe margine, iar o lupă îl arată mărit");
+  const r = afisaj(box, [["d", "Distanța până la pieton"], ["v", "Se vede de la"], ["o", "Oprirea"]]);
+  const O = [["albastre", 18, "#16264f"], ["roșii", 24, "#a3201f"], ["galbene", 37, "#d9b21c"], ["albe", 55, "#e6e8ea"], ["cu vestă reflectorizantă", 200, "#b7e01c"]];
+  const ctl = controale(box, `<label>Hainele sunt <select data-k="h">${O.map((o, i) => `<option value="${i}">${o[0]}</option>`).join("")}</select></label>${rng("d", "Distanța, m", 5, 220, 1, 120)}<button class="btn primary" data-k="p">Pornește mașina</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let D = 120, mers = false, v = 0, fr = false, st = "", ts = 0;
+  const gata = () => { mers = false; v = 0; g("p").textContent = TR("Pornește mașina"); }; g("d").addEventListener("input", () => { D = +g("d").value; st = ""; gata(); }); g("h").onchange = () => { st = ""; if (mers) gata(); };
+  g("p").onclick = () => { if (mers) return gata(); D = Math.max(120, O[+g("h").value][1] + 15); mers = true; fr = false; st = ""; v = 13.9; ts = 0; g("p").textContent = TR("Oprește simularea"); };
+  const VX = 320, VY = 231, om = (x, X, Y, h, o, vis, ref) => { const k = h / 100, c = (s) => { const q = parseInt(s.slice(1), 16), f = .05 + .95 * vis; return `rgb(${[q >> 16, q >> 8 & 255, q & 255].map((n) => Math.round(n * f + 6)).join(",")})`; }; x.save(); x.translate(X, Y); x.scale(k, k); x.lineCap = "round"; const m = ts * 6; [[-1, Math.sin(m)], [1, -Math.sin(m)]].forEach(([s, q]) => { x.strokeStyle = c("#2b3040"); x.lineWidth = 11; x.beginPath(); x.moveTo(s * 5, -44); x.lineTo(s * 7 + q * 3, -4 - Math.abs(q) * 2); x.stroke(); }); x.fillStyle = c(o[2]); x.beginPath(); if (x.roundRect) x.roundRect(-15, -82, 30, 42, 8); else x.rect(-15, -82, 30, 42); x.fill(); x.strokeStyle = c(o[2]); x.lineWidth = 8; [[-1, 1], [1, -1]].forEach(([s, q]) => { x.beginPath(); x.moveTo(s * 15, -76); x.lineTo(s * 20, -46 + q * 2 * Math.sin(m)); x.stroke(); }); disc(x, 0, -92, 9.5, c("#6a4a36")); if (ref) { x.fillStyle = `rgba(255,255,255,${.25 + .75 * vis})`; x.fillRect(-15, -58, 30, 5); x.fillRect(-15, -48, 30, 5); x.fillRect(-10, -82, 5, 26); x.fillRect(5, -82, 5, 26); } x.restore(); };
+  manevre(P, ctl, [{ k: "d", dir: "h", R: 34, at: () => { const u = Math.log(D / 5) / Math.log(220 / 5); return [60 + 300 * u, 318]; }, pune: (X) => 5 * Math.pow(220 / 5, Math.max(0, Math.min(1, (X - 60) / 300))), et: "distanța", ep: "u" }, { next: "h", at: () => [30, 30], et: "alte haine" }, { apasa: "p", at: () => [30, 62], et: () => TR(mers ? "oprește" : "pornește mașina") }]);
+  return bucla(P.c, (dt) => {
+    const x = P.x, o = O[+g("h").value]; dt = Math.min(dt, .05); ts += dt;
+    if (mers) { const vede = D <= o[1]; if (vede && !fr) fr = D; if (fr && fr - D > 13.9) v = Math.max(0, v - 6.9 * dt); D -= v * dt; if (v <= .05) { st = "ok"; gata(); } else if (D <= 5) { D = 5; st = "nu"; gata(); } g("d").value = Math.round(D); }
+    ctl.querySelector('[data-v="d"]').textContent = Math.round(D); const im = foto("drum6"); if (im) x.drawImage(im, 0, 0, 640, 384); else { x.fillStyle = "#0b0e12"; x.fillRect(0, 0, 640, 384); }
+    for (let i = 0; i < 14; i++) { const z = 6 * Math.pow(1.32, i) + ((D * 1) % 1) * 0, y = VY + 900 / z, y2 = VY + 900 / (z * 1.13); linie(x, VX, Math.min(384, y), VX, y2, "rgba(235,235,225,.55)", Math.max(.8, 60 / z)); }
+    const vis = D <= o[1] ? Math.min(1, .55 + .45 * (1 - D / o[1])) : Math.max(.02, .3 * Math.exp(-(D - o[1]) / (o[1] * .12))), Y = VY + 900 / D, X = VX + 2400 / D, H = 1200 / D; om(x, X, Y, H, o, vis, o[1] === 200); if (o[1] === 200 && D <= 200) { const q = x.createRadialGradient(X, Y - H * .6, 1, X, Y - H * .6, 8 + H * .5); q.addColorStop(0, "rgba(255,255,255,.55)"); q.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = q; x.fillRect(X - 70, Y - H * .6 - 70, 140, 140); }
+    // lupa
+    const lx = 528, ly = 92, R = 70; disc(x, lx, ly, R + 5, "#c9a24a"); disc(x, lx, ly, R, "#07090c"); x.save(); x.beginPath(); x.arc(lx, ly, R, 0, PI2); x.clip(); const s = Math.max(.8, 118 / H); if (im) x.drawImage(im, (X - R / s) * 2, (Y - H / 2 - R / s) * 2, 4 * R / s, 4 * R / s, lx - R, ly - R, 2 * R, 2 * R); om(x, lx, ly + H * s / 2 * .98, H * s, o, vis, o[1] === 200); x.restore(); linie(x, X, Y - H, lx - 10, ly + R + 5, "rgba(201,162,74,.5)", 1.2, true);
+    linie(x, 60, 318, 360, 318, "rgba(5,14,40,.6)", 7); linie(x, 60, 318, 360, 318, "rgba(255,255,255,.6)", 3); [28, o[1]].forEach((d, i) => { const q = 60 + 300 * Math.log(d / 5) / Math.log(220 / 5); linieF(x, q, 306, q, 330, i ? "#7ef0b0" : "#ff7a5c", 3); });
+    const vd = D <= o[1], msg = st === "ok" ? "Mașina s-a oprit la timp!" : st === "nu" ? "Prea târziu: șoferul l-a văzut, dar nu a mai avut loc să frâneze." : mers ? (vd ? "Șoferul vede pietonul și frânează!" : "Șoferul încă nu vede pietonul…") : vd ? "De aici șoferul îl vede." : "De aici șoferul nu îl vede."; cutieR(x, 30, 344, 580, 32, 10, "rgba(8,20,48,.9)"); scris6(x, msg, 320, 366, st === "nu" ? "#ff9f8a" : st === "ok" || vd ? "#7ef0b0" : "#ffd166", "center", 16);
+    r.d.textContent = Math.round(D) + " m"; r.v.textContent = o[1] + " m"; r.o.textContent = TR(o[1] >= 28 ? "oprește la timp" : "nu are loc"); r.o.style.fontSize = ".85em";
   });
 };
 

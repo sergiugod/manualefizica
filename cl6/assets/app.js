@@ -95,7 +95,7 @@ const CAP = {
   c2: { k: "#0d9488", g: "linear-gradient(140deg,#22c55e,#0d9488)", arta: ["m"] },
   c3: { k: "#b7791f", g: "linear-gradient(140deg,#fbbf24,#b7791f)", arta: ["m"] },
   c4: { k: "#d9480f", g: "linear-gradient(140deg,#fb923c,#e03131)", arta: ["m"], extra: ["rezumat", "evaluare"] },
-  c5: { k: "#6c4ad6", g: "linear-gradient(140deg,#8b5cf6,#6c4ad6)", arta: ["m"] },
+  c5: { k: "#6c4ad6", g: "linear-gradient(140deg,#8b5cf6,#6c4ad6)", arta: ["m"], extra: ["rezumat", "evaluare"] },
   c6: { k: "#0e7490", g: "linear-gradient(140deg,#06b6d4,#0e7490)", arta: ["m"] }
 };
 /* Capitolul din care face parte o pagină (rezumat, evaluare, lucrare) și pagina din manual */
@@ -109,12 +109,12 @@ const primaTema = () => (toateTemele()[0] || { id: "" });
 const ILU = {
   "4-1": { s: "img/u-4-1.webp" },
   "4-2": { s: "img/u-4-2.webp" }, "4-3": { s: "img/u-4-3.webp" }, "4-4": { s: "img/u-4-4.webp" }, "4-5": { s: "img/u-4-5.webp" },
-  "5-1": { s: "img/u-5-1.webp" }, "5-2": { s: "img/u-5-2.webp" }, "5-3": { s: "img/u-5-3.webp" }, "5-4": { s: "img/u-5-4.webp" }, "5-5": { s: "img/u-5-5.webp" }, "5-6": { s: "img/u-5-6.webp" }
+  "5-1": { s: "img/u-5-1.webp" }, "5-2": { s: "img/u-5-2.webp" }, "5-3": { s: "img/u-5-3.webp" }, "5-4": { s: "img/u-5-4.webp" }, "5-5": { s: "img/u-5-5.webp" }, "5-6": { s: "img/u-5-6.webp" }, "6-1": { s: "img/u-6-1.webp" }, "6-2": { s: "img/u-6-2.webp" }
 };
 const HERO = "img/hero-cl6.webp";          // fotografia de pe prima pagină
-const ILU_REZ = { IV: "img/u-rezumat-4.webp" }, ILU_EV = "img/u-evaluare.webp";
-const iluPag = (h, tip) => tip === "rezumat" ? ILU_REZ[capPag(h).nr] : tip === "evaluare" ? ILU_EV : "";
-const ILU_CAP = { c4: "4-1", c5: "5-1" };
+const ILU_REZ = { IV: "img/u-rezumat-4.webp", V: "img/u-rezumat-5.webp" }, ILU_EV = { IV: "img/u-evaluare.webp", V: "img/u-evaluare-5.webp" };
+const iluPag = (h, tip) => tip === "rezumat" ? ILU_REZ[capPag(h).nr] : tip === "evaluare" ? ILU_EV[capPag(h).nr] : "";
+const ILU_CAP = { c4: "4-1", c5: "5-1", c6: "6-1" };
 const artTema = (cheie, art, k) => { const i = ILU[cheie]; return i ? `<img class="ph" src="${i.s}" alt="" loading="lazy">${i.f ? `<span class="phf${i.p || ""}">${i.f}</span>` : ""}` : `<canvas data-art="${art}" data-k="${k}" width="320" height="180" aria-hidden="true"></canvas>`; };
 const capInfo = (c) => CAP[c.id] || CAP.c1;
 function bandaSus(o) {               // banda bleumarin de sus a paginilor interioare
@@ -736,7 +736,8 @@ const E6 = {
     [["Apa are cea mai mare densitate la ___ °C.", "Плотность воды наибольшая при ___ °C.", "Water is densest at ___ °C."], [["4", "+4"], ["4", "+4"], ["4", "+4"]]]],
   A: [[["Moleculele se mișcă tot timpul.", "Молекулы движутся всё время.", "Molecules move all the time."], true], [["La încălzire moleculele se mișcă mai încet.", "При нагревании молекулы движутся медленнее.", "When heated, molecules move more slowly."], false], [["Apa este o substanță compusă.", "Вода — сложное вещество.", "Water is a compound substance."], true], [["Gazele se comprimă mai greu decât lichidele.", "Газы сжимаются труднее, чем жидкости.", "Gases are harder to compress than liquids."], false], [["Gaze diferite se dilată la fel.", "Разные газы расширяются одинаково.", "Different gases expand alike."], true], [["Gheața se scufundă în apă.", "Лёд тонет в воде.", "Ice sinks in water."], false], [["Difuziunea este mai rapidă la cald.", "В тепле диффузия идёт быстрее.", "Diffusion is faster when it is warm."], true], [["Termometrul arată temperatura corectă imediat ce îl pui în apă.", "Термометр показывает верную температуру сразу, как только его опустили в воду.", "A thermometer shows the correct temperature as soon as you put it in the water."], false], [["Vara firele electrice se scurtează.", "Летом провода укорачиваются.", "Power lines get shorter in summer."], false], [["Între șine se lasă spații pentru dilatare.", "Между рельсами оставляют зазоры для расширения.", "Gaps are left between rails for expansion."], true]]
 };
-function genereazaExersare() {
+function genereazaExersare(h) {
+  if (h === "c5-evaluare") return exersare5();
   const id = () => "x" + Math.random().toString(36).slice(2, 8), z = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), g = (x) => U(x, "°C", 2).replace(/^-/, "−"), G = (x) => String(x).replace("-", "−"), i = (s, j) => `<i>${s}</i>${j ? `<sub>${j}</sub>` : ""}`, q = [];
   q.push({ id: id(), pct: 3, tip: "multicomp", text: TX(E6.tC), rand: amesteca(E6.C).slice(0, 3).map(([t, c]) => ({ text: TX(t), c: TX(c) })) });
   const v = amesteca([-30, -20, -10, 0, 5, 10, 25, 40, 60, 80, 100]).slice(0, 5), dr = amesteca(v);
@@ -751,6 +752,37 @@ function genereazaExersare() {
   ];
   amesteca(B).slice(0, 4).forEach((f) => q.push(Object.assign({ id: id(), tip: "prob" }, f()))); return q;
 }
+
+/* Exersarea la capitolul V: aceleași feluri de exerciții, cu alte date */
+const E5 = {
+  tP: ["Potrivește fiecare corp cu descrierea lui.", "Соотнеси каждое тело с его описанием.", "Match each body with its description."],
+  C: [[["Corpurile prin care sarcinile se mișcă ușor se numesc ___ .", "Тела, по которым заряды движутся легко, называются ___ .", "Bodies through which charges move easily are called ___ ."], [["conductoare", "conductori"], ["проводниками", "проводники"], ["conductors"]]],
+    [["Particula cu sarcină negativă a atomului este ___ .", "Частица атома с отрицательным зарядом — это ___ .", "The negatively charged particle of the atom is the ___ ."], [["electronul", "electron"], ["электрон"], ["electron"]]],
+    [["În nucleu se află protoni și ___ .", "В ядре находятся протоны и ___ .", "The nucleus contains protons and ___ ."], [["neutroni"], ["нейтроны"], ["neutrons"]]],
+    [["Unitatea de măsură a sarcinii electrice în SI este ___ .", "Единица электрического заряда в СИ — ___ .", "The SI unit of electric charge is the ___ ."], [["coulombul", "coulomb", "C"], ["кулон", "Кл"], ["coulomb", "C"]]],
+    [["Aparatul cu două foițe care arată dacă un corp este electrizat se numește ___ .", "Прибор с двумя листочками, показывающий, наэлектризовано ли тело, — это ___ .", "The device with two leaves that shows whether a body is charged is the ___ ."], [["electroscop", "electroscopul"], ["электроскоп"], ["electroscope"]]],
+    [["Capetele magnetului se numesc ___ magnetici.", "Концы магнита — это магнитные ___ .", "The ends of a magnet are its magnetic ___ ."], [["poli", "polii"], ["полюса", "полюсы"], ["poles"]]],
+    [["Instrumentul cu ac magnetic care arată nordul este ___ .", "Прибор с магнитной стрелкой, показывающий север, — это ___ .", "The instrument with a magnetic needle that shows north is the ___ ."], [["busola", "busolă"], ["компас"], ["compass"]]]],
+  A: [[["Două corpuri cu sarcini de același semn se resping.", "Два тела с зарядами одного знака отталкиваются.", "Two bodies with charges of the same sign repel."], true], [["Un corp electrizat atrage și corpuri neutre.", "Заряженное тело притягивает и нейтральные тела.", "A charged body also attracts neutral bodies."], true], [["Magnetul atrage orice metal.", "Магнит притягивает любой металл.", "A magnet attracts any metal."], false], [["Corpul care pierde electroni devine pozitiv.", "Тело, теряющее электроны, становится положительным.", "A body that loses electrons becomes positive."], true], [["Neutronul are sarcină pozitivă.", "Нейтрон имеет положительный заряд.", "The neutron has a positive charge."], false], [["Pe timp de furtună te adăpostești sub un copac înalt.", "В грозу прячутся под высоким деревом.", "In a storm you shelter under a tall tree."], false], [["Câmpul magnetic trece prin hârtie.", "Магнитное поле проходит сквозь бумагу.", "A magnetic field passes through paper."], true], [["Magnetul atrage cel mai tare la mijloc.", "Магнит сильнее всего притягивает посередине.", "A magnet attracts most strongly in the middle."], false]],
+  P: [[["sârma de cupru", "медная проволока", "a copper wire"], ["conductor electric", "электрический проводник", "an electric conductor"]], [["mânerul de plastic", "пластиковая ручка", "a plastic handle"], ["izolator electric", "электрический изолятор", "an electric insulator"]], [["magnetita", "магнетит", "magnetite"], ["magnet natural", "природный магнит", "a natural magnet"]], [["nucleul atomului", "ядро атома", "the nucleus of an atom"], ["are sarcină pozitivă", "имеет положительный заряд", "has a positive charge"]], [["paratrăsnetul", "громоотвод", "a lightning rod"], ["duce sarcinile în pământ", "отводит заряды в землю", "takes charges to the ground"]]],
+  si: ["datele sunt în SI", "данные в СИ", "the data are in SI"], ft: ["nu avem ce transforma", "переводить нечего", "nothing to convert"]
+};
+function exersare5() {
+  const id = () => "x" + Math.random().toString(36).slice(2, 8), z = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), q = [], uc = TX(["μC", "мкКл", "μC"]), m = TX(["m", "м", "m"]), s = TX(["s", "с", "s"]), gr = TX(["g", "г", "g"]), sn = (v) => (v > 0 ? "+" + v : String(v).replace("-", "−")), i = (a, j) => `<i>${a}</i><sub>${j}</sub>`, mc = (v) => sn(v)[0].replace(/\d/, "") + (ZEC5(Math.abs(v) / 1e6)) + "&nbsp;" + TX(["C", "Кл", "C"]);
+  q.push({ id: id(), pct: 3, tip: "multicomp", text: TX(E6.tC), rand: amesteca(E5.C).slice(0, 3).map(([t, c]) => ({ text: TX(t), c: TX(c) })) });
+  const v = amesteca(E5.P), dr = amesteca(v); q.push({ id: id(), pct: 4, tip: "pot", text: TX(E5.tP), st: v.slice(0, 4).map((t) => TX(t[0])), dr: dr.map((t) => TX(t[1])), c: v.slice(0, 4).map((t) => dr.indexOf(t)) });
+  q.push({ id: id(), pct: 4, tip: "multiaf", text: TX(E6.tA), rand: amesteca(E5.A).slice(0, 4).map(([t, c]) => ({ text: TX(t), c })) });
+  const B = [
+    () => { const f = alege([-4, -3, -2, 2, 3, 4, 5]), a = f + z(2, 6) * (Math.random() < .5 ? 1 : -1) || 1, b = 2 * f - a; return { pct: 4, text: TX([`Două bile metalice identice au sarcinile ${sn(a)}&nbsp;${uc} și ${b ? sn(b) : 0}&nbsp;${uc}. Află suma sarcinilor și sarcina fiecărei bile după contact.`, `Заряды двух одинаковых металлических шариков ${sn(a)}&nbsp;${uc} и ${b ? sn(b) : 0}&nbsp;${uc}. Найди сумму зарядов и заряд каждого шарика после соприкосновения.`, `Two identical metal balls have charges of ${sn(a)}&nbsp;${uc} and ${b ? sn(b) : 0}&nbsp;${uc}. Find the sum of the charges and the charge of each ball after contact.`]), cer: [{ l: TX(["suma", "сумма", "the sum"]), u: uc, v: 2 * f, p: 2 }, { l: "<i>q</i>", u: uc, v: f, p: 2 }], rez: { seDa: [`${i("q", 1)} = ${sn(a)}&nbsp;${uc}`, `${i("q", 2)} = ${b ? sn(b) : 0}&nbsp;${uc}`], si: [mc(a), b ? mc(b) : "0"], pasi: [`${sn(a)} ${b < 0 ? "− " + -b : "+ " + b} = ${sn(2 * f)}&nbsp;${uc}`, `${sn(2 * f)} : 2 = ${sn(f)}&nbsp;${uc}`], r: `${sn(2 * f)}&nbsp;${uc}; ${sn(f)}&nbsp;${uc}` } }; },
+    () => { const t = z(3, 20), l = 340 * t; return { pct: 3, text: TX([`Ai auzit tunetul la ${t}&nbsp;s după fulger. La ce distanță este furtuna?`, `Ты услышал гром через ${t}&nbsp;с после молнии. На каком расстоянии гроза?`, `You heard the thunder ${t}&nbsp;s after the lightning. How far away is the storm?`]), cer: [{ l: "<i>l</i>", u: m, v: l, p: 3 }], rez: { seDa: [`<i>t</i> = ${t}&nbsp;${s}`], si: [TX(E5.si)], pasi: [`<i>l</i> = 340 · ${t} = ${l}&nbsp;${m}`], r: `${l}&nbsp;${m}` } }; },
+    () => { const p = z(6, 20), n = p + z(0, 4), d = alege([-2, -1, 1, 2]), e = p + d; return { pct: 3, text: TX([`Un atom are ${p} protoni, ${n} neutroni și ${e} electroni. Ce sarcină are, în sarcini elementare <i>e</i>, și câte particule are nucleul?`, `В атоме ${p} протонов, ${n} нейтронов и ${e} электронов. Каков его заряд в элементарных зарядах <i>e</i> и сколько частиц в ядре?`, `An atom has ${p} protons, ${n} neutrons and ${e} electrons. What is its charge, in elementary charges <i>e</i>, and how many particles are there in the nucleus?`]), cer: [{ l: "<i>q</i>", u: "e", v: -d, p: 2 }, { l: TX(["în nucleu", "в ядре", "in the nucleus"]), u: "", v: p + n, p: 1 }], rez: { seDa: [`${p}; ${n}; ${e}`], si: [TX(E5.ft)], pasi: [`${p} − ${e} = ${sn(-d)}`, `${p} + ${n} = ${p + n}`], r: `${sn(-d)}<i>e</i>; ${p + n}` } }; },
+    () => { const c = alege([2, 3, 4, 5]), n = z(6, 20), k = z(2, 6); return { pct: 3, text: TX([`Un magnet ridică cel mult ${c * n}&nbsp;g de cuie. Un cui are masa de ${c}&nbsp;g. Câte cuie ridică? Dacă se rupe în ${k} bucăți, câți poli au toate?`, `Магнит поднимает не больше ${c * n}&nbsp;г гвоздей. Масса гвоздя ${c}&nbsp;г. Сколько гвоздей он поднимет? Если он расколется на части (${k}), сколько у них всего полюсов?`, `A magnet lifts at most ${c * n}&nbsp;g of nails. One nail has a mass of ${c}&nbsp;g. How many nails does it lift? If it breaks into ${k} pieces, how many poles do they all have?`]), cer: [{ l: TX(["cuie", "гвозди", "nails"]), u: "", v: n, p: 2 }, { l: TX(["poli", "полюса", "poles"]), u: "", v: 2 * k, p: 1 }], rez: { seDa: [`${c * n}&nbsp;${gr}; ${c}&nbsp;${gr}`], si: [`${ZEC5(c * n / 1000)}&nbsp;${TX(["kg", "кг", "kg"])}; ${ZEC5(c / 1000)}&nbsp;${TX(["kg", "кг", "kg"])}`], pasi: [`${c * n} : ${c} = ${n}`, `${k} · 2 = ${2 * k}`], r: `${n}; ${2 * k}` } }; },
+    () => { const a = z(9, 20), b = z(2, a - 3), d = 340 * (a - b); return { pct: 4, text: TX([`Între fulger și tunet au trecut întâi ${a}&nbsp;s, apoi ${b}&nbsp;s. Cu câți metri s-a apropiat furtuna?`, `Между молнией и громом прошло сначала ${a}&nbsp;с, потом ${b}&nbsp;с. На сколько метров приблизилась гроза?`, `First ${a}&nbsp;s and then ${b}&nbsp;s passed between the lightning and the thunder. By how many metres has the storm come closer?`]), cer: [{ l: "Δ<i>l</i>", u: m, v: d, p: 4 }], rez: { seDa: [`${i("t", 1)} = ${a}&nbsp;${s}`, `${i("t", 2)} = ${b}&nbsp;${s}`], si: [TX(E5.si)], pasi: [`${a} − ${b} = ${a - b}&nbsp;${s}`, `340 · ${a - b} = ${d}&nbsp;${m}`], r: `${d}&nbsp;${m}` } }; }
+  ];
+  amesteca(B).slice(0, 4).forEach((f) => q.push(Object.assign({ id: id(), tip: "prob" }, f()))); return q;
+}
+/* număr zecimal scris întreg, cu virgulă (sau punct în engleză) și fără puteri ale lui 10 */
+const ZEC5 = (v) => { const a = v.toFixed(6).replace(/0+$/, "").replace(/\.$/, ""), [p, d] = a.split("."); return d ? p + (LB === "en" ? "." : ",") + (d.length > 3 ? d.slice(0, 3) + " " + d.slice(3) : d) : p; };
 function exersare(h, p) {
   const itemi = window.__ultimExersare = genereazaExersare(h), total = itemi.reduce((s, it) => s + it.pct, 0);
   view.innerHTML = bandaSus({ img: iluPag(h, p.tip), crumb: crumbCap(h), nav: navSus(h), h1: `Exersare · <span class="gtext">${crumbCap(h)}</span>`,

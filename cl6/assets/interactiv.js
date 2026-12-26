@@ -378,6 +378,16 @@ F["foto-forme56"] = () => peste("ff56", `${pol6(330, 250, "S", 54)}${pol6(575, 2
 F["foto-clame56"] = () => peste("fl56", `${pol6(545, 395, "S", 56)}${pol6(790, 395, "N", 56)}`);
 F["foto-pilitura56"] = () => peste("fp56", `${pol6(560, 398, "S", 54)}${pol6(790, 398, "N", 54)}`);
 F["foto-busola56"] = () => peste("fb56", `<text x="800" y="470" class="et" text-anchor="middle">N</text><text x="550" y="300" class="et" text-anchor="middle">S</text>`);
+/* ===== Temele 6.1 și 6.2 (clasa a VI-a) ===== */
+const raz6 = (x1, y1, x2, y2, c = "#ffe066", w = 5) => sgL(x1, y1, x2, y2, c, w);
+F["foto-cinema61"] = () => peste("fc61", `${raz6(668, 440, 610, 372)}${raz6(530, 372, 430, 520)}${raz6(550, 385, 520, 520)}`);
+F["foto-naturale61"] = () => peste("fn61", "");
+F["foto-artificiale61"] = () => peste("fa61", [[236, 240], [517, 335], [1117, 340]].map(([x, y]) => [-140, -90, -40].map((a) => { const u = a * Math.PI / 180, r = x === 517 ? 92 : 46; return raz6(x + r * Math.cos(u), y + r * Math.sin(u), x + (r + 58) * Math.cos(u), y + (r + 58) * Math.sin(u), "#ffe066", 4); }).join("")).join("") + raz6(700, 575, 610, 640, "#ffe066", 4));
+F["foto-corpuri61"] = () => peste("fo61", `${et(245, 140, LB("transparent", "прозрачное", "transparent"))}${et(670, 140, LB("translucid", "полупрозрачное", "translucent"))}${et(1098, 140, LB("opac", "непрозрачное", "opaque"))}`);
+F["foto-raze62"] = () => peste("fr62", `${raz6(455, 205, 640, 470)}${raz6(420, 215, 520, 480)}${raz6(495, 190, 745, 400)}`);
+F["foto-laser62"] = () => peste("fl62", `${raz6(200, 250, 420, 250, "#c8ffd8", 4)}${raz6(340, 470, 560, 425)}${raz6(340, 480, 560, 480)}${raz6(340, 490, 560, 535)}`);
+F["foto-gard62"] = () => peste("fg62", `<line x1="478" y1="112" x2="926" y2="166" stroke="rgba(10,20,50,.6)" stroke-width="8"/><line x1="478" y1="112" x2="926" y2="166" stroke="#ffe066" stroke-width="4" stroke-dasharray="14 9"/>${raz6(700, 139, 640, 132)}`);
+F["foto-drum62"] = () => peste("fd62", `${raz6(560, 520, 800, 420)}${raz6(890, 330, 700, 470, "#fff", 7)}`);
 
 /* Întrebarea-mister: elevul alege o ipoteză; la sfârșitul temei, blocul „dezl” o compară cu explicația. */
 const MIS = (id) => (window.FIZ8 ? window.FIZ8.lab("mister-" + id) : {});

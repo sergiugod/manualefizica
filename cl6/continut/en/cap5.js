@@ -1,6 +1,6 @@
 /* Capitolul V „Fenomene electrice. Fenomene magnetice” (clasa a VI-a), după manualul din 2023. Text, întrebări și probleme originale. */
 (() => {
-const T = window.MANUAL.teme;
+const T = window.MANUAL.teme, P = window.MANUAL.pagini;
 T["5-1"] = {
  "intro": "Hair that rises after the comb, clothes that cling to your body, a spark from the door handle: they all have the same cause. Today you discover it with a balloon, a pen and some bits of paper.",
  "invata": [
@@ -3645,6 +3645,399 @@ T["5-6"] = {
      "The N pole is on the right of the second and fourth magnets."
     ],
     "r": "2"
+   }
+  }
+ ]
+};
+P["c5-rezumat"] = {
+ "tip": "rezumat",
+ "cap": "c5",
+ "titlu": "Review: Electric and magnetic phenomena",
+ "sinteza": "<div class='sinteza'><div class='rd'><a class='nd a' href='#tema-5-1'><b>CHARGING</b><span>the body gains electric charge</span></a><i class='sg'>by</i><a class='nd b' href='#tema-5-1'><b>RUBBING</b><span>electrons pass from one body to another</span></a><a class='nd b' href='#tema-5-4'><b>CONTACT</b><span>charge of the same sign</span></a><a class='nd b' href='#tema-5-4'><b>INFLUENCE</b><span>without touching, opposite signs</span></a></div><div class='rd'><a class='nd c' href='#tema-5-1'><b>ELECTRIC CHARGE q</b><span>measured in coulombs (C)</span></a><i class='sg'>may be</i><a class='nd c' href='#tema-5-2'><b>POSITIVE (+)</b><span>electrons are missing</span></a><a class='nd a' href='#tema-5-2'><b>NEGATIVE (−)</b><span>extra electrons</span></a></div><div class='rd'><a class='nd d' href='#tema-5-3'><b>CONDUCTORS</b><span>metals, salt water, the human body</span></a><a class='nd d' href='#tema-5-3'><b>INSULATORS</b><span>plastic, glass, rubber, dry wood</span></a><i class='sg'>in nature</i><a class='nd e' href='#tema-5-5'><b>LIGHTNING</b><span>the lightning rod protects us</span></a></div><div class='rd'><a class='nd c' href='#tema-5-6'><b>MAGNETS</b><span>attract iron and steel</span></a><i class='sg'>have</i><a class='nd e' href='#tema-5-6'><b>TWO POLES: N AND S</b><span>like repel, unlike attract</span></a><a class='nd e' href='#tema-5-6'><b>MAGNETIC FIELD</b><span>the Earth is a magnet: the compass</span></a></div></div>",
+ "reflectie": true,
+ "cartonase": [
+  [
+   "Charging",
+   "The phenomenon by which a body gains electric charge: by rubbing, contact or influence."
+  ],
+  [
+   "Electric charge",
+   "The physical quantity that shows how strongly a body is charged. SI unit: the coulomb (C)."
+  ],
+  [
+   "How charges interact",
+   "Same signs: they repel. Different signs: they attract."
+  ],
+  [
+   "The atom",
+   "A nucleus (protons + and neutrons) with electrons (−) around it. A neutral atom has as many electrons as protons."
+  ],
+  [
+   "Positive and negative bodies",
+   "Positive: it has lost electrons. Negative: it has gained electrons. Protons do not pass."
+  ],
+  [
+   "Conductors and insulators",
+   "Charges move easily through conductors (metals), but not through insulators (plastic, glass)."
+  ],
+  [
+   "Contact of two identical balls",
+   "The charges add up and are then shared equally between the balls."
+  ],
+  [
+   "The electroscope",
+   "The device that shows whether a body is charged: its leaves move apart."
+  ],
+  [
+   "Lightning, lightning strike, thunder",
+   "Lightning: between clouds. A strike: between a cloud and the Earth. Thunder: their sound."
+  ],
+  [
+   "The poles of a magnet",
+   "N and S, at the ends. They cannot be separated. In the middle is the neutral region."
+  ],
+  [
+   "The magnetic field",
+   "It exists around any magnet. Iron filings show its shape."
+  ],
+  [
+   "The compass",
+   "A free magnetic needle. It points north–south because the Earth is a magnet."
+  ]
+ ],
+ "formule": [
+  [
+   "Charge after the contact of two identical balls",
+   "<i>q</i> = <span class=\"fr\"><i><i>q</i><sub>1</sub> + <i>q</i><sub>2</sub></i><i>2</i></span>",
+   "C"
+  ],
+  [
+   "Distance to the storm",
+   "<i>l</i> = 340 · <i>t</i>",
+   "m"
+  ],
+  [
+   "The neutral atom",
+   "no. of electrons = no. of protons",
+   ""
+  ]
+ ],
+ "obiective": [
+  "I can explain charging by rubbing with the help of electrons.",
+  "I can say when two charged bodies attract and when they repel.",
+  "I can describe the atom and say when it is neutral.",
+  "I can give examples of conductors and insulators.",
+  "I can find the charge of identical balls after contact.",
+  "I can explain how an electroscope works.",
+  "I can calculate the distance to a storm.",
+  "I know how to protect myself from lightning and electric current.",
+  "I can recognise the poles of a magnet and use a compass."
+ ],
+ "exemple": [
+  {
+   "niv": "usor",
+   "text": "An atom has 11 protons and 10 electrons. Is it neutral? What is its charge?",
+   "rez": {
+    "seDa": [
+     "11 protons; 10 electrons"
+    ],
+    "si": [
+     "nothing to convert"
+    ],
+    "pasi": [
+     "11 − 10 = 1: one electron is missing"
+    ],
+    "r": "no; the charge is positive, +1<i>e</i>"
+   }
+  },
+  {
+   "niv": "usor",
+   "text": "You saw the lightning and heard the thunder after 7&nbsp;s. How far away is the storm?",
+   "rez": {
+    "seDa": [
+     "<i>t</i> = 7&nbsp;s"
+    ],
+    "si": [
+     "the data are in SI"
+    ],
+    "pasi": [
+     "<i>l</i> = 340 · 7 = 2380&nbsp;m"
+    ],
+    "r": "2380&nbsp;m"
+   }
+  },
+  {
+   "niv": "mediu",
+   "text": "Two identical metal balls have charges of +8&nbsp;μC and −2&nbsp;μC. What is the charge of each after contact?",
+   "rez": {
+    "seDa": [
+     "<i>q</i><sub>1</sub> = +8&nbsp;μC",
+     "<i>q</i><sub>2</sub> = −2&nbsp;μC"
+    ],
+    "si": [
+     "+0.000 008&nbsp;C",
+     "−0.000 002&nbsp;C"
+    ],
+    "pasi": [
+     "the sum: 8 − 2 = +6&nbsp;μC",
+     "6 : 2 = +3&nbsp;μC"
+    ],
+    "r": "+3&nbsp;μC"
+   }
+  },
+  {
+   "niv": "mediu",
+   "text": "A magnet breaks into 5 pieces. How many north poles and how many south poles do the pieces have?",
+   "rez": {
+    "seDa": [
+     "5 pieces"
+    ],
+    "si": [
+     "nothing to convert"
+    ],
+    "pasi": [
+     "Each piece has one N pole and one S pole."
+    ],
+    "r": "5 N poles and 5 S poles"
+   }
+  },
+  {
+   "niv": "avansat",
+   "text": "A ball has a charge of +7&nbsp;μC. After contact with an identical ball its charge is −3&nbsp;μC. What was the charge of the second ball?",
+   "rez": {
+    "seDa": [
+     "<i>q</i><sub>1</sub> = +7&nbsp;μC",
+     "<i>q</i> = −3&nbsp;μC"
+    ],
+    "si": [
+     "+0.000 007&nbsp;C",
+     "−0.000 003&nbsp;C"
+    ],
+    "pasi": [
+     "sum of the charges: 2 · (−3) = −6&nbsp;μC",
+     "<i>q</i><sub>2</sub> = −6 − 7 = −13&nbsp;μC"
+    ],
+    "r": "−13&nbsp;μC; after contact the balls repel"
+   }
+  }
+ ]
+};
+P["c5-evaluare"] = {
+ "tip": "evaluare",
+ "cap": "c5",
+ "titlu": "Test: Electric and magnetic phenomena",
+ "timp": 45,
+ "itemi": [
+  {
+   "id": "e1",
+   "pct": 3,
+   "tip": "multicomp",
+   "text": "Complete the sentences so that they are true.",
+   "rand": [
+    {
+     "text": "A body with as many positive charges as negative ones is ___ .",
+     "c": [
+      "neutral"
+     ]
+    },
+    {
+     "text": "The physical quantity that shows how strongly a body is charged is the electric ___ .",
+     "c": [
+      "charge"
+     ]
+    },
+    {
+     "text": "Buildings are protected from lightning by a lightning ___ .",
+     "c": [
+      "rod",
+      "conductor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "pct": 4,
+   "tip": "pot",
+   "text": "Match each body with its description.",
+   "st": [
+    "a gold ring",
+    "a dry sheet of paper",
+    "salt water",
+    "a compass needle"
+   ],
+   "dr": [
+    "an insulator",
+    "a liquid conductor",
+    "a metal conductor that a magnet does not attract",
+    "a small magnet that turns freely",
+    "a light source"
+   ],
+   "c": [
+    2,
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "e3",
+   "pct": 4,
+   "tip": "multiaf",
+   "text": "Decide whether the statements are true (T) or false (F).",
+   "rand": [
+    {
+     "text": "Like magnetic poles attract.",
+     "c": false
+    },
+    {
+     "text": "The poles of a magnet cannot be separated from each other.",
+     "c": true
+    },
+    {
+     "text": "A neutral body becomes negative when it gains electrons.",
+     "c": true
+    },
+    {
+     "text": "When bodies are rubbed, protons pass from one to the other.",
+     "c": false
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "pct": 3,
+   "tip": "prob",
+   "text": "The nucleus of an atom has 13 protons and 14 neutrons. The atom has lost 3 electrons. How many electrons are left, and how many particles are there in the nucleus?",
+   "cer": [
+    {
+     "l": "electrons",
+     "u": "",
+     "v": 10,
+     "p": 2
+    },
+    {
+     "l": "in the nucleus",
+     "u": "",
+     "v": 27,
+     "p": 1
+    }
+   ],
+   "rez": {
+    "seDa": [
+     "13 protons; 14 neutrons",
+     "lost 3 electrons"
+    ],
+    "si": [
+     "nothing to convert"
+    ],
+    "pasi": [
+     "neutral: 13 electrons; 13 − 3 = 10",
+     "13 + 14 = 27"
+    ],
+    "r": "10 electrons; 27 particles"
+   }
+  },
+  {
+   "id": "e5",
+   "pct": 4,
+   "tip": "prob",
+   "text": "A metal ball has a charge of +9&nbsp;μC. It touches an identical ball with a charge of −5&nbsp;μC. Find the sum of the charges and the charge of each ball after contact.",
+   "cer": [
+    {
+     "l": "the sum",
+     "u": "μC",
+     "v": 4,
+     "p": 2
+    },
+    {
+     "l": "<i>q</i>",
+     "u": "μC",
+     "v": 2,
+     "p": 2
+    }
+   ],
+   "rez": {
+    "seDa": [
+     "<i>q</i><sub>1</sub> = +9&nbsp;μC",
+     "<i>q</i><sub>2</sub> = −5&nbsp;μC"
+    ],
+    "si": [
+     "+0.000 009&nbsp;C",
+     "−0.000 005&nbsp;C"
+    ],
+    "pasi": [
+     "9 − 5 = +4&nbsp;μC",
+     "4 : 2 = +2&nbsp;μC",
+     "They have the same sign, so they repel."
+    ],
+    "r": "+4&nbsp;μC; +2&nbsp;μC"
+   }
+  },
+  {
+   "id": "e6",
+   "pct": 4,
+   "tip": "prob",
+   "text": "At the first flash you counted 15&nbsp;s until the thunder and at the second 10&nbsp;s. Find the distance to the second flash and by how much the storm has come closer (sound covers 340&nbsp;m per second).",
+   "cer": [
+    {
+     "l": "<i>l</i><sub>2</sub>",
+     "u": "m",
+     "v": 3400,
+     "p": 2
+    },
+    {
+     "l": "Δ<i>l</i>",
+     "u": "m",
+     "v": 1700,
+     "p": 2
+    }
+   ],
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>1</sub> = 15&nbsp;s; <i>t</i><sub>2</sub> = 10&nbsp;s"
+    ],
+    "si": [
+     "the data are in SI"
+    ],
+    "pasi": [
+     "<i>l</i><sub>2</sub> = 340 · 10 = 3400&nbsp;m",
+     "Δ<i>l</i> = 340 · (15 − 10) = 1700&nbsp;m"
+    ],
+    "r": "3400&nbsp;m; 1700&nbsp;m"
+   }
+  },
+  {
+   "id": "e7",
+   "pct": 3,
+   "tip": "prob",
+   "text": "A magnet lifts 60&nbsp;g of nails, each with a mass of 4&nbsp;g. The magnet then breaks into 3 pieces. How many nails did it lift, and how many poles do the pieces have together?",
+   "cer": [
+    {
+     "l": "nails",
+     "u": "",
+     "v": 15,
+     "p": 2
+    },
+    {
+     "l": "poles",
+     "u": "",
+     "v": 6,
+     "p": 1
+    }
+   ],
+   "rez": {
+    "seDa": [
+     "60&nbsp;g; 4&nbsp;g; 3 pieces"
+    ],
+    "si": [
+     "0.06&nbsp;kg; 0.004&nbsp;kg"
+    ],
+    "pasi": [
+     "60 : 4 = 15",
+     "3 · 2 = 6"
+    ],
+    "r": "15 nails; 6 poles"
    }
   }
  ]

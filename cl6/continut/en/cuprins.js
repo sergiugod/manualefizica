@@ -100,13 +100,25 @@ window.MANUAL = {
      "titlu": "Magnets. Magnetic poles",
      "p": 73
     }
+   ],
+   "extra": [
+    {
+     "id": "c5-rezumat",
+     "titlu": "Review: Electric and magnetic phenomena",
+     "p": 76
+    },
+    {
+     "id": "c5-evaluare",
+     "titlu": "Test: Electric and magnetic phenomena",
+     "p": 77
+    }
    ]
   },
   {
    "nr": "VI",
    "id": "c6",
    "titlu": "Optical phenomena",
-   "gata": false,
+   "gata": true,
    "teme": [
     {
      "id": "6-1",

@@ -1,6 +1,6 @@
 /* Capitolul V „Fenomene electrice. Fenomene magnetice” (clasa a VI-a), după manualul din 2023. Text, întrebări și probleme originale. */
 (() => {
-const T = window.MANUAL.teme;
+const T = window.MANUAL.teme, P = window.MANUAL.pagini;
 T["5-1"] = {
  "intro": "Părul care se ridică după pieptene, hainele care se lipesc de corp, scânteia de la clanță: toate au aceeași cauză. Astăzi o descoperi cu un balon, un pix și câteva hârtiuțe.",
  "invata": [
@@ -3649,6 +3649,401 @@ T["5-6"] = {
      "Polul N este în dreapta la al doilea și la al patrulea magnet."
     ],
     "r": "2"
+   }
+  }
+ ]
+};
+P["c5-rezumat"] = {
+ "tip": "rezumat",
+ "cap": "c5",
+ "titlu": "Recapitulare: Fenomene electrice și magnetice",
+ "sinteza": "<div class='sinteza'><div class='rd'><a class='nd a' href='#tema-5-1'><b>ELECTRIZARE</b><span>corpul se încarcă cu sarcină electrică</span></a><i class='sg'>prin</i><a class='nd b' href='#tema-5-1'><b>FRECARE</b><span>trec electroni de pe un corp pe altul</span></a><a class='nd b' href='#tema-5-4'><b>CONTACT</b><span>sarcină de același semn</span></a><a class='nd b' href='#tema-5-4'><b>INFLUENȚĂ</b><span>fără atingere, semne opuse</span></a></div><div class='rd'><a class='nd c' href='#tema-5-1'><b>SARCINA ELECTRICĂ q</b><span>se măsoară în coulombi (C)</span></a><i class='sg'>poate fi</i><a class='nd c' href='#tema-5-2'><b>POZITIVĂ (+)</b><span>lipsesc electroni</span></a><a class='nd a' href='#tema-5-2'><b>NEGATIVĂ (−)</b><span>electroni în plus</span></a></div><div class='rd'><a class='nd d' href='#tema-5-3'><b>CONDUCTOARE</b><span>metalele, apa sărată, corpul omului</span></a><a class='nd d' href='#tema-5-3'><b>IZOLATOARE</b><span>plastic, sticlă, cauciuc, lemn uscat</span></a><i class='sg'>în natură</i><a class='nd e' href='#tema-5-5'><b>FULGER ȘI TRĂSNET</b><span>ne apără paratrăsnetul</span></a></div><div class='rd'><a class='nd c' href='#tema-5-6'><b>MAGNEȚI</b><span>atrag fierul și oțelul</span></a><i class='sg'>au</i><a class='nd e' href='#tema-5-6'><b>DOI POLI: N ȘI S</b><span>la fel: se resping; diferiți: se atrag</span></a><a class='nd e' href='#tema-5-6'><b>CÂMP MAGNETIC</b><span>Pământul este un magnet: busola</span></a></div></div>",
+ "reflectie": true,
+ "cartonase": [
+  [
+   "Electrizarea",
+   "Fenomenul prin care un corp se încarcă cu sarcină electrică: prin frecare, contact sau influență."
+  ],
+  [
+   "Sarcina electrică",
+   "Mărimea fizică ce arată cât de electrizat este un corp. Unitatea SI: coulombul (C)."
+  ],
+  [
+   "Interacțiunea sarcinilor",
+   "Semne la fel: se resping. Semne diferite: se atrag."
+  ],
+  [
+   "Atomul",
+   "Nucleu (protoni + și neutroni) și electroni (−) în jur. Atomul neutru are tot atâția electroni câți protoni."
+  ],
+  [
+   "Corp pozitiv, corp negativ",
+   "Pozitiv: a pierdut electroni. Negativ: a primit electroni. Protonii nu trec."
+  ],
+  [
+   "Conductoare și izolatoare",
+   "Prin conductoare sarcinile se mișcă ușor (metale). Prin izolatoare, nu (plastic, sticlă)."
+  ],
+  [
+   "Contactul a două bile identice",
+   "Sarcinile se adună, apoi se împart egal între bile."
+  ],
+  [
+   "Electroscopul",
+   "Aparatul care arată dacă un corp este electrizat: foițele lui se depărtează."
+  ],
+  [
+   "Fulger, trăsnet, tunet",
+   "Fulger: între nori. Trăsnet: între nor și Pământ. Tunet: zgomotul lor."
+  ],
+  [
+   "Polii magnetului",
+   "N și S, la capete. Nu pot fi despărțiți. La mijloc este regiunea neutră."
+  ],
+  [
+   "Câmpul magnetic",
+   "Există în jurul oricărui magnet. Pilitura de fier îi arată forma."
+  ],
+  [
+   "Busola",
+   "Un ac magnetic liber. Se orientează nord–sud, fiindcă Pământul este un magnet."
+  ]
+ ],
+ "formule": [
+  [
+   "Sarcina după contactul a două bile identice",
+   "<i>q</i> = <span class=\"fr\"><i><i>q</i><sub>1</sub> + <i>q</i><sub>2</sub></i><i>2</i></span>",
+   "C"
+  ],
+  [
+   "Distanța până la furtună",
+   "<i>l</i> = 340 · <i>t</i>",
+   "m"
+  ],
+  [
+   "Atomul neutru",
+   "nr. electroni = nr. protoni",
+   ""
+  ]
+ ],
+ "obiective": [
+  "Pot explica electrizarea prin frecare cu ajutorul electronilor.",
+  "Pot spune când două corpuri electrizate se atrag și când se resping.",
+  "Pot descrie atomul și pot spune când este neutru.",
+  "Pot da exemple de conductoare și izolatoare.",
+  "Pot afla sarcina bilelor identice după contact.",
+  "Pot explica cum lucrează electroscopul.",
+  "Pot calcula distanța până la furtună.",
+  "Știu cum mă protejez de trăsnet și de curentul electric.",
+  "Pot recunoaște polii unui magnet și pot folosi busola."
+ ],
+ "exemple": [
+  {
+   "niv": "usor",
+   "text": "Un atom are 11 protoni și 10 electroni. Este neutru? Ce sarcină are?",
+   "rez": {
+    "seDa": [
+     "11 protoni; 10 electroni"
+    ],
+    "si": [
+     "nu avem ce transforma"
+    ],
+    "pasi": [
+     "11 − 10 = 1: lipsește un electron"
+    ],
+    "r": "nu; sarcina este pozitivă, +1<i>e</i>"
+   }
+  },
+  {
+   "niv": "usor",
+   "text": "Ai văzut fulgerul, iar tunetul l-ai auzit după 7&nbsp;s. La ce distanță este furtuna?",
+   "rez": {
+    "seDa": [
+     "<i>t</i> = 7&nbsp;s"
+    ],
+    "si": [
+     "datele sunt în SI"
+    ],
+    "pasi": [
+     "<i>l</i> = 340 · 7 = 2380&nbsp;m"
+    ],
+    "r": "2380&nbsp;m"
+   }
+  },
+  {
+   "niv": "mediu",
+   "text": "Două bile metalice identice au sarcinile +8&nbsp;μC și −2&nbsp;μC. Ce sarcină are fiecare după contact?",
+   "rez": {
+    "seDa": [
+     "<i>q</i><sub>1</sub> = +8&nbsp;μC",
+     "<i>q</i><sub>2</sub> = −2&nbsp;μC"
+    ],
+    "si": [
+     "+0,000 008&nbsp;C",
+     "−0,000 002&nbsp;C"
+    ],
+    "pasi": [
+     "suma: 8 − 2 = +6&nbsp;μC",
+     "6 : 2 = +3&nbsp;μC"
+    ],
+    "r": "câte +3&nbsp;μC"
+   }
+  },
+  {
+   "niv": "mediu",
+   "text": "Un magnet se rupe în 5 bucăți. Câți poli nord și câți poli sud au bucățile?",
+   "rez": {
+    "seDa": [
+     "5 bucăți"
+    ],
+    "si": [
+     "nu avem ce transforma"
+    ],
+    "pasi": [
+     "Fiecare bucată are un pol N și un pol S."
+    ],
+    "r": "5 poli N și 5 poli S"
+   }
+  },
+  {
+   "niv": "avansat",
+   "text": "O bilă are sarcina +7&nbsp;μC. După contactul cu o bilă identică, sarcina ei este −3&nbsp;μC. Ce sarcină avea a doua bilă?",
+   "rez": {
+    "seDa": [
+     "<i>q</i><sub>1</sub> = +7&nbsp;μC",
+     "<i>q</i> = −3&nbsp;μC"
+    ],
+    "si": [
+     "+0,000 007&nbsp;C",
+     "−0,000 003&nbsp;C"
+    ],
+    "pasi": [
+     "suma sarcinilor: 2 · (−3) = −6&nbsp;μC",
+     "<i>q</i><sub>2</sub> = −6 − 7 = −13&nbsp;μC"
+    ],
+    "r": "−13&nbsp;μC; după contact bilele se resping"
+   }
+  }
+ ]
+};
+P["c5-evaluare"] = {
+ "tip": "evaluare",
+ "cap": "c5",
+ "titlu": "Evaluare: Fenomene electrice și magnetice",
+ "timp": 45,
+ "itemi": [
+  {
+   "id": "e1",
+   "pct": 3,
+   "tip": "multicomp",
+   "text": "Completează propozițiile, astfel încât să fie adevărate.",
+   "rand": [
+    {
+     "text": "Corpul care are tot atâtea sarcini pozitive câte negative este ___ .",
+     "c": [
+      "neutru"
+     ]
+    },
+    {
+     "text": "Mărimea fizică ce arată cât de electrizat este un corp se numește sarcină ___ .",
+     "c": [
+      "electrică",
+      "electrica"
+     ]
+    },
+    {
+     "text": "Clădirile se protejează de trăsnet cu ajutorul ___ .",
+     "c": [
+      "paratrăsnetului",
+      "paratrăsnet",
+      "paratrăsnetul"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "pct": 4,
+   "tip": "pot",
+   "text": "Potrivește fiecare corp cu descrierea lui.",
+   "st": [
+    "inelul de aur",
+    "foaia de hârtie uscată",
+    "apa sărată",
+    "acul busolei"
+   ],
+   "dr": [
+    "izolator",
+    "conductor lichid",
+    "conductor metalic care nu este atras de magnet",
+    "magnet mic, care se rotește liber",
+    "sursă de lumină"
+   ],
+   "c": [
+    2,
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "e3",
+   "pct": 4,
+   "tip": "multiaf",
+   "text": "Stabilește dacă afirmațiile sunt adevărate (A) sau false (F).",
+   "rand": [
+    {
+     "text": "Polii magnetici de același nume se atrag.",
+     "c": false
+    },
+    {
+     "text": "Polii unui magnet nu pot fi separați unul de celălalt.",
+     "c": true
+    },
+    {
+     "text": "Corpul neutru devine negativ când primește electroni.",
+     "c": true
+    },
+    {
+     "text": "La frecare trec protoni de pe un corp pe altul.",
+     "c": false
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "pct": 3,
+   "tip": "prob",
+   "text": "Nucleul unui atom are 13 protoni și 14 neutroni. Atomul a pierdut 3 electroni. Câți electroni i-au rămas și câte particule are nucleul?",
+   "cer": [
+    {
+     "l": "electroni",
+     "u": "",
+     "v": 10,
+     "p": 2
+    },
+    {
+     "l": "în nucleu",
+     "u": "",
+     "v": 27,
+     "p": 1
+    }
+   ],
+   "rez": {
+    "seDa": [
+     "13 protoni; 14 neutroni",
+     "a pierdut 3 electroni"
+    ],
+    "si": [
+     "nu avem ce transforma"
+    ],
+    "pasi": [
+     "neutru: 13 electroni; 13 − 3 = 10",
+     "13 + 14 = 27"
+    ],
+    "r": "10 electroni; 27 de particule"
+   }
+  },
+  {
+   "id": "e5",
+   "pct": 4,
+   "tip": "prob",
+   "text": "O bilă metalică are sarcina +9&nbsp;μC. O atingem de o bilă identică, cu sarcina −5&nbsp;μC. Află suma sarcinilor și sarcina fiecărei bile după contact.",
+   "cer": [
+    {
+     "l": "suma",
+     "u": "μC",
+     "v": 4,
+     "p": 2
+    },
+    {
+     "l": "<i>q</i>",
+     "u": "μC",
+     "v": 2,
+     "p": 2
+    }
+   ],
+   "rez": {
+    "seDa": [
+     "<i>q</i><sub>1</sub> = +9&nbsp;μC",
+     "<i>q</i><sub>2</sub> = −5&nbsp;μC"
+    ],
+    "si": [
+     "+0,000 009&nbsp;C",
+     "−0,000 005&nbsp;C"
+    ],
+    "pasi": [
+     "9 − 5 = +4&nbsp;μC",
+     "4 : 2 = +2&nbsp;μC",
+     "Au același semn, deci se resping."
+    ],
+    "r": "+4&nbsp;μC; +2&nbsp;μC"
+   }
+  },
+  {
+   "id": "e6",
+   "pct": 4,
+   "tip": "prob",
+   "text": "La primul fulger ai numărat 15&nbsp;s până la tunet, iar la al doilea 10&nbsp;s. Află distanța până la al doilea fulger și cu cât s-a apropiat furtuna (sunetul parcurge 340&nbsp;m pe secundă).",
+   "cer": [
+    {
+     "l": "<i>l</i><sub>2</sub>",
+     "u": "m",
+     "v": 3400,
+     "p": 2
+    },
+    {
+     "l": "Δ<i>l</i>",
+     "u": "m",
+     "v": 1700,
+     "p": 2
+    }
+   ],
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>1</sub> = 15&nbsp;s; <i>t</i><sub>2</sub> = 10&nbsp;s"
+    ],
+    "si": [
+     "datele sunt în SI"
+    ],
+    "pasi": [
+     "<i>l</i><sub>2</sub> = 340 · 10 = 3400&nbsp;m",
+     "Δ<i>l</i> = 340 · (15 − 10) = 1700&nbsp;m"
+    ],
+    "r": "3400&nbsp;m; 1700&nbsp;m"
+   }
+  },
+  {
+   "id": "e7",
+   "pct": 3,
+   "tip": "prob",
+   "text": "Un magnet ridică 60&nbsp;g de cuie, fiecare cu masa de 4&nbsp;g. Magnetul se rupe apoi în 3 bucăți. Câte cuie ridica și câți poli au împreună bucățile?",
+   "cer": [
+    {
+     "l": "cuie",
+     "u": "",
+     "v": 15,
+     "p": 2
+    },
+    {
+     "l": "poli",
+     "u": "",
+     "v": 6,
+     "p": 1
+    }
+   ],
+   "rez": {
+    "seDa": [
+     "60&nbsp;g; 4&nbsp;g; 3 bucăți"
+    ],
+    "si": [
+     "0,06&nbsp;kg; 0,004&nbsp;kg"
+    ],
+    "pasi": [
+     "60 : 4 = 15",
+     "3 · 2 = 6"
+    ],
+    "r": "15 cuie; 6 poli"
    }
   }
  ]

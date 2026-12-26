@@ -100,13 +100,25 @@ window.MANUAL = {
      "titlu": "Magneți. Poli magnetici",
      "p": 73
     }
+   ],
+   "extra": [
+    {
+     "id": "c5-rezumat",
+     "titlu": "Recapitulare: Fenomene electrice și magnetice",
+     "p": 76
+    },
+    {
+     "id": "c5-evaluare",
+     "titlu": "Evaluare: Fenomene electrice și magnetice",
+     "p": 77
+    }
    ]
   },
   {
    "nr": "VI",
    "id": "c6",
    "titlu": "Fenomene optice",
-   "gata": false,
+   "gata": true,
    "teme": [
     {
      "id": "6-1",

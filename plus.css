@@ -27,3 +27,5 @@
 .box.sig{background:#fff1f0;border:2px solid #f2a39b}.box.sig h4 .lbl{background:#c92a2a}
 [data-theme="dark"] .box.sig{background:#3a1a1c;border-color:#8f3a36}
 @media(prefers-color-scheme:dark){html:not([data-theme="light"]) .box.sig{background:#3a1a1c;border-color:#8f3a36}}
+/* valorile lungi de sub simulări trec pe rândul următor */
+.readout b{white-space:normal;overflow-wrap:break-word;line-height:1.25}

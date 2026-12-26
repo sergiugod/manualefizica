@@ -99,12 +99,13 @@ const primaTema = () => (toateTemele()[0] || { id: "" });
 const ILU = {
   "1-1": { s: "img/u-1-1.webp", f: "<i>ν</i> = 1 : <i>T</i>" },
   "1-2": { s: "img/u-1-2.webp", f: "<i>E</i> = <i>E</i><sub>p</sub> + <i>E</i><sub>c</sub>" },
+  "1-3": { s: "img/u-1-3.webp", f: "<i>λ</i> = 𝓋 · <i>T</i>" }, "1-4": { s: "img/u-1-4.webp", f: "<i>d</i> = 𝓋 · <i>t</i> : 2" }, "2-1": { s: "img/u-2-1.webp", f: "<i>T</i> = <i>t</i> + 273" }, "2-2": { s: "img/u-2-2.webp", f: "<i>Q</i> = <i>c</i> · <i>m</i> · Δ<i>t</i>" }, "2-3": { s: "img/u-2-3.webp", f: "<i>Q</i> = <i>λ</i> · <i>m</i>" }, "2-4": { s: "img/u-2-4.webp", f: "<i>Q</i> = <i>q</i> · <i>m</i>" }, "2-5": { s: "img/u-2-5.webp", f: "<i>η</i> = <i>L</i> : <i>Q</i>" }, "2-6": { s: "img/u-2-6.webp" }, "4-1": { s: "img/u-4-1.webp" }, "4-2": { s: "img/u-4-2.webp" }, "4-3": { s: "img/u-4-3.webp", f: "<i>F</i> = <i>B</i> · <i>I</i> · <i>l</i>" }, "4-4": { s: "img/u-4-4.webp", f: "<i>P</i> = <i>U</i> · <i>I</i>" },
   "3-1": { s: "img/u-3-1.webp", f: "<i>U</i> = <i>L</i> : <i>q</i>" }, "3-2": { s: "img/u-3-2.webp", f: "<i>I</i> = <i>q</i> : <i>t</i>" }, "3-3": { s: "img/u-3-3.webp", f: "<i>R</i> = <i>ρ</i> · <i>l</i> : <i>S</i>" },
   "3-4": { s: "img/u-3-4.webp", f: "<i>I</i> = <i>U</i> : <i>R</i>" }, "3-5": { s: "img/u-3-5.webp", f: "<i>Q</i> = <i>I</i>² · <i>R</i> · <i>t</i>" }, "3-6": { s: "img/u-3-6.webp" }
 };
-const ILU_REZ = { III: "img/u-rezumat-3.webp" }, ILU_EV = "img/u-evaluare.webp";
+const ILU_REZ = { I: "img/u-rezumat-1.webp", II: "img/u-rezumat-2.webp", IV: "img/u-rezumat-4.webp", III: "img/u-rezumat-3.webp" }, ILU_EV = "img/u-evaluare.webp";
 const iluPag = (h, tip) => tip === "rezumat" ? ILU_REZ[capPag(h).nr] : tip === "evaluare" ? ILU_EV : "";
-const ILU_CAP = { c1: "1-1", c3: "3-3" };
+const ILU_CAP = { c1: "1-1", c2: "2-4", c3: "3-3", c4: "4-2" };
 const HERO = "img/hero-cl8.webp";          // fotografia de pe prima pagină
 const artTema = (cheie, art, k) => { const i = ILU[cheie]; return i ? `<img class="ph" src="${i.s}" alt="" loading="lazy">${i.f ? `<span class="phf${i.p || ""}">${i.f}</span>` : ""}` : `<canvas data-art="${art}" data-k="${k}" width="320" height="180" aria-hidden="true"></canvas>`; };
 const capInfo = (c) => CAP[c.id] || CAP.c1;

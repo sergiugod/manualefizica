@@ -62,7 +62,7 @@ window.MANUAL = {
    "nr": "V",
    "id": "c5",
    "titlu": "Electric phenomena. Magnetic phenomena",
-   "gata": false,
+   "gata": true,
    "teme": [
     {
      "id": "5-1",

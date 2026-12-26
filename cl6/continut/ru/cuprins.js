@@ -62,7 +62,7 @@ window.MANUAL = {
    "nr": "V",
    "id": "c5",
    "titlu": "Электрические явления. Магнитные явления",
-   "gata": false,
+   "gata": true,
    "teme": [
     {
      "id": "5-1",

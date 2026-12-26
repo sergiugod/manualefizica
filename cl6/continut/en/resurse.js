@@ -28,5 +28,29 @@ window.RESURSE = {
   ],
   "fise": [],
   "jocuri": []
+ },
+ "5-1": {
+  "video": [],
+  "phet": [
+   [
+    "Balloons and Static Electricity",
+    "https://phet.colorado.edu/en/simulations/balloons-and-static-electricity",
+    "rub the balloon on the jumper and stick it to the wall"
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "5-2": {
+  "video": [],
+  "phet": [
+   [
+    "Build an Atom",
+    "https://phet.colorado.edu/en/simulations/build-an-atom",
+    "place protons, neutrons and electrons and see which element you get"
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
  }
 };

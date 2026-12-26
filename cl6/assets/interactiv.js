@@ -18,6 +18,8 @@ const Q = IX.Q = {
   V:    { s: it("V"), n: "volumul", un: "metru cub", u: "m³", d: "cât spațiu ocupă un corp" },
   t:    { s: it("t"), n: "timpul", un: "secundă", u: "s", d: "cât durează un fenomen" },
   T:    { s: it("T"), n: "temperatura absolută", un: "kelvin", u: "K", d: "arată cât de încălzit este corpul; unitatea din SI este kelvinul" },
+  q:    { s: it("q"), n: "sarcina electrică", un: "coulomb", u: "C", d: "arată cât de puternic este electrizat un corp; poate fi pozitivă sau negativă" },
+  e:    { s: it("e"), n: "sarcina electrică elementară", un: "coulomb", u: "C", d: "mărimea sarcinii electronului: 0,000 000 000 000 000 000 16 C" },
   tC:   { s: it("t"), n: "temperatura", un: "grad Celsius", u: "°C", d: "arată cât de încălzit este corpul; se măsoară cu termometrul" }
 };
 /* În rusă și engleză denumirile, unitățile și explicațiile vin din dicționar (I18N.marimi) */
@@ -345,6 +347,15 @@ F["foto-meteo45"] = () => { const Z = LB(["Lu", "Ma", "Mi", "Jo", "Vi", "Sâ", "
   h += s(672, 172, LB("Vremea", "Погода", "Weather"), 46, "#1b2438", "middle");
   V.forEach((v, i) => { const y = 238 + i * 62; h += `<line x1="556" y1="${y + 16}" x2="788" y2="${y + 16}" stroke="#b9c6da" stroke-width="2"/>` + s(560, y, Z[i], 42, "#1b2438") + s(786, y, (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v) + " °C", 42, v > 0 ? "#c92a2a" : v < 0 ? "#1864ab" : "#1b2438", "end"); });
   return peste("fw45", h); };
+/* ===== Capitolul V (clasa a VI-a) ===== */
+const semn6 = (x, y, s, r = 24) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${s === "+" ? "#d8322f" : "#1d5fd0"}" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y + r * .52}" text-anchor="middle" fill="#fff" style="font:900 ${r * 1.55}px Inter,system-ui,sans-serif">${s === "+" ? "+" : "−"}</text>`;
+F["foto-par51"] = () => peste("fr51", `${semn6(1000, 80, "-")}${semn6(985, 330, "-")}${semn6(450, 330, "+")}${semn6(620, 240, "+")}`);
+F["foto-tub51"] = () => peste("fu51", `${semn6(610, 262, "-", 20)}${semn6(800, 420, "-", 20)}`);
+F["foto-ambra51"] = () => peste("fa51", "");
+F["foto-sfere51"] = () => peste("fs51", `${et(265, 62, LB("se resping", "отталкиваются", "repel"))}${et(672, 62, LB("se resping", "отталкиваются", "repel"))}${et(1062, 62, LB("se atrag", "притягиваются", "attract"))}` + [[155, "+"], [376, "+"], [566, "-"], [782, "-"], [1036, "+"], [1098, "-"]].map(([x, s]) => semn6(x, 505, s, 21)).join("") + `${sgL(124, 575, 84, 575, "#ff9f43", 7)}${sgL(406, 575, 446, 575, "#ff9f43", 7)}${sgL(538, 575, 498, 575, "#ff9f43", 7)}${sgL(812, 575, 852, 575, "#ff9f43", 7)}${sgL(970, 575, 1028, 575, "#7ef0b0", 7)}${sgL(1164, 575, 1106, 575, "#7ef0b0", 7)}`);
+F["foto-scara52"] = () => peste("fc52", [[132, 710, LB("galaxia", "галактика", "galaxy")], [430, 60, LB("Sistemul Solar", "Солнечная с.", "Solar System")], [672, 710, LB("Pământul", "Земля", "Earth")], [940, 60, LB("omul", "человек", "person")], [1212, 710, LB("atomul", "атом", "atom")]].map(([x, y, t]) => et(x, y, t)).join(""));
+F["foto-model52"] = () => peste("fm52", `${semn6(853, 155, "-")}${semn6(498, 337, "-")}${semn6(843, 337, "-")}${semn6(489, 516, "-")}${semn6(853, 516, "-")}${semn6(609, 335, "+")}`);
+F["foto-atomium52"] = () => peste("fx52", et(170, 90, "102 m"));
 
 /* Întrebarea-mister: elevul alege o ipoteză; la sfârșitul temei, blocul „dezl” o compară cu explicația. */
 const MIS = (id) => (window.FIZ8 ? window.FIZ8.lab("mister-" + id) : {});
@@ -398,7 +409,7 @@ const UM = {
   "J/(mol·K)": {}, "J/m³": { eq: "1 J/m³ = 1 Pa", k: 11 },
   "kg/mol": { tr: ["1 g/mol = 0,001 kg/mol"] }, "m³/mol": { tr: ["1 L/mol = 0,001 m³/mol"] },
   "m⁻³": { tr: ["1 cm⁻³ = 10⁶ m⁻³"] }, "mol⁻¹": {}, "K⁻¹": {},
-  "C": { eq: "1 C = 1 A·s", tr: ["1 μC = 10⁻⁶ C", "1 nC = 10⁻⁹ C"] },
+  "C": { tr: ["1 μC = 0,000 001 C", "1 C = 1 000 000 μC"] },
   "V": { eq: "1 V = 1 J/C", tr: ["1 kV = 1000 V", "1 mV = 0,001 V"] },
   "V/m": { eq: "1 V/m = 1 N/C", tr: ["1 kV/m = 1000 V/m"] },
   "N/C": { eq: "1 N/C = 1 V/m", k: 11, tr: ["1 kN/C = 1000 N/C"] },

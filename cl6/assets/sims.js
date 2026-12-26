@@ -75,7 +75,8 @@ function tragere(P, fn) {
 /* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
 const FOTO = {
   pahar6: "img/s-pahar6.webp", seringa6: "img/s-seringa6.webp", piston6: "img/s-piston6.webp",
-  termo6: "img/s-termo6.webp", gheata6: "img/s-gheata6.webp", robinet6: "img/s-robinet6.webp", clasa6: "img/s-clasa6.webp", ceai6: "img/s-ceai6.webp", fierbe6: "img/s-fierbe6.webp", lapte6: "img/s-lapte6.webp", montaj6: "img/s-montaj6.webp", balon6: "img/s-balon6.webp", sticla6: "img/s-sticla6.webp"
+  termo6: "img/s-termo6.webp", gheata6: "img/s-gheata6.webp", robinet6: "img/s-robinet6.webp", clasa6: "img/s-clasa6.webp", ceai6: "img/s-ceai6.webp", fierbe6: "img/s-fierbe6.webp", lapte6: "img/s-lapte6.webp", montaj6: "img/s-montaj6.webp", balon6: "img/s-balon6.webp", sticla6: "img/s-sticla6.webp",
+  stativ6: "img/s-stativ6.webp", bila6: "img/s-bila6.webp", birou6: "img/s-birou6.webp", tubm6: "img/s-tubm6.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -470,6 +471,99 @@ S.emotii6 = (el) => {
     const x = P.x, v = +g.value; ctl.querySelector('[data-v="e"]').textContent = v; T += (10 + (v - 1) * 20 - T) * (1 - Math.exp(-dt * 4)); noapte6(x, 640, 300); const Yt = termom6(x, 90, 286, 268, T);
     for (let i = 0; i < 5; i++) { const y = Yt(10 + 20 * i), o = i + 1 === v; disc(x, 146, y, o ? 15 : 9, C[i]); x.strokeStyle = "#1b2438"; x.lineWidth = o ? 2.2 : 1.4; const k = o ? 1 : .6; disc(x, 146 - 5 * k, y - 4 * k, 1.8 * k, "#1b2438"); disc(x, 146 + 5 * k, y - 4 * k, 1.8 * k, "#1b2438"); x.beginPath(); const c = (i - 1.6) * 3 * k; x.moveTo(146 - 7 * k, y + 5 * k - c / 3); x.quadraticCurveTo(146, y + 5 * k + c, 146 + 7 * k, y + 5 * k - c / 3); x.stroke(); }
     scris6(x, M[v - 1], 400, 138, C[v - 1], "center", 23); scris6(x, Q[v - 1], 400, 176, "#fff", "center", 16);
+  });
+};
+/* ===== Clasa a VI-a, capitolul V ===== */
+const semnC = (x, X, Y, p, r = 9) => { disc(x, X, Y, r + 1.6, "#fff"); disc(x, X, Y, r, p ? "#d8322f" : "#1d5fd0"); linie(x, X - r * .55, Y, X + r * .55, Y, "#fff", Math.max(1.6, r * .26)); if (p) linie(x, X, Y - r * .55, X, Y + r * .55, "#fff", Math.max(1.6, r * .26)); };
+const ELM6 = ["—", "hidrogen", "heliu", "litiu", "beriliu", "bor", "carbon", "azot", "oxigen", "fluor", "neon"];
+/* ---------- 5.1 Tubul de plastic și hârtiuțele ---------- */
+S.freaca6 = (el) => {
+  const box = cutie(el, "Simulare: freacă tubul și apropie-l");
+  indemn(box, "Alege de câte ori freci tubul cu lâna, apoi coboară-l spre hârtiuțe. Numără câte se prind. Încearcă și cu lâna umedă.");
+  const P = panza(box, 640, 400, "Un tub de plastic care coboară spre niște hârtiuțe de pe masă; cu cât a fost frecat mai mult, cu atât prinde mai multe");
+  const r = afisaj(box, [["q", "Sarcina tubului"], ["n", "Hârtiuțe prinse"], ["s", "Starea tubului"]]);
+  const ctl = controale(box, `${rng("f", "De câte ori freci", 0, 40, 5, 20)}<label>Lâna este <select data-k="l"><option value="0">uscată</option><option value="1">umedă</option></select></label>${rng("d", "Distanța până la masă, cm", 1, 15, 1, 12)}<button class="btn alt" data-k="z">Scutură tubul</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  let sd = 7; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647, N = 36, H = Array.from({ length: N }, (_, i) => { const u = rn() * PI2, d = Math.sqrt(rn()); return { x0: 330 + 118 * d * Math.cos(u), y0: 330 + 34 * d * Math.sin(u), w: .25 + 1.5 * (i / N) + .1 * rn(), a: rn() * PI2, s: 6 + rn() * 4, p: 0, L: 14 + rn() * 96, k: rn() * 2 - 1, x: 0, y: 0 }; });
+  H.forEach((h) => { h.x = h.x0; h.y = h.y0; }); let D = 15, prob = 0;
+  g("z").onclick = () => { H.forEach((h) => { h.p = 0; }); prob = .8; g("d").value = 15; };
+  return bucla(P.c, (dt) => {
+    const x = P.x, f = +g("f").value, ud = g("l").value === "1", d = +g("d").value; dt = Math.min(dt, .05); D += (d - D) * (1 - Math.exp(-dt * 4)); prob = Math.max(0, prob - dt);
+    ctl.querySelector('[data-v="f"]').textContent = f; ctl.querySelector('[data-v="d"]').textContent = d; const q = (ud ? .1 : 1) * .06 * (1 - Math.exp(-f / 14));
+    const im = foto("birou6"); if (im) x.drawImage(im, 0, 0, 640, 400); else noapte6(x, 640, 400); x.fillStyle = "rgba(20,14,8,.12)"; x.fillRect(0, 0, 640, 400);
+    const tx = 336, ty = 306 - D * 15, ux = -.80, uy = -.60, pe = (L) => [tx + ux * L, ty + uy * L], F0 = q / .06 * 38 / ((D + 1.2) * (D + 1.2));
+    H.forEach((h) => { if (!h.p && !prob && F0 > h.w * 1.02) h.p = 1; else if (h.p && q / .06 * 6 < h.w) h.p = 0; const [bx, by] = pe(h.L), c = h.p ? [bx + h.k * 9 + 3, by + 9 + h.k * 3] : [h.x0, h.y0], v = 1 - Math.exp(-dt * (h.p ? 9 : 5)); h.x += (c[0] - h.x) * v; h.y += (c[1] - h.y) * v; });
+    const foaie = (h) => { x.save(); x.translate(h.x, h.y); x.rotate(h.a + (h.p ? .5 : 0)); const jos = Math.abs(h.y - h.y0) < 3; x.fillStyle = "rgba(30,18,8,.35)"; if (jos) x.fillRect(-h.s + 2, -h.s * .6 + 3, h.s * 2, h.s * 1.3); x.fillStyle = "#fbfbfd"; x.beginPath(); x.moveTo(-h.s, -h.s * .6); x.lineTo(h.s * .8, -h.s * .75); x.lineTo(h.s, h.s * .5); x.lineTo(-h.s * .7, h.s * .7); x.closePath(); x.fill(); x.strokeStyle = "#c9cfdb"; x.lineWidth = .8; x.stroke(); x.restore(); };
+    H.filter((h) => !h.p).forEach(foaie);
+    // tubul de plastic
+    x.save(); x.translate(tx, ty); x.rotate(Math.atan2(uy, ux)); const G = x.createLinearGradient(0, -12, 0, 12); G.addColorStop(0, "rgba(255,255,255,.85)"); G.addColorStop(.25, "rgba(225,235,245,.38)"); G.addColorStop(.7, "rgba(190,205,222,.45)"); G.addColorStop(1, "rgba(110,125,145,.7)"); x.beginPath(); x.moveTo(0, -5); x.lineTo(16, -11); x.lineTo(420, -11); x.lineTo(420, 11); x.lineTo(16, 11); x.lineTo(0, 5); x.closePath(); x.fillStyle = G; x.fill(); x.strokeStyle = "rgba(70,84,104,.75)"; x.lineWidth = 1.4; x.stroke(); x.fillStyle = "rgba(255,255,255,.8)"; x.fillRect(20, -7, 380, 2.4); x.restore();
+    const ns = Math.round(q / .06 * 9); for (let i = 0; i < ns; i++) { const [a, b] = pe(16 + i * 15); semnC(x, a, b, 0, 6.5); }
+    H.filter((h) => h.p).forEach(foaie); const n = H.filter((h) => h.p).length;
+    const t = f === 0 ? "Tubul este neutru: hârtiuțele stau pe loc." : ud ? "Lâna umedă nu lasă sarcina să se adune." : n === 0 ? "Tubul este electrizat. Coboară-l mai aproape!" : "Hârtiuțele sar pe tubul electrizat."; cutieR(x, 60, 8, 520, 32, 10, "rgba(8,20,48,.78)"); scris6(x, t, 320, 30, "#ffd166", "center", 16);
+    r.q.textContent = (q < .0005 ? "0" : "−" + fx(q, 3)) + " μC"; r.n.textContent = "" + n; r.s.textContent = TR(f === 0 ? "neutru" : "electrizat negativ"); r.s.style.fontSize = ".85em";
+  });
+};
+
+/* ---------- 5.1 Două bile electrizate atârnate de fire (legea lui Coulomb, bile de 0,2 g, fire de 23 cm) ---------- */
+S.sarcini6 = (el) => {
+  const box = cutie(el, "Simulare: două bile electrizate");
+  indemn(box, "Dă fiecărei bile o sarcină, pozitivă sau negativă. Când se resping și când se atrag? Ce se întâmplă dacă mărești sarcina?");
+  const P = panza(box, 640, 400, "Două bile învelite în staniol, atârnate de fire pe un stativ; ele se apropie sau se depărtează după sarcina lor");
+  const r = afisaj(box, [["a", "Sarcina bilei 1"], ["b", "Sarcina bilei 2"], ["d", "Distanța dintre bile"]]);
+  const ctl = controale(box, `${rng("1", "Bila 1, μC", -.05, .05, .01, .04)}${rng("2", "Bila 2, μC", -.05, .05, .01, .04)}`), g = (k) => ctl.querySelector(`[data-k="${k}"]`), sg = (v) => (Math.abs(v) < 1e-6 ? "0" : (v > 0 ? "+" : "−") + fx(Math.abs(v), 2));
+  let u = 0, w = 0; const L = 232, Y0 = 58, HX = 58;           // u: abaterea fiecărui fir, în radiani (spre exterior)
+  return bucla(P.c, (dt) => {
+    const x = P.x, a = +g("1").value, b = +g("2").value; dt = Math.min(dt, .03); ctl.querySelector('[data-v="1"]').textContent = sg(a); ctl.querySelector('[data-v="2"]').textContent = sg(b);
+    const pas = 3; for (let i = 0; i < pas; i++) { const d = 2 * (HX + L * Math.sin(u)), m = Math.max(d, 50) / 1000, F = 9e9 * a * b * 1e-12 / (m * m), T = F / (.0002 * 9.8), A = 36 * (Math.max(-3, Math.min(3, T)) * Math.cos(u) - Math.sin(u)) - 2.6 * w; w += A * dt / pas; u += w * dt / pas; const lim = Math.asin((26 - HX) / L); if (u < lim) { u = lim; w = 0; } }
+    const im = foto("stativ6"); if (im) x.drawImage(im, 0, 0, 640, 400); else noapte6(x, 640, 400);
+    const G = x.createLinearGradient(0, Y0 - 5, 0, Y0 + 5); G.addColorStop(0, "#f1f4f8"); G.addColorStop(.5, "#a9b3c0"); G.addColorStop(1, "#59636f"); cutieR(x, 320 - HX - 16, Y0 - 5, 2 * HX + 32, 9, 4, G);
+    [[-1, a], [1, b]].forEach(([s, q]) => { const X = 320 + s * HX, bx = X + s * L * Math.sin(u), by = Y0 + 3 + L * Math.cos(u); linie(x, X, Y0 + 3, bx, by - 20, "rgba(230,226,218,.92)", 1.6); const B = foto("bila6"); if (B) x.drawImage(B, bx - 25, by - 25, 50, 50); else disc(x, bx, by, 23, "#c9d1da");
+      const n = Math.round(Math.abs(q) * 100); for (let i = 0; i < n; i++) { const t = -Math.PI / 2 + i * PI2 / n, R = n > 1 ? 13 : 0; semnC(x, bx + R * Math.cos(t), by + R * Math.sin(t), q > 0, 5.6); }
+      if (n && a * b) { const e = a * b > 0 ? s : -s, l = 24 + 26 * Math.min(1, Math.abs(a * b) / .0025); sageataF(x, bx + (e === s ? s * 30 : s * (30 + l)), by + 40, bx + (e === s ? s * (30 + l) : s * 30), by + 40, a * b > 0 ? "#ff9f43" : "#7ef0b0", 5); } });
+    const z = a * b, t = !a && !b ? "Bilele sunt neutre: firele atârnă drept." : !z ? "O bilă este neutră: în realitate ea ar fi atrasă slab." : z > 0 ? "Semne la fel: bilele se resping." : "Semne diferite: bilele se atrag."; cutieR(x, 50, 360, 540, 32, 10, "rgba(8,20,48,.8)"); scris6(x, t, 320, 382, z > 0 ? "#ffb066" : z < 0 ? "#7ef0b0" : "#fff", "center", 17);
+    r.a.textContent = sg(a) + " μC"; r.b.textContent = sg(b) + " μC"; r.d.textContent = fmt(2 * (HX + L * Math.sin(u)) / 10, 0) + " cm";
+  });
+};
+
+/* ---------- 5.2 Constructorul de atomi ---------- */
+S.atom6 = (el) => {
+  const box = cutie(el, "Simulare: construiește un atom");
+  indemn(box, "Alege câți protoni, neutroni și electroni are atomul. Ce element ai obținut? Când este neutru? Desenul nu respectă mărimile: nucleul adevărat ar fi prea mic ca să-l vezi.");
+  const P = panza(box, 640, 400, "Un atom desenat: nucleul cu protoni roșii și neutroni gri, iar în jur electroni albaștri pe două orbite");
+  const r = afisaj(box, [["e", "Elementul"], ["q", "Sarcina totală"], ["s", "Starea atomului"]]);
+  const ctl = controale(box, `${rng("p", "Protoni", 1, 10, 1, 6)}${rng("n", "Neutroni", 0, 10, 1, 6)}${rng("e", "Electroni", 0, 10, 1, 6)}<button class="btn primary" data-k="z">Fă atomul neutru</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let t = 0;
+  g("z").onclick = () => { g("e").value = g("p").value; g("e").dispatchEvent(new Event("input")); };
+  return bucla(P.c, (dt) => {
+    const x = P.x, p = +g("p").value, n = +g("n").value, e = +g("e").value, q = p - e; t += Math.min(dt, .05); ["p", "n", "e"].forEach((k) => { ctl.querySelector(`[data-v="${k}"]`).textContent = g(k).value; }); noapte6(x, 640, 400);
+    const cx = 236, cy = 196, el2 = (R, k) => [cx + R * Math.cos(k), cy + R * .94 * Math.sin(k)]; [98, 164].forEach((R) => { x.strokeStyle = "rgba(143,180,236,.45)"; x.lineWidth = 1.6; x.setLineDash([6, 6]); x.beginPath(); x.ellipse(cx, cy, R, R * .94, 0, 0, PI2); x.stroke(); x.setLineDash([]); });
+    // nucleul: protonii și neutronii, amestecați, așezați în spirală
+    const T = p + n, M = []; let a = p, b = n; for (let i = 0; i < T; i++) { const pr = a / (a + b) > .5 || (a === b && i % 2 === 0); if (pr && a || !b) { M.push(1); a--; } else { M.push(0); b--; } }
+    M.map((k, i) => ({ k, X: cx + 10.5 * Math.sqrt(i) * Math.cos(i * 2.4), Y: cy + 10.5 * Math.sqrt(i) * Math.sin(i * 2.4) })).reverse().forEach(({ k, X, Y }) => { sfera(x, X, Y, 12.5, k ? "#ff9a8f" : "#eef1f6", k ? "#b3261c" : "#7d8796"); if (k) { linie(x, X - 5, Y, X + 5, Y, "#fff", 2.2); linie(x, X, Y - 5, X, Y + 5, "#fff", 2.2); } });
+    for (let i = 0; i < e; i++) { const s = i < 2, m = s ? Math.min(2, e) : e - 2, j = s ? i : i - 2, [X, Y] = el2(s ? 98 : 164, j * PI2 / m + t * (s ? .9 : .5)); sfera(x, X, Y, 11, "#9cc8ff", "#1d5fd0"); linie(x, X - 5, Y, X + 5, Y, "#fff", 2.4); }
+    // balanța sarcinilor
+    const X0 = 452; scris6(x, "plusuri și minusuri", X0 + 78, 44, "#fff", "center", 15); for (let i = 0; i < 10; i++) { const Y = 68 + i * 24; if (i < p) semnC(x, X0 + 46, Y, 1, 9); if (i < e) semnC(x, X0 + 110, Y, 0, 9); if (i < Math.min(p, e)) linie(x, X0 + 59, Y, X0 + 97, Y, "rgba(126,240,176,.8)", 2, true); }
+    scris6(x, q === 0 ? "0" : (q > 0 ? "+" : "−") + Math.abs(q) + "e", X0 + 78, 340, q === 0 ? "#7ef0b0" : q > 0 ? "#ff9a8f" : "#9cc8ff", "center", 30); scris6(x, q === 0 ? "Tot atâția electroni câți protoni: atom neutru." : q > 0 ? "Lipsesc electroni: sarcină pozitivă." : "Sunt electroni în plus: sarcină negativă.", 320, 386, "#ffd166", "center", 16);
+    r.e.textContent = TR(ELM6[p]); r.q.textContent = q === 0 ? "0" : (q > 0 ? "+" : "−") + Math.abs(q) + "e"; r.s.textContent = TR(q === 0 ? "neutru" : q > 0 ? "electrizat pozitiv" : "electrizat negativ"); r.s.style.fontSize = ".85em";
+  });
+};
+
+/* ---------- 5.2 Ce se întâmplă la frecare: trec numai electronii ---------- */
+S.frecare6 = (el) => {
+  const box = cutie(el, "Simulare: electronii trec de pe lână pe tub");
+  indemn(box, "Mută cursorul ca să freci tubul cu lâna și urmărește electronii prin cele două lupe. Protonii rămân pe loc.");
+  const P = panza(box, 640, 400, "O mână cu un tub de plastic și o țesătură de lână; două lupe arată protonii și electronii din fiecare corp"), K = 8;
+  const r = afisaj(box, [["t", "Sarcina tubului"], ["l", "Sarcina lânii"], ["s", "Suma lor"]]);
+  const ctl = controale(box, `${rng("k", "Electroni trecuți", 0, 6, 1, 0)}`), g = ctl.querySelector('[data-k="k"]'); g.value = 3; const p = Array(K).fill(0);   // p[i]: 0 pe lână, 1 pe tub
+  return bucla(P.c, (dt) => {
+    const x = P.x, k = +g.value; ctl.querySelector('[data-v="k"]').textContent = k; const im = foto("tubm6"); if (im) x.drawImage(im, 0, 0, 640, 400); else noapte6(x, 640, 400); x.fillStyle = "rgba(8,16,40,.34)"; x.fillRect(0, 0, 640, 400);
+    for (let i = 0; i < K; i++) p[i] += ((i < k ? 1 : 0) - p[i]) * (1 - Math.exp(-dt * 3));
+    const C = [[474, 176, "tubul de plastic", 300, 178], [150, 206, "lâna", 330, 100]], R = 118;
+    C.forEach(([X, Y, n]) => { disc(x, X, Y, R + 6, "rgba(5,12,32,.6)"); const G = x.createRadialGradient(X - 30, Y - 40, 10, X, Y, R); G.addColorStop(0, "#26498c"); G.addColorStop(1, "#0f2350"); disc(x, X, Y, R, G); x.strokeStyle = "#c9a24a"; x.lineWidth = 5; x.beginPath(); x.arc(X, Y, R, 0, PI2); x.stroke(); scris6(x, n, X, Y - R - 12, "#fff", "center", 17); });
+    const loc = (c, i) => [c[0] - 66 + 44 * (i % 4), c[1] - 38 + 58 * Math.floor(i / 4)];
+    C.forEach((c) => { for (let i = 0; i < K; i++) { const [a, b] = loc(c, i); semnC(x, a, b, 1, 10.5); } });
+    for (let i = 0; i < K; i++) { const [a, b] = loc(C[0], i); semnC(x, a + 15, b + 15, 0, 8); }        // electronii proprii ai tubului
+    for (let i = 0; i < K; i++) { const [a, b] = loc(C[1], i), z = [C[0][0] - 60 + 24 * i, C[0][1] + 76 + (i % 2) * 8], u = p[i], X = (a + 15) * (1 - u) + z[0] * u, Y = (b + 15) * (1 - u) + z[1] * u - 70 * Math.sin(Math.PI * u); if (u > .02 && u < .98) disc(x, X, Y, 13, "rgba(255,209,102,.5)"); semnC(x, X, Y, 0, 8); }
+    [[C[0], k ? "−" + k + "e" : "0", "#9cc8ff"], [C[1], k ? "+" + k + "e" : "0", "#ff9a8f"]].forEach(([c, s, q]) => scris6(x, s, c[0], c[1] + R + 34, q, "center", 27));
+    scris6(x, k ? "Ce pierde lâna primește tubul." : "Ambele corpuri sunt neutre.", 320, 389, "#ffd166", "center", 16); r.t.textContent = k ? "−" + k + "e" : "0"; r.l.textContent = k ? "+" + k + "e" : "0"; r.s.textContent = "0";
   });
 };
 

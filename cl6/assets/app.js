@@ -108,12 +108,13 @@ const primaTema = () => (toateTemele()[0] || { id: "" });
    Tema fără fotografie păstrează schița animată. f = formula de pe cartonaș */
 const ILU = {
   "4-1": { s: "img/u-4-1.webp" },
-  "4-2": { s: "img/u-4-2.webp" }, "4-3": { s: "img/u-4-3.webp" }, "4-4": { s: "img/u-4-4.webp" }, "4-5": { s: "img/u-4-5.webp" }
+  "4-2": { s: "img/u-4-2.webp" }, "4-3": { s: "img/u-4-3.webp" }, "4-4": { s: "img/u-4-4.webp" }, "4-5": { s: "img/u-4-5.webp" },
+  "5-1": { s: "img/u-5-1.webp" }, "5-2": { s: "img/u-5-2.webp" }
 };
 const HERO = "img/hero-cl6.webp";          // fotografia de pe prima pagină
 const ILU_REZ = { IV: "img/u-rezumat-4.webp" }, ILU_EV = "img/u-evaluare.webp";
 const iluPag = (h, tip) => tip === "rezumat" ? ILU_REZ[capPag(h).nr] : tip === "evaluare" ? ILU_EV : "";
-const ILU_CAP = { c4: "4-1" };
+const ILU_CAP = { c4: "4-1", c5: "5-1" };
 const artTema = (cheie, art, k) => { const i = ILU[cheie]; return i ? `<img class="ph" src="${i.s}" alt="" loading="lazy">${i.f ? `<span class="phf${i.p || ""}">${i.f}</span>` : ""}` : `<canvas data-art="${art}" data-k="${k}" width="320" height="180" aria-hidden="true"></canvas>`; };
 const capInfo = (c) => CAP[c.id] || CAP.c1;
 function bandaSus(o) {               // banda bleumarin de sus a paginilor interioare

@@ -28,5 +28,29 @@ window.RESURSE = {
   ],
   "fise": [],
   "jocuri": []
+ },
+ "5-1": {
+  "video": [],
+  "phet": [
+   [
+    "Baloanele și electricitatea statică",
+    "https://phet.colorado.edu/en/simulations/balloons-and-static-electricity",
+    "freacă balonul de pulover și lipește-l de perete"
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "5-2": {
+  "video": [],
+  "phet": [
+   [
+    "Construiește un atom",
+    "https://phet.colorado.edu/en/simulations/build-an-atom",
+    "așază protoni, neutroni și electroni și vezi ce element ai obținut"
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
  }
 };

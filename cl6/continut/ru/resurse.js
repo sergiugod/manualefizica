@@ -28,5 +28,29 @@ window.RESURSE = {
   ],
   "fise": [],
   "jocuri": []
+ },
+ "5-1": {
+  "video": [],
+  "phet": [
+   [
+    "Шарики и статическое электричество",
+    "https://phet.colorado.edu/en/simulations/balloons-and-static-electricity",
+    "потри шарик о свитер и прилепи к стене"
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
+ },
+ "5-2": {
+  "video": [],
+  "phet": [
+   [
+    "Построй атом",
+    "https://phet.colorado.edu/en/simulations/build-an-atom",
+    "размещай протоны, нейтроны и электроны и узнай, какой элемент получился"
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
  }
 };

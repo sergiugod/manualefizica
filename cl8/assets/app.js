@@ -98,11 +98,13 @@ const primaTema = () => (toateTemele()[0] || { id: "" });
    Tema fără fotografie păstrează schița animată. f = formula de pe cartonaș */
 const ILU = {
   "1-1": { s: "img/u-1-1.webp", f: "<i>ν</i> = 1 : <i>T</i>" },
-  "1-2": { s: "img/u-1-2.webp", f: "<i>E</i> = <i>E</i><sub>p</sub> + <i>E</i><sub>c</sub>" }
+  "1-2": { s: "img/u-1-2.webp", f: "<i>E</i> = <i>E</i><sub>p</sub> + <i>E</i><sub>c</sub>" },
+  "3-1": { s: "img/u-3-1.webp", f: "<i>U</i> = <i>L</i> : <i>q</i>" }, "3-2": { s: "img/u-3-2.webp", f: "<i>I</i> = <i>q</i> : <i>t</i>" }, "3-3": { s: "img/u-3-3.webp", f: "<i>R</i> = <i>ρ</i> · <i>l</i> : <i>S</i>" },
+  "3-4": { s: "img/u-3-4.webp", f: "<i>I</i> = <i>U</i> : <i>R</i>" }, "3-5": { s: "img/u-3-5.webp", f: "<i>Q</i> = <i>I</i>² · <i>R</i> · <i>t</i>" }, "3-6": { s: "img/u-3-6.webp" }
 };
-const ILU_REZ = {}, ILU_EV = "";
+const ILU_REZ = { III: "img/u-rezumat-3.webp" }, ILU_EV = "img/u-evaluare.webp";
 const iluPag = (h, tip) => tip === "rezumat" ? ILU_REZ[capPag(h).nr] : tip === "evaluare" ? ILU_EV : "";
-const ILU_CAP = { c1: "1-1" };
+const ILU_CAP = { c1: "1-1", c3: "3-3" };
 const artTema = (cheie, art, k) => { const i = ILU[cheie]; return i ? `<img class="ph" src="${i.s}" alt="" loading="lazy">${i.f ? `<span class="phf${i.p || ""}">${i.f}</span>` : ""}` : `<canvas data-art="${art}" data-k="${k}" width="320" height="180" aria-hidden="true"></canvas>`; };
 const capInfo = (c) => CAP[c.id] || CAP.c1;
 function bandaSus(o) {               // banda bleumarin de sus a paginilor interioare

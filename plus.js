@@ -10,6 +10,7 @@
   };
   /* legăturile cu temele se fac înainte de inserarea casetelor, ca numerele blocurilor să rămână cele din conținut */
   Object.values(H).forEach((d) => d.r.forEach((r) => r.n.forEach((n) => { const v = (M.teme[n.t] || {}).invata || []; n.B = [].concat(n.b == null ? [] : n.b).map((i) => v[i]).filter(Boolean); n.G = n.g == null ? null : v[n.g]; })));
+  if (window.REF) window.REF();      // fotografiile și exemplele adăugate la un capitol refăcut
   /* Casetele: prima „Știai că…?” după prima verificare din temă, a doua după primul exemplu rezolvat, siguranța înainte de „Reține” */
   Object.entries(X).forEach(([t, c]) => {
     const v = (M.teme[t] || {}).invata; if (!v) return;
@@ -21,7 +22,7 @@
   const faraA = (s) => String(s).replace(/ tabindex="0"/g, "");
   const nume = (p, n) => (typeof n.n === "number" ? p.cartonase[n.n][0] : z(n.n));
   function detaliu(p, n) {
-    const g = n.G, t = M.teme[n.t], poza = g && (g.foto || g.img), txt = n.d ? `<p>${z(n.d)}</p>` : n.B.length ? n.B.map((b) => b.h).join("") : `<p>${p.cartonase[n.k == null ? n.n : n.k][1]}</p>`;
+    const g = n.G, t = M.teme[n.t], poza = n.i || (g && (g.foto || g.img)), txt = n.d ? `<p>${z(n.d)}</p>` : n.B.length ? n.B.map((b) => b.h).join("") : `<p>${p.cartonase[n.k == null ? n.n : n.k][1]}</p>`;
     return `<div class="hm-d" hidden>${poza ? `<img src="${poza}" alt="" loading="lazy">` : ""}<div class="hm-t">${txt}</div>${(n.f || []).map((i) => p.formule[i]).map((f) => `<div class="hm-f"><small>${f[0]}</small><span class="fx">${f[1]}</span>${f[2] && !/^[–—-]$/.test(f[2]) ? `<em>${f[2]}</em>` : ""}</div>`).join("")}${t ? `<a class="hm-a" href="#tema-${n.t}">${z(TX.tema)} ${n.t.replace("-", ".")} →</a>` : ""}</div>`;
   }
   const HARTA = window.HARTA = {

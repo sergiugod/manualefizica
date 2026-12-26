@@ -29,26 +29,26 @@ window.HARTA_DATE = {"c1-rezumat":{"c":["Oscilații și unde","Колебани�
 {"n":13,"s":["Aerul ține căldura ca o pătură.","Воздух удерживает тепло, как одеяло.","The air keeps heat like a blanket."],"t":"2-6","b":[1,4]}]},{"t":["Mașini termice","Тепловые машины","Heat engines"],"n":[
 {"n":11,"s":["Din căldură, mișcare.","Из тепла — движение.","Motion from heat."],"t":"2-5","b":4},
 {"n":12,"s":["Ce parte din căldură devine lucru util.","Какая часть тепла становится полезной работой.","What part of the heat becomes useful work."],"t":"2-5","b":8,"f":[8]}]}]},"c3-rezumat":{"c":["Curentul electric","Электрический ток","Electric current"],"r":[{"t":["Mărimi fizice","Физические величины","Physical quantities"],"n":[
-{"n":0,"s":["Cât de electrizat este corpul.","Насколько наэлектризовано тело.","How charged a body is."],"t":"3-1","f":[0]},
-{"n":2,"s":["Cât lucru se face pentru 1 C.","Какая работа совершается для 1 Кл.","How much work is done for 1 C."],"t":"3-1","b":5,"f":[1]},
-{"n":5,"s":["Câtă sarcină trece într-o secundă.","Какой заряд проходит за секунду.","How much charge passes in a second."],"t":"3-2","b":7,"f":[2]},
-{"n":7,"s":["Cât se opune firul curentului.","Насколько провод сопротивляется току.","How much the wire resists the current."],"t":"3-3","b":[3,6],"f":[3]},
+{"n":0,"s":["Cât de electrizat este corpul.","Насколько наэлектризовано тело.","How charged a body is."],"t":"3-1","i":"img/t31-balon.webp","f":[0]},
+{"n":2,"s":["Cât lucru se face pentru 1 C.","Какая работа совершается для 1 Кл.","How much work is done for 1 C."],"t":"3-1","i":"img/t31-baterii.webp","b":5,"f":[1]},
+{"n":5,"s":["Câtă sarcină trece într-o secundă.","Какой заряд проходит за секунду.","How much charge passes in a second."],"t":"3-2","i":"img/t33-cabluri.webp","b":7,"f":[2]},
+{"n":7,"s":["Cât se opune firul curentului.","Насколько провод сопротивляется току.","How much the wire resists the current."],"t":"3-3","i":"img/t33-fire.webp","b":[3,6],"f":[3]},
 {"n":8,"s":["Depinde numai de substanță.","Зависит только от вещества.","It depends only on the substance."],"t":"3-3"}]},{"t":["Curentul și circuitul","Ток и цепь","Current and circuit"],"n":[
-{"n":3,"s":["Electronii merg ordonat.","Электроны движутся упорядоченно.","Electrons move in order."],"t":"3-2","b":[1,4]},
-{"n":4,"s":["Desparte sarcinile și ține curentul.","Разделяет заряды и поддерживает ток.","It separates charges and keeps the current going."],"t":"3-2"},
-{"n":6,"s":["Trebuie să fie închis.","Должна быть замкнута.","It must be closed."],"t":"3-3","b":1}]},{"t":["Legi","Законы","Laws"],"n":[
-{"n":1,"s":["Sarcina nu apare și nu dispare.","Заряд не возникает и не исчезает.","Charge does not appear or disappear."],"t":"3-1","b":2},
-{"n":9,"s":["Tensiune mai mare, curent mai mare.","Больше напряжение — больше ток.","Higher voltage, larger current."],"t":"3-4","b":4,"f":[4]},
-{"n":["Legea lui Ohm pentru un circuit întreg","Закон Ома для полной цепи","Ohm’s law for a whole circuit"],"s":["Contează și rezistența sursei.","Важно и сопротивление источника.","The resistance of the source counts too."],"t":"3-6","b":4},
-{"n":13,"s":["Curentul încălzește conductorul.","Ток нагревает проводник.","The current heats the conductor."],"t":"3-5","b":6,"f":[9]}]},{"t":["Legarea consumatorilor","Соединение потребителей","Connecting devices"],"n":[
-{"n":10,"s":["Unul după altul: același curent.","Один за другим: ток одинаковый.","One after another: the same current."],"t":"3-4","f":[5]},
+{"n":3,"s":["Electronii merg ordonat.","Электроны движутся упорядоченно.","Electrons move in order."],"t":"3-2","i":"img/t32-fir.webp","b":[1,4]},
+{"n":4,"s":["Desparte sarcinile și ține curentul.","Разделяет заряды и поддерживает ток.","It separates charges and keeps the current going."],"t":"3-2","i":"img/t32-surse.webp"},
+{"n":6,"s":["Trebuie să fie închis.","Должна быть замкнута.","It must be closed."],"t":"3-3","i":"img/t33-circuit.webp","b":1}]},{"t":["Legi","Законы","Laws"],"n":[
+{"n":1,"s":["Sarcina nu apare și nu dispare.","Заряд не возникает и не исчезает.","Charge does not appear or disappear."],"t":"3-1","i":"img/t31-ebonita.webp","b":2},
+{"n":9,"s":["Tensiune mai mare, curent mai mare.","Больше напряжение — больше ток.","Higher voltage, larger current."],"t":"3-4","i":"img/t34-montaj.webp","b":4,"f":[4]},
+{"n":["Legea lui Ohm pentru un circuit întreg","Закон Ома для полной цепи","Ohm’s law for a whole circuit"],"s":["Contează și rezistența sursei.","Важно и сопротивление источника.","The resistance of the source counts too."],"t":"3-6","i":"img/t36-lanterna.webp","b":4},
+{"n":13,"s":["Curentul încălzește conductorul.","Ток нагревает проводник.","The current heats the conductor."],"t":"3-5","i":"img/t35-resou.webp","b":6,"f":[9]}]},{"t":["Legarea consumatorilor","Соединение потребителей","Connecting devices"],"n":[
+{"n":10,"s":["Unul după altul: același curent.","Один за другим: ток одинаковый.","One after another: the same current."],"t":"3-4","i":"img/t34-grupari.webp","f":[5]},
 {"n":11,"s":["Alături: aceeași tensiune.","Рядом: напряжение одинаковое.","Side by side: the same voltage."],"t":"3-4","f":[6]}]},{"t":["Instrumente","Приборы","Instruments"],"n":[
-{"n":["Voltmetrul","Вольтметр","Voltmeter"],"s":["Se leagă în paralel.","Подключается параллельно.","It is connected in parallel."],"t":"3-1","b":10},
-{"n":["Ampermetrul","Амперметр","Ammeter"],"s":["Se leagă în serie.","Подключается последовательно.","It is connected in series."],"t":"3-2","b":11},
-{"n":["Reostatul","Реостат","Rheostat"],"s":["Schimbi rezistența, schimbi curentul.","Меняешь сопротивление — меняешь ток.","Change the resistance and you change the current."],"t":"3-3","b":13}]},{"t":["Energia în casă","Энергия в доме","Energy at home"],"n":[
-{"n":12,"s":["Cât consumă un aparat.","Сколько потребляет прибор.","How much an appliance uses."],"t":"3-5","b":2,"f":[7,8]},
-{"n":["Kilowatt-ora","Киловатт-час","Kilowatt-hour"],"s":["Unitatea de pe factură.","Единица из счёта.","The unit on the bill."],"t":"3-5","b":9},
-{"n":["Reguli de siguranță","Правила безопасности","Safety rules"],"s":["Cum te ferești de electrocutare.","Как уберечься от удара током.","How to avoid an electric shock."],"t":"3-5","b":14}]}]},"c4-rezumat":{"c":["Fenomene electromagnetice","Электромагнитные явления","Electromagnetic phenomena"],"r":[{"t":["Câmpul magnetic","Магнитное поле","Magnetic field"],"n":[
+{"n":["Voltmetrul","Вольтметр","Voltmeter"],"s":["Se leagă în paralel.","Подключается параллельно.","It is connected in parallel."],"t":"3-1","i":"img/t31-voltmetru.webp","b":10},
+{"n":["Ampermetrul","Амперметр","Ammeter"],"s":["Se leagă în serie.","Подключается последовательно.","It is connected in series."],"t":"3-2","i":"img/t34-montaj.webp","b":11},
+{"n":["Reostatul","Реостат","Rheostat"],"s":["Schimbi rezistența, schimbi curentul.","Меняешь сопротивление — меняешь ток.","Change the resistance and you change the current."],"t":"3-3","i":"img/t33-reostat.webp","b":13}]},{"t":["Energia în casă","Энергия в доме","Energy at home"],"n":[
+{"n":12,"s":["Cât consumă un aparat.","Сколько потребляет прибор.","How much an appliance uses."],"t":"3-5","i":"img/t35-aparate.webp","b":2,"f":[7,8]},
+{"n":["Kilowatt-ora","Киловатт-час","Kilowatt-hour"],"s":["Unitatea de pe factură.","Единица из счёта.","The unit on the bill."],"t":"3-5","i":"img/t35-contor.webp","b":9},
+{"n":["Reguli de siguranță","Правила безопасности","Safety rules"],"s":["Cum te ferești de electrocutare.","Как уберечься от удара током.","How to avoid an electric shock."],"t":"3-5","i":"img/t35-sigurante.webp","b":14}]}]},"c4-rezumat":{"c":["Fenomene electromagnetice","Электромагнитные явления","Electromagnetic phenomena"],"r":[{"t":["Câmpul magnetic","Магнитное поле","Magnetic field"],"n":[
 {"n":1,"s":["Spațiul în care magnetul acționează.","Пространство, где действует магнит.","The space where a magnet acts."],"t":"4-1","b":3},
 {"n":2,"s":["Arată direcția și tăria câmpului.","Показывают направление и силу поля.","They show the direction and strength of the field."],"t":"4-1","b":5},
 {"n":3,"s":["Cât de puternic este câmpul, în tesla.","Насколько сильное поле, в теслах.","How strong the field is, in teslas."],"t":"4-3","b":8,"f":[1]}]},{"t":["Câmpul creat de curent","Поле тока","Field made by a current"],"n":[

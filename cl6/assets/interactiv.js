@@ -388,6 +388,15 @@ F["foto-raze62"] = () => peste("fr62", `${raz6(455, 205, 640, 470)}${raz6(420, 2
 F["foto-laser62"] = () => peste("fl62", `${raz6(200, 250, 420, 250, "#c8ffd8", 4)}${raz6(340, 470, 560, 425)}${raz6(340, 480, 560, 480)}${raz6(340, 490, 560, 535)}`);
 F["foto-gard62"] = () => peste("fg62", `<line x1="478" y1="112" x2="926" y2="166" stroke="rgba(10,20,50,.6)" stroke-width="8"/><line x1="478" y1="112" x2="926" y2="166" stroke="#ffe066" stroke-width="4" stroke-dasharray="14 9"/>${raz6(700, 139, 640, 132)}`);
 F["foto-drum62"] = () => peste("fd62", `${raz6(560, 520, 800, 420)}${raz6(890, 330, 700, 470, "#fff", 7)}`);
+/* ===== Temele 6.3 și 6.4 (clasa a VI-a) ===== */
+F["foto-teatru63"] = () => peste("ft63", `${raz6(676, 108, 600, 205)}${raz6(694, 108, 790, 160)}`);
+F["foto-mar63"] = () => peste("fm63", `<line x1="248" y1="398" x2="990" y2="292" stroke="#ffe066" stroke-width="3" stroke-dasharray="12 8"/><line x1="248" y1="400" x2="1020" y2="498" stroke="#ffe066" stroke-width="3" stroke-dasharray="12 8"/>${raz6(300, 391, 480, 365, "#ffe066", 4)}${raz6(300, 407, 480, 430, "#ffe066", 4)}`);
+F["foto-penumbra63"] = () => peste("fp63", `${et(672, 320, LB("umbră", "тень", "umbra"))}${et(672, 600, LB("penumbră", "полутень", "penumbra"))}`);
+F["foto-ceas63"] = () => peste("fs63", `${raz6(560, 60, 700, 120)}`);
+F["foto-soare64"] = () => peste("fs64", "");
+F["foto-ochelari64"] = () => peste("fo64", `${raz6(1180, 30, 1010, 150, "#ffe066", 5)}`);
+F["foto-luna64"] = () => peste("fl64", "");
+F["foto-telescop64"] = () => peste("ft64", `${raz6(620, 170, 680, 330, "#cfe4ff", 4)}${raz6(660, 160, 712, 325, "#cfe4ff", 4)}`);
 
 /* Întrebarea-mister: elevul alege o ipoteză; la sfârșitul temei, blocul „dezl” o compară cu explicația. */
 const MIS = (id) => (window.FIZ8 ? window.FIZ8.lab("mister-" + id) : {});

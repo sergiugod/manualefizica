@@ -96,7 +96,7 @@ const CAP = {
   c3: { k: "#b7791f", g: "linear-gradient(140deg,#fbbf24,#b7791f)", arta: ["m"] },
   c4: { k: "#d9480f", g: "linear-gradient(140deg,#fb923c,#e03131)", arta: ["m"], extra: ["rezumat", "evaluare"] },
   c5: { k: "#6c4ad6", g: "linear-gradient(140deg,#8b5cf6,#6c4ad6)", arta: ["m"], extra: ["rezumat", "evaluare"] },
-  c6: { k: "#0e7490", g: "linear-gradient(140deg,#06b6d4,#0e7490)", arta: ["m"] }
+  c6: { k: "#0e7490", g: "linear-gradient(140deg,#06b6d4,#0e7490)", arta: ["m"], extra: ["rezumat", "evaluare"] }
 };
 /* Capitolul din care face parte o pagină (rezumat, evaluare, lucrare) și pagina din manual */
 const capPag = (h) => M.capitole.find((c) => [...(c.extra || []), ...c.teme.filter((t) => t.pg).map((t) => ({ id: t.pg }))].some((x) => x.id === h)) || M.capitole.find((c) => c.gata) || M.capitole[0];
@@ -109,10 +109,10 @@ const primaTema = () => (toateTemele()[0] || { id: "" });
 const ILU = {
   "4-1": { s: "img/u-4-1.webp" },
   "4-2": { s: "img/u-4-2.webp" }, "4-3": { s: "img/u-4-3.webp" }, "4-4": { s: "img/u-4-4.webp" }, "4-5": { s: "img/u-4-5.webp" },
-  "5-1": { s: "img/u-5-1.webp" }, "5-2": { s: "img/u-5-2.webp" }, "5-3": { s: "img/u-5-3.webp" }, "5-4": { s: "img/u-5-4.webp" }, "5-5": { s: "img/u-5-5.webp" }, "5-6": { s: "img/u-5-6.webp" }, "6-1": { s: "img/u-6-1.webp" }, "6-2": { s: "img/u-6-2.webp" }
+  "5-1": { s: "img/u-5-1.webp" }, "5-2": { s: "img/u-5-2.webp" }, "5-3": { s: "img/u-5-3.webp" }, "5-4": { s: "img/u-5-4.webp" }, "5-5": { s: "img/u-5-5.webp" }, "5-6": { s: "img/u-5-6.webp" }, "6-1": { s: "img/u-6-1.webp" }, "6-2": { s: "img/u-6-2.webp" }, "6-3": { s: "img/u-6-3.webp" }, "6-4": { s: "img/u-6-4.webp" }
 };
 const HERO = "img/hero-cl6.webp";          // fotografia de pe prima pagină
-const ILU_REZ = { IV: "img/u-rezumat-4.webp", V: "img/u-rezumat-5.webp" }, ILU_EV = { IV: "img/u-evaluare.webp", V: "img/u-evaluare-5.webp" };
+const ILU_REZ = { IV: "img/u-rezumat-4.webp", V: "img/u-rezumat-5.webp", VI: "img/u-rezumat-6.webp" }, ILU_EV = { IV: "img/u-evaluare.webp", V: "img/u-evaluare-5.webp", VI: "img/u-evaluare-6.webp" };
 const iluPag = (h, tip) => tip === "rezumat" ? ILU_REZ[capPag(h).nr] : tip === "evaluare" ? ILU_EV[capPag(h).nr] : "";
 const ILU_CAP = { c4: "4-1", c5: "5-1", c6: "6-1" };
 const artTema = (cheie, art, k) => { const i = ILU[cheie]; return i ? `<img class="ph" src="${i.s}" alt="" loading="lazy">${i.f ? `<span class="phf${i.p || ""}">${i.f}</span>` : ""}` : `<canvas data-art="${art}" data-k="${k}" width="320" height="180" aria-hidden="true"></canvas>`; };
@@ -738,6 +738,7 @@ const E6 = {
 };
 function genereazaExersare(h) {
   if (h === "c5-evaluare") return exersare5();
+  if (h === "c6-evaluare") return exersare6();
   const id = () => "x" + Math.random().toString(36).slice(2, 8), z = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), g = (x) => U(x, "°C", 2).replace(/^-/, "−"), G = (x) => String(x).replace("-", "−"), i = (s, j) => `<i>${s}</i>${j ? `<sub>${j}</sub>` : ""}`, q = [];
   q.push({ id: id(), pct: 3, tip: "multicomp", text: TX(E6.tC), rand: amesteca(E6.C).slice(0, 3).map(([t, c]) => ({ text: TX(t), c: TX(c) })) });
   const v = amesteca([-30, -20, -10, 0, 5, 10, 25, 40, 60, 80, 100]).slice(0, 5), dr = amesteca(v);
@@ -783,6 +784,32 @@ function exersare5() {
 }
 /* număr zecimal scris întreg, cu virgulă (sau punct în engleză) și fără puteri ale lui 10 */
 const ZEC5 = (v) => { const a = v.toFixed(6).replace(/0+$/, "").replace(/\.$/, ""), [p, d] = a.split("."); return d ? p + (LB === "en" ? "." : ",") + (d.length > 3 ? d.slice(0, 3) + " " + d.slice(3) : d) : p; };
+
+/* Exersarea la capitolul VI */
+const E7 = {
+  C: [[["Corpurile prin care lumina nu trece se numesc ___ .", "Тела, сквозь которые свет не проходит, называются ___ .", "Bodies through which light does not pass are called ___ ."], [["opace"], ["непрозрачными", "непрозрачные"], ["opaque"]]],
+    [["Corpurile prin care vezi clar se numesc ___ .", "Тела, сквозь которые видно чётко, называются ___ .", "Bodies you can see clearly through are called ___ ."], [["transparente"], ["прозрачными", "прозрачные"], ["transparent"]]],
+    [["Zona luminată numai de o parte a sursei se numește ___ .", "Область, освещённая только частью источника, — это ___ .", "The region lit by only a part of the source is the ___ ."], [["penumbră", "penumbra"], ["полутень"], ["penumbra"]]],
+    [["Fasciculul ale cărui raze se depărtează se numește ___ .", "Пучок, лучи которого расходятся, называется ___ .", "A beam whose rays move apart is called ___ ."], [["divergent"], ["расходящимся", "расходящийся"], ["divergent"]]],
+    [["La eclipsa de Lună, între Soare și Lună se află ___ .", "При лунном затмении между Солнцем и Луной находится ___ .", "During a lunar eclipse, between the Sun and the Moon is the ___ ."], [["Pământul", "Pămîntul"], ["Земля"], ["Earth"]]],
+    [["Ora se poate afla după umbră cu ajutorul ceasului ___ .", "По тени время узнают с помощью ___ часов.", "The time can be found from a shadow with a ___ ."], [["solar"], ["солнечных"], ["sundial"]]]],
+  A: [[["Luna este un corp luminat.", "Луна — освещённое тело.", "The Moon is an illuminated body."], true], [["Sticla mată este un corp opac.", "Матовое стекло — непрозрачное тело.", "Frosted glass is an opaque body."], false], [["Într-un mediu omogen lumina se propagă în linie dreaptă.", "В однородной среде свет распространяется по прямой.", "In a homogeneous medium light travels in a straight line."], true], [["O sursă foarte mică dă o umbră cu margini clare.", "Очень маленький источник даёт тень с чёткими краями.", "A very small source gives a shadow with sharp edges."], true], [["Eclipsa de Soare se poate privi prin ochelari de soare.", "На солнечное затмение можно смотреть через солнечные очки.", "A solar eclipse can be watched through sunglasses."], false], [["Umbra unui copac este cea mai lungă la amiază.", "Тень дерева самая длинная в полдень.", "A tree's shadow is longest at noon."], false], [["Eclipsa de Soare are loc la Lună nouă.", "Солнечное затмение бывает в новолуние.", "A solar eclipse takes place at new Moon."], true], [["Oglinda este o sursă naturală de lumină.", "Зеркало — природный источник света.", "A mirror is a natural light source."], false]],
+  P: [[["Soarele", "Солнце", "the Sun"], ["sursă naturală de lumină", "природный источник света", "a natural light source"]], [["lanterna aprinsă", "включённый фонарик", "a flashlight that is on"], ["sursă artificială de lumină", "искусственный источник света", "an artificial light source"]], [["Luna plină", "полная Луна", "the full Moon"], ["corp luminat", "освещённое тело", "an illuminated body"]], [["hârtia de calc", "калька", "tracing paper"], ["corp translucid", "полупрозрачное тело", "a translucent body"]], [["cartea închisă", "закрытая книга", "a closed book"], ["corp opac", "непрозрачное тело", "an opaque body"]]]
+};
+function exersare6() {
+  const id = () => "x" + Math.random().toString(36).slice(2, 8), z = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), q = [], m = TX(["m", "м", "m"]), c = TX(["cm", "см", "cm"]), s = TX(["s", "с", "s"]), mi = TX(["min", "мин", "min"]), N = (v) => ZEC5(v);
+  q.push({ id: id(), pct: 3, tip: "multicomp", text: TX(E6.tC), rand: amesteca(E7.C).slice(0, 3).map(([t, r]) => ({ text: TX(t), c: TX(r) })) });
+  const v = amesteca(E7.P), dr = amesteca(v); q.push({ id: id(), pct: 4, tip: "pot", text: TX(E5.tP), st: v.slice(0, 4).map((t) => TX(t[0])), dr: dr.map((t) => TX(t[1])), c: v.slice(0, 4).map((t) => dr.indexOf(t)) });
+  q.push({ id: id(), pct: 4, tip: "multiaf", text: TX(E6.tA), rand: amesteca(E7.A).slice(0, 4).map(([t, r]) => ({ text: TX(t), c: r })) });
+  const B = [
+    () => { const n = z(2, 4), f = z(3, 12), a = f * 2 ** n, p = []; for (let i = 0, k = a; i < n; i++, k /= 2) p.push(`${k} : 2 = ${k / 2}`); return { pct: 3, text: TX([`O foaie lasă să treacă jumătate din lumină. Câte unități din ${a} trec prin ${n} foi suprapuse?`, `Лист пропускает половину света. Сколько единиц из ${a} пройдёт через ${n} сложенных листа?`, `A sheet lets half of the light through. How many units out of ${a} pass through ${n} sheets on top of one another?`]), cer: [{ l: "N", u: "", v: f, p: 3 }], rez: { seDa: [`${a}; ${n}`], si: [TX(E5.ft)], pasi: p, r: "" + f } }; },
+    () => { const h = z(5, 20), d = 10 * z(2, 6), k = z(2, 6); return { pct: 4, text: TX([`O figurină de ${h}&nbsp;cm stă la ${d}&nbsp;cm de o lampă mică, iar ecranul la ${d * k}&nbsp;cm de lampă. Ce înălțime are umbra?`, `Фигурка высотой ${h}&nbsp;см стоит в ${d}&nbsp;см от маленькой лампы, а экран — в ${d * k}&nbsp;см от лампы. Какова высота тени?`, `A figure ${h}&nbsp;cm tall stands ${d}&nbsp;cm from a small lamp and the screen is ${d * k}&nbsp;cm from the lamp. How tall is the shadow?`]), cer: [{ l: "<i>h</i>", u: c, v: h * k, p: 4 }], rez: { seDa: [`${h}&nbsp;${c}; ${d}&nbsp;${c}; ${d * k}&nbsp;${c}`], si: [`${N(h / 100)}&nbsp;${m}; ${N(d / 100)}&nbsp;${m}; ${N(d * k / 100)}&nbsp;${m}`], pasi: [`${d * k} : ${d} = ${k}`, `${k} · ${h} = ${h * k}&nbsp;${c}`], r: `${h * k}&nbsp;${c}` } }; },
+    () => { const [u, k] = alege([[.5, 2], [.4, 2.5], [.8, 1.25], [2, .5], [.25, 4]]), a = 4 * z(1, 5); return { pct: 4, text: TX([`Un băț vertical de 1&nbsp;m are umbra de ${N(u)}&nbsp;m. În același moment umbra unui copac este de ${a}&nbsp;m. Ce înălțime are copacul?`, `Тень вертикального шеста длиной 1&nbsp;м равна ${N(u)}&nbsp;м. В тот же момент тень дерева — ${a}&nbsp;м. Какова высота дерева?`, `A vertical 1&nbsp;m stick has a ${N(u)}&nbsp;m shadow. At the same moment a tree's shadow is ${a}&nbsp;m long. How tall is the tree?`]), cer: [{ l: "<i>h</i>", u: m, v: k * a, p: 4 }], rez: { seDa: [`1&nbsp;${m}; ${N(u)}&nbsp;${m}; ${a}&nbsp;${m}`], si: [TX(E5.si)], pasi: [`1 : ${N(u)} = ${N(k)}`, `${N(k)} · ${a} = ${N(k * a)}&nbsp;${m}`], r: `${N(k * a)}&nbsp;${m}` } }; },
+    () => { const a = z(9, 14) * 60 + z(1, 59), t = z(65, 170), b = a + t, o = (x) => Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0"); return { pct: 3, text: TX([`O eclipsă parțială a început la ora ${o(a)} și s-a terminat la ${o(b)}. Câte minute a durat? Câte secunde?`, `Частное затмение началось в ${o(a)} и закончилось в ${o(b)}. Сколько минут оно длилось? Сколько секунд?`, `A partial eclipse began at ${o(a)} and ended at ${o(b)}. How many minutes did it last? How many seconds?`]), cer: [{ l: "<i>t</i>", u: mi, v: t, p: 2 }, { l: "<i>t</i>", u: s, v: t * 60, p: 1 }], rez: { seDa: [`${o(a)}; ${o(b)}`], si: [`<i>t</i> = ? ${s}`], pasi: [`${o(b)} − ${o(a)} = ${t}&nbsp;${mi}`, `${t} · 60 = ${t * 60}&nbsp;${s}`], r: `${t}&nbsp;${mi}; ${t * 60}&nbsp;${s}` } }; },
+    () => { const a = z(3, 6), k = z(8, 15), n = z(2, 5); return { pct: 4, text: TX([`Fasciculul unei lanterne are la ieșire ${a}&nbsp;cm și se lărgește cu ${k}&nbsp;cm pe fiecare metru. Ce diametru are pata pe un perete aflat la ${n}&nbsp;m?`, `Пучок фонарика на выходе имеет диаметр ${a}&nbsp;см и расширяется на ${k}&nbsp;см на каждом метре. Каков диаметр пятна на стене в ${n}&nbsp;м?`, `A flashlight beam is ${a}&nbsp;cm wide at the exit and widens by ${k}&nbsp;cm on each metre. How wide is the spot on a wall ${n}&nbsp;m away?`]), cer: [{ l: "<i>l</i>", u: c, v: a + k * n, p: 4 }], rez: { seDa: [`${a}&nbsp;${c}; ${k}&nbsp;${c}; ${n}&nbsp;${m}`], si: [`${N(a / 100)}&nbsp;${m}; ${N(k / 100)}&nbsp;${m}; ${n}&nbsp;${m}`], pasi: [`${n} · ${k} = ${n * k}&nbsp;${c}`, `${a} + ${n * k} = ${a + n * k}&nbsp;${c}`], r: `${a + n * k}&nbsp;${c}` } }; }
+  ];
+  amesteca(B).slice(0, 4).forEach((f) => q.push(Object.assign({ id: id(), tip: "prob" }, f()))); return q;
+}
 function exersare(h, p) {
   const itemi = window.__ultimExersare = genereazaExersare(h), total = itemi.reduce((s, it) => s + it.pct, 0);
   view.innerHTML = bandaSus({ img: iluPag(h, p.tip), crumb: crumbCap(h), nav: navSus(h), h1: `Exersare · <span class="gtext">${crumbCap(h)}</span>`,

@@ -144,6 +144,18 @@ window.MANUAL = {
      "titlu": "Eclipsele de Soare și de Lună",
      "p": 88
     }
+   ],
+   "extra": [
+    {
+     "id": "c6-rezumat",
+     "titlu": "Recapitulare: Fenomene optice",
+     "p": 91
+    },
+    {
+     "id": "c6-evaluare",
+     "titlu": "Evaluare: Fenomene optice",
+     "p": 92
+    }
    ]
   }
  ],

@@ -144,6 +144,18 @@ window.MANUAL = {
      "titlu": "Solar and lunar eclipses",
      "p": 88
     }
+   ],
+   "extra": [
+    {
+     "id": "c6-rezumat",
+     "titlu": "Review: Optical phenomena",
+     "p": 91
+    },
+    {
+     "id": "c6-evaluare",
+     "titlu": "Test: Optical phenomena",
+     "p": 92
+    }
    ]
   }
  ],

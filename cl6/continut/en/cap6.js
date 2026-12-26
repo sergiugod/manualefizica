@@ -1181,4 +1181,1531 @@ T["6-2"] = {
   }
  ]
 };
+T["6-3"] = {
+ "intro": "Your shadow follows you everywhere, but it is not a body: it is the place light does not reach. Today you find out why some shadows have sharp edges and others do not, and how to tell the time with them.",
+ "invata": [
+  {
+   "t": "mister",
+   "id": "6-3",
+   "q": "At noon on a summer day your shadow is short. What is it like at noon in winter?",
+   "opt": [
+    "Just as short",
+    "Much longer",
+    "Even shorter"
+   ],
+   "c": 1
+  },
+  {
+   "t": "fig",
+   "id": "foto-teatru63",
+   "foto": "img/t63-teatru.webp",
+   "alt": "Children watch a cloth screen lit from behind, with the shadows of a deer and a tree on it",
+   "cap": "The shadow theatre (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 51.0,
+     "y": 15.2,
+     "t": "The light source",
+     "d": "The lamp is behind the cloth.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 42.4,
+     "y": 45.0,
+     "t": "The deer's shadow",
+     "d": "The cardboard figure is opaque, so it stops the light.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 31.2,
+     "y": 29.1,
+     "t": "The cloth",
+     "d": "It is translucent: light passes and is scattered towards the audience.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 67.0,
+     "y": 33.1,
+     "t": "The tree's shadow",
+     "d": "If the artist moves the figure nearer the lamp, the shadow grows.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "The shadow",
+   "h": "<p>A <b>shadow</b> is the region behind an opaque body that the direct light of the source does not reach.</p><p>Three things are needed for it to appear: a <b>light source</b>, an <b>opaque body</b> and a <b>surface</b> on which it can be seen.</p>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-mar63",
+   "foto": "img/t63-mar.webp",
+   "alt": "In the dark a flashlight lights an apple hanging on a thread; on the wall there is its shadow, larger than the apple",
+   "cap": "The apple and its shadow (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 11.9,
+     "y": 52.9,
+     "t": "The flashlight",
+     "d": "A small source: the shadow has sharp edges.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 49.3,
+     "y": 56.9,
+     "t": "The apple",
+     "d": "The opaque body. The side facing the flashlight is lit.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 80.7,
+     "y": 52.9,
+     "t": "The shadow",
+     "d": "It has the shape of the apple and is larger, because the rays move apart.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 93.8,
+     "y": 43.7,
+     "t": "The lit wall",
+     "d": "The rays that pass by the apple arrive here.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "exp",
+   "titlu": "The growing shadow",
+   "h": "<ol><li>In a dark room hold your hand between a flashlight and a wall.</li><li>Move your hand nearer the flashlight, then nearer the wall. When is the shadow larger?</li><li>Now put a white sheet in front of the flashlight. What has happened to the edges of the shadow?</li></ol>"
+  },
+  {
+   "t": "sim",
+   "nume": "umbra6"
+  },
+  {
+   "t": "fig",
+   "id": "foto-penumbra63",
+   "foto": "img/t63-penumbra.webp",
+   "alt": "On a wall there is a very dark circle surrounded by a grey ring; in front of it a ball on a stand",
+   "cap": "Umbra and penumbra (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 50.0,
+     "y": 49.6,
+     "t": "The umbra",
+     "d": "No ray from the lamp arrives here.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 65.8,
+     "y": 49.6,
+     "t": "The penumbra",
+     "d": "Rays from only a part of the lamp arrive here.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 86.3,
+     "y": 49.6,
+     "t": "The lit region",
+     "d": "From here the whole lamp could be seen.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 36.5,
+     "y": 79.4,
+     "t": "The ball",
+     "d": "The opaque body.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "The penumbra",
+   "h": "<p>The <b>penumbra</b> is the region lit by only a part of the source. It appears around the umbra when the light source is <b>large</b>.</p><p>A small source gives a shadow with sharp edges. A large source gives an umbra and a penumbra.</p><p>The umbra and the penumbra prove that light travels in a straight line.</p>"
+  },
+  {
+   "t": "def",
+   "titlu": "What the shadow depends on",
+   "h": "<ul><li>on the position of the source: the shadow always falls on the opposite side;</li><li>on the distance between body and source: nearer the source, a larger shadow;</li><li>on the distance between body and screen: further from the screen, a larger shadow;</li><li>on the size of the source: a large source gives blurred edges.</li></ul>"
+  },
+  {
+   "t": "stop",
+   "q": "In an operating theatre the lamps are very large and have many bulbs. Why?",
+   "opt": [
+    "to warm the room",
+    "so that the doctor's hands cast no shadow",
+    "to look nice"
+   ],
+   "c": 1,
+   "ex": "Light comes from many directions: if one bulb is covered, the others light the spot.",
+   "indiciu": "What does a large source do to a shadow?"
+  },
+  {
+   "t": "fig",
+   "id": "foto-ceas63",
+   "foto": "img/t63-ceas.webp",
+   "alt": "A stone sundial in a garden; a triangular bronze rod casts its shadow on the engraved lines",
+   "cap": "The sundial (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 53.2,
+     "y": 33.1,
+     "t": "The gnomon",
+     "d": "The rod that casts the shadow. It points north.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 67.0,
+     "y": 56.6,
+     "t": "The shadow",
+     "d": "Its edge shows the hour.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 47.6,
+     "y": 62.2,
+     "t": "The hour lines",
+     "d": "The shadow passes over each in turn, from morning to evening.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "h": "<b>The oldest clock.</b> In the morning the Sun is low in the east and shadows are long and point west. At noon it is highest and shadows are shortest. In the evening they are long again, pointing east. The Egyptians used this “clock” more than 3000 years ago."
+  },
+  {
+   "t": "sim",
+   "nume": "ceas6"
+  },
+  {
+   "t": "sig",
+   "titlu": "shade protects you, but not always",
+   "h": "<p>In summer, between 11 and 16 o'clock, stay in the shade: the Sun is high and can burn your skin. The shadow rule: if your shadow is shorter than you, you need a hat and sun cream. Do not sit in the shade of a parked car or a machine: the driver cannot see you!</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "Eratosthenes measured the Earth with a shadow",
+   "h": "<p>About 2200 years ago the Greek scholar Eratosthenes compared the noon shadows in two Egyptian cities. From their difference he worked out the distance around the Earth, and he was only slightly wrong!</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "night is a shadow",
+   "h": "<p>When evening falls, you are actually entering the shadow of the Earth! The half facing the Sun is lit and the other is in shadow. The Earth turns and carries you from day into night.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "coloured shadows",
+   "h": "<p>If you light a body with two flashlights, one red and one green, two shadows appear: one green and one red! Each shadow is lit by the other flashlight.</p>"
+  },
+  {
+   "t": "p",
+   "h": "<b>From everyday life: where shadows help us</b> <table class=\"tab\"><tr><th>Where</th><th>What the shadow is for</th></tr><tr><td>trees in the school yard</td><td>in the shade the asphalt may be more than 10 °C cooler</td></tr><tr><td>an X-ray</td><td>the picture is a shadow: bones stop the rays more than flesh does</td></tr><tr><td>at the desk</td><td>put the lamp on the side opposite your writing hand, so that you cast no shadow</td></tr><tr><td>in the garden</td><td>shade-loving plants are put on the north side of the house</td></tr><tr><td>on the Moon</td><td>from the length of shadows astronomers find the height of mountains</td></tr></table>"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Solved problem: how tall is the tree?",
+   "enunt": "A vertical stick 1&nbsp;m long has a 0.5&nbsp;m shadow. At the same moment the tree's shadow is 4&nbsp;m long. How tall is the tree?",
+   "seDa": [
+    "the stick: 1&nbsp;m, shadow 0.5&nbsp;m",
+    "the tree's shadow: 4&nbsp;m"
+   ],
+   "si": [
+    "the data are in SI"
+   ],
+   "pasi": [
+    "The stick is 1 : 0.5 = 2 times as long as its shadow.",
+    "So is the tree: 2 · 4 = 8&nbsp;m."
+   ],
+   "r": "8&nbsp;m"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Solved problem: the shadow in the theatre",
+   "enunt": "A figure 20&nbsp;cm tall stands 1&nbsp;m from the lamp, and the screen is 3&nbsp;m from the lamp. How tall is the shadow?",
+   "seDa": [
+    "20&nbsp;cm",
+    "1&nbsp;m; 3&nbsp;m"
+   ],
+   "si": [
+    "20&nbsp;cm = 0.2&nbsp;m"
+   ],
+   "pasi": [
+    "The screen is 3 : 1 = 3 times as far as the figure.",
+    "The shadow is 3 times as large: 3 · 20 = 60&nbsp;cm."
+   ],
+   "r": "60&nbsp;cm = 0.6&nbsp;m"
+  },
+  {
+   "t": "acasa",
+   "titlu": "a sundial in the yard",
+   "h": "<p class='nev'><b>You need:</b> a straight stick, a pot of soil, a large sheet of cardboard, a pencil, a sunny day.</p><ol><li>Push the stick into the pot and stand it on the cardboard in a place that is sunny all day.</li><li>Every hour mark the tip of the shadow and write down the time.</li><li>The next day read the time from the cardboard, without a watch.</li></ol><p>When was the shadow shortest? It is not exactly at 12 o'clock! Try again in a month: are the marks still right?</p>"
+  },
+  {
+   "t": "dezl",
+   "id": "6-3",
+   "opt": [
+    "Just as short",
+    "Much longer",
+    "Even shorter"
+   ],
+   "c": 1,
+   "h": "In winter the shadow is <b>much longer</b>. The Sun rises only a little above the horizon and its rays come in almost flat. In Chișinău a child 1.5 m tall has a noon shadow of about 0.7 m in June and over 4 m in December."
+  },
+  {
+   "t": "ret",
+   "titlu": "Remember",
+   "h": "<p><b>Umbra</b>: no direct light arrives here. <b>Penumbra</b>: only part of it arrives.</p><p>Small source: sharp edges. Large source: umbra and penumbra.</p><p>The shadow of bodies changes during the day: this is how a <b>sundial</b> works.</p>"
+  },
+  {
+   "t": "marimi",
+   "lista": [
+    "l",
+    "t"
+   ]
+  },
+  {
+   "t": "concepte",
+   "lista": [
+    "shadow",
+    "penumbra",
+    "sundial"
+   ]
+  },
+  {
+   "t": "insg",
+   "id": "6-3",
+   "nume": "Master of shadows"
+  }
+ ],
+ "intrebari": [
+  {
+   "id": "q1",
+   "tip": "comp",
+   "text": "The region lit by only a part of the source is called the ___ .",
+   "ex": "It appears around the umbra when the source is large.",
+   "c": [
+    "penumbra"
+   ]
+  },
+  {
+   "id": "q2",
+   "tip": "mult",
+   "text": "What is needed for a shadow to appear on a wall?",
+   "opt": [
+    "a light source",
+    "an opaque body",
+    "a mirror",
+    "the wall, as a screen"
+   ],
+   "c": [
+    0,
+    1,
+    3
+   ],
+   "ex": "A mirror is not needed."
+  },
+  {
+   "id": "q3",
+   "tip": "af",
+   "text": "A shadow confirms that light travels in a straight line.",
+   "c": true,
+   "ex": "True. If light went round the body, there would be no shadow."
+  },
+  {
+   "id": "q4",
+   "tip": "unic",
+   "text": "You move your hand nearer the flashlight. What does the shadow on the wall do?",
+   "opt": [
+    "it grows",
+    "it shrinks",
+    "it disappears"
+   ],
+   "c": 0,
+   "ex": "The hand stops a larger part of the beam."
+  },
+  {
+   "id": "q5",
+   "tip": "unic",
+   "text": "When is a tree's shadow shortest?",
+   "opt": [
+    "in the morning",
+    "at noon",
+    "in the evening"
+   ],
+   "c": 1,
+   "ex": "That is when the Sun is highest."
+  },
+  {
+   "id": "q6",
+   "tip": "unic",
+   "text": "In the morning the Sun is in the east. Which way does your shadow point?",
+   "opt": [
+    "to the east",
+    "to the west",
+    "to the south"
+   ],
+   "c": 1,
+   "ex": "The shadow falls on the side opposite the source."
+  },
+  {
+   "id": "q7",
+   "tip": "pot",
+   "text": "Match the source with the shadow it gives.",
+   "st": [
+    "a small flashlight",
+    "a large frosted lamp",
+    "a completely cloudy sky"
+   ],
+   "dr": [
+    "almost no shadow",
+    "a shadow with sharp edges",
+    "an umbra and a penumbra"
+   ],
+   "c": [
+    1,
+    2,
+    0
+   ],
+   "ex": "A cloudy sky gives light from all sides."
+  },
+  {
+   "id": "q8",
+   "tip": "af",
+   "text": "A clean pane of glass casts a shadow as dark as a board does.",
+   "c": false,
+   "ex": "False. Glass is transparent: light passes through it."
+  },
+  {
+   "id": "q9",
+   "tip": "unic",
+   "text": "What is night?",
+   "opt": [
+    "the shadow of the Moon",
+    "the shadow of the Earth",
+    "the Sun switched off"
+   ],
+   "c": 1,
+   "ex": "The side opposite the Sun is in the Earth's own shadow."
+  },
+  {
+   "id": "q10",
+   "tip": "unic",
+   "text": "Why can a sundial not be used all the time?",
+   "opt": [
+    "without the Sun there is no shadow",
+    "the rod wears out",
+    "the shadow stops at noon"
+   ],
+   "c": 0,
+   "ex": "At night and under a cloudy sky a sundial does not work."
+  }
+ ],
+ "probleme": [
+  {
+   "id": "p1",
+   "nivel": 1,
+   "text": "A pole is 3 times as tall as its shadow. The shadow is 2&nbsp;m long. How tall is the pole?",
+   "cer": [
+    {
+     "l": "h",
+     "u": "m",
+     "v": 6
+    }
+   ],
+   "indiciu": "Multiply the shadow by 3.",
+   "rez": {
+    "seDa": [
+     "shadow: 2&nbsp;m"
+    ],
+    "si": [
+     "the data are in SI"
+    ],
+    "pasi": [
+     "3 · 2 = 6&nbsp;m"
+    ],
+    "r": "6&nbsp;m"
+   }
+  },
+  {
+   "id": "p2",
+   "nivel": 1,
+   "text": "At 9 o'clock a stick's shadow was 180&nbsp;cm long and at 12 o'clock it was 70&nbsp;cm. By how many centimetres did it get shorter?",
+   "cer": [
+    {
+     "l": "Δl",
+     "u": "cm",
+     "v": 110
+    }
+   ],
+   "indiciu": "Subtract the lengths.",
+   "rez": {
+    "seDa": [
+     "180&nbsp;cm; 70&nbsp;cm"
+    ],
+    "si": [
+     "1.8&nbsp;m; 0.7&nbsp;m"
+    ],
+    "pasi": [
+     "180 − 70 = 110&nbsp;cm"
+    ],
+    "r": "110&nbsp;cm"
+   }
+  },
+  {
+   "id": "p3",
+   "nivel": 2,
+   "text": "A pupil 1.5&nbsp;m tall has a 1&nbsp;m shadow. At the same moment the school's shadow is 8&nbsp;m long. How tall is the school?",
+   "cer": [
+    {
+     "l": "h",
+     "u": "m",
+     "v": 12
+    }
+   ],
+   "indiciu": "How many times taller is the pupil than his shadow?",
+   "rez": {
+    "seDa": [
+     "1.5&nbsp;m; 1&nbsp;m; 8&nbsp;m"
+    ],
+    "si": [
+     "the data are in SI"
+    ],
+    "pasi": [
+     "1.5 : 1 = 1.5",
+     "1.5 · 8 = 12&nbsp;m"
+    ],
+    "r": "12&nbsp;m"
+   }
+  },
+  {
+   "id": "p4",
+   "nivel": 2,
+   "text": "A figure 15&nbsp;cm tall is 50&nbsp;cm from the lamp and the screen is 200&nbsp;cm from the lamp. How tall is the shadow?",
+   "cer": [
+    {
+     "l": "h",
+     "u": "cm",
+     "v": 60
+    }
+   ],
+   "indiciu": "How many times further is the screen than the figure?",
+   "rez": {
+    "seDa": [
+     "15&nbsp;cm; 50&nbsp;cm; 200&nbsp;cm"
+    ],
+    "si": [
+     "0.15&nbsp;m; 0.5&nbsp;m; 2&nbsp;m"
+    ],
+    "pasi": [
+     "200 : 50 = 4",
+     "4 · 15 = 60&nbsp;cm"
+    ],
+    "r": "60&nbsp;cm"
+   }
+  },
+  {
+   "id": "p5",
+   "nivel": 3,
+   "text": "A figure 10&nbsp;cm tall must cast a 50&nbsp;cm shadow on a screen 3&nbsp;m from the lamp. How far from the lamp, in metres, do you place it?",
+   "cer": [
+    {
+     "l": "l",
+     "u": "m",
+     "v": 0.6
+    }
+   ],
+   "indiciu": "The shadow is 5 times as large, so the screen is 5 times as far.",
+   "rez": {
+    "seDa": [
+     "10&nbsp;cm; 50&nbsp;cm; 3&nbsp;m"
+    ],
+    "si": [
+     "0.1&nbsp;m; 0.5&nbsp;m; 3&nbsp;m"
+    ],
+    "pasi": [
+     "50 : 10 = 5",
+     "3 : 5 = 0.6&nbsp;m"
+    ],
+    "r": "0.6&nbsp;m"
+   }
+  }
+ ]
+};
+T["6-4"] = {
+ "intro": "Day turns dark, birds fall silent and stars appear in the sky. People used to fear eclipses, but they are only gigantic shadows. Today you find out who shades whom and how to watch safely.",
+ "invata": [
+  {
+   "t": "mister",
+   "id": "6-4",
+   "q": "The Sun is 400 times as large as the Moon. How can the Moon cover it completely?",
+   "opt": [
+    "The Moon grows during the eclipse",
+    "The Sun is also about 400 times as far away",
+    "The Sun goes out for a few minutes"
+   ],
+   "c": 1
+  },
+  {
+   "t": "fig",
+   "id": "foto-soare64",
+   "foto": "img/t64-soare.webp",
+   "alt": "A black disc surrounded by white light in an almost dark sky; there is an orange band on the horizon and people watching on a hill",
+   "cap": "A total solar eclipse (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 50.0,
+     "y": 33.1,
+     "t": "The Moon",
+     "d": "We see its unlit side. It covers the Sun completely.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 61.8,
+     "y": 27.1,
+     "t": "The solar corona",
+     "d": "The hot thin gas around the Sun. It can be seen only during total eclipses.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 77.0,
+     "y": 29.5,
+     "t": "A planet",
+     "d": "The sky darkens so much that planets and bright stars appear.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 74.4,
+     "y": 66.8,
+     "t": "The horizon",
+     "d": "It stays bright: the Moon's shadow ends there.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "The eclipse",
+   "h": "<p>An <b>eclipse</b> is the total or partial disappearance, for a short time, of the image of a celestial body.</p><p>It takes place when <b>the Sun, the Moon and the Earth are on the same straight line</b> and one of them enters another's shadow or covers it.</p>"
+  },
+  {
+   "t": "def",
+   "titlu": "Solar and lunar eclipses",
+   "h": "<ul><li><b>Solar eclipse</b>: the Moon is <b>between the Sun and the Earth</b>, at new Moon. The Moon's shadow falls on a small area of the Earth.</li><li><b>Lunar eclipse</b>: the Earth is <b>between the Sun and the Moon</b>, at full Moon. The Moon enters the Earth's shadow and this can be seen from the whole night side.</li></ul>"
+  },
+  {
+   "t": "sim",
+   "nume": "eclipsa6"
+  },
+  {
+   "t": "p",
+   "h": "<b>Why is there no eclipse every month?</b> The Moon's path is slightly tilted relative to the Earth's path. Usually the Moon passes above or below the shadow. Only a few times a year do the three bodies really lie on a straight line."
+  },
+  {
+   "t": "def",
+   "titlu": "Total, partial, annular",
+   "h": "<ul><li><b>Total</b>: you are in the Moon's <b>umbra</b> and the Sun's disc is completely covered. It lasts at most 7.5 minutes.</li><li><b>Partial</b>: you are in the Moon's <b>penumbra</b> and see part of the Sun.</li><li><b>Annular</b>: the Moon is further from the Earth and looks too small; a bright ring is left around it.</li></ul>"
+  },
+  {
+   "t": "sim",
+   "nume": "discuri6"
+  },
+  {
+   "t": "sig",
+   "titlu": "how to watch a solar eclipse",
+   "h": "<p>Never look at the Sun with the naked eye, not even when it is almost completely covered: the strip that is left can burn your retina without any pain. Use only <b>special eclipse glasses</b>, unscratched and marked ISO 12312-2, together with an adult. Smoked glass, sunglasses, X-ray films and CDs <b>do not protect you</b>. Do not look through binoculars or a telescope, not even with the glasses on. You can safely watch a lunar eclipse with the naked eye.</p>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-ochelari64",
+   "foto": "img/t64-ochelari.webp",
+   "alt": "A teacher and several pupils in the school yard look at the sky through cardboard glasses with silver film",
+   "cap": "Eclipse glasses (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 36.6,
+     "y": 19.8,
+     "t": "The special film",
+     "d": "It lets through less than one ten-thousandth of the light. Through it you see nothing but the Sun.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 47.6,
+     "y": 58.2,
+     "t": "Check the film",
+     "d": "If it is scratched or has a hole, throw the glasses away.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 67.3,
+     "y": 25.1,
+     "t": "The two-step rule",
+     "d": "First put the glasses on, then raise your head. At the end look down, then take them off.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "fig",
+   "id": "foto-luna64",
+   "foto": "img/t64-luna.webp",
+   "alt": "A reddish full Moon in a starry sky above the roofs of a village",
+   "cap": "A total lunar eclipse (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 57.4,
+     "y": 34.7,
+     "t": "The red Moon",
+     "d": "It is in the Earth's shadow. A little red light that has passed through the air around the Earth still reaches it.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 37.1,
+     "y": 42.7,
+     "t": "The stars",
+     "d": "They are seen better than at an ordinary full Moon because the sky is darker.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 47.6,
+     "y": 84.7,
+     "t": "The village",
+     "d": "You need no special glasses for this show.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "stop",
+   "q": "An astronaut is on the Moon during a total lunar eclipse. What does he see?",
+   "opt": [
+    "the Earth covers the Sun",
+    "the Moon covers the Earth",
+    "nothing unusual"
+   ],
+   "c": 0,
+   "ex": "For him it is a solar eclipse: a black Earth surrounded by a red ring of lit air.",
+   "indiciu": "Which body is in the middle?"
+  },
+  {
+   "t": "fig",
+   "id": "foto-telescop64",
+   "foto": "img/t64-telescop.webp",
+   "alt": "An open white dome on a mountain at night; a large telescope is seen inside, with the Milky Way above",
+   "cap": "The astronomical observatory (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 52.1,
+     "y": 52.9,
+     "t": "The telescope",
+     "d": "It gathers the faint light of the stars with a large mirror.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 42.0,
+     "y": 52.9,
+     "t": "The dome",
+     "d": "It turns so that the telescope can look in any direction.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 65.5,
+     "y": 33.1,
+     "t": "The Milky Way",
+     "d": "Billions of stars, too far away to be seen one by one.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "h": "<b>Eclipses at home.</b> In Chișinău there is an observatory at the Technical University. On 25 October 2022 a partial solar eclipse was seen from the Republic of Moldova. The next partial eclipse that will be easy to see is on <b>2 August 2027</b>, around 12:30, when the Moon will cover almost 40 % of the Sun's disc. A total lunar eclipse will be visible on the evening of <b>31 December 2028</b>."
+  },
+  {
+   "t": "stiai",
+   "titlu": "an eclipse stopped a war",
+   "h": "<p>It is said that in 585 BC, during a battle between the Lydians and the Medes, day turned into night. The soldiers were frightened, laid down their arms and made peace.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "the shadow runs faster than a plane",
+   "h": "<p>The Moon's shadow crosses the Earth at more than 1700 km/h. In 1973 scientists chased it in the supersonic Concorde and stayed in the dark for 74 minutes!</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "eclipses repeat",
+   "h": "<p>The astronomers of antiquity noticed that eclipses come back in the same order after 18 years, 11 days and 8 hours. This interval is called a <b>saros</b> and allowed them to predict eclipses.</p>"
+  },
+  {
+   "t": "p",
+   "h": "<b>Compare the two eclipses</b> <table class=\"tab\"><tr><th>What we compare</th><th>Solar eclipse</th><th>Lunar eclipse</th></tr><tr><td>in the middle is</td><td>the Moon</td><td>the Earth</td></tr><tr><td>phase of the Moon</td><td>new Moon</td><td>full Moon</td></tr><tr><td>when we see it</td><td>in the daytime</td><td>at night</td></tr><tr><td>where it is seen from</td><td>from a narrow area</td><td>from the whole night side</td></tr><tr><td>how long totality lasts</td><td>7.5 minutes at most</td><td>up to about 100 minutes</td></tr><tr><td>do you need special glasses?</td><td>yes, always</td><td>no</td></tr></table>"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Solved problem: why do they look the same size?",
+   "enunt": "The Sun is 1&nbsp;400&nbsp;000&nbsp;km wide and the Moon 3500&nbsp;km. The Sun is 150&nbsp;000&nbsp;000&nbsp;km away and the Moon 384&nbsp;000&nbsp;km. How many times larger and how many times further is the Sun?",
+   "seDa": [
+    "diameters: 1&nbsp;400&nbsp;000&nbsp;km; 3500&nbsp;km",
+    "distances: 150&nbsp;000&nbsp;000&nbsp;km; 384&nbsp;000&nbsp;km"
+   ],
+   "si": [
+    "we compare in km"
+   ],
+   "pasi": [
+    "1&nbsp;400&nbsp;000 : 3500 = 400",
+    "150&nbsp;000&nbsp;000 : 384&nbsp;000 ≈ 390",
+    "The numbers are almost equal, so the discs look the same size."
+   ],
+   "r": "400 times larger and about 390 times further"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Solved problem: how long does the eclipse last?",
+   "enunt": "On 25 October 2022 the partial eclipse began in Chișinău at 12:26 and ended at 14:51. How long did it last? Express it in seconds.",
+   "seDa": [
+    "12:26; 14:51"
+   ],
+   "si": [
+    "<i>t</i> = ? s"
+   ],
+   "pasi": [
+    "from 12:26 to 14:26 there are 2 h; another 25 min",
+    "2 h 25 min = 120 + 25 = 145 min",
+    "145 · 60 = 8700 s"
+   ],
+   "r": "145 min = 8700 s"
+  },
+  {
+   "t": "acasa",
+   "titlu": "an eclipse in your room",
+   "h": "<p class='nev'><b>You need:</b> a lamp without a shade (the Sun), a globe or a large ball (the Earth), a ping-pong ball on a stick (the Moon).</p><ol><li>In a dark room put the lamp and the globe 2 m apart.</li><li>Move the “Moon” around the globe. Stop when its shadow falls on the globe.</li><li>Take it to the opposite side, into the shadow of the globe.</li></ol><p>Which eclipse is it in each case? Raise the ball a little: why is there no eclipse any more? Do not look straight at the bulb.</p>"
+  },
+  {
+   "t": "dezl",
+   "id": "6-4",
+   "opt": [
+    "The Moon grows during the eclipse",
+    "The Sun is also about 400 times as far away",
+    "The Sun goes out for a few minutes"
+   ],
+   "c": 1,
+   "h": "The Sun is 400 times larger but also about <b>400 times further away</b>. That is why the two discs look the same size in the sky! It is a lucky coincidence: nowhere else in the Solar System do eclipses fit so well."
+  },
+  {
+   "t": "ret",
+   "titlu": "Remember",
+   "h": "<p><b>Solar</b> eclipse: Sun – <b>Moon</b> – Earth. In the daytime, at new Moon.</p><p><b>Lunar</b> eclipse: Sun – <b>Earth</b> – Moon. At night, at full Moon.</p><p>Eclipses are explained by the straight-line propagation of light. Look at the Sun <b>only</b> through special glasses.</p>"
+  },
+  {
+   "t": "marimi",
+   "lista": [
+    "l",
+    "t"
+   ]
+  },
+  {
+   "t": "concepte",
+   "lista": [
+    "Solar eclipse",
+    "Lunar eclipse",
+    "Total",
+    "Partial",
+    "Annular"
+   ]
+  },
+  {
+   "t": "insg",
+   "id": "6-4",
+   "nume": "Young astronomer"
+  }
+ ],
+ "intrebari": [
+  {
+   "id": "q1",
+   "tip": "unic",
+   "text": "In what order are the bodies during a solar eclipse?",
+   "opt": [
+    "Sun – Earth – Moon",
+    "Sun – Moon – Earth",
+    "Moon – Sun – Earth"
+   ],
+   "c": 1,
+   "ex": "The Moon covers the Sun, so it is in the middle."
+  },
+  {
+   "id": "q2",
+   "tip": "comp",
+   "text": "A lunar eclipse takes place at ___ Moon.",
+   "ex": "That is when the Earth is between the Sun and the Moon.",
+   "c": [
+    "full"
+   ]
+  },
+  {
+   "id": "q3",
+   "tip": "pot",
+   "text": "Match the solar eclipse with what is seen.",
+   "st": [
+    "total",
+    "partial",
+    "annular"
+   ],
+   "dr": [
+    "a bright ring",
+    "the solar corona",
+    "a “bitten” Sun"
+   ],
+   "c": [
+    1,
+    2,
+    0
+   ],
+   "ex": "The ring appears when the Moon is further from the Earth."
+  },
+  {
+   "id": "q4",
+   "tip": "af",
+   "text": "Smoked glass is good protection for watching a solar eclipse.",
+   "c": false,
+   "ex": "False. It does not stop all the dangerous rays. Use only special glasses marked ISO 12312-2."
+  },
+  {
+   "id": "q5",
+   "tip": "unic",
+   "text": "Why is there no eclipse every month?",
+   "opt": [
+    "the Moon sometimes stops",
+    "the Moon's path is tilted",
+    "clouds hide it"
+   ],
+   "c": 1,
+   "ex": "Usually the Moon passes above or below the shadow."
+  },
+  {
+   "id": "q6",
+   "tip": "unic",
+   "text": "Why is the Moon reddish in a total lunar eclipse?",
+   "opt": [
+    "it heats up",
+    "red light that has passed through the Earth's air reaches it",
+    "it emits red light"
+   ],
+   "c": 1,
+   "ex": "It is the light of all the sunrises and sunsets on the Earth."
+  },
+  {
+   "id": "q7",
+   "tip": "mult",
+   "text": "What is true about a lunar eclipse?",
+   "opt": [
+    "it is seen at night",
+    "it can be watched with the naked eye",
+    "it is seen only from a very narrow area",
+    "the Moon enters the Earth's shadow"
+   ],
+   "c": [
+    0,
+    1,
+    3
+   ],
+   "ex": "It is seen from the whole night side of the Earth."
+  },
+  {
+   "id": "q8",
+   "tip": "af",
+   "text": "A person in the Moon's penumbra sees a partial solar eclipse.",
+   "c": true,
+   "ex": "True. He sees part of the Sun's disc."
+  },
+  {
+   "id": "q9",
+   "tip": "unic",
+   "text": "What do eclipses prove about light?",
+   "opt": [
+    "that it travels in a straight line",
+    "that it goes round large bodies",
+    "that it is produced by the Moon"
+   ],
+   "c": 0,
+   "ex": "That is why celestial bodies have shadows."
+  },
+  {
+   "id": "q10",
+   "tip": "unic",
+   "text": "What do you do if the film of your eclipse glasses is scratched?",
+   "opt": [
+    "use them for a short time",
+    "throw them away and do not look without protection",
+    "put sunglasses over them"
+   ],
+   "c": 1,
+   "ex": "Enough light can pass through the scratch to injure the retina."
+  }
+ ],
+ "probleme": [
+  {
+   "id": "p1",
+   "nivel": 1,
+   "text": "A total lunar eclipse lasted 100 minutes and a total solar eclipse 5 minutes. How many times longer did the lunar one last?",
+   "cer": [
+    {
+     "l": "N",
+     "u": "",
+     "v": 20
+    }
+   ],
+   "indiciu": "Divide.",
+   "rez": {
+    "seDa": [
+     "100&nbsp;min; 5&nbsp;min"
+    ],
+    "si": [
+     "6000&nbsp;s; 300&nbsp;s"
+    ],
+    "pasi": [
+     "100 : 5 = 20"
+    ],
+    "r": "20"
+   }
+  },
+  {
+   "id": "p2",
+   "nivel": 1,
+   "text": "The longest total solar eclipse of the 21st century, on 22 July 2009, lasted 6&nbsp;min 39&nbsp;s. How many seconds is that?",
+   "cer": [
+    {
+     "l": "t",
+     "u": "s",
+     "v": 399
+    }
+   ],
+   "indiciu": "There are 60 s in a minute.",
+   "rez": {
+    "seDa": [
+     "<i>t</i> = 6&nbsp;min 39&nbsp;s"
+    ],
+    "si": [
+     "<i>t</i> = ? s"
+    ],
+    "pasi": [
+     "6 · 60 = 360",
+     "360 + 39 = 399&nbsp;s"
+    ],
+    "r": "399&nbsp;s"
+   }
+  },
+  {
+   "id": "p3",
+   "nivel": 2,
+   "text": "A saros is 18 years (and 11 days) long. In which year does the eclipse of August 2027 repeat?",
+   "cer": [
+    {
+     "l": "year",
+     "u": "",
+     "v": 2045
+    }
+   ],
+   "indiciu": "Add 18 years.",
+   "rez": {
+    "seDa": [
+     "August 2027; 18 years"
+    ],
+    "si": [
+     "nothing to convert"
+    ],
+    "pasi": [
+     "2027 + 18 = 2045"
+    ],
+    "r": "2045"
+   }
+  },
+  {
+   "id": "p4",
+   "nivel": 2,
+   "text": "In a model the Earth is a ball 12&nbsp;cm wide. The real Moon is 4 times smaller and its distance is 30 Earth diameters. How many metres from the “Earth” do you place the “Moon”?",
+   "cer": [
+    {
+     "l": "l",
+     "u": "m",
+     "v": 3.6
+    }
+   ],
+   "indiciu": "Calculate in centimetres, then convert.",
+   "rez": {
+    "seDa": [
+     "12&nbsp;cm; 30"
+    ],
+    "si": [
+     "12&nbsp;cm = 0.12&nbsp;m"
+    ],
+    "pasi": [
+     "30 · 0.12 = 3.6&nbsp;m"
+    ],
+    "r": "3.6&nbsp;m"
+   }
+  },
+  {
+   "id": "p5",
+   "nivel": 3,
+   "text": "The Moon's shadow crosses a country at 0.7&nbsp;km in each second and is 140&nbsp;km wide. How many seconds does the darkness last in a town crossed by the middle of the shadow?",
+   "cer": [
+    {
+     "l": "t",
+     "u": "s",
+     "v": 200
+    }
+   ],
+   "indiciu": "The whole shadow must pass over the town.",
+   "rez": {
+    "seDa": [
+     "<i>l</i> = 140&nbsp;km",
+     "0.7&nbsp;km in each second"
+    ],
+    "si": [
+     "140&nbsp;000&nbsp;m; 700&nbsp;m"
+    ],
+    "pasi": [
+     "<i>t</i> = 140&nbsp;000 : 700 = 200&nbsp;s"
+    ],
+    "r": "200&nbsp;s = 3&nbsp;min 20&nbsp;s"
+   }
+  }
+ ]
+};
+P["c6-rezumat"] = {
+ "tip": "rezumat",
+ "cap": "c6",
+ "titlu": "Review: Optical phenomena",
+ "sinteza": "<div class='sinteza'><div class='rd'><a class='nd c' href='#tema-6-1'><b>LIGHT</b><span>a form of energy the eye senses</span></a><i class='sg'>comes from</i><a class='nd b' href='#tema-6-1'><b>NATURAL SOURCES</b><span>the Sun, stars, lightning, fireflies</span></a><a class='nd b' href='#tema-6-1'><b>ARTIFICIAL SOURCES</b><span>bulb, flashlight, candle</span></a></div><div class='rd'><a class='nd a' href='#tema-6-1'><b>ILLUMINATED BODIES</b><span>scatter the light received</span></a><i class='sg'>may be</i><a class='nd d' href='#tema-6-1'><b>TRANSPARENT</b><span>you see clearly through them</span></a><a class='nd d' href='#tema-6-1'><b>TRANSLUCENT</b><span>light passes but you see unclearly</span></a><a class='nd d' href='#tema-6-1'><b>OPAQUE</b><span>light does not pass</span></a></div><div class='rd'><a class='nd e' href='#tema-6-2'><b>IN A STRAIGHT LINE</b><span>in a transparent homogeneous medium</span></a><i class='sg'>in beams</i><a class='nd e' href='#tema-6-2'><b>PARALLEL</b><span>laser, starlight</span></a><a class='nd e' href='#tema-6-2'><b>DIVERGENT</b><span>flashlight</span></a><a class='nd e' href='#tema-6-2'><b>CONVERGENT</b><span>light after a magnifying glass</span></a></div><div class='rd'><a class='nd a' href='#tema-6-3'><b>UMBRA AND PENUMBRA</b><span>behind an opaque body</span></a><i class='sg'>explain</i><a class='nd c' href='#tema-6-4'><b>SOLAR ECLIPSE</b><span>Sun – Moon – Earth</span></a><a class='nd c' href='#tema-6-4'><b>LUNAR ECLIPSE</b><span>Sun – Earth – Moon</span></a></div></div>",
+ "reflectie": true,
+ "cartonase": [
+  [
+   "Light source",
+   "A body that produces and emits light. It can be natural or artificial."
+  ],
+  [
+   "Illuminated body",
+   "It scatters the light received from a source: a book, the Moon."
+  ],
+  [
+   "Transparent body",
+   "Light passes and you see clearly through it: air, glass."
+  ],
+  [
+   "Translucent body",
+   "Light passes but you cannot make out what is behind: frosted glass, fog."
+  ],
+  [
+   "Opaque body",
+   "Light does not pass: wood, metal."
+  ],
+  [
+   "Straight-line propagation",
+   "In a transparent, homogeneous medium light travels in a straight line."
+  ],
+  [
+   "Ray of light",
+   "A very narrow beam of light. It is drawn as a straight line with an arrow."
+  ],
+  [
+   "Beams of light",
+   "Parallel, divergent and convergent."
+  ],
+  [
+   "The umbra",
+   "The region that the direct light of the source does not reach."
+  ],
+  [
+   "The penumbra",
+   "The region lit by only a part of the source. It appears with large sources."
+  ],
+  [
+   "Solar eclipse",
+   "The Moon is between the Sun and the Earth, at new Moon."
+  ],
+  [
+   "Lunar eclipse",
+   "The Earth is between the Sun and the Moon, at full Moon."
+  ]
+ ],
+ "formule": [
+  [
+   "Size of the shadow for a small source",
+   "shadow = body · <span class=\"fr\"><i>source–screen distance</i><i>source–body distance</i></span>",
+   "m"
+  ],
+  [
+   "Height of a body from its shadow",
+   "<i>h</i> = body's shadow · <span class=\"fr\"><i>stick</i><i>stick's shadow</i></span>",
+   "m"
+  ],
+  [
+   "Distance covered by light in one second",
+   "300&nbsp;000&nbsp;km",
+   ""
+  ]
+ ],
+ "obiective": [
+  "I can tell light sources from illuminated bodies.",
+  "I can give examples of transparent, translucent and opaque bodies.",
+  "I can show by an experiment that light goes straight.",
+  "I can recognise parallel, divergent and convergent beams.",
+  "I can draw the shadow of a body using rays.",
+  "I can explain the umbra and the penumbra.",
+  "I can find the height of a tree from its shadow.",
+  "I can describe a solar and a lunar eclipse.",
+  "I know how to protect my eyes and how to be seen on the road at night."
+ ],
+ "exemple": [
+  {
+   "niv": "usor",
+   "text": "Choose the light sources: the Sun, a mirror, a firefly, the Moon, a lit bulb.",
+   "rez": {
+    "seDa": [
+     "5 bodies"
+    ],
+    "si": [
+     "nothing to convert"
+    ],
+    "pasi": [
+     "The mirror and the Moon send on the light they receive."
+    ],
+    "r": "the Sun, the firefly, the lit bulb"
+   }
+  },
+  {
+   "niv": "usor",
+   "text": "A film stops 1/4 of the light. How many units out of 200 pass?",
+   "rez": {
+    "seDa": [
+     "200 units"
+    ],
+    "si": [
+     "nothing to convert"
+    ],
+    "pasi": [
+     "200 : 4 = 50",
+     "200 − 50 = 150"
+    ],
+    "r": "150 units"
+   }
+  },
+  {
+   "niv": "mediu",
+   "text": "A 1&nbsp;m stick has a 0.8&nbsp;m shadow. The shadow of a block of flats is 16&nbsp;m long. How tall is the block?",
+   "rez": {
+    "seDa": [
+     "1&nbsp;m; 0.8&nbsp;m; 16&nbsp;m"
+    ],
+    "si": [
+     "the data are in SI"
+    ],
+    "pasi": [
+     "1 : 0.8 = 1.25",
+     "1.25 · 16 = 20&nbsp;m"
+    ],
+    "r": "20&nbsp;m"
+   }
+  },
+  {
+   "niv": "mediu",
+   "text": "A ball 10&nbsp;cm wide is 40&nbsp;cm from a small bulb, and the wall is 160&nbsp;cm from the bulb. How wide is the shadow?",
+   "rez": {
+    "seDa": [
+     "10&nbsp;cm; 40&nbsp;cm; 160&nbsp;cm"
+    ],
+    "si": [
+     "0.1&nbsp;m; 0.4&nbsp;m; 1.6&nbsp;m"
+    ],
+    "pasi": [
+     "160 : 40 = 4",
+     "4 · 10 = 40&nbsp;cm"
+    ],
+    "r": "40&nbsp;cm = 0.4&nbsp;m"
+   }
+  },
+  {
+   "niv": "avansat",
+   "text": "Light covers 300&nbsp;000&nbsp;km per second. A light signal sent to the Moon returns after 2.56&nbsp;s. How far away is the Moon?",
+   "rez": {
+    "seDa": [
+     "<i>t</i> = 2.56&nbsp;s",
+     "300&nbsp;000&nbsp;km per second"
+    ],
+    "si": [
+     "300&nbsp;000&nbsp;000&nbsp;m"
+    ],
+    "pasi": [
+     "one way only: 2.56 : 2 = 1.28&nbsp;s",
+     "300&nbsp;000 · 1.28 = 384&nbsp;000&nbsp;km"
+    ],
+    "r": "384&nbsp;000&nbsp;km"
+   }
+  }
+ ]
+};
+P["c6-evaluare"] = {
+ "tip": "evaluare",
+ "cap": "c6",
+ "titlu": "Test: Optical phenomena",
+ "timp": 45,
+ "itemi": [
+  {
+   "id": "e1",
+   "pct": 3,
+   "tip": "multicomp",
+   "text": "Complete the sentences so that they are true.",
+   "rand": [
+    {
+     "text": "A very narrow beam of light is called a ___ of light.",
+     "c": [
+      "ray"
+     ]
+    },
+    {
+     "text": "The region that the direct light of the source does not reach is the ___ .",
+     "c": [
+      "umbra",
+      "shadow"
+     ]
+    },
+    {
+     "text": "During a solar eclipse, between the Sun and the Earth is the ___ .",
+     "c": [
+      "Moon",
+      "moon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "pct": 4,
+   "tip": "pot",
+   "text": "Match each body with its description.",
+   "st": [
+    "a star",
+    "the flame of a gas cooker",
+    "the Moon",
+    "fog"
+   ],
+   "dr": [
+    "an illuminated body",
+    "a translucent medium",
+    "a natural light source",
+    "an artificial light source",
+    "a perfectly transparent body"
+   ],
+   "c": [
+    2,
+    3,
+    0,
+    1
+   ]
+  },
+  {
+   "id": "e3",
+   "pct": 4,
+   "tip": "multiaf",
+   "text": "Decide whether the statements are true (T) or false (F).",
+   "rand": [
+    {
+     "text": "All bodies that produce light are natural light sources.",
+     "c": false
+    },
+    {
+     "text": "Bodies that do not let light pass are called transparent.",
+     "c": false
+    },
+    {
+     "text": "A penumbra appears when the light source is large.",
+     "c": true
+    },
+    {
+     "text": "A lunar eclipse takes place at full Moon.",
+     "c": true
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "pct": 3,
+   "tip": "prob",
+   "text": "A translucent sheet lets half of the light through. How many units out of 160 pass through 3 sheets on top of one another?",
+   "cer": [
+    {
+     "l": "N",
+     "u": "",
+     "v": 20,
+     "p": 3
+    }
+   ],
+   "rez": {
+    "seDa": [
+     "160 units; 3 sheets"
+    ],
+    "si": [
+     "nothing to convert"
+    ],
+    "pasi": [
+     "160 : 2 = 80",
+     "80 : 2 = 40",
+     "40 : 2 = 20"
+    ],
+    "r": "20"
+   }
+  },
+  {
+   "id": "e5",
+   "pct": 4,
+   "tip": "prob",
+   "text": "A figure 12&nbsp;cm tall stands 60&nbsp;cm from a small lamp and the screen is 180&nbsp;cm from the lamp. How many times larger is the shadow than the figure, and how tall is it?",
+   "cer": [
+    {
+     "l": "how many times",
+     "u": "",
+     "v": 3,
+     "p": 2
+    },
+    {
+     "l": "<i>h</i>",
+     "u": "cm",
+     "v": 36,
+     "p": 2
+    }
+   ],
+   "rez": {
+    "seDa": [
+     "12&nbsp;cm; 60&nbsp;cm; 180&nbsp;cm"
+    ],
+    "si": [
+     "0.12&nbsp;m; 0.6&nbsp;m; 1.8&nbsp;m"
+    ],
+    "pasi": [
+     "180 : 60 = 3",
+     "3 · 12 = 36&nbsp;cm"
+    ],
+    "r": "3 times; 36&nbsp;cm"
+   }
+  },
+  {
+   "id": "e6",
+   "pct": 4,
+   "tip": "prob",
+   "text": "A vertical 1&nbsp;m stick has a 0.4&nbsp;m shadow. At the same moment a tree's shadow is 3&nbsp;m long. How tall is the tree?",
+   "cer": [
+    {
+     "l": "<i>h</i>",
+     "u": "m",
+     "v": 7.5,
+     "p": 4
+    }
+   ],
+   "rez": {
+    "seDa": [
+     "1&nbsp;m; 0.4&nbsp;m; 3&nbsp;m"
+    ],
+    "si": [
+     "the data are in SI"
+    ],
+    "pasi": [
+     "1 : 0.4 = 2.5",
+     "2.5 · 3 = 7.5&nbsp;m"
+    ],
+    "r": "7.5&nbsp;m"
+   }
+  },
+  {
+   "id": "e7",
+   "pct": 3,
+   "tip": "prob",
+   "text": "A partial eclipse began at 11:32 and ended at 13:37. How many minutes did it last? How many seconds?",
+   "cer": [
+    {
+     "l": "<i>t</i>",
+     "u": "min",
+     "v": 125,
+     "p": 2
+    },
+    {
+     "l": "<i>t</i>",
+     "u": "s",
+     "v": 7500,
+     "p": 1
+    }
+   ],
+   "rez": {
+    "seDa": [
+     "11:32; 13:37"
+    ],
+    "si": [
+     "<i>t</i> = ? s"
+    ],
+    "pasi": [
+     "2 h 5 min = 125 min",
+     "125 · 60 = 7500 s"
+    ],
+    "r": "125 min; 7500 s"
+   }
+  }
+ ]
+};
 })();

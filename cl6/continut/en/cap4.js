@@ -191,6 +191,11 @@ T["4-1"] = {
    "h": "<p>If an apple grew to the size of the Earth, the atoms in it would be about as big as an ordinary apple. That is how small they are!</p>"
   },
   {
+   "t": "stiai",
+   "titlu": "one glass and all the oceans",
+   "h": "<p>A glass of water holds more molecules than there are glasses of water in all the oceans of the world: about a thousand times more!</p>"
+  },
+  {
    "t": "stop",
    "q": "A drop of water is halved, then halved again, and so on. What is the smallest part that is still water?",
    "opt": [
@@ -259,6 +264,16 @@ T["4-1"] = {
      ]
     }
    ]
+  },
+  {
+   "t": "stiai",
+   "titlu": "a dog's nose",
+   "h": "<p>A dog can smell something even when there are very few molecules in the air, far fewer than our nose needs. That is why rescue dogs can find people under the snow.</p>"
+  },
+  {
+   "t": "sig",
+   "titlu": "smells and unknown substances",
+   "h": "<p>Do not sniff straight from a bottle: hold it away and waft the smell towards your nose with your hand. Do not taste or mix unknown substances or cleaning products. If you smell gas at home, do not switch anything on, go outside and call an adult, who will ring 112.</p>"
   },
   {
    "t": "p",
@@ -1152,6 +1167,16 @@ T["4-2"] = {
    "h": "<p>The highest temperature measured in Moldova is <b>42.4 °C</b> (Fălești, 7 August 2012), and the lowest is <b>−35.5 °C</b> (Brătușeni, 20 January 1963).</p>"
   },
   {
+   "t": "stiai",
+   "titlu": "the coldest place on Earth",
+   "h": "<p>At Vostok Station in Antarctica, in July 1983, the thermometer showed −89.2 °C. Some planets are colder still, while the surface of the Sun is at about 5500 °C.</p>"
+  },
+  {
+   "t": "sig",
+   "titlu": "in heatwaves and in hard frost",
+   "h": "<p>When it is over 30 °C outdoors, drink water often, wear a cap and stay in the shade between 11:00 and 17:00. In hard frost, wear several thin layers and cover your ears and hands. Do not touch frozen metal with a wet hand or your tongue: you will stick to it!</p>"
+  },
+  {
    "t": "ist",
    "titlu": "Anders Celsius and the upside-down scale",
    "img": "img/t42-celsius.webp",
@@ -1547,6 +1572,1058 @@ T["4-2"] = {
      "xu": "min",
      "yu": "°C"
     }
+   }
+  }
+ ]
+};
+T["4-3"] = {
+ "intro": "Today you are a researcher: you measure the temperature of cooling water, fill in a table and draw a graph. First practise in the virtual laboratory, then work with real water.",
+ "invata": [
+  {
+   "t": "mister",
+   "id": "4-3",
+   "q": "You leave a mug of hot tea on the table. In which 4 minutes does it cool more: the first or the last?",
+   "opt": [
+    "In the first 4 minutes",
+    "In the last 4 minutes",
+    "By the same amount"
+   ],
+   "c": 0
+  },
+  {
+   "t": "p",
+   "h": "<b>Aim of the work:</b> to measure the temperature of water as it cools and to draw the graph of temperature against time."
+  },
+  {
+   "t": "fig",
+   "id": "foto-montaj43",
+   "foto": "img/t43-montaj.webp",
+   "alt": "A stand with a clamp holds a thermometer in a beaker of hot water; next to it, an empty beaker and a stopwatch",
+   "cap": "The set-up for the experiment (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 35.3,
+     "y": 58.2,
+     "t": "The stand with a clamp",
+     "d": "It holds the thermometer upright so that it does not fall or touch the beaker.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 17.2,
+     "t": "The laboratory thermometer",
+     "d": "Its scale goes up to 100 °C or more. A medical thermometer is no good here: it would break.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 76.2,
+     "t": "The bulb",
+     "d": "It is in the water, about 1 cm above the bottom of the beaker.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 69.2,
+     "y": 66.8,
+     "t": "The empty beaker",
+     "d": "It is used for bringing or pouring the hot water. The teacher pours the water.",
+     "k": [
+      "p3"
+     ]
+    },
+    {
+     "x": 77.2,
+     "y": 82.3,
+     "t": "The stopwatch",
+     "d": "Start it when you read the first temperature. This is moment 0.",
+     "k": [
+      "p4"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "sig",
+   "titlu": "in the laboratory",
+   "h": "<ul><li>Only the teacher brings and pours the hot water.</li><li>Do not stir with the thermometer: it is made of thin glass.</li><li>The bulb of the thermometer must not touch the bottom of the beaker.</li><li>If you scald yourself, hold your hand under cool running water and tell the teacher at once.</li></ul>"
+  },
+  {
+   "t": "def",
+   "titlu": "What you need to know",
+   "h": "<p><b>Temperature</b> shows how hot a body is. We measure it with a thermometer kept in <b>thermal contact</b> with the water until <b>thermal equilibrium</b> is reached.</p><p>Before measuring, find the <b>value of a division</b> of your thermometer.</p>"
+  },
+  {
+   "t": "sim",
+   "nume": "racire6"
+  },
+  {
+   "t": "exp",
+   "titlu": "What to do",
+   "h": "<ol><li>Fix the thermometer in the clamp, with the bulb 1 cm above the bottom of the beaker.</li><li>The teacher pours in hot water to 1–2 cm above the bulb.</li><li>Wait until the liquid in the thermometer stops rising. Read the temperature and start the stopwatch: this is moment 0.</li><li>Read the temperature every 2 minutes for 20 minutes. Keep your eye level with the liquid.</li><li>Write the values in the table and draw the graph.</li><li>Find by how many degrees the water cooled in the first 4 minutes and in the last 4 minutes.</li></ol>"
+  },
+  {
+   "t": "sim",
+   "nume": "caiet6"
+  },
+  {
+   "t": "stop",
+   "q": "When do you start the stopwatch?",
+   "opt": [
+    "when the teacher puts the water on to boil",
+    "when the liquid in the thermometer has stopped and you read the first value",
+    "after the water has cooled"
+   ],
+   "c": 1,
+   "ex": "Then the thermometer is in thermal equilibrium with the water and the value is the true one.",
+   "indiciu": "Read step 3 again."
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Model: how to process the data",
+   "enunt": "A team measured: 78&nbsp;°C at 0&nbsp;min, 62&nbsp;°C at 4&nbsp;min, 38&nbsp;°C at 16&nbsp;min, 34&nbsp;°C at 20&nbsp;min. Compare the cooling in the first and in the last 4 minutes.",
+   "seDa": [
+    "78&nbsp;°C → 62&nbsp;°C",
+    "38&nbsp;°C → 34&nbsp;°C",
+    "4&nbsp;min each time"
+   ],
+   "si": [
+    "4&nbsp;min = 240&nbsp;s"
+   ],
+   "pasi": [
+    "First 4 minutes: 78 − 62 = 16&nbsp;°C",
+    "Last 4 minutes: 38 − 34 = 4&nbsp;°C",
+    "16 : 4 = 4"
+   ],
+   "r": "at the beginning the water cooled 4 times faster"
+  },
+  {
+   "t": "def",
+   "titlu": "Conclusion",
+   "h": "<p>The water gives away heat to the air and <b>cools down</b> until it reaches the temperature of the classroom.</p><p>The greater the difference between the temperatures of the water and of the air, the <b>faster</b> the cooling. That is why the graph first goes down steeply and then more and more gently.</p>"
+  },
+  {
+   "t": "p",
+   "h": "<b>From everyday life: how to speed up or slow down cooling</b> <table class=\"tab\"><tr><th>What we do</th><th>What happens</th></tr><tr><td>we put a lid on the pot</td><td>the steam does not escape, so the soup stays hot for longer</td></tr><tr><td>we blow on the soup</td><td>the warm air above it is replaced by cooler air</td></tr><tr><td>we pour tea into a saucer</td><td>the water touches more air and cools quickly</td></tr><tr><td>we take tea to school in a thermos flask</td><td>the double walls let heat out very slowly</td></tr></table>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "Newton and tea",
+   "h": "<p>Around 1701 Isaac Newton also studied how bodies cool. He noticed the same thing as you: bodies much hotter than the air cool fastest.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "who invented the thermos flask?",
+   "h": "<p>In 1892 the Scottish physicist James Dewar made a vessel with double walls and removed the air between them. He used it to keep very cold liquids. Today the same kind of vessel keeps our tea hot.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "why does a cat curl up?",
+   "h": "<p>When a cat is cold, it curls up. That way a smaller part of its body touches the cold air and it cools more slowly. Penguins do the same by huddling together.</p>"
+  },
+  {
+   "t": "sig",
+   "titlu": "at home, near the cooker",
+   "h": "<p>Turn pan handles towards the wall. Do not leave a mug of hot tea at the edge of the table, especially if you have a little brother or sister. Water can look calm and still be at 90 °C.</p>"
+  },
+  {
+   "t": "acasa",
+   "titlu": "mug or thermos?",
+   "h": "<p class='nev'><b>You need:</b> an adult, warm water, a mug, a thermos flask, a kitchen thermometer.</p><ol><li>The adult pours the same warm water into the mug and into the flask.</li><li>Measure the temperature at the start and after 30 minutes.</li><li>By how many degrees did the water cool in each?</li></ol><p>Add a mug wrapped in a scarf. Does the scarf heat the water or only stop it from cooling quickly?</p>"
+  },
+  {
+   "t": "dezl",
+   "id": "4-3",
+   "opt": [
+    "In the first 4 minutes",
+    "In the last 4 minutes",
+    "By the same amount"
+   ],
+   "c": 0,
+   "h": "At first the tea is much hotter than the air, so it gives away heat quickly. After a while the difference gets smaller and the cooling slows down. In the end the tea and the air reach <b>thermal equilibrium</b>."
+  },
+  {
+   "t": "ret",
+   "titlu": "Remember",
+   "h": "<p>A hot body left in the air <b>cools down</b> to the temperature of the air.</p><p>Cooling is <b>fast at first</b> and then slower and slower.</p><p>The temperature graph of a cooling body <b>goes down</b>.</p>"
+  },
+  {
+   "t": "marimi",
+   "lista": [
+    "tC",
+    "T",
+    "t"
+   ]
+  },
+  {
+   "t": "concepte",
+   "lista": [
+    "temperature",
+    "thermal contact",
+    "thermal equilibrium",
+    "value of a division",
+    "cools down"
+   ]
+  },
+  {
+   "t": "insg",
+   "id": "4-3",
+   "nume": "Laboratory researcher"
+  }
+ ],
+ "intrebari": [
+  {
+   "id": "q1",
+   "tip": "unic",
+   "text": "Where should the bulb of the thermometer be?",
+   "opt": [
+    "pressed against the bottom of the beaker",
+    "in the water, about 1 cm above the bottom",
+    "above the water, in the steam"
+   ],
+   "c": 1,
+   "ex": "If it touches the bottom, the thermometer shows the temperature of the glass and may break."
+  },
+  {
+   "id": "q2",
+   "tip": "pot",
+   "text": "Match the instrument with its use.",
+   "st": [
+    "the thermometer",
+    "the stopwatch",
+    "the stand"
+   ],
+   "dr": [
+    "measures time",
+    "holds the thermometer upright",
+    "measures temperature"
+   ],
+   "c": [
+    2,
+    0,
+    1
+   ],
+   "ex": "Each instrument has its own role in the experiment."
+  },
+  {
+   "id": "q3",
+   "tip": "af",
+   "text": "Water left in the classroom cools down to 0 °C.",
+   "c": false,
+   "ex": "False. It cools only to the temperature of the air in the classroom."
+  },
+  {
+   "id": "q4",
+   "tip": "unic",
+   "text": "What does the temperature graph of cooling water look like?",
+   "opt": [
+    "it goes up all the time",
+    "it is horizontal",
+    "it goes down steeply, then more and more gently"
+   ],
+   "c": 2,
+   "ex": "Cooling is fast at first and slow at the end."
+  },
+  {
+   "id": "q5",
+   "tip": "mult",
+   "text": "What helps soup stay hot for longer?",
+   "opt": [
+    "a lid",
+    "a thick towel around the pot",
+    "blowing on it",
+    "pouring it into flat plates"
+   ],
+   "c": [
+    0,
+    1
+   ],
+   "ex": "Blowing and flat plates cool it faster."
+  },
+  {
+   "id": "q6",
+   "tip": "af",
+   "text": "You may stir the water with a glass thermometer.",
+   "c": false,
+   "ex": "False. The thin glass breaks easily."
+  },
+  {
+   "id": "q7",
+   "tip": "unic",
+   "text": "It is 20 °C in the classroom. Which water cools fastest?",
+   "opt": [
+    "water at 30 °C",
+    "water at 50 °C",
+    "water at 90 °C"
+   ],
+   "c": 2,
+   "ex": "The difference from the air is the greatest: 90 − 20 = 70 °C."
+  }
+ ],
+ "probleme": [
+  {
+   "id": "p1",
+   "nivel": 1,
+   "text": "At the start the water was at 76&nbsp;°C and at the end at 41&nbsp;°C. By how many degrees did it cool?",
+   "cer": [
+    {
+     "l": "Δt",
+     "u": "°C",
+     "v": 35
+    }
+   ],
+   "indiciu": "Subtract the final temperature from the initial one.",
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>1</sub> = 76&nbsp;°C; <i>t</i><sub>2</sub> = 41&nbsp;°C"
+    ],
+    "si": [
+     "the difference is the same in °C and in K"
+    ],
+    "pasi": [
+     "76 − 41 = 35&nbsp;°C"
+    ],
+    "r": "35 °C"
+   }
+  },
+  {
+   "id": "p2",
+   "nivel": 1,
+   "text": "You read the temperature every 2 minutes, from minute 0 to minute 20. How many readings do you make?",
+   "cer": [
+    {
+     "l": "N",
+     "u": "",
+     "v": 11,
+     "tol": 0.001
+    }
+   ],
+   "indiciu": "Do not forget the reading at minute 0.",
+   "rez": {
+    "seDa": [
+     "20&nbsp;min; step 2&nbsp;min"
+    ],
+    "si": [
+     "20&nbsp;min = 1200&nbsp;s; 2&nbsp;min = 120&nbsp;s"
+    ],
+    "pasi": [
+     "20 : 2 = 10 intervals",
+     "10 + 1 = 11 readings, with the one at minute 0"
+    ],
+    "r": "11"
+   }
+  },
+  {
+   "id": "p3",
+   "nivel": 2,
+   "text": "In the first 4 minutes the water cooled from 80&nbsp;°C to 64&nbsp;°C. By how many degrees did it cool per minute, on average?",
+   "cer": [
+    {
+     "l": "Δt",
+     "u": "°C",
+     "v": 4
+    }
+   ],
+   "indiciu": "Divide the fall by the number of minutes.",
+   "rez": {
+    "seDa": [
+     "80&nbsp;°C → 64&nbsp;°C in 4&nbsp;min"
+    ],
+    "si": [
+     "we work in °C and minutes"
+    ],
+    "pasi": [
+     "(80 − 64) : 4 = 16 : 4 = 4&nbsp;°C"
+    ],
+    "r": "4 °C per minute"
+   }
+  },
+  {
+   "id": "p4",
+   "nivel": 3,
+   "text": "Draw the cooling graph from the data in the table. Find how many times more the water cooled in the first 5 minutes than in the last 5 minutes.",
+   "cer": [
+    {
+     "l": "k",
+     "u": "",
+     "v": 4
+    }
+   ],
+   "indiciu": "Work out both falls, then divide them.",
+   "rez": {
+    "seDa": [
+     "the table of values"
+    ],
+    "si": [
+     "the difference is the same in °C and in K"
+    ],
+    "pasi": [
+     "First 5 min: 90 − 70 = 20&nbsp;°C",
+     "Last 5 min: 45 − 40 = 5&nbsp;°C",
+     "20 : 5 = 4"
+    ],
+    "r": "4 times"
+   },
+   "constr": {
+    "xh": "Time, min",
+    "yh": "Temperature, °C",
+    "puncte": [
+     [
+      0,
+      90
+     ],
+     [
+      5,
+      70
+     ],
+     [
+      10,
+      55
+     ],
+     [
+      15,
+      45
+     ],
+     [
+      20,
+      40
+     ]
+    ],
+    "axe": {
+     "x0": 0,
+     "x1": 20,
+     "dx": 5,
+     "y0": 0,
+     "y1": 100,
+     "dy": 5,
+     "H": 420,
+     "xu": "min",
+     "yu": "°C"
+    }
+   }
+  }
+ ]
+};
+T["4-4"] = {
+ "intro": "Bridges get longer in summer, power lines sag, and a bottle of water forgotten in the freezer cracks. Today you will find out why all this happens and how water saves fish in winter.",
+ "invata": [
+  {
+   "t": "mister",
+   "id": "4-4",
+   "q": "The metal lid of a jar will not come off. Grandma holds it under warm water for a moment, and off it comes! Why?",
+   "opt": [
+    "The warm water greases the lid like oil",
+    "The heated lid gets bigger and no longer grips the jar",
+    "The jar shrinks when it is heated"
+   ],
+   "c": 1
+  },
+  {
+   "t": "fig",
+   "id": "foto-bila44",
+   "foto": "img/t44-bila.webp",
+   "alt": "Two identical devices: on the left the cold ball passes through the ring, on the right the heated ball stays on the ring",
+   "cap": "The ball and the ring (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 34.5,
+     "y": 63.5,
+     "t": "The cold ball",
+     "d": "It passes easily through the ring because it is slightly smaller.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 72.9,
+     "y": 41.0,
+     "t": "The heated ball",
+     "d": "It was held in the flame of a spirit lamp. It has become bigger and no longer fits.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 65.5,
+     "y": 59.5,
+     "t": "The ring",
+     "d": "It has stayed cold, so it is the same size as at the beginning.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "exp",
+   "titlu": "The ball that no longer fits",
+   "h": "<p>The teacher passes the metal ball through the ring and then heats it over a spirit lamp. The ball no longer passes! After it cools, it passes again.</p><p>What has changed? Not the number of molecules. The molecules move faster and <b>move apart</b> slightly.</p>"
+  },
+  {
+   "t": "def",
+   "titlu": "Expansion and contraction",
+   "h": "<p><b>Thermal expansion</b> is the increase in the size of a body when it is heated.</p><p><b>Thermal contraction</b> is the decrease in the size of a body when it is cooled.</p><p>Expansion depends on three things: by how many degrees the <b>temperature</b> changes, what <b>substance</b> the body is made of and what <b>state of matter</b> it is in.</p>"
+  },
+  {
+   "t": "p",
+   "h": "<b>Solids.</b> All the dimensions of a solid body increase: its length, width and height. The change is small, but on a long bridge it adds up. Different metals expand by different amounts. We can see this with a <b>dial pyrometer</b>: the heated bars push the pointers."
+  },
+  {
+   "t": "sim",
+   "nume": "pirometru6"
+  },
+  {
+   "t": "fig",
+   "id": "foto-rosturi44",
+   "foto": "img/t44-rosturi.webp",
+   "alt": "Two rows of steel teeth that fit into each other, set across the road on a bridge",
+   "cap": "The expansion joint of a bridge (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 24.6,
+     "y": 55.6,
+     "t": "The steel teeth",
+     "d": "They move closer in summer and apart in winter. Cars pass over smoothly.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 32.0,
+     "y": 84.7,
+     "t": "The gaps",
+     "d": "They leave the bridge room to get longer. Without them it would bend and crack.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 84.1,
+     "y": 39.7,
+     "t": "The end of the bridge",
+     "d": "On many metal bridges one end rests on rollers so that it can slide.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "fig",
+   "id": "foto-fire44",
+   "foto": "img/t44-fire.webp",
+   "alt": "Two pylons over a sunflower field; the lines sag, and a dashed line shows how they are in winter",
+   "cap": "Power lines in summer and in winter (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 41.7,
+     "y": 54.0,
+     "t": "In summer",
+     "d": "The wires heat up, get longer and hang lower.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 41.7,
+     "y": 31.1,
+     "t": "In winter",
+     "d": "They cool, get shorter and tighten. If they were fixed tight in summer, they would snap in winter.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 24.0,
+     "y": 58.2,
+     "t": "The pylon",
+     "d": "Never climb pylons and never go near fallen wires!",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "h": "<b>Liquids</b> increase in volume, and their shape is that of the vessel. Different liquids expand by different amounts, usually more than glass. That is why the liquid in a <b>thermometer</b> rises when it is heated."
+  },
+  {
+   "t": "sim",
+   "nume": "balon6"
+  },
+  {
+   "t": "exp",
+   "titlu": "Gases expand the most",
+   "h": "<p>A glass flask is closed with a stopper that has a bent tube through it. In the tube there is a drop of coloured water. Hold the flask in your palms: the drop runs towards the end of the tube!</p><p>Your hands heated the air, and the air expanded and pushed the drop. Experiments have shown that <b>different gases expand equally</b>.</p>"
+  },
+  {
+   "t": "stop",
+   "q": "Why are there gaps between the concrete slabs of a road?",
+   "opt": [
+    "to save concrete",
+    "so that they have room to expand in summer",
+    "so that water can drain away"
+   ],
+   "c": 1,
+   "ex": "The gaps are filled with bitumen, which is soft and can be squeezed.",
+   "indiciu": "Think of the teeth on the bridge."
+  },
+  {
+   "t": "def",
+   "titlu": "The thermal anomaly of water",
+   "h": "<p>When cooled from 10 °C to <b>4 °C</b>, water contracts like any other body. Between 4 °C and 0 °C it does the opposite: <b>when cooled, it expands</b>.</p><p>That is why at 4 °C water takes up the least room, that is, it has <b>the greatest density</b>, and it sinks to the bottom.</p>"
+  },
+  {
+   "t": "sim",
+   "nume": "anomalie6"
+  },
+  {
+   "t": "fig",
+   "id": "foto-lac44",
+   "foto": "img/t44-lac.webp",
+   "alt": "A section through a frozen lake: snow, ice, then water with fish; the temperature rises from 0 to 4 degrees towards the bottom",
+   "cap": "A lake in winter (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 74.4,
+     "y": 49.2,
+     "t": "The ice",
+     "d": "It is lighter than water, so it floats. It shelters the water from the frost like a blanket.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 32.0,
+     "y": 68.8,
+     "t": "The water under the ice",
+     "d": "It is at almost 0 °C. It is less dense than the water at the bottom and stays at the top.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 58.0,
+     "y": 83.3,
+     "t": "The fish",
+     "d": "They stay at the bottom, where the water is at about 4 °C even in the hardest frost.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 59.5,
+     "y": 25.1,
+     "t": "Your safety",
+     "d": "The ice looks thick but it can crack. Do not walk on frozen lakes!",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "stiai",
+   "titlu": "the hidden part of an iceberg",
+   "h": "<p>Ice is only slightly lighter than water. That is why almost nine tenths of an iceberg is under water and we see only the tip.</p>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-sticla44",
+   "foto": "img/t44-sticla.webp",
+   "alt": "A cracked bottle full of ice, which is coming out through the neck, on a freezer shelf",
+   "cap": "A bottle of water forgotten in the freezer (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 50.0,
+     "y": 11.2,
+     "t": "The ice comes out of the neck",
+     "d": "When it freezes, water takes up almost 10 % more room.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 45.4,
+     "y": 58.2,
+     "t": "The cracked glass",
+     "d": "The ice pushed the walls until they gave way. Water pipes crack in winter in the same way.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 64.0,
+     "y": 88.6,
+     "t": "The shards",
+     "d": "Do not pick them up with your hands. Call an adult.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "stiai",
+   "titlu": "water that splits rocks",
+   "h": "<p>Water gets into cracks in rocks and in asphalt. In winter it freezes, expands and widens the crack. After many frosty nights the rock splits, and potholes appear in the road.</p>"
+  },
+  {
+   "t": "sig",
+   "titlu": "when bodies expand",
+   "h": "<p>Do not put full bottles or fizzy drinks in the freezer: they may crack. Do not leave spray cans in the sun or near a fire: the gas in them expands and the can explodes. Do not pour boiling water into a cold jar.</p>"
+  },
+  {
+   "t": "p",
+   "h": "<b>From everyday life: where we meet expansion</b> <table class=\"tab\"><tr><th>Where</th><th>What we do and why</th></tr><tr><td>at the dentist's</td><td>we do not eat ice cream right after hot tea: the enamel expands and contracts suddenly and may crack</td></tr><tr><td>on the railway</td><td>gaps are left between the rails, or they are fixed very firmly, so that they do not buckle in summer</td></tr><tr><td>on hot-water pipes</td><td>loops are made, which bend a little when the pipe gets longer</td></tr><tr><td>in the kitchen</td><td>we do not pour boiling water into a cold thick glass: the inside expands first and the glass cracks</td></tr><tr><td>at the window</td><td>the pane is not fixed too tightly in a metal frame: in winter the frame contracts and would crack it</td></tr></table>"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Solved problem: by how much does the bridge get longer?",
+   "enunt": "A steel rod 1&nbsp;m long gets 1.2&nbsp;mm longer when heated by 100&nbsp;°C. By how much does a 50&nbsp;m steel bridge get longer if it warms up by 50&nbsp;°C from winter to summer?",
+   "seDa": [
+    "1&nbsp;m, 100&nbsp;°C → 1.2&nbsp;mm",
+    "<i>l</i> = 50&nbsp;m",
+    "heating by 50&nbsp;°C"
+   ],
+   "si": [
+    "1.2&nbsp;mm = 0.0012&nbsp;m"
+   ],
+   "pasi": [
+    "50&nbsp;°C is half of 100&nbsp;°C, so 1&nbsp;m gets longer by 0.0012&nbsp;m : 2 = 0.0006&nbsp;m.",
+    "The bridge has 50 metres: 50 · 0.0006&nbsp;m = 0.03&nbsp;m = 3&nbsp;cm"
+   ],
+   "r": "by 3 cm; that is why it needs joints"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Solved problem: the bottle in the freezer",
+   "enunt": "When water freezes its volume increases by about 9&nbsp;%. How much water at most can you put in a 1&nbsp;L bottle so that it does not crack in the freezer?",
+   "seDa": [
+    "<i>V</i> = 1&nbsp;L = 1000&nbsp;mL",
+    "increase: 9&nbsp;%"
+   ],
+   "si": [
+    "<i>V</i> = 0.001&nbsp;m³"
+   ],
+   "pasi": [
+    "Let us check 900&nbsp;mL: 9&nbsp;% of 900 is 900 · 9 : 100 = 81&nbsp;mL.",
+    "The ice takes up 900 + 81 = 981&nbsp;mL. It fits!",
+    "With 950&nbsp;mL: 950 · 9 : 100 = 85.5&nbsp;mL, that is 1035.5&nbsp;mL. It does not fit."
+   ],
+   "r": "about 900 mL; always leave some empty room"
+  },
+  {
+   "t": "acasa",
+   "titlu": "the jumping coin",
+   "h": "<p class='nev'><b>You need:</b> an empty glass bottle, a coin, a little water.</p><ol><li>Keep the empty bottle in the fridge for 10 minutes.</li><li>Wet the mouth of the bottle and put the coin on it.</li><li>Hold the bottle in your warm palms and wait a minute.</li></ol><p>The coin hops! Explain it using the words “air”, “heats up” and “expands”.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "the tower that grows in summer",
+   "h": "<p>The Eiffel Tower is made of iron and is over 300 metres tall. If it warms up by 40 °C, it gets about 14 cm taller, as long as a pencil! You can check it yourself in problem 5.</p>"
+  },
+  {
+   "t": "dezl",
+   "id": "4-4",
+   "opt": [
+    "The warm water greases the lid like oil",
+    "The heated lid gets bigger and no longer grips the jar",
+    "The jar shrinks when it is heated"
+   ],
+   "c": 1,
+   "h": "The metal lid heats up and <b>expands</b>. Glass expands much less and heats up more slowly. The lid becomes slightly wider and comes off easily. Use warm water, not boiling water, so that the jar does not crack."
+  },
+  {
+   "t": "ret",
+   "titlu": "Remember",
+   "h": "<p>Bodies <b>expand</b> when heated and <b>contract</b> when cooled.</p><p>Solids and liquids made of different substances expand by different amounts, while gases expand equally.</p><p><b>Water</b> is an exception: between 4 °C and 0 °C it expands when cooled. At <b>4 °C</b> it has the greatest density.</p>"
+  },
+  {
+   "t": "marimi",
+   "lista": [
+    "l",
+    "V",
+    "tC",
+    "T"
+   ]
+  },
+  {
+   "t": "concepte",
+   "lista": [
+    "thermal expansion",
+    "thermal contraction",
+    "dial pyrometer",
+    "the greatest density"
+   ]
+  },
+  {
+   "t": "insg",
+   "id": "4-4",
+   "nume": "Bridge engineer"
+  }
+ ],
+ "intrebari": [
+  {
+   "id": "q1",
+   "tip": "comp",
+   "text": "The increase in the size of a body when heated is called thermal ___ .",
+   "ex": "The opposite phenomenon, on cooling, is contraction.",
+   "c": [
+    "expansion"
+   ]
+  },
+  {
+   "id": "q2",
+   "tip": "unic",
+   "text": "The heated ball no longer passes through the ring. What do you do to make it pass again?",
+   "opt": [
+    "heat it even more",
+    "let it cool",
+    "cool the ring"
+   ],
+   "c": 1,
+   "ex": "When it cools the ball contracts and returns to its original size."
+  },
+  {
+   "id": "q3",
+   "tip": "pot",
+   "text": "Match the situation with the explanation.",
+   "st": [
+    "power lines hang lower in summer",
+    "a bottle of water cracks in the freezer",
+    "the liquid in a thermometer falls"
+   ],
+   "dr": [
+    "water expands when it freezes",
+    "the liquid contracts when cooled",
+    "metal expands when heated"
+   ],
+   "c": [
+    2,
+    0,
+    1
+   ],
+   "ex": "The first and third cases are ordinary; the second is due to the strangeness of water."
+  },
+  {
+   "id": "q4",
+   "tip": "unic",
+   "text": "Which 1 m bar gets longest when heated by the same amount?",
+   "opt": [
+    "the aluminium one",
+    "the copper one",
+    "the steel one"
+   ],
+   "c": 0,
+   "ex": "For 100 °C: aluminium 2.4 mm, copper 1.7 mm, steel 1.2 mm."
+  },
+  {
+   "id": "q5",
+   "tip": "af",
+   "text": "Different gases expand equally.",
+   "c": true,
+   "ex": "True. Experiments have shown this."
+  },
+  {
+   "id": "q6",
+   "tip": "unic",
+   "text": "At what temperature is water densest?",
+   "opt": [
+    "0 °C",
+    "4 °C",
+    "20 °C",
+    "100 °C"
+   ],
+   "c": 1,
+   "ex": "At 4 °C one kilogram of water takes up the smallest volume."
+  },
+  {
+   "id": "q7",
+   "tip": "unic",
+   "text": "Why does a lake not freeze from the bottom up?",
+   "opt": [
+    "because water at 4 °C is the densest and stays at the bottom",
+    "because the fish heat the water",
+    "because the sun shines at the bottom"
+   ],
+   "c": 0,
+   "ex": "Water colder than 4 °C is lighter, rises and freezes at the surface."
+  },
+  {
+   "id": "q8",
+   "tip": "mult",
+   "text": "What does the expansion of a body depend on?",
+   "opt": [
+    "on the change in temperature",
+    "on the substance",
+    "on the colour of the body",
+    "on the state of matter"
+   ],
+   "c": [
+    0,
+    1,
+    3
+   ],
+   "ex": "Colour does not change expansion."
+  },
+  {
+   "id": "q9",
+   "tip": "af",
+   "text": "When a body expands, new molecules appear in it.",
+   "c": false,
+   "ex": "False. The number of molecules stays the same; they only move slightly apart."
+  },
+  {
+   "id": "q10",
+   "tip": "unic",
+   "text": "In summer a pane was fixed tightly in a metal frame. In winter it cracked. Why?",
+   "opt": [
+    "the frame contracted more than the pane",
+    "the pane expanded in the cold",
+    "the frame expanded"
+   ],
+   "c": 0,
+   "ex": "Metal contracts more than glass and squeezed it too hard."
+  }
+ ],
+ "probleme": [
+  {
+   "id": "p1",
+   "nivel": 1,
+   "text": "A 1&nbsp;m aluminium bar gets 2.4&nbsp;mm longer when heated by 100&nbsp;°C. By how much does a 3&nbsp;m bar get longer when heated in the same way?",
+   "cer": [
+    {
+     "l": "Δl",
+     "u": "mm",
+     "v": 7.2
+    }
+   ],
+   "indiciu": "Each metre gets longer by the same amount.",
+   "rez": {
+    "seDa": [
+     "1&nbsp;m → 2.4&nbsp;mm; <i>l</i> = 3&nbsp;m"
+    ],
+    "si": [
+     "2.4&nbsp;mm = 0.0024&nbsp;m"
+    ],
+    "pasi": [
+     "3 · 0.0024&nbsp;m = 0.0072&nbsp;m = 7.2&nbsp;mm"
+    ],
+    "r": "7.2 mm"
+   }
+  },
+  {
+   "id": "p2",
+   "nivel": 1,
+   "text": "Rods 1&nbsp;m long were heated by 100&nbsp;°C: the zinc one got 3.0&nbsp;mm longer and the steel one 1.2&nbsp;mm. How many times more did the zinc expand?",
+   "cer": [
+    {
+     "l": "k",
+     "u": "",
+     "v": 2.5
+    }
+   ],
+   "indiciu": "Divide the elongations.",
+   "rez": {
+    "seDa": [
+     "3.0&nbsp;mm; 1.2&nbsp;mm"
+    ],
+    "si": [
+     "0.003&nbsp;m; 0.0012&nbsp;m"
+    ],
+    "pasi": [
+     "3.0 : 1.2 = 2.5"
+    ],
+    "r": "2.5 times"
+   }
+  },
+  {
+   "id": "p3",
+   "nivel": 2,
+   "text": "A 25&nbsp;m steel rail warms up by 40&nbsp;°C in summer. One metre of steel gets 1.2&nbsp;mm longer per 100&nbsp;°C. What gap must be left between the rails?",
+   "cer": [
+    {
+     "l": "Δl",
+     "u": "mm",
+     "v": 12
+    }
+   ],
+   "indiciu": "First find by how much one metre gets longer for 1 °C.",
+   "rez": {
+    "seDa": [
+     "<i>l</i> = 25&nbsp;m; heating by 40&nbsp;°C",
+     "1&nbsp;m, 100&nbsp;°C → 1.2&nbsp;mm"
+    ],
+    "si": [
+     "1.2&nbsp;mm = 0.0012&nbsp;m"
+    ],
+    "pasi": [
+     "For 1&nbsp;°C: 0.0012 : 100 = 0.000&nbsp;012&nbsp;m",
+     "One metre, for 40&nbsp;°C: 40 · 0.000&nbsp;012 = 0.000&nbsp;48&nbsp;m",
+     "The whole rail: 25 · 0.000&nbsp;48 = 0.012&nbsp;m = 12&nbsp;mm"
+    ],
+    "r": "12 mm"
+   }
+  },
+  {
+   "id": "p4",
+   "nivel": 2,
+   "text": "You put a bottle with 500&nbsp;mL of water in the freezer. On freezing the volume increases by 9&nbsp;%. What is the volume of the ice?",
+   "cer": [
+    {
+     "l": "V",
+     "u": "mL",
+     "v": 545,
+     "tol": 0.005
+    }
+   ],
+   "indiciu": "Work out 9 % of 500, then add.",
+   "rez": {
+    "seDa": [
+     "<i>V</i><sub>1</sub> = 500&nbsp;mL; 9&nbsp;%"
+    ],
+    "si": [
+     "<i>V</i><sub>1</sub> = 0.0005&nbsp;m³"
+    ],
+    "pasi": [
+     "500 · 9 : 100 = 45&nbsp;mL",
+     "500 + 45 = 545&nbsp;mL"
+    ],
+    "r": "545 mL"
+   }
+  },
+  {
+   "id": "p5",
+   "nivel": 3,
+   "text": "The Eiffel Tower is about 300&nbsp;m tall and made of iron. One metre of iron gets 1.2&nbsp;mm longer when heated by 100&nbsp;°C. By how many centimetres is it taller on a summer day 40&nbsp;°C warmer than a winter day?",
+   "cer": [
+    {
+     "l": "Δl",
+     "u": "cm",
+     "v": 14.4,
+     "tol": 0.03
+    }
+   ],
+   "indiciu": "Work as in the problem with the rail.",
+   "rez": {
+    "seDa": [
+     "<i>l</i> = 300&nbsp;m; heating by 40&nbsp;°C"
+    ],
+    "si": [
+     "1.2&nbsp;mm = 0.0012&nbsp;m"
+    ],
+    "pasi": [
+     "One metre, for 40&nbsp;°C: 0.0012 · 40 : 100 = 0.000&nbsp;48&nbsp;m",
+     "The tower: 300 · 0.000&nbsp;48 = 0.144&nbsp;m = 14.4&nbsp;cm"
+    ],
+    "r": "about 14 cm"
    }
   }
  ]

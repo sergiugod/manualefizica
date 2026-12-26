@@ -108,7 +108,7 @@ const primaTema = () => (toateTemele()[0] || { id: "" });
    Tema fără fotografie păstrează schița animată. f = formula de pe cartonaș */
 const ILU = {
   "4-1": { s: "img/u-4-1.webp" },
-  "4-2": { s: "img/u-4-2.webp" }
+  "4-2": { s: "img/u-4-2.webp" }, "4-3": { s: "img/u-4-3.webp" }, "4-4": { s: "img/u-4-4.webp" }
 };
 const HERO = "img/hero-cl6.webp";          // fotografia de pe prima pagină
 const ILU_REZ = {}, ILU_EV = "";
@@ -255,7 +255,7 @@ function paginaAcasa() {
       <span class="pill"><i></i>Manual interactiv · clasa a VI-a</span>
       <h1>Fizica <span class="gtext">clasei a VI-a</span></h1>
       <p class="lead">Aici începe prima ta întâlnire cu fizica. Alegi o ipoteză, faci experimente, dezlegi misterul fiecărei teme și câștigi insigne de tânăr cercetător.</p>
-      <span class="valabil">Valabil în anul de studii 2026–2027, după manualul din 2023</span>
+      <div class="valabil"><svg viewBox="0 0 24 24" fill="none" stroke="#2a1c00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M8.5 15.5l2.5 2.5 4.5-4.5"/></svg><span>Valabil în anul de studii 2026–2027, după manualul din 2023</span></div>
       <div class="uline"></div>
       <div class="elev">
         <input id="nume" placeholder="Numele și prenumele" value="${esc(P.nume)}" aria-label="Numele și prenumele">

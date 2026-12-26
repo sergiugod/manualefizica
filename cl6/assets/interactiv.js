@@ -329,6 +329,13 @@ F["foto-div42"] = () => { let h = ""; const R = document.documentElement.lang ==
     for (let i = -3; i <= 12; i++) { const Y = 560 - 34 * i, M = i === 0 || i === 10; h += `<line x1="${c + 68}" y1="${Y}" x2="${c + (M ? 108 : 92)}" y2="${Y}" stroke="${M ? "#ffd166" : "#eaf1ff"}" stroke-width="${M ? 6 : 4}"/>`; }
     h += n(c + 116, 574, a) + n(c + 116, 234, b) + `<line x1="${c - 104}" y1="${y}" x2="${c - 14}" y2="${y}" stroke="#7ef0b0" stroke-width="5"/>` + et(c + 48, 90, t) + et(c + 48, 742, v); });
   return peste("fd42", h); };
+/* ===== Temele 4.3 și 4.4 (clasa a VI-a) ===== */
+F["foto-montaj43"] = () => peste("fm43", "");
+F["foto-bila44"] = () => peste("fb44", `${et(290, 90, LB("rece: trece", "холодный: проходит", "cold: it passes"))}${et(1070, 90, LB("încălzită: nu trece", "нагретый: не проходит", "hot: does not pass"))}`);
+F["foto-rosturi44"] = () => peste("fo44", `${sgL(420, 470, 540, 420, "#ff9f43", 8)}${sgL(740, 330, 620, 380, "#ff9f43", 8)}`);
+F["foto-fire44"] = () => peste("ff44", `<path d="M388 160 Q 760 300 1108 332" fill="none" stroke="#5ad1ef" stroke-width="6" stroke-dasharray="16 11"/>${et(810, 250, LB("iarna", "зимой", "in winter"), "start")}${et(760, 440, LB("vara", "летом", "in summer"))}`);
+F["foto-lac44"] = () => peste("fl44", [[372, "0 °C"], [492, "1 °C"], [566, "2 °C"], [640, "3 °C"], [716, "4 °C"]].map(([y, t]) => et(150, y, t)).join("") + `${et(672, 372, LB("gheață", "лёд", "ice"))}`);
+F["foto-sticla44"] = () => peste("fs44", "");
 
 /* Întrebarea-mister: elevul alege o ipoteză; la sfârșitul temei, blocul „dezl” o compară cu explicația. */
 const MIS = (id) => (window.FIZ8 ? window.FIZ8.lab("mister-" + id) : {});

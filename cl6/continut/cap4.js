@@ -191,6 +191,11 @@ T["4-1"] = {
    "h": "<p>Dacă un măr ar crește cât Pământul, atomii din el ar ajunge cam cât un măr obișnuit. Atât de mici sunt!</p>"
   },
   {
+   "t": "stiai",
+   "titlu": "un pahar și toate oceanele",
+   "h": "<p>Într-un pahar cu apă sunt mai multe molecule decât pahare cu apă în toate oceanele lumii, de circa o mie de ori mai multe!</p>"
+  },
+  {
    "t": "stop",
    "q": "O picătură de apă se împarte în jumătate, apoi iar în jumătate și tot așa. Care este cea mai mică parte care mai este apă?",
    "opt": [
@@ -259,6 +264,16 @@ T["4-1"] = {
      ]
     }
    ]
+  },
+  {
+   "t": "stiai",
+   "titlu": "nasul câinelui",
+   "h": "<p>Câinele simte mirosul chiar dacă în aer sunt foarte puține molecule, mult mai puține decât îi trebuie nasului nostru. De aceea câinii salvatori găsesc oameni sub zăpadă.</p>"
+  },
+  {
+   "t": "sig",
+   "titlu": "mirosuri și substanțe necunoscute",
+   "h": "<p>Nu mirosi direct din sticluță: ține-o departe și adu mirosul spre nas cu mâna. Nu gusta și nu amesteca substanțe necunoscute sau soluții de curățat. Dacă simți în casă miros de gaz, nu aprinde nimic, ieși afară și cheamă un adult, care sună la 112.</p>"
   },
   {
    "t": "p",
@@ -1153,6 +1168,16 @@ T["4-2"] = {
    "h": "<p>Cea mai mare temperatură măsurată la noi este de <b>42,4 °C</b> (Fălești, 7 august 2012), iar cea mai mică este de <b>−35,5 °C</b> (Brătușeni, 20 ianuarie 1963).</p>"
   },
   {
+   "t": "stiai",
+   "titlu": "cel mai rece loc de pe Pământ",
+   "h": "<p>La stația Vostok din Antarctica, în iulie 1983, termometrul a arătat −89,2 °C. Și mai rece este pe unele planete, iar la suprafața Soarelui sunt circa 5500 °C.</p>"
+  },
+  {
+   "t": "sig",
+   "titlu": "pe caniculă și pe ger",
+   "h": "<p>Când afară sunt peste 30 °C, bea apă des, poartă șapcă și stai la umbră între orele 11 și 17. Pe ger, îmbracă mai multe haine subțiri, una peste alta, și acoperă-ți urechile și mâinile. Nu atinge metalul înghețat cu mâna udă sau cu limba: se lipește!</p>"
+  },
+  {
    "t": "ist",
    "titlu": "Anders Celsius și scara răsturnată",
    "img": "img/t42-celsius.webp",
@@ -1549,6 +1574,1059 @@ T["4-2"] = {
      "xu": "min",
      "yu": "°C"
     }
+   }
+  }
+ ]
+};
+T["4-3"] = {
+ "intro": "Astăzi ești cercetător: măsori temperatura apei care se răcește, completezi un tabel și construiești un grafic. Mai întâi exersezi în laboratorul virtual, apoi lucrezi cu apa adevărată.",
+ "invata": [
+  {
+   "t": "mister",
+   "id": "4-3",
+   "q": "Uiți pe masă o cană cu ceai fierbinte. În care 4 minute se răcește mai mult: în primele sau în ultimele?",
+   "opt": [
+    "În primele 4 minute",
+    "În ultimele 4 minute",
+    "La fel de mult"
+   ],
+   "c": 0
+  },
+  {
+   "t": "p",
+   "h": "<b>Scopul lucrării:</b> măsurăm temperatura apei în timp ce se răcește și construim graficul temperaturii în funcție de timp."
+  },
+  {
+   "t": "fig",
+   "id": "foto-montaj43",
+   "foto": "img/t43-montaj.webp",
+   "alt": "Un stativ cu clește ține un termometru într-un vas cu apă fierbinte; alături, un vas gol și un cronometru",
+   "cap": "Instalația pentru lucrare (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 35.3,
+     "y": 58.2,
+     "t": "Stativul cu clește",
+     "d": "Ține termometrul drept, ca să nu se răstoarne și să nu atingă vasul.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 17.2,
+     "t": "Termometrul de laborator",
+     "d": "Are scara până la 100 °C sau mai mult. Termometrul medical nu este bun aici: s-ar sparge.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 76.2,
+     "t": "Rezervorul",
+     "d": "Este în apă, la circa 1 cm de fundul vasului.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 69.2,
+     "y": 66.8,
+     "t": "Vasul gol",
+     "d": "În el aducem sau turnăm apa fierbinte. Apa o toarnă profesorul.",
+     "k": [
+      "p3"
+     ]
+    },
+    {
+     "x": 77.2,
+     "y": 82.3,
+     "t": "Cronometrul",
+     "d": "Pornește când citești prima temperatură. Acesta este momentul 0.",
+     "k": [
+      "p4"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "sig",
+   "titlu": "în laborator",
+   "h": "<ul><li>Apa fierbinte o aduce și o toarnă numai profesorul.</li><li>Nu amesteca cu termometrul: este din sticlă subțire.</li><li>Rezervorul termometrului nu trebuie să atingă fundul vasului.</li><li>Dacă te-ai opărit, ține mâna sub apă rece curgătoare și spune-i imediat profesorului.</li></ul>"
+  },
+  {
+   "t": "def",
+   "titlu": "Ce trebuie să știi",
+   "h": "<p><b>Temperatura</b> arată gradul de încălzire al corpului. O măsurăm cu termometrul, ținut în <b>contact termic</b> cu apa până la <b>echilibru termic</b>.</p><p>Înainte de măsurare află <b>valoarea diviziunii</b> termometrului tău.</p>"
+  },
+  {
+   "t": "sim",
+   "nume": "racire6"
+  },
+  {
+   "t": "exp",
+   "titlu": "Modul de lucru",
+   "h": "<ol><li>Fixează termometrul în clește, cu rezervorul la 1 cm de fundul vasului.</li><li>Profesorul toarnă apă fierbinte până la 1–2 cm deasupra rezervorului.</li><li>Așteaptă ca lichidul din termometru să nu mai urce. Citește temperatura și pornește cronometrul: este momentul 0.</li><li>Citește temperatura la fiecare 2 minute, timp de 20 de minute. Ține ochiul la nivelul lichidului.</li><li>Scrie valorile în tabel și construiește graficul.</li><li>Află cu câte grade s-a răcit apa în primele 4 minute și în ultimele 4 minute.</li></ol>"
+  },
+  {
+   "t": "sim",
+   "nume": "caiet6"
+  },
+  {
+   "t": "stop",
+   "q": "Când pornești cronometrul?",
+   "opt": [
+    "când profesorul pune apa la fiert",
+    "când lichidul din termometru s-a oprit și citești prima valoare",
+    "după ce apa s-a răcit"
+   ],
+   "c": 1,
+   "ex": "Atunci termometrul este în echilibru termic cu apa, iar valoarea este cea adevărată.",
+   "indiciu": "Recitește pasul 3."
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Model: cum prelucrăm datele",
+   "enunt": "O echipă a măsurat: la 0&nbsp;min 78&nbsp;°C, la 4&nbsp;min 62&nbsp;°C, la 16&nbsp;min 38&nbsp;°C, la 20&nbsp;min 34&nbsp;°C. Compară răcirea din primele și din ultimele 4 minute.",
+   "seDa": [
+    "78&nbsp;°C → 62&nbsp;°C",
+    "38&nbsp;°C → 34&nbsp;°C",
+    "de fiecare dată 4&nbsp;min"
+   ],
+   "si": [
+    "4&nbsp;min = 240&nbsp;s"
+   ],
+   "pasi": [
+    "Primele 4 minute: 78 − 62 = 16&nbsp;°C",
+    "Ultimele 4 minute: 38 − 34 = 4&nbsp;°C",
+    "16 : 4 = 4"
+   ],
+   "r": "la început apa s-a răcit de 4 ori mai repede"
+  },
+  {
+   "t": "def",
+   "titlu": "Concluzia",
+   "h": "<p>Apa cedează căldură aerului și <b>se răcește</b> până ajunge la temperatura clasei.</p><p>Cu cât diferența dintre temperatura apei și a aerului este mai mare, cu atât răcirea este <b>mai rapidă</b>. De aceea graficul coboară întâi abrupt, apoi tot mai lin.</p>"
+  },
+  {
+   "t": "p",
+   "h": "<b>Din viața de zi cu zi: cum grăbim sau încetinim răcirea</b> <table class=\"tab\"><tr><th>Ce facem</th><th>Ce se întâmplă</th></tr><tr><td>punem capac pe cratiță</td><td>aburul nu mai pleacă, deci supa rămâne caldă mai mult timp</td></tr><tr><td>suflăm peste supă</td><td>aerul cald de deasupra este înlocuit cu aer mai rece</td></tr><tr><td>turnăm ceaiul în farfurie</td><td>apa atinge mai mult aer și se răcește repede</td></tr><tr><td>ducem ceaiul la școală în termos</td><td>pereții dubli lasă căldura să iasă foarte încet</td></tr></table>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "Newton și ceaiul",
+   "h": "<p>Prin 1701, Isaac Newton a studiat și el cum se răcesc corpurile. A observat același lucru ca tine: corpurile mult mai calde decât aerul se răcesc cel mai repede.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "cine a inventat termosul?",
+   "h": "<p>Fizicianul scoțian James Dewar a făcut în 1892 un vas cu pereți dubli, din care a scos aerul dintre pereți. Îl folosea ca să păstreze lichide foarte reci. Astăzi, același vas ne ține ceaiul cald.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "de ce se face pisica ghem?",
+   "h": "<p>Când îi este frig, pisica se strânge ghem. Așa, o parte mai mică din corpul ei atinge aerul rece și se răcește mai încet. La fel fac și pinguinii, care stau lipiți unii de alții.</p>"
+  },
+  {
+   "t": "sig",
+   "titlu": "acasă, lângă aragaz",
+   "h": "<p>Întoarce mânerele cratițelor spre perete. Nu lăsa cana cu ceai fierbinte la marginea mesei, mai ales dacă ai un frate mai mic. O apă poate părea liniștită și totuși să aibă 90 °C.</p>"
+  },
+  {
+   "t": "acasa",
+   "titlu": "cana sau termosul?",
+   "h": "<p class='nev'><b>Ai nevoie de:</b> un adult, apă caldă, o cană, un termos, un termometru de bucătărie.</p><ol><li>Adultul toarnă aceeași apă caldă în cană și în termos.</li><li>Măsoară temperatura la început și după 30 de minute.</li><li>Cu câte grade s-a răcit apa în fiecare?</li></ol><p>Pune alături și o cană învelită într-un fular. Fularul încălzește apa sau doar o ajută să nu se răcească repede?</p>"
+  },
+  {
+   "t": "dezl",
+   "id": "4-3",
+   "opt": [
+    "În primele 4 minute",
+    "În ultimele 4 minute",
+    "La fel de mult"
+   ],
+   "c": 0,
+   "h": "La început ceaiul este mult mai cald decât aerul, deci cedează repede căldură. După un timp diferența se micșorează și răcirea devine tot mai lentă. La sfârșit ceaiul și aerul ajung la <b>echilibru termic</b>."
+  },
+  {
+   "t": "ret",
+   "titlu": "Reține",
+   "h": "<p>Un corp cald lăsat în aer <b>se răcește</b> până la temperatura aerului.</p><p>Răcirea este <b>rapidă la început</b> și tot mai lentă apoi.</p><p>Graficul temperaturii unui corp care se răcește <b>coboară</b>.</p>"
+  },
+  {
+   "t": "marimi",
+   "lista": [
+    "tC",
+    "T",
+    "t"
+   ]
+  },
+  {
+   "t": "concepte",
+   "lista": [
+    "temperatura",
+    "contact termic",
+    "echilibru termic",
+    "valoarea diviziunii",
+    "se răcește"
+   ]
+  },
+  {
+   "t": "insg",
+   "id": "4-3",
+   "nume": "Cercetător de laborator"
+  }
+ ],
+ "intrebari": [
+  {
+   "id": "q1",
+   "tip": "unic",
+   "text": "Unde trebuie să fie rezervorul termometrului?",
+   "opt": [
+    "lipit de fundul vasului",
+    "în apă, la circa 1 cm de fund",
+    "deasupra apei, în abur"
+   ],
+   "c": 1,
+   "ex": "Dacă atinge fundul, termometrul arată temperatura vasului și se poate sparge."
+  },
+  {
+   "id": "q2",
+   "tip": "pot",
+   "text": "Potrivește instrumentul cu ce faci cu el.",
+   "st": [
+    "termometrul",
+    "cronometrul",
+    "stativul"
+   ],
+   "dr": [
+    "măsoară timpul",
+    "ține termometrul drept",
+    "măsoară temperatura"
+   ],
+   "c": [
+    2,
+    0,
+    1
+   ],
+   "ex": "Fiecare instrument are rolul lui în lucrare."
+  },
+  {
+   "id": "q3",
+   "tip": "af",
+   "text": "Apa lăsată în clasă se răcește până la 0 °C.",
+   "c": false,
+   "ex": "Fals. Se răcește numai până la temperatura aerului din clasă."
+  },
+  {
+   "id": "q4",
+   "tip": "unic",
+   "text": "Cum arată graficul temperaturii apei care se răcește?",
+   "opt": [
+    "urcă tot timpul",
+    "este orizontal",
+    "coboară abrupt, apoi tot mai lin"
+   ],
+   "c": 2,
+   "ex": "Răcirea este rapidă la început și lentă la sfârșit."
+  },
+  {
+   "id": "q5",
+   "tip": "mult",
+   "text": "Ce ajută supa să rămână caldă mai mult timp?",
+   "opt": [
+    "capacul",
+    "un prosop gros în jurul cratiței",
+    "suflatul",
+    "turnarea în farfurii întinse"
+   ],
+   "c": [
+    0,
+    1
+   ],
+   "ex": "Suflatul și farfuria întinsă o răcesc mai repede."
+  },
+  {
+   "id": "q6",
+   "tip": "af",
+   "text": "Poți amesteca apa cu termometrul de sticlă.",
+   "c": false,
+   "ex": "Fals. Sticla subțire se sparge ușor."
+  },
+  {
+   "id": "q7",
+   "tip": "unic",
+   "text": "În clasă sunt 20 °C. Care apă se răcește cel mai repede?",
+   "opt": [
+    "cea de 30 °C",
+    "cea de 50 °C",
+    "cea de 90 °C"
+   ],
+   "c": 2,
+   "ex": "Diferența față de aer este cea mai mare: 90 − 20 = 70 °C."
+  }
+ ],
+ "probleme": [
+  {
+   "id": "p1",
+   "nivel": 1,
+   "text": "La începutul măsurării apa avea 76&nbsp;°C, iar la sfârșit 41&nbsp;°C. Cu câte grade s-a răcit?",
+   "cer": [
+    {
+     "l": "Δt",
+     "u": "°C",
+     "v": 35
+    }
+   ],
+   "indiciu": "Scade temperatura finală din cea inițială.",
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>1</sub> = 76&nbsp;°C; <i>t</i><sub>2</sub> = 41&nbsp;°C"
+    ],
+    "si": [
+     "diferența este aceeași în °C și în K"
+    ],
+    "pasi": [
+     "76 − 41 = 35&nbsp;°C"
+    ],
+    "r": "35 °C"
+   }
+  },
+  {
+   "id": "p2",
+   "nivel": 1,
+   "text": "Citești temperatura la fiecare 2 minute, de la minutul 0 până la minutul 20. Câte citiri faci?",
+   "cer": [
+    {
+     "l": "N",
+     "u": "",
+     "v": 11,
+     "tol": 0.001
+    }
+   ],
+   "indiciu": "Nu uita citirea de la minutul 0.",
+   "rez": {
+    "seDa": [
+     "20&nbsp;min; pasul 2&nbsp;min"
+    ],
+    "si": [
+     "20&nbsp;min = 1200&nbsp;s; 2&nbsp;min = 120&nbsp;s"
+    ],
+    "pasi": [
+     "20 : 2 = 10 intervale",
+     "10 + 1 = 11 citiri, cu cea de la minutul 0"
+    ],
+    "r": "11"
+   }
+  },
+  {
+   "id": "p3",
+   "nivel": 2,
+   "text": "În primele 4 minute apa s-a răcit de la 80&nbsp;°C la 64&nbsp;°C. Cu câte grade s-a răcit, în medie, într-un minut?",
+   "cer": [
+    {
+     "l": "Δt",
+     "u": "°C",
+     "v": 4
+    }
+   ],
+   "indiciu": "Împarte scăderea la numărul de minute.",
+   "rez": {
+    "seDa": [
+     "80&nbsp;°C → 64&nbsp;°C în 4&nbsp;min"
+    ],
+    "si": [
+     "lucrăm în °C și minute"
+    ],
+    "pasi": [
+     "(80 − 64) : 4 = 16 : 4 = 4&nbsp;°C"
+    ],
+    "r": "4 °C pe minut"
+   }
+  },
+  {
+   "id": "p4",
+   "nivel": 3,
+   "text": "Construiește graficul răcirii după datele din tabel. Află de câte ori s-a răcit apa mai mult în primele 5 minute decât în ultimele 5 minute.",
+   "cer": [
+    {
+     "l": "k",
+     "u": "",
+     "v": 4
+    }
+   ],
+   "indiciu": "Calculează cele două scăderi, apoi împarte-le.",
+   "rez": {
+    "seDa": [
+     "tabelul de valori"
+    ],
+    "si": [
+     "diferența este aceeași în °C și în K"
+    ],
+    "pasi": [
+     "Primele 5 min: 90 − 70 = 20&nbsp;°C",
+     "Ultimele 5 min: 45 − 40 = 5&nbsp;°C",
+     "20 : 5 = 4"
+    ],
+    "r": "de 4 ori"
+   },
+   "constr": {
+    "xh": "Timpul, min",
+    "yh": "Temperatura, °C",
+    "puncte": [
+     [
+      0,
+      90
+     ],
+     [
+      5,
+      70
+     ],
+     [
+      10,
+      55
+     ],
+     [
+      15,
+      45
+     ],
+     [
+      20,
+      40
+     ]
+    ],
+    "axe": {
+     "x0": 0,
+     "x1": 20,
+     "dx": 5,
+     "y0": 0,
+     "y1": 100,
+     "dy": 5,
+     "H": 420,
+     "xu": "min",
+     "yu": "°C"
+    }
+   }
+  }
+ ]
+};
+T["4-4"] = {
+ "intro": "Vara podurile se lungesc și firele electrice atârnă mai jos, iar o sticlă cu apă uitată în congelator crapă. Astăzi afli de ce se întâmplă toate acestea și cum îi salvează apa pe pești iarna.",
+ "invata": [
+  {
+   "t": "mister",
+   "id": "4-4",
+   "q": "Capacul de metal al unui borcan nu se mai desface. Bunica îl ține puțin sub apă caldă și gata! De ce?",
+   "opt": [
+    "Apa caldă unge capacul ca un ulei",
+    "Capacul încălzit se mărește și nu mai strânge borcanul",
+    "Borcanul se micșorează când se încălzește"
+   ],
+   "c": 1
+  },
+  {
+   "t": "fig",
+   "id": "foto-bila44",
+   "foto": "img/t44-bila.webp",
+   "alt": "Două dispozitive identice: în stânga bila rece trece prin inel, în dreapta bila încălzită rămâne pe inel",
+   "cap": "Bila și inelul (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 34.5,
+     "y": 63.5,
+     "t": "Bila rece",
+     "d": "Trece ușor prin inel, fiindcă este puțin mai mică decât el.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 72.9,
+     "y": 41.0,
+     "t": "Bila încălzită",
+     "d": "A fost ținută în flacăra spirtierei. S-a mărit și nu mai încape.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 65.5,
+     "y": 59.5,
+     "t": "Inelul",
+     "d": "A rămas rece, deci are aceeași mărime ca la început.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "exp",
+   "titlu": "Bila care nu mai încape",
+   "h": "<p>Profesorul trece bila de metal prin inel, apoi o încălzește la spirtieră. Bila nu mai trece! După ce se răcește, trece din nou.</p><p>Ce s-a schimbat? Nu numărul de molecule. Moleculele se mișcă mai repede și <b>se depărtează</b> puțin unele de altele.</p>"
+  },
+  {
+   "t": "def",
+   "titlu": "Dilatarea și contracția",
+   "h": "<p><b>Dilatarea termică</b> este mărirea dimensiunilor unui corp la încălzire.</p><p><b>Contracția termică</b> este micșorarea dimensiunilor unui corp la răcire.</p><p>Dilatarea depinde de trei lucruri: cu câte grade se schimbă <b>temperatura</b>, din ce <b>substanță</b> este corpul și în ce <b>stare de agregare</b> se află.</p>"
+  },
+  {
+   "t": "p",
+   "h": "<b>Solidele.</b> Un corp solid își mărește toate dimensiunile: lungimea, lățimea și înălțimea. Schimbarea este mică, dar la un pod lung se adună. Metale diferite se dilată diferit. Putem vedea asta cu <b>pirometrul cu cadran</b>: barele încălzite împing câte un ac."
+  },
+  {
+   "t": "sim",
+   "nume": "pirometru6"
+  },
+  {
+   "t": "fig",
+   "id": "foto-rosturi44",
+   "foto": "img/t44-rosturi.webp",
+   "alt": "Două rânduri de dinți de oțel care se îmbucă, montate de-a curmezișul drumului pe un pod",
+   "cap": "Rostul de dilatare al unui pod (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 24.6,
+     "y": 55.6,
+     "t": "Dinții de oțel",
+     "d": "Se apropie vara și se depărtează iarna. Mașinile trec fără hop.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 32.0,
+     "y": 84.7,
+     "t": "Spațiile libere",
+     "d": "Aici are loc podul să se lungească. Fără ele, s-ar îndoi și ar crăpa.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 84.1,
+     "y": 39.7,
+     "t": "Capătul podului",
+     "d": "La multe poduri metalice, un capăt stă pe role, ca să poată aluneca.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "fig",
+   "id": "foto-fire44",
+   "foto": "img/t44-fire.webp",
+   "alt": "Doi stâlpi de înaltă tensiune peste un câmp de floarea-soarelui; firele atârnă, iar o linie întreruptă arată cum sunt iarna",
+   "cap": "Firele electrice, vara și iarna (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 41.7,
+     "y": 54.0,
+     "t": "Vara",
+     "d": "Firele se încălzesc, se lungesc și atârnă mai jos.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 41.7,
+     "y": 31.1,
+     "t": "Iarna",
+     "d": "Se răcesc, se scurtează și se întind. Dacă ar fi montate întinse vara, iarna s-ar rupe.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 24.0,
+     "y": 58.2,
+     "t": "Stâlpul",
+     "d": "Niciodată nu te urca pe stâlpi și nu te apropia de fire căzute!",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "h": "<b>Lichidele</b> își măresc volumul, iar forma lor este cea a vasului. Lichide diferite se dilată diferit și, de obicei, mai mult decât sticla. De aceea lichidul din <b>termometru</b> urcă atunci când se încălzește."
+  },
+  {
+   "t": "sim",
+   "nume": "balon6"
+  },
+  {
+   "t": "exp",
+   "titlu": "Gazele se dilată cel mai mult",
+   "h": "<p>Un balon de sticlă este închis cu un dop prin care trece un tub îndoit. În tub este o picătură de apă colorată. Cuprinde balonul cu palmele: picătura fuge spre capătul tubului!</p><p>Mâinile au încălzit aerul, iar aerul s-a dilatat și a împins picătura. Experimentele au arătat că <b>gaze diferite se dilată la fel</b>.</p>"
+  },
+  {
+   "t": "stop",
+   "q": "De ce sunt spații între plăcile de beton ale unui drum?",
+   "opt": [
+    "ca să se economisească beton",
+    "ca să aibă loc să se dilate vara",
+    "ca să se scurgă apa"
+   ],
+   "c": 1,
+   "ex": "Spațiile se umplu cu bitum, care este moale și se lasă strâns.",
+   "indiciu": "Gândește-te la dinții podului."
+  },
+  {
+   "t": "def",
+   "titlu": "Anomalia termică a apei",
+   "h": "<p>Răcită de la 10 °C la <b>4 °C</b>, apa se contractă, ca orice corp. Între 4 °C și 0 °C face pe dos: <b>răcită, se dilată</b>.</p><p>De aceea la 4 °C apa ocupă cel mai puțin loc, adică are <b>densitatea cea mai mare</b>, și coboară la fund.</p>"
+  },
+  {
+   "t": "sim",
+   "nume": "anomalie6"
+  },
+  {
+   "t": "fig",
+   "id": "foto-lac44",
+   "foto": "img/t44-lac.webp",
+   "alt": "Secțiune printr-un lac înghețat: zăpadă, gheață, apoi apă cu pești; temperatura crește de la 0 la 4 grade spre fund",
+   "cap": "Un lac iarna (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 74.4,
+     "y": 49.2,
+     "t": "Gheața",
+     "d": "Este mai ușoară decât apa, deci plutește. Ține apa la adăpost de ger, ca o plapumă.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 32.0,
+     "y": 68.8,
+     "t": "Apa de sub gheață",
+     "d": "Are aproape 0 °C. Este mai puțin densă decât cea de la fund și rămâne sus.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 58.0,
+     "y": 83.3,
+     "t": "Peștii",
+     "d": "Stau la fund, unde apa are circa 4 °C chiar și în cel mai aspru ger.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 59.5,
+     "y": 25.1,
+     "t": "Siguranța ta",
+     "d": "Gheața pare groasă, dar poate crăpa. Nu merge pe lacuri înghețate!",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "stiai",
+   "titlu": "partea ascunsă a aisbergului",
+   "h": "<p>Gheața este doar puțin mai ușoară decât apa. De aceea aproape nouă zecimi dintr-un aisberg stau sub apă, iar noi vedem numai vârful.</p>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-sticla44",
+   "foto": "img/t44-sticla.webp",
+   "alt": "O sticlă crăpată, plină cu gheață care iese prin gât, pe un raft de congelator",
+   "cap": "O sticlă cu apă uitată în congelator (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 50.0,
+     "y": 11.2,
+     "t": "Gheața iese pe gât",
+     "d": "Când îngheață, apa ocupă cu aproape 10 % mai mult loc.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 45.4,
+     "y": 58.2,
+     "t": "Sticla crăpată",
+     "d": "Gheața a împins pereții până au cedat. La fel crapă iarna țevile cu apă.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 64.0,
+     "y": 88.6,
+     "t": "Cioburile",
+     "d": "Nu le aduna cu mâna. Cheamă un adult.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "stiai",
+   "titlu": "apa care sparge stânci",
+   "h": "<p>Apa intră în crăpăturile stâncilor și ale asfaltului. Iarna îngheață, se dilată și lărgește crăpătura. După multe nopți cu îngheț, stânca se rupe, iar pe drum apar gropi.</p>"
+  },
+  {
+   "t": "sig",
+   "titlu": "când corpurile se dilată",
+   "h": "<p>Nu pune în congelator sticle pline sau băuturi gazoase: pot crăpa. Nu lăsa tuburi de spray la soare sau lângă foc: gazul din ele se dilată și tubul explodează. Nu turna apă clocotită într-un borcan rece.</p>"
+  },
+  {
+   "t": "p",
+   "h": "<b>Din viața de zi cu zi: unde ne întâlnim cu dilatarea</b> <table class=\"tab\"><tr><th>Unde</th><th>Ce facem și de ce</th></tr><tr><td>la dentist</td><td>nu mâncăm înghețată imediat după ceai fierbinte: smalțul se dilată și se contractă brusc și poate crăpa</td></tr><tr><td>la calea ferată</td><td>între șine se lasă spații sau șinele se fixează foarte strâns, ca să nu se îndoaie vara</td></tr><tr><td>la conductele cu apă caldă</td><td>se fac bucle, care se strâng puțin când conducta se lungește</td></tr><tr><td>în bucătărie</td><td>nu turnăm apă clocotită într-un pahar rece și gros: partea dinăuntru se dilată prima și paharul crapă</td></tr><tr><td>la fereastră</td><td>geamul nu se strânge tare în rama de metal: iarna rama se contractă și l-ar crăpa</td></tr></table>"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Problemă rezolvată: cât se lungește podul?",
+   "enunt": "O tijă de oțel de 1&nbsp;m, încălzită cu 100&nbsp;°C, se lungește cu 1,2&nbsp;mm. Cu cât se lungește un pod de oțel de 50&nbsp;m, dacă din iarnă până în vară se încălzește cu 50&nbsp;°C?",
+   "seDa": [
+    "1&nbsp;m, 100&nbsp;°C → 1,2&nbsp;mm",
+    "<i>l</i> = 50&nbsp;m",
+    "încălzire cu 50&nbsp;°C"
+   ],
+   "si": [
+    "1,2&nbsp;mm = 0,0012&nbsp;m"
+   ],
+   "pasi": [
+    "50&nbsp;°C este jumătate din 100&nbsp;°C, deci 1&nbsp;m se lungește cu 0,0012&nbsp;m : 2 = 0,0006&nbsp;m.",
+    "Podul are 50 de metri: 50 · 0,0006&nbsp;m = 0,03&nbsp;m = 3&nbsp;cm"
+   ],
+   "r": "cu 3 cm; de aceea are nevoie de rosturi"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Problemă rezolvată: sticla din congelator",
+   "enunt": "Apa care îngheață își mărește volumul cu circa 9&nbsp;%. Câtă apă poți pune cel mult într-o sticlă de 1&nbsp;L ca să nu crape în congelator?",
+   "seDa": [
+    "<i>V</i> = 1&nbsp;L = 1000&nbsp;mL",
+    "creștere: 9&nbsp;%"
+   ],
+   "si": [
+    "<i>V</i> = 0,001&nbsp;m³"
+   ],
+   "pasi": [
+    "Verificăm cu 900&nbsp;mL: 9&nbsp;% din 900 înseamnă 900 · 9 : 100 = 81&nbsp;mL.",
+    "Gheața ocupă 900 + 81 = 981&nbsp;mL. Încape!",
+    "Cu 950&nbsp;mL: 950 · 9 : 100 = 85,5&nbsp;mL, deci 1035,5&nbsp;mL. Nu mai încape."
+   ],
+   "r": "cam 900 mL; lăsăm mereu loc gol"
+  },
+  {
+   "t": "acasa",
+   "titlu": "moneda care sare",
+   "h": "<p class='nev'><b>Ai nevoie de:</b> o sticlă goală de sticlă, o monedă, puțină apă.</p><ol><li>Ține sticla goală 10 minute în frigider.</li><li>Udă gura sticlei și așază moneda pe ea.</li><li>Cuprinde sticla cu palmele calde și așteaptă un minut.</li></ol><p>Moneda țopăie! Explică folosind cuvintele „aer”, „se încălzește” și „se dilată”.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "turnul care crește vara",
+   "h": "<p>Turnul Eiffel este din fier și are peste 300 de metri. Dacă se încălzește cu 40 °C, se înalță cu circa 14 cm, cât un creion! Poți verifica singur la problema 5.</p>"
+  },
+  {
+   "t": "dezl",
+   "id": "4-4",
+   "opt": [
+    "Apa caldă unge capacul ca un ulei",
+    "Capacul încălzit se mărește și nu mai strânge borcanul",
+    "Borcanul se micșorează când se încălzește"
+   ],
+   "c": 1,
+   "h": "Capacul de metal se încălzește și <b>se dilată</b>. Sticla se dilată mult mai puțin și se încălzește mai încet. Capacul devine puțin mai larg și se desface ușor. Folosește apă caldă, nu clocotită, ca să nu crape borcanul."
+  },
+  {
+   "t": "ret",
+   "titlu": "Reține",
+   "h": "<p>La încălzire corpurile <b>se dilată</b>, iar la răcire <b>se contractă</b>.</p><p>Solidele și lichidele din substanțe diferite se dilată diferit, iar gazele se dilată la fel.</p><p><b>Apa</b> este o excepție: între 4 °C și 0 °C se dilată când se răcește. La <b>4 °C</b> are cea mai mare densitate.</p>"
+  },
+  {
+   "t": "marimi",
+   "lista": [
+    "l",
+    "V",
+    "tC",
+    "T"
+   ]
+  },
+  {
+   "t": "concepte",
+   "lista": [
+    "dilatarea termică",
+    "contracția termică",
+    "pirometrul cu cadran",
+    "densitatea cea mai mare"
+   ]
+  },
+  {
+   "t": "insg",
+   "id": "4-4",
+   "nume": "Inginer de poduri"
+  }
+ ],
+ "intrebari": [
+  {
+   "id": "q1",
+   "tip": "comp",
+   "text": "Mărirea dimensiunilor unui corp la încălzire se numește ___ termică.",
+   "ex": "Fenomenul opus, la răcire, este contracția.",
+   "c": [
+    "dilatare",
+    "dilatarea"
+   ]
+  },
+  {
+   "id": "q2",
+   "tip": "unic",
+   "text": "Bila încălzită nu mai trece prin inel. Ce faci ca să treacă din nou?",
+   "opt": [
+    "o încălzești și mai tare",
+    "o lași să se răcească",
+    "răcești inelul"
+   ],
+   "c": 1,
+   "ex": "La răcire bila se contractă și revine la mărimea de la început."
+  },
+  {
+   "id": "q3",
+   "tip": "pot",
+   "text": "Potrivește situația cu explicația.",
+   "st": [
+    "firele atârnă mai jos vara",
+    "sticla cu apă crapă în congelator",
+    "lichidul din termometru coboară"
+   ],
+   "dr": [
+    "apa se dilată când îngheață",
+    "lichidul se contractă la răcire",
+    "metalul se dilată la încălzire"
+   ],
+   "c": [
+    2,
+    0,
+    1
+   ],
+   "ex": "Primul și al treilea caz sunt obișnuite, iar al doilea ține de ciudățenia apei."
+  },
+  {
+   "id": "q4",
+   "tip": "unic",
+   "text": "Care bară de 1 m se lungește cel mai mult la aceeași încălzire?",
+   "opt": [
+    "cea de aluminiu",
+    "cea de cupru",
+    "cea de oțel"
+   ],
+   "c": 0,
+   "ex": "La 100 °C: aluminiul 2,4 mm, cuprul 1,7 mm, oțelul 1,2 mm."
+  },
+  {
+   "id": "q5",
+   "tip": "af",
+   "text": "Gaze diferite se dilată la fel.",
+   "c": true,
+   "ex": "Adevărat. Așa au arătat experimentele."
+  },
+  {
+   "id": "q6",
+   "tip": "unic",
+   "text": "La ce temperatură are apa cea mai mare densitate?",
+   "opt": [
+    "0 °C",
+    "4 °C",
+    "20 °C",
+    "100 °C"
+   ],
+   "c": 1,
+   "ex": "La 4 °C un kilogram de apă ocupă cel mai mic volum."
+  },
+  {
+   "id": "q7",
+   "tip": "unic",
+   "text": "De ce nu îngheață lacul de la fund în sus?",
+   "opt": [
+    "pentru că apa de 4 °C este cea mai densă și stă la fund",
+    "pentru că peștii încălzesc apa",
+    "pentru că la fund este soare"
+   ],
+   "c": 0,
+   "ex": "Apa mai rece de 4 °C este mai ușoară, urcă și îngheață la suprafață."
+  },
+  {
+   "id": "q8",
+   "tip": "mult",
+   "text": "De ce depinde dilatarea unui corp?",
+   "opt": [
+    "de schimbarea temperaturii",
+    "de substanță",
+    "de culoarea corpului",
+    "de starea de agregare"
+   ],
+   "c": [
+    0,
+    1,
+    3
+   ],
+   "ex": "Culoarea nu schimbă dilatarea."
+  },
+  {
+   "id": "q9",
+   "tip": "af",
+   "text": "La dilatare apar molecule noi în corp.",
+   "c": false,
+   "ex": "Fals. Numărul de molecule rămâne același, dar ele se depărtează puțin."
+  },
+  {
+   "id": "q10",
+   "tip": "unic",
+   "text": "Vara, un geam a fost fixat strâns într-o ramă de metal. Iarna a crăpat. De ce?",
+   "opt": [
+    "rama s-a contractat mai mult decât geamul",
+    "geamul s-a dilatat de la frig",
+    "rama s-a dilatat"
+   ],
+   "c": 0,
+   "ex": "Metalul se contractă mai mult decât sticla și a strâns-o prea tare."
+  }
+ ],
+ "probleme": [
+  {
+   "id": "p1",
+   "nivel": 1,
+   "text": "O bară de aluminiu de 1&nbsp;m se lungește cu 2,4&nbsp;mm la încălzirea cu 100&nbsp;°C. Cu cât se lungește o bară de 3&nbsp;m, încălzită la fel?",
+   "cer": [
+    {
+     "l": "Δl",
+     "u": "mm",
+     "v": 7.2
+    }
+   ],
+   "indiciu": "Fiecare metru se lungește la fel.",
+   "rez": {
+    "seDa": [
+     "1&nbsp;m → 2,4&nbsp;mm; <i>l</i> = 3&nbsp;m"
+    ],
+    "si": [
+     "2,4&nbsp;mm = 0,0024&nbsp;m"
+    ],
+    "pasi": [
+     "3 · 0,0024&nbsp;m = 0,0072&nbsp;m = 7,2&nbsp;mm"
+    ],
+    "r": "7,2 mm"
+   }
+  },
+  {
+   "id": "p2",
+   "nivel": 1,
+   "text": "Două tije de 1&nbsp;m au fost încălzite cu 100&nbsp;°C: zincul s-a lungit cu 3,0&nbsp;mm, iar oțelul cu 1,2&nbsp;mm. De câte ori s-a lungit mai mult zincul?",
+   "cer": [
+    {
+     "l": "k",
+     "u": "",
+     "v": 2.5
+    }
+   ],
+   "indiciu": "Împarte alungirile.",
+   "rez": {
+    "seDa": [
+     "3,0&nbsp;mm; 1,2&nbsp;mm"
+    ],
+    "si": [
+     "0,003&nbsp;m; 0,0012&nbsp;m"
+    ],
+    "pasi": [
+     "3,0 : 1,2 = 2,5"
+    ],
+    "r": "de 2,5 ori"
+   }
+  },
+  {
+   "id": "p3",
+   "nivel": 2,
+   "text": "O șină de oțel de 25&nbsp;m se încălzește vara cu 40&nbsp;°C. Un metru de oțel se lungește cu 1,2&nbsp;mm la 100&nbsp;°C. Ce spațiu trebuie lăsat între șine?",
+   "cer": [
+    {
+     "l": "Δl",
+     "u": "mm",
+     "v": 12
+    }
+   ],
+   "indiciu": "Află întâi cu cât se lungește un metru la 1 °C.",
+   "rez": {
+    "seDa": [
+     "<i>l</i> = 25&nbsp;m; încălzire cu 40&nbsp;°C",
+     "1&nbsp;m, 100&nbsp;°C → 1,2&nbsp;mm"
+    ],
+    "si": [
+     "1,2&nbsp;mm = 0,0012&nbsp;m"
+    ],
+    "pasi": [
+     "La 1&nbsp;°C: 0,0012 : 100 = 0,000&nbsp;012&nbsp;m",
+     "Un metru, la 40&nbsp;°C: 40 · 0,000&nbsp;012 = 0,000&nbsp;48&nbsp;m",
+     "Toată șina: 25 · 0,000&nbsp;48 = 0,012&nbsp;m = 12&nbsp;mm"
+    ],
+    "r": "12 mm"
+   }
+  },
+  {
+   "id": "p4",
+   "nivel": 2,
+   "text": "Ai pus în congelator o sticlă cu 500&nbsp;mL de apă. La înghețare volumul crește cu 9&nbsp;%. Ce volum are gheața?",
+   "cer": [
+    {
+     "l": "V",
+     "u": "mL",
+     "v": 545,
+     "tol": 0.005
+    }
+   ],
+   "indiciu": "Calculează 9 % din 500, apoi adună.",
+   "rez": {
+    "seDa": [
+     "<i>V</i><sub>1</sub> = 500&nbsp;mL; 9&nbsp;%"
+    ],
+    "si": [
+     "<i>V</i><sub>1</sub> = 0,0005&nbsp;m³"
+    ],
+    "pasi": [
+     "500 · 9 : 100 = 45&nbsp;mL",
+     "500 + 45 = 545&nbsp;mL"
+    ],
+    "r": "545 mL"
+   }
+  },
+  {
+   "id": "p5",
+   "nivel": 3,
+   "text": "Turnul Eiffel are circa 300&nbsp;m și este din fier. Un metru de fier se lungește cu 1,2&nbsp;mm la încălzirea cu 100&nbsp;°C. Cu câți centimetri este mai înalt într-o zi de vară cu 40&nbsp;°C mai caldă decât una de iarnă?",
+   "cer": [
+    {
+     "l": "Δl",
+     "u": "cm",
+     "v": 14.4,
+     "tol": 0.03
+    }
+   ],
+   "indiciu": "Lucrează ca la problema cu șina.",
+   "rez": {
+    "seDa": [
+     "<i>l</i> = 300&nbsp;m; încălzire cu 40&nbsp;°C"
+    ],
+    "si": [
+     "1,2&nbsp;mm = 0,0012&nbsp;m"
+    ],
+    "pasi": [
+     "Un metru, la 40&nbsp;°C: 0,0012 · 40 : 100 = 0,000&nbsp;48&nbsp;m",
+     "Turnul: 300 · 0,000&nbsp;48 = 0,144&nbsp;m = 14,4&nbsp;cm"
+    ],
+    "r": "circa 14 cm"
    }
   }
  ]

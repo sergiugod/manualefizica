@@ -307,6 +307,23 @@ F["foto-zahar41"] = () => peste("fz41", `${sgL(424, 190, 520, 190, "#ffd166", 7)
 F["foto-plastilina41"] = () => peste("fp41", `${et(290, 600, LB("oxigen, O₂", "кислород, O₂", "oxygen, O₂"))}${et(672, 600, LB("hidrogen, H₂", "водород, H₂", "hydrogen, H₂"))}${et(1056, 600, LB("apă, H₂O", "вода, H₂O", "water, H₂O"))}`);
 F["foto-parfum41"] = () => { const P = [[640, 300, 9], [600, 262, 9], [566, 214, 9], [636, 210, 8], [530, 158, 8], [690, 248, 8], [470, 236, 8], [748, 176, 7], [430, 120, 7], [840, 250, 7], [360, 200, 7], [930, 130, 7], [1010, 240, 6], [300, 90, 6], [1130, 170, 6], [240, 250, 6]]; return peste("fr41", P.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r + 5}" fill="rgba(255,255,255,.35)"/><circle cx="${x}" cy="${y}" r="${r}" fill="#e23d8f" stroke="#fff" stroke-width="2"/>`).join("") + sgL(720, 330, 1000, 300, "#ffd166", 5) + sgL(580, 330, 330, 290, "#ffd166", 5)); };
 F["foto-ceai41"] = () => peste("fc41", `${et(450, 150, LB("apă rece", "холодная вода", "cold water"))}${et(894, 150, LB("apă fierbinte", "горячая вода", "hot water"))}`);
+/* ===== Tema 4.2 (clasa a VI-a) ===== */
+F["foto-vase42"] = () => peste("fv42", `${et(268, 290, LB("rece", "холодная", "cold"))}${et(672, 290, LB("la temperatura camerei", "комнатная", "at room temperature"))}${et(1076, 250, LB("caldă", "тёплая", "warm"))}`);
+F["foto-tipuri42"] = () => peste("ft42", `${et(208, 90, LB("de laborator", "лабораторный", "laboratory"))}${et(476, 90, LB("medical", "медицинский", "medical"))}${et(764, 90, LB("de bucătărie", "кухонный", "kitchen"))}${et(1090, 90, LB("cu infraroșu", "инфракрасный", "infrared"))}`);
+F["foto-lapte42"] = () => peste("fl42", `${sgL(526, 590, 420, 590, "#ff9f43", 9)}${sgL(818, 590, 924, 590, "#ff9f43", 9)}${et(672, 610, LB("căldură", "теплота", "heat"))}`);
+F["foto-repere42"] = () => peste("fr42", `${et(340, 190, "0 °C")}${et(800, 100, "100 °C")}`);
+F["foto-constr42"] = () => { let h = ""; const l = (x1, y1, x2, y2, w, c = "#eaf1ff", e = "") => `<line x1="${x1}" y1="${y1.toFixed(1)}" x2="${x2}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${w}" ${e}/>`, n = (x, y, t, m = 26) => `<text x="${x}" y="${y.toFixed(1)}" fill="#fff" style="font:700 ${m}px Inter,system-ui,sans-serif">${String(t).replace("-", "−")}</text>`;
+  for (let T = -10; T <= 110; T += 5) { const y = 607 - 4.25 * T; h += l(351, y, T % 10 ? 362 : 372, y, T % 10 ? 2 : 3); if (T % 20 === 0) h += n(380, y + 9, T); }
+  for (let T = 6; T <= 47; T++) { const y = 749.6 - 14.226 * T; h += l(1002, y, T % 10 === 0 ? 1034 : T % 5 === 0 ? 1026 : 1018, y, T % 5 ? 2.5 : 4); if (T % 10 === 0) h += n(1040, y + 11, T, 32); }
+  h += `<rect x="296" y="405" width="130" height="182" rx="12" fill="none" stroke="#ffd166" stroke-width="3"/>` + l(426, 408, 758, 84, 2, "rgba(255,209,102,.55)") + l(426, 585, 758, 672, 2, "rgba(255,209,102,.55)");
+  h += l(660, 422, 924, 422, 4, "#7ef0b0", 'stroke-dasharray="14 9"') + `<path d="M560 422 Q 608 372 656 422 Q 608 472 560 422 Z" fill="#fff" stroke="#0a1a3c" stroke-width="4"/><circle cx="614" cy="422" r="20" fill="#3b82c4"/><circle cx="618" cy="422" r="9" fill="#0a1a3c"/>`;
+  return peste("fk42", h + et(400, 108, "°C") + et(1210, 434, "23 °C") + l(1096, 422, 1130, 422, 4, "#7ef0b0")); };
+F["foto-grafic42"] = () => { const cr = "#1b2438", X = (t) => 290 + 78 * t, Y = (T) => 640 - 5.4 * T, tx = (x, y, t, a = "middle", m = 28) => `<text x="${x}" y="${y}" text-anchor="${a}" fill="${cr}" style="font:700 ${m}px Inter,system-ui,sans-serif">${t}</text>`, P = [[0, 20], [2, 30], [4, 55], [6, 68], [8, 79], [10, 90]]; let h = "";
+  for (let t = 0; t <= 10; t++) h += `<line x1="${X(t)}" y1="${Y(0)}" x2="${X(t)}" y2="${Y(100)}" stroke="#c9d6e8" stroke-width="1.5"/>`; for (let T = 0; T <= 100; T += 10) h += `<line x1="${X(0)}" y1="${Y(T)}" x2="${X(10)}" y2="${Y(T)}" stroke="#c9d6e8" stroke-width="1.5"/>`;
+  h += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(10) + 50}" y2="${Y(0)}" stroke="${cr}" stroke-width="4" marker-end="url(#fg42)"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(100) - 34}" stroke="${cr}" stroke-width="4" marker-end="url(#fg42)"/>`;
+  for (let t = 0; t <= 10; t += 2) h += tx(X(t), Y(0) + 34, t); for (let T = 20; T <= 100; T += 20) h += tx(X(0) - 14, Y(T) + 10, T, "end"); h += tx(X(10) + 60, Y(0) + 68, LB("Timpul, min", "Время, мин", "Time, min"), "end", 26) + tx(X(0) + 24, Y(100) - 24, LB("Temperatura, °C", "Температура, °C", "Temperature, °C"), "start", 26);
+  h += `<path d="M${X(2)} ${Y(0)} V${Y(30)} H${X(0)}" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="12 8"/><path d="M${P.map(([t, T]) => X(t) + " " + Y(T)).join(" L")}" fill="none" stroke="#e03131" stroke-width="6" stroke-linejoin="round"/>` + P.map(([t, T]) => `<circle cx="${X(t)}" cy="${Y(T)}" r="9" fill="#e03131" stroke="#fff" stroke-width="3"/>`).join("");
+  return peste("fg42", h).replace('fill="context-stroke"', `fill="${cr}"`); };
 
 /* Întrebarea-mister: elevul alege o ipoteză; la sfârșitul temei, blocul „dezl” o compară cu explicația. */
 const MIS = (id) => (window.FIZ8 ? window.FIZ8.lab("mister-" + id) : {});
@@ -350,7 +367,7 @@ const UM = {
   "J": { eq: "1 J = 1 N·m", tr: ["1 kJ = 1000 J", "1 MJ = 10⁶ J"] },
   "W": { eq: "1 W = 1 J/s", tr: ["1 kW = 1000 W", "1 MW = 10⁶ W"] },
   "Hz": { eq: "1 Hz = 1 s⁻¹", tr: ["1 kHz = 1000 Hz", "1 MHz = 10⁶ Hz"] },
-  "°C": { tr: ["0 °C ≈ 273 K", "20 °C ≈ 293 K"] },
+  "°C": { alt: 1, tr: ["0 °C ≈ 273 K", "20 °C ≈ 293 K"] },
   "°F": { alt: 1, tr: ["32 °F = 0 °C", "212 °F = 100 °C"] },
   "kWh": { alt: 1, eq: "1 kWh = 3,6·10⁶ J", tr: ["1 kWh = 1000 W · 3600 s"] },
   "J/(kg·°C)": { tr: ["1 kJ/(kg·°C) = 1000 J/(kg·°C)"] },

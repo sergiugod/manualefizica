@@ -74,7 +74,8 @@ function tragere(P, fn) {
 }
 /* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
 const FOTO = {
-  pahar6: "img/s-pahar6.webp", seringa6: "img/s-seringa6.webp", piston6: "img/s-piston6.webp"
+  pahar6: "img/s-pahar6.webp", seringa6: "img/s-seringa6.webp", piston6: "img/s-piston6.webp",
+  termo6: "img/s-termo6.webp", gheata6: "img/s-gheata6.webp", robinet6: "img/s-robinet6.webp", clasa6: "img/s-clasa6.webp", ceai6: "img/s-ceai6.webp", fierbe6: "img/s-fierbe6.webp", lapte6: "img/s-lapte6.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -227,6 +228,56 @@ S.seringa6 = (el) => {
     const V = V0 * (1 - com); scris6(x, "volumul", 70, 226, "#d6e2f7", "left", 14); cutieR(x, 70, 236, 400, 22, 11, "rgba(255,255,255,.13)"); cutieR(x, 70, 236, 400 * V / V0, 22, 11, apa ? "#3f9fe8" : "#7ee0f5"); scris6(x, fmt(V, 0) + " mL", 486, 254, "#fff", "left", 20);
     scris6(x, apa ? (f > .3 ? "Apa nu se lasă comprimată: moleculele sunt deja foarte aproape." : "Apasă pe piston.") : com > .04 ? "Aerul se comprimă: moleculele lui se apropie." : "Apasă pe piston.", 320, 300, "#ffd166", "center", 16);
     r.v.textContent = fmt(V, 0) + " mL"; r.d.textContent = TR(apa ? "spații foarte mici" : com > .25 ? "spații mai mici" : "spații mari"); r.c.textContent = TR(apa ? "nu se mișcă" : com > .04 ? "se mișcă" : "în repaus"); r.d.style.fontSize = r.c.style.fontSize = ".8em";
+  });
+};
+/* ---------- 4.2 Termometrul de sticlă: imaginea decupată are 116 × 1205 px; 0 °C este la 985,8 px de sus, un grad are 7,113 px ---------- */
+function termom6(x, cx, jos, h, T, taie) {          // cx: axa tubului; jos: marginea de jos; h: înălțimea; taie: sub această linie nu se vede
+  const k = h / 1205, X = cx - 58 * k, Y = jos - h, sy = Math.max(190, Math.min(1090, 985.8 - 7.113 * T)), g = Math.max(3.2, 11 * k), im = foto("termo6");
+  x.save(); if (taie) { x.beginPath(); x.rect(cx - 60, Y - 5, 120, taie - Y + 5); x.clip(); }
+  x.fillStyle = "#e0262b"; x.fillRect(cx - g / 2, Y + sy * k, g, (1112 - sy) * k); disc(x, cx, Y + 1147 * k, 46 * k, "#d01f25"); if (im) x.drawImage(im, X, Y, 116 * k, h); x.restore();
+  return (t) => Y + (985.8 - 7.113 * t) * k;
+}
+const CORP6 = [["gheata6", 0, 183, 231, 0], ["robinet6", 15, 190, 251, 0], ["clasa6", 21, 232, 250, 0], ["ceai6", 65, 172, 262, 172], ["fierbe6", 100, 190, 237, 0]];
+S.termo6 = (el) => {
+  const box = cutie(el, "Simulare: măsoară temperatura");
+  indemn(box, "Alege corpul. Privește cum lichidul din termometru urcă sau coboară și citește temperatura numai după ce se oprește.");
+  const P = panza(box, 640, 400, "Un termometru pus într-un corp la alegere; alături, același termometru mărit, cu scara de la minus 10 la 110 grade Celsius");
+  const r = afisaj(box, [["c", "Termometrul arată"], ["k", "În kelvini"], ["s", "Starea"]]);
+  const ctl = controale(box, `<label>Măsoară <select data-k="b"><option value="0">apa cu gheață</option><option value="1">apa de la robinet</option><option value="2" selected>aerul din clasă</option><option value="3">ceaiul fierbinte</option><option value="4">apa care fierbe</option></select></label>`), sel = ctl.querySelector("select");
+  let T = 2;
+  return bucla(P.c, (dt) => {
+    const x = P.x, C = CORP6[+sel.value], d = C[1] - T, gata = Math.abs(d) < .4; dt = Math.min(dt, .05); T += d * (1 - Math.exp(-dt * .9)); noapte6(x, 640, 400);
+    x.save(); x.beginPath(); if (x.roundRect) x.roundRect(16, 16, 380, 310, 14); else x.rect(16, 16, 380, 310); x.clip(); const im = foto(C[0]); if (im) x.drawImage(im, 16, 16, 380, 310); termom6(x, 16 + C[2], 16 + C[3], 226, T, C[4] ? 16 + C[4] : 0); x.restore();
+    const Y = termom6(x, 500, 352, 340, T); for (let t = -10; t <= 110; t += 2) { const m = t % 10 === 0; linie(x, 510, Y(t), m ? 523 : 516, Y(t), "#dfe8fb", m ? 1.8 : 1); if (t % 20 === 0) scris6(x, String(t).replace("-", "−"), 528, Y(t) + 5, "#fff", "left", 13); } scris6(x, "°C", 528, Y(110) - 14, "#ffd166", "left", 15);
+    linieF(x, 466, Y(T), 494, Y(T), "#ffd166", 2.5); scris6(x, fmt(T, 0) + " °C", 460, Y(T) + 7, "#ffd166", "right", 19);
+    scris6(x, gata ? "Lichidul s-a oprit: termometrul și corpul au aceeași temperatură." : d > 0 ? "Termometrul primește căldură, iar lichidul urcă. Mai așteaptă!" : "Termometrul cedează căldură, iar lichidul coboară. Mai așteaptă!", 320, 380, gata ? "#7ef0b0" : "#ffd166", "center", 15.5);
+    r.c.textContent = fmt(T, 0) + " °C"; r.k.textContent = fmt(T + 273.15, 0) + " K"; r.s.textContent = TR(gata ? "echilibru termic" : "încă se schimbă"); r.s.style.fontSize = ".8em";
+  });
+};
+
+/* ---------- 4.2 Laptele fierbinte în vasul cu apă rece: echilibrul termic ---------- */
+S.echilibru6 = (el) => {
+  const box = cutie(el, "Simulare: laptele se răcește în apă");
+  indemn(box, "Schimbă temperaturile și cantitatea de apă, apoi urmărește termometrele și graficul. Unde se întâlnesc cele două linii? Căldura cedată aerului nu este luată în calcul.");
+  const P = panza(box, 640, 372, "O cană de metal cu lapte fierbinte într-un vas cu apă rece, cu câte un termometru; alături, graficul celor două temperaturi");
+  const r = afisaj(box, [["l", "Laptele"], ["a", "Apa"], ["t", "Timpul"]]);
+  const ctl = controale(box, `${rng("l", "Laptele, °C", 40, 90, 5, 80)}${rng("a", "Apa, °C", 5, 40, 5, 10)}${rng("m", "Apă, de câte ori mai multă decât lapte", 1, 5, 1, 2)}<button class="btn primary" data-k="p">Repetă</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  let t = 0; ["l", "a", "m"].forEach((k) => g(k).addEventListener("input", () => { t = 0; })); g("p").onclick = () => { t = 0; };
+  const X0 = 418, X1 = 618, Y0 = 268, Y1 = 48, GX = (m) => X0 + (X1 - X0) * m / 20, GY = (T) => Y0 - (Y0 - Y1) * T / 100;
+  return bucla(P.c, (dt) => {
+    const x = P.x, L = +g("l").value, A = +g("a").value, m = +g("m").value, F = (L + m * A) / (1 + m), q = (z) => Math.exp(-z / 3.2), TL = (z) => F + (L - F) * q(z), TA = (z) => F + (A - F) * q(z);
+    t = Math.min(20, t + Math.min(dt, .05) * 2.2); ["l", "a", "m"].forEach((k) => { ctl.querySelector(`[data-v="${k}"]`).textContent = g(k).value; });
+    const a = TL(t), b = TA(t), d = a - b, gata = Math.abs(d) < 1; noapte6(x, 640, 372);
+    x.save(); x.beginPath(); if (x.roundRect) x.roundRect(14, 16, 340, 284, 14); else x.rect(14, 16, 340, 284); x.clip(); const im = foto("lapte6"); if (im) x.drawImage(im, 14, 16, 340, 284);
+    if (!gata) { const gr = 3 + Math.min(1, Math.abs(d) / 60) * 6, s = d > 0 ? 1 : -1, u = 6 * Math.sin(performance.now() / 260); [[118, -1], [252, 1]].forEach(([c, e]) => { const p = c + e * (s > 0 ? 2 : 40) + e * s * u * .5, z = p + e * s * 34; sageataF(x, p, 236, z, 236, "#ff9f43", gr); }); }
+    termom6(x, 14 + 168, 16 + 182, 176, a, 16 + 104); termom6(x, 14 + 274, 16 + 216, 176, b); x.restore();
+    scris6(x, "laptele", 74, 44, "#ffc48a", "center", 14); scris6(x, fmt(a, 0) + " °C", 74, 66, "#ffc48a", "center", 19); scris6(x, "apa", 74, 266, "#a5dcff", "center", 14); scris6(x, fmt(b, 0) + " °C", 74, 288, "#a5dcff", "center", 19);
+    // graficul
+    for (let T = 0; T <= 100; T += 20) { linie(x, X0, GY(T), X1, GY(T), "rgba(255,255,255,.16)", 1); scris6(x, "" + T, X0 - 7, GY(T) + 4, "#d6e2f7", "right", 12); } for (let z = 0; z <= 20; z += 5) { linie(x, GX(z), Y0, GX(z), Y1, "rgba(255,255,255,.16)", 1); scris6(x, "" + z, GX(z), Y0 + 17, "#d6e2f7", "center", 12); }
+    scris6(x, "temperatura, °C", X0 - 24, 32, "#fff", "left", 13); scris6(x, "timpul, min", X1, Y0 + 34, "#fff", "right", 13);
+    [[TL, "#ff9f43"], [TA, "#5ac8ff"]].forEach(([f, c]) => { x.strokeStyle = c; x.lineWidth = 3.5; x.lineJoin = "round"; x.beginPath(); for (let z = 0; z <= t + .001; z += .1) z ? x.lineTo(GX(z), GY(f(z))) : x.moveTo(GX(0), GY(f(0))); x.stroke(); disc(x, GX(t), GY(f(t)), 5, c); });
+    scris6(x, gata ? "Echilibru termic: temperatura este aceeași." : d > 0 ? "Căldura trece de la lapte la apă." : "Căldura trece de la apă la lapte.", 320, 346, gata ? "#7ef0b0" : "#ffd166", "center", 17);
+    r.l.textContent = fmt(a, 0) + " °C"; r.a.textContent = fmt(b, 0) + " °C"; r.t.textContent = fmt(t, 0) + " min";
   });
 };
 

@@ -21,6 +21,10 @@ T["4-1"] = {
   },
   {
    "t": "p",
+   "h": "Unele substanțe se găsesc în natură: apa, oxigenul, sarea, petrolul. Altele sunt produse de om: sticla, masele plastice, benzina. Multe lucruri din jur sunt <b>amestecuri de substanțe</b>: aerul, laptele, ceaiul cu zahăr."
+  },
+  {
+   "t": "p",
    "h": "Aceeași substanță poate fi solidă, lichidă sau gazoasă. Apa o cunoști în toate cele trei <b>stări de agregare</b>: gheață, apă și vapori."
   },
   {
@@ -67,6 +71,11 @@ T["4-1"] = {
      ]
     }
    ]
+  },
+  {
+   "t": "sig",
+   "titlu": "lângă apă, gheață și abur",
+   "h": "<p>Aburul frige la fel de tare ca apa clocotită: nu apropia mâna de gura ceainicului. Nu merge pe gheața lacurilor și a râurilor. Vara, intră în apă numai când este un adult cu tine.</p>"
   },
   {
    "t": "exp",
@@ -122,6 +131,10 @@ T["4-1"] = {
    "t": "def",
    "titlu": "Molecula și atomul",
    "h": "<p><b>Molecula</b> este cea mai mică particulă a unei substanțe, care îi păstrează proprietățile.</p><p>Moleculele sunt formate din particule și mai mici, numite <b>atomi</b>. În limba greacă „atomos” înseamnă „care nu se poate tăia”.</p>"
+  },
+  {
+   "t": "p",
+   "h": "Cine cunoaște structura substanței poate explica fenomenele din jur și le poate grăbi sau încetini. De aceea păstrăm laptele la frigider și spălăm rufele în apă caldă."
   },
   {
    "t": "fig",
@@ -298,7 +311,21 @@ T["4-1"] = {
   },
   {
    "t": "p",
+   "h": "<b>Cum schimbi starea termică a unui corp?</b> Pui în contact cu el un corp mai cald sau mai rece. O cratiță cu apă se încălzește pe flacăra aragazului. Aceeași cratiță se răcește dacă pui în ea bucăți de gheață sau dacă o așezi în frigider."
+  },
+  {
+   "t": "p",
    "h": "Corpul mai cald cedează căldură: el este <b>sursa de căldură</b>. Corpul mai rece o primește: el este <b>receptorul de căldură</b>. Căldura trece de la sine numai de la corpul cald la cel rece. Când strângi în mâini o cană cu ceai, cana este sursa, iar mâinile sunt receptorul."
+  },
+  {
+   "t": "def",
+   "titlu": "Procesul termic",
+   "h": "<p><b>Procesul termic</b> este fenomenul în care căldura trece de la un corp cald la unul rece.</p>"
+  },
+  {
+   "t": "exp",
+   "titlu": "Apa care urcă singură",
+   "h": "<p>Profesorul umple un balon de sticlă cu apă colorată și îl astupă cu un dop prin care trece un tub subțire. Încălzește balonul la spirtieră, iar apa urcă în tub.</p><p>Flacăra este sursa de căldură, iar apa este receptorul. Moleculele apei se mișcă mai repede și ocupă mai mult loc. În tema următoare vei afla ce instrument funcționează la fel.</p>"
   },
   {
    "t": "p",
@@ -348,7 +375,9 @@ T["4-1"] = {
   {
    "t": "ist",
    "titlu": "Democrit și ideea de atom",
-   "h": "Acum aproape 2500 de ani, filozoful grec Democrit s-a întrebat ce se întâmplă dacă tai un măr din ce în ce mai mărunt. A răspuns că la sfârșit rămân particule care nu se mai pot tăia și le-a numit atomi. Nu avea microscop, doar o idee bună. Savanții au dovedit că atomii există abia la începutul secolului al XX-lea."
+   "h": "Acum aproape 2500 de ani, filozoful grec Democrit s-a întrebat ce se întâmplă dacă tai un măr din ce în ce mai mărunt. A răspuns că la sfârșit rămân particule care nu se mai pot tăia și le-a numit atomi. Nu avea microscop, doar o idee bună. Savanții au dovedit că atomii există abia la începutul secolului al XX-lea.",
+   "img": "img/t41-democrit.webp",
+   "sursa": "Portret ilustrativ"
   },
   {
    "t": "dezl",
@@ -385,7 +414,9 @@ T["4-1"] = {
     "substanță compusă",
     "difuziunea",
     "starea termică",
-    "contact termic"
+    "contact termic",
+    "amestecuri de substanțe",
+    "procesul termic"
    ]
   },
   {
@@ -505,6 +536,34 @@ T["4-1"] = {
    "text": "Într-un corp rece moleculele stau pe loc.",
    "c": false,
    "ex": "Fals. Ele se mișcă mereu, doar că mai încet."
+  },
+  {
+   "id": "q10",
+   "tip": "mult",
+   "text": "Care dintre acestea sunt produse de om?",
+   "opt": [
+    "sticla",
+    "petrolul",
+    "masa plastică",
+    "sarea din mare"
+   ],
+   "c": [
+    0,
+    2
+   ],
+   "ex": "Petrolul și sarea se găsesc în natură."
+  },
+  {
+   "id": "q11",
+   "tip": "unic",
+   "text": "Cum poți răci o cratiță cu apă fierbinte?",
+   "opt": [
+    "o acoperi cu un prosop",
+    "o pui în contact cu un corp mai rece",
+    "o lași pe flacără"
+   ],
+   "c": 1,
+   "ex": "De exemplu, o așezi într-un vas cu apă rece. Prosopul o ține caldă mai mult timp."
   }
  ],
  "probleme": [
@@ -640,6 +699,782 @@ T["4-1"] = {
      "Așa au aflat savanții cât de mici sunt moleculele, fără să le vadă."
     ],
     "r": "0,000 002 mm"
+   }
+  }
+ ]
+};
+T["4-2"] = {
+ "intro": "„Azi e frig!” „Ba e cald!” Doi oameni pot simți diferit același aer. Ca să se înțeleagă, au nevoie de un număr. Astăzi înveți să-l măsori și să-l citești corect.",
+ "invata": [
+  {
+   "t": "mister",
+   "id": "4-2",
+   "q": "Dimineața atingi banca de lemn și apoi piciorul ei de metal. Metalul pare mult mai rece. Ce ar arăta un termometru?",
+   "opt": [
+    "Metalul are o temperatură mai mică",
+    "Lemnul are o temperatură mai mică",
+    "Lemnul și metalul au aceeași temperatură"
+   ],
+   "c": 2
+  },
+  {
+   "t": "p",
+   "h": "<b>Cald față de ce?</b> Apa din robinet pare caldă după ce ai făcut bulgări de zăpadă și rece după un duș fierbinte. Același corp poate fi cald față de un corp și rece față de altul."
+  },
+  {
+   "t": "fig",
+   "id": "foto-vase42",
+   "foto": "img/t42-vase.webp",
+   "alt": "Trei vase de sticlă: cu apă și gheață, cu apă la temperatura camerei și cu apă caldă",
+   "cap": "Trei vase cu apă pentru experimentul cu mâinile (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 19.9,
+     "y": 68.8,
+     "t": "Mâna stângă",
+     "d": "Ține-o aici cel mult 20 de secunde. Dacă te doare, scoate-o mai devreme.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 70.1,
+     "t": "Apoi amândouă",
+     "d": "Mâna stângă simte apa caldă, iar cea dreaptă o simte rece. Apa este aceeași!",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 80.1,
+     "y": 70.1,
+     "t": "Mâna dreaptă",
+     "d": "Apa trebuie să fie călduță, ca la baie, niciodată fierbinte. Un adult o verifică înainte.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "exp",
+   "titlu": "Mâinile se înșală",
+   "h": "<p>Pune o mână în apa rece și pe cealaltă în apa călduță. Numără până la 20, apoi mută-le pe amândouă în vasul din mijloc. Ce simte fiecare mână?</p><p><b>Concluzie:</b> senzațiile de cald și de rece ne ajută, dar nu sunt o măsurare. Ele diferă de la om la om și depind de ce am atins înainte.</p>"
+  },
+  {
+   "t": "def",
+   "titlu": "Temperatura",
+   "h": "<p><b>Temperatura</b> este mărimea fizică ce arată gradul de încălzire al unui corp. Se notează cu <i>t</i> și se măsoară cu <b>termometrul</b>.</p><p>Când un corp se încălzește, temperatura lui crește și moleculele se mișcă mai repede. Când se răcește, temperatura scade și moleculele se mișcă mai încet.</p>"
+  },
+  {
+   "t": "p",
+   "h": "Cuvântul <b>termometru</b> vine din limba greacă: „thermos” înseamnă cald, iar „metron” înseamnă măsură. Termometrele se folosesc în medicină, meteorologie, agricultură, industrie și în laboratoare. Pentru fiecare lucru există un termometru potrivit."
+  },
+  {
+   "t": "fig",
+   "id": "foto-tipuri42",
+   "foto": "img/t42-tipuri.webp",
+   "alt": "Patru termometre pe o masă: unul de sticlă, unul medical digital, unul de bucătărie cu ac și unul cu infraroșu",
+   "cap": "Tipuri de termometre (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 15.5,
+     "y": 62.2,
+     "t": "Termometrul de laborator",
+     "d": "Are în el un lichid colorat care urcă atunci când se încălzește.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 35.4,
+     "y": 62.2,
+     "t": "Termometrul medical digital",
+     "d": "Măsoară temperatura corpului și arată numărul pe ecran. Un semnal sonor anunță că măsurarea s-a terminat.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 56.8,
+     "y": 33.1,
+     "t": "Termometrul de bucătărie",
+     "d": "Vârful de metal intră în mâncare, iar acul arată temperatura pe scară.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 82.6,
+     "y": 52.9,
+     "t": "Termometrul cu infraroșu",
+     "d": "Măsoară fără să atingă corpul: primește radiația pe care o trimite orice corp cald.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "fig",
+   "id": "foto-constr42",
+   "foto": "img/t42-constr.webp",
+   "alt": "Un termometru de sticlă cu lichid roșu și scară; alături, o porțiune mărită, cu nivelul lichidului la 23 de grade",
+   "cap": "Cum este construit termometrul cu lichid. Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 19.5,
+     "y": 93.0,
+     "t": "Rezervorul",
+     "d": "Aici este cea mai mare parte a lichidului. Rezervorul trebuie să atingă corpul măsurat.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 19.5,
+     "y": 33.1,
+     "t": "Tubul subțire",
+     "d": "Este închis sus, iar aerul din el a fost scos. Lichidul încălzit are nevoie de mai mult loc și urcă prin tub.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 35.0,
+     "y": 43.7,
+     "t": "Scara",
+     "d": "Liniile se numesc diviziuni. Aici, între două linii vecine sunt 5 °C.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 37.6,
+     "y": 12.7,
+     "t": "Unitatea",
+     "d": "Caut-o mereu pe instrument: °C înseamnă grade Celsius.",
+     "k": [
+      "p3"
+     ]
+    },
+    {
+     "x": 45.2,
+     "y": 42.3,
+     "t": "Ochiul la nivelul lichidului",
+     "d": "Dacă privești de sus sau de jos, citești greșit. În porțiunea mărită o diviziune este de 1 °C, deci citim 23 °C.",
+     "k": [
+      "p4"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "stiai",
+   "titlu": "ce lichid este în termometru?",
+   "h": "<p>De obicei este alcool colorat. Alcoolul îngheață abia pe la −114 °C, deci termometrul merge și în cel mai aspru ger. Apa n-ar fi bună: iarna ar îngheța și ar sparge tubul.</p>"
+  },
+  {
+   "t": "sig",
+   "titlu": "când folosești termometre",
+   "h": "<ul><li>Termometrul de sticlă este fragil: nu-l scutura lângă masă și nu amesteca cu el.</li><li>Unele termometre vechi au <b>mercur</b>, care este toxic. Dacă se sparge unul, nu atinge bilele argintii, ieși din cameră și cheamă imediat un adult.</li><li>Apa fierbinte provoacă arsuri. Lucrează cu ea numai împreună cu un adult.</li></ul>"
+  },
+  {
+   "t": "p",
+   "h": "<b>De ce trebuie să aștepți?</b> Pune o cană de metal cu lapte fierbinte în apă rece. Laptele cedează căldură, iar apa o primește. După un timp, ambele au aceeași temperatură și căldura nu mai trece de la una la alta."
+  },
+  {
+   "t": "fig",
+   "id": "foto-lapte42",
+   "foto": "img/t42-lapte.webp",
+   "alt": "O cană de metal cu lapte fierbinte într-un vas de sticlă cu apă",
+   "cap": "Laptele fierbinte se răcește în apă rece (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 50.0,
+     "y": 37.7,
+     "t": "Laptele",
+     "d": "Este sursa de căldură. Temperatura lui scade.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 27.2,
+     "y": 66.1,
+     "t": "Apa",
+     "d": "Este receptorul de căldură. Temperatura ei crește.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 66.1,
+     "t": "Peretele cănii",
+     "d": "Prin metal căldura trece repede. Într-o cană de plastic, laptele s-ar răci mai încet.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "sim",
+   "nume": "echilibru6"
+  },
+  {
+   "t": "def",
+   "titlu": "Echilibrul termic",
+   "h": "<p>Corpurile aflate în <b>echilibru termic</b> au aceeași temperatură.</p><p>Termometrul își arată propria temperatură. De aceea citim indicația lui numai după ce a ajuns la echilibru termic cu corpul măsurat.</p>"
+  },
+  {
+   "t": "sim",
+   "nume": "termo6"
+  },
+  {
+   "t": "stop",
+   "q": "Mama ține termometrul la subraț câteva minute. De ce nu-l citește imediat?",
+   "opt": [
+    "pentru că temperatura corpului crește mereu",
+    "pentru că termometrul trebuie să ajungă la temperatura corpului",
+    "pentru că lichidul trebuie să se răcească"
+   ],
+   "c": 1,
+   "ex": "Așa este: așteptăm echilibrul termic dintre termometru și corp.",
+   "indiciu": "Gândește-te la laptele și apa din simulare."
+  },
+  {
+   "t": "def",
+   "titlu": "Scara Celsius",
+   "h": "<p><b>Scara Celsius</b> are două puncte de reper: <b>0 °C</b> este temperatura la care se topește gheața, iar <b>100 °C</b> este temperatura la care fierbe apa.</p><p>Între ele sunt 100 de părți egale. O parte este un <b>grad Celsius</b> (1 °C). Temperaturile sub zero se scriu cu minus.</p>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-repere42",
+   "foto": "img/t42-repere.webp",
+   "alt": "Un pahar cu gheață care se topește și un pahar cu apă care fierbe pe o plită electrică",
+   "cap": "Punctele de reper ale scării Celsius (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 24.6,
+     "y": 62.2,
+     "t": "Gheața care se topește",
+     "d": "Cât timp mai este gheață în apă, amestecul rămâne la 0 °C.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 75.1,
+     "y": 51.6,
+     "t": "Apa care fierbe",
+     "d": "Rămâne la 100 °C până se evaporă toată. La munte, unde aerul apasă mai slab, apa fierbe la mai puțin de 100 °C.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 74.4,
+     "y": 82.0,
+     "t": "Plita",
+     "d": "Rămâne fierbinte mult timp după ce o oprești. Nu o atinge!",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "h": "<b>Din viața de zi cu zi: temperaturi pe care merită să le știi</b> <table class=\"tab\"><tr><th>Unde</th><th>Temperatura</th><th>La ce te ajută</th></tr><tr><td>în congelator</td><td>−18 °C</td><td>înghețata rămâne tare, iar alimentele se păstrează luni întregi</td></tr><tr><td>în frigider</td><td>4 °C</td><td>microbii se înmulțesc încet, deci laptele nu se strică repede</td></tr><tr><td>în cameră</td><td>20–22 °C</td><td>te simți bine fără haine groase; dormi mai bine la 18–20 °C</td></tr><tr><td>corpul unui om sănătos</td><td>circa 36,6 °C</td><td>la 38 °C ai febră: spune-i unui adult</td></tr><tr><td>ceaiul bun de băut</td><td>50–55 °C</td><td>la 70 °C te arzi la limbă</td></tr><tr><td>în cuptor, la plăcinte</td><td>180–200 °C</td><td>folosești mănuși groase de bucătărie</td></tr></table>"
+  },
+  {
+   "t": "p",
+   "h": "<b>Kelvinul.</b> În Sistemul Internațional temperatura se măsoară în <b>kelvini</b> (K), o unitate fundamentală, la fel ca metrul și kilogramul. Un kelvin este la fel de „mare” ca un grad Celsius, doar că numărătoarea începe mai de jos: 0 K = −273,15 °C. Mai rece de atât nu poate fi nimic."
+  },
+  {
+   "t": "fbox",
+   "titlu": "trecerii de la °C la K",
+   "f": "<i>T</i> = <i>t</i> + 273,15",
+   "q": [
+    "T",
+    "tC"
+   ],
+   "nota": "La temperatura în grade Celsius se adună 273,15. De multe ori rotunjim la 273."
+  },
+  {
+   "t": "p",
+   "h": "Există și alte scări. În Statele Unite se folosește <b>scara Fahrenheit</b>: gheața se topește la 32 °F, iar apa fierbe la 212 °F. Dacă vezi într-un film american că afară sunt 70 de grade, nu te speria: înseamnă circa 21 °C."
+  },
+  {
+   "t": "p",
+   "h": "<b>Temperatura pe un grafic.</b> Un elev a încălzit apă și a notat temperatura la fiecare 2 minute. <table class=\"tab\"><tr><th>Timpul, min</th><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td></tr><tr><th>Temperatura, °C</th><td>20</td><td>30</td><td>55</td><td>68</td><td>79</td><td>90</td></tr></table>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-grafic42",
+   "foto": "img/t42-foaie.webp",
+   "alt": "Un grafic pe foaie: temperatura apei crește de la 20 la 90 de grade în 10 minute",
+   "cap": "Graficul temperaturii apei încălzite. Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 26.0,
+     "y": 76.7,
+     "t": "Punctul de pornire",
+     "d": "La 0 minute apa avea 20 °C.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 33.2,
+     "y": 58.2,
+     "t": "Cum așezăm un punct",
+     "d": "Pornim de la 2 min în sus și de la 30 °C spre dreapta. Unde se întâlnesc liniile, punem punctul.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 51.3,
+     "y": 39.7,
+     "t": "Linia urcă",
+     "d": "Apa se încălzește. Dacă apa s-ar răci, linia ar coborî.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Problemă rezolvată: temperatura clasei în kelvini",
+   "enunt": "Termometrul din clasă arată 23&nbsp;°C. Exprimă temperatura în SI.",
+   "seDa": [
+    "<i>t</i> = 23&nbsp;°C"
+   ],
+   "si": [
+    "<i>T</i> = ? K"
+   ],
+   "pasi": [
+    "Adunăm 273,15 la temperatura în grade Celsius.",
+    "<i>T</i> = 23 + 273,15 = 296,15&nbsp;K"
+   ],
+   "r": "296,15 K"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Problemă rezolvată: în casă și afară",
+   "enunt": "Iarna, în cameră sunt +24&nbsp;°C, iar afară −6&nbsp;°C. Care este diferența dintre temperaturi?",
+   "seDa": [
+    "<i>t</i><sub>1</sub> = +24&nbsp;°C",
+    "<i>t</i><sub>2</sub> = −6&nbsp;°C"
+   ],
+   "si": [
+    "<i>T</i><sub>1</sub> = 297,15&nbsp;K",
+    "<i>T</i><sub>2</sub> = 267,15&nbsp;K"
+   ],
+   "pasi": [
+    "De la −6 la 0 sunt 6 grade, iar de la 0 la 24 sunt încă 24 de grade: 6 + 24 = 30.",
+    "În kelvini: 297,15&nbsp;K − 267,15&nbsp;K = 30&nbsp;K. Diferența este aceeași pe ambele scări."
+   ],
+   "r": "30 °C, adică 30 K"
+  },
+  {
+   "t": "acasa",
+   "titlu": "jurnalul temperaturii",
+   "h": "<p class='nev'><b>Ai nevoie de:</b> un termometru de exterior sau prognoza de pe telefon, caiet, creion.</p><ol><li>Notează temperatura de afară la ora 8, la ora 14 și la ora 20, trei zile la rând.</li><li>Fă un tabel, apoi un grafic pentru fiecare zi.</li><li>Când a fost cel mai cald? Cu câte grade s-a schimbat temperatura într-o zi?</li></ol><p>Ascultă și buletinul meteo: s-a potrivit prognoza cu ce ai măsurat tu?</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "recordurile Moldovei",
+   "h": "<p>Cea mai mare temperatură măsurată la noi este de <b>42,4 °C</b> (Fălești, 7 august 2012), iar cea mai mică este de <b>−35,5 °C</b> (Brătușeni, 20 ianuarie 1963).</p>"
+  },
+  {
+   "t": "ist",
+   "titlu": "Anders Celsius și scara răsturnată",
+   "img": "img/t42-celsius.webp",
+   "sursa": "Portret ilustrativ",
+   "h": "În 1742, astronomul suedez Anders Celsius a împărțit în 100 de părți intervalul dintre topirea gheții și fierberea apei. Numai că scara lui era pe dos: apa fierbea la 0 de grade, iar gheața se topea la 100! După moartea lui, în 1744, scara a fost întoarsă, așa cum o folosim astăzi."
+  },
+  {
+   "t": "dezl",
+   "id": "4-2",
+   "opt": [
+    "Metalul are o temperatură mai mică",
+    "Lemnul are o temperatură mai mică",
+    "Lemnul și metalul au aceeași temperatură"
+   ],
+   "c": 2,
+   "h": "Banca a stat toată noaptea în aceeași clasă, deci lemnul și metalul au ajuns la <b>echilibru termic</b> cu aerul: au aceeași temperatură. Mâna ta este mai caldă decât ele. Metalul ia căldura de la mână mult mai repede decât lemnul, de aceea pare mai rece. Termometrul nu se lasă păcălit!"
+  },
+  {
+   "t": "ret",
+   "titlu": "Reține",
+   "h": "<p><b>Temperatura</b> arată gradul de încălzire al corpului. Se măsoară cu <b>termometrul</b>.</p><p>Termometrul se citește după ce ajunge la <b>echilibru termic</b> cu corpul, cu ochiul la nivelul lichidului.</p><p>Pe scara Celsius gheața se topește la <b>0 °C</b>, iar apa fierbe la <b>100 °C</b>. Unitatea din SI este <b>kelvinul</b>.</p>"
+  },
+  {
+   "t": "marimi",
+   "lista": [
+    "T",
+    "tC",
+    "t"
+   ]
+  },
+  {
+   "t": "concepte",
+   "lista": [
+    "temperatura",
+    "termometrul",
+    "echilibru termic",
+    "scara Celsius",
+    "grad Celsius",
+    "kelvini",
+    "scara Fahrenheit"
+   ]
+  },
+  {
+   "t": "insg",
+   "id": "4-2",
+   "nume": "Maestrul termometrului"
+  }
+ ],
+ "intrebari": [
+  {
+   "id": "q1",
+   "tip": "comp",
+   "text": "Mărimea fizică ce arată gradul de încălzire al unui corp se numește ___ .",
+   "ex": "Se măsoară cu termometrul.",
+   "c": [
+    "temperatură",
+    "temperatura"
+   ]
+  },
+  {
+   "id": "q2",
+   "tip": "unic",
+   "text": "De ce nu ne putem baza numai pe mână ca să aflăm temperatura?",
+   "opt": [
+    "pentru că mâna are mereu 0 °C",
+    "pentru că senzația depinde de om și de ce a atins înainte",
+    "pentru că mâna nu simte căldura"
+   ],
+   "c": 1,
+   "ex": "Ai văzut la experimentul cu cele trei vase."
+  },
+  {
+   "id": "q3",
+   "tip": "pot",
+   "text": "Potrivește partea termometrului cu rolul ei.",
+   "st": [
+    "rezervorul",
+    "tubul subțire",
+    "scara"
+   ],
+   "dr": [
+    "prin el urcă și coboară lichidul",
+    "aici se citește temperatura",
+    "conține lichidul și atinge corpul"
+   ],
+   "c": [
+    2,
+    0,
+    1
+   ],
+   "ex": "Rezervorul primește căldura, lichidul urcă în tub, iar noi citim pe scară."
+  },
+  {
+   "id": "q4",
+   "tip": "unic",
+   "text": "La ce temperatură se topește gheața?",
+   "opt": [
+    "−18 °C",
+    "0 °C",
+    "4 °C",
+    "100 °C"
+   ],
+   "c": 1,
+   "ex": "0 °C este primul punct de reper al scării Celsius."
+  },
+  {
+   "id": "q5",
+   "tip": "af",
+   "text": "O lingură lăsată toată noaptea pe masă are dimineața aceeași temperatură ca masa.",
+   "c": true,
+   "ex": "Adevărat. Lingura, masa și aerul sunt în echilibru termic."
+  },
+  {
+   "id": "q6",
+   "tip": "unic",
+   "text": "Unde trebuie să fie ochiul când citești termometrul cu lichid?",
+   "opt": [
+    "deasupra lichidului",
+    "la nivelul lichidului",
+    "sub nivelul lichidului"
+   ],
+   "c": 1,
+   "ex": "Altfel citești un număr mai mare sau mai mic decât cel adevărat."
+  },
+  {
+   "id": "q7",
+   "tip": "mult",
+   "text": "Alege regulile corecte.",
+   "opt": [
+    "amesteci ceaiul cu termometrul de sticlă",
+    "chemi un adult dacă s-a spart un termometru cu mercur",
+    "aștepți până când lichidul se oprește",
+    "aduni mercurul cu mâna"
+   ],
+   "c": [
+    1,
+    2
+   ],
+   "ex": "Mercurul este toxic, iar termometrul de sticlă nu este agitator."
+  },
+  {
+   "id": "q8",
+   "tip": "unic",
+   "text": "Care este unitatea de temperatură în SI?",
+   "opt": [
+    "gradul Celsius",
+    "kelvinul",
+    "gradul Fahrenheit",
+    "metrul"
+   ],
+   "c": 1,
+   "ex": "În viața de zi cu zi folosim gradul Celsius, iar în SI, kelvinul."
+  },
+  {
+   "id": "q9",
+   "tip": "unic",
+   "text": "Ordonează de la cel mai rece la cel mai cald. Care șir este corect?",
+   "opt": [
+    "−10 °C; −2 °C; 0 °C; 5 °C",
+    "−2 °C; −10 °C; 0 °C; 5 °C",
+    "0 °C; −2 °C; 5 °C; −10 °C"
+   ],
+   "c": 0,
+   "ex": "Sub zero, numărul mai mare după minus înseamnă mai frig."
+  },
+  {
+   "id": "q10",
+   "tip": "af",
+   "text": "La echilibru termic corpurile au aceeași temperatură.",
+   "c": true,
+   "ex": "Adevărat. Căldura nu mai trece de la un corp la altul."
+  }
+ ],
+ "probleme": [
+  {
+   "id": "p1",
+   "nivel": 1,
+   "text": "Apa din piscină are 27&nbsp;°C. Exprimă temperatura în kelvini.",
+   "cer": [
+    {
+     "l": "T",
+     "u": "K",
+     "v": 300.15,
+     "tol": 0.0015
+    }
+   ],
+   "indiciu": "Adună 273,15.",
+   "rez": {
+    "seDa": [
+     "<i>t</i> = 27&nbsp;°C"
+    ],
+    "si": [
+     "<i>T</i> = ? K"
+    ],
+    "pasi": [
+     "<i>T</i> = 27 + 273,15 = 300,15&nbsp;K"
+    ],
+    "r": "300,15&nbsp;K"
+   }
+  },
+  {
+   "id": "p2",
+   "nivel": 1,
+   "text": "Seara termometrul de afară arăta +3&nbsp;°C, iar dimineața −5&nbsp;°C. Cu câte grade a scăzut temperatura?",
+   "cer": [
+    {
+     "l": "Δt",
+     "u": "°C",
+     "v": 8
+    }
+   ],
+   "indiciu": "Numără gradele până la 0, apoi sub 0.",
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>1</sub> = +3&nbsp;°C; <i>t</i><sub>2</sub> = −5&nbsp;°C"
+    ],
+    "si": [
+     "diferența este aceeași în °C și în K"
+    ],
+    "pasi": [
+     "3 + 5 = 8"
+    ],
+    "r": "8 °C"
+   }
+  },
+  {
+   "id": "p3",
+   "nivel": 2,
+   "text": "Pe scara unui termometru, între 20&nbsp;°C și 30&nbsp;°C sunt 5 diviziuni egale. Lichidul s-a oprit la 3 diviziuni deasupra lui 20. Cât valorează o diviziune și ce temperatură arată termometrul?",
+   "cer": [
+    {
+     "l": "1 diviziune",
+     "u": "°C",
+     "v": 2
+    },
+    {
+     "l": "t",
+     "u": "°C",
+     "v": 26
+    }
+   ],
+   "indiciu": "Împarte 10 grade la numărul de diviziuni.",
+   "rez": {
+    "seDa": [
+     "5 diviziuni pentru 10&nbsp;°C",
+     "3 diviziuni peste 20&nbsp;°C"
+    ],
+    "si": [
+     "lucrăm în °C, ca pe scară"
+    ],
+    "pasi": [
+     "(30 − 20) : 5 = 2&nbsp;°C",
+     "20 + 3 · 2 = 26&nbsp;°C"
+    ],
+    "r": "2 °C; 26 °C"
+   }
+  },
+  {
+   "id": "p4",
+   "nivel": 2,
+   "text": "Recordurile de temperatură din Moldova sunt 42,4&nbsp;°C și −35,5&nbsp;°C. Care este diferența dintre ele?",
+   "cer": [
+    {
+     "l": "Δt",
+     "u": "°C",
+     "v": 77.9,
+     "tol": 0.0005
+    }
+   ],
+   "indiciu": "Adună distanțele până la 0.",
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>1</sub> = 42,4&nbsp;°C; <i>t</i><sub>2</sub> = −35,5&nbsp;°C"
+    ],
+    "si": [
+     "diferența este aceeași în °C și în K"
+    ],
+    "pasi": [
+     "42,4 + 35,5 = 77,9"
+    ],
+    "r": "77,9 °C"
+   }
+  },
+  {
+   "id": "p5",
+   "nivel": 2,
+   "text": "Transformă în SI: −15&nbsp;°C (o zi geroasă) și 146&nbsp;°C (un fier de călcat).",
+   "cer": [
+    {
+     "l": "T₁",
+     "u": "K",
+     "v": 258.15,
+     "tol": 0.0015
+    },
+    {
+     "l": "T₂",
+     "u": "K",
+     "v": 419.15,
+     "tol": 0.0015
+    }
+   ],
+   "indiciu": "Pentru −15 °C calculează 273,15 − 15.",
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>1</sub> = −15&nbsp;°C; <i>t</i><sub>2</sub> = 146&nbsp;°C"
+    ],
+    "si": [
+     "<i>T</i><sub>1</sub> = ? K; <i>T</i><sub>2</sub> = ? K"
+    ],
+    "pasi": [
+     "<i>T</i><sub>1</sub> = −15 + 273,15 = 258,15&nbsp;K",
+     "<i>T</i><sub>2</sub> = 146 + 273,15 = 419,15&nbsp;K"
+    ],
+    "r": "258,15&nbsp;K; 419,15&nbsp;K"
+   }
+  },
+  {
+   "id": "p6",
+   "nivel": 3,
+   "text": "Ana a lăsat o cană cu ceai la răcit și a notat temperatura (tabelul de mai jos). Construiește graficul, apoi află cu câte grade s-a răcit ceaiul în primele 10 minute și în ultimele 10 minute.",
+   "cer": [
+    {
+     "l": "Δt₁",
+     "u": "°C",
+     "v": 30
+    },
+    {
+     "l": "Δt₂",
+     "u": "°C",
+     "v": 10
+    }
+   ],
+   "indiciu": "Scade temperatura de la sfârșitul intervalului din cea de la început.",
+   "rez": {
+    "seDa": [
+     "tabelul de valori"
+    ],
+    "si": [
+     "diferența este aceeași în °C și în K"
+    ],
+    "pasi": [
+     "90 − 60 = 30&nbsp;°C",
+     "50 − 40 = 10&nbsp;°C",
+     "Ceaiul fierbinte se răcește repede la început. Apoi, când se apropie de temperatura camerei, se răcește tot mai încet."
+    ],
+    "r": "30 °C; 10 °C"
+   },
+   "constr": {
+    "xh": "Timpul, min",
+    "yh": "Temperatura, °C",
+    "puncte": [
+     [
+      0,
+      90
+     ],
+     [
+      5,
+      70
+     ],
+     [
+      10,
+      60
+     ],
+     [
+      20,
+      50
+     ],
+     [
+      30,
+      40
+     ]
+    ],
+    "axe": {
+     "x0": 0,
+     "x1": 30,
+     "dx": 5,
+     "y0": 0,
+     "y1": 100,
+     "dy": 10,
+     "xu": "min",
+     "yu": "°C"
+    }
    }
   }
  ]

@@ -16,5 +16,17 @@ window.RESURSE = {
   ],
   "fise": [],
   "jocuri": []
+ },
+ "4-2": {
+  "video": [],
+  "phet": [
+   [
+    "Energy Forms and Changes",
+    "https://phet.colorado.edu/en/simulations/energy-forms-and-changes",
+    "heat and cool water, iron and brick with thermometers attached"
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
  }
 };

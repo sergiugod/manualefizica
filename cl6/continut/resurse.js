@@ -16,5 +16,17 @@ window.RESURSE = {
   ],
   "fise": [],
   "jocuri": []
+ },
+ "4-2": {
+  "video": [],
+  "phet": [
+   [
+    "Forme și transformări ale energiei",
+    "https://phet.colorado.edu/en/simulations/energy-forms-and-changes",
+    "încălzește și răcește apa, fierul și cărămida, cu termometre lipite de ele"
+   ]
+  ],
+  "fise": [],
+  "jocuri": []
  }
 };

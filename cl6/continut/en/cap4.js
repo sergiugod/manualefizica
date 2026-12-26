@@ -21,6 +21,10 @@ T["4-1"] = {
   },
   {
    "t": "p",
+   "h": "Some substances are found in nature: water, oxygen, salt, crude oil. Others are made by people: glass, plastics, petrol. Many things around us are <b>mixtures of substances</b>: air, milk, sweet tea."
+  },
+  {
+   "t": "p",
    "h": "The same substance can be solid, liquid or gaseous. You know water in all three <b>states of matter</b>: ice, liquid water and water vapour."
   },
   {
@@ -67,6 +71,11 @@ T["4-1"] = {
      ]
     }
    ]
+  },
+  {
+   "t": "sig",
+   "titlu": "near water, ice and steam",
+   "h": "<p>Steam burns just as badly as boiling water: do not put your hand near the spout. Do not walk on the ice of lakes and rivers. In summer, go into the water only with an adult.</p>"
   },
   {
    "t": "exp",
@@ -122,6 +131,10 @@ T["4-1"] = {
    "t": "def",
    "titlu": "The molecule and the atom",
    "h": "<p>A <b>molecule</b> is the smallest particle of a substance that keeps its properties.</p><p>Molecules are made of even smaller particles called <b>atoms</b>. In Greek “atomos” means “that cannot be cut”.</p>"
+  },
+  {
+   "t": "p",
+   "h": "If you know the structure of substances, you can explain the phenomena around you and speed them up or slow them down. That is why we keep milk in the fridge and wash clothes in warm water."
   },
   {
    "t": "fig",
@@ -298,7 +311,21 @@ T["4-1"] = {
   },
   {
    "t": "p",
+   "h": "<b>How do you change the thermal state of a body?</b> You put it in contact with a hotter or a colder body. A pot of water heats up on the flame of a cooker. The same pot cools down if you put ice in it or place it in the fridge."
+  },
+  {
+   "t": "p",
    "h": "The hotter body gives away heat: it is the <b>heat source</b>. The colder one receives it: it is the <b>heat receiver</b>. By itself, heat passes only from the hot body to the cold one. When you hold a mug of tea, the mug is the source and your hands are the receiver."
+  },
+  {
+   "t": "def",
+   "titlu": "The thermal process",
+   "h": "<p>A <b>thermal process</b> is a phenomenon in which heat passes from a hot body to a cold one.</p>"
+  },
+  {
+   "t": "exp",
+   "titlu": "Water that rises by itself",
+   "h": "<p>The teacher fills a glass flask with coloured water and closes it with a stopper that has a thin tube through it. When the flask is heated over a spirit lamp, the water rises in the tube.</p><p>The flame is the heat source and the water is the receiver. The water molecules move faster and take up more room. In the next lesson you will find out which instrument works in the same way.</p>"
   },
   {
    "t": "p",
@@ -348,7 +375,9 @@ T["4-1"] = {
   {
    "t": "ist",
    "titlu": "Democritus and the idea of the atom",
-   "h": "Almost 2500 years ago the Greek philosopher Democritus wondered what happens if you cut an apple into smaller and smaller pieces. He answered that in the end there remain particles that can no longer be cut, and he called them atoms. He had no microscope, just a good idea. Scientists proved that atoms exist only at the beginning of the 20th century."
+   "h": "Almost 2500 years ago the Greek philosopher Democritus wondered what happens if you cut an apple into smaller and smaller pieces. He answered that in the end there remain particles that can no longer be cut, and he called them atoms. He had no microscope, just a good idea. Scientists proved that atoms exist only at the beginning of the 20th century.",
+   "img": "img/t41-democrit.webp",
+   "sursa": "Illustrative portrait"
   },
   {
    "t": "dezl",
@@ -385,7 +414,9 @@ T["4-1"] = {
     "compound substance",
     "diffusion",
     "thermal state",
-    "thermal contact"
+    "thermal contact",
+    "mixtures of substances",
+    "thermal process"
    ]
   },
   {
@@ -504,6 +535,34 @@ T["4-1"] = {
    "text": "In a cold body the molecules stand still.",
    "c": false,
    "ex": "False. They always move, only more slowly."
+  },
+  {
+   "id": "q10",
+   "tip": "mult",
+   "text": "Which of these are made by people?",
+   "opt": [
+    "glass",
+    "crude oil",
+    "plastic",
+    "sea salt"
+   ],
+   "c": [
+    0,
+    2
+   ],
+   "ex": "Crude oil and salt are found in nature."
+  },
+  {
+   "id": "q11",
+   "tip": "unic",
+   "text": "How can you cool a pot of hot water?",
+   "opt": [
+    "cover it with a towel",
+    "put it in contact with a colder body",
+    "leave it on the flame"
+   ],
+   "c": 1,
+   "ex": "For example, stand it in a bowl of cold water. A towel would keep it warm for longer."
   }
  ],
  "probleme": [
@@ -639,6 +698,781 @@ T["4-1"] = {
      "This is how scientists found out how small molecules are without seeing them."
     ],
     "r": "0.000 002 mm"
+   }
+  }
+ ]
+};
+T["4-2"] = {
+ "intro": "“It is cold today!” “No, it is warm!” Two people can feel the same air differently. To agree, they need a number. Today you will learn to measure it and to read it correctly.",
+ "invata": [
+  {
+   "t": "mister",
+   "id": "4-2",
+   "q": "In the morning you touch the wooden desk and then its metal leg. The metal feels much colder. What would a thermometer show?",
+   "opt": [
+    "The metal has a lower temperature",
+    "The wood has a lower temperature",
+    "The wood and the metal have the same temperature"
+   ],
+   "c": 2
+  },
+  {
+   "t": "p",
+   "h": "<b>Warm compared with what?</b> Tap water feels warm after you have been making snowballs and cold after a hot shower. The same body can be warm compared with one body and cold compared with another."
+  },
+  {
+   "t": "fig",
+   "id": "foto-vase42",
+   "foto": "img/t42-vase.webp",
+   "alt": "Three glass bowls: water with ice, water at room temperature and warm water",
+   "cap": "Three bowls of water for the experiment with your hands (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 19.9,
+     "y": 68.8,
+     "t": "Left hand",
+     "d": "Keep it here for at most 20 seconds. If it hurts, take it out sooner.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 70.1,
+     "t": "Then both",
+     "d": "The left hand feels the water is warm and the right hand feels it is cold. Yet it is the same water!",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 80.1,
+     "y": 70.1,
+     "t": "Right hand",
+     "d": "The water must be warm, as in a bath, never hot. An adult checks it first.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "exp",
+   "titlu": "Your hands can be fooled",
+   "h": "<p>Put one hand in the cold water and the other in the warm water. Count to 20, then move both into the middle bowl. What does each hand feel?</p><p><b>Conclusion:</b> feelings of hot and cold help us, but they are not a measurement. They differ from person to person and depend on what we touched before.</p>"
+  },
+  {
+   "t": "def",
+   "titlu": "Temperature",
+   "h": "<p><b>Temperature</b> is the physical quantity that shows how hot a body is. Its symbol is <i>t</i> and it is measured with a <b>thermometer</b>.</p><p>When a body heats up, its temperature rises and its molecules move faster. When it cools down, its temperature falls and its molecules move more slowly.</p>"
+  },
+  {
+   "t": "p",
+   "h": "The word <b>thermometer</b> comes from Greek: “thermos” means warm and “metron” means measure. Thermometers are used in medicine, meteorology, farming, industry and laboratories. There is a suitable thermometer for each job."
+  },
+  {
+   "t": "fig",
+   "id": "foto-tipuri42",
+   "foto": "img/t42-tipuri.webp",
+   "alt": "Four thermometers on a table: a glass one, a digital medical one, a kitchen one with a pointer and an infrared one",
+   "cap": "Types of thermometers (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 15.5,
+     "y": 62.2,
+     "t": "The laboratory thermometer",
+     "d": "It contains a coloured liquid that rises when it is heated.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 35.4,
+     "y": 62.2,
+     "t": "The digital medical thermometer",
+     "d": "It measures body temperature and shows the number on a screen. A beep tells you that the measurement is finished.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 56.8,
+     "y": 33.1,
+     "t": "The kitchen thermometer",
+     "d": "The metal probe goes into the food and the pointer shows the temperature on the scale.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 82.6,
+     "y": 52.9,
+     "t": "The infrared thermometer",
+     "d": "It measures without touching the body: it receives the radiation that every warm body sends out.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "fig",
+   "id": "foto-constr42",
+   "foto": "img/t42-constr.webp",
+   "alt": "A glass thermometer with red liquid and a scale; next to it, an enlarged part with the liquid level at 23 degrees",
+   "cap": "How a liquid thermometer is built. Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 19.5,
+     "y": 93.0,
+     "t": "The bulb",
+     "d": "Most of the liquid is here. The bulb must touch the body being measured.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 19.5,
+     "y": 33.1,
+     "t": "The thin tube",
+     "d": "It is sealed at the top and the air has been removed. The heated liquid needs more room and rises in the tube.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 35.0,
+     "y": 43.7,
+     "t": "The scale",
+     "d": "The lines are the divisions of the scale. Here two neighbouring lines are 5 °C apart.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 37.6,
+     "y": 12.7,
+     "t": "The unit",
+     "d": "Always look for it on the instrument: °C means degrees Celsius.",
+     "k": [
+      "p3"
+     ]
+    },
+    {
+     "x": 45.2,
+     "y": 42.3,
+     "t": "Your eye level with the liquid",
+     "d": "If you look from above or below, you read it wrongly. In the enlarged part one division is 1 °C, so we read 23 °C.",
+     "k": [
+      "p4"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "stiai",
+   "titlu": "what liquid is in the thermometer?",
+   "h": "<p>Usually it is coloured alcohol. Alcohol freezes only at about −114 °C, so the thermometer works even in the hardest frost. Water would not do: in winter it would freeze and break the tube.</p>"
+  },
+  {
+   "t": "sig",
+   "titlu": "when you use thermometers",
+   "h": "<ul><li>A glass thermometer is fragile: do not shake it near a table and do not stir with it.</li><li>Some old thermometers contain <b>mercury</b>, which is toxic. If one breaks, do not touch the silvery balls, leave the room and call an adult at once.</li><li>Hot water causes burns. Work with it only together with an adult.</li></ul>"
+  },
+  {
+   "t": "p",
+   "h": "<b>Why do you have to wait?</b> Stand a metal cup of hot milk in cold water. The milk gives away heat and the water receives it. After a while both have the same temperature and heat no longer passes from one to the other."
+  },
+  {
+   "t": "fig",
+   "id": "foto-lapte42",
+   "foto": "img/t42-lapte.webp",
+   "alt": "A metal cup of hot milk in a glass bowl of water",
+   "cap": "Hot milk cools down in cold water (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 50.0,
+     "y": 37.7,
+     "t": "The milk",
+     "d": "It is the heat source. Its temperature falls.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 27.2,
+     "y": 66.1,
+     "t": "The water",
+     "d": "It is the heat receiver. Its temperature rises.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 66.1,
+     "t": "The wall of the cup",
+     "d": "Heat passes quickly through metal. In a plastic cup the milk would cool more slowly.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "sim",
+   "nume": "echilibru6"
+  },
+  {
+   "t": "def",
+   "titlu": "Thermal equilibrium",
+   "h": "<p>Bodies in <b>thermal equilibrium</b> have the same temperature.</p><p>A thermometer shows its own temperature. That is why we read it only after it has reached thermal equilibrium with the body being measured.</p>"
+  },
+  {
+   "t": "sim",
+   "nume": "termo6"
+  },
+  {
+   "t": "stop",
+   "q": "Mum keeps the thermometer under the arm for a few minutes. Why does she not read it at once?",
+   "opt": [
+    "because body temperature keeps rising",
+    "because the thermometer has to reach the temperature of the body",
+    "because the liquid has to cool down"
+   ],
+   "c": 1,
+   "ex": "That is right: we wait for thermal equilibrium between the thermometer and the body.",
+   "indiciu": "Think of the milk and the water in the simulation."
+  },
+  {
+   "t": "def",
+   "titlu": "The Celsius scale",
+   "h": "<p>The <b>Celsius scale</b> has two reference points: <b>0 °C</b> is the temperature at which ice melts, and <b>100 °C</b> is the temperature at which water boils.</p><p>Between them there are 100 equal parts. One part is one <b>degree Celsius</b> (1 °C). Temperatures below zero are written with a minus sign.</p>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-repere42",
+   "foto": "img/t42-repere.webp",
+   "alt": "A beaker of melting ice and a beaker of boiling water on an electric hot plate",
+   "cap": "The reference points of the Celsius scale (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 24.6,
+     "y": 62.2,
+     "t": "Melting ice",
+     "d": "As long as there is ice in the water, the mixture stays at 0 °C.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 75.1,
+     "y": 51.6,
+     "t": "Boiling water",
+     "d": "It stays at 100 °C until it has all boiled away. In the mountains, where the air presses less, water boils below 100 °C.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 74.4,
+     "y": 82.0,
+     "t": "The hot plate",
+     "d": "It stays hot for a long time after you switch it off. Do not touch it!",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "h": "<b>From everyday life: temperatures worth knowing</b> <table class=\"tab\"><tr><th>Where</th><th>Temperature</th><th>How it helps you</th></tr><tr><td>in the freezer</td><td>−18 °C</td><td>ice cream stays hard and food keeps for months</td></tr><tr><td>in the fridge</td><td>4 °C</td><td>microbes multiply slowly, so milk does not go off quickly</td></tr><tr><td>in a room</td><td>20–22 °C</td><td>you feel comfortable without thick clothes; you sleep better at 18–20 °C</td></tr><tr><td>the body of a healthy person</td><td>about 36.6 °C</td><td>at 38 °C you have a fever: tell an adult</td></tr><tr><td>tea that is fit to drink</td><td>50–55 °C</td><td>at 70 °C you burn your tongue</td></tr><tr><td>in the oven, for pies</td><td>180–200 °C</td><td>you need thick oven gloves</td></tr></table>"
+  },
+  {
+   "t": "p",
+   "h": "<b>The kelvin.</b> In the International System temperature is measured in <b>kelvins</b> (K), a base unit like the metre and the kilogram. One kelvin is just as “big” as one degree Celsius, but the counting starts lower down: 0 K = −273.15 °C. Nothing can be colder than that."
+  },
+  {
+   "t": "fbox",
+   "titlu": "for changing °C into K",
+   "f": "<i>T</i> = <i>t</i> + 273.15",
+   "q": [
+    "T",
+    "tC"
+   ],
+   "nota": "Add 273.15 to the temperature in degrees Celsius. We often round it to 273."
+  },
+  {
+   "t": "p",
+   "h": "There are other scales too. The United States uses the <b>Fahrenheit scale</b>: ice melts at 32 °F and water boils at 212 °F. If an American film says it is 70 degrees outside, do not worry: that is about 21 °C."
+  },
+  {
+   "t": "p",
+   "h": "<b>Temperature on a graph.</b> A pupil heated some water and wrote down the temperature every 2 minutes. <table class=\"tab\"><tr><th>Time, min</th><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td></tr><tr><th>Temperature, °C</th><td>20</td><td>30</td><td>55</td><td>68</td><td>79</td><td>90</td></tr></table>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-grafic42",
+   "foto": "img/t42-foaie.webp",
+   "alt": "A graph on paper: the water temperature rises from 20 to 90 degrees in 10 minutes",
+   "cap": "The graph of the temperature of the heated water. Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 26.0,
+     "y": 76.7,
+     "t": "The starting point",
+     "d": "At 0 minutes the water was at 20 °C.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 33.2,
+     "y": 58.2,
+     "t": "How to place a point",
+     "d": "Go up from 2 min and to the right from 30 °C. Put the point where the lines meet.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 51.3,
+     "y": 39.7,
+     "t": "The line goes up",
+     "d": "The water is heating up. If it were cooling, the line would go down.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Solved problem: the classroom temperature in kelvins",
+   "enunt": "The thermometer in the classroom shows 23&nbsp;°C. Express the temperature in SI.",
+   "seDa": [
+    "<i>t</i> = 23&nbsp;°C"
+   ],
+   "si": [
+    "<i>T</i> = ? K"
+   ],
+   "pasi": [
+    "We add 273.15 to the temperature in degrees Celsius.",
+    "<i>T</i> = 23 + 273.15 = 296.15&nbsp;K"
+   ],
+   "r": "296.15 K"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Solved problem: indoors and outdoors",
+   "enunt": "In winter it is +24&nbsp;°C in the room and −6&nbsp;°C outdoors. What is the difference between the temperatures?",
+   "seDa": [
+    "<i>t</i><sub>1</sub> = +24&nbsp;°C",
+    "<i>t</i><sub>2</sub> = −6&nbsp;°C"
+   ],
+   "si": [
+    "<i>T</i><sub>1</sub> = 297.15&nbsp;K",
+    "<i>T</i><sub>2</sub> = 267.15&nbsp;K"
+   ],
+   "pasi": [
+    "From −6 to 0 there are 6 degrees, and from 0 to 24 another 24 degrees: 6 + 24 = 30.",
+    "In kelvins: 297.15&nbsp;K − 267.15&nbsp;K = 30&nbsp;K. The difference is the same on both scales."
+   ],
+   "r": "30 °C, that is 30 K"
+  },
+  {
+   "t": "acasa",
+   "titlu": "a temperature diary",
+   "h": "<p class='nev'><b>You need:</b> an outdoor thermometer or the forecast on a phone, a notebook, a pencil.</p><ol><li>Write down the outdoor temperature at 8:00, 14:00 and 20:00, three days in a row.</li><li>Make a table, then a graph for each day.</li><li>When was it warmest? By how many degrees did the temperature change in one day?</li></ol><p>Listen to the weather forecast too: did it match what you measured?</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "Moldova's records",
+   "h": "<p>The highest temperature measured in Moldova is <b>42.4 °C</b> (Fălești, 7 August 2012), and the lowest is <b>−35.5 °C</b> (Brătușeni, 20 January 1963).</p>"
+  },
+  {
+   "t": "ist",
+   "titlu": "Anders Celsius and the upside-down scale",
+   "img": "img/t42-celsius.webp",
+   "sursa": "Illustrative portrait",
+   "h": "In 1742 the Swedish astronomer Anders Celsius divided the interval between the melting of ice and the boiling of water into 100 parts. But his scale was upside down: water boiled at 0 degrees and ice melted at 100! After his death in 1744 the scale was turned round, and that is how we use it today."
+  },
+  {
+   "t": "dezl",
+   "id": "4-2",
+   "opt": [
+    "The metal has a lower temperature",
+    "The wood has a lower temperature",
+    "The wood and the metal have the same temperature"
+   ],
+   "c": 2,
+   "h": "The desk stood in the same classroom all night, so the wood and the metal reached <b>thermal equilibrium</b> with the air: they have the same temperature. Your hand is warmer than both. Metal takes heat from your hand much faster than wood, so it feels colder. The thermometer is not fooled!"
+  },
+  {
+   "t": "ret",
+   "titlu": "Remember",
+   "h": "<p><b>Temperature</b> shows how hot a body is. It is measured with a <b>thermometer</b>.</p><p>Read the thermometer after it has reached <b>thermal equilibrium</b> with the body, with your eye level with the liquid.</p><p>On the Celsius scale ice melts at <b>0 °C</b> and water boils at <b>100 °C</b>. The SI unit is the <b>kelvin</b>.</p>"
+  },
+  {
+   "t": "marimi",
+   "lista": [
+    "T",
+    "tC",
+    "t"
+   ]
+  },
+  {
+   "t": "concepte",
+   "lista": [
+    "temperature",
+    "thermometer",
+    "thermal equilibrium",
+    "Celsius scale",
+    "degree Celsius",
+    "kelvins",
+    "Fahrenheit scale"
+   ]
+  },
+  {
+   "t": "insg",
+   "id": "4-2",
+   "nume": "Thermometer master"
+  }
+ ],
+ "intrebari": [
+  {
+   "id": "q1",
+   "tip": "comp",
+   "text": "The physical quantity that shows how hot a body is is called ___ .",
+   "ex": "It is measured with a thermometer.",
+   "c": [
+    "temperature"
+   ]
+  },
+  {
+   "id": "q2",
+   "tip": "unic",
+   "text": "Why can we not rely only on our hand to find the temperature?",
+   "opt": [
+    "because the hand is always at 0 °C",
+    "because the feeling depends on the person and on what they touched before",
+    "because the hand cannot feel heat"
+   ],
+   "c": 1,
+   "ex": "You saw this in the experiment with the three bowls."
+  },
+  {
+   "id": "q3",
+   "tip": "pot",
+   "text": "Match each part of the thermometer with its role.",
+   "st": [
+    "the bulb",
+    "the thin tube",
+    "the scale"
+   ],
+   "dr": [
+    "the liquid rises and falls in it",
+    "the temperature is read here",
+    "it holds the liquid and touches the body"
+   ],
+   "c": [
+    2,
+    0,
+    1
+   ],
+   "ex": "The bulb receives heat, the liquid rises in the tube and we read the scale."
+  },
+  {
+   "id": "q4",
+   "tip": "unic",
+   "text": "At what temperature does ice melt?",
+   "opt": [
+    "−18 °C",
+    "0 °C",
+    "4 °C",
+    "100 °C"
+   ],
+   "c": 1,
+   "ex": "0 °C is the first reference point of the Celsius scale."
+  },
+  {
+   "id": "q5",
+   "tip": "af",
+   "text": "A spoon left on the table all night has the same temperature as the table in the morning.",
+   "c": true,
+   "ex": "True. The spoon, the table and the air are in thermal equilibrium."
+  },
+  {
+   "id": "q6",
+   "tip": "unic",
+   "text": "Where should your eye be when you read a liquid thermometer?",
+   "opt": [
+    "above the liquid",
+    "level with the liquid",
+    "below the liquid"
+   ],
+   "c": 1,
+   "ex": "Otherwise you read a number larger or smaller than the true one."
+  },
+  {
+   "id": "q7",
+   "tip": "mult",
+   "text": "Choose the correct rules.",
+   "opt": [
+    "stir your tea with a glass thermometer",
+    "call an adult if a mercury thermometer breaks",
+    "wait until the liquid stops",
+    "pick up mercury with your hand"
+   ],
+   "c": [
+    1,
+    2
+   ],
+   "ex": "Mercury is toxic, and a glass thermometer is not a stirrer."
+  },
+  {
+   "id": "q8",
+   "tip": "unic",
+   "text": "What is the SI unit of temperature?",
+   "opt": [
+    "the degree Celsius",
+    "the kelvin",
+    "the degree Fahrenheit",
+    "the metre"
+   ],
+   "c": 1,
+   "ex": "In everyday life we use the degree Celsius; in SI, the kelvin."
+  },
+  {
+   "id": "q9",
+   "tip": "unic",
+   "text": "Put them in order from coldest to hottest. Which row is correct?",
+   "opt": [
+    "−10 °C; −2 °C; 0 °C; 5 °C",
+    "−2 °C; −10 °C; 0 °C; 5 °C",
+    "0 °C; −2 °C; 5 °C; −10 °C"
+   ],
+   "c": 0,
+   "ex": "Below zero, a bigger number after the minus means colder."
+  },
+  {
+   "id": "q10",
+   "tip": "af",
+   "text": "In thermal equilibrium bodies have the same temperature.",
+   "c": true,
+   "ex": "True. Heat no longer passes from one body to the other."
+  }
+ ],
+ "probleme": [
+  {
+   "id": "p1",
+   "nivel": 1,
+   "text": "The water in the swimming pool is at 27&nbsp;°C. Express the temperature in kelvins.",
+   "cer": [
+    {
+     "l": "T",
+     "u": "K",
+     "v": 300.15,
+     "tol": 0.0015
+    }
+   ],
+   "indiciu": "Add 273.15.",
+   "rez": {
+    "seDa": [
+     "<i>t</i> = 27&nbsp;°C"
+    ],
+    "si": [
+     "<i>T</i> = ? K"
+    ],
+    "pasi": [
+     "<i>T</i> = 27 + 273.15 = 300.15&nbsp;K"
+    ],
+    "r": "300.15&nbsp;K"
+   }
+  },
+  {
+   "id": "p2",
+   "nivel": 1,
+   "text": "In the evening the outdoor thermometer showed +3&nbsp;°C and in the morning −5&nbsp;°C. By how many degrees did the temperature fall?",
+   "cer": [
+    {
+     "l": "Δt",
+     "u": "°C",
+     "v": 8
+    }
+   ],
+   "indiciu": "Count the degrees down to 0, then below 0.",
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>1</sub> = +3&nbsp;°C; <i>t</i><sub>2</sub> = −5&nbsp;°C"
+    ],
+    "si": [
+     "the difference is the same in °C and in K"
+    ],
+    "pasi": [
+     "3 + 5 = 8"
+    ],
+    "r": "8 °C"
+   }
+  },
+  {
+   "id": "p3",
+   "nivel": 2,
+   "text": "On a thermometer scale there are 5 equal divisions between 20&nbsp;°C and 30&nbsp;°C. The liquid has stopped 3 divisions above 20. How much is one division worth and what temperature does the thermometer show?",
+   "cer": [
+    {
+     "l": "1 division",
+     "u": "°C",
+     "v": 2
+    },
+    {
+     "l": "t",
+     "u": "°C",
+     "v": 26
+    }
+   ],
+   "indiciu": "Divide 10 degrees by the number of divisions.",
+   "rez": {
+    "seDa": [
+     "5 divisions for 10&nbsp;°C",
+     "3 divisions above 20&nbsp;°C"
+    ],
+    "si": [
+     "we work in °C, as on the scale"
+    ],
+    "pasi": [
+     "(30 − 20) : 5 = 2&nbsp;°C",
+     "20 + 3 · 2 = 26&nbsp;°C"
+    ],
+    "r": "2 °C; 26 °C"
+   }
+  },
+  {
+   "id": "p4",
+   "nivel": 2,
+   "text": "Moldova's temperature records are 42.4&nbsp;°C and −35.5&nbsp;°C. What is the difference between them?",
+   "cer": [
+    {
+     "l": "Δt",
+     "u": "°C",
+     "v": 77.9,
+     "tol": 0.0005
+    }
+   ],
+   "indiciu": "Add the distances to 0.",
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>1</sub> = 42.4&nbsp;°C; <i>t</i><sub>2</sub> = −35.5&nbsp;°C"
+    ],
+    "si": [
+     "the difference is the same in °C and in K"
+    ],
+    "pasi": [
+     "42.4 + 35.5 = 77.9"
+    ],
+    "r": "77.9 °C"
+   }
+  },
+  {
+   "id": "p5",
+   "nivel": 2,
+   "text": "Convert to SI: −15&nbsp;°C (a frosty day) and 146&nbsp;°C (an iron).",
+   "cer": [
+    {
+     "l": "T₁",
+     "u": "K",
+     "v": 258.15,
+     "tol": 0.0015
+    },
+    {
+     "l": "T₂",
+     "u": "K",
+     "v": 419.15,
+     "tol": 0.0015
+    }
+   ],
+   "indiciu": "For −15 °C work out 273.15 − 15.",
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>1</sub> = −15&nbsp;°C; <i>t</i><sub>2</sub> = 146&nbsp;°C"
+    ],
+    "si": [
+     "<i>T</i><sub>1</sub> = ? K; <i>T</i><sub>2</sub> = ? K"
+    ],
+    "pasi": [
+     "<i>T</i><sub>1</sub> = −15 + 273.15 = 258.15&nbsp;K",
+     "<i>T</i><sub>2</sub> = 146 + 273.15 = 419.15&nbsp;K"
+    ],
+    "r": "258.15&nbsp;K; 419.15&nbsp;K"
+   }
+  },
+  {
+   "id": "p6",
+   "nivel": 3,
+   "text": "Ana left a mug of tea to cool and wrote down the temperature (see the table below). Draw the graph, then find by how many degrees the tea cooled in the first 10 minutes and in the last 10 minutes.",
+   "cer": [
+    {
+     "l": "Δt₁",
+     "u": "°C",
+     "v": 30
+    },
+    {
+     "l": "Δt₂",
+     "u": "°C",
+     "v": 10
+    }
+   ],
+   "indiciu": "Subtract the temperature at the end of the interval from the one at the beginning.",
+   "rez": {
+    "seDa": [
+     "the table of values"
+    ],
+    "si": [
+     "the difference is the same in °C and in K"
+    ],
+    "pasi": [
+     "90 − 60 = 30&nbsp;°C",
+     "50 − 40 = 10&nbsp;°C",
+     "Hot tea cools quickly at first. Then, as it gets closer to room temperature, it cools more and more slowly."
+    ],
+    "r": "30 °C; 10 °C"
+   },
+   "constr": {
+    "xh": "Time, min",
+    "yh": "Temperature, °C",
+    "puncte": [
+     [
+      0,
+      90
+     ],
+     [
+      5,
+      70
+     ],
+     [
+      10,
+      60
+     ],
+     [
+      20,
+      50
+     ],
+     [
+      30,
+      40
+     ]
+    ],
+    "axe": {
+     "x0": 0,
+     "x1": 30,
+     "dx": 5,
+     "y0": 0,
+     "y1": 100,
+     "dy": 10,
+     "xu": "min",
+     "yu": "°C"
+    }
    }
   }
  ]

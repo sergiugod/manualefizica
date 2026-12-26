@@ -1333,3 +1333,5 @@ I.exersare.C1 = {
 /* Textele scrise deja în pagină se traduc din nou, acum că dicționarul e încărcat. */
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();
+I18N.adauga({"Trei valori măsurate, valoarea medie și intervalul rezultatului pe o axă": "Three measured values, the mean value and the interval of the result on an axis", "Bila lui Pascal: când pistonul este împins, apa țâșnește din toate găurile": "Pascal's ball: when the piston is pushed, water squirts from all the holes"});
+I18N.adauga({"Lipește aici codul care începe cu FIZ7:": "Paste here the code that starts with FIZ7:"});

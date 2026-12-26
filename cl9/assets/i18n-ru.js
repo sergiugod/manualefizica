@@ -1563,3 +1563,5 @@ I.adauga({"Trage de cercurile galbene sau apasă pe ele, direct în desen, cu mo
 I.adauga({"Știai că…?": "Знаешь ли ты, что…?", "Fii în siguranță": "Береги себя"});
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();
+I18N.adauga({"Două circuite vecine: când se închide sau se deschide întrerupătorul primului circuit, acul aparatului din al doilea circuit se mișcă": "Две соседние цепи: когда выключатель первой цепи замыкают или размыкают, стрелка прибора во второй цепи отклоняется"});
+I18N.adauga({"Lipește aici codul care începe cu FIZ9:": "Вставь сюда код, который начинается с FIZ9:"});

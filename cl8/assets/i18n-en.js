@@ -1166,3 +1166,4 @@ I.adauga({"Deschide clasa a XII-a": "Open Grade 12", "Electromagnetismul: câmpu
 /* Textele scrise deja în pagină se traduc din nou, acum că dicționarul e încărcat. */
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();
+I18N.adauga({"Graficul elongației în funcție de timp": "Graph of displacement against time", "Graficul oscilațiilor amortizate": "Graph of damped oscillations", "Graficul energiilor pendulului în funcție de timp": "Graph of the pendulum energies against time", "Conductor cu curent spre noi între polul nord de sus și polul sud de jos; forța electromagnetică îl împinge spre dreapta": "A conductor with current towards us between the north pole above and the south pole below; the electromagnetic force pushes it to the right"});

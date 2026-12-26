@@ -1184,3 +1184,4 @@ I.adauga({"Deschide clasa a XII-a": "Открыть 12 класс", "Electromagn
 /* Textele scrise deja în pagină se traduc din nou, acum că dicționarul e încărcat. */
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();
+I18N.adauga({"Graficul elongației în funcție de timp": "График смещения от времени", "Graficul oscilațiilor amortizate": "График затухающих колебаний", "Graficul energiilor pendulului în funcție de timp": "График энергий маятника от времени", "Conductor cu curent spre noi între polul nord de sus și polul sud de jos; forța electromagnetică îl împinge spre dreapta": "Проводник с током, направленным к нам, между северным полюсом сверху и южным снизу; электромагнитная сила толкает его вправо"});

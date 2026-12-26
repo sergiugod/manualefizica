@@ -491,7 +491,7 @@ T["5-5"] = {
         { x: 38.7, y: 68.8, t: "The terminal", d: "The circuit is connected here.", k: ["b"] }
       ] },
     { t: "p", h: `The <b>ammeter</b> is connected in series, so its resistance ${q("RA")} adds to the resistance of the circuit and slightly reduces the current. That is why ammeters have a very small resistance: tenths, hundredths or even thousandths of an ohm (${q("RA")} ≪ ${q("Rr")}). The <b>voltmeter</b> is connected in parallel and reduces the resistance of the section: ${q("Rr")}′ = ${fr(`${q("Rr")}${q("RV")}`, `${q("Rr")} + ${q("RV")}`)}. For the effect to be small, its resistance must be very large (${q("RV")} ≫ ${q("Rr")}).` },
-    { t: "def", titlu: "The ammeter shunt", h: `<p>A <b>shunt</b> is a resistor connected <b>in parallel</b> with the ammeter, through which part of the current flows. In this way an ammeter with the limit ${q("Im")} can measure currents ${q("nf")} times larger: ${q("I")} = ${q("nf")}${q("Im")}.</p><p>The ammeter and the shunt have the same voltage: ${sb("I", "A")}${q("RA")} = ${sb("I", "ș")}${q("Rsh")}, and ${sb("I", "ș")} = ${q("I")} − ${sb("I", "A")} = (${q("nf")} − 1)${q("Im")}.</p>` },
+    { t: "def", titlu: "The ammeter shunt", h: `<p>A <b>shunt</b> is a resistor connected <b>in parallel</b> with the ammeter, through which part of the current flows. In this way an ammeter with the limit ${q("Im")} can measure currents ${q("nf")} times larger: ${q("I")} = ${q("nf")}${q("Im")}.</p><p>The ammeter and the shunt have the same voltage: ${sb("I", "A")}${q("RA")} = ${sb("I", "sh")}${q("Rsh")}, and ${sb("I", "sh")} = ${q("I")} − ${sb("I", "A")} = (${q("nf")} − 1)${q("Im")}.</p>` },
     { t: "fig", id: "foto-ocol", foto: "img/t55-ocol.webp", alt: "A small town crossed by a narrow street, with a motorway full of cars going round it", cap: "A comparison: the bypass road is like a shunt (illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
         { x: 74.4, y: 83.3, t: "The junction", d: "The traffic divides here. The other junction is where the roads join again.", k: ["n"] },
@@ -503,14 +503,14 @@ T["5-5"] = {
       pts: [
         { x: 23.7, y: 43.7, t: "The large bolts", d: "All the measured current enters and leaves through them, for example 100&nbsp;A.", k: ["b"] },
         { x: 52.1, y: 46.3, t: "The strips", d: "They are made of an alloy whose resistance hardly changes when it heats up. Their total resistance is less than a thousandth of an ohm.", k: ["l"] },
-        { x: 35.3, y: 62.2, t: "The small screws", d: "A millivoltmeter is connected to them. The current is found from the measured voltage: I = U/Rș.", k: ["v"] }
+        { x: 35.3, y: 62.2, t: "The small screws", d: "A millivoltmeter is connected to them. The current is found from the measured voltage: I = U/Rsh.", k: ["v"] }
       ] },
     { t: "def", titlu: "The voltmeter's series (multiplier) resistor", h: `<p>The <b>series resistor</b> is connected <b>in series</b> with the voltmeter. Part of the voltage “drops” across it, and a voltmeter with the limit ${q("Um")} can measure voltages up to ${q("nf")} times larger: ${q("U")} = ${q("nf")}${q("Um")}.</p><p>The same current flows through the voltmeter and the series resistor: ${fr(q("Um"), q("RV"))} = ${fr(`${q("U")} − ${q("Um")}`, q("Rad"))}.</p>` },
     { t: "fbox", titlu: "series resistor", f: `${q("Rad")} = ${q("RV")}(${q("nf")} − 1)`, q: ["Rad", "RV", "nf"], forme: { nf: `${q("nf")} = 1 + ${fr(q("Rad"), q("RV"))}` }, nota: "A voltmeter with a series resistor affects the circuit even less, because its total resistance grows." },
     { t: "fig", id: "foto-sunt-ad", foto: "img/t41-fond.webp", alt: "The shunt is connected in parallel with the ammeter and the series resistor in series with the voltmeter", cap: "a) An ammeter with a shunt; b) a voltmeter with a series resistor. Move the mouse over the numbers or tap them.",
       pts: [
         { x: 30.1, y: 28.6, t: "The ammeter", d: "Only the current IA flows through the ammeter, and it does not exceed its limit Im.", k: ["a"] },
-        { x: 33.9, y: 73.8, t: "The shunt", d: "The low-resistance resistor in parallel with the ammeter takes the rest of the current: Iș = I − IA.", k: ["s"] },
+        { x: 33.9, y: 73.8, t: "The shunt", d: "The low-resistance resistor in parallel with the ammeter takes the rest of the current: Ish = I − IA.", k: ["s"] },
         { x: 60.3, y: 41.0, t: "The series resistor", d: "Connected in series with the voltmeter, it takes part of the measured voltage.", k: ["ad"] },
         { x: 90.4, y: 42.6, t: "The voltmeter", d: "Only the voltage Um remains across the voltmeter; the total measured voltage is U = nUm.", k: ["v"] }
       ] },
@@ -563,7 +563,7 @@ T["5-5"] = {
   ],
   probleme: [
     { id: "p1", nivel: 1, text: "How many times smaller than the ammeter's resistance must the shunt resistance be for the range to increase 15 times?",
-      cer: [{ l: `${q("RA")}/${q("Rsh")}`, u: "", v: 14 }], indiciu: "Rș = RA/(n − 1).",
+      cer: [{ l: `${q("RA")}/${q("Rsh")}`, u: "", v: 14 }], indiciu: "Rsh = RA/(n − 1).",
       rez: { seDa: [`${q("nf")} = 15`], si: ["dimensionless quantity"], pasi: [`${fr(q("RA"), q("Rsh"))} = ${q("nf")} − 1 = 14`], r: "14 times" } },
     { id: "p2", nivel: 2, text: "An ammeter with a limit of 1.5&nbsp;A has a resistance of 0.07&nbsp;Ω. What shunt does it need to measure currents up to 12&nbsp;A?",
       cer: [{ l: q("Rsh"), u: "Ω", v: 0.01 }], indiciu: "First calculate n = I/Im.",

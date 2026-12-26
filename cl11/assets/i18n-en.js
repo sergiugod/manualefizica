@@ -2085,7 +2085,7 @@ I.adauga({
 "ℰ₂, V":"ℰ₂, V",
 "Scala":"Scale"
 }, [
-  [/^Rș = (.+)$/, (m, v) => `Rș = ${v.replace(",", ".")}`], [/^Rad = (.+)$/, (m, v) => `Rad = ${v.replace(",", ".")}`],
+  [/^Rș = (.+)$/, (m, v) => `Rsh = ${v.replace(",", ".")}`], [/^Rad = (.+)$/, (m, v) => `Rad = ${v.replace(",", ".")}`],
   [/^([\d,.]+) mA \(cel mult 10 mA\)$/, (m, v) => `${v.replace(",", ".")} mA (at most 10 mA)`],
   [/^([\d,.]+) V\/div$/, (m, v) => `${v.replace(",", ".")} V/div`],
   [/^(nicrom|nichelină|fier|aluminiu|cupru) \(ρ = (.+) Ω·m\)$/, (m, a, v) => `${I.t(a)} (ρ = ${v.replace(",", ".")} Ω·m)`]
@@ -2115,7 +2115,7 @@ Object.assign(I.marimi, {
   RV: { n: "resistance of the voltmeter", un: "ohm", u: "Ω", d: "the internal resistance of the voltmeter; it should be as large as possible" },
   Im: { n: "upper limit of the ammeter", un: "ampere", u: "A", d: "the largest current the ammeter can measure without a shunt" },
   nf: { n: "factor by which the range increases", un: "dimensionless", u: "–", d: "the ratio of the new maximum value measured by the instrument to the old one" },
-  Rsh: { n: "shunt resistance", un: "ohm", u: "Ω", d: "the resistor connected in parallel with the ammeter to extend its range: Rș = RA/(n − 1)" },
+  Rsh: { n: "shunt resistance", un: "ohm", u: "Ω", d: "the resistor connected in parallel with the ammeter to extend its range: Rsh = RA/(n − 1)" },
   Um: { n: "upper limit of the voltmeter", un: "volt", u: "V", d: "the largest voltage the voltmeter can measure without a series resistor" },
   Rad: { n: "series resistor", un: "ohm", u: "Ω", d: "the resistor connected in series with the voltmeter to extend its range: Rad = RV(n − 1)" },
   sens: { n: "sensitivity of the instrument", un: "divisions per unit of the quantity", u: "div/A, div/V", d: "S = Δα/ΔX: by how many divisions the pointer deflects when the measured quantity grows by one unit" },
@@ -3230,3 +3230,5 @@ I.exersare.C3 = {
 I.adauga({"Știai că…?": "Did you know…?", "Fii în siguranță": "Stay safe"});
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();
+I18N.adauga({"Rș": "Rsh", "RA/Rș": "RA/Rsh", "Iș": "Ish"});
+I18N.adauga({"Lipește aici codul care începe cu FIZ11:": "Paste here the code that starts with FIZ11:"});

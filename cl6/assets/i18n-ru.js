@@ -1484,3 +1484,4 @@ I.marimi = {
 /* Textele scrise deja în pagină se traduc din nou, acum că dicționarul e încărcat. */
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();
+I18N.adauga({"Lipește aici codul care începe cu FIZ6:": "Вставь сюда код, который начинается с FIZ6:"});

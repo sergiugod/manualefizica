@@ -602,8 +602,8 @@ T["2-6"] = {
       cer: [{ l: q("m"), u: "kg", v: 0.625 }],
       rez: { seDa: [`${q("k")} = 50&nbsp;N/m`, `${q("dl")} = 2.5&nbsp;cm`, `${mu} = 0.2`, `${q("g")} = 10&nbsp;N/kg`], si: [`${q("dl")} = 0.025&nbsp;m`], pasi: [`${Ff} = ${q("k")} · ${q("dl")} = 50&nbsp;N/m × 0.025&nbsp;m = 1.25&nbsp;N`, `${q("G")} = ${fr("1.25&nbsp;N", "0.2")} = 6.25&nbsp;N`, `${q("m")} = ${fr("6.25&nbsp;N", "10&nbsp;N/kg")} = 0.625&nbsp;kg`], r: `${q("m")} = 0.625&nbsp;kg` } },
     { id: "p6", nivel: 3, text: "A crate with a mass of 50&nbsp;kg must be moved across the floor. Dragged sliding, friction is 30&nbsp;% of the weight; placed on rollers, friction is only 2&nbsp;% of the weight. Find both friction forces and how many times smaller friction is on rollers. (g = 10&nbsp;N/kg)",
-      cer: [{ l: `${Ff}<sub>al</sub>`, u: "N", v: 150 }, { l: `${Ff}<sub>rost</sub>`, u: "N", v: 10 }, { l: "how many times", u: "", v: 15 }],
-      rez: { seDa: [`${q("m")} = 50&nbsp;kg`, `${mu}<sub>al</sub> = 0.3`, `${mu}<sub>rost</sub> = 0.02`, `${q("g")} = 10&nbsp;N/kg`], si: ["the data are in SI units"], pasi: [`${q("G")} = 50&nbsp;kg × 10&nbsp;N/kg = 500&nbsp;N`, `${Ff}<sub>al</sub> = 0.3 × 500&nbsp;N = 150&nbsp;N`, `${Ff}<sub>rost</sub> = 0.02 × 500&nbsp;N = 10&nbsp;N`, "150&nbsp;N : 10&nbsp;N = 15"], r: `150&nbsp;N; 10&nbsp;N; 15 times` } }
+      cer: [{ l: `${Ff}<sub>sl</sub>`, u: "N", v: 150 }, { l: `${Ff}<sub>roll</sub>`, u: "N", v: 10 }, { l: "how many times", u: "", v: 15 }],
+      rez: { seDa: [`${q("m")} = 50&nbsp;kg`, `${mu}<sub>sl</sub> = 0.3`, `${mu}<sub>roll</sub> = 0.02`, `${q("g")} = 10&nbsp;N/kg`], si: ["the data are in SI units"], pasi: [`${q("G")} = 50&nbsp;kg × 10&nbsp;N/kg = 500&nbsp;N`, `${Ff}<sub>sl</sub> = 0.3 × 500&nbsp;N = 150&nbsp;N`, `${Ff}<sub>roll</sub> = 0.02 × 500&nbsp;N = 10&nbsp;N`, "150&nbsp;N : 10&nbsp;N = 15"], r: `150&nbsp;N; 10&nbsp;N; 15 times` } }
   ]
 };
 

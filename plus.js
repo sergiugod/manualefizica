@@ -10,6 +10,9 @@
   };
   /* legăturile cu temele se fac înainte de inserarea casetelor, ca numerele blocurilor să rămână cele din conținut */
   Object.values(H).forEach((d) => d.r.forEach((r) => r.n.forEach((n) => { const v = (M.teme[n.t] || {}).invata || []; n.B = [].concat(n.b == null ? [] : n.b).map((i) => v[i]).filter(Boolean); n.G = n.g == null ? null : v[n.g]; })));
+  /* etichetele casetelor stau și aici, ca să nu depindă de un dicționar vechi păstrat de browser */
+  const ET_ = window.I18N && { ru: { "Știai că…?": "Знаешь ли ты, что…?", "Fii în siguranță": "Береги себя" }, en: { "Știai că…?": "Did you know…?", "Fii în siguranță": "Stay safe" } }[window.I18N.limba];
+  if (ET_) window.I18N.adauga(ET_);
   if (window.REF) window.REF();      // fotografiile și exemplele adăugate la un capitol refăcut
   /* Casetele: prima „Știai că…?” după prima verificare din temă, a doua după primul exemplu rezolvat, siguranța înainte de „Reține” */
   Object.entries(X).forEach(([t, c]) => {

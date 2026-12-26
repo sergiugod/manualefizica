@@ -1543,3 +1543,5 @@ I.adauga({"Trage de cercurile galbene sau apasă pe ele, direct în desen, cu mo
 I.adauga({"Știai că…?": "Did you know…?", "Fii în siguranță": "Stay safe"});
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();
+I18N.adauga({"Două circuite vecine: când se închide sau se deschide întrerupătorul primului circuit, acul aparatului din al doilea circuit se mișcă": "Two neighbouring circuits: when the switch of the first circuit is closed or opened, the needle of the meter in the second circuit moves"});
+I18N.adauga({"Lipește aici codul care începe cu FIZ9:": "Paste here the code that starts with FIZ9:"});

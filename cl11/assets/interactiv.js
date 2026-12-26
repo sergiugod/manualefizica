@@ -852,35 +852,6 @@ const leg6 = (x1, y1, x2, y2, gol) => {
 };
 const axe6 = (p, x0, y0, x1, y1, ex, ey) => `<line class="st1" style="stroke-width:2" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" marker-end="url(#${p}k)"/><line class="st1" style="stroke-width:2" x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" marker-end="url(#${p}k)"/><text class="tx" x="${x1 - 6}" y="${y0 + 26}" text-anchor="end">${ex}</text><text class="tx" x="${x0 + 14}" y="${y1 + 8}">${ey}</text>`;
 
-/* 6.5 Dioda cu vid și simbolul ei */
-F.diodaVid = () => {
-  let nor = ""; [[196, 110], [224, 98], [188, 150], [232, 140], [200, 186], [226, 196], [214, 124], [205, 168]].forEach(([x, y]) => (nor += `<circle cx="${x}" cy="${y}" r="4.5" fill="#2f6fd6"/>`));
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Dioda cu vid: catodul încălzit emite electroni care formează un nor; anodul pozitiv îi atrage. În dreapta, simbolul diodei">${def("dv")}
-  <g data-k="tub"><rect x="80" y="30" width="260" height="240" rx="110" class="st2"/><text class="tx sm" x="80" y="292">tub vidat</text></g>
-  <g data-k="anod"><rect x="140" y="80" width="140" height="140" rx="4" class="st1" style="stroke-width:6"/>${fir5("280,150 400,150")}<text class="tx it" x="300" y="138">A</text><text class="tx sm" x="404" y="142">+</text></g>
-  <g data-k="catod"><polyline class="st1" style="stroke:#f59e0b;stroke-width:4" points="210,70 200,95 220,120 200,145 220,170 200,195 210,230"/>${fir5("210,230 210,292")}<text class="tx it" x="226" y="262">C</text><text class="tx sm" x="196" y="290" text-anchor="end">−</text></g>
-  <g data-k="nor">${nor}${fv("dv", "b", 236, 160, 270, 160)}</g>
-  <g data-k="simb"><circle cx="560" cy="150" r="64" class="fl-w"/><line class="st1" x1="528" y1="118" x2="592" y2="118"/><line class="st1" x1="560" y1="118" x2="560" y2="60"/><path class="st1" d="M530 196 L 560 172 L 590 196"/><line class="st1" x1="530" y1="196" x2="530" y2="240"/><line class="st1" x1="590" y1="196" x2="590" y2="240"/><text class="tx it" x="578" y="80">A</text><text class="tx it" x="606" y="230">C</text></g></svg>`;
-};
-
-/* 6.5 Caracteristica diodei cu vid pentru două temperaturi ale catodului */
-F.graficDioda = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Intensitatea curentului prin dioda cu vid crește cu tensiunea până la valoarea de saturație, care este mai mare la temperatura mai înaltă a catodului">${def("gd")}
-  ${axe6("gd", 140, 250, 690, 30, "U", "I")}<line class="st1" style="stroke-width:2" x1="70" y1="250" x2="140" y2="250"/>
-  <g data-k="t1"><path class="st4" style="fill:none" d="M110 250 C 220 244 300 150 420 140 L 660 140"/><text class="tx it" x="664" y="132">${si("T", "1", "c4")}</text></g>
-  <g data-k="t2"><path class="st5" style="fill:none" d="M110 250 C 230 240 360 80 500 70 L 660 70"/><text class="tx it" x="664" y="62">${si("T", "2", "c5")}</text></g>
-  <g data-k="sat"><line class="st2 dash" x1="140" y1="140" x2="420" y2="140"/><line class="st2 dash" x1="140" y1="70" x2="500" y2="70"/><text class="tx it" x="124" y="146" text-anchor="end">${si("I", "S1", "")}</text><text class="tx it" x="124" y="76" text-anchor="end">${si("I", "S2", "")}</text></g>
-  <g data-k="neg"><circle cx="110" cy="250" r="6" class="fl-k"/><text class="tx sm" x="100" y="278" text-anchor="middle">U &lt; 0</text></g></svg>`;
-
-/* 6.5* Tubul cu fascicul electronic */
-F.tubCatodic = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Tubul cu fascicul electronic: tunul electronic, plăcile de deviere verticală și orizontală și ecranul fluorescent">${def("tc")}
-  <path class="st2" style="fill:none" d="M30 110 L 330 110 L 650 24 L 650 256 L 330 170 L 30 170 Z"/>
-  <g data-k="tun"><polyline class="st1" style="stroke:#f59e0b;stroke-width:3" points="44,128 50,140 56,128 62,140 68,128"/><rect x="74" y="126" width="8" height="18" fill="#9ca3af"/><rect x="90" y="118" width="34" height="34" rx="3" class="st1" style="stroke-width:2.5"/><rect x="140" y="120" width="30" height="30" rx="3" class="st1" style="stroke-width:2.5"/><rect x="186" y="116" width="44" height="38" rx="3" class="st1" style="stroke-width:2.5"/>
-    <text class="tx sm" x="56" y="104" text-anchor="middle">F</text><text class="tx sm" x="78" y="186" text-anchor="middle">C</text><text class="tx sm" x="107" y="104" text-anchor="middle">Em</text><text class="tx sm" x="155" y="186" text-anchor="middle">A₁</text><text class="tx sm" x="208" y="104" text-anchor="middle">A₂</text></g>
-  <g data-k="pv"><line class="st1" style="stroke-width:5" x1="250" y1="122" x2="300" y2="122"/><line class="st1" style="stroke-width:5" x1="250" y1="148" x2="300" y2="148"/><text class="tx sm" x="275" y="200" text-anchor="middle">PV</text></g>
-  <g data-k="po"><rect x="320" y="118" width="16" height="10" class="fl-k"/><rect x="340" y="142" width="16" height="10" class="fl-k"/><text class="tx sm" x="340" y="100" text-anchor="middle">PO</text></g>
-  <g data-k="fas"><path class="st4" style="fill:none;stroke-width:3" d="M82 135 L 260 135 Q 340 130 646 82"/></g>
-  <g data-k="ecran"><line class="st1" style="stroke:#16a34a;stroke-width:6" x1="650" y1="26" x2="650" y2="254"/><circle cx="650" cy="82" r="9" fill="#5fe39a"/><text class="tx sm" x="676" y="146" text-anchor="middle">E</text><text class="tx sm" x="672" y="84">Sp</text></g></svg>`;
-
 /* 6.6 Mișcarea ordonată a electronilor într-o porțiune de conductor */
 F.driftE = () => {
   let e = ""; [[180, 112], [250, 150], [320, 112], [390, 150], [460, 112], [520, 150]].forEach(([x, y]) => (e += el5(x, y)));
@@ -1482,6 +1453,25 @@ F["foto-corona64"] = () => peste("fco64", "");
 F["foto-sudura64"] = () => peste("fsu64", "");
 F["foto-bujie64"] = () => peste("fbu64", "");
 F["foto-plasma64"] = () => peste("fpm64", "");
+/* ===== Tema 6.5 ===== */
+const fil65 = (x, y1, y2, a, n) => { let d = `M${x} ${y1}`; for (let i = 1; i <= n * 8; i++) d += ` L${(x + a * Math.sin(i / 8 * 2 * Math.PI)).toFixed(1)} ${(y1 + (y2 - y1) * i / n / 8).toFixed(1)}`; return `<path d="${d}" fill="none" stroke="rgba(255,120,30,.45)" stroke-width="16"/><path d="${d}" fill="none" stroke="#ffb03a" stroke-width="5"/><path d="${d}" fill="none" stroke="#fff3c9" stroke-width="2"/>`; };
+F["foto-edison65"] = () => peste("fed65", `${DEF36}<g data-k="p">${[[640, 206], [706, 226], [640, 262]].map(([x, y]) => elc61(x, y, 10)).join("")}</g>`);
+F["foto-dioda65"] = () => peste("fdv65", `${DEF36}<g data-k="tub"><rect class="inel" x="158" y="226" width="1040" height="304" rx="150"/></g><g data-k="catod">${fil65(367, 302, 456, 11, 21)}${etI(330, 214, "C")}${semn46(40, 338, -1, 40)}</g><g data-k="anod">${etI(984, 214, "A")}${semn46(1300, 352, 1, 44)}</g><g data-k="nor">${[[404, 300], [430, 338], [400, 362], [446, 392], [412, 420], [436, 456], [474, 350], [482, 430]].map(([x, y]) => elc61(x, y, 12)).join("")}${[[560, 330], [690, 410], [820, 350]].map(([x, y]) => elc61(x, y, 12) + sgL(x + 18, y, x + 76, y, "#7ee0f5", 6)).join("")}</g>
+  <g data-k="simb"><circle cx="672" cy="648" r="62" fill="rgba(6,16,44,.6)" stroke="#fff" stroke-width="5"/><path d="M672 560 V 618 M636 618 H 708 M640 736 V 690 L 672 662 L 704 690 V 736" fill="none" stroke="#fff" stroke-width="6"/>${etI(700, 582, "A")}${etI(746, 724, "C")}</g>`);
+F["foto-lampa65"] = () => peste("fla65", "");
+F["foto-grafic65"] = () => { const I = (u, s) => Math.min(s, 1.02 * Math.pow(Math.max(0, u + 6), 1.5) * .24), X = (u) => 260 + u * 5.6, c = (s) => { const p = []; for (let u = -6; u <= 160; u += 2) p.push([X(u), 620 - I(u, s)]); return p; };
+  return peste("fgr65", `${DEF36}${sgL(90, 620, 1290, 620, "#fff", 5)}${sgL(260, 660, 260, 50, "#fff", 5)}${etI(1280, 676, "U")}${etI(306, 78, "I")}${et(292, 662, "0")}<g data-k="sat">${pct52("M260 420 H 760")}${pct52("M260 210 H 980")}${etI(200, 432, "I" + jos8("s1"))}${etI(200, 222, "I" + jos8("s2"))}</g><g data-k="t1">${linF(c(200), "#ff9a4d", 8)}${etI(1200, 432, "T" + jos8("1"))}</g><g data-k="t2">${linF(c(410), "#ffd166", 8)}${etI(1200, 222, "T" + jos8("2"))}</g><g data-k="neg"><circle cx="${X(-6)}" cy="620" r="11" fill="#fff"/>${etI(160, 590, "U &lt; 0")}</g>`); };
+F["foto-trioda65"] = () => peste("ftr65", "");
+F["foto-amplificator65"] = () => peste("fam65", "");
+F["foto-cinescop65"] = () => peste("fci65", `${DEF36}<g data-k="f"><path d="M560 378 L 1040 200" stroke="#7ee0f5" stroke-width="6" stroke-dasharray="16 9" fill="none" opacity=".9"/><circle cx="1040" cy="200" r="13" fill="#b9ffd2"/></g>`);
+F["foto-crt65"] = () => { const M = (x, w, y1, y2) => `<rect x="${x}" y="${y1}" width="${w}" height="${y2 - y1}" rx="7" fill="url(#mt65)" stroke="#0a1230" stroke-width="3"/>`;
+  return peste("fcr65", `${DEF36}<defs><linearGradient id="mt65" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6272"/><stop offset=".35" stop-color="#e4e9f1"/><stop offset="1" stop-color="#4a5262"/></linearGradient><linearGradient id="gl65" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ff" stop-opacity=".34"/><stop offset=".5" stop-color="#cfe6ff" stop-opacity=".06"/><stop offset="1" stop-color="#cfe6ff" stop-opacity=".28"/></linearGradient></defs>
+  <path d="M60 300 Q 60 286 74 286 H 640 C 760 286 860 110 1190 90 Q 1240 378 1190 666 C 860 646 760 470 640 470 H 74 Q 60 470 60 456 Z" fill="url(#gl65)" stroke="#cfe0f2" stroke-width="5"/>
+  <g data-k="tun">${fil65(96, 346, 410, 8, 6)}${M(118, 16, 346, 410)}${M(152, 62, 328, 428)}${M(236, 62, 338, 418)}${M(320, 92, 328, 428)}<path d="M134 378 H 420" stroke="#0a1230" stroke-width="12" opacity=".55"/>${et(96, 262, "F")}${et(126, 516, "C")}${et(183, 262, "Em")}${et(267, 516, "A₁")}${et(366, 262, "A₂")}</g>
+  <g data-k="pv">${M(462, 104, 326, 340)}${M(462, 104, 416, 430)}${semn46(514, 316, 1, 34)}${semn46(514, 462, -1, 34)}${et(514, 516, "PV")}</g><g data-k="po"><path d="M604 330 L 690 312 L 690 338 L 604 356 Z" fill="#8a94a6" stroke="#0a1230" stroke-width="3"/><path d="M604 408 L 690 426 L 690 452 L 604 434 Z" fill="#d5dbe6" stroke="#0a1230" stroke-width="3"/>${et(650, 262, "PO")}</g>
+  <g data-k="fas"><path d="M134 378 H 470 Q 540 376 580 362 L 1196 204" fill="none" stroke="rgba(126,224,245,.35)" stroke-width="16"/><path d="M134 378 H 470 Q 540 376 580 362 L 1196 204" fill="none" stroke="#7ee0f5" stroke-width="5"/></g>
+  <g data-k="ecran"><path d="M1190 92 Q 1240 378 1190 664" fill="none" stroke="#5fe39a" stroke-width="13" opacity=".85"/><circle cx="1207" cy="201" r="30" fill="#b9ffd2" opacity=".4"/><circle cx="1207" cy="201" r="14" fill="#eafff1"/>${et(1262, 392, "E")}${et(1272, 212, "Sp")}</g>`); };
+F["foto-razex65"] = () => peste("frx65", `${DEF36}<g data-k="e">${sgL(626, 382, 716, 382, "#7ee0f5", 8)}${elc61(650, 352, 12)}</g><g data-k="x">${[[700, 520, 640, 640], [738, 520, 720, 660], [776, 510, 806, 640]].map((p) => sgL(...p, "#d9b8ff", 7)).join("")}${et(880, 640, LB("raze X", "лучи X", "X-rays"))}</g>${semn46(66, 330, -1, 48)}${semn46(1276, 330, 1, 48)}`);
 /* ---------- Caseta „Unități de măsură în SI” ----------
    Se construiește singură din mărimile fiecărei teme (blocul „marimi”) și apare după ultima formulă.
    eq: cum se exprimă unitatea; tr: transformări utile; f: unitate fundamentală a SI; k: clasa de la care se arată eq. */

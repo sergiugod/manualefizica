@@ -465,7 +465,7 @@ T["6-4"] = {
         { x: 44.6, y: 30.4, t: "Firele de plasmă", d: "Gazul rarefiat este ionizat numai de-a lungul lor. Recombinarea dă lumina.", k: ["f"] },
         { x: 64.7, y: 23.8, t: "Degetele", d: "Corpul omului conduce, de aceea câmpul este mai intens lângă degete și firele se adună acolo. Nu atinge globul dacă ai stimulator cardiac.", k: ["d"] }
       ] },
-    { t: "ist", titlu: "Boris Lazarenco (1910–1979)", h: "Academician al Academiei de Științe a Moldovei, fondatorul școlii științifice de prelucrare a metalelor prin scântei electrice (electroeroziune) de la Institutul de Fizică Aplicată din Chișinău. Metoda folosește faptul că scânteia dintre electrozi apropiați deteriorează suprafața anodului." },
+    { t: "ist", img: "img/savant-lazarenco.webp", sursa: "Fotografie", titlu: "Boris Lazarenco (1910–1979)", h: "Academician al Academiei de Științe a Moldovei, fondatorul școlii științifice de prelucrare a metalelor prin scântei electrice (electroeroziune) de la Institutul de Fizică Aplicată din Chișinău. Metoda folosește faptul că scânteia dintre electrozi apropiați deteriorează suprafața anodului." },
     { t: "ext", titlu: "Pentru curioși", h: "Înainte de furtuni sau în timpul lor, pe vârfurile catargelor și ale copacilor apar uneori coroane luminoase, numite focurile Sfântului Elm: este descărcarea în coroană în câmpul electric al atmosferei. Plasma cu temperaturi de zeci de milioane de kelvini este studiată pentru reacția termonucleară dirijată, o viitoare sursă de energie practic inepuizabilă." },
     { t: "fig", id: "foto-bujie64", foto: "img/t64-bujie.webp", alt: "O bujie de automobil cu o scânteie albastră între electrozi", cap: "Bujia unui motor cu benzină (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
@@ -531,23 +531,37 @@ T["6-5"] = {
   intro: "Primele radiouri și televizoare, primele calculatoare au funcționat cu tuburi vidate. Afli cum poate trece curentul prin vid, unde nu există purtători de sarcină, cum funcționează dioda și trioda cu vid. Profilul real studiază și tubul cu fascicul de electroni, care desena imaginea pe ecranele vechi.",
   invata: [
     { t: "p", h: `<b>a. Emisia termoelectronică.</b> Căutând de ce se înnegrește pe dinăuntru balonul becului, Thomas Edison a introdus în bec, alături de filament, o placă metalică. Când placa era legată la polul pozitiv, iar filamentul incandescent la polul negativ, prin circuit trecea curent, deși placa și filamentul nu se atingeau. Fenomenul a putut fi explicat abia după descoperirea electronului (1897).` },
+    { t: "fig", id: "foto-edison65", foto: "img/t65-edison.webp", alt: "Un bec vechi cu filament incandescent și o plăcuță metalică în interior", cap: "Becul cu placă al lui Edison (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 53.6, y: 22.5, t: "Filamentul incandescent", d: "Emite electroni când este încălzit.", k: ["f"] },
+        { x: 50.0, y: 42.3, t: "Placa metalică", d: "Nu atinge filamentul. Dacă este legată la plus, atrage electronii și prin circuit trece curent.", k: ["p"] },
+        { x: 58.0, y: 34.4, t: "Balonul de sticlă", d: "Aerul este scos, altfel filamentul ar arde. Se înnegrește cu timpul, pentru că pe sticlă se depune substanță evaporată din filament.", k: ["s"] },
+        { x: 60.9, y: 66.1, t: "Bornele", d: "Două sunt pentru filament, a treia pentru placă.", k: ["b"] }
+      ] },
     { t: "def", titlu: "Emisia termoelectronică", h: `<p>Ca să iasă din metal, electronul trebuie să învingă atracția ionilor pozitivi: lucrul minim necesar se numește <b>lucru de extracție</b> ${q("Lex")}. La încălzire unii electroni capătă energii cinetice mai mari decât lucrul de extracție și părăsesc metalul.</p><p>Emisia electronilor de către metalele încălzite se numește <b>emisie termoelectronică</b> (efectul Edison). Ea furnizează purtătorii de sarcină pentru curentul în vid.</p>` },
     { t: "p", h: `Emisia termoelectronică seamănă cu evaporarea lichidului. Metalul care pierde electroni se încarcă pozitiv și îi atrage înapoi: lângă metal se formează un <b>nor electronic</b>. Unii electroni din nor se întorc, alții ies, și se stabilește un echilibru dinamic. La temperaturi mai înalte norul este mai dens.` },
-    { t: "fig", id: "diodaVid", cap: "Dioda cu vid și simbolul ei.",
+    { t: "fig", id: "foto-dioda65", foto: "img/t65-dioda.webp", alt: "O diodă cu vid cu filament incandescent, nor de electroni și placa anodului; dedesubt, simbolul ei", cap: "Dioda cu vid și simbolul ei. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 13.9, y: 18, t: "Tubul vidat", d: "În tub aerul a fost scos, deci nu există molecule care să fie ionizate. Purtătorii sunt doar electronii emiși de catod.", k: ["tub"] },
-        { x: 36.1, y: 26.7, t: "Anodul", d: "Cilindrul metalic A. Când potențialul lui este mai mare decât al catodului, el atrage electronii din nor.", k: ["anod"] },
-        { x: 27.8, y: 18.3, t: "Catodul", d: "Filamentul C, încălzit de o sursă separată până la circa 1000 °C, emite electroni.", k: ["catod"] },
-        { x: 36.1, y: 60, t: "Norul electronic", d: "Electronii emiși rămân lângă catod. Tensiunea directă îi trimite spre anod.", k: ["nor"] },
-        { x: 77.8, y: 50, t: "Simbolul diodei cu vid", d: "Anodul este desenat ca o bară, iar catodul ca un filament.", k: ["simb"] }
+        { x: 52.1, y: 33.1, t: "Tubul vidat", d: "În tub aerul a fost scos, deci nu există molecule care să fie ionizate. Purtătorii sunt doar electronii emiși de catod.", k: ["tub"] },
+        { x: 76.6, y: 43.7, t: "Anodul", d: "Placa metalică A. Când potențialul lui este mai mare decât al catodului, el atrage electronii din nor.", k: ["anod"] },
+        { x: 22.3, y: 50.3, t: "Catodul", d: "Filamentul C, încălzit de o sursă separată până la circa 1000 °C, emite electroni.", k: ["catod"] },
+        { x: 41.7, y: 60.8, t: "Norul electronic", d: "Electronii emiși rămân lângă catod. Tensiunea directă îi trimite spre anod.", k: ["nor"] },
+        { x: 41.7, y: 86.0, t: "Simbolul diodei cu vid", d: "Anodul este desenat ca o bară, iar catodul ca un filament.", k: ["simb"] }
       ] },
     { t: "def", titlu: "Dioda cu vid", h: `<p><b>Dioda cu vid</b> (Fleming, 1904) este un tub vidat cu doi electrozi: <b>catodul</b> încălzit, care emite electroni, și <b>anodul</b>.</p><p>Dacă potențialul anodului este mai mare decât al catodului (tensiune directă), electronii din nor sunt atrași de anod și prin diodă trece curent. La tensiune inversă anodul respinge electronii și curentul nu trece. Dioda cu vid lasă curentul să treacă <b>doar într-un sens</b>.</p>` },
-    { t: "fig", id: "graficDioda", cap: "Caracteristica diodei cu vid pentru două temperaturi ale catodului, T₂ > T₁.",
+    { t: "fig", id: "foto-lampa65", foto: "img/t65-lampa.webp", alt: "O lampă electronică de sticlă cu cilindrul metalic al anodului și catodul care luminează portocaliu", cap: "O lampă electronică de radio (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 75, y: 46.7, t: "Temperatura T₁", d: "La temperatura mai joasă a catodului curentul de saturație este mai mic.", k: ["t1"] },
-        { x: 75, y: 23.3, t: "Temperatura T₂", d: "La temperatura mai înaltă catodul emite mai mulți electroni pe secundă: curentul de saturație crește.", k: ["t2"] },
-        { x: 30.6, y: 36.7, t: "Curentul de saturație", d: "Când toți electronii emiși într-o secundă ajung la anod, curentul nu mai crește la mărirea tensiunii.", k: ["sat"] },
-        { x: 15.3, y: 76.7, t: "Tensiunea nulă și inversă", d: "La tensiune nulă trece un curent mic: cei mai rapizi electroni ajung singuri la anod. Curentul se anulează la o tensiune inversă mică.", k: ["neg"] }
+        { x: 47.6, y: 51.6, t: "Anodul", d: "Cilindrul metalic închis la culoare. Înconjoară catodul, ca să adune electronii din toate părțile.", k: ["a"] },
+        { x: 50.0, y: 28.6, t: "Catodul", d: "Luminează portocaliu, fiindcă este încălzit la aproape 1000&nbsp;°C.", k: ["c"] },
+        { x: 59.5, y: 50.3, t: "Vidul", d: "Presiunea este de sute de milioane de ori mai mică decât cea atmosferică: electronul zboară până la anod fără să ciocnească molecule.", k: ["s"] },
+        { x: 55.1, y: 95.2, t: "Piciorușele", d: "Fac legătura cu circuitul. O lampă arsă se scoate din soclu și se înlocuiește.", k: ["p"] }
+      ] },
+    { t: "fig", id: "foto-grafic65", foto: "img/t41-fond.webp", alt: "Curentul diodei cu vid crește cu tensiunea până la saturație, care este mai mare la temperatura T₂", cap: "Caracteristica diodei cu vid pentru două temperaturi ale catodului, T₂ > T₁. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 80.4, y: 60.8, t: "Temperatura T₁", d: "La temperatura mai joasă a catodului curentul de saturație este mai mic.", k: ["t1"] },
+        { x: 80.4, y: 33.1, t: "Temperatura T₂", d: "La temperatura mai înaltă catodul emite mai mulți electroni pe secundă: curentul de saturație crește.", k: ["t2"] },
+        { x: 46.1, y: 51.9, t: "Curentul de saturație", d: "Când toți electronii emiși într-o secundă ajung la anod, curentul nu mai crește la mărirea tensiunii.", k: ["sat"] },
+        { x: 8.2, y: 86.0, t: "Tensiunea nulă și inversă", d: "La tensiune nulă trece un curent mic: cei mai rapizi electroni ajung singuri la anod. Curentul se anulează la o tensiune inversă mică.", k: ["neg"] }
       ] },
     { t: "p", h: `La creșterea tensiunii directe tot mai mulți electroni ajung la anod, norul se rărește și emisia este înlesnită: curentul crește mai repede decât proporțional cu tensiunea, deci <b>legea lui Ohm nu se respectă</b>. Când toți electronii emiși într-o secundă ajung la anod, curentul atinge valoarea de <b>saturație</b> ${q("Isat")}, care crește cu temperatura catodului. Catodul acoperit cu oxizi de bariu, calciu sau stronțiu are lucrul de extracție mai mic și funcționează la temperaturi mai joase.` },
     { t: "sim", nume: "diodaVid" },
@@ -556,26 +570,63 @@ T["6-5"] = {
       ex: "La temperatură mai înaltă catodul emite mai mulți electroni pe secundă, deci curentul de saturație crește.",
       indiciu: "Curentul de saturație depinde de numărul de electroni emiși într-o secundă." },
     { t: "def", titlu: "Trioda", h: `<p><b>Trioda</b> are un al treilea electrod, <b>grila</b>: o spirală sau o plasă fină, așezată între catod și anod, aproape de catod. Dacă potențialul grilei este mai mare decât al catodului, electronii sunt accelerați și curentul prin tub crește mult; dacă este mai mic, electronii sunt frânați și curentul scade.</p><p>O variație mică a potențialului grilei produce o variație mare a curentului anodic: trioda <b>amplifică</b> semnalele electrice.</p>` },
+    { t: "fig", id: "foto-trioda65", foto: "img/t65-trioda.webp", alt: "Interiorul unei lămpi electronice: catodul alb, grila în formă de spirală și anodul metalic", cap: "O triodă tăiată, ca să i se vadă interiorul (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 51.3, y: 51.6, t: "Catodul", d: "Tubul alb este acoperit cu oxizi care emit ușor electroni. În interiorul lui se află firul de încălzire.", k: ["c"] },
+        { x: 44.6, y: 39.7, t: "Grila", d: "Spirala subțire lasă electronii să treacă printre spire. Potențialul ei hotărăște câți ajung la anod.", k: ["g"] },
+        { x: 46.1, y: 66.1, t: "Anodul", d: "Cilindrul metalic, aici tăiat pe jumătate, adună electronii.", k: ["a"] }
+      ] },
+    { t: "fig", id: "foto-amplificator65", foto: "img/t65-amplificator.webp", alt: "Un amplificator cu patru lămpi electronice care luminează portocaliu", cap: "Un amplificator audio cu lămpi (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 41.7, y: 35.7, t: "Lămpile", d: "Semnalul slab de la chitară sau de la pick-up ajunge pe grilă și comandă curentul mare din circuitul anodului.", k: ["l"] },
+        { x: 77.4, y: 37.0, t: "Transformatoarele", d: "Dau tensiunile de sute de volți pentru anozi și potrivesc amplificatorul cu difuzorul.", k: ["t"] },
+        { x: 29.8, y: 55.6, t: "Căldura", d: "Mare parte din energie se pierde la încălzirea catozilor. De aceea lămpile au fost înlocuite de tranzistoare.", k: ["r"] },
+        { x: 52.1, y: 74.1, t: "Reglajele", d: "Butoanele rotesc potențiometre, ca cele din tema 5.5.", k: ["b"] }
+      ] },
     { t: "p", h: `Tuburile cu vid au stat la baza radioelectronicii de la începutul secolului XX. După inventarea tranzistorului (tema 6.7) ele au fost înlocuite treptat cu elemente semiconductoare, mai mici, care nu au nevoie de energie pentru încălzirea catodului. Tuburile se folosesc încă acolo unde trec curenți mari, care ar distruge semiconductoarele, de exemplu în emițătoarele posturilor de radio și televiziune.` },
     { t: "p", real: true, h: `<b>b. Tubul cu fascicul electronic.</b> La presiuni foarte joase Johann Hittorf (1869) și William Crookes au observat că din catod iese o radiație care face să lumineze pereții tubului: <b>razele catodice</b>. Ele apasă asupra corpurilor și le încălzesc, produc raze X la frânare, fac să lumineze substanțele fluorescente și sunt deviate de câmpurile electrice și magnetice. După 1897 s-a stabilit că razele catodice sunt un <b>fascicul de electroni</b>.` },
-    { t: "fig", real: true, id: "tubCatodic", cap: "Schema tubului cu fascicul electronic.",
+    { t: "fig", real: true, id: "foto-crt65", foto: "img/t41-fond.webp", alt: "Tubul cu fascicul electronic: tunul, plăcile de deviere, fasciculul și ecranul fluorescent", cap: "Schema tubului cu fascicul electronic. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 21.1, y: 38, t: "Tunul electronic", d: "Filamentul F încălzește catodul C, care emite electroni. Electrodul modulator Em reglează numărul lor, iar anozii A₁ și A₂ îi accelerează și îi focalizează.", k: ["tun"] },
-        { x: 38.2, y: 61.4, t: "Plăcile de deviere verticală", d: "Electronii sunt atrași de placa cu potențialul mai mare: fasciculul se mută în sus sau în jos.", k: ["pv"] },
-        { x: 50.8, y: 47, t: "Plăcile de deviere orizontală", d: "A doua pereche de plăci mută fasciculul spre stânga sau spre dreapta.", k: ["po"] },
-        { x: 68, y: 36, t: "Fasciculul", d: "Electronii rapizi zboară în linie dreaptă după ce ies din spațiul dintre plăci.", k: ["fas"] },
-        { x: 90.3, y: 75, t: "Ecranul", d: "Ecranul este acoperit pe dinăuntru cu o substanță fluorescentă. Unde cade fasciculul apare spotul luminos Sp.", k: ["ecran"] }
+        { x: 22.3, y: 39.7, t: "Tunul electronic", d: "Filamentul F încălzește catodul C, care emite electroni. Electrodul modulator Em reglează numărul lor, iar anozii A₁ și A₂ îi accelerează și îi focalizează.", k: ["tun"] },
+        { x: 31.2, y: 66.1, t: "Plăcile de deviere verticală", d: "Electronii sunt atrași de placa cu potențialul mai mare: fasciculul se mută în sus sau în jos.", k: ["pv"] },
+        { x: 53.6, y: 45.0, t: "Plăcile de deviere orizontală", d: "A doua pereche de plăci mută fasciculul spre stânga sau spre dreapta.", k: ["po"] },
+        { x: 67.0, y: 33.1, t: "Fasciculul", d: "Electronii rapizi zboară în linie dreaptă după ce ies din spațiul dintre plăci.", k: ["fas"] },
+        { x: 84.8, y: 74.1, t: "Ecranul", d: "Ecranul este acoperit pe dinăuntru cu o substanță fluorescentă. Unde cade fasciculul apare spotul luminos Sp.", k: ["ecran"] }
       ] },
     { t: "def", real: true, titlu: "Tubul cu fascicul electronic", h: `<p>Filamentul, catodul, electrodul modulator și anozii formează <b>tunul electronic</b>, care produce un fascicul îngust de electroni rapizi. Două perechi de <b>plăci de deviere</b> mută fasciculul pe verticală și pe orizontală, iar pe <b>ecranul</b> fluorescent apare un spot luminos.</p><p>Parcurgând ecranul cu intensități diferite, spotul desenează imaginea: așa funcționau cinescoapele televizoarelor, monitoarele vechi și osciloscoapele. Tuburile color au trei tunuri electronice, pentru roșu, verde și albastru.</p>` },
+    { t: "fig", real: true, id: "foto-cinescop65", foto: "img/t65-cinescop.webp", alt: "Un tub de televizor cu gâtul subțire de sticlă, conul lat și ecranul în dreapta", cap: "Tubul unui televizor vechi, văzut din lateral (imagine ilustrativă, fasciculul este desenat). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 31.6, y: 43.7, t: "Tunul electronic", d: "Se află în gâtul tubului și produce fasciculul de electroni.", k: ["t"] },
+        { x: 43.9, y: 39.7, t: "Locul bobinelor", d: "La televizoare fasciculul este deviat cu bobine magnetice puse în jurul gâtului, nu cu plăci. Plăcile se folosesc la osciloscoape.", k: ["b"] },
+        { x: 63.2, y: 42.3, t: "Conul", d: "Este acoperit pe dinăuntru cu un strat conductor legat la tensiunea înaltă.", k: ["c"] },
+        { x: 57.3, y: 17.2, t: "Contactul de înaltă tensiune", d: "Aici se aplică 15–25&nbsp;kV. Nu desface un televizor vechi: tubul poate rămâne încărcat mult timp după oprire.", k: ["k"] },
+        { x: 79.6, y: 55.6, t: "Ecranul", d: "Sticla este groasă, ca să reziste la presiunea atmosferică și să oprească razele X slabe.", k: ["e"] }
+      ] },
     { t: "sim", real: true, nume: "tubCatodic" },
-    { t: "ist", titlu: "Thomas Alva Edison (1847–1931)", h: "Inventator american. A perfecționat becul cu incandescență, a construit fonograful și primele centrale electrice. Studiind înnegrirea becurilor, a observat curentul electric în vid, numit apoi efectul Edison." },
-    { t: "p", uz: 1, h: `<b>Din viața de zi cu zi: unde mai lucrează tuburile vidate</b> <table class="tab"><tr><th>Dispozitivul</th><th>Ce tub are</th><th>La ce folosește</th></tr><tr><td>Cuptorul cu microunde</td><td>magnetronul</td><td>produce microundele care încălzesc mâncarea</td></tr><tr><td>Aparatul de radiografie</td><td>tubul de raze X</td><td>electronii accelerați lovesc anodul și apar raze X</td></tr><tr><td>Amplificatorul de chitară</td><td>triode și alte lămpi</td><td>amplifică semnalul; muzicienii îi apreciază sunetul</td></tr><tr><td>Televizorul vechi</td><td>tubul cu fascicul de electroni</td><td>desena imaginea pe ecran</td></tr></table>` },
+    { t: "ist", img: "img/savant-edison.webp", sursa: "Portret ilustrativ", titlu: "Thomas Alva Edison (1847–1931)", h: "Inventator american. A perfecționat becul cu incandescență, a construit fonograful și primele centrale electrice. Studiind înnegrirea becurilor, a observat curentul electric în vid, numit apoi efectul Edison." },
+    { t: "p", uz: 1, h: `<b>Din viața de zi cu zi: unde mai lucrează tuburile vidate</b> <table class="tab"><tr><th>Dispozitivul</th><th>Ce tub are</th><th>La ce folosește</th></tr><tr><td>Cuptorul cu microunde</td><td>magnetronul</td><td>produce microundele care încălzesc mâncarea</td></tr><tr><td>Aparatul de radiografie</td><td>tubul de raze X</td><td>electronii accelerați lovesc anodul și apar raze X</td></tr><tr><td>Amplificatorul de chitară</td><td>triode și alte lămpi</td><td>amplifică semnalul; muzicienii îi apreciază sunetul</td></tr><tr><td>Televizorul vechi</td><td>tubul cu fascicul de electroni</td><td>desena imaginea pe ecran</td></tr><tr><td>Microscopul electronic</td><td>tun electronic și lentile magnetice</td><td>arată viruși și chiar atomi, prea mici pentru microscopul optic</td></tr></table>` },
+    { t: "fig", id: "foto-razex65", foto: "img/t65-razex.webp", alt: "Un balon de sticlă cu un catod mic în stânga și un disc metalic înclinat în dreapta", cap: "Un tub de raze X (imagine ilustrativă, electronii și razele sunt desenate). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 43.9, y: 58.2, t: "Catodul", d: "Filamentul încălzit emite electroni. Curentul lui de încălzire reglează câte raze X se produc.", k: ["c"] },
+        { x: 55.1, y: 42.3, t: "Anodul", d: "Discul din wolfram oprește brusc electronii. Aproape 99&nbsp;% din energie devine căldură și numai 1&nbsp;% raze X.", k: ["a"] },
+        { x: 75.1, y: 43.7, t: "Rotorul", d: "În tuburile medicale anodul se rotește, ca să nu se topească într-un singur loc.", k: ["r"] },
+        { x: 63.7, y: 73.5, t: "Razele X", d: "Ies într-o parte. Medicul stă după un perete cu plumb, iar pacientul primește o doză cât mai mică.", k: ["x"] }
+      ] },
     { t: "exemplu", titlu: "Problemă rezolvată: tubul de raze X", enunt: `Într-un aparat de radiografie electronii sunt accelerați de tensiunea de 60&nbsp;kV, iar curentul prin tub este de 5&nbsp;mA. Ce energie are electronul când lovește anodul? Ce putere primește anodul?`,
       seDa: [`${q("U")} = 60&nbsp;kV`, `${q("I")} = 5&nbsp;mA`, `${q("e")} = 1,6·10<sup>−19</sup>&nbsp;C`], si: [`${q("U")} = 6·10<sup>4</sup>&nbsp;V`, `${q("I")} = 5·10<sup>−3</sup>&nbsp;A`],
       pasi: [`<i>E</i><sub>c</sub> = ${q("e")}${q("U")} = 1,6·10<sup>−19</sup> × 6·10<sup>4</sup>&nbsp;J = 9,6·10<sup>−15</sup>&nbsp;J = 60&nbsp;keV`, `${q("P")} = ${q("U")}${q("I")} = 6·10<sup>4</sup> × 5·10<sup>−3</sup>&nbsp;W = 300&nbsp;W`, `Aproape toată această putere devine căldură, de aceea anodul se face din metal greu fuzibil.`], r: `<i>E</i><sub>c</sub> = 9,6·10<sup>−15</sup>&nbsp;J; ${q("P")} = 300&nbsp;W` },
     { t: "exemplu", titlu: "Problemă rezolvată: câți electroni la o radiografie?", enunt: `O radiografie durează 0,1&nbsp;s, la un curent de 5&nbsp;mA prin tub. Câți electroni ajung la anod în acest timp?`,
       seDa: [`<i>t</i> = 0,1&nbsp;s`, `${q("I")} = 5&nbsp;mA`, `${q("e")} = 1,6·10<sup>−19</sup>&nbsp;C`], si: [`${q("I")} = 5·10<sup>−3</sup>&nbsp;A`],
       pasi: [`${q("q")} = ${q("I")}<i>t</i> = 5·10<sup>−3</sup> × 0,1&nbsp;C = 5·10<sup>−4</sup>&nbsp;C`, `${q("Ne")} = ${fr(`${q("q")}`, `${q("e")}`)} = ${fr(`5·10<sup>−4</sup>`, `1,6·10<sup>−19</sup>`)} ≈ 3,1·10<sup>15</sup>`], r: `${q("Ne")} ≈ 3,1·10<sup>15</sup>` },
+    { t: "exemplu", titlu: "Problemă rezolvată: cât de repede zboară electronii", enunt: `Într-o diodă cu vid tensiunea dintre catod și anod este de 100&nbsp;V. Cu ce viteză ajunge la anod un electron care a părăsit catodul aproape fără viteză? Masa electronului este de 9,1·10<sup>−31</sup>&nbsp;kg.`,
+      seDa: [`<i>U</i> = 100&nbsp;V`, `<i>e</i> = 1,6·10<sup>−19</sup>&nbsp;C`, `<i>m</i> = 9,1·10<sup>−31</sup>&nbsp;kg`], si: [`datele sunt în SI`],
+      pasi: [`Lucrul câmpului devine energie cinetică: <i>e</i><i>U</i> = ${fr(`<i>m</i><i>v</i><sup>2</sup>`, `2`)}.`, `<i>v</i><sup>2</sup> = ${fr(`2<i>e</i><i>U</i>`, `<i>m</i>`)} = ${fr(`2 × 1,6·10<sup>−19</sup> × 100`, `9,1·10<sup>−31</sup>`)} ≈ 3,5·10<sup>13</sup>`, `<i>v</i> ≈ 5,9·10<sup>6</sup>&nbsp;m/s`, `Sunt aproape 6000&nbsp;km/s! În vid nu există molecule care să frâneze electronii.`], r: `<i>v</i> ≈ 5,9·10<sup>6</sup>&nbsp;m/s` },
+    { t: "exemplu", titlu: "Problemă rezolvată: de câte ori amplifică trioda", enunt: `Când tensiunea grilei crește cu 0,2&nbsp;V, curentul anodic al unei triode crește cu 1&nbsp;mA. Curentul trece printr-un rezistor de 10&nbsp;kΩ. Cu cât se schimbă tensiunea pe rezistor? De câte ori este amplificat semnalul?`,
+      seDa: [`Δ<i>U</i><sub>g</sub> = 0,2&nbsp;V`, `Δ<i>I</i> = 1&nbsp;mA`, `<i>R</i> = 10&nbsp;kΩ`], si: [`Δ<i>I</i> = 10<sup>−3</sup>&nbsp;A`, `<i>R</i> = 10<sup>4</sup>&nbsp;Ω`],
+      pasi: [`Δ<i>U</i> = <i>R</i>·Δ<i>I</i> = 10<sup>4</sup> × 10<sup>−3</sup>&nbsp;V = 10&nbsp;V`, `<i>k</i> = ${fr(`Δ<i>U</i>`, `Δ<i>U</i><sub>g</sub>`)} = ${fr(`10`, `0,2`)} = 50`, `Energia în plus vine de la sursa din circuitul anodului, nu de la grilă: grila doar comandă curentul.`], r: `Δ<i>U</i> = 10&nbsp;V; <i>k</i> = 50` },
+    { t: "exemplu", real: true, titlu: "Problemă rezolvată: spotul de pe ecranul osciloscopului", enunt: `Electronii, accelerați de tensiunea de 2&nbsp;kV, trec printre două plăci orizontale lungi de 4&nbsp;cm, aflate la 1&nbsp;cm una de alta. Pe plăci sunt 50&nbsp;V, iar ecranul se află la 20&nbsp;cm de mijlocul plăcilor. Cu cât se deplasează spotul?`,
+      seDa: [`<i>U</i><sub>0</sub> = 2&nbsp;kV; <i>U</i> = 50&nbsp;V`, `<i>l</i> = 4&nbsp;cm; <i>d</i> = 1&nbsp;cm`, `<i>L</i> = 20&nbsp;cm`], si: [`<i>U</i><sub>0</sub> = 2000&nbsp;V`, `<i>l</i> = 0,04&nbsp;m; <i>d</i> = 0,01&nbsp;m`, `<i>L</i> = 0,2&nbsp;m`],
+      pasi: [`La intrarea între plăci: <i>m</i><i>v</i><sub>0</sub><sup>2</sup> = 2<i>e</i><i>U</i><sub>0</sub>. Între plăci electronul primește pe verticală viteza <i>v</i><sub>y</sub> = <i>a</i><i>t</i> = ${fr(`<i>e</i><i>U</i>`, `<i>m</i><i>d</i>`)}·${fr(`<i>l</i>`, `<i>v</i><sub>0</sub>`)}.`, `tg α = ${fr(`<i>v</i><sub>y</sub>`, `<i>v</i><sub>0</sub>`)} = ${fr(`<i>U</i><i>l</i>`, `2<i>d</i><i>U</i><sub>0</sub>`)} = ${fr(`50 × 0,04`, `2 × 0,01 × 2000`)} = 0,05`, `<i>y</i> = <i>L</i>·tg α = 0,2 × 0,05&nbsp;m = 0,01&nbsp;m`, `Masa și sarcina electronului s-au simplificat. Deplasarea este proporțională cu tensiunea <i>U</i>, de aceea osciloscopul poate măsura tensiuni.`], r: `<i>y</i> = 1&nbsp;cm` },
     { t: "ret", titlu: "Reține", h: `<p>În vid purtătorii de sarcină sunt electronii emiși de catodul încălzit (emisia termoelectronică). Dioda cu vid conduce într-un singur sens; curentul ei nu respectă legea lui Ohm și ajunge la saturație. Trioda amplifică semnalele.</p><p>Profilul real: tubul cu fascicul electronic are tunul electronic, plăcile de deviere și ecranul fluorescent.</p>` },
     { t: "marimi", lista: ["Lex", "Isat", "U", "I", "e", "me"] },
     { t: "concepte", lista: ["lucru de extracție", "emisie termoelectronică", "nor electronic", "dioda cu vid", "saturație", "trioda", "grila", "razele catodice", "tunul electronic", "plăci de deviere"] }

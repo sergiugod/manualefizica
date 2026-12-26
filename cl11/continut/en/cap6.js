@@ -465,7 +465,7 @@ T["6-4"] = {
         { x: 44.6, y: 30.4, t: "The plasma filaments", d: "The rarefied gas is ionized only along them. Recombination gives the light.", k: ["f"] },
         { x: 64.7, y: 23.8, t: "The fingers", d: "The human body conducts, so the field is stronger near the fingers and the filaments gather there. Do not touch the globe if you have a pacemaker.", k: ["d"] }
       ] },
-    { t: "ist", titlu: "Boris Lazarenco (1910–1979)", h: "Member of the Academy of Sciences of Moldova, founder of the scientific school of spark machining of metals (electrical erosion) at the Institute of Applied Physics in Chișinău. The method uses the fact that a spark between close electrodes wears away the surface of the anode." },
+    { t: "ist", img: "img/savant-lazarenco.webp", sursa: "Photograph", titlu: "Boris Lazarenco (1910–1979)", h: "Member of the Academy of Sciences of Moldova, founder of the scientific school of spark machining of metals (electrical erosion) at the Institute of Applied Physics in Chișinău. The method uses the fact that a spark between close electrodes wears away the surface of the anode." },
     { t: "ext", titlu: "For the curious", h: "Before or during storms, glowing crowns sometimes appear on the tops of masts and trees, called St Elmo's fire: this is a corona discharge in the electric field of the atmosphere. Plasma at temperatures of tens of millions of kelvins is studied for controlled fusion, a future and practically endless source of energy." },
     { t: "fig", id: "foto-bujie64", foto: "img/t64-bujie.webp", alt: "A car spark plug with a blue spark between its electrodes", cap: "The spark plug of a petrol engine (illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
@@ -531,23 +531,37 @@ T["6-5"] = {
   intro: "The first radios and televisions and the first computers worked with vacuum tubes. You will find out how current can pass through a vacuum, where there are no charge carriers, and how the vacuum diode and triode work. The real profile also studies the cathode-ray tube, which drew the picture on old screens.",
   invata: [
     { t: "p", h: `<b>a. Thermionic emission.</b> While looking for why the bulb of a lamp darkens inside, Thomas Edison placed a metal plate in the bulb next to the filament. When the plate was connected to the positive terminal and the glowing filament to the negative one, current flowed through the circuit although the plate and the filament did not touch. The effect could be explained only after the electron was discovered (1897).` },
+    { t: "fig", id: "foto-edison65", foto: "img/t65-edison.webp", alt: "An old bulb with a glowing filament and a small metal plate inside", cap: "Edison's bulb with a plate (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 53.6, y: 22.5, t: "The glowing filament", d: "It emits electrons when heated.", k: ["f"] },
+        { x: 50.0, y: 42.3, t: "The metal plate", d: "It does not touch the filament. If it is connected to plus, it attracts the electrons and a current flows in the circuit.", k: ["p"] },
+        { x: 58.0, y: 34.4, t: "The glass bulb", d: "The air is removed, otherwise the filament would burn. In time the glass darkens because matter evaporated from the filament settles on it.", k: ["s"] },
+        { x: 60.9, y: 66.1, t: "The terminals", d: "Two are for the filament, the third for the plate.", k: ["b"] }
+      ] },
     { t: "def", titlu: "Thermionic emission", h: `<p>To leave the metal, an electron must overcome the attraction of the positive ions: the least work needed is called the <b>work function</b> ${q("Lex")}. When heated, some electrons gain kinetic energies larger than the work function and leave the metal.</p><p>The emission of electrons by heated metals is called <b>thermionic emission</b> (the Edison effect). It provides the charge carriers for current in a vacuum.</p>` },
     { t: "p", h: `Thermionic emission is like the evaporation of a liquid. The metal that loses electrons becomes positively charged and pulls them back: an <b>electron cloud</b> forms near the metal. Some electrons of the cloud return, others leave, and a dynamic equilibrium is set up. At higher temperatures the cloud is denser.` },
-    { t: "fig", id: "diodaVid", cap: "The vacuum diode and its symbol.",
+    { t: "fig", id: "foto-dioda65", foto: "img/t65-dioda.webp", alt: "A vacuum diode with a glowing filament, an electron cloud and the anode plate; its symbol below", cap: "The vacuum diode and its symbol. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 13.9, y: 18, t: "The evacuated tube", d: "The air has been pumped out of the tube, so there are no molecules to be ionised. The only carriers are the electrons given off by the cathode.", k: ["tub"] },
-        { x: 36.1, y: 26.7, t: "The anode", d: "The metal cylinder A. When its potential is higher than that of the cathode, it attracts the electrons from the cloud.", k: ["anod"] },
-        { x: 27.8, y: 18.3, t: "The cathode", d: "The filament C, heated by a separate source to about 1000 °C, gives off electrons.", k: ["catod"] },
-        { x: 36.1, y: 60, t: "The electron cloud", d: "The emitted electrons stay near the cathode. A forward voltage sends them to the anode.", k: ["nor"] },
-        { x: 77.8, y: 50, t: "The vacuum diode symbol", d: "The anode is drawn as a bar and the cathode as a filament.", k: ["simb"] }
+        { x: 52.1, y: 33.1, t: "The evacuated tube", d: "The air has been pumped out of the tube, so there are no molecules to be ionised. The only carriers are the electrons given off by the cathode.", k: ["tub"] },
+        { x: 76.6, y: 43.7, t: "The anode", d: "The metal plate A. When its potential is higher than that of the cathode, it attracts the electrons from the cloud.", k: ["anod"] },
+        { x: 22.3, y: 50.3, t: "The cathode", d: "The filament C, heated by a separate source to about 1000 °C, gives off electrons.", k: ["catod"] },
+        { x: 41.7, y: 60.8, t: "The electron cloud", d: "The emitted electrons stay near the cathode. A forward voltage sends them to the anode.", k: ["nor"] },
+        { x: 41.7, y: 86.0, t: "The vacuum diode symbol", d: "The anode is drawn as a bar and the cathode as a filament.", k: ["simb"] }
       ] },
     { t: "def", titlu: "The vacuum diode", h: `<p>The <b>vacuum diode</b> (Fleming, 1904) is an evacuated tube with two electrodes: the heated <b>cathode</b>, which gives off electrons, and the <b>anode</b>.</p><p>If the potential of the anode is higher than that of the cathode (forward voltage), the electrons of the cloud are attracted to the anode and current flows through the diode. At a reverse voltage the anode repels the electrons and no current flows. The vacuum diode lets current through <b>in one direction only</b>.</p>` },
-    { t: "fig", id: "graficDioda", cap: "Characteristic of the vacuum diode for two cathode temperatures, T₂ > T₁.",
+    { t: "fig", id: "foto-lampa65", foto: "img/t65-lampa.webp", alt: "A glass electronic valve with the metal cylinder of the anode and a cathode glowing orange", cap: "A radio valve (illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 75, y: 46.7, t: "Temperature T₁", d: "At the lower cathode temperature the saturation current is smaller.", k: ["t1"] },
-        { x: 75, y: 23.3, t: "Temperature T₂", d: "At the higher temperature the cathode gives off more electrons per second: the saturation current increases.", k: ["t2"] },
-        { x: 30.6, y: 36.7, t: "The saturation current", d: "When all the electrons emitted in a second reach the anode, the current no longer increases as the voltage rises.", k: ["sat"] },
-        { x: 15.3, y: 76.7, t: "Zero and reverse voltage", d: "At zero voltage a small current flows: the fastest electrons reach the anode on their own. The current drops to zero at a small reverse voltage.", k: ["neg"] }
+        { x: 47.6, y: 51.6, t: "The anode", d: "The dark metal cylinder. It surrounds the cathode to collect the electrons from all sides.", k: ["a"] },
+        { x: 50.0, y: 28.6, t: "The cathode", d: "It glows orange because it is heated to almost 1000&nbsp;°C.", k: ["c"] },
+        { x: 59.5, y: 50.3, t: "The vacuum", d: "The pressure is hundreds of millions of times lower than atmospheric pressure: the electron flies to the anode without hitting molecules.", k: ["s"] },
+        { x: 55.1, y: 95.2, t: "The pins", d: "They connect it to the circuit. A burnt-out valve is pulled from its socket and replaced.", k: ["p"] }
+      ] },
+    { t: "fig", id: "foto-grafic65", foto: "img/t41-fond.webp", alt: "The current of a vacuum diode grows with the voltage up to saturation, which is larger at temperature T₂", cap: "Characteristic of the vacuum diode for two cathode temperatures, T₂ > T₁. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 80.4, y: 60.8, t: "Temperature T₁", d: "At the lower cathode temperature the saturation current is smaller.", k: ["t1"] },
+        { x: 80.4, y: 33.1, t: "Temperature T₂", d: "At the higher temperature the cathode gives off more electrons per second: the saturation current increases.", k: ["t2"] },
+        { x: 46.1, y: 51.9, t: "The saturation current", d: "When all the electrons emitted in a second reach the anode, the current no longer increases as the voltage rises.", k: ["sat"] },
+        { x: 8.2, y: 86.0, t: "Zero and reverse voltage", d: "At zero voltage a small current flows: the fastest electrons reach the anode on their own. The current drops to zero at a small reverse voltage.", k: ["neg"] }
       ] },
     { t: "p", h: `As the forward voltage rises, more and more electrons reach the anode, the cloud thins and emission becomes easier: the current increases faster than in proportion to the voltage, so <b>Ohm's law does not hold</b>. When all the electrons emitted in a second reach the anode, the current reaches the <b>saturation</b> value ${q("Isat")}, which increases with the temperature of the cathode. A cathode coated with oxides of barium, calcium or strontium has a smaller work function and works at lower temperatures.` },
     { t: "sim", nume: "diodaVid" },
@@ -556,26 +570,63 @@ T["6-5"] = {
       ex: "At a higher temperature the cathode gives off more electrons per second, so the saturation current increases.",
       indiciu: "The saturation current depends on the number of electrons emitted per second." },
     { t: "def", titlu: "The triode", h: `<p>The <b>triode</b> has a third electrode, the <b>grid</b>: a spiral or a fine mesh placed between the cathode and the anode, close to the cathode. If the potential of the grid is higher than that of the cathode, the electrons are accelerated and the current through the tube increases a lot; if it is lower, the electrons are slowed and the current decreases.</p><p>A small change in the grid potential produces a large change in the anode current: the triode <b>amplifies</b> electric signals.</p>` },
+    { t: "fig", id: "foto-trioda65", foto: "img/t65-trioda.webp", alt: "The inside of an electronic valve: the white cathode, the spiral grid and the metal anode", cap: "A triode cut open to show its inside (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 51.3, y: 51.6, t: "The cathode", d: "The white tube is covered with oxides that emit electrons easily. The heating wire is inside it.", k: ["c"] },
+        { x: 44.6, y: 39.7, t: "The grid", d: "The thin spiral lets the electrons pass between its turns. Its potential decides how many reach the anode.", k: ["g"] },
+        { x: 46.1, y: 66.1, t: "The anode", d: "The metal cylinder, cut in half here, collects the electrons.", k: ["a"] }
+      ] },
+    { t: "fig", id: "foto-amplificator65", foto: "img/t65-amplificator.webp", alt: "An amplifier with four electronic valves glowing orange", cap: "A valve audio amplifier (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 41.7, y: 35.7, t: "The valves", d: "The weak signal from a guitar or a record player reaches the grid and controls the large current in the anode circuit.", k: ["l"] },
+        { x: 77.4, y: 37.0, t: "The transformers", d: "They supply hundreds of volts for the anodes and match the amplifier to the loudspeaker.", k: ["t"] },
+        { x: 29.8, y: 55.6, t: "Heat", d: "Much of the energy is lost heating the cathodes. That is why valves were replaced by transistors.", k: ["r"] },
+        { x: 52.1, y: 74.1, t: "The controls", d: "The knobs turn potentiometers like those in topic 5.5.", k: ["b"] }
+      ] },
     { t: "p", h: `Vacuum tubes were the basis of radio electronics in the early 20th century. After the transistor was invented (topic 6.7), they were gradually replaced by semiconductor elements, which are smaller and need no energy to heat a cathode. Tubes are still used where large currents flow that would destroy semiconductors, for example in the transmitters of radio and television stations.` },
     { t: "p", real: true, h: `<b>b. The cathode-ray tube.</b> At very low pressures Johann Hittorf (1869) and William Crookes noticed that radiation comes out of the cathode and makes the walls of the tube glow: <b>cathode rays</b>. They press on objects and heat them, produce X-rays when stopped, make fluorescent substances glow and are deflected by electric and magnetic fields. After 1897 it was established that cathode rays are a <b>beam of electrons</b>.` },
-    { t: "fig", real: true, id: "tubCatodic", cap: "Diagram of the cathode-ray tube.",
+    { t: "fig", real: true, id: "foto-crt65", foto: "img/t41-fond.webp", alt: "The electron beam tube: the gun, the deflection plates, the beam and the fluorescent screen", cap: "Diagram of the cathode-ray tube. Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 21.1, y: 38, t: "The electron gun", d: "The filament F heats the cathode C, which gives off electrons. The control electrode Em sets their number, and the anodes A₁ and A₂ accelerate and focus them.", k: ["tun"] },
-        { x: 38.2, y: 61.4, t: "The vertical deflection plates", d: "The electrons are attracted to the plate with the higher potential: the beam moves up or down.", k: ["pv"] },
-        { x: 50.8, y: 47, t: "The horizontal deflection plates", d: "The second pair of plates moves the beam left or right.", k: ["po"] },
-        { x: 68, y: 36, t: "The beam", d: "The fast electrons fly in a straight line after leaving the space between the plates.", k: ["fas"] },
-        { x: 90.3, y: 75, t: "The screen", d: "The screen is coated inside with a fluorescent substance. Where the beam falls, the bright spot Sp appears.", k: ["ecran"] }
+        { x: 22.3, y: 39.7, t: "The electron gun", d: "The filament F heats the cathode C, which gives off electrons. The control electrode Em sets their number, and the anodes A₁ and A₂ accelerate and focus them.", k: ["tun"] },
+        { x: 31.2, y: 66.1, t: "The vertical deflection plates", d: "The electrons are attracted to the plate with the higher potential: the beam moves up or down.", k: ["pv"] },
+        { x: 53.6, y: 45.0, t: "The horizontal deflection plates", d: "The second pair of plates moves the beam left or right.", k: ["po"] },
+        { x: 67.0, y: 33.1, t: "The beam", d: "The fast electrons fly in a straight line after leaving the space between the plates.", k: ["fas"] },
+        { x: 84.8, y: 74.1, t: "The screen", d: "The screen is coated inside with a fluorescent substance. Where the beam falls, the bright spot Sp appears.", k: ["ecran"] }
       ] },
     { t: "def", real: true, titlu: "The cathode-ray tube", h: `<p>The filament, cathode, control electrode and anodes form the <b>electron gun</b>, which produces a narrow beam of fast electrons. Two pairs of <b>deflection plates</b> move the beam up and down and sideways, and a bright spot appears on the fluorescent <b>screen</b>.</p><p>Sweeping across the screen with different brightness, the spot draws the picture: this is how television picture tubes, old monitors and oscilloscopes worked. Colour tubes have three electron guns, for red, green and blue.</p>` },
+    { t: "fig", real: true, id: "foto-cinescop65", foto: "img/t65-cinescop.webp", alt: "A television tube with a thin glass neck, a wide cone and the screen on the right", cap: "The tube of an old television seen from the side (illustrative image, the beam is drawn). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 31.6, y: 43.7, t: "The electron gun", d: "It is in the neck of the tube and produces the electron beam.", k: ["t"] },
+        { x: 43.9, y: 39.7, t: "The place of the coils", d: "In televisions the beam is deflected by magnetic coils placed around the neck, not by plates. Plates are used in oscilloscopes.", k: ["b"] },
+        { x: 63.2, y: 42.3, t: "The cone", d: "It is covered inside with a conducting layer connected to the high voltage.", k: ["c"] },
+        { x: 57.3, y: 17.2, t: "The high-voltage contact", d: "15–25&nbsp;kV are applied here. Do not open an old television: the tube can stay charged long after it is switched off.", k: ["k"] },
+        { x: 79.6, y: 55.6, t: "The screen", d: "The glass is thick, to withstand atmospheric pressure and stop weak X-rays.", k: ["e"] }
+      ] },
     { t: "sim", real: true, nume: "tubCatodic" },
-    { t: "ist", titlu: "Thomas Alva Edison (1847–1931)", h: "American inventor. He improved the incandescent lamp and built the phonograph and the first power stations. Studying the darkening of bulbs, he observed electric current in a vacuum, later called the Edison effect." },
-    { t: "p", uz: 1, h: `<b>From everyday life: where vacuum tubes still work</b> <table class="tab"><tr><th>Device</th><th>Which tube it has</th><th>What it is for</th></tr><tr><td>A microwave oven</td><td>a magnetron</td><td>it produces the microwaves that heat the food</td></tr><tr><td>An X-ray machine</td><td>an X-ray tube</td><td>accelerated electrons hit the anode and X-rays appear</td></tr><tr><td>A guitar amplifier</td><td>triodes and other valves</td><td>it amplifies the signal; musicians value its sound</td></tr><tr><td>An old television set</td><td>a cathode-ray tube</td><td>it drew the picture on the screen</td></tr></table>` },
+    { t: "ist", img: "img/savant-edison.webp", sursa: "Illustrative portrait", titlu: "Thomas Alva Edison (1847–1931)", h: "American inventor. He improved the incandescent lamp and built the phonograph and the first power stations. Studying the darkening of bulbs, he observed electric current in a vacuum, later called the Edison effect." },
+    { t: "p", uz: 1, h: `<b>From everyday life: where vacuum tubes still work</b> <table class="tab"><tr><th>Device</th><th>Which tube it has</th><th>What it is for</th></tr><tr><td>A microwave oven</td><td>a magnetron</td><td>it produces the microwaves that heat the food</td></tr><tr><td>An X-ray machine</td><td>an X-ray tube</td><td>accelerated electrons hit the anode and X-rays appear</td></tr><tr><td>A guitar amplifier</td><td>triodes and other valves</td><td>it amplifies the signal; musicians value its sound</td></tr><tr><td>An old television set</td><td>a cathode-ray tube</td><td>it drew the picture on the screen</td></tr><tr><td>Electron microscope</td><td>an electron gun and magnetic lenses</td><td>it shows viruses and even atoms, too small for an optical microscope</td></tr></table>` },
+    { t: "fig", id: "foto-razex65", foto: "img/t65-razex.webp", alt: "A glass bulb with a small cathode on the left and a tilted metal disc on the right", cap: "An X-ray tube (illustrative image, the electrons and the rays are drawn). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 43.9, y: 58.2, t: "The cathode", d: "The heated filament emits electrons. Its heating current sets how many X-rays are produced.", k: ["c"] },
+        { x: 55.1, y: 42.3, t: "The anode", d: "The tungsten disc stops the electrons suddenly. Almost 99&nbsp;% of the energy becomes heat and only 1&nbsp;% X-rays.", k: ["a"] },
+        { x: 75.1, y: 43.7, t: "The rotor", d: "In medical tubes the anode rotates so that it does not melt in one place.", k: ["r"] },
+        { x: 63.7, y: 73.5, t: "The X-rays", d: "They leave sideways. The doctor stands behind a wall with lead and the patient receives the smallest possible dose.", k: ["x"] }
+      ] },
     { t: "exemplu", titlu: "Solved problem: the X-ray tube", enunt: `In an X-ray machine the electrons are accelerated by a voltage of 60&nbsp;kV, and the current through the tube is 5&nbsp;mA. What energy does an electron have when it hits the anode? What power does the anode receive?`,
       seDa: [`${q("U")} = 60&nbsp;kV`, `${q("I")} = 5&nbsp;mA`, `${q("e")} = 1.6·10<sup>−19</sup>&nbsp;C`], si: [`${q("U")} = 6·10<sup>4</sup>&nbsp;V`, `${q("I")} = 5·10<sup>−3</sup>&nbsp;A`],
       pasi: [`<i>E</i><sub>c</sub> = ${q("e")}${q("U")} = 1.6·10<sup>−19</sup> × 6·10<sup>4</sup>&nbsp;J = 9.6·10<sup>−15</sup>&nbsp;J = 60&nbsp;keV`, `${q("P")} = ${q("U")}${q("I")} = 6·10<sup>4</sup> × 5·10<sup>−3</sup>&nbsp;W = 300&nbsp;W`, `Almost all of this power becomes heat, so the anode is made of a metal with a high melting point.`], r: `<i>E</i><sub>c</sub> = 9.6·10<sup>−15</sup>&nbsp;J; ${q("P")} = 300&nbsp;W` },
     { t: "exemplu", titlu: "Solved problem: how many electrons in one X-ray picture?", enunt: `Taking an X-ray picture lasts 0.1&nbsp;s, with a current of 5&nbsp;mA through the tube. How many electrons reach the anode in this time?`,
       seDa: [`<i>t</i> = 0.1&nbsp;s`, `${q("I")} = 5&nbsp;mA`, `${q("e")} = 1.6·10<sup>−19</sup>&nbsp;C`], si: [`${q("I")} = 5·10<sup>−3</sup>&nbsp;A`],
       pasi: [`${q("q")} = ${q("I")}<i>t</i> = 5·10<sup>−3</sup> × 0.1&nbsp;C = 5·10<sup>−4</sup>&nbsp;C`, `${q("Ne")} = ${fr(`${q("q")}`, `${q("e")}`)} = ${fr(`5·10<sup>−4</sup>`, `1.6·10<sup>−19</sup>`)} ≈ 3.1·10<sup>15</sup>`], r: `${q("Ne")} ≈ 3.1·10<sup>15</sup>` },
+    { t: "exemplu", titlu: "Solved problem: how fast the electrons fly", enunt: `In a vacuum diode the voltage between the cathode and the anode is 100&nbsp;V. At what speed does an electron that left the cathode with almost no speed reach the anode? The mass of the electron is 9.1·10<sup>−31</sup>&nbsp;kg.`,
+      seDa: [`<i>U</i> = 100&nbsp;V`, `<i>e</i> = 1.6·10<sup>−19</sup>&nbsp;C`, `<i>m</i> = 9.1·10<sup>−31</sup>&nbsp;kg`], si: [`the data are in SI units`],
+      pasi: [`The work of the field becomes kinetic energy: <i>e</i><i>U</i> = ${fr(`<i>m</i><i>v</i><sup>2</sup>`, `2`)}.`, `<i>v</i><sup>2</sup> = ${fr(`2<i>e</i><i>U</i>`, `<i>m</i>`)} = ${fr(`2 × 1.6·10<sup>−19</sup> × 100`, `9.1·10<sup>−31</sup>`)} ≈ 3.5·10<sup>13</sup>`, `<i>v</i> ≈ 5.9·10<sup>6</sup>&nbsp;m/s`, `That is almost 6000&nbsp;km/s! In a vacuum there are no molecules to slow the electrons down.`], r: `<i>v</i> ≈ 5.9·10<sup>6</sup>&nbsp;m/s` },
+    { t: "exemplu", titlu: "Solved problem: how many times the triode amplifies", enunt: `When the grid voltage rises by 0.2&nbsp;V, the anode current of a triode grows by 1&nbsp;mA. The current passes through a 10&nbsp;kΩ resistor. By how much does the voltage on the resistor change? How many times is the signal amplified?`,
+      seDa: [`Δ<i>U</i><sub>g</sub> = 0.2&nbsp;V`, `Δ<i>I</i> = 1&nbsp;mA`, `<i>R</i> = 10&nbsp;kΩ`], si: [`Δ<i>I</i> = 10<sup>−3</sup>&nbsp;A`, `<i>R</i> = 10<sup>4</sup>&nbsp;Ω`],
+      pasi: [`Δ<i>U</i> = <i>R</i>·Δ<i>I</i> = 10<sup>4</sup> × 10<sup>−3</sup>&nbsp;V = 10&nbsp;V`, `<i>k</i> = ${fr(`Δ<i>U</i>`, `Δ<i>U</i><sub>g</sub>`)} = ${fr(`10`, `0.2`)} = 50`, `The extra energy comes from the source in the anode circuit, not from the grid: the grid only controls the current.`], r: `Δ<i>U</i> = 10&nbsp;V; <i>k</i> = 50` },
+    { t: "exemplu", real: true, titlu: "Solved problem: the spot on the oscilloscope screen", enunt: `Electrons accelerated by a voltage of 2&nbsp;kV pass between two horizontal plates 4&nbsp;cm long and 1&nbsp;cm apart. There are 50&nbsp;V on the plates and the screen is 20&nbsp;cm from the middle of the plates. By how much does the spot move?`,
+      seDa: [`<i>U</i><sub>0</sub> = 2&nbsp;kV; <i>U</i> = 50&nbsp;V`, `<i>l</i> = 4&nbsp;cm; <i>d</i> = 1&nbsp;cm`, `<i>L</i> = 20&nbsp;cm`], si: [`<i>U</i><sub>0</sub> = 2000&nbsp;V`, `<i>l</i> = 0.04&nbsp;m; <i>d</i> = 0.01&nbsp;m`, `<i>L</i> = 0.2&nbsp;m`],
+      pasi: [`On entering the plates: <i>m</i><i>v</i><sub>0</sub><sup>2</sup> = 2<i>e</i><i>U</i><sub>0</sub>. Between the plates the electron gains the vertical speed <i>v</i><sub>y</sub> = <i>a</i><i>t</i> = ${fr(`<i>e</i><i>U</i>`, `<i>m</i><i>d</i>`)}·${fr(`<i>l</i>`, `<i>v</i><sub>0</sub>`)}.`, `tg α = ${fr(`<i>v</i><sub>y</sub>`, `<i>v</i><sub>0</sub>`)} = ${fr(`<i>U</i><i>l</i>`, `2<i>d</i><i>U</i><sub>0</sub>`)} = ${fr(`50 × 0.04`, `2 × 0.01 × 2000`)} = 0.05`, `<i>y</i> = <i>L</i>·tg α = 0.2 × 0.05&nbsp;m = 0.01&nbsp;m`, `The mass and the charge of the electron have cancelled out. The displacement is proportional to the voltage <i>U</i>, which is why an oscilloscope can measure voltages.`], r: `<i>y</i> = 1&nbsp;cm` },
     { t: "ret", titlu: "Remember", h: `<p>In a vacuum the charge carriers are electrons given off by the heated cathode (thermionic emission). The vacuum diode conducts in one direction; its current does not obey Ohm's law and reaches saturation. The triode amplifies signals.</p><p>Science profile: the cathode-ray tube has the electron gun, the deflection plates and the fluorescent screen.</p>` },
     { t: "marimi", lista: ["Lex", "Isat", "U", "I", "e", "me"] },
     { t: "concepte", lista: ["work function", "thermionic emission", "electron cloud", "vacuum diode", "saturation", "triode", "grid", "cathode rays", "electron gun", "deflection plates"] }

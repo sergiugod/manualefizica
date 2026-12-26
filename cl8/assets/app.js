@@ -104,7 +104,7 @@ const ILU = {
   "3-4": { s: "img/u-3-4.webp", f: "<i>I</i> = <i>U</i> : <i>R</i>" }, "3-5": { s: "img/u-3-5.webp", f: "<i>Q</i> = <i>I</i>² · <i>R</i> · <i>t</i>" }, "3-6": { s: "img/u-3-6.webp" }
 };
 const ILU_REZ = { I: "img/u-rezumat-1.webp", II: "img/u-rezumat-2.webp", IV: "img/u-rezumat-4.webp", III: "img/u-rezumat-3.webp" }, ILU_EV = "img/u-evaluare.webp";
-const iluPag = (h, tip) => tip === "rezumat" ? ILU_REZ[capPag(h).nr] : tip === "evaluare" ? ILU_EV : "";
+const iluPag = (h, tip) => tip === "rezumat" ? ILU_REZ[capPag(h).nr] : tip === "evaluare" ? ILU_EV : { "c1-lab2": "img/u-lab-2.webp", "c2-lab3": "img/u-lab-3c.webp" }[h] || "";
 const ILU_CAP = { c1: "1-1", c2: "2-4", c3: "3-3", c4: "4-2" };
 const HERO = "img/hero-cl8.webp";          // fotografia de pe prima pagină
 const artTema = (cheie, art, k) => { const i = ILU[cheie]; return i ? `<img class="ph" src="${i.s}" alt="" loading="lazy">${i.f ? `<span class="phf${i.p || ""}">${i.f}</span>` : ""}` : `<canvas data-art="${art}" data-k="${k}" width="320" height="180" aria-hidden="true"></canvas>`; };

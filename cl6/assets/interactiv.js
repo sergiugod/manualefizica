@@ -396,6 +396,9 @@ F["foto-ceas63"] = () => peste("fs63", `${raz6(560, 60, 700, 120)}`);
 F["foto-soare64"] = () => peste("fs64", "");
 F["foto-ochelari64"] = () => peste("fo64", `${raz6(1180, 30, 1010, 150, "#ffe066", 5)}`);
 F["foto-luna64"] = () => peste("fl64", "");
+/* == imagini noi == */
+F["foto-fierberen"] = () => peste("nt43fierbere", `<g data-k="c">${et(890, 250, `${LB("≈ 100 °C", "≈ 100 °C", "≈ 100 °C")}`, "start")}</g>`);
+/* == sfârșit imagini noi == */
 F["foto-telescop64"] = () => peste("ft64", `${raz6(620, 170, 680, 330, "#cfe4ff", 4)}${raz6(660, 160, 712, 325, "#cfe4ff", 4)}`);
 
 /* Întrebarea-mister: elevul alege o ipoteză; la sfârșitul temei, blocul „dezl” o compară cu explicația. */

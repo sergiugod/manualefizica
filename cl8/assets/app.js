@@ -105,6 +105,7 @@ const ILU = {
 const ILU_REZ = { III: "img/u-rezumat-3.webp" }, ILU_EV = "img/u-evaluare.webp";
 const iluPag = (h, tip) => tip === "rezumat" ? ILU_REZ[capPag(h).nr] : tip === "evaluare" ? ILU_EV : "";
 const ILU_CAP = { c1: "1-1", c3: "3-3" };
+const HERO = "img/hero-cl8.webp";          // fotografia de pe prima pagină
 const artTema = (cheie, art, k) => { const i = ILU[cheie]; return i ? `<img class="ph" src="${i.s}" alt="" loading="lazy">${i.f ? `<span class="phf${i.p || ""}">${i.f}</span>` : ""}` : `<canvas data-art="${art}" data-k="${k}" width="320" height="180" aria-hidden="true"></canvas>`; };
 const capInfo = (c) => CAP[c.id] || CAP.c1;
 function bandaSus(o) {               // banda bleumarin de sus a paginilor interioare
@@ -241,7 +242,7 @@ function paginaAcasa() {
   const nrTeme = M.capitole.reduce((s, c) => s + c.teme.length, 0);
   const teme = toateTemele(), medie = teme.length ? Math.round(teme.reduce((s, t) => s + progresTema(t.id), 0) / teme.length) : 0;
   view.innerHTML = `
-  <section class="hero"><div class="w">
+  <section class="hero cu-foto"><img class="hfoto" src="${HERO}" alt=""><div class="hvoal"></div><div class="w">
     <div>
       <span class="pill"><i></i>Manual interactiv · clasa a VIII-a</span>
       <h1>Fizica <span class="gtext">clasei a VIII-a</span></h1>
@@ -255,13 +256,6 @@ function paginaAcasa() {
         <a class="btn primary" href="#${ult || "tema-1-1"}">${ult && titluUlt ? "Continuă: " + esc(titluUlt.titlu) : "Începe cu tema 1.1"} →</a>
         <a class="btn ghost" href="#parcurs">Parcursul meu</a>
       </div>
-    </div>
-    <div class="scene">
-      <canvas id="heroCanvas" width="640" height="480" aria-label="Animație: un pendul care oscilează și unda pe care o produce"></canvas>
-      <span class="fchip" style="left:0;top:2%"><i style="background:#1d5fd0">T</i><span><small>Perioada</small>T = t / n</span></span>
-      <span class="fchip" style="right:2%;top:4%"><i style="background:#f06d1a">ν</i><span><small>Frecvența</small>ν = 1 / T</span></span>
-      <span class="fchip" style="right:2%;top:36%"><i style="background:#0d9488">v</i><span><small>Viteza undei</small>v = λ · ν</span></span>
-      <span class="fchip" style="left:0;bottom:2%"><i style="background:#16a34a">E</i><span><small>Energia</small>E = E<sub>p</sub> + E<sub>c</sub></span></span>
     </div>
   </div></section>
   <div class="w">
@@ -283,7 +277,6 @@ function paginaAcasa() {
   const n = document.getElementById("nume"), c = document.getElementById("clasa");
   n.oninput = () => { P.nume = n.value; salveaza(); }; c.oninput = () => { P.clasa = c.value; salveaza(); };
   view.querySelectorAll(".gc").forEach((b) => b.onclick = () => document.getElementById("cap-" + b.dataset.cap).scrollIntoView({ behavior: "smooth" }));
-  porneste(document.getElementById("heroCanvas"), "hero");
   view.querySelectorAll("canvas[data-art]").forEach((cv) => { try { window.SIMS.arta(cv, cv.dataset.art, cv.dataset.k); } catch (e) {} });
 }
 function sectiuneCapitol(c) {

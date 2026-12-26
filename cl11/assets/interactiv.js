@@ -696,6 +696,7 @@ F["foto-energie"] = () => { const X = 130, Y = 640, QX = 700, QY = 170; return p
 F["foto-blit"] = () => peste("fbl", `<g data-k="corp"><path class="inel" d="M570 210 L 752 208 L 742 300 L 716 372 L 600 374 L 566 330 Z" style="stroke:#7ee0f5"/></g>`);
 F["foto-deschis"] = () => peste("fds", `<g data-k="cond"><path class="inel" d="M434 462 L 640 352 Q 700 372 706 460 L 500 594 Q 440 560 434 462 Z" style="stroke:#ffd166"/></g><g data-k="tub"><path class="inel" d="M832 200 L 880 176 L 1004 290 L 1000 346 L 960 346 L 838 236 Z" style="stroke:#7ee0f5"/></g><g data-k="pl"><path class="inel" d="M636 306 L 778 240 L 948 376 L 800 484 Z" style="stroke:#7ee787"/></g>`);
 F["foto-tub"] = () => peste("ftb", "");
+F["foto-super47"] = () => peste("fsu47", `${et(370, 672, LB("≈ 1 F", "≈ 1 Ф", "≈ 1 F"))}${et(568, 642, LB("≈ 100 F", "≈ 100 Ф", "≈ 100 F"))}${et(818, 612, LB("≈ 3000 F", "≈ 3000 Ф", "≈ 3000 F"))}<g data-k="bor"><ellipse class="inel" cx="824" cy="136" rx="84" ry="52" style="stroke:#ffd166"/></g>`);
 F["foto-baterii47"] = () => peste("fb7", `<g data-k="cut"><path class="inel" d="M410 150 L 520 80 L 770 150 L 770 240 L 580 186 L 412 216 Z" style="stroke:#ffd166"/></g>`);
 
 /* 4.8 Suprafețele echipotențiale */

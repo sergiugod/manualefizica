@@ -124,6 +124,7 @@ const xPag = (h) => { const c = capPag(h); return (c.extra || []).find((x) => x.
 const crumbCap = (h) => `Capitolul ${capPag(h).nr}`;
 const chipMan = (p) => !p ? "" : M.manualUrl ? `<a class="chip k" href="${M.manualUrl}">Manualul, p. ${p}</a>` : `<span class="chip k">Manualul, p. ${p}</span>`;
 const primaTema = () => (toateTemele()[0] || { id: "" });
+const HERO = "img/hero-cl12.webp";          // fotografia de pe prima pagină
 const capInfo = (c) => CAP[c.id] || CAP.c1;
 function bandaSus(o) {               // banda bleumarin de sus a paginilor interioare
   return `<header class="lhead"><div class="w">
@@ -261,7 +262,7 @@ function paginaAcasa() {
   const nrTeme = M.capitole.reduce((s, c) => s + c.teme.length, 0);
   const teme = toateTemele(), medie = teme.length ? Math.round(teme.reduce((s, t) => s + progresTema(t.id), 0) / teme.length) : 0;
   view.innerHTML = `
-  <section class="hero"><div class="w">
+  <section class="hero cu-foto"><img class="hfoto" src="${HERO}" alt=""><div class="hvoal"></div><div class="w">
     <div>
       <span class="pill"><i></i>Manual interactiv · clasa a XII-a</span>
       <h1>Fizica <span class="gtext">clasei a XII-a</span></h1>
@@ -276,13 +277,6 @@ function paginaAcasa() {
         <a class="btn primary" href="#${ult || "tema-" + primaTema().id}">${ult && titluUlt ? "Continuă: " + esc(titluUlt.titlu) : "Începe cu tema " + primaTema().nr} →</a>
         <a class="btn ghost" href="#parcurs">Parcursul meu</a>
       </div>
-    </div>
-    <div class="scene">
-      <canvas id="heroCanvas" width="640" height="480" aria-label="Animație: liniile câmpului magnetic al unui magnet și un electron care se rotește în câmp magnetic"></canvas>
-      <span class="fchip" style="left:0;top:2%"><i style="background:#f06d1a">F</i><span><small>Forța electromagnetică</small>F<sub>m</sub> = I · l · B · sin α</span></span>
-      <span class="fchip" style="right:2%;top:4%"><i style="background:#0d9488">F</i><span><small>Forța Lorentz</small>F<sub>L</sub> = q · υ · B · sin α</span></span>
-      <span class="fchip" style="right:2%;top:36%"><i style="background:#1d5fd0">Φ</i><span><small>Fluxul magnetic</small>Φ = B · S · cos α</span></span>
-      <span class="fchip" style="left:0;bottom:2%"><i style="background:#16a34a">ℰ</i><span><small>Legea inducției</small>ℰ<sub>i</sub> = −ΔΦ / Δt</span></span>
     </div>
   </div></section>
   <div class="w">
@@ -305,7 +299,6 @@ function paginaAcasa() {
   const n = document.getElementById("nume"), c = document.getElementById("clasa");
   n.oninput = () => { P.nume = n.value; salveaza(); }; c.oninput = () => { P.clasa = c.value; salveaza(); };
   view.querySelectorAll(".gc").forEach((b) => b.onclick = () => document.getElementById("cap-" + b.dataset.cap).scrollIntoView({ behavior: "smooth" }));
-  porneste(document.getElementById("heroCanvas"), "hero");
   view.querySelectorAll("canvas[data-art]").forEach((cv) => { try { window.SIMS.arta(cv, cv.dataset.art, cv.dataset.k); } catch (e) {} });
 }
 function sectiuneCapitol(c) {

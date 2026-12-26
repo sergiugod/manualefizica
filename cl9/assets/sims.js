@@ -32,7 +32,7 @@ function bucla(canvas, fn) {
   const pas = (now) => {
     if (!activ) return;
     const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;   // primul cadru poate veni „din trecut”
-    if (viz) fn(dt, now);
+    if (viz) { fn(dt, now); if (canvas._man) canvas._man(now); }
     id = requestAnimationFrame(pas);
   };
   id = requestAnimationFrame(pas);
@@ -58,6 +58,46 @@ function linie(x, x1, y1, x2, y2, culoare, gros = 1, punctat = false) {
 function disc(x, cx, cy, r, culoare) { x.fillStyle = culoare; x.beginPath(); x.arc(cx, cy, r, 0, PI2); x.fill(); }
 function text(x, s, px, py, culoare, al = "left", font = "600 14px Inter, system-ui, sans-serif") { x.fillStyle = culoare; x.font = font; x.textAlign = al; x.fillText(s, px, py); }
 
+/* ===== manevre:început ===== Manevrarea directă a simulărilor, cu mouse-ul, cu creionul sau cu degetul.
+   manevre(P, ctl, lista): fiecare element este un loc din desen pe care elevul îl poate trage sau apăsa.
+     k – cheia cursorului schimbat; sina: [x0, y0, x1, y1] – drumul mânerului, de la minim la maxim; at – locul mânerului: () => [x, y] sau null
+     pune: (X, Y) => valoarea; rel: (dx, dy) => cu cât se schimbă; apasa – cheia butonului sau o funcție; next – cheia listei din care se trece la următorul element
+     zona – (X, Y) => true unde se poate prinde; start / muta / stop – tragere cu reguli proprii; semn – numai semnul, tragerea o face funcția „tragere”
+     et – eticheta; ep – locul ei: "s" stânga, "d" dreapta, "j" jos, "u" sus; el: [x, y, aliniere] – loc fix; dir – "h", "v", "o", "a" (apăsare) */
+function pctMan(P, e) { const r = P.c.getBoundingClientRect(), s = Math.min(r.width / P.w, r.height / P.h); return [(e.clientX - r.left - (r.width - P.w * s) / 2) / s, (e.clientY - r.top - (r.height - P.h * s) / 2) / s]; }
+function manevre(P, ctl, H, txt) {
+  const c = P.c, x = P.x, g = (k) => ctl.querySelector(`[data-k="${k}"]`), lim = (v, a, b) => Math.max(a, Math.min(b, v)); let act = null, hov = null, fol = false;
+  const p = document.createElement("p"); p.className = "manevre"; p.textContent = txt || "Trage de cercurile galbene sau apasă pe ele, direct în desen, cu mouse-ul ori cu degetul. Merg și butoanele de sub desen."; const cut = c.closest(".sim"), ind = cut.querySelector(".indemn") || cut.querySelector("h4"); if (ind && !cut.querySelector(".manevre")) ind.after(p);
+  H.forEach((h) => {
+    if (h.sina) { const [a, b, e, f] = h.sina, i = g(h.k), L2 = (e - a) ** 2 + (f - b) ** 2; h.at = () => { const u = (+i.value - +i.min) / (+i.max - +i.min); return [a + (e - a) * u, b + (f - b) * u]; }; h.pune = (X, Y) => +i.min + (+i.max - +i.min) * lim(((X - a) * (e - a) + (Y - b) * (f - b)) / L2, 0, 1); h.dir = h.dir || (Math.abs(e - a) > Math.abs(f - b) ? "h" : "v"); }
+    h.trg = !!(h.k || h.muta || h.start || h.stop || h.semn); h.dir = h.dir || (h.trg ? "h" : "a");
+  });
+  const viu = (h) => !(h.k && g(h.k).disabled) && !(h.next && g(h.next).disabled), loc = (h) => (h.at && viu(h) ? h.at() : null);
+  const cauta = (X, Y) => { const s = P.w / Math.max(1, c.getBoundingClientRect().width), R = Math.max(18, 22 * s); let b = null, m = 1e9; H.forEach((h) => { if (h.semn) return; const q = loc(h); if (!q) return; const d = Math.hypot(X - q[0], Y - q[1]); if (d < Math.max(R, h.R || 0) && d < m) { m = d; b = h; } }); return b || H.find((h) => !h.semn && viu(h) && h.zona && h.zona(X, Y)) || null; };
+  const scrie = (k, v) => { const i = g(k), a = i.value; i.value = lim(v, +i.min, +i.max); if (i.value !== a) { i.dispatchEvent(new Event("input", { bubbles: true })); i.dispatchEvent(new Event("change", { bubbles: true })); } };
+  const apasa = (h, X, Y) => { if (h.next) { const s = g(h.next); s.selectedIndex = (s.selectedIndex + 1) % s.options.length; s.dispatchEvent(new Event("input", { bubbles: true })); s.dispatchEvent(new Event("change", { bubbles: true })); } else if (typeof h.apasa === "function") h.apasa(X, Y); else if (h.apasa) { const b = g(h.apasa); if (!b.disabled) b.click(); } };
+  c._cauta = cauta; c._manere = H; c.style.touchAction = "auto";
+  // pe telefon pagina se derulează normal, în afară de cazul în care degetul a prins un mâner
+  c.addEventListener("touchstart", (e) => { if (e.touches.length > 1) return; const h = cauta(...pctMan(P, e.touches[0])); if (h && h.trg) e.preventDefault(); }, { passive: false });
+  c.addEventListener("pointerdown", (e) => { fol = true; if (e.button > 0 || act) return; const [X, Y] = pctMan(P, e), h = cauta(X, Y); if (!h) return; act = { h, X, Y, x0: X, y0: Y, id: e.pointerId, mut: false }; if (h.start) act.o = h.start(X, Y, act); const q = loc(h) || [X, Y]; act.ox = q[0] - X; act.oy = q[1] - Y; if (h.k) act.v0 = +g(h.k).value; try { c.setPointerCapture(e.pointerId); } catch (z) {} if (h.trg) { c.style.cursor = "grabbing"; if (e.pointerType === "mouse") e.preventDefault(); } });
+  c.addEventListener("pointermove", (e) => { const [X, Y] = pctMan(P, e); if (!act) { hov = cauta(X, Y); c.style.cursor = hov ? (hov.trg ? "grab" : "pointer") : ""; return; } if (e.pointerId !== act.id) return; const h = act.h; if (!act.mut && Math.hypot(X - act.x0, Y - act.y0) < 5) return; act.mut = true; act.X = X; act.Y = Y; if (h.k) scrie(h.k, h.rel ? act.v0 + h.rel(X - act.x0, Y - act.y0) : h.pune(X + act.ox, Y + act.oy)); if (h.muta) h.muta(X + act.ox, Y + act.oy, act); });
+  const gata = (e, da) => { if (!act || e.pointerId !== act.id) return; const a = act; act = null; c.style.cursor = ""; if (da && !a.mut && (a.h.apasa || a.h.next)) apasa(a.h, a.X, a.Y); if (a.h.stop) a.h.stop(a.X, a.Y, a); };
+  c.addEventListener("pointerup", (e) => gata(e, true)); c.addEventListener("pointercancel", (e) => gata(e, false)); c.addEventListener("pointerleave", () => { if (!act) hov = null; });
+  c._man = (now) => {
+    const pu = .5 + .5 * Math.sin(now / 380); x.save();
+    H.forEach((h) => {
+      const q = loc(h); if (!q || h.fara) return; const [X, Y] = q, on = act && act.h === h, ap = h.dir === "a", R = (ap ? 9 : 11) + (on || hov === h ? 2.5 : 0);
+      if (h.sina) { linie(x, ...h.sina, "rgba(5,14,40,.6)", 7); linie(x, ...h.sina, "rgba(255,255,255,.75)", 3); }
+      if (!fol) disc(x, X, Y, R + 3 + 6 * pu, `rgba(255,209,102,${.34 * (1 - pu * .6)})`);
+      disc(x, X, Y, R, "rgba(10,26,60,.88)"); x.strokeStyle = "#ffd166"; x.lineWidth = 2.6; x.setLineDash([]); x.beginPath(); x.arc(X, Y, R, 0, PI2); x.stroke();
+      if (ap) disc(x, X, Y, 3.6, "#ffd166"); else { x.fillStyle = "#fff"; const v = (u) => { x.save(); x.translate(X, Y); x.rotate(u); x.beginPath(); x.moveTo(7.6, 0); x.lineTo(2.8, -3.8); x.lineTo(2.8, 3.8); x.closePath(); x.fill(); x.restore(); }; (h.dir === "h" ? [0, 2] : h.dir === "v" ? [1, 3] : [0, 1, 2, 3]).forEach((a) => v(a * Math.PI / 2)); }
+      if (h.et) { const t = typeof h.et === "function" ? h.et() : h.et, e = h.ep || "d", F = "800 13px Inter, sans-serif", K = "#ffe9b0"; if (h.el) textF(x, t, h.el[0], h.el[1], K, h.el[2], F); else textF(x, t, X + (e === "d" ? R + 6 : e === "s" ? -R - 6 : 0), Y + (e === "j" ? R + 15 : e === "u" ? -R - 6 : 5), K, e === "d" ? "left" : e === "s" ? "right" : "center", F); }
+    });
+    x.restore(); if (act && act.h.desen) act.h.desen(x, act.X, act.Y, act);
+  };
+}
+const TRM = (s) => (window.I18N ? window.I18N.t(s) : s);
+/* ===== manevre:sfârșit ===== */
 /* Tragerea corpului cu cursorul (mouse, creion sau deget).
    fn.start(x, y) întoarce true dacă tragerea începe; fn.muta(x, y); fn.lasa(). Coordonatele sunt în unitățile pânzei. */
 function tragere(P, fn) {
@@ -67,10 +107,16 @@ function tragere(P, fn) {
     return [(e.clientX - r.left - (r.width - P.w * s) / 2) / s, (e.clientY - r.top - (r.height - P.h * s) / 2) / s];
   };
   let activ = false;
-  c.addEventListener("pointerdown", (e) => { const [x, y] = pct(e); if (fn.start(x, y) === false) return; activ = true; c.classList.add("tras"); c.setPointerCapture(e.pointerId); fn.muta(x, y); e.preventDefault(); });
+  c.addEventListener("pointerdown", (e) => { const [x, y] = pct(e); if (c._cauta && c._cauta(x, y)) return; if (fn.start(x, y) === false) return; activ = true; c.classList.add("tras"); c.setPointerCapture(e.pointerId); fn.muta(x, y); e.preventDefault(); });
+  c.addEventListener("touchstart", (e) => { if (activ) e.preventDefault(); }, { passive: false });      // pagina se derulează normal dacă degetul nu a prins nimic
   c.addEventListener("pointermove", (e) => { if (activ) fn.muta(...pct(e)); });
   const gata = () => { if (!activ) return; activ = false; c.classList.remove("tras"); fn.lasa(); };
   c.addEventListener("pointerup", gata); c.addEventListener("pointercancel", gata);
+}
+/* Cursor de sub desen legat de un obiect care se trage și cu mouse-ul: get() și set(u) lucrează cu valori de la 0 la 1 */
+function cursorPoz(P, ctl, et, get, set) {
+  const l = document.createElement("label"); l.innerHTML = et + ' <input type="range" min="0" max="100" step="1">'; const i = l.querySelector("input"), sinc = () => { i.value = Math.round(100 * get()); };
+  l.className = "cpoz"; i.addEventListener("input", () => set(i.value / 100)); ["pointermove", "pointerup"].forEach((e) => P.c.addEventListener(e, sinc)); ctl.addEventListener("change", (e) => { if (e.target !== i) setTimeout(sinc, 0); }); ctl.appendChild(l); sinc();
 }
 /* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
 const FOTO = {
@@ -339,10 +385,12 @@ S.gravitatie = (el) => {
   const xDin = (v) => XMIN + (v - p.rmin) / (p.rmax - p.rmin) * (XMAX - XMIN);
   const rDin = (px) => p.rmin + (px - XMIN) / (XMAX - XMIN) * (p.rmax - p.rmin);
   sel.onchange = () => { p = PR[+sel.value]; rr = p.r; K1.value = 1; K2.value = 1; };
-  tragere(P, { start: (px, py) => Math.abs(px - xDin(rr)) < 50 && Math.abs(py - Y) < 110, muta: (px) => { rr = rDin(Math.max(XMIN, Math.min(XMAX, px))); }, lasa: () => {} });
+  tragere(P, { start: (px, py) => Math.abs(px - xDin(rr)) < 50 && py > 40, muta: (px) => { rr = rDin(Math.max(XMIN, Math.min(XMAX, px))); }, lasa: () => {} });
   /* elevii: la o masă de k ori mai mare apar k elevi unul în spatele altuia (spre exterior) */
   const elev = (x, k, X, n, s) => { const i = foto(k); if (!i) return; const h = 196, w = h * i.naturalWidth / i.naturalHeight; for (let j = n - 1; j >= 0; j--) x.drawImage(i, X - w / 2 + s * j * 15, 262 - h - j * 3, w, h); };
   const sferaF = (x, k, X, R) => { const i = foto(k); if (!i) return; const q = k === "soare" ? R * 170 / 124 : R; x.drawImage(i, X - q, Y - q, 2 * q, 2 * q); };
+  cursorPoz(P, ctl, "Distanța r", () => (rr - p.rmin) / (p.rmax - p.rmin), (u) => { rr = p.rmin + u * (p.rmax - p.rmin); });
+  manevre(P, ctl, [{ semn: 1, at: () => [xDin(rr), 284] }, { next: "p", at: () => [24, 24], et: "alte corpuri" }, { k: "k1", sina: [24, 240, 24, 120], et: "m₁", el: [24, 102, "center"] }, { k: "k2", sina: [616, 240, 616, 120], et: "m₂", el: [616, 102, "center"] }]);
   return bucla(P.c, () => {
     const k1 = +K1.value, k2 = +K2.value, m1 = p.m1 * k1, m2 = p.m2 * k2, F = GAM * m1 * m2 / (rr * rr), F0 = GAM * p.m1 * p.m2 / (p.r * p.r), rap = F / F0;
     ctl.querySelector('[data-v="k1"]').textContent = k1; ctl.querySelector('[data-v="k2"]').textContent = k2;
@@ -391,6 +439,7 @@ S.sistemSolar = (el) => {
   P.c.addEventListener("pointerdown", (e) => { const [px, py] = pctPanza(P, e); let b = -1, bd = 26; PL.forEach((p, i) => { const [qx, qy] = poz(p), d = Math.hypot(qx - px, qy - py); if (d < bd) { bd = d; b = i; } }); if (b >= 0) alesa = b; });
   const arata = () => { const p = PL[alesa]; r.n.textContent = p.n; r.a.textContent = fx(p.a, 2) + " u.a."; r.T.textContent = (p.T < 2 ? fx(p.T, 2) : fmt(p.T, 1)) + " ani"; r.g.textContent = p.gr ? "planetă gigantă" : "planetă telurică"; };
   const glob = (x, k, cx, cy, s) => { const i = foto(k); if (!i) return; if (k === "saturn") { const q = s / 111; x.drawImage(i, cx - 250 * q, cy - 120 * q, 502 * q, 243 * q); } else x.drawImage(i, cx - s, cy - s, 2 * s, 2 * s); };
+  manevre(P, ctl, [{ apasa: "p", at: () => [616, 318], et: "pauză / continuă", ep: "s" }, { next: "v", at: () => [24, 318], et: "altă viteză" }]);
   return bucla(P.c, (dt) => {
     if (!pauza) t += dt * +sv.value;
     const x = P.x, bg = foto("spatiu"); x.clearRect(0, 0, 640, 360); if (bg) x.drawImage(bg, 0, 0, 640, 360);
@@ -423,7 +472,9 @@ S.campGrav = (el) => {
   const sel = ctl.querySelector('[data-k="p"]'); Object.keys(FOTO).forEach(foto);
   const CX = 112, CY = 196, RP = 60, Y = CY, IT = "italic 700 18px 'Times New Roman', serif";
   let px = CX + RP * 2.4;
-  tragere(P, { start: (a, b) => Math.abs(a - px) < 34 && Math.abs(b - Y) < 44, muta: (a) => { px = Math.max(CX + RP, Math.min(610, a)); }, lasa: () => {} });
+  tragere(P, { start: (a, b) => Math.abs(a - px) < 34 && b > Y - 44, muta: (a) => { px = Math.max(CX + RP, Math.min(610, a)); }, lasa: () => {} });
+  cursorPoz(P, ctl, "Înălțimea h", () => (px - CX - RP) / (610 - CX - RP), (u) => { px = CX + RP + u * (610 - CX - RP); });
+  manevre(P, ctl, [{ semn: 1, at: () => [px, 306] }, { next: "p", at: () => [24, 24], et: "altă planetă" }]);
   return bucla(P.c, () => {
     const pl = PL[sel.value], g0 = GAM * pl.M / (pl.R * pl.R), n = (px - CX) / RP, rr = n * pl.R, G = GAM * pl.M / (rr * rr);
     const x = P.x, bg = foto("spatiu"); x.clearRect(0, 0, 640, 340); if (bg) x.drawImage(bg, 0, -10, 640, 360);
@@ -462,13 +513,15 @@ S.coulomb = (el) => {
   ["masa", "sferaR", "sferaA", "sferaM"].forEach(foto);
   const X1 = 150, Y = 128, YM = 262, RS = 23, PXM = 500, MC = document.documentElement.lang === "ru" ? " мкКл" : " μC";     // 500 px = 1 m; YM = tăblia mesei
   let x2 = 330;
-  tragere(P, { start: (a, b) => Math.abs(a - x2) < 38 && Math.abs(b - Y) < 60, muta: (a) => { x2 = Math.max(X1 + 60, Math.min(585, a)); }, lasa: () => {} });
+  tragere(P, { start: (a, b) => Math.abs(a - x2) < 38 && b > Y - 60, muta: (a) => { x2 = Math.max(X1 + 60, Math.min(585, a)); }, lasa: () => {} });
   const sfera1 = (x, X, q) => {      // sferă metalică pe un picior izolator
     x.fillStyle = "rgba(40,30,20,.28)"; x.beginPath(); x.ellipse(X, YM + 3, 30, 5, 0, 0, PI2); x.fill();
     const g = x.createLinearGradient(X - 4, 0, X + 4, 0); g.addColorStop(0, "#c9b48c"); g.addColorStop(0.5, "#fff3d6"); g.addColorStop(1, "#a98f62"); x.fillStyle = g; x.fillRect(X - 3.5, Y + RS - 3, 7, YM - Y - RS); cutieR(x, X - 22, YM - 7, 44, 9, 3, "#3b424d", null);
     const i = foto(q > 0 ? "sferaR" : q < 0 ? "sferaA" : "sferaM"); if (i) x.drawImage(i, X - RS, Y - RS, 2 * RS, 2 * RS); else disc(x, X, Y, RS, q > 0 ? "#d22" : q < 0 ? "#25c" : "#aaa");
     if (q) text(x, q > 0 ? "+" : "−", X, Y + 8, "#fff", "center", "900 24px Inter, sans-serif");
   };
+  cursorPoz(P, ctl, "Distanța r", () => (x2 - X1 - 60) / (525 - X1), (u) => { x2 = X1 + 60 + u * (525 - X1); });
+  manevre(P, ctl, [{ semn: 1, at: () => [x2, 284] }, { k: "q1", sina: [50, 20, 180, 20], et: "q₁", el: [30, 25, "center"] }, { k: "q2", sina: [260, 20, 390, 20], et: "q₂", el: [240, 25, "center"] }, { next: "e", at: () => [616, 20], et: "alt mediu", ep: "s" }]);
   return bucla(P.c, () => {
     const q1 = +Q1.value, q2 = +Q2.value, er = +SE.value, rr = (x2 - X1) / PXM, F = KC * Math.abs(q1 * q2) * 1e-12 / (er * rr * rr), sm = (q) => (q > 0 ? "+" : q < 0 ? "−" : "") + Math.abs(q);
     ctl.querySelector('[data-v="q1"]').textContent = sm(q1); ctl.querySelector('[data-v="q2"]').textContent = sm(q2);
@@ -530,7 +583,10 @@ S.campE = (el) => {
     return [ex, ey];
   };
   sel.onchange = config; config();
-  tragere(P, { start: (a, b) => Math.hypot(a - probe[0], b - probe[1]) < 28, muta: (a, b) => { probe = [Math.max(10, Math.min(630, a)), Math.max(10, Math.min(310, b))]; }, lasa: () => {} });
+  tragere(P, { start: (a, b) => Math.hypot(a - probe[0], b - probe[1] - 10) < 38, muta: (a, b) => { probe = [Math.max(10, Math.min(630, a)), Math.max(10, Math.min(310, b))]; }, lasa: () => {} });
+  cursorPoz(P, ctl, "Punctul: stânga – dreapta", () => (probe[0] - 10) / 620, (u) => { probe[0] = 10 + 620 * u; });
+  cursorPoz(P, ctl, "Punctul: sus – jos", () => (probe[1] - 10) / 300, (u) => { probe[1] = 10 + 300 * u; });
+  manevre(P, ctl, [{ semn: 1, dir: "o", at: () => [probe[0], probe[1] + 24] }, { next: "s", at: () => [24, 24], et: "alte sarcini" }]);
   return bucla(P.c, () => {
     const x = P.x; x.clearRect(0, 0, 640, 320);
     const gf = x.createRadialGradient(320, 150, 20, 320, 160, 400); gf.addColorStop(0, "#1b2f5c"); gf.addColorStop(1, "#070d1f"); x.fillStyle = gf; x.fillRect(0, 0, 640, 320);
@@ -574,8 +630,10 @@ S.campB = (el) => {
   let sens = 1, pr = [420, 150];             // sens 1: curentul iese din desen (spre noi)
   ctl.querySelector('[data-k="s"]').onclick = () => { sens = -sens; };
   const CX = 320, CY = 150, PXM = 1000;      // 100 px = 10 cm
-  tragere(P, { start: (a, b) => Math.hypot(a - pr[0], b - pr[1]) < 42, muta: (a, b) => { const d = Math.hypot(a - 320, b - 150) || 1, k = Math.max(1, 60 / d); pr = [Math.max(42, Math.min(598, 320 + (a - 320) * k)), Math.max(42, Math.min(258, 150 + (b - 150) * k))]; }, lasa: () => {} });
+  tragere(P, { start: (a, b) => Math.hypot(a - pr[0], b - pr[1] - 10) < 56, muta: (a, b) => { const d = Math.hypot(a - 320, b - 150) || 1, k = Math.max(1, 60 / d); pr = [Math.max(42, Math.min(598, 320 + (a - 320) * k)), Math.max(42, Math.min(258, 150 + (b - 150) * k))]; }, lasa: () => {} });
   const unghi = (px, py, I) => { if (!I) return -Math.PI / 2; const a = Math.atan2(py - CY, px - CX); return a - sens * Math.PI / 2; };
+  cursorPoz(P, ctl, "Distanța busolei r", () => (Math.min(270, Math.hypot(pr[0] - CX, pr[1] - CY)) - 60) / 210, (u) => { const d = Math.hypot(pr[0] - CX, pr[1] - CY) || 1, k = (60 + 210 * u) / d; pr = Math.abs((pr[1] - CY) * k) > 108 ? [CX + 60 + 210 * u, CY] : [CX + (pr[0] - CX) * k, CY + (pr[1] - CY) * k]; });
+  manevre(P, ctl, [{ semn: 1, dir: "o", at: () => [pr[0], pr[1] + 50] }, { apasa: "s", at: () => [24, 24], et: "schimbă curentul" }, { k: "I", sina: [24, 60, 150, 60], et: "intensitatea", el: [87, 88, "center"] }]);
   return bucla(P.c, () => {
     const I = +SI.value; ctl.querySelector('[data-v="I"]').textContent = I;
     const x = P.x; x.clearRect(0, 0, 640, 300);
@@ -606,6 +664,7 @@ S.conductoare = (el) => {
   const v = (k) => +ctl.querySelector(`[data-k="${k}"]`).value;
   let s2 = 1, t = 0;
   ctl.querySelector('[data-k="s"]').onclick = () => { s2 = -s2; };
+  manevre(P, ctl, [{ k: "r", at: () => [340 + 3 * v("r"), 262], pune: (X) => (X - 340) / 3 }, { k: "i1", sina: [24, 216, 24, 80], et: "I₁", el: [24, 62, "center"] }, { k: "i2", sina: [616, 216, 616, 80], et: "I₂", el: [616, 62, "center"] }, { next: "l", at: () => [24, 270], et: "altă lungime" }, { apasa: "s", at: () => [616, 270], et: "schimbă sensul", ep: "s" }]);
   return bucla(P.c, (dt) => {
     t += dt;
     const I1 = v("i1"), I2 = v("i2"), rc = v("r"), l = v("l"), rm = rc / 100, F = MU0 * I1 * I2 * l / (PI2 * rm), B = MU0 * I1 / (PI2 * rm), atr = s2 > 0;
@@ -647,9 +706,11 @@ S.lorentz = (el) => {
   const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
   const lans = () => ({ x: 20, y: 160, vx: 1, vy: 0, urma: [], gata: 0 });
   let pt = lans();
-  g("m").onchange = () => { g("sb").hidden = g("m").value !== "b"; g("se").hidden = g("m").value === "b"; pt = lans(); };
+  g("m").onchange = () => { g("sb").hidden = g("m").value !== "b"; g("se").hidden = g("m").value === "b"; g("B").disabled = g("sb").hidden; g("E").disabled = g("se").hidden; pt = lans(); };
   g("p").onchange = () => { pt = lans(); }; g("l").onclick = () => { pt = lans(); };
   const SP = 150;       // viteza pe desen, px/s
+  g("E").disabled = true;
+  manevre(P, ctl, [{ next: "m", at: () => [24, 24], et: "alt câmp" }, { next: "p", at: () => [24, 50], et: "altă particulă" }, { apasa: "l", at: () => [24, 76], et: "lansează" }, { k: "v", sina: [24, 212, 130, 212], et: "viteza", el: [77, 240, "center"] }, { k: "B", sina: [420, 298, 590, 298], et: "B", el: [400, 303, "center"] }, { k: "E", sina: [360, 304, 530, 304], et: "E", el: [340, 309, "center"] }]);
   return bucla(P.c, (dt) => {
     const mag = g("m").value === "b", q = +g("p").value, v = +g("v").value, B = +g("B").value, E = +g("E").value;
     ctl.querySelector('[data-v="v"]').textContent = v; ctl.querySelector('[data-v="B"]').textContent = fx(B, 2); ctl.querySelector('[data-v="E"]').textContent = E;
@@ -687,7 +748,7 @@ S.lorentz = (el) => {
       const im = foto(q > 0 ? "sferaR" : "sferaA"), R = 13; if (im) x.drawImage(im, pt.x - R, pt.y - R, 2 * R, 2 * R); else disc(x, pt.x, pt.y, R, q > 0 ? "#d22" : "#25c"); text(x, q > 0 ? "+" : "−", pt.x, pt.y + 5.5, "#fff", "center", "900 16px Inter, sans-serif");
     }
     iv(14, 282, "#5ad1ef"); textF(x, "viteza", 30, 282, "#5ad1ef"); it("F", 12, 306, "#ffd166"); textF(x, "forța", 30, 306, "#ffd166");
-    if (q < 0) textF(x, "electron: altă scară", 12, 24, "#fff", "left", "600 12px Inter, sans-serif");
+    if (q < 0) textF(x, "electron: altă scară", 12, 262, "#fff", "left", "600 12px Inter, sans-serif");
     r.q.textContent = (q > 0 ? "+" : "−") + "1,6·10⁻¹⁹ C".replace(",", ZEC); r.v.textContent = v + "·10⁶ m/s";
     r.c.textContent = mag ? "B = " + fx(B, 2) + " T" : "E = " + E + "·10⁴ N/C"; r.F.textContent = sci(F) + " N";
   });
@@ -709,6 +770,7 @@ S.magnetosfera = (el) => {
   const dipol = (L, s) => { const pts = []; for (let t = 0.2; t <= Math.PI - 0.2; t += 0.04) { const rr = L * Math.sin(t) * Math.sin(t); if (rr < ER) continue; const X = s * rr * Math.sin(t); pts.push([EX + (X < 0 ? -104 * Math.tanh(-X / 104) : X * 1.1 + X * X * 0.0015), EY - rr * Math.cos(t)]); } return pts; };
   const linii = [];
   [52, 78, 110, 150, 210].forEach((L) => [1, -1].forEach((s) => linii.push(dipol(L, s))));
+  manevre(P, ctl, [{ apasa: "c", at: () => [190, 19], et: "câmpul magnetic" }, { apasa: "z", at: () => [190, 45], et: "reia" }]);
   return bucla(P.c, (dt) => {
     const d = Math.min(dt, 0.04);
     acum += d; while (acum > 0.06) { acum -= 0.06; part.push({ x: -5, y: 20 + Math.random() * 280, vx: 120 + Math.random() * 40, vy: 0, st: 0, q: Math.random() < 0.5 }); }
@@ -764,6 +826,8 @@ S.inductie = (el) => {
   bA.onclick = () => { auto = !auto; if (auto) ta = Math.asin(Math.max(-1, Math.min(1, (mx - 290) / 115))) / 2.2; bA.textContent = auto ? "Oprește mișcarea" : "Mișcă magnetul singur"; };
   tragere(P, { start: (a, b) => Math.abs(a - mx) < 72 && Math.abs(b - 143) < 36 ? ((auto = false), (bA.textContent = "Mișcă magnetul singur"), (tras = true)) : false,
     muta: (a) => { mx = Math.max(110, Math.min(405, a)); }, lasa: () => { tras = false; } });
+  cursorPoz(P, ctl, "Poziția magnetului", () => (mx - 110) / 295, (u) => { auto = false; bA.textContent = "Mișcă magnetul singur"; mx = 110 + 295 * u; });
+  manevre(P, ctl, [{ semn: 1, at: () => [mx, 172] }, { apasa: "a", at: () => [24, 24], et: "mișcă singur" }]);
   return bucla(P.c, (dt) => {
     const d = Math.max(dt, 0.001);
     if (auto) { ta += d; mx = 290 + 115 * Math.sin(ta * 2.2); }
@@ -794,6 +858,7 @@ S.undaEM = (el) => {
   const ctl = controale(box, `${rng("f", "Frecvența oscilațiilor", 1, 4, 1, 2)}<button class="btn alt" data-k="p">Pauză</button>`);
   let t = 0, pauza = false;
   const bP = ctl.querySelector('[data-k="p"]'); bP.onclick = () => { pauza = !pauza; bP.textContent = pauza ? "Continuă" : "Pauză"; };
+  manevre(P, ctl, [{ k: "f", sina: [160, 246, 300, 246], et: "frecvența", el: [144, 251, "right"] }, { apasa: "p", at: () => [616, 20], et: "pauză / continuă", ep: "s" }]);
   return bucla(P.c, (dt) => {
     if (!pauza) t += dt;
     const f = +ctl.querySelector('[data-k="f"]').value; ctl.querySelector('[data-v="f"]').textContent = f;
@@ -898,6 +963,7 @@ S.labg = (el, extra) => {
   }
   tabel(); ["stativ", "bilaOtel"].forEach(foto);
   const A = 9 * Math.PI / 180;
+  manevre(P, ctl, [{ apasa: "s", at: () => [616, 250], et: "pornește / oprește", ep: "s" }, { apasa: "r", at: () => [616, 278], et: "reia", ep: "s" }, { next: "L", at: () => [616, 222], et: "altă lungime", ep: "s" }]);
   return bucla(P.c, () => {
     const now = performance.now(), Tp = T(), tt = faza === "gata" ? 0 : (now - t0) / 1000, th = A * Math.cos(PI2 * tt / Tp);
     const x = P.x; x.clearRect(0, 0, 640, 320);
@@ -950,6 +1016,7 @@ S.undaLambda = (el) => {
   const ctl = controale(box, `<label>Frecvența (scară logaritmică) <input type="range" data-k="f" min="0" max="100" step="1" value="30"></label>`);
   Object.assign(r.d.style, { fontSize: "13.5px", letterSpacing: "-.02em", lineHeight: "1.25", whiteSpace: "normal" });   // numele domeniului încape în casetă
   const F = ctl.querySelector('[data-k="f"]'); let t = 0;
+  manevre(P, ctl, [{ k: "f", sina: [130, 18, 400, 18], et: "frecvența", el: [112, 23, "right"] }]);
   return bucla(P.c, (dt) => {
     t += dt;
     const f = +F.value, nu = Math.pow(10, 4 + f * 0.15), l = C0 / nu, dom = domeniu(l);
@@ -980,6 +1047,7 @@ S.vitezaLumina = (el) => {
   const S1 = ctl.querySelector('[data-k="t"]'); let u = -1;
   ctl.querySelector('[data-k="go"]').onclick = () => { u = 0; };
   S1.onchange = () => { u = -1; };
+  manevre(P, ctl, [{ next: "t", at: () => [24, 24], et: "altă țintă" }, { apasa: "go", at: () => [24, 182], et: "trimite semnalul" }]);
   return bucla(P.c, (dt) => {
     const [nume, d] = T[+S1.value], t = d / C0;
     if (u >= 0 && u < 1) u = Math.min(1, u + dt / 2.5);
@@ -1014,6 +1082,7 @@ S.spectru = (el) => {
   };
   const lg = (X) => 3 - (X - 20) / 600 * 17;          // poziția pe scară -> lg(λ/m): de la 10³ m la 10⁻¹⁴ m
   let X = 300;
+  const ctl = controale(box, "");
   tragere(P, { start: (a, b) => b > 180, muta: (a) => { X = Math.max(20, Math.min(620, a)); }, lasa: () => {} });
   // fotografia domeniului: [cheia, de unde începe decupajul pe verticală]
   const IMGD = { "unde radio": ["spRadio", 250], "microunde": ["spMicro", 170], "radiație infraroșie": ["spIr", 190], "lumină vizibilă": ["spViz", 60], "radiație ultravioletă": ["spUv", 230], "raze X": ["spX", 180], "radiație gama": ["spG", 191] };
@@ -1022,6 +1091,8 @@ S.spectru = (el) => {
   // obiecte cu dimensiunea apropiată de λ, pentru puterile lui 10 de la 10³ m la 10⁻¹⁴ m
   const CAT = ["un deal", "un stadion", "o casă", "un copil", "un măr", "o unghie", "vârful unui creion", "grosimea unui fir de păr", "o celulă", "o bacterie", "un virus", "membrana unei celule", "o moleculă", "un atom", "de 10 ori mai puțin decât un atom", "de 100 de ori mai puțin decât un atom", "de 1000 de ori mai puțin decât un atom", "un nucleu atomic"];
   const f12 = "700 12.5px Inter, system-ui, sans-serif", HF = 180; let fz = 0;
+  cursorPoz(P, ctl, 'Lungimea de undă', () => (X - 20) / 600, (u) => { X = 20 + 600 * u; });
+  manevre(P, ctl, [{ semn: 1, at: () => [X, 222] }]);
   return bucla(P.c, (dt) => {
     const x = P.x, l = Math.pow(10, lg(X)), d = domeniu(l), T = (s) => (window.I18N ? window.I18N.t(s) : s);
     x.clearRect(0, 0, 640, 300); const g = x.createLinearGradient(0, 0, 0, 300); g.addColorStop(0, "#1b2f5c"); g.addColorStop(1, "#070d1f"); x.fillStyle = g; x.fillRect(0, 0, 640, 300);
@@ -1059,6 +1130,7 @@ S.radioUnde = (el) => {
   const D = [[lipit, 40, 9, "#ffd166", .35], [lipit, 26, 8, "#ffb066", .6], [Z, 15, 6, "#7ee787", .25], [[[A, sol(A) - 30], [330, 34]], 7, 4, "#5ad1ef", 0]];
   const MSG = ["ocolesc suprafața Pământului", "ocolesc suprafața Pământului", "se reflectă de ionosferă și de Pământ", "trec prin ionosferă în spațiul cosmic"];
   const turn = (x, px, h) => { const y = sol(px); for (const [c, g] of [["#0a1630", 6], ["#fff", 2.4]]) { x.strokeStyle = c; x.lineWidth = g; x.lineCap = "round"; x.beginPath(); x.moveTo(px - 7, y + 3); x.lineTo(px, y - h); x.lineTo(px + 7, y + 3); x.moveTo(px - 4.5, y - h * .28); x.lineTo(px + 4.5, y - h * .28); x.stroke(); } };
+  manevre(P, ctl, [{ next: "b", at: () => [24, 24], et: "altă bandă" }]);
   return bucla(P.c, (dt) => {
     t += Math.min(dt, .05);
     const i = +SB.value, l = B[i][1], x = P.x, [L, per, am, col, sl] = D[i], u = Math.min(1, t / 2.4), T = (s) => (window.I18N ? window.I18N.t(s) : s);
@@ -1108,6 +1180,7 @@ S.rutherford = (el) => {
       return false;
     });
   };
+  manevre(P, ctl, [{ next: "m", at: () => [616, 22], et: "alt model", ep: "s" }, { next: "z", at: () => [616, 48], et: "alt nucleu", ep: "s" }, { next: "f", at: () => [24, 254], et: "alt fascicul" }, { apasa: "r", at: () => [24, 280], et: "reia" }]);
   return bucla(P.c, (dt) => {
     if (!parts.length && !n[0]) for (let i = 0; i < 90; i++) pas(1 / 30);      // la pornire fasciculul a ajuns deja la atom
     pas(Math.min(dt, .05));
@@ -1151,6 +1224,7 @@ S.nucleu = (el) => {
   const bilaN = (x, px, py, R, c, s) => { const g = x.createRadialGradient(px - R * .35, py - R * .4, R * .1, px, py, R); g.addColorStop(0, c[0]); g.addColorStop(.5, c[1]); g.addColorStop(1, c[2]); x.fillStyle = g; x.beginPath(); x.arc(px, py, R, 0, PI2); x.fill(); if (s) { x.fillStyle = "#fff"; x.font = "900 " + R * 1.45 + "px Inter, system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(s, px, py + .5); x.textBaseline = "alphabetic"; } };
   const CP = ["#ffc4bb", "#d8322f", "#6d0c12"], CN = ["#b9d6ff", "#2f6fd0", "#0c2a63"], CE = ["#eafffb", "#19b8a6", "#07554d"], X0 = 220, Y0 = 146;
   let t = 0;
+  manevre(P, ctl, [{ apasa: "p+", at: () => [24, 24], et: "+ proton" }, { apasa: "p-", at: () => [24, 50], et: "− proton" }, { apasa: "n+", at: () => [616, 24], et: "+ neutron", ep: "s" }, { apasa: "n-", at: () => [616, 50], et: "− neutron", ep: "s" }]);
   return bucla(P.c, (dt) => {
     t += Math.min(dt, .05); const x = P.x, tot = Z + N, bg = x.createRadialGradient(X0, Y0, 20, X0, Y0, 430); bg.addColorStop(0, "#1d3364"); bg.addColorStop(1, "#060b1a"); x.fillStyle = bg; x.fillRect(0, 0, 640, 300);
     // electronii: 2 pe primul strat, ceilalți pe al doilea
@@ -1185,6 +1259,7 @@ S.dezintegrare = (el) => {
   ctl.querySelector('[data-k="b"]').onclick = () => { const [z, a] = drum[drum.length - 1]; if (z < 92 && drum.length < 18) { drum.push([z + 1, a]); nb++; ev = { t: 0, tip: "b" }; } };
   const bilaN = (x, px, py, R, c, s) => { const g = x.createRadialGradient(px - R * .35, py - R * .4, R * .1, px, py, R); g.addColorStop(0, c[0]); g.addColorStop(.5, c[1]); g.addColorStop(1, c[2]); x.fillStyle = g; x.beginPath(); x.arc(px, py, R, 0, PI2); x.fill(); if (s) { x.fillStyle = "#fff"; x.font = "900 " + R * 1.45 + "px Inter, system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(s, px, py + .5); x.textBaseline = "alphabetic"; } };
   const CP = ["#ffc4bb", "#d8322f", "#6d0c12"], CN = ["#b9d6ff", "#2f6fd0", "#0c2a63"], CE = ["#eafffb", "#19b8a6", "#07554d"], f12 = "700 12px Inter, system-ui, sans-serif";
+  manevre(P, ctl, [{ next: "s", at: () => [24, 22], et: "alt nucleu" }, { apasa: "a", at: () => [164, 246], et: "α" }, { apasa: "b", at: () => [164, 274], et: "β" }, { apasa: "r", at: () => [164, 302], et: "reia" }]);
   return bucla(P.c, (dt) => {
     ev.t += Math.min(dt, .05); const x = P.x, [z, a] = drum[drum.length - 1], cx = 112, cy = 128;
     const bg = x.createRadialGradient(cx, cy, 20, cx, cy, 560); bg.addColorStop(0, "#1d3364"); bg.addColorStop(1, "#060b1a"); x.fillStyle = bg; x.fillRect(0, 0, 640, 340);
@@ -1227,6 +1302,7 @@ S.lant = (el) => {
   const CP = ["#ffc4bb", "#d8322f", "#6d0c12"], CN = ["#b9d6ff", "#2f6fd0", "#0c2a63"], CL = ["#ffffff", "#8fd3ff", "#1f6fc0"];
   const gh = (n, r) => pin(28, (q) => { for (let i = n - 1; i >= 0; i--) { const a = i * 2.39996, d = r * .98 * Math.sqrt(i); bl(q, 14 + d * Math.cos(a), 14 + d * Math.sin(a), r, (i * 7) % 5 < 2 ? CP : CN); } });
   const NU = gh(26, 2.2), FR = gh(11, 2.1), NE = pin(28, (q) => bl(q, 14, 14, 8, CL));
+  manevre(P, ctl, [{ k: "b", dir: "v", at: () => [BARE[2], Math.max(12, Math.min(288, 3 * SB.value))], pune: (X, Y) => Y / 3, et: "barele de control" }, { apasa: "go", at: () => [24, 258], et: "trimite un neutron" }, { apasa: "r", at: () => [24, 284], et: "reia" }]);
   return bucla(P.c, (dt) => {
     dt = Math.min(dt, .05); T += dt;
     const ab = +SB.value / 100, noi = []; ctl.querySelector('[data-v="b"]').textContent = SB.value;
@@ -1288,6 +1364,7 @@ S.fuziune = (el) => {
   const reset = () => { fis = 0; ist = []; tt = 0; H = []; blz = []; B = []; for (let i = 0; i < 60; i++) B.push(nou(i % 2)); for (let i = 0; i < 60; i++) B.push(nou(2)); lans(); };
   reset(); ctl.querySelector('[data-k="r"]').onclick = reset; SM.onchange = reset; ST.addEventListener("input", () => { ist = []; tt = 0; if (SM.value === "0") lans(); });
   const lum = (x, a, b, R, o) => { const g = x.createRadialGradient(a, b, 1, a, b, R); g.addColorStop(0, `rgba(255,250,220,${o})`); g.addColorStop(.4, `rgba(255,190,80,${o * .6})`); g.addColorStop(1, "rgba(255,120,30,0)"); x.fillStyle = g; x.fillRect(a - R, b - R, 2 * R, 2 * R); };
+  manevre(P, ctl, [{ next: "m", at: () => [616, 24], et: "altă vedere", ep: "s" }, { apasa: "r", at: () => [616, 50], et: "reia", ep: "s" }, { k: "T", sina: [420, 252, 610, 252], et: "temperatura", el: [515, 280, "center"] }]);
   return bucla(P.c, (dt) => {
     dt = Math.min(dt, .05); const T = +ST.value, x = P.x; ctl.querySelector('[data-v="T"]').textContent = T;
     const g = x.createRadialGradient(320, 150, 30, 320, 150, 400); g.addColorStop(0, "#173f70"); g.addColorStop(1, "#050f24"); x.fillStyle = g; x.fillRect(0, 0, 640, 300);
@@ -1360,6 +1437,7 @@ S.doza = (el) => {
     for (const s of [-1, 1]) { const a = s < 0 ? px - L : px + L - w; x.fillStyle = zid[0]; x.fillRect(a, y0, w, 84); x.strokeStyle = zid[1]; x.lineWidth = 1; for (let q = 0; q < 84; q += tip === 1 ? 7 : 12) { x.beginPath(); x.moveTo(a, y0 + q); x.lineTo(a + w, y0 + q); x.stroke(); if (tip > 1) { const m = a + (q / 12 % 2 ? 4 : 9); x.beginPath(); x.moveTo(m, y0 + q); x.lineTo(m, y0 + q + 12); x.stroke(); } } x.strokeRect(a, y0, w, 84); }
     const g = x.createLinearGradient(0, y0 - 34, 0, y0); g.addColorStop(0, tip === 1 ? "#8a5a2c" : "#a5452f"); g.addColorStop(1, tip === 1 ? "#5f3b18" : "#6f2a1b"); x.fillStyle = g; x.beginPath(); x.moveTo(px - L - 8, y0 + 2); x.lineTo(px, y0 - 34); x.lineTo(px + L + 8, y0 + 2); x.closePath(); x.fill();
   };
+  manevre(P, ctl, [{ k: "r", at: () => [SX + SR.value * M, SA.value === "3" ? 160 : 312], pune: (X) => (X - SX) / M }, { k: "t", sina: [470, 234, 622, 234], et: "timpul", el: [546, 262, "center"] }, { next: "a", at: () => [24, 24], et: "alt adăpost" }]);
   return bucla(P.c, (dt) => {
     dt = Math.min(dt, .05);
     const d = +SR.value, ore = +STm.value, tip = +SA.value, f = AD[tip][1], h = 2 / (d * d) / f, D = h * ore;   // mSv pe oră la 1 m: 2
@@ -1391,7 +1469,7 @@ S.doza = (el) => {
       x.beginPath(); for (let i = 0; i <= 14; i++) { const s = -i * 1.5, u = 3 * Math.sin(i * .95), X = q.x + q.a * s - q.b * u, Y = q.y + q.b * s + q.a * u; i ? x.lineTo(X, Y) : x.moveTo(X, Y); }
       x.strokeStyle = "rgba(90,40,0,.45)"; x.lineWidth = 3.6; x.stroke(); x.strokeStyle = "#ffb300"; x.lineWidth = 2; x.stroke();
     }
-    const yc = tip === 3 ? SOL - 100 : 312; if (tip !== 3) { linieF(x, SX, yc, px, yc, "#fff", 2); linieF(x, SX, yc - 6, SX, yc + 6, "#fff", 2); linieF(x, px, yc - 6, px, yc + 6, "#fff", 2); textF(x, fx(d, 1) + " m", (SX + px) / 2, yc + 22, "#fff", "center"); } else textF(x, fx(d, 1) + " m", 12, 24, "#fff");
+    const yc = tip === 3 ? SOL - 100 : 312; if (tip !== 3) { linieF(x, SX, yc, px, yc, "#fff", 2); linieF(x, SX, yc - 6, SX, yc + 6, "#fff", 2); linieF(x, px, yc - 6, px, yc + 6, "#fff", 2); textF(x, fx(d, 1) + " m", (SX + px) / 2, yc + 22, "#fff", "center"); } else textF(x, fx(d, 1) + " m", 14, 54, "#fff");
     // dozimetrul din mâna omului, mărit
     x.save(); x.beginPath(); x.roundRect(476, 8, 156, 146, 12); x.clip(); if (dz) x.drawImage(dz, 476, 8, 156, 146); x.restore(); x.strokeStyle = "#fff"; x.lineWidth = 3; x.beginPath(); x.roundRect(476, 8, 156, 146, 12); x.stroke();
     x.save(); x.translate(476 + 172 * .503, 8 + 115 * .503); x.rotate(-.22); x.fillStyle = "#0d2413"; x.textAlign = "center"; x.font = "800 18px 'JetBrains Mono', ui-monospace, monospace"; x.fillText(fmt(h * 1000, 1), 0, 3); x.font = "700 10px Inter, system-ui, sans-serif"; x.fillText(window.I18N ? window.I18N.t("μSv pe oră") : "μSv pe oră", 1, 15); x.restore();
@@ -1436,10 +1514,21 @@ function raza(x, x1, y1, x2, y2, col = RAZA, w = 3, punctat = false) {
 function arcG(x, cx, cy, r, a1, a2, col) { x.save(); x.strokeStyle = col; x.lineWidth = 1.8; x.beginPath(); x.arc(cx, cy, r, a1, a2); x.stroke(); x.restore(); }
 /* lentilă desenată pe pânză */
 function lentilaC(x, cx, cy, h, conv, C) {
-  x.save(); x.fillStyle = "rgba(126,224,245,.22)"; x.strokeStyle = C.sky; x.lineWidth = 2; x.beginPath();
-  if (conv) { x.moveTo(cx, cy - h); x.quadraticCurveTo(cx + 26, cy, cx, cy + h); x.quadraticCurveTo(cx - 26, cy, cx, cy - h); }
-  else { x.moveTo(cx - 12, cy - h); x.lineTo(cx + 12, cy - h); x.quadraticCurveTo(cx - 6, cy, cx + 12, cy + h); x.lineTo(cx - 12, cy + h); x.quadraticCurveTo(cx + 6, cy, cx - 12, cy - h); }
-  x.closePath(); x.fill(); x.stroke(); x.restore();
+  const g = x.createLinearGradient(cx - 20, 0, cx + 20, 0); [[0, "rgba(205,240,255,.75)"], [.3, "rgba(130,205,240,.28)"], [.62, "rgba(110,190,230,.16)"], [1, "rgba(225,248,255,.65)"]].forEach(([k, c]) => g.addColorStop(k, c));
+  x.save(); x.beginPath();
+  if (conv) { x.moveTo(cx, cy - h); x.quadraticCurveTo(cx + 34, cy, cx, cy + h); x.quadraticCurveTo(cx - 34, cy, cx, cy - h); }
+  else { x.moveTo(cx - 14, cy - h); x.lineTo(cx + 14, cy - h); x.quadraticCurveTo(cx - 8, cy, cx + 14, cy + h); x.lineTo(cx - 14, cy + h); x.quadraticCurveTo(cx + 8, cy, cx - 14, cy - h); }
+  x.closePath(); x.shadowColor = "rgba(120,215,255,.55)"; x.shadowBlur = 16; x.fillStyle = g; x.fill(); x.shadowBlur = 0; x.strokeStyle = "rgba(235,250,255,.85)"; x.lineWidth = 1.6; x.stroke();
+  x.clip(); x.strokeStyle = "rgba(255,255,255,.65)"; x.lineWidth = 2.4; x.beginPath(); if (conv) { x.moveTo(cx - 3, cy - h * .86); x.quadraticCurveTo(cx - 25, cy - h * .2, cx - 11, cy + h * .35); } else { x.moveTo(cx - 9, cy - h * .9); x.quadraticCurveTo(cx + 1, cy - h * .3, cx - 1, cy + h * .1); } x.stroke(); x.restore();
+}
+/* fondul întunecat al bancului optic */
+function fondOptic(x, H, y) { const g = x.createRadialGradient(320, H * .45, 20, 320, H / 2, 420); g.addColorStop(0, "#1b2f5c"); g.addColorStop(1, "#070d1f"); x.fillStyle = g; x.fillRect(0, 0, 640, H); if (y) linie(x, 0, y, 640, y, "rgba(200,216,245,.45)", 1.4); }
+/* lumânarea-obiect sau imaginea ei: de la axă (y0) până la vârful flăcării (y1); răsturnată când y1 este sub axă; o = opacitatea */
+function lumanareF(x, px, y0, y1, o = 1, blur = 0) {
+  const k = (y0 - y1) / 100; if (Math.abs(k) < .02) return; x.save(); x.globalAlpha = o; if (blur > .5) x.filter = `blur(${blur}px)`; x.translate(px, y0); x.scale(Math.abs(k) * 1.15, k);
+  const g = x.createLinearGradient(-13, 0, 13, 0); g.addColorStop(0, "#b9a988"); g.addColorStop(.35, "#fffbee"); g.addColorStop(1, "#a8977a"); x.fillStyle = g; x.beginPath(); x.roundRect(-13, -62, 26, 62, 3); x.fill(); x.strokeStyle = "#2b2118"; x.lineWidth = 3; x.beginPath(); x.moveTo(0, -62); x.lineTo(0, -70); x.stroke();
+  const h = x.createRadialGradient(0, -76, 2, 0, -78, 44); h.addColorStop(0, "rgba(255,190,80,.6)"); h.addColorStop(1, "rgba(255,150,40,0)"); x.fillStyle = h; x.fillRect(-46, -124, 92, 92);
+  const f = x.createRadialGradient(0, -72, 1, 0, -76, 24); f.addColorStop(0, "#fffbe0"); f.addColorStop(.45, "#ffd257"); f.addColorStop(1, "#ff7a1a"); x.fillStyle = f; x.beginPath(); x.moveTo(0, -100); x.quadraticCurveTo(16, -76, 0, -64); x.quadraticCurveTo(-16, -76, 0, -100); x.fill(); x.restore();
 }
 function sagObiect(x, px, y0, y1, col, w = 4, punctat = false) {
   if (Math.abs(y1 - y0) < 2) return;
@@ -1479,12 +1568,10 @@ S.reflexie = (el) => {
   const ctl = controale(box, rng("a", "Unghiul de incidență α, °", 0, 85, 1, 40) + `<label>Suprafața <select class="inp" data-k="s"><option value="0">oglindă netedă</option><option value="1">hârtie (aspră)</option></select></label>`);
   const r = afisaj(box, [["a", "Unghiul de incidență α"], ["b", "Unghiul de reflexie β"], ["ab", "Unghiul dintre raze"]]);
   const A = ctl.querySelector('[data-k="a"]'), SS = ctl.querySelector('[data-k="s"]'), O = [320, 292], R = 200, tr = (s) => window.I18N ? window.I18N.t(s) : s;
-  const mv = (e) => { const b = P.c.getBoundingClientRect(), X = (e.clientX - b.left) * 640 / b.width - O[0], Y = O[1] - (e.clientY - b.top) * 360 / b.height; A.value = Math.max(0, Math.min(85, Math.atan2(-X, Math.max(1, Y)) / RAD)); };
-  P.c.style.cursor = "grab"; P.c.style.touchAction = "pan-y"; let tras = false;
-  P.c.addEventListener("pointerdown", (e) => { tras = true; try { P.c.setPointerCapture(e.pointerId); } catch (q) {} mv(e); }); P.c.addEventListener("pointermove", (e) => { if (tras) mv(e); }); ["pointerup", "pointercancel"].forEach((k) => P.c.addEventListener(k, () => { tras = false; }));
   const pt = (d, q) => [O[0] + d * Math.sin(q * RAD), O[1] - d * Math.cos(q * RAD)];
   const fas = (x, a, b, o = 1) => { x.lineCap = "round"; for (const [c, w] of [["rgba(255,40,40," + .22 * o + ")", 13], ["rgba(255,70,55," + o + ")", 4.5], ["rgba(255,235,230," + o + ")", 1.6]]) { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); } x.lineCap = "butt"; };
   const varf = (x, a, b, t) => { const X = a[0] + (b[0] - a[0]) * t, Y = a[1] + (b[1] - a[1]) * t; x.save(); x.translate(X, Y); x.rotate(Math.atan2(b[1] - a[1], b[0] - a[0])); x.fillStyle = "#ffe3df"; x.strokeStyle = "rgba(5,14,40,.7)"; x.lineWidth = 2; x.beginPath(); x.moveTo(9, 0); x.lineTo(-7, -7); x.lineTo(-3, 0); x.lineTo(-7, 7); x.closePath(); x.stroke(); x.fill(); x.restore(); };
+  manevre(P, ctl, [{ k: "a", dir: "o", R: 40, at: () => pt(R - 40, -A.value), pune: (X, Y) => Math.atan2(O[0] - X, Math.max(1, O[1] - Y)) / RAD }, { next: "s", at: () => [24, 24], et: "altă suprafață" }]);
   return bucla(P.c, () => {
     const a = +A.value, dif = SS.value === "1", x = P.x, bg = foto("perete11");
     if (bg) x.drawImage(bg, 0, 0, 640, 360); else { x.fillStyle = "#33404c"; x.fillRect(0, 0, 640, 360); }
@@ -1523,8 +1610,6 @@ function simRefractie(el, lab, extra) {
   if (lab) { tab = document.createElement("div"); box.appendChild(tab); zona = document.createElement("div"); box.appendChild(zona); }
   const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
   const st = { g: null };
-  P.c.style.touchAction = "pan-y"; const muta = (e) => { const c = P.c.getBoundingClientRect(), X = (e.clientX - c.left) / c.width * 640 - 320, Y = (e.clientY - c.top) / c.height * 360 - (lab ? 107.6 : 180); if (Y < -6) { q("a").value = Math.max(0, Math.min(89, Math.round(Math.atan2(-X, -Y) / RAD))); q("a").dispatchEvent(new Event("input", { bubbles: true })); } };
-  let tras = false; P.c.addEventListener("pointerdown", (e) => { tras = true; muta(e); }); P.c.addEventListener("pointermove", (e) => { if (tras) muta(e); }); ["pointerup", "pointerleave", "pointercancel"].forEach((k) => P.c.addEventListener(k, () => (tras = false)));
   if (lab) {
     q("nt").onclick = () => { if (st.g == null || +q("a").value === 0) return; const a = +q("a").value; if (rows.some((r) => r[0] === a)) return; rows.push([a, +st.g.toFixed(1)]); if (window.FIZ8) window.FIZ8.salveaza(); deseneazaTab(); };
     q("sterge").onclick = () => { rows.length = 0; stL.gata = false; if (window.FIZ8) window.FIZ8.salveaza(); deseneazaTab(); };
@@ -1535,6 +1620,7 @@ function simRefractie(el, lab, extra) {
     tab.innerHTML = rows.length ? `<table class="tab"><tr><th>α</th><th>γ</th><th>sin α</th><th>sin γ</th><th>n</th></tr>${rows.map(([a, g]) => `<tr><td>${a}°</td><td>${fx(g, 1)}°</td><td>${fx(Math.sin(a * RAD), 3)}</td><td>${fx(Math.sin(g * RAD), 3)}</td><td>${fx(Math.sin(a * RAD) / Math.sin(g * RAD), 2)}</td></tr>`).join("")}</table>` : "";
   }
   if (lab) deseneazaTab();
+  manevre(P, ctl, [{ k: "a", dir: "o", R: 40, at: () => { const u = q("a").value * RAD, l = lab ? 66 : 134; return [320 - l * Math.sin(u), (lab ? 107.6 : 180) - l * Math.cos(u)]; }, pune: (X, Y) => Math.atan2(320 - X, Math.max(1, (lab ? 107.6 : 180) - Y)) / RAD }, ...(lab ? [{ apasa: "nt", at: () => [616, 300], et: "notează măsurarea", ep: "s" }] : [{ next: "m1", at: () => [616, 60], et: "alt mediu", ep: "s" }, { next: "m2", at: () => [616, 300], et: "alt mediu", ep: "s" }])]);
   return bucla(P.c, () => {
     const n1 = lab ? 1 : MEDII[+q("m1").value][1], n2 = lab ? 1.6 : MEDII[+q("m2").value][1], a = +q("a").value;
     const x = P.x, O = [320, lab ? 107.6 : 180], ab = a * RAD, sg = n1 / n2 * Math.sin(ab), tot = sg > 1, g = tot ? null : GR(Math.asin(sg)), gb = tot ? 0 : g * RAD;
@@ -1579,7 +1665,7 @@ function simLentila(el, lab, extra) {
   indemn(box, lab ? "Alege distanța de la obiect la lentilă, apoi mută ecranul până când imaginea devine clară. Notează d și f și calculează F. Distanța focală a lentilei nu este cunoscută dinainte." : "Mută obiectul și urmărește cele trei raze principale. Când obiectul trece de focar, imaginea reală devine virtuală.");
   const P = panza(box, 640, 300, "Un obiect în fața unei lentile, razele principale și imaginea lui");
   const FL = lab ? [8, 10, 12, 15][Math.floor(Math.random() * 4)] : 10;
-  const ctl = controale(box, (lab ? "" : `<label>Lentila <select class="inp" data-k="tip"><option value="1">convergentă</option><option value="0">divergentă</option></select></label>${rng("F", "Distanța focală F, cm", 5, 15, 1, 10)}`) + rng("d", "Distanța obiectului d, cm", lab ? 20 : 2, lab ? 40 : 30, lab ? 1 : 0.5, lab ? 25 : 15) + (lab ? rng("e", "Distanța ecranului, cm", 10, 60, 0.5, 30) + `<button class="btn" data-k="nt">Notează măsurarea</button>` : ""));
+  const ctl = controale(box, (lab ? "" : `<label>Lentila <select class="inp" data-k="tip"><option value="1">convergentă</option><option value="0">divergentă</option></select></label>${rng("F", "Distanța focală F, cm", 5, 15, 1, 10)}`) + rng("d", "Distanța obiectului d, cm", lab ? 20 : 2, lab ? 40 : 30, lab ? 1 : 0.5, lab ? 25 : 18) + (lab ? rng("e", "Distanța ecranului, cm", 10, 60, 0.5, 30) + `<button class="btn" data-k="nt">Notează măsurarea</button>` : ""));
   const r = afisaj(box, lab ? [["d", "d"], ["e", "Distanța ecranului"], ["c", "Imaginea pe ecran"], ["F", "F = d·f/(d + f)"]] : [["d", "Distanța obiectului d"], ["f", "Distanța imaginii f"], ["b", "Mărirea liniară β"], ["D", "Puterea optică D"], ["i", "Imaginea"]]);
   const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
   const stL = lab ? LABST("lentilaLab") : {}; stL.rows = stL.rows || [];
@@ -1591,14 +1677,14 @@ function simLentila(el, lab, extra) {
     q("nt").onclick = () => { const d = +q("d").value, e = +q("e").value; if (!ultim.clar) { zona.innerHTML = `<p class="small muted">${TR("Imaginea nu este clară. Mută ecranul până când imaginea devine clară.")}</p>`; return; } if (rows.some((r) => r[0] === d)) return; rows.push([d, e]); if (window.FIZ8) window.FIZ8.salveaza(); deseneaza(); };
     deseneaza(); }
   const K = lab ? 5 : 10, O = [lab ? 240 : 330, 150], h = lab ? 8 : 4;   // scara desenului: px într-un cm; înălțimea obiectului, cm
+  manevre(P, ctl, [{ k: "d", at: () => [O[0] - q("d").value * K, O[1] + 16], pune: (X) => (O[0] - X) / K }, ...(lab ? [{ k: "e", at: () => [O[0] + q("e").value * K, 52], pune: (X) => (X - O[0]) / K, et: "ecranul" }, { apasa: "nt", at: () => [616, 24], et: "notează măsurarea", ep: "s" }] : [{ k: "F", at: () => [O[0] + q("F").value * K, O[1]], pune: (X) => (X - O[0]) / K }, { next: "tip", at: () => [24, 24], et: "altă lentilă" }])]);
   return bucla(P.c, () => {
     const conv = lab ? true : q("tip").value === "1", F = lab ? FL : +q("F").value, Fs = conv ? F : -F, d = +q("d").value;
-    const x = P.x; x.clearRect(0, 0, 640, 300);
-    linie(x, 0, O[1], 640, O[1], C.line, 1.5);
+    const x = P.x; fondOptic(x, 300, O[1]);
     lentilaC(x, O[0], O[1], 120, conv, C);
-    if (!lab) [-2, -1, 1, 2].forEach((k) => { const px = O[0] + k * F * K; disc(x, px, O[1], 3.5, C.ink); text(x, (Math.abs(k) === 2 ? "2" : "") + "F", px, O[1] + 20, C.muted, "center"); });
+    if (!lab) [-2, -1, 1, 2].forEach((k) => { const px = O[0] + k * F * K; disc(x, px, O[1], 3.5, "#fff"); textF(x, (Math.abs(k) === 2 ? "2" : "") + "F", px, O[1] + (k === 1 ? 32 : 22), "#dbe6fa", "center"); });
     const xa = O[0] - d * K, yb = O[1] - h * K;
-    sagObiect(x, xa, O[1], yb, C.acc);
+    lumanareF(x, xa, O[1], yb);
     const den = d - Fs, f = Math.abs(den) < 1e-6 ? Infinity : d * Fs / den, b = isFinite(f) ? -f / d : Infinity;
     const xi = O[0] + f * K, yi = O[1] - b * h * K;
     /* raza 1: paralelă, apoi prin focar */
@@ -1609,14 +1695,14 @@ function simLentila(el, lab, extra) {
     const e2 = pana(xa, yb, O[0], O[1], 640, 300); raza(x, xa, yb, O[0], O[1]); raza(x, O[0], O[1], e2[0], e2[1]);
     /* prelungirile pentru imaginea virtuală */
     if (isFinite(f) && f < 0) { linie(x, O[0], yb, xi, yi, RAZA2, 1.5, true); linie(x, O[0], O[1], xi, yi, RAZA2, 1.5, true); }
-    if (!lab && isFinite(f) && Math.abs(xi) < 2000) sagObiect(x, xi, O[1], Math.max(-40, Math.min(340, yi)), C.sky, 4, f < 0);
+    if (!lab && isFinite(f) && Math.abs(xi) < 2000) lumanareF(x, xi, O[1], Math.max(-400, Math.min(700, yi)), f < 0 ? .55 : .95);
     const ctlv = (k, v) => { const s = ctl.querySelector(`[data-v="${k}"]`); if (s) s.textContent = v; };
     ctlv("d", fx(d, 1)); ctlv("F", F);
     if (lab) {
       const e = +q("e").value, xe = O[0] + e * K; ctlv("e", fx(e, 1));
-      x.fillStyle = "rgba(232,240,255,.85)"; x.fillRect(xe - 3, 40, 6, 220);
+      { const g = x.createLinearGradient(xe - 5, 0, xe + 5, 0); g.addColorStop(0, "#fff"); g.addColorStop(1, "#9aa7bd"); cutieR(x, xe - 5, 66, 10, 206, 2, g, null); cutieR(x, xe - 26, 268, 52, 8, 3, "#3b424d", null); }
       const clar = isFinite(f) && f > 0 && Math.abs(e - f) / f < 0.03; ultim.clar = clar;
-      if (isFinite(f) && f > 0) { const blur = Math.min(30, Math.abs(e - f) * 2.5); x.save(); x.globalAlpha = Math.max(0.15, 1 - blur / 30); sagObiect(x, xe, O[1], O[1] - b * h * K * (e / f), C.sky, 4 + blur); x.restore(); }
+      if (isFinite(f) && f > 0) { const blur = Math.min(30, Math.abs(e - f) * 2.5); lumanareF(x, xe, O[1], O[1] - b * h * K * (e / f), Math.max(.3, 1 - blur / 40), blur / 3); }
       r.d.textContent = fx(d, 1) + " cm"; r.e.textContent = fx(e, 1) + " cm"; r.c.textContent = TR(clar ? "clară" : "neclară"); r.F.textContent = clar ? fx(d * e / (d + e), 1) + " cm" : "—";
       return;
     }
@@ -1638,16 +1724,16 @@ S.oglinda = (el) => {
   const r = afisaj(box, [["d", "Distanța obiectului d"], ["f", "Distanța imaginii f"], ["b", "Mărirea liniară β"], ["i", "Imaginea"]]);
   const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
   const K = 10, V = [450, 150], R = 20, h = 4;
+  manevre(P, ctl, [{ k: "d", at: () => [V[0] - q("d").value * K, V[1] + 16], pune: (X) => (V[0] - X) / K }, { next: "tip", at: () => [24, 24], et: "altă oglindă" }]);
   return bucla(P.c, () => {
     const conc = q("tip").value === "1", F = conc ? R / 2 : -R / 2, d = +q("d").value, x = P.x;
-    x.clearRect(0, 0, 640, 300); linie(x, 0, V[1], 640, V[1], C.line, 1.5);
+    fondOptic(x, 300, V[1]);
     /* oglinda: arc de cerc cu raza R (desenat în pixeli) */
     const Rp = R * K, cx = conc ? V[0] - Rp : V[0] + Rp;
-    x.save(); x.strokeStyle = C.ink; x.lineWidth = 4; x.beginPath();
-    if (conc) x.arc(cx, V[1], Rp, -0.6, 0.6); else x.arc(cx, V[1], Rp, Math.PI - 0.6, Math.PI + 0.6); x.stroke(); x.restore();
-    disc(x, V[0] - F * K, V[1], 3.5, C.ink); text(x, "F", V[0] - F * K, V[1] + 20, C.muted, "center");
-    disc(x, cx, V[1], 3.5, C.ink); text(x, "O", cx, V[1] + 20, C.muted, "center");
-    const xa = V[0] - d * K, yb = V[1] - h * K; sagObiect(x, xa, V[1], yb, C.acc);
+    x.save(); [[11, "#3c4656", 5], [5, "#cfe6f5", 0], [1.6, "#ffffff", -1.5]].forEach(([w, c, k]) => { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); if (conc) x.arc(cx, V[1], Rp + k, -0.6, 0.6); else x.arc(cx, V[1], Rp - k, Math.PI - 0.6, Math.PI + 0.6); x.stroke(); }); x.restore();
+    disc(x, V[0] - F * K, V[1], 3.5, "#fff"); textF(x, "F", V[0] - F * K, V[1] + 22, "#dbe6fa", "center");
+    disc(x, cx, V[1], 3.5, "#fff"); textF(x, "O", cx, V[1] + 22, "#dbe6fa", "center");
+    const xa = V[0] - d * K, yb = V[1] - h * K; lumanareF(x, xa, V[1], yb);
     const f = Math.abs(d - F) < 1e-6 ? Infinity : d * F / (d - F), b = -f / d;
     const xi = V[0] - f * K, yi = V[1] - b * h * K;
     /* raza paralelă → prin focar (sau prelungirea ei) */
@@ -1658,7 +1744,7 @@ S.oglinda = (el) => {
     /* raza spre vârf → simetrică față de axă */
     const e2 = pana(V[0], V[1], xa, V[1] + (V[1] - yb), 640, 300); raza(x, xa, yb, V[0], V[1]); raza(x, V[0], V[1], e2[0], e2[1]);
     if (isFinite(f) && f < 0) { linie(x, V[0], yb, xi, yi, RAZA2, 1.5, true); linie(x, V[0], V[1], xi, yi, RAZA2, 1.5, true); }
-    if (isFinite(f) && Math.abs(xi) < 2000) sagObiect(x, xi, V[1], Math.max(-40, Math.min(340, yi)), C.sky, 4, f < 0);
+    if (isFinite(f) && Math.abs(xi) < 2000) lumanareF(x, xi, V[1], Math.max(-400, Math.min(700, yi)), f < 0 ? .55 : .95);
     ctl.querySelector('[data-v="d"]').textContent = fx(d, 1);
     r.d.textContent = fx(d, 1) + " cm";
     if (!isFinite(f)) { r.f.textContent = "∞"; r.b.textContent = "∞"; r.i.textContent = TR("nu se formează (razele ies paralele)"); }
@@ -1675,17 +1761,22 @@ S.ochi = (el) => {
   const r = afisaj(box, [["x", "Distanța până la obiect"], ["o", "Ochelarii"], ["i", "Imaginea se formează"], ["v", "Vederea"]]);
   const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
   const Lo = 0.024, D0 = 1 / Lo, AC = 4;            // lungimea ochiului 2,4 cm; amplitudinea acomodării 4 dioptrii
+  manevre(P, ctl, [{ k: "x", sina: [40, 230, 240, 230], et: "distanța până la obiect", el: [140, 212, "center"] }, { next: "tip", at: () => [24, 24], et: "alt ochi" }, { apasa: "oc", at: () => [24, 50], et: "ochelari" }]);
   return bucla(P.c, () => {
     const tip = +q("tip").value, s = +q("x").value, dist = s >= 100 ? Infinity : 0.1 * Math.pow(100, s / 100);   // de la 10 cm la ∞
     const Dmin = D0 + [0, 2, -2][tip], Dmax = Dmin + AC, Doc = q("oc").checked ? [0, -2, 2][tip] : 0;
     const Dnec = D0 + (isFinite(dist) ? 1 / dist : 0) - Doc, D = Math.max(Dmin, Math.min(Dmax, Dnec));
     const v = 1 / (D + Doc - (isFinite(dist) ? 1 / dist : 0));   // distanța imaginii în spatele cristalinului
-    const x = P.x; x.clearRect(0, 0, 640, 260);
+    const x = P.x; fondOptic(x, 260, 0);
     const E = [380, 130], RO = 100, Lp = 200;            // ochiul desenat: cristalinul la E.x - 60, retina la +Lp
     const xl = E[0] - 70, xr = xl + Lp;
-    x.save(); x.strokeStyle = C.muted; x.lineWidth = 2; x.beginPath(); x.ellipse(xl + Lp / 2 - 14, E[1], Lp / 2 + 14, RO, 0, 0, PI2); x.stroke(); x.restore();
-    x.save(); x.strokeStyle = "#ff8f80"; x.lineWidth = 5; x.beginPath(); x.ellipse(xl + Lp / 2 - 14, E[1], Lp / 2 + 14, RO, 0, -0.55, 0.55); x.stroke(); x.restore();
-    x.save(); x.fillStyle = "rgba(126,224,245,.3)"; x.strokeStyle = C.sky; x.beginPath(); x.ellipse(xl, E[1], 10 + (D - Dmin) * 2.2, 44, 0, 0, PI2); x.fill(); x.stroke(); x.restore();
+    /* ochiul secționat: sclerotica, umoarea vitroasă, corneea, irisul, cristalinul, retina și nervul optic */
+    const ex = xl + Lp / 2 - 14, ew = Lp / 2 + 14; x.save(); x.lineCap = "round"; x.strokeStyle = "#d9a07e"; x.lineWidth = 17; x.beginPath(); x.moveTo(ex + ew - 6, E[1] + 26); x.quadraticCurveTo(ex + ew + 26, E[1] + 38, ex + ew + 52, E[1] + 60); x.stroke(); x.strokeStyle = "#f2c9a8"; x.lineWidth = 7; x.stroke();
+    const gs = x.createRadialGradient(ex - 20, E[1] - 30, 30, ex, E[1], 128); gs.addColorStop(0, "#4b3a55"); gs.addColorStop(.7, "#3a2740"); gs.addColorStop(1, "#5a2c33"); x.fillStyle = gs; x.beginPath(); x.ellipse(ex, E[1], ew, RO, 0, 0, PI2); x.fill();
+    x.strokeStyle = "#f4efe9"; x.lineWidth = 8; x.beginPath(); x.ellipse(ex, E[1], ew, RO, 0, -2.55, 2.55); x.stroke(); x.strokeStyle = "#b8433c"; x.lineWidth = 4; x.beginPath(); x.ellipse(ex, E[1], ew - 6, RO - 6, 0, -2.3, 2.3); x.stroke(); x.strokeStyle = "#ffb09c"; x.lineWidth = 5; x.beginPath(); x.ellipse(ex, E[1], ew - 2, RO - 3, 0, -0.6, 0.6); x.stroke();
+    const gc = x.createLinearGradient(ex - ew - 14, 0, ex - ew + 30, 0); gc.addColorStop(0, "rgba(215,240,255,.65)"); gc.addColorStop(1, "rgba(170,215,240,.15)"); x.fillStyle = gc; x.strokeStyle = "rgba(230,245,255,.9)"; x.lineWidth = 2.5; x.beginPath(); x.moveTo(ex - ew * .83, E[1] - 56); x.quadraticCurveTo(ex - ew - 34, E[1], ex - ew * .83, E[1] + 56); x.stroke(); x.fill();
+    x.strokeStyle = "#6b8f4e"; x.lineWidth = 7; [-1, 1].forEach((k) => { x.beginPath(); x.moveTo(xl - 13, E[1] + k * 74); x.lineTo(xl - 17, E[1] + k * 41); x.stroke(); });
+    const wc = 10 + (D - Dmin) * 2.2, gl = x.createRadialGradient(xl - 4, E[1] - 14, 2, xl, E[1], 46); gl.addColorStop(0, "rgba(255,255,255,.85)"); gl.addColorStop(.5, "rgba(180,225,250,.5)"); gl.addColorStop(1, "rgba(120,190,230,.55)"); x.fillStyle = gl; x.strokeStyle = "rgba(235,250,255,.9)"; x.lineWidth = 1.6; x.beginPath(); x.ellipse(xl, E[1], wc, 44, 0, 0, PI2); x.fill(); x.stroke(); x.restore();
     if (Doc) lentilaC(x, xl - 90, E[1], 56, Doc > 0, C);
     const xv = Math.min(640, xr + (v - Lo) / Lo * Lp * 4);   // abaterea de la retină, mărită de 4 ori ca să se vadă
     const src = isFinite(dist) ? [Math.max(20, xl - 140 - dist * 60), E[1]] : null;
@@ -1730,10 +1821,12 @@ S.prisma = (el) => {
     const d2 = refr(d1, nAC, n, 1);
     return { P1, d0, d1, P2, d2 };
   };
+  manevre(P, ctl, [{ k: "a", dir: "o", R: 34, at: () => { const u = Math.PI / 6 - q("a").value * RAD; return [234 - 150 * Math.cos(u), 154.4 - 150 * Math.sin(u)]; }, pune: (X, Y) => (Math.PI / 6 - Math.atan2(154.4 - Y, Math.max(1, 234 - X))) / RAD }, { next: "l", at: () => [24, 24], et: "altă lumină" }]);
   return bucla(P.c, () => {
-    const a = +q("a").value, li = +q("l").value, x = P.x; x.clearRect(0, 0, 640, 300);
-    x.save(); x.fillStyle = "rgba(126,224,245,.16)"; x.strokeStyle = C.ink; x.lineWidth = 2; x.beginPath(); x.moveTo(...A); x.lineTo(...B); x.lineTo(...Cc); x.closePath(); x.fill(); x.stroke(); x.restore();
-    x.fillStyle = "rgba(232,240,255,.85)"; x.fillRect(612, 20, 8, 260);
+    const a = +q("a").value, li = +q("l").value, x = P.x; fondOptic(x, 300, 0);
+    /* prisma de sticlă: fețe cu luciu și muchii teșite */
+    { const g = x.createLinearGradient(B[0], B[1], Cc[0], A[1]); [[0, "rgba(200,240,255,.42)"], [.35, "rgba(120,190,225,.14)"], [.6, "rgba(120,190,225,.10)"], [1, "rgba(220,248,255,.4)"]].forEach(([k, c]) => g.addColorStop(k, c)); x.save(); x.lineJoin = "round"; x.beginPath(); x.moveTo(...A); x.lineTo(...B); x.lineTo(...Cc); x.closePath(); x.shadowColor = "rgba(120,215,255,.5)"; x.shadowBlur = 20; x.fillStyle = g; x.fill(); x.shadowBlur = 0; x.strokeStyle = "rgba(235,250,255,.95)"; x.lineWidth = 2.4; x.stroke(); x.strokeStyle = "rgba(255,255,255,.28)"; x.lineWidth = 1.2; x.beginPath(); x.moveTo(A[0], A[1] + 20); x.lineTo(B[0] + 17, B[1] - 9); x.lineTo(Cc[0] - 17, Cc[1] - 9); x.closePath(); x.stroke(); x.restore(); }
+    { const g = x.createLinearGradient(610, 0, 622, 0); g.addColorStop(0, "#fff"); g.addColorStop(1, "#97a4ba"); cutieR(x, 610, 14, 12, 282, 2, g, null); }
     const lista = li < 0 ? CUL : [CUL[li]], dev = {};
     lista.forEach(([nume, col, n], j) => {
       const u = urm(a, n); if (!u) return;

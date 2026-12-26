@@ -849,23 +849,6 @@ F["foto-lumanare"] = () => peste("flu", `<g data-k="lum"><path class="inel" d="M
 F["foto-difuza"] = () => peste("fdf", `<g data-k="foi"><path class="inel" d="M168 284 Q 420 180 502 238 Q 620 170 816 188 L 1000 520 Q 760 510 622 602 Q 460 560 220 668 Z" style="stroke:#1d5fd0"/></g><g data-k="ogl"><ellipse class="inel" cx="1134" cy="262" rx="126" ry="156" transform="rotate(12 1134 262)" style="stroke:#ffd166"/></g>`);
 F["foto-bicicleta"] = () => peste("fbi", `<g data-k="cat">${[[1010, 418, 34], [1006, 516, 26], [680, 440, 22], [786, 492, 22]].map(([a, b, r]) => `<circle class="inel" cx="${a}" cy="${b}" r="${r}" style="stroke:#ffd166"/>`).join("")}</g><g data-k="ves"><path class="inel" d="M756 262 L 800 234 L 832 400 L 780 442 L 754 340 Z" style="stroke:#fff"/></g>`);
 
-/* 1.2 Refracția la trecerea din aer în sticlă */
-F.refractie = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="La trecerea din aer în sticlă raza se apropie de perpendiculară: unghiul de refracție este mai mic decât unghiul de incidență">${def("rr")}
-  <g data-k="medii"><rect x="80" y="150" width="560" height="125" class="fl-c" style="opacity:.8"/><line class="st1" style="stroke-width:2.5" x1="80" y1="150" x2="640" y2="150"/><text class="tx sm" x="100" y="128">aer</text><text class="tx sm" x="100" y="180">sticlă</text><text class="tx" x="70" y="156" text-anchor="end">M</text><text class="tx" x="650" y="156">N</text></g>
-  <g data-k="norm">${norm(360, 30, 275)}<text class="tx" x="368" y="36">H</text><text class="tx" x="348" y="170" text-anchor="end">O</text></g>
-  <g data-k="inc">${rz("rr", 229.8, 40.7, 360, 150)}<text class="tx" x="220" y="38" text-anchor="end">A</text></g>
-  <g data-k="refr">${rz("rr", 360, 150, 422.2, 264.2)}<text class="tx" x="430" y="262">C</text></g>
-  <g data-k="refl">${rz("rr", 360, 150, 457.7, 68, "st5 dash")}</g>
-  <g data-k="alfa">${arcU(360, 150, 46, -140, -90)}${lblU(360, 150, 64, -115, "α")}</g>
-  <g data-k="gama">${arcU(360, 150, 50, 61.4, 90)}${lblU(360, 150, 68, 75.7, "γ")}</g></svg>`;
-
-/* 1.2 Reflexia totală: unghiul-limită */
-F.reflexieTotala = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Razele care vin din apă spre aer: la unghiul-limită raza refractată merge de-a lungul suprafeței, iar la unghiuri mai mari lumina se reflectă total">${def("rt")}
-  <g data-k="medii"><rect x="40" y="110" width="670" height="165" fill="#5ab4e6" style="opacity:.22"/><line class="st1" style="stroke-width:2.5" x1="40" y1="110" x2="710" y2="110"/><text class="tx sm" x="56" y="90">aer</text><text class="tx sm" x="56" y="140">apă</text></g>
-  <g data-k="sursa"><circle cx="300" cy="250" r="9" fill="#f59e0b"/><text class="tx" x="284" y="258" text-anchor="end">S</text></g>
-  <g data-k="r1">${rz("rt", 300, 250, 365.3, 110)}${rz("rt", 365.3, 110, 421.5, 27.3)}</g>
-  <g data-k="r2">${rz("rt", 300, 250, 459.6, 110)}${rz("rt", 459.6, 106, 548, 106)}${norm(459.6, 40, 200)}${arcU(459.6, 110, 34, 90, 138.7)}${lblU(459.6, 110, 54, 104, "α<tspan dy='6' font-size='13'>0</tspan>")}</g>
-  <g data-k="r3">${rz("rt", 300, 250, 600.2, 110)}${rz("rt", 600.2, 110, 700, 157)}</g></svg>`;
 
 /* 1.3 Lentila convergentă și lentila divergentă */
 F.lentile = () => {
@@ -950,6 +933,18 @@ F.prisma = () => {
 };
 
 
+/* ===== Tema 1.2 ===== */
+const las12 = (p, o = 1) => `<g opacity="${o}">${[[18, .16], [10, .3], [5, 1]].map(([w, a]) => `<polyline points="${p.map((q) => q.map((v) => v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="${w === 5 ? "#ff6a55" : "#ff2a1a"}" stroke-opacity="${a}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}</g>`, vf12 = (x, y, u) => `<path d="M-16 -13 L16 0 L-16 13 Z" fill="#ffd9d2" transform="translate(${x} ${y}) rotate(${u})"/>`;
+F["foto-lingurita12"] = () => peste("fli12", "");
+F["foto-sticla12"] = () => { const O = [672, 226], a = 50 * Math.PI / 180, g = Math.asin(Math.sin(a) / 1.6), p = (r, u, s) => [O[0] + r * Math.sin(u), O[1] + s * r * Math.cos(u)], arc = (r, u, s, d, c) => `<path d="M${O[0]} ${O[1] + s * r} A${r} ${r} 0 0 ${d} ${p(r, u, s).join(" ")}" fill="none" stroke="${c}" stroke-width="6"/>`, A = p(330, -a, -1), B = p(330, a, -1), D = p(520, g, 1);
+  return peste("fst12", `${DEF36}<g data-k="medii"><path d="M330 226 H1014" stroke="#bfe9ff" stroke-width="4"/>${et(1130, 200, LB("aer", "воздух", "air"))}${et(470, 330, LB("sticlă", "стекло", "glass"))}</g><g data-k="norm"><path d="M672 20 V 640" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"/>${etI(640, 52, "H")}${etI(630, 262, "O")}</g>
+  <g data-k="refl">${las12([O, B], .45)}${vf12(...p(190, a, -1), -40)}</g><g data-k="inc">${las12([A, O])}${vf12(...p(190, -a, -1), 40)}</g><g data-k="refr">${las12([O, D])}${vf12(...p(230, g, 1), 90 - g * 57.2958)}${etI(D[0] + 34, D[1] - 4, "C")}</g><g data-k="alfa">${arc(96, -a, -1, 0, "#ffd166")}${etI(608, 112, "α")}</g><g data-k="gama">${arc(120, g, 1, 0, "#7ee0f5")}${etI(706, 386, "γ")}</g>`); };
+F["foto-acvariu12"] = () => { const S = [380, 612], y = 380, h = S[1] - y, t = (u) => Math.tan(u * Math.PI / 180), x = (u) => S[0] + h * t(u), g = Math.asin(1.33 * Math.sin(25 * Math.PI / 180)), n = (X) => `<path d="M${X} ${y - 86} V ${y + 86}" stroke="#fff" stroke-opacity=".8" stroke-width="3.5" stroke-dasharray="11 8"/>`, E1 = [x(25) + 300 * Math.tan(g), 80], c = 1094, a0 = 48.75;
+  return peste("fac12", `${DEF36}${n(x(25))}${n(x(a0))}${n(x(62))}<g data-k="medii">${et(1230, 300, LB("aer", "воздух", "air"))}${et(1230, 470, LB("apă", "вода", "water"))}</g><g data-k="r1">${las12([S, [x(25), y], E1])}${las12([[x(25), y], [x(25) + 150 * t(25), y + 150]], .28)}</g><g data-k="r2">${las12([S, [x(a0), y], [c, y]])}${las12([[x(a0), y], [x(a0) + 180 * t(a0), y + 180]], .4)}${etI(x(a0) - 34, y + 118, "α" + jos8("0"))}</g><g data-k="r3">${las12([S, [x(62), y], [c, y + (c - x(62)) / t(62)]])}</g><g data-k="sursa"><circle cx="${S[0]}" cy="${S[1]}" r="15" fill="#ffd166" stroke="#fff" stroke-width="4"/>${etI(S[0] - 40, S[1] + 14, "S")}</g>`); };
+F["foto-rau12"] = () => peste("frr12", "");
+F["foto-fibra12"] = () => peste("ffb12", "");
+F["foto-diamant12"] = () => peste("fdi12", "");
+F["foto-miraj12"] = () => peste("fmj12", "");
 /* ---------- Caseta „Unități de măsură în SI” ----------
    Se construiește singură din mărimile fiecărei teme (blocul „marimi”) și apare după ultima formulă.
    eq: cum se exprimă unitatea; tr: transformări utile; f: unitate fundamentală a SI; k: clasa de la care se arată eq. */

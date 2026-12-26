@@ -1177,6 +1177,7 @@ I.adauga({
 "diferit":"various",
 "reflexie regulată":"regular reflection",
 "reflexie difuză: lumina se împrăștie în toate direcțiile":"diffuse reflection: light is scattered in all directions",
+"Alege cele două medii și mișcă laserul sau glisorul unghiului. Când lumina trece într-un mediu mai puțin dens optic, la unghiuri mari ea se reflectă total.":"Choose the two media and move the laser or the angle slider. When light passes into an optically less dense medium, at large angles it is totally reflected.",
 "particule α":"α particles",
 "desenul nu este la scară":"not to scale",
 "nucleul":"nucleus",

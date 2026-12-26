@@ -74,6 +74,7 @@ function tragere(P, fn) {
 }
 /* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
 const FOTO = {
+  sticla12: "img/t12-sticla.webp",
   perete11: "img/t110-perete.webp",
   curte: "img/t310-curte.webp", dozim: "img/s-dozimetru.webp",
   undeRadio: "img/t34-unde.webp", satelit: "img/s-satelit.webp",
@@ -1512,8 +1513,8 @@ S.reflexie = (el) => {
 const MEDII = [["aer", 1.00], ["apă", 1.33], ["gheață", 1.31], ["sticlă", 1.60], ["diamant", 2.42]];
 function simRefractie(el, lab, extra) {
   const C = culori(), box = cutie(el, lab ? "Laborator virtual: indicele de refracție al sticlei" : "Simulare: refracția luminii și reflexia totală");
-  indemn(box, lab ? "Mută glisorul, citește unghiurile pe raportor și apasă „Notează măsurarea”. Fă cel puțin trei măsurări și compară valorile lui n." : "Alege cele două medii și unghiul de incidență. Când lumina trece într-un mediu mai puțin dens optic, la unghiuri mari ea se reflectă total.");
-  const P = panza(box, 640, 320, "O rază de lumină trece prin suprafața de separare a două medii");
+  indemn(box, lab ? "Mută glisorul, citește unghiurile pe raportor și apasă „Notează măsurarea”. Fă cel puțin trei măsurări și compară valorile lui n." : "Alege cele două medii și mișcă laserul sau glisorul unghiului. Când lumina trece într-un mediu mai puțin dens optic, la unghiuri mari ea se reflectă total.");
+  const P = panza(box, 640, 360, "O rază de lumină trece prin suprafața de separare a două medii");
   const opt = (v) => MEDII.map(([n, k], i) => `<option value="${i}"${i === v ? " selected" : ""}>${n} (n = ${fx(k, 2)})</option>`).join("");
   const ctl = controale(box, (lab ? "" : `<label>Mediul de sus <select class="inp" data-k="m1">${opt(0)}</select></label><label>Mediul de jos <select class="inp" data-k="m2">${opt(3)}</select></label>`) + rng("a", "Unghiul de incidență α, °", 0, 89, 1, 40) + (lab ? `<button class="btn" data-k="nt">Notează măsurarea</button><button class="btn alt" data-k="sterge">Șterge tabelul</button>` : ""));
   const r = afisaj(box, lab ? [["a", "Unghiul de incidență α"], ["g", "Unghiul de refracție γ"], ["n", "sin α / sin γ"], ["m", "Media lui n"]] : [["a", "Unghiul de incidență α"], ["g", "Unghiul de refracție γ"], ["n", "Indicele relativ n₂₁"], ["l", "Unghiul-limită α₀"], ["t", "Reflexie totală"]]);
@@ -1522,6 +1523,8 @@ function simRefractie(el, lab, extra) {
   if (lab) { tab = document.createElement("div"); box.appendChild(tab); zona = document.createElement("div"); box.appendChild(zona); }
   const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
   const st = { g: null };
+  P.c.style.touchAction = "pan-y"; const muta = (e) => { const c = P.c.getBoundingClientRect(), X = (e.clientX - c.left) / c.width * 640 - 320, Y = (e.clientY - c.top) / c.height * 360 - (lab ? 107.6 : 180); if (Y < -6) { q("a").value = Math.max(0, Math.min(89, Math.round(Math.atan2(-X, -Y) / RAD))); q("a").dispatchEvent(new Event("input", { bubbles: true })); } };
+  let tras = false; P.c.addEventListener("pointerdown", (e) => { tras = true; muta(e); }); P.c.addEventListener("pointermove", (e) => { if (tras) muta(e); }); ["pointerup", "pointerleave", "pointercancel"].forEach((k) => P.c.addEventListener(k, () => (tras = false)));
   if (lab) {
     q("nt").onclick = () => { if (st.g == null || +q("a").value === 0) return; const a = +q("a").value; if (rows.some((r) => r[0] === a)) return; rows.push([a, +st.g.toFixed(1)]); if (window.FIZ8) window.FIZ8.salveaza(); deseneazaTab(); };
     q("sterge").onclick = () => { rows.length = 0; stL.gata = false; if (window.FIZ8) window.FIZ8.salveaza(); deseneazaTab(); };
@@ -1534,26 +1537,26 @@ function simRefractie(el, lab, extra) {
   if (lab) deseneazaTab();
   return bucla(P.c, () => {
     const n1 = lab ? 1 : MEDII[+q("m1").value][1], n2 = lab ? 1.6 : MEDII[+q("m2").value][1], a = +q("a").value;
-    const x = P.x, O = [320, 160], L = 150; x.clearRect(0, 0, 640, 320);
-    const dens = (n) => `rgba(90,180,230,${(0.06 + (n - 1) * 0.22).toFixed(2)})`;
-    x.fillStyle = dens(n1); x.fillRect(0, 0, 640, 160); x.fillStyle = dens(n2); x.fillRect(0, 160, 640, 160);
-    linie(x, 0, 160, 640, 160, C.ink, 2);
-    text(x, lab ? TR("aer") : TR(MEDII[+q("m1").value][0]), 14, 24, C.muted); text(x, lab ? TR("sticlă") : TR(MEDII[+q("m2").value][0]), 14, 306, C.muted);
-    /* raportorul */
-    x.save(); x.strokeStyle = "rgba(190,210,255,.25)"; x.lineWidth = 1; x.beginPath(); x.arc(O[0], O[1], 130, 0, PI2); x.stroke();
-    for (let g = 0; g < 360; g += 10) { const c = Math.cos(g * RAD), s = Math.sin(g * RAD); linie(x, O[0] + 124 * c, O[1] + 124 * s, O[0] + 130 * c, O[1] + 130 * s, "rgba(190,210,255,.35)", 1); }
-    x.restore();
-    linie(x, O[0], 20, O[0], 300, C.muted, 1.5, true);
-    const Sr = [O[0] - L * Math.sin(a * RAD), O[1] - L * Math.cos(a * RAD)];
-    raza(x, Sr[0], Sr[1], O[0], O[1]);
-    const sg = n1 / n2 * Math.sin(a * RAD), tot = sg > 1;
-    const Rf = [O[0] + L * Math.sin(a * RAD), O[1] - L * Math.cos(a * RAD)];
-    raza(x, O[0], O[1], Rf[0], Rf[1], tot ? RAZA : RAZA2, tot ? 3 : 2);
-    let g = null;
-    if (!tot) { g = GR(Math.asin(sg)); const T2 = [O[0] + L * Math.sin(g * RAD), O[1] + L * Math.cos(g * RAD)]; raza(x, O[0], O[1], T2[0], T2[1]); if (g > 0.5) arcG(x, O[0], O[1], 52, Math.PI / 2 - g * RAD, Math.PI / 2, C.sky); text(x, "γ", O[0] + 72 * Math.sin(g * RAD / 2), O[1] + 72 * Math.cos(g * RAD / 2) + 6, C.sky, "center", "italic 700 20px 'Times New Roman', serif"); }
-    if (a > 0) arcG(x, O[0], O[1], 46, -Math.PI / 2 - a * RAD, -Math.PI / 2, C.acc);
-    text(x, "α", O[0] - 66 * Math.sin(a * RAD / 2), O[1] - 66 * Math.cos(a * RAD / 2) + 6, C.acc, "center", "italic 700 20px 'Times New Roman', serif");
-    if (tot) text(x, TR("reflexie totală"), 620, 150, C.acc, "right", "700 15px Inter, sans-serif");
+    const x = P.x, O = [320, lab ? 107.6 : 180], ab = a * RAD, sg = n1 / n2 * Math.sin(ab), tot = sg > 1, g = tot ? null : GR(Math.asin(sg)), gb = tot ? 0 : g * RAD;
+    const NU = lab ? ["aer", "sticlă"] : [MEDII[+q("m1").value][0], MEDII[+q("m2").value][0]], CM = { "aer": "rgba(120,160,220,.03)", "apă": "rgba(40,135,215,.42)", "gheață": "rgba(190,225,245,.26)", "sticlă": "rgba(110,215,195,.26)", "diamant": "rgba(215,228,255,.40)" };
+    /* partea de lumină reflectată (formulele lui Fresnel) */
+    const c1 = Math.cos(ab), c2 = Math.cos(gb), Rfl = tot ? 1 : n1 === n2 ? 0 : (((n1 * c1 - n2 * c2) / (n1 * c1 + n2 * c2)) ** 2 + ((n1 * c2 - n2 * c1) / (n1 * c2 + n2 * c1)) ** 2) / 2;
+    const bg = lab ? foto("sticla12") : null; if (bg) x.drawImage(bg, 0, 0, 640, 360); else { const f = x.createLinearGradient(0, 0, 0, 360); f.addColorStop(0, "#1a2130"); f.addColorStop(1, "#0b1020"); x.fillStyle = f; x.fillRect(0, 0, 640, 360); }
+    if (!lab || !bg) { [[0, 0], [O[1], 1]].forEach(([y, k]) => { x.fillStyle = CM[NU[k]]; x.fillRect(0, y, 640, k ? 360 - O[1] : O[1]); }); }
+    if (!lab) { const f = x.createLinearGradient(0, O[1] - 5, 0, O[1] + 7); f.addColorStop(0, "rgba(255,255,255,0)"); f.addColorStop(.45, "rgba(235,250,255,.75)"); f.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = f; x.fillRect(0, O[1] - 5, 640, 12); }
+    const Rp = lab ? 96 : 150, et = (s, X, Y, c = "#fff", al = "left", f = "800 15px Inter, sans-serif") => textF(x, s, X, Y, c, al, f), it = (s, X, Y, c) => textF(x, s, X, Y, c, "center", "italic 700 22px 'Times New Roman', serif");
+    x.save(); x.strokeStyle = "rgba(225,236,255,.42)"; x.lineWidth = 1.2; x.beginPath(); x.arc(O[0], O[1], Rp, 0, PI2); x.stroke();
+    for (let k = 0; k < 360; k += 5) { const c = Math.cos(k * RAD), s = Math.sin(k * RAD), l = k % 10 ? 4 : 8; linie(x, O[0] + (Rp - l) * c, O[1] + (Rp - l) * s, O[0] + Rp * c, O[1] + Rp * s, "rgba(225,236,255,.6)", 1.2); }
+    x.restore(); linie(x, O[0], O[1] - Rp - 12, O[0], O[1] + Rp + 12, "rgba(255,255,255,.75)", 1.6, true);
+    const D = (u, s) => [Math.sin(u), s * Math.cos(u)], las = (p, r, o) => { if (o < .01) return; x.save(); x.lineCap = "round"; [[11, .16], [6, .34], [2.6, 1]].forEach(([w, k]) => linie(x, p[0], p[1], r[0], r[1], w < 3 ? `rgba(255,120,100,${o})` : `rgba(255,40,25,${k * o})`, w)); x.restore(); }, vf = (r, d, s, o) => { const X = O[0] + r * d[0], Y = O[1] + r * d[1], u = Math.atan2(d[1], d[0]) + (s < 0 ? Math.PI : 0); x.save(); x.translate(X, Y); x.rotate(u); x.globalAlpha = o; x.fillStyle = "#ffdcd5"; x.beginPath(); x.moveTo(8, 0); x.lineTo(-7, -6); x.lineTo(-7, 6); x.fill(); x.restore(); }, la = (r, d) => [O[0] + r * d[0], O[1] + r * d[1]];
+    const di = [-Math.sin(ab), -Math.cos(ab)], dr = D(ab, -1), dt = D(gb, 1), LS = lab ? 88 : 168, vR = Math.min(1, .16 + Rfl * .9) * (Rfl > 0 ? 1 : 0);
+    las(la(LS, di), O, 1); las(O, la(700, dr), vR); vf(LS * .55, di, -1, 1); if (vR) vf(lab ? 70 : 110, dr, 1, Math.max(.35, vR)); if (!tot) { las(O, la(700, dt), Math.max(.25, 1 - Rfl)); vf(lab ? 130 : 112, dt, 1, 1); }
+    /* laserul */
+    x.save(); x.translate(...la(LS, di)); x.rotate(Math.atan2(-di[1], -di[0])); { const f = x.createLinearGradient(0, -9, 0, 9); f.addColorStop(0, "#5a6475"); f.addColorStop(.35, "#cfd7e4"); f.addColorStop(1, "#272d3a"); cutieR(x, -58, -9, 58, 18, 5, f, "#10151f"); cutieR(x, -6, -6, 8, 12, 2, "#c9a24a", null); cutieR(x, -40, -11, 14, 5, 2, "#d8322f", null); } x.restore();
+    if (a > 0) { arcG(x, O[0], O[1], lab ? 44 : 54, -Math.PI / 2 - ab, -Math.PI / 2, "#ffd166"); it("α", O[0] - (lab ? 60 : 72) * Math.sin(ab / 2), O[1] - (lab ? 60 : 72) * Math.cos(ab / 2) + 7, "#ffd166"); }
+    if (!tot && g > .5) { arcG(x, O[0], O[1], 62, Math.PI / 2 - gb, Math.PI / 2, "#7ee0f5"); it("γ", O[0] + 80 * Math.sin(gb / 2), O[1] + 80 * Math.cos(gb / 2) + 7, "#7ee0f5"); }
+    et(NU[0], 16, 28); et(NU[1], 16, 344); if (!lab) { et("n = " + fx(n1, 2), 16, 48, "#cfe0f7", "left", "700 13px Inter, sans-serif"); et("n = " + fx(n2, 2), 16, 324, "#cfe0f7", "left", "700 13px Inter, sans-serif"); }
+    et("α = " + a + "°", 624, 28, "#ffd166", "right"); et(tot ? "reflexie totală" : "γ = " + fx(g, 1) + "°", 624, tot ? O[1] + 30 : 344, tot ? "#ffb1a6" : "#7ee0f5", "right");
     st.g = g;
     ctl.querySelector('[data-v="a"]').textContent = a + "°";
     r.a.textContent = a + "°"; r.g.textContent = g == null ? "—" : fx(g, 1) + "°";
@@ -1562,7 +1565,7 @@ function simRefractie(el, lab, extra) {
       r.m.textContent = rows.length ? fx(rows.reduce((s, [a1, g1]) => s + Math.sin(a1 * RAD) / Math.sin(g1 * RAD), 0) / rows.length, 2) + " (" + rows.length + ")" : "—";
     } else {
       r.n.textContent = fx(n2 / n1, 2);
-      r.l.textContent = n1 > n2 ? fx(GR(Math.asin(n2 / n1)), 1) + "°" : TR("nu există");
+      r.l.textContent = n1 > n2 ? fx(GR(Math.asin(n2 / n1)), 1) + "°" : TR("nu există"); r.l.style.fontSize = n1 > n2 ? "" : ".8em";
       r.t.textContent = TR(tot ? "da" : "nu");
     }
   });

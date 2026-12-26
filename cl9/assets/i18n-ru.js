@@ -1192,6 +1192,7 @@ I.adauga({
 "diferit":"разный",
 "reflexie regulată":"зеркальное отражение",
 "reflexie difuză: lumina se împrăștie în toate direcțiile":"диффузное отражение: свет рассеивается во все стороны",
+"Alege cele două medii și mișcă laserul sau glisorul unghiului. Când lumina trece într-un mediu mai puțin dens optic, la unghiuri mari ea se reflectă total.":"Выбери две среды и двигай лазер или ползунок угла. Когда свет переходит в оптически менее плотную среду, при больших углах он полностью отражается.",
 "particule α":"α-частицы",
 "desenul nu este la scară":"масштаб не соблюдён",
 "nucleul":"ядро",

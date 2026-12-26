@@ -2659,6 +2659,43 @@ S.electroliza = (el) => {
 };
 
 /* ---------- 6.4 și 6.9 Descărcarea electrică în gaze ---------- */
+S.avalansa = (el) => {
+  const box = cutie(el, "Simulare: avalanșa de electroni");
+  indemn(box, "Schimbă tensiunea și presiunea gazului. Între două ciocniri electronul primește energia eEλ. Dacă ea atinge 15 eV, ciocnirea produce un electron nou și numărul lor se dublează. Drumurile sunt desenate mult mărit.");
+  const P = panza(box, 640, 360, "Un gaz între doi electrozi: electronul pornește de la catod, ionizează moleculele prin ciocniri și produce o avalanșă; alături, energia primită pe drumul liber, comparată cu energia de ionizare");
+  const r = afisaj(box, [["e", "Câmpul E"], ["l", "Drumul liber λ"], ["w", "Energia eEλ"], ["n", "Electroni la anod"]]);
+  const ctl = controale(box, `${rng("u", "U, V", 0, 3000, 50, 1000)}${rng("p", "p, kPa", 1, 10, 0.5, 2)}`), g = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  const X0 = 52, X1 = 418, Y0 = 62, Y1 = 262, W0 = 15, MOL = []; for (let i = 0; i < 130; i++) MOL.push([X0 + 14 + Math.random() * (X1 - X0 - 28), Y0 + 8 + Math.random() * (Y1 - Y0 - 16), Math.random() * PI2]);
+  let E = [], IO = [], FL = [], ts = 0, pauza = .3, sosit = 0, ultim = "–", cheie = "";
+  const porneste = () => { E = [{ x: X0 + 8, y: 162, x0: X0 + 8, y0: 162, y1: 162, u: 0, g: 0 }]; sosit = 0; };
+  return bucla(P.c, (dt) => {
+    const U = +g("u").value, p = +g("p").value, lam = 5e-4 / p, Ec = U / .01, w = Ec * lam, da = w >= W0, x = P.x, pas = 40 + 34 / Math.sqrt(p); ts += dt; dt = Math.min(dt, .05);   // d = 1 cm; λ = 5 μm la presiunea atmosferică (circa 100 kPa)
+    ctl.querySelector('[data-v="u"]').textContent = U; ctl.querySelector('[data-v="p"]').textContent = fmt(p, 1); if (cheie !== U + "/" + p) { cheie = U + "/" + p; E = []; IO = []; ultim = "–"; pauza = .15; }
+    if (!E.length) { pauza -= dt; if (pauza <= 0 && U > 0) porneste(); }
+    const nou = []; E.forEach((e) => {
+      e.u += dt * (.85 + .45 * Math.min(2, w / W0)); const k = Math.min(1, e.u); e.x = e.x0 + pas * (e.f || 1) * k * k; e.y = e.y0 + (e.y1 - e.y0) * k; e.w = Math.min(1.2, w / W0) * k * k;
+      if (e.x >= X1 - 8) { sosit++; return; } nou.push(e);
+      if (e.u >= 1) { const s = 74 / 2 ** (e.g * .72 + .4); FL.push([e.x, e.y, 1, da]); e.u = 0; e.x0 = e.x; e.y0 = e.y; e.g++; e.f = .78 + Math.random() * .44; const lim = (v) => Math.max(Y0 + 10, Math.min(Y1 - 10, v)); if (da && nou.length + E.length < 420) { IO.push([e.x, e.y]); nou.push({ x: e.x, y: e.y, x0: e.x, y0: e.y, y1: lim(e.y + s * (.8 + Math.random() * .4)), u: 0, g: e.g, f: .78 + Math.random() * .44 }); e.y1 = lim(e.y - s * (.8 + Math.random() * .4)); } else e.y1 = lim(e.y + (Math.random() - .5) * 34); }
+    });
+    if (E.length && !nou.length) { ultim = String(sosit); pauza = 1.4; } E = nou; IO.forEach((o) => (o[0] -= (6 + U / 130) * dt)); IO = IO.filter((o) => o[0] > X0 + 6); FL.forEach((f) => (f[2] -= dt * 3.4)); FL = FL.filter((f) => f[2] > 0);
+    const bg = foto("fond41"); if (bg) x.drawImage(bg, 0, 0, 640, 360); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 360); }
+    const et = (s, X, Y, c = "#fff", al = "center", q = 14) => textF(x, s, X, Y, c, al, `800 ${q}px Inter, sans-serif`), it = (s, X, Y, c = "#fff") => textF(x, s, X, Y, c, "center", "italic 700 19px 'Times New Roman', serif");
+    // vasul cu gaz: moleculele sunt cu atât mai multe cu cât presiunea este mai mare
+    cutieR(x, X0 - 8, Y0 - 6, X1 - X0 + 16, Y1 - Y0 + 12, 12, "rgba(120,170,230,.10)", "rgba(200,225,255,.6)"); MOL.slice(0, Math.round(8 + 12 * p)).forEach((m) => { m[2] += .03; sfera(x, m[0] + 2 * Math.cos(m[2]), m[1] + 2 * Math.sin(m[2] * 1.3), 5.2, "#9fb4d6", "#33486e"); });
+    [[X0 - 6, "#6aa5ea", "#1d4a86"], [X1 - 4, "#f08a80", "#8e2a22"]].forEach(([a, c1, c2]) => { const q = x.createLinearGradient(a, 0, a + 10, 0); q.addColorStop(0, c1); q.addColorStop(1, c2); cutieR(x, a, Y0, 10, Y1 - Y0, 3, q, "#e6ecf5"); });
+    et("C (−)", X0, 46, "#a9d3ff"); et("A (+)", X1, 46, "#ffb1a6"); if (U > 0) { sageataF(x, 270, 40, 270 - 40 - U / 40, 40, "#ffd166", 3.5); it("E", 286, 46, "#ffd166"); }
+    IO.slice(-160).forEach((o) => bila41(x, o[0], o[1], 5.6, 1)); FL.forEach(([a, b, k, z]) => { x.fillStyle = z ? `rgba(255,220,120,${.7 * k})` : `rgba(180,200,235,${.4 * k})`; x.beginPath(); x.arc(a, b, z ? 6 + 10 * (1 - k) : 8, 0, PI2); x.fill(); });
+    E.forEach((e) => { linie(x, e.x0, e.y0, e.x, e.y, "rgba(126,224,245,.55)", 1.6); }); E.forEach((e) => { disc(x, e.x, e.y, 5, "#0a1a3c"); disc(x, e.x, e.y, 4, "#7ee0f5"); });
+    // circuitul
+    const D = [[X0 - 6, 180], [18, 180], [18, 330], [436, 330], [436, 180], [X1 + 6, 180]]; fir52(x, D); x.save(); x.translate(150, 330); x.rotate(Math.PI / 2); baterie46(x, 0, 0, ""); x.restore(); et(U + " V", 150, 300, "#ffd166"); et(E.length ? "electroni liberi:" : "la anod au ajuns:", 316, 296, "#d6e2f7", "center", 13); cutieR(x, 262, 308, 108, 42, 7, "#2b303b", "#626a79"); lcd52(x, 268, 314, 96, 30, E.length ? String(E.length + sosit) : ultim);
+    // energia primită pe drumul liber
+    cutieR(x, 452, 14, 176, 332, 12, "rgba(6,16,44,.84)", "rgba(255,255,255,.3)"); et("energia primită", 540, 38, "#d6e2f7", "center", 13); et("între două ciocniri", 540, 55, "#d6e2f7", "center", 13);
+    const BY = 288, BH = 210, M = 30, h = Math.min(1, w / M) * BH; cutieR(x, 474, BY - BH, 40, BH, 5, "rgba(255,255,255,.1)", "rgba(255,255,255,.45)"); { const q = x.createLinearGradient(0, BY, 0, BY - BH); q.addColorStop(0, da ? "#2fbf71" : "#4a78c9"); q.addColorStop(1, da ? "#b6f7c8" : "#a9d3ff"); if (h > 1) cutieR(x, 474, BY - h, 40, h, 5, q); }
+    x.save(); x.setLineDash([6, 4]); linieF(x, 466, BY - BH / 2, 620, BY - BH / 2, "#ffd166", 2.4); x.restore(); et("ionizare: 15 eV", 520, BY - BH / 2 - 9, "#ffd166", "left", 11.5); et((w > 999 ? ">999" : fmt(w, 1)) + " eV", 570, BY - 22, da ? "#7ee787" : "#a9d3ff", "center", 18); et(U === 0 ? "nu există câmp" : da ? "avalanșă de electroni" : "energia nu ajunge", 540, 326, da ? "#7ee787" : "#ffb1a6", "center", 13);
+    r.e.textContent = Ec ? sci(Ec, 1) + " V/m" : "0"; r.l.textContent = fmt(lam * 1e6, 0) + " μm"; r.w.textContent = fmt(w, 1) + " eV"; r.n.textContent = ultim; r.e.style.fontSize = ".85em";
+  });
+};
+
 S.descarcare = (el) => {
   const box = cutie(el, "Simulare: descărcarea electrică într-un gaz");
   indemn(box, "Pornește sau oprește ionizatorul și mărește tensiunea dintre electrozi. Urmărește când descărcarea este neautonomă și când devine autonomă.");

@@ -1017,30 +1017,81 @@ T["6-9"] = {
   intro: "Why does the current through a gas sometimes stop at a fixed value however much you raise the voltage, and then rise sharply? You will find out how ionisation by collisions turns a few electrons into an avalanche and under what conditions the discharge becomes self-sustained.",
   invata: [
     { t: "p", h: `The tube holding the gas being studied has two electrodes, the cathode and the anode, and the voltage between them is changed with a potentiometer. An ionizer forms a constant number of carriers every second. Electrons and negative ions go to the anode, positive ions to the cathode; on reaching the electrodes they are neutralised.` },
-    { t: "fig", id: "descarcareIU", cap: "The current–voltage characteristic of a discharge in a gas.",
+    { t: "fig", id: "foto-montaj69", foto: "img/t69-montaj.webp", alt: "A glass tube with two electrodes, a voltage source and a meter on a laboratory table", cap: "A set-up for studying discharges in gases (illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 21.5, y: 70, t: "Section OA", d: "At low voltages the current is proportional to the voltage: Ohm's law holds.", k: ["oa"] },
-        { x: 37.5, y: 49, t: "Section AB", d: "The current rises more slowly: more and more carriers reach the electrodes before they recombine.", k: ["ab"] },
-        { x: 59.7, y: 44, t: "Saturation BC", d: "Every second as many carriers reach the electrodes as the ionizer forms. The saturation current Iₛ no longer rises with the voltage.", k: ["bc"] },
-        { x: 79.6, y: 35.3, t: "Section CD", d: "The current rises sharply: the accelerated electrons ionise molecules in collisions and new carriers appear.", k: ["cd"] }
+        { x: 31.1, y: 49.7, t: "The cathode", d: "The positive ions arrive here.", k: ["c"] },
+        { x: 65.0, y: 54.2, t: "The anode", d: "The electrons and the negative ions arrive here.", k: ["a"] },
+        { x: 49.9, y: 62.2, t: "The gas tube", d: "Without an ionizer it has very few free carriers and hardly conducts.", k: ["t"] },
+        { x: 11.2, y: 58.2, t: "The source", d: "Its voltage is changed from zero to large values. Only the teacher works with it.", k: ["s"] },
+        { x: 85.6, y: 58.2, t: "The meter", d: "The current in the tube is very small, of the order of microamperes, so a microammeter is used.", k: ["m"] }
+      ] },
+    { t: "fig", id: "foto-iu69", foto: "img/t41-fond.webp", alt: "Graph of current against voltage: linear rise OA, slower rise AB, saturation BC and sharp rise CD", cap: "The current–voltage characteristic of a discharge in a gas. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 18.6, y: 79.4, t: "Section OA", d: "At low voltages the current is proportional to the voltage: Ohm's law holds.", k: ["oa"] },
+        { x: 41.7, y: 55.6, t: "Section AB", d: "The current rises more slowly: more and more carriers reach the electrodes before they recombine.", k: ["ab"] },
+        { x: 63.2, y: 46.3, t: "Saturation BC", d: "Every second as many carriers reach the electrodes as the ionizer forms. The saturation current Iₛ no longer rises with the voltage.", k: ["bc"] },
+        { x: 75.9, y: 26.5, t: "Section CD", d: "The current rises sharply: the accelerated electrons ionise molecules in collisions and new carriers appear.", k: ["cd"] }
       ] },
     { t: "def", titlu: "The saturation current", h: `<p>When all the carriers formed by the ionizer in a second reach the electrodes, the current reaches the <b>saturation</b> value ${q("Isat")}. If the ionizer is switched off, no new carriers appear and the discharge stops: it is a <b>non-self-sustained discharge</b>.</p>` },
     { t: "p", h: `Over the mean free path ${q("lmb")} between two collisions the field does the work L = eEλ on a carrier with charge e, which increases its kinetic energy. Ions are larger and collide more often, so their free path ${sb("λ", "i")} is much smaller than that of electrons ${sb("λ", "e")}.` },
     { t: "def", titlu: "Ionisation by collisions", h: `<p>When the energy an electron gains between two collisions reaches the ionisation energy, it can ionise the molecule it hits: <b>ionisation by electron collisions</b> takes place. The condition is ${q("W0")} = ${q("e")}${q("E")}${sb("λ", "e")}.</p><p>After each ionisation there are two free electrons, then 4, 8, 16…: an <b>electron avalanche</b> forms. Without an ionizer the discharge is still non-self-sustained.</p>` },
+    { t: "fig", id: "foto-zapada69", foto: "img/t69-zapada.webp", alt: "A snow avalanche spreading out on a steep slope", cap: "A comparison: a snow avalanche (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 17.9, y: 7.9, t: "The start", d: "A few lumps of snow are enough, just as one free electron is enough.", k: ["p"] },
+        { x: 35.7, y: 39.7, t: "The growth", d: "Moving snow sets more snow in motion. In the same way each electron frees others.", k: ["c"] },
+        { x: 64.0, y: 74.1, t: "At the end", d: "The mass is huge compared with the beginning. After 20 doublings one electron becomes a million.", k: ["j"] }
+      ] },
     { t: "fbox", titlu: "the condition for ionisation by collisions", f: `${q("W0")} = ${q("e")}${q("E")}${q("lmb")}`, q: ["W0", "e", "E", "lmb"], forme: { E: `${q("E")} = ${fr(q("W0"), `${q("e")}${q("lmb")}`)}` }, nota: "For electrons λe is used; for ions, λi, which is much smaller, so ions need a much stronger field." },
-    { t: "sim", nume: "descarcare" },
+    { t: "sim", nume: "avalansa" },
     { t: "p", h: `At still higher voltages the field reaches the value at which positive ions also cause ionisation by collisions: ${q("W0")} = ${q("e")}${q("E")}${sb("λ", "i")}. The ions strike the cathode hard and knock electrons out of it, which start new avalanches. The discharge goes on after the ionizer is switched off: it becomes a <b>self-sustained discharge</b>. This relation is the condition for the change from a non-self-sustained to a self-sustained discharge.` },
+    { t: "sim", nume: "descarcare" },
     { t: "stop", q: "What happens to the saturation current if the ionizer forms twice as many carriers per second?",
       opt: ["It halves", "It doubles", "It does not change", "It becomes zero"], c: 1,
       ex: "At saturation all carriers formed in a second reach the electrodes, so Iₛ is proportional to their number.",
       indiciu: "Think about what the saturation current depends on." },
-    { t: "p", uz: 1, h: `<b>From everyday life: the electron avalanche in practice</b> <table class="tab"><tr><th>Where</th><th>What happens</th><th>What it is for</th></tr><tr><td>A Geiger counter</td><td>a radioactive particle starts an avalanche</td><td>each avalanche is heard as a click</td></tr><tr><td>A spark plug</td><td>the high voltage produces an avalanche in air</td><td>it ignites the fuel</td></tr><tr><td>A neon tube</td><td>the gas is at low pressure</td><td>the discharge starts in a weaker field</td></tr><tr><td>A lighter or a cooker with electric ignition</td><td>a spark jumps between two points</td><td>it ignites the gas</td></tr></table>` },
+    { t: "fig", id: "foto-detector69", foto: "img/t69-detector.webp", alt: "A smoke detector taken apart: the circuit board, a round metal chamber and the white cover", cap: "An ionisation smoke detector, opened (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 42.8, y: 41.0, t: "The ionisation chamber", d: "A very weak radioactive source ionises the air in it. The current is the saturation current, so the discharge is not self-sustained. The chamber must never be opened.", k: ["c"] },
+        { x: 31.2, y: 63.5, t: "The integrated circuit", d: "It notices that smoke has reduced the current and sets off the alarm.", k: ["i"] },
+        { x: 28.8, y: 47.6, t: "The buzzer", d: "It is a piezoelectric disc that makes the sound of the alarm.", k: ["d"] },
+        { x: 67.0, y: 37.0, t: "The slots", d: "Smoke enters through them. Do not paint or cover them.", k: ["g"] }
+      ] },
+    { t: "fig", id: "foto-aragaz69", foto: "img/t69-aragaz.webp", alt: "A gas burner; a spark jumps from an electrode with a white insulator and the gas lights", cap: "The electric ignition of a gas cooker (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 35.3, y: 71.4, t: "The electrode", d: "It has a ceramic insulator. A voltage of about 10 kV appears on it.", k: ["e"] },
+        { x: 41.7, y: 50.3, t: "The spark", d: "It is a very short self-sustained discharge: the avalanches turn the air into a conductor.", k: ["s"] },
+        { x: 22.3, y: 41.0, t: "The flame", d: "The spark heats the gas at a single point, then the burning spreads. If the gas does not light within a few seconds, close the tap and air the room.", k: ["f"] }
+      ] },
+    { t: "ist", img: "img/savant-townsend.webp", sursa: "Illustrative portrait", titlu: "John Sealy Townsend (1868–1957)", h: "A physicist born in Ireland, a student of J. J. Thomson and a professor at Oxford. Around 1900 he explained the sharp rise of the current in gases: electrons accelerated by the field ionise molecules by collisions and form avalanches. The electron avalanche is still called the “Townsend avalanche” today." },
+    { t: "p", uz: 1, h: `<b>From everyday life: the electron avalanche in practice</b> <table class="tab"><tr><th>Where</th><th>What happens</th><th>What it is for</th></tr><tr><td>A Geiger counter</td><td>a radioactive particle starts an avalanche</td><td>each avalanche is heard as a click</td></tr><tr><td>A spark plug</td><td>the high voltage produces an avalanche in air</td><td>it ignites the fuel</td></tr><tr><td>A neon tube</td><td>the gas is at low pressure</td><td>the discharge starts in a weaker field</td></tr><tr><td>A lighter or a cooker with electric ignition</td><td>a spark jumps between two points</td><td>it ignites the gas</td></tr><tr><td>A smoke detector</td><td>a weak ionizer keeps up a saturation current</td><td>smoke reduces the current and sets off the alarm; there is no avalanche here</td></tr></table>` },
+    { t: "fig", id: "foto-geiger69", foto: "img/t69-geiger.webp", alt: "A device with a metal probe on a cable next to a piece of rock", cap: "A Geiger counter (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 77.4, y: 52.9, t: "The probe", d: "It contains the Geiger tube. A single particle that ionises the gas starts an avalanche.", k: ["s"] },
+        { x: 26.4, y: 63.5, t: "The device", d: "It counts the current pulses and gives a click for each one.", k: ["a"] },
+        { x: 47.6, y: 74.1, t: "The rock sample", d: "Granite, for example, has a little uranium and thorium, so the probe clicks slightly more often near it. This is not dangerous.", k: ["p"] }
+      ] },
+    { t: "fig", id: "foto-tub69", foto: "img/t69-tub.webp", alt: "A glass tube with a metal cylinder and a thin wire along its axis", cap: "A Geiger–Müller tube (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 29.4, y: 56.9, t: "The metal cylinder", d: "It is the cathode. It receives the positive ions.", k: ["c"] },
+        { x: 53.6, y: 47.9, t: "The thin wire", d: "It is the anode. Near it the field is very strong, so the avalanches form here.", k: ["a"] },
+        { x: 80.4, y: 38.4, t: "The gas", d: "It is rarefied, so that the free path of the electrons is long.", k: ["g"] },
+        { x: 13.4, y: 56.9, t: "The contacts", d: "A voltage of a few hundred volts is applied through them.", k: ["b"] }
+      ] },
     { t: "exemplu", titlu: "Solved problem: the Geiger counter", enunt: `One free electron starts an avalanche in which the number of electrons doubles 20 times. How many electrons reach the anode and what charge do they carry?`,
       seDa: [`20 doublings`, `${q("e")} = 1.6·10<sup>−19</sup>&nbsp;C`], si: [`the data are in SI units`],
       pasi: [`<i>N</i> = 2<sup>20</sup> = 1&nbsp;048&nbsp;576 ≈ 1.05·10<sup>6</sup>`, `The charge: <i>q</i> = <i>N</i>${q("e")} = 1.05·10<sup>6</sup> × 1.6·10<sup>−19</sup>&nbsp;C ≈ 1.7·10<sup>−13</sup>&nbsp;C`], r: `<i>N</i> ≈ 1.05·10<sup>6</sup>; <i>q</i> ≈ 1.7·10<sup>−13</sup>&nbsp;C` },
     { t: "exemplu", titlu: "Solved problem: why do neon tubes have low pressure?", enunt: `The ionisation energy of a gas is 15&nbsp;eV, and the mean free path of an electron at atmospheric pressure is 5·10<sup>−6</sup>&nbsp;m. What field is needed for ionisation by collisions? And if the pressure falls 100 times and the free path grows 100 times?`,
       seDa: [`${q("W0")} = 15&nbsp;eV`, `<i>λ</i><sub>1</sub> = 5·10<sup>−6</sup>&nbsp;m`, `<i>λ</i><sub>2</sub> = 100·<i>λ</i><sub>1</sub>`], si: [`${q("W0")} = 2.4·10<sup>−18</sup>&nbsp;J`, `<i>λ</i><sub>2</sub> = 5·10<sup>−4</sup>&nbsp;m`],
       pasi: [`<i>E</i><sub>1</sub> = ${fr(`${q("W0")}`, `${q("e")}<i>λ</i><sub>1</sub>`)} = ${fr(`2.4·10<sup>−18</sup>`, `1.6·10<sup>−19</sup> × 5·10<sup>−6</sup>`)}&nbsp;V/m = 3·10<sup>6</sup>&nbsp;V/m`, `<i>E</i><sub>2</sub> = ${fr(`<i>E</i><sub>1</sub>`, `100`)} = 3·10<sup>4</sup>&nbsp;V/m: at low pressure the discharge starts much more easily.`], r: `<i>E</i><sub>1</sub> = 3·10<sup>6</sup>&nbsp;V/m; <i>E</i><sub>2</sub> = 3·10<sup>4</sup>&nbsp;V/m` },
+    { t: "exemplu", titlu: "Solved problem: the spark of a gas cooker", enunt: `When a gas cooker is lit, the spark jumps between the electrode and the burner, 4&nbsp;mm apart. In air the avalanche starts at a field of about 3·10<sup>6</sup>&nbsp;V/m. What voltage is needed? What charge passes through the spark if its energy is 2&nbsp;mJ?`,
+      seDa: [`<i>d</i> = 4&nbsp;mm`, `<i>E</i> = 3·10<sup>6</sup>&nbsp;V/m`, `<i>W</i> = 2&nbsp;mJ`], si: [`<i>d</i> = 4·10<sup>−3</sup>&nbsp;m`, `<i>W</i> = 2·10<sup>−3</sup>&nbsp;J`],
+      pasi: [`<i>U</i> = <i>E</i><i>d</i> = 3·10<sup>6</sup> × 4·10<sup>−3</sup>&nbsp;V = 12&nbsp;000&nbsp;V = 12&nbsp;kV`, `<i>q</i> = ${fr(`<i>W</i>`, `<i>U</i>`)} = ${fr(`2·10<sup>−3</sup>`, `12&nbsp;000`)}&nbsp;C ≈ 1.7·10<sup>−7</sup>&nbsp;C`, `The voltage is high, but the charge and the energy are very small. Still, do not touch the electrode: the shock is unpleasant.`], r: `<i>U</i> = 12&nbsp;kV; <i>q</i> ≈ 1.7·10<sup>−7</sup>&nbsp;C` },
+    { t: "exemplu", titlu: "Solved problem: the current in a smoke detector", enunt: `In the chamber of a smoke detector the ionizer forms 6·10<sup>8</sup> ion pairs per second. What saturation current passes through the chamber? When smoke enters, the current falls by 30&nbsp;%, because the ions stick to the smoke particles and recombine. How many carriers of one sign now reach the electrode in one second?`,
+      seDa: [`<i>N</i> = 6·10<sup>8</sup>`, `<i>t</i> = 1&nbsp;s`, `<i>e</i> = 1.6·10<sup>−19</sup>&nbsp;C`], si: [`the data are in SI units`],
+      pasi: [`<i>I</i><sub>s</sub> = ${fr(`<i>N</i><i>e</i>`, `<i>t</i>`)} = ${fr(`6·10<sup>8</sup> × 1.6·10<sup>−19</sup>`, `1`)}&nbsp;A ≈ 9.6·10<sup>−11</sup>&nbsp;A`, `<i>N</i><sub>1</sub> = 0.7<i>N</i> = 4.2·10<sup>8</sup>`, `Such a small current is amplified by the transistors of the integrated circuit, which sets off the alarm.`], r: `<i>I</i><sub>s</sub> ≈ 9.6·10<sup>−11</sup>&nbsp;A; <i>N</i><sub>1</sub> = 4.2·10<sup>8</sup>` },
+    { t: "exemplu", titlu: "Solved problem: when the avalanche starts", enunt: `The electrodes of a tube are 1&nbsp;cm apart. At a pressure of 2&nbsp;kPa the mean free path of the electrons is 250&nbsp;μm and the ionisation energy is 15&nbsp;eV. From what voltage does ionisation by electron collisions start? And if the pressure rises to 4&nbsp;kPa?`,
+      seDa: [`<i>d</i> = 1&nbsp;cm`, `<i>λ</i><sub>1</sub> = 250&nbsp;μm`, `<i>W</i><sub>0</sub> = 15&nbsp;eV`], si: [`<i>d</i> = 0.01&nbsp;m`, `<i>λ</i><sub>1</sub> = 2.5·10<sup>−4</sup>&nbsp;m`, `<i>W</i><sub>0</sub> = 2.4·10<sup>−18</sup>&nbsp;J`],
+      pasi: [`<i>E</i><sub>1</sub> = ${fr(`<i>W</i><sub>0</sub>`, `<i>e</i><i>λ</i><sub>1</sub>`)} = ${fr(`2.4·10<sup>−18</sup>`, `1.6·10<sup>−19</sup> × 2.5·10<sup>−4</sup>`)}&nbsp;V/m = 6·10<sup>4</sup>&nbsp;V/m`, `<i>U</i><sub>1</sub> = <i>E</i><sub>1</sub><i>d</i> = 6·10<sup>4</sup> × 0.01&nbsp;V = 600&nbsp;V`, `At twice the pressure the free path is halved, so twice the voltage is needed: <i>U</i><sub>2</sub> = 1200&nbsp;V. Check it in the simulation.`], r: `<i>U</i><sub>1</sub> = 600&nbsp;V; <i>U</i><sub>2</sub> = 1200&nbsp;V` },
     { t: "ret", titlu: "Remember", h: `<p>The characteristic of a discharge in a gas: the ohmic section, saturation (${q("Isat")}, non-self-sustained) and the sharp rise due to ionisation by collisions.</p><p>Ionisation by collisions: ${q("W0")} = ${q("e")}${q("E")}${sb("λ", "e")}; the electron avalanche. The discharge becomes self-sustained when the ions ionise too: ${q("W0")} = ${q("e")}${q("E")}${sb("λ", "i")}.</p>` },
     { t: "marimi", lista: ["Isat", "W0", "E", "lmb", "e"] },
     { t: "concepte", lista: ["saturation", "non-self-sustained discharge", "mean free path", "ionisation by collisions", "electron avalanche", "self-sustained discharge"] }

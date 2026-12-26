@@ -852,14 +852,6 @@ const leg6 = (x1, y1, x2, y2, gol) => {
 };
 const axe6 = (p, x0, y0, x1, y1, ex, ey) => `<line class="st1" style="stroke-width:2" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" marker-end="url(#${p}k)"/><line class="st1" style="stroke-width:2" x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" marker-end="url(#${p}k)"/><text class="tx" x="${x1 - 6}" y="${y0 + 26}" text-anchor="end">${ex}</text><text class="tx" x="${x0 + 14}" y="${y1 + 8}">${ey}</text>`;
 
-/* 6.9 Caracteristica curent–tensiune a descărcării în gaz */
-F.descarcareIU = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Intensitatea curentului prin gaz: la început crește proporțional cu tensiunea, apoi ajunge la saturație, iar la tensiuni mari crește brusc prin ionizarea prin ciocniri">${def("di")}
-  ${axe6("di", 90, 250, 680, 30, "U", "I")}
-  <g data-k="oa"><line class="st5" x1="90" y1="250" x2="220" y2="170"/><text class="tx" x="76" y="270">O</text><text class="tx" x="206" y="160">A</text></g>
-  <g data-k="ab"><path class="st5" style="fill:none" d="M220 170 Q 270 140 330 132"/><text class="tx" x="330" y="122">B</text></g>
-  <g data-k="bc"><line class="st5" x1="330" y1="132" x2="520" y2="132"/><text class="tx" x="512" y="122">C</text><line class="st2 dash" x1="90" y1="132" x2="330" y2="132"/><text class="tx it" x="76" y="138" text-anchor="end">${si("I", "S", "")}</text></g>
-  <g data-k="cd"><path class="st5" style="fill:none" d="M520 132 Q 580 126 612 40"/><text class="tx" x="626" y="48">D</text></g></svg>`;
-
 /* ===== Capitolul I: noțiuni termodinamice de bază ===== */
 /* curbă dată prin puncte, ca linie frântă fină */
 const curba1 = (f, x0, x1, pas = 4) => { let s = ""; for (let x = x0; x <= x1 + 0.01; x += pas) { const y = f(x); if (y !== null) s += `${s ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)} `; } return s; };
@@ -1486,6 +1478,15 @@ F["foto-balanta68"] = () => peste("fbl68", `<text transform="matrix(.985 .16 -.5
 F["foto-aurite68"] = () => peste("fau68", "");
 F["foto-robinet68"] = () => peste("fro68", "");
 F["foto-memorie68"] = () => peste("fme68", "");
+/* ===== Tema 6.9 ===== */
+F["foto-montaj69"] = () => peste("fmo69", `${DEF36}${et(462, 306, "−")}${et(874, 306, "+")}${sgL(760, 250, 580, 250, "#ffd166", 6)}${etI(548, 262, "E")}${[[560, 372], [700, 412], [790, 364]].map(([x, y]) => elc61(x, y, 12) + sgL(x + 17, y, x + 58, y, "#7ee0f5", 4)).join("")}${[[620, 346], [540, 412], [740, 392]].map(([x, y]) => Q41(x, y, 13, 1) + sgL(x - 18, y, x - 44, y, "#ff9a8f", 4)).join("")}`);
+F["foto-iu69"] = () => { const p = [[140, 650], [420, 420], [500, 366], [580, 332], [660, 314], [740, 306], [960, 302], [1020, 286], [1070, 246], [1110, 180], [1140, 80]], s = (a, b) => linF(p.slice(a, b), "#ff9a4d", 8), n = (x, y, t) => `<circle cx="${x}" cy="${y}" r="10" fill="#fff"/>${et(x, y - 26, t)}`;
+  return peste("fiu69", `${DEF36}${axe52("U", "I")}${pct52("M740 306 H140")}${pct52("M960 302 V650", "rgba(255,255,255,.55)")}<g data-k="oa">${s(0, 2)}</g><g data-k="ab">${s(1, 6)}</g><g data-k="bc">${s(5, 7)}</g><g data-k="cd">${s(6, 11)}</g>${etI(96, 318, "I" + jos8(LB("s", "н", "s")))}${n(420, 420, "A")}${n(740, 306, "B")}${n(960, 302, "C")}${et(1176, 100, "D")}${et(112, 640, "O")}`.replace(/<text[^>]*>0<\/text>/, "")); };
+F["foto-tub69"] = () => peste("ftu69", `${DEF36}${sgL(610, 150, 700, 352, "#ffd166", 6)}${et(596, 136, LB("anodul (+)", "анод (+)", "anode (+)"))}${sgL(410, 610, 440, 474, "#a9d3ff", 6)}${et(410, 652, LB("catodul (−)", "катод (−)", "cathode (−)"))}`);
+F["foto-geiger69"] = () => peste("fge69", "");
+F["foto-zapada69"] = () => peste("fza69", "");
+F["foto-aragaz69"] = () => peste("frg69", "");
+F["foto-detector69"] = () => peste("fde69", "");
 /* ---------- Caseta „Unități de măsură în SI” ----------
    Se construiește singură din mărimile fiecărei teme (blocul „marimi”) și apare după ultima formulă.
    eq: cum se exprimă unitatea; tr: transformări utile; f: unitate fundamentală a SI; k: clasa de la care se arată eq. */

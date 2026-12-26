@@ -1017,30 +1017,81 @@ T["6-9"] = {
   intro: "De ce curentul prin gaz se oprește uneori la o valoare fixă, oricât ai mări tensiunea, iar apoi crește brusc? Afli cum ionizarea prin ciocniri transformă câțiva electroni într-o avalanșă și în ce condiții descărcarea devine autonomă.",
   invata: [
     { t: "p", h: `Tubul cu gazul cercetat are doi electrozi, catodul și anodul, iar tensiunea dintre ei se schimbă cu un potențiometru. Un ionizator formează în fiecare secundă un număr constant de purtători. Electronii și ionii negativi merg spre anod, ionii pozitivi spre catod; ajunși la electrozi, ei se neutralizează.` },
-    { t: "fig", id: "descarcareIU", cap: "Caracteristica curent–tensiune a descărcării în gaz.",
+    { t: "fig", id: "foto-montaj69", foto: "img/t69-montaj.webp", alt: "Un tub de sticlă cu doi electrozi, o sursă de tensiune și un aparat de măsură pe o masă de laborator", cap: "Montaj pentru studiul descărcării în gaz (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 21.5, y: 70, t: "Porțiunea OA", d: "La tensiuni mici curentul este proporțional cu tensiunea: legea lui Ohm se respectă.", k: ["oa"] },
-        { x: 37.5, y: 49, t: "Porțiunea AB", d: "Curentul crește mai încet: tot mai mulți purtători ajung la electrozi înainte să se recombine.", k: ["ab"] },
-        { x: 59.7, y: 44, t: "Saturația BC", d: "Fiecare secundă ajung la electrozi tot atâția purtători câți formează ionizatorul. Curentul de saturație Iₛ nu mai crește cu tensiunea.", k: ["bc"] },
-        { x: 79.6, y: 35.3, t: "Porțiunea CD", d: "Curentul crește brusc: electronii accelerați ionizează moleculele prin ciocniri și apar purtători noi.", k: ["cd"] }
+        { x: 31.1, y: 49.7, t: "Catodul", d: "Aici ajung ionii pozitivi.", k: ["c"] },
+        { x: 65.0, y: 54.2, t: "Anodul", d: "Aici ajung electronii și ionii negativi.", k: ["a"] },
+        { x: 49.9, y: 62.2, t: "Tubul cu gaz", d: "Fără ionizator are foarte puțini purtători liberi și aproape că nu conduce.", k: ["t"] },
+        { x: 11.2, y: 58.2, t: "Sursa", d: "Tensiunea ei se schimbă de la zero la valori mari. Lucrează cu ea numai profesorul.", k: ["s"] },
+        { x: 85.6, y: 58.2, t: "Aparatul de măsură", d: "Curentul din tub este foarte mic, de ordinul microamperilor, de aceea se folosește un microampermetru.", k: ["m"] }
+      ] },
+    { t: "fig", id: "foto-iu69", foto: "img/t41-fond.webp", alt: "Graficul curentului în funcție de tensiune: creștere liniară OA, creștere mai lentă AB, saturație BC și creștere bruscă CD", cap: "Caracteristica curent–tensiune a descărcării în gaz. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 18.6, y: 79.4, t: "Porțiunea OA", d: "La tensiuni mici curentul este proporțional cu tensiunea: legea lui Ohm se respectă.", k: ["oa"] },
+        { x: 41.7, y: 55.6, t: "Porțiunea AB", d: "Curentul crește mai încet: tot mai mulți purtători ajung la electrozi înainte să se recombine.", k: ["ab"] },
+        { x: 63.2, y: 46.3, t: "Saturația BC", d: "Fiecare secundă ajung la electrozi tot atâția purtători câți formează ionizatorul. Curentul de saturație Iₛ nu mai crește cu tensiunea.", k: ["bc"] },
+        { x: 75.9, y: 26.5, t: "Porțiunea CD", d: "Curentul crește brusc: electronii accelerați ionizează moleculele prin ciocniri și apar purtători noi.", k: ["cd"] }
       ] },
     { t: "def", titlu: "Curentul de saturație", h: `<p>Când toți purtătorii formați de ionizator într-o secundă ajung la electrozi, curentul atinge valoarea de <b>saturație</b> ${q("Isat")}. Dacă ionizatorul este oprit, purtători noi nu mai apar și descărcarea încetează: este o <b>descărcare neautonomă</b>.</p>` },
     { t: "p", h: `Pe drumul liber mediu ${q("lmb")} dintre două ciocniri câmpul efectuează asupra unui purtător cu sarcina e lucrul L = eEλ, care îi mărește energia cinetică. Ionii sunt mai mari și se ciocnesc mai des, deci drumul lor liber ${sb("λ", "i")} este mult mai mic decât al electronilor ${sb("λ", "e")}.` },
     { t: "def", titlu: "Ionizarea prin ciocniri", h: `<p>Când energia primită de electron între două ciocniri atinge energia de ionizare, el poate ioniza molecula la ciocnire: are loc <b>ionizarea prin ciocniri de electroni</b>. Condiția este ${q("W0")} = ${q("e")}${q("E")}${sb("λ", "e")}.</p><p>După fiecare ionizare se obțin doi electroni liberi, apoi 4, 8, 16…: se formează o <b>avalanșă de electroni</b>. Fără ionizator descărcarea este încă neautonomă.</p>` },
+    { t: "fig", id: "foto-zapada69", foto: "img/t69-zapada.webp", alt: "O avalanșă de zăpadă care se lărgește pe un versant abrupt", cap: "Comparație: avalanșa de zăpadă (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 17.9, y: 7.9, t: "Pornirea", d: "Câțiva bulgări sunt de ajuns, așa cum este de ajuns un electron liber.", k: ["p"] },
+        { x: 35.7, y: 39.7, t: "Creșterea", d: "Zăpada în mișcare desprinde altă zăpadă. La fel, fiecare electron eliberează alții.", k: ["c"] },
+        { x: 64.0, y: 74.1, t: "La capăt", d: "Masa este uriașă față de cea de la început. După 20 de dublări un electron devine un milion.", k: ["j"] }
+      ] },
     { t: "fbox", titlu: "condiției de ionizare prin ciocniri", f: `${q("W0")} = ${q("e")}${q("E")}${q("lmb")}`, q: ["W0", "e", "E", "lmb"], forme: { E: `${q("E")} = ${fr(q("W0"), `${q("e")}${q("lmb")}`)}` }, nota: "Pentru electroni se ia λe; pentru ioni, λi, mult mai mic, deci ionii au nevoie de un câmp mult mai intens." },
-    { t: "sim", nume: "descarcare" },
+    { t: "sim", nume: "avalansa" },
     { t: "p", h: `La tensiuni și mai mari câmpul atinge valoarea la care și ionii pozitivi produc ionizare prin ciocniri: ${q("W0")} = ${q("e")}${q("E")}${sb("λ", "i")}. Ionii lovesc puternic catodul și scot din el electroni, care pornesc noi avalanșe. Descărcarea continuă și după oprirea ionizatorului: devine <b>descărcare autonomă</b>. Această relație este condiția de trecere de la descărcarea neautonomă la cea autonomă.` },
+    { t: "sim", nume: "descarcare" },
     { t: "stop", q: "Ce se întâmplă cu curentul de saturație dacă ionizatorul formează de două ori mai mulți purtători pe secundă?",
       opt: ["Se înjumătățește", "Se dublează", "Nu se schimbă", "Devine zero"], c: 1,
       ex: "La saturație toți purtătorii formați într-o secundă ajung la electrozi, deci Iₛ este proporțional cu numărul lor.",
       indiciu: "Gândește-te de ce depinde curentul de saturație." },
-    { t: "p", uz: 1, h: `<b>Din viața de zi cu zi: avalanșa de electroni în practică</b> <table class="tab"><tr><th>Unde</th><th>Ce se întâmplă</th><th>La ce folosește</th></tr><tr><td>Contorul Geiger</td><td>o particulă radioactivă pornește o avalanșă</td><td>fiecare avalanșă se aude ca un țăcănit</td></tr><tr><td>Bujia</td><td>tensiunea înaltă produce avalanșa în aer</td><td>aprinde combustibilul</td></tr><tr><td>Tubul cu neon</td><td>gazul este la presiune mică</td><td>descărcarea pornește la un câmp mai slab</td></tr><tr><td>Bricheta sau aragazul cu aprindere electrică</td><td>scânteia sare între două vârfuri</td><td>aprinde gazul</td></tr></table>` },
+    { t: "fig", id: "foto-detector69", foto: "img/t69-detector.webp", alt: "Un detector de fum desfăcut: placa electronică, o cameră metalică rotundă și capacul alb", cap: "Un detector de fum cu ionizare, deschis (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 42.8, y: 41.0, t: "Camera de ionizare", d: "O sursă radioactivă foarte slabă ionizează aerul din ea. Curentul este de saturație, deci descărcarea este neautonomă. Camera nu se deschide niciodată.", k: ["c"] },
+        { x: 31.2, y: 63.5, t: "Circuitul integrat", d: "Observă că fumul a micșorat curentul și pornește alarma.", k: ["i"] },
+        { x: 28.8, y: 47.6, t: "Buzerul", d: "Este un disc piezoelectric care produce sunetul alarmei.", k: ["d"] },
+        { x: 67.0, y: 37.0, t: "Fantele", d: "Prin ele intră fumul. Nu le vopsi și nu le acoperi.", k: ["g"] }
+      ] },
+    { t: "fig", id: "foto-aragaz69", foto: "img/t69-aragaz.webp", alt: "Un arzător de aragaz; o scânteie sare de la un electrod cu izolator alb, iar gazul se aprinde", cap: "Aprinderea electrică a aragazului (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 35.3, y: 71.4, t: "Electrodul", d: "Are un izolator de ceramică. Pe el apare o tensiune de circa 10 kV.", k: ["e"] },
+        { x: 41.7, y: 50.3, t: "Scânteia", d: "Este o descărcare autonomă foarte scurtă: avalanșele transformă aerul în conductor.", k: ["s"] },
+        { x: 22.3, y: 41.0, t: "Flacăra", d: "Scânteia încălzește gazul într-un singur punct, apoi arderea se răspândește. Dacă gazul nu se aprinde în câteva secunde, închide robinetul și aerisește.", k: ["f"] }
+      ] },
+    { t: "ist", img: "img/savant-townsend.webp", sursa: "Portret ilustrativ", titlu: "John Sealy Townsend (1868–1957)", h: "Fizician născut în Irlanda, elev al lui J. J. Thomson și profesor la Oxford. În jurul anului 1900 a explicat creșterea bruscă a curentului prin gaze: electronii accelerați de câmp ionizează moleculele prin ciocniri și formează avalanșe. Avalanșa de electroni se numește și astăzi „avalanșa Townsend”." },
+    { t: "p", uz: 1, h: `<b>Din viața de zi cu zi: avalanșa de electroni în practică</b> <table class="tab"><tr><th>Unde</th><th>Ce se întâmplă</th><th>La ce folosește</th></tr><tr><td>Contorul Geiger</td><td>o particulă radioactivă pornește o avalanșă</td><td>fiecare avalanșă se aude ca un țăcănit</td></tr><tr><td>Bujia</td><td>tensiunea înaltă produce avalanșa în aer</td><td>aprinde combustibilul</td></tr><tr><td>Tubul cu neon</td><td>gazul este la presiune mică</td><td>descărcarea pornește la un câmp mai slab</td></tr><tr><td>Bricheta sau aragazul cu aprindere electrică</td><td>scânteia sare între două vârfuri</td><td>aprinde gazul</td></tr><tr><td>Detectorul de fum</td><td>un ionizator slab întreține un curent de saturație</td><td>fumul micșorează curentul și pornește alarma; aici nu există avalanșă</td></tr></table>` },
+    { t: "fig", id: "foto-geiger69", foto: "img/t69-geiger.webp", alt: "Un aparat cu o sondă metalică legată prin cablu, lângă o bucată de rocă", cap: "Contorul Geiger (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 77.4, y: 52.9, t: "Sonda", d: "Conține tubul Geiger. O singură particulă care ionizează gazul pornește o avalanșă.", k: ["s"] },
+        { x: 26.4, y: 63.5, t: "Aparatul", d: "Numără impulsurile de curent și scoate câte un țăcănit pentru fiecare.", k: ["a"] },
+        { x: 47.6, y: 74.1, t: "Proba de rocă", d: "Granitul, de exemplu, are puțin uraniu și toriu, de aceea sonda țăcăne ceva mai des lângă el. Aceasta nu este periculos.", k: ["p"] }
+      ] },
+    { t: "fig", id: "foto-tub69", foto: "img/t69-tub.webp", alt: "Un tub de sticlă cu un cilindru metalic și un fir subțire pe axa lui", cap: "Tubul Geiger–Müller (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 29.4, y: 56.9, t: "Cilindrul metalic", d: "Este catodul. Primește ionii pozitivi.", k: ["c"] },
+        { x: 53.6, y: 47.9, t: "Firul subțire", d: "Este anodul. Lângă el câmpul este foarte intens, deci avalanșele se formează aici.", k: ["a"] },
+        { x: 80.4, y: 38.4, t: "Gazul", d: "Este rarefiat, ca drumul liber al electronilor să fie mare.", k: ["g"] },
+        { x: 13.4, y: 56.9, t: "Contactele", d: "Prin ele se aplică o tensiune de câteva sute de volți.", k: ["b"] }
+      ] },
     { t: "exemplu", titlu: "Problemă rezolvată: contorul Geiger", enunt: `Un electron liber pornește o avalanșă în care numărul de electroni se dublează de 20 de ori. Câți electroni ajung la anod și ce sarcină transportă?`,
       seDa: [`20 de dublări`, `${q("e")} = 1,6·10<sup>−19</sup>&nbsp;C`], si: [`datele sunt în SI`],
       pasi: [`<i>N</i> = 2<sup>20</sup> = 1&nbsp;048&nbsp;576 ≈ 1,05·10<sup>6</sup>`, `Sarcina: <i>q</i> = <i>N</i>${q("e")} = 1,05·10<sup>6</sup> × 1,6·10<sup>−19</sup>&nbsp;C ≈ 1,7·10<sup>−13</sup>&nbsp;C`], r: `<i>N</i> ≈ 1,05·10<sup>6</sup>; <i>q</i> ≈ 1,7·10<sup>−13</sup>&nbsp;C` },
     { t: "exemplu", titlu: "Problemă rezolvată: de ce tuburile cu neon au presiune mică?", enunt: `Energia de ionizare a unui gaz este de 15&nbsp;eV, iar drumul liber mediu al electronului este de 5·10<sup>−6</sup>&nbsp;m la presiunea atmosferică. Ce câmp este necesar pentru ionizarea prin ciocniri? Dar dacă presiunea scade de 100 de ori, iar drumul liber crește de 100 de ori?`,
       seDa: [`${q("W0")} = 15&nbsp;eV`, `<i>λ</i><sub>1</sub> = 5·10<sup>−6</sup>&nbsp;m`, `<i>λ</i><sub>2</sub> = 100·<i>λ</i><sub>1</sub>`], si: [`${q("W0")} = 2,4·10<sup>−18</sup>&nbsp;J`, `<i>λ</i><sub>2</sub> = 5·10<sup>−4</sup>&nbsp;m`],
       pasi: [`<i>E</i><sub>1</sub> = ${fr(`${q("W0")}`, `${q("e")}<i>λ</i><sub>1</sub>`)} = ${fr(`2,4·10<sup>−18</sup>`, `1,6·10<sup>−19</sup> × 5·10<sup>−6</sup>`)}&nbsp;V/m = 3·10<sup>6</sup>&nbsp;V/m`, `<i>E</i><sub>2</sub> = ${fr(`<i>E</i><sub>1</sub>`, `100`)} = 3·10<sup>4</sup>&nbsp;V/m: la presiune mică descărcarea pornește mult mai ușor.`], r: `<i>E</i><sub>1</sub> = 3·10<sup>6</sup>&nbsp;V/m; <i>E</i><sub>2</sub> = 3·10<sup>4</sup>&nbsp;V/m` },
+    { t: "exemplu", titlu: "Problemă rezolvată: scânteia de la aragaz", enunt: `La aprinderea aragazului scânteia sare între electrod și arzător, aflate la 4&nbsp;mm unul de altul. În aer avalanșa pornește la un câmp de circa 3·10<sup>6</sup>&nbsp;V/m. Ce tensiune este necesară? Ce sarcină trece prin scânteie dacă energia ei este de 2&nbsp;mJ?`,
+      seDa: [`<i>d</i> = 4&nbsp;mm`, `<i>E</i> = 3·10<sup>6</sup>&nbsp;V/m`, `<i>W</i> = 2&nbsp;mJ`], si: [`<i>d</i> = 4·10<sup>−3</sup>&nbsp;m`, `<i>W</i> = 2·10<sup>−3</sup>&nbsp;J`],
+      pasi: [`<i>U</i> = <i>E</i><i>d</i> = 3·10<sup>6</sup> × 4·10<sup>−3</sup>&nbsp;V = 12&nbsp;000&nbsp;V = 12&nbsp;kV`, `<i>q</i> = ${fr(`<i>W</i>`, `<i>U</i>`)} = ${fr(`2·10<sup>−3</sup>`, `12&nbsp;000`)}&nbsp;C ≈ 1,7·10<sup>−7</sup>&nbsp;C`, `Tensiunea este mare, dar sarcina și energia sunt foarte mici. Totuși, nu atinge electrodul: șocul este neplăcut.`], r: `<i>U</i> = 12&nbsp;kV; <i>q</i> ≈ 1,7·10<sup>−7</sup>&nbsp;C` },
+    { t: "exemplu", titlu: "Problemă rezolvată: curentul din detectorul de fum", enunt: `În camera unui detector de fum ionizatorul formează 6·10<sup>8</sup> perechi de ioni pe secundă. Ce curent de saturație trece prin cameră? Când intră fumul, curentul scade cu 30&nbsp;%, fiindcă ionii se lipesc de particulele de fum și se recombină. Câți purtători de un semn mai ajung la electrod într-o secundă?`,
+      seDa: [`<i>N</i> = 6·10<sup>8</sup>`, `<i>t</i> = 1&nbsp;s`, `<i>e</i> = 1,6·10<sup>−19</sup>&nbsp;C`], si: [`datele sunt în SI`],
+      pasi: [`<i>I</i><sub>s</sub> = ${fr(`<i>N</i><i>e</i>`, `<i>t</i>`)} = ${fr(`6·10<sup>8</sup> × 1,6·10<sup>−19</sup>`, `1`)}&nbsp;A ≈ 9,6·10<sup>−11</sup>&nbsp;A`, `<i>N</i><sub>1</sub> = 0,7<i>N</i> = 4,2·10<sup>8</sup>`, `Un curent atât de mic este amplificat de tranzistoarele din circuitul integrat, care pornesc alarma.`], r: `<i>I</i><sub>s</sub> ≈ 9,6·10<sup>−11</sup>&nbsp;A; <i>N</i><sub>1</sub> = 4,2·10<sup>8</sup>` },
+    { t: "exemplu", titlu: "Problemă rezolvată: când pornește avalanșa", enunt: `Electrozii unui tub sunt la 1&nbsp;cm unul de altul. La presiunea de 2&nbsp;kPa drumul liber mediu al electronilor este de 250&nbsp;μm, iar energia de ionizare este de 15&nbsp;eV. De la ce tensiune începe ionizarea prin ciocniri de electroni? Dar dacă presiunea crește la 4&nbsp;kPa?`,
+      seDa: [`<i>d</i> = 1&nbsp;cm`, `<i>λ</i><sub>1</sub> = 250&nbsp;μm`, `<i>W</i><sub>0</sub> = 15&nbsp;eV`], si: [`<i>d</i> = 0,01&nbsp;m`, `<i>λ</i><sub>1</sub> = 2,5·10<sup>−4</sup>&nbsp;m`, `<i>W</i><sub>0</sub> = 2,4·10<sup>−18</sup>&nbsp;J`],
+      pasi: [`<i>E</i><sub>1</sub> = ${fr(`<i>W</i><sub>0</sub>`, `<i>e</i><i>λ</i><sub>1</sub>`)} = ${fr(`2,4·10<sup>−18</sup>`, `1,6·10<sup>−19</sup> × 2,5·10<sup>−4</sup>`)}&nbsp;V/m = 6·10<sup>4</sup>&nbsp;V/m`, `<i>U</i><sub>1</sub> = <i>E</i><sub>1</sub><i>d</i> = 6·10<sup>4</sup> × 0,01&nbsp;V = 600&nbsp;V`, `La presiune dublă drumul liber se înjumătățește, deci este necesară o tensiune de două ori mai mare: <i>U</i><sub>2</sub> = 1200&nbsp;V. Verifică în simulare.`], r: `<i>U</i><sub>1</sub> = 600&nbsp;V; <i>U</i><sub>2</sub> = 1200&nbsp;V` },
     { t: "ret", titlu: "Reține", h: `<p>Caracteristica descărcării în gaz: porțiunea ohmică, saturația (${q("Isat")}, neautonomă) și creșterea bruscă prin ionizare prin ciocniri.</p><p>Ionizarea prin ciocniri: ${q("W0")} = ${q("e")}${q("E")}${sb("λ", "e")}; avalanșa de electroni. Descărcarea devine autonomă când și ionii ionizează: ${q("W0")} = ${q("e")}${q("E")}${sb("λ", "i")}.</p>` },
     { t: "marimi", lista: ["Isat", "W0", "E", "lmb", "e"] },
     { t: "concepte", lista: ["saturație", "descărcare neautonomă", "drumul liber mediu", "ionizarea prin ciocniri", "avalanșă de electroni", "descărcare autonomă"] }

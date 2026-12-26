@@ -870,6 +870,66 @@ T["4-2"] = {
    ]
   },
   {
+   "t": "def",
+   "titlu": "The value of a division",
+   "h": "<p>The <b>value of a division</b> shows how many degrees there are between two neighbouring lines of the scale.</p><p>How to find it:</p><ol><li>Choose two neighbouring numbers on the scale.</li><li>Subtract the smaller number from the larger one.</li><li>Divide the result by the number of divisions (spaces) between them.</li></ol>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-div42",
+   "foto": "img/t42-div.webp",
+   "alt": "Three enlarged scales: medical from 36 to 37 degrees, room from 20 to 30, laboratory from 40 to 60, each with 10 divisions",
+   "cap": "Three thermometers with different division values. Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 8.8,
+     "y": 33.1,
+     "t": "The medical thermometer",
+     "d": "(37 − 36) : 10 = 0.1 °C. The liquid is 6 divisions above 36: 36 + 6 · 0.1 = 36.6 °C.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 42.1,
+     "y": 33.1,
+     "t": "The room thermometer",
+     "d": "(30 − 20) : 10 = 1 °C. The liquid is 4 divisions above 20: 20 + 4 · 1 = 24 °C.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 75.4,
+     "y": 33.1,
+     "t": "The laboratory thermometer",
+     "d": "(60 − 40) : 10 = 2 °C. The liquid is 3 divisions above 40: 40 + 3 · 2 = 46 °C.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Solved problem: the value of a division",
+   "enunt": "On the window thermometer there are 5 equal divisions between 10&nbsp;°C and 20&nbsp;°C. The liquid has stopped 4 divisions above 10. What is the temperature outdoors?",
+   "seDa": [
+    "neighbouring numbers: 10&nbsp;°C and 20&nbsp;°C",
+    "5 divisions",
+    "liquid: 4 divisions above 10"
+   ],
+   "si": [
+    "we work in °C, as on the scale"
+   ],
+   "pasi": [
+    "Value of a division: (20 − 10) : 5 = 2&nbsp;°C",
+    "Temperature: <i>t</i> = 10 + 4 · 2 = 18&nbsp;°C",
+    "In SI: <i>T</i> = 18 + 273.15 = 291.15&nbsp;K"
+   ],
+   "r": "one division is worth 2 °C; it is 18 °C outdoors"
+  },
+  {
    "t": "stiai",
    "titlu": "what liquid is in the thermometer?",
    "h": "<p>Usually it is coloured alcohol. Alcohol freezes only at about −114 °C, so the thermometer works even in the hardest frost. Water would not do: in winter it would freeze and break the tube.</p>"
@@ -1127,6 +1187,7 @@ T["4-2"] = {
    "lista": [
     "temperature",
     "thermometer",
+    "value of a division",
     "thermal equilibrium",
     "Celsius scale",
     "degree Celsius",
@@ -1262,6 +1323,19 @@ T["4-2"] = {
    "text": "In thermal equilibrium bodies have the same temperature.",
    "c": true,
    "ex": "True. Heat no longer passes from one body to the other."
+  },
+  {
+   "id": "q11",
+   "tip": "unic",
+   "text": "There are 4 equal divisions between 0&nbsp;°C and 20&nbsp;°C. What is the value of one division?",
+   "opt": [
+    "4 °C",
+    "5 °C",
+    "20 °C",
+    "80 °C"
+   ],
+   "c": 1,
+   "ex": "(20 − 0) : 4 = 5 °C."
   }
  ],
  "probleme": [

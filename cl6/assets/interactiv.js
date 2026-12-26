@@ -324,6 +324,11 @@ F["foto-grafic42"] = () => { const cr = "#1b2438", X = (t) => 290 + 78 * t, Y = 
   for (let t = 0; t <= 10; t += 2) h += tx(X(t), Y(0) + 34, t); for (let T = 20; T <= 100; T += 20) h += tx(X(0) - 14, Y(T) + 10, T, "end"); h += tx(X(10) + 60, Y(0) + 68, LB("Timpul, min", "Время, мин", "Time, min"), "end", 26) + tx(X(0) + 24, Y(100) - 24, LB("Temperatura, °C", "Температура, °C", "Temperature, °C"), "start", 26);
   h += `<path d="M${X(2)} ${Y(0)} V${Y(30)} H${X(0)}" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="12 8"/><path d="M${P.map(([t, T]) => X(t) + " " + Y(T)).join(" L")}" fill="none" stroke="#e03131" stroke-width="6" stroke-linejoin="round"/>` + P.map(([t, T]) => `<circle cx="${X(t)}" cy="${Y(T)}" r="9" fill="#e03131" stroke="#fff" stroke-width="3"/>`).join("");
   return peste("fg42", h).replace('fill="context-stroke"', `fill="${cr}"`); };
+F["foto-div42"] = () => { let h = ""; const R = document.documentElement.lang === "en" ? "." : ",", n = (x, y, t, m = 40) => `<text x="${x}" y="${y}" fill="#fff" style="font:800 ${m}px Inter,system-ui,sans-serif">${t}</text>`;
+  [[190, "36", "37", "36" + R + "6 °C", LB("medical", "медицинский", "medical"), 356], [638, "20", "30", "24 °C", LB("de cameră", "комнатный", "room"), 424], [1086, "40", "60", "46 °C", LB("de laborator", "лабораторный", "laboratory"), 458]].forEach(([c, a, b, v, t, y]) => {
+    for (let i = -3; i <= 12; i++) { const Y = 560 - 34 * i, M = i === 0 || i === 10; h += `<line x1="${c + 68}" y1="${Y}" x2="${c + (M ? 108 : 92)}" y2="${Y}" stroke="${M ? "#ffd166" : "#eaf1ff"}" stroke-width="${M ? 6 : 4}"/>`; }
+    h += n(c + 116, 574, a) + n(c + 116, 234, b) + `<line x1="${c - 104}" y1="${y}" x2="${c - 14}" y2="${y}" stroke="#7ef0b0" stroke-width="5"/>` + et(c + 48, 90, t) + et(c + 48, 742, v); });
+  return peste("fd42", h); };
 
 /* Întrebarea-mister: elevul alege o ipoteză; la sfârșitul temei, blocul „dezl” o compară cu explicația. */
 const MIS = (id) => (window.FIZ8 ? window.FIZ8.lab("mister-" + id) : {});

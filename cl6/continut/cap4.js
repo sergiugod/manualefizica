@@ -871,6 +871,66 @@ T["4-2"] = {
    ]
   },
   {
+   "t": "def",
+   "titlu": "Valoarea diviziunii",
+   "h": "<p><b>Valoarea diviziunii</b> arată câte grade sunt între două linii vecine de pe scară.</p><p>Cum o aflăm:</p><ol><li>Alegem două numere vecine scrise pe scară.</li><li>Scădem numărul mai mic din cel mai mare.</li><li>Împărțim rezultatul la numărul de diviziuni (spații) dintre ele.</li></ol>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-div42",
+   "foto": "img/t42-div.webp",
+   "alt": "Trei scări mărite: medicală între 36 și 37 de grade, de cameră între 20 și 30, de laborator între 40 și 60, fiecare cu 10 diviziuni",
+   "cap": "Trei termometre cu diviziuni de valori diferite. Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 8.8,
+     "y": 33.1,
+     "t": "Termometrul medical",
+     "d": "(37 − 36) : 10 = 0,1 °C. Lichidul este la 6 diviziuni peste 36: 36 + 6 · 0,1 = 36,6 °C.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 42.1,
+     "y": 33.1,
+     "t": "Termometrul de cameră",
+     "d": "(30 − 20) : 10 = 1 °C. Lichidul este la 4 diviziuni peste 20: 20 + 4 · 1 = 24 °C.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 75.4,
+     "y": 33.1,
+     "t": "Termometrul de laborator",
+     "d": "(60 − 40) : 10 = 2 °C. Lichidul este la 3 diviziuni peste 40: 40 + 3 · 2 = 46 °C.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Problemă rezolvată: valoarea diviziunii",
+   "enunt": "Pe termometrul de la fereastră, între 10&nbsp;°C și 20&nbsp;°C sunt 5 diviziuni egale. Lichidul s-a oprit la 4 diviziuni deasupra lui 10. Ce temperatură este afară?",
+   "seDa": [
+    "numere vecine: 10&nbsp;°C și 20&nbsp;°C",
+    "5 diviziuni",
+    "lichidul: 4 diviziuni peste 10"
+   ],
+   "si": [
+    "lucrăm în °C, ca pe scară"
+   ],
+   "pasi": [
+    "Valoarea diviziunii: (20 − 10) : 5 = 2&nbsp;°C",
+    "Temperatura: <i>t</i> = 10 + 4 · 2 = 18&nbsp;°C",
+    "În SI: <i>T</i> = 18 + 273,15 = 291,15&nbsp;K"
+   ],
+   "r": "o diviziune valorează 2 °C; afară sunt 18 °C"
+  },
+  {
    "t": "stiai",
    "titlu": "ce lichid este în termometru?",
    "h": "<p>De obicei este alcool colorat. Alcoolul îngheață abia pe la −114 °C, deci termometrul merge și în cel mai aspru ger. Apa n-ar fi bună: iarna ar îngheța și ar sparge tubul.</p>"
@@ -1128,6 +1188,7 @@ T["4-2"] = {
    "lista": [
     "temperatura",
     "termometrul",
+    "valoarea diviziunii",
     "echilibru termic",
     "scara Celsius",
     "grad Celsius",
@@ -1264,6 +1325,19 @@ T["4-2"] = {
    "text": "La echilibru termic corpurile au aceeași temperatură.",
    "c": true,
    "ex": "Adevărat. Căldura nu mai trece de la un corp la altul."
+  },
+  {
+   "id": "q11",
+   "tip": "unic",
+   "text": "Între 0&nbsp;°C și 20&nbsp;°C sunt 4 diviziuni egale. Care este valoarea unei diviziuni?",
+   "opt": [
+    "4 °C",
+    "5 °C",
+    "20 °C",
+    "80 °C"
+   ],
+   "c": 1,
+   "ex": "(20 − 0) : 4 = 5 °C."
   }
  ],
  "probleme": [

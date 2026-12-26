@@ -196,7 +196,7 @@ function incheiere(zona, st, rezHtml, extra) {
 const FOTO = {
   fond41: "img/t41-fond.webp",
   masa41: "img/t41-masa.webp", sferaS: "img/s-sfera-suport.webp", sferaM: "img/s-sfera-metal.webp", placaS: "img/s-placa-sticla.webp", tubS: "img/s-tub-stins.webp", tubA: "img/s-tub-aprins.webp",
-  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", rezistor: "img/s-rezistor.webp", multim: "img/s-multimetru.webp", comut: "img/s-comutator.webp", aparat: "img/s-aparat.webp", reostat: "img/t55-reostat-gol.webp", cursor: "img/s-cursor.webp", spirala61: "img/t61-spirala.webp", spiralaR: "img/s-spirala.webp", vas61: "img/t61-vas.webp", magnetC: "img/s-magnet-cub.webp", termist62: "img/s-termistor.webp", fotorez62: "img/s-fotorezistor.webp", dioda62: "img/s-dioda.webp", cuva63: "img/t63-cuva-sim.webp", elCu: "img/s-electrod-cu.webp", elOt: "img/s-electrod-ot.webp", tub64: "img/t64-tub-sim.webp", dioda65: "img/t65-dioda-sim.webp", oscil65: "img/t65-osciloscop.webp", pamantS: "img/s-pamant.webp",
+  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", rezistor: "img/s-rezistor.webp", multim: "img/s-multimetru.webp", comut: "img/s-comutator.webp", aparat: "img/s-aparat.webp", reostat: "img/t55-reostat-gol.webp", cursor: "img/s-cursor.webp", spirala61: "img/t61-spirala.webp", spiralaR: "img/s-spirala.webp", vas61: "img/t61-vas.webp", magnetC: "img/s-magnet-cub.webp", termist62: "img/s-termistor.webp", fotorez62: "img/s-fotorezistor.webp", dioda62: "img/s-dioda.webp", cuva63: "img/t63-cuva-sim.webp", elCu: "img/s-electrod-cu.webp", elOt: "img/s-electrod-ot.webp", tub64: "img/t64-tub-sim.webp", dioda65: "img/t65-dioda-sim.webp", oscil65: "img/t65-osciloscop.webp", fir66: "img/s-fir66.webp", pamantS: "img/s-pamant.webp",
   placaSus: "img/s-placa-sus.webp", placaJos: "img/s-placa-jos.webp"
 };
 const _foto = {};
@@ -1841,6 +1841,51 @@ function curgere(x, pts, faza, col, pas = 26, r = 2.6) {
 const OHM = " Ω";
 
 /* ---------- 5.1 Curentul electric și intensitatea lui ---------- */
+S.drude = (el) => {
+  const box = cutie(el, "Simulare: electronul între două ciocniri");
+  indemn(box, "Schimbă tensiunea și temperatura firului. Câmpul accelerează electronii, iar la fiecare ciocnire cu un ion ei pornesc din nou cu viteza zero. La încălzire ciocnirile devin mai dese. Electronul încercuit este cel din grafic.");
+  const P = panza(box, 640, 360, "Interiorul unui fir de cupru: ionii oscilează, electronii sunt accelerați de câmp și se ciocnesc cu ionii; alături, graficul vitezei unui electron");
+  const r = afisaj(box, [["t", "Intervalul mediu τ"], ["v", "Viteza medie υ"], ["r", "Rezistivitatea ρ"], ["i", "Intensitatea I"]]);
+  const ctl = controale(box, `${rng("u", "U, V", 0, 0.2, 0.01, 0.1)}${rng("t", "t, °C", 0, 200, 10, 20)}`), g = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  const N = 8.4e28, E0 = 1.6e-19, M0 = 9.1e-31, S0 = 1e-6, tauDe = (t) => 2 * M0 / (N * E0 * E0 * 1.6e-8 * (1 + 4.3e-3 * t)), T20 = tauDe(20);   // fir de cupru: l = 1 m, S = 1 mm²
+  const X0 = 20, Y0 = 92, W = 368, H = 156, ION = [], EL = [];
+  for (let i = 0; i < 10; i++) for (let j = 0; j < 4; j++) ION.push({ x: X0 + 22 + i * 36 + (j % 2) * 18, y: Y0 + 24 + j * 36, f: i * 2.3 + j * 1.7, c: 0 });
+  for (let i = 0; i < 18; i++) EL.push({ x: X0 + 12 + Math.random() * (W - 24), y: Y0 + 14 + Math.random() * (H - 28), v: 0, r: Math.random(), k: .4 + Math.random() * 1.2, h: Math.random() * PI2 });
+  EL[0].k = 1; EL[0].y = Y0 + 78; EL[0].x = X0 + W - 60;
+  let ts = 0, urma = [], ultim = "";
+  return bucla(P.c, (dt) => {
+    const U = +g("u").value, t = +g("t").value, tau = tauDe(t), ts0 = 1.25 * tau / T20, vm = E0 * U / M0 * tau, v = vm / 2, I = N * E0 * S0 * v, rho = 2 * M0 / (N * E0 * E0 * tau), x = P.x; ts += dt;
+    ctl.querySelector('[data-v="u"]').textContent = fmt(U, 2); ctl.querySelector('[data-v="t"]').textContent = t; if (ultim !== U + "/" + t) { ultim = U + "/" + t; urma = []; EL[0].r = 0; }
+    const bg = foto("fond41"); if (bg) x.drawImage(bg, 0, 0, 640, 360); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 360); }
+    const et = (s, X, Y, c = "#fff", al = "center", q = 14) => textF(x, s, X, Y, c, al, `800 ${q}px Inter, sans-serif`), lt = (s, X, Y, c = "#fff", al = "center") => textF(x, s, X, Y, c, al, "italic 700 19px 'Times New Roman', serif");
+    // firul din fotografie și porțiunea mărită
+    const fir = foto("fir66"); if (fir) x.drawImage(fir, 0, 24, 640, 30); else cutieR(x, 0, 24, 640, 30, 0, "#b9683a"); if (t > 60) { x.fillStyle = `rgba(255,70,20,${(t - 60) / 420})`; x.fillRect(0, 24, 640, 30); }
+    x.save(); x.setLineDash([5, 5]); linieF(x, 190, 54, X0, Y0, "rgba(255,255,255,.65)", 1.5); linieF(x, 214, 54, X0 + W, Y0, "rgba(255,255,255,.65)", 1.5); x.restore(); cutieR(x, 190, 22, 24, 34, 3, null, "#fff");
+    cutieR(x, X0, Y0, W, H, 12, "rgba(9,18,46,.92)", "#ffcda5"); x.save(); x.beginPath(); x.rect(X0, Y0, W, H); x.clip();
+    { const q = x.createLinearGradient(0, Y0, 0, Y0 + H); q.addColorStop(0, `rgba(205,110,60,${.2 + t / 900})`); q.addColorStop(.5, `rgba(205,110,60,${.08 + t / 900})`); q.addColorStop(1, `rgba(205,110,60,${.2 + t / 900})`); x.fillStyle = q; x.fillRect(X0, Y0, W, H); }
+    const am = 1 + t / 200 * 4.2; ION.forEach((o) => { o.c *= Math.exp(-dt * 5); const A = am + 4 * o.c, a = o.x + A * Math.sin(ts * 17 + o.f), b = o.y + A * Math.cos(ts * 15 + o.f * 1.7); if (o.c > .05) { x.fillStyle = `rgba(255,190,80,${.55 * o.c})`; x.beginPath(); x.arc(a, b, 15, 0, PI2); x.fill(); } sfera(x, a, b, 9, "#ffd9b8", "#a4552a"); });
+    EL.forEach((e, i) => {
+      const T = ts0 * e.k; e.r += dt / T; if (e.r >= 1) { e.r = 0; if (i) { e.k = .4 + Math.random() * 1.2; } let m = null, d = 1e9; ION.forEach((o) => { const q = Math.hypot(o.x - e.x, o.y - e.y); if (q < d) { d = q; m = o; } }); if (m && U > 0) m.c = Math.min(1.3, .35 + U * 5); e.h = Math.random() * PI2; }
+      const vs = U / .1 * 62 * e.r * e.k * ts0 / 1.25; e.x -= vs * dt; e.h += dt * 3; if (!i) e.y += (Y0 + 78 - e.y) * dt; else { e.x += Math.cos(e.h * 2.3) * 16 * dt; e.y += Math.sin(e.h * 1.9) * 16 * dt; } e.y = Math.max(Y0 + 9, Math.min(Y0 + H - 9, e.y)); if (e.x < X0 - 8) e.x = X0 + W + 6; if (e.x > X0 + W + 8) e.x = X0 - 6;
+      if (vs > 6) sageataF(x, e.x - 6, e.y, e.x - 8 - vs * .28, e.y, i ? "rgba(126,224,245,.75)" : "#ffd166", 2); disc(x, e.x, e.y, 6.4, "#0a1a3c"); disc(x, e.x, e.y, 5.2, i ? "#5aa8ff" : "#ffd166"); linie(x, e.x - 2.6, e.y, e.x + 2.6, e.y, i ? "#fff" : "#0a1a3c", 1.8); if (!i) { x.strokeStyle = "#fff"; x.lineWidth = 1.6; x.beginPath(); x.arc(e.x, e.y, 10.5, 0, PI2); x.stroke(); }
+    });
+    x.restore();
+    if (U > 0) { sageataF(x, 420, 70, 500, 70, "#ffd166", 3.5); lt("E", 514, 76, "#ffd166"); sageataF(x, 14, 14, 60, 14, "#ff9a4d", 3); lt("I", 74, 20, "#ff9a4d"); }
+    // graficul vitezei electronului încercuit
+    const GX = 440, GY = 226, GW = 178, GH = 104, F = 6, vM = E0 * .2 / M0 * tauDe(0) * 1000; cutieR(x, 400, 92, 230, 156, 12, "rgba(6,16,44,.84)", "rgba(255,255,255,.3)");
+    const vt = vm * EL[0].r * 1000; urma.push([ts, vt]); urma = urma.filter((q) => ts - q[0] < F); const px = (q) => GX + GW * (1 - (ts - q) / F), py = (q) => GY - q / vM * GH;
+    linieF(x, GX, GY, GX + GW + 6, GY, "#fff", 2); linieF(x, GX, GY, GX, GY - GH - 8, "#fff", 2); et("υ, mm/s", GX + 6, 106, "#fff", "left", 12); lt("t", GX + GW + 2, GY + 17); [1, 2].forEach((q) => { if (q < vM) et(String(q), GX - 8, py(q) + 4, "#d6e2f7", "right", 11); }); et("0", GX - 8, GY + 6, "#d6e2f7", "right", 11);
+    for (let i = 1; i < urma.length; i++) linie(x, px(urma[i - 1][0]), py(urma[i - 1][1]), px(urma[i][0]), py(urma[i][1]), "#ffd166", 2.6); if (U > 0) { x.save(); x.setLineDash([6, 4]); linieF(x, GX, py(v * 1000), GX + GW, py(v * 1000), "#7ee0f5", 2); x.restore(); et("viteza medie", GX + GW + 6, Math.max(120, py(vm * 1000) - 8), "#7ee0f5", "right", 11); }
+    disc(x, px(ts), py(vt), 4.5, "#fff");
+    // valorile
+    cutieR(x, 20, 262, 608, 84, 12, "rgba(6,16,44,.78)", "rgba(255,255,255,.25)"); x.save(); x.translate(84, 316); x.rotate(-Math.PI / 2); baterie46(x, 0, 0, ""); x.restore(); et(fmt(U, 2) + " V", 84, 290, "#ffd166");
+    cutieR(x, 150, 286, 110, 42, 7, "#2b303b", "#626a79"); lcd52(x, 156, 292, 98, 30, fx(I, 1) + " A");
+    et("intervalul dintre ciocniri", 366, 286, "#d6e2f7", "center", 12); { const w = 150 * tau / tauDe(0); cutieR(x, 291, 298, 150, 14, 4, "rgba(255,255,255,.12)"); cutieR(x, 291, 298, w, 14, 4, "#ffd166"); }
+    et("rezistivitatea", 546, 286, "#d6e2f7", "center", 12); cutieR(x, 476, 298, 140, 14, 4, "rgba(255,255,255,.12)"); cutieR(x, 476, 298, 140 * rho / 3e-8, 14, 4, "#ff9a4d"); et(t + " °C", 366, 336, t > 100 ? "#ffb1a6" : "#fff"); et(sci(rho, 2) + " Ω·m", 546, 336, "#ff9a4d");
+    [r.t, r.v, r.r, r.i].forEach((q) => { q.style.fontSize = ".78em"; }); r.t.textContent = sci(tau, 2) + " s"; r.v.textContent = fmt(v * 1000, 2) + " mm/s"; r.r.textContent = sci(rho, 2) + " Ω·m"; r.i.textContent = fmt(I, 1) + " A";
+  });
+};
+
 S.curent = (el) => {
   const box = cutie(el, "Simulare: intensitatea curentului electric");
   indemn(box, "Schimbă intensitatea curentului. Electronii se mișcă împotriva câmpului, acul ampermetrului se deplasează, iar sarcina trecută prin secțiunea S crește uniform în timp. Mișcarea electronilor este arătată mult accelerat.");

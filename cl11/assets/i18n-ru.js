@@ -1608,6 +1608,16 @@ I.adauga({
 "norul electronic":"электронное облако",
 "tunul electronic":"электронная пушка",
 "Tensiune alternativă pe PV":"Переменное напряжение на PV",
+"Simulare: electronul între două ciocniri":"Симуляция: электрон между двумя столкновениями",
+"Schimbă tensiunea și temperatura firului. Câmpul accelerează electronii, iar la fiecare ciocnire cu un ion ei pornesc din nou cu viteza zero. La încălzire ciocnirile devin mai dese. Electronul încercuit este cel din grafic.":"Меняй напряжение и температуру провода. Поле ускоряет электроны, а при каждом столкновении с ионом они снова начинают движение с нулевой скоростью. При нагревании столкновения учащаются. Обведённый электрон показан на графике.",
+"Interiorul unui fir de cupru: ionii oscilează, electronii sunt accelerați de câmp și se ciocnesc cu ionii; alături, graficul vitezei unui electron":"Внутри медного провода: ионы колеблются, электроны ускоряются полем и сталкиваются с ионами; рядом график скорости одного электрона",
+"Intervalul mediu τ":"Средний промежуток τ",
+"Viteza medie υ":"Средняя скорость υ",
+"Rezistivitatea ρ":"Удельное сопротивление ρ",
+"intervalul dintre ciocniri":"промежуток τ",
+"rezistivitatea":"удельное сопротивление",
+"viteza medie":"средняя скорость",
+"υ, mm/s":"υ, мм/с",
 "suport izolator":"изолирующая подставка",
 "numărul de electroni":"число электронов",
 "Simulare: două sfere metalice identice se ating":"Симуляция: соприкосновение двух одинаковых металлических шаров",
@@ -2281,6 +2291,7 @@ I.adauga({
   [/^anod din (cupru|argint|nichel|crom|aur)$/, (m, a) => I.t("анод из " + I.t(a))],
   [/^([\d,.]+) mA · (.+)$/, (m, v, s) => `${v} мА · ${I.t(s)}`],
   [/^(în sus|în jos|spre dreapta|spre stânga) ([\d,.]+) cm$/, (m, a, v) => `${I.t(a)} ${v} см`],
+  [/^([\d,.]+) mm\/s$/, (m, v) => `${v} мм/с`], [/^([\d,.]+·10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+) Ω·m$/, (m, v) => `${v} Ом·м`],
   [/^([−-]?[\d,.]+(?:·10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)?|>99) (mA|μA|A|V|K|C|g|min|μm|kg\/C|Ω)$/, (m, v, u) => `${v} ${({ mA: "мА", "μA": "мкА", A: "А", V: "В", K: "К", C: "Кл", g: "г", min: "мин", "μm": "мкм", "kg/C": "кг/Кл", "Ω": "Ом" })[u]}`]
 ]);
 Object.assign(I.marimi, {

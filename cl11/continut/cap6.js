@@ -669,27 +669,75 @@ T["6-6"] = {
   intro: "Legile lui Ohm și Joule au fost descoperite experimental. Teoria electronică a metalelor le deduce din mișcarea electronilor liberi și explică de ce rezistența crește la încălzire. Afli cât de încet se mișcă de fapt electronii într-un fir parcurs de curent.",
   invata: [
     { t: "p", h: `Considerăm o porțiune de conductor cu lungimea ${q("lf")} și aria secțiunii ${q("Sf")}. Dacă ${q("nc")} este concentrația electronilor liberi, în porțiune se află N = ${q("nc")}${q("lf")}${q("Sf")} electroni, cu sarcina totală ${q("nc")}${q("e")}${q("lf")}${q("Sf")}. Mișcându-se ordonat cu viteza medie ${q("vdr")}, ei trec toți prin secțiunea 1 în timpul t = l/υ.` },
-    { t: "fig", id: "driftE", cap: "Mișcarea ordonată a electronilor într-o porțiune de conductor.",
+    { t: "fig", id: "foto-cablu66", foto: "img/t66-cablu.webp", alt: "Un cablu tăiat, din care ies fire de cupru", cap: "Un cablu gros de cupru (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 22.2, y: 48.9, t: "Secțiunile 1 și 2", d: "În timpul t = l/υ toți electronii dintre secțiuni trec prin secțiunea 1. Este ca și cum aceeași sarcină pozitivă ar trece prin secțiunea 2 în sens opus.", k: ["sec"] },
-        { x: 47.2, y: 55.6, t: "Electronii liberi", d: "Electronii se mișcă ordonat, cu viteza medie υ, în sens opus câmpului.", k: ["el"] },
-        { x: 47.2, y: 14.8, t: "Câmpul electric", d: "Câmpul acționează asupra electronului cu forța F = eE și îi imprimă accelerația a = eE/mₑ.", k: ["e"] },
-        { x: 88.9, y: 48.9, t: "Sensul curentului", d: "Sensul curentului este opus sensului de mișcare a electronilor.", k: ["i"] },
-        { x: 47.2, y: 84.4, t: "Lungimea porțiunii", d: "Porțiunea are lungimea l; tensiunea la capetele ei este U = El.", k: ["l"] }
+        { x: 53.6, y: 63.5, t: "Firele de cupru", d: "Un milimetru cub de cupru conține circa 8,4·10¹⁹ electroni liberi, aproximativ câte unul de la fiecare atom.", k: ["f"] },
+        { x: 64.0, y: 74.1, t: "Izolația", d: "În ea aproape toți electronii sunt legați de atomi, de aceea curentul rămâne în fire.", k: ["i"] },
+        { x: 24.6, y: 39.7, t: "De ce multe fire subțiri", d: "Cablul se îndoaie ușor, iar secțiunile firelor se adună.", k: ["s"] }
+      ] },
+    { t: "fig", id: "foto-drift66", foto: "img/t66-fir.webp", alt: "O porțiune de fir de cupru între secțiunile 1 și 2; electronii se mișcă spre stânga, opus câmpului E", cap: "Mișcarea ordonată a electronilor într-o porțiune de conductor. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 20.1, y: 60.8, t: "Secțiunile 1 și 2", d: "În timpul t = l/υ toți electronii dintre secțiuni trec prin secțiunea 1. Este ca și cum aceeași sarcină pozitivă ar trece prin secțiunea 2 în sens opus.", k: ["sec"] },
+        { x: 41.7, y: 63.5, t: "Electronii liberi", d: "Electronii se mișcă ordonat, cu viteza medie υ, în sens opus câmpului.", k: ["el"] },
+        { x: 32.7, y: 25.1, t: "Câmpul electric", d: "Câmpul acționează asupra electronului cu forța F = eE și îi imprimă accelerația a = eE/mₑ.", k: ["e"] },
+        { x: 90.4, y: 45.0, t: "Sensul curentului", d: "Sensul curentului este opus sensului de mișcare a electronilor.", k: ["i"] },
+        { x: 41.7, y: 81.0, t: "Lungimea porțiunii", d: "Porțiunea are lungimea l; tensiunea la capetele ei este U = El.", k: ["l"] }
       ] },
     { t: "fbox", titlu: "intensității curentului în teoria electronică", f: `${q("I")} = ${q("nc")}${q("e")}${q("Sf")}${q("vdr")}`, q: ["I", "nc", "e", "Sf", "vdr"], forme: { vdr: `${q("vdr")} = ${fr(q("I"), `${q("nc")}${q("e")}${q("Sf")}`)}` }, nota: "Pentru cupru n ≈ 8,4·10²⁸ m⁻³: la un curent de câțiva amperi viteza medie a electronilor este de ordinul zecimilor de milimetru pe secundă." },
+    { t: "fig", id: "foto-furtun66", foto: "img/t66-furtun.webp", alt: "Un furtun verde pe iarbă, legat la robinet; la celălalt capăt curge apă", cap: "Comparație: furtunul plin cu apă (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 12.6, y: 17.2, t: "Robinetul", d: "Când îl deschizi, presiunea se transmite repede prin toată apa din furtun.", k: ["r"] },
+        { x: 18.6, y: 78.0, t: "Furtunul plin", d: "La capăt iese îndată apa care era deja acolo, nu cea de la robinet. La fel, firul este plin cu electroni liberi.", k: ["f"] },
+        { x: 75.9, y: 74.1, t: "Capătul furtunului", d: "Dacă furtunul este gol, trebuie să aștepți. Un fir metalic nu este niciodată gol.", k: ["c"] }
+      ] },
+    { t: "fig", id: "foto-intrerupator66", foto: "img/t66-intrerupator.webp", alt: "Un deget apasă un întrerupător, iar în cameră s-a aprins lampa", cap: "De ce se aprinde lampa imediat (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 42.0, y: 46.3, t: "Întrerupătorul", d: "Când circuitul se închide, câmpul electric se propagă de-a lungul firelor aproape cu viteza luminii.", k: ["i"] },
+        { x: 76.9, y: 7.9, t: "Lampa", d: "Electronii din ea pornesc aproape în aceeași clipă cu cei de la întrerupător.", k: ["l"] },
+        { x: 18.6, y: 50.3, t: "Firele din perete", d: "În rețeaua de acasă curentul este alternativ: electronii oscilează pe loc, pe distanțe mai mici decât un micrometru.", k: ["f"] }
+      ] },
     { t: "p", h: `Câmpul imprimă electronului accelerația ${q("a")} = ${fr(`${q("e")}${q("E")}`, q("me"))}. Mișcarea accelerată ține doar până la ciocnirea cu un ion, când electronul îi transmite energia mișcării ordonate și pornește din nou cu viteza zero. Dacă ${q("tau")} este intervalul mediu dintre ciocniri, viteza maximă este υmax = aτ, iar viteza medie este jumătate din ea: ${q("vdr")} = ${fr(`${q("e")}${q("tau")}`, `2${q("me")}`)}${q("E")}.` },
+    { t: "fig", id: "foto-bile66", foto: "img/t66-bile.webp", alt: "O planșetă înclinată cu multe cuie și câteva bile albastre", cap: "Comparație: bile care coboară printre cuie (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 39.4, y: 17.2, t: "Bilele", d: "Sunt ca electronii: între două ciocniri accelerează.", k: ["b"] },
+        { x: 21.9, y: 55.6, t: "Cuiele", d: "Sunt ca ionii rețelei: opresc bila, care pornește din nou.", k: ["c"] },
+        { x: 74.4, y: 15.9, t: "Înclinarea", d: "Este ca tensiunea: cu cât planșeta este mai înclinată, cu atât viteza medie este mai mare.", k: ["p"] },
+        { x: 11.2, y: 92.6, t: "Unde se oprește comparația", d: "Ionii oscilează, iar electronii se mișcă haotic foarte repede chiar și fără câmp. Mișcarea ordonată doar se adaugă la cea haotică.", k: ["l"] }
+      ] },
     { t: "def", titlu: "Legea lui Ohm în teoria electronică", h: `<p>Înlocuind viteza medie în I = neSυ și E = U/l, se obține ${q("I")} = ${fr(`${q("nc")}${q("e")}<sup>2</sup>${q("tau")}`, `2${q("me")}`)} · ${fr(q("Sf"), q("lf"))}${q("U")}: intensitatea este proporțională cu tensiunea, adică <b>legea lui Ohm</b>.</p><p>Comparând cu R = ρl/S, se obține rezistivitatea metalului:</p>` },
     { t: "fbox", titlu: "rezistivității în teoria electronică", f: `${q("rho")} = ${fr(`2${q("me")}`, `${q("nc")}${q("e")}<sup>2</sup>${q("tau")}`)}`, q: ["rho", "me", "nc", "e", "tau"], forme: { tau: `${q("tau")} = ${fr(`2${q("me")}`, `${q("nc")}${q("e")}<sup>2</sup>${q("rho")}`)}` }, nota: "La încălzire ionii oscilează mai puternic, ciocnirile devin mai dese, τ scade, iar ρ crește. Concentrația n aproape nu se schimbă." },
-    { t: "sim", nume: "curent" },
+    { t: "sim", nume: "drude" },
     { t: "p", h: `La fiecare ciocnire electronul transmite ionilor energia cinetică ${q("me")}υmax²/2, iar metalul se încălzește. Adunând energia transmisă în timpul t de toți electronii din conductor, se obține ${q("Qj")} = ${fr(`${q("U")}<sup>2</sup>`, q("Rr"))}${q("t")} = ${q("I")}<sup>2</sup>${q("Rr")}${q("t")}, adică <b>legea lui Joule</b>.` },
+    { t: "fig", id: "foto-prajitor66", foto: "img/t66-prajitor.webp", alt: "Un prăjitor de pâine cu fire incandescente și o felie de pâine", cap: "Ciocnirile electronilor încălzesc firul (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 41.7, y: 70.8, t: "Firele de nicrom", d: "Atomii de nichel și de crom sunt amestecați neregulat, de aceea ciocnirile sunt foarte dese și rezistivitatea este de circa 65 de ori mai mare decât a cuprului.", k: ["f"] },
+        { x: 52.1, y: 52.9, t: "Pâinea", d: "Primește căldura mai ales prin radiație.", k: ["p"] },
+        { x: 88.5, y: 74.1, t: "Carcasa", d: "Se încălzește și ea. Nu scoate pâinea cu un obiect metalic cât timp aparatul este în priză.", k: ["c"] }
+      ] },
     { t: "stop", q: "Cum se schimbă intervalul mediu τ dintre ciocnirile electronului cu ionii, când metalul este încălzit?",
       opt: ["Crește", "Scade", "Nu se schimbă", "Devine zero"], c: 1,
       ex: "Ionii oscilează cu amplitudini mai mari, electronii îi ciocnesc mai des, deci τ scade și rezistivitatea crește.",
       indiciu: "Gândește-te la oscilațiile ionilor rețelei la temperatură mai înaltă." },
-    { t: "exemplu", enunt: "Printr-un fir de cupru cu aria secțiunii de 1&nbsp;mm² trece un curent de 2&nbsp;A. Concentrația electronilor liberi în cupru este 8,4·10²⁸&nbsp;m⁻³. Determină viteza medie a mișcării ordonate a electronilor.",
+    { t: "exemplu", titlu: "Problemă rezolvată: viteza electronilor într-un fir", enunt: "Printr-un fir de cupru cu aria secțiunii de 1&nbsp;mm² trece un curent de 2&nbsp;A. Concentrația electronilor liberi în cupru este 8,4·10²⁸&nbsp;m⁻³. Determină viteza medie a mișcării ordonate a electronilor.",
       seDa: [`${q("I")} = 2&nbsp;A`, `${q("Sf")} = 1&nbsp;mm²`, `${q("nc")} = ${s("8,4", 28, "m⁻³")}`, `${q("e")} = ${EL}`], si: [`${q("Sf")} = ${s("1", -6, "m²")}`],
       pasi: [`${q("vdr")} = ${fr(q("I"), `${q("nc")}${q("e")}${q("Sf")}`)} = ${fr("2", `8,4${p10(28)} × 1,6${p10(-19)} × 10<sup>−6</sup>`)}&nbsp;m/s ≈ ${s("1,5", -4, "m/s")}`], r: `${q("vdr")} ≈ 0,15&nbsp;mm/s` },
+    { t: "fig", id: "foto-cabluri66", foto: "img/t66-cabluri.webp", alt: "Cinci cabluri negre de grosimi diferite, cu capetele de cupru dezizolate", cap: "Cabluri de cupru cu secțiuni diferite (imagine ilustrativă, secțiunile sunt exemple). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 32.0, y: 19.3, t: "Cablul subțire", d: "Este potrivit pentru curenți mici, de exemplu pentru o lampă.", k: ["s"] },
+        { x: 32.0, y: 56.2, t: "Cablul mediu", d: "Prin el trece un curent mai mare la aceeași viteză a electronilor, fiindcă I = neSυ.", k: ["m"] },
+        { x: 32.0, y: 76.1, t: "Cablul gros", d: "Se folosește la plite electrice și la intrarea în casă. Secțiunea o alege electricianul după curentul maxim.", k: ["g"] }
+      ] },
+    { t: "ist", img: "img/savant-drude.webp", sursa: "Portret ilustrativ", titlu: "Paul Drude (1863–1906)", h: "Fizician german. În 1900, la trei ani după descoperirea electronului, a propus teoria electronică a metalelor: electronii liberi se mișcă printre ioni ca moleculele unui gaz. Teoria a fost dezvoltată de Hendrik Lorentz. Mecanica cuantică a corectat-o mai târziu, dar ideea de bază se folosește și astăzi." },
+    { t: "p", uz: 1, h: `<b>Din viața de zi cu zi: electronii explică ce vedem</b> <table class="tab"><tr><th>Ce observăm</th><th>Explicația prin mișcarea electronilor</th></tr><tr><td>Lampa se aprinde imediat</td><td>câmpul electric pornește aproape în același timp toți electronii din fir</td></tr><tr><td>Firele prăjitorului se înroșesc, iar cablul lui rămâne aproape rece</td><td>curentul este același, dar în nicrom ciocnirile sunt mult mai dese decât în cupru, iar firul este subțire</td></tr><tr><td>Prelungitorul subțire se încălzește</td><td>la același curent electronii se mișcă mai repede prin firul subțire și transmit ionilor mai multă energie</td></tr><tr><td>Cablul de încărcare rapidă este mai gros</td><td>prin secțiunea mai mare trec mai mulți electroni în fiecare secundă, fără ca viteza lor să crească</td></tr></table>` },
+    { t: "exemplu", titlu: "Problemă rezolvată: cât merge electronul până la bec", enunt: `De la baterie până la bec firul are 5&nbsp;m, iar electronii se mișcă ordonat cu viteza medie de 0,15&nbsp;mm/s. În cât timp ar parcurge un electron acest drum? În cât timp ajunge la bec câmpul electric, a cărui viteză este de circa 3·10<sup>8</sup>&nbsp;m/s?`,
+      seDa: [`<i>l</i> = 5&nbsp;m`, `<i>υ</i> = 0,15&nbsp;mm/s`, `<i>c</i> = 3·10<sup>8</sup>&nbsp;m/s`], si: [`<i>υ</i> = 1,5·10<sup>−4</sup>&nbsp;m/s`],
+      pasi: [`<i>t</i><sub>1</sub> = ${fr(`<i>l</i>`, `<i>υ</i>`)} = ${fr(`5`, `1,5·10<sup>−4</sup>`)}&nbsp;s ≈ 3,3·10<sup>4</sup>&nbsp;s`, `<i>t</i><sub>2</sub> = ${fr(`<i>l</i>`, `<i>c</i>`)} = ${fr(`5`, `3·10<sup>8</sup>`)}&nbsp;s ≈ 1,7·10<sup>−8</sup>&nbsp;s`, `Electronul ar face peste 9 ore! Becul se aprinde imediat, fiindcă electronii din filament sunt deja acolo și pornesc odată cu câmpul.`], r: `<i>t</i><sub>1</sub> ≈ 3,3·10<sup>4</sup>&nbsp;s (circa 9&nbsp;h); <i>t</i><sub>2</sub> ≈ 1,7·10<sup>−8</sup>&nbsp;s` },
+    { t: "exemplu", titlu: "Problemă rezolvată: de câte ori pe secundă se ciocnește electronul", enunt: `Rezistivitatea cuprului este de 1,7·10<sup>−8</sup>&nbsp;Ω·m, iar concentrația electronilor liberi, de 8,4·10²⁸&nbsp;m⁻³. Determină intervalul mediu dintre două ciocniri ale electronului cu ionii și numărul de ciocniri într-o secundă.`,
+      seDa: [`<i>ρ</i> = 1,7·10<sup>−8</sup>&nbsp;Ω·m`, `<i>n</i> = 8,4·10²⁸&nbsp;m⁻³`, `<i>m</i><sub>e</sub> = 9,1·10<sup>−31</sup>&nbsp;kg`, `<i>e</i> = 1,6·10<sup>−19</sup>&nbsp;C`], si: [`datele sunt în SI`],
+      pasi: [`<i>τ</i> = ${fr(`2<i>m</i><sub>e</sub>`, `<i>n</i><i>e</i><sup>2</sup><i>ρ</i>`)}`, `<i>n</i><i>e</i><sup>2</sup><i>ρ</i> = 8,4·10<sup>28</sup> × (1,6·10<sup>−19</sup>)<sup>2</sup> × 1,7·10<sup>−8</sup> ≈ 3,66·10<sup>−17</sup> (în SI)`, `<i>τ</i> = ${fr(`18,2·10<sup>−31</sup>`, `3,66·10<sup>−17</sup>`)}&nbsp;s ≈ 5·10<sup>−14</sup>&nbsp;s`, `<i>N</i> = ${fr(`1`, `<i>τ</i>`)} ≈ 2·10<sup>13</sup>`, `Este douăzeci de mii de miliarde de ciocniri în fiecare secundă.`], r: `<i>τ</i> ≈ 5·10<sup>−14</sup>&nbsp;s; <i>N</i> ≈ 2·10<sup>13</sup>` },
+    { t: "exemplu", titlu: "Problemă rezolvată: prelungitorul prea subțire", enunt: `Un radiator electric ia un curent de 10&nbsp;A. Compară viteza medie a electronilor și căldura degajată într-o secundă pe fiecare metru de fir de cupru pentru un prelungitor cu secțiunea de 0,75&nbsp;mm² și unul cu secțiunea de 1,5&nbsp;mm². Pentru cupru <i>n</i> = 8,4·10²⁸&nbsp;m⁻³, <i>ρ</i> = 1,7·10<sup>−8</sup>&nbsp;Ω·m.`,
+      seDa: [`<i>I</i> = 10&nbsp;A`, `<i>S</i><sub>1</sub> = 0,75&nbsp;mm²; <i>S</i><sub>2</sub> = 1,5&nbsp;mm²`, `<i>l</i> = 1&nbsp;m; <i>t</i> = 1&nbsp;s`], si: [`<i>S</i><sub>1</sub> = 0,75·10<sup>−6</sup>&nbsp;m²`, `<i>S</i><sub>2</sub> = 1,5·10<sup>−6</sup>&nbsp;m²`],
+      pasi: [`<i>υ</i><sub>1</sub> = ${fr(`<i>I</i>`, `<i>n</i><i>e</i><i>S</i><sub>1</sub>`)} = ${fr(`10`, `8,4·10<sup>28</sup> × 1,6·10<sup>−19</sup> × 0,75·10<sup>−6</sup>`)}&nbsp;m/s ≈ 10<sup>−3</sup>&nbsp;m/s`, `<i>R</i><sub>1</sub> = ${fr(`<i>ρ</i><i>l</i>`, `<i>S</i><sub>1</sub>`)} ≈ 0,023&nbsp;Ω; <i>Q</i><sub>1</sub> = <i>I</i><sup>2</sup><i>R</i><sub>1</sub><i>t</i> ≈ 2,3&nbsp;J`, `La secțiunea de două ori mai mare viteza și căldura sunt de două ori mai mici: <i>υ</i><sub>2</sub> ≈ 0,5&nbsp;mm/s; <i>Q</i><sub>2</sub> ≈ 1,1&nbsp;J.`, `Cablul are două astfel de fire. Nu-l ține înfășurat sau acoperit: căldura nu are pe unde ieși și izolația se poate topi.`], r: `<i>υ</i><sub>1</sub> ≈ 1&nbsp;mm/s; <i>υ</i><sub>2</sub> ≈ 0,5&nbsp;mm/s; <i>Q</i><sub>1</sub> ≈ 2,3&nbsp;J; <i>Q</i><sub>2</sub> ≈ 1,1&nbsp;J` },
     { t: "ret", titlu: "Reține", h: `<p>${q("I")} = ${q("nc")}${q("e")}${q("Sf")}${q("vdr")}; ${q("vdr")} = ${fr(`${q("e")}${q("tau")}`, `2${q("me")}`)}${q("E")}; ${q("rho")} = ${fr(`2${q("me")}`, `${q("nc")}${q("e")}<sup>2</sup>${q("tau")}`)}.</p><p>Teoria electronică explică legile lui Ohm și Joule și creșterea rezistivității la încălzire prin micșorarea lui τ.</p>` },
     { t: "marimi", lista: ["I", "nc", "e", "Sf", "vdr", "me", "tau", "rho"] },
     { t: "concepte", lista: ["teoria electronică", "viteza medie", "ciocnirea", "intervalul mediu", "legea lui Ohm", "legea lui Joule"] }

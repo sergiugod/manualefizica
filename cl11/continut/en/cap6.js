@@ -669,27 +669,75 @@ T["6-6"] = {
   intro: "Ohm's and Joule's laws were discovered by experiment. The electron theory of metals derives them from the motion of free electrons and explains why resistance increases when heated. You will find out how slowly electrons actually move in a wire carrying current.",
   invata: [
     { t: "p", h: `Consider a section of conductor of length ${q("lf")} and cross-sectional area ${q("Sf")}. If ${q("nc")} is the concentration of free electrons, the section contains N = ${q("nc")}${q("lf")}${q("Sf")} electrons with a total charge ${q("nc")}${q("e")}${q("lf")}${q("Sf")}. Moving in an ordered way with the average speed ${q("vdr")}, all of them pass through section 1 in the time t = l/υ.` },
-    { t: "fig", id: "driftE", cap: "Ordered motion of electrons in a section of conductor.",
+    { t: "fig", id: "foto-cablu66", foto: "img/t66-cablu.webp", alt: "A cut cable with copper strands coming out of it", cap: "A thick copper cable (illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 22.2, y: 48.9, t: "Sections 1 and 2", d: "In the time t = l/υ all the electrons between the sections pass through section 1. It is as if the same positive charge passed through section 2 the opposite way.", k: ["sec"] },
-        { x: 47.2, y: 55.6, t: "Free electrons", d: "The electrons move in an ordered way, with the average speed υ, against the field.", k: ["el"] },
-        { x: 47.2, y: 14.8, t: "The electric field", d: "The field acts on the electron with the force F = eE and gives it the acceleration a = eE/mₑ.", k: ["e"] },
-        { x: 88.9, y: 48.9, t: "Direction of the current", d: "The direction of the current is opposite to the direction in which the electrons move.", k: ["i"] },
-        { x: 47.2, y: 84.4, t: "Length of the section", d: "The section has the length l; the voltage across its ends is U = El.", k: ["l"] }
+        { x: 53.6, y: 63.5, t: "The copper strands", d: "One cubic millimetre of copper contains about 8.4·10¹⁹ free electrons, roughly one from each atom.", k: ["f"] },
+        { x: 64.0, y: 74.1, t: "The insulation", d: "Almost all its electrons are bound to atoms, so the current stays in the strands.", k: ["i"] },
+        { x: 24.6, y: 39.7, t: "Why many thin strands", d: "The cable bends easily and the cross-sections of the strands add up.", k: ["s"] }
+      ] },
+    { t: "fig", id: "foto-drift66", foto: "img/t66-fir.webp", alt: "A portion of copper wire between sections 1 and 2; the electrons move to the left, opposite to the field E", cap: "Ordered motion of electrons in a section of conductor. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 20.1, y: 60.8, t: "Sections 1 and 2", d: "In the time t = l/υ all the electrons between the sections pass through section 1. It is as if the same positive charge passed through section 2 the opposite way.", k: ["sec"] },
+        { x: 41.7, y: 63.5, t: "Free electrons", d: "The electrons move in an ordered way, with the average speed υ, against the field.", k: ["el"] },
+        { x: 32.7, y: 25.1, t: "The electric field", d: "The field acts on the electron with the force F = eE and gives it the acceleration a = eE/mₑ.", k: ["e"] },
+        { x: 90.4, y: 45.0, t: "Direction of the current", d: "The direction of the current is opposite to the direction in which the electrons move.", k: ["i"] },
+        { x: 41.7, y: 81.0, t: "Length of the section", d: "The section has the length l; the voltage across its ends is U = El.", k: ["l"] }
       ] },
     { t: "fbox", titlu: "current in the electron theory", f: `${q("I")} = ${q("nc")}${q("e")}${q("Sf")}${q("vdr")}`, q: ["I", "nc", "e", "Sf", "vdr"], forme: { vdr: `${q("vdr")} = ${fr(q("I"), `${q("nc")}${q("e")}${q("Sf")}`)}` }, nota: "For copper n ≈ 8.4·10²⁸ m⁻³: at a current of a few amperes the average speed of the electrons is of the order of tenths of a millimetre per second." },
+    { t: "fig", id: "foto-furtun66", foto: "img/t66-furtun.webp", alt: "A green hose on the grass connected to a tap; water flows from the other end", cap: "A comparison: a hose full of water (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 12.6, y: 17.2, t: "The tap", d: "When you open it, the pressure is quickly passed on through all the water in the hose.", k: ["r"] },
+        { x: 18.6, y: 78.0, t: "The full hose", d: "The water that was already there comes out at once, not the water from the tap. In the same way, a wire is full of free electrons.", k: ["f"] },
+        { x: 75.9, y: 74.1, t: "The end of the hose", d: "If the hose is empty, you have to wait. A metal wire is never empty.", k: ["c"] }
+      ] },
+    { t: "fig", id: "foto-intrerupator66", foto: "img/t66-intrerupator.webp", alt: "A finger pressing a switch while the lamp in the room is on", cap: "Why the lamp lights at once (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 42.0, y: 46.3, t: "The switch", d: "When the circuit closes, the electric field travels along the wires at almost the speed of light.", k: ["i"] },
+        { x: 76.9, y: 7.9, t: "The lamp", d: "The electrons in it start moving at almost the same instant as those at the switch.", k: ["l"] },
+        { x: 18.6, y: 50.3, t: "The wires in the wall", d: "In the home mains the current is alternating: the electrons oscillate in place over distances smaller than a micrometre.", k: ["f"] }
+      ] },
     { t: "p", h: `The field gives the electron the acceleration ${q("a")} = ${fr(`${q("e")}${q("E")}`, q("me"))}. The accelerated motion lasts only until a collision with an ion, when the electron passes it the energy of the ordered motion and starts again from zero speed. If ${q("tau")} is the average time between collisions, the maximum speed is υmax = aτ and the average speed is half of it: ${q("vdr")} = ${fr(`${q("e")}${q("tau")}`, `2${q("me")}`)}${q("E")}.` },
+    { t: "fig", id: "foto-bile66", foto: "img/t66-bile.webp", alt: "A tilted board with many pins and a few blue marbles", cap: "A comparison: marbles rolling between pins (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 39.4, y: 17.2, t: "The marbles", d: "They are like electrons: they speed up between two collisions.", k: ["b"] },
+        { x: 21.9, y: 55.6, t: "The pins", d: "They are like the ions of the lattice: they stop the marble, which starts again.", k: ["c"] },
+        { x: 74.4, y: 15.9, t: "The tilt", d: "It is like the voltage: the steeper the board, the larger the mean speed.", k: ["p"] },
+        { x: 11.2, y: 92.6, t: "Where the comparison ends", d: "The ions vibrate, and electrons move randomly and very fast even without a field. The ordered motion is only added to the random one.", k: ["l"] }
+      ] },
     { t: "def", titlu: "Ohm's law in the electron theory", h: `<p>Putting the average speed into I = neSυ and E = U/l gives ${q("I")} = ${fr(`${q("nc")}${q("e")}<sup>2</sup>${q("tau")}`, `2${q("me")}`)} · ${fr(q("Sf"), q("lf"))}${q("U")}: the current is proportional to the voltage, that is, <b>Ohm's law</b>.</p><p>Comparing with R = ρl/S gives the resistivity of the metal:</p>` },
     { t: "fbox", titlu: "resistivity in the electron theory", f: `${q("rho")} = ${fr(`2${q("me")}`, `${q("nc")}${q("e")}<sup>2</sup>${q("tau")}`)}`, q: ["rho", "me", "nc", "e", "tau"], forme: { tau: `${q("tau")} = ${fr(`2${q("me")}`, `${q("nc")}${q("e")}<sup>2</sup>${q("rho")}`)}` }, nota: "When heated, the ions oscillate more strongly, collisions become more frequent, τ decreases and ρ increases. The concentration n hardly changes." },
-    { t: "sim", nume: "curent" },
+    { t: "sim", nume: "drude" },
     { t: "p", h: `In each collision the electron passes the ions the kinetic energy ${q("me")}υmax²/2, and the metal heats up. Adding up the energy passed on in the time t by all the electrons of the conductor gives ${q("Qj")} = ${fr(`${q("U")}<sup>2</sup>`, q("Rr"))}${q("t")} = ${q("I")}<sup>2</sup>${q("Rr")}${q("t")}, that is, <b>Joule's law</b>.` },
+    { t: "fig", id: "foto-prajitor66", foto: "img/t66-prajitor.webp", alt: "A toaster with glowing wires and a slice of bread", cap: "Electron collisions heat the wire (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 41.7, y: 70.8, t: "The nichrome wires", d: "Nickel and chromium atoms are mixed irregularly, so collisions are very frequent and the resistivity is about 65 times larger than that of copper.", k: ["f"] },
+        { x: 52.1, y: 52.9, t: "The bread", d: "It receives heat mainly by radiation.", k: ["p"] },
+        { x: 88.5, y: 74.1, t: "The casing", d: "It heats up too. Do not take the bread out with a metal object while the toaster is plugged in.", k: ["c"] }
+      ] },
     { t: "stop", q: "How does the average time τ between the electron's collisions with ions change when the metal is heated?",
       opt: ["It increases", "It decreases", "It does not change", "It becomes zero"], c: 1,
       ex: "The ions oscillate with larger amplitudes, the electrons hit them more often, so τ decreases and the resistivity increases.",
       indiciu: "Think about the oscillations of the lattice ions at a higher temperature." },
-    { t: "exemplu", enunt: "A current of 2&nbsp;A flows through a copper wire with a cross-sectional area of 1&nbsp;mm². The concentration of free electrons in copper is 8.4·10²⁸&nbsp;m⁻³. Determine the average speed of the ordered motion of the electrons.",
+    { t: "exemplu", titlu: "Solved problem: the speed of electrons in a wire", enunt: "A current of 2&nbsp;A flows through a copper wire with a cross-sectional area of 1&nbsp;mm². The concentration of free electrons in copper is 8.4·10²⁸&nbsp;m⁻³. Determine the average speed of the ordered motion of the electrons.",
       seDa: [`${q("I")} = 2&nbsp;A`, `${q("Sf")} = 1&nbsp;mm²`, `${q("nc")} = ${s("8.4", 28, "m⁻³")}`, `${q("e")} = ${EL}`], si: [`${q("Sf")} = ${s("1", -6, "m²")}`],
       pasi: [`${q("vdr")} = ${fr(q("I"), `${q("nc")}${q("e")}${q("Sf")}`)} = ${fr("2", `8.4${p10(28)} × 1.6${p10(-19)} × 10<sup>−6</sup>`)}&nbsp;m/s ≈ ${s("1.5", -4, "m/s")}`], r: `${q("vdr")} ≈ 0.15&nbsp;mm/s` },
+    { t: "fig", id: "foto-cabluri66", foto: "img/t66-cabluri.webp", alt: "Five black cables of different thickness with bare copper ends", cap: "Copper cables with different cross-sections (illustrative image, the cross-sections are examples). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 32.0, y: 19.3, t: "The thin cable", d: "It is suitable for small currents, for example for a lamp.", k: ["s"] },
+        { x: 32.0, y: 56.2, t: "The medium cable", d: "It carries a larger current at the same electron speed, because I = neSυ.", k: ["m"] },
+        { x: 32.0, y: 76.1, t: "The thick cable", d: "It is used for electric cookers and where the supply enters the house. The electrician chooses the cross-section according to the largest current.", k: ["g"] }
+      ] },
+    { t: "ist", img: "img/savant-drude.webp", sursa: "Illustrative portrait", titlu: "Paul Drude (1863–1906)", h: "German physicist. In 1900, three years after the discovery of the electron, he proposed the electronic theory of metals: free electrons move among the ions like the molecules of a gas. Hendrik Lorentz developed the theory further. Quantum mechanics later corrected it, but the basic idea is still used today." },
+    { t: "p", uz: 1, h: `<b>From everyday life: electrons explain what we see</b> <table class="tab"><tr><th>What we observe</th><th>The explanation through the motion of electrons</th></tr><tr><td>The lamp lights at once</td><td>the electric field sets all the electrons in the wire in motion at almost the same time</td></tr><tr><td>The toaster wires glow while its cord stays almost cool</td><td>the current is the same, but in nichrome collisions are far more frequent than in copper, and the wire is thin</td></tr><tr><td>A thin extension cord warms up</td><td>at the same current electrons move faster through the thin wire and give the ions more energy</td></tr><tr><td>A fast-charging cable is thicker</td><td>more electrons pass through the larger cross-section each second without moving faster</td></tr></table>` },
+    { t: "exemplu", titlu: "Solved problem: how long an electron takes to reach the bulb", enunt: `The wire from the battery to the bulb is 5&nbsp;m long and the electrons drift at a mean speed of 0.15&nbsp;mm/s. How long would an electron take to cover this distance? How long does the electric field, whose speed is about 3·10<sup>8</sup>&nbsp;m/s, take to reach the bulb?`,
+      seDa: [`<i>l</i> = 5&nbsp;m`, `<i>υ</i> = 0.15&nbsp;mm/s`, `<i>c</i> = 3·10<sup>8</sup>&nbsp;m/s`], si: [`<i>υ</i> = 1.5·10<sup>−4</sup>&nbsp;m/s`],
+      pasi: [`<i>t</i><sub>1</sub> = ${fr(`<i>l</i>`, `<i>υ</i>`)} = ${fr(`5`, `1.5·10<sup>−4</sup>`)}&nbsp;s ≈ 3.3·10<sup>4</sup>&nbsp;s`, `<i>t</i><sub>2</sub> = ${fr(`<i>l</i>`, `<i>c</i>`)} = ${fr(`5`, `3·10<sup>8</sup>`)}&nbsp;s ≈ 1.7·10<sup>−8</sup>&nbsp;s`, `The electron would need more than 9 hours! The bulb lights at once because the electrons of the filament are already there and start moving as soon as the field arrives.`], r: `<i>t</i><sub>1</sub> ≈ 3.3·10<sup>4</sup>&nbsp;s (about 9&nbsp;h); <i>t</i><sub>2</sub> ≈ 1.7·10<sup>−8</sup>&nbsp;s` },
+    { t: "exemplu", titlu: "Solved problem: how many times a second an electron collides", enunt: `The resistivity of copper is 1.7·10<sup>−8</sup>&nbsp;Ω·m and the concentration of free electrons is 8.4·10²⁸&nbsp;m⁻³. Find the mean interval between two collisions of an electron with the ions and the number of collisions in one second.`,
+      seDa: [`<i>ρ</i> = 1.7·10<sup>−8</sup>&nbsp;Ω·m`, `<i>n</i> = 8.4·10²⁸&nbsp;m⁻³`, `<i>m</i><sub>e</sub> = 9.1·10<sup>−31</sup>&nbsp;kg`, `<i>e</i> = 1.6·10<sup>−19</sup>&nbsp;C`], si: [`the data are in SI units`],
+      pasi: [`<i>τ</i> = ${fr(`2<i>m</i><sub>e</sub>`, `<i>n</i><i>e</i><sup>2</sup><i>ρ</i>`)}`, `<i>n</i><i>e</i><sup>2</sup><i>ρ</i> = 8.4·10<sup>28</sup> × (1.6·10<sup>−19</sup>)<sup>2</sup> × 1.7·10<sup>−8</sup> ≈ 3.66·10<sup>−17</sup> (in SI units)`, `<i>τ</i> = ${fr(`18.2·10<sup>−31</sup>`, `3.66·10<sup>−17</sup>`)}&nbsp;s ≈ 5·10<sup>−14</sup>&nbsp;s`, `<i>N</i> = ${fr(`1`, `<i>τ</i>`)} ≈ 2·10<sup>13</sup>`, `That is twenty thousand billion collisions every second.`], r: `<i>τ</i> ≈ 5·10<sup>−14</sup>&nbsp;s; <i>N</i> ≈ 2·10<sup>13</sup>` },
+    { t: "exemplu", titlu: "Solved problem: an extension cord that is too thin", enunt: `An electric heater draws a current of 10&nbsp;A. Compare the mean speed of the electrons and the heat released in one second on each metre of copper wire for an extension cord with a cross-section of 0.75&nbsp;mm² and one with 1.5&nbsp;mm². For copper <i>n</i> = 8.4·10²⁸&nbsp;m⁻³, <i>ρ</i> = 1.7·10<sup>−8</sup>&nbsp;Ω·m.`,
+      seDa: [`<i>I</i> = 10&nbsp;A`, `<i>S</i><sub>1</sub> = 0.75&nbsp;mm²; <i>S</i><sub>2</sub> = 1.5&nbsp;mm²`, `<i>l</i> = 1&nbsp;m; <i>t</i> = 1&nbsp;s`], si: [`<i>S</i><sub>1</sub> = 0.75·10<sup>−6</sup>&nbsp;m²`, `<i>S</i><sub>2</sub> = 1.5·10<sup>−6</sup>&nbsp;m²`],
+      pasi: [`<i>υ</i><sub>1</sub> = ${fr(`<i>I</i>`, `<i>n</i><i>e</i><i>S</i><sub>1</sub>`)} = ${fr(`10`, `8.4·10<sup>28</sup> × 1.6·10<sup>−19</sup> × 0.75·10<sup>−6</sup>`)}&nbsp;m/s ≈ 10<sup>−3</sup>&nbsp;m/s`, `<i>R</i><sub>1</sub> = ${fr(`<i>ρ</i><i>l</i>`, `<i>S</i><sub>1</sub>`)} ≈ 0.023&nbsp;Ω; <i>Q</i><sub>1</sub> = <i>I</i><sup>2</sup><i>R</i><sub>1</sub><i>t</i> ≈ 2.3&nbsp;J`, `With twice the cross-section the speed and the heat are two times smaller: <i>υ</i><sub>2</sub> ≈ 0.5&nbsp;mm/s; <i>Q</i><sub>2</sub> ≈ 1.1&nbsp;J.`, `The cord has two such wires. Do not keep it coiled or covered: the heat cannot escape and the insulation may melt.`], r: `<i>υ</i><sub>1</sub> ≈ 1&nbsp;mm/s; <i>υ</i><sub>2</sub> ≈ 0.5&nbsp;mm/s; <i>Q</i><sub>1</sub> ≈ 2.3&nbsp;J; <i>Q</i><sub>2</sub> ≈ 1.1&nbsp;J` },
     { t: "ret", titlu: "Remember", h: `<p>${q("I")} = ${q("nc")}${q("e")}${q("Sf")}${q("vdr")}; ${q("vdr")} = ${fr(`${q("e")}${q("tau")}`, `2${q("me")}`)}${q("E")}; ${q("rho")} = ${fr(`2${q("me")}`, `${q("nc")}${q("e")}<sup>2</sup>${q("tau")}`)}.</p><p>The electron theory explains Ohm's and Joule's laws and the rise in resistivity on heating by the decrease of τ.</p>` },
     { t: "marimi", lista: ["I", "nc", "e", "Sf", "vdr", "me", "tau", "rho"] },
     { t: "concepte", lista: ["electron theory", "average speed", "collision", "average time", "Ohm's law", "Joule's law"] }

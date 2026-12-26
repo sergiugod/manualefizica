@@ -852,17 +852,6 @@ const leg6 = (x1, y1, x2, y2, gol) => {
 };
 const axe6 = (p, x0, y0, x1, y1, ex, ey) => `<line class="st1" style="stroke-width:2" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" marker-end="url(#${p}k)"/><line class="st1" style="stroke-width:2" x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" marker-end="url(#${p}k)"/><text class="tx" x="${x1 - 6}" y="${y0 + 26}" text-anchor="end">${ex}</text><text class="tx" x="${x0 + 14}" y="${y1 + 8}">${ey}</text>`;
 
-/* 6.6 Mișcarea ordonată a electronilor într-o porțiune de conductor */
-F.driftE = () => {
-  let e = ""; [[180, 112], [250, 150], [320, 112], [390, 150], [460, 112], [520, 150]].forEach(([x, y]) => (e += el5(x, y)));
-  return `<svg viewBox="0 0 720 270" class="ilus" role="img" aria-label="Porțiune de conductor cu lungimea l și secțiunea S; electronii se mișcă ordonat cu viteza medie υ, opus câmpului E">${def("de")}
-  <g data-k="sec"><rect x="120" y="90" width="440" height="84" rx="10" class="fl-w"/><ellipse cx="160" cy="132" rx="14" ry="42" class="st2 dash"/><ellipse cx="520" cy="132" rx="14" ry="42" class="st2 dash"/><text class="tx" x="160" y="80" text-anchor="middle">1</text><text class="tx" x="520" y="80" text-anchor="middle">2</text><text class="tx it" x="560" y="80">S</text></g>
-  <g data-k="el">${e}${fv("de", "b", 300, 150, 262, 150)}<text class="tx it" x="276" y="196" text-anchor="middle" style="fill:#2f6fd6">υ</text></g>
-  <g data-k="e">${lc("de", 240, 40, 440, 40)}<text class="tx it" x="452" y="47" style="fill:var(--c4)">E</text></g>
-  <g data-k="i">${fv("de", "r", 600, 132, 680, 132)}<text class="tx it" x="690" y="140" style="fill:var(--c5)">I</text></g>
-  <g data-k="l"><line class="st1" style="stroke-width:1.5" x1="160" y1="228" x2="520" y2="228"/><line class="st1" style="stroke-width:1.5" x1="160" y1="218" x2="160" y2="238"/><line class="st1" style="stroke-width:1.5" x1="520" y1="218" x2="520" y2="238"/><text class="tx it" x="340" y="258" text-anchor="middle">l</text></g></svg>`;
-};
-
 /* 6.7 Tranzistorul n–p–n și simbolul lui */
 F.tranzistor = () => `<svg viewBox="0 0 720 290" class="ilus" role="img" aria-label="Tranzistorul n–p–n: emitorul, baza subțire și colectorul formează două joncțiuni; în dreapta, simbolul tranzistorului">${def("tr")}
   <g data-k="e"><rect x="80" y="70" width="140" height="90" rx="4" class="fl-w"/><text class="tx" x="150" y="122" text-anchor="middle">n</text>${fir5("150,160 150,220")}<text class="tx" x="150" y="246" text-anchor="middle">E</text><text class="tx sm" x="150" y="270" text-anchor="middle">emitor</text></g>
@@ -1472,6 +1461,18 @@ F["foto-crt65"] = () => { const M = (x, w, y1, y2) => `<rect x="${x}" y="${y1}" 
   <g data-k="fas"><path d="M134 378 H 470 Q 540 376 580 362 L 1196 204" fill="none" stroke="rgba(126,224,245,.35)" stroke-width="16"/><path d="M134 378 H 470 Q 540 376 580 362 L 1196 204" fill="none" stroke="#7ee0f5" stroke-width="5"/></g>
   <g data-k="ecran"><path d="M1190 92 Q 1240 378 1190 664" fill="none" stroke="#5fe39a" stroke-width="13" opacity=".85"/><circle cx="1207" cy="201" r="30" fill="#b9ffd2" opacity=".4"/><circle cx="1207" cy="201" r="14" fill="#eafff1"/>${et(1262, 392, "E")}${et(1272, 212, "Sp")}</g>`); };
 F["foto-razex65"] = () => peste("frx65", `${DEF36}<g data-k="e">${sgL(626, 382, 716, 382, "#7ee0f5", 8)}${elc61(650, 352, 12)}</g><g data-k="x">${[[700, 520, 640, 640], [738, 520, 720, 660], [776, 510, 806, 640]].map((p) => sgL(...p, "#d9b8ff", 7)).join("")}${et(880, 640, LB("raze X", "лучи X", "X-rays"))}</g>${semn46(66, 330, -1, 48)}${semn46(1276, 330, 1, 48)}`);
+/* ===== Tema 6.6 ===== */
+F["foto-cablu66"] = () => peste("fcb66", "");
+F["foto-drift66"] = () => { let ion = "", e = ""; for (let i = 0; i < 9; i++) for (let j = 0; j < 2; j++) ion += `<circle cx="${318 + i * 88 + j * 44}" cy="${352 + j * 60}" r="17" fill="url(#io66)"/>`;
+  [[370, 404], [452, 344], [548, 406], [640, 350], [742, 404], [836, 346], [934, 404]].forEach(([x, y]) => (e += elc61(x, y, 12) + sgL(x - 17, y, x - 58, y, "#7ee0f5", 5)));
+  const s = (x) => `<ellipse cx="${x}" cy="382" rx="24" ry="66" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="5" stroke-dasharray="13 8"/>`;
+  return peste("fdr66", `${DEF36}<defs><radialGradient id="io66" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe3c8"/><stop offset=".5" stop-color="#d98148"/><stop offset="1" stop-color="#5a2810"/></radialGradient></defs><rect x="270" y="318" width="804" height="129" fill="rgba(10,20,52,.74)"/>${ion}<g data-k="sec">${s(270)}${s(1074)}${et(270, 296, "1")}${et(1074, 296, "2")}${etI(1122, 296, "S")}</g><g data-k="el">${e}${etI(672, 506, "υ")}</g>
+  <g data-k="e">${sgL(470, 226, 870, 226, "#ffd166", 9)}${etI(926, 238, "E")}</g><g data-k="i">${sgL(1130, 382, 1300, 382, "#fff", 9)}${etI(1290, 296, "I")}</g><g data-k="l"><path d="M270 540 V 600 M1074 540 V 600" stroke="#fff" stroke-width="4"/>${sgL(672, 570, 284, 570, "#fff", 4)}${sgL(672, 570, 1060, 570, "#fff", 4)}${etI(672, 622, "l")}</g>`); };
+F["foto-bile66"] = () => peste("fbi66", `${DEF36}${sgL(1010, 150, 900, 330, "#ffd166", 9)}`);
+F["foto-furtun66"] = () => peste("ffu66", "");
+F["foto-intrerupator66"] = () => peste("fit66", "");
+F["foto-prajitor66"] = () => peste("fpj66", "");
+F["foto-cabluri66"] = () => peste("fca66", `${DEF36}${[["0,75", 156], ["1,5", 232], ["2,5", 322], ["4", 440], ["10", 588]].map(([v, y]) => et(1338, y, v.replace(",", LB(",", ",", ".")) + " " + LB("mm²", "мм²", "mm²"), "end")).join("")}`);
 /* ---------- Caseta „Unități de măsură în SI” ----------
    Se construiește singură din mărimile fiecărei teme (blocul „marimi”) și apare după ultima formulă.
    eq: cum se exprimă unitatea; tr: transformări utile; f: unitate fundamentală a SI; k: clasa de la care se arată eq. */

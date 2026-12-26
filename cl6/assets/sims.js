@@ -76,7 +76,9 @@ function tragere(P, fn) {
 const FOTO = {
   pahar6: "img/s-pahar6.webp", seringa6: "img/s-seringa6.webp", piston6: "img/s-piston6.webp",
   termo6: "img/s-termo6.webp", gheata6: "img/s-gheata6.webp", robinet6: "img/s-robinet6.webp", clasa6: "img/s-clasa6.webp", ceai6: "img/s-ceai6.webp", fierbe6: "img/s-fierbe6.webp", lapte6: "img/s-lapte6.webp", montaj6: "img/s-montaj6.webp", balon6: "img/s-balon6.webp", sticla6: "img/s-sticla6.webp",
-  stativ6: "img/s-stativ6.webp", bila6: "img/s-bila6.webp", birou6: "img/s-birou6.webp", tubm6: "img/s-tubm6.webp"
+  stativ6: "img/s-stativ6.webp", bila6: "img/s-bila6.webp", birou6: "img/s-birou6.webp", tubm6: "img/s-tubm6.webp",
+  masa6: "img/s-masa6.webp", electroscop6: "img/s-electroscop6.webp", electrometre6: "img/s-electrometre6.webp", pendul6: "img/s-pendul6.webp",
+  ccupru: "img/s-c-cupru6.webp", ccui: "img/s-c-cui6.webp", clingura: "img/s-c-lingura6.webp", cfolie: "img/s-c-folie6.webp", capa: "img/s-c-apa6.webp", cguma: "img/s-c-guma6.webp", csticla: "img/s-c-sticla6.webp", clemn: "img/s-c-lemn6.webp", crigla: "img/s-c-rigla6.webp", cportelan: "img/s-c-portelan6.webp"
 };
 const _foto = {};
 function foto(k) { if (!_foto[k]) { _foto[k] = new Image(); _foto[k].src = FOTO[k]; } const i = _foto[k]; return i.complete && i.naturalWidth ? i : null; }
@@ -564,6 +566,107 @@ S.frecare6 = (el) => {
     for (let i = 0; i < K; i++) { const [a, b] = loc(C[1], i), z = [C[0][0] - 60 + 24 * i, C[0][1] + 76 + (i % 2) * 8], u = p[i], X = (a + 15) * (1 - u) + z[0] * u, Y = (b + 15) * (1 - u) + z[1] * u - 70 * Math.sin(Math.PI * u); if (u > .02 && u < .98) disc(x, X, Y, 13, "rgba(255,209,102,.5)"); semnC(x, X, Y, 0, 8); }
     [[C[0], k ? "−" + k + "e" : "0", "#9cc8ff"], [C[1], k ? "+" + k + "e" : "0", "#ff9a8f"]].forEach(([c, s, q]) => scris6(x, s, c[0], c[1] + R + 34, q, "center", 27));
     scris6(x, k ? "Ce pierde lâna primește tubul." : "Ambele corpuri sunt neutre.", 320, 389, "#ffd166", "center", 16); r.t.textContent = k ? "−" + k + "e" : "0"; r.l.textContent = k ? "+" + k + "e" : "0"; r.s.textContent = "0";
+  });
+};
+/* ---------- 5.3 Conductor sau izolator: circuitul de probă cu baterie și LED ---------- */
+S.bec6 = (el) => {
+  const box = cutie(el, "Simulare: conductor sau izolator?");
+  indemn(box, "Alege un corp și ghicește: se aprinde LED-ul sau nu? Apoi pune corpul între cleme și verifică.");
+  const P = panza(box, 640, 400, "Un circuit cu baterie și LED, întrerupt; între cele două cleme se pune corpul ales");
+  const r = afisaj(box, [["c", "Corpul"], ["s", "LED-ul"], ["t", "Este"]]);
+  const O = [["cupru", "sârma de cupru", 1, 0], ["rigla", "rigla de plastic", 0, 1], ["cui", "cuiul de fier", 1, 1], ["lemn", "bățul uscat", 0, 1], ["lingura", "lingura de oțel", 1, 1], ["sticla", "bagheta de sticlă", 0, 1], ["apa", "apa sărată", .4, 0], ["guma", "guma de șters", 0, 1], ["folie", "folia de aluminiu", 1, 0], ["portelan", "cana de porțelan", 0, 0]];
+  const ctl = controale(box, `<label>Corpul <select data-k="o">${O.map((o, i) => `<option value="${i}">${o[1]}</option>`).join("")}</select></label><button class="btn primary" data-k="p">Pune între cleme</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let pus = false, z = 0, lum = 0, t = 0;
+  g("o").onchange = () => { pus = false; g("p").textContent = TR("Pune între cleme"); }; g("p").onclick = () => { pus = !pus; g("p").textContent = TR(pus ? "Scoate corpul" : "Pune între cleme"); };
+  return bucla(P.c, (dt) => {
+    const x = P.x, o = O[+g("o").value]; dt = Math.min(dt, .05); t += dt; z += ((pus ? 1 : 0) - z) * (1 - Math.exp(-dt * 6)); const on = pus && z > .97 ? o[2] : 0; lum += (on - lum) * (1 - Math.exp(-dt * 10));
+    const im = foto("masa6"); if (im) x.drawImage(im, 0, 0, 640, 400); else { x.fillStyle = "#cfd2d3"; x.fillRect(0, 0, 640, 400); }
+    const fir = (p, c) => { x.lineJoin = x.lineCap = "round"; [["rgba(40,46,60,.25)", 9, 4], [c, 6, 0], ["rgba(255,255,255,.35)", 1.6, -1.4]].forEach(([q, w, d]) => { x.strokeStyle = q; x.lineWidth = w; x.beginPath(); p.forEach(([a, b], i) => (i ? x.lineTo(a, b + d) : x.moveTo(a, b + d))); x.stroke(); }); };
+    fir([[196, 84], [96, 84], [96, 270], [170, 270]], "#1f2a44"); fir([[352, 84], [452, 84]], "#c1121f"); fir([[516, 84], [560, 84], [560, 270], [470, 270]], "#c1121f");
+    // bateria
+    x.fillStyle = "rgba(40,46,60,.25)"; x.fillRect(200, 66, 156, 48); let G = x.createLinearGradient(0, 58, 0, 110); G.addColorStop(0, "#3b465e"); G.addColorStop(.35, "#6b7894"); G.addColorStop(1, "#1a2136"); cutieR(x, 196, 60, 104, 48, 7, G); G = x.createLinearGradient(0, 58, 0, 110); G.addColorStop(0, "#c98a2b"); G.addColorStop(.35, "#ffd98a"); G.addColorStop(1, "#8a5a12"); cutieR(x, 298, 60, 46, 48, 6, G); cutieR(x, 343, 74, 9, 20, 3, "#d8dee8"); scris6(x, "−", 214, 91, "#fff", "center", 24); scris6(x, "+", 322, 92, "#fff", "center", 24);
+    // LED-ul
+    if (lum > .02) { const h = x.createRadialGradient(484, 72, 6, 484, 72, 110); h.addColorStop(0, `rgba(255,70,50,${.75 * lum})`); h.addColorStop(1, "rgba(255,70,50,0)"); x.fillStyle = h; x.fillRect(370, 0, 230, 190); }
+    linie(x, 452, 84, 476, 84, "#8b95a5", 4); linie(x, 494, 84, 516, 84, "#8b95a5", 4); G = x.createRadialGradient(478, 58, 3, 484, 66, 30); G.addColorStop(0, lum > .3 ? "#fff" : "#ffd2cc"); G.addColorStop(.4, `rgb(${Math.round(150 + 105 * lum)},${Math.round(40 + 50 * lum)},${Math.round(40 + 20 * lum)})`); G.addColorStop(1, `rgb(${Math.round(100 + 130 * lum)},20,24)`); x.beginPath(); x.moveTo(466, 88); x.lineTo(466, 62); x.arc(485, 62, 19, Math.PI, 0); x.lineTo(504, 88); x.closePath(); x.fillStyle = G; x.fill(); cutieR(x, 462, 84, 46, 8, 3, "#7a1218");
+    // corpul
+    const B = foto("c" + o[0]); if (B) { const w = B.naturalWidth / 2, h = B.naturalHeight / 2, rot = o[3], L = rot ? h : w, lat = rot ? w : h, k = Math.min(250 / L, 150 / lat, rot ? 9 : 1.35), yy = 270 + (1 - z) * 36; x.save(); x.globalCompositeOperation = "multiply"; x.translate(320, yy); if (rot) x.rotate(-Math.PI / 2); x.drawImage(B, -w * k / 2, -h * k / 2, w * k, h * k); x.restore();
+      const m = L * k / 2 - (o[0] === "apa" ? 34 : o[0] === "portelan" ? 40 : 16); fir([[170, 270], [320 - m, 270]].map((p, i) => (i ? [170 + (p[0] - 170) * z, p[1]] : p)), "#1f2a44"); fir([[470, 270], [470 + (320 + m - 470) * z, 270]], "#c1121f"); [[170 + (320 - m - 170) * z, 1], [470 + (320 + m - 470) * z, -1]].forEach(([X, s]) => { x.save(); x.translate(X, 270); x.scale(s, 1); x.beginPath(); x.moveTo(-34, -6); x.lineTo(2, -9); x.lineTo(16, -2); x.lineTo(16, 2); x.lineTo(2, 9); x.lineTo(-34, 6); x.closePath(); x.fillStyle = "#aab4c2"; x.fill(); x.strokeStyle = "#5b6574"; x.lineWidth = 1.4; x.stroke(); x.restore(); }); }
+    // electronii care trec (de la − la +)
+    if (on) { const T = [[196, 84], [96, 84], [96, 270], [560, 270], [560, 84], [352, 84]], L = T.slice(1).map((p, i) => Math.hypot(p[0] - T[i][0], p[1] - T[i][1])), S0 = L.reduce((a, b) => a + b, 0); for (let i = 0; i < 26; i++) { let s = (i / 26 * S0 + t * 60 * on) % S0, j = 0; while (s > L[j]) s -= L[j++]; const q = s / L[j]; disc(x, T[j][0] + (T[j + 1][0] - T[j][0]) * q, T[j][1] + (T[j + 1][1] - T[j][1]) * q, 4.2, "#fff"); disc(x, T[j][0] + (T[j + 1][0] - T[j][0]) * q, T[j][1] + (T[j + 1][1] - T[j][1]) * q, 3.2, "#1d5fd0"); } }
+    const msg = !pus ? "Ce crezi: se aprinde LED-ul?" : o[2] === 1 ? "Se aprinde! Sarcinile trec prin corp." : o[2] ? "Se aprinde mai slab: apa sărată conduce mai puțin decât metalul." : "Nu se aprinde: sarcinile nu pot trece."; cutieR(x, 40, 360, 560, 32, 10, "rgba(8,20,48,.86)"); scris6(x, msg, 320, 382, !pus ? "#fff" : o[2] ? "#7ef0b0" : "#ffb066", "center", 16);
+    r.c.textContent = TR(o[1]); r.s.textContent = TR(!pus ? "stins" : o[2] === 1 ? "aprins" : o[2] ? "aprins slab" : "stins"); r.t.textContent = !pus ? "?" : TR(o[2] ? "conductor" : "izolator"); ["c", "s", "t"].forEach((k) => { r[k].style.fontSize = ".85em"; });
+  });
+};
+
+/* ---------- 5.3 Două electrometre unite printr-un conductor sau printr-un izolator ---------- */
+S.electrometre6 = (el) => {
+  const box = cutie(el, "Simulare: unește electrometrele");
+  indemn(box, "Electrizează electrometrul din stânga, apoi unește bilele cu diferite corpuri. Când se împarte sarcina?");
+  const P = panza(box, 640, 372, "Două electrometre pe o masă; bilele lor se pot uni cu o sârmă, cu o riglă de plastic sau cu alte corpuri");
+  const r = afisaj(box, [["a", "Electrometrul 1"], ["b", "Electrometrul 2"], ["s", "Sarcina totală"]]);
+  const O = [["sârma de cupru", 5], ["rigla de plastic", 0], ["bățul uscat", 0], ["ața umedă", .7], ["bagheta de sticlă", 0]], C = [["#ffd2ac", "#c8733a", "#7a3a18", 5], ["rgba(235,245,255,.95)", "rgba(150,185,225,.85)", "rgba(90,125,170,.9)", 13], ["#c9a27a", "#8a6440", "#4c3320", 11], ["#f6efe0", "#cbbd9d", "#8c7c5a", 3.5], ["rgba(255,255,255,.95)", "rgba(190,220,225,.75)", "rgba(120,150,155,.9)", 9]];
+  const ctl = controale(box, `<button class="btn primary" data-k="e">Electrizează-l pe primul</button><label>Unești cu <select data-k="o">${O.map((o, i) => `<option value="${i}">${o[0]}</option>`).join("")}</select></label><button class="btn primary" data-k="u">Unește bilele</button><button class="btn alt" data-k="d">Descarcă-le pe ambele</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let q = [.08, 0], v = [.08, 0], un = false, z = 0;
+  const pune = (b) => { un = b; g("u").textContent = TR(b ? "Ia legătura" : "Unește bilele"); }; g("u").onclick = () => pune(!un); g("o").onchange = () => pune(false); g("e").onclick = () => { pune(false); q[0] = .08; }; g("d").onclick = () => { pune(false); q = [0, 0]; };
+  const A = [152, 488], k = 640 / 1224, YB = 39 + 32, YP = 194 + 32, sc = (s) => (s < .0005 ? "0" : "−" + fx(s, 3)) + " μC";
+  return bucla(P.c, (dt) => {
+    const x = P.x, o = +g("o").value; dt = Math.min(dt, .05); z += ((un ? 1 : 0) - z) * (1 - Math.exp(-dt * 7)); if (un && z > .96 && O[o][1]) { const m = (q[0] + q[1]) / 2, f = 1 - Math.exp(-dt * O[o][1]); q = q.map((s) => s + (m - s) * f); } v = v.map((s, i) => s + (q[i] - s) * (1 - Math.exp(-dt * 6)));
+    x.fillStyle = "#3b3d3b"; x.fillRect(0, 0, 640, 372); const im = foto("electrometre6"); if (im) { x.drawImage(im, 0, 0, 1280, 40, 0, 0, 640, 34); x.drawImage(im, 0, 32, 640, 335); } else noapte6(x, 640, 372);
+    A.forEach((c, i) => { for (let a = 0; a <= 60; a += 10) { const u = (a - 90) * Math.PI / 180, e = a % 20 ? 78 : 74; linie(x, c + e * Math.cos(u), YP + e * Math.sin(u), c + 83 * Math.cos(u), YP + 83 * Math.sin(u), "#1b2438", a % 20 ? 1.6 : 2.6); }
+      const u = (58 * (1 - Math.exp(-v[i] / .05)) / (1 - Math.exp(-1.6)) * .95 - 90) * Math.PI / 180; linie(x, c - 66 * Math.cos(u), YP - 66 * Math.sin(u), c + 72 * Math.cos(u), YP + 72 * Math.sin(u), "#c1121f", 3.6); disc(x, c, YP, 5.5, "#8a6a2a");
+      const n = Math.round(v[i] * 100); for (let j = 0; j < n; j++) { const w = -Math.PI / 2 + j * PI2 / Math.max(n, 1); semnC(x, c + (n > 1 ? 27 : 0) * Math.cos(w), YB + (n > 1 ? 27 : 27) * Math.sin(w) * (n > 1 ? 1 : 0) - (n > 1 ? 0 : 27), 0, 6); } });
+    if (z > .01) { const Y = YB - 17 - (1 - z) * 90, G = x.createLinearGradient(0, Y - C[o][3] / 2, 0, Y + C[o][3] / 2); G.addColorStop(0, C[o][0]); G.addColorStop(.5, C[o][1]); G.addColorStop(1, C[o][2]); x.fillStyle = "rgba(0,0,0,.3)"; x.fillRect(A[0] - 16, Y + 3, A[1] - A[0] + 32, C[o][3]); cutieR(x, A[0] - 18, Y - C[o][3] / 2, A[1] - A[0] + 36, C[o][3], Math.min(3, C[o][3] / 2), G);
+      if (o === 1) for (let a = A[0] - 10; a < A[1] + 12; a += 7) linie(x, a, Y - 6, a, Y - ((a - A[0] + 10) % 35 ? 3 : 0), "rgba(30,50,90,.65)", 1); cutieR(x, 306, Y - 26, 28, 24, 6, "#7a1d1d", "#d79a9a"); }
+    const d = Math.abs(q[0] - q[1]) < .002, msg = q[0] + q[1] < .001 ? "Ambele sunt neutre: acele stau vertical." : un && z > .9 ? (O[o][1] ? (d ? "Sarcina s-a împărțit egal între cele două." : "Sarcinile trec prin conductor…") : "Izolator: sarcinile nu trec, acele nu se mișcă.") : d ? "Fiecare are jumătate din sarcina de la început." : "Primul este electrizat, al doilea este neutru."; cutieR(x, 50, 332, 540, 32, 10, "rgba(8,20,48,.86)"); scris6(x, msg, 320, 354, "#ffd166", "center", 16);
+    r.a.textContent = sc(q[0]); r.b.textContent = sc(q[1]); r.s.textContent = sc(q[0] + q[1]);
+  });
+};
+
+/* ---------- 5.4 Pendulul electrostatic: atracție, contact, respingere ---------- */
+S.pendul6 = (el) => {
+  const box = cutie(el, "Simulare: pendulul electrostatic");
+  indemn(box, "Apropie încet rigla electrizată de biluța neutră. Urmărește ce se întâmplă înainte și după atingere. Apoi descarcă biluța cu mâna și încearcă din nou.");
+  const P = panza(box, 640, 400, "O biluță de staniol atârnată de un fir și o riglă de plastic care se apropie de ea din dreapta");
+  const r = afisaj(box, [["r", "Sarcina riglei"], ["b", "Sarcina biluței"], ["i", "Interacțiunea"]]);
+  const ctl = controale(box, `${rng("d", "Distanța riglei, cm", 2, 20, 1, 18)}<button class="btn primary" data-k="f">Freacă rigla cu lână</button><button class="btn alt" data-k="m">Atinge biluța cu mâna</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  const HX = 310, HY = 64, L = 248; let u = 0, w = 0, qr = .05, qb = 0, D = 18, fl = 0, mana = 0;
+  g("f").onclick = () => { qr = .05; }; g("m").onclick = () => { qb = 0; mana = 1; };
+  return bucla(P.c, (dt) => {
+    const x = P.x, d = +g("d").value; dt = Math.min(dt, .03); D += Math.max(-14 * dt, Math.min(14 * dt, d - D)); fl = Math.max(0, fl - dt * 2); mana = Math.max(0, mana - dt * 1.2); ctl.querySelector('[data-v="d"]').textContent = d;
+    const tip = HX + 27 + D * 11.5, pas = 4; let F = 0;
+    for (let i = 0; i < pas; i++) { const bx = HX + L * Math.sin(u), gap = Math.max(2, tip - bx - 26), Q = qr / .05; if (qb < .001) F = Q * Q * 330 / ((gap + 12) ** 2); else F = -Q * (qb / .02) * 1500 / ((gap + 26) ** 2); w += (34 * (Math.min(1.2, Math.max(-1.1, F)) * Math.cos(u) - Math.sin(u)) - 1.9 * w) * dt / pas; u += w * dt / pas; const lim = Math.asin(Math.max(-.95, Math.min(.95, (tip - 26 - HX) / L))); if (u > lim) { u = lim; w = Math.min(0, w); if (qb < .001 && qr > .02) { qb = .02; qr = Math.max(.03, qr - .02); fl = 1; } } }
+    const im = foto("pendul6"); if (im) x.drawImage(im, 0, 0, 640, 400); else noapte6(x, 640, 400);
+    const bx = HX + L * Math.sin(u), by = HY + L * Math.cos(u), ry = HY + L; linie(x, HX, HY, bx, by - 22, "rgba(236,232,224,.95)", 1.7); const B = foto("bila6"); if (B) x.drawImage(B, bx - 28, by - 28, 56, 56); else disc(x, bx, by, 26, "#c9d1da");
+    if (qb > .001) [0, 1].forEach((i) => semnC(x, bx - 9 + 18 * i, by, 0, 7.5)); else if (F > .06) { semnC(x, bx + 13, by, 1, 6.5); semnC(x, bx - 13, by, 0, 6.5); }
+    // rigla
+    const G = x.createLinearGradient(0, ry - 15, 0, ry + 15); G.addColorStop(0, "rgba(225,240,255,.92)"); G.addColorStop(.5, "rgba(130,175,230,.62)"); G.addColorStop(1, "rgba(60,95,150,.88)"); cutieR(x, tip, ry - 15, 420, 30, 4, G, "rgba(230,242,255,.9)"); for (let a = 0; a < 380; a += 6) linie(x, tip + 8 + a, ry - 14, tip + 8 + a, ry - (a % 30 ? 9 : 4), "rgba(16,30,64,.75)", 1); const n = Math.round(qr * 100); for (let i = 0; i < n; i++) semnC(x, tip + 14 + 24 * i, ry + 4, 0, 7);
+    if (fl) { x.strokeStyle = `rgba(255,240,150,${fl})`; x.lineWidth = 3; for (let i = 0; i < 6; i++) { const a = i * PI2 / 6; x.beginPath(); x.moveTo(tip + 10 * Math.cos(a), ry + 10 * Math.sin(a)); x.lineTo(tip + 24 * Math.cos(a), ry + 24 * Math.sin(a)); x.stroke(); } }
+    if (Math.abs(F) > .05) { const s = F > 0 ? 1 : -1, l = 20 + 40 * Math.min(1, Math.abs(F)); sageataF(x, bx + (s > 0 ? 12 : -12), by - 46, bx + s * (12 + l), by - 46, s > 0 ? "#7ef0b0" : "#ff9f43", 5); }
+    const st = qb > .001 ? (F < -.05 ? 2 : 3) : F > .06 ? 1 : 0, msg = mana > .3 ? "Biluța s-a descărcat prin corpul tău." : ["Rigla este departe. Apropie-o de biluță.", "Biluța neutră este atrasă de riglă.", "S-au atins: au același semn și se resping!", "Biluța a rămas electrizată negativ."][st]; cutieR(x, 60, 360, 520, 32, 10, "rgba(8,20,48,.84)"); scris6(x, msg, 320, 382, ["#fff", "#7ef0b0", "#ffb066", "#ffd166"][mana > .3 ? 0 : st], "center", 16);
+    r.r.textContent = "−" + fx(qr, 2) + " μC"; r.b.textContent = (qb > .001 ? "−" + fx(qb, 2) : "0") + " μC"; r.i.textContent = TR(["foarte slabă", "atracție", "respingere", "foarte slabă"][st]); r.i.style.fontSize = ".85em";
+  });
+};
+
+/* ---------- 5.4 Electroscopul: influență, contact, descărcare ---------- */
+S.electroscop6 = (el) => {
+  const box = cutie(el, "Simulare: electroscopul fără atingere");
+  indemn(box, "Apropie bagheta de bilă fără s-o atingi și urmărește foițele. Ce se întâmplă când o îndepărtezi? Apoi atinge bila cu bagheta și compară.");
+  const P = panza(box, 640, 400, "Un electroscop cu două foițe și o baghetă electrizată care se apropie de bila lui");
+  const r = afisaj(box, [["b", "Sarcina bilei"], ["f", "Sarcina foițelor"], ["t", "Sarcina totală"]]);
+  const ctl = controale(box, `<label>Bagheta <select data-k="s"><option value="1">sticlă, sarcină +</option><option value="-1">plastic, sarcină −</option></select></label>${rng("d", "Distanța până la bilă, cm", 1, 20, 1, 20)}<button class="btn primary" data-k="a">Atinge bila cu bagheta</button><button class="btn alt" data-k="m">Atinge bila cu mâna</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  let atins = false, Q = 0, D = 20, th = 0, at = 0, mn = 0, sg = 1; const dep = () => { g("d").value = 20; };
+  g("a").onclick = () => { at = 1.5; }; g("m").onclick = () => { mn = 1.4; }; g("s").onchange = () => { sg = +g("s").value; D = 20; dep(); };
+  const sc = (s) => (Math.abs(s) < .005 ? "0" : (s > 0 ? "+" : "−") + fx(Math.abs(s), 2)) + " μC";
+  return bucla(P.c, (dt) => {
+    const x = P.x, d = +g("d").value; dt = Math.min(dt, .05); ctl.querySelector('[data-v="d"]').textContent = d; const tinta = at > .5 ? 0 : d; if (at > 0) { at -= dt; if (D < .4) Q = sg * .04; if (at <= .5) dep(); }
+    D += (tinta - D) * (1 - Math.exp(-dt * (at > .5 ? 9 : 4))); if (at > 0 && D < .4) atins = true; else if (D > 5) atins = false; const inf = atins ? 0 : sg * .045 / (1 + (D / 4) ** 1.7) * Math.max(0, 1 - (D / 19) ** 2); if (mn > 0) { mn -= dt; if (mn > .3 && mn < .9) Q = -2 * inf; }
+    const F = Q / 2 + inf, Bq = Q / 2 - inf; th += (Math.min(40, Math.abs(F) / .04 * 40) - th) * (1 - Math.exp(-dt * 8));
+    const im = foto("electroscop6"); if (im) x.drawImage(im, 0, 0, 640, 400); else noapte6(x, 640, 400);
+    [-1, 1].forEach((s) => { x.save(); x.translate(319.5 + s * 1.5, 268); x.rotate(-s * (th + 2) * Math.PI / 180); const G = x.createLinearGradient(-8, 0, 8, 80); G.addColorStop(0, "#f7e3a0"); G.addColorStop(.4, "#c99a3a"); G.addColorStop(.7, "#f0d27c"); G.addColorStop(1, "#a87724"); x.fillStyle = G; x.beginPath(); x.moveTo(-7, 0); x.lineTo(7, 0); x.lineTo(8, 78); x.lineTo(-8, 80); x.closePath(); x.fill(); const n = Math.min(3, Math.round(Math.abs(F) * 100 * .75)); for (let i = 0; i < n; i++) semnC(x, 0, 22 + i * 21, F > 0, 6.5); x.restore(); }); cutieR(x, 312, 262, 15, 9, 2, "#8a8073");
+    const n = Math.min(5, Math.round(Math.abs(Bq) * 100)); for (let i = 0; i < n; i++) { const a = -Math.PI / 4 + (i - (n - 1) / 2) * .62; semnC(x, 320 + 21 * Math.cos(a), 52 + 21 * Math.sin(a), Bq > 0, 6.5); }
+    // bagheta, venind din dreapta sus
+    const c = Math.cos(-.42), s = Math.sin(-.42), R = 29 + D * 11, X = 320 + R * c, Y = 52 + R * s; x.save(); x.translate(X, Y); x.rotate(-.42); const G = x.createLinearGradient(0, -10, 0, 10); (sg > 0 ? ["rgba(255,255,255,.9)", "rgba(190,225,230,.45)", "rgba(110,150,158,.85)"] : ["#8fb0dc", "#3f679f", "#1c3560"]).forEach((q, i) => G.addColorStop(i / 2, q)); cutieR(x, 0, -9, 460, 18, 9, G, "rgba(230,240,250,.75)"); x.restore(); for (let i = 0; i < 6; i++) { const q = 16 + i * 25; semnC(x, X + q * c, Y + q * s, sg > 0, 7); }
+    if (mn > .2) { x.save(); x.translate(292, 46); x.rotate(.12); G.addColorStop; const H = x.createLinearGradient(0, -11, 0, 13); H.addColorStop(0, "#f3c7a6"); H.addColorStop(1, "#b97a55"); x.fillStyle = H; x.beginPath(); x.moveTo(-190, -26); x.lineTo(-86, -17); x.lineTo(-8, -9); x.quadraticCurveTo(4, 0, -8, 9); x.lineTo(-84, 13); x.lineTo(-190, 30); x.closePath(); x.fill(); x.fillStyle = "rgba(255,235,225,.8)"; x.beginPath(); x.ellipse(-7, -3, 7, 4, .1, 0, PI2); x.fill(); x.restore(); }
+    const ap = Math.abs(inf) > .006, msg = mn > .2 ? "Sarcina trece prin corpul tău." : at > 0 ? "Contact: electroscopul primește sarcina baghetei." : Math.abs(Q) > .002 ? (ap ? "Electroscop electrizat, iar bagheta este aproape." : Q > 0 ? "A rămas electrizat pozitiv, chiar și fără baghetă." : "A rămas electrizat negativ, chiar și fără baghetă.") : ap ? "Influență: bila și foițele au semne opuse, totalul este 0." : "Electroscopul este neutru: foițele atârnă."; cutieR(x, 40, 362, 560, 32, 10, "rgba(8,20,48,.86)"); scris6(x, msg, 320, 384, "#ffd166", "center", 16);
+    r.b.textContent = sc(Bq); r.f.textContent = sc(F); r.t.textContent = sc(Q);
   });
 };
 

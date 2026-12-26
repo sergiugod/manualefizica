@@ -1223,4 +1223,1216 @@ T["5-2"] = {
   }
  ]
 };
+T["5-3"] = {
+ "intro": "A phone cable has copper inside and plastic outside. An electrician holds pliers by their rubber handles. Today you find out why some materials let charges pass and others stop them.",
+ "invata": [
+  {
+   "t": "mister",
+   "id": "5-3",
+   "q": "You rub a plastic pen with wool: it becomes charged. You rub a metal spoon held in your hand in the same way: it does not attract a single bit of paper. Why?",
+   "opt": [
+    "The spoon is too heavy",
+    "The charge escapes through the spoon and your hand",
+    "Metal has no electrons"
+   ],
+   "c": 1
+  },
+  {
+   "t": "fig",
+   "id": "foto-unelte53",
+   "foto": "img/t53-unelte.webp",
+   "alt": "On a wooden table: pliers and screwdrivers with red and yellow handles, a coil of copper wire, insulating tape and rubber gloves",
+   "cap": "An electrician's tools (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 46.5,
+     "y": 48.9,
+     "t": "The metal tip",
+     "d": "Metal lets electric charges pass. Never touch this part!",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 58.8,
+     "y": 74.1,
+     "t": "The handle",
+     "d": "It is covered in thick plastic, which charges cannot pass through. It protects you.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 67.0,
+     "y": 39.7,
+     "t": "The copper wire",
+     "d": "Almost all the wires in your home are made of copper.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 83.9,
+     "y": 64.8,
+     "t": "The insulating tape",
+     "d": "It covers the ends of wires so that nobody touches them.",
+     "k": [
+      "p3"
+     ]
+    },
+    {
+     "x": 86.3,
+     "y": 30.4,
+     "t": "The rubber gloves",
+     "d": "They are made specially for electricians. Kitchen gloves do not protect you!",
+     "k": [
+      "p4"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "Conductors and insulators",
+   "h": "<p>Substances that contain <b>free electric charges</b> are called <b>conductors</b>. Charges move through them easily.</p><p>Substances that contain <b>no</b> free electric charges are called <b>insulators</b> or <b>dielectrics</b>. On them the charge stays where it appeared.</p>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-corpuri53",
+   "foto": "img/t53-corpuri.webp",
+   "alt": "On the left: copper wire, a nail, a spoon, aluminium foil, a glass of salt water; on the right: an eraser, a glass rod, a dry stick, a plastic ruler, a porcelain cup",
+   "cap": "Conductors on the left, insulators on the right (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 15.3,
+     "y": 52.2,
+     "t": "The metals",
+     "d": "Copper, iron, steel, aluminium: in metals the outer electrons of the atoms wander freely.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 35.3,
+     "y": 50.0,
+     "t": "Salt water",
+     "d": "Dissolved salt splits into charged particles that move through the water. So never touch appliances with wet hands!",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 73.3,
+     "y": 50.9,
+     "t": "Dry wood",
+     "d": "It is an insulator only while dry. Wet wood lets charges pass.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 89.3,
+     "y": 49.6,
+     "t": "Porcelain",
+     "d": "The discs on high-voltage pylons are made of porcelain and glass.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "h": "<b>Conductors and insulators around you</b> <table class=\"tab\"><tr><th>Conductors</th><th>Insulators</th></tr><tr><td>all metals</td><td>rubber, plastics</td></tr><tr><td>solutions of salts in water</td><td>glass, porcelain</td></tr><tr><td>damp soil</td><td>dry wood, dry paper</td></tr><tr><td>the bodies of people and animals</td><td>amber, dry air</td></tr></table>"
+  },
+  {
+   "t": "sim",
+   "nume": "bec6"
+  },
+  {
+   "t": "p",
+   "h": "<b>How do we see charge?</b> It has no colour and makes no noise. Physicists use a simple device based on something you already know: charges of the same sign repel."
+  },
+  {
+   "t": "fig",
+   "id": "foto-electroscop53",
+   "foto": "img/t53-electroscop.webp",
+   "alt": "A glass flask with a rubber stopper; through it passes a metal rod with a ball on top and two golden leaves spread apart at the bottom",
+   "cap": "The leaf electroscope (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 50.0,
+     "y": 14.3,
+     "t": "The ball",
+     "d": "We touch it with a charged body.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 30.7,
+     "t": "The stopper",
+     "d": "It is made of rubber, an insulator. It does not let the charge escape to the glass.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 47.0,
+     "t": "The rod",
+     "d": "It is made of metal: it carries the charge from the ball to the leaves.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 46.5,
+     "y": 70.1,
+     "t": "The leaves",
+     "d": "They receive charges of the same sign and repel. The further apart they are, the larger the charge.",
+     "k": [
+      "p3"
+     ]
+    },
+    {
+     "x": 58.8,
+     "y": 84.7,
+     "t": "The glass flask",
+     "d": "It protects the thin leaves from draughts.",
+     "k": [
+      "p4"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "The electroscope and the electrometer",
+   "h": "<p>The <b>electroscope</b> is a device that shows whether a body is charged. The name comes from Greek: “skopos” means “to examine”.</p><p>The <b>electrometer</b> has a pointer and a graduated dial. It also shows <b>how large</b> the charge is.</p>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-electrometre53",
+   "foto": "img/t53-electrometre.webp",
+   "alt": "Two round devices with a glass front, a vertical rod and a metal ball on top; the pointer of the left one is tilted",
+   "cap": "Two identical electrometers (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 26.0,
+     "y": 17.7,
+     "t": "The ball",
+     "d": "The charge arrives here.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 31.2,
+     "y": 48.3,
+     "t": "The pointer",
+     "d": "It is charged like the rod, so it is repelled by it and tilts.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 74.0,
+     "y": 29.6,
+     "t": "The insulating ring",
+     "d": "It separates the rod from the metal case.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 73.8,
+     "y": 66.1,
+     "t": "The vertical pointer",
+     "d": "The electrometer on the right is neutral.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "sim",
+   "nume": "electrometre6"
+  },
+  {
+   "t": "def",
+   "titlu": "What the electrometers showed",
+   "h": "<p>Joined by a <b>conductor</b>, the two identical electrometers share the charge <b>equally</b>.</p><p>Joined by an <b>insulator</b>, nothing changes.</p>"
+  },
+  {
+   "t": "stop",
+   "q": "You join a charged electrometer to a neutral one with a plastic ruler. What happens?",
+   "opt": [
+    "the charge is halved",
+    "all the charge passes to the other",
+    "the pointers do not move"
+   ],
+   "c": 2,
+   "ex": "Plastic is an insulator: charges cannot pass through it.",
+   "indiciu": "Is plastic a conductor or an insulator?"
+  },
+  {
+   "t": "sig",
+   "titlu": "beware of electric shock",
+   "h": "<ol><li>Your body is a <b>conductor</b>: current from the socket can pass through it and injure or kill you.</li><li>Put nothing into a socket except the plug of an appliance.</li><li>Do not touch the metal parts of sockets and do not use appliances with broken or worn wires.</li><li>Do not touch appliances with wet hands and do not use them in the bathroom near water.</li><li>Keep away from places with the “Danger of electric shock” sign.</li><li>If someone is being electrocuted, <b>do not touch them</b>! Call an adult to switch off the current and phone 112.</li></ol>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "the bird on the wire",
+   "h": "<p>A sparrow sits calmly on a single wire. It touches neither another wire nor the ground, so the charges have no reason to pass through it. A large bird that touches the wire and the pylon at the same time is electrocuted. That is why pylons are fitted with guards for storks.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "the best conductor",
+   "h": "<p>Among metals silver conducts best, followed by copper and gold. Wires are made of copper because it is much cheaper. Gold does not rust, so it covers the contacts in your phone.</p>"
+  },
+  {
+   "t": "p",
+   "h": "<b>From everyday life: why things are made this way</b> <table class=\"tab\"><tr><th>The object</th><th>Where the conductor is and where the insulator is</th></tr><tr><td>a charging cable</td><td>copper inside, plastic outside</td></tr><tr><td>a plug</td><td>metal pins, plastic body; hold it by the body, do not pull the cord</td></tr><tr><td>a high-voltage pylon</td><td>the wires hang from glass or porcelain discs so that the charge does not reach the pylon</td></tr><tr><td>a petrol tanker</td><td>a metal cable takes the charge to the ground so that no sparks fly</td></tr><tr><td>an electrician's helmet and boots</td><td>plastic and thick rubber</td></tr></table>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-borcan53",
+   "foto": "img/t53-borcan.webp",
+   "alt": "A jar with a lid through which passes a copper wire with a foil ball on top and two foil strips at the bottom; next to it, a comb",
+   "cap": "A homemade electroscope (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 49.9,
+     "y": 14.8,
+     "t": "The foil ball",
+     "d": "Press the foil tightly around the end of the wire.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 44.6,
+     "y": 30.7,
+     "t": "The plastic lid",
+     "d": "It must be plastic. Through a metal lid the charge would escape.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 49.3,
+     "y": 46.3,
+     "t": "The wire",
+     "d": "Strip the plastic off both ends.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 50.2,
+     "y": 66.1,
+     "t": "The strips",
+     "d": "The thinner and lighter they are, the further apart they move.",
+     "k": [
+      "p3"
+     ]
+    },
+    {
+     "x": 69.6,
+     "y": 83.3,
+     "t": "The comb",
+     "d": "Rub it on dry hair and touch the ball.",
+     "k": [
+      "p4"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "acasa",
+   "titlu": "build an electroscope",
+   "h": "<p class='nev'><b>You need:</b> a clear 0.7 L jar with a plastic lid, 10–15 cm of copper wire, aluminium foil, a plastic comb. Work with an adult.</p><ol><li>The adult makes a small hole in the lid and passes the wire through it.</li><li>Bend the lower end into a hook and hang two thin strips of foil on it.</li><li>Put a foil ball on top and close the jar.</li><li>Charge the comb and touch the ball.</li></ol><p>What do the strips do? Then touch the ball with your finger. What has changed and why? Never connect the electroscope to a socket!</p>"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Solved problem: the electrometers",
+   "enunt": "An electrometer has a charge of −0.06&nbsp;μC. We join it with a copper wire to an identical neutral one. What charge does each have? What if we use a plastic ruler?",
+   "seDa": [
+    "<i>q</i><sub>1</sub> = −0.06&nbsp;μC",
+    "<i>q</i><sub>2</sub> = 0"
+   ],
+   "si": [
+    "−0.000&nbsp;000&nbsp;06&nbsp;C"
+   ],
+   "pasi": [
+    "<i>q</i> = <span class=\"fr\"><i>−0.06 + 0</i><i>2</i></span> = −0.03&nbsp;μC",
+    "Copper is a conductor, so the charge is shared equally.",
+    "Plastic is an insulator: the first keeps −0.06&nbsp;μC and the second stays neutral."
+   ],
+   "r": "−0.03&nbsp;μC each; with the ruler nothing changes"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Solved problem: sharing three times",
+   "enunt": "A metal ball with a charge of 0.08&nbsp;μC touches three identical neutral balls one after another. What charge does it have left?",
+   "seDa": [
+    "<i>q</i> = 0.08&nbsp;μC",
+    "3 touches, one after another"
+   ],
+   "si": [
+    "0.000&nbsp;000&nbsp;08&nbsp;C"
+   ],
+   "pasi": [
+    "At each touch the charge is divided by 2.",
+    "After the first: 0.08 : 2 = 0.04&nbsp;μC",
+    "After the second: 0.04 : 2 = 0.02&nbsp;μC",
+    "After the third: 0.02 : 2 = 0.01&nbsp;μC"
+   ],
+   "r": "0.01&nbsp;μC"
+  },
+  {
+   "t": "dezl",
+   "id": "5-3",
+   "opt": [
+    "The spoon is too heavy",
+    "The charge escapes through the spoon and your hand",
+    "Metal has no electrons"
+   ],
+   "c": 1,
+   "h": "The spoon becomes charged by rubbing too! But metal is a <b>conductor</b>, and so is your body. The charge passes at once through the spoon and your hand into the ground. If you hold the spoon by a plastic handle, the charge stays on it and the bits of paper jump."
+  },
+  {
+   "t": "ret",
+   "titlu": "Remember",
+   "h": "<p><b>Conductors</b> have free charges: metals, salt water, soil, the human body.</p><p><b>Insulators</b> have none: plastic, rubber, glass, dry wood.</p><p>The <b>electroscope</b> shows whether a body is charged, and the <b>electrometer</b> also shows how much.</p>"
+  },
+  {
+   "t": "marimi",
+   "lista": [
+    "q"
+   ]
+  },
+  {
+   "t": "concepte",
+   "lista": [
+    "conductors",
+    "insulators",
+    "electroscope",
+    "electrometer"
+   ]
+  },
+  {
+   "t": "insg",
+   "id": "5-3",
+   "nume": "Careful electrician"
+  }
+ ],
+ "intrebari": [
+  {
+   "id": "q1",
+   "tip": "mult",
+   "text": "Which of these are conductors?",
+   "opt": [
+    "a steel spoon",
+    "a plastic ruler",
+    "your body",
+    "salt water"
+   ],
+   "c": [
+    0,
+    2,
+    3
+   ],
+   "ex": "Plastic has no free charges."
+  },
+  {
+   "id": "q2",
+   "tip": "comp",
+   "text": "Substances that contain no free electric charges are called ___ .",
+   "ex": "They are also called dielectrics.",
+   "c": [
+    "insulators",
+    "dielectrics"
+   ]
+  },
+  {
+   "id": "q3",
+   "tip": "unic",
+   "text": "Why do the leaves of the electroscope move apart?",
+   "opt": [
+    "the air pushes them",
+    "they receive charges of the same sign",
+    "they heat up"
+   ],
+   "c": 1,
+   "ex": "Charges of the same sign repel."
+  },
+  {
+   "id": "q4",
+   "tip": "af",
+   "text": "Wet wood is as good an insulator as dry wood.",
+   "c": false,
+   "ex": "False. The water in the wood lets charges pass."
+  },
+  {
+   "id": "q5",
+   "tip": "pot",
+   "text": "Match the part of the electroscope with its material.",
+   "st": [
+    "the rod",
+    "the stopper",
+    "the flask"
+   ],
+   "dr": [
+    "glass, you can see through it",
+    "metal, it conducts the charge",
+    "rubber, it insulates"
+   ],
+   "c": [
+    1,
+    2,
+    0
+   ],
+   "ex": "If the stopper were made of metal, the charge would escape."
+  },
+  {
+   "id": "q6",
+   "tip": "unic",
+   "text": "How do you quickly make a charged metal ball neutral?",
+   "opt": [
+    "you touch it with your hand",
+    "you touch it with a plastic cup",
+    "you blow on it"
+   ],
+   "c": 0,
+   "ex": "Your body is a conductor and takes the charge to the ground."
+  },
+  {
+   "id": "q7",
+   "tip": "unic",
+   "text": "What does the electrometer show that the electroscope does not?",
+   "opt": [
+    "the colour of the charge",
+    "how large the charge is",
+    "the temperature"
+   ],
+   "c": 1,
+   "ex": "It has a pointer and a graduated dial."
+  },
+  {
+   "id": "q8",
+   "tip": "unic",
+   "text": "Someone is being electrocuted. What do you do first?",
+   "opt": [
+    "you pull them by the hand",
+    "you call an adult to switch off the current",
+    "you give them water"
+   ],
+   "c": 1,
+   "ex": "If you touch them, the current passes through you too. Then phone 112."
+  },
+  {
+   "id": "q9",
+   "tip": "af",
+   "text": "In metals there are electrons that move freely.",
+   "c": true,
+   "ex": "True. That is why metals are conductors."
+  },
+  {
+   "id": "q10",
+   "tip": "unic",
+   "text": "Why is a petrol tanker connected to the ground by a cable?",
+   "opt": [
+    "so that it does not roll away",
+    "so that the charge drains away and no sparks fly",
+    "so that the petrol heats up"
+   ],
+   "c": 1,
+   "ex": "The petrol rubs against the walls and becomes charged."
+  }
+ ],
+ "probleme": [
+  {
+   "id": "p1",
+   "nivel": 1,
+   "text": "An electrometer with a charge of 0.08&nbsp;μC is joined by a wire to an identical neutral one. What charge does each have?",
+   "cer": [
+    {
+     "l": "q",
+     "u": "μC",
+     "v": 0.04
+    }
+   ],
+   "indiciu": "The charge is shared equally.",
+   "rez": {
+    "seDa": [
+     "<i>q</i><sub>1</sub> = 0.08&nbsp;μC",
+     "<i>q</i><sub>2</sub> = 0"
+    ],
+    "si": [
+     "we work in μC"
+    ],
+    "pasi": [
+     "(0.08 + 0) : 2 = 0.04&nbsp;μC"
+    ],
+    "r": "0.04&nbsp;μC"
+   }
+  },
+  {
+   "id": "p2",
+   "nivel": 1,
+   "text": "You have sorted 10 objects in the classroom: 6 are insulators. What percentage of the objects are conductors?",
+   "cer": [
+    {
+     "l": "p",
+     "u": "%",
+     "v": 40
+    }
+   ],
+   "indiciu": "First find how many conductors there are.",
+   "rez": {
+    "seDa": [
+     "10 objects; 6 insulators"
+    ],
+    "si": [
+     "nothing to convert"
+    ],
+    "pasi": [
+     "10 − 6 = 4",
+     "4 : 10 · 100 = 40"
+    ],
+    "r": "40&nbsp;%"
+   }
+  },
+  {
+   "id": "p3",
+   "nivel": 2,
+   "text": "After being joined by a wire, two identical electrometers have 0.015&nbsp;μC each. At first the second was neutral. What charge did the first have?",
+   "cer": [
+    {
+     "l": "q₁",
+     "u": "μC",
+     "v": 0.03
+    }
+   ],
+   "indiciu": "The total charge does not change.",
+   "rez": {
+    "seDa": [
+     "<i>q</i> = 0.015&nbsp;μC",
+     "<i>q</i><sub>2</sub> = 0"
+    ],
+    "si": [
+     "we work in μC"
+    ],
+    "pasi": [
+     "2 · 0.015 = 0.03&nbsp;μC"
+    ],
+    "r": "0.03&nbsp;μC"
+   }
+  },
+  {
+   "id": "p4",
+   "nivel": 2,
+   "text": "A ball with a charge of 0.12&nbsp;μC touches two other identical neutral balls at the same time. What charge does each of the three balls have?",
+   "cer": [
+    {
+     "l": "q",
+     "u": "μC",
+     "v": 0.04
+    }
+   ],
+   "indiciu": "How many balls share the charge?",
+   "rez": {
+    "seDa": [
+     "<i>q</i> = 0.12&nbsp;μC",
+     "3 balls"
+    ],
+    "si": [
+     "we work in μC"
+    ],
+    "pasi": [
+     "0.12 : 3 = 0.04&nbsp;μC"
+    ],
+    "r": "0.04&nbsp;μC"
+   }
+  },
+  {
+   "id": "p5",
+   "nivel": 3,
+   "text": "A ball has 0.16&nbsp;μC. How many identical neutral balls must it touch, one after another, to be left with 0.01&nbsp;μC?",
+   "cer": [
+    {
+     "l": "N",
+     "u": "",
+     "v": 4
+    }
+   ],
+   "indiciu": "Keep dividing by 2 and count the steps.",
+   "rez": {
+    "seDa": [
+     "0.16&nbsp;μC → 0.01&nbsp;μC"
+    ],
+    "si": [
+     "we work in μC"
+    ],
+    "pasi": [
+     "0.16 → 0.08 → 0.04 → 0.02 → 0.01",
+     "4 divisions by 2"
+    ],
+    "r": "4"
+   }
+  }
+ ]
+};
+T["5-4"] = {
+ "intro": "So far you have charged bodies by rubbing. Today you learn two more methods: by a simple touch and even from a distance, without touching anything!",
+ "invata": [
+  {
+   "t": "mister",
+   "id": "5-4",
+   "q": "You bring a charged comb near a thin stream of water without touching it. What does the stream do?",
+   "opt": [
+    "It flows straight, as before",
+    "It bends towards the comb",
+    "It bends away from the comb"
+   ],
+   "c": 1
+  },
+  {
+   "t": "p",
+   "h": "<b>A museum trick.</b> The pages of an old manuscript stick together and may tear at the slightest touch. Restorers charge the manuscript: all the pages receive charges of the same sign, repel and separate easily."
+  },
+  {
+   "t": "fig",
+   "id": "foto-manuscris54",
+   "foto": "img/t54-manuscris.webp",
+   "alt": "Hands in white gloves hold a yellowed page of an old book lying on a cushion",
+   "cap": "An old manuscript handled with care (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 54.3,
+     "y": 43.7,
+     "t": "The page",
+     "d": "Charged like its neighbour, it separates by itself.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 67.7,
+     "y": 25.1,
+     "t": "The gloves",
+     "d": "They protect the paper from the grease on fingers.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 31.2,
+     "y": 58.2,
+     "t": "Pages stuck together",
+     "d": "Hundreds of years of damp have stuck them together. Force would tear them.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "Three ways of charging",
+   "h": "<p>A body can be charged by <b>rubbing</b>, by <b>contact</b> and by <b>induction</b>.</p><p>Each time only the <b>electrons</b> move.</p>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-pendul54",
+   "foto": "img/t54-pendul.webp",
+   "alt": "A foil ball hanging on a thread from a wooden stand; on the table, a plastic ruler and a woollen cloth",
+   "cap": "The electrostatic pendulum (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 50.7,
+     "y": 66.8,
+     "t": "The ball",
+     "d": "It is light and wrapped in foil, a conductor.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 50.7,
+     "y": 39.7,
+     "t": "The thread",
+     "d": "It is an insulator: the charge does not escape into the stand.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 30.9,
+     "y": 88.4,
+     "t": "The plastic ruler",
+     "d": "You charge it by rubbing it with wool.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 74.8,
+     "y": 85.3,
+     "t": "The wool",
+     "d": "It must be dry.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "exp",
+   "titlu": "Attract, touch, repel!",
+   "h": "<ol><li>Tie a thread with a small foil ball to a pencil and fix the pencil at the edge of the table.</li><li>Rub the plastic ruler with wool and slowly bring it near the ball.</li><li>Watch closely: the ball jumps to the ruler, touches it and immediately moves away.</li><li>Try to catch it with the ruler. Can you?</li></ol>"
+  },
+  {
+   "t": "sim",
+   "nume": "pendul6"
+  },
+  {
+   "t": "def",
+   "titlu": "Charging by contact",
+   "h": "<p><b>Charging by contact</b> is the charging of a body by touching it with another charged body, from which it gains or to which it gives electrons.</p><p>After contact both bodies have charges of the <b>same sign</b>, so they repel.</p>"
+  },
+  {
+   "t": "def",
+   "titlu": "Discharging",
+   "h": "<p>If you touch the ball of a charged electroscope with your hand, the leaves fall. The electroscope has <b>discharged</b>, that is, it has become neutral again: the charge has passed through your body, which is a conductor.</p>"
+  },
+  {
+   "t": "p",
+   "h": "<b>Without touching?</b> Bring a charged rod near the ball of a neutral electroscope, but do not touch it. The leaves move apart! Take the rod away and they fall back. Try it in the simulation and watch the signs."
+  },
+  {
+   "t": "sim",
+   "nume": "electroscop6"
+  },
+  {
+   "t": "def",
+   "titlu": "Charging by induction",
+   "h": "<p><b>Charging by induction</b> is the charging of a body from a distance when a charged body is brought near.</p><p>The free electrons in the metal are attracted or repelled and gather at one end. One end becomes negative and the other positive, while the <b>total charge stays the same</b>.</p>"
+  },
+  {
+   "t": "stop",
+   "q": "You bring a positive rod near the ball of a neutral electroscope without touching it. What charge appears on the leaves?",
+   "opt": [
+    "negative",
+    "positive",
+    "none"
+   ],
+   "c": 1,
+   "ex": "The rod attracts electrons to the ball. The leaves are left with too few electrons, so they become positive.",
+   "indiciu": "Which way do the electrons go?"
+  },
+  {
+   "t": "p",
+   "h": "<b>The three methods side by side</b> <table class=\"tab\"><tr><th>Method</th><th>What we do</th><th>What happens to the electrons</th></tr><tr><td>by rubbing</td><td>we rub two neutral bodies</td><td>pass from one to the other; the signs are opposite</td></tr><tr><td>by contact</td><td>we touch a neutral body with a charged one</td><td>are shared between them; the signs are the same</td></tr><tr><td>by induction</td><td>we bring a charged body near, without touching</td><td>move from one end of the body to the other</td></tr></table>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-jet54",
+   "foto": "img/t54-jet.webp",
+   "alt": "A thin stream from a tap bends towards a blue comb held close to it",
+   "cap": "The stream of water attracted by the comb (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 32.0,
+     "y": 43.7,
+     "t": "The stream",
+     "d": "It must be thin but not dripping.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 57.3,
+     "y": 43.7,
+     "t": "The comb",
+     "d": "It has been drawn through dry hair a few times. It has a negative charge.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 42.8,
+     "y": 79.4,
+     "t": "It bends here",
+     "d": "In the water the side facing the comb becomes positive and is attracted. The same happens with a positive comb!",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "stiai",
+   "titlu": "the dust that would not come off",
+   "h": "<p>Astronauts on the Moon came back to their craft black with dust. Sunlight charges the lunar dust, which sticks to the suits like bits of paper to a pen. Engineers are still looking for a way to remove it.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "the cat and the spark",
+   "h": "<p>When you stroke a cat in dry weather, its fur becomes charged. If you then touch its damp nose, the charge passes all at once and you both feel a sting. Dampen your hands a little and the sparks disappear.</p>"
+  },
+  {
+   "t": "sig",
+   "titlu": "unwanted sparks and fallen wires",
+   "h": "<p>Before touching the parts of an open computer, touch a large metal object to discharge yourself: a small spark can ruin an expensive part. If you see a fallen power line, do not go near it! The ground around it may be live too. Stay at least 10 metres away, keep others away and phone 112.</p>"
+  },
+  {
+   "t": "p",
+   "h": "<b>From everyday life: how we get rid of unwanted charge</b> <table class=\"tab\"><tr><th>Where</th><th>What we do and why</th></tr><tr><td>at the hairdresser's</td><td>a metal comb is used or the hair is dampened: the charge drains away and the hair stops flying</td></tr><tr><td>when repairing phones</td><td>the technician wears a wristband connected to the ground</td></tr><tr><td>when getting out of a car</td><td>you rub against the seat and become charged; keep a hand on the metal body as you get out and it will not sting</td></tr><tr><td>when washing clothes</td><td>softener keeps the fabric slightly moist, so the charge does not build up</td></tr></table>"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Solved problem: touching a neutral ball",
+   "enunt": "A ball with a charge of −6&nbsp;μC touches an identical neutral ball. What charge does each have after contact? How do they interact before and after?",
+   "seDa": [
+    "<i>q</i><sub>1</sub> = −6&nbsp;μC",
+    "<i>q</i><sub>2</sub> = 0"
+   ],
+   "si": [
+    "−0.000&nbsp;006&nbsp;C"
+   ],
+   "pasi": [
+    "Before: the charged ball attracts the neutral one.",
+    "<i>q</i> = <span class=\"fr\"><i>−6 + 0</i><i>2</i></span> = −3&nbsp;μC",
+    "After: both are negative, so they repel."
+   ],
+   "r": "−3&nbsp;μC each; first they attract, then they repel"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Solved problem: the electroscope under influence",
+   "enunt": "We bring a negative ruler near the ball of a neutral electroscope. A charge of −0.02&nbsp;μC appears on the leaves. What charge does the ball have? What is the total charge?",
+   "seDa": [
+    "neutral electroscope: <i>q</i> = 0",
+    "leaves: −0.02&nbsp;μC"
+   ],
+   "si": [
+    "−0.000&nbsp;000&nbsp;02&nbsp;C"
+   ],
+   "pasi": [
+    "The negative ruler repels electrons downwards, to the leaves.",
+    "The ruler has not touched the electroscope, so the total charge stays 0.",
+    "The ball: 0 − (−0.02) = +0.02&nbsp;μC"
+   ],
+   "r": "ball: +0.02&nbsp;μC; 0 in total"
+  },
+  {
+   "t": "acasa",
+   "titlu": "the obedient can",
+   "h": "<p class='nev'><b>You need:</b> an empty aluminium can, a balloon, a woollen jumper, a smooth table.</p><ol><li>Lay the can on its side on the table.</li><li>Rub the balloon on the jumper.</li><li>Bring the balloon near the can without touching it and slowly draw it back.</li></ol><p>The can rolls after the balloon! Which method of charging did you use for the can? Hold a race with a friend.</p>"
+  },
+  {
+   "t": "dezl",
+   "id": "5-4",
+   "opt": [
+    "It flows straight, as before",
+    "It bends towards the comb",
+    "It bends away from the comb"
+   ],
+   "c": 1,
+   "h": "The charged comb influences the water: the side of the stream facing the comb gets the opposite sign and is attracted. The stream <b>bends towards the comb</b>. This is charging <b>by induction</b>. If the comb touches the water, the charge drains away and the stream flows straight again."
+  },
+  {
+   "t": "ret",
+   "titlu": "Remember",
+   "h": "<p><b>By contact</b>: touching, the same sign.</p><p><b>By induction</b>: no touching, one end positive and one negative, the total charge does not change.</p><p>A charged body <b>discharges</b> when you connect it to the ground through a conductor.</p>"
+  },
+  {
+   "t": "marimi",
+   "lista": [
+    "q"
+   ]
+  },
+  {
+   "t": "concepte",
+   "lista": [
+    "Charging by contact",
+    "Charging by induction",
+    "discharged",
+    "total charge stays the same"
+   ]
+  },
+  {
+   "t": "insg",
+   "id": "5-4",
+   "nume": "Wizard of charges"
+  }
+ ],
+ "intrebari": [
+  {
+   "id": "q1",
+   "tip": "pot",
+   "text": "Match the method with the example.",
+   "st": [
+    "by rubbing",
+    "by contact",
+    "by induction"
+   ],
+   "dr": [
+    "the ball touches the charged ruler",
+    "the stream bends towards the comb",
+    "you pull a jumper over your head"
+   ],
+   "c": [
+    2,
+    0,
+    1
+   ],
+   "ex": "In induction the bodies do not touch."
+  },
+  {
+   "id": "q2",
+   "tip": "unic",
+   "text": "The neutral ball touches the negative ruler. What charge does it get?",
+   "opt": [
+    "positive",
+    "negative",
+    "none"
+   ],
+   "c": 1,
+   "ex": "By contact the sign is the same."
+  },
+  {
+   "id": "q3",
+   "tip": "unic",
+   "text": "Why does the ball move away from the ruler after touching it?",
+   "opt": [
+    "it was hit",
+    "they have charges of the same sign",
+    "it has become neutral"
+   ],
+   "c": 1,
+   "ex": "The same sign means repulsion."
+  },
+  {
+   "id": "q4",
+   "tip": "af",
+   "text": "In charging by induction the bodies must touch.",
+   "c": false,
+   "ex": "False. It is enough for them to be close to each other."
+  },
+  {
+   "id": "q5",
+   "tip": "comp",
+   "text": "In induction the ___ charge of the body does not change.",
+   "ex": "The electrons only move from one end to the other.",
+   "c": [
+    "total"
+   ]
+  },
+  {
+   "id": "q6",
+   "tip": "unic",
+   "text": "What happens when you touch the ball of a charged electroscope with your finger?",
+   "opt": [
+    "the leaves move further apart",
+    "the leaves fall",
+    "the ball heats up"
+   ],
+   "c": 1,
+   "ex": "The charge drains through your body: the electroscope discharges."
+  },
+  {
+   "id": "q7",
+   "tip": "unic",
+   "text": "Why does the hairdresser use a metal comb?",
+   "opt": [
+    "the charge drains through the metal and the hand",
+    "it is lighter",
+    "metal attracts hair"
+   ],
+   "c": 0,
+   "ex": "Metal and the human body are conductors."
+  },
+  {
+   "id": "q8",
+   "tip": "mult",
+   "text": "What do the three ways of charging have in common?",
+   "opt": [
+    "electrons move",
+    "protons stay in place",
+    "the bodies always touch",
+    "charges do not appear out of nothing"
+   ],
+   "c": [
+    0,
+    1,
+    3
+   ],
+   "ex": "In induction the bodies do not touch."
+  },
+  {
+   "id": "q9",
+   "tip": "af",
+   "text": "A sheet of paper rubbed with a brush can stick to the wall by itself.",
+   "c": true,
+   "ex": "True. The sheet has become charged and influences the wall, which attracts it."
+  },
+  {
+   "id": "q10",
+   "tip": "unic",
+   "text": "How close may you go to a fallen power line?",
+   "opt": [
+    "up to 1 metre",
+    "as close as you like in rubber shoes",
+    "not at all: stay at least 10 metres away and phone 112"
+   ],
+   "c": 2,
+   "ex": "The ground around the wire can be dangerous too."
+  }
+ ],
+ "probleme": [
+  {
+   "id": "p1",
+   "nivel": 1,
+   "text": "A ball with a charge of 8&nbsp;μC touches an identical neutral ball. What charge does each have?",
+   "cer": [
+    {
+     "l": "q",
+     "u": "μC",
+     "v": 4
+    }
+   ],
+   "indiciu": "Share the charge between two balls.",
+   "rez": {
+    "seDa": [
+     "<i>q</i><sub>1</sub> = 8&nbsp;μC",
+     "<i>q</i><sub>2</sub> = 0"
+    ],
+    "si": [
+     "we work in μC"
+    ],
+    "pasi": [
+     "8 : 2 = 4&nbsp;μC"
+    ],
+    "r": "4&nbsp;μC"
+   }
+  },
+  {
+   "id": "p2",
+   "nivel": 1,
+   "text": "A negative ruler is brought near a neutral electroscope. A charge of −0.03&nbsp;μC appears on the leaves. How many positive microcoulombs does the ball have?",
+   "cer": [
+    {
+     "l": "q",
+     "u": "μC",
+     "v": 0.03
+    }
+   ],
+   "indiciu": "The sum of the two charges is 0.",
+   "rez": {
+    "seDa": [
+     "leaves: −0.03&nbsp;μC",
+     "total: 0"
+    ],
+    "si": [
+     "we work in μC"
+    ],
+    "pasi": [
+     "0 − (−0.03) = +0.03&nbsp;μC"
+    ],
+    "r": "+0.03&nbsp;μC"
+   }
+  },
+  {
+   "id": "p3",
+   "nivel": 2,
+   "text": "A ball with 12&nbsp;μC touches a second, neutral ball; then the second touches a third, neutral ball. All are identical. What charge do the first and the third have in the end?",
+   "cer": [
+    {
+     "l": "q₁",
+     "u": "μC",
+     "v": 6
+    },
+    {
+     "l": "q₃",
+     "u": "μC",
+     "v": 3
+    }
+   ],
+   "indiciu": "Do the calculations in turn for each touch.",
+   "rez": {
+    "seDa": [
+     "<i>q</i><sub>1</sub> = 12&nbsp;μC",
+     "<i>q</i><sub>2</sub> = <i>q</i><sub>3</sub> = 0"
+    ],
+    "si": [
+     "we work in μC"
+    ],
+    "pasi": [
+     "First touch: 12 : 2 = 6&nbsp;μC",
+     "Second touch: 6 : 2 = 3&nbsp;μC"
+    ],
+    "r": "6&nbsp;μC; 3&nbsp;μC"
+   }
+  },
+  {
+   "id": "p4",
+   "nivel": 2,
+   "text": "Four identical balls have charges of +7, −2, +3 and 0&nbsp;μC. We bring them all into contact at once. What charge does each have?",
+   "cer": [
+    {
+     "l": "q",
+     "u": "μC",
+     "v": 2
+    }
+   ],
+   "indiciu": "The neutral ball gets its share too.",
+   "rez": {
+    "seDa": [
+     "+7; −2; +3; 0&nbsp;μC"
+    ],
+    "si": [
+     "we work in μC"
+    ],
+    "pasi": [
+     "7 − 2 + 3 + 0 = 8",
+     "8 : 4 = 2&nbsp;μC"
+    ],
+    "r": "+2&nbsp;μC"
+   }
+  },
+  {
+   "id": "p5",
+   "nivel": 3,
+   "text": "Ball A has +10&nbsp;μC and ball B has −4&nbsp;μC. They are identical. How many microcoulombs of electrons pass from B to A when they touch?",
+   "cer": [
+    {
+     "l": "q",
+     "u": "μC",
+     "v": 7
+    }
+   ],
+   "indiciu": "Compare the charge of ball A before and after contact.",
+   "rez": {
+    "seDa": [
+     "<i>q</i><sub>A</sub> = +10&nbsp;μC",
+     "<i>q</i><sub>B</sub> = −4&nbsp;μC"
+    ],
+    "si": [
+     "we work in μC"
+    ],
+    "pasi": [
+     "After contact: (10 − 4) : 2 = 3&nbsp;μC",
+     "Ball A went from +10 to +3, so it gained electrons with a charge of 10 − 3 = 7&nbsp;μC."
+    ],
+    "r": "7&nbsp;μC"
+   }
+  }
+ ]
+};
 })();

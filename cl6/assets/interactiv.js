@@ -356,6 +356,17 @@ F["foto-sfere51"] = () => peste("fs51", `${et(265, 62, LB("se resping", "отт�
 F["foto-scara52"] = () => peste("fc52", [[132, 710, LB("galaxia", "галактика", "galaxy")], [430, 60, LB("Sistemul Solar", "Солнечная с.", "Solar System")], [672, 710, LB("Pământul", "Земля", "Earth")], [940, 60, LB("omul", "человек", "person")], [1212, 710, LB("atomul", "атом", "atom")]].map(([x, y, t]) => et(x, y, t)).join(""));
 F["foto-model52"] = () => peste("fm52", `${semn6(853, 155, "-")}${semn6(498, 337, "-")}${semn6(843, 337, "-")}${semn6(489, 516, "-")}${semn6(853, 516, "-")}${semn6(609, 335, "+")}`);
 F["foto-atomium52"] = () => peste("fx52", et(170, 90, "102 m"));
+/* ===== Temele 5.3 și 5.4 (clasa a VI-a) ===== */
+F["foto-unelte53"] = () => peste("fn53", "");
+F["foto-corpuri53"] = () => peste("fp53", `${et(320, 90, LB("conductoare", "проводники", "conductors"))}${et(1070, 90, LB("izolatoare", "изоляторы", "insulators"))}<line x1="690" y1="60" x2="690" y2="700" stroke="#1d5fd0" stroke-width="4" stroke-dasharray="14 12"/>`);
+F["foto-electroscop53"] = () => peste("fq53", `${semn6(652, 480, "-", 15)}${semn6(600, 570, "-", 15)}${semn6(706, 510, "-", 15)}${semn6(738, 568, "-", 15)}${semn6(735, 92, "-", 15)}`);
+F["foto-electrometre53"] = () => { let h = ""; [350, 993].forEach((c) => { for (let a = 0; a <= 60; a += 10) { const u = (a - 90) * Math.PI / 180, r = a % 20 ? 150 : 143; h += `<line x1="${c + r * Math.cos(u)}" y1="${432 + r * Math.sin(u)}" x2="${c + 160 * Math.cos(u)}" y2="${432 + 160 * Math.sin(u)}" stroke="#1b2438" stroke-width="${a % 20 ? 3 : 5}"/>`; } });
+  const ac = (c, a) => { const u = (a - 90) * Math.PI / 180; return `<line x1="${c - 128 * Math.cos(u)}" y1="${432 - 128 * Math.sin(u)}" x2="${c + 138 * Math.cos(u)}" y2="${432 + 138 * Math.sin(u)}" stroke="#c1121f" stroke-width="7" stroke-linecap="round"/><circle cx="${c}" cy="432" r="11" fill="#8a6a2a"/>`; };
+  return peste("fo53", h + ac(350, 42) + ac(993, 0) + semn6(300, 92, "-", 17) + semn6(398, 92, "-", 17) + et(350, 712, LB("electrizat", "заряжен", "charged")) + et(993, 712, LB("neutru", "нейтрален", "neutral"))); };
+F["foto-borcan53"] = () => peste("fb53", "");
+F["foto-manuscris54"] = () => peste("fm54", `${semn6(560, 240, "-", 18)}${semn6(840, 440, "-", 18)}${semn6(905, 480, "-", 18)}${semn6(985, 445, "-", 18)}`);
+F["foto-pendul54"] = () => peste("fd54", "");
+F["foto-jet54"] = () => peste("fj54", `${semn6(640, 300, "-", 20)}${semn6(652, 430, "-", 20)}${semn6(662, 560, "-", 20)}${semn6(520, 430, "+", 17)}${semn6(560, 520, "+", 17)}`);
 
 /* Întrebarea-mister: elevul alege o ipoteză; la sfârșitul temei, blocul „dezl” o compară cu explicația. */
 const MIS = (id) => (window.FIZ8 ? window.FIZ8.lab("mister-" + id) : {});

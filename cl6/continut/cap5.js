@@ -1224,4 +1224,1217 @@ T["5-2"] = {
   }
  ]
 };
+T["5-3"] = {
+ "intro": "Cablul de la telefon are cupru înăuntru și plastic pe dinafară. Electricianul ține cleștii de mânerele de cauciuc. Astăzi afli de ce unele materiale lasă sarcinile să treacă, iar altele le opresc.",
+ "invata": [
+  {
+   "t": "mister",
+   "id": "5-3",
+   "q": "Freci cu lână un pix de plastic: se electrizează. Freci la fel o lingură de metal pe care o ții în mână: nu atrage nicio hârtiuță. De ce?",
+   "opt": [
+    "Lingura este prea grea",
+    "Sarcina fuge prin lingură și prin mâna ta",
+    "Metalul nu are electroni"
+   ],
+   "c": 1
+  },
+  {
+   "t": "fig",
+   "id": "foto-unelte53",
+   "foto": "img/t53-unelte.webp",
+   "alt": "Pe o masă de lemn: clești și șurubelnițe cu mânere roșii-galbene, un colac de sârmă de cupru, bandă izolatoare și mănuși de cauciuc",
+   "cap": "Uneltele unui electrician (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 46.5,
+     "y": 48.9,
+     "t": "Vârful de metal",
+     "d": "Metalul lasă sarcinile electrice să treacă. Pe acesta nu îl atingi!",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 58.8,
+     "y": 74.1,
+     "t": "Mânerul",
+     "d": "Este îmbrăcat în plastic gros, prin care sarcinile nu trec. El te apără.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 67.0,
+     "y": 39.7,
+     "t": "Sârma de cupru",
+     "d": "Din cupru sunt făcute aproape toate firele din casă.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 83.9,
+     "y": 64.8,
+     "t": "Banda izolatoare",
+     "d": "Cu ea se acoperă capetele firelor, ca nimeni să nu le atingă.",
+     "k": [
+      "p3"
+     ]
+    },
+    {
+     "x": 86.3,
+     "y": 30.4,
+     "t": "Mănușile de cauciuc",
+     "d": "Sunt făcute special pentru electricieni. Mănușile de bucătărie nu te protejează!",
+     "k": [
+      "p4"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "Conductoare și izolatoare",
+   "h": "<p>Substanțele care conțin <b>sarcini electrice libere</b> se numesc <b>conductoare</b>. Prin ele sarcinile se mișcă ușor.</p><p>Substanțele care <b>nu conțin</b> sarcini electrice libere se numesc <b>izolatoare</b> sau <b>dielectrici</b>. Pe ele sarcina rămâne în locul unde a apărut.</p>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-corpuri53",
+   "foto": "img/t53-corpuri.webp",
+   "alt": "În stânga: sârmă de cupru, cui, lingură, folie de aluminiu, pahar cu apă sărată; în dreapta: gumă, baghetă de sticlă, băț uscat, riglă de plastic, cană de porțelan",
+   "cap": "Conductoare în stânga, izolatoare în dreapta (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 15.3,
+     "y": 52.2,
+     "t": "Metalele",
+     "d": "Cuprul, fierul, oțelul, aluminiul: în metale electronii de la marginea atomilor se plimbă liber.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 35.3,
+     "y": 50.0,
+     "t": "Apa sărată",
+     "d": "Sarea dizolvată se desface în particule încărcate, care se mișcă prin apă. De aceea nu atinge aparate cu mâna udă!",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 73.3,
+     "y": 50.9,
+     "t": "Lemnul uscat",
+     "d": "Este izolator numai cât timp e uscat. Lemnul ud lasă sarcinile să treacă.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 89.3,
+     "y": 49.6,
+     "t": "Porțelanul",
+     "d": "Din porțelan și sticlă sunt discurile de pe stâlpii de înaltă tensiune.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "h": "<b>Conductoare și izolatoare din jurul tău</b> <table class=\"tab\"><tr><th>Conductoare</th><th>Izolatoare</th></tr><tr><td>toate metalele</td><td>cauciucul, masele plastice</td></tr><tr><td>soluțiile de săruri în apă</td><td>sticla, porțelanul</td></tr><tr><td>solul umed</td><td>lemnul uscat, hârtia uscată</td></tr><tr><td>corpul omului și al animalelor</td><td>chihlimbarul, aerul uscat</td></tr></table>"
+  },
+  {
+   "t": "sim",
+   "nume": "bec6"
+  },
+  {
+   "t": "p",
+   "h": "<b>Cum vedem sarcina?</b> Ea nu are culoare și nu face zgomot. Fizicienii folosesc un aparat simplu, bazat pe ceea ce știi deja: sarcinile de același semn se resping."
+  },
+  {
+   "t": "fig",
+   "id": "foto-electroscop53",
+   "foto": "img/t53-electroscop.webp",
+   "alt": "Un vas de sticlă cu dop de cauciuc; prin dop trece o vergea de metal cu o bilă sus și două foițe aurii depărtate jos",
+   "cap": "Electroscopul cu foițe (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 50.0,
+     "y": 14.3,
+     "t": "Bila",
+     "d": "Pe ea o atingem cu un corp electrizat.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 30.7,
+     "t": "Dopul",
+     "d": "Este din cauciuc, un izolator. Nu lasă sarcina să fugă pe sticlă.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 47.0,
+     "t": "Vergeaua",
+     "d": "Este din metal: duce sarcina de la bilă la foițe.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 46.5,
+     "y": 70.1,
+     "t": "Foițele",
+     "d": "Primesc sarcini de același semn și se resping. Cu cât se depărtează mai mult, cu atât sarcina este mai mare.",
+     "k": [
+      "p3"
+     ]
+    },
+    {
+     "x": 58.8,
+     "y": 84.7,
+     "t": "Vasul de sticlă",
+     "d": "Ferește foițele subțiri de curenții de aer.",
+     "k": [
+      "p4"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "Electroscopul și electrometrul",
+   "h": "<p><b>Electroscopul</b> este aparatul care arată dacă un corp este electrizat. Numele vine din greacă: „skopos” înseamnă „a examina”.</p><p><b>Electrometrul</b> are un ac și un cadran gradat. El arată și <b>cât de mare</b> este sarcina.</p>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-electrometre53",
+   "foto": "img/t53-electrometre.webp",
+   "alt": "Două aparate rotunde cu geam, vergea verticală și bilă de metal deasupra; acul celui din stânga este înclinat",
+   "cap": "Două electrometre identice (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 26.0,
+     "y": 17.7,
+     "t": "Bila",
+     "d": "Aici ajunge sarcina.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 31.2,
+     "y": 48.3,
+     "t": "Acul",
+     "d": "Este electrizat la fel ca vergeaua, deci este respins de ea și se înclină.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 74.0,
+     "y": 29.6,
+     "t": "Inelul izolator",
+     "d": "Separă vergeaua de cutia de metal.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 73.8,
+     "y": 66.1,
+     "t": "Acul vertical",
+     "d": "Electrometrul din dreapta este neutru.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "sim",
+   "nume": "electrometre6"
+  },
+  {
+   "t": "def",
+   "titlu": "Ce ai văzut la electrometre",
+   "h": "<p>Legate printr-un <b>conductor</b>, cele două electrometre identice își împart sarcina <b>în mod egal</b>.</p><p>Legate printr-un <b>izolator</b>, nu se schimbă nimic.</p>"
+  },
+  {
+   "t": "stop",
+   "q": "Unești un electrometru electrizat cu unul neutru printr-o riglă de plastic. Ce se întâmplă?",
+   "opt": [
+    "sarcina se împarte în două",
+    "toată sarcina trece la celălalt",
+    "acele nu se mișcă"
+   ],
+   "c": 2,
+   "ex": "Plasticul este izolator: sarcinile nu pot trece prin el.",
+   "indiciu": "Plasticul este conductor sau izolator?"
+  },
+  {
+   "t": "sig",
+   "titlu": "ferește-te de electrocutare",
+   "h": "<ol><li>Corpul tău este un <b>conductor</b>: curentul din priză poate trece prin el și te poate răni sau ucide.</li><li>Nu introduce în priză nimic în afară de ștecărul unui aparat.</li><li>Nu atinge părțile metalice ale prizelor și nu folosi aparate cu fire rupte sau roase.</li><li>Nu atinge aparatele cu mâinile ude și nu le folosi în baie, lângă apă.</li><li>Ocolește locurile cu semnul „Pericol de electrocutare”.</li><li>Dacă cineva este electrocutat, <b>nu îl atinge</b>! Cheamă un adult să oprească curentul și sună la 112.</li></ol>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "pasărea de pe fir",
+   "h": "<p>O vrabie stă liniștită pe un singur fir. Ea nu atinge nici alt fir, nici pământul, așa că sarcinile nu au motiv să treacă prin ea. O pasăre mare, care atinge deodată firul și stâlpul, este electrocutată. De aceea pe stâlpi se pun apărători pentru berze.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "cel mai bun conductor",
+   "h": "<p>Dintre metale, cel mai bine conduce argintul, apoi cuprul și aurul. Firele se fac din cupru, fiindcă este mult mai ieftin. Aurul nu ruginește, așa că acoperă contactele din telefonul tău.</p>"
+  },
+  {
+   "t": "p",
+   "h": "<b>Din viața de zi cu zi: de ce sunt făcute așa</b> <table class=\"tab\"><tr><th>Obiectul</th><th>Unde este conductorul și unde izolatorul</th></tr><tr><td>cablul de încărcare</td><td>cupru înăuntru, plastic pe dinafară</td></tr><tr><td>ștecărul</td><td>picioruși de metal, corp de plastic; ține-l de corp, nu trage de fir</td></tr><tr><td>stâlpul de înaltă tensiune</td><td>firele stau pe discuri de sticlă sau porțelan, ca sarcina să nu ajungă în stâlp</td></tr><tr><td>cisterna cu benzină</td><td>un cablu de metal duce sarcina în pământ, ca să nu sară scântei</td></tr><tr><td>casca și ghetele electricianului</td><td>plastic și cauciuc gros</td></tr></table>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-borcan53",
+   "foto": "img/t53-borcan.webp",
+   "alt": "Un borcan cu capac prin care trece o sârmă de cupru cu o bilă de staniol sus și două fâșii de staniol jos; alături, un pieptene",
+   "cap": "Electroscopul făcut acasă (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 49.9,
+     "y": 14.8,
+     "t": "Bila de staniol",
+     "d": "Strânge staniolul bine pe capătul sârmei.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 44.6,
+     "y": 30.7,
+     "t": "Capacul de plastic",
+     "d": "Trebuie să fie din plastic. Printr-un capac de metal sarcina ar fugi pe borcan.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 49.3,
+     "y": 46.3,
+     "t": "Sârma",
+     "d": "Curăță plasticul de pe ea la ambele capete.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 50.2,
+     "y": 66.1,
+     "t": "Fâșiile",
+     "d": "Cu cât sunt mai subțiri și mai ușoare, cu atât se depărtează mai mult.",
+     "k": [
+      "p3"
+     ]
+    },
+    {
+     "x": 69.6,
+     "y": 83.3,
+     "t": "Pieptenele",
+     "d": "Freacă-l de păr uscat și atinge bila.",
+     "k": [
+      "p4"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "acasa",
+   "titlu": "construiește un electroscop",
+   "h": "<p class='nev'><b>Ai nevoie de:</b> un borcan transparent de 0,7 L cu capac de plastic, un fir de cupru de 10–15 cm, staniol, un pieptene de plastic. Lucrează cu un adult.</p><ol><li>Adultul face o gaură mică în capac și trece firul prin ea.</li><li>Îndoaie capătul de jos ca un cârlig și agață două fâșii subțiri de staniol.</li><li>Pune sus o bilă de staniol și închide borcanul.</li><li>Electrizează pieptenele și atinge bila.</li></ol><p>Ce fac fâșiile? Atinge apoi bila cu degetul. Ce s-a schimbat și de ce? Nu lega niciodată electroscopul la priză!</p>"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Problemă rezolvată: electrometrele",
+   "enunt": "Un electrometru are sarcina de −0,06&nbsp;μC. Îl legăm printr-o sârmă de cupru cu altul identic, neutru. Ce sarcină are fiecare? Dar dacă folosim o riglă de plastic?",
+   "seDa": [
+    "<i>q</i><sub>1</sub> = −0,06&nbsp;μC",
+    "<i>q</i><sub>2</sub> = 0"
+   ],
+   "si": [
+    "−0,000&nbsp;000&nbsp;06&nbsp;C"
+   ],
+   "pasi": [
+    "<i>q</i> = <span class=\"fr\"><i>−0,06 + 0</i><i>2</i></span> = −0,03&nbsp;μC",
+    "Cuprul este conductor, deci sarcina se împarte egal.",
+    "Plasticul este izolator: primul rămâne cu −0,06&nbsp;μC, al doilea rămâne neutru."
+   ],
+   "r": "câte −0,03&nbsp;μC; cu rigla nu se schimbă nimic"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Problemă rezolvată: împărțim de trei ori",
+   "enunt": "O bilă metalică cu sarcina de 0,08&nbsp;μC atinge pe rând trei bile identice, neutre. Ce sarcină îi rămâne?",
+   "seDa": [
+    "<i>q</i> = 0,08&nbsp;μC",
+    "3 atingeri pe rând"
+   ],
+   "si": [
+    "0,000&nbsp;000&nbsp;08&nbsp;C"
+   ],
+   "pasi": [
+    "La fiecare atingere sarcina se împarte la 2.",
+    "După prima: 0,08 : 2 = 0,04&nbsp;μC",
+    "După a doua: 0,04 : 2 = 0,02&nbsp;μC",
+    "După a treia: 0,02 : 2 = 0,01&nbsp;μC"
+   ],
+   "r": "0,01&nbsp;μC"
+  },
+  {
+   "t": "dezl",
+   "id": "5-3",
+   "opt": [
+    "Lingura este prea grea",
+    "Sarcina fuge prin lingură și prin mâna ta",
+    "Metalul nu are electroni"
+   ],
+   "c": 1,
+   "h": "Și lingura se electrizează prin frecare! Dar metalul este <b>conductor</b>, iar corpul tău la fel. Sarcina trece imediat prin lingură și prin mână în pământ. Dacă ții lingura cu un mâner de plastic, sarcina rămâne pe ea și hârtiuțele sar."
+  },
+  {
+   "t": "ret",
+   "titlu": "Reține",
+   "h": "<p><b>Conductoarele</b> au sarcini libere: metalele, apa sărată, solul, corpul omului.</p><p><b>Izolatoarele</b> nu au: plasticul, cauciucul, sticla, lemnul uscat.</p><p><b>Electroscopul</b> arată dacă un corp este electrizat, iar <b>electrometrul</b> arată și cât de mult.</p>"
+  },
+  {
+   "t": "marimi",
+   "lista": [
+    "q"
+   ]
+  },
+  {
+   "t": "concepte",
+   "lista": [
+    "conductoare",
+    "izolatoare",
+    "Electroscopul",
+    "Electrometrul"
+   ]
+  },
+  {
+   "t": "insg",
+   "id": "5-3",
+   "nume": "Electrician prudent"
+  }
+ ],
+ "intrebari": [
+  {
+   "id": "q1",
+   "tip": "mult",
+   "text": "Care dintre acestea sunt conductoare?",
+   "opt": [
+    "lingura de oțel",
+    "rigla de plastic",
+    "corpul tău",
+    "apa sărată"
+   ],
+   "c": [
+    0,
+    2,
+    3
+   ],
+   "ex": "Plasticul nu are sarcini libere."
+  },
+  {
+   "id": "q2",
+   "tip": "comp",
+   "text": "Substanțele care nu conțin sarcini electrice libere se numesc ___ .",
+   "ex": "Li se mai spune dielectrici.",
+   "c": [
+    "izolatoare",
+    "dielectrici",
+    "izolatori"
+   ]
+  },
+  {
+   "id": "q3",
+   "tip": "unic",
+   "text": "De ce se depărtează foițele electroscopului?",
+   "opt": [
+    "aerul le împinge",
+    "primesc sarcini de același semn",
+    "se încălzesc"
+   ],
+   "c": 1,
+   "ex": "Sarcinile de același semn se resping."
+  },
+  {
+   "id": "q4",
+   "tip": "af",
+   "text": "Lemnul ud este la fel de bun izolator ca lemnul uscat.",
+   "c": false,
+   "ex": "Fals. Apa din lemn lasă sarcinile să treacă."
+  },
+  {
+   "id": "q5",
+   "tip": "pot",
+   "text": "Potrivește partea electroscopului cu materialul ei.",
+   "st": [
+    "vergeaua",
+    "dopul",
+    "vasul"
+   ],
+   "dr": [
+    "sticlă, se vede prin ea",
+    "metal, conduce sarcina",
+    "cauciuc, izolează"
+   ],
+   "c": [
+    1,
+    2,
+    0
+   ],
+   "ex": "Dacă dopul ar fi din metal, sarcina ar fugi pe vas."
+  },
+  {
+   "id": "q6",
+   "tip": "unic",
+   "text": "Cum aduci rapid în stare neutră o bilă de metal electrizată?",
+   "opt": [
+    "o atingi cu mâna",
+    "o atingi cu un pahar de plastic",
+    "sufli asupra ei"
+   ],
+   "c": 0,
+   "ex": "Corpul tău este conductor și duce sarcina în pământ."
+  },
+  {
+   "id": "q7",
+   "tip": "unic",
+   "text": "Ce arată electrometrul în plus față de electroscop?",
+   "opt": [
+    "culoarea sarcinii",
+    "cât de mare este sarcina",
+    "temperatura"
+   ],
+   "c": 1,
+   "ex": "Are ac și cadran gradat."
+  },
+  {
+   "id": "q8",
+   "tip": "unic",
+   "text": "Cineva este electrocutat. Ce faci întâi?",
+   "opt": [
+    "îl tragi de mână",
+    "chemi un adult să oprească curentul",
+    "îi dai apă"
+   ],
+   "c": 1,
+   "ex": "Dacă îl atingi, curentul trece și prin tine. După aceea se sună la 112."
+  },
+  {
+   "id": "q9",
+   "tip": "af",
+   "text": "În metale există electroni care se mișcă liber.",
+   "c": true,
+   "ex": "Adevărat. De aceea metalele sunt conductoare."
+  },
+  {
+   "id": "q10",
+   "tip": "unic",
+   "text": "De ce cisterna cu benzină este legată de pământ printr-un cablu?",
+   "opt": [
+    "ca să nu plece singură",
+    "ca sarcina să se scurgă și să nu sară scântei",
+    "ca să se încălzească benzina"
+   ],
+   "c": 1,
+   "ex": "Benzina se freacă de pereți și se electrizează."
+  }
+ ],
+ "probleme": [
+  {
+   "id": "p1",
+   "nivel": 1,
+   "text": "Un electrometru cu sarcina de 0,08&nbsp;μC este legat printr-o sârmă cu altul identic, neutru. Ce sarcină are fiecare?",
+   "cer": [
+    {
+     "l": "q",
+     "u": "μC",
+     "v": 0.04
+    }
+   ],
+   "indiciu": "Sarcina se împarte egal.",
+   "rez": {
+    "seDa": [
+     "<i>q</i><sub>1</sub> = 0,08&nbsp;μC",
+     "<i>q</i><sub>2</sub> = 0"
+    ],
+    "si": [
+     "lucrăm în μC"
+    ],
+    "pasi": [
+     "(0,08 + 0) : 2 = 0,04&nbsp;μC"
+    ],
+    "r": "0,04&nbsp;μC"
+   }
+  },
+  {
+   "id": "p2",
+   "nivel": 1,
+   "text": "Ai grupat 10 corpuri din clasă: 6 sunt izolatoare. Câte la sută dintre corpuri sunt conductoare?",
+   "cer": [
+    {
+     "l": "p",
+     "u": "%",
+     "v": 40
+    }
+   ],
+   "indiciu": "Află întâi câte conductoare sunt.",
+   "rez": {
+    "seDa": [
+     "10 corpuri; 6 izolatoare"
+    ],
+    "si": [
+     "nu avem ce transforma"
+    ],
+    "pasi": [
+     "10 − 6 = 4",
+     "4 : 10 · 100 = 40"
+    ],
+    "r": "40&nbsp;%"
+   }
+  },
+  {
+   "id": "p3",
+   "nivel": 2,
+   "text": "După ce au fost legate printr-o sârmă, două electrometre identice au câte 0,015&nbsp;μC. La început al doilea era neutru. Ce sarcină avea primul?",
+   "cer": [
+    {
+     "l": "q₁",
+     "u": "μC",
+     "v": 0.03
+    }
+   ],
+   "indiciu": "Sarcina totală nu se schimbă.",
+   "rez": {
+    "seDa": [
+     "<i>q</i> = 0,015&nbsp;μC",
+     "<i>q</i><sub>2</sub> = 0"
+    ],
+    "si": [
+     "lucrăm în μC"
+    ],
+    "pasi": [
+     "2 · 0,015 = 0,03&nbsp;μC"
+    ],
+    "r": "0,03&nbsp;μC"
+   }
+  },
+  {
+   "id": "p4",
+   "nivel": 2,
+   "text": "O bilă cu sarcina de 0,12&nbsp;μC atinge deodată alte două bile identice, neutre. Ce sarcină are fiecare din cele trei bile?",
+   "cer": [
+    {
+     "l": "q",
+     "u": "μC",
+     "v": 0.04
+    }
+   ],
+   "indiciu": "Câte bile își împart sarcina?",
+   "rez": {
+    "seDa": [
+     "<i>q</i> = 0,12&nbsp;μC",
+     "3 bile"
+    ],
+    "si": [
+     "lucrăm în μC"
+    ],
+    "pasi": [
+     "0,12 : 3 = 0,04&nbsp;μC"
+    ],
+    "r": "0,04&nbsp;μC"
+   }
+  },
+  {
+   "id": "p5",
+   "nivel": 3,
+   "text": "O bilă are 0,16&nbsp;μC. Câte bile identice neutre trebuie să atingă, pe rând, ca să rămână cu 0,01&nbsp;μC?",
+   "cer": [
+    {
+     "l": "N",
+     "u": "",
+     "v": 4
+    }
+   ],
+   "indiciu": "Împarte mereu la 2 și numără pașii.",
+   "rez": {
+    "seDa": [
+     "0,16&nbsp;μC → 0,01&nbsp;μC"
+    ],
+    "si": [
+     "lucrăm în μC"
+    ],
+    "pasi": [
+     "0,16 → 0,08 → 0,04 → 0,02 → 0,01",
+     "4 împărțiri la 2"
+    ],
+    "r": "4"
+   }
+  }
+ ]
+};
+T["5-4"] = {
+ "intro": "Până acum ai electrizat corpuri prin frecare. Astăzi afli încă două metode: printr-o simplă atingere și chiar de la distanță, fără să atingi nimic!",
+ "invata": [
+  {
+   "t": "mister",
+   "id": "5-4",
+   "q": "Apropii un pieptene electrizat de un jet subțire de apă, fără să-l atingi. Ce face jetul?",
+   "opt": [
+    "Curge drept, ca înainte",
+    "Se îndoaie spre pieptene",
+    "Se depărtează de pieptene"
+   ],
+   "c": 1
+  },
+  {
+   "t": "p",
+   "h": "<b>Un truc de la muzeu.</b> Filele unui manuscris vechi se lipesc între ele și se pot rupe la cea mai mică atingere. Restauratorii electrizează manuscrisul: toate filele primesc sarcini de același semn, se resping și se desprind ușor."
+  },
+  {
+   "t": "fig",
+   "id": "foto-manuscris54",
+   "foto": "img/t54-manuscris.webp",
+   "alt": "Mâini cu mănuși albe țin o filă îngălbenită dintr-o carte veche așezată pe o pernă",
+   "cap": "Un manuscris vechi, răsfoit cu grijă (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 54.3,
+     "y": 43.7,
+     "t": "Fila",
+     "d": "Electrizată la fel ca vecina ei, se desprinde singură.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 67.7,
+     "y": 25.1,
+     "t": "Mănușile",
+     "d": "Feresc hârtia de grăsimea de pe degete.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 31.2,
+     "y": 58.2,
+     "t": "Filele lipite",
+     "d": "Umezeala din sute de ani le-a lipit. Forța le-ar rupe.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "Trei metode de electrizare",
+   "h": "<p>Un corp se poate electriza prin <b>frecare</b>, prin <b>contact</b> și prin <b>influență</b>.</p><p>De fiecare dată se mișcă numai <b>electronii</b>.</p>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-pendul54",
+   "foto": "img/t54-pendul.webp",
+   "alt": "O bilă de staniol atârnată de un fir pe un stativ de lemn; pe masă, o riglă de plastic și o țesătură de lână",
+   "cap": "Pendulul electrostatic (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 50.7,
+     "y": 66.8,
+     "t": "Biluța",
+     "d": "Este ușoară și învelită în staniol, un conductor.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 50.7,
+     "y": 39.7,
+     "t": "Firul de ață",
+     "d": "Este izolator: sarcina nu fuge în stativ.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 30.9,
+     "y": 88.4,
+     "t": "Rigla de plastic",
+     "d": "O electrizezi frecând-o cu lână.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 74.8,
+     "y": 85.3,
+     "t": "Lâna",
+     "d": "Trebuie să fie uscată.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "exp",
+   "titlu": "Atrage, atinge, respinge!",
+   "h": "<ol><li>Leagă de un creion un fir de ață cu o biluță de staniol și fixează creionul pe marginea mesei.</li><li>Freacă rigla de plastic cu lână și apropie-o încet de biluță.</li><li>Privește atent: biluța sare spre riglă, o atinge și fuge imediat de ea.</li><li>Încearcă s-o prinzi din urmă cu rigla. Reușești?</li></ol>"
+  },
+  {
+   "t": "sim",
+   "nume": "pendul6"
+  },
+  {
+   "t": "def",
+   "titlu": "Electrizarea prin contact",
+   "h": "<p><b>Electrizarea prin contact</b> este electrizarea unui corp prin atingerea lui cu alt corp electrizat, de la care primește sau căruia îi cedează electroni.</p><p>După contact ambele corpuri au sarcini de <b>același semn</b>, de aceea se resping.</p>"
+  },
+  {
+   "t": "def",
+   "titlu": "Descărcarea",
+   "h": "<p>Dacă atingi cu mâna bila unui electroscop electrizat, foițele cad. Electroscopul s-a <b>descărcat</b>, adică a revenit la starea neutră: sarcina a trecut prin corpul tău, care este conductor.</p>"
+  },
+  {
+   "t": "p",
+   "h": "<b>Fără atingere?</b> Apropie o baghetă electrizată de bila unui electroscop neutru, dar nu o atinge. Foițele se depărtează! Îndepărtează bagheta și foițele cad la loc. Încearcă în simulare și urmărește semnele."
+  },
+  {
+   "t": "sim",
+   "nume": "electroscop6"
+  },
+  {
+   "t": "def",
+   "titlu": "Electrizarea prin influență",
+   "h": "<p><b>Electrizarea prin influență</b> este electrizarea unui corp la distanță, prin apropierea unui corp electrizat.</p><p>Electronii liberi din metal sunt atrași sau respinși și se adună la un capăt. Un capăt devine negativ, celălalt pozitiv, iar <b>sarcina totală rămâne aceeași</b>.</p>"
+  },
+  {
+   "t": "stop",
+   "q": "Apropii o baghetă pozitivă de bila unui electroscop neutru, fără s-o atingi. Ce sarcină apare pe foițe?",
+   "opt": [
+    "negativă",
+    "pozitivă",
+    "niciuna"
+   ],
+   "c": 1,
+   "ex": "Bagheta atrage electronii în bilă. Foițele rămân cu prea puțini electroni, deci devin pozitive.",
+   "indiciu": "Încotro pleacă electronii?"
+  },
+  {
+   "t": "p",
+   "h": "<b>Cele trei metode, față în față</b> <table class=\"tab\"><tr><th>Metoda</th><th>Ce facem</th><th>Ce se întâmplă cu electronii</th></tr><tr><td>prin frecare</td><td>frecăm două corpuri neutre</td><td>trec de pe unul pe altul; semnele sunt opuse</td></tr><tr><td>prin contact</td><td>atingem un corp neutru cu unul electrizat</td><td>se împart între ele; semnele sunt la fel</td></tr><tr><td>prin influență</td><td>apropiem un corp electrizat, fără atingere</td><td>se mută dintr-un capăt al corpului în celălalt</td></tr></table>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-jet54",
+   "foto": "img/t54-jet.webp",
+   "alt": "Un jet subțire de apă de la robinet se îndoaie spre un pieptene albastru ținut aproape",
+   "cap": "Jetul de apă atras de pieptene (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 32.0,
+     "y": 43.7,
+     "t": "Jetul",
+     "d": "Trebuie să fie subțire, dar să nu picure.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 57.3,
+     "y": 43.7,
+     "t": "Pieptenele",
+     "d": "A fost trecut de câteva ori prin păr uscat. Are sarcină negativă.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 42.8,
+     "y": 79.4,
+     "t": "Aici se îndoaie",
+     "d": "În apă, partea dinspre pieptene devine pozitivă și este atrasă. Se întâmplă la fel cu un pieptene pozitiv!",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "stiai",
+   "titlu": "praful care nu se lăsa scuturat",
+   "h": "<p>Astronauții de pe Lună se întorceau în navă negri de praf. Lumina Soarelui electrizează praful lunar, care se lipește de costume ca hârtiuțele de pix. Inginerii caută și azi un mod de a-l îndepărta.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "pisica și scânteia",
+   "h": "<p>Când mângâi pisica pe timp uscat, blana ei se electrizează. Dacă apoi îi atingi nasul umed, sarcina trece dintr-odată și amândoi simțiți o înțepătură. Umezește-ți puțin mâinile și scânteile dispar.</p>"
+  },
+  {
+   "t": "sig",
+   "titlu": "scântei nedorite și fire căzute",
+   "h": "<p>Înainte să atingi piesele unui calculator deschis, atinge un corp mare de metal, ca să te descarci: o scânteie mică poate strica o piesă scumpă. Dacă vezi un fir electric căzut, nu te apropia! Pământul din jur poate fi și el electrizat. Stai la cel puțin 10 metri, nu lăsa pe nimeni lângă el și sună la 112.</p>"
+  },
+  {
+   "t": "p",
+   "h": "<b>Din viața de zi cu zi: cum scăpăm de sarcina nedorită</b> <table class=\"tab\"><tr><th>Unde</th><th>Ce facem și de ce</th></tr><tr><td>la frizerie</td><td>se folosește pieptene de metal sau se umezește părul: sarcina se scurge și firele nu mai zboară</td></tr><tr><td>la reparat telefoane</td><td>meșterul poartă o brățară legată la pământ</td></tr><tr><td>la coborârea din mașină</td><td>te freci de scaun și te electrizezi; ține mâna pe caroseria de metal cât cobori și nu te mai înțeapă</td></tr><tr><td>la spălatul hainelor</td><td>balsamul face țesătura puțin umedă la suprafață, așa că sarcina nu se mai adună</td></tr></table>"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Problemă rezolvată: contactul cu o bilă neutră",
+   "enunt": "O bilă cu sarcina de −6&nbsp;μC atinge o bilă identică, neutră. Ce sarcină are fiecare după contact? Cum interacționează înainte și după?",
+   "seDa": [
+    "<i>q</i><sub>1</sub> = −6&nbsp;μC",
+    "<i>q</i><sub>2</sub> = 0"
+   ],
+   "si": [
+    "−0,000&nbsp;006&nbsp;C"
+   ],
+   "pasi": [
+    "Înainte: bila electrizată o atrage pe cea neutră.",
+    "<i>q</i> = <span class=\"fr\"><i>−6 + 0</i><i>2</i></span> = −3&nbsp;μC",
+    "După: ambele sunt negative, deci se resping."
+   ],
+   "r": "câte −3&nbsp;μC; întâi se atrag, apoi se resping"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Problemă rezolvată: electroscopul influențat",
+   "enunt": "Lângă bila unui electroscop neutru aducem o riglă negativă. Pe foițe apare sarcina de −0,02&nbsp;μC. Ce sarcină are bila? Care este sarcina totală?",
+   "seDa": [
+    "electroscop neutru: <i>q</i> = 0",
+    "foițele: −0,02&nbsp;μC"
+   ],
+   "si": [
+    "−0,000&nbsp;000&nbsp;02&nbsp;C"
+   ],
+   "pasi": [
+    "Rigla negativă respinge electronii în jos, spre foițe.",
+    "Rigla nu a atins electroscopul, deci sarcina totală rămâne 0.",
+    "Bila: 0 − (−0,02) = +0,02&nbsp;μC"
+   ],
+   "r": "bila: +0,02&nbsp;μC; în total 0"
+  },
+  {
+   "t": "acasa",
+   "titlu": "doza ascultătoare",
+   "h": "<p class='nev'><b>Ai nevoie de:</b> o doză goală de aluminiu, un balon, un pulover de lână, o masă netedă.</p><ol><li>Culcă doza pe masă.</li><li>Freacă balonul de pulover.</li><li>Apropie balonul de doză, fără s-o atingi, și trage-l încet înapoi.</li></ol><p>Doza se rostogolește după balon! Ce metodă de electrizare ai folosit pentru doză? Organizează o cursă cu un prieten.</p>"
+  },
+  {
+   "t": "dezl",
+   "id": "5-4",
+   "opt": [
+    "Curge drept, ca înainte",
+    "Se îndoaie spre pieptene",
+    "Se depărtează de pieptene"
+   ],
+   "c": 1,
+   "h": "Pieptenele electrizat influențează apa: partea jetului dinspre pieptene se încarcă cu semn opus și este atrasă. Jetul <b>se îndoaie spre pieptene</b>. Este electrizare <b>prin influență</b>. Dacă pieptenele atinge apa, sarcina se scurge și jetul curge iar drept."
+  },
+  {
+   "t": "ret",
+   "titlu": "Reține",
+   "h": "<p><b>Prin contact</b>: atingere, același semn.</p><p><b>Prin influență</b>: fără atingere, un capăt pozitiv și unul negativ, sarcina totală nu se schimbă.</p><p>Un corp electrizat <b>se descarcă</b> când îl legi de pământ printr-un conductor.</p>"
+  },
+  {
+   "t": "marimi",
+   "lista": [
+    "q"
+   ]
+  },
+  {
+   "t": "concepte",
+   "lista": [
+    "Electrizarea prin contact",
+    "Electrizarea prin influență",
+    "descărcat",
+    "sarcina totală rămâne aceeași"
+   ]
+  },
+  {
+   "t": "insg",
+   "id": "5-4",
+   "nume": "Magicianul sarcinilor"
+  }
+ ],
+ "intrebari": [
+  {
+   "id": "q1",
+   "tip": "pot",
+   "text": "Potrivește metoda cu exemplul.",
+   "st": [
+    "prin frecare",
+    "prin contact",
+    "prin influență"
+   ],
+   "dr": [
+    "bila atinge rigla electrizată",
+    "jetul de apă se îndoaie spre pieptene",
+    "tragi un pulover peste cap"
+   ],
+   "c": [
+    2,
+    0,
+    1
+   ],
+   "ex": "La influență corpurile nu se ating."
+  },
+  {
+   "id": "q2",
+   "tip": "unic",
+   "text": "Biluța neutră atinge rigla negativă. Ce sarcină primește?",
+   "opt": [
+    "pozitivă",
+    "negativă",
+    "niciuna"
+   ],
+   "c": 1,
+   "ex": "Prin contact semnul este același."
+  },
+  {
+   "id": "q3",
+   "tip": "unic",
+   "text": "De ce fuge biluța de riglă după ce a atins-o?",
+   "opt": [
+    "s-a lovit",
+    "au sarcini de același semn",
+    "a devenit neutră"
+   ],
+   "c": 1,
+   "ex": "Același semn înseamnă respingere."
+  },
+  {
+   "id": "q4",
+   "tip": "af",
+   "text": "La electrizarea prin influență corpurile trebuie să se atingă.",
+   "c": false,
+   "ex": "Fals. Ajunge să fie aproape unul de altul."
+  },
+  {
+   "id": "q5",
+   "tip": "comp",
+   "text": "La influență sarcina ___ a corpului nu se schimbă.",
+   "ex": "Electronii doar se mută dintr-un capăt în altul.",
+   "c": [
+    "totală"
+   ]
+  },
+  {
+   "id": "q6",
+   "tip": "unic",
+   "text": "Ce se întâmplă când atingi cu degetul bila unui electroscop electrizat?",
+   "opt": [
+    "foițele se depărtează mai mult",
+    "foițele cad",
+    "bila se încălzește"
+   ],
+   "c": 1,
+   "ex": "Sarcina se scurge prin corpul tău: electroscopul se descarcă."
+  },
+  {
+   "id": "q7",
+   "tip": "unic",
+   "text": "De ce frizerul folosește un pieptene de metal?",
+   "opt": [
+    "sarcina se scurge prin metal și prin mână",
+    "este mai ușor",
+    "metalul atrage părul"
+   ],
+   "c": 0,
+   "ex": "Metalul și corpul omului sunt conductoare."
+  },
+  {
+   "id": "q8",
+   "tip": "mult",
+   "text": "Ce au în comun cele trei metode de electrizare?",
+   "opt": [
+    "se mișcă electronii",
+    "protonii rămân pe loc",
+    "corpurile se ating mereu",
+    "nu apar sarcini din nimic"
+   ],
+   "c": [
+    0,
+    1,
+    3
+   ],
+   "ex": "La influență corpurile nu se ating."
+  },
+  {
+   "id": "q9",
+   "tip": "af",
+   "text": "O foaie frecată cu o perie se poate lipi singură de perete.",
+   "c": true,
+   "ex": "Adevărat. Foaia s-a electrizat și influențează peretele, care o atrage."
+  },
+  {
+   "id": "q10",
+   "tip": "unic",
+   "text": "Cât de aproape poți merge de un fir electric căzut?",
+   "opt": [
+    "până la 1 metru",
+    "cât vrei, dacă ai pantofi de cauciuc",
+    "deloc: stai la cel puțin 10 metri și suni la 112"
+   ],
+   "c": 2,
+   "ex": "Și pământul din jurul firului poate fi periculos."
+  }
+ ],
+ "probleme": [
+  {
+   "id": "p1",
+   "nivel": 1,
+   "text": "O bilă cu sarcina de 8&nbsp;μC atinge o bilă identică, neutră. Ce sarcină are fiecare?",
+   "cer": [
+    {
+     "l": "q",
+     "u": "μC",
+     "v": 4
+    }
+   ],
+   "indiciu": "Împarte sarcina la două bile.",
+   "rez": {
+    "seDa": [
+     "<i>q</i><sub>1</sub> = 8&nbsp;μC",
+     "<i>q</i><sub>2</sub> = 0"
+    ],
+    "si": [
+     "lucrăm în μC"
+    ],
+    "pasi": [
+     "8 : 2 = 4&nbsp;μC"
+    ],
+    "r": "4&nbsp;μC"
+   }
+  },
+  {
+   "id": "p2",
+   "nivel": 1,
+   "text": "Lângă un electroscop neutru se aduce o riglă negativă. Pe foițe apare sarcina de −0,03&nbsp;μC. Câți microcoulombi pozitivi are bila?",
+   "cer": [
+    {
+     "l": "q",
+     "u": "μC",
+     "v": 0.03
+    }
+   ],
+   "indiciu": "Suma celor două sarcini este 0.",
+   "rez": {
+    "seDa": [
+     "foițele: −0,03&nbsp;μC",
+     "total: 0"
+    ],
+    "si": [
+     "lucrăm în μC"
+    ],
+    "pasi": [
+     "0 − (−0,03) = +0,03&nbsp;μC"
+    ],
+    "r": "+0,03&nbsp;μC"
+   }
+  },
+  {
+   "id": "p3",
+   "nivel": 2,
+   "text": "O bilă cu 12&nbsp;μC atinge bila a doua, neutră, apoi a doua atinge bila a treia, neutră. Toate sunt identice. Ce sarcină au la sfârșit prima și a treia?",
+   "cer": [
+    {
+     "l": "q₁",
+     "u": "μC",
+     "v": 6
+    },
+    {
+     "l": "q₃",
+     "u": "μC",
+     "v": 3
+    }
+   ],
+   "indiciu": "Fă calculele pe rând, pentru fiecare atingere.",
+   "rez": {
+    "seDa": [
+     "<i>q</i><sub>1</sub> = 12&nbsp;μC",
+     "<i>q</i><sub>2</sub> = <i>q</i><sub>3</sub> = 0"
+    ],
+    "si": [
+     "lucrăm în μC"
+    ],
+    "pasi": [
+     "Prima atingere: 12 : 2 = 6&nbsp;μC",
+     "A doua atingere: 6 : 2 = 3&nbsp;μC"
+    ],
+    "r": "6&nbsp;μC; 3&nbsp;μC"
+   }
+  },
+  {
+   "id": "p4",
+   "nivel": 2,
+   "text": "Patru bile identice au sarcinile de +7, −2, +3 și 0&nbsp;μC. Le atingem pe toate odată. Ce sarcină are fiecare?",
+   "cer": [
+    {
+     "l": "q",
+     "u": "μC",
+     "v": 2
+    }
+   ],
+   "indiciu": "Și bila neutră primește partea ei.",
+   "rez": {
+    "seDa": [
+     "+7; −2; +3; 0&nbsp;μC"
+    ],
+    "si": [
+     "lucrăm în μC"
+    ],
+    "pasi": [
+     "7 − 2 + 3 + 0 = 8",
+     "8 : 4 = 2&nbsp;μC"
+    ],
+    "r": "+2&nbsp;μC"
+   }
+  },
+  {
+   "id": "p5",
+   "nivel": 3,
+   "text": "Bila A are +10&nbsp;μC, iar bila B are −4&nbsp;μC. Sunt identice. Câți microcoulombi de electroni trec de pe B pe A când se ating?",
+   "cer": [
+    {
+     "l": "q",
+     "u": "μC",
+     "v": 7
+    }
+   ],
+   "indiciu": "Compară sarcina bilei A înainte și după contact.",
+   "rez": {
+    "seDa": [
+     "<i>q</i><sub>A</sub> = +10&nbsp;μC",
+     "<i>q</i><sub>B</sub> = −4&nbsp;μC"
+    ],
+    "si": [
+     "lucrăm în μC"
+    ],
+    "pasi": [
+     "După contact: (10 − 4) : 2 = 3&nbsp;μC",
+     "Bila A a trecut de la +10 la +3, deci a primit electroni cu sarcina de 10 − 3 = 7&nbsp;μC."
+    ],
+    "r": "7&nbsp;μC"
+   }
+  }
+ ]
+};
 })();

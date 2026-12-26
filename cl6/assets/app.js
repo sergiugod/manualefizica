@@ -109,7 +109,7 @@ const primaTema = () => (toateTemele()[0] || { id: "" });
 const ILU = {
   "4-1": { s: "img/u-4-1.webp" },
   "4-2": { s: "img/u-4-2.webp" }, "4-3": { s: "img/u-4-3.webp" }, "4-4": { s: "img/u-4-4.webp" }, "4-5": { s: "img/u-4-5.webp" },
-  "5-1": { s: "img/u-5-1.webp" }, "5-2": { s: "img/u-5-2.webp" }
+  "5-1": { s: "img/u-5-1.webp" }, "5-2": { s: "img/u-5-2.webp" }, "5-3": { s: "img/u-5-3.webp" }, "5-4": { s: "img/u-5-4.webp" }
 };
 const HERO = "img/hero-cl6.webp";          // fotografia de pe prima pagină
 const ILU_REZ = { IV: "img/u-rezumat-4.webp" }, ILU_EV = "img/u-evaluare.webp";

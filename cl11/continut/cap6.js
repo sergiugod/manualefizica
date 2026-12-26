@@ -780,30 +780,95 @@ T["6-7"] = {
   intro: "Un telefon are în procesor miliarde de tranzistoare, fiecare mai mic decât un virus. Afli cum este construit tranzistorul, cum o tensiune mică din circuitul emitorului comandă un curent în circuitul colectorului și de ce tranzistoarele au schimbat electronica.",
   invata: [
     { t: "p", h: `La sfârșitul anilor ’40 ai secolului XX John Bardeen, Walter Brattain și William Shockley au inventat <b>tranzistorul</b> (trioda semiconductoare). El este un cristal semiconductor cu trei regiuni de conducție extrinsecă: două de tip n și una de tip p între ele (<b>tranzistorul n–p–n</b>) sau două de tip p și una de tip n (<b>tranzistorul p–n–p</b>).` },
-    { t: "fig", id: "tranzistor", cap: "Tranzistorul n–p–n și simbolul lui.",
+    { t: "fig", id: "foto-primul67", foto: "img/t67-primul.webp", alt: "O pană de plastic cu foiță de aur, apăsată de un arc pe un cristal cenușiu", cap: "Primul tranzistor, 1947 (replică, imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 16.7, y: 37.9, t: "Emitorul", d: "Regiunea din care pornesc purtătorii majoritari (aici electronii) spre bază.", k: ["e"] },
-        { x: 33.3, y: 17, t: "Baza", d: "Regiunea din mijloc, foarte subțire (circa 10 μm). Majoritatea electronilor o traversează fără să se recombine.", k: ["b"] },
-        { x: 52.8, y: 37.9, t: "Colectorul", d: "Regiunea care colectează purtătorii veniți din emitor prin bază.", k: ["c"] },
-        { x: 30.6, y: 48.3, t: "Cele două joncțiuni", d: "Tranzistorul are două joncțiuni p–n cu sensuri directe opuse; fiind foarte apropiate, ele se influențează una pe alta.", k: ["j"] },
-        { x: 79.2, y: 50, t: "Simbolul", d: "Săgeata de pe emitor arată sensul direct al curentului dintre emitor și bază, de la regiunea p la regiunea n.", k: ["simb"] }
+        { x: 48.7, y: 51.6, t: "Pana de plastic", d: "Ține foița de aur și o apasă pe cristal.", k: ["p"] },
+        { x: 56.0, y: 57.5, t: "Foița de aur", d: "Este tăiată la vârf cu lama. Cele două margini, aflate la mai puțin de 0,1 mm una de alta, sunt emitorul și colectorul.", k: ["a"] },
+        { x: 50.0, y: 74.7, t: "Cristalul de germaniu", d: "Este baza. De la acest montaj vine și numele ei.", k: ["g"] },
+        { x: 55.1, y: 35.1, t: "Arcul", d: "Apasă pana, ca ambele contacte să atingă cristalul.", k: ["r"] }
+      ] },
+    { t: "fig", id: "foto-inventatori67", foto: "img/t67-inventatori.webp", alt: "Trei fizicieni în costum într-un laborator, unul așezat la masa cu aparate", cap: "Inventatorii tranzistorului (portret ilustrativ). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 22.3, y: 43.7, t: "John Bardeen (1908–1991)", d: "Teoretician. Este singurul om care a primit de două ori Premiul Nobel pentru fizică: în 1956 pentru tranzistor și în 1972 pentru teoria supraconductibilității.", k: ["a"] },
+        { x: 41.7, y: 74.1, t: "William Shockley (1910–1989)", d: "A conceput tranzistorul cu joncțiuni, cel studiat în această temă.", k: ["b"] },
+        { x: 69.2, y: 47.6, t: "Walter Brattain (1902–1987)", d: "Experimentator. Împreună cu Bardeen a realizat în decembrie 1947 primul tranzistor.", k: ["c"] },
+        { x: 58.8, y: 84.7, t: "Montajul", d: "Lucrau la Laboratoarele Bell din SUA. În 1956 au primit împreună Premiul Nobel.", k: ["t"] }
+      ] },
+    { t: "fig", id: "foto-tranz67", foto: "img/t67-tranz.webp", alt: "Un tranzistor mic; în stânga, cele trei regiuni n, p, n ale cristalului, iar în dreapta, simbolul", cap: "Tranzistorul n–p–n și simbolul lui. Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 6.7, y: 63.5, t: "Emitorul", d: "Regiunea din care pornesc purtătorii majoritari (aici electronii) spre bază.", k: ["e"] },
+        { x: 22.3, y: 25.1, t: "Baza", d: "Regiunea din mijloc, foarte subțire (circa 10 μm). Majoritatea electronilor o traversează fără să se recombine.", k: ["b"] },
+        { x: 33.5, y: 63.5, t: "Colectorul", d: "Regiunea care colectează purtătorii veniți din emitor prin bază.", k: ["c"] },
+        { x: 18.3, y: 66.1, t: "Cele două joncțiuni", d: "Tranzistorul are două joncțiuni p–n cu sensuri directe opuse; fiind foarte apropiate, ele se influențează una pe alta.", k: ["j"] },
+        { x: 79.6, y: 68.8, t: "Simbolul", d: "Săgeata de pe emitor arată sensul direct al curentului dintre emitor și bază, de la regiunea p la regiunea n.", k: ["simb"] },
+        { x: 50.1, y: 74.1, t: "Picioarele", d: "Sunt legate de emitor, bază și colector. Ordinea lor depinde de model și se caută în fișa tehnică.", k: ["pic"] }
+      ] },
+    { t: "fig", id: "foto-tipuri67", foto: "img/t67-tipuri.webp", alt: "Trei tranzistoare: unul mic de plastic, unul metalic rotund și unul mare cu placă metalică", cap: "Tranzistoare cu capsule diferite (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 31.0, y: 45.6, t: "Tranzistor mic", d: "Este pentru curenți mici, de cel mult câteva sute de miliamperi. Se întâlnește în jucării și în seturile de robotică.", k: ["a"] },
+        { x: 50.0, y: 38.4, t: "Tranzistor în capsulă metalică", d: "Metalul apără cristalul și cedează mai bine căldura.", k: ["b"] },
+        { x: 69.3, y: 45.0, t: "Tranzistor de putere", d: "Lasă să treacă curenți de câțiva amperi, de exemplu prin motoare.", k: ["c"] },
+        { x: 70.4, y: 18.5, t: "Placa metalică", d: "Se prinde cu șurub de un radiator, fiindcă tranzistorul nu trebuie să se supraîncălzească.", k: ["d"] }
       ] },
     { t: "def", titlu: "Tranzistorul", h: `<p>Regiunea din mijloc se numește <b>bază</b> (B), iar cele laterale, <b>emitor</b> (E) și <b>colector</b> (C). Tranzistorul este un sistem de două joncțiuni p–n foarte apropiate, cu sensuri directe opuse.</p><p>Tranzistorul poate <b>amplifica</b> semnalele electrice și poate <b>închide și întrerupe</b> circuitele, ca un comutator fără părți mobile.</p>` },
     { t: "p", h: `În <b>conectarea cu bază comună</b> baza aparține ambelor circuite: emitor–bază și bază–colector. Joncțiunea colectorului este legată în sens invers; singură, ea lasă să treacă doar un curent foarte mic, al purtătorilor minoritari. Când joncțiunea emitorului este legată în sens direct, electronii trec în număr mare din emitor în bază. Baza fiind subțire, aproape toți ajung în colector: curentul colectorului este aproape egal cu al emitorului.` },
     { t: "p", h: `Dacă în circuitul colectorului se află un rezistor cu rezistență mare și o sursă de tensiune mare, o variație mică a tensiunii din circuitul emitorului produce o variație mare a tensiunii pe rezistor. Așa <b>amplifică</b> tranzistorul semnalele. Pentru tranzistorul p–n–p polaritățile surselor se inversează.` },
+    { t: "sim", nume: "tranz" },
     { t: "stop", q: "Curentul emitorului unui tranzistor este de 5&nbsp;mA, iar curentul bazei, de 0,1&nbsp;mA. Ce curent are colectorul?",
       opt: ["5,1&nbsp;mA", "4,9&nbsp;mA", "0,1&nbsp;mA", "50&nbsp;mA"], c: 1,
       ex: "Sarcina nu se acumulează: curentul emitorului se împarte între bază și colector, Ic = 5 − 0,1 = 4,9 mA.",
       indiciu: "Aplică regula nodului: curentul care intră este egal cu suma curenților care ies." },
+    { t: "fig", id: "foto-integrat67", foto: "img/t67-integrat.webp", alt: "Un circuit integrat deschis: în centru o plăcuță de siliciu legată cu fire de aur de pini", cap: "Un circuit integrat fără capac (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 50.0, y: 50.3, t: "Plăcuța de siliciu", d: "Pe ea se află tranzistoarele, diodele, rezistoarele și condensatoarele, legate între ele prin piste metalice foarte subțiri.", k: ["s"] },
+        { x: 59.5, y: 38.4, t: "Firele de aur", d: "Sunt mai subțiri decât un fir de păr și leagă plăcuța de pini.", k: ["f"] },
+        { x: 74.4, y: 74.1, t: "Pinii", d: "Se lipesc pe placa aparatului.", k: ["p"] },
+        { x: 41.7, y: 19.8, t: "Capsula", d: "Apără plăcuța de praf, de lumină și de lovituri.", k: ["c"] }
+      ] },
     { t: "p", h: `Tehnologiile moderne au permis realizarea <b>circuitelor integrate</b>: cristale semiconductoare care conțin un număr mare de diode, tranzistoare, rezistoare și condensatoare. Datorită lor calculatoarele au ajuns de dimensiunile unui ghiozdan și mai mici. Diodele și tranzistoarele nu pot funcționa la temperaturi înalte: concentrația purtătorilor proprii devine atât de mare, încât rolul impurităților dispare.` },
     { t: "ist", titlu: "Cercetări în Moldova", h: "Grupul condus de acad. Sergiu Rădăuțanu a obținut și a studiat substanțe semiconductoare noi. Sub conducerea acad. Alexei Simașchevici au fost elaborate celule solare semiconductoare, iar echipa acad. Andrei Andrieș a obținut fibre semiconductoare pentru comunicațiile optice." },
+    { t: "fig", id: "foto-solara67", foto: "img/t67-solara.webp", alt: "O celulă solară albastră ținută cu mănuși, în laborator", cap: "O celulă solară de siliciu (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 52.1, y: 52.9, t: "Siliciul", d: "Aproape de suprafață are o joncțiune p–n. Lumina produce perechi electron–gol, iar câmpul joncțiunii le separă.", k: ["s"] },
+        { x: 37.2, y: 48.9, t: "Benzile de contact", d: "Adună curentul de pe toată suprafața.", k: ["c"] },
+        { x: 47.6, y: 31.7, t: "Liniile subțiri", d: "Sunt înguste, ca să umbrească siliciul cât mai puțin.", k: ["l"] }
+      ] },
     { t: "p", uz: 1, h: `<b>Din viața de zi cu zi: ce face tranzistorul</b> <table class="tab"><tr><th>Unde</th><th>Rolul lui</th><th>Efectul</th></tr><tr><td>Procesorul telefonului</td><td>comutator</td><td>miliarde de tranzistoare se închid și se deschid și astfel se fac calculele</td></tr><tr><td>Boxa portabilă</td><td>amplificator</td><td>semnalul slab din telefon devine sunet puternic</td></tr><tr><td>Lampa cu senzor</td><td>comutator</td><td>curentul mic al senzorului aprinde un bec puternic</td></tr><tr><td>Aparatul auditiv</td><td>amplificator</td><td>mărește sunetele slabe pentru cel care aude greu</td></tr></table>` },
+    { t: "fig", id: "foto-boxa67", foto: "img/t67-boxa.webp", alt: "O boxă rotundă și un telefon pe o masă de lemn", cap: "Boxa portabilă amplifică semnalul telefonului (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 37.2, y: 52.9, t: "Boxa", d: "Tranzistoarele din ea comandă curentul mare din difuzor. Energia vine de la acumulatorul boxei.", k: ["b"] },
+        { x: 62.5, y: 66.1, t: "Telefonul", d: "Trimite prin unde radio un semnal cu putere foarte mică.", k: ["t"] },
+        { x: 41.3, y: 65.6, t: "Indicatorul", d: "Este un LED care arată că boxa este pornită.", k: ["l"] }
+      ] },
+    { t: "fig", id: "foto-auditiv67", foto: "img/t67-auditiv.webp", alt: "Un aparat auditiv și o baterie rotundă pe o pânză deschisă", cap: "Aparatul auditiv (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 46.7, y: 30.7, t: "Microfoanele", d: "Transformă sunetul într-un semnal electric slab.", k: ["m"] },
+        { x: 46.1, y: 52.9, t: "Amplificatorul", d: "Se află în carcasă: un circuit integrat cu foarte multe tranzistoare mărește mai ales sunetele pe care omul nu le aude bine.", k: ["a"] },
+        { x: 31.6, y: 39.7, t: "Tubul", d: "Conduce sunetul amplificat în ureche.", k: ["t"] },
+        { x: 68.9, y: 63.5, t: "Bateria", d: "Dă energia necesară. Bateriile rotunde nu se lasă la îndemâna copiilor mici: înghițite, sunt foarte periculoase.", k: ["b"] }
+      ] },
+    { t: "fig", id: "foto-robot67", foto: "img/t67-robot.webp", alt: "Un robot cu două roți, cu placă electronică deasupra și o bandă LED aprinsă în față", cap: "Un robot școlar cu bandă LED (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 52.1, y: 43.0, t: "Placa", d: "Un pin al ei poate da doar câțiva miliamperi, destul pentru baza unui tranzistor.", k: ["p"] },
+        { x: 53.0, y: 69.3, t: "Banda LED", d: "Ia un curent mult mai mare, care trece prin colectorul tranzistorului.", k: ["l"] },
+        { x: 65.5, y: 55.6, t: "Senzorul cu ultrasunete", d: "Măsoară distanța până la obstacol. După semnalul lui placa poate aprinde banda.", k: ["u"] },
+        { x: 47.6, y: 58.2, t: "Bateriile", d: "Dau curentul pentru bandă și motoare. Tranzistorul doar îl comandă.", k: ["a"] }
+      ] },
     { t: "exemplu", titlu: "Problemă rezolvată: un robot aprinde o bandă LED", enunt: `Placa unui robot poate da pe un pin doar câțiva miliamperi, dar banda LED are nevoie de 0,5&nbsp;A. Un tranzistor are curentul colectorului de 100 de ori mai mare decât al bazei. Ce curent trebuie în bază? Ce curent are emitorul?`,
       seDa: [`<i>I</i><sub>c</sub> = 0,5&nbsp;A`, `<i>I</i><sub>c</sub> = 100·<i>I</i><sub>b</sub>`], si: [`datele sunt în SI`],
       pasi: [`<i>I</i><sub>b</sub> = ${fr(`<i>I</i><sub>c</sub>`, `100`)} = ${fr(`0,5&nbsp;A`, `100`)} = 0,005&nbsp;A = 5&nbsp;mA`, `<i>I</i><sub>e</sub> = <i>I</i><sub>b</sub> + <i>I</i><sub>c</sub> = 0,005&nbsp;A + 0,5&nbsp;A = 0,505&nbsp;A`, `Un curent mic comandă un curent de 100 de ori mai mare.`], r: `<i>I</i><sub>b</sub> = 5&nbsp;mA; <i>I</i><sub>e</sub> = 505&nbsp;mA` },
     { t: "exemplu", titlu: "Problemă rezolvată: amplificatorul microfonului", enunt: `Microfonul schimbă tensiunea din circuitul emitorului cu 10&nbsp;mV, iar curentul colectorului variază cu 2&nbsp;mA. În circuitul colectorului este un rezistor de 1&nbsp;kΩ. De câte ori este amplificată tensiunea?`,
       seDa: [`Δ<i>U</i><sub>1</sub> = 10&nbsp;mV`, `Δ<i>I</i><sub>c</sub> = 2&nbsp;mA`, `<i>R</i> = 1&nbsp;kΩ`], si: [`Δ<i>U</i><sub>1</sub> = 0,01&nbsp;V`, `Δ<i>I</i><sub>c</sub> = 2·10<sup>−3</sup>&nbsp;A`, `<i>R</i> = 10<sup>3</sup>&nbsp;Ω`],
       pasi: [`Δ<i>U</i><sub>2</sub> = <i>R</i>·Δ<i>I</i><sub>c</sub> = 10<sup>3</sup> × 2·10<sup>−3</sup>&nbsp;V = 2&nbsp;V`, `${fr(`Δ<i>U</i><sub>2</sub>`, `Δ<i>U</i><sub>1</sub>`)} = ${fr(`2&nbsp;V`, `0,01&nbsp;V`)} = 200`], r: `de 200 de ori` },
+    { t: "exemplu", titlu: "Problemă rezolvată: rezistorul din baza tranzistorului", enunt: `Un pin al plăcii unui robot dă tensiunea de 5&nbsp;V. Pentru a aprinde complet banda LED, în baza tranzistorului trebuie un curent de 5&nbsp;mA. Între bază și emitor tensiunea este de 0,7&nbsp;V. Ce rezistor trebuie legat între pin și bază?`,
+      seDa: [`<i>U</i> = 5&nbsp;V`, `<i>U</i><sub>1</sub> = 0,7&nbsp;V`, `<i>I</i> = 5&nbsp;mA`], si: [`<i>I</i> = 5·10<sup>−3</sup>&nbsp;A`],
+      pasi: [`Rezistorul și joncțiunea bază–emitor sunt legate în serie, deci pe rezistor rămâne <i>U</i><sub>2</sub> = <i>U</i> − <i>U</i><sub>1</sub> = 4,3&nbsp;V.`, `<i>R</i> = ${fr(`<i>U</i><sub>2</sub>`, `<i>I</i>`)} = ${fr(`4,3&nbsp;V`, `5·10<sup>−3</sup>&nbsp;A`)} = 860&nbsp;Ω`, `Fără rezistor curentul ar fi mult prea mare și s-ar putea strica atât tranzistorul, cât și pinul plăcii.`], r: `<i>R</i> = 860&nbsp;Ω` },
+    { t: "exemplu", titlu: "Problemă rezolvată: câți electroni se pierd în bază", enunt: `Curentul emitorului unui tranzistor n–p–n este de 10&nbsp;mA. Din electronii porniți din emitor, 99&nbsp;% ajung în colector, iar ceilalți se recombină în bază. Determină curentul colectorului, curentul bazei și numărul de electroni care se recombină într-o secundă.`,
+      seDa: [`<i>I</i><sub>E</sub> = 10&nbsp;mA`, `<i>I</i><sub>C</sub> = 0,99<i>I</i><sub>E</sub>`, `<i>e</i> = 1,6·10<sup>−19</sup>&nbsp;C`, `<i>t</i> = 1&nbsp;s`], si: [`<i>I</i><sub>E</sub> = 0,01&nbsp;A`],
+      pasi: [`<i>I</i><sub>C</sub> = 0,99 × 10&nbsp;mA = 9,9&nbsp;mA`, `<i>I</i><sub>B</sub> = <i>I</i><sub>E</sub> − <i>I</i><sub>C</sub> = 0,1&nbsp;mA = 10<sup>−4</sup>&nbsp;A`, `<i>N</i> = ${fr(`<i>I</i><sub>B</sub><i>t</i>`, `<i>e</i>`)} = ${fr(`10<sup>−4</sup>`, `1,6·10<sup>−19</sup>`)} ≈ 6,3·10<sup>14</sup>`, `Dacă baza ar fi groasă, s-ar recombina mult mai mulți electroni și tranzistorul ar amplifica slab.`], r: `<i>I</i><sub>C</sub> = 9,9&nbsp;mA; <i>I</i><sub>B</sub> = 0,1&nbsp;mA; <i>N</i> ≈ 6,3·10<sup>14</sup>` },
+    { t: "exemplu", titlu: "Problemă rezolvată: cât ține bateria aparatului auditiv", enunt: `Bateria unui aparat auditiv are tensiunea de 1,45&nbsp;V și capacitatea de 300&nbsp;mA·h. Amplificatorul cu tranzistoare ia un curent mediu de 1,5&nbsp;mA. Câte zile ține bateria dacă aparatul este purtat 12&nbsp;h pe zi? Ce energie dă ea?`,
+      seDa: [`<i>U</i> = 1,45&nbsp;V`, `<i>q</i> = 300&nbsp;mA·h`, `<i>I</i> = 1,5&nbsp;mA`], si: [`<i>q</i> = 0,3 × 3600&nbsp;C = 1080&nbsp;C`, `<i>I</i> = 1,5·10<sup>−3</sup>&nbsp;A`],
+      pasi: [`<i>t</i> = ${fr(`<i>q</i>`, `<i>I</i>`)} = ${fr(`1080`, `1,5·10<sup>−3</sup>`)}&nbsp;s = 7,2·10<sup>5</sup>&nbsp;s = 200&nbsp;h`, `200 : 12 ≈ 16,7, adică bateria ține circa 16 zile.`, `<i>W</i> = <i>q</i><i>U</i> = 1080 × 1,45&nbsp;J ≈ 1570&nbsp;J`], r: `circa 16 zile; <i>W</i> ≈ 1570&nbsp;J` },
     { t: "ret", titlu: "Reține", h: `<p>Tranzistorul are trei regiuni (emitor, bază, colector) și două joncțiuni p–n foarte apropiate. Curentul colectorului este aproape egal cu cel al emitorului.</p><p>O variație mică a tensiunii din circuitul emitorului produce o variație mare a tensiunii din circuitul colectorului: tranzistorul amplifică semnalele.</p>` },
     { t: "concepte", lista: ["tranzistorul", "tranzistorul n–p–n", "tranzistorul p–n–p", "bază", "emitor", "colector", "conectarea cu bază comună", "amplifica", "circuitelor integrate"] }
   ],

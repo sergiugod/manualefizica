@@ -852,14 +852,6 @@ const leg6 = (x1, y1, x2, y2, gol) => {
 };
 const axe6 = (p, x0, y0, x1, y1, ex, ey) => `<line class="st1" style="stroke-width:2" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" marker-end="url(#${p}k)"/><line class="st1" style="stroke-width:2" x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" marker-end="url(#${p}k)"/><text class="tx" x="${x1 - 6}" y="${y0 + 26}" text-anchor="end">${ex}</text><text class="tx" x="${x0 + 14}" y="${y1 + 8}">${ey}</text>`;
 
-/* 6.7 Tranzistorul n–p–n și simbolul lui */
-F.tranzistor = () => `<svg viewBox="0 0 720 290" class="ilus" role="img" aria-label="Tranzistorul n–p–n: emitorul, baza subțire și colectorul formează două joncțiuni; în dreapta, simbolul tranzistorului">${def("tr")}
-  <g data-k="e"><rect x="80" y="70" width="140" height="90" rx="4" class="fl-w"/><text class="tx" x="150" y="122" text-anchor="middle">n</text>${fir5("150,160 150,220")}<text class="tx" x="150" y="246" text-anchor="middle">E</text><text class="tx sm" x="150" y="270" text-anchor="middle">emitor</text></g>
-  <g data-k="b"><rect x="220" y="70" width="40" height="90" style="fill:#f59e0b;opacity:.45"/><text class="tx" x="240" y="122" text-anchor="middle">p</text>${fir5("240,70 240,30")}<text class="tx" x="256" y="30">B</text><text class="tx sm" x="270" y="52">baza</text></g>
-  <g data-k="c"><rect x="260" y="70" width="140" height="90" rx="4" class="fl-w"/><text class="tx" x="330" y="122" text-anchor="middle">n</text>${fir5("330,160 330,220")}<text class="tx" x="330" y="246" text-anchor="middle">C</text><text class="tx sm" x="330" y="270" text-anchor="middle">colector</text></g>
-  <g data-k="j"><line class="st2 dash" x1="220" y1="60" x2="220" y2="180"/><line class="st2 dash" x1="260" y1="60" x2="260" y2="180"/><text class="tx sm" x="240" y="200" text-anchor="middle">două joncțiuni</text></g>
-  <g data-k="simb"><circle cx="570" cy="145" r="58" class="fl-w"/><line class="st1" style="stroke-width:5" x1="548" y1="112" x2="548" y2="178"/>${fir5("470,145 548,145")}${fir5("548,128 596,96 596,50")}<line class="st1" x1="548" y1="162" x2="590" y2="190"/>${fv("tr", "k", 560, 170, 592, 191)}${fir5("594,192 594,240")}<text class="tx" x="472" y="134">B</text><text class="tx" x="608" y="62">C</text><text class="tx" x="608" y="236">E</text></g></svg>`;
-
 /* 6.9 Caracteristica curent–tensiune a descărcării în gaz */
 F.descarcareIU = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Intensitatea curentului prin gaz: la început crește proporțional cu tensiunea, apoi ajunge la saturație, iar la tensiuni mari crește brusc prin ionizarea prin ciocniri">${def("di")}
   ${axe6("di", 90, 250, 680, 30, "U", "I")}
@@ -1473,10 +1465,24 @@ F["foto-furtun66"] = () => peste("ffu66", "");
 F["foto-intrerupator66"] = () => peste("fit66", "");
 F["foto-prajitor66"] = () => peste("fpj66", "");
 F["foto-cabluri66"] = () => peste("fca66", `${DEF36}${[["0,75", 156], ["1,5", 232], ["2,5", 322], ["4", 440], ["10", 588]].map(([v, y]) => et(1338, y, v.replace(",", LB(",", ",", ".")) + " " + LB("mm²", "мм²", "mm²"), "end")).join("")}`);
+/* ===== Tema 6.7 ===== */
+F["foto-tipuri67"] = () => peste("fti67", "");
+F["foto-tranz67"] = () => { const w = (d) => `<path d="${d}" fill="none" stroke="rgba(5,14,40,.8)" stroke-width="10"/><path d="${d}" fill="none" stroke="#dfe6f2" stroke-width="5"/>`, R = (x, l, c, t) => `<rect x="${x}" y="250" width="${l}" height="200" fill="${c}" stroke="#fff" stroke-width="2.5"/>${et(x + l / 2, 300, t)}`;
+  return peste("ftr67", `${DEF36}<g data-k="e">${w("M130 450 V 560")}${R(50, 170, "rgba(47,111,208,.75)", "n")}${et(130, 606, "E")}</g><g data-k="c">${w("M405 450 V 560")}${R(272, 220, "rgba(47,111,208,.75)", "n")}${et(405, 606, "C")}</g><g data-k="b">${w("M246 250 V 160")}${R(220, 52, "rgba(216,80,60,.85)", "p")}${et(246, 146, "B")}</g>
+  ${[[92, 372], [150, 410], [168, 352], [246, 384], [330, 356], [392, 408], [446, 366]].map(([x, y]) => elc61(x, y, 13)).join("")}${sgL(182, 384, 226, 384, "#7ee0f5", 5)}${sgL(264, 384, 316, 384, "#7ee0f5", 5)}
+  <g data-k="j"><path d="M220 226 V 474 M272 226 V 474" stroke="#ffd166" stroke-width="5" stroke-dasharray="13 8"/></g>
+  <g data-k="simb"><circle cx="1070" cy="375" r="118" fill="rgba(255,255,255,.1)" stroke="#fff" stroke-width="4"/>${w("M860 375 H 1030")}${w("M1030 340 L 1112 290 V 170")}${w("M1030 410 L 1112 460 V 580")}<path d="M1030 305 V 445" stroke="#fff" stroke-width="13"/>${sgL(1036, 414, 1104, 455, "#ffd166", 7)}${et(880, 354, "B")}${et(1150, 190, "C")}${et(1150, 580, "E")}</g>`); };
+F["foto-primul67"] = () => peste("fpr67", "");
+F["foto-integrat67"] = () => peste("fin67", "");
+F["foto-boxa67"] = () => peste("fbx67", "");
+F["foto-auditiv67"] = () => peste("fau67", "");
+F["foto-robot67"] = () => peste("frb67", "");
+F["foto-solara67"] = () => peste("fso67", "");
+F["foto-inventatori67"] = () => peste("fiv67", "");
 /* ---------- Caseta „Unități de măsură în SI” ----------
    Se construiește singură din mărimile fiecărei teme (blocul „marimi”) și apare după ultima formulă.
    eq: cum se exprimă unitatea; tr: transformări utile; f: unitate fundamentală a SI; k: clasa de la care se arată eq. */
-const KL = 11, UMT = { "1-8": ["pg", "Vg", "Tk"], "2-8": ["Q1t", "Lgz", "etm"], "6-2": ["Rr", "rho", "Tk"], "6-7": ["I", "U"] }, LM = document.documentElement.lang || "ro", LU = (ro, ru, en) => ({ ru, en }[LM] || ro);
+const KL = 11, UMT = { "1-8": ["pg", "Vg", "Tk"], "2-8": ["Q1t", "Lgz", "etm"], "6-2": ["Rr", "rho", "Tk"], "6-7": ["I", "U", "Rr"] }, LM = document.documentElement.lang || "ro", LU = (ro, ru, en) => ({ ru, en }[LM] || ro);
 const UM = {
   "m": { f: 1, tr: ["1 km = 1000 m", "1 cm = 0,01 m", "1 mm = 0,001 m"] },
   "s": { f: 1, tr: ["1 min = 60 s", "1 h = 3600 s", "1 ms = 0,001 s"] },

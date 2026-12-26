@@ -780,30 +780,95 @@ T["6-7"] = {
   intro: "A phone's processor holds billions of transistors, each smaller than a virus. You will find out how a transistor is built, how a small voltage in the emitter circuit controls a current in the collector circuit, and why transistors changed electronics.",
   invata: [
     { t: "p", h: `In the late 1940s John Bardeen, Walter Brattain and William Shockley invented the <b>transistor</b> (the semiconductor triode). It is a semiconductor crystal with three regions of extrinsic conduction: two n-type regions with a p-type one between them (the <b>n–p–n transistor</b>), or two p-type and one n-type (the <b>p–n–p transistor</b>).` },
-    { t: "fig", id: "tranzistor", cap: "The n–p–n transistor and its symbol.",
+    { t: "fig", id: "foto-primul67", foto: "img/t67-primul.webp", alt: "A plastic wedge with gold foil pressed by a spring onto a grey crystal", cap: "The first transistor, 1947 (replica, illustrative image). Move the mouse over the numbers or tap them.",
       pts: [
-        { x: 16.7, y: 37.9, t: "The emitter", d: "The region from which the majority carriers (here electrons) set off towards the base.", k: ["e"] },
-        { x: 33.3, y: 17, t: "The base", d: "The middle region, very thin (about 10 μm). Most electrons cross it without recombining.", k: ["b"] },
-        { x: 52.8, y: 37.9, t: "The collector", d: "The region that collects the carriers coming from the emitter through the base.", k: ["c"] },
-        { x: 30.6, y: 48.3, t: "The two junctions", d: "The transistor has two p–n junctions with opposite forward directions; being very close, they affect each other.", k: ["j"] },
-        { x: 79.2, y: 50, t: "The symbol", d: "The arrow on the emitter shows the forward direction of the current between emitter and base, from the p region to the n region.", k: ["simb"] }
+        { x: 48.7, y: 51.6, t: "The plastic wedge", d: "It holds the gold foil and presses it onto the crystal.", k: ["p"] },
+        { x: 56.0, y: 57.5, t: "The gold foil", d: "It is cut at the tip with a blade. The two edges, less than 0.1 mm apart, are the emitter and the collector.", k: ["a"] },
+        { x: 50.0, y: 74.7, t: "The germanium crystal", d: "It is the base. Its name comes from this device.", k: ["g"] },
+        { x: 55.1, y: 35.1, t: "The spring", d: "It presses the wedge so that both contacts touch the crystal.", k: ["r"] }
+      ] },
+    { t: "fig", id: "foto-inventatori67", foto: "img/t67-inventatori.webp", alt: "Three physicists in suits in a laboratory, one seated at a bench with instruments", cap: "The inventors of the transistor (illustrative portrait). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 22.3, y: 43.7, t: "John Bardeen (1908–1991)", d: "A theorist. He is the only person to have received the Nobel Prize in Physics twice: in 1956 for the transistor and in 1972 for the theory of superconductivity.", k: ["a"] },
+        { x: 41.7, y: 74.1, t: "William Shockley (1910–1989)", d: "He conceived the junction transistor, the one studied in this lesson.", k: ["b"] },
+        { x: 69.2, y: 47.6, t: "Walter Brattain (1902–1987)", d: "An experimenter. Together with Bardeen he made the first transistor in December 1947.", k: ["c"] },
+        { x: 58.8, y: 84.7, t: "The apparatus", d: "They worked at Bell Laboratories in the USA. In 1956 they shared the Nobel Prize.", k: ["t"] }
+      ] },
+    { t: "fig", id: "foto-tranz67", foto: "img/t67-tranz.webp", alt: "A small transistor; on the left the three regions n, p, n of the crystal, on the right the symbol", cap: "The n–p–n transistor and its symbol. Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 6.7, y: 63.5, t: "The emitter", d: "The region from which the majority carriers (here electrons) set off towards the base.", k: ["e"] },
+        { x: 22.3, y: 25.1, t: "The base", d: "The middle region, very thin (about 10 μm). Most electrons cross it without recombining.", k: ["b"] },
+        { x: 33.5, y: 63.5, t: "The collector", d: "The region that collects the carriers coming from the emitter through the base.", k: ["c"] },
+        { x: 18.3, y: 66.1, t: "The two junctions", d: "The transistor has two p–n junctions with opposite forward directions; being very close, they affect each other.", k: ["j"] },
+        { x: 79.6, y: 68.8, t: "The symbol", d: "The arrow on the emitter shows the forward direction of the current between emitter and base, from the p region to the n region.", k: ["simb"] },
+        { x: 50.1, y: 74.1, t: "The legs", d: "They are connected to the emitter, the base and the collector. Their order depends on the model and is given in the data sheet.", k: ["pic"] }
+      ] },
+    { t: "fig", id: "foto-tipuri67", foto: "img/t67-tipuri.webp", alt: "Three transistors: a small plastic one, a round metal one and a large one with a metal tab", cap: "Transistors in different packages (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 31.0, y: 45.6, t: "A small transistor", d: "It is for small currents, up to a few hundred milliamperes. It is found in toys and robotics kits.", k: ["a"] },
+        { x: 50.0, y: 38.4, t: "A transistor in a metal can", d: "The metal protects the crystal and gives off heat better.", k: ["b"] },
+        { x: 69.3, y: 45.0, t: "A power transistor", d: "It lets through currents of a few amperes, for example through motors.", k: ["c"] },
+        { x: 70.4, y: 18.5, t: "The metal tab", d: "It is screwed to a heat sink, because the transistor must not overheat.", k: ["d"] }
       ] },
     { t: "def", titlu: "The transistor", h: `<p>The middle region is called the <b>base</b> (B), and the outer ones the <b>emitter</b> (E) and the <b>collector</b> (C). The transistor is a system of two very close p–n junctions with opposite forward directions.</p><p>The transistor can <b>amplify</b> electric signals and can <b>close and open</b> circuits, like a switch with no moving parts.</p>` },
     { t: "p", h: `In the <b>common-base connection</b> the base belongs to both circuits: emitter–base and base–collector. The collector junction is connected in the reverse direction; on its own it lets through only a very small current of minority carriers. When the emitter junction is connected in the forward direction, electrons pass in large numbers from the emitter into the base. Since the base is thin, almost all of them reach the collector: the collector current is almost equal to the emitter current.` },
     { t: "p", h: `If the collector circuit holds a resistor of large resistance and a high-voltage source, a small change of voltage in the emitter circuit produces a large change of voltage across the resistor. This is how the transistor <b>amplifies</b> signals. For a p–n–p transistor the polarities of the sources are reversed.` },
+    { t: "sim", nume: "tranz" },
     { t: "stop", q: "The emitter current of a transistor is 5&nbsp;mA and the base current 0.1&nbsp;mA. What is the collector current?",
       opt: ["5.1&nbsp;mA", "4.9&nbsp;mA", "0.1&nbsp;mA", "50&nbsp;mA"], c: 1,
       ex: "Charge does not build up: the emitter current splits between base and collector, Ic = 5 − 0.1 = 4.9 mA.",
       indiciu: "Apply the junction rule: the current going in equals the sum of the currents going out." },
+    { t: "fig", id: "foto-integrat67", foto: "img/t67-integrat.webp", alt: "An opened integrated circuit: a silicon die in the centre connected to the pins by gold wires", cap: "An integrated circuit without its lid (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 50.0, y: 50.3, t: "The silicon die", d: "It holds the transistors, diodes, resistors and capacitors, connected by very thin metal tracks.", k: ["s"] },
+        { x: 59.5, y: 38.4, t: "The gold wires", d: "They are thinner than a hair and connect the die to the pins.", k: ["f"] },
+        { x: 74.4, y: 74.1, t: "The pins", d: "They are soldered to the board of the device.", k: ["p"] },
+        { x: 41.7, y: 19.8, t: "The package", d: "It protects the die from dust, light and knocks.", k: ["c"] }
+      ] },
     { t: "p", h: `Modern technology made <b>integrated circuits</b> possible: semiconductor crystals holding a large number of diodes, transistors, resistors and capacitors. Thanks to them computers have shrunk to the size of a school bag and smaller. Diodes and transistors cannot work at high temperatures: the concentration of intrinsic carriers becomes so large that the impurities no longer play any role.` },
     { t: "ist", titlu: "Research in Moldova", h: "The group led by Academician Sergiu Rădăuțanu obtained and studied new semiconductor substances. Under Academician Alexei Simașchevici semiconductor solar cells were developed, and Academician Andrei Andrieș's team obtained semiconductor fibres for optical communication." },
+    { t: "fig", id: "foto-solara67", foto: "img/t67-solara.webp", alt: "A blue solar cell held by gloved hands in a laboratory", cap: "A silicon solar cell (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 52.1, y: 52.9, t: "The silicon", d: "Close to the surface it has a p–n junction. Light creates electron–hole pairs and the field of the junction separates them.", k: ["s"] },
+        { x: 37.2, y: 48.9, t: "The contact strips", d: "They collect the current from the whole surface.", k: ["c"] },
+        { x: 47.6, y: 31.7, t: "The thin lines", d: "They are narrow so as to shade the silicon as little as possible.", k: ["l"] }
+      ] },
     { t: "p", uz: 1, h: `<b>From everyday life: what the transistor does</b> <table class="tab"><tr><th>Where</th><th>Its role</th><th>Effect</th></tr><tr><td>A phone processor</td><td>a switch</td><td>billions of transistors switch on and off, and this is how calculations are made</td></tr><tr><td>A portable speaker</td><td>an amplifier</td><td>the weak signal from the phone becomes loud sound</td></tr><tr><td>A lamp with a sensor</td><td>a switch</td><td>the small current of the sensor turns on a powerful bulb</td></tr><tr><td>A hearing aid</td><td>an amplifier</td><td>it makes weak sounds louder for a person who is hard of hearing</td></tr></table>` },
+    { t: "fig", id: "foto-boxa67", foto: "img/t67-boxa.webp", alt: "A round speaker and a phone on a wooden table", cap: "A portable speaker amplifies the phone's signal (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 37.2, y: 52.9, t: "The speaker", d: "Its transistors control the large current in the loudspeaker. The energy comes from the speaker's own battery.", k: ["b"] },
+        { x: 62.5, y: 66.1, t: "The phone", d: "It sends a very low-power signal by radio waves.", k: ["t"] },
+        { x: 41.3, y: 65.6, t: "The indicator", d: "It is an LED showing that the speaker is on.", k: ["l"] }
+      ] },
+    { t: "fig", id: "foto-auditiv67", foto: "img/t67-auditiv.webp", alt: "A hearing aid and a round battery on a light cloth", cap: "A hearing aid (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 46.7, y: 30.7, t: "The microphones", d: "They turn sound into a weak electric signal.", k: ["m"] },
+        { x: 46.1, y: 52.9, t: "The amplifier", d: "It is inside the case: an integrated circuit with a great many transistors boosts mainly the sounds the person does not hear well.", k: ["a"] },
+        { x: 31.6, y: 39.7, t: "The tube", d: "It carries the amplified sound into the ear.", k: ["t"] },
+        { x: 68.9, y: 63.5, t: "The battery", d: "It supplies the energy. Never leave button batteries within reach of small children: they are very dangerous if swallowed.", k: ["b"] }
+      ] },
+    { t: "fig", id: "foto-robot67", foto: "img/t67-robot.webp", alt: "A two-wheeled robot with an electronic board on top and a lit LED strip in front", cap: "A school robot with an LED strip (illustrative image). Move the mouse over the numbers or tap them.",
+      pts: [
+        { x: 52.1, y: 43.0, t: "The board", d: "One of its pins can give only a few milliamperes, enough for the base of a transistor.", k: ["p"] },
+        { x: 53.0, y: 69.3, t: "The LED strip", d: "It draws a much larger current, which passes through the collector of the transistor.", k: ["l"] },
+        { x: 65.5, y: 55.6, t: "The ultrasonic sensor", d: "It measures the distance to an obstacle. Following its signal, the board can light the strip.", k: ["u"] },
+        { x: 47.6, y: 58.2, t: "The batteries", d: "They supply the current for the strip and the motors. The transistor only controls it.", k: ["a"] }
+      ] },
     { t: "exemplu", titlu: "Solved problem: a robot switches on an LED strip", enunt: `A robot's board can supply only a few milliamperes on a pin, but the LED strip needs 0.5&nbsp;A. A transistor has a collector current 100 times larger than its base current. What base current is needed? What is the emitter current?`,
       seDa: [`<i>I</i><sub>c</sub> = 0.5&nbsp;A`, `<i>I</i><sub>c</sub> = 100·<i>I</i><sub>b</sub>`], si: [`the data are in SI units`],
       pasi: [`<i>I</i><sub>b</sub> = ${fr(`<i>I</i><sub>c</sub>`, `100`)} = ${fr(`0.5&nbsp;A`, `100`)} = 0.005&nbsp;A = 5&nbsp;mA`, `<i>I</i><sub>e</sub> = <i>I</i><sub>b</sub> + <i>I</i><sub>c</sub> = 0.005&nbsp;A + 0.5&nbsp;A = 0.505&nbsp;A`, `A small current controls one that is 100 times larger.`], r: `<i>I</i><sub>b</sub> = 5&nbsp;mA; <i>I</i><sub>e</sub> = 505&nbsp;mA` },
     { t: "exemplu", titlu: "Solved problem: the microphone amplifier", enunt: `A microphone changes the voltage in the emitter circuit by 10&nbsp;mV, and the collector current changes by 2&nbsp;mA. There is a 1&nbsp;kΩ resistor in the collector circuit. How many times is the voltage amplified?`,
       seDa: [`Δ<i>U</i><sub>1</sub> = 10&nbsp;mV`, `Δ<i>I</i><sub>c</sub> = 2&nbsp;mA`, `<i>R</i> = 1&nbsp;kΩ`], si: [`Δ<i>U</i><sub>1</sub> = 0.01&nbsp;V`, `Δ<i>I</i><sub>c</sub> = 2·10<sup>−3</sup>&nbsp;A`, `<i>R</i> = 10<sup>3</sup>&nbsp;Ω`],
       pasi: [`Δ<i>U</i><sub>2</sub> = <i>R</i>·Δ<i>I</i><sub>c</sub> = 10<sup>3</sup> × 2·10<sup>−3</sup>&nbsp;V = 2&nbsp;V`, `${fr(`Δ<i>U</i><sub>2</sub>`, `Δ<i>U</i><sub>1</sub>`)} = ${fr(`2&nbsp;V`, `0.01&nbsp;V`)} = 200`], r: `200 times` },
+    { t: "exemplu", titlu: "Solved problem: the resistor in the base circuit", enunt: `A pin on a robot's board gives a voltage of 5&nbsp;V. To light the LED strip fully, the base of the transistor needs a current of 5&nbsp;mA. The voltage between base and emitter is 0.7&nbsp;V. What resistor must be connected between the pin and the base?`,
+      seDa: [`<i>U</i> = 5&nbsp;V`, `<i>U</i><sub>1</sub> = 0.7&nbsp;V`, `<i>I</i> = 5&nbsp;mA`], si: [`<i>I</i> = 5·10<sup>−3</sup>&nbsp;A`],
+      pasi: [`The resistor and the base–emitter junction are in series, so the resistor is left with <i>U</i><sub>2</sub> = <i>U</i> − <i>U</i><sub>1</sub> = 4.3&nbsp;V.`, `<i>R</i> = ${fr(`<i>U</i><sub>2</sub>`, `<i>I</i>`)} = ${fr(`4.3&nbsp;V`, `5·10<sup>−3</sup>&nbsp;A`)} = 860&nbsp;Ω`, `Without the resistor the current would be far too large and both the transistor and the pin could be damaged.`], r: `<i>R</i> = 860&nbsp;Ω` },
+    { t: "exemplu", titlu: "Solved problem: how many electrons are lost in the base", enunt: `The emitter current of an n–p–n transistor is 10&nbsp;mA. Of the electrons leaving the emitter, 99&nbsp;% reach the collector and the others recombine in the base. Find the collector current, the base current and the number of electrons that recombine in one second.`,
+      seDa: [`<i>I</i><sub>E</sub> = 10&nbsp;mA`, `<i>I</i><sub>C</sub> = 0.99<i>I</i><sub>E</sub>`, `<i>e</i> = 1.6·10<sup>−19</sup>&nbsp;C`, `<i>t</i> = 1&nbsp;s`], si: [`<i>I</i><sub>E</sub> = 0.01&nbsp;A`],
+      pasi: [`<i>I</i><sub>C</sub> = 0.99 × 10&nbsp;mA = 9.9&nbsp;mA`, `<i>I</i><sub>B</sub> = <i>I</i><sub>E</sub> − <i>I</i><sub>C</sub> = 0.1&nbsp;mA = 10<sup>−4</sup>&nbsp;A`, `<i>N</i> = ${fr(`<i>I</i><sub>B</sub><i>t</i>`, `<i>e</i>`)} = ${fr(`10<sup>−4</sup>`, `1.6·10<sup>−19</sup>`)} ≈ 6.3·10<sup>14</sup>`, `If the base were thick, far more electrons would recombine and the transistor would amplify poorly.`], r: `<i>I</i><sub>C</sub> = 9.9&nbsp;mA; <i>I</i><sub>B</sub> = 0.1&nbsp;mA; <i>N</i> ≈ 6.3·10<sup>14</sup>` },
+    { t: "exemplu", titlu: "Solved problem: how long a hearing-aid battery lasts", enunt: `A hearing-aid battery has a voltage of 1.45&nbsp;V and a capacity of 300&nbsp;mA·h. The transistor amplifier draws a mean current of 1.5&nbsp;mA. How many days does the battery last if the device is worn 12&nbsp;h a day? What energy does it supply?`,
+      seDa: [`<i>U</i> = 1.45&nbsp;V`, `<i>q</i> = 300&nbsp;mA·h`, `<i>I</i> = 1.5&nbsp;mA`], si: [`<i>q</i> = 0.3 × 3600&nbsp;C = 1080&nbsp;C`, `<i>I</i> = 1.5·10<sup>−3</sup>&nbsp;A`],
+      pasi: [`<i>t</i> = ${fr(`<i>q</i>`, `<i>I</i>`)} = ${fr(`1080`, `1.5·10<sup>−3</sup>`)}&nbsp;s = 7.2·10<sup>5</sup>&nbsp;s = 200&nbsp;h`, `200 : 12 ≈ 16.7, so the battery lasts about 16 days.`, `<i>W</i> = <i>q</i><i>U</i> = 1080 × 1.45&nbsp;J ≈ 1570&nbsp;J`], r: `about 16 days; <i>W</i> ≈ 1570&nbsp;J` },
     { t: "ret", titlu: "Remember", h: `<p>The transistor has three regions (emitter, base, collector) and two very close p–n junctions. The collector current is almost equal to the emitter current.</p><p>A small change of voltage in the emitter circuit produces a large change of voltage in the collector circuit: the transistor amplifies signals.</p>` },
     { t: "concepte", lista: ["transistor", "n–p–n transistor", "p–n–p transistor", "base", "emitter", "collector", "common-base connection", "amplify", "integrated circuits"] }
   ],

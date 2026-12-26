@@ -196,7 +196,7 @@ function incheiere(zona, st, rezHtml, extra) {
 const FOTO = {
   fond41: "img/t41-fond.webp",
   masa41: "img/t41-masa.webp", sferaS: "img/s-sfera-suport.webp", sferaM: "img/s-sfera-metal.webp", placaS: "img/s-placa-sticla.webp", tubS: "img/s-tub-stins.webp", tubA: "img/s-tub-aprins.webp",
-  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", rezistor: "img/s-rezistor.webp", multim: "img/s-multimetru.webp", comut: "img/s-comutator.webp", aparat: "img/s-aparat.webp", reostat: "img/t55-reostat-gol.webp", cursor: "img/s-cursor.webp", spirala61: "img/t61-spirala.webp", spiralaR: "img/s-spirala.webp", vas61: "img/t61-vas.webp", magnetC: "img/s-magnet-cub.webp", pamantS: "img/s-pamant.webp",
+  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", rezistor: "img/s-rezistor.webp", multim: "img/s-multimetru.webp", comut: "img/s-comutator.webp", aparat: "img/s-aparat.webp", reostat: "img/t55-reostat-gol.webp", cursor: "img/s-cursor.webp", spirala61: "img/t61-spirala.webp", spiralaR: "img/s-spirala.webp", vas61: "img/t61-vas.webp", magnetC: "img/s-magnet-cub.webp", termist62: "img/s-termistor.webp", fotorez62: "img/s-fotorezistor.webp", dioda62: "img/s-dioda.webp", pamantS: "img/s-pamant.webp",
   placaSus: "img/s-placa-sus.webp", placaJos: "img/s-placa-jos.webp"
 };
 const _foto = {};
@@ -2458,60 +2458,73 @@ S.supra = (el) => {
 
 /* ---------- 6.2 Termistorul și fotorezistorul ---------- */
 S.semicond = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: termistorul, fotorezistorul și conductorul metalic");
+  const box = cutie(el, "Simulare: termistorul, fotorezistorul și conductorul metalic");
   indemn(box, "Alege elementul din circuit, apoi schimbă temperatura și iluminarea. Urmărește indicația ampermetrului și numărul de purtători liberi.");
-  const P = panza(box, 640, 240, "Un circuit cu sursă, ampermetru și un element semiconductor sau metalic, încălzit sau iluminat");
+  const P = panza(box, 640, 360, "Un circuit cu sursă, ampermetru și un element semiconductor sau metalic, încălzit sau iluminat");
   const r = afisaj(box, [["r", "Rezistența R"], ["i", "Intensitatea I"]]);
   const ctl = controale(box, `<label>Elementul <select data-k="e"><option value="0">termistor</option><option value="1">fotorezistor</option><option value="2">fir metalic</option></select></label>${rng("t", "t, °C", -20, 120, 5, 20)}${rng("l", "Iluminarea, %", 0, 100, 5, 0)}`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`), U = 6;
-  const P0 = []; for (let i = 0; i < 60; i++) P0.push([Math.random(), Math.random(), Math.random() * PI2]);
-  let faza = 0;
+  const g = (k) => ctl.querySelector(`[data-k="${k}"]`), U = 6, P0 = []; for (let i = 0; i < 60; i++) P0.push([Math.random(), Math.random(), Math.random() * PI2]);
+  const Rf = (e, t, L) => { const T = t + 273; return e === 0 ? 1000 * Math.exp(3500 * (1 / T - 1 / 298)) : e === 1 ? 100000 / (1 + 0.49 * L) * Math.exp(1500 * (1 / T - 1 / 298)) : 100 * (1 + 0.004 * t); };
+  let faza = 0, ts = 0;
   return bucla(P.c, (dt) => {
-    const e = +g("e").value, t = +g("t").value, L = +g("l").value, T = t + 273, x = P.x;
+    const e = +g("e").value, t = +g("t").value, L = +g("l").value, x = P.x, R = Rf(e, t, L), I = U / R; ts += dt;
     ctl.querySelector('[data-v="t"]').textContent = t; ctl.querySelector('[data-v="l"]').textContent = L;
-    const R = e === 0 ? 1000 * Math.exp(3500 * (1 / T - 1 / 298)) : e === 1 ? 100000 / (1 + 0.49 * L) * Math.exp(1500 * (1 / T - 1 / 298)) : 100 * (1 + 0.004 * t);
-    const I = U / R, nr = e === 2 ? 60 : Math.max(2, Math.min(60, Math.round(60 * Math.log10(1 + 2000 / R) / Math.log10(3)))); faza += Math.min(1, I * 200) * 40 * dt;
-    x.clearRect(0, 0, 640, 240);
-    fire(x, [[60, 190], [60, 60], [230, 60]], C.ink, 2); fire(x, [[470, 60], [580, 60], [580, 190], [326, 190]], C.ink, 2); fire(x, [[282, 190], [60, 190]], C.ink, 2);
-    batC(x, 290, 190, C); text(x, "6 V", 298, 226, C.muted, "center", "700 12px Inter, sans-serif"); apC(x, 580, 125, "mA", C);
-    cutieR(x, 230, 30, 240, 60, 10, e === 2 ? "rgba(203,213,225,.25)" : "rgba(126,224,245,.15)", C.ink);
-    text(x, TR(["termistor", "fotorezistor", "fir metalic"][e]), 350, 22, C.muted, "center", "700 12px Inter, sans-serif");
-    P0.slice(0, nr).forEach((p) => { p[2] += dt * 4; const xx = 240 + 220 * ((p[0] + faza / 220) % 1), yy = 40 + 40 * p[1] + Math.sin(p[2]) * 3; disc(x, xx, yy, 3.2, "#5aa8ff"); });
-    if (L > 0) for (let k = 0; k < 5; k++) sageata(x, 250 + k * 45, 130, 268 + k * 45, 98, `rgba(255,214,102,${0.3 + L / 150})`, 2.5);
-    if (t > 40) { const h = Math.min(26, (t - 30) / 3); x.fillStyle = "rgba(255,140,40,.8)"; x.beginPath(); x.moveTo(420, 132); x.quadraticCurveTo(436, 132 - h * 2, 452, 132); x.fill(); }
-    if (t < 0) text(x, "❄", 436, 130, C.sky, "center", "700 18px Inter, sans-serif");
-    curgere(x, [[60, 190], [60, 60], [230, 60]], faza, C.acc); curgere(x, [[470, 60], [580, 60], [580, 190], [326, 190]], faza, C.acc);
-    r.r.textContent = (R >= 1e4 ? sci(R, 2) : fmt(R, R < 100 ? 1 : 0)) + OHM; r.i.textContent = (I * 1000 < 0.01 ? sci(I * 1000, 2) : fmt(I * 1000, 2)) + " mA";
+    const nr = e === 2 ? 60 : Math.max(2, Math.min(60, Math.round(60 * Math.log10(1 + 2000 / R) / Math.log10(5)))); faza += (I < 1e-5 ? 0 : 8 + 60 * Math.min(1, I / .06)) * dt;
+    const bg = foto("fond41"); if (bg) x.drawImage(bg, 0, 0, 640, 360); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 360); }
+    const et = (s, X, Y, c = "#fff", al = "center", q = 14) => textF(x, s, X, Y, c, al, `800 ${q}px Inter, sans-serif`), CX = 190, YB = 250;
+    // lumina cade de sus, căldura vine de jos
+    if (L > 0) { const q = x.createLinearGradient(0, 0, 0, 170); q.addColorStop(0, `rgba(255,232,150,${.12 + L / 170})`); q.addColorStop(1, "rgba(255,225,130,0)"); x.fillStyle = q; x.beginPath(); x.moveTo(CX - 26, 0); x.lineTo(CX + 26, 0); x.lineTo(CX + 104, 170); x.lineTo(CX - 104, 170); x.fill(); }
+    { const q = x.createRadialGradient(CX, 96, 10, CX, 96, 100), k = t > 20 ? (t - 20) / 100 : (20 - t) / 40; q.addColorStop(0, t > 20 ? `rgba(255,96,40,${.65 * k})` : `rgba(120,200,255,${.6 * k})`); q.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = q; x.fillRect(CX - 100, 0, 200, 200); }
+    const im = foto(e ? "fotorez62" : "termist62"), K = .345, d = e === 2 ? 60 : e ? 66 * K : 47.5 * K;
+    const D1 = [[CX - d, YB], [50, YB], [50, 322], [330, 322], [330, YB], [CX + d, YB]]; fir52(x, D1); if (I >= 1e-5) curgere(x, D1, faza, "#ffd166", 24, 3);
+    if (e < 2) { if (im) x.drawImage(im, CX - im.naturalWidth * K / 2, YB - 622 * K + 2, im.naturalWidth * K, 622 * K); else cutieR(x, CX - 35, 50, 70, 70, 35, "#2d4a44"); }
+    else { fir52(x, [[CX - 60, YB], [CX - 60, 110]]); fir52(x, [[CX + 60, YB], [CX + 60, 110]]); for (const [c, w] of [["#4d2410", 9], ["#d98148", 5]]) { x.strokeStyle = c; x.lineWidth = w; x.lineCap = "round"; x.beginPath(); for (let i = 0; i <= 160; i++) { const u = i / 160, X = CX - 60 + 120 * u + 7 * Math.sin(u * 9 * PI2), Y = 110 - 24 * Math.sin(u * 9 * PI2 + 1.57) + 24; i ? x.lineTo(X, Y - 24) : x.moveTo(X, Y - 24); } x.stroke(); } x.lineCap = "butt"; }
+    x.save(); x.translate(120, 322); x.rotate(-Math.PI / 2); baterie46(x, 0, 0, ""); x.restore(); et("6 V", 120, 292, "#ffd166"); cutieR(x, 196, 300, 114, 44, 7, "#2b303b", "#626a79"); lcd52(x, 202, 306, 102, 32, fx(I * 1000, 2) + " mA");
+    // termometrul
+    cutieR(x, 26, 40, 22, 150, 11, "rgba(230,240,255,.22)", "rgba(255,255,255,.7)"); const hy = 178 - (t + 20) / 140 * 126; x.fillStyle = t > 20 ? "#e5462f" : "#3f8fe0"; x.fillRect(33, hy, 8, 190 - hy); disc(x, 37, 194, 14, t > 20 ? "#e5462f" : "#3f8fe0"); et(t + " °C", 37, 228, "#fff");
+    // în interior: rețeaua și purtătorii liberi
+    cutieR(x, 366, 14, 262, 128, 12, "rgba(6,16,44,.8)", "rgba(255,255,255,.3)"); et("în interior: purtătorii liberi", 497, 34, "#d6e2f7", "center", 12.5);
+    for (let i = 0; i < 8; i++) for (let j = 0; j < 3; j++) { const am = Math.max(0, t + 20) / 140 * 2.4; disc(x, 386 + i * 32 + am * Math.sin(ts * 17 + i * 3 + j), 58 + j * 32 + am * Math.cos(ts * 19 + i + j * 2), 7, e === 2 ? "#a9683f" : "#66758f"); }
+    P0.slice(0, nr).forEach((p) => { p[2] += dt * 5; const xx = 374 + 246 * (((p[0] - faza / 500) % 1 + 1) % 1), yy = 48 + 84 * p[1] + Math.sin(p[2]) * 3; disc(x, xx, yy, 3.4, "#7ee0f5"); });
+    // graficul rezistenței
+    const X0 = 408, Y0 = 326, W = 196, H = 134, fl = e === 1, a0 = fl ? 0 : -20, a1 = fl ? 100 : 120, f = (u) => (fl ? Rf(1, t, u) : Rf(e, u, L)), M = e === 2 ? 170 : f(a0), px = (u) => X0 + (u - a0) / (a1 - a0) * W, py = (v) => Y0 - v / M * H * .94;
+    cutieR(x, 366, 154, 262, 194, 12, "rgba(6,16,44,.8)", "rgba(255,255,255,.3)"); linieF(x, X0, Y0, X0 + W + 8, Y0, "#fff", 2); linieF(x, X0, Y0, X0, Y0 - H - 8, "#fff", 2); et("R", X0 - 16, Y0 - H + 4, "#fff"); et(fl ? "Iluminarea, %" : "t, °C", X0 + W + 8, Y0 - H - 6, "#d6e2f7", "right", 12);
+    (fl ? [0, 50, 100] : [-20, 50, 120]).forEach((u) => et((u < 0 ? "−" : "") + Math.abs(u), px(u), Y0 + 16, "#d6e2f7", "center", 11));
+    for (let i = 0; i < 40; i++) { const u = a0 + (a1 - a0) * i / 40, v = a0 + (a1 - a0) * (i + 1) / 40; linieF(x, px(u), py(f(u)), px(v), py(f(v)), e === 2 ? "#ff9a4d" : "#7ee0f5", 3); }
+    disc(x, px(fl ? L : t), py(R), 7, "#fff"); disc(x, px(fl ? L : t), py(R), 4, "#c7362b");
+    r.r.textContent = (R >= 1000 ? fmt(R / 1000, R < 1e4 ? 2 : 1) + " kΩ" : fmt(R, 0) + " Ω"); r.i.textContent = fmt(I * 1000, 2) + " mA";
   });
 };
 
 /* ---------- 6.2* Dioda semiconductoare ---------- */
 S.dioda = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: joncțiunea p–n în sens direct și în sens invers");
+  const box = cutie(el, "Simulare: joncțiunea p–n în sens direct și în sens invers");
   indemn(box, "Schimbă polaritatea sursei și tensiunea. În sens direct stratul de baraj se îngustează și curentul crește repede; în sens invers stratul se lărgește și curentul aproape lipsește.");
-  const P = panza(box, 640, 250, "O joncțiune p–n conectată la o sursă reglabilă și caracteristica ei curent-tensiune");
+  const P = panza(box, 640, 360, "O joncțiune p–n conectată la o sursă reglabilă și caracteristica ei curent-tensiune");
   const r = afisaj(box, [["u", "Tensiunea U"], ["i", "Intensitatea I"], ["s", "Sensul"]]);
-  const ctl = controale(box, `<button class="btn" data-k="p">Inversează polaritatea</button>${rng("u", "|U|, V", 0, 1, 0.02, 0.5)}`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  let dir = true, faza = 0;
-  g("p").onclick = () => { dir = !dir; };
+  const ctl = controale(box, `<button class="btn" data-k="p">Inversează polaritatea</button>${rng("u", "|U|, V", 0, 0.9, 0.02, 0.86)}`), g = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  let dir = true, f1 = 0, W0 = 16; g("p").onclick = () => { dir = !dir; };
   const Id = (u) => 1e-9 * (Math.exp(u / 0.045) - 1);
   return bucla(P.c, (dt) => {
-    const a = +g("u").value, U = dir ? a : -a * 10, I = Math.min(0.5, Id(U)), x = P.x;
+    const a = +g("u").value, U = dir ? a : -a * 10, I = Math.min(0.5, Id(U)), x = P.x, trece = I > 1e-4;
     ctl.querySelector('[data-v="u"]').textContent = fmt(dir ? a : a * 10, 2);
-    faza += Math.min(1, Math.max(0, I) * 20) * 60 * dt;
-    x.clearRect(0, 0, 640, 250);
-    const w = dir ? Math.max(3, 16 - a * 16) : 16 + a * 22;
-    cutieR(x, 40, 70, 130, 70, 6, "rgba(255,143,128,.15)", C.ink); cutieR(x, 170, 70, 130, 70, 6, "rgba(90,168,255,.15)", C.ink);
-    x.fillStyle = "rgba(245,158,11,.4)"; x.fillRect(170 - w, 70, 2 * w, 70);
-    text(x, "p", 52, 62, "#ff9b8f", "center", "800 15px Inter, sans-serif"); text(x, "n", 288, 62, "#8fc2ff", "center", "800 15px Inter, sans-serif");
-    for (let i = 0; i < 6; i++) { const xx = 52 + (i * 19 + (dir ? faza * 0.4 : 0)) % Math.max(10, 118 - w), yy = 88 + (i % 2) * 30; x.strokeStyle = "#ff9b8f"; x.lineWidth = 2; x.beginPath(); x.arc(xx, yy, 5, 0, PI2); x.stroke(); }
-    for (let i = 0; i < 6; i++) { const xx = 288 - (i * 19 + (dir ? faza * 0.4 : 0)) % Math.max(10, 118 - w), yy = 88 + ((i + 1) % 2) * 30; disc(x, xx, yy, 5, "#5aa8ff"); }
-    fire(x, [[40, 105], [20, 105], [20, 210], [150, 210]], C.ink, 2); fire(x, [[300, 105], [320, 105], [320, 210], [180, 210]], C.ink, 2);
-    if (dir) batC(x, 156, 210, C); else { linie(x, 168, 192, 168, 228, C.ink, 3); linie(x, 156, 200, 156, 220, C.ink, 6); text(x, "+", 178, 190, "#ff9b8f", "center", "900 13px Inter, sans-serif"); }
-    if (I > 1e-4) curgere(x, [[150, 210], [20, 210], [20, 105], [40, 105]], faza, C.acc);
-    graf6(x, C, { X: 470, Y: 160, W: 150, H: 130, x0: -1, xm: 1, ym: 0.5, f: (u) => (u < 0 ? 0 : Id(u)), et: ["U", "I"], pt: [Math.max(-1, U / 10), Math.max(0, I)] });
-    linie(x, 395, 160, 470, 160, C.ink, 1.5);
+    f1 += (trece ? 14 + 80 * Math.min(1, I / .3) : 0) * dt; W0 += ((dir ? Math.max(4, 18 - a * 16) : 18 + a * 30) - W0) * (1 - Math.exp(-dt * 6));
+    const bg = foto("fond41"); if (bg) x.drawImage(bg, 0, 0, 640, 360); else { x.fillStyle = "#0a1a3c"; x.fillRect(0, 0, 640, 360); }
+    const et = (s, X, Y, c = "#fff", al = "center", q = 14) => textF(x, s, X, Y, c, al, `800 ${q}px Inter, sans-serif`);
+    const A = 24, B = 396, C0 = 210, D = [[A, 48], [A, 318], [B, 318], [B, 48]]; fir52(x, D); if (trece) curgere(x, D, -f1, "#ffd166", 24, 3);
+    const im = foto("dioda62"); if (im) x.drawImage(im, A - 2, 28, B - A + 4, 40); else cutieR(x, 180, 30, 66, 36, 4, "#111");
+    // interiorul diodei, mărit
+    x.save(); x.setLineDash([5, 5]); linieF(x, 176, 66, 52, 112, "rgba(255,255,255,.6)", 1.5); linieF(x, 245, 66, 368, 112, "rgba(255,255,255,.6)", 1.5); x.restore();
+    const Y = 112, H = 112, X1 = 52, X2 = 368, w = W0; cutieR(x, X1, Y, C0 - X1, H, 6, "rgba(214,92,76,.55)", "#fff"); cutieR(x, C0, Y, X2 - C0, H, 6, "rgba(58,116,204,.55)", "#fff"); x.fillStyle = "rgba(242,179,61,.75)"; x.fillRect(C0 - w, Y + 1, 2 * w, H - 2);
+    if (w > 12) for (let j = 0; j < 4; j++) { et("−", C0 - w / 2, Y + 24 + j * 26, "#fff", "center", 15); et("+", C0 + w / 2, Y + 24 + j * 26, "#fff", "center", 15); }
+    const Lp = C0 - w - X1 - 18; for (let j = 0; j < 4; j++) for (let i = 0; i < 5; i++) { const q = ((i + (j % 2) * .5) * Lp / 5 + f1) % Lp, yy = Y + 17 + j * 26, hx = X1 + 9 + q, ex = X2 - 9 - q; x.strokeStyle = "#ffd2cb"; x.lineWidth = 2; x.beginPath(); x.arc(hx, yy, 6, 0, PI2); x.stroke(); linie(x, hx - 3, yy, hx + 3, yy, "#ffd2cb", 1.6); linie(x, hx, yy - 3, hx, yy + 3, "#ffd2cb", 1.6); disc(x, ex, yy, 6, "#7ec1ff"); linie(x, ex - 3, yy, ex + 3, yy, "#0a1a3c", 2); }
+    et("p", X1 + 12, Y - 8, "#ffb1a6", "center", 17); et("n", X2 - 12, Y - 8, "#a9d3ff", "center", 17); et("goluri", X1 + 50, Y + H + 18, "#ffd2cb", "center", 13); et("electroni", X2 - 50, Y + H + 18, "#a9d3ff", "center", 13); et("stratul de baraj", C0, Y + H + 18, "#ffd166", "center", 13);
+    x.save(); x.translate(130, 318); x.rotate(dir ? -Math.PI / 2 : Math.PI / 2); baterie46(x, 0, 0, ""); x.restore(); et(fmt(Math.abs(U), 2) + " V", 130, 288, "#ffd166"); cutieR(x, 236, 296, 122, 44, 7, "#2b303b", "#626a79"); lcd52(x, 242, 302, 110, 32, fmt(I * 1000, 1) + " mA");
+    et(trece ? "curentul trece" : "curentul nu trece", 210, 262, trece ? "#7ee787" : "#ffb1a6", "center", 15);
+    // caracteristica
+    cutieR(x, 414, 24, 216, 312, 12, "rgba(6,16,44,.8)", "rgba(255,255,255,.3)"); const OX = 512, OY = 288, sx = (u) => OX + (u < 0 ? u / 10 * 84 : u * 100), sy = (i) => OY - i / .5 * 212; linieF(x, 422, OY, 624, OY, "#fff", 2); linieF(x, OX, 312, OX, 56, "#fff", 2); et("I, mA", OX, 46, "#fff"); et("U, V", 624, OY + 38, "#fff", "right"); et("−10", sx(-10), OY + 18, "#d6e2f7", "center", 12); et("1", sx(1), OY + 18, "#d6e2f7", "center", 12); et(fmt(.5, 1), sx(.5), OY + 18, "#d6e2f7", "center", 12);
+    [250, 500].forEach((i) => { linieF(x, OX - 4, sy(i / 1000), OX + 4, sy(i / 1000), "#fff", 2); et(String(i), OX - 10, sy(i / 1000) + 5, "#d6e2f7", "right", 12); });
+    linieF(x, sx(-10), OY + 1.5, OX, OY, "#ff9a4d", 3); let u0 = 0; for (let i = 1; i <= 60; i++) { const u1 = .901 * i / 60; linieF(x, sx(u0), sy(Id(u0)), sx(u1), sy(Id(u1)), "#ff9a4d", 3); u0 = u1; } const up = U > .901 ? .901 : U; disc(x, sx(up), sy(Math.max(0, I)), 7, "#fff"); disc(x, sx(up), sy(Math.max(0, I)), 4, "#c7362b");
     r.u.textContent = (U < 0 ? "−" : "") + fmt(Math.abs(U), 2) + " V"; r.i.textContent = I < 1e-6 ? TR("practic zero") : fmt(I * 1000, 1) + " mA"; r.s.textContent = TR(dir ? "direct" : "invers");
   });
 };

@@ -852,61 +852,6 @@ const leg6 = (x1, y1, x2, y2, gol) => {
 };
 const axe6 = (p, x0, y0, x1, y1, ex, ey) => `<line class="st1" style="stroke-width:2" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" marker-end="url(#${p}k)"/><line class="st1" style="stroke-width:2" x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" marker-end="url(#${p}k)"/><text class="tx" x="${x1 - 6}" y="${y0 + 26}" text-anchor="end">${ex}</text><text class="tx" x="${x0 + 14}" y="${y1 + 8}">${ey}</text>`;
 
-/* 6.2 Rezistivitatea semiconductorului și a metalului în funcție de temperatură */
-F.rhoSemi = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Rezistivitatea semiconductorului scade la încălzire (curba 1), iar a metalului crește (curba 2)">${def("rs")}
-  ${axe6("rs", 80, 240, 660, 30, "T", "ρ")}
-  <g data-k="semi"><path class="st5" style="fill:none" d="M110 50 Q 170 200 620 222"/><text class="tx" x="128" y="56">1</text><text class="tx sm" x="140" y="96">semiconductor</text></g>
-  <g data-k="metal"><line class="st4" x1="80" y1="200" x2="620" y2="120"/><text class="tx" x="628" y="118">2</text><text class="tx sm" x="610" y="150" text-anchor="end">metal</text></g></svg>`;
-
-/* 6.2* Conducția intrinsecă: perechea electron–gol în cristalul de siliciu */
-F.cristalSi = () => {
-  const X = [120, 230, 340, 450, 560], Y = [70, 170, 270];
-  let b = "", a = "";
-  Y.forEach((y, j) => X.forEach((x, i) => {
-    if (i < 4) b += leg6(x + 22, y, X[i + 1] - 22, y, j === 1 && i === 2);
-    if (j < 2) b += leg6(x, y + 22, x, Y[j + 1] - 22, false);
-    a += at6(x, y);
-  }));
-  return `<svg viewBox="0 0 720 330" class="ilus" role="img" aria-label="Cristalul de siliciu: un electron a părăsit legătura covalentă și a devenit liber, iar în locul lui a rămas un gol încărcat pozitiv">${def("cr")}
-  <g data-k="leg">${b}</g><g data-k="at">${a}</g>
-  <g data-k="gol"><circle cx="402" cy="170" r="16" class="st2 dash" style="stroke:#d9473a"/><text class="tx it" x="402" y="214" text-anchor="middle" style="fill:#d9473a">p</text></g>
-  <g data-k="el"><circle cx="396" cy="120" r="8" fill="#2f6fd6"/><text class="tx it" x="414" y="112" style="fill:#2f6fd6">n</text>${fv("cr", "b", 386, 120, 354, 120)}</g>
-  <g data-k="e">${lc("cr", 600, 310, 700, 310)}<text class="tx it" x="584" y="318" text-anchor="end" style="fill:var(--c4)">E</text></g></svg>`;
-};
-
-/* 6.2* Semiconductoare cu impurități: tip n (donor) și tip p (acceptor) */
-F.dopaj = () => {
-  const panou = (x0, imp, n) => {
-    const X = [x0, x0 + 100, x0 + 200], Y = [60, 150, 240]; let b = "", a = "";
-    Y.forEach((y, j) => X.forEach((x, i) => {
-      if (i < 2) b += leg6(x + 22, y, X[i + 1] - 22, y, !n && j === 1 && i === 1);
-      if (j < 2) b += leg6(x, y + 22, x, Y[j + 1] - 22, false);
-      a += i === 1 && j === 1 ? at6(x, y, imp, 24, n ? "#7c3aed" : "#0e7490") : at6(x, y);
-    }));
-    return b + a;
-  };
-  return `<svg viewBox="0 0 720 320" class="ilus" role="img" aria-label="În stânga, fosforul cedează al cincilea electron: semiconductor de tip n. În dreapta, indiului îi lipsește un electron și apare un gol: semiconductor de tip p">${def("dp")}
-  <g data-k="pn">${panou(60, "P", true)}<text class="tx" x="160" y="306" text-anchor="middle">tip n</text></g>
-  <g data-k="pp">${panou(460, "In", false)}<text class="tx" x="560" y="306" text-anchor="middle">tip p</text></g>
-  <g data-k="donor"><circle cx="198" cy="112" r="8" fill="#2f6fd6"/><text class="tx it" x="214" y="102" style="fill:#2f6fd6">e⁻</text></g>
-  <g data-k="acc"><circle cx="610" cy="150" r="17" class="st2 dash" style="stroke:#d9473a"/><text class="tx sm" x="610" y="192" text-anchor="middle" style="fill:#d9473a">gol</text></g></svg>`;
-};
-
-/* 6.2* Joncțiunea p–n în sens direct și în sens invers; caracteristica diodei */
-F.jonctiune = () => {
-  const bloc = (y, w) => {
-    let g = "", e = ""; for (let i = 0; i < 5; i++) { g += gol6(78 + i * 20, y + 20 + (i % 2) * 26, 7); e += `<circle cx="${(220 + w) + i * 22}" cy="${y + 20 + ((i + 1) % 2) * 26}" r="6" fill="#2f6fd6"/>`; }
-    return `<rect x="60" y="${y}" width="140" height="66" rx="4" class="fl-w"/><rect x="200" y="${y}" width="140" height="66" rx="4" class="fl-w"/><rect x="${200 - w}" y="${y}" width="${2 * w}" height="66" style="fill:#f59e0b;opacity:.35"/>${g}${e}<text class="tx" x="70" y="${y - 8}">p</text><text class="tx" x="326" y="${y - 8}">n</text>`;
-  };
-  return `<svg viewBox="0 0 720 320" class="ilus" role="img" aria-label="Joncțiunea p–n: în sens direct stratul de baraj se îngustează și curentul trece; în sens invers stratul se lărgește și curentul aproape lipsește">${def("jn")}
-  <text class="tx sm" x="20" y="40">a)</text><text class="tx sm" x="20" y="190">b)</text>
-  <g data-k="dir">${bloc(46, 8)}${fir5("60,79 30,79 30,140 180,140")}${batH5(180, 140)}${fir5("196,140 370,140 370,79 340,79")}<text class="tx sm" x="170" y="168">+</text><text class="tx sm" x="204" y="168">−</text>${fv("jn", "r", 230, 122, 290, 122)}<text class="tx it" x="300" y="128" style="fill:var(--c5)">I</text></g>
-  <g data-k="inv">${bloc(196, 22)}${fir5("60,229 30,229 30,290 180,290")}${batH5(180, 290)}${fir5("196,290 370,290 370,229 340,229")}<text class="tx sm" x="170" y="318">+</text><text class="tx sm" x="204" y="318">−</text></g>
-  <g data-k="baraj"><line class="st2 dash" x1="200" y1="36" x2="200" y2="118"/><text class="tx sm" x="200" y="30" text-anchor="middle">stratul de baraj</text></g>
-  <g data-k="graf">${axe6("jn", 560, 230, 700, 40, "U", "I")}<line class="st1" style="stroke-width:2" x1="430" y1="230" x2="560" y2="230"/><path class="st5" style="fill:none" d="M430 234 L 560 232 Q 620 228 650 50"/></g>
-  <g data-k="simb"><line class="st1" x1="500" y1="290" x2="530" y2="290"/><polygon points="530,276 530,304 556,290" class="fl-k"/><line class="st1" x1="558" y1="274" x2="558" y2="306"/><line class="st1" x1="558" y1="290" x2="590" y2="290"/></g></svg>`;
-};
-
 /* 6.3 Baia electrolitică */
 F.electroliza = () => {
   let c = "", n = "";
@@ -1508,6 +1453,37 @@ F["foto-platina"] = () => peste("fpt1", `${DEF36}${et(1010, 620, LB("0 °C: 100 
 F["foto-supra-r"] = () => { const x = (T) => 140 + T * 128, y = (T) => 650 - 4.9 * (12 + 1.05 * T * T), p = []; for (let i = 0; i <= 40; i++) { const T = 4.15 + i * 3.85 / 40; p.push([x(T), y(T)]); }
   return peste("fsr1", `${DEF36}${axe52("T, K", "R")}${[2, 4, 6, 8].map((T) => `<path d="M${x(T)} 640 v 20" stroke="#fff" stroke-width="4"/>${et(x(T), 700, T)}`).join("")}<g data-k="normal">${linF(p, "#ff9a4d", 8)}${et(850, 300, LB("starea normală", "нормальное состояние", "normal state"))}</g><g data-k="tc">${linF([[x(4.15), y(4.15)], [x(4.15), 646]], "#ff9a4d", 8)}${pct52(`M${x(4.15)} 130 V${y(4.15)}`)}${etI(x(4.15), 100, "T" + jos8("C") + `<tspan dy="-8"> = ${LB("4,15 K", "4,15 К", "4.15 K")}</tspan>`)}</g><g data-k="supra">${linF([[144, 646], [x(4.15), 646]], "#7ee0f5", 12)}${et(400, 610, LB("supraconductor: R = 0", "сверхпроводник: R = 0", "superconductor: R = 0"))}</g>`); };
 F["foto-magnet"] = () => peste("fmg1", `${DEF36}<g data-k="f">${sgL(520, 250, 520, 130, "#7ee787", 9)}${etI(476, 190, "F")}${sgL(824, 250, 824, 370, "#ff9a4d", 9)}${etI(868, 330, "G")}</g>`);
+/* ===== Tema 6.2 ===== */
+const DEF62 = `${DEF36}<defs><radialGradient id="at62" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f4f7fb"/><stop offset=".45" stop-color="#93a3bb"/><stop offset="1" stop-color="#33415c"/></radialGradient><radialGradient id="at62p" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f0ddff"/><stop offset=".45" stop-color="#9a5fe0"/><stop offset="1" stop-color="#3f1a78"/></radialGradient><radialGradient id="at62i" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d3fbff"/><stop offset=".45" stop-color="#1f9bb5"/><stop offset="1" stop-color="#0a4452"/></radialGradient></defs>`;
+const atom62 = (x, y, s = "Si", g = "at62", r = 44) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${g})" stroke="#0a1230" stroke-width="2.5"/><text x="${x}" y="${y + 12}" text-anchor="middle" fill="#fff" stroke="rgba(5,14,40,.8)" stroke-width="5" paint-order="stroke" style="font:800 34px Inter,sans-serif">${s}</text>`;
+const gol62 = (x, y, r = 15) => `<circle cx="${x}" cy="${y}" r="${r}" fill="rgba(255,120,100,.25)" stroke="#ff7a6b" stroke-width="4"/><path d="M${x - r * .5} ${y} h ${r} M${x} ${y - r * .5} v ${r}" stroke="#ffd2cb" stroke-width="3.5"/>`;
+/* legătura covalentă: doi electroni între doi atomi vecini; lipsa = locul rămas liber */
+const leg62 = (x1, y1, x2, y2, lipsa = false) => { const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, h = y1 === y2, L = Math.abs(x2 - x1) + Math.abs(y2 - y1) - 70; return `<ellipse cx="${mx}" cy="${my}" rx="${h ? L / 2 : 27}" ry="${h ? 27 : L / 2}" fill="rgba(126,224,245,.1)" stroke="rgba(126,224,245,.45)" stroke-width="2.5"/>${lipsa ? gol62(h ? mx : mx - 14, h ? my - 14 : my, 14) : elc61(h ? mx : mx - 13, h ? my - 13 : my, 11)}${elc61(h ? mx : mx + 13, h ? my + 13 : my, 11)}`; };
+F["foto-placheta"] = () => peste("fpl62", "");
+F["foto-rho-semi"] = () => peste("frs62", `${DEF36}${axe52("T", "ρ")}<g data-k="semi">${linF([...Array(41)].map((q, i) => { const u = i / 40; return [190 + 960 * u, 610 - 480 * Math.exp(-4.2 * u)]; }), "#7ee0f5", 8)}${et(500, 230, LB("semiconductor", "полупроводник", "semiconductor"))}</g><g data-k="metal">${linF([[140, 520], [1150, 330]], "#ff9a4d", 8)}${et(1060, 290, LB("metal", "металл", "metal"))}</g>`);
+F["foto-senzori62"] = () => peste("fsz62", `${DEF36}<path d="M672 70 V 700" stroke="rgba(255,255,255,.3)" stroke-width="3" stroke-dasharray="10 10"/><g data-k="t">${IMG("s-termistor", 262, 150, 172, 520)}${et(348, 100, LB("termistor", "терморезистор", "thermistor"))}</g><g data-k="f">${IMG("s-fotorezistor", 890, 150, 216, 520)}${et(998, 100, LB("fotorezistor", "фоторезистор", "photoresistor"))}</g>`);
+F["foto-incubator"] = () => peste("fin62", `<g data-k="d">${lcd53(514, 592, LB("37,5°", "37,5°", "37.5°"), 40, "middle", 'transform="rotate(7 514 580)"')}</g>`);
+F["foto-felinar"] = () => peste("ffe62", "");
+F["foto-cristal"] = () => { const X = [150, 390, 630, 870, 1110], Y = [130, 350, 570]; let b = "", a = "";
+  Y.forEach((y, j) => X.forEach((x, i) => { if (i < 4) b += leg62(x, y, X[i + 1], y, j === 1 && i === 2); if (j < 2) b += leg62(x, y, x, Y[j + 1]); a += atom62(x, y); }));
+  return peste("fcr62", `${DEF62}<g data-k="leg">${b}</g><g data-k="at">${a}</g><g data-k="gol"><circle cx="750" cy="336" r="28" fill="none" stroke="#ff7a6b" stroke-width="3" stroke-dasharray="7 6"/>${etI(750, 440, "p")}</g><g data-k="el">${elc61(740, 236, 17)}${sgL(712, 236, 650, 236, "#7ee0f5", 6)}${etI(776, 232, "n")}</g><g data-k="e">${sgL(1010, 690, 1280, 690, "#ffd166", 8)}${etI(970, 702, "E")}</g>`); };
+F["foto-dopaj"] = () => { const pan = (x0, s, n) => { const X = [x0, x0 + 200, x0 + 400], Y = [110, 330, 550]; let b = "", a = "";
+    Y.forEach((y, j) => X.forEach((x, i) => { if (i < 2) b += leg62(x, y, X[i + 1], y, !n && j === 1 && i === 1); if (j < 2) b += leg62(x, y, x, Y[j + 1]); a += i === 1 && j === 1 ? atom62(x, y, s, n ? "at62p" : "at62i", 50) : atom62(x, y); })); return b + a; };
+  return peste("fdo62", `${DEF62}<path d="M672 50 V 710" stroke="rgba(255,255,255,.3)" stroke-width="3" stroke-dasharray="10 10"/><g data-k="pn">${pan(130, "P", true)}${et(330, 690, LB("tip n", "тип n", "n-type"))}</g><g data-k="pp">${pan(814, "In", false)}${et(1014, 690, LB("tip p", "тип p", "p-type"))}</g><g data-k="donor">${elc61(424, 226, 17)}${sgL(446, 212, 492, 182, "#7ee0f5", 6)}</g><g data-k="acc"><circle cx="1114" cy="316" r="28" fill="none" stroke="#ff7a6b" stroke-width="3" stroke-dasharray="7 6"/>${et(1114, 264, LB("gol", "дырка", "hole"))}</g>`); };
+F["foto-jonctiune"] = () => { const bloc = (y, w) => { let g = ""; for (let i = 0; i < 5; i++) { const q = i * (w > 40 ? 32 : 40); g += gol62(152 + q, y + 34 + (i % 2) * 54, 14) + elc61(628 - q, y + 34 + ((i + 1) % 2) * 54, 14); }
+    return `<rect x="110" y="${y}" width="280" height="122" rx="8" fill="rgba(255,143,128,.24)" stroke="#fff" stroke-width="3"/><rect x="390" y="${y}" width="280" height="122" rx="8" fill="rgba(90,168,255,.26)" stroke="#fff" stroke-width="3"/><rect x="${390 - w}" y="${y}" width="${2 * w}" height="122" fill="#f2b33d" opacity=".55"/>${w > 40 ? [36, 74, 110].map((q) => semn46(390 - w / 2, y + q, -1, 30) + semn46(390 + w / 2, y + q, 1, 30)).join("") : ""}${g}${et(170, y - 14, "p")}${et(646, y - 14, "n")}`; };
+  return peste("fjo62", `${DEF62}<g data-k="dir">${fir53("M110 149 H 52 V 300 H 728 V 149 H 670")}${bloc(88, 16)}<g transform="translate(780 0) scale(-1 1)">${bat53(390, 300)}</g>${sgL(150, 300, 84, 300, "#ff9a4d", 8)}${sgL(560, 300, 500, 300, "#ff9a4d", 8)}${etI(230, 288, "I")}</g>
+  <g data-k="inv">${fir53("M110 511 H 52 V 662 H 728 V 511 H 670")}${bloc(450, 62)}${bat53(390, 662)}${etI(230, 640, "I ≈ 0")}</g><g data-k="baraj">${et(390, 60, LB("stratul de baraj", "запирающий слой", "barrier layer"))}</g>
+  <g data-k="graf">${sgL(790, 420, 1310, 420, "#fff", 5)}${sgL(1040, 560, 1040, 70, "#fff", 5)}${etI(1290, 470, "U")}${etI(1078, 100, "I")}${linF([[800, 427], [1000, 425], [1040, 420], [1110, 414], [1150, 398], [1180, 360], [1200, 290], [1214, 200], [1224, 110]], "#ff9a4d", 8)}</g><g data-k="simb"><path d="M930 650 H 1010 M1076 650 H 1156" stroke="#fff" stroke-width="6"/><path d="M1010 612 L 1072 650 L 1010 688 Z" fill="#fff"/><path d="M1076 610 V 690" stroke="#fff" stroke-width="8"/></g>`); };
+F["foto-dioda62"] = () => peste("fdi62", `${DEF36}<g data-k="c"><rect class="inel" x="722" y="314" width="37" height="128" rx="8"/></g><g data-k="s"><path d="M400 590 H 620 M724 590 H 944" stroke="#fff" stroke-width="7"/><path d="M620 530 L 718 590 L 620 650 Z" fill="#fff"/><path d="M724 528 V 652" stroke="#fff" stroke-width="10"/>${et(450, 560, "p")}${et(894, 560, "n")}</g><g data-k="i">${sgL(300, 230, 1040, 230, "#ff9a4d", 9)}${etI(672, 206, "I")}</g>`);
+F["foto-punte"] = () => { const T = [520, 130], R = [760, 370], B = [520, 610], L = [280, 370];
+  const dd = (a, b) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, u = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI; return `<g transform="translate(${mx} ${my}) rotate(${u})"><path d="M-28 -30 L 26 0 L -28 30 Z" fill="#fff" stroke="#0a1230" stroke-width="3"/><path d="M29 -32 V 32" stroke="#fff" stroke-width="9"/></g>`; };
+  const un = (X, y, f, c) => linF([...Array(49)].map((q, i) => [X + i * 7.5, y - 80 * f(Math.sin(i / 48 * 4 * Math.PI))]), c, 7), ax = (y) => sgL(870, y, 1270, y, "#fff", 4) + sgL(890, y + 95, 890, y - 125, "#fff", 4);
+  return peste("fpu62", `${DEF36}${fir53("M520 130 L 760 370 L 520 610 L 280 370 Z M520 130 H 110 V 610 H 520 M280 370 H 760")}<g data-k="ac"><circle cx="110" cy="370" r="54" fill="#14305f" stroke="#7ee0f5" stroke-width="6"/><path d="M80 370 q 15 -34 30 0 t 30 0" fill="none" stroke="#fff" stroke-width="6"/></g><g data-k="d">${dd(T, R)}${dd(B, R)}${dd(L, T)}${dd(L, B)}</g><g data-k="r">${IMG("s-rezistor", 430, 332, 180, 76)}${sgL(700, 370, 630, 370, "#ff9a4d", 9)}${etI(664, 344, "I")}${semn46(790, 384, 1, 44)}${semn46(250, 384, -1, 44)}</g>
+  <g data-k="g1">${ax(210)}${un(890, 210, (v) => v, "#7ee0f5")}${etI(926, 100, "u")}${etI(1262, 256, "t")}</g><g data-k="g2">${ax(560)}${un(890, 560, Math.abs, "#ff9a4d")}${etI(926, 450, "I")}${etI(1262, 606, "t")}</g>`); };
+F["foto-led"] = () => peste("fld62", `${DEF36}${semn46(612, 700, 1, 44)}${semn46(730, 700, -1, 44)}`);
+F["foto-incarcator"] = () => peste("fic62", "");
+F["foto-tren61"] = () => peste("ftr61", "");
 /* ---------- Caseta „Unități de măsură în SI” ----------
    Se construiește singură din mărimile fiecărei teme (blocul „marimi”) și apare după ultima formulă.
    eq: cum se exprimă unitatea; tr: transformări utile; f: unitate fundamentală a SI; k: clasa de la care se arată eq. */

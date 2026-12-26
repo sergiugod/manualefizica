@@ -336,6 +336,15 @@ F["foto-rosturi44"] = () => peste("fo44", `${sgL(420, 470, 540, 420, "#ff9f43", 
 F["foto-fire44"] = () => peste("ff44", `<path d="M388 160 Q 760 300 1108 332" fill="none" stroke="#5ad1ef" stroke-width="6" stroke-dasharray="16 11"/>${et(810, 250, LB("iarna", "зимой", "in winter"), "start")}${et(760, 440, LB("vara", "летом", "in summer"))}`);
 F["foto-lac44"] = () => peste("fl44", [[372, "0 °C"], [492, "1 °C"], [566, "2 °C"], [640, "3 °C"], [716, "4 °C"]].map(([y, t]) => et(150, y, t)).join("") + `${et(672, 372, LB("gheață", "лёд", "ice"))}`);
 F["foto-sticla44"] = () => peste("fs44", "");
+/* ===== Tema 4.5 (clasa a VI-a) ===== */
+F["foto-echipe45"] = () => peste("fe45", [[440, 130, "S"], [740, 430, "T"], [890, 575, "E"], [1050, 205, "A"], [470, 560, "M"]].map(([x, y, t]) => et(x + 74, y + 10, t)).join(""));
+F["foto-sticla45"] = () => peste("fs45", `${et(860, 300, LB("urcă la cald", "при нагревании поднимается", "rises when warm"), "start")}${sgL(840, 330, 700, 240, "#ff9f43", 8)}`);
+F["foto-protectie45"] = () => peste("fp45", `${et(336, 60, LB("pe caniculă", "в жару", "in a heatwave"))}${et(1008, 60, LB("pe ger", "в мороз", "in frost"))}`);
+F["foto-meteo45"] = () => { const Z = LB(["Lu", "Ma", "Mi", "Jo", "Vi", "Sâ", "Du"], ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"], ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]), V = [-2, 0, 3, 5, 4, 1, -4]; let h = "";
+  const s = (x, y, t, m, c, a = "start") => `<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" style="font:800 ${m}px Inter,system-ui,sans-serif">${t}</text>`;
+  h += s(672, 172, LB("Vremea", "Погода", "Weather"), 46, "#1b2438", "middle");
+  V.forEach((v, i) => { const y = 238 + i * 62; h += `<line x1="556" y1="${y + 16}" x2="788" y2="${y + 16}" stroke="#b9c6da" stroke-width="2"/>` + s(560, y, Z[i], 42, "#1b2438") + s(786, y, (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v) + " °C", 42, v > 0 ? "#c92a2a" : v < 0 ? "#1864ab" : "#1b2438", "end"); });
+  return peste("fw45", h); };
 
 /* Întrebarea-mister: elevul alege o ipoteză; la sfârșitul temei, blocul „dezl” o compară cu explicația. */
 const MIS = (id) => (window.FIZ8 ? window.FIZ8.lab("mister-" + id) : {});

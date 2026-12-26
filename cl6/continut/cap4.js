@@ -1,6 +1,6 @@
 /* Capitolul IV „Fenomene termice” (clasa a VI-a), după manualul din 2023. Text, întrebări și probleme originale. */
 (() => {
-const T = window.MANUAL.teme;
+const T = window.MANUAL.teme, P = window.MANUAL.pagini;
 T["4-1"] = {
  "intro": "Totul în jurul tău, de la creion la nori, este alcătuit din particule atât de mici, încât nu le vezi. Astăzi le descoperi prin urmele pe care le lasă și afli prin ce se deosebește apa caldă de apa rece.",
  "invata": [
@@ -2691,6 +2691,1223 @@ T["4-4"] = {
      "Turnul: 300 · 0,000&nbsp;48 = 0,144&nbsp;m = 14,4&nbsp;cm"
     ],
     "r": "circa 14 cm"
+   }
+  }
+ ]
+};
+T["4-5"] = {
+ "intro": "Ai învățat ce este temperatura și cum se măsoară. Acum lucrezi în echipă, ca inginerii și meteorologii: construiți un termometru, desenați un buletin meteo și alcătuiți un plan de protecție pentru caniculă și ger.",
+ "invata": [
+  {
+   "t": "mister",
+   "id": "4-5",
+   "q": "Ai o sticlă cu puțină apă colorată, un pai și plastilină. Paiul ajunge în apă, iar plastilina astupă bine gâtul sticlei. Ce face apa din pai când cuprinzi sticla cu palmele?",
+   "opt": [
+    "Coboară",
+    "Rămâne pe loc",
+    "Urcă"
+   ],
+   "c": 2
+  },
+  {
+   "t": "p",
+   "h": "<b>Ce înseamnă STEAM?</b> Sunt inițialele englezești pentru știință, tehnologie, inginerie, artă și matematică. Clasa se împarte în cinci echipe, iar fiecare echipă realizează un produs. La sfârșit, împreună, aveți tot ce trebuie pentru „Ziua temperaturii” la școală."
+  },
+  {
+   "t": "fig",
+   "id": "foto-echipe45",
+   "foto": "img/t45-echipe.webp",
+   "alt": "Mâinile mai multor elevi care lucrează cu carton, foarfece, lipici, carioci, o sticlă și un termometru",
+   "cap": "Cinci echipe la aceeași masă (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 32.7,
+     "y": 17.2,
+     "t": "S · Știința",
+     "d": "Echipa 1 alcătuiește planul de protecție a corpului pe caniculă și pe ger.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 55.1,
+     "y": 56.9,
+     "t": "T · Tehnologia",
+     "d": "Echipa 2 face pașapoartele digitale ale termometrelor.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 66.2,
+     "y": 76.1,
+     "t": "E · Ingineria",
+     "d": "Echipa 3 construiește un termometru din materiale reciclabile și îi inventează scara.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 78.1,
+     "y": 27.1,
+     "t": "A · Arta",
+     "d": "Echipa 4 desenează și prezintă buletinul meteo al săptămânii.",
+     "k": [
+      "p3"
+     ]
+    },
+    {
+     "x": 35.0,
+     "y": 74.1,
+     "t": "M · Matematica",
+     "d": "Echipa 5 măsoară, desenează diagrama și calculează temperatura medie.",
+     "k": [
+      "p4"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "Cum știi că proiectul a reușit?",
+   "h": "<ol><li>Respecți regulile de siguranță.</li><li>Știi pașii prin care ajungi la produs și îi poți descrie.</li><li>Folosești cuvintele fizicii: temperatură, termometru, dilatare, echilibru termic.</li><li>Formulezi o concluzie, sprijinită pe ce ai măsurat.</li><li>Îți ajuți echipa și îi asculți pe ceilalți.</li></ol>"
+  },
+  {
+   "t": "sig",
+   "titlu": "înainte să începeți",
+   "h": "<p>Foarfecele se dau cu mânerul înainte. Apa caldă de la experimente are cel mult 40 °C și o toarnă un adult. Termometrul medical se dezinfectează după fiecare coleg. Nu folosiți termometre cu mercur: dacă se sparge unul, ieșiți din încăpere, deschideți geamul și chemați imediat un adult, care sună la 112.</p>"
+  },
+  {
+   "t": "exp",
+   "titlu": "S · planul de protecție",
+   "h": "<p><b>Scop:</b> să arătați cum ne protejăm corpul când este foarte cald sau foarte frig</p><p><b>Materiale:</b> calculator cu internet, foi, carioci</p><ol><li>Scrieți cinci situații în care trebuie neapărat să cunoaștem temperatura.</li><li>Căutați sfaturi pe pagini sigure, cum este cea a serviciului meteorologic sau a celui de salvatori.</li><li>Împărțiți planul în două: vara și iarna. La fiecare regulă scrieți și explicația.</li><li>Prezentați planul clasei în 3 minute.</li></ol>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-protectie45",
+   "foto": "img/t45-protectie.webp",
+   "alt": "În stânga, pe nisip: pălărie de paie, ochelari de soare și o sticlă cu apă; în dreapta, pe zăpadă: căciulă, fular și mănuși de lână",
+   "cap": "Ce ne ajută pe caniculă și pe ger (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 17.9,
+     "y": 39.7,
+     "t": "Pălăria",
+     "d": "Ține capul la umbră. Culoarea deschisă se încălzește mai puțin la soare decât cea închisă.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 40.2,
+     "y": 34.7,
+     "t": "Ochelarii de soare",
+     "d": "Feresc ochii de lumina puternică. Sunt utili și iarna, pe zăpadă.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 36.8,
+     "y": 71.4,
+     "t": "Apa",
+     "d": "Prin transpirație corpul se răcește, dar pierde apă. Bea des, câte puțin, chiar dacă nu îți este sete.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 66.2,
+     "y": 30.4,
+     "t": "Căciula",
+     "d": "Printre firele de lână este aer, care lasă căldura să treacă greu. Urechile îngheață printre primele.",
+     "k": [
+      "p3"
+     ]
+    },
+    {
+     "x": 85.6,
+     "y": 43.7,
+     "t": "Fularul",
+     "d": "Acoperă gâtul și încălzește puțin aerul pe care îl inspiri.",
+     "k": [
+      "p4"
+     ]
+    },
+    {
+     "x": 64.0,
+     "y": 68.8,
+     "t": "Mănușile",
+     "d": "Dacă s-au udat, schimbă-le: ce este ud te răcește mult mai repede.",
+     "k": [
+      "p5"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "stiai",
+   "titlu": "de ce porți mai multe haine subțiri",
+   "h": "<p>Nu haina te încălzește, ci corpul tău. Haina și aerul prins între straturi doar opresc căldura să plece. De aceea două bluze subțiri țin adesea mai cald decât una groasă.</p>"
+  },
+  {
+   "t": "sig",
+   "titlu": "semne la care ceri ajutor",
+   "h": "<p>Pe caniculă: durere de cap, amețeală, greață. Mergi la umbră, bea apă și spune-i unui adult. Pe ger: degete albe, care nu mai simt. Intră într-un loc cald, nu le freca cu zăpadă și cheamă un adult. Dacă cineva leșină, sună la 112.</p>"
+  },
+  {
+   "t": "exp",
+   "titlu": "T · pașaportul termometrului",
+   "h": "<p><b>Scop:</b> să faceți câte un pașaport digital pentru cel puțin trei termometre</p><p><b>Materiale:</b> mai multe termometre, calculator</p><ol><li>Fotografiați fiecare termometru.</li><li>Citiți de pe scară cea mai mică și cea mai mare temperatură. Între ele este domeniul de măsurare.</li><li>Calculați valoarea unei diviziuni și eroarea instrumentală.</li><li>Completați pașaportul și prezentați-l.</li></ol>"
+  },
+  {
+   "t": "p",
+   "h": "<b>Model de pașaport completat</b> <table class=\"tab\"><tr><th>Rubrica</th><th>Termometrul de cameră</th><th>Termometrul medical digital</th></tr><tr><td>La ce folosește</td><td>temperatura aerului din casă</td><td>temperatura corpului</td></tr><tr><td>Cum funcționează</td><td>alcoolul colorat se dilată și urcă în tub</td><td>un senzor electronic, iar numărul apare pe ecran</td></tr><tr><td>Domeniul de măsurare</td><td>de la −20 °C la 50 °C</td><td>de la 32 °C la 42 °C</td></tr><tr><td>Valoarea diviziunii</td><td>(30 − 20) : 10 = 1 °C</td><td>ultima cifră afișată: 0,1 °C</td></tr><tr><td>Eroarea instrumentală</td><td>jumătate de diviziune: 0,5 °C</td><td>0,1 °C</td></tr><tr><td>Regula de siguranță</td><td>nu îl pune în apă fierbinte: tubul crapă</td><td>se dezinfectează după fiecare folosire</td></tr></table>"
+  },
+  {
+   "t": "exp",
+   "titlu": "E · termometrul din sticlă",
+   "h": "<p><b>Scop:</b> să construiți un instrument care arată temperatura și să îi inventați scara</p><p><b>Materiale:</b> sticluță de plastic, pai transparent, plastilină, apă colorată cu suc sau acuarelă, bandă de carton, scotch</p><ol><li>Desenați schița și scrieți pe ea materialele.</li><li>Umpleți sticluța cam trei sferturi. Puneți paiul să ajungă în apă, dar să nu atingă fundul.</li><li>Astupați bine gâtul cu plastilină, ca aerul să nu scape. Suflați ușor în pai: apa urcă deasupra plastilinei.</li><li>Lipiți cartonul în spatele paiului. Însemnați nivelul în camera caldă și în frigider, lângă un termometru adevărat.</li><li>Împărțiți distanța dintre semne în părți egale și dați un nume gradului vostru.</li></ol>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-sticla45",
+   "foto": "img/t45-sticla.webp",
+   "alt": "O sticluță de plastic cu lichid roșu, pai transparent, plastilină și o bandă de carton",
+   "cap": "Termometrul construit din materiale reciclabile (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 50.1,
+     "y": 8.2,
+     "t": "Paiul",
+     "d": "Este tubul termometrului. Cu cât este mai subțire, cu atât lichidul urcă mai vizibil.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 47.8,
+     "y": 22.2,
+     "t": "Cartonul",
+     "d": "Pe el desenezi scara. Încă este gol: o inventezi tu!",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 50.3,
+     "y": 36.0,
+     "t": "Coloana de lichid",
+     "d": "Urcă la cald și coboară la rece.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 50.5,
+     "t": "Plastilina",
+     "d": "Închide etanș sticla. Dacă aerul scapă, termometrul nu mai lucrează.",
+     "k": [
+      "p3"
+     ]
+    },
+    {
+     "x": 45.2,
+     "y": 62.4,
+     "t": "Aerul din sticlă",
+     "d": "El face treaba! Aerul se dilată mult mai mult decât apa și împinge apa în pai.",
+     "k": [
+      "p4"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 80.7,
+     "t": "Apa colorată",
+     "d": "Culoarea o face vizibilă. Nu o bea, chiar dacă seamănă cu un suc.",
+     "k": [
+      "p5"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "sim",
+   "nume": "scara6"
+  },
+  {
+   "t": "p",
+   "h": "<b>Cât de bun este termometrul vostru?</b> Arată corect dacă e cald sau rece, dar nu este precis. Căldura mâinilor, un curent de aer sau schimbarea presiunii aerului mută și ele coloana. De aceea termometrele adevărate sunt închise la ambele capete."
+  },
+  {
+   "t": "stiai",
+   "titlu": "termometrul lui Galilei",
+   "h": "<p>Acum mai bine de 400 de ani, Galileo Galilei a făcut un aparat asemănător cu al vostru: un tub în care aerul împingea apa. Se numea termoscop și nu avea scară, deci arăta doar „mai cald” sau „mai rece”.</p>"
+  },
+  {
+   "t": "stop",
+   "q": "Pe scara voastră apa cu gheață are 0 grade Luna, iar apa care fierbe are 50 de grade Luna. Câte grade Celsius înseamnă un grad Luna?",
+   "opt": [
+    "0,5 °C",
+    "1 °C",
+    "2 °C"
+   ],
+   "c": 2,
+   "ex": "Între aceleași repere sunt 100 de grade Celsius și 50 de grade Luna: 100 : 50 = 2.",
+   "indiciu": "Câte grade Celsius sunt între gheața care se topește și apa care fierbe?"
+  },
+  {
+   "t": "exp",
+   "titlu": "A · buletinul meteo",
+   "h": "<p><b>Scop:</b> să desenați și să prezentați vremea pentru o săptămână</p><p><b>Materiale:</b> foaie mare de hârtie, carioci</p><ol><li>Notați temperatura de afară în fiecare zi, la aceeași oră și în același loc, la umbră.</li><li>Alegeți câte un semn pentru fiecare fel de vreme.</li><li>Folosiți cât mai multe cuvinte din capitol: încălzire, răcire, temperatură, îngheț.</li><li>Prezentați buletinul ca la televizor, în 2 minute.</li></ol>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-meteo45",
+   "foto": "img/t45-meteo.webp",
+   "alt": "O planșă pe un panou de plută, cu soare, nor, nor cu ploaie și fulg de zăpadă; în mijloc sunt temperaturile din cele șapte zile",
+   "cap": "Un buletin meteo pentru o săptămână de iarnă (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 31.2,
+     "y": 31.1,
+     "t": "Cer senin",
+     "d": "Vara, soarele încălzește aerul. Iarna, nopțile senine sunt cele mai reci: căldura pământului pleacă spre cer.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 68.1,
+     "y": 29.4,
+     "t": "Înnorat",
+     "d": "Norii sunt picături foarte mici de apă și cristale de gheață. Noaptea țin de cald, ca o pătură.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 31.6,
+     "y": 64.8,
+     "t": "Ploaie",
+     "d": "Aerul este peste 0 °C, deci precipitațiile ajung jos ca apă.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 69.0,
+     "y": 68.1,
+     "t": "Ninsoare",
+     "d": "Aerul este în jur de 0 °C sau mai rece. Atenție la polei, mai ales dimineața!",
+     "k": [
+      "p3"
+     ]
+    },
+    {
+     "x": 61.2,
+     "y": 20.9,
+     "t": "Temperaturile",
+     "d": "Cea mai caldă zi este joi, iar cea mai rece este duminică. Diferența: 5 − (−4) = 9 °C.",
+     "k": [
+      "p4"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "exp",
+   "titlu": "M · temperatura medie",
+   "h": "<p><b>Scop:</b> să măsurați, să desenați diagrama și să calculați media</p><p><b>Materiale:</b> termometru medical digital, dezinfectant, riglă, foaie A4, cariocă</p><ol><li>Măsurați temperatura fiecărui membru al echipei care este de acord. Notați „elevul 1”, „elevul 2”, fără nume.</li><li>Treceți valorile în tabel și desenați o diagramă cu coloane.</li><li>Calculați media: adunați toate temperaturile și împărțiți suma la numărul lor.</li><li>Comparați media cu fiecare valoare și formulați o concluzie.</li></ol>"
+  },
+  {
+   "t": "def",
+   "titlu": "Temperatura medie",
+   "h": "<p><b>Temperatura medie</b> este suma temperaturilor împărțită la numărul lor <i>n</i>.</p><div class='formula'><span><i>t</i><sub>med</sub> = <span class=\"fr\"><i><i>t</i><sub>1</sub> + <i>t</i><sub>2</sub> + … + <i>t</i><sub>n</sub></i><i><i>n</i></i></span></span></div><p>Meteorologii calculează așa temperatura medie a unei zile sau a unei luni.</p>"
+  },
+  {
+   "t": "sim",
+   "nume": "medie6"
+  },
+  {
+   "t": "stiai",
+   "titlu": "temperatura ta se schimbă în timpul zilei",
+   "h": "<p>Dimineața devreme corpul este cel mai rece, iar spre seară se încălzește cu aproximativ o jumătate de grad. De aceea medicii întreabă și la ce oră ai măsurat temperatura.</p>"
+  },
+  {
+   "t": "p",
+   "h": "<b>Din viața de zi cu zi: cine are nevoie de temperatura exactă</b> <table class=\"tab\"><tr><th>Unde</th><th>Ce temperatură și de ce</th></tr><tr><td>în frigiderul de acasă</td><td>circa 4 °C: mâncarea se strică mai încet, iar apa nu îngheață</td></tr><tr><td>în congelator</td><td>−18 °C: produsele rezistă luni întregi</td></tr><tr><td>la farmacie</td><td>vaccinurile stau între 2 °C și 8 °C, altfel nu mai au efect</td></tr><tr><td>în incubatorul de ouă</td><td>circa 37,5 °C: ca sub cloșcă</td></tr><tr><td>în cuptor</td><td>circa 180 °C pentru o prăjitură: mai cald o arde, mai rece nu crește</td></tr></table>"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Problemă rezolvată: media săptămânii",
+   "enunt": "În buletinul meteo temperaturile sunt: −2, 0, 3, 5, 4, 1 și −4&nbsp;°C. Află temperatura medie a săptămânii și exprim-o în kelvini.",
+   "seDa": [
+    "−2; 0; 3; 5; 4; 1; −4&nbsp;°C",
+    "<i>n</i> = 7"
+   ],
+   "si": [
+    "<i>T</i> = ? K"
+   ],
+   "pasi": [
+    "Adunăm temperaturile de peste 0: 3 + 5 + 4 + 1 = 13. Sub 0 sunt −2 și −4, adică −6.",
+    "Suma este 13 − 6 = 7&nbsp;°C.",
+    "Media: 7 : 7 = 1&nbsp;°C.",
+    "<i>T</i> = 1 + 273,15 = 274,15&nbsp;K"
+   ],
+   "r": "1&nbsp;°C, adică 274,15&nbsp;K"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Problemă rezolvată: gradele inventate",
+   "enunt": "Echipa voastră a hotărât: la 0&nbsp;°C scara arată 10 grade Luna, iar la 100&nbsp;°C arată 60 de grade Luna. Ce arată scara la 30&nbsp;°C?",
+   "seDa": [
+    "0&nbsp;°C → 10; 100&nbsp;°C → 60",
+    "<i>t</i> = 30&nbsp;°C"
+   ],
+   "si": [
+    "lucrăm în °C"
+   ],
+   "pasi": [
+    "Pentru 100&nbsp;°C sunt 60 − 10 = 50 de grade Luna.",
+    "La un grad Celsius revine 50 : 100 = 0,5 grade Luna.",
+    "La 30&nbsp;°C: 10 + 30 · 0,5 = 25 de grade Luna."
+   ],
+   "r": "25 de grade Luna"
+  },
+  {
+   "t": "sim",
+   "nume": "emotii6"
+  },
+  {
+   "t": "acasa",
+   "titlu": "harta temperaturilor din casă",
+   "h": "<p class='nev'><b>Ai nevoie de:</b> un termometru de cameră, o foaie, creioane colorate.</p><ol><li>Desenează planul locuinței.</li><li>Lasă termometrul câte 10 minute în fiecare încăpere: lângă fereastră, pe podea, pe un dulap jos.</li><li>Scrie temperaturile pe plan și colorează-l: roșu la cald, albastru la rece.</li></ol><p>Unde este cel mai cald și de ce? Cum ați putea pierde mai puțină căldură?</p>"
+  },
+  {
+   "t": "dezl",
+   "id": "4-5",
+   "opt": [
+    "Coboară",
+    "Rămâne pe loc",
+    "Urcă"
+   ],
+   "c": 2,
+   "h": "Palmele încălzesc aerul din sticlă. Aerul <b>se dilată</b>, dar nu poate ieși pe lângă plastilină, așa că împinge apa în jos și ea <b>urcă prin pai</b>. Când iei mâinile, aerul se răcește, se contractă și apa coboară."
+  },
+  {
+   "t": "ret",
+   "titlu": "Reține",
+   "h": "<p>Un termometru are nevoie de două <b>puncte de reper</b> și de o scară cu diviziuni egale.</p><p><b>Temperatura medie</b> este suma temperaturilor împărțită la numărul lor.</p><p>Pe caniculă: umbră, apă, pălărie. Pe ger: straturi subțiri, uscate, căciulă și mănuși.</p>"
+  },
+  {
+   "t": "marimi",
+   "lista": [
+    "tC",
+    "T",
+    "V",
+    "t"
+   ]
+  },
+  {
+   "t": "concepte",
+   "lista": [
+    "termometrul",
+    "temperatura medie",
+    "eroarea instrumentală",
+    "puncte de reper"
+   ]
+  },
+  {
+   "t": "insg",
+   "id": "4-5",
+   "nume": "Inventator de termometre"
+  }
+ ],
+ "intrebari": [
+  {
+   "id": "q1",
+   "tip": "pot",
+   "text": "Potrivește echipa cu produsul ei.",
+   "st": [
+    "S · Știința",
+    "T · Tehnologia",
+    "E · Ingineria",
+    "M · Matematica"
+   ],
+   "dr": [
+    "termometrul din sticlă",
+    "diagrama și media",
+    "planul de protecție",
+    "pașaportul termometrului"
+   ],
+   "c": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "ex": "Echipa A, a artei, desenează buletinul meteo."
+  },
+  {
+   "id": "q2",
+   "tip": "unic",
+   "text": "Ce împinge apa în paiul termometrului din sticlă?",
+   "opt": [
+    "plastilina",
+    "aerul din sticlă, care se dilată",
+    "greutatea paiului"
+   ],
+   "c": 1,
+   "ex": "La aceeași încălzire, aerul se dilată mult mai mult decât apa."
+  },
+  {
+   "id": "q3",
+   "tip": "af",
+   "text": "Dacă plastilina nu închide bine sticla, termometrul lucrează la fel.",
+   "c": false,
+   "ex": "Fals. Aerul scapă pe lângă plastilină și nu mai împinge apa."
+  },
+  {
+   "id": "q4",
+   "tip": "mult",
+   "text": "Ce faci pe caniculă?",
+   "opt": [
+    "bei apă des",
+    "joci fotbal la ora 14",
+    "stai la umbră",
+    "porți pălărie deschisă la culoare"
+   ],
+   "c": [
+    0,
+    2,
+    3
+   ],
+   "ex": "Între orele 11 și 17 soarele este cel mai puternic, deci fotbalul se joacă dimineața sau seara."
+  },
+  {
+   "id": "q5",
+   "tip": "unic",
+   "text": "De ce țin de cald două bluze subțiri?",
+   "opt": [
+    "produc căldură",
+    "între ele este aer, prin care căldura trece greu",
+    "sunt mai grele"
+   ],
+   "c": 1,
+   "ex": "Căldura vine de la corpul tău; aerul dintre straturi o ține aproape."
+  },
+  {
+   "id": "q6",
+   "tip": "comp",
+   "text": "Suma temperaturilor împărțită la numărul lor este temperatura ___ .",
+   "ex": "Așa se calculează și media notelor tale.",
+   "c": [
+    "medie",
+    "media"
+   ]
+  },
+  {
+   "id": "q7",
+   "tip": "unic",
+   "text": "Unde pui termometrul ca să măsori corect temperatura aerului de afară?",
+   "opt": [
+    "la soare",
+    "lipit de peretele casei",
+    "la umbră, departe de perete"
+   ],
+   "c": 2,
+   "ex": "La soare se încălzește termometrul însuși, iar peretele este mai cald decât aerul."
+  },
+  {
+   "id": "q8",
+   "tip": "unic",
+   "text": "Pe scara unui termometru, între 30 și 40 sunt 10 diviziuni. Cât scrii în pașaport la eroarea instrumentală?",
+   "opt": [
+    "0,5 °C",
+    "1 °C",
+    "10 °C"
+   ],
+   "c": 0,
+   "ex": "O diviziune este (40 − 30) : 10 = 1 °C, iar eroarea este jumătate din ea."
+  },
+  {
+   "id": "q9",
+   "tip": "mult",
+   "text": "Unde este neapărat nevoie de un termometru?",
+   "opt": [
+    "la farmacie, lângă vaccinuri",
+    "în incubatorul de ouă",
+    "în ghiozdan",
+    "în vagonul frigorific"
+   ],
+   "c": [
+    0,
+    1,
+    3
+   ],
+   "ex": "Acolo o greșeală de câteva grade strică totul."
+  },
+  {
+   "id": "q10",
+   "tip": "af",
+   "text": "Pe ger, degetele albe și amorțite se freacă cu zăpadă.",
+   "c": false,
+   "ex": "Fals. Zăpada le răcește și mai mult. Intră la căldură și cheamă un adult."
+  },
+  {
+   "id": "q11",
+   "tip": "unic",
+   "text": "Ce îi lipsea termoscopului lui Galilei?",
+   "opt": [
+    "aerul",
+    "scara",
+    "tubul"
+   ],
+   "c": 1,
+   "ex": "Fără scară vezi doar „mai cald” sau „mai rece”, nu și cu cât."
+  }
+ ],
+ "probleme": [
+  {
+   "id": "p1",
+   "nivel": 1,
+   "text": "Patru elevi au temperatura de 36,4; 36,6; 36,8 și 36,6&nbsp;°C. Află temperatura medie.",
+   "cer": [
+    {
+     "l": "t",
+     "u": "°C",
+     "v": 36.6,
+     "tol": 0.001
+    }
+   ],
+   "indiciu": "Adună cele patru valori și împarte la 4.",
+   "rez": {
+    "seDa": [
+     "36,4; 36,6; 36,8; 36,6&nbsp;°C",
+     "<i>n</i> = 4"
+    ],
+    "si": [
+     "lucrăm în °C"
+    ],
+    "pasi": [
+     "suma: 146,4&nbsp;°C",
+     "146,4 : 4 = 36,6&nbsp;°C"
+    ],
+    "r": "36,6&nbsp;°C"
+   }
+  },
+  {
+   "id": "p2",
+   "nivel": 1,
+   "text": "În Chișinău sunt −7&nbsp;°C, iar în clasă 21&nbsp;°C. Cu câte grade este mai cald în clasă?",
+   "cer": [
+    {
+     "l": "Δt",
+     "u": "°C",
+     "v": 28
+    }
+   ],
+   "indiciu": "Numără până la 0, apoi peste 0.",
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>1</sub> = −7&nbsp;°C",
+     "<i>t</i><sub>2</sub> = 21&nbsp;°C"
+    ],
+    "si": [
+     "lucrăm în °C"
+    ],
+    "pasi": [
+     "7 + 21 = 28"
+    ],
+    "r": "28&nbsp;°C"
+   }
+  },
+  {
+   "id": "p3",
+   "nivel": 2,
+   "text": "Într-o săptămână de februarie s-au măsurat: −3, −1, 0, 2, 4, 3 și 2&nbsp;°C. Află temperatura medie și exprim-o în kelvini.",
+   "cer": [
+    {
+     "l": "t",
+     "u": "°C",
+     "v": 1
+    },
+    {
+     "l": "T",
+     "u": "K",
+     "v": 274.15,
+     "tol": 0.0015
+    }
+   ],
+   "indiciu": "Adună separat valorile de peste 0 și pe cele de sub 0.",
+   "rez": {
+    "seDa": [
+     "<i>n</i> = 7"
+    ],
+    "si": [
+     "<i>T</i> = ? K"
+    ],
+    "pasi": [
+     "2 + 4 + 3 + 2 = 11; 3 + 1 = 4",
+     "11 − 4 = 7; 7 : 7 = 1&nbsp;°C",
+     "<i>T</i> = 1 + 273,15 = 274,15&nbsp;K"
+    ],
+    "r": "1&nbsp;°C; 274,15&nbsp;K"
+   }
+  },
+  {
+   "id": "p4",
+   "nivel": 2,
+   "text": "Pe scara inventată de o echipă, la 0&nbsp;°C scrie 20, iar la 100&nbsp;°C scrie 220. Ce număr este în dreptul temperaturii de 25&nbsp;°C?",
+   "cer": [
+    {
+     "l": "N",
+     "u": "",
+     "v": 70
+    }
+   ],
+   "indiciu": "Află mai întâi câte grade inventate revin la 1&nbsp;°C.",
+   "rez": {
+    "seDa": [
+     "0&nbsp;°C → 20",
+     "100&nbsp;°C → 220"
+    ],
+    "si": [
+     "lucrăm în °C"
+    ],
+    "pasi": [
+     "(220 − 20) : 100 = 2",
+     "20 + 25 · 2 = 70"
+    ],
+    "r": "70"
+   }
+  },
+  {
+   "id": "p5",
+   "nivel": 3,
+   "text": "Pe altă scară, la 0&nbsp;°C scrie 10, iar la 100&nbsp;°C scrie 60. Scara arată 28. Câte grade Celsius sunt de fapt?",
+   "cer": [
+    {
+     "l": "t",
+     "u": "°C",
+     "v": 36
+    }
+   ],
+   "indiciu": "Câte grade inventate sunt peste 10? Câte grade Celsius înseamnă fiecare?",
+   "rez": {
+    "seDa": [
+     "0&nbsp;°C → 10; 100&nbsp;°C → 60",
+     "28 → ?"
+    ],
+    "si": [
+     "lucrăm în °C"
+    ],
+    "pasi": [
+     "un grad inventat: 100 : (60 − 10) = 2&nbsp;°C",
+     "(28 − 10) · 2 = 36&nbsp;°C"
+    ],
+    "r": "36&nbsp;°C"
+   }
+  },
+  {
+   "id": "p6",
+   "nivel": 3,
+   "text": "Echipa meteo a măsurat temperatura aerului de cinci ori într-o zi. Construiește graficul, apoi află temperatura medie și diferența dintre cea mai mare și cea mai mică valoare.",
+   "cer": [
+    {
+     "l": "t",
+     "u": "°C",
+     "v": 14.4,
+     "tol": 0.005
+    },
+    {
+     "l": "Δt",
+     "u": "°C",
+     "v": 12
+    }
+   ],
+   "indiciu": "Media: suma celor cinci valori, împărțită la 5.",
+   "rez": {
+    "seDa": [
+     "8; 12; 18; 20; 14&nbsp;°C",
+     "<i>n</i> = 5"
+    ],
+    "si": [
+     "lucrăm în °C"
+    ],
+    "pasi": [
+     "8 + 12 + 18 + 20 + 14 = 72",
+     "72 : 5 = 14,4&nbsp;°C",
+     "20 − 8 = 12&nbsp;°C"
+    ],
+    "r": "14,4&nbsp;°C; 12&nbsp;°C"
+   },
+   "constr": {
+    "xh": "Ora",
+    "yh": "Temperatura, °C",
+    "puncte": [
+     [
+      6,
+      8
+     ],
+     [
+      9,
+      12
+     ],
+     [
+      12,
+      18
+     ],
+     [
+      15,
+      20
+     ],
+     [
+      18,
+      14
+     ]
+    ],
+    "axe": {
+     "x0": 6,
+     "x1": 18,
+     "dx": 3,
+     "y0": 0,
+     "y1": 24,
+     "dy": 2,
+     "H": 420,
+     "xu": "h",
+     "yu": "°C"
+    }
+   }
+  }
+ ]
+};
+P["c4-rezumat"] = {
+ "tip": "rezumat",
+ "cap": "c4",
+ "titlu": "Recapitulare: Fenomene termice",
+ "sinteza": "<div class='sinteza'><div class='rd'><a class='nd c' href='#tema-4-1'><b>CORPUL ESTE CALD SAU RECE</b></a><i class='sg'>arată</i><a class='nd a' href='#tema-4-1'><b>STAREA TERMICĂ</b><span>cât de repede se mișcă moleculele</span></a><i class='sg'>descrisă de</i><a class='nd a' href='#tema-4-2'><b>TEMPERATURA</b><span>se măsoară cu termometrul</span></a></div><div class='rd'><a class='nd b' href='#tema-4-2'><b>CONTACT TERMIC</b><span>căldura trece de la corpul cald la cel rece</span></a><i class='sg'>duce la</i><a class='nd b' href='#tema-4-3'><b>ECHILIBRU TERMIC</b><span>corpurile ajung la aceeași temperatură</span></a></div><div class='rd'><a class='nd d' href='#tema-4-2'><b>CELSIUS</b><span>0 °C: gheața se topește; 100 °C: apa fierbe</span></a><a class='nd d' href='#tema-4-2'><b>KELVIN (SI)</b><span>T = t + 273,15</span></a><a class='nd d' href='#tema-4-2'><b>FAHRENHEIT</b><span>32 °F și 212 °F, folosită în SUA</span></a></div><div class='rd'><a class='nd c' href='#tema-4-4'><b>DILATARE ȘI CONTRACȚIE</b></a><i class='sg'></i><a class='nd e' href='#tema-4-4'><b>SOLIDE</b><span>puțin, diferit</span></a><a class='nd e' href='#tema-4-4'><b>LICHIDE</b><span>mai mult, diferit</span></a><a class='nd e' href='#tema-4-4'><b>GAZE</b><span>cel mai mult, la fel</span></a></div></div>",
+ "reflectie": true,
+ "cartonase": [
+  [
+   "Molecula și atomul",
+   "Molecula este cea mai mică particulă a unei substanțe care îi păstrează proprietățile. Ea este formată din atomi."
+  ],
+  [
+   "Substanță simplă, substanță compusă",
+   "Simplă: atomi de un singur fel (oxigenul). Compusă: atomi diferiți (apa)."
+  ],
+  [
+   "Difuziunea",
+   "Pătrunderea moleculelor unei substanțe printre moleculele altei substanțe. La cald este mai rapidă."
+  ],
+  [
+   "Starea termică",
+   "Arată cât de încălzit este corpul, adică cât de repede i se mișcă moleculele."
+  ],
+  [
+   "Temperatura",
+   "Mărimea fizică ce arată gradul de încălzire al corpului. Se măsoară cu termometrul."
+  ],
+  [
+   "Contactul termic și echilibrul termic",
+   "Căldura trece de la corpul cald la cel rece până când temperaturile devin egale."
+  ],
+  [
+   "Scara Celsius",
+   "0 °C: gheața se topește. 100 °C: apa fierbe. Între ele sunt 100 de diviziuni."
+  ],
+  [
+   "Kelvinul",
+   "0 °C = 273,15 K"
+  ],
+  [
+   "Valoarea diviziunii",
+   "Iei două numere vecine de pe scară, le scazi și împarți la numărul de diviziuni dintre ele."
+  ],
+  [
+   "Dilatarea termică",
+   "Mărirea dimensiunilor unui corp la încălzire. Gazele se dilată cel mai mult și toate la fel."
+  ],
+  [
+   "Contracția termică",
+   "Micșorarea dimensiunilor unui corp la răcire."
+  ],
+  [
+   "Anomalia apei",
+   "Între 4 °C și 0 °C apa răcită se dilată. La 4 °C are cea mai mare densitate și stă la fundul lacului."
+  ]
+ ],
+ "formule": [
+  [
+   "Temperatura absolută",
+   "<i>T</i> = <i>t</i> + 273,15",
+   "K"
+  ],
+  [
+   "Valoarea diviziunii",
+   "<i>t</i><sub>0</sub> = <span class=\"fr\"><i><i>t</i><sub>b</sub> − <i>t</i><sub>a</sub></i><i><i>n</i></i></span>",
+   "°C"
+  ],
+  [
+   "Eroarea instrumentală",
+   "Δ<i>t</i> = <span class=\"fr\"><i><i>t</i><sub>0</sub></i><i>2</i></span>",
+   "°C"
+  ],
+  [
+   "Temperatura medie",
+   "<i>t</i><sub>med</sub> = <span class=\"fr\"><i><i>t</i><sub>1</sub> + … + <i>t</i><sub>n</sub></i><i><i>n</i></i></span>",
+   "°C"
+  ]
+ ],
+ "obiective": [
+  "Pot explica din ce sunt alcătuite substanțele și de ce se amestecă singure.",
+  "Pot spune care corp cedează căldură și care o primește.",
+  "Pot citi corect un termometru și pot afla valoarea unei diviziuni.",
+  "Pot transforma gradele Celsius în kelvini și invers.",
+  "Pot măsura temperatura unui corp care se răcește și pot construi graficul.",
+  "Pot explica dilatarea și contracția și pot da exemple din viață.",
+  "Pot explica de ce lacurile îngheață de la suprafață.",
+  "Pot calcula temperatura medie.",
+  "Știu cum mă protejez pe caniculă și pe ger."
+ ],
+ "exemple": [
+  {
+   "niv": "usor",
+   "text": "Alcoolul fierbe la 78&nbsp;°C. Exprimă temperatura în kelvini.",
+   "rez": {
+    "seDa": [
+     "<i>t</i> = 78&nbsp;°C"
+    ],
+    "si": [
+     "<i>T</i> = ? K"
+    ],
+    "pasi": [
+     "<i>T</i> = 78 + 273,15 = 351,15&nbsp;K"
+    ],
+    "r": "351,15&nbsp;K"
+   }
+  },
+  {
+   "niv": "usor",
+   "text": "Dimineața erau −6&nbsp;°C, iar la prânz 5&nbsp;°C. Cu câte grade s-a încălzit aerul?",
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>1</sub> = −6&nbsp;°C",
+     "<i>t</i><sub>2</sub> = 5&nbsp;°C"
+    ],
+    "si": [
+     "lucrăm în °C"
+    ],
+    "pasi": [
+     "6 + 5 = 11&nbsp;°C"
+    ],
+    "r": "11&nbsp;°C"
+   }
+  },
+  {
+   "niv": "mediu",
+   "text": "Pe un termometru, între 40 și 60 sunt 10 diviziuni. Lichidul s-a oprit la 3 diviziuni peste 40. Află valoarea diviziunii, temperatura și eroarea instrumentală.",
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>a</sub> = 40&nbsp;°C; <i>t</i><sub>b</sub> = 60&nbsp;°C",
+     "<i>n</i> = 10"
+    ],
+    "si": [
+     "lucrăm în °C"
+    ],
+    "pasi": [
+     "<i>t</i><sub>0</sub> = <span class=\"fr\"><i>60 − 40</i><i>10</i></span> = 2&nbsp;°C",
+     "<i>t</i> = 40 + 3 · 2 = 46&nbsp;°C",
+     "Δ<i>t</i> = <span class=\"fr\"><i>2</i><i>2</i></span> = 1&nbsp;°C"
+    ],
+    "r": "<i>t</i> = (46 ± 1)&nbsp;°C"
+   }
+  },
+  {
+   "niv": "mediu",
+   "text": "Apa dintr-un ceainic s-a încălzit de la 20&nbsp;°C la 80&nbsp;°C în 4 minute. Cu câte grade s-a încălzit, în medie, într-un minut?",
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>1</sub> = 20&nbsp;°C; <i>t</i><sub>2</sub> = 80&nbsp;°C",
+     "4 min"
+    ],
+    "si": [
+     "lucrăm în °C"
+    ],
+    "pasi": [
+     "80 − 20 = 60&nbsp;°C",
+     "60 : 4 = 15&nbsp;°C"
+    ],
+    "r": "15&nbsp;°C pe minut"
+   }
+  },
+  {
+   "niv": "avansat",
+   "text": "Un metru de șină de oțel, încălzit cu 100&nbsp;°C, se lungește cu 1,2&nbsp;mm. Cu cât se lungește o șină de 25&nbsp;m încălzită cu 50&nbsp;°C?",
+   "rez": {
+    "seDa": [
+     "1&nbsp;m, 100&nbsp;°C → 1,2&nbsp;mm",
+     "<i>l</i> = 25&nbsp;m; 50&nbsp;°C"
+    ],
+    "si": [
+     "1,2&nbsp;mm = 0,0012&nbsp;m"
+    ],
+    "pasi": [
+     "1&nbsp;m, încălzit cu 50&nbsp;°C: 0,0012 : 2 = 0,0006&nbsp;m",
+     "25 · 0,0006 = 0,015&nbsp;m = 1,5&nbsp;cm"
+    ],
+    "r": "cu 1,5&nbsp;cm"
+   }
+  },
+  {
+   "niv": "avansat",
+   "text": "Media a cinci zile este 2&nbsp;°C. În primele patru zile au fost 1, 3, 4 și −1&nbsp;°C. Ce temperatură a fost în a cincea zi?",
+   "rez": {
+    "seDa": [
+     "1; 3; 4; −1&nbsp;°C",
+     "media: 2&nbsp;°C; <i>n</i> = 5"
+    ],
+    "si": [
+     "lucrăm în °C"
+    ],
+    "pasi": [
+     "suma celor cinci zile: 2 · 5 = 10",
+     "suma primelor patru: 1 + 3 + 4 − 1 = 7",
+     "10 − 7 = 3&nbsp;°C"
+    ],
+    "r": "3&nbsp;°C"
+   }
+  }
+ ]
+};
+P["c4-evaluare"] = {
+ "tip": "evaluare",
+ "cap": "c4",
+ "titlu": "Evaluare: Fenomene termice",
+ "timp": 45,
+ "itemi": [
+  {
+   "id": "e1",
+   "pct": 3,
+   "tip": "multicomp",
+   "text": "Completează propozițiile, astfel încât să fie adevărate.",
+   "rand": [
+    {
+     "text": "Pătrunderea moleculelor unei substanțe printre moleculele alteia se numește ___ .",
+     "c": [
+      "difuziune",
+      "difuziunea"
+     ]
+    },
+    {
+     "text": "Temperatura se măsoară cu ___ .",
+     "c": [
+      "termometrul",
+      "termometru"
+     ]
+    },
+    {
+     "text": "Micșorarea dimensiunilor unui corp la răcire se numește ___ termică.",
+     "c": [
+      "contracție",
+      "contracția"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "pct": 4,
+   "tip": "pot",
+   "text": "Potrivește temperaturile măsurate în kelvini cu cele în grade Celsius.",
+   "st": [
+    "273,15 K",
+    "373,15 K",
+    "293,15 K",
+    "310,15 K"
+   ],
+   "dr": [
+    "20 °C",
+    "37 °C",
+    "−20 °C",
+    "100 °C",
+    "0 °C"
+   ],
+   "c": [
+    4,
+    3,
+    0,
+    1
+   ]
+  },
+  {
+   "id": "e3",
+   "pct": 4,
+   "tip": "multiaf",
+   "text": "Stabilește dacă afirmațiile sunt adevărate (A) sau false (F).",
+   "rand": [
+    {
+     "text": "La 4 °C apa are cea mai mare densitate.",
+     "c": true
+    },
+    {
+     "text": "Gaze diferite se dilată diferit.",
+     "c": false
+    },
+    {
+     "text": "Substanțele simple sunt formate din atomi de același fel.",
+     "c": true
+    },
+    {
+     "text": "Căldura trece de la sine de la corpul rece la cel cald.",
+     "c": false
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "pct": 3,
+   "tip": "prob",
+   "text": "În cameră sunt +21&nbsp;°C, iar afară termometrul arată −6&nbsp;°C. Cu cât diferă cele două temperaturi?",
+   "cer": [
+    {
+     "l": "Δt",
+     "u": "°C",
+     "v": 27,
+     "p": 3
+    }
+   ],
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>1</sub> = 21&nbsp;°C",
+     "<i>t</i><sub>2</sub> = −6&nbsp;°C"
+    ],
+    "si": [
+     "lucrăm în °C"
+    ],
+    "pasi": [
+     "21 − (−6) = 21 + 6 = 27&nbsp;°C"
+    ],
+    "r": "27&nbsp;°C"
+   }
+  },
+  {
+   "id": "e5",
+   "pct": 4,
+   "tip": "prob",
+   "text": "Pe scara unui termometru, între 20 și 40 sunt 10 diviziuni. Lichidul s-a oprit la 7 diviziuni peste 20. Află valoarea diviziunii, temperatura și eroarea instrumentală.",
+   "cer": [
+    {
+     "l": "<i>t</i><sub>0</sub>",
+     "u": "°C",
+     "v": 2,
+     "p": 1
+    },
+    {
+     "l": "<i>t</i>",
+     "u": "°C",
+     "v": 34,
+     "p": 2
+    },
+    {
+     "l": "Δ<i>t</i>",
+     "u": "°C",
+     "v": 1,
+     "p": 1
+    }
+   ],
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>a</sub> = 20&nbsp;°C; <i>t</i><sub>b</sub> = 40&nbsp;°C",
+     "<i>n</i> = 10"
+    ],
+    "si": [
+     "lucrăm în °C"
+    ],
+    "pasi": [
+     "<i>t</i><sub>0</sub> = <span class=\"fr\"><i>40 − 20</i><i>10</i></span> = 2&nbsp;°C",
+     "<i>t</i> = 20 + 7 · 2 = 34&nbsp;°C",
+     "Δ<i>t</i> = <span class=\"fr\"><i>2</i><i>2</i></span> = 1&nbsp;°C"
+    ],
+    "r": "<i>t</i> = (34 ± 1)&nbsp;°C"
+   }
+  },
+  {
+   "id": "e6",
+   "pct": 4,
+   "tip": "prob",
+   "text": "Apa dintr-un vas a fost încălzită, apoi lăsată să se răcească:<div class=\"scroll\"><table class=\"tab\"><tr><th>Timpul, min</th><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td></tr><tr><th>Temperatura, °C</th><td>20</td><td>40</td><td>60</td><td>80</td><td>80</td><td>70</td><td>60</td></tr></table></div>Cu câte grade s-a încălzit în primele 6 minute? Cu câte grade se încălzea pe minut? Cu câte grade pe minut s-a răcit între minutele 8 și 12?",
+   "cer": [
+    {
+     "l": "încălzirea",
+     "u": "°C",
+     "v": 60,
+     "p": 1
+    },
+    {
+     "l": "încălzirea pe minut",
+     "u": "°C",
+     "v": 10,
+     "p": 1.5
+    },
+    {
+     "l": "răcirea pe minut",
+     "u": "°C",
+     "v": 5,
+     "p": 1.5
+    }
+   ],
+   "rez": {
+    "seDa": [
+     "datele din tabel"
+    ],
+    "si": [
+     "lucrăm în °C"
+    ],
+    "pasi": [
+     "80 − 20 = 60&nbsp;°C",
+     "60 : 6 = 10&nbsp;°C",
+     "(80 − 60) : (12 − 8) = 20 : 4 = 5&nbsp;°C"
+    ],
+    "r": "60&nbsp;°C; 10&nbsp;°C; 5&nbsp;°C"
+   }
+  },
+  {
+   "id": "e7",
+   "pct": 3,
+   "tip": "prob",
+   "text": "Patru stații meteo au măsurat −3, 0, 4 și 7&nbsp;°C. Află temperatura medie și exprim-o în kelvini.",
+   "cer": [
+    {
+     "l": "<i>t</i>",
+     "u": "°C",
+     "v": 2,
+     "p": 2
+    },
+    {
+     "l": "<i>T</i>",
+     "u": "K",
+     "v": 275.15,
+     "p": 1,
+     "tol": 0.0015
+    }
+   ],
+   "rez": {
+    "seDa": [
+     "−3; 0; 4; 7&nbsp;°C",
+     "<i>n</i> = 4"
+    ],
+    "si": [
+     "<i>T</i> = ? K"
+    ],
+    "pasi": [
+     "(−3 + 0 + 4 + 7) : 4 = 8 : 4 = 2&nbsp;°C",
+     "<i>T</i> = 2 + 273,15 = 275,15&nbsp;K"
+    ],
+    "r": "2&nbsp;°C; 275,15&nbsp;K"
    }
   }
  ]

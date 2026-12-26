@@ -94,7 +94,7 @@ const CAP = {
   c1: { k: "#1d5fd0", g: "linear-gradient(140deg,#16b0d4,#1d5fd0)", arta: ["m"] },
   c2: { k: "#0d9488", g: "linear-gradient(140deg,#22c55e,#0d9488)", arta: ["m"] },
   c3: { k: "#b7791f", g: "linear-gradient(140deg,#fbbf24,#b7791f)", arta: ["m"] },
-  c4: { k: "#d9480f", g: "linear-gradient(140deg,#fb923c,#e03131)", arta: ["m"] },
+  c4: { k: "#d9480f", g: "linear-gradient(140deg,#fb923c,#e03131)", arta: ["m"], extra: ["rezumat", "evaluare"] },
   c5: { k: "#6c4ad6", g: "linear-gradient(140deg,#8b5cf6,#6c4ad6)", arta: ["m"] },
   c6: { k: "#0e7490", g: "linear-gradient(140deg,#06b6d4,#0e7490)", arta: ["m"] }
 };
@@ -108,10 +108,10 @@ const primaTema = () => (toateTemele()[0] || { id: "" });
    Tema fără fotografie păstrează schița animată. f = formula de pe cartonaș */
 const ILU = {
   "4-1": { s: "img/u-4-1.webp" },
-  "4-2": { s: "img/u-4-2.webp" }, "4-3": { s: "img/u-4-3.webp" }, "4-4": { s: "img/u-4-4.webp" }
+  "4-2": { s: "img/u-4-2.webp" }, "4-3": { s: "img/u-4-3.webp" }, "4-4": { s: "img/u-4-4.webp" }, "4-5": { s: "img/u-4-5.webp" }
 };
 const HERO = "img/hero-cl6.webp";          // fotografia de pe prima pagină
-const ILU_REZ = {}, ILU_EV = "";
+const ILU_REZ = { IV: "img/u-rezumat-4.webp" }, ILU_EV = "img/u-evaluare.webp";
 const iluPag = (h, tip) => tip === "rezumat" ? ILU_REZ[capPag(h).nr] : tip === "evaluare" ? ILU_EV : "";
 const ILU_CAP = { c4: "4-1" };
 const artTema = (cheie, art, k) => { const i = ILU[cheie]; return i ? `<img class="ph" src="${i.s}" alt="" loading="lazy">${i.f ? `<span class="phf${i.p || ""}">${i.f}</span>` : ""}` : `<canvas data-art="${art}" data-k="${k}" width="320" height="180" aria-hidden="true"></canvas>`; };
@@ -534,18 +534,21 @@ function paginaRezumat(h, p) {
   <div class="w band pan">
     <div class="sh"><div><div class="kick">Repetă</div><h2>Concepte-cheie</h2><p>Gândește-te la definiție, apoi apasă pe cartonaș ca să te verifici.</p></div></div>
     <div class="cards">${p.cartonase.map(([a, b], j) => `<button class="flip" data-j="${j}"><b>${a}</b><span class="d" hidden>${b}</span><span class="small muted c">apasă pentru definiție</span></button>`).join("")}</div>
+    ${p.sinteza ? `<div class="sh"><div><div class="kick">Fișa-sinteză</div><h2>Tot capitolul într-o schemă</h2><p>Citește schema de la stânga la dreapta. Apasă pe o casetă ca să te întorci la tema ei.</p></div></div>${p.sinteza}` : ""}
     <div class="sh"><div><div class="kick">Formule</div><h2>Formulele capitolului</h2></div></div>
     <div class="scroll"><table class="tab" style="max-width:760px"><thead><tr><th>Mărimea</th><th>Formula</th><th>Unitatea SI</th></tr></thead><tbody>${p.formule.map((f) => `<tr><td>${esc(f[0])}</td><td class="fx">${f[1]}</td><td>${esc(f[2])}</td></tr>`).join("")}</tbody></table></div>
     ${p.exemple ? `<div class="sh"><div><div class="kick">Exemple rezolvate</div><h2>Probleme pe trei niveluri</h2><p>Citește enunțul, încearcă singur în caiet, apoi deschide rezolvarea și compară.</p></div></div>
     <div class="exniv">${[["usor", "Ușor", "var(--teal)"], ["mediu", "Mediu", "var(--blue)"], ["avansat", "Avansat", "var(--orange)"]].map(([k, t, c]) => `<div class="exniv-c"><h3><span class="lbl" style="background:${c}">${t}</span></h3>${p.exemple.filter((x) => x.niv === k).map((x, j) => `<div class="card exr"><p><b>Problema ${j + 1}.</b> ${x.text}</p><button type="button" class="btn alt sm exr-b" aria-expanded="false">Arată rezolvarea</button><div class="exr-r" hidden>${rezHTML(x.rez)}</div></div>`).join("")}</div>`).join("")}</div>` : ""}
     <div class="sh"><div><div class="kick">Autoevaluare</div><h2>Ce știu să fac</h2><p>Bifează ce poți face acum. Ce rămâne nebifat recitește în tema respectivă.</p></div></div>
     <div>${p.obiective.map((o, j) => `<label class="check"><input type="checkbox" data-j="${j}" ${ch[j] ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}</div>
+    ${p.reflectie ? `<div class="sh"><div><div class="kick">Fișa de reflecție</div><h2>Gândește-te la ce ai învățat</h2><p>Scrie câteva idei în fiecare rubrică. Rămân salvate în acest browser.</p></div></div><div class="reflectie">${["Ce știu?", "Ce vreau să știu?", "Cum pot afla?"].map((t, j) => `<label><span>${t}</span><textarea data-rf="${j}"></textarea></label>`).join("")}</div>` : ""}
     ${RS()[cp.id] ? `<div class="sh"><div><div class="kick">Online</div><h2>${RS()[cp.id].video.length ? "Recapitulare cu jocuri și video" : "Recapitulare cu jocuri"}</h2><p>${RS()[cp.id].video.length ? "Lecția video de rezolvare a problemelor și jocurile de sistematizare pentru tot capitolul." : "Fișa și jocurile de sistematizare pentru tot capitolul."}</p></div></div>${resurseTeorie(RS()[cp.id])}<div style="margin-top:14px">${resurseJocuri(RS()[cp.id])}</div>` : ""}
     <div class="navb">${ult ? `<a class="btn alt" href="#tema-${ult.id}">← ${ult.nr} ${esc(ult.titlu.split(".")[0])}</a>` : "<span></span>"}${evx ? `<a class="btn primary" href="#${evx.id}">Treci la evaluarea sumativă →</a>` : ""}</div>
   </div>`;
   leagaNav();
   view.querySelectorAll(".exr-b").forEach((b) => b.onclick = () => { const r = b.nextElementSibling, o = r.hidden; r.hidden = !o; b.textContent = o ? "Ascunde rezolvarea" : "Arată rezolvarea"; b.setAttribute("aria-expanded", o); });
   view.querySelectorAll(".flip").forEach((b) => b.onclick = () => { const o = b.classList.toggle("open"); b.querySelector(".d").hidden = !o; b.querySelector(".c").hidden = o; });
+  { const rf = window.FIZ8.lab("reflectie-" + h); view.querySelectorAll("[data-rf]").forEach((x) => { x.value = rf[x.dataset.rf] || ""; x.oninput = () => { rf[x.dataset.rf] = x.value; window.FIZ8.salveaza(); }; }); }
   view.querySelectorAll(".check input").forEach((x) => x.onchange = () => { (P.check[h] = P.check[h] || [])[+x.dataset.j] = x.checked; salveaza(); });
 }
 
@@ -717,9 +720,36 @@ const alege = (a) => a[Math.floor(Math.random() * a.length)];
 const amesteca = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const nb = (x, d = 3) => fmt(x, d).replace(/ /g, "&nbsp;");
 const U = (x, u, d = 3) => `${nb(x, d)}&nbsp;${un(u)}`;
-/* Exersarea (exerciții generate) se adaugă odată cu evaluarea capitolului. */
-const un = (u) => u;
-function genereazaExersare() { return []; }
+/* Textele exersării, în limba paginii: [ro, ru, en] */
+const LI6 = { ru: 1, en: 2 }[LB] || 0, TX = (a) => a[LI6], AFL = [["A", "F"], ["В", "Н"], ["T", "F"]][LI6], un = (u) => (LB === "ru" && u === "K" ? "К" : u);
+const E6 = {
+  tC: ["Completează propozițiile.", "Дополни предложения.", "Complete the sentences."], tP: ["Potrivește kelvinii cu gradele Celsius.", "Соотнеси кельвины и градусы Цельсия.", "Match the kelvins with the degrees Celsius."], tA: ["Stabilește dacă afirmațiile sunt adevărate (A) sau false (F).", "Определи, верны (В) или неверны (Н) утверждения.", "Decide whether the statements are true (T) or false (F)."],
+  luc: ["lucrăm în °C", "работаем в °C", "we work in °C"],
+  C: [[["Cea mai mică particulă a unei substanțe, care îi păstrează proprietățile, este ___ .", "Наименьшая частица вещества, сохраняющая его свойства, — это ___ .", "The smallest particle of a substance that keeps its properties is the ___ ."], [["molecula", "moleculă"], ["молекула"], ["molecule"]]],
+    [["Moleculele sunt formate din ___ .", "Молекулы состоят из ___ .", "Molecules are made of ___ ."], [["atomi"], ["атомов", "атомы"], ["atoms"]]],
+    [["Unitatea de măsură a temperaturii în SI este ___ .", "Единица температуры в СИ — ___ .", "The SI unit of temperature is the ___ ."], [["kelvinul", "kelvin", "K"], ["кельвин", "К"], ["kelvin", "K"]]],
+    [["Mărirea dimensiunilor unui corp la încălzire se numește ___ termică.", "Увеличение размеров тела при нагревании называется тепловым ___ .", "The increase in the size of a body when heated is called thermal ___ ."], [["dilatare", "dilatarea"], ["расширением", "расширение"], ["expansion"]]],
+    [["Când două corpuri ajung la aceeași temperatură, spunem că sunt în ___ termic.", "Когда два тела приобретают одинаковую температуру, наступает тепловое ___ .", "When two bodies reach the same temperature, they are in thermal ___ ."], [["echilibru"], ["равновесие"], ["equilibrium"]]],
+    [["Căldura trece de la corpul cald la corpul ___ .", "Теплота переходит от горячего тела к ___ .", "Heat passes from the hot body to the ___ one."], [["rece"], ["холодному"], ["cold", "colder"]]],
+    [["Gheața se topește la ___ °C.", "Лёд тает при ___ °C.", "Ice melts at ___ °C."], [["0", "zero"], ["0", "ноль"], ["0", "zero"]]],
+    [["Apa are cea mai mare densitate la ___ °C.", "Плотность воды наибольшая при ___ °C.", "Water is densest at ___ °C."], [["4", "+4"], ["4", "+4"], ["4", "+4"]]]],
+  A: [[["Moleculele se mișcă tot timpul.", "Молекулы движутся всё время.", "Molecules move all the time."], true], [["La încălzire moleculele se mișcă mai încet.", "При нагревании молекулы движутся медленнее.", "When heated, molecules move more slowly."], false], [["Apa este o substanță compusă.", "Вода — сложное вещество.", "Water is a compound substance."], true], [["Gazele se comprimă mai greu decât lichidele.", "Газы сжимаются труднее, чем жидкости.", "Gases are harder to compress than liquids."], false], [["Gaze diferite se dilată la fel.", "Разные газы расширяются одинаково.", "Different gases expand alike."], true], [["Gheața se scufundă în apă.", "Лёд тонет в воде.", "Ice sinks in water."], false], [["Difuziunea este mai rapidă la cald.", "В тепле диффузия идёт быстрее.", "Diffusion is faster when it is warm."], true], [["Termometrul arată temperatura corectă imediat ce îl pui în apă.", "Термометр показывает верную температуру сразу, как только его опустили в воду.", "A thermometer shows the correct temperature as soon as you put it in the water."], false], [["Vara firele electrice se scurtează.", "Летом провода укорачиваются.", "Power lines get shorter in summer."], false], [["Între șine se lasă spații pentru dilatare.", "Между рельсами оставляют зазоры для расширения.", "Gaps are left between rails for expansion."], true]]
+};
+function genereazaExersare() {
+  const id = () => "x" + Math.random().toString(36).slice(2, 8), z = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), g = (x) => U(x, "°C", 2).replace(/^-/, "−"), G = (x) => String(x).replace("-", "−"), i = (s, j) => `<i>${s}</i>${j ? `<sub>${j}</sub>` : ""}`, q = [];
+  q.push({ id: id(), pct: 3, tip: "multicomp", text: TX(E6.tC), rand: amesteca(E6.C).slice(0, 3).map(([t, c]) => ({ text: TX(t), c: TX(c) })) });
+  const v = amesteca([-30, -20, -10, 0, 5, 10, 25, 40, 60, 80, 100]).slice(0, 5), dr = amesteca(v);
+  q.push({ id: id(), pct: 4, tip: "pot", text: TX(E6.tP), st: v.slice(0, 4).map((t) => U(t + 273.15, "K", 2)), dr: dr.map(g), c: v.slice(0, 4).map((t) => dr.indexOf(t)) });
+  q.push({ id: id(), pct: 4, tip: "multiaf", text: TX(E6.tA), rand: amesteca(E6.A).slice(0, 4).map(([t, c]) => ({ text: TX(t), c })) });
+  const B = [
+    () => { const a = z(16, 26), b = -z(2, 18), d = a - b; return { pct: 3, text: TX([`În casă sunt ${g(a)}, iar afară ${g(b)}. Cu cât diferă temperaturile?`, `Дома ${g(a)}, а на улице ${g(b)}. На сколько различаются температуры?`, `It is ${g(a)} indoors and ${g(b)} outdoors. By how much do the temperatures differ?`]), cer: [{ l: "Δ" + i("t"), u: "°C", v: d, p: 3 }], rez: { seDa: [`${i("t", 1)} = ${g(a)}`, `${i("t", 2)} = ${g(b)}`], si: [TX(E6.luc)], pasi: [`${a} + ${-b} = ${d}&nbsp;°C`], r: g(d) } }; },
+    () => { const p = alege([1, 2, 4]), n = alege([5, 10]), a = 10 * z(0, 4), b = a + p * n, k = z(1, n - 1), t = a + k * p; return { pct: 4, text: TX([`Pe scara unui termometru, între ${a} și ${b} sunt ${n} diviziuni. Lichidul s-a oprit la ${k} ${k === 1 ? "diviziune" : "diviziuni"} peste ${a}. Află valoarea diviziunii, temperatura și eroarea instrumentală.`, `На шкале термометра между ${a} и ${b} делений: ${n}. Жидкость остановилась выше ${a}; делений выше этого числа: ${k}. Найди цену деления, температуру и инструментальную погрешность.`, `On a thermometer scale there are ${n} divisions between ${a} and ${b}. The liquid has stopped ${k} ${k === 1 ? "division" : "divisions"} above ${a}. Find the value of a division, the temperature and the instrument error.`]), cer: [{ l: i("t", 0), u: "°C", v: p, p: 1 }, { l: i("t"), u: "°C", v: t, p: 2 }, { l: "Δ" + i("t"), u: "°C", v: p / 2, p: 1 }], rez: { seDa: [`${i("t", "a")} = ${g(a)}; ${i("t", "b")} = ${g(b)}`, `${i("n")} = ${n}`], si: [TX(E6.luc)], pasi: [`${i("t", 0)} = (${b} − ${a}) : ${n} = ${g(p)}`, `${i("t")} = ${a} + ${k} · ${p} = ${g(t)}`, `Δ${i("t")} = ${p} : 2 = ${g(p / 2)}`], r: `${i("t")} = (${t} ± ${nb(p / 2, 1)})&nbsp;°C` } }; },
+    () => { const m = z(-2, 6), a = m + z(1, 4), b = m - z(1, 4), c = m + z(1, 3), d = 4 * m - a - b - c, V = amesteca([a, b, c, d]), s = 4 * m; return { pct: 4, text: TX([`În patru zile s-au măsurat: ${V.map(G).join("; ")}&nbsp;°C. Află temperatura medie și exprim-o în kelvini.`, `За четыре дня измерили: ${V.map(G).join("; ")}&nbsp;°C. Найди среднюю температуру и вырази её в кельвинах.`, `On four days these were measured: ${V.map(G).join("; ")}&nbsp;°C. Find the mean temperature and express it in kelvins.`]), cer: [{ l: i("t"), u: "°C", v: m, p: 2 }, { l: i("T"), u: un("K"), v: m + 273.15, p: 2, tol: .0015 }], rez: { seDa: [V.map(G).join("; ") + "&nbsp;°C", `${i("n")} = 4`], si: [`${i("T")} = ? ${un("K")}`], pasi: [`${V.map((x, j) => (x < 0 && j ? `(${G(x)})` : G(x))).join(" + ")} = ${G(s)}`, `${G(s)} : 4 = ${g(m)}`, `${i("T")} = ${G(m)} + ${nb(273.15, 2)} = ${U(m + 273.15, "K", 2)}`], r: `${g(m)}; ${U(m + 273.15, "K", 2)}` } }; },
+    () => { const p = z(4, 12), n = alege([5, 6, 8]), a = z(10, 20), b = a + p * n; return { pct: 3, text: TX([`Apa s-a încălzit de la ${g(a)} la ${g(b)} în ${n} minute. Cu câte grade s-a încălzit, în medie, într-un minut?`, `Вода нагрелась с ${g(a)} до ${g(b)}. Это длилось ${n} мин. На сколько градусов в среднем она нагревалась за минуту?`, `Water warmed from ${g(a)} to ${g(b)} in ${n} minutes. By how many degrees did it warm per minute, on average?`]), cer: [{ l: "Δ" + i("t"), u: "°C", v: p, p: 3 }], rez: { seDa: [`${i("t", 1)} = ${g(a)}; ${i("t", 2)} = ${g(b)}`, `${n}&nbsp;${LB === "ru" ? "мин" : "min"}`], si: [TX(E6.luc)], pasi: [`${b} − ${a} = ${g(b - a)}`, `${b - a} : ${n} = ${g(p)}`], r: g(p) } }; },
+    () => { const a = alege([0, 10, 20, 30]), k = alege([.5, 2, 3]), b = a + 100 * k, t = 10 * z(1, 9), N = a + k * t; return { pct: 3, text: TX([`Pe o scară inventată, la 0&nbsp;°C scrie ${a}, iar la 100&nbsp;°C scrie ${b}. Ce număr este în dreptul temperaturii de ${g(t)}?`, `На придуманной шкале при 0&nbsp;°C написано ${a}, а при 100&nbsp;°C — ${b}. Какое число стоит напротив температуры ${g(t)}?`, `On an invented scale, 0&nbsp;°C is marked ${a} and 100&nbsp;°C is marked ${b}. Which number is next to a temperature of ${g(t)}?`]), cer: [{ l: i("N"), u: "", v: N, p: 3 }], rez: { seDa: [`0&nbsp;°C → ${a}`, `100&nbsp;°C → ${b}`], si: [TX(E6.luc)], pasi: [`(${b} − ${a}) : 100 = ${nb(k, 1)}`, `${a} + ${t} · ${nb(k, 1)} = ${N}`], r: String(N) } }; }
+  ];
+  amesteca(B).slice(0, 4).forEach((f) => q.push(Object.assign({ id: id(), tip: "prob" }, f()))); return q;
+}
 function exersare(h, p) {
   const itemi = window.__ultimExersare = genereazaExersare(h), total = itemi.reduce((s, it) => s + it.pct, 0);
   view.innerHTML = bandaSus({ img: iluPag(h, p.tip), crumb: crumbCap(h), nav: navSus(h), h1: `Exersare · <span class="gtext">${crumbCap(h)}</span>`,

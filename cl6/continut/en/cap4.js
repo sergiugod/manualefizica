@@ -1,6 +1,6 @@
 /* Capitolul IV „Fenomene termice” (clasa a VI-a), după manualul din 2023. Text, întrebări și probleme originale. */
 (() => {
-const T = window.MANUAL.teme;
+const T = window.MANUAL.teme, P = window.MANUAL.pagini;
 T["4-1"] = {
  "intro": "Everything around you, from your pencil to the clouds, is made of particles so small that you cannot see them. Today you will discover them by the traces they leave and find out how hot water differs from cold water.",
  "invata": [
@@ -2688,6 +2688,1220 @@ T["4-4"] = {
      "The tower: 300 · 0.000&nbsp;48 = 0.144&nbsp;m = 14.4&nbsp;cm"
     ],
     "r": "about 14 cm"
+   }
+  }
+ ]
+};
+T["4-5"] = {
+ "intro": "You have learned what temperature is and how it is measured. Now you work in a team, like engineers and meteorologists: build a thermometer, draw a weather report and make a protection plan for heatwaves and frost.",
+ "invata": [
+  {
+   "t": "mister",
+   "id": "4-5",
+   "q": "You have a bottle with some coloured water, a straw and modelling clay. The straw reaches into the water and the clay seals the neck. What does the water in the straw do when you hold the bottle in your palms?",
+   "opt": [
+    "It goes down",
+    "It stays where it is",
+    "It rises"
+   ],
+   "c": 2
+  },
+  {
+   "t": "p",
+   "h": "<b>What does STEAM mean?</b> It stands for science, technology, engineering, art and mathematics. The class splits into five teams and each team makes a product. In the end, together you have everything you need for a “Temperature Day” at school."
+  },
+  {
+   "t": "fig",
+   "id": "foto-echipe45",
+   "foto": "img/t45-echipe.webp",
+   "alt": "The hands of several pupils working with cardboard, scissors, glue, markers, a bottle and a thermometer",
+   "cap": "Five teams at one table (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 32.7,
+     "y": 17.2,
+     "t": "S · Science",
+     "d": "Team 1 makes the plan for protecting the body in heatwaves and in frost.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 55.1,
+     "y": 56.9,
+     "t": "T · Technology",
+     "d": "Team 2 makes digital passports for thermometers.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 66.2,
+     "y": 76.1,
+     "t": "E · Engineering",
+     "d": "Team 3 builds a thermometer from recyclable materials and invents its scale.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 78.1,
+     "y": 27.1,
+     "t": "A · Art",
+     "d": "Team 4 draws and presents the weather report for the week.",
+     "k": [
+      "p3"
+     ]
+    },
+    {
+     "x": 35.0,
+     "y": 74.1,
+     "t": "M · Mathematics",
+     "d": "Team 5 measures, draws the chart and calculates the mean temperature.",
+     "k": [
+      "p4"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "How do you know the project is a success?",
+   "h": "<ol><li>You follow the safety rules.</li><li>You know the steps that lead to the product and can describe them.</li><li>You use the words of physics: temperature, thermometer, expansion, thermal equilibrium.</li><li>You draw a conclusion based on what you measured.</li><li>You help your team and listen to the others.</li></ol>"
+  },
+  {
+   "t": "sig",
+   "titlu": "before you start",
+   "h": "<p>Hand over scissors with the handles first. Warm water for the experiments is at most 40 °C and an adult pours it. The medical thermometer is disinfected after each pupil. Do not use mercury thermometers: if one breaks, leave the room, open the window and call an adult at once, who will phone 112.</p>"
+  },
+  {
+   "t": "exp",
+   "titlu": "S · the protection plan",
+   "h": "<p><b>Goal:</b> to show how we protect our body when it is very hot or very cold</p><p><b>Materials:</b> a computer with internet access, paper, markers</p><ol><li>Write down five situations in which we must know the temperature.</li><li>Look for advice on trustworthy websites, such as the weather service or the rescue service.</li><li>Split the plan in two: summer and winter. Write an explanation for each rule.</li><li>Present the plan to the class in 3 minutes.</li></ol>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-protectie45",
+   "foto": "img/t45-protectie.webp",
+   "alt": "On the left, on sand: a straw hat, sunglasses and a water bottle; on the right, on snow: a woollen hat, scarf and gloves",
+   "cap": "What helps us in heat and in frost (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 17.9,
+     "y": 39.7,
+     "t": "The hat",
+     "d": "It keeps your head in the shade. A light colour warms up less in the sun than a dark one.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 40.2,
+     "y": 34.7,
+     "t": "The sunglasses",
+     "d": "They protect your eyes from strong light. They are useful in winter too, on snow.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 36.8,
+     "y": 71.4,
+     "t": "Water",
+     "d": "Sweating cools the body, but the body loses water. Drink often, a little at a time, even if you are not thirsty.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 66.2,
+     "y": 30.4,
+     "t": "The woolly hat",
+     "d": "There is air between the wool fibres, and heat passes through it with difficulty. Ears are among the first to freeze.",
+     "k": [
+      "p3"
+     ]
+    },
+    {
+     "x": 85.6,
+     "y": 43.7,
+     "t": "The scarf",
+     "d": "It covers your neck and slightly warms the air you breathe in.",
+     "k": [
+      "p4"
+     ]
+    },
+    {
+     "x": 64.0,
+     "y": 68.8,
+     "t": "The gloves",
+     "d": "If they get wet, change them: wet things cool you much faster.",
+     "k": [
+      "p5"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "stiai",
+   "titlu": "why several thin layers are better",
+   "h": "<p>It is your body that keeps you warm, not the clothes. The clothes and the air between the layers only stop the heat from leaving. That is why two thin jumpers often keep you warmer than a thick one.</p>"
+  },
+  {
+   "t": "sig",
+   "titlu": "signs that you need help",
+   "h": "<p>In a heatwave: headache, dizziness, feeling sick. Go into the shade, drink water and tell an adult. In frost: fingers that are white and numb. Go somewhere warm, do not rub them with snow, and call an adult. If someone faints, phone 112.</p>"
+  },
+  {
+   "t": "exp",
+   "titlu": "T · the thermometer passport",
+   "h": "<p><b>Goal:</b> to make a digital passport for at least three thermometers</p><p><b>Materials:</b> several thermometers, a computer</p><ol><li>Take a photo of each thermometer.</li><li>Read the lowest and the highest temperature on the scale. Between them is the measuring range.</li><li>Calculate the value of a division and the instrument error.</li><li>Fill in the passport and present it.</li></ol>"
+  },
+  {
+   "t": "p",
+   "h": "<b>A completed passport</b> <table class=\"tab\"><tr><th>Entry</th><th>Room thermometer</th><th>Digital medical thermometer</th></tr><tr><td>What it is for</td><td>the air temperature at home</td><td>body temperature</td></tr><tr><td>How it works</td><td>coloured alcohol expands and rises in the tube</td><td>an electronic sensor; the number appears on the screen</td></tr><tr><td>Measuring range</td><td>from −20 °C to 50 °C</td><td>from 32 °C to 42 °C</td></tr><tr><td>Value of a division</td><td>(30 − 20) : 10 = 1 °C</td><td>the last digit shown: 0.1 °C</td></tr><tr><td>Instrument error</td><td>half a division: 0.5 °C</td><td>0.1 °C</td></tr><tr><td>Safety rule</td><td>do not put it in hot water: the tube will crack</td><td>disinfect it after every use</td></tr></table>"
+  },
+  {
+   "t": "exp",
+   "titlu": "E · the bottle thermometer",
+   "h": "<p><b>Goal:</b> to build an instrument that shows temperature and to invent its scale</p><p><b>Materials:</b> a small plastic bottle, a clear straw, modelling clay, water coloured with juice or paint, a strip of card, sticky tape</p><ol><li>Draw a sketch and label the materials on it.</li><li>Fill the bottle about three quarters full. The straw must reach into the water but not touch the bottom.</li><li>Seal the neck well with clay so that no air escapes. Blow gently into the straw: the water rises above the clay.</li><li>Stick the card behind the straw. Mark the level in a warm room and in the fridge, next to a real thermometer.</li><li>Divide the distance between the marks into equal parts and give your degree a name.</li></ol>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-sticla45",
+   "foto": "img/t45-sticla.webp",
+   "alt": "A small plastic bottle with red liquid, a clear straw, modelling clay and a strip of card",
+   "cap": "The thermometer made of recyclable materials (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 50.1,
+     "y": 8.2,
+     "t": "The straw",
+     "d": "It is the tube of the thermometer. The thinner it is, the more clearly the liquid rises.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 47.8,
+     "y": 22.2,
+     "t": "The card",
+     "d": "You draw the scale on it. It is still empty: you invent it!",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 50.3,
+     "y": 36.0,
+     "t": "The column of liquid",
+     "d": "It rises when it is warm and falls when it is cold.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 50.5,
+     "t": "The modelling clay",
+     "d": "It makes the bottle airtight. If air escapes, the thermometer stops working.",
+     "k": [
+      "p3"
+     ]
+    },
+    {
+     "x": 45.2,
+     "y": 62.4,
+     "t": "The air in the bottle",
+     "d": "It does the work! Air expands much more than water and pushes the water up the straw.",
+     "k": [
+      "p4"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 80.7,
+     "t": "The coloured water",
+     "d": "The colour makes it visible. Do not drink it, even if it looks like juice.",
+     "k": [
+      "p5"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "sim",
+   "nume": "scara6"
+  },
+  {
+   "t": "p",
+   "h": "<b>How good is your thermometer?</b> It shows correctly whether it is warmer or colder, but it is not precise. The warmth of your hands, a draught or a change in air pressure also moves the column. That is why real thermometers are sealed at both ends."
+  },
+  {
+   "t": "stiai",
+   "titlu": "Galileo's thermometer",
+   "h": "<p>More than 400 years ago Galileo Galilei made a device similar to yours: a tube in which air pushed water. It was called a thermoscope and had no scale, so it showed only “warmer” or “colder”.</p>"
+  },
+  {
+   "t": "stop",
+   "q": "On your scale ice water is at 0 Moon degrees and boiling water at 50 Moon degrees. How many degrees Celsius is one Moon degree?",
+   "opt": [
+    "0.5 °C",
+    "1 °C",
+    "2 °C"
+   ],
+   "c": 2,
+   "ex": "Between the same points there are 100 degrees Celsius and 50 Moon degrees: 100 : 50 = 2.",
+   "indiciu": "How many degrees Celsius are there between melting ice and boiling water?"
+  },
+  {
+   "t": "exp",
+   "titlu": "A · the weather report",
+   "h": "<p><b>Goal:</b> to draw and present the weather for a week</p><p><b>Materials:</b> a large sheet of paper, markers</p><ol><li>Write down the outdoor temperature every day at the same time and in the same place, in the shade.</li><li>Choose a symbol for each kind of weather.</li><li>Use as many words from the chapter as you can: heating, cooling, temperature, freezing.</li><li>Present the report as on television, in 2 minutes.</li></ol>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-meteo45",
+   "foto": "img/t45-meteo.webp",
+   "alt": "A poster on a cork board with a sun, a cloud, a rain cloud and a snowflake; in the middle are the temperatures for seven days",
+   "cap": "A weather report for a week in winter (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 31.2,
+     "y": 31.1,
+     "t": "Clear sky",
+     "d": "In summer the sun warms the air. In winter clear nights are the coldest: the heat of the ground escapes to the sky.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 68.1,
+     "y": 29.4,
+     "t": "Cloudy",
+     "d": "Clouds are tiny drops of water and ice crystals. At night they keep the warmth in, like a blanket.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 31.6,
+     "y": 64.8,
+     "t": "Rain",
+     "d": "The air is above 0 °C, so the precipitation reaches the ground as water.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 69.0,
+     "y": 68.1,
+     "t": "Snow",
+     "d": "The air is around 0 °C or colder. Watch out for ice on the ground, especially in the morning!",
+     "k": [
+      "p3"
+     ]
+    },
+    {
+     "x": 61.2,
+     "y": 20.9,
+     "t": "The temperatures",
+     "d": "The warmest day is Thursday and the coldest is Sunday. The difference: 5 − (−4) = 9 °C.",
+     "k": [
+      "p4"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "exp",
+   "titlu": "M · the mean temperature",
+   "h": "<p><b>Goal:</b> to measure, draw the chart and calculate the mean</p><p><b>Materials:</b> a digital medical thermometer, disinfectant, a ruler, an A4 sheet, a marker</p><ol><li>Measure the temperature of each team member who agrees. Write “pupil 1”, “pupil 2”, without names.</li><li>Put the values in a table and draw a bar chart.</li><li>Calculate the mean: add up all the temperatures and divide the sum by how many there are.</li><li>Compare the mean with each value and draw a conclusion.</li></ol>"
+  },
+  {
+   "t": "def",
+   "titlu": "The mean temperature",
+   "h": "<p>The <b>mean temperature</b> is the sum of the temperatures divided by how many there are, <i>n</i>.</p><div class='formula'><span><i>t</i><sub>mean</sub> = <span class=\"fr\"><i><i>t</i><sub>1</sub> + <i>t</i><sub>2</sub> + … + <i>t</i><sub>n</sub></i><i><i>n</i></i></span></span></div><p>Meteorologists calculate the mean temperature of a day or a month in this way.</p>"
+  },
+  {
+   "t": "sim",
+   "nume": "medie6"
+  },
+  {
+   "t": "stiai",
+   "titlu": "your temperature changes during the day",
+   "h": "<p>Early in the morning your body is at its coolest, and by the evening it has warmed up by about half a degree. That is why doctors ask what time you took your temperature.</p>"
+  },
+  {
+   "t": "p",
+   "h": "<b>From everyday life: who needs the exact temperature</b> <table class=\"tab\"><tr><th>Where</th><th>Which temperature and why</th></tr><tr><td>in the fridge at home</td><td>about 4 °C: food spoils more slowly and water does not freeze</td></tr><tr><td>in the freezer</td><td>−18 °C: food keeps for months</td></tr><tr><td>at the pharmacy</td><td>vaccines are kept between 2 °C and 8 °C; otherwise they stop working</td></tr><tr><td>in an egg incubator</td><td>about 37.5 °C: as under a hen</td></tr><tr><td>in the oven</td><td>about 180 °C for a cake: hotter burns it, colder and it does not rise</td></tr></table>"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Solved problem: the mean of the week",
+   "enunt": "In the weather report the temperatures are −2, 0, 3, 5, 4, 1 and −4&nbsp;°C. Find the mean temperature of the week and express it in kelvins.",
+   "seDa": [
+    "−2; 0; 3; 5; 4; 1; −4&nbsp;°C",
+    "<i>n</i> = 7"
+   ],
+   "si": [
+    "<i>T</i> = ? K"
+   ],
+   "pasi": [
+    "We add the temperatures above 0: 3 + 5 + 4 + 1 = 13. Below 0 there are −2 and −4, that is −6.",
+    "The sum is 13 − 6 = 7&nbsp;°C.",
+    "The mean: 7 : 7 = 1&nbsp;°C.",
+    "<i>T</i> = 1 + 273.15 = 274.15&nbsp;K"
+   ],
+   "r": "1&nbsp;°C, that is 274.15&nbsp;K"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Solved problem: invented degrees",
+   "enunt": "Your team has decided: at 0&nbsp;°C the scale shows 10 Moon degrees and at 100&nbsp;°C it shows 60 Moon degrees. What does the scale show at 30&nbsp;°C?",
+   "seDa": [
+    "0&nbsp;°C → 10; 100&nbsp;°C → 60",
+    "<i>t</i> = 30&nbsp;°C"
+   ],
+   "si": [
+    "we work in °C"
+   ],
+   "pasi": [
+    "For 100&nbsp;°C there are 60 − 10 = 50 Moon degrees.",
+    "One degree Celsius equals 50 : 100 = 0.5 Moon degrees.",
+    "At 30&nbsp;°C: 10 + 30 · 0.5 = 25 Moon degrees."
+   ],
+   "r": "25 Moon degrees"
+  },
+  {
+   "t": "sim",
+   "nume": "emotii6"
+  },
+  {
+   "t": "acasa",
+   "titlu": "a temperature map of your home",
+   "h": "<p class='nev'><b>You need:</b> a room thermometer, a sheet of paper, coloured pencils.</p><ol><li>Draw a plan of your home.</li><li>Leave the thermometer for 10 minutes in each room: near the window, on the floor, on a low cupboard.</li><li>Write the temperatures on the plan and colour it: red where it is warm, blue where it is cold.</li></ol><p>Where is it warmest, and why? How could you lose less heat?</p>"
+  },
+  {
+   "t": "dezl",
+   "id": "4-5",
+   "opt": [
+    "It goes down",
+    "It stays where it is",
+    "It rises"
+   ],
+   "c": 2,
+   "h": "Your palms heat the air in the bottle. The air <b>expands</b> but cannot get out past the clay, so it pushes on the water, which <b>rises up the straw</b>. When you take your hands away, the air cools and contracts, and the water goes down."
+  },
+  {
+   "t": "ret",
+   "titlu": "Remember",
+   "h": "<p>A thermometer needs two <b>reference points</b> and a scale with equal divisions.</p><p>The <b>mean temperature</b> is the sum of the temperatures divided by how many there are.</p><p>In a heatwave: shade, water, a hat. In frost: thin dry layers, a woolly hat and gloves.</p>"
+  },
+  {
+   "t": "marimi",
+   "lista": [
+    "tC",
+    "T",
+    "V",
+    "t"
+   ]
+  },
+  {
+   "t": "concepte",
+   "lista": [
+    "thermometer",
+    "mean temperature",
+    "instrument error",
+    "reference points"
+   ]
+  },
+  {
+   "t": "insg",
+   "id": "4-5",
+   "nume": "Thermometer inventor"
+  }
+ ],
+ "intrebari": [
+  {
+   "id": "q1",
+   "tip": "pot",
+   "text": "Match the team with its product.",
+   "st": [
+    "S · Science",
+    "T · Technology",
+    "E · Engineering",
+    "M · Mathematics"
+   ],
+   "dr": [
+    "the bottle thermometer",
+    "the chart and the mean",
+    "the protection plan",
+    "the thermometer passport"
+   ],
+   "c": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "ex": "Team A, art, draws the weather report."
+  },
+  {
+   "id": "q2",
+   "tip": "unic",
+   "text": "What pushes the water up the straw of the bottle thermometer?",
+   "opt": [
+    "the modelling clay",
+    "the air in the bottle, which expands",
+    "the weight of the straw"
+   ],
+   "c": 1,
+   "ex": "With the same heating, air expands much more than water."
+  },
+  {
+   "id": "q3",
+   "tip": "af",
+   "text": "If the clay does not seal the bottle well, the thermometer works just the same.",
+   "c": false,
+   "ex": "False. The air escapes past the clay and no longer pushes the water."
+  },
+  {
+   "id": "q4",
+   "tip": "mult",
+   "text": "What do you do in a heatwave?",
+   "opt": [
+    "drink water often",
+    "play football at 2 p.m.",
+    "stay in the shade",
+    "wear a light-coloured hat"
+   ],
+   "c": [
+    0,
+    2,
+    3
+   ],
+   "ex": "Between 11 a.m. and 5 p.m. the sun is strongest, so football is for the morning or the evening."
+  },
+  {
+   "id": "q5",
+   "tip": "unic",
+   "text": "Why do two thin jumpers keep you warm?",
+   "opt": [
+    "they produce heat",
+    "there is air between them, and heat passes through it with difficulty",
+    "they are heavier"
+   ],
+   "c": 1,
+   "ex": "The heat comes from your body; the air between the layers keeps it close."
+  },
+  {
+   "id": "q6",
+   "tip": "comp",
+   "text": "The sum of the temperatures divided by how many there are is the ___ temperature.",
+   "ex": "Your average mark is calculated in the same way.",
+   "c": [
+    "mean",
+    "average"
+   ]
+  },
+  {
+   "id": "q7",
+   "tip": "unic",
+   "text": "Where do you put the thermometer to measure the outdoor air temperature correctly?",
+   "opt": [
+    "in the sun",
+    "against the wall of the house",
+    "in the shade, away from the wall"
+   ],
+   "c": 2,
+   "ex": "In the sun the thermometer itself heats up, and the wall is warmer than the air."
+  },
+  {
+   "id": "q8",
+   "tip": "unic",
+   "text": "On a thermometer scale there are 10 divisions between 30 and 40. What instrument error do you write in the passport?",
+   "opt": [
+    "0.5 °C",
+    "1 °C",
+    "10 °C"
+   ],
+   "c": 0,
+   "ex": "One division is (40 − 30) : 10 = 1 °C, and the error is half of it."
+  },
+  {
+   "id": "q9",
+   "tip": "mult",
+   "text": "Where is a thermometer a must?",
+   "opt": [
+    "at the pharmacy, next to the vaccines",
+    "in an egg incubator",
+    "in a school bag",
+    "in a refrigerated wagon"
+   ],
+   "c": [
+    0,
+    1,
+    3
+   ],
+   "ex": "There, a mistake of a few degrees spoils everything."
+  },
+  {
+   "id": "q10",
+   "tip": "af",
+   "text": "In frost, white numb fingers should be rubbed with snow.",
+   "c": false,
+   "ex": "False. The snow cools them even more. Go somewhere warm and call an adult."
+  },
+  {
+   "id": "q11",
+   "tip": "unic",
+   "text": "What was missing from Galileo's thermoscope?",
+   "opt": [
+    "air",
+    "a scale",
+    "a tube"
+   ],
+   "c": 1,
+   "ex": "Without a scale you see only “warmer” or “colder”, not by how much."
+  }
+ ],
+ "probleme": [
+  {
+   "id": "p1",
+   "nivel": 1,
+   "text": "Four pupils have temperatures of 36.4, 36.6, 36.8 and 36.6&nbsp;°C. Find the mean temperature.",
+   "cer": [
+    {
+     "l": "t",
+     "u": "°C",
+     "v": 36.6,
+     "tol": 0.001
+    }
+   ],
+   "indiciu": "Add the four values and divide by 4.",
+   "rez": {
+    "seDa": [
+     "36.4; 36.6; 36.8; 36.6&nbsp;°C",
+     "<i>n</i> = 4"
+    ],
+    "si": [
+     "we work in °C"
+    ],
+    "pasi": [
+     "the sum: 146.4&nbsp;°C",
+     "146.4 : 4 = 36.6&nbsp;°C"
+    ],
+    "r": "36.6&nbsp;°C"
+   }
+  },
+  {
+   "id": "p2",
+   "nivel": 1,
+   "text": "It is −7&nbsp;°C in Chișinău and 21&nbsp;°C in the classroom. By how many degrees is the classroom warmer?",
+   "cer": [
+    {
+     "l": "Δt",
+     "u": "°C",
+     "v": 28
+    }
+   ],
+   "indiciu": "Count up to 0, then above 0.",
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>1</sub> = −7&nbsp;°C",
+     "<i>t</i><sub>2</sub> = 21&nbsp;°C"
+    ],
+    "si": [
+     "we work in °C"
+    ],
+    "pasi": [
+     "7 + 21 = 28"
+    ],
+    "r": "28&nbsp;°C"
+   }
+  },
+  {
+   "id": "p3",
+   "nivel": 2,
+   "text": "During a week in February these were measured: −3, −1, 0, 2, 4, 3 and 2&nbsp;°C. Find the mean temperature and express it in kelvins.",
+   "cer": [
+    {
+     "l": "t",
+     "u": "°C",
+     "v": 1
+    },
+    {
+     "l": "T",
+     "u": "K",
+     "v": 274.15,
+     "tol": 0.0015
+    }
+   ],
+   "indiciu": "Add the values above 0 and those below 0 separately.",
+   "rez": {
+    "seDa": [
+     "<i>n</i> = 7"
+    ],
+    "si": [
+     "<i>T</i> = ? K"
+    ],
+    "pasi": [
+     "2 + 4 + 3 + 2 = 11; 3 + 1 = 4",
+     "11 − 4 = 7; 7 : 7 = 1&nbsp;°C",
+     "<i>T</i> = 1 + 273.15 = 274.15&nbsp;K"
+    ],
+    "r": "1&nbsp;°C; 274.15&nbsp;K"
+   }
+  },
+  {
+   "id": "p4",
+   "nivel": 2,
+   "text": "On a scale invented by a team, 0&nbsp;°C is marked 20 and 100&nbsp;°C is marked 220. Which number is next to a temperature of 25&nbsp;°C?",
+   "cer": [
+    {
+     "l": "N",
+     "u": "",
+     "v": 70
+    }
+   ],
+   "indiciu": "First find how many invented degrees equal 1&nbsp;°C.",
+   "rez": {
+    "seDa": [
+     "0&nbsp;°C → 20",
+     "100&nbsp;°C → 220"
+    ],
+    "si": [
+     "we work in °C"
+    ],
+    "pasi": [
+     "(220 − 20) : 100 = 2",
+     "20 + 25 · 2 = 70"
+    ],
+    "r": "70"
+   }
+  },
+  {
+   "id": "p5",
+   "nivel": 3,
+   "text": "On another scale, 0&nbsp;°C is marked 10 and 100&nbsp;°C is marked 60. The scale shows 28. How many degrees Celsius is it really?",
+   "cer": [
+    {
+     "l": "t",
+     "u": "°C",
+     "v": 36
+    }
+   ],
+   "indiciu": "How many invented degrees are there above 10? How many degrees Celsius is each one?",
+   "rez": {
+    "seDa": [
+     "0&nbsp;°C → 10; 100&nbsp;°C → 60",
+     "28 → ?"
+    ],
+    "si": [
+     "we work in °C"
+    ],
+    "pasi": [
+     "one invented degree: 100 : (60 − 10) = 2&nbsp;°C",
+     "(28 − 10) · 2 = 36&nbsp;°C"
+    ],
+    "r": "36&nbsp;°C"
+   }
+  },
+  {
+   "id": "p6",
+   "nivel": 3,
+   "text": "The weather team measured the air temperature five times in one day. Draw the graph, then find the mean temperature and the difference between the highest and the lowest value.",
+   "cer": [
+    {
+     "l": "t",
+     "u": "°C",
+     "v": 14.4,
+     "tol": 0.005
+    },
+    {
+     "l": "Δt",
+     "u": "°C",
+     "v": 12
+    }
+   ],
+   "indiciu": "The mean: the sum of the five values divided by 5.",
+   "rez": {
+    "seDa": [
+     "8; 12; 18; 20; 14&nbsp;°C",
+     "<i>n</i> = 5"
+    ],
+    "si": [
+     "we work in °C"
+    ],
+    "pasi": [
+     "8 + 12 + 18 + 20 + 14 = 72",
+     "72 : 5 = 14.4&nbsp;°C",
+     "20 − 8 = 12&nbsp;°C"
+    ],
+    "r": "14.4&nbsp;°C; 12&nbsp;°C"
+   },
+   "constr": {
+    "xh": "Hour",
+    "yh": "Temperature, °C",
+    "puncte": [
+     [
+      6,
+      8
+     ],
+     [
+      9,
+      12
+     ],
+     [
+      12,
+      18
+     ],
+     [
+      15,
+      20
+     ],
+     [
+      18,
+      14
+     ]
+    ],
+    "axe": {
+     "x0": 6,
+     "x1": 18,
+     "dx": 3,
+     "y0": 0,
+     "y1": 24,
+     "dy": 2,
+     "H": 420,
+     "xu": "h",
+     "yu": "°C"
+    }
+   }
+  }
+ ]
+};
+P["c4-rezumat"] = {
+ "tip": "rezumat",
+ "cap": "c4",
+ "titlu": "Review: Thermal phenomena",
+ "sinteza": "<div class='sinteza'><div class='rd'><a class='nd c' href='#tema-4-1'><b>A BODY IS HOT OR COLD</b></a><i class='sg'>shows</i><a class='nd a' href='#tema-4-1'><b>THERMAL STATE</b><span>how fast the molecules move</span></a><i class='sg'>described by</i><a class='nd a' href='#tema-4-2'><b>TEMPERATURE</b><span>measured with a thermometer</span></a></div><div class='rd'><a class='nd b' href='#tema-4-2'><b>THERMAL CONTACT</b><span>heat passes from the hot body to the cold one</span></a><i class='sg'>leads to</i><a class='nd b' href='#tema-4-3'><b>THERMAL EQUILIBRIUM</b><span>the bodies reach the same temperature</span></a></div><div class='rd'><a class='nd d' href='#tema-4-2'><b>CELSIUS</b><span>0 °C: ice melts; 100 °C: water boils</span></a><a class='nd d' href='#tema-4-2'><b>KELVIN (SI)</b><span>T = t + 273.15</span></a><a class='nd d' href='#tema-4-2'><b>FAHRENHEIT</b><span>32 °F and 212 °F, used in the USA</span></a></div><div class='rd'><a class='nd c' href='#tema-4-4'><b>EXPANSION AND CONTRACTION</b></a><i class='sg'></i><a class='nd e' href='#tema-4-4'><b>SOLIDS</b><span>a little, differently</span></a><a class='nd e' href='#tema-4-4'><b>LIQUIDS</b><span>more, differently</span></a><a class='nd e' href='#tema-4-4'><b>GASES</b><span>the most, all alike</span></a></div></div>",
+ "reflectie": true,
+ "cartonase": [
+  [
+   "The molecule and the atom",
+   "A molecule is the smallest particle of a substance that keeps its properties. It is made of atoms."
+  ],
+  [
+   "Simple and compound substances",
+   "Simple: atoms of one kind (oxygen). Compound: different atoms (water)."
+  ],
+  [
+   "Diffusion",
+   "The passing of the molecules of one substance in between those of another. It is faster when warm."
+  ],
+  [
+   "Thermal state",
+   "It shows how hot a body is, that is, how fast its molecules move."
+  ],
+  [
+   "Temperature",
+   "The physical quantity that shows how hot a body is. It is measured with a thermometer."
+  ],
+  [
+   "Thermal contact and equilibrium",
+   "Heat passes from the hot body to the cold one until the temperatures are equal."
+  ],
+  [
+   "The Celsius scale",
+   "0 °C: ice melts. 100 °C: water boils. There are 100 divisions between them."
+  ],
+  [
+   "The kelvin",
+   "0 °C = 273.15 K"
+  ],
+  [
+   "Value of a division",
+   "Take two neighbouring numbers on the scale, subtract them and divide by the number of divisions between them."
+  ],
+  [
+   "Thermal expansion",
+   "The increase in the size of a body when heated. Gases expand the most, and all alike."
+  ],
+  [
+   "Thermal contraction",
+   "The decrease in the size of a body when cooled."
+  ],
+  [
+   "The anomaly of water",
+   "Between 4 °C and 0 °C water expands when cooled. At 4 °C it is densest and stays at the bottom of the lake."
+  ]
+ ],
+ "formule": [
+  [
+   "Absolute temperature",
+   "<i>T</i> = <i>t</i> + 273.15",
+   "K"
+  ],
+  [
+   "Value of a division",
+   "<i>t</i><sub>0</sub> = <span class=\"fr\"><i><i>t</i><sub>b</sub> − <i>t</i><sub>a</sub></i><i><i>n</i></i></span>",
+   "°C"
+  ],
+  [
+   "Instrument error",
+   "Δ<i>t</i> = <span class=\"fr\"><i><i>t</i><sub>0</sub></i><i>2</i></span>",
+   "°C"
+  ],
+  [
+   "Mean temperature",
+   "<i>t</i><sub>mean</sub> = <span class=\"fr\"><i><i>t</i><sub>1</sub> + … + <i>t</i><sub>n</sub></i><i><i>n</i></i></span>",
+   "°C"
+  ]
+ ],
+ "obiective": [
+  "I can explain what substances are made of and why they mix by themselves.",
+  "I can say which body gives away heat and which receives it.",
+  "I can read a thermometer correctly and find the value of a division.",
+  "I can convert degrees Celsius into kelvins and back.",
+  "I can measure the temperature of a cooling body and draw the graph.",
+  "I can explain expansion and contraction and give examples from life.",
+  "I can explain why lakes freeze from the top.",
+  "I can calculate the mean temperature.",
+  "I know how to protect myself in heatwaves and in frost."
+ ],
+ "exemple": [
+  {
+   "niv": "usor",
+   "text": "Alcohol boils at 78&nbsp;°C. Express the temperature in kelvins.",
+   "rez": {
+    "seDa": [
+     "<i>t</i> = 78&nbsp;°C"
+    ],
+    "si": [
+     "<i>T</i> = ? K"
+    ],
+    "pasi": [
+     "<i>T</i> = 78 + 273.15 = 351.15&nbsp;K"
+    ],
+    "r": "351.15&nbsp;K"
+   }
+  },
+  {
+   "niv": "usor",
+   "text": "It was −6&nbsp;°C in the morning and 5&nbsp;°C at noon. By how many degrees did the air warm up?",
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>1</sub> = −6&nbsp;°C",
+     "<i>t</i><sub>2</sub> = 5&nbsp;°C"
+    ],
+    "si": [
+     "we work in °C"
+    ],
+    "pasi": [
+     "6 + 5 = 11&nbsp;°C"
+    ],
+    "r": "11&nbsp;°C"
+   }
+  },
+  {
+   "niv": "mediu",
+   "text": "On a thermometer there are 10 divisions between 40 and 60. The liquid has stopped 3 divisions above 40. Find the value of a division, the temperature and the instrument error.",
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>a</sub> = 40&nbsp;°C; <i>t</i><sub>b</sub> = 60&nbsp;°C",
+     "<i>n</i> = 10"
+    ],
+    "si": [
+     "we work in °C"
+    ],
+    "pasi": [
+     "<i>t</i><sub>0</sub> = <span class=\"fr\"><i>60 − 40</i><i>10</i></span> = 2&nbsp;°C",
+     "<i>t</i> = 40 + 3 · 2 = 46&nbsp;°C",
+     "Δ<i>t</i> = <span class=\"fr\"><i>2</i><i>2</i></span> = 1&nbsp;°C"
+    ],
+    "r": "<i>t</i> = (46 ± 1)&nbsp;°C"
+   }
+  },
+  {
+   "niv": "mediu",
+   "text": "The water in a kettle warmed from 20&nbsp;°C to 80&nbsp;°C in 4 minutes. By how many degrees did it warm per minute, on average?",
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>1</sub> = 20&nbsp;°C; <i>t</i><sub>2</sub> = 80&nbsp;°C",
+     "4 min"
+    ],
+    "si": [
+     "we work in °C"
+    ],
+    "pasi": [
+     "80 − 20 = 60&nbsp;°C",
+     "60 : 4 = 15&nbsp;°C"
+    ],
+    "r": "15&nbsp;°C per minute"
+   }
+  },
+  {
+   "niv": "avansat",
+   "text": "One metre of steel rail heated by 100&nbsp;°C gets 1.2&nbsp;mm longer. By how much does a 25&nbsp;m rail get longer when heated by 50&nbsp;°C?",
+   "rez": {
+    "seDa": [
+     "1&nbsp;m, 100&nbsp;°C → 1.2&nbsp;mm",
+     "<i>l</i> = 25&nbsp;m; 50&nbsp;°C"
+    ],
+    "si": [
+     "1.2&nbsp;mm = 0.0012&nbsp;m"
+    ],
+    "pasi": [
+     "1&nbsp;m heated by 50&nbsp;°C: 0.0012 : 2 = 0.0006&nbsp;m",
+     "25 · 0.0006 = 0.015&nbsp;m = 1.5&nbsp;cm"
+    ],
+    "r": "by 1.5&nbsp;cm"
+   }
+  },
+  {
+   "niv": "avansat",
+   "text": "The mean of five days is 2&nbsp;°C. On the first four days it was 1, 3, 4 and −1&nbsp;°C. What was the temperature on the fifth day?",
+   "rez": {
+    "seDa": [
+     "1; 3; 4; −1&nbsp;°C",
+     "mean: 2&nbsp;°C; <i>n</i> = 5"
+    ],
+    "si": [
+     "we work in °C"
+    ],
+    "pasi": [
+     "sum of the five days: 2 · 5 = 10",
+     "sum of the first four: 1 + 3 + 4 − 1 = 7",
+     "10 − 7 = 3&nbsp;°C"
+    ],
+    "r": "3&nbsp;°C"
+   }
+  }
+ ]
+};
+P["c4-evaluare"] = {
+ "tip": "evaluare",
+ "cap": "c4",
+ "titlu": "Test: Thermal phenomena",
+ "timp": 45,
+ "itemi": [
+  {
+   "id": "e1",
+   "pct": 3,
+   "tip": "multicomp",
+   "text": "Complete the sentences so that they are true.",
+   "rand": [
+    {
+     "text": "The passing of the molecules of one substance in between those of another is called ___ .",
+     "c": [
+      "diffusion"
+     ]
+    },
+    {
+     "text": "Temperature is measured with a ___ .",
+     "c": [
+      "thermometer"
+     ]
+    },
+    {
+     "text": "The decrease in the size of a body when cooled is called thermal ___ .",
+     "c": [
+      "contraction"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "pct": 4,
+   "tip": "pot",
+   "text": "Match the temperatures in kelvins with those in degrees Celsius.",
+   "st": [
+    "273.15 K",
+    "373.15 K",
+    "293.15 K",
+    "310.15 K"
+   ],
+   "dr": [
+    "20 °C",
+    "37 °C",
+    "−20 °C",
+    "100 °C",
+    "0 °C"
+   ],
+   "c": [
+    4,
+    3,
+    0,
+    1
+   ]
+  },
+  {
+   "id": "e3",
+   "pct": 4,
+   "tip": "multiaf",
+   "text": "Decide whether the statements are true (T) or false (F).",
+   "rand": [
+    {
+     "text": "Water is densest at 4 °C.",
+     "c": true
+    },
+    {
+     "text": "Different gases expand differently.",
+     "c": false
+    },
+    {
+     "text": "Simple substances are made of atoms of the same kind.",
+     "c": true
+    },
+    {
+     "text": "Heat passes by itself from the cold body to the hot one.",
+     "c": false
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "pct": 3,
+   "tip": "prob",
+   "text": "It is +21&nbsp;°C in the room and the outdoor thermometer shows −6&nbsp;°C. By how much do the two temperatures differ?",
+   "cer": [
+    {
+     "l": "Δt",
+     "u": "°C",
+     "v": 27,
+     "p": 3
+    }
+   ],
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>1</sub> = 21&nbsp;°C",
+     "<i>t</i><sub>2</sub> = −6&nbsp;°C"
+    ],
+    "si": [
+     "we work in °C"
+    ],
+    "pasi": [
+     "21 − (−6) = 21 + 6 = 27&nbsp;°C"
+    ],
+    "r": "27&nbsp;°C"
+   }
+  },
+  {
+   "id": "e5",
+   "pct": 4,
+   "tip": "prob",
+   "text": "On a thermometer scale there are 10 divisions between 20 and 40. The liquid has stopped 7 divisions above 20. Find the value of a division, the temperature and the instrument error.",
+   "cer": [
+    {
+     "l": "<i>t</i><sub>0</sub>",
+     "u": "°C",
+     "v": 2,
+     "p": 1
+    },
+    {
+     "l": "<i>t</i>",
+     "u": "°C",
+     "v": 34,
+     "p": 2
+    },
+    {
+     "l": "Δ<i>t</i>",
+     "u": "°C",
+     "v": 1,
+     "p": 1
+    }
+   ],
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>a</sub> = 20&nbsp;°C; <i>t</i><sub>b</sub> = 40&nbsp;°C",
+     "<i>n</i> = 10"
+    ],
+    "si": [
+     "we work in °C"
+    ],
+    "pasi": [
+     "<i>t</i><sub>0</sub> = <span class=\"fr\"><i>40 − 20</i><i>10</i></span> = 2&nbsp;°C",
+     "<i>t</i> = 20 + 7 · 2 = 34&nbsp;°C",
+     "Δ<i>t</i> = <span class=\"fr\"><i>2</i><i>2</i></span> = 1&nbsp;°C"
+    ],
+    "r": "<i>t</i> = (34 ± 1)&nbsp;°C"
+   }
+  },
+  {
+   "id": "e6",
+   "pct": 4,
+   "tip": "prob",
+   "text": "The water in a beaker was heated and then left to cool:<div class=\"scroll\"><table class=\"tab\"><tr><th>Time, min</th><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td></tr><tr><th>Temperature, °C</th><td>20</td><td>40</td><td>60</td><td>80</td><td>80</td><td>70</td><td>60</td></tr></table></div>By how many degrees did it warm in the first 6 minutes? By how many degrees per minute did it warm? By how many degrees per minute did it cool between minutes 8 and 12?",
+   "cer": [
+    {
+     "l": "warming",
+     "u": "°C",
+     "v": 60,
+     "p": 1
+    },
+    {
+     "l": "warming per minute",
+     "u": "°C",
+     "v": 10,
+     "p": 1.5
+    },
+    {
+     "l": "cooling per minute",
+     "u": "°C",
+     "v": 5,
+     "p": 1.5
+    }
+   ],
+   "rez": {
+    "seDa": [
+     "the data in the table"
+    ],
+    "si": [
+     "we work in °C"
+    ],
+    "pasi": [
+     "80 − 20 = 60&nbsp;°C",
+     "60 : 6 = 10&nbsp;°C",
+     "(80 − 60) : (12 − 8) = 20 : 4 = 5&nbsp;°C"
+    ],
+    "r": "60&nbsp;°C; 10&nbsp;°C; 5&nbsp;°C"
+   }
+  },
+  {
+   "id": "e7",
+   "pct": 3,
+   "tip": "prob",
+   "text": "Four weather stations measured −3, 0, 4 and 7&nbsp;°C. Find the mean temperature and express it in kelvins.",
+   "cer": [
+    {
+     "l": "<i>t</i>",
+     "u": "°C",
+     "v": 2,
+     "p": 2
+    },
+    {
+     "l": "<i>T</i>",
+     "u": "K",
+     "v": 275.15,
+     "p": 1,
+     "tol": 0.0015
+    }
+   ],
+   "rez": {
+    "seDa": [
+     "−3; 0; 4; 7&nbsp;°C",
+     "<i>n</i> = 4"
+    ],
+    "si": [
+     "<i>T</i> = ? K"
+    ],
+    "pasi": [
+     "(−3 + 0 + 4 + 7) : 4 = 8 : 4 = 2&nbsp;°C",
+     "<i>T</i> = 2 + 273.15 = 275.15&nbsp;K"
+    ],
+    "r": "2&nbsp;°C; 275.15&nbsp;K"
    }
   }
  ]

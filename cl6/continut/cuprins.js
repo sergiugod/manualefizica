@@ -9,96 +9,6 @@ window.MANUAL = {
  "pin": "2026",
  "capitole": [
   {
-   "nr": "I",
-   "id": "c1",
-   "titlu": "Introducere în studiul fizicii",
-   "gata": false,
-   "teme": [
-    {
-     "id": "1-1",
-     "nr": "1.1",
-     "titlu": "Ce este fizica? Fenomenul fizic",
-     "p": 6
-    }
-   ]
-  },
-  {
-   "nr": "II",
-   "id": "c2",
-   "titlu": "Mărimi fizice. Măsurări",
-   "gata": false,
-   "teme": [
-    {
-     "id": "2-1",
-     "nr": "2.1",
-     "titlu": "Mărimi fizice. Unități de măsură",
-     "p": 12
-    },
-    {
-     "id": "2-2",
-     "nr": "2.2",
-     "titlu": "Măsurarea lungimii. Erori instrumentale",
-     "p": 15
-    },
-    {
-     "id": "2-3",
-     "nr": "2.3",
-     "titlu": "Măsurarea timpului",
-     "p": 19
-    },
-    {
-     "id": "2-4",
-     "nr": "2.4",
-     "titlu": "Măsurarea ariei și a volumului",
-     "p": 21
-    },
-    {
-     "id": "2-5",
-     "nr": "2.5",
-     "titlu": "Lucrare de laborator „Determinarea volumului unui paralelipiped dreptunghic”",
-     "p": 24
-    },
-    {
-     "id": "2-6",
-     "nr": "2.6",
-     "titlu": "Lucrare de laborator „Măsurarea volumului unui corp de formă neregulată”",
-     "p": 25
-    }
-   ]
-  },
-  {
-   "nr": "III",
-   "id": "c3",
-   "titlu": "Fenomene mecanice",
-   "gata": false,
-   "teme": [
-    {
-     "id": "3-1",
-     "nr": "3.1",
-     "titlu": "Inerția",
-     "p": 31
-    },
-    {
-     "id": "3-2",
-     "nr": "3.2",
-     "titlu": "Masa corpului. Cântărirea",
-     "p": 34
-    },
-    {
-     "id": "3-3",
-     "nr": "3.3",
-     "titlu": "Densitatea substanței",
-     "p": 37
-    },
-    {
-     "id": "3-4",
-     "nr": "3.4",
-     "titlu": "Lucrare de laborator „Determinarea densității substanței”",
-     "p": 40
-    }
-   ]
-  },
-  {
    "nr": "IV",
    "id": "c4",
    "titlu": "Fenomene termice",
@@ -133,6 +43,18 @@ window.MANUAL = {
      "nr": "4.5",
      "titlu": "Proiect STEAM: Măsurarea temperaturii",
      "p": 54
+    }
+   ],
+   "extra": [
+    {
+     "id": "c4-rezumat",
+     "titlu": "Recapitulare: Fenomene termice",
+     "p": 56
+    },
+    {
+     "id": "c4-evaluare",
+     "titlu": "Evaluare: Fenomene termice",
+     "p": 57
     }
    ]
   },

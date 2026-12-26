@@ -32,7 +32,7 @@ function bucla(canvas, fn) {
   const pas = (now) => {
     if (!activ) return;
     const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;   // primul cadru poate veni „din trecut”
-    if (viz) fn(dt, now);
+    if (viz) { fn(dt, now); if (canvas._man) canvas._man(now); }
     id = requestAnimationFrame(pas);
   };
   id = requestAnimationFrame(pas);
@@ -161,6 +161,49 @@ function incheiere(zona, st, rezHtml, extra) {
 const S = {};
 /* desenul mic al temelor fără fotografie: molecule */
 S.arta = (c, tip, k) => { const W = 320, H = 180; c.width = W * DPR; c.height = H * DPR; const x = c.getContext("2d"); x.setTransform(DPR, 0, 0, DPR, 0, 0); const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#16407f"); g.addColorStop(1, "#0a1a3c"); x.fillStyle = g; x.fillRect(0, 0, W, H); for (let i = 0; i < 16; i++) { const a = (i * 83 + 31) % 300 + 10, b = (i * 47 + 20) % 150 + 15; sfera(x, a, b, 5 + (i % 4) * 2, i % 3 ? "#cfe6ff" : "#ffc4bb", i % 3 ? "#2f6fd0" : "#b3261c"); } return null; };
+/* ===== Manevrarea directă a simulărilor, cu mouse-ul, cu creionul sau cu degetul =====
+   manevre(P, ctl, lista): fiecare element din listă este un loc din desen pe care elevul îl poate trage sau apăsa.
+     k      – cheia cursorului schimbat; sina: [x0, y0, x1, y1] – drumul mânerului (de la minim la maxim)
+     at     – locul mânerului: () => [x, y] sau null dacă acum nu este activ; pune: (X, Y) => valoarea; rel: (dx, dy) => cu cât se schimbă
+     apasa  – cheia butonului apăsat sau o funcție; next – cheia listei din care se trece la următorul element
+     zona   – (X, Y) => true în locul în care se poate prinde; start / muta / stop – tragere cu reguli proprii; desen – ce se vede cât timp tragi
+     et     – eticheta; ep – locul ei față de mâner: "s" stânga, "d" dreapta, "j" jos, "u" sus; dir – "h", "v", "o", "a" (apăsare); fara – mânerul nu se desenează */
+function manevre(P, ctl, H, txt) {
+  const c = P.c, x = P.x, g = (k) => ctl.querySelector(`[data-k="${k}"]`), lim = (v, a, b) => Math.max(a, Math.min(b, v)); let act = null, hov = null, fol = false;
+  const p = document.createElement("p"); p.className = "manevre"; p.textContent = txt || "Trage de cercurile galbene sau apasă pe ele, direct în desen, cu mouse-ul ori cu degetul. Merg și butoanele de sub desen."; const ind = P.c.closest(".sim").querySelector(".indemn"); if (ind) ind.after(p);
+  H.forEach((h) => {
+    if (h.sina) { const [a, b, e, f] = h.sina, i = g(h.k), L2 = (e - a) ** 2 + (f - b) ** 2; h.at = () => { const u = (+i.value - +i.min) / (+i.max - +i.min); return [a + (e - a) * u, b + (f - b) * u]; }; h.pune = (X, Y) => +i.min + (+i.max - +i.min) * lim(((X - a) * (e - a) + (Y - b) * (f - b)) / L2, 0, 1); h.dir = h.dir || (Math.abs(e - a) > Math.abs(f - b) ? "h" : "v"); }
+    h.trg = !!(h.k || h.muta || h.start || h.stop); h.dir = h.dir || (h.trg ? "h" : "a");
+  });
+  const viu = (h) => !(h.k && g(h.k).disabled), loc = (h) => (h.at && viu(h) ? h.at() : null);
+  const cauta = (X, Y) => { const s = P.w / Math.max(1, c.getBoundingClientRect().width), R = Math.max(22, 24 * s); let b = null, m = 1e9; H.forEach((h) => { const q = loc(h); if (!q) return; const d = Math.hypot(X - q[0], Y - q[1]); if (d < Math.max(R, h.R || 0) && d < m) { m = d; b = h; } }); return b || H.find((h) => viu(h) && h.zona && h.zona(X, Y)) || null; };
+  const scrie = (k, v) => { const i = g(k), a = i.value; i.value = lim(v, +i.min, +i.max); if (i.value !== a) i.dispatchEvent(new Event("input", { bubbles: true })); };
+  const apasa = (h, X, Y) => { if (h.next) { const s = g(h.next); s.selectedIndex = (s.selectedIndex + 1) % s.options.length; s.dispatchEvent(new Event("change", { bubbles: true })); } else if (typeof h.apasa === "function") h.apasa(X, Y); else if (h.apasa) { const b = g(h.apasa); if (!b.disabled) b.click(); } };
+  // pe telefon pagina se derulează normal, în afară de cazul în care degetul a prins un mâner
+  c.addEventListener("touchstart", (e) => { if (e.touches.length > 1) return; const h = cauta(...pctPanza(P, e.touches[0])); if (h && h.trg) e.preventDefault(); }, { passive: false });
+  c.addEventListener("pointerdown", (e) => { if (e.button > 0 || act) return; const [X, Y] = pctPanza(P, e), h = cauta(X, Y); if (!h) return; fol = true; act = { h, X, Y, x0: X, y0: Y, id: e.pointerId, mut: false }; if (h.start) act.o = h.start(X, Y, act); const q = loc(h) || [X, Y]; act.ox = q[0] - X; act.oy = q[1] - Y; if (h.k) act.v0 = +g(h.k).value; try { c.setPointerCapture(e.pointerId); } catch (z) {} if (h.trg) { c.style.cursor = "grabbing"; if (e.pointerType === "mouse") e.preventDefault(); } });
+  c.addEventListener("pointermove", (e) => { const [X, Y] = pctPanza(P, e); if (!act) { hov = cauta(X, Y); c.style.cursor = hov ? (hov.trg ? "grab" : "pointer") : ""; return; } if (e.pointerId !== act.id) return; const h = act.h; if (!act.mut && Math.hypot(X - act.x0, Y - act.y0) < 5) return; act.mut = true; act.X = X; act.Y = Y; if (h.k) scrie(h.k, h.rel ? act.v0 + h.rel(X - act.x0, Y - act.y0) : h.pune(X + act.ox, Y + act.oy)); if (h.muta) h.muta(X + act.ox, Y + act.oy, act); });
+  const gata = (e, da) => { if (!act || e.pointerId !== act.id) return; const a = act; act = null; c.style.cursor = ""; if (da && !a.mut && (a.h.apasa || a.h.next)) apasa(a.h, a.X, a.Y); else if (da && a.mut && a.h.si) apasa(a.h, a.X, a.Y); if (a.h.stop) a.h.stop(a.X, a.Y, a); };
+  c.addEventListener("pointerup", (e) => gata(e, true)); c.addEventListener("pointercancel", (e) => gata(e, false)); c.addEventListener("pointerleave", () => { if (!act) hov = null; });
+  c._manere = H; c._man = (now) => {
+    const pu = .5 + .5 * Math.sin(now / 380);
+    H.forEach((h) => {
+      const q = loc(h); if (!q || h.fara) return; const [X, Y] = q, on = act && act.h === h, ap = h.dir === "a", R = (ap ? 9 : 11) + (on || hov === h ? 2.5 : 0);
+      if (h.sina) { linie(x, ...h.sina, "rgba(5,14,40,.55)", 7); linie(x, ...h.sina, "rgba(255,255,255,.6)", 3); }
+      if (!fol) disc(x, X, Y, R + 3 + 6 * pu, `rgba(255,209,102,${.34 * (1 - pu * .6)})`);
+      disc(x, X, Y, R, "rgba(10,26,60,.88)"); x.strokeStyle = "#ffd166"; x.lineWidth = 2.6; x.beginPath(); x.arc(X, Y, R, 0, PI2); x.stroke();
+      if (ap) disc(x, X, Y, 3.6, "#ffd166"); else { x.fillStyle = "#fff"; const v = (u) => { x.save(); x.translate(X, Y); x.rotate(u); x.beginPath(); x.moveTo(7.6, 0); x.lineTo(2.8, -3.8); x.lineTo(2.8, 3.8); x.closePath(); x.fill(); x.restore(); }; (h.dir === "h" ? [0, 2] : h.dir === "v" ? [1, 3] : [0, 1, 2, 3]).forEach((a) => v(a * Math.PI / 2)); }
+      if (h.et) { const t = typeof h.et === "function" ? h.et() : h.et, e = h.ep || "d"; if (h.el) scris6(x, t, h.el[0], h.el[1], "#ffe9b0", h.el[2], 13); else scris6(x, t, X + (e === "d" ? R + 6 : e === "s" ? -R - 6 : 0), Y + (e === "j" ? R + 15 : e === "u" ? -R - 6 : 5), "#ffe9b0", e === "d" ? "left" : e === "s" ? "right" : "center", 13); }
+    });
+    if (act && act.h.desen) act.h.desen(x, act.X, act.Y, act);
+  };
+}
+/* mută un cursor cu un pas; întoarce true dacă s-a putut */
+const pas6 = (ctl, k, d) => { const i = ctl.querySelector(`[data-k="${k}"]`), v = +i.value + d; if (v < +i.min || v > +i.max) return false; i.value = v; i.dispatchEvent(new Event("input", { bubbles: true })); return true; };
+/* bucata de lână cu care se freacă tubul */
+function lana6(x, a, b, u, ud) {
+  x.save(); x.translate(a, b); x.rotate(u); x.fillStyle = "rgba(20,10,5,.3)"; x.beginPath(); x.ellipse(4, 9, 40, 31, 0, 0, PI2); x.fill(); const K = x.createLinearGradient(0, -34, 0, 34); K.addColorStop(0, ud ? "#8f3a3a" : "#d86a5c"); K.addColorStop(.5, ud ? "#6b2529" : "#b5423c"); K.addColorStop(1, ud ? "#431419" : "#75221f"); x.beginPath(); for (let i = 0; i <= 40; i++) { const w = i * PI2 / 40, R = 1 + .07 * Math.sin(w * 5) + .04 * Math.sin(w * 11 + 1); x[i ? "lineTo" : "moveTo"](40 * R * Math.cos(w), 31 * R * Math.sin(w)); } x.closePath(); x.fillStyle = K; x.fill(); x.clip(); x.lineWidth = 2; for (let i = -7; i < 8; i++) for (let j = -5; j < 6; j++) { x.strokeStyle = (i + j) % 2 ? "rgba(255,225,215,.22)" : "rgba(50,5,5,.22)"; x.beginPath(); x.moveTo(i * 6 - 3, j * 7 - 3); x.lineTo(i * 6, j * 7 + 2); x.lineTo(i * 6 + 3, j * 7 - 3); x.stroke(); } x.restore();
+}
 /* ===== Clasa a VI-a, capitolul IV „Fenomene termice” ===== */
 const noapte6 = (x, W = 640, H = 360) => { const g = x.createRadialGradient(W / 2, H * .4, 40, W / 2, H * .4, W * .7); g.addColorStop(0, "#1d3a72"); g.addColorStop(1, "#0a1a3c"); x.fillStyle = g; x.fillRect(0, 0, W, H); };
 const scris6 = (x, s, X, Y, c = "#fff", al = "center", q = 15) => textF(x, s, X, Y, c, al, `800 ${q}px Inter, sans-serif`);
@@ -179,6 +222,7 @@ S.picatura6 = (el) => {
   const pune = () => { t = 0; merge = true; D = [0, 1].map(() => Array.from({ length: 420 }, () => { const u = Math.random() * PI2, q = 9 * Math.sqrt(Math.random()); return [98 + q * Math.cos(u), Y0 + 15 + q * Math.sin(u)]; })); };
   g("p").onclick = pune; pune();
   const viteza = (T) => .5 + 3.6 * (T - 5) / 85;       // cât de vioi se mișcă moleculele (schematic)
+  manevre(P, ctl, [{ k: "1", sina: [104, 74, 238, 74] }, { k: "2", sina: [410, 74, 544, 74] }, { apasa: "p", at: () => [320, 60], et: "picătura", ep: "j", zona: (X, Y) => Y > 90 && Y < 245 && ((X > 97 && X < 246) || (X > 403 && X < 552)) }]);
   return bucla(P.c, (dt) => {
     const x = P.x, T = [+g("1").value, +g("2").value], pr = [0, 0]; dt = Math.min(dt, .05); noapte6(x, 640, 380); ["1", "2"].forEach((k, i) => (ctl.querySelector(`[data-v="${k}"]`).textContent = T[i])); if (merge && t < 60) t += dt;
     [0, 1].forEach((k) => {
@@ -211,6 +255,7 @@ S.seringa6 = (el) => {
   const ctl = controale(box, `<label>În seringă este <select data-k="s"><option value="0">aer</option><option value="1">apă</option></select></label>${rng("f", "Cât de tare apeși", 0, 100, 1, 0)}`), g = (k) => ctl.querySelector(`[data-k="${k}"]`);
   const K = .46, MX = (X) => 42 + (X + 90) * K, YT = 40, V0 = 40, M = []; for (let i = 0; i < 40; i++) M.push({ x: Math.random(), y: Math.random(), a: Math.random() * PI2, v: .5 + Math.random() * .6 });
   let com = 0, ts = 0;
+  manevre(P, ctl, [{ k: "f", R: 40, at: () => [26 + .9 * (MX(100 + 554 * (g("s").value === "1" ? 0 : +g("f").value / 200)) + 2), 110], rel: (dx) => dx / 1.15 }, { next: "s", at: () => [392, 26], et: "aer sau apă" }]);
   return bucla(P.c, (dt) => {
     const x = P.x, apa = g("s").value === "1", f = +g("f").value / 100, tinta = apa ? 0 : f * .5; dt = Math.min(dt, .05); ts += dt; com += (tinta - com) * (1 - Math.exp(-dt * 9)); noapte6(x, 640, 330); x.save(); x.translate(26, 10); x.scale(.9, .9); ctl.querySelector('[data-v="f"]').textContent = Math.round(f * 100) + " %";
     const LC = 554, cap = 1140, L = LC * (1 - com), dx = cap - L - 766, tr = apa && f > .5 ? Math.sin(ts * 50) * (f - .5) * 1.4 : 0, a = foto("seringa6"), b = foto("piston6"), y = (Y) => YT + (Y - 225) * K;
@@ -248,6 +293,7 @@ S.termo6 = (el) => {
   const r = afisaj(box, [["c", "Termometrul arată"], ["k", "În kelvini"], ["s", "Starea"]]);
   const ctl = controale(box, `<label>Măsoară <select data-k="b"><option value="0">apa cu gheață</option><option value="1">apa de la robinet</option><option value="2" selected>aerul din clasă</option><option value="3">ceaiul fierbinte</option><option value="4">apa care fierbe</option></select></label>`), sel = ctl.querySelector("select");
   let T = 2;
+  manevre(P, ctl, [{ next: "b", at: () => [40, 40], et: "alt corp", zona: (X, Y) => X > 16 && X < 396 && Y > 16 && Y < 326 }, { dir: "v", at: () => [604, 12 + (985.8 - 7.113 * CORP6[+sel.value][1]) * 340 / 1205], muta: (X, Y) => { const t = (985.8 - (Y - 12) * 1205 / 340) / 7.113; let b = 0; CORP6.forEach((q, i) => { if (Math.abs(q[1] - t) < Math.abs(CORP6[b][1] - t)) b = i; }); sel.value = b; } }]);
   return bucla(P.c, (dt) => {
     const x = P.x, C = CORP6[+sel.value], d = C[1] - T, gata = Math.abs(d) < .4; dt = Math.min(dt, .05); T += d * (1 - Math.exp(-dt * .9)); noapte6(x, 640, 400);
     x.save(); x.beginPath(); if (x.roundRect) x.roundRect(16, 16, 380, 310, 14); else x.rect(16, 16, 380, 310); x.clip(); const im = foto(C[0]); if (im) x.drawImage(im, 16, 16, 380, 310); termom6(x, 16 + C[2], 16 + C[3], 226, T, C[4] ? 16 + C[4] : 0); x.restore();
@@ -267,6 +313,7 @@ S.echilibru6 = (el) => {
   const ctl = controale(box, `${rng("l", "Laptele, °C", 40, 90, 5, 80)}${rng("a", "Apa, °C", 5, 40, 5, 10)}${rng("m", "Apă, de câte ori mai multă decât lapte", 1, 5, 1, 2)}<button class="btn primary" data-k="p">Repetă</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`);
   let t = 0; ["l", "a", "m"].forEach((k) => g(k).addEventListener("input", () => { t = 0; })); g("p").onclick = () => { t = 0; };
   const X0 = 418, X1 = 618, Y0 = 268, Y1 = 48, GX = (m) => X0 + (X1 - X0) * m / 20, GY = (T) => Y0 - (Y0 - Y1) * T / 100;
+  manevre(P, ctl, [{ k: "l", sina: [434, GY(40), 434, GY(90)], et: "laptele" }, { k: "a", sina: [434, GY(5), 434, GY(40)], et: "apa" }, { k: "m", sina: [40, 318, 190, 318], et: () => TR("apă") + " × " + g("m").value, el: [204, 323, "left"] }, { apasa: "p", at: () => [598, 66], et: "repetă", ep: "s" }]);
   return bucla(P.c, (dt) => {
     const x = P.x, L = +g("l").value, A = +g("a").value, m = +g("m").value, F = (L + m * A) / (1 + m), q = (z) => Math.exp(-z / 3.2), TL = (z) => F + (L - F) * q(z), TA = (z) => F + (A - F) * q(z);
     t = Math.min(20, t + Math.min(dt, .05) * 2.2); ["l", "a", "m"].forEach((k) => { ctl.querySelector(`[data-v="${k}"]`).textContent = g(k).value; });
@@ -305,6 +352,7 @@ S.racire6 = (el) => {
   ["o", "c"].forEach((k) => g(k).addEventListener("input", () => { vechi = null; nou(); })); g("k").addEventListener("change", () => { vechi = M.length > 5 ? M.slice() : null; nou(); });
   g("z").onclick = nou; g("p").onclick = () => { if (t >= 20) return nou(); merge = !merge; g("p").textContent = TR(merge ? "Pauză" : "Pornește"); };
   const k = .405, ox = 8, oy = 18, X = (a) => ox + a * k, Y = (a) => oy + a * k;
+  manevre(P, ctl, [{ k: "o", sina: [434, 262 - 2.04 * 60, 434, 262 - 2.04 * 90] }, { k: "c", sina: [608, 262 - 20.4, 608, 262 - 61.2] }, { next: "k", at: () => [X(360), Y(385)], et: "capacul" }, { apasa: "p", at: () => [X(789), Y(630)], et: "cronometrul", ep: "u" }]);
   return bucla(P.c, (dt) => {
     const x = P.x; if (merge) t = Math.min(20, t + Math.min(dt, .05)); while (M.length <= 10 && 2 * M.length <= t + 1e-6) { td[M.length].textContent = fmt(T(2 * M.length), 0); M.push(T(2 * M.length)); }
     ["o", "c"].forEach((q) => { ctl.querySelector(`[data-v="${q}"]`).textContent = g(q).value; }); const a = T(t); noapte6(x, 640, 372);
@@ -333,6 +381,8 @@ S.caiet6 = (el) => {
   const ctl = controale(box, `<button class="btn alt" data-k="g">Golește tabelul</button>`), I = [...tb.querySelectorAll("input")], nr = (s) => { const v = parseFloat(String(s).replace(",", ".").replace("−", "-")); return isFinite(v) && v >= 0 && v <= 100 ? v : null; };
   I.forEach((e, i) => { e.value = st.T[i]; e.oninput = () => { st.T[i] = e.value; e.classList.toggle("rau", e.value.trim() !== "" && nr(e.value) == null); if (window.FIZ8) window.FIZ8.salveaza(); }; });
   ctl.querySelector("button").onclick = () => { I.forEach((e, i) => { e.value = st.T[i] = ""; e.classList.remove("rau"); }); if (window.FIZ8) window.FIZ8.salveaza(); };
+  const pune = (i, Y) => { I[i].value = "" + Math.max(0, Math.min(100, Math.round((280 - Y) / 2.36))); I[i].oninput(); };       // punctele se pot așeza direct pe grafic
+  manevre(P, ctl, [{ fara: 1, dir: "v", zona: (X, Y) => X > 60 && X < 616 && Y > 30 && Y < 292, start: (X) => Math.max(0, Math.min(10, Math.round((X - 70) / 53.6))), muta: (X, Y, a) => pune(a.o, Y), apasa: (X, Y) => pune(Math.max(0, Math.min(10, Math.round((X - 70) / 53.6))), Y) }], "Poți așeza valorile și direct în desen: apasă sau trage pe grafic, cu mouse-ul ori cu degetul.");
   return bucla(P.c, () => {
     const x = P.x, V = st.T.map(nr); noapte6(x, 640, 340); const [GX, GY] = axe6(x, 70, 606, 280, 44), p = V.map((v, i) => [2 * i, v]).filter((q) => q[1] != null);
     if (p.length > 1) { x.strokeStyle = "#ff9f43"; x.lineWidth = 3.4; x.lineJoin = "round"; x.beginPath(); p.forEach(([z, v], i) => (i ? x.lineTo(GX(z), GY(v)) : x.moveTo(GX(z), GY(v)))); x.stroke(); } p.forEach(([z, v]) => disc(x, GX(z), GY(v), 6, "#ffd166"));
@@ -349,6 +399,7 @@ S.pirometru6 = (el) => {
   const r = afisaj(box, [["a", "Aluminiu"], ["c", "Cupru"], ["f", "Oțel"]]);
   const ctl = controale(box, `${rng("d", "Cu câte grade se încălzesc", 0, 100, 5, 60)}`), g = ctl.querySelector('[data-k="d"]');
   const B = [["aluminiu", 2.4, ["#f4f7fb", "#aeb9c8", "#6f7b8c"]], ["cupru", 1.7, ["#ffd2ac", "#d07a43", "#80401b"]], ["oțel", 1.2, ["#d6dce4", "#7f8a99", "#434c59"]]]; let D = 0, ts = 0;
+  manevre(P, ctl, [{ k: "d", sina: [622, 330, 622, 46] }]);
   return bucla(P.c, (dt) => {
     const x = P.x, z = +g.value; ts += dt; D += (z - D) * (1 - Math.exp(-dt * 2.2)); ctl.querySelector('[data-v="d"]').textContent = z + " °C"; noapte6(x, 640, 380);
     B.forEach(([n, al, cu], i) => {
@@ -381,6 +432,7 @@ S.balon6 = (el) => {
     const q = (a) => X + a * k, w = (a) => Y + a * k, niv = 325 - 305 * dV / 15; x.save(); x.beginPath(); x.moveTo(q(150), w(466)); x.lineTo(q(270), w(466)); x.lineTo(q(270), w(620)); x.quadraticCurveTo(q(272), w(676), q(310), w(698)); x.arc(q(210), w(850), 183 * k, -.98, Math.PI + .98); x.quadraticCurveTo(q(148), w(676), q(150), w(620)); x.closePath(); x.globalAlpha = .8; x.fillStyle = c; x.fill(); x.fillRect(q(200), w(niv), 20 * k, (470 - niv) * k); x.restore();
     const im = foto("balon6"); if (im) x.drawImage(im, X, Y, 420 * k, 1050 * k); return w(niv);
   };
+  manevre(P, ctl, [{ k: "t", sina: [500, 16 + (985.8 - 7.113 * 20) * 336 / 1205, 500, 16 + (985.8 - 7.113 * 70) * 336 / 1205] }, { next: "l", at: () => [410, 40], et: "alt lichid", ep: "j" }]);
   return bucla(P.c, (dt) => {
     const x = P.x, z = +g("t").value, al = g("l").value === "1"; T += (z - T) * (1 - Math.exp(-dt * 1.4)); ctl.querySelector('[data-v="t"]').textContent = z; noapte6(x, 640, 400);
     const a = V0 * (roA6(20) / roA6(T) - 1), b = V0 * (al ? .0011 : .0007) * (T - 20), f = (T - 20) / 50;
@@ -403,6 +455,7 @@ S.anomalie6 = (el) => {
   const r = afisaj(box, [["T", "Temperatura"], ["v", "Volumul"], ["s", "Dacă o răcești mai departe"]]);
   const ctl = controale(box, `${rng("t", "Temperatura, °C", 0, 10, .5, 9)}`), g = ctl.querySelector('[data-k="t"]'); let T = 10;
   const V = (t) => 1e6 / roA6(t), X0 = 344, X1 = 614, Y0 = 268, Y1 = 58, GX = (t) => X0 + (X1 - X0) * t / 10, GY = (v) => Y0 - (Y0 - Y1) * (v - 1000) / .32;
+  manevre(P, ctl, [{ k: "t", R: 34, at: () => [GX(+g.value), GY(V(+g.value))], pune: (X) => 10 * (X - X0) / (X1 - X0) }]);
   return bucla(P.c, (dt) => {
     const x = P.x, z = +g.value; T += (z - T) * (1 - Math.exp(-dt * 3)); ctl.querySelector('[data-v="t"]').textContent = fmt(z, 1); noapte6(x, 640, 360); const v = V(T), e = (v - 1000) / .32, yn = 160 - 70 * e, ox = 50, oy = 40, s = .92;
     x.save(); x.beginPath(); x.moveTo(ox + 23 * s, yn); x.lineTo(ox + 172 * s, yn); x.lineTo(ox + 172 * s, oy + 222 * s); x.quadraticCurveTo(ox + 172 * s, oy + 234 * s, ox + 158 * s, oy + 235 * s); x.lineTo(ox + 37 * s, oy + 235 * s); x.quadraticCurveTo(ox + 23 * s, oy + 234 * s, ox + 23 * s, oy + 222 * s); x.closePath(); x.fillStyle = "rgba(70,160,235,.55)"; x.fill(); x.restore();
@@ -423,6 +476,7 @@ S.scara6 = (el) => {
   const ctl = controale(box, `${rng("t", "Temperatura, °C", 10, 40, 1, 28)}<label>Scara <select data-k="s"><option value="0">inventată</option><option value="1">Fahrenheit</option></select></label>${rng("a", "Numărul la 0 °C", 0, 50, 5, 10)}${rng("b", "Numărul la 100 °C", 60, 300, 10, 60)}`), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let T = 20;
   const k = .92, ox = 200, oy = 0, X = (a) => ox + (a - 545) * k, Y = (a) => oy + (a - 28) * k, NV = (t) => 300 - (t - 10) * 5.4;
   g("s").addEventListener("change", () => { const f = g("s").value === "1"; ["a", "b"].forEach((q) => { g(q).disabled = f; }); });
+  manevre(P, ctl, [{ k: "t", dir: "v", R: 34, at: () => [X(673), Y(NV(+g("t").value))], pune: (X, Z) => 10 + (300 - ((Z - oy) / k + 28)) / 5.4 }, { k: "a", sina: [478, 352, 604, 352], et: () => TR("la 0 °C:") + " " + g("a").value + "°", el: [464, 357, "right"] }, { k: "b", sina: [478, 388, 604, 388], et: () => TR("la 100 °C:") + " " + g("b").value + "°", el: [464, 393, "right"] }, { next: "s", at: () => [488, 34] }]);
   return bucla(P.c, (dt) => {
     const x = P.x, z = +g("t").value, f = g("s").value === "1", a = f ? 32 : +g("a").value, b = f ? 212 : +g("b").value, U = (t) => a + (b - a) * t / 100; T += (z - T) * (1 - Math.exp(-dt * 1.8));
     ctl.querySelector('[data-v="t"]').textContent = z; ctl.querySelector('[data-v="a"]').textContent = a; ctl.querySelector('[data-v="b"]').textContent = b; noapte6(x, 640, 420);
@@ -451,9 +505,11 @@ S.medie6 = (el) => {
   const nume = (i) => (st.m === "s" ? TR(Z[i]) : TR("elevul") + " " + (i + 1));
   const pune = () => { tb.innerHTML = st[st.m].map((v, i) => `<label><span>${nume(i)}</span><input inputmode="text" autocomplete="off" data-i="${i}" aria-label="${nume(i)}, °C"></label>`).join(""); tb.querySelectorAll("input").forEach((e, i) => { e.value = st[st.m][i]; const c = () => e.classList.toggle("rau", e.value.trim() !== "" && nr(e.value) == null); c(); e.oninput = () => { st[st.m][i] = e.value; c(); sv(); }; }); };
   g("m").value = st.m; g("m").onchange = () => { st.m = g("m").value; pune(); sv(); }; g("g").onclick = () => { st[st.m] = st[st.m].map(() => ""); pune(); sv(); }; pune();
+  let sc = [0, 10, 7]; const col = (X) => Math.max(0, Math.min(sc[2] - 1, Math.floor((X - 74) / (544 / sc[2])))), scr = (i, Y, s) => { const e = tb.querySelectorAll("input")[i], L = LIM[st.m], v = Math.max(L[0], Math.min(L[1], s[0] + (s[1] - s[0]) * (296 - Y) / 250)); e.value = (st.m === "s" ? "" + Math.round(v) : v.toFixed(1)).replace(".", ZEC); e.oninput(); };
+  manevre(P, ctl, [{ fara: 1, dir: "v", zona: (X, Y) => X > 74 && X < 618 && Y > 36 && Y < 312, start: (X) => [col(X), sc.slice()], muta: (X, Y, a) => scr(a.o[0], Y, a.o[1]), apasa: (X, Y) => scr(col(X), Y, sc) }], "Poți așeza valorile și direct în desen: apasă sau trage pe grafic, cu mouse-ul ori cu degetul.");
   return bucla(P.c, () => {
     const x = P.x, A = st[st.m].map(nr), V = A.filter((v) => v != null), n = A.length, corp = st.m === "e"; noapte6(x, 640, 350);
-    let lo = corp ? 35 : Math.min(0, ...V), hi = corp ? 38 : Math.max(5, ...V); if (corp && V.length) { lo = Math.min(35, Math.floor(Math.min(...V))); hi = Math.max(38, Math.ceil(Math.max(...V))); } const ps = corp ? .5 : [1, 2, 5, 10, 20].find((p) => (hi - lo) / p <= 8) || 20; lo = Math.floor(lo / ps) * ps; hi = Math.ceil(hi / ps) * ps; if (lo < 0) lo -= ps;
+    let lo = corp ? 35 : Math.min(0, ...V), hi = corp ? 38 : Math.max(5, ...V); if (corp && V.length) { lo = Math.min(35, Math.floor(Math.min(...V))); hi = Math.max(38, Math.ceil(Math.max(...V))); } const ps = corp ? .5 : [1, 2, 5, 10, 20].find((p) => (hi - lo) / p <= 8) || 20; lo = Math.floor(lo / ps) * ps; hi = Math.ceil(hi / ps) * ps; if (lo < 0) lo -= ps; sc = [lo, hi, n];
     const X0 = 74, X1 = 618, Y0 = 296, Y1 = 46, Yv = (v) => Y0 - (Y0 - Y1) * (v - lo) / (hi - lo), baza = Yv(corp ? lo : 0), L = (X1 - X0) / n;
     for (let v = lo; v <= hi + 1e-9; v += ps) { linie(x, X0, Yv(v), X1, Yv(v), Math.abs(v) < 1e-9 ? "#dfe8fb" : "rgba(255,255,255,.18)", Math.abs(v) < 1e-9 ? 2 : 1); scris6(x, fmt(v, 1), X0 - 8, Yv(v) + 5, "#fff", "right", 13); }
     A.forEach((v, i) => { const cx = X0 + L * (i + .5), w = Math.min(54, L * .62); scris6(x, nume(i), cx, 322, "#d6e2f7", "center", n > 6 ? 15 : 13); if (v == null) return; const y = Yv(v), G = x.createLinearGradient(0, Math.min(y, baza), 0, Math.max(y, baza)); G.addColorStop(0, v >= 0 ? "#ffb066" : "#6db8ff"); G.addColorStop(1, v >= 0 ? "#e8590c" : "#1c63c9"); cutieR(x, cx - w / 2, Math.min(y, baza), w, Math.max(2, Math.abs(y - baza)), 5, G); scris6(x, fmt(v, 1), cx, v >= 0 ? y - 7 : y + 18, "#fff", "center", 15); });
@@ -469,6 +525,7 @@ S.emotii6 = (el) => {
   const P = panza(box, 640, 300, "Un termometru cu cinci trepte, de la „nu mi-a ieșit” la „sunt foarte mândru de echipă”"), st = window.FIZ8 ? window.FIZ8.lab("emotii-4-5") : {}, ctl = controale(box, `${rng("e", "Cum te simți?", 1, 5, 1, st.v || 3)}`), g = ctl.querySelector('[data-k="e"]');
   const M = ["Nu mi-a ieșit încă.", "A fost greu, dar am învățat ceva.", "Sunt mulțumit.", "Am lucrat bine împreună!", "Sunt foarte mândru de echipă!"], Q = ["Cere ajutorul unui coleg sau al profesorului.", "Ce ai face altfel data viitoare?", "Ce ți-a plăcut cel mai mult?", "Ce a făcut fiecare din echipă?", "Povestește acasă ce ați construit."], C = ["#5ac8ff", "#7ed0c0", "#ffd166", "#ff9f43", "#ff6b57"]; let T = 20;
   g.addEventListener("input", () => { st.v = +g.value; if (window.FIZ8) window.FIZ8.salveaza(); });
+  manevre(P, ctl, [{ k: "e", sina: [184, 18 + (985.8 - 71.13) * 268 / 1205, 184, 18 + (985.8 - 640.17) * 268 / 1205], zona: (X, Y) => X > 60 && X < 200, apasa: (X, Y) => { g.value = Math.round(((985.8 - (Y - 18) * 1205 / 268) / 7.113 - 10) / 20) + 1; g.dispatchEvent(new Event("input", { bubbles: true })); } }]);
   return bucla(P.c, (dt) => {
     const x = P.x, v = +g.value; ctl.querySelector('[data-v="e"]').textContent = v; T += (10 + (v - 1) * 20 - T) * (1 - Math.exp(-dt * 4)); noapte6(x, 640, 300); const Yt = termom6(x, 90, 286, 268, T);
     for (let i = 0; i < 5; i++) { const y = Yt(10 + 20 * i), o = i + 1 === v; disc(x, 146, y, o ? 15 : 9, C[i]); x.strokeStyle = "#1b2438"; x.lineWidth = o ? 2.2 : 1.4; const k = o ? 1 : .6; disc(x, 146 - 5 * k, y - 4 * k, 1.8 * k, "#1b2438"); disc(x, 146 + 5 * k, y - 4 * k, 1.8 * k, "#1b2438"); x.beginPath(); const c = (i - 1.6) * 3 * k; x.moveTo(146 - 7 * k, y + 5 * k - c / 3); x.quadraticCurveTo(146, y + 5 * k + c, 146 + 7 * k, y + 5 * k - c / 3); x.stroke(); }
@@ -481,19 +538,17 @@ const ELM6 = ["—", "hidrogen", "heliu", "litiu", "beriliu", "bor", "carbon", "
 /* ---------- 5.1 Tubul de plastic și hârtiuțele ---------- */
 S.freaca6 = (el) => {
   const box = cutie(el, "Simulare: freacă tubul și apropie-l");
-  indemn(box, "Apasă „Freacă tubul”, apoi prinde tubul cu mouse-ul sau cu degetul și trage-l în jos, spre hârtiuțe. Numără câte se prind. Încearcă și cu lâna umedă.");
+  indemn(box, "Ia lâna și freacă tubul cu ea sau apasă „Freacă tubul”. Apoi trage tubul în jos, spre hârtiuțe. Numără câte se prind. Încearcă și cu lâna umedă.");
   const P = panza(box, 640, 400, "Un tub de plastic care coboară spre niște hârtiuțe de pe masă; cu cât a fost frecat mai mult, cu atât prinde mai multe");
   const r = afisaj(box, [["q", "Sarcina tubului"], ["n", "Hârtiuțe prinse"], ["s", "Starea tubului"]]);
   const ctl = controale(box, `<button class="btn primary" data-k="r">Freacă tubul</button>${rng("f", "De câte ori freci", 0, 40, 1, 0)}<label>Lâna este <select data-k="l"><option value="0">uscată</option><option value="1">umedă</option></select></label>${rng("d", "Distanța până la masă, cm", 1, 15, .5, 12)}<button class="btn alt" data-k="z">Scutură tubul</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`);
   let sd = 7; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647, N = 36, H = Array.from({ length: N }, (_, i) => { const u = rn() * PI2, d = Math.sqrt(rn()); return { x0: 330 + 118 * d * Math.cos(u), y0: 330 + 34 * d * Math.sin(u), w: .25 + 1.5 * (i / N) + .1 * rn(), a: rn() * PI2, s: 6 + rn() * 4, p: 0, L: 14 + rn() * 96, k: rn() * 2 - 1, x: 0, y: 0 }; });
-  H.forEach((h) => { h.x = h.x0; h.y = h.y0; }); let D = 12, prob = 0, fr = 0, ac = 0, tr = null; const c = P.c;
+  H.forEach((h) => { h.x = h.x0; h.y = h.y0; }); let D = 12, prob = 0, fr = 0, ac = 0, W = null, drum = 0, frec = 0;
   g("r").onclick = () => { if (fr <= 0) { if (+g("f").value >= 40) g("f").value = 0; fr = 10; ac = 0; g("d").value = 12; } }; g("f").addEventListener("input", () => { fr = 0; });
-  // tubul se poate trage direct în desen
-  c.style.touchAction = "none"; c.style.cursor = "grab"; c.addEventListener("pointerdown", (e) => { const [, Y] = pctPanza(P, e); tr = Y - (306 - D * 15); fr = 0; try { c.setPointerCapture(e.pointerId); } catch (z) {} c.style.cursor = "grabbing"; });
-  c.addEventListener("pointermove", (e) => { if (tr == null) return; const [, Y] = pctPanza(P, e); g("d").value = Math.max(1, Math.min(15, (306 - (Y - tr)) / 15)); }); ["pointerup", "pointercancel"].forEach((k) => c.addEventListener(k, () => { tr = null; c.style.cursor = "grab"; }));
   g("z").onclick = () => { H.forEach((h) => { h.p = 0; }); prob = .8; g("d").value = 15; };
+  manevre(P, ctl, [{ k: "d", dir: "v", at: () => [362, 306 - 15 * +g("d").value], pune: (X, Y) => (306 - Y) / 15, start: () => { fr = 0; }, zona: (X, Y) => { const s = (336 - X) / .8; return s > 0 && Math.abs(Y - (306 - 15 * +g("d").value - .6 * s)) < 30; } }, { dir: "o", R: 44, et: "lâna", ep: "j", at: () => (fr > 0 ? null : W || [92, 316]), start: () => { drum = 0; }, muta: (X, Y, a) => { const l = a.u || [X, Y], s = (336 - X) / .8, ap = s > -40 && Math.abs(Y - (306 - 15 * +g("d").value - .6 * s)) < 46; W = [X, Y]; a.u = W; if (ap) { drum += Math.hypot(X - l[0], Y - l[1]); frec = .4; while (drum > 45) { drum -= 45; pas6(ctl, "f", 1); } } }, stop: () => { W = null; }, apasa: "r" }, { apasa: "z", at: () => [588, 330], et: "scutură", ep: "j" }]);
   return bucla(P.c, (dt) => {
-    dt = Math.min(dt, .05); if (fr > 0) { ac += dt * 3.4; while (ac >= 1 && fr > 0) { ac--; fr--; g("f").value = +g("f").value + 1; if (+g("f").value >= 40) fr = 0; } } const x = P.x, f = +g("f").value, ud = g("l").value === "1", d = +g("d").value; D += (d - D) * (1 - Math.exp(-dt * (tr == null ? 5 : 16))); prob = Math.max(0, prob - dt);
+    dt = Math.min(dt, .05); if (fr > 0) { ac += dt * 3.4; while (ac >= 1 && fr > 0) { ac--; fr--; g("f").value = +g("f").value + 1; if (+g("f").value >= 40) fr = 0; } } const x = P.x, f = +g("f").value, ud = g("l").value === "1", d = +g("d").value; D += (d - D) * (1 - Math.exp(-dt * 10)); prob = Math.max(0, prob - dt);
     ctl.querySelector('[data-v="f"]').textContent = f; ctl.querySelector('[data-v="d"]').textContent = fmt(d, 1); const q = (ud ? .1 : 1) * .06 * (1 - Math.exp(-f / 14));
     const im = foto("birou6"); if (im) x.drawImage(im, 0, 0, 640, 400); else noapte6(x, 640, 400); x.fillStyle = "rgba(20,14,8,.12)"; x.fillRect(0, 0, 640, 400);
     const tx = 336, ty = 306 - D * 15, ux = -.80, uy = -.60, pe = (L) => [tx + ux * L, ty + uy * L], F0 = q / .06 * 38 / ((D + 1.2) * (D + 1.2));
@@ -504,11 +559,10 @@ S.freaca6 = (el) => {
     x.save(); x.translate(tx, ty); x.rotate(Math.atan2(uy, ux)); const G = x.createLinearGradient(0, -12, 0, 12); G.addColorStop(0, "rgba(255,255,255,.85)"); G.addColorStop(.25, "rgba(225,235,245,.38)"); G.addColorStop(.7, "rgba(190,205,222,.45)"); G.addColorStop(1, "rgba(110,125,145,.7)"); x.beginPath(); x.moveTo(0, -5); x.lineTo(16, -11); x.lineTo(420, -11); x.lineTo(420, 11); x.lineTo(16, 11); x.lineTo(0, 5); x.closePath(); x.fillStyle = G; x.fill(); x.strokeStyle = "rgba(70,84,104,.75)"; x.lineWidth = 1.4; x.stroke(); x.fillStyle = "rgba(255,255,255,.8)"; x.fillRect(20, -7, 380, 2.4); x.restore();
     const ns = Math.round(q / .06 * 9); for (let i = 0; i < ns; i++) { const [a, b] = pe(16 + i * 15); semnC(x, a, b, 0, 6.5); }
     H.filter((h) => h.p).forEach(foaie);
-    if (fr > 0) { // lâna care alunecă pe tub
-      const [a, b] = pe(75 + 52 * Math.cos(ac * PI2)); x.save(); x.translate(a, b); x.rotate(Math.atan2(uy, ux) + Math.PI); x.fillStyle = "rgba(20,10,5,.3)"; x.beginPath(); x.ellipse(4, 9, 40, 31, 0, 0, PI2); x.fill(); const K = x.createLinearGradient(0, -34, 0, 34); K.addColorStop(0, ud ? "#8f3a3a" : "#d86a5c"); K.addColorStop(.5, ud ? "#6b2529" : "#b5423c"); K.addColorStop(1, ud ? "#431419" : "#75221f"); x.beginPath(); for (let i = 0; i <= 40; i++) { const u = i * PI2 / 40, R = 1 + .07 * Math.sin(u * 5) + .04 * Math.sin(u * 11 + 1); x[i ? "lineTo" : "moveTo"](40 * R * Math.cos(u), 31 * R * Math.sin(u)); } x.closePath(); x.fillStyle = K; x.fill(); x.clip(); x.lineWidth = 2; for (let i = -7; i < 8; i++) for (let j = -5; j < 6; j++) { x.strokeStyle = (i + j) % 2 ? "rgba(255,225,215,.22)" : "rgba(50,5,5,.22)"; x.beginPath(); x.moveTo(i * 6 - 3, j * 7 - 3); x.lineTo(i * 6, j * 7 + 2); x.lineTo(i * 6 + 3, j * 7 - 3); x.stroke(); } x.restore();
-    } else if (f > 0 && d > 9 && tr == null) { const h = 3 * Math.sin(performance.now() / 300); sageataF(x, tx + 34, ty + h, tx + 34, ty + 52 + h, "#7ef0b0", 6); }
+    frec = Math.max(0, frec - dt); if (fr > 0) { const [a, b] = pe(75 + 52 * Math.cos(ac * PI2)); lana6(x, a, b, Math.atan2(uy, ux) + Math.PI, ud); } else { const [a, b] = W || [92, 316]; lana6(x, a, b, W ? Math.atan2(uy, ux) + Math.PI : .15, ud); } // lâna care alunecă pe tub sau stă pe masă
+    if (fr <= 0 && !W && f > 0 && d > 9) { const h = 3 * Math.sin(performance.now() / 300); sageataF(x, tx + 62, ty + h, tx + 62, ty + 52 + h, "#7ef0b0", 6); }
     const n = H.filter((h) => h.p).length;
-    const t = fr > 0 ? (ud ? "Freci cu lâna umedă…" : "Freci: electronii trec de pe lână pe tub…") : f === 0 ? "Tubul este neutru. Apasă „Freacă tubul”." : ud ? "Lâna umedă nu lasă sarcina să se adune." : n === 0 ? "Tubul este electrizat. Trage-l în jos, spre hârtiuțe!" : "Hârtiuțele sar pe tubul electrizat."; cutieR(x, 60, 8, 520, 32, 10, "rgba(8,20,48,.78)"); scris6(x, t, 320, 30, "#ffd166", "center", 16);
+    const t = fr > 0 || frec > 0 ? (ud ? "Freci cu lâna umedă…" : "Freci: electronii trec de pe lână pe tub…") : f === 0 ? "Tubul este neutru. Freacă-l cu lâna!" : ud ? "Lâna umedă nu lasă sarcina să se adune." : n === 0 ? "Tubul este electrizat. Trage-l în jos, spre hârtiuțe!" : "Hârtiuțele sar pe tubul electrizat."; cutieR(x, 60, 8, 520, 32, 10, "rgba(8,20,48,.78)"); scris6(x, t, 320, 30, "#ffd166", "center", 16);
     r.q.textContent = (q < .0005 ? "0" : "−" + fx(q, 3)) + " μC"; r.n.textContent = "" + n; r.s.textContent = TR(f === 0 ? "neutru" : "electrizat negativ"); r.s.style.fontSize = ".85em";
   });
 };
@@ -521,6 +575,7 @@ S.sarcini6 = (el) => {
   const r = afisaj(box, [["a", "Sarcina bilei 1"], ["b", "Sarcina bilei 2"], ["d", "Distanța dintre bile"]]);
   const ctl = controale(box, `${rng("1", "Bila 1, μC", -.05, .05, .01, .04)}${rng("2", "Bila 2, μC", -.05, .05, .01, .04)}`), g = (k) => ctl.querySelector(`[data-k="${k}"]`), sg = (v) => (Math.abs(v) < 1e-6 ? "0" : (v > 0 ? "+" : "−") + fx(Math.abs(v), 2));
   let u = 0, w = 0; const L = 232, Y0 = 58, HX = 58;           // u: abaterea fiecărui fir, în radiani (spre exterior)
+  manevre(P, ctl, [{ k: "1", sina: [64, 300, 64, 90], et: "bila 1", ep: "d" }, { k: "2", sina: [576, 300, 576, 90], et: "bila 2", ep: "s" }, ...[[-1, "1"], [1, "2"]].map(([s, k]) => ({ zona: (X, Y) => Math.hypot(X - (320 + s * (HX + L * Math.sin(u))), Y - (Y0 + L * Math.cos(u))) < 32, apasa: () => { g(k).value = -g(k).value; } }))]);
   return bucla(P.c, (dt) => {
     const x = P.x, a = +g("1").value, b = +g("2").value; dt = Math.min(dt, .03); ctl.querySelector('[data-v="1"]').textContent = sg(a); ctl.querySelector('[data-v="2"]').textContent = sg(b);
     const pas = 3; for (let i = 0; i < pas; i++) { const d = 2 * (HX + L * Math.sin(u)), m = Math.max(d, 50) / 1000, F = 9e9 * a * b * 1e-12 / (m * m), T = F / (.0002 * 9.8), A = 36 * (Math.max(-3, Math.min(3, T)) * Math.cos(u) - Math.sin(u)) - 2.6 * w; w += A * dt / pas; u += w * dt / pas; const lim = Math.asin((26 - HX) / L); if (u < lim) { u = lim; w = 0; } }
@@ -540,15 +595,20 @@ S.atom6 = (el) => {
   indemn(box, "Alege câți protoni, neutroni și electroni are atomul. Ce element ai obținut? Când este neutru? Desenul nu respectă mărimile: nucleul adevărat ar fi prea mic ca să-l vezi.");
   const P = panza(box, 640, 400, "Un atom desenat: nucleul cu protoni roșii și neutroni gri, iar în jur electroni albaștri pe două orbite");
   const r = afisaj(box, [["e", "Elementul"], ["q", "Sarcina totală"], ["s", "Starea atomului"]]);
-  const ctl = controale(box, `${rng("p", "Protoni", 1, 10, 1, 6)}${rng("n", "Neutroni", 0, 10, 1, 6)}${rng("e", "Electroni", 0, 10, 1, 6)}<button class="btn primary" data-k="z">Fă atomul neutru</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let t = 0;
+  const ctl = controale(box, `${rng("p", "Protoni", 1, 10, 1, 6)}${rng("n", "Neutroni", 0, 10, 1, 6)}${rng("e", "Electroni", 0, 10, 1, 6)}<button class="btn primary" data-k="z">Fă atomul neutru</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let t = 0, EP = [], NP = [];
   g("z").onclick = () => { g("e").value = g("p").value; g("e").dispatchEvent(new Event("input")); };
+  // particulele se iau din stânga și se duc în atom sau se scot din atom
+  const corp = (x, X, Y, k) => { sfera(x, X, Y, 13, k === "p" ? "#ff9a8f" : k === "n" ? "#eef1f6" : "#9cc8ff", k === "p" ? "#b3261c" : k === "n" ? "#7d8796" : "#1d5fd0"); if (k !== "n") linie(x, X - 5, Y, X + 5, Y, "#fff", 2.4); if (k === "p") linie(x, X, Y - 5, X, Y + 5, "#fff", 2.4); }, inauntru = (X, Y) => Math.hypot(X - 236, Y - 196) < 178, gas = (X, Y) => EP.concat(NP.slice().reverse()).find((q) => Math.hypot(X - q[0], Y - q[1]) < 17);
+  manevre(P, ctl, [...[["p", 200, "proton"], ["n", 264, "neutron"], ["e", 328, "electron"]].map(([k, Y0, n]) => ({ dir: "o", fara: 1, at: () => [34, Y0], muta: () => {}, desen: (x, X, Y, a) => { if (a.mut) corp(x, X, Y, k); }, apasa: () => pas6(ctl, k, 1), stop: (X, Y, a) => { if (a.mut && inauntru(X, Y)) pas6(ctl, k, 1); } })),
+    { zona: (X, Y) => !!gas(X, Y), start: (X, Y) => { const q = gas(X, Y); return q && pas6(ctl, q[2], -1) ? q[2] : null; }, muta: () => {}, desen: (x, X, Y, a) => { if (a.o) corp(x, X, Y, a.o); }, stop: (X, Y, a) => { if (a.o && inauntru(X, Y)) pas6(ctl, a.o, 1); } }]);
   return bucla(P.c, (dt) => {
     const x = P.x, p = +g("p").value, n = +g("n").value, e = +g("e").value, q = p - e; t += Math.min(dt, .05); ["p", "n", "e"].forEach((k) => { ctl.querySelector(`[data-v="${k}"]`).textContent = g(k).value; }); noapte6(x, 640, 400);
     const cx = 236, cy = 196, el2 = (R, k) => [cx + R * Math.cos(k), cy + R * .94 * Math.sin(k)]; [98, 164].forEach((R) => { x.strokeStyle = "rgba(143,180,236,.45)"; x.lineWidth = 1.6; x.setLineDash([6, 6]); x.beginPath(); x.ellipse(cx, cy, R, R * .94, 0, 0, PI2); x.stroke(); x.setLineDash([]); });
     // nucleul: protonii și neutronii, amestecați, așezați în spirală
     const T = p + n, M = []; let a = p, b = n; for (let i = 0; i < T; i++) { const pr = a / (a + b) > .5 || (a === b && i % 2 === 0); if (pr && a || !b) { M.push(1); a--; } else { M.push(0); b--; } }
-    M.map((k, i) => ({ k, X: cx + 10.5 * Math.sqrt(i) * Math.cos(i * 2.4), Y: cy + 10.5 * Math.sqrt(i) * Math.sin(i * 2.4) })).reverse().forEach(({ k, X, Y }) => { sfera(x, X, Y, 12.5, k ? "#ff9a8f" : "#eef1f6", k ? "#b3261c" : "#7d8796"); if (k) { linie(x, X - 5, Y, X + 5, Y, "#fff", 2.2); linie(x, X, Y - 5, X, Y + 5, "#fff", 2.2); } });
-    for (let i = 0; i < e; i++) { const s = i < 2, m = s ? Math.min(2, e) : e - 2, j = s ? i : i - 2, [X, Y] = el2(s ? 98 : 164, j * PI2 / m + t * (s ? .9 : .5)); sfera(x, X, Y, 11, "#9cc8ff", "#1d5fd0"); linie(x, X - 5, Y, X + 5, Y, "#fff", 2.4); }
+    M.map((k, i) => ({ k, X: cx + 10.5 * Math.sqrt(i) * Math.cos(i * 2.4), Y: cy + 10.5 * Math.sqrt(i) * Math.sin(i * 2.4) })).reverse().forEach(({ k, X, Y }, i) => { if (!i) NP = []; NP.push([X, Y, k ? "p" : "n"]); sfera(x, X, Y, 12.5, k ? "#ff9a8f" : "#eef1f6", k ? "#b3261c" : "#7d8796"); if (k) { linie(x, X - 5, Y, X + 5, Y, "#fff", 2.2); linie(x, X, Y - 5, X, Y + 5, "#fff", 2.2); } });
+    EP = []; for (let i = 0; i < e; i++) { const s = i < 2, m = s ? Math.min(2, e) : e - 2, j = s ? i : i - 2, [X, Y] = el2(s ? 98 : 164, j * PI2 / m + t * (s ? .9 : .5)); EP.push([X, Y, "e"]); sfera(x, X, Y, 11, "#9cc8ff", "#1d5fd0"); linie(x, X - 5, Y, X + 5, Y, "#fff", 2.4); }
+    [["p", 200, "proton"], ["n", 264, "neutron"], ["e", 328, "electron"]].forEach(([k, Y, n]) => { x.strokeStyle = "#ffd166"; x.lineWidth = 2.4; x.beginPath(); x.arc(34, Y, 18, 0, PI2); x.stroke(); corp(x, 34, Y, k); scris6(x, n, 34, Y + 33, "#ffe9b0", "center", 11); });
     // balanța sarcinilor
     const X0 = 452; scris6(x, "plusuri și minusuri", X0 + 78, 44, "#fff", "center", 15); for (let i = 0; i < 10; i++) { const Y = 68 + i * 24; if (i < p) semnC(x, X0 + 46, Y, 1, 9); if (i < e) semnC(x, X0 + 110, Y, 0, 9); if (i < Math.min(p, e)) linie(x, X0 + 59, Y, X0 + 97, Y, "rgba(126,240,176,.8)", 2, true); }
     scris6(x, q === 0 ? "0" : (q > 0 ? "+" : "−") + Math.abs(q) + "e", X0 + 78, 340, q === 0 ? "#7ef0b0" : q > 0 ? "#ff9a8f" : "#9cc8ff", "center", 30); scris6(x, q === 0 ? "Tot atâția electroni câți protoni: atom neutru." : q > 0 ? "Lipsesc electroni: sarcină pozitivă." : "Sunt electroni în plus: sarcină negativă.", 320, 386, "#ffd166", "center", 16);
@@ -559,10 +619,11 @@ S.atom6 = (el) => {
 /* ---------- 5.2 Ce se întâmplă la frecare: trec numai electronii ---------- */
 S.frecare6 = (el) => {
   const box = cutie(el, "Simulare: electronii trec de pe lână pe tub");
-  indemn(box, "Mută cursorul ca să freci tubul cu lâna și urmărește electronii prin cele două lupe. Protonii rămân pe loc.");
+  indemn(box, "Ia un electron din lupa lânii și du-l în lupa tubului sau mută cursorul. Protonii rămân pe loc.");
   const P = panza(box, 640, 400, "O mână cu un tub de plastic și o țesătură de lână; două lupe arată protonii și electronii din fiecare corp"), K = 8;
   const r = afisaj(box, [["t", "Sarcina tubului"], ["l", "Sarcina lânii"], ["s", "Suma lor"]]);
   const ctl = controale(box, `${rng("k", "Electroni trecuți", 0, 6, 1, 0)}`), g = ctl.querySelector('[data-k="k"]'); g.value = 3; const p = Array(K).fill(0);   // p[i]: 0 pe lână, 1 pe tub
+  manevre(P, ctl, [{ k: "k", sina: [262, 344, 368, 344] }, { zona: (X, Y) => Math.hypot(X - 150, Y - 206) < 118 || Math.hypot(X - 474, Y - 176) < 118, start: (X) => (X < 300 ? 1 : -1), muta: () => {}, desen: (x, X, Y, a) => { if (a.mut) { disc(x, X, Y, 15, "rgba(255,209,102,.55)"); semnC(x, X, Y, 0, 9); } }, apasa: (X) => pas6(ctl, "k", X < 300 ? 1 : -1), stop: (X, Y, a) => { if (a.mut && (a.o > 0 ? X > 340 : X < 290)) pas6(ctl, "k", a.o); } }]);
   return bucla(P.c, (dt) => {
     const x = P.x, k = +g.value; ctl.querySelector('[data-v="k"]').textContent = k; const im = foto("tubm6"); if (im) x.drawImage(im, 0, 0, 640, 400); else noapte6(x, 640, 400); x.fillStyle = "rgba(8,16,40,.34)"; x.fillRect(0, 0, 640, 400);
     for (let i = 0; i < K; i++) p[i] += ((i < k ? 1 : 0) - p[i]) * (1 - Math.exp(-dt * 3));
@@ -585,6 +646,7 @@ S.bec6 = (el) => {
   const O = [["cupru", "sârma de cupru", 1, 0], ["rigla", "rigla de plastic", 0, 1], ["cui", "cuiul de fier", 1, 1], ["lemn", "bățul uscat", 0, 1], ["lingura", "lingura de oțel", 1, 1], ["sticla", "bagheta de sticlă", 0, 1], ["apa", "apa sărată", .4, 0], ["guma", "guma de șters", 0, 1], ["folie", "folia de aluminiu", 1, 0], ["portelan", "cana de porțelan", 0, 0]];
   const ctl = controale(box, `<label>Corpul <select data-k="o">${O.map((o, i) => `<option value="${i}">${o[1]}</option>`).join("")}</select></label><button class="btn primary" data-k="p">Pune între cleme</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let pus = false, z = 0, lum = 0, t = 0;
   g("o").onchange = () => { pus = false; g("p").textContent = TR("Pune între cleme"); }; g("p").onclick = () => { pus = !pus; g("p").textContent = TR(pus ? "Scoate corpul" : "Pune între cleme"); };
+  manevre(P, ctl, [{ apasa: "p", si: 1, muta: () => {}, dir: "v", at: () => [320, 214], et: () => TR(pus ? "scoate" : "pune"), zona: (X, Y) => Math.abs(X - 320) < 130 && Math.abs(Y - 285) < 60 }, { next: "o", at: () => [606, 320], et: "alt corp", ep: "u" }]);
   return bucla(P.c, (dt) => {
     const x = P.x, o = O[+g("o").value]; dt = Math.min(dt, .05); t += dt; z += ((pus ? 1 : 0) - z) * (1 - Math.exp(-dt * 6)); const on = pus && z > .97 ? o[2] : 0; lum += (on - lum) * (1 - Math.exp(-dt * 10));
     const im = foto("masa6"); if (im) x.drawImage(im, 0, 0, 640, 400); else { x.fillStyle = "#cfd2d3"; x.fillRect(0, 0, 640, 400); }
@@ -615,6 +677,7 @@ S.electrometre6 = (el) => {
   const ctl = controale(box, `<button class="btn primary" data-k="e">Electrizează-l pe primul</button><label>Unești cu <select data-k="o">${O.map((o, i) => `<option value="${i}">${o[0]}</option>`).join("")}</select></label><button class="btn primary" data-k="u">Unește bilele</button><button class="btn alt" data-k="d">Descarcă-le pe ambele</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let q = [.08, 0], v = [.08, 0], un = false, z = 0;
   const pune = (b) => { un = b; g("u").textContent = TR(b ? "Ia legătura" : "Unește bilele"); }; g("u").onclick = () => pune(!un); g("o").onchange = () => pune(false); g("e").onclick = () => { pune(false); q[0] = .08; }; g("d").onclick = () => { pune(false); q = [0, 0]; };
   const A = [152, 488], k = 640 / 1224, YB = 39 + 32, YP = 194 + 32, sc = (s) => (s < .0005 ? "0" : "−" + fx(s, 3)) + " μC";
+  manevre(P, ctl, [{ apasa: "e", at: () => [86, 62], et: "electrizează", ep: "u", zona: (X, Y) => Math.hypot(X - 152, Y - 71) < 34 }, { apasa: "u", at: () => [320, 104], et: () => TR(un ? "ia legătura" : "unește") }, { next: "o", at: () => [320, 146], et: "alt corp" }, { apasa: "d", at: () => [554, 62], et: "descarcă", ep: "u", zona: (X, Y) => Math.hypot(X - 488, Y - 71) < 34 }]);
   return bucla(P.c, (dt) => {
     const x = P.x, o = +g("o").value; dt = Math.min(dt, .05); z += ((un ? 1 : 0) - z) * (1 - Math.exp(-dt * 7)); if (un && z > .96 && O[o][1]) { const m = (q[0] + q[1]) / 2, f = 1 - Math.exp(-dt * O[o][1]); q = q.map((s) => s + (m - s) * f); } v = v.map((s, i) => s + (q[i] - s) * (1 - Math.exp(-dt * 6)));
     x.fillStyle = "#3b3d3b"; x.fillRect(0, 0, 640, 372); const im = foto("electrometre6"); if (im) { x.drawImage(im, 0, 0, 1280, 40, 0, 0, 640, 34); x.drawImage(im, 0, 32, 640, 335); } else noapte6(x, 640, 372);
@@ -637,6 +700,7 @@ S.pendul6 = (el) => {
   const ctl = controale(box, `${rng("d", "Distanța riglei, cm", 2, 20, 1, 18)}<button class="btn primary" data-k="f">Freacă rigla cu lână</button><button class="btn alt" data-k="m">Atinge biluța cu mâna</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`);
   const HX = 310, HY = 64, L = 248; let u = 0, w = 0, qr = .05, qb = 0, D = 18, fl = 0, mana = 0;
   g("f").onclick = () => { qr = .05; }; g("m").onclick = () => { qb = 0; mana = 1; };
+  manevre(P, ctl, [{ k: "d", at: () => [HX + 27 + D * 11.5 + 50, HY + L + 30], rel: (dx) => dx / 11.5, zona: (X, Y) => X > HX + 24 + D * 11.5 && Math.abs(Y - HY - L) < 24 }, { apasa: "m", at: () => [150, 312], et: "atinge cu mâna", ep: "j", zona: (X, Y) => Math.hypot(X - HX - L * Math.sin(u), Y - HY - L * Math.cos(u)) < 34 }, { apasa: "f", at: () => [560, 236], et: "freacă rigla", ep: "u" }]);
   return bucla(P.c, (dt) => {
     const x = P.x, d = +g("d").value; dt = Math.min(dt, .03); D += Math.max(-14 * dt, Math.min(14 * dt, d - D)); fl = Math.max(0, fl - dt * 2); mana = Math.max(0, mana - dt * 1.2); ctl.querySelector('[data-v="d"]').textContent = d;
     const tip = HX + 27 + D * 11.5, pas = 4; let F = 0;
@@ -663,6 +727,7 @@ S.electroscop6 = (el) => {
   let atins = false, Q = 0, D = 20, th = 0, at = 0, mn = 0, sg = 1; const dep = () => { g("d").value = 20; };
   g("a").onclick = () => { at = 1.5; }; g("m").onclick = () => { mn = 1.4; }; g("s").onchange = () => { sg = +g("s").value; D = 20; dep(); };
   const sc = (s) => (Math.abs(s) < .005 ? "0" : (s > 0 ? "+" : "−") + fx(Math.abs(s), 2)) + " μC";
+  manevre(P, ctl, [{ k: "d", at: () => [320 + 29 + D * 11 + 42, 80], rel: (dx) => dx / 11, zona: (X, Y) => X > 345 + D * 11 && Math.abs(Y - 48) < 24 }, { apasa: "a", at: () => [440, 150], et: "atinge cu bagheta" }, { next: "s", at: () => [440, 196], et: "altă baghetă" }, { apasa: "m", at: () => [246, 52], et: "mâna", ep: "s", zona: (X, Y) => Math.hypot(X - 320, Y - 52) < 28 }]);
   return bucla(P.c, (dt) => {
     const x = P.x, d = +g("d").value; dt = Math.min(dt, .05); ctl.querySelector('[data-v="d"]').textContent = d; const tinta = at > .5 ? 0 : d; if (at > 0) { at -= dt; if (D < .4) Q = sg * .04; if (at <= .5) dep(); }
     D += (tinta - D) * (1 - Math.exp(-dt * (at > .5 ? 9 : 4))); if (at > 0 && D < .4) atins = true; else if (D > 5) atins = false; const inf = atins ? 0 : sg * .045 / (1 + (D / 4) ** 1.7) * Math.max(0, 1 - (D / 19) ** 2); if (mn > 0) { mn -= dt; if (mn > .3 && mn < .9) Q = -2 * inf; }
@@ -671,7 +736,7 @@ S.electroscop6 = (el) => {
     [-1, 1].forEach((s) => { x.save(); x.translate(319.5 + s * 1.5, 268); x.rotate(-s * (th + 2) * Math.PI / 180); const G = x.createLinearGradient(-8, 0, 8, 80); G.addColorStop(0, "#f7e3a0"); G.addColorStop(.4, "#c99a3a"); G.addColorStop(.7, "#f0d27c"); G.addColorStop(1, "#a87724"); x.fillStyle = G; x.beginPath(); x.moveTo(-7, 0); x.lineTo(7, 0); x.lineTo(8, 78); x.lineTo(-8, 80); x.closePath(); x.fill(); const n = Math.min(3, Math.round(Math.abs(F) * 100 * .75)); for (let i = 0; i < n; i++) semnC(x, 0, 22 + i * 21, F > 0, 6.5); x.restore(); }); cutieR(x, 312, 262, 15, 9, 2, "#8a8073");
     const n = Math.min(5, Math.round(Math.abs(Bq) * 100)); for (let i = 0; i < n; i++) { const a = -Math.PI / 4 + (i - (n - 1) / 2) * .62; semnC(x, 320 + 21 * Math.cos(a), 52 + 21 * Math.sin(a), Bq > 0, 6.5); }
     // bagheta, venind din dreapta sus
-    const c = Math.cos(-.42), s = Math.sin(-.42), R = 29 + D * 11, X = 320 + R * c, Y = 52 + R * s; x.save(); x.translate(X, Y); x.rotate(-.42); const G = x.createLinearGradient(0, -10, 0, 10); (sg > 0 ? ["rgba(255,255,255,.9)", "rgba(190,225,230,.45)", "rgba(110,150,158,.85)"] : ["#8fb0dc", "#3f679f", "#1c3560"]).forEach((q, i) => G.addColorStop(i / 2, q)); cutieR(x, 0, -9, 460, 18, 9, G, "rgba(230,240,250,.75)"); x.restore(); for (let i = 0; i < 6; i++) { const q = 16 + i * 25; semnC(x, X + q * c, Y + q * s, sg > 0, 7); }
+    const c = Math.cos(-.04), s = Math.sin(-.04), R = 29 + D * 11, X = 320 + R * c, Y = 52 + R * s; x.save(); x.translate(X, Y); x.rotate(-.04); const G = x.createLinearGradient(0, -10, 0, 10); (sg > 0 ? ["rgba(255,255,255,.9)", "rgba(190,225,230,.45)", "rgba(110,150,158,.85)"] : ["#8fb0dc", "#3f679f", "#1c3560"]).forEach((q, i) => G.addColorStop(i / 2, q)); cutieR(x, 0, -9, 460, 18, 9, G, "rgba(230,240,250,.75)"); x.restore(); for (let i = 0; i < 6; i++) { const q = 16 + i * 25; semnC(x, X + q * c, Y + q * s, sg > 0, 7); }
     if (mn > .2) { x.save(); x.translate(292, 46); x.rotate(.12); G.addColorStop; const H = x.createLinearGradient(0, -11, 0, 13); H.addColorStop(0, "#f3c7a6"); H.addColorStop(1, "#b97a55"); x.fillStyle = H; x.beginPath(); x.moveTo(-190, -26); x.lineTo(-86, -17); x.lineTo(-8, -9); x.quadraticCurveTo(4, 0, -8, 9); x.lineTo(-84, 13); x.lineTo(-190, 30); x.closePath(); x.fill(); x.fillStyle = "rgba(255,235,225,.8)"; x.beginPath(); x.ellipse(-7, -3, 7, 4, .1, 0, PI2); x.fill(); x.restore(); }
     const ap = Math.abs(inf) > .006, msg = mn > .2 ? "Sarcina trece prin corpul tău." : at > 0 ? "Contact: electroscopul primește sarcina baghetei." : Math.abs(Q) > .002 ? (ap ? "Electroscop electrizat, iar bagheta este aproape." : Q > 0 ? "A rămas electrizat pozitiv, chiar și fără baghetă." : "A rămas electrizat negativ, chiar și fără baghetă.") : ap ? "Influență: bila și foițele au semne opuse, totalul este 0." : "Electroscopul este neutru: foițele atârnă."; cutieR(x, 40, 362, 560, 32, 10, "rgba(8,20,48,.86)"); scris6(x, msg, 320, 384, "#ffd166", "center", 16);
     r.b.textContent = sc(Bq); r.f.textContent = sc(F); r.t.textContent = sc(Q);
@@ -686,6 +751,7 @@ S.scanteie6 = (el) => {
   const ctl = controale(box, `${rng("v", "Cât de repede rotești", 0, 10, 1, 5)}${rng("d", "Distanța dintre bile, cm", .5, 3, .5, 1.5)}`), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let q = 0, n = 0, fl = 0, t = 0, ult = 0, dt0 = null, rot = 0, F1 = [];
   const fulg = (x1, y1, x2, y2, a) => { const p = [[x1, y1]], m = 9; for (let i = 1; i < m; i++) { const u = i / m; p.push([x1 + (x2 - x1) * u, y1 + (y2 - y1) * u + (Math.random() - .5) * a]); } p.push([x2, y2]); return p; };
   const trage = (x, p, w, c) => { x.strokeStyle = c; x.lineWidth = w; x.lineJoin = "round"; x.beginPath(); p.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke(); };
+  manevre(P, ctl, [{ k: "v", sina: [30, 320, 30, 90], et: "rotește", ep: "d" }, { k: "d", at: () => [530 + 33 + 17 * +g("d").value, 214], pune: (X) => (X - 563) / 17, zona: (X, Y) => Math.hypot(X - 530, Y - 250) < 98 }]);
   return bucla(P.c, (dt) => {
     const x = P.x, v = +g("v").value, d = +g("d").value; dt = Math.min(dt, .05); t += dt; rot += dt * v * .5; ctl.querySelector('[data-v="v"]').textContent = v; ctl.querySelector('[data-v="d"]').textContent = fmt(d, 1);
     q = Math.max(0, q + dt * (v * .11 - .02)); const prag = d; if (q >= prag) { q = 0; n++; fl = 1; if (ult) dt0 = t - ult; ult = t; F1 = [fulg(0, 0, 1, 0, 1), fulg(0, 0, 1, 0, 1)]; } fl = Math.max(0, fl - dt * 3.2);
@@ -714,6 +780,7 @@ S.tunet6 = (el) => {
   let st = 0, t = 0, D = 0, tm = null, fl = 0, bum = 0;      // st: 0 gata, 1 se numără, 2 măsurat
   g("f").onclick = () => { const z = g("z").value; D = Math.round((z === "1" ? 400 + Math.random() * 900 : z === "2" ? 1800 + Math.random() * 1600 : 400 + Math.random() * 3000) / 10) * 10; st = 1; t = 0; tm = null; fl = 1; bum = 0; g("a").disabled = false; g("f").disabled = true; };
   g("a").onclick = () => { if (st !== 1) return; tm = Math.round(t * 10) / 10; st = 2; g("a").disabled = true; g("f").disabled = false; };
+  manevre(P, ctl, [{ at: () => [36, 42], et: () => TR(st === 1 ? "apasă la tunet" : "apasă pe cer"), zona: () => true, apasa: () => g(st === 1 ? "a" : "f").click() }]);
   return bucla(P.c, (dt) => {
     const x = P.x; dt = Math.min(dt, .1); if (st) t += dt; fl = Math.max(0, fl - dt * 1.7); const T = D / 340; if (st && t >= T && t - dt < T) bum = 1; bum = Math.max(0, bum - dt * .55);
     const n = foto("furtuna06"), d = foto("furtuna16"), tr = bum > .7 ? (Math.random() - .5) * 5 : 0; x.fillStyle = "#10131c"; x.fillRect(0, 0, 640, 400); if (n) x.drawImage(n, tr, tr / 2, 640, 400); const f = fl > .75 ? 1 : fl > .6 ? .25 : fl > .4 ? .9 : fl * 1.6; if (d && f > .02) { x.globalAlpha = Math.min(1, f); x.drawImage(d, 0, 0, 640, 400); x.globalAlpha = 1; x.fillStyle = `rgba(235,225,255,${.28 * f})`; x.fillRect(0, 0, 640, 400); }
@@ -739,10 +806,12 @@ S.testmag6 = (el) => {
   const P = panza(box, 640, 360, "Un magnet-bară care se apropie de corpul ales; corpurile de fier sar pe magnet");
   const r = afisaj(box, [["c", "Corpul"], ["s", "Magnetul"], ["n", "Ai testat"]]);
   const O = [["cui", "cuiul de fier", 1], ["cupru", "sârma de cupru", 0], ["lingura", "lingura de oțel", 1], ["folie", "folia de aluminiu", 0], ["lemn", "bățul uscat", 0], ["guma", "guma de șters", 0], ["sticla", "bagheta de sticlă", 0], ["rigla", "rigla de plastic", 0]];
-  const ctl = controale(box, `<label>Corpul <select data-k="o">${O.map((o, i) => `<option value="${i}">${o[1]}</option>`).join("")}</select></label><button class="btn primary" data-k="p">Apropie magnetul</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let ap = false, m = 0, b = 0, vb = 0; const T = new Set();
-  const nou = (v) => { ap = v; g("p").textContent = TR(v ? "Îndepărtează magnetul" : "Apropie magnetul"); }; g("o").onchange = () => { nou(false); m = 0; b = 0; vb = 0; }; g("p").onclick = () => nou(!ap);
+  const ctl = controale(box, `<label>Corpul <select data-k="o">${O.map((o, i) => `<option value="${i}">${o[1]}</option>`).join("")}</select></label><button class="btn primary" data-k="p">Apropie magnetul</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let ap = false, tm = 0, m = 0, b = 0, vb = 0; const T = new Set();
+  const nou = (v) => { ap = v; tm = v ? 1 : 0; g("p").textContent = TR(v ? "Îndepărtează magnetul" : "Apropie magnetul"); }; g("o").onchange = () => { nou(false); m = 0; b = 0; vb = 0; }; g("p").onclick = () => nou(!ap);
+  let trg = false;
+  manevre(P, ctl, [{ at: () => [130 + 190 * m, 226], start: () => { trg = true; tm = m; }, muta: (X) => { tm = Math.max(0, Math.min(1, (X - 130) / 190)); }, stop: (X, Y, a) => { trg = false; if (a.mut) { const v = tm; nou(v > .5); tm = v; } }, apasa: "p", zona: (X, Y) => Math.abs(X - 130 - 190 * m) < 90 && Math.abs(Y - 180) < 30 }, { next: "o", at: () => [600, 50], et: "alt corp", ep: "s" }]);
   return bucla(P.c, (dt) => {
-    const x = P.x, o = O[+g("o").value]; dt = Math.min(dt, .04); m += ((ap ? 1 : 0) - m) * (1 - Math.exp(-dt * 1.9)); const im = foto("masa6"); if (im) x.drawImage(im, 0, 0, 640, 360); else { x.fillStyle = "#d3d6d6"; x.fillRect(0, 0, 640, 360); }
+    const x = P.x, o = O[+g("o").value]; dt = Math.min(dt, .04); m += (tm - m) * (1 - Math.exp(-dt * (trg ? 14 : 1.9))); const im = foto("masa6"); if (im) x.drawImage(im, 0, 0, 640, 360); else { x.fillStyle = "#d3d6d6"; x.fillRect(0, 0, 640, 360); }
     const B = foto("c" + o[0]), nw = B ? B.naturalWidth / 2 : 60, nh = B ? B.naturalHeight / 2 : 200, rot = nh > nw * 1.4, k = rot ? Math.min(.95, 200 / nh) : .95, lat = (rot ? nh : nw) * k, mx = 130 + 190 * m, vf = mx + 85, st0 = 470, stg = st0 - lat / 2 + 8, gap = stg - b - vf;
     if (o[2]) { if (gap > 1) { vb += dt * 5200 / ((Math.max(8, gap) / 10 + 1.6) ** 2) * (gap < 95 ? 1 : 0); vb *= Math.exp(-dt * 2); b += vb * dt; } if (stg - b - vf <= 1) { b = stg - vf - 1; vb = 0; } } else { b = 0; if (gap < 1) b = stg - vf - 1; }
     if (B) { x.save(); x.globalCompositeOperation = "multiply"; x.translate(st0 - b, 180); if (rot) x.rotate(-Math.PI / 2); x.drawImage(B, -nw * k / 2, -nh * k / 2, nw * k, nh * k); x.restore(); } magnet6(x, mx, 180, 170, 1); if (m > .9) T.add(o[0]);
@@ -757,10 +826,11 @@ S.magneti6 = (el) => {
   indemn(box, "Întoarce magneții, alege distanța și dă drumul celui din dreapta. Când se atrag și când se resping?");
   const P = panza(box, 640, 300, "Doi magneți-bară pe o masă; cel din dreapta se poate mișca liber");
   const r = afisaj(box, [["p", "Față în față"], ["i", "Interacțiunea"], ["f", "Cât de puternică"]]);
-  const ctl = controale(box, `<button class="btn alt" data-k="1">Întoarce-l pe cel din stânga</button><button class="btn alt" data-k="2">Întoarce-l pe cel din dreapta</button>${rng("d", "Distanța, cm", 1, 12, 1, 5)}<button class="btn primary" data-k="p">Dă-i drumul</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let A = 1, B = 1, d = 5, v = 0, lib = false, ra = 1, rb = 1;
+  const ctl = controale(box, `<button class="btn alt" data-k="1">Întoarce-l pe cel din stânga</button><button class="btn alt" data-k="2">Întoarce-l pe cel din dreapta</button>${rng("d", "Distanța, cm", 1, 12, .5, 5)}<button class="btn primary" data-k="p">Dă-i drumul</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let A = 1, B = 1, d = 5, v = 0, lib = false, ra = 1, rb = 1;
   const opr = () => { lib = false; v = 0; d = +g("d").value; g("p").textContent = TR("Dă-i drumul"); }; g("1").onclick = () => { A = -A; opr(); }; g("2").onclick = () => { B = -B; opr(); }; g("d").addEventListener("input", opr); g("p").onclick = () => { if (lib) opr(); else { lib = true; g("p").textContent = TR("Pune-l la loc"); } };
+  manevre(P, ctl, [{ apasa: "1", at: () => [100, 184], et: "întoarce", ep: "j", zona: (X, Y) => Math.abs(X - 185 + 85) < 85 && Math.abs(Y - 142) < 28 }, { k: "d", at: () => [100 + 176 + d * 19.5, 184], rel: (dx) => dx / 19.5, start: () => { if (lib) { const q = d; g("d").value = d; opr(); if (q < 1) d = q; } }, apasa: "2", zona: (X, Y) => Math.abs(X - 276 - d * 19.5) < 88 && Math.abs(Y - 142) < 28 }, { apasa: "p", at: () => [610, 30], et: () => TR(lib ? "pune-l la loc" : "dă-i drumul"), ep: "s" }]);
   return bucla(P.c, (dt) => {
-    const x = P.x; dt = Math.min(dt, .03); ra += (A - ra) * (1 - Math.exp(-dt * 9)); rb += (B - rb) * (1 - Math.exp(-dt * 9)); ctl.querySelector('[data-v="d"]').textContent = g("d").value; const s = A * B, f = 1 / ((d + .8) ** 2) - 2 / ((d + 7.6) ** 2) + 1 / ((d + 14.4) ** 2);   // polii apropiați dau forța cea mai mare; s > 0: N lângă S
+    const x = P.x; dt = Math.min(dt, .03); ra += (A - ra) * (1 - Math.exp(-dt * 9)); rb += (B - rb) * (1 - Math.exp(-dt * 9)); ctl.querySelector('[data-v="d"]').textContent = fmt(+g("d").value, 1); const s = A * B, f = 1 / ((d + .8) ** 2) - 2 / ((d + 7.6) ** 2) + 1 / ((d + 14.4) ** 2);   // polii apropiați dau forța cea mai mare; s > 0: N lângă S
     if (lib) { v += (-s * f * 260 - Math.sign(v) * .8) * dt; if (Math.abs(v) < .02 && f * 260 < .8) v = 0; v *= Math.exp(-dt * 1.1); d += v * dt; if (d < .05) { d = .05; v = 0; } if (d > 13.5) { d = 13.5; v = 0; } }
     const im = foto("masa6"); if (im) x.drawImage(im, 0, 0, 640, 300); else { x.fillStyle = "#d3d6d6"; x.fillRect(0, 0, 640, 300); } const w = 170, xa = 100, xb = 100 + w + 6 + d * 19.5;
     [[xa, ra], [xb, rb]].forEach(([X, q]) => { x.save(); x.translate(X, 142); x.rotate((1 - q) / 2 * Math.PI); x.translate(-X, -142); if (Math.abs(q) > .98) { x.restore(); magnet6(x, X, 142, w, q > 0 ? 1 : -1); } else { magnet6(x, X, 142, w, 1); x.restore(); } });
@@ -777,10 +847,9 @@ S.camp6 = (el) => {
   indemn(box, "Trage busola cu mouse-ul sau cu degetul în jurul magnetului. Acul ei se așază mereu de-a lungul liniilor desenate de pilitură.");
   const P = panza(box, 640, 420, "Un magnet-bară înconjurat de pilitură de fier și o busolă care se poate muta"), c = P.c;
   const r = afisaj(box, [["u", "Capătul albastru arată"], ["f", "Câmpul în acest loc"]]);
-  const ctl = controale(box, `${rng("a", "Rotește magnetul, °", 0, 360, 15, 0)}<label><input type="checkbox" data-k="p" checked> pilitura de fier</label>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let bx = 470, by = 110, u = 0, w = 0, tr = false, sd = 11; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647, G = Array.from({ length: 2300 }, () => [rn() * 640, rn() * 420, rn(), rn() - .5]);
+  const ctl = controale(box, `${rng("a", "Rotește magnetul, °", 0, 360, 5, 0)}<label><input type="checkbox" data-k="p" checked> pilitura de fier</label>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let bx = 470, by = 110, u = 0, w = 0, sd = 11; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647, G = Array.from({ length: 2300 }, () => [rn() * 640, rn() * 420, rn(), rn() - .5]);
   const CX = 320, CY = 205, L = 78, camp = (X, Y, a) => { const p = [CX + L * Math.cos(a), CY + L * Math.sin(a)], n = [CX - L * Math.cos(a), CY - L * Math.sin(a)], d1 = [X - p[0], Y - p[1]], d2 = [X - n[0], Y - n[1]], r1 = Math.max(12, Math.hypot(...d1)) ** 3, r2 = Math.max(12, Math.hypot(...d2)) ** 3; return [d1[0] / r1 - d2[0] / r2, d1[1] / r1 - d2[1] / r2]; };
-  const muta = (e) => { const [X, Y] = pctPanza(P, e); bx = Math.max(42, Math.min(598, X)); by = Math.max(42, Math.min(378, Y)); }; c.style.touchAction = "none"; c.style.cursor = "grab";
-  c.addEventListener("pointerdown", (e) => { tr = true; try { c.setPointerCapture(e.pointerId); } catch (z) {} muta(e); }); c.addEventListener("pointermove", (e) => { if (tr) muta(e); }); ["pointerup", "pointercancel"].forEach((k) => c.addEventListener(k, () => { tr = false; }));
+  manevre(P, ctl, [{ dir: "o", fara: 1, R: 42, at: () => [bx, by], muta: (X, Y) => { bx = Math.max(42, Math.min(598, X)); by = Math.max(42, Math.min(378, Y)); } }, { dir: "o", at: () => { const a = +g("a").value * Math.PI / 180; return [CX + 116 * Math.cos(a), CY + 116 * Math.sin(a)]; }, muta: (X, Y) => { g("a").value = ((Math.atan2(Y - CY, X - CX) * 180 / Math.PI + 360) % 360); } }]);
   return bucla(c, (dt) => {
     const x = P.x, a = +g("a").value * Math.PI / 180; dt = Math.min(dt, .04); ctl.querySelector('[data-v="a"]').textContent = g("a").value; const im = foto("masa6"); if (im) x.drawImage(im, 0, 0, 640, 420); else { x.fillStyle = "#e3e5e5"; x.fillRect(0, 0, 640, 420); } x.fillStyle = "rgba(255,255,255,.45)"; x.fillRect(0, 0, 640, 420);
     if (g("p").checked) { x.lineCap = "round"; G.forEach(([X, Y, z, e]) => { const [fx0, fy0] = camp(X, Y, a), F = Math.hypot(fx0, fy0) * 1e4, I = Math.min(1, F / 1.1); if (z > .25 + .75 * Math.min(1, F / .9)) return; const t = Math.atan2(fy0, fx0) + e * .5 * (1 - I), l = 3.5 + 6 * I; x.strokeStyle = `rgba(52,46,42,${.45 + .5 * I})`; x.lineWidth = 1 + 1 * I; x.beginPath(); x.moveTo(X - l * Math.cos(t), Y - l * Math.sin(t)); x.lineTo(X + l * Math.cos(t), Y + l * Math.sin(t)); x.stroke(); }); }

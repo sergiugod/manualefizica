@@ -196,7 +196,7 @@ function incheiere(zona, st, rezHtml, extra) {
 const FOTO = {
   fond41: "img/t41-fond.webp",
   masa41: "img/t41-masa.webp", sferaS: "img/s-sfera-suport.webp", sferaM: "img/s-sfera-metal.webp", placaS: "img/s-placa-sticla.webp", tubS: "img/s-tub-stins.webp", tubA: "img/s-tub-aprins.webp",
-  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", rezistor: "img/s-rezistor.webp", multim: "img/s-multimetru.webp", comut: "img/s-comutator.webp", aparat: "img/s-aparat.webp", reostat: "img/t55-reostat-gol.webp", cursor: "img/s-cursor.webp", spirala61: "img/t61-spirala.webp", spiralaR: "img/s-spirala.webp", vas61: "img/t61-vas.webp", magnetC: "img/s-magnet-cub.webp", termist62: "img/s-termistor.webp", fotorez62: "img/s-fotorezistor.webp", dioda62: "img/s-dioda.webp", cuva63: "img/t63-cuva-sim.webp", elCu: "img/s-electrod-cu.webp", elOt: "img/s-electrod-ot.webp", tub64: "img/t64-tub-sim.webp", dioda65: "img/t65-dioda-sim.webp", oscil65: "img/t65-osciloscop.webp", fir66: "img/s-fir66.webp", tranzistor: "img/s-tranzistor.webp", pamantS: "img/s-pamant.webp",
+  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", rezistor: "img/s-rezistor.webp", multim: "img/s-multimetru.webp", comut: "img/s-comutator.webp", aparat: "img/s-aparat.webp", reostat: "img/t55-reostat-gol.webp", cursor: "img/s-cursor.webp", spirala61: "img/t61-spirala.webp", spiralaR: "img/s-spirala.webp", vas61: "img/t61-vas.webp", magnetC: "img/s-magnet-cub.webp", termist62: "img/s-termistor.webp", fotorez62: "img/s-fotorezistor.webp", dioda62: "img/s-dioda.webp", cuva63: "img/t63-cuva-sim.webp", elCu: "img/s-electrod-cu.webp", elOt: "img/s-electrod-ot.webp", tub64: "img/t64-tub-sim.webp", dioda65: "img/t65-dioda-sim.webp", oscil65: "img/t65-osciloscop.webp", fir66: "img/s-fir66.webp", tranzistor: "img/s-tranzistor.webp", lingurita: "img/s-lingurita.webp", pamantS: "img/s-pamant.webp",
   placaSus: "img/s-placa-sus.webp", placaJos: "img/s-placa-jos.webp"
 };
 const _foto = {};
@@ -2775,25 +2775,40 @@ S.tubCatodic = (el) => {
 
 /* ---------- 6.8 Galvanostegia: legile lui Faraday ---------- */
 S.galvanizare = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: acoperirea unui obiect cu un strat de metal");
-  indemn(box, "Alege metalul, intensitatea curentului și durata. Masa depusă este m = kIt, iar grosimea stratului se află din masă, densitate și aria suprafeței (50 cm²).");
-  const P = panza(box, 640, 220, "Un obiect, legat la catod, pe care se depune un strat de metal");
-  const r = afisaj(box, [["k", "k = M/(Fn)"], ["m", "Masa m = kIt"], ["h", "Grosimea stratului"]]);
-  const MET = [["cupru", 0.064, 2, 8900, "#c87533"], ["argint", 0.108, 1, 10500, "#d6dde8"], ["nichel", 0.0587, 2, 8900, "#b8c4b0"], ["crom", 0.052, 3, 7200, "#a5b4c8"], ["aur", 0.197, 3, 19300, "#f5c542"]];
-  const ctl = controale(box, `<label>Metalul <select data-k="m">${MET.map((m, i) => `<option value="${i}">${m[0]}</option>`).join("")}</select></label>${rng("i", "I, A", 0.5, 5, 0.5, 2)}${rng("t", "t, min", 5, 120, 5, 30)}`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`), Sa = 50e-4;
-  return bucla(P.c, () => {
-    const [, M, n, rho, col] = MET[+g("m").value], I = +g("i").value, t = +g("t").value * 60, k = M / (FARADAY * n), m = k * I * t, h = m / (rho * Sa), x = P.x;
-    ctl.querySelector('[data-v="i"]').textContent = fmt(I, 1); ctl.querySelector('[data-v="t"]').textContent = +g("t").value;
-    x.clearRect(0, 0, 640, 220);
-    cutieR(x, 120, 70, 400, 130, 10, "rgba(90,168,255,.18)", C.ink);
-    cutieR(x, 160, 50, 22, 130, 3, col, null); text(x, TR("anod din") + " " + TR(MET[+g("m").value][0]), 171, 214, C.muted, "center", "700 12px Inter, sans-serif");
-    // obiectul (o cheie) la catod
-    const st = Math.min(8, 1 + h * 1e5);
-    x.save(); x.fillStyle = "#6b7280"; x.strokeStyle = col; x.lineWidth = st; x.beginPath(); x.arc(420, 110, 26, 0, PI2); x.moveTo(420, 136); x.rect(414, 136, 12, 50); x.fill(); x.stroke(); x.restore();
-    fire(x, [[171, 50], [171, 24], [300, 24]], C.ink, 2); batC(x, 302, 24, C); fire(x, [[314, 24], [420, 24], [420, 84]], C.ink, 2);
-    text(x, TR("obiectul (catod)"), 420, 214, C.muted, "center", "700 12px Inter, sans-serif");
-    r.k.textContent = sci(k, 3) + " kg/C"; r.m.textContent = fmt(m * 1000, 3) + " g"; r.h.textContent = fmt(h * 1e6, 1) + " μm";
+  const box = cutie(el, "Simulare: acoperirea unui obiect cu un strat de metal");
+  indemn(box, "Apasă „Pornește” sau mută cursorul timpului: lingurița capătă culoarea metalului ales, iar stratul se îngroașă. Compară la aceeași sarcină masele de argint, cupru și aur.");
+  const P = panza(box, 640, 360, "O cuvă cu soluție: anodul este o placă din metalul ales, iar catodul, o linguriță de oțel pe care se depune metalul; alături, stratul mărit și un fir de păr");
+  const r = afisaj(box, [["q", "Sarcina q = It"], ["k", "k = M/(Fn)"], ["m", "Masa m = kIt"], ["h", "Grosimea stratului"]]);
+  const MET = [["argint", .108, 1, 10500, "#eef2f8", "Ag⁺", "rgba(190,215,240,.20)"], ["cupru", .064, 2, 8900, "#d9793c", "Cu²⁺", "rgba(40,130,225,.40)"], ["nichel", .0587, 2, 8900, "#c9c39a", "Ni²⁺", "rgba(40,190,120,.34)"], ["zinc", .0654, 2, 7130, "#a9bccb", "Zn²⁺", "rgba(200,220,240,.20)"], ["aur", .197, 1, 19300, "#ffc62e", "Au⁺", "rgba(235,215,130,.20)"]];
+  const ctl = controale(box, `<label>Metalul <select data-k="m">${MET.map((m, i) => `<option value="${i}">${m[0]}</option>`).join("")}</select></label>${rng("i", "I, A", 0.2, 2, 0.1, 1)}${rng("t", "t, min", 0, 120, 1, 20)}<button class="btn" data-k="p">Pornește</button>`);
+  const g = (k) => ctl.querySelector(`[data-k="${k}"]`), Sa = 50e-4, cache = {}; let merge = false, tt = 20, faza = 0;   // aria linguriței: 50 cm²
+  const IONI = []; for (let i = 0; i < 20; i++) IONI.push([150 + Math.random() * 140, 162 + Math.random() * 130, Math.random() * PI2]);
+  const stare = (v) => { merge = v; g("p").textContent = TR(v ? "Oprește" : "Pornește"); };
+  g("t").oninput = () => { tt = +g("t").value; stare(false); }; g("p").onclick = () => { if (!merge && tt >= 120) tt = 0; stare(!merge); };
+  const vopsit = (im, j) => { if (cache[j]) return cache[j]; const c = document.createElement("canvas"), y = c.getContext("2d"); c.width = im.width; c.height = im.height; y.drawImage(im, 0, 0); y.globalCompositeOperation = "multiply"; y.fillStyle = MET[j][4]; y.fillRect(0, 0, c.width, c.height); y.globalCompositeOperation = "soft-light"; y.fillStyle = "rgba(255,255,255,.75)"; y.fillRect(0, 0, c.width, c.height); y.globalCompositeOperation = "destination-in"; y.drawImage(im, 0, 0); return (cache[j] = c); };
+  return bucla(P.c, (dt) => {
+    const j = +g("m").value, [nume, M, n, rho, col, ion, apa] = MET[j], I = +g("i").value, x = P.x;
+    if (merge) { tt = Math.min(120, tt + dt * 8); g("t").value = Math.round(tt); if (tt >= 120) stare(false); }
+    const act = tt > 0, q = I * tt * 60, k = M / (FARADAY * n), m = k * q, h = m / (rho * Sa) * 1e6; faza += I * 26 * dt;
+    ctl.querySelector('[data-v="i"]').textContent = fmt(I, 1); ctl.querySelector('[data-v="t"]').textContent = Math.round(tt);
+    const bg = foto("cuva63"); if (bg) x.drawImage(bg, 0, 0, 640, 360); else { x.fillStyle = "#101a2e"; x.fillRect(0, 0, 640, 360); cutieR(x, 20, 100, 403, 242, 4, null, "#8fd0d0"); }
+    const et = (z, X, Y, c = "#fff", al = "center", f = 14) => textF(x, z, X, Y, c, al, `800 ${f}px Inter, sans-serif`), XA = 100, XC = 340, YL = 60, HL = 252, WL = HL * 152 / 657, D = [[XC, YL + 8], [XC, 30], [XA, 30], [XA, 72]];
+    fir52(x, D); if (act) curgere(x, D, faza, "#ffd166", 24, 3);
+    const lg = foto("lingurita"), ap = Math.min(1, h / 3);
+    const obiecte = (v) => { x.save(); x.globalAlpha = v; const a = foto(j === 1 ? "elCu" : "elOt"), W = 58, H = 207; if (a) { x.drawImage(a, XA - W / 2, 62, W, H); if (j !== 1) { x.globalAlpha = .62 * v; cutieR(x, XA - W / 2, 103, W, H - 42, 4, col); } } else cutieR(x, XA - W / 2, 88, W, H - 26, 4, col);
+      x.globalAlpha = v; const X = XC - WL / 2; if (lg) { x.drawImage(lg, X, YL, WL, HL); if (ap > 0) { x.globalAlpha = v * ap; const gr = Math.min(4, h / 60), c = vopsit(lg, j); x.save(); x.beginPath(); x.rect(X - 20, 142, WL + 40, 200); x.clip(); x.drawImage(c, X - gr, YL - gr * .2, WL + 2 * gr, HL + gr); x.restore(); } } else { x.fillStyle = "#9aa3b0"; x.beginPath(); x.ellipse(XC, 262, 28, 48, 0, 0, PI2); x.fill(); cutieR(x, XC - 6, YL, 12, 160, 5, "#9aa3b0"); } x.restore(); };
+    obiecte(1); x.fillStyle = "rgba(170,220,255,.30)"; x.beginPath(); x.moveTo(53, 120); x.lineTo(389, 120); x.lineTo(416, 142); x.lineTo(26, 142); x.fill(); x.fillStyle = apa; x.fillRect(26, 142, 390, 194);
+    x.save(); x.beginPath(); x.rect(0, 142, 440, 200); x.clip(); obiecte(.72); x.restore();
+    IONI.forEach((o) => { o[2] += dt * 4; o[0] += (act ? 24 + I * 34 : Math.cos(o[2] * 1.3) * 9) * dt; o[1] += Math.sin(o[2]) * .3; if (o[0] > 300) o[0] = 140; if (o[0] < 138) o[0] = 298; o[1] = Math.max(160, Math.min(290, o[1])); bila41(x, o[0], o[1], 8, 1); });
+    x.save(); x.translate(168, 30); x.rotate(-Math.PI / 2); baterie46(x, 0, 0, ""); x.restore(); cutieR(x, 224, 9, 96, 42, 7, "#2b303b", "#626a79"); lcd52(x, 230, 15, 84, 30, fx(act ? I : 0, 1) + " A");
+    et("anod (+)", XA, 326, "#ffb1a6"); et("catod (−)", XC, 332, "#a9d3ff"); et(ion + " →", 220, 326, "#ffc4bb");
+    // masa și stratul mărit
+    cutieR(x, 440, 12, 190, 336, 12, "rgba(6,16,44,.84)", "rgba(255,255,255,.3)"); et("masa depusă", 535, 34, "#d6e2f7", "center", 13); et(fmt(m * 1000, 2) + " g", 535, 60, "#ffd166", "center", 21);
+    et("stratul, mult mărit", 535, 92, "#d6e2f7", "center", 13); const YS = 104, HS = 130, XS = 486, LS = tt > 0 ? Math.max(1.5, h * .34) : 0; x.save(); x.beginPath(); x.rect(452, YS, 166, HS); x.clip(); x.fillStyle = "#16345e"; x.fillRect(452, YS, 166, HS); x.fillStyle = apa; x.fillRect(452, YS, 166, HS);
+    { const q1 = x.createLinearGradient(452, 0, XS, 0); q1.addColorStop(0, "#5d6672"); q1.addColorStop(1, "#9aa4b1"); x.fillStyle = q1; x.fillRect(452, YS, XS - 452, HS); if (LS) { const q2 = x.createLinearGradient(XS, YS, XS, YS + HS); q2.addColorStop(0, "#fff"); q2.addColorStop(.25, col); q2.addColorStop(1, col); x.fillStyle = q2; x.fillRect(XS, YS, LS, HS); } }
+    sfera(x, 602, YS + HS - 16, 11.9, "#b98a5e", "#3a2110"); x.restore(); cutieR(x, 452, YS, 166, HS, 4, null, "rgba(255,255,255,.55)"); et("oțel", 469, YS + 16, "#fff", "center", 11);
+    et("●", 459, 257, "#b98a5e", "center", 14); et("fir de păr, 70 μm", 470, 256, "#e8d3bd", "left", 12); et("strat:", 456, 288, "#d6e2f7", "left", 13); et(fmt(h, 1) + " μm", 616, 289, "#7ee0f5", "right", 19); et("timp:", 456, 324, "#d6e2f7", "left", 13); et(Math.round(tt) + " min", 616, 325, "#fff", "right", 19);
+    r.q.textContent = fmt(q, 0) + " C"; r.k.textContent = sci(k, 2) + " kg/C"; r.m.textContent = fmt(m * 1000, 2) + " g"; r.h.textContent = fmt(h, 1) + " μm"; r.k.style.cssText = "font-size:.78em;white-space:normal";
   });
 };
 

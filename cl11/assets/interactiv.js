@@ -1479,6 +1479,13 @@ F["foto-auditiv67"] = () => peste("fau67", "");
 F["foto-robot67"] = () => peste("frb67", "");
 F["foto-solara67"] = () => peste("fso67", "");
 F["foto-inventatori67"] = () => peste("fiv67", "");
+/* ===== Tema 6.8 ===== */
+F["foto-argintare68"] = () => peste("far68", `${DEF36}${et(610, 130, "−")}${et(838, 130, "+")}`);
+F["foto-bai68"] = () => peste("fbi68", `${DEF36}${et(262, 108, "+")}${et(1092, 108, "−")}${sgL(604, 112, 748, 112, "#ff9a4d", 7)}${etI(676, 88, "I")}${et(425, 640, "AgNO₃")}${et(920, 640, "CuSO₄")}${et(425, 728, LB("depus: 3,4 g Ag", "осело: 3,4 г Ag", "deposited: 3.4 g Ag"))}${et(920, 728, LB("depus: 1 g Cu", "осело: 1 г Cu", "deposited: 1 g Cu"))}`);
+F["foto-balanta68"] = () => peste("fbl68", `<text transform="matrix(.985 .16 -.5 .78 506 505)" text-anchor="end" style="font:700 43px 'Courier New',monospace;fill:#141c12">${LB("24,70 g", "24,70 г", "24.70 g")}</text>`);
+F["foto-aurite68"] = () => peste("fau68", "");
+F["foto-robinet68"] = () => peste("fro68", "");
+F["foto-memorie68"] = () => peste("fme68", "");
 /* ---------- Caseta „Unități de măsură în SI” ----------
    Se construiește singură din mărimile fiecărei teme (blocul „marimi”) și apare după ultima formulă.
    eq: cum se exprimă unitatea; tr: transformări utile; f: unitate fundamentală a SI; k: clasa de la care se arată eq. */

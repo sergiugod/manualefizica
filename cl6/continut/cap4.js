@@ -1731,7 +1731,7 @@ T["4-3"] = {
   {
    "t": "sig",
    "titlu": "acasă, lângă aragaz",
-   "h": "<p>Întoarce mânerele cratițelor spre perete. Nu lăsa cana cu ceai fierbinte la marginea mesei, mai ales dacă ai un frate mai mic. O apă poate părea liniștită și totuși să aibă 90 °C.</p>"
+   "h": "<p>Întoarce mânerele cratițelor spre perete. Nu lăsa cana cu ceai fierbinte la marginea mesei, mai ales dacă ai un frate mai mic. Apa poate părea liniștită și totuși să aibă 90 °C.</p>"
   },
   {
    "t": "acasa",

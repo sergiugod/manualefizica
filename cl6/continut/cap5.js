@@ -2437,4 +2437,1220 @@ T["5-4"] = {
   }
  ]
 };
+T["5-5"] = {
+ "intro": "Scânteia de la pulover și fulgerul de pe cer sunt același fenomen, doar mărimea este alta. Astăzi afli cum se electrizează norii, cum măsori distanța până la furtună și, mai ales, cum te protejezi.",
+ "invata": [
+  {
+   "t": "mister",
+   "id": "5-5",
+   "q": "În timpul furtunii vezi lumina, iar bubuitul îl auzi abia peste câteva secunde. De ce?",
+   "opt": [
+    "Tunetul se produce mai târziu decât fulgerul",
+    "Sunetul merge mult mai încet decât lumina",
+    "Norii opresc sunetul pentru un timp"
+   ],
+   "c": 1
+  },
+  {
+   "t": "fig",
+   "id": "foto-furtuna55",
+   "foto": "img/t55-furtuna.webp",
+   "alt": "Nori întunecați deasupra unui sat cu case joase și lanuri; un trăsnet ramificat lovește câmpul, iar altă lumină se vede în nor",
+   "cap": "Furtună deasupra unui sat (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 64.7,
+     "y": 19.8,
+     "t": "Fulgerul",
+     "d": "Descărcare electrică în interiorul norului sau între doi nori.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 62.6,
+     "y": 52.9,
+     "t": "Trăsnetul",
+     "d": "Descărcare electrică între nor și Pământ. Acesta este cel periculos.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 41.7,
+     "y": 37.0,
+     "t": "Norul de furtună",
+     "d": "Are câțiva kilometri înălțime. Sus este ger, chiar și vara.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 73.3,
+     "y": 78.0,
+     "t": "Casele",
+     "d": "O casă închisă este cel mai bun adăpost.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "h": "<b>Cum se electrizează un nor?</b> Curenții puternici de aer mișcă în sus și în jos cristale de gheață și boabe de grindină. Ele se ciocnesc, se freacă și se electrizează, la fel ca balonul de pulover. De obicei, partea de sus a norului devine pozitivă, iar cea de jos negativă."
+  },
+  {
+   "t": "def",
+   "titlu": "Fulgerul, trăsnetul și tunetul",
+   "h": "<p><b>Fulgerul</b> este descărcarea electrică dintre doi nori sau dintre părțile aceluiași nor.</p><p><b>Trăsnetul</b> este descărcarea electrică dintre un nor electrizat și Pământ.</p><p><b>Tunetul</b> este zgomotul care le însoțește: aerul încălzit brusc se dilată și pocnește.</p>"
+  },
+  {
+   "t": "ist",
+   "titlu": "Franklin și fulgerul",
+   "h": "La mijlocul secolului al XVIII-lea, savantul american Benjamin Franklin a bănuit că fulgerul este o scânteie uriașă. În 1752 a arătat, cu un zmeu înălțat spre nori, că ei sunt electrizați, apoi a inventat paratrăsnetul. A avut mare noroc: un alt fizician, Georg Richmann, a murit un an mai târziu într-un experiment asemănător. Nu repeta niciodată așa ceva!"
+  },
+  {
+   "t": "fig",
+   "id": "foto-masina55",
+   "foto": "img/t55-masina.webp",
+   "alt": "Un aparat cu două discuri de sticlă cu fâșii de metal, două borcane argintii, o manivelă și două bile de metal față în față",
+   "cap": "Mașina electrostatică (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 50.0,
+     "y": 17.2,
+     "t": "Locul scânteii",
+     "d": "Între cele două bile este aer. Aici sare scânteia.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 63.2,
+     "y": 31.7,
+     "t": "Discurile",
+     "d": "Se rotesc în sensuri opuse și separă sarcinile.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 35.7,
+     "y": 74.1,
+     "t": "Borcanele",
+     "d": "Adună sarcina, ca scânteia să fie mai puternică.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 55.2,
+     "y": 84.7,
+     "t": "Manivela",
+     "d": "O rotește numai profesorul.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "exp",
+   "titlu": "Un fulger mic, în laborator",
+   "h": "<p>Profesorul așază bilele la circa 1,5 cm și rotește manivela. Pe bile se adună sarcini de semne opuse, tot mai mari. Deodată aerul dintre ele nu mai rezistă: sare o <b>scânteie</b> și se aude o pocnitură.</p><p>Verificate cu pendulul electrostatic, bilele sunt acum neutre. A avut loc o <b>descărcare electrică prin scânteie</b>.</p>"
+  },
+  {
+   "t": "sim",
+   "nume": "scanteie6"
+  },
+  {
+   "t": "p",
+   "h": "<b>Cât de departe este furtuna?</b> Lumina ajunge la tine aproape pe loc. Sunetul parcurge numai circa <b>340 m într-o secundă</b>. Numără secundele dintre fulger și tunet și poți afla distanța."
+  },
+  {
+   "t": "def",
+   "titlu": "Distanța până la furtună",
+   "h": "<div class='formula'><span><i>l</i> = 340 · <i>t</i></span></div><p><i>t</i> este timpul dintre fulger și tunet, în secunde, iar <i>l</i> este distanța, în metri.</p><p>Pe scurt: la fiecare 3 secunde, furtuna este cu circa 1 km mai departe.</p>"
+  },
+  {
+   "t": "sim",
+   "nume": "tunet6"
+  },
+  {
+   "t": "fig",
+   "id": "foto-casa55",
+   "foto": "img/t55-casa.webp",
+   "alt": "O casă de cărămidă sub nori de furtună; pe acoperiș este o tijă înaltă de metal, legată de pământ printr-un cablu",
+   "cap": "O casă cu paratrăsnet (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 59.3,
+     "y": 17.2,
+     "t": "Tija",
+     "d": "Este din metal și mai înaltă decât tot ce este în jur. Trăsnetul o lovește pe ea, nu casa.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 48.2,
+     "y": 63.5,
+     "t": "Cablul",
+     "d": "Este gros și neîntrerupt. Pe el sarcinile coboară în pământ, fără să treacă prin casă.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 51.3,
+     "y": 94.6,
+     "t": "Legătura cu pământul",
+     "d": "Capătul cablului este îngropat adânc, în pământ umed.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 32.0,
+     "y": 46.3,
+     "t": "Antena și coșul",
+     "d": "Fără paratrăsnet, trăsnetul ar lovi de obicei ce este mai înalt pe acoperiș.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "Paratrăsnetul",
+   "h": "<p><b>Paratrăsnetul</b> este o tijă metalică montată pe clădire și legată printr-un cablu gros de pământ.</p><p>El oferă sarcinilor un drum ușor spre pământ, prin <b>conductor</b>, și ferește clădirea de incendiu.</p>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-copac55",
+   "foto": "img/t55-copac.webp",
+   "alt": "Un copac singuratic pe un câmp, cu trunchiul despicat și ars de trăsnet și cu crengi rupte pe iarbă",
+   "cap": "De ce nu te adăpostești sub un copac (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 49.5,
+     "y": 50.3,
+     "t": "Trunchiul despicat",
+     "d": "Seva s-a transformat brusc în vapori, iar vaporii au rupt lemnul din interior.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 37.2,
+     "y": 19.8,
+     "t": "Vârful",
+     "d": "Este cel mai înalt punct din câmp, de aceea a fost lovit.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 59.5,
+     "y": 87.3,
+     "t": "Pământul din jur",
+     "d": "Sarcinile se răspândesc prin rădăcini și prin iarba udă. Și aici ești în pericol!",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "stop",
+   "q": "Ești pe câmp, începe furtuna. În apropiere sunt un copac înalt și o mașină închisă. Unde te adăpostești?",
+   "opt": [
+    "sub copac, ca să nu mă ude ploaia",
+    "în mașină, cu geamurile închise",
+    "sub umbrelă, în mijlocul câmpului"
+   ],
+   "c": 1,
+   "ex": "Caroseria de metal duce sarcinile pe dinafară, spre pământ. Înăuntru nu atinge părțile metalice.",
+   "indiciu": "Trăsnetul lovește de obicei ce este mai înalt."
+  },
+  {
+   "t": "sig",
+   "titlu": "ce faci pe timp de furtună",
+   "h": "<ul><li><b>Intră într-o clădire</b> sau într-o mașină închisă. Stai departe de ferestre, de țevi și de aparatele legate la priză.</li><li><b>Nu te adăposti sub copaci</b> înalți și nu te sprijini de garduri de metal sau de stâlpi.</li><li><b>Ieși imediat din apă</b> și îndepărtează-te de mal.</li><li>Lasă jos umbrela, undița, bicicleta și orice obiect lung de metal.</li><li>Dacă ești pe câmp, fără adăpost, ghemuiește-te cu picioarele lipite și mâinile pe genunchi. <b>Nu te întinde pe jos</b>.</li><li>Dacă numeri mai puțin de 30 de secunde până la tunet, furtuna este periculos de aproape. Ieși afară abia la 30 de minute după ultimul tunet.</li></ul>"
+  },
+  {
+   "t": "sig",
+   "titlu": "dacă cineva a fost lovit de trăsnet",
+   "h": "<p>Omul lovit de trăsnet nu rămâne electrizat, deci poate fi atins. Sună imediat la 112, cheamă un adult și mergeți într-un loc ferit. Primele minute sunt cele mai importante.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "mai fierbinte decât Soarele",
+   "h": "<p>Aerul din canalul fulgerului se încălzește până la circa 30 000 °C, de cinci ori mai mult decât suprafața Soarelui! De aceea se dilată atât de brusc și se aude tunetul.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "fulgere din vulcani",
+   "h": "<p>Când un vulcan erupe, bucățelele de cenușă se freacă între ele și se electrizează. În coloana de fum apar fulgere, chiar dacă pe cer nu este niciun nor de ploaie.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "trăsnetul lovește și de două ori",
+   "h": "<p>Se spune că trăsnetul nu lovește de două ori în același loc. Nu este adevărat! Zgârie-norul Empire State din New York este lovit de circa 20 de ori pe an, iar paratrăsnetul îl apără de fiecare dată.</p>"
+  },
+  {
+   "t": "p",
+   "h": "<b>Din viața de zi cu zi: unde întâlnim descărcări electrice</b> <table class=\"tab\"><tr><th>Unde</th><th>Ce se întâmplă</th></tr><tr><td>la aprinzătorul de aragaz</td><td>o scânteie mică aprinde gazul</td></tr><tr><td>în motorul mașinii pe benzină</td><td>bujiile fac mii de scântei pe minut</td></tr><tr><td>la sudură</td><td>un arc electric topește metalul; nu privi spre el, îți arde ochii</td></tr><tr><td>la școală și la bloc</td><td>caută pe acoperiș tija paratrăsnetului și cablul care coboară pe zid</td></tr><tr><td>la avion</td><td>trăsnetul trece prin învelișul de metal, iar pasagerii sunt în siguranță</td></tr></table>"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Problemă rezolvată: cât de departe a lovit?",
+   "enunt": "Între fulger și tunet au trecut 5&nbsp;s. La ce distanță s-a produs descărcarea? Ești în pericol?",
+   "seDa": [
+    "<i>t</i> = 5&nbsp;s",
+    "340&nbsp;m în fiecare secundă"
+   ],
+   "si": [
+    "datele sunt în SI"
+   ],
+   "pasi": [
+    "<i>l</i> = 340 · 5 = 1700&nbsp;m",
+    "1700&nbsp;m = 1,7&nbsp;km. Sunt mai puțin de 30 de secunde, deci intri imediat la adăpost."
+   ],
+   "r": "1700&nbsp;m; da, ești în pericol"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Problemă rezolvată: vine sau pleacă furtuna?",
+   "enunt": "La ora 16:00 tunetul s-a auzit la 12&nbsp;s după fulger, iar la 16:10 la 6&nbsp;s. Cu câți metri s-a apropiat furtuna?",
+   "seDa": [
+    "<i>t</i><sub>1</sub> = 12&nbsp;s",
+    "<i>t</i><sub>2</sub> = 6&nbsp;s"
+   ],
+   "si": [
+    "datele sunt în SI"
+   ],
+   "pasi": [
+    "<i>l</i><sub>1</sub> = 340 · 12 = 4080&nbsp;m",
+    "<i>l</i><sub>2</sub> = 340 · 6 = 2040&nbsp;m",
+    "4080 − 2040 = 2040&nbsp;m"
+   ],
+   "r": "cu 2040&nbsp;m; furtuna vine spre tine"
+  },
+  {
+   "t": "acasa",
+   "titlu": "jurnalul furtunii",
+   "h": "<p class='nev'><b>Ai nevoie de:</b> un ceas cu secundar sau telefonul nelegat la încărcător, caiet. Lucrează numai în casă, departe de fereastră!</p><ol><li>Când vezi o lumină, pornește cronometrul.</li><li>Oprește-l la tunet și notează timpul.</li><li>Calculează distanța și repetă de 5 ori.</li></ol><p>Desenează un grafic. Furtuna vine sau pleacă? Dacă nu este furtună, numără în simulare.</p>"
+  },
+  {
+   "t": "dezl",
+   "id": "5-5",
+   "opt": [
+    "Tunetul se produce mai târziu decât fulgerul",
+    "Sunetul merge mult mai încet decât lumina",
+    "Norii opresc sunetul pentru un timp"
+   ],
+   "c": 1,
+   "h": "Fulgerul și tunetul se produc <b>în același timp</b>. Lumina străbate un kilometru aproape instantaneu, iar sunetul are nevoie de circa 3 secunde. De aceea întâi vezi și apoi auzi."
+  },
+  {
+   "t": "ret",
+   "titlu": "Reține",
+   "h": "<p><b>Fulgerul</b>: între nori sau în nor. <b>Trăsnetul</b>: între nor și Pământ.</p><p><b>Paratrăsnetul</b> conduce sarcinile în pământ.</p><p>Pe furtună: în casă sau în mașină, nu sub copac, nu în apă.</p>"
+  },
+  {
+   "t": "marimi",
+   "lista": [
+    "q",
+    "l",
+    "t"
+   ]
+  },
+  {
+   "t": "concepte",
+   "lista": [
+    "Fulgerul",
+    "Trăsnetul",
+    "Tunetul",
+    "Paratrăsnetul"
+   ]
+  },
+  {
+   "t": "insg",
+   "id": "5-5",
+   "nume": "Vânător de fulgere"
+  }
+ ],
+ "intrebari": [
+  {
+   "id": "q1",
+   "tip": "pot",
+   "text": "Potrivește fenomenul cu descrierea lui.",
+   "st": [
+    "fulgerul",
+    "trăsnetul",
+    "tunetul"
+   ],
+   "dr": [
+    "zgomotul aerului care se dilată brusc",
+    "descărcare între doi nori",
+    "descărcare între nor și Pământ"
+   ],
+   "c": [
+    1,
+    2,
+    0
+   ],
+   "ex": "Toate trei apar la o descărcare electrică."
+  },
+  {
+   "id": "q2",
+   "tip": "unic",
+   "text": "Cum se electrizează un nor de furtună?",
+   "opt": [
+    "de la căldura Soarelui",
+    "prin frecarea și ciocnirea cristalelor de gheață",
+    "de la antenele caselor"
+   ],
+   "c": 1,
+   "ex": "Este electrizare prin frecare, la scară uriașă."
+  },
+  {
+   "id": "q3",
+   "tip": "comp",
+   "text": "Clădirile se protejează de trăsnet cu ajutorul ___ .",
+   "ex": "Tija de metal este legată de pământ printr-un cablu gros.",
+   "c": [
+    "paratrăsnetului",
+    "paratrăsnet",
+    "paratrăsnetul"
+   ]
+  },
+  {
+   "id": "q4",
+   "tip": "af",
+   "text": "Tunetul se produce la câteva secunde după fulger.",
+   "c": false,
+   "ex": "Fals. Se produc în același timp, dar sunetul ajunge mai târziu."
+  },
+  {
+   "id": "q5",
+   "tip": "mult",
+   "text": "Ce este corect să faci pe timp de furtună?",
+   "opt": [
+    "ieși din apă",
+    "te adăpostești sub un copac înalt",
+    "stai în mașina închisă",
+    "te îndepărtezi de fereastră"
+   ],
+   "c": [
+    0,
+    2,
+    3
+   ],
+   "ex": "Copacul singuratic este cel mai înalt punct și atrage trăsnetul."
+  },
+  {
+   "id": "q6",
+   "tip": "unic",
+   "text": "De ce este paratrăsnetul făcut din metal?",
+   "opt": [
+    "ca să nu ruginească",
+    "metalul este conductor și duce sarcinile în pământ",
+    "ca să fie greu"
+   ],
+   "c": 1,
+   "ex": "O tijă de lemn n-ar putea conduce sarcinile și ar lua foc."
+  },
+  {
+   "id": "q7",
+   "tip": "unic",
+   "text": "Ce sunt bilele mașinii electrostatice după ce a sărit scânteia?",
+   "opt": [
+    "neutre",
+    "mai electrizate",
+    "magnetizate"
+   ],
+   "c": 0,
+   "ex": "Electronii au trecut prin aer de pe bila negativă pe cea pozitivă."
+  },
+  {
+   "id": "q8",
+   "tip": "af",
+   "text": "Fulgerele pot apărea și în fumul unui vulcan.",
+   "c": true,
+   "ex": "Adevărat. Bucățelele de cenușă se electrizează prin frecare."
+  },
+  {
+   "id": "q9",
+   "tip": "unic",
+   "text": "Cine a arătat primul că norii de furtună sunt electrizați și a inventat paratrăsnetul?",
+   "opt": [
+    "Isaac Newton",
+    "Benjamin Franklin",
+    "Ernest Rutherford"
+   ],
+   "c": 1,
+   "ex": "Experimentul cu zmeul a avut loc în 1752."
+  },
+  {
+   "id": "q10",
+   "tip": "unic",
+   "text": "Când poți ieși din nou afară după furtună?",
+   "opt": [
+    "imediat ce se oprește ploaia",
+    "la 30 de minute după ultimul tunet",
+    "la 1 minut după ultimul tunet"
+   ],
+   "c": 1,
+   "ex": "Trăsnetul poate lovi și la câțiva kilometri de ploaie."
+  }
+ ],
+ "probleme": [
+  {
+   "id": "p1",
+   "nivel": 1,
+   "text": "Auzi tunetul la 6&nbsp;s după fulger. La ce distanță s-a produs descărcarea?",
+   "cer": [
+    {
+     "l": "l",
+     "u": "m",
+     "v": 2040
+    }
+   ],
+   "indiciu": "Sunetul parcurge 340 m în fiecare secundă.",
+   "rez": {
+    "seDa": [
+     "<i>t</i> = 6&nbsp;s"
+    ],
+    "si": [
+     "datele sunt în SI"
+    ],
+    "pasi": [
+     "<i>l</i> = 340 · 6 = 2040&nbsp;m"
+    ],
+    "r": "2040&nbsp;m"
+   }
+  },
+  {
+   "id": "p2",
+   "nivel": 1,
+   "text": "Trăsnetul a lovit la 1700&nbsp;m de tine. După câte secunde auzi tunetul?",
+   "cer": [
+    {
+     "l": "t",
+     "u": "s",
+     "v": 5
+    }
+   ],
+   "indiciu": "Împarte distanța la 340.",
+   "rez": {
+    "seDa": [
+     "<i>l</i> = 1700&nbsp;m"
+    ],
+    "si": [
+     "datele sunt în SI"
+    ],
+    "pasi": [
+     "<i>t</i> = 1700 : 340 = 5&nbsp;s"
+    ],
+    "r": "5&nbsp;s"
+   }
+  },
+  {
+   "id": "p3",
+   "nivel": 2,
+   "text": "La primul fulger ai numărat 9&nbsp;s, iar la al doilea 4&nbsp;s. Cu câți metri s-a apropiat furtuna?",
+   "cer": [
+    {
+     "l": "Δl",
+     "u": "m",
+     "v": 1700
+    }
+   ],
+   "indiciu": "Află diferența de timp, apoi înmulțește.",
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>1</sub> = 9&nbsp;s",
+     "<i>t</i><sub>2</sub> = 4&nbsp;s"
+    ],
+    "si": [
+     "datele sunt în SI"
+    ],
+    "pasi": [
+     "9 − 4 = 5&nbsp;s",
+     "340 · 5 = 1700&nbsp;m"
+    ],
+    "r": "1700&nbsp;m"
+   }
+  },
+  {
+   "id": "p4",
+   "nivel": 2,
+   "text": "Furtuna este periculoasă dacă între fulger și tunet trec mai puțin de 30&nbsp;s. Câți kilometri înseamnă aceasta?",
+   "cer": [
+    {
+     "l": "l",
+     "u": "km",
+     "v": 10.2
+    }
+   ],
+   "indiciu": "Calculează în metri, apoi împarte la 1000.",
+   "rez": {
+    "seDa": [
+     "<i>t</i> = 30&nbsp;s"
+    ],
+    "si": [
+     "datele sunt în SI"
+    ],
+    "pasi": [
+     "340 · 30 = 10&nbsp;200&nbsp;m",
+     "10&nbsp;200 : 1000 = 10,2&nbsp;km"
+    ],
+    "r": "10,2&nbsp;km"
+   }
+  },
+  {
+   "id": "p5",
+   "nivel": 3,
+   "text": "Un trăsnet duce în pământ sarcina de −15&nbsp;C. Un coulomb înseamnă circa 6,24 miliarde de miliarde de electroni. Câte miliarde de miliarde de electroni au trecut?",
+   "cer": [
+    {
+     "l": "N",
+     "u": "miliarde de miliarde",
+     "v": 93.6
+    }
+   ],
+   "indiciu": "De câte ori se cuprinde 1 C în 15 C?",
+   "rez": {
+    "seDa": [
+     "<i>q</i> = −15&nbsp;C"
+    ],
+    "si": [
+     "datele sunt în SI"
+    ],
+    "pasi": [
+     "15 · 6,24 = 93,6"
+    ],
+    "r": "93,6 miliarde de miliarde de electroni"
+   }
+  }
+ ]
+};
+T["5-6"] = {
+ "intro": "Un magnet ține notița pe frigider, închide ușa dulapului și arată drumul prin pădure. Astăzi afli ce atrage magnetul, ce sunt polii lui și de ce busola arată mereu spre nord.",
+ "invata": [
+  {
+   "t": "mister",
+   "id": "5-6",
+   "q": "Tai un magnet-bară exact la mijloc, între partea roșie și cea albastră. Ce obții?",
+   "opt": [
+    "O bucată numai cu polul nord și una numai cu polul sud",
+    "Doi magneți întregi, fiecare cu doi poli",
+    "Două bucăți de fier fără magnetism"
+   ],
+   "c": 1
+  },
+  {
+   "t": "p",
+   "h": "<b>O piatră cu puteri.</b> Vechii greci au găsit lângă Magnesia o rocă neagră care atrăgea fierul. I-au spus <b>magnetită</b>, iar de la numele locului vin cuvintele „magnet” și „magnetism”. Navigatorii chinezi au legat o bucățică de un fir și au făcut prima busolă."
+  },
+  {
+   "t": "fig",
+   "id": "foto-forme56",
+   "foto": "img/t56-forme.webp",
+   "alt": "Pe o masă gri: un magnet-bară și unul potcoavă, roșu cu albastru, un magnet cilindric, un ac magnetic pe suport și o rocă neagră",
+   "cap": "Magneți de forme diferite (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 33.5,
+     "y": 39.7,
+     "t": "Magnetul-bară",
+     "d": "În manualul nostru albastrul arată polul nord (N), iar roșul polul sud (S). În alte țări culorile pot fi invers, așa că verifică literele.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 74.4,
+     "y": 38.4,
+     "t": "Magnetul-potcoavă",
+     "d": "Are polii aproape unul de altul, de aceea ține foarte bine.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 24.3,
+     "y": 70.8,
+     "t": "Magnetul cilindric",
+     "d": "Asemenea magneți sunt în difuzoare și în căști.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 55.1,
+     "y": 68.8,
+     "t": "Acul magnetic",
+     "d": "Un magnet mic și ușor, care se poate roti.",
+     "k": [
+      "p3"
+     ]
+    },
+    {
+     "x": 74.4,
+     "y": 72.8,
+     "t": "Magnetita",
+     "d": "Un magnet natural, găsit în pământ.",
+     "k": [
+      "p4"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "Magnetul",
+   "h": "<p><b>Magnetul</b> este un corp care atrage obiecte din fier, din oțel și din unele aliaje ale fierului.</p><ul><li>După natură: <b>naturali</b> (magnetita) și <b>artificiali</b> (făcuți în fabrică).</li><li>După formă: bară, potcoavă, cilindru, ac magnetic.</li><li>După cât țin: <b>permanenți</b> și <b>temporari</b>.</li></ul>"
+  },
+  {
+   "t": "sim",
+   "nume": "testmag6"
+  },
+  {
+   "t": "exp",
+   "titlu": "Cuiul care devine magnet",
+   "h": "<ol><li>Atinge o clamă cu un cui de fier. Nu se întâmplă nimic.</li><li>Lipește capătul cuiului de un magnet și apropie celălalt capăt de clamă. Acum cuiul o atrage!</li><li>Desprinde magnetul. Clama mai rămâne puțin, apoi cade.</li></ol>"
+  },
+  {
+   "t": "def",
+   "titlu": "Magnetizarea",
+   "h": "<p><b>Magnetizarea</b> este fenomenul prin care un corp care conține fier capătă proprietăți magnetice lângă un magnet.</p><p><b>Magnetul permanent</b> își păstrează proprietățile mult timp. <b>Magnetul temporar</b>, cum este cuiul, și le pierde când îndepărtezi magnetul.</p>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-clame56",
+   "foto": "img/t56-clame.webp",
+   "alt": "Un magnet-bară roșu cu albastru; de capete s-au prins multe clame și cuie, iar la mijloc aproape niciuna",
+   "cap": "Unde ține magnetul mai bine? (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 21.6,
+     "y": 48.9,
+     "t": "Polul sud",
+     "d": "La capete atracția este cea mai puternică.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 77.8,
+     "y": 48.9,
+     "t": "Polul nord",
+     "d": "Atrage la fel de multe clame ca polul sud.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 52.9,
+     "t": "Regiunea neutră",
+     "d": "La mijloc magnetul aproape că nu atrage.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 34.2,
+     "y": 75.4,
+     "t": "Lanțul de clame",
+     "d": "Fiecare clamă atinsă devine un magnet temporar și o ține pe următoarea.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "Polii magnetici",
+   "h": "<p>Capetele magnetului, unde atracția este cea mai puternică, se numesc <b>poli magnetici</b>: polul <b>nord (N)</b> și polul <b>sud (S)</b>.</p><p>Mijlocul magnetului, unde atracția este slabă, se numește <b>regiune neutră</b>.</p><p>Polii nu pot fi despărțiți: fiecare bucată a unui magnet are și N, și S.</p>"
+  },
+  {
+   "t": "def",
+   "titlu": "Cum interacționează polii",
+   "h": "<p>Polii de <b>același nume se resping</b>: N cu N, S cu S.</p><p>Polii de <b>nume diferit se atrag</b>: N cu S.</p><p>Seamănă cu sarcinile electrice, dar este altceva: un magnet nu atrage hârtiuțe, iar un pix frecat nu are poli magnetici.</p>"
+  },
+  {
+   "t": "sim",
+   "nume": "magneti6"
+  },
+  {
+   "t": "stop",
+   "q": "Două bare arată la fel. Un capăt al primei atrage orice capăt al celei de-a doua. Ce poți spune?",
+   "opt": [
+    "ambele sunt magneți",
+    "numai una este magnet",
+    "niciuna nu este magnet"
+   ],
+   "c": 1,
+   "ex": "Doi magneți s-ar respinge la una dintre încercări. Numai respingerea dovedește că ambele bare sunt magneți.",
+   "indiciu": "Ce ar face doi poli de același nume?"
+  },
+  {
+   "t": "fig",
+   "id": "foto-pilitura56",
+   "foto": "img/t56-pilitura.webp",
+   "alt": "Un magnet-bară sub o placă de sticlă; pilitura de fier s-a așezat în linii curbe care merg de la un capăt la celălalt",
+   "cap": "Pilitura de fier desenează câmpul magnetic (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 29.4,
+     "y": 50.0,
+     "t": "La pol",
+     "d": "Pilitura este cea mai deasă: aici câmpul este cel mai puternic.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 31.1,
+     "t": "Liniile curbe",
+     "d": "Fiecare firicel de fier devine un mic magnet și se așază de-a lungul câmpului.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 17.1,
+     "y": 82.0,
+     "t": "Mai departe",
+     "d": "Câmpul slăbește, iar pilitura rămâne împrăștiată.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "Câmpul magnetic",
+   "h": "<p>În jurul oricărui magnet există <b>câmp magnetic</b>. Prin el magnetul acționează la distanță, fără să atingă.</p><p>Câmpul este mai puternic lângă poli și slăbește odată cu distanța. El trece prin hârtie, sticlă, lemn și chiar prin mâna ta.</p>"
+  },
+  {
+   "t": "sim",
+   "nume": "camp6"
+  },
+  {
+   "t": "fig",
+   "id": "foto-busola56",
+   "foto": "img/t56-busola.webp",
+   "alt": "O mână ține o busolă rotundă de alamă pe o potecă din pădure; acul are o jumătate roșie și una albastră",
+   "cap": "Busola în drumeție (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+   "pts": [
+    {
+     "x": 56.9,
+     "y": 57.1,
+     "t": "Capătul albastru",
+     "d": "Este polul nord al acului și arată spre nord. La multe busole de drumeție nordul este însă capătul roșu: citește instrucțiunile!",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 43.9,
+     "y": 43.7,
+     "t": "Capătul roșu",
+     "d": "Arată spre sud.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 49.7,
+     "t": "Axul",
+     "d": "Acul se rotește ușor pe el. Ține busola orizontal.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 29.8,
+     "y": 79.4,
+     "t": "Fii atent",
+     "d": "Ține busola departe de telefon, de cuțit și de mașină: fierul și magneții din ele o păcălesc.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "Acul magnetic, busola și Pământul",
+   "h": "<p><b>Acul magnetic</b> este un magnet mic, care se rotește liber și arată direcția nord–sud. <b>Busola</b> este un ac magnetic așezat deasupra unui cadran cu direcțiile.</p><p><b>Pământul este un magnet uriaș</b>, înconjurat de câmpul magnetic terestru. Lângă Polul Nord geografic se află polul <b>sud</b> magnetic: el atrage polul nord al acului.</p><p>Polii magnetici nu coincid exact cu cei geografici.</p>"
+  },
+  {
+   "t": "sig",
+   "titlu": "magneți mici, pericol mare",
+   "h": "<p>Nu pune niciodată magneți în gură! Doi magneți înghițiți se atrag prin pereții intestinului și îl rănesc grav. Dacă cineva a înghițit magneți, spune imediat unui adult și sunați la 112. Magneții puternici îți pot strivi degetele. Ține-i departe de cardurile bancare și de oamenii cu stimulator cardiac.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "busola din capul păsărilor",
+   "h": "<p>Porumbeii, berzele și chiar broaștele țestoase simt câmpul magnetic al Pământului. Cu ajutorul lui găsesc drumul peste mii de kilometri, și noaptea, și pe cer înnorat.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "Pământul are un scut",
+   "h": "<p>Câmpul magnetic al Pământului ne apără de particulele încărcate care vin de la Soare. Unele ajung totuși în aer lângă poli și îl fac să strălucească verde și roșu: este aurora polară.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "trenul care nu atinge șinele",
+   "h": "<p>În China și Japonia există trenuri ținute în aer de magneți. Fără frecare cu șinele, unul dintre ele a depășit la probe 600 km/h.</p>"
+  },
+  {
+   "t": "p",
+   "h": "<b>Din viața de zi cu zi: unde se ascund magneții</b> <table class=\"tab\"><tr><th>Unde</th><th>La ce folosește magnetul</th></tr><tr><td>ușa frigiderului</td><td>garnitura cu magneți închide ușa etanș</td></tr><tr><td>căștile și difuzorul telefonului</td><td>magnetul pune în mișcare o membrană, care produce sunetul</td></tr><tr><td>șurubelnița cu vârf magnetizat</td><td>ține șurubul ca să nu cadă</td></tr><tr><td>centrul de reciclare</td><td>un magnet mare separă dozele de fier de cele de aluminiu</td></tr><tr><td>spital</td><td>aparatul RMN folosește un magnet foarte puternic; nu se intră cu nimic metalic</td></tr></table>"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Problemă rezolvată: tăiem magnetul",
+   "enunt": "Un magnet-bară se taie în 2 bucăți, apoi fiecare bucată iar în 2. Câți magneți obții și câți poli au împreună?",
+   "seDa": [
+    "2 tăieri, de fiecare dată în două"
+   ],
+   "si": [
+    "nu avem ce transforma"
+   ],
+   "pasi": [
+    "Numărul de magneți: 2 · 2 = 4.",
+    "Fiecare are un pol N și un pol S, deci 2 poli.",
+    "4 · 2 = 8 poli"
+   ],
+   "r": "4 magneți, 8 poli"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Problemă rezolvată: doi magneți sau niciunul?",
+   "enunt": "Un băiat ridică cu un magnet 50&nbsp;g de cuie. Pune alături doi astfel de magneți și nu mai poate ridica niciun cui. Este posibil?",
+   "seDa": [
+    "<i>m</i> = 50&nbsp;g",
+    "2 magneți identici"
+   ],
+   "si": [
+    "<i>m</i> = 0,05&nbsp;kg"
+   ],
+   "pasi": [
+    "Dacă îi pune cu același pol în jos, acțiunile se adună: 0,05 · 2 = 0,1&nbsp;kg.",
+    "Dacă îi lipește cu N lângă S, un magnet anulează acțiunea celuilalt."
+   ],
+   "r": "da, dacă polii sunt așezați invers"
+  },
+  {
+   "t": "acasa",
+   "titlu": "busola din farfurie",
+   "h": "<p class='nev'><b>Ai nevoie de:</b> un ac de cusut, un magnet, o bucățică de plută sau de burete, o farfurie cu apă. Lucrează cu un adult și păstrează acul cu grijă.</p><ol><li>Freacă acul cu un capăt al magnetului de 30 de ori, mereu în același sens.</li><li>Așază acul pe plută, în mijlocul farfuriei cu apă.</li><li>Așteaptă să se liniștească. Rotește farfuria.</li></ol><p>Acul revine mereu la aceeași direcție! Compară cu busola din telefon. Ce fel de magnet a devenit acul?</p>"
+  },
+  {
+   "t": "dezl",
+   "id": "5-6",
+   "opt": [
+    "O bucată numai cu polul nord și una numai cu polul sud",
+    "Doi magneți întregi, fiecare cu doi poli",
+    "Două bucăți de fier fără magnetism"
+   ],
+   "c": 1,
+   "h": "Obții <b>doi magneți întregi</b>! La tăietură apar poli noi. Un magnet este alcătuit din foarte multe părticele, fiecare un mic magnet cu N și S. Oricât ai tăia, polii nu pot fi despărțiți."
+  },
+  {
+   "t": "ret",
+   "titlu": "Reține",
+   "h": "<p>Magnetul atrage <b>fierul și oțelul</b>, nu orice metal.</p><p>Poli de același nume: <b>respingere</b>. Poli de nume diferit: <b>atracție</b>. Polii nu pot fi despărțiți.</p><p>În jurul magnetului există <b>câmp magnetic</b>. Pământul este și el un magnet, de aceea funcționează <b>busola</b>.</p>"
+  },
+  {
+   "t": "marimi",
+   "lista": [
+    "m",
+    "l"
+   ]
+  },
+  {
+   "t": "concepte",
+   "lista": [
+    "Magnetizarea",
+    "poli magnetici",
+    "regiune neutră",
+    "câmp magnetic",
+    "Busola"
+   ]
+  },
+  {
+   "t": "insg",
+   "id": "5-6",
+   "nume": "Căpitan cu busolă"
+  }
+ ],
+ "intrebari": [
+  {
+   "id": "q1",
+   "tip": "mult",
+   "text": "Ce atrage un magnet?",
+   "opt": [
+    "un cui de fier",
+    "o sârmă de cupru",
+    "un ac de oțel",
+    "folia de aluminiu"
+   ],
+   "c": [
+    0,
+    2
+   ],
+   "ex": "Cuprul și aluminiul sunt metale, dar magnetul nu le atrage."
+  },
+  {
+   "id": "q2",
+   "tip": "pot",
+   "text": "Potrivește perechea de poli cu ce se întâmplă.",
+   "st": [
+    "N și N",
+    "S și S",
+    "N și S"
+   ],
+   "dr": [
+    "se atrag",
+    "se resping, ambii nord",
+    "se resping, ambii sud"
+   ],
+   "c": [
+    1,
+    2,
+    0
+   ],
+   "ex": "Același nume: respingere. Nume diferit: atracție."
+  },
+  {
+   "id": "q3",
+   "tip": "comp",
+   "text": "Capetele magnetului, unde atracția este cea mai puternică, se numesc ___ magnetici.",
+   "ex": "Orice magnet are un pol nord și un pol sud.",
+   "c": [
+    "poli",
+    "polii"
+   ]
+  },
+  {
+   "id": "q4",
+   "tip": "af",
+   "text": "Dacă tai un magnet, poți obține o bucată numai cu polul nord.",
+   "c": false,
+   "ex": "Fals. Fiecare bucată are ambii poli."
+  },
+  {
+   "id": "q5",
+   "tip": "unic",
+   "text": "Unde atrage cel mai slab un magnet-bară?",
+   "opt": [
+    "la polul nord",
+    "la polul sud",
+    "la mijloc"
+   ],
+   "c": 2,
+   "ex": "Mijlocul este regiunea neutră."
+  },
+  {
+   "id": "q6",
+   "tip": "unic",
+   "text": "Ce devine un cui de fier cât timp este lipit de un magnet?",
+   "opt": [
+    "un magnet temporar",
+    "un magnet permanent",
+    "un corp electrizat"
+   ],
+   "c": 0,
+   "ex": "După ce îndepărtezi magnetul, cuiul își pierde proprietățile magnetice."
+  },
+  {
+   "id": "q7",
+   "tip": "unic",
+   "text": "De ce arată busola spre nord?",
+   "opt": [
+    "acul este mai greu la un capăt",
+    "Pământul este un magnet uriaș",
+    "vântul o rotește"
+   ],
+   "c": 1,
+   "ex": "Acul se orientează în câmpul magnetic al Pământului."
+  },
+  {
+   "id": "q8",
+   "tip": "af",
+   "text": "Câmpul magnetic trece prin hârtie și prin sticlă.",
+   "c": true,
+   "ex": "Adevărat. De aceea magnetul ține o foaie pe frigider."
+  },
+  {
+   "id": "q9",
+   "tip": "unic",
+   "text": "Cum afli sigur că o bară de fier este magnet, dacă ai deja un magnet?",
+   "opt": [
+    "se atrage cu magnetul",
+    "un capăt al ei este respins de magnet",
+    "este rece la atingere"
+   ],
+   "c": 1,
+   "ex": "Atras este și fierul obișnuit. Numai un magnet poate fi respins."
+  },
+  {
+   "id": "q10",
+   "tip": "unic",
+   "text": "Un copil a înghițit doi magneți mici. Ce faci?",
+   "opt": [
+    "aștepți până mâine",
+    "spui imediat unui adult și sunați la 112",
+    "îi dai să mănânce pâine"
+   ],
+   "c": 1,
+   "ex": "Magneții se atrag în corp și pot răni intestinul. Contează fiecare oră."
+  }
+ ],
+ "probleme": [
+  {
+   "id": "p1",
+   "nivel": 1,
+   "text": "Un magnet se rupe în 3 bucăți. Câți poli au împreună toate bucățile?",
+   "cer": [
+    {
+     "l": "N",
+     "u": "",
+     "v": 6
+    }
+   ],
+   "indiciu": "Fiecare bucată are doi poli.",
+   "rez": {
+    "seDa": [
+     "3 bucăți"
+    ],
+    "si": [
+     "nu avem ce transforma"
+    ],
+    "pasi": [
+     "3 · 2 = 6"
+    ],
+    "r": "6"
+   }
+  },
+  {
+   "id": "p2",
+   "nivel": 1,
+   "text": "Un magnet ridică cel mult 50&nbsp;g de cuie. Un cui are masa de 2&nbsp;g. Câte cuie ridică magnetul?",
+   "cer": [
+    {
+     "l": "N",
+     "u": "",
+     "v": 25
+    }
+   ],
+   "indiciu": "De câte ori se cuprinde 2 g în 50 g?",
+   "rez": {
+    "seDa": [
+     "<i>m</i> = 50&nbsp;g; un cui: 2&nbsp;g"
+    ],
+    "si": [
+     "0,05&nbsp;kg; 0,002&nbsp;kg"
+    ],
+    "pasi": [
+     "50 : 2 = 25"
+    ],
+    "r": "25"
+   }
+  },
+  {
+   "id": "p3",
+   "nivel": 2,
+   "text": "Un magnet lipit de clame ridică 24 de clame. La fiecare milimetru de carton pus între ele ridică de două ori mai puține. Câte clame ridică prin 3&nbsp;mm de carton?",
+   "cer": [
+    {
+     "l": "N",
+     "u": "",
+     "v": 3
+    }
+   ],
+   "indiciu": "Împarte la 2 de trei ori.",
+   "rez": {
+    "seDa": [
+     "24 de clame",
+     "3&nbsp;mm de carton"
+    ],
+    "si": [
+     "3&nbsp;mm = 0,003&nbsp;m"
+    ],
+    "pasi": [
+     "24 : 2 = 12",
+     "12 : 2 = 6",
+     "6 : 2 = 3"
+    ],
+    "r": "3"
+   }
+  },
+  {
+   "id": "p4",
+   "nivel": 2,
+   "text": "Un magnet ridică 40&nbsp;g de cuie. Trei astfel de magneți, așezați cu același pol în jos, își adună acțiunile. Ce masă ridică împreună? Răspunde în kilograme.",
+   "cer": [
+    {
+     "l": "m",
+     "u": "kg",
+     "v": 0.12
+    }
+   ],
+   "indiciu": "Transformă întâi gramele în kilograme.",
+   "rez": {
+    "seDa": [
+     "<i>m</i><sub>1</sub> = 40&nbsp;g; 3 magneți"
+    ],
+    "si": [
+     "<i>m</i><sub>1</sub> = 0,04&nbsp;kg"
+    ],
+    "pasi": [
+     "3 · 0,04 = 0,12&nbsp;kg"
+    ],
+    "r": "0,12&nbsp;kg"
+   }
+  },
+  {
+   "id": "p5",
+   "nivel": 3,
+   "text": "Patru magneți-bară stau în șir, cap la cap, și fiecare îl respinge pe vecinul lui. La primul magnet, capătul din stânga este N. Câți poli N sunt orientați spre dreapta?",
+   "cer": [
+    {
+     "l": "N",
+     "u": "",
+     "v": 2
+    }
+   ],
+   "indiciu": "Desenează șirul: la fiecare îmbinare stau față în față poli de același nume.",
+   "rez": {
+    "seDa": [
+     "4 magneți; primul: N la stânga"
+    ],
+    "si": [
+     "nu avem ce transforma"
+    ],
+    "pasi": [
+     "N–S | S–N | N–S | S–N",
+     "Polul N este în dreapta la al doilea și la al patrulea magnet."
+    ],
+    "r": "2"
+   }
+  }
+ ]
+};
 })();

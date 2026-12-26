@@ -77,7 +77,7 @@ const FOTO = {
   pahar6: "img/s-pahar6.webp", seringa6: "img/s-seringa6.webp", piston6: "img/s-piston6.webp",
   termo6: "img/s-termo6.webp", gheata6: "img/s-gheata6.webp", robinet6: "img/s-robinet6.webp", clasa6: "img/s-clasa6.webp", ceai6: "img/s-ceai6.webp", fierbe6: "img/s-fierbe6.webp", lapte6: "img/s-lapte6.webp", montaj6: "img/s-montaj6.webp", balon6: "img/s-balon6.webp", sticla6: "img/s-sticla6.webp",
   stativ6: "img/s-stativ6.webp", bila6: "img/s-bila6.webp", birou6: "img/s-birou6.webp", tubm6: "img/s-tubm6.webp",
-  masa6: "img/s-masa6.webp", electroscop6: "img/s-electroscop6.webp", electrometre6: "img/s-electrometre6.webp", pendul6: "img/s-pendul6.webp",
+  masa6: "img/s-masa6.webp", electroscop6: "img/s-electroscop6.webp", electrometre6: "img/s-electrometre6.webp", pendul6: "img/s-pendul6.webp", masina6: "img/s-masina6.webp", furtuna06: "img/s-furtuna06.webp", furtuna16: "img/s-furtuna16.webp", magnet6: "img/s-magnet6.webp",
   ccupru: "img/s-c-cupru6.webp", ccui: "img/s-c-cui6.webp", clingura: "img/s-c-lingura6.webp", cfolie: "img/s-c-folie6.webp", capa: "img/s-c-apa6.webp", cguma: "img/s-c-guma6.webp", csticla: "img/s-c-sticla6.webp", clemn: "img/s-c-lemn6.webp", crigla: "img/s-c-rigla6.webp", cportelan: "img/s-c-portelan6.webp"
 };
 const _foto = {};
@@ -481,16 +481,20 @@ const ELM6 = ["—", "hidrogen", "heliu", "litiu", "beriliu", "bor", "carbon", "
 /* ---------- 5.1 Tubul de plastic și hârtiuțele ---------- */
 S.freaca6 = (el) => {
   const box = cutie(el, "Simulare: freacă tubul și apropie-l");
-  indemn(box, "Alege de câte ori freci tubul cu lâna, apoi coboară-l spre hârtiuțe. Numără câte se prind. Încearcă și cu lâna umedă.");
+  indemn(box, "Apasă „Freacă tubul”, apoi prinde tubul cu mouse-ul sau cu degetul și trage-l în jos, spre hârtiuțe. Numără câte se prind. Încearcă și cu lâna umedă.");
   const P = panza(box, 640, 400, "Un tub de plastic care coboară spre niște hârtiuțe de pe masă; cu cât a fost frecat mai mult, cu atât prinde mai multe");
   const r = afisaj(box, [["q", "Sarcina tubului"], ["n", "Hârtiuțe prinse"], ["s", "Starea tubului"]]);
-  const ctl = controale(box, `${rng("f", "De câte ori freci", 0, 40, 5, 20)}<label>Lâna este <select data-k="l"><option value="0">uscată</option><option value="1">umedă</option></select></label>${rng("d", "Distanța până la masă, cm", 1, 15, 1, 12)}<button class="btn alt" data-k="z">Scutură tubul</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  const ctl = controale(box, `<button class="btn primary" data-k="r">Freacă tubul</button>${rng("f", "De câte ori freci", 0, 40, 1, 0)}<label>Lâna este <select data-k="l"><option value="0">uscată</option><option value="1">umedă</option></select></label>${rng("d", "Distanța până la masă, cm", 1, 15, .5, 12)}<button class="btn alt" data-k="z">Scutură tubul</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`);
   let sd = 7; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647, N = 36, H = Array.from({ length: N }, (_, i) => { const u = rn() * PI2, d = Math.sqrt(rn()); return { x0: 330 + 118 * d * Math.cos(u), y0: 330 + 34 * d * Math.sin(u), w: .25 + 1.5 * (i / N) + .1 * rn(), a: rn() * PI2, s: 6 + rn() * 4, p: 0, L: 14 + rn() * 96, k: rn() * 2 - 1, x: 0, y: 0 }; });
-  H.forEach((h) => { h.x = h.x0; h.y = h.y0; }); let D = 15, prob = 0;
+  H.forEach((h) => { h.x = h.x0; h.y = h.y0; }); let D = 12, prob = 0, fr = 0, ac = 0, tr = null; const c = P.c;
+  g("r").onclick = () => { if (fr <= 0) { if (+g("f").value >= 40) g("f").value = 0; fr = 10; ac = 0; g("d").value = 12; } }; g("f").addEventListener("input", () => { fr = 0; });
+  // tubul se poate trage direct în desen
+  c.style.touchAction = "none"; c.style.cursor = "grab"; c.addEventListener("pointerdown", (e) => { const [, Y] = pctPanza(P, e); tr = Y - (306 - D * 15); fr = 0; try { c.setPointerCapture(e.pointerId); } catch (z) {} c.style.cursor = "grabbing"; });
+  c.addEventListener("pointermove", (e) => { if (tr == null) return; const [, Y] = pctPanza(P, e); g("d").value = Math.max(1, Math.min(15, (306 - (Y - tr)) / 15)); }); ["pointerup", "pointercancel"].forEach((k) => c.addEventListener(k, () => { tr = null; c.style.cursor = "grab"; }));
   g("z").onclick = () => { H.forEach((h) => { h.p = 0; }); prob = .8; g("d").value = 15; };
   return bucla(P.c, (dt) => {
-    const x = P.x, f = +g("f").value, ud = g("l").value === "1", d = +g("d").value; dt = Math.min(dt, .05); D += (d - D) * (1 - Math.exp(-dt * 4)); prob = Math.max(0, prob - dt);
-    ctl.querySelector('[data-v="f"]').textContent = f; ctl.querySelector('[data-v="d"]').textContent = d; const q = (ud ? .1 : 1) * .06 * (1 - Math.exp(-f / 14));
+    dt = Math.min(dt, .05); if (fr > 0) { ac += dt * 3.4; while (ac >= 1 && fr > 0) { ac--; fr--; g("f").value = +g("f").value + 1; if (+g("f").value >= 40) fr = 0; } } const x = P.x, f = +g("f").value, ud = g("l").value === "1", d = +g("d").value; D += (d - D) * (1 - Math.exp(-dt * (tr == null ? 5 : 16))); prob = Math.max(0, prob - dt);
+    ctl.querySelector('[data-v="f"]').textContent = f; ctl.querySelector('[data-v="d"]').textContent = fmt(d, 1); const q = (ud ? .1 : 1) * .06 * (1 - Math.exp(-f / 14));
     const im = foto("birou6"); if (im) x.drawImage(im, 0, 0, 640, 400); else noapte6(x, 640, 400); x.fillStyle = "rgba(20,14,8,.12)"; x.fillRect(0, 0, 640, 400);
     const tx = 336, ty = 306 - D * 15, ux = -.80, uy = -.60, pe = (L) => [tx + ux * L, ty + uy * L], F0 = q / .06 * 38 / ((D + 1.2) * (D + 1.2));
     H.forEach((h) => { if (!h.p && !prob && F0 > h.w * 1.02) h.p = 1; else if (h.p && q / .06 * 6 < h.w) h.p = 0; const [bx, by] = pe(h.L), c = h.p ? [bx + h.k * 9 + 3, by + 9 + h.k * 3] : [h.x0, h.y0], v = 1 - Math.exp(-dt * (h.p ? 9 : 5)); h.x += (c[0] - h.x) * v; h.y += (c[1] - h.y) * v; });
@@ -499,8 +503,12 @@ S.freaca6 = (el) => {
     // tubul de plastic
     x.save(); x.translate(tx, ty); x.rotate(Math.atan2(uy, ux)); const G = x.createLinearGradient(0, -12, 0, 12); G.addColorStop(0, "rgba(255,255,255,.85)"); G.addColorStop(.25, "rgba(225,235,245,.38)"); G.addColorStop(.7, "rgba(190,205,222,.45)"); G.addColorStop(1, "rgba(110,125,145,.7)"); x.beginPath(); x.moveTo(0, -5); x.lineTo(16, -11); x.lineTo(420, -11); x.lineTo(420, 11); x.lineTo(16, 11); x.lineTo(0, 5); x.closePath(); x.fillStyle = G; x.fill(); x.strokeStyle = "rgba(70,84,104,.75)"; x.lineWidth = 1.4; x.stroke(); x.fillStyle = "rgba(255,255,255,.8)"; x.fillRect(20, -7, 380, 2.4); x.restore();
     const ns = Math.round(q / .06 * 9); for (let i = 0; i < ns; i++) { const [a, b] = pe(16 + i * 15); semnC(x, a, b, 0, 6.5); }
-    H.filter((h) => h.p).forEach(foaie); const n = H.filter((h) => h.p).length;
-    const t = f === 0 ? "Tubul este neutru: hârtiuțele stau pe loc." : ud ? "Lâna umedă nu lasă sarcina să se adune." : n === 0 ? "Tubul este electrizat. Coboară-l mai aproape!" : "Hârtiuțele sar pe tubul electrizat."; cutieR(x, 60, 8, 520, 32, 10, "rgba(8,20,48,.78)"); scris6(x, t, 320, 30, "#ffd166", "center", 16);
+    H.filter((h) => h.p).forEach(foaie);
+    if (fr > 0) { // lâna care alunecă pe tub
+      const [a, b] = pe(75 + 52 * Math.cos(ac * PI2)); x.save(); x.translate(a, b); x.rotate(Math.atan2(uy, ux) + Math.PI); x.fillStyle = "rgba(20,10,5,.3)"; x.beginPath(); x.ellipse(4, 9, 40, 31, 0, 0, PI2); x.fill(); const K = x.createLinearGradient(0, -34, 0, 34); K.addColorStop(0, ud ? "#8f3a3a" : "#d86a5c"); K.addColorStop(.5, ud ? "#6b2529" : "#b5423c"); K.addColorStop(1, ud ? "#431419" : "#75221f"); x.beginPath(); for (let i = 0; i <= 40; i++) { const u = i * PI2 / 40, R = 1 + .07 * Math.sin(u * 5) + .04 * Math.sin(u * 11 + 1); x[i ? "lineTo" : "moveTo"](40 * R * Math.cos(u), 31 * R * Math.sin(u)); } x.closePath(); x.fillStyle = K; x.fill(); x.clip(); x.lineWidth = 2; for (let i = -7; i < 8; i++) for (let j = -5; j < 6; j++) { x.strokeStyle = (i + j) % 2 ? "rgba(255,225,215,.22)" : "rgba(50,5,5,.22)"; x.beginPath(); x.moveTo(i * 6 - 3, j * 7 - 3); x.lineTo(i * 6, j * 7 + 2); x.lineTo(i * 6 + 3, j * 7 - 3); x.stroke(); } x.restore();
+    } else if (f > 0 && d > 9 && tr == null) { const h = 3 * Math.sin(performance.now() / 300); sageataF(x, tx + 34, ty + h, tx + 34, ty + 52 + h, "#7ef0b0", 6); }
+    const n = H.filter((h) => h.p).length;
+    const t = fr > 0 ? (ud ? "Freci cu lâna umedă…" : "Freci: electronii trec de pe lână pe tub…") : f === 0 ? "Tubul este neutru. Apasă „Freacă tubul”." : ud ? "Lâna umedă nu lasă sarcina să se adune." : n === 0 ? "Tubul este electrizat. Trage-l în jos, spre hârtiuțe!" : "Hârtiuțele sar pe tubul electrizat."; cutieR(x, 60, 8, 520, 32, 10, "rgba(8,20,48,.78)"); scris6(x, t, 320, 30, "#ffd166", "center", 16);
     r.q.textContent = (q < .0005 ? "0" : "−" + fx(q, 3)) + " μC"; r.n.textContent = "" + n; r.s.textContent = TR(f === 0 ? "neutru" : "electrizat negativ"); r.s.style.fontSize = ".85em";
   });
 };
@@ -667,6 +675,121 @@ S.electroscop6 = (el) => {
     if (mn > .2) { x.save(); x.translate(292, 46); x.rotate(.12); G.addColorStop; const H = x.createLinearGradient(0, -11, 0, 13); H.addColorStop(0, "#f3c7a6"); H.addColorStop(1, "#b97a55"); x.fillStyle = H; x.beginPath(); x.moveTo(-190, -26); x.lineTo(-86, -17); x.lineTo(-8, -9); x.quadraticCurveTo(4, 0, -8, 9); x.lineTo(-84, 13); x.lineTo(-190, 30); x.closePath(); x.fill(); x.fillStyle = "rgba(255,235,225,.8)"; x.beginPath(); x.ellipse(-7, -3, 7, 4, .1, 0, PI2); x.fill(); x.restore(); }
     const ap = Math.abs(inf) > .006, msg = mn > .2 ? "Sarcina trece prin corpul tău." : at > 0 ? "Contact: electroscopul primește sarcina baghetei." : Math.abs(Q) > .002 ? (ap ? "Electroscop electrizat, iar bagheta este aproape." : Q > 0 ? "A rămas electrizat pozitiv, chiar și fără baghetă." : "A rămas electrizat negativ, chiar și fără baghetă.") : ap ? "Influență: bila și foițele au semne opuse, totalul este 0." : "Electroscopul este neutru: foițele atârnă."; cutieR(x, 40, 362, 560, 32, 10, "rgba(8,20,48,.86)"); scris6(x, msg, 320, 384, "#ffd166", "center", 16);
     r.b.textContent = sc(Bq); r.f.textContent = sc(F); r.t.textContent = sc(Q);
+  });
+};
+/* ---------- 5.5 Mașina electrostatică: scânteia ---------- */
+S.scanteie6 = (el) => {
+  const box = cutie(el, "Simulare: scânteia dintre bile");
+  indemn(box, "Rotește manivela și urmărește bilele prin lupă. Apoi mărește distanța dintre ele: scânteile sar mai des sau mai rar?");
+  const P = panza(box, 640, 400, "O mașină electrostatică; o lupă arată cele două bile, pe care se adună sarcini până sare o scânteie");
+  const r = afisaj(box, [["q", "Încărcarea bilelor"], ["n", "Scântei"], ["t", "Timpul dintre scântei"]]);
+  const ctl = controale(box, `${rng("v", "Cât de repede rotești", 0, 10, 1, 5)}${rng("d", "Distanța dintre bile, cm", .5, 3, .5, 1.5)}`), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let q = 0, n = 0, fl = 0, t = 0, ult = 0, dt0 = null, rot = 0, F1 = [];
+  const fulg = (x1, y1, x2, y2, a) => { const p = [[x1, y1]], m = 9; for (let i = 1; i < m; i++) { const u = i / m; p.push([x1 + (x2 - x1) * u, y1 + (y2 - y1) * u + (Math.random() - .5) * a]); } p.push([x2, y2]); return p; };
+  const trage = (x, p, w, c) => { x.strokeStyle = c; x.lineWidth = w; x.lineJoin = "round"; x.beginPath(); p.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke(); };
+  return bucla(P.c, (dt) => {
+    const x = P.x, v = +g("v").value, d = +g("d").value; dt = Math.min(dt, .05); t += dt; rot += dt * v * .5; ctl.querySelector('[data-v="v"]').textContent = v; ctl.querySelector('[data-v="d"]').textContent = fmt(d, 1);
+    q = Math.max(0, q + dt * (v * .11 - .02)); const prag = d; if (q >= prag) { q = 0; n++; fl = 1; if (ult) dt0 = t - ult; ult = t; F1 = [fulg(0, 0, 1, 0, 1), fulg(0, 0, 1, 0, 1)]; } fl = Math.max(0, fl - dt * 3.2);
+    const im = foto("masina6"); if (im) x.drawImage(im, 0, 0, 640, 400); else noapte6(x, 640, 400); const k = 640 / 840, X = (a) => (a - 250) * k, Y = (a) => (a - 40) * k;
+    // discul care se rotește
+    if (v) { x.save(); x.translate(X(670), Y(306)); for (let i = 0; i < 12; i++) { const a = rot + i * PI2 / 12; x.strokeStyle = `rgba(220,235,255,${.05 + .012 * v})`; x.lineWidth = 7; x.beginPath(); x.arc(0, 0, 150, a, a + .22); x.stroke(); } x.restore(); sageataF(x, X(700), Y(700), X(790), Y(700), "#ffd166", 4); }
+    const nv = Math.min(5, Math.round(q / prag * 5)); for (let i = 0; i < nv; i++) { semnC(x, X(598) - 12 * (i % 3), Y(128) - 13 * Math.floor(i / 3), 0, 5); semnC(x, X(746) + 12 * (i % 3), Y(128) - 13 * Math.floor(i / 3), 1, 5); }
+    if (fl > .55) { const p = fulg(X(630), Y(163), X(714), Y(163), 10); trage(x, p, 7, "rgba(160,200,255,.5)"); trage(x, p, 2.6, "#fff"); }
+    // lupa
+    const cx = 530, cy = 250, R = 98; disc(x, cx, cy, R + 6, "rgba(4,10,26,.7)"); const G = x.createRadialGradient(cx - 20, cy - 30, 10, cx, cy, R); G.addColorStop(0, "#20386e"); G.addColorStop(1, "#0a1735"); disc(x, cx, cy, R, G); x.save(); x.beginPath(); x.arc(cx, cy, R, 0, PI2); x.clip();
+    const h = d * 17, r0 = 33, L = cx - h - r0, D = cx + h + r0; [[L, "#eef2f7", "#7b8797"], [D, "#eef2f7", "#7b8797"]].forEach(([a, c, e]) => sfera(x, a, cy, r0, c, e)); const m = Math.min(9, Math.round(q / prag * 9)); for (let i = 0; i < m; i++) { const a = (i - (m - 1) / 2) * .34; semnC(x, L + 24 * Math.cos(a), cy + 27 * Math.sin(a), 0, 5.5); semnC(x, D - 24 * Math.cos(a), cy + 27 * Math.sin(a), 1, 5.5); }
+    if (fl > .05 && F1.length) { x.globalAlpha = Math.min(1, fl * 1.5); F1.forEach((f, j) => { const p = f.map(([a, b]) => [L + r0 + a * 2 * h, cy + (j ? -4 : 0) + b * 22]); trage(x, p, 12, "rgba(150,195,255,.35)"); trage(x, p, 3.4, "#fff"); }); const H = x.createRadialGradient(cx, cy, 4, cx, cy, 90); H.addColorStop(0, `rgba(200,225,255,${.6 * fl})`); H.addColorStop(1, "rgba(200,225,255,0)"); x.fillStyle = H; x.fillRect(cx - R, cy - R, 2 * R, 2 * R); x.globalAlpha = 1; }
+    linie(x, L + r0, cy + 52, D - r0, cy + 52, "#ffd166", 2); [L + r0, D - r0].forEach((a) => linie(x, a, cy + 46, a, cy + 58, "#ffd166", 2)); scris6(x, fmt(d, 1) + " cm", cx, cy + 76, "#ffd166", "center", 16); x.restore(); x.strokeStyle = "#c9a24a"; x.lineWidth = 5; x.beginPath(); x.arc(cx, cy, R, 0, PI2); x.stroke(); if (fl > .4) scris6(x, "Poc!", 430, 130, "#fff", "center", 28);
+    const msg = !v ? "Manivela stă: sarcinile nu se adună." : fl > .2 ? "Scânteie! Bilele au redevenit neutre." : q / prag > .7 ? "Încă puțin și aerul nu mai rezistă…" : "Pe bile se adună sarcini de semne opuse."; cutieR(x, 60, 362, 520, 32, 10, "rgba(8,20,48,.86)"); scris6(x, msg, 320, 384, fl > .2 ? "#fff" : "#ffd166", "center", 16);
+    r.q.textContent = Math.round(100 * q / prag) + " %"; r.n.textContent = "" + n; r.t.textContent = dt0 ? fmt(dt0, 1) + " s" : "—";
+  });
+};
+
+/* ---------- 5.5 Cât de departe este furtuna: timpul dintre fulger și tunet ---------- */
+S.tunet6 = (el) => {
+  const box = cutie(el, "Simulare: numără secundele până la tunet");
+  indemn(box, "Apasă „Fulger” și numără. Când auzi tunetul, adică atunci când apare „BUM!”, apasă repede „Aud tunetul”. Apoi calculează distanța și compară.");
+  const P = panza(box, 640, 400, "Un sat sub nori de furtună; un trăsnet luminează câmpul, iar tunetul ajunge la privitor mai târziu");
+  const r = afisaj(box, [["t", "Timpul măsurat"], ["l", "Distanța calculată"], ["a", "Distanța adevărată"]]);
+  const ctl = controale(box, `<button class="btn warm" data-k="f">Fulger</button><button class="btn primary" data-k="a" disabled>Aud tunetul</button><label>Furtuna este <select data-k="z"><option value="1">aproape</option><option value="2">mai departe</option><option value="0" selected>surpriză</option></select></label>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  let st = 0, t = 0, D = 0, tm = null, fl = 0, bum = 0;      // st: 0 gata, 1 se numără, 2 măsurat
+  g("f").onclick = () => { const z = g("z").value; D = Math.round((z === "1" ? 400 + Math.random() * 900 : z === "2" ? 1800 + Math.random() * 1600 : 400 + Math.random() * 3000) / 10) * 10; st = 1; t = 0; tm = null; fl = 1; bum = 0; g("a").disabled = false; g("f").disabled = true; };
+  g("a").onclick = () => { if (st !== 1) return; tm = Math.round(t * 10) / 10; st = 2; g("a").disabled = true; g("f").disabled = false; };
+  return bucla(P.c, (dt) => {
+    const x = P.x; dt = Math.min(dt, .1); if (st) t += dt; fl = Math.max(0, fl - dt * 1.7); const T = D / 340; if (st && t >= T && t - dt < T) bum = 1; bum = Math.max(0, bum - dt * .55);
+    const n = foto("furtuna06"), d = foto("furtuna16"), tr = bum > .7 ? (Math.random() - .5) * 5 : 0; x.fillStyle = "#10131c"; x.fillRect(0, 0, 640, 400); if (n) x.drawImage(n, tr, tr / 2, 640, 400); const f = fl > .75 ? 1 : fl > .6 ? .25 : fl > .4 ? .9 : fl * 1.6; if (d && f > .02) { x.globalAlpha = Math.min(1, f); x.drawImage(d, 0, 0, 640, 400); x.globalAlpha = 1; x.fillStyle = `rgba(235,225,255,${.28 * f})`; x.fillRect(0, 0, 640, 400); }
+    // unda sonoră pornește de la locul trăsnetului
+    const ox = 388, oy = 330; if (st === 1 || (st === 2 && t < T)) { const u = Math.min(1, t / T); for (let i = 0; i < 4; i++) { const R = (u * 330) - i * 13; if (R > 4) { x.strokeStyle = `rgba(255,255,255,${(.5 - i * .1) * (1 - .4 * u)})`; x.lineWidth = 2.2; x.beginPath(); x.ellipse(ox, oy, R, R * .42, 0, 0, PI2); x.stroke(); } } }
+    if (bum > .05) { x.globalAlpha = Math.min(1, bum * 1.6); scris6(x, "BUM!", 320, 170, "#fff", "center", 40 + 34 * bum); x.globalAlpha = 1; }
+    // cronometrul
+    cutieR(x, 486, 14, 140, 58, 12, "rgba(8,16,40,.85)", "#c9a24a"); scris6(x, fx(st === 2 ? tm : t, 1) + " s", 556, 54, "#ffd166", "center", 30);
+    const e = tm == null ? null : Math.abs(tm - T), msg = st === 0 ? "Apasă „Fulger” și fii atent la secunde." : st === 1 ? (t < T ? "Lumina a ajuns. Sunetul este pe drum…" : "Acum! Apasă „Aud tunetul”.") : tm < T ? "Prea devreme: tunetul încă nu ajunsese." : e < .5 ? "Foarte bine! Ai măsurat aproape exact." : "Ai reacționat târziu. Mai încearcă."; cutieR(x, 60, 362, 520, 32, 10, "rgba(8,20,48,.88)"); scris6(x, msg, 320, 384, "#ffd166", "center", 16);
+    r.t.textContent = tm == null ? "…" : fx(tm, 1) + " s"; r.l.textContent = tm == null ? "340 · t" : fmt(Math.round(340 * tm), 0) + " m"; r.a.textContent = tm == null ? "?" : fmt(D, 0) + " m";
+  });
+};
+
+/* Magnetul din fotografie, pe fundal deschis; dir: 1 – N în dreapta */
+function magnet6(x, X, Y, w, dir, u = 0) {
+  const im = foto("magnet6"), k = w / 407; x.save(); x.translate(X, Y); x.rotate(u); if (im) { x.save(); x.scale(dir, 1); x.globalCompositeOperation = "multiply"; x.drawImage(im, -224 * k, -71 * k, 450 * k, 162 * k); x.restore(); } else { cutieR(x, -w / 2, -w * .12, w / 2, w * .24, 4, dir > 0 ? "#d8322f" : "#1d5fd0"); cutieR(x, 0, -w * .12, w / 2, w * .24, 4, dir > 0 ? "#1d5fd0" : "#d8322f"); }
+  scris6(x, dir > 0 ? "S" : "N", -w * .27, w * .05, "#fff", "center", w * .14); scris6(x, dir > 0 ? "N" : "S", w * .27, w * .05, "#fff", "center", w * .14); x.restore();
+}
+/* ---------- 5.6 Testul magnetic ---------- */
+S.testmag6 = (el) => {
+  const box = cutie(el, "Simulare: testul magnetic");
+  indemn(box, "Alege un corp și ghicește: îl atrage magnetul sau nu? Apoi apropie magnetul.");
+  const P = panza(box, 640, 360, "Un magnet-bară care se apropie de corpul ales; corpurile de fier sar pe magnet");
+  const r = afisaj(box, [["c", "Corpul"], ["s", "Magnetul"], ["n", "Ai testat"]]);
+  const O = [["cui", "cuiul de fier", 1], ["cupru", "sârma de cupru", 0], ["lingura", "lingura de oțel", 1], ["folie", "folia de aluminiu", 0], ["lemn", "bățul uscat", 0], ["guma", "guma de șters", 0], ["sticla", "bagheta de sticlă", 0], ["rigla", "rigla de plastic", 0]];
+  const ctl = controale(box, `<label>Corpul <select data-k="o">${O.map((o, i) => `<option value="${i}">${o[1]}</option>`).join("")}</select></label><button class="btn primary" data-k="p">Apropie magnetul</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let ap = false, m = 0, b = 0, vb = 0; const T = new Set();
+  const nou = (v) => { ap = v; g("p").textContent = TR(v ? "Îndepărtează magnetul" : "Apropie magnetul"); }; g("o").onchange = () => { nou(false); m = 0; b = 0; vb = 0; }; g("p").onclick = () => nou(!ap);
+  return bucla(P.c, (dt) => {
+    const x = P.x, o = O[+g("o").value]; dt = Math.min(dt, .04); m += ((ap ? 1 : 0) - m) * (1 - Math.exp(-dt * 1.9)); const im = foto("masa6"); if (im) x.drawImage(im, 0, 0, 640, 360); else { x.fillStyle = "#d3d6d6"; x.fillRect(0, 0, 640, 360); }
+    const B = foto("c" + o[0]), nw = B ? B.naturalWidth / 2 : 60, nh = B ? B.naturalHeight / 2 : 200, rot = nh > nw * 1.4, k = rot ? Math.min(.95, 200 / nh) : .95, lat = (rot ? nh : nw) * k, mx = 130 + 190 * m, vf = mx + 85, st0 = 470, stg = st0 - lat / 2 + 8, gap = stg - b - vf;
+    if (o[2]) { if (gap > 1) { vb += dt * 5200 / ((Math.max(8, gap) / 10 + 1.6) ** 2) * (gap < 95 ? 1 : 0); vb *= Math.exp(-dt * 2); b += vb * dt; } if (stg - b - vf <= 1) { b = stg - vf - 1; vb = 0; } } else { b = 0; if (gap < 1) b = stg - vf - 1; }
+    if (B) { x.save(); x.globalCompositeOperation = "multiply"; x.translate(st0 - b, 180); if (rot) x.rotate(-Math.PI / 2); x.drawImage(B, -nw * k / 2, -nh * k / 2, nw * k, nh * k); x.restore(); } magnet6(x, mx, 180, 170, 1); if (m > .9) T.add(o[0]);
+    const prins = o[2] && stg - b - vf < 3, msg = m < .25 && !prins ? "Ce crezi: îl atrage?" : prins ? "Atras! Corpul conține fier." : o[2] ? "Mai aproape…" : m > .8 ? (["cupru", "folie"].includes(o[0]) ? "Nu îl atrage, deși este metal!" : "Nu îl atrage.") : "Se apropie magnetul…"; cutieR(x, 60, 318, 520, 32, 10, "rgba(8,20,48,.88)"); scris6(x, msg, 320, 340, prins ? "#7ef0b0" : m > .8 ? "#ffb066" : "#fff", "center", 16);
+    r.c.textContent = TR(o[1]); r.s.textContent = TR(prins ? "îl atrage" : m > .8 ? "nu îl atrage" : "încă nu știm"); r.n.textContent = T.size + " / " + O.length; ["c", "s"].forEach((q) => { r[q].style.fontSize = ".85em"; });
+  });
+};
+
+/* ---------- 5.6 Doi magneți: atracție și respingere ---------- */
+S.magneti6 = (el) => {
+  const box = cutie(el, "Simulare: doi magneți față în față");
+  indemn(box, "Întoarce magneții, alege distanța și dă drumul celui din dreapta. Când se atrag și când se resping?");
+  const P = panza(box, 640, 300, "Doi magneți-bară pe o masă; cel din dreapta se poate mișca liber");
+  const r = afisaj(box, [["p", "Față în față"], ["i", "Interacțiunea"], ["f", "Cât de puternică"]]);
+  const ctl = controale(box, `<button class="btn alt" data-k="1">Întoarce-l pe cel din stânga</button><button class="btn alt" data-k="2">Întoarce-l pe cel din dreapta</button>${rng("d", "Distanța, cm", 1, 12, 1, 5)}<button class="btn primary" data-k="p">Dă-i drumul</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let A = 1, B = 1, d = 5, v = 0, lib = false, ra = 1, rb = 1;
+  const opr = () => { lib = false; v = 0; d = +g("d").value; g("p").textContent = TR("Dă-i drumul"); }; g("1").onclick = () => { A = -A; opr(); }; g("2").onclick = () => { B = -B; opr(); }; g("d").addEventListener("input", opr); g("p").onclick = () => { if (lib) opr(); else { lib = true; g("p").textContent = TR("Pune-l la loc"); } };
+  return bucla(P.c, (dt) => {
+    const x = P.x; dt = Math.min(dt, .03); ra += (A - ra) * (1 - Math.exp(-dt * 9)); rb += (B - rb) * (1 - Math.exp(-dt * 9)); ctl.querySelector('[data-v="d"]').textContent = g("d").value; const s = A * B, f = 1 / ((d + .8) ** 2) - 2 / ((d + 7.6) ** 2) + 1 / ((d + 14.4) ** 2);   // polii apropiați dau forța cea mai mare; s > 0: N lângă S
+    if (lib) { v += (-s * f * 260 - Math.sign(v) * .8) * dt; if (Math.abs(v) < .02 && f * 260 < .8) v = 0; v *= Math.exp(-dt * 1.1); d += v * dt; if (d < .05) { d = .05; v = 0; } if (d > 13.5) { d = 13.5; v = 0; } }
+    const im = foto("masa6"); if (im) x.drawImage(im, 0, 0, 640, 300); else { x.fillStyle = "#d3d6d6"; x.fillRect(0, 0, 640, 300); } const w = 170, xa = 100, xb = 100 + w + 6 + d * 19.5;
+    [[xa, ra], [xb, rb]].forEach(([X, q]) => { x.save(); x.translate(X, 142); x.rotate((1 - q) / 2 * Math.PI); x.translate(-X, -142); if (Math.abs(q) > .98) { x.restore(); magnet6(x, X, 142, w, q > 0 ? 1 : -1); } else { magnet6(x, X, 142, w, 1); x.restore(); } });
+    const l = 36 + 54 * Math.min(1, f * 1.6), y = 78; if (f > .004 && !(lib && d < .1)) { if (s > 0) { sageataF(x, xa + 20, y, xa + 20 + l, y, "#0b8a5f", 6); sageataF(x, xb - 20, y, xb - 20 - l, y, "#0b8a5f", 6); } else { sageataF(x, xa, y, Math.max(12, xa - l), y, "#e8590c", 6); sageataF(x, xb, y, Math.min(628, xb + l), y, "#e8590c", 6); } }
+    linie(x, xa + w / 2, 212, xb - w / 2, 212, "#1b2438", 2); [xa + w / 2, xb - w / 2].forEach((a) => linie(x, a, 206, a, 218, "#1b2438", 2)); scris6(x, fmt(d < .1 ? 0 : d, 1) + " cm", (xa + xb) / 2, 238, "#ffd166", "center", 16);
+    cutieR(x, 60, 258, 520, 32, 10, "rgba(8,20,48,.88)"); scris6(x, s > 0 ? (lib && d < .1 ? "S-au lipit: N și S se atrag." : "Poli de nume diferit: se atrag.") : "Poli de același nume: se resping.", 320, 280, s > 0 ? "#7ef0b0" : "#ffb066", "center", 17);
+    r.p.textContent = (A > 0 ? "N" : "S") + " – " + (B > 0 ? "S" : "N"); r.i.textContent = TR(s > 0 ? "atracție" : "respingere"); r.f.textContent = TR(f > .12 ? "foarte puternică" : f > .03 ? "puternică" : f > .01 ? "slabă" : "foarte slabă"); ["i", "f"].forEach((q) => { r[q].style.fontSize = ".85em"; });
+  });
+};
+
+/* ---------- 5.6 Câmpul magnetic: pilitura și busola ---------- */
+S.camp6 = (el) => {
+  const box = cutie(el, "Simulare: descoperă câmpul magnetic");
+  indemn(box, "Trage busola cu mouse-ul sau cu degetul în jurul magnetului. Acul ei se așază mereu de-a lungul liniilor desenate de pilitură.");
+  const P = panza(box, 640, 420, "Un magnet-bară înconjurat de pilitură de fier și o busolă care se poate muta"), c = P.c;
+  const r = afisaj(box, [["u", "Capătul albastru arată"], ["f", "Câmpul în acest loc"]]);
+  const ctl = controale(box, `${rng("a", "Rotește magnetul, °", 0, 360, 15, 0)}<label><input type="checkbox" data-k="p" checked> pilitura de fier</label>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let bx = 470, by = 110, u = 0, w = 0, tr = false, sd = 11; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647, G = Array.from({ length: 2300 }, () => [rn() * 640, rn() * 420, rn(), rn() - .5]);
+  const CX = 320, CY = 205, L = 78, camp = (X, Y, a) => { const p = [CX + L * Math.cos(a), CY + L * Math.sin(a)], n = [CX - L * Math.cos(a), CY - L * Math.sin(a)], d1 = [X - p[0], Y - p[1]], d2 = [X - n[0], Y - n[1]], r1 = Math.max(12, Math.hypot(...d1)) ** 3, r2 = Math.max(12, Math.hypot(...d2)) ** 3; return [d1[0] / r1 - d2[0] / r2, d1[1] / r1 - d2[1] / r2]; };
+  const muta = (e) => { const [X, Y] = pctPanza(P, e); bx = Math.max(42, Math.min(598, X)); by = Math.max(42, Math.min(378, Y)); }; c.style.touchAction = "none"; c.style.cursor = "grab";
+  c.addEventListener("pointerdown", (e) => { tr = true; try { c.setPointerCapture(e.pointerId); } catch (z) {} muta(e); }); c.addEventListener("pointermove", (e) => { if (tr) muta(e); }); ["pointerup", "pointercancel"].forEach((k) => c.addEventListener(k, () => { tr = false; }));
+  return bucla(c, (dt) => {
+    const x = P.x, a = +g("a").value * Math.PI / 180; dt = Math.min(dt, .04); ctl.querySelector('[data-v="a"]').textContent = g("a").value; const im = foto("masa6"); if (im) x.drawImage(im, 0, 0, 640, 420); else { x.fillStyle = "#e3e5e5"; x.fillRect(0, 0, 640, 420); } x.fillStyle = "rgba(255,255,255,.45)"; x.fillRect(0, 0, 640, 420);
+    if (g("p").checked) { x.lineCap = "round"; G.forEach(([X, Y, z, e]) => { const [fx0, fy0] = camp(X, Y, a), F = Math.hypot(fx0, fy0) * 1e4, I = Math.min(1, F / 1.1); if (z > .25 + .75 * Math.min(1, F / .9)) return; const t = Math.atan2(fy0, fx0) + e * .5 * (1 - I), l = 3.5 + 6 * I; x.strokeStyle = `rgba(52,46,42,${.45 + .5 * I})`; x.lineWidth = 1 + 1 * I; x.beginPath(); x.moveTo(X - l * Math.cos(t), Y - l * Math.sin(t)); x.lineTo(X + l * Math.cos(t), Y + l * Math.sin(t)); x.stroke(); }); }
+    magnet6(x, CX, CY, 180, 1, a);
+    const [Fx, Fy] = camp(bx, by, a), F = Math.hypot(Fx, Fy) * 1e4, tt = Math.atan2(Fy, Fx); let d = tt - u; d = Math.atan2(Math.sin(d), Math.cos(d)); w += (d * (30 + 60 * Math.min(1, F)) - w * 6.5) * dt; u += w * dt;
+    disc(x, bx + 3, by + 5, 39, "rgba(20,24,40,.3)"); const H = x.createLinearGradient(bx - 38, by - 38, bx + 38, by + 38); H.addColorStop(0, "#f2d28a"); H.addColorStop(.5, "#a97c2e"); H.addColorStop(1, "#6d4c16"); disc(x, bx, by, 38, H); disc(x, bx, by, 31, "#fbfcfd"); for (let i = 0; i < 12; i++) { const q = i * PI2 / 12; linie(x, bx + 26 * Math.cos(q), by + 26 * Math.sin(q), bx + 30 * Math.cos(q), by + 30 * Math.sin(q), "#8893a5", i % 3 ? 1 : 2); }
+    x.save(); x.translate(bx, by); x.rotate(u); [["#1d5fd0", 1], ["#d8322f", -1]].forEach(([q, s]) => { x.fillStyle = q; x.beginPath(); x.moveTo(s * 27, 0); x.lineTo(0, 6.5); x.lineTo(0, -6.5); x.closePath(); x.fill(); }); disc(x, 0, 0, 3.4, "#a97c2e"); x.restore();
+    const nv = Math.hypot(bx - CX - L * Math.cos(a), by - CY - L * Math.sin(a)), sv = Math.hypot(bx - CX + L * Math.cos(a), by - CY + L * Math.sin(a)), msg = Math.min(nv, sv) < 82 ? (sv < nv ? "Lângă polul S: capătul albastru (N) este atras." : "Lângă polul N: capătul albastru (N) este respins.") : "Trage busola mai aproape de un pol."; cutieR(x, 50, 384, 540, 30, 10, "rgba(8,20,48,.88)"); scris6(x, msg, 320, 405, "#ffd166", "center", 16);
+    r.u.textContent = TR(sv < nv ? "spre polul S" : "dinspre polul N"); r.f.textContent = TR(F > 1.6 ? "foarte puternic" : F > .5 ? "puternic" : F > .18 ? "slab" : "foarte slab"); ["u", "f"].forEach((q) => { r[q].style.fontSize = ".85em"; });
   });
 };
 

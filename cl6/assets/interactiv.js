@@ -18,6 +18,7 @@ const Q = IX.Q = {
   V:    { s: it("V"), n: "volumul", un: "metru cub", u: "m³", d: "cât spațiu ocupă un corp" },
   t:    { s: it("t"), n: "timpul", un: "secundă", u: "s", d: "cât durează un fenomen" },
   T:    { s: it("T"), n: "temperatura absolută", un: "kelvin", u: "K", d: "arată cât de încălzit este corpul; unitatea din SI este kelvinul" },
+  m:    { s: it("m"), n: "masa", un: "kilogram", u: "kg", d: "câtă substanță conține un corp; se măsoară cu balanța" },
   q:    { s: it("q"), n: "sarcina electrică", un: "coulomb", u: "C", d: "arată cât de puternic este electrizat un corp; poate fi pozitivă sau negativă" },
   e:    { s: it("e"), n: "sarcina electrică elementară", un: "coulomb", u: "C", d: "mărimea sarcinii electronului: 0,000 000 000 000 000 000 16 C" },
   tC:   { s: it("t"), n: "temperatura", un: "grad Celsius", u: "°C", d: "arată cât de încălzit este corpul; se măsoară cu termometrul" }
@@ -367,6 +368,16 @@ F["foto-borcan53"] = () => peste("fb53", "");
 F["foto-manuscris54"] = () => peste("fm54", `${semn6(560, 240, "-", 18)}${semn6(840, 440, "-", 18)}${semn6(905, 480, "-", 18)}${semn6(985, 445, "-", 18)}`);
 F["foto-pendul54"] = () => peste("fd54", "");
 F["foto-jet54"] = () => peste("fj54", `${semn6(640, 300, "-", 20)}${semn6(652, 430, "-", 20)}${semn6(662, 560, "-", 20)}${semn6(520, 430, "+", 17)}${semn6(560, 520, "+", 17)}`);
+/* ===== Temele 5.5 și 5.6 (clasa a VI-a) ===== */
+const pol6 = (x, y, t, m = 46, a = 0) => `<text x="${x}" y="${y}" text-anchor="middle"${a ? ` transform="rotate(${a} ${x} ${y - m * .35})"` : ""} fill="#fff" stroke="rgba(10,20,50,.55)" stroke-width="5" paint-order="stroke" style="font:900 ${m}px Inter,system-ui,sans-serif">${t}</text>`;
+F["foto-furtuna55"] = () => peste("fu55", `${[[470, 70], [600, 60], [730, 90]].map(([x, y]) => semn6(x, y, "+", 20)).join("")}${[[470, 215], [650, 215], [760, 290]].map(([x, y]) => semn6(x, y, "-", 20)).join("")}${[[745, 478], [935, 478]].map(([x, y]) => semn6(x, y, "+", 17)).join("")}`);
+F["foto-masina55"] = () => peste("fm55", `<path d="M632 163 L645 156 L652 168 L666 158 L676 170 L688 157 L698 166 L713 162" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" opacity=".35"/><path d="M632 163 L645 156 L652 168 L666 158 L676 170 L688 157 L698 166 L713 162" fill="none" stroke="#d9ecff" stroke-width="4" stroke-linejoin="round"/>${semn6(605, 108, "-", 18)}${semn6(738, 108, "+", 18)}`);
+F["foto-casa55"] = () => { const b = "M700 -5 L742 28 L716 40 L768 22 L752 52 L797 38"; return peste("fc55", `<path d="${b}" fill="none" stroke="#bcd7ff" stroke-width="16" opacity=".35" stroke-linejoin="round"/><path d="${b}" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M797 50 L799 222 L635 366 L648 380 L648 700" fill="none" stroke="#ffd166" stroke-width="6" stroke-dasharray="16 11" marker-end="url(#fc55)"/>${semn6(838, 200, "-", 17)}${semn6(612, 430, "-", 17)}${semn6(612, 560, "-", 17)}`); };
+F["foto-copac55"] = () => peste("fk55", "");
+F["foto-forme56"] = () => peste("ff56", `${pol6(330, 250, "S", 54)}${pol6(575, 250, "N", 54)}${pol6(842, 250, "S", 44)}${pol6(950, 352, "N", 44)}${et(505, 398, "S")}${et(842, 592, "N")}`);
+F["foto-clame56"] = () => peste("fl56", `${pol6(545, 395, "S", 56)}${pol6(790, 395, "N", 56)}`);
+F["foto-pilitura56"] = () => peste("fp56", `${pol6(560, 398, "S", 54)}${pol6(790, 398, "N", 54)}`);
+F["foto-busola56"] = () => peste("fb56", `<text x="800" y="470" class="et" text-anchor="middle">N</text><text x="550" y="300" class="et" text-anchor="middle">S</text>`);
 
 /* Întrebarea-mister: elevul alege o ipoteză; la sfârșitul temei, blocul „dezl” o compară cu explicația. */
 const MIS = (id) => (window.FIZ8 ? window.FIZ8.lab("mister-" + id) : {});

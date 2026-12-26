@@ -2435,4 +2435,1218 @@ T["5-4"] = {
   }
  ]
 };
+T["5-5"] = {
+ "intro": "The spark from your jumper and the lightning in the sky are the same phenomenon, only of different sizes. Today you find out how clouds become charged, how to measure the distance to a storm and, above all, how to protect yourself.",
+ "invata": [
+  {
+   "t": "mister",
+   "id": "5-5",
+   "q": "During a storm you see the flash but hear the rumble only a few seconds later. Why?",
+   "opt": [
+    "Thunder is produced later than lightning",
+    "Sound travels much more slowly than light",
+    "The clouds hold the sound back for a while"
+   ],
+   "c": 1
+  },
+  {
+   "t": "fig",
+   "id": "foto-furtuna55",
+   "foto": "img/t55-furtuna.webp",
+   "alt": "Dark clouds over a village with low houses and fields; a branched lightning bolt strikes the field and another flash is seen inside the cloud",
+   "cap": "A storm over a village (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 64.7,
+     "y": 19.8,
+     "t": "Lightning in the cloud",
+     "d": "An electric discharge inside a cloud or between two clouds.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 62.6,
+     "y": 52.9,
+     "t": "A lightning strike",
+     "d": "An electric discharge between a cloud and the Earth. This is the dangerous one.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 41.7,
+     "y": 37.0,
+     "t": "The storm cloud",
+     "d": "It is several kilometres high. At the top it is freezing even in summer.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 73.3,
+     "y": 78.0,
+     "t": "The houses",
+     "d": "A closed house is the best shelter.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "h": "<b>How does a cloud become charged?</b> Strong air currents carry ice crystals and hailstones up and down. They collide, rub and become charged, just like a balloon on a jumper. Usually the top of the cloud becomes positive and the bottom negative."
+  },
+  {
+   "t": "def",
+   "titlu": "Lightning, lightning strike and thunder",
+   "h": "<p><b>Lightning</b> is an electric discharge between two clouds or between parts of the same cloud.</p><p>A <b>lightning strike</b> is an electric discharge between a charged cloud and the Earth.</p><p><b>Thunder</b> is the noise that goes with them: air heated suddenly expands with a bang.</p>"
+  },
+  {
+   "t": "ist",
+   "titlu": "Franklin and lightning",
+   "h": "In the middle of the 18th century the American scholar Benjamin Franklin suspected that lightning was a giant spark. In 1752, with a kite flown towards the clouds, he showed that they are charged, and then he invented the lightning rod. He was very lucky: another physicist, Georg Richmann, died a year later in a similar experiment. Never repeat anything like this!"
+  },
+  {
+   "t": "fig",
+   "id": "foto-masina55",
+   "foto": "img/t55-masina.webp",
+   "alt": "A device with two glass discs with metal strips, two silvery jars, a crank and two metal balls facing each other",
+   "cap": "The electrostatic machine (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 50.0,
+     "y": 17.2,
+     "t": "Where the spark jumps",
+     "d": "There is air between the two balls. The spark jumps here.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 63.2,
+     "y": 31.7,
+     "t": "The discs",
+     "d": "They turn in opposite directions and separate the charges.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 35.7,
+     "y": 74.1,
+     "t": "The jars",
+     "d": "They store charge so that the spark is stronger.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 55.2,
+     "y": 84.7,
+     "t": "The crank",
+     "d": "Only the teacher turns it.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "exp",
+   "titlu": "A small lightning in the laboratory",
+   "h": "<p>The teacher sets the balls about 1.5 cm apart and turns the crank. Charges of opposite signs gather on the balls, larger and larger. Suddenly the air between them gives way: a <b>spark</b> jumps and a crack is heard.</p><p>Checked with the electrostatic pendulum, the balls are now neutral. A <b>spark discharge</b> has taken place.</p>"
+  },
+  {
+   "t": "sim",
+   "nume": "scanteie6"
+  },
+  {
+   "t": "p",
+   "h": "<b>How far away is the storm?</b> Light reaches you almost at once. Sound covers only about <b>340 m in one second</b>. Count the seconds between the flash and the thunder and you can find the distance."
+  },
+  {
+   "t": "def",
+   "titlu": "The distance to the storm",
+   "h": "<div class='formula'><span><i>l</i> = 340 · <i>t</i></span></div><p><i>t</i> is the time between the flash and the thunder, in seconds, and <i>l</i> is the distance, in metres.</p><p>In short: every 3 seconds mean about 1 km more.</p>"
+  },
+  {
+   "t": "sim",
+   "nume": "tunet6"
+  },
+  {
+   "t": "fig",
+   "id": "foto-casa55",
+   "foto": "img/t55-casa.webp",
+   "alt": "A brick house under storm clouds; on the roof there is a tall metal rod connected to the ground by a cable",
+   "cap": "A house with a lightning rod (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 59.3,
+     "y": 17.2,
+     "t": "The rod",
+     "d": "It is made of metal and is taller than everything around. Lightning strikes it, not the house.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 48.2,
+     "y": 63.5,
+     "t": "The cable",
+     "d": "It is thick and unbroken. The charges go down it into the ground without passing through the house.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 51.3,
+     "y": 94.6,
+     "t": "The connection to the ground",
+     "d": "The end of the cable is buried deep in damp soil.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 32.0,
+     "y": 46.3,
+     "t": "The aerial and the chimney",
+     "d": "Without a lightning rod, lightning would usually strike the highest thing on the roof.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "The lightning rod",
+   "h": "<p>A <b>lightning rod</b> is a metal rod fixed on a building and connected to the ground by a thick cable.</p><p>It offers the charges an easy path to the ground through a <b>conductor</b> and protects the building from fire.</p>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-copac55",
+   "foto": "img/t55-copac.webp",
+   "alt": "A lonely tree in a field, its trunk split and burnt by lightning, with broken branches on the grass",
+   "cap": "Why you should not shelter under a tree (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 49.5,
+     "y": 50.3,
+     "t": "The split trunk",
+     "d": "The sap suddenly turned into vapour, and the vapour burst the wood from inside.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 37.2,
+     "y": 19.8,
+     "t": "The top",
+     "d": "It is the highest point in the field, which is why it was struck.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 59.5,
+     "y": 87.3,
+     "t": "The ground around",
+     "d": "The charges spread through the roots and the wet grass. You are in danger here too!",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "stop",
+   "q": "You are in a field and a storm begins. Nearby there are a tall tree and a closed car. Where do you take shelter?",
+   "opt": [
+    "under the tree, so that the rain does not wet me",
+    "in the car, with the windows closed",
+    "under an umbrella in the middle of the field"
+   ],
+   "c": 1,
+   "ex": "The metal body carries the charges along the outside to the ground. Inside, do not touch the metal parts.",
+   "indiciu": "Lightning usually strikes the highest thing."
+  },
+  {
+   "t": "sig",
+   "titlu": "what to do in a storm",
+   "h": "<ul><li><b>Go into a building</b> or a closed car. Stay away from windows, pipes and appliances plugged into a socket.</li><li><b>Do not shelter under tall trees</b> and do not lean on metal fences or poles.</li><li><b>Get out of the water at once</b> and move away from the shore.</li><li>Put down umbrellas, fishing rods, bicycles and any long metal object.</li><li>If you are in a field with no shelter, crouch with your feet together and your hands on your knees. <b>Do not lie down</b>.</li><li>If you count fewer than 30 seconds until the thunder, the storm is dangerously close. Go outside only 30 minutes after the last thunder.</li></ul>"
+  },
+  {
+   "t": "sig",
+   "titlu": "if someone has been struck by lightning",
+   "h": "<p>A person struck by lightning does not stay charged, so they can be touched. Phone 112 at once, call an adult and move to a sheltered place. The first minutes matter most.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "hotter than the Sun",
+   "h": "<p>The air in a lightning channel heats up to about 30 000 °C, five times hotter than the surface of the Sun! That is why it expands so suddenly and we hear thunder.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "lightning from volcanoes",
+   "h": "<p>When a volcano erupts, the bits of ash rub against each other and become charged. Lightning flashes in the column of smoke even if there is no rain cloud in the sky.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "lightning does strike twice",
+   "h": "<p>People say lightning never strikes the same place twice. That is not true! The Empire State Building in New York is struck about 20 times a year, and the lightning rod protects it every time.</p>"
+  },
+  {
+   "t": "p",
+   "h": "<b>From everyday life: where we meet electric discharges</b> <table class=\"tab\"><tr><th>Where</th><th>What happens</th></tr><tr><td>in a gas-cooker lighter</td><td>a small spark lights the gas</td></tr><tr><td>in a petrol engine</td><td>the spark plugs make thousands of sparks a minute</td></tr><tr><td>in welding</td><td>an electric arc melts the metal; do not look at it, it burns your eyes</td></tr><tr><td>at school and on blocks of flats</td><td>look for the lightning rod on the roof and the cable that runs down the wall</td></tr><tr><td>on an aeroplane</td><td>lightning passes through the metal skin and the passengers are safe</td></tr></table>"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Solved problem: how far away did it strike?",
+   "enunt": "Between the flash and the thunder 5&nbsp;s passed. How far away was the discharge? Are you in danger?",
+   "seDa": [
+    "<i>t</i> = 5&nbsp;s",
+    "340&nbsp;m in each second"
+   ],
+   "si": [
+    "the data are in SI"
+   ],
+   "pasi": [
+    "<i>l</i> = 340 · 5 = 1700&nbsp;m",
+    "1700&nbsp;m = 1.7&nbsp;km. It is less than 30 seconds, so you take shelter at once."
+   ],
+   "r": "1700&nbsp;m; yes, you are in danger"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Solved problem: is the storm coming or going?",
+   "enunt": "At 16:00 the thunder came 12&nbsp;s after the flash and at 16:10 it came after 6&nbsp;s. By how many metres has the storm come closer?",
+   "seDa": [
+    "<i>t</i><sub>1</sub> = 12&nbsp;s",
+    "<i>t</i><sub>2</sub> = 6&nbsp;s"
+   ],
+   "si": [
+    "the data are in SI"
+   ],
+   "pasi": [
+    "<i>l</i><sub>1</sub> = 340 · 12 = 4080&nbsp;m",
+    "<i>l</i><sub>2</sub> = 340 · 6 = 2040&nbsp;m",
+    "4080 − 2040 = 2040&nbsp;m"
+   ],
+   "r": "by 2040&nbsp;m; the storm is coming towards you"
+  },
+  {
+   "t": "acasa",
+   "titlu": "a storm diary",
+   "h": "<p class='nev'><b>You need:</b> a watch with a second hand or a phone that is not plugged in, a notebook. Work only indoors, away from the window!</p><ol><li>When you see a flash, start the stopwatch.</li><li>Stop it at the thunder and write down the time.</li><li>Calculate the distance and repeat 5 times.</li></ol><p>Draw a graph. Is the storm coming or going? If there is no storm, count in the simulation.</p>"
+  },
+  {
+   "t": "dezl",
+   "id": "5-5",
+   "opt": [
+    "Thunder is produced later than lightning",
+    "Sound travels much more slowly than light",
+    "The clouds hold the sound back for a while"
+   ],
+   "c": 1,
+   "h": "Lightning and thunder happen <b>at the same time</b>. Light covers a kilometre almost instantly, while sound needs about 3 seconds. So first you see and then you hear."
+  },
+  {
+   "t": "ret",
+   "titlu": "Remember",
+   "h": "<p><b>Lightning</b>: between clouds or inside a cloud. A <b>lightning strike</b>: between a cloud and the Earth.</p><p>A <b>lightning rod</b> leads the charges into the ground.</p><p>In a storm: indoors or in a car, not under a tree, not in the water.</p>"
+  },
+  {
+   "t": "marimi",
+   "lista": [
+    "q",
+    "l",
+    "t"
+   ]
+  },
+  {
+   "t": "concepte",
+   "lista": [
+    "Lightning",
+    "lightning strike",
+    "Thunder",
+    "lightning rod"
+   ]
+  },
+  {
+   "t": "insg",
+   "id": "5-5",
+   "nume": "Lightning hunter"
+  }
+ ],
+ "intrebari": [
+  {
+   "id": "q1",
+   "tip": "pot",
+   "text": "Match the phenomenon with its description.",
+   "st": [
+    "lightning",
+    "a lightning strike",
+    "thunder"
+   ],
+   "dr": [
+    "the noise of air expanding suddenly",
+    "a discharge between two clouds",
+    "a discharge between a cloud and the Earth"
+   ],
+   "c": [
+    1,
+    2,
+    0
+   ],
+   "ex": "All three are linked to an electric discharge."
+  },
+  {
+   "id": "q2",
+   "tip": "unic",
+   "text": "How does a storm cloud become charged?",
+   "opt": [
+    "from the heat of the Sun",
+    "by the rubbing and collision of ice crystals",
+    "from the aerials on houses"
+   ],
+   "c": 1,
+   "ex": "It is charging by rubbing on a gigantic scale."
+  },
+  {
+   "id": "q3",
+   "tip": "comp",
+   "text": "Buildings are protected from lightning by a lightning ___ .",
+   "ex": "The metal rod is connected to the ground by a thick cable.",
+   "c": [
+    "rod",
+    "conductor"
+   ]
+  },
+  {
+   "id": "q4",
+   "tip": "af",
+   "text": "Thunder is produced a few seconds after lightning.",
+   "c": false,
+   "ex": "False. They are produced at the same time, but the sound arrives later."
+  },
+  {
+   "id": "q5",
+   "tip": "mult",
+   "text": "What is right to do in a storm?",
+   "opt": [
+    "get out of the water",
+    "shelter under a tall tree",
+    "stay in a closed car",
+    "move away from the window"
+   ],
+   "c": [
+    0,
+    2,
+    3
+   ],
+   "ex": "A lonely tree is the highest point and gets struck."
+  },
+  {
+   "id": "q6",
+   "tip": "unic",
+   "text": "Why is a lightning rod made of metal?",
+   "opt": [
+    "so that it does not rust",
+    "metal is a conductor and takes the charges to the ground",
+    "so that it is heavy"
+   ],
+   "c": 1,
+   "ex": "A wooden rod could not conduct the charges and would catch fire."
+  },
+  {
+   "id": "q7",
+   "tip": "unic",
+   "text": "What are the balls of the electrostatic machine like after the spark?",
+   "opt": [
+    "neutral",
+    "more strongly charged",
+    "magnetised"
+   ],
+   "c": 0,
+   "ex": "The electrons have passed through the air from the negative ball to the positive one."
+  },
+  {
+   "id": "q8",
+   "tip": "af",
+   "text": "Lightning can also appear in the smoke of a volcano.",
+   "c": true,
+   "ex": "True. The bits of ash become charged by rubbing."
+  },
+  {
+   "id": "q9",
+   "tip": "unic",
+   "text": "Who showed that storm clouds are charged and invented the lightning rod?",
+   "opt": [
+    "Isaac Newton",
+    "Benjamin Franklin",
+    "Ernest Rutherford"
+   ],
+   "c": 1,
+   "ex": "The kite experiment took place in 1752."
+  },
+  {
+   "id": "q10",
+   "tip": "unic",
+   "text": "When may you go outside again after a storm?",
+   "opt": [
+    "as soon as the rain stops",
+    "30 minutes after the last thunder",
+    "1 minute after the last thunder"
+   ],
+   "c": 1,
+   "ex": "Lightning can strike several kilometres away from the rain."
+  }
+ ],
+ "probleme": [
+  {
+   "id": "p1",
+   "nivel": 1,
+   "text": "You hear the thunder 6&nbsp;s after the flash. How far away was the discharge?",
+   "cer": [
+    {
+     "l": "l",
+     "u": "m",
+     "v": 2040
+    }
+   ],
+   "indiciu": "Sound covers 340 m in each second.",
+   "rez": {
+    "seDa": [
+     "<i>t</i> = 6&nbsp;s"
+    ],
+    "si": [
+     "the data are in SI"
+    ],
+    "pasi": [
+     "<i>l</i> = 340 · 6 = 2040&nbsp;m"
+    ],
+    "r": "2040&nbsp;m"
+   }
+  },
+  {
+   "id": "p2",
+   "nivel": 1,
+   "text": "Lightning has struck 1700&nbsp;m from you. After how many seconds do you hear the thunder?",
+   "cer": [
+    {
+     "l": "t",
+     "u": "s",
+     "v": 5
+    }
+   ],
+   "indiciu": "Divide the distance by 340.",
+   "rez": {
+    "seDa": [
+     "<i>l</i> = 1700&nbsp;m"
+    ],
+    "si": [
+     "the data are in SI"
+    ],
+    "pasi": [
+     "<i>t</i> = 1700 : 340 = 5&nbsp;s"
+    ],
+    "r": "5&nbsp;s"
+   }
+  },
+  {
+   "id": "p3",
+   "nivel": 2,
+   "text": "At the first flash you counted 9&nbsp;s and at the second 4&nbsp;s. By how many metres has the storm come closer?",
+   "cer": [
+    {
+     "l": "Δl",
+     "u": "m",
+     "v": 1700
+    }
+   ],
+   "indiciu": "Find the difference in time, then multiply.",
+   "rez": {
+    "seDa": [
+     "<i>t</i><sub>1</sub> = 9&nbsp;s",
+     "<i>t</i><sub>2</sub> = 4&nbsp;s"
+    ],
+    "si": [
+     "the data are in SI"
+    ],
+    "pasi": [
+     "9 − 4 = 5&nbsp;s",
+     "340 · 5 = 1700&nbsp;m"
+    ],
+    "r": "1700&nbsp;m"
+   }
+  },
+  {
+   "id": "p4",
+   "nivel": 2,
+   "text": "A storm is dangerous if less than 30&nbsp;s pass between the flash and the thunder. How many kilometres does this mean?",
+   "cer": [
+    {
+     "l": "l",
+     "u": "km",
+     "v": 10.2
+    }
+   ],
+   "indiciu": "Calculate in metres, then divide by 1000.",
+   "rez": {
+    "seDa": [
+     "<i>t</i> = 30&nbsp;s"
+    ],
+    "si": [
+     "the data are in SI"
+    ],
+    "pasi": [
+     "340 · 30 = 10&nbsp;200&nbsp;m",
+     "10&nbsp;200 : 1000 = 10.2&nbsp;km"
+    ],
+    "r": "10.2&nbsp;km"
+   }
+  },
+  {
+   "id": "p5",
+   "nivel": 3,
+   "text": "A lightning strike carries a charge of −15&nbsp;C to the ground. One coulomb is about 6.24 billion billion electrons. How many billion billion electrons have passed?",
+   "cer": [
+    {
+     "l": "N",
+     "u": "billion billion",
+     "v": 93.6
+    }
+   ],
+   "indiciu": "How many times does 1 C fit into 15 C?",
+   "rez": {
+    "seDa": [
+     "<i>q</i> = −15&nbsp;C"
+    ],
+    "si": [
+     "the data are in SI"
+    ],
+    "pasi": [
+     "15 · 6.24 = 93.6"
+    ],
+    "r": "93.6 billion billion electrons"
+   }
+  }
+ ]
+};
+T["5-6"] = {
+ "intro": "A magnet holds a note on the fridge, closes the cupboard door and shows the way through the forest. Today you find out what a magnet attracts, what its poles are and why a compass always points north.",
+ "invata": [
+  {
+   "t": "mister",
+   "id": "5-6",
+   "q": "You cut a bar magnet exactly in the middle, between the red part and the blue part. What do you get?",
+   "opt": [
+    "One piece with only a north pole and one with only a south pole",
+    "Two whole magnets, each with two poles",
+    "Two pieces of iron with no magnetism"
+   ],
+   "c": 1
+  },
+  {
+   "t": "p",
+   "h": "<b>A stone with powers.</b> The ancient Greeks found near Magnesia a black rock that attracted iron. They called it <b>magnetite</b>, and the words “magnet” and “magnetism” come from the name of the place. Chinese navigators hung a small piece on a thread and made the first compass."
+  },
+  {
+   "t": "fig",
+   "id": "foto-forme56",
+   "foto": "img/t56-forme.webp",
+   "alt": "On a grey table: a bar magnet and a horseshoe magnet, red and blue, a cylindrical magnet, a magnetic needle on a stand and a black rock",
+   "cap": "Magnets of different shapes (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 33.5,
+     "y": 39.7,
+     "t": "The bar magnet",
+     "d": "In our textbook blue shows the north pole (N) and red the south pole (S). In other countries it may be the other way round, so check the letters.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 74.4,
+     "y": 38.4,
+     "t": "The horseshoe magnet",
+     "d": "Its poles are close together, so it holds very well.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 24.3,
+     "y": 70.8,
+     "t": "The cylindrical magnet",
+     "d": "Magnets like this are in loudspeakers and headphones.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 55.1,
+     "y": 68.8,
+     "t": "The magnetic needle",
+     "d": "A small light magnet that can turn.",
+     "k": [
+      "p3"
+     ]
+    },
+    {
+     "x": 74.4,
+     "y": 72.8,
+     "t": "Magnetite",
+     "d": "A natural magnet found in the ground.",
+     "k": [
+      "p4"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "The magnet",
+   "h": "<p>A <b>magnet</b> is a body that attracts objects made of iron, steel and some alloys of iron.</p><ul><li>By origin: <b>natural</b> (magnetite) and <b>artificial</b> (made in a factory).</li><li>By shape: bar, horseshoe, cylinder, magnetic needle.</li><li>By how long they last: <b>permanent</b> and <b>temporary</b>.</li></ul>"
+  },
+  {
+   "t": "sim",
+   "nume": "testmag6"
+  },
+  {
+   "t": "exp",
+   "titlu": "The nail that becomes a magnet",
+   "h": "<ol><li>Touch a paper clip with an iron nail. Nothing happens.</li><li>Hold the end of the nail against a magnet and bring the other end near the clip. Now the nail attracts it!</li><li>Take the magnet away. The clip stays for a moment, then falls.</li></ol>"
+  },
+  {
+   "t": "def",
+   "titlu": "Magnetisation",
+   "h": "<p><b>Magnetisation</b> is the phenomenon by which a body containing iron gains magnetic properties near a magnet.</p><p>A <b>permanent magnet</b> keeps its properties for a long time. A <b>temporary magnet</b>, such as the nail, loses them when you take the magnet away.</p>"
+  },
+  {
+   "t": "fig",
+   "id": "foto-clame56",
+   "foto": "img/t56-clame.webp",
+   "alt": "A red and blue bar magnet; many clips and nails cling to its ends and almost none to the middle",
+   "cap": "Where does the magnet hold best? (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 21.6,
+     "y": 48.9,
+     "t": "The south pole",
+     "d": "At the ends the attraction is strongest.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 77.8,
+     "y": 48.9,
+     "t": "The north pole",
+     "d": "It attracts as many clips as the south pole.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 52.9,
+     "t": "The neutral region",
+     "d": "In the middle the magnet hardly attracts at all.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 34.2,
+     "y": 75.4,
+     "t": "The chain of clips",
+     "d": "Each clip becomes a temporary magnet and holds the next one.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "Magnetic poles",
+   "h": "<p>The ends of a magnet, where the attraction is strongest, are called <b>magnetic poles</b>: the <b>north (N)</b> pole and the <b>south (S)</b> pole.</p><p>The middle of the magnet, where the attraction is weak, is called the <b>neutral region</b>.</p><p>The poles cannot be separated: every piece of a magnet has both N and S.</p>"
+  },
+  {
+   "t": "def",
+   "titlu": "How poles interact",
+   "h": "<p><b>Like poles repel</b>: N with N, S with S.</p><p><b>Unlike poles attract</b>: N with S.</p><p>It resembles electric charges but is something different: a magnet does not attract bits of paper, and a rubbed pen has no magnetic poles.</p>"
+  },
+  {
+   "t": "sim",
+   "nume": "magneti6"
+  },
+  {
+   "t": "stop",
+   "q": "Two bars look the same. One end of the first attracts either end of the second. What can you say?",
+   "opt": [
+    "both are magnets",
+    "only one of them is a magnet",
+    "neither is a magnet"
+   ],
+   "c": 1,
+   "ex": "Two magnets would repel in one of the attempts. Only repulsion proves that both bars are magnets.",
+   "indiciu": "What would two like poles do?"
+  },
+  {
+   "t": "fig",
+   "id": "foto-pilitura56",
+   "foto": "img/t56-pilitura.webp",
+   "alt": "A bar magnet under a sheet of glass; iron filings have settled in curved lines running from one end to the other",
+   "cap": "Iron filings draw the magnetic field (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 29.4,
+     "y": 50.0,
+     "t": "At the pole",
+     "d": "The filings are densest: here the field is strongest.",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 31.1,
+     "t": "The curved lines",
+     "d": "Each grain of iron becomes a tiny magnet and lines up along the field.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 17.1,
+     "y": 82.0,
+     "t": "Further away",
+     "d": "The field weakens and the filings stay scattered.",
+     "k": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "The magnetic field",
+   "h": "<p>Around any magnet there is a <b>magnetic field</b>. Through it the magnet acts at a distance, without touching.</p><p>The field is stronger near the poles and weakens with distance. It passes through paper, glass, wood and even your hand.</p>"
+  },
+  {
+   "t": "sim",
+   "nume": "camp6"
+  },
+  {
+   "t": "fig",
+   "id": "foto-busola56",
+   "foto": "img/t56-busola.webp",
+   "alt": "A hand holds a round brass compass on a forest path; the needle has a red half and a blue half",
+   "cap": "A compass on a hike (illustrative image). Move the mouse over the numbers or tap them.",
+   "pts": [
+    {
+     "x": 56.9,
+     "y": 57.1,
+     "t": "The blue end",
+     "d": "This is the north pole of the needle and it points north. On many hiking compasses, however, the red end shows north: read the instructions!",
+     "k": [
+      "p0"
+     ]
+    },
+    {
+     "x": 43.9,
+     "y": 43.7,
+     "t": "The red end",
+     "d": "It points south.",
+     "k": [
+      "p1"
+     ]
+    },
+    {
+     "x": 50.0,
+     "y": 49.7,
+     "t": "The axle",
+     "d": "The needle turns freely on it. Hold the compass level.",
+     "k": [
+      "p2"
+     ]
+    },
+    {
+     "x": 29.8,
+     "y": 79.4,
+     "t": "Be careful",
+     "d": "Keep the compass away from phones, knives and cars: the iron and magnets in them fool it.",
+     "k": [
+      "p3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "def",
+   "titlu": "The magnetic needle, the compass and the Earth",
+   "h": "<p>A <b>magnetic needle</b> is a small magnet that turns freely and shows the north–south direction. A <b>compass</b> is a magnetic needle placed above a dial with the directions.</p><p><b>The Earth is a gigantic magnet</b> surrounded by the Earth's magnetic field. Near the geographic North Pole lies the magnetic <b>south</b> pole: it attracts the north pole of the needle.</p><p>The magnetic poles do not coincide exactly with the geographic ones.</p>"
+  },
+  {
+   "t": "sig",
+   "titlu": "small magnets, big danger",
+   "h": "<p>Never put magnets in your mouth! Two swallowed magnets attract each other through the walls of the intestine and injure it badly. If someone has swallowed magnets, tell an adult at once and phone 112. Strong magnets can crush your fingers. Keep them away from bank cards and from people with a pacemaker.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "a compass in a bird's head",
+   "h": "<p>Pigeons, storks and even turtles sense the Earth's magnetic field. With its help they find their way over thousands of kilometres, even at night and under a cloudy sky.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "the Earth has a shield",
+   "h": "<p>The Earth's magnetic field protects us from the charged particles that come from the Sun. Some still reach the air near the poles and make it glow green and red: this is the polar aurora.</p>"
+  },
+  {
+   "t": "stiai",
+   "titlu": "the train that does not touch the rails",
+   "h": "<p>In China and Japan there are trains held in the air by magnets. With no friction against the rails, one of them exceeded 600 km/h in tests.</p>"
+  },
+  {
+   "t": "p",
+   "h": "<b>From everyday life: where magnets hide</b> <table class=\"tab\"><tr><th>Where</th><th>What the magnet is for</th></tr><tr><td>the fridge door</td><td>the magnetic seal closes the door tightly</td></tr><tr><td>headphones and the phone speaker</td><td>the magnet moves a membrane, which makes the sound</td></tr><tr><td>a screwdriver with a magnetised tip</td><td>it holds the screw so that it does not fall</td></tr><tr><td>a recycling centre</td><td>a large magnet separates iron cans from aluminium ones</td></tr><tr><td>a hospital</td><td>an MRI scanner uses a very strong magnet; nothing metallic may be taken in</td></tr></table>"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Solved problem: cutting the magnet",
+   "enunt": "A bar magnet is cut into 2 pieces, then each piece is cut into 2 again. How many magnets do you get and how many poles do they have together?",
+   "seDa": [
+    "2 cuts, each time in two"
+   ],
+   "si": [
+    "nothing to convert"
+   ],
+   "pasi": [
+    "The number of magnets: 2 · 2 = 4.",
+    "Each has an N pole and an S pole, that is 2 poles.",
+    "4 · 2 = 8 poles"
+   ],
+   "r": "4 magnets, 8 poles"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Solved problem: two magnets or none?",
+   "enunt": "A boy lifts 50&nbsp;g of nails with one magnet. He puts two such magnets side by side and cannot lift a single nail. Is this possible?",
+   "seDa": [
+    "<i>m</i> = 50&nbsp;g",
+    "2 identical magnets"
+   ],
+   "si": [
+    "<i>m</i> = 0.05&nbsp;kg"
+   ],
+   "pasi": [
+    "If he puts them with the same pole down, the actions add up: 0.05 · 2 = 0.1&nbsp;kg.",
+    "If he puts N next to S, one magnet cancels the action of the other."
+   ],
+   "r": "yes, if the poles are placed the opposite way"
+  },
+  {
+   "t": "acasa",
+   "titlu": "a compass on a plate",
+   "h": "<p class='nev'><b>You need:</b> a sewing needle, a magnet, a small piece of cork or sponge, a plate of water. Work with an adult and take care of the needle.</p><ol><li>Stroke the needle with one end of the magnet 30 times, always in the same direction.</li><li>Put the needle on the cork in the middle of the plate of water.</li><li>Wait for it to settle. Turn the plate.</li></ol><p>The needle always returns to the same direction! Compare it with the compass on a phone. What kind of magnet has the needle become?</p>"
+  },
+  {
+   "t": "dezl",
+   "id": "5-6",
+   "opt": [
+    "One piece with only a north pole and one with only a south pole",
+    "Two whole magnets, each with two poles",
+    "Two pieces of iron with no magnetism"
+   ],
+   "c": 1,
+   "h": "You get <b>two whole magnets</b>! New poles appear at the cut. A magnet is made of a great many tiny parts, each a small magnet with N and S. However much you cut, the poles cannot be separated."
+  },
+  {
+   "t": "ret",
+   "titlu": "Remember",
+   "h": "<p>A magnet attracts <b>iron and steel</b>, not every metal.</p><p>Like poles: <b>repulsion</b>. Unlike poles: <b>attraction</b>. The poles cannot be separated.</p><p>Around a magnet there is a <b>magnetic field</b>. The Earth is a magnet too, which is why the <b>compass</b> works.</p>"
+  },
+  {
+   "t": "marimi",
+   "lista": [
+    "m",
+    "l"
+   ]
+  },
+  {
+   "t": "concepte",
+   "lista": [
+    "Magnetisation",
+    "magnetic poles",
+    "neutral region",
+    "magnetic field",
+    "compass"
+   ]
+  },
+  {
+   "t": "insg",
+   "id": "5-6",
+   "nume": "Captain with a compass"
+  }
+ ],
+ "intrebari": [
+  {
+   "id": "q1",
+   "tip": "mult",
+   "text": "What does a magnet attract?",
+   "opt": [
+    "an iron nail",
+    "a copper wire",
+    "a steel needle",
+    "aluminium foil"
+   ],
+   "c": [
+    0,
+    2
+   ],
+   "ex": "Copper and aluminium are metals, but a magnet does not attract them."
+  },
+  {
+   "id": "q2",
+   "tip": "pot",
+   "text": "Match the pair of poles with what happens.",
+   "st": [
+    "N and N",
+    "S and S",
+    "N and S"
+   ],
+   "dr": [
+    "they attract",
+    "they repel, both north",
+    "they repel, both south"
+   ],
+   "c": [
+    1,
+    2,
+    0
+   ],
+   "ex": "Like: repulsion. Unlike: attraction."
+  },
+  {
+   "id": "q3",
+   "tip": "comp",
+   "text": "The ends of a magnet, where the attraction is strongest, are the magnetic ___ .",
+   "ex": "Every magnet has a north pole and a south pole.",
+   "c": [
+    "poles"
+   ]
+  },
+  {
+   "id": "q4",
+   "tip": "af",
+   "text": "If you cut a magnet you can get a piece with only a north pole.",
+   "c": false,
+   "ex": "False. Every piece has both poles."
+  },
+  {
+   "id": "q5",
+   "tip": "unic",
+   "text": "Where does a bar magnet attract least?",
+   "opt": [
+    "at the north pole",
+    "at the south pole",
+    "in the middle"
+   ],
+   "c": 2,
+   "ex": "The middle is the neutral region."
+  },
+  {
+   "id": "q6",
+   "tip": "unic",
+   "text": "What does an iron nail become while it is stuck to a magnet?",
+   "opt": [
+    "a temporary magnet",
+    "a permanent magnet",
+    "a charged body"
+   ],
+   "c": 0,
+   "ex": "When you take the magnet away, the nail loses its magnetic properties."
+  },
+  {
+   "id": "q7",
+   "tip": "unic",
+   "text": "Why does a compass point north?",
+   "opt": [
+    "one end of the needle is heavier",
+    "the Earth is a gigantic magnet",
+    "the wind turns it"
+   ],
+   "c": 1,
+   "ex": "The needle lines up with the Earth's magnetic field."
+  },
+  {
+   "id": "q8",
+   "tip": "af",
+   "text": "A magnetic field passes through paper and glass.",
+   "c": true,
+   "ex": "True. That is why a magnet can hold a sheet of paper on the fridge."
+  },
+  {
+   "id": "q9",
+   "tip": "unic",
+   "text": "You already have a magnet. How do you find out for certain that an iron bar is a magnet?",
+   "opt": [
+    "it is attracted by the magnet",
+    "one of its ends is repelled by the magnet",
+    "it feels cold"
+   ],
+   "c": 1,
+   "ex": "Ordinary iron is attracted too. Only a magnet can be repelled."
+  },
+  {
+   "id": "q10",
+   "tip": "unic",
+   "text": "A child has swallowed two small magnets. What do you do?",
+   "opt": [
+    "you wait until tomorrow",
+    "you tell an adult at once and phone 112",
+    "you give them bread to eat"
+   ],
+   "c": 1,
+   "ex": "The magnets attract each other inside the body and can injure the intestine. Every hour counts."
+  }
+ ],
+ "probleme": [
+  {
+   "id": "p1",
+   "nivel": 1,
+   "text": "A magnet breaks into 3 pieces. How many poles do all the pieces have together?",
+   "cer": [
+    {
+     "l": "N",
+     "u": "",
+     "v": 6
+    }
+   ],
+   "indiciu": "Each piece has two poles.",
+   "rez": {
+    "seDa": [
+     "3 pieces"
+    ],
+    "si": [
+     "nothing to convert"
+    ],
+    "pasi": [
+     "3 · 2 = 6"
+    ],
+    "r": "6"
+   }
+  },
+  {
+   "id": "p2",
+   "nivel": 1,
+   "text": "A magnet lifts at most 50&nbsp;g of nails. One nail has a mass of 2&nbsp;g. How many nails does the magnet lift?",
+   "cer": [
+    {
+     "l": "N",
+     "u": "",
+     "v": 25
+    }
+   ],
+   "indiciu": "How many times does 2 g fit into 50 g?",
+   "rez": {
+    "seDa": [
+     "<i>m</i> = 50&nbsp;g; one nail: 2&nbsp;g"
+    ],
+    "si": [
+     "0.05&nbsp;kg; 0.002&nbsp;kg"
+    ],
+    "pasi": [
+     "50 : 2 = 25"
+    ],
+    "r": "25"
+   }
+  },
+  {
+   "id": "p3",
+   "nivel": 2,
+   "text": "A magnet touching paper clips lifts 24 of them. Each millimetre of card placed between them halves this number. How many clips does it lift through 3&nbsp;mm of card?",
+   "cer": [
+    {
+     "l": "N",
+     "u": "",
+     "v": 3
+    }
+   ],
+   "indiciu": "Divide by 2 three times.",
+   "rez": {
+    "seDa": [
+     "24 clips",
+     "3&nbsp;mm of card"
+    ],
+    "si": [
+     "3&nbsp;mm = 0.003&nbsp;m"
+    ],
+    "pasi": [
+     "24 : 2 = 12",
+     "12 : 2 = 6",
+     "6 : 2 = 3"
+    ],
+    "r": "3"
+   }
+  },
+  {
+   "id": "p4",
+   "nivel": 2,
+   "text": "A magnet lifts 40&nbsp;g of nails. Three such magnets, placed with the same pole down, add up their actions. What mass do they lift together? Answer in kilograms.",
+   "cer": [
+    {
+     "l": "m",
+     "u": "kg",
+     "v": 0.12
+    }
+   ],
+   "indiciu": "First convert grams into kilograms.",
+   "rez": {
+    "seDa": [
+     "<i>m</i><sub>1</sub> = 40&nbsp;g; 3 magnets"
+    ],
+    "si": [
+     "<i>m</i><sub>1</sub> = 0.04&nbsp;kg"
+    ],
+    "pasi": [
+     "3 · 0.04 = 0.12&nbsp;kg"
+    ],
+    "r": "0.12&nbsp;kg"
+   }
+  },
+  {
+   "id": "p5",
+   "nivel": 3,
+   "text": "Four bar magnets lie in a row, end to end, and each repels its neighbour. The left end of the first magnet is N. How many N poles point to the right?",
+   "cer": [
+    {
+     "l": "N",
+     "u": "",
+     "v": 2
+    }
+   ],
+   "indiciu": "Draw the row: like poles face each other at every joint.",
+   "rez": {
+    "seDa": [
+     "4 magnets; the first: N on the left"
+    ],
+    "si": [
+     "nothing to convert"
+    ],
+    "pasi": [
+     "N–S | S–N | N–S | S–N",
+     "The N pole is on the right of the second and fourth magnets."
+    ],
+    "r": "2"
+   }
+  }
+ ]
+};
 })();

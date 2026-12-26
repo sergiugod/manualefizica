@@ -533,9 +533,9 @@ function paginaRezumat(h, p) {
   const cp = capPag(h), ult = cp.teme.filter((t) => t.id && M.teme[t.id]).slice(-1)[0], evx = (cp.extra || []).find((x) => M.pagini[x.id] && M.pagini[x.id].tip === "evaluare");
   view.innerHTML = bandaSus({ img: iluPag(h, p.tip), crumb: crumbCap(h), nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `${chipMan(xPag(h).p)}<span class="chip">${p.cartonase.length} cartonașe</span><span class="chip">${p.formule.length} formule</span>` }) + `
   <div class="w band pan">
+    ${window.HARTA ? HARTA.html(h, p) : ""}
     <div class="sh"><div><div class="kick">Repetă</div><h2>Concepte-cheie</h2><p>Gândește-te la definiție, apoi apasă pe cartonaș ca să te verifici.</p></div></div>
     <div class="cards">${p.cartonase.map(([a, b], j) => `<button class="flip" data-j="${j}"><b>${a}</b><span class="d" hidden>${b}</span><span class="small muted c">apasă pentru definiție</span></button>`).join("")}</div>
-    ${p.sinteza ? `<div class="sh"><div><div class="kick">Fișa-sinteză</div><h2>Tot capitolul într-o schemă</h2><p>Citește schema de la stânga la dreapta. Apasă pe o casetă ca să te întorci la tema ei.</p></div></div>${p.sinteza}` : ""}
     <div class="sh"><div><div class="kick">Formule</div><h2>Formulele capitolului</h2></div></div>
     <div class="scroll"><table class="tab" style="max-width:760px"><thead><tr><th>Mărimea</th><th>Formula</th><th>Unitatea SI</th></tr></thead><tbody>${p.formule.map((f) => `<tr><td>${esc(f[0])}</td><td class="fx">${f[1]}</td><td>${esc(f[2])}</td></tr>`).join("")}</tbody></table></div>
     ${p.exemple ? `<div class="sh"><div><div class="kick">Exemple rezolvate</div><h2>Probleme pe trei niveluri</h2><p>Citește enunțul, încearcă singur în caiet, apoi deschide rezolvarea și compară.</p></div></div>
@@ -548,6 +548,7 @@ function paginaRezumat(h, p) {
   </div>`;
   leagaNav();
   view.querySelectorAll(".exr-b").forEach((b) => b.onclick = () => { const r = b.nextElementSibling, o = r.hidden; r.hidden = !o; b.textContent = o ? "Ascunde rezolvarea" : "Arată rezolvarea"; b.setAttribute("aria-expanded", o); });
+  if (window.HARTA) HARTA.leaga(view);
   view.querySelectorAll(".flip").forEach((b) => b.onclick = () => { const o = b.classList.toggle("open"); b.querySelector(".d").hidden = !o; b.querySelector(".c").hidden = o; });
   { const rf = window.FIZ8.lab("reflectie-" + h); view.querySelectorAll("[data-rf]").forEach((x) => { x.value = rf[x.dataset.rf] || ""; x.oninput = () => { rf[x.dataset.rf] = x.value; window.FIZ8.salveaza(); }; }); }
   view.querySelectorAll(".check input").forEach((x) => x.onchange = () => { (P.check[h] = P.check[h] || [])[+x.dataset.j] = x.checked; salveaza(); });

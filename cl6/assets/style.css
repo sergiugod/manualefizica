@@ -737,3 +737,6 @@ body.ev-on .lgs{display:none}
 .reflectie{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:10px}.reflectie label{display:grid;gap:6px;font-weight:700}.reflectie textarea{width:100%;box-sizing:border-box;min-height:120px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:500 16px/1.5 Inter,system-ui,sans-serif;resize:vertical}
 
 .sim .manevre{margin:-4px 0 10px;font-size:.86rem;color:#8a5a00;font-weight:600}
+
+:root[data-theme=dark] .sim .manevre{color:#ffd166}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sim .manevre{color:#ffd166}}

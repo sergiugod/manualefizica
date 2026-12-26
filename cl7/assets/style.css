@@ -478,7 +478,7 @@ b.cpt-hit,h4.cpt-hit{background:color-mix(in srgb,#f59e0b 35%,transparent);borde
 .sq-s{font-size:1.15em;line-height:1;align-self:flex-end;margin-right:-.05em}
 .sq-in{border-top:1.5px solid currentColor;padding:.12em .15em 0;display:inline-flex;align-items:center;gap:.15em}
 /* Simulări: corpul se poate trage cu cursorul */
-.sim canvas.trage{cursor:grab;touch-action:none}
+.sim canvas.trage{cursor:grab}
 .sim canvas.trage.tras{cursor:grabbing}
 .sim .indemn{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--mut);display:flex;gap:8px;align-items:center}
 .sim .indemn::before{content:"↔";font-size:16px;color:var(--blue)}
@@ -697,3 +697,8 @@ body.ev-on .lgs{display:none}
 .pan>*,.col-t>*,.dreal>*{min-width:0;max-width:100%}
 .box>h4 .lbl{white-space:normal;min-width:0;flex-shrink:1}
 @media(max-width:560px){.card>table.tab{display:block;overflow-x:auto}table.tab th,table.tab td{padding:7px 7px;font-size:13px}}
+
+/* îndemnul de a manevra direct în desen */
+.sim .manevre{margin:-4px 0 10px;font-size:.86rem;color:#8a5a00;font-weight:600}
+:root[data-theme=dark] .sim .manevre{color:#ffd166}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sim .manevre{color:#ffd166}}

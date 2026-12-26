@@ -32,7 +32,7 @@ function bucla(canvas, fn) {
   const pas = (now) => {
     if (!activ) return;
     const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;   // primul cadru poate veni „din trecut”
-    if (viz) fn(dt, now);
+    if (viz) { fn(dt, now); if (canvas._man) canvas._man(now); }
     id = requestAnimationFrame(pas);
   };
   id = requestAnimationFrame(pas);
@@ -58,6 +58,46 @@ function linie(x, x1, y1, x2, y2, culoare, gros = 1, punctat = false) {
 function disc(x, cx, cy, r, culoare) { x.fillStyle = culoare; x.beginPath(); x.arc(cx, cy, r, 0, PI2); x.fill(); }
 function text(x, s, px, py, culoare, al = "left", font = "600 14px Inter, system-ui, sans-serif") { x.fillStyle = culoare; x.font = font; x.textAlign = al; x.fillText(s, px, py); }
 
+/* ===== manevre:început ===== Manevrarea directă a simulărilor, cu mouse-ul, cu creionul sau cu degetul.
+   manevre(P, ctl, lista): fiecare element este un loc din desen pe care elevul îl poate trage sau apăsa.
+     k – cheia cursorului schimbat; sina: [x0, y0, x1, y1] – drumul mânerului, de la minim la maxim; at – locul mânerului: () => [x, y] sau null
+     pune: (X, Y) => valoarea; rel: (dx, dy) => cu cât se schimbă; apasa – cheia butonului sau o funcție; next – cheia listei din care se trece la următorul element
+     zona – (X, Y) => true unde se poate prinde; start / muta / stop – tragere cu reguli proprii; semn – numai semnul, tragerea o face funcția „tragere”
+     et – eticheta; ep – locul ei: "s" stânga, "d" dreapta, "j" jos, "u" sus; el: [x, y, aliniere] – loc fix; dir – "h", "v", "o", "a" (apăsare) */
+function pctMan(P, e) { const r = P.c.getBoundingClientRect(), s = Math.min(r.width / P.w, r.height / P.h); return [(e.clientX - r.left - (r.width - P.w * s) / 2) / s, (e.clientY - r.top - (r.height - P.h * s) / 2) / s]; }
+function manevre(P, ctl, H, txt) {
+  const c = P.c, x = P.x, g = (k) => ctl.querySelector(`[data-k="${k}"]`), lim = (v, a, b) => Math.max(a, Math.min(b, v)); let act = null, hov = null, fol = false;
+  const p = document.createElement("p"); p.className = "manevre"; p.textContent = txt || "Trage de cercurile galbene sau apasă pe ele, direct în desen, cu mouse-ul ori cu degetul. Merg și butoanele de sub desen."; const cut = c.closest(".sim"), ind = cut.querySelector(".indemn") || cut.querySelector("h4"); if (ind && !cut.querySelector(".manevre")) ind.after(p);
+  H.forEach((h) => {
+    if (h.sina) { const [a, b, e, f] = h.sina, i = g(h.k), L2 = (e - a) ** 2 + (f - b) ** 2; h.at = () => { const u = (+i.value - +i.min) / (+i.max - +i.min); return [a + (e - a) * u, b + (f - b) * u]; }; h.pune = (X, Y) => +i.min + (+i.max - +i.min) * lim(((X - a) * (e - a) + (Y - b) * (f - b)) / L2, 0, 1); h.dir = h.dir || (Math.abs(e - a) > Math.abs(f - b) ? "h" : "v"); }
+    h.trg = !!(h.k || h.muta || h.start || h.stop || h.semn); h.dir = h.dir || (h.trg ? "h" : "a");
+  });
+  const viu = (h) => !(h.k && g(h.k).disabled) && !(h.next && g(h.next).disabled), loc = (h) => (h.at && viu(h) ? h.at() : null);
+  const cauta = (X, Y) => { const s = P.w / Math.max(1, c.getBoundingClientRect().width), R = Math.max(18, 22 * s); let b = null, m = 1e9; H.forEach((h) => { if (h.semn) return; const q = loc(h); if (!q) return; const d = Math.hypot(X - q[0], Y - q[1]); if (d < Math.max(R, h.R || 0) && d < m) { m = d; b = h; } }); return b || H.find((h) => !h.semn && viu(h) && h.zona && h.zona(X, Y)) || null; };
+  const scrie = (k, v) => { const i = g(k), a = i.value; i.value = lim(v, +i.min, +i.max); if (i.value !== a) { i.dispatchEvent(new Event("input", { bubbles: true })); i.dispatchEvent(new Event("change", { bubbles: true })); } };
+  const apasa = (h, X, Y) => { if (h.next) { const s = g(h.next); s.selectedIndex = (s.selectedIndex + 1) % s.options.length; s.dispatchEvent(new Event("input", { bubbles: true })); s.dispatchEvent(new Event("change", { bubbles: true })); } else if (typeof h.apasa === "function") h.apasa(X, Y); else if (h.apasa) { const b = g(h.apasa); if (!b.disabled) b.click(); } };
+  c._cauta = cauta; c._manere = H; c.style.touchAction = "auto";
+  // pe telefon pagina se derulează normal, în afară de cazul în care degetul a prins un mâner
+  c.addEventListener("touchstart", (e) => { if (e.touches.length > 1) return; const h = cauta(...pctMan(P, e.touches[0])); if (h && h.trg) e.preventDefault(); }, { passive: false });
+  c.addEventListener("pointerdown", (e) => { fol = true; if (e.button > 0 || act) return; const [X, Y] = pctMan(P, e), h = cauta(X, Y); if (!h) return; act = { h, X, Y, x0: X, y0: Y, id: e.pointerId, mut: false }; if (h.start) act.o = h.start(X, Y, act); const q = loc(h) || [X, Y]; act.ox = q[0] - X; act.oy = q[1] - Y; if (h.k) act.v0 = +g(h.k).value; try { c.setPointerCapture(e.pointerId); } catch (z) {} if (h.trg) { c.style.cursor = "grabbing"; if (e.pointerType === "mouse") e.preventDefault(); } });
+  c.addEventListener("pointermove", (e) => { const [X, Y] = pctMan(P, e); if (!act) { hov = cauta(X, Y); c.style.cursor = hov ? (hov.trg ? "grab" : "pointer") : ""; return; } if (e.pointerId !== act.id) return; const h = act.h; if (!act.mut && Math.hypot(X - act.x0, Y - act.y0) < 5) return; act.mut = true; act.X = X; act.Y = Y; if (h.k) scrie(h.k, h.rel ? act.v0 + h.rel(X - act.x0, Y - act.y0) : h.pune(X + act.ox, Y + act.oy)); if (h.muta) h.muta(X + act.ox, Y + act.oy, act); });
+  const gata = (e, da) => { if (!act || e.pointerId !== act.id) return; const a = act; act = null; c.style.cursor = ""; if (da && !a.mut && (a.h.apasa || a.h.next)) apasa(a.h, a.X, a.Y); if (a.h.stop) a.h.stop(a.X, a.Y, a); };
+  c.addEventListener("pointerup", (e) => gata(e, true)); c.addEventListener("pointercancel", (e) => gata(e, false)); c.addEventListener("pointerleave", () => { if (!act) hov = null; });
+  c._man = (now) => {
+    const pu = .5 + .5 * Math.sin(now / 380); x.save();
+    H.forEach((h) => {
+      const q = loc(h); if (!q || h.fara) return; const [X, Y] = q, on = act && act.h === h, ap = h.dir === "a", R = (ap ? 9 : 11) + (on || hov === h ? 2.5 : 0);
+      if (h.sina) { linie(x, ...h.sina, "rgba(5,14,40,.6)", 7); linie(x, ...h.sina, "rgba(255,255,255,.75)", 3); }
+      if (!fol) disc(x, X, Y, R + 3 + 6 * pu, `rgba(255,209,102,${.34 * (1 - pu * .6)})`);
+      disc(x, X, Y, R, "rgba(10,26,60,.88)"); x.strokeStyle = "#ffd166"; x.lineWidth = 2.6; x.setLineDash([]); x.beginPath(); x.arc(X, Y, R, 0, PI2); x.stroke();
+      if (ap) disc(x, X, Y, 3.6, "#ffd166"); else { x.fillStyle = "#fff"; const v = (u) => { x.save(); x.translate(X, Y); x.rotate(u); x.beginPath(); x.moveTo(7.6, 0); x.lineTo(2.8, -3.8); x.lineTo(2.8, 3.8); x.closePath(); x.fill(); x.restore(); }; (h.dir === "h" ? [0, 2] : h.dir === "v" ? [1, 3] : [0, 1, 2, 3]).forEach((a) => v(a * Math.PI / 2)); }
+      if (h.et) { const t = typeof h.et === "function" ? h.et() : h.et, e = h.ep || "d", F = "800 13px Inter, sans-serif", K = "#ffe9b0"; if (h.el) textF(x, t, h.el[0], h.el[1], K, h.el[2], F); else textF(x, t, X + (e === "d" ? R + 6 : e === "s" ? -R - 6 : 0), Y + (e === "j" ? R + 15 : e === "u" ? -R - 6 : 5), K, e === "d" ? "left" : e === "s" ? "right" : "center", F); }
+    });
+    x.restore(); if (act && act.h.desen) act.h.desen(x, act.X, act.Y, act);
+  };
+}
+const TRM = (s) => (window.I18N ? window.I18N.t(s) : s);
+/* ===== manevre:sfârșit ===== */
 /* Tragerea corpului cu cursorul (mouse, creion sau deget).
    fn.start(x, y) întoarce true dacă tragerea începe; fn.muta(x, y); fn.lasa(). Coordonatele sunt în unitățile pânzei. */
 function tragere(P, fn) {
@@ -67,7 +107,8 @@ function tragere(P, fn) {
     return [(e.clientX - r.left - (r.width - P.w * s) / 2) / s, (e.clientY - r.top - (r.height - P.h * s) / 2) / s];
   };
   let activ = false;
-  c.addEventListener("pointerdown", (e) => { const [x, y] = pct(e); if (fn.start(x, y) === false) return; activ = true; c.classList.add("tras"); c.setPointerCapture(e.pointerId); fn.muta(x, y); e.preventDefault(); });
+  c.addEventListener("pointerdown", (e) => { const [x, y] = pct(e); if (c._cauta && c._cauta(x, y)) return; if (fn.start(x, y) === false) return; activ = true; c.classList.add("tras"); c.setPointerCapture(e.pointerId); fn.muta(x, y); e.preventDefault(); });
+  c.addEventListener("touchstart", (e) => { if (activ) e.preventDefault(); }, { passive: false });      // pagina se derulează normal dacă degetul nu a prins nimic
   c.addEventListener("pointermove", (e) => { if (activ) fn.muta(...pct(e)); });
   const gata = () => { if (!activ) return; activ = false; c.classList.remove("tras"); fn.lasa(); };
   c.addEventListener("pointerup", gata); c.addEventListener("pointercancel", gata);
@@ -319,6 +360,7 @@ S.deformare = (el) => {
     },
     lasa: () => { tR = false; tP = false; }
   });
+  manevre(P, ctl, [{ semn: 1, dir: "v", at: () => [XR + 34, Y0 + L0 + ext + 40] }, { semn: 1, dir: "v", at: () => [XP, 60 + my] }, { apasa: "r", at: () => [342, 24], et: "reia" }]);
   return bucla(P.c, (dt) => {
     if (!tR) { v += (-90 * ext - 2.2 * v) * dt; ext += v * dt; if (Math.abs(ext) < 0.05 && Math.abs(v) < 0.5) { ext = 0; v = 0; } }
     if (!tP) my = Math.max(0, my - 260 * dt);
@@ -375,6 +417,7 @@ S.dinamometru = (el) => {
     muta: (px, py) => { tras = true; const G = m * gv; const yb = Y0 + 10 + G * PXN + TIJA; extra = Math.max(0, Math.min(MAX - G, (py - yb) / PXN)); },
     lasa: () => { tras = false; extra = 0; }
   });
+  manevre(P, ctl, [{ semn: 1, dir: "v", at: () => [X + 42, Y0 + 10 + Math.min(MAX, m * gv + extra) * PXN + TIJA + 20] }, { k: "m", sina: [350, 196, 600, 196], et: "masa", ep: "j" }, { next: "g", at: () => [350, 246], et: "alt loc" }]);
   return bucla(P.c, (dt) => {
     const G = m * gv, tinta = Math.min(MAX, G + extra);
     if (tras) { F = tinta; vF = 0; } else { vF += (-60 * (F - tinta) - 5 * vF) * dt; F += vF * dt; }
@@ -449,6 +492,7 @@ S.forte = (el) => {
     },
     lasa: () => { tras = 0; }
   });
+  manevre(P, ctl, [{ semn: 1, at: () => [varf().a[0], YF] }, { semn: 1, at: () => [varf().b[0], YF] }, { apasa: () => { const i = [...ctl.querySelectorAll("input")].find((z) => !z.checked); i.click(); }, at: () => [26, 72], et: "schimbă sensul" }, { apasa: "r", at: () => [26, 100], et: "reia" }]);
   return bucla(P.c, (dt) => {
     const R = mod === "o" ? F1 - F2 : F1 + F2;
     if (!tras) { v += R * 0.08 * dt * 10; s += v * dt; if (Math.abs(s) > 55) reia(); }
@@ -498,6 +542,7 @@ S.resort = (el) => {
     lasa: () => { tras = false; }
   });
   const gx = (d) => 362 + d * 29, gy = (f) => 278 - f * 54;   // grafic: Δl 0…8 cm, F 0…4 N
+  manevre(P, ctl, [{ semn: 1, dir: "v", at: () => [X + 40, Y0 + L0 + dl * PXCM + 34] }, { apasa: "p", at: () => [250, 268], et: "adaugă" }, { apasa: "m", at: () => [250, 296], et: "scoate" }, { next: "k", at: () => [204, 40], et: "alt resort" }, { apasa: "s", at: () => [604, 376], et: "șterge", ep: "s" }]);
   return bucla(P.c, (dt) => {
     const eq = n * 0.5 / k * 100;   // alungirea de echilibru, în cm
     if (!tras) { v += (-120 * (dl - eq) - 6 * v) * dt; dl += v * dt; if (Math.abs(dl - eq) < 0.003 && Math.abs(v) < 0.02) { dl = eq; v = 0; if (n > 0 && !pct.some((p) => p.k === k && p.n === n)) pct.push({ k, n, d: eq, f: n * 0.5 }); } }
@@ -567,6 +612,7 @@ S.frecare = (el) => {
     muta: (px) => { tras = true; hx = Math.max(bx + BW + LF, Math.min(625, px)); },
     lasa: () => { tras = false; hx = bx + BW + LF; }
   });
+  manevre(P, ctl, [{ semn: 1, at: () => [Math.min(626, hx), Y - BH / 2] }, { next: "s", at: () => [24, 26], et: "altă suprafață" }, { next: "m", at: () => [24, 54], et: "altă masă" }, { apasa: "r", at: () => [24, 82], et: "reia" }]);
   return bucla(P.c, () => {
     const G = m * 10, Fal = mu * G, Frep = 1.25 * Fal;
     let F = (hx - bx - BW - LF) * KD;
@@ -668,7 +714,8 @@ S.eroare = (el) => {
   ctl.querySelector('[data-k="s"]').onclick = () => { val = []; scrie(); };
   ["birou", "lemn", "creion"].forEach((k) => { if (!foto(k)) _foto[k].addEventListener("load", desen); });
   scrie();
-  return null;
+  manevre(P, ctl, [{ apasa: "m", at: () => [616, 22], et: "măsoară", ep: "s", zona: (X, Y) => X > 36 && X < 560 && Y > 70 && Y < 134 }, { next: "i", at: () => [24, 220], et: "alt instrument" }, { apasa: "s", at: () => [616, 220], et: "șterge", ep: "s" }]);
+  return bucla(P.c, () => desen());
 };
 
 /* ===================== Capitolul 3 „Statica fluidelor” ===================== */
@@ -690,6 +737,7 @@ S.presiune = (el) => {
   ctl.querySelector('[data-k="m"]').oninput = (e) => { m = +e.target.value; ctl.querySelector('[data-k="mv"]').textContent = fmt(m, 1) + " kg"; };
   const Y = 246, K = 6;            // nivelul nisipului; pixeli pe centimetru; d este adâncimea urmei, în cm
   ["caramida", "nisip"].forEach(foto);
+  manevre(P, ctl, [{ next: "f", at: () => [612, 28], et: "altă față", ep: "s", zona: (X, Y) => Math.abs(X - 320) < 80 && Y > 110 && Y < 262 }, { k: "m", sina: [430, 62, 610, 62], et: "masa", ep: "j" }]);
   return bucla(P.c, (dt) => {
     const [w, h, S0] = FETE[f], F = m * 10, p = F / S0, tinta = Math.min(6, p / 2000);
     d += (tinta - d) * Math.min(1, dt * 4);
@@ -728,6 +776,7 @@ S.hidro = (el) => {
     muta: (x, y) => { px = Math.max(X1 + 24, Math.min(X2 - 24, x)); py = Math.max(YS + 4, Math.min(YF - 16, y)); },
     lasa: () => { prins = false; }
   });
+  manevre(P, ctl, [{ semn: 1, dir: "o", at: () => [px, py + 20] }, { next: "l", at: () => [24, 26], et: "alt lichid" }]);
   return bucla(P.c, () => {
     const hcm = (py - YS) / K, pPa = rho * 10 * hcm / 100, dcm = pPa / (1000 * 10) * 100, dpx = dcm * K;
     const x = P.x, bg = foto("acvariu"), ru = document.documentElement.lang === "ru"; x.clearRect(0, 0, 640, 360);
@@ -784,6 +833,7 @@ S.torricelli = (el) => {
     muta: (x, y) => { ung = Math.max(-1.0, Math.min(1.0, Math.atan2(x - PX, PY - y))); },
     lasa: () => {}
   });
+  manevre(P, ctl, [{ semn: 1, at: () => [PX + Math.sin(ung) * LT * K, PY - Math.cos(ung) * LT * K] }, { k: "a", sina: [612, 330, 612, 70], et: "altitudinea", el: [628, 50, "right"] }, { next: "v", at: () => [24, 26], et: "altă vreme" }]);
   return bucla(P.c, () => {
     const H = 760 * Math.exp(-alt / 8400) + vr, L = Math.min(LT - (PY - YM) / K / Math.cos(ung), H / Math.cos(ung));
     const x = P.x, bg = foto("munte"), ms = foto("masa"), ru = document.documentElement.lang === "ru"; x.clearRect(0, 0, 640, 360);
@@ -830,6 +880,7 @@ S.gaz = (el) => {
   const mol = Array.from({ length: 36 }, () => { const a = Math.random() * PI2; return { x: X0 + 20 + Math.random() * 400, y: Y1 + 10 + Math.random() * (Y2 - Y1 - 20), vx: Math.cos(a) * 160, vy: Math.sin(a) * 160, f: 0 }; });
   ctl.querySelector('[data-k="t"]').onchange = (e) => { vt = +e.target.value; };
   tragere(P, { start: (x) => Math.abs(x - xp) < 40, muta: (x) => { xp = Math.max(200, Math.min(XMAX, x)); }, lasa: () => {} });
+  manevre(P, ctl, [{ semn: 1, at: () => [Math.min(622, xp + 34), 163] }, { next: "t", at: () => [616, 28], et: "altă temperatură", ep: "s" }]);
   return bucla(P.c, (dt, now) => {
     const x = P.x; x.clearRect(0, 0, 640, 300);
     for (const m of mol) {
@@ -889,6 +940,7 @@ S.presa = (el) => {
     },
     lasa: () => { prins = false; }
   });
+  manevre(P, ctl, [{ semn: 1, dir: "v", at: () => [XA, Y0 + d1 - 97] }, { k: "f", sina: [160, 134, 330, 134], et: "forța F₁", ep: "u" }, { next: "s1", at: () => [160, 166], et: "alt piston mic" }, { next: "s2", at: () => [160, 192], et: "alt piston mare" }, { next: "m", at: () => [616, 26], et: "alt corp", ep: "s" }, { apasa: "r", at: () => [616, 54], et: "reia", ep: "s" }]);
   return bucla(P.c, (dt) => {
     if (!prins && d1 > 0) d1 = Math.max(0, d1 - dt * 200);              // pistonul mic revine, supapa lasă uleiul din rezervor
     const F2 = F1 * s2 / s1, G = m * 10, pk = F1 / (s1 / 10000) / 1000, hb = Math.min(60, ridicat);
@@ -934,6 +986,7 @@ S.arhimede = (el) => {
   ctl.querySelector('[data-k="c"]').onchange = (e) => { rc = +e.target.value; };
   ctl.querySelector('[data-k="l"]').onchange = (e) => { rl = +e.target.value; };
   tragere(P, { start: (x, y) => { prins = Math.abs(x - XC) < 60 && y > yb - LAT - 190 && y < yb + 20; dy = yb - y; return prins; }, muta: (x, y) => { yb = Math.max(236, Math.min(330, y + dy)); }, lasa: () => { prins = false; } });
+  manevre(P, ctl, [{ semn: 1, dir: "v", at: () => [XC + 40, yb - LAT / 2] }, { next: "c", at: () => [360, 270], et: "alt corp" }, { next: "l", at: () => [360, 300], et: "alt lichid" }]);
   return bucla(P.c, () => {
     const V = 0.0001, G = rc * V * 10;
     let f = Math.max(0, Math.min(1, (yb - YS) / LAT));
@@ -987,6 +1040,7 @@ S.plutire = (el) => {
     muta: (x, y) => { const c = corp[tras]; c.x = Math.max(X1 + A / 2, Math.min(X2 - A / 2, x)); c.y = Math.max(A / 2, Math.min(YF - A / 2, y)); c.liber = false; },
     lasa: () => { if (tras >= 0) corp[tras].liber = true; tras = -1; }
   });
+  manevre(P, ctl, [...corp.map((c) => ({ semn: 1, dir: "o", at: () => [c.x + 18, c.y + 16] })), { next: "l", at: () => [48, 344], et: "alt lichid" }, { apasa: "r", at: () => [592, 344], et: "reia", ep: "s" }]);
   return bucla(P.c, (dt) => {
     const x = P.x; x.clearRect(0, 0, 640, 360);
     const bg = foto("acvariu"); if (bg) x.drawImage(bg, 90, 40, 625, 700, 0, 0, 640, 360);
@@ -1040,6 +1094,7 @@ S.lucru = (el) => {
     muta: (px) => { const nou = Math.min(640 - 34 - LR - BW, px - LR - BW); if (nou > bx) bx = nou; merge = true; },
     lasa: () => { merge = false; }
   });
+  manevre(P, ctl, [{ semn: 1, at: () => [bx + BW + LR, Y - BH / 2] }, { next: "m", at: () => [24, 132], et: "altă masă" }, { next: "s", at: () => [24, 160], et: "altă suprafață" }, { apasa: "r", at: () => [24, 188], et: "reia" }]);
   return bucla(P.c, () => {
     const G = m * 10, Ff = mu * G, d = (bx - X0) / PX;
     const x = P.x, bg = foto("masa"), ld = foto("lada"), tx = foto(mu >= 0.6 ? "smirghel" : "gheata"); x.clearRect(0, 0, 640, 360);
@@ -1105,6 +1160,7 @@ S.putere = (el) => {
   const opreste = () => { merge = false; ceas = 0; };
   ["m1", "t1", "m2", "t2"].forEach((k) => q(k).onchange = (e) => { M[+k[1] - 1][k[0]] = +e.target.value; opreste(); });
   q("p").onclick = () => { ceas = 0; merge = true; };
+  manevre(P, ctl, [...M.map((c) => ({ dir: "v", R: 30, at: () => { const f = Math.min(1, ceas / c.t); return [c.x + 40, Y0 - f * (Y0 - YS) - 16]; }, muta: (X, Y) => { merge = false; ceas = Math.max(0, Math.min(1, (Y0 - 16 - Y) / (Y0 - YS))) * c.t; } })), { apasa: "p", at: () => [288, 22], et: "pornește" }, { next: "m1", at: () => [24, 24], et: "masa 1" }, { next: "t1", at: () => [24, 52], et: "timpul 1" }, { next: "m2", at: () => [616, 24], et: "masa 2", ep: "s" }, { next: "t2", at: () => [616, 52], et: "timpul 2", ep: "s" }]);
   return bucla(P.c, (dt) => {
     if (merge) { ceas += dt * VIT; if (ceas >= Math.max(M[0].t, M[1].t)) { ceas = Math.max(M[0].t, M[1].t); merge = false; } }
     const x = P.x, bg = foto("macarale"), ld = foto("lada"); x.clearRect(0, 0, 640, 360);
@@ -1155,6 +1211,7 @@ S.energie = (el) => {
     muta: (x, y) => { let best = 1e9; for (let i = -200; i <= 200; i++) { const t = i / 200 * SM, p = punct(t), d = Math.hypot(px(p) - x, py(p) - 20 - y); if (d < best) { best = d; sp = t; } } v = 0; h0 = punct(sp).h; e = g * h0; fata = sp > 0 ? -1 : 1; },
     lasa: () => { prins = false; pune(false); }
   });
+  manevre(P, ctl, [{ semn: 1, dir: "o", at: () => { const p = punct(sp); return [px(p) - 24 * Math.sin(p.f), py(p) - 24 * Math.cos(p.f)]; } }, { k: "m", sina: [24, 26, 170, 26], et: "masa", el: [186, 31, "left"] }, { next: "f", at: () => [24, 56], et: "altă frecare" }, { apasa: "p", at: () => [24, 84], et: "pauză / continuă" }, { apasa: "r", at: () => [24, 112], et: "reia" }]);
   return bucla(P.c, (dt) => {
     if (!prins && !pauza) {
       const n = 30, t = Math.min(dt, 0.05) * (lent ? 0.25 : 1) / n;
@@ -1214,6 +1271,7 @@ S.conservare = (el) => {
     muta: (px, py) => { th = Math.max(-1.2, Math.min(1.2, Math.atan2(px - OX, Math.max(1, py - OY)))); om = 0; E0 = m * g * L * (1 - Math.cos(th)); },
     lasa: () => { prins = false; }
   });
+  manevre(P, ctl, [{ semn: 1, at: () => [OX + LP * Math.sin(th), OY + LP * Math.cos(th)] }, { apasa: "f", at: () => [24, 290], et: "frecarea aerului" }, { apasa: "r", at: () => [24, 318], et: "oprește" }]);
   return bucla(P.c, (dt) => {
     if (!prins) for (let i = 0; i < 20; i++) { const h = dt / 20; om += (-(g / L) * Math.sin(th) - (fr ? 0.35 * om : 0)) * h; th += om * h; }
     const Ep = m * g * L * (1 - Math.cos(th)), Ec = m * (om * L) ** 2 / 2;
@@ -1265,6 +1323,7 @@ S.parghie = (el) => {
     muta: (px) => { if (prins < 0) return; const k = Math.round((px - OX) / PAS); st.p[prins] = prins === 0 ? Math.max(-NP, Math.min(-1, k)) : Math.max(1, Math.min(NP, k)); },
     lasa: () => { prins = -1; }
   });
+  manevre(P, ctl, [...[0, 1].map((i) => ({ semn: 1, at: () => { const [a, b] = pct(st.p[i], ung); return [a, b + 34]; } })), { next: "n1", at: () => [24, 330], et: "alte greutăți" }, { next: "n2", at: () => [616, 330], et: "alte greutăți", ep: "s" }, { apasa: "r", at: () => [616, 300], et: "reia", ep: "s" }]);
   return bucla(P.c, (dt) => {
     const M1 = st.n[0] * -st.p[0], M2 = st.n[1] * st.p[1];   // F · b, în N · (10 cm)
     const tinta = M1 === M2 ? 0 : (M1 > M2 ? -0.16 : 0.16);
@@ -1326,6 +1385,7 @@ S.scripete = (el) => {
     muta: (px, py) => { d = Math.max(d, Math.min(DM, (jos() ? 1 : -1) * (py - y0m()) / PX)); trage = true; },
     lasa: () => { trage = false; }
   });
+  manevre(P, ctl, [{ semn: 1, dir: "v", at: () => mana() }, { next: "t", at: () => [24, 26], et: "alt sistem" }, { next: "n", at: () => [170, 26], et: "alți scripeți" }, { next: "m", at: () => [320, 26], et: "altă masă" }, { apasa: "r", at: () => [24, 400], et: "reia" }]);
   return bucla(P.c, () => {
     const G = m * 10, k = castig(n), F1 = G / k, h = d / k, KF = 60 / G, dp = d * PX, hp = h * PX;
     const x = P.x, bg = foto("suportLat"), sc = foto("scripeteR"), gr = foto("greutate"); x.clearRect(0, 0, 640, 420);
@@ -1405,6 +1465,7 @@ S.plan = (el) => {
     muta: (px, py) => { const gm = geom(), pr = ((px - A[0] - kc() * gm.n[0]) * gm.u[0] + (py - A[1] - kc() * gm.n[1]) * gm.u[1] - BL - FIR - 66) / PX - S0; s = Math.max(s, Math.min(smax(), pr)); trage = true; },
     lasa: () => { trage = false; }
   });
+  manevre(P, ctl, [{ semn: 1, dir: "o", at: () => dinam(geom()) }, { dir: "v", at: () => { const gm = geom(); return [A[0] + LP * PX * gm.cs, A[1] - H * PX - 4]; }, muta: (X, Y) => { const h = Math.max(1, Math.min(4, Math.round((A[1] - 4 - Y) / PX / .2))) - 1, e = q("h"); if (e.selectedIndex !== h) { e.selectedIndex = h; e.dispatchEvent(new Event("change")); } } }, { next: "m", at: () => [24, 26], et: "altă masă" }, { apasa: "f", at: () => [24, 54], et: "cu / fără frecare" }, { apasa: "r", at: () => [24, 82], et: "reia" }]);
   return bucla(P.c, () => {
     const gm = geom(), G = m * 10, F = G * gm.sn + (fr ? MU * G * gm.cs : 0), h = s * gm.sn;
     const x = P.x, bg = foto("masaLat"), corp = foto(fr ? "bloc" : "carut"), gr = foto("greutate"), sp = foto("resortSpire"), ser = "italic 700 18px 'Times New Roman', serif"; x.clearRect(0, 0, 640, 380);
@@ -1472,6 +1533,7 @@ S.azimut = (el) => {
   q("a").oninput = (e) => { A = +e.target.value; q("av").textContent = A + "°"; };
   q("d").oninput = (e) => { D = +e.target.value; q("dv").textContent = D + " m"; };
   const poz = (az, d) => [O[0] + d * K * Math.sin(az * Math.PI / 180), O[1] - d * K * Math.cos(az * Math.PI / 180)];
+  manevre(P, ctl, [{ dir: "o", R: 30, at: () => poz(A, D), muta: (X, Y) => { const dx = X - O[0], dy = O[1] - Y, d = Math.min(160, Math.round(Math.hypot(dx, dy) / K / 10) * 10), a = d ? (Math.round(Math.atan2(dx, dy) * 36 / Math.PI) * 5 + 360) % 360 : A; q("a").value = a; q("d").value = d; ["a", "d"].forEach((k) => q(k).dispatchEvent(new Event("input"))); } }]);
   return bucla(P.c, () => {
     const x = P.x, bg = foto("pajiste"); x.clearRect(0, 0, 640, 360);
     if (bg) x.drawImage(bg, 0, 0, 640, 360);
@@ -1513,6 +1575,7 @@ S.relativ = (el) => {
   q("m").onchange = (e) => { mers = e.target.checked; reia(); };
   q("p").onclick = () => { merge = !merge; };
   q("r").onclick = reia;
+  manevre(P, ctl, [{ R: 34, at: () => { const xb = 1 + V * t, cam = ref === "c" ? 0 : xb - 12; return [Math.max(30, Math.min(606, 40 + (xb + LB - cam) * PX - 26)), 184]; }, start: () => t, muta: (X, Y, a) => { merge = false; t = Math.max(0, Math.min(4, a.o + (X - a.ox - a.x0) / (V * PX))); }, apasa: "p" }, { apasa: "p", at: () => [616, 24], et: "pornește", ep: "s" }, { apasa: "m", at: () => [616, 50], et: "pasagerul merge / stă", ep: "s" }, { next: "ref", at: () => [616, 76], et: "schimbă reperul", ep: "s" }]);
   return bucla(P.c, (dt) => {
     if (merge) { t += dt; if (t >= 4) { t = 4; merge = false; } }
     const xb = 1 + V * t, xp = 2 + (mers ? VP * t : 0);   // în m: spatele autobuzului e la xb de copac, pasagerul la xp de spatele autobuzului
@@ -1561,6 +1624,7 @@ S.uniform = (el) => {
   q("m2").onchange = (e) => { M[1] = e.target.value; t = 0; merge = false; };
   q("p").onclick = () => { t = 0; merge = true; };
   const tmax = () => Math.min(10, ...M.map((m) => { let k = 0; while (k < 10 && DIST[m](k + 0.05) <= 120) k += 0.05; return k; }));
+  manevre(P, ctl, [...[0, 1].map((i) => ({ R: 34, at: () => [Math.min(620, X0 + DIST[M[i]](t) * PX + 12), i * 122 + 60], muta: (X) => { merge = false; const T = tmax(); let b = 0, m = 1e9; for (let u = 0; u <= T + 1e-6; u += 0.05) { const d = Math.abs(X0 + DIST[M[i]](u) * PX + 12 - X); if (d < m) { m = d; b = u; } } t = b; } })), { apasa: "p", at: () => [616, 20], et: "pornește", ep: "s" }, { next: "m1", at: () => [52, 20], et: "alt mobil" }, { next: "m2", at: () => [52, 142], et: "alt mobil" }]);
   return bucla(P.c, (dt) => {
     if (merge) { t += dt; const tm = tmax(); if (t >= tm) { t = tm; merge = false; } }
     const x = P.x, bg = foto("sosea"), si = foto("sina"); x.clearRect(0, 0, 640, 268);
@@ -1601,6 +1665,7 @@ S.grafic = (el) => {
   const d1 = (s) => v * s, d2 = (s) => m2 === 1 ? Math.max(0, v * (s - 4)) : m2 === 2 ? 3 * s : null;
   const X = (s) => O[0] + s * KX, Y = (d) => O[1] - d * KY;
   tragere(P, { start: (px, py) => py > 125 && px > O[0] && px < X(TM) + 10, muta: (px) => { tc = Math.max(0, Math.min(t, Math.round((px - O[0]) / KX * 2) / 2)); }, lasa: () => {} });
+  manevre(P, ctl, [{ R: 34, at: () => [Math.min(622, 72 + Math.min(60, d1(t)) * 9), 66], muta: (X) => { merge = false; tc = -1; t = Math.max(0, Math.min(TM, (X - 72) / 9 / v)); } }, { semn: 1, at: () => (t > 0 && !merge ? [X(tc >= 0 ? tc : t), O[1]] : null) }, { apasa: "p", at: () => [622, 20], et: "pornește", ep: "s" }, { next: "v", at: () => [622, 136], et: "altă viteză", ep: "s" }, { next: "m2", at: () => [622, 164], et: "al doilea mobil", ep: "s" }]);
   return bucla(P.c, (dt) => {
     if (merge) { t += dt; if (t >= TM) { t = TM; merge = false; } }
     const x = P.x; x.clearRect(0, 0, 640, 392);
@@ -1643,6 +1708,7 @@ S.traiectorie = (el) => {
   const q = (k) => ctl.querySelector(`[data-k="${k}"]`);
   q("r").onchange = (e) => { ru = e.target.value; s = 0; merge = false; };
   q("p").onclick = () => { s = 0; merge = true; };
+  manevre(P, ctl, [{ dir: "o", R: 34, at: () => { const [a, b] = px(DR[ru].p(s)); return [a, b - 26]; }, start: () => { merge = false; }, muta: (X, Y) => { const D = DR[ru]; let b = s, m = 1e9; for (let u = Math.max(0, s - D.L * .2); u <= Math.min(D.L, s + D.L * .2); u += 1) { const [a, c] = px(D.p(u)), d = Math.hypot(a - X, c - 26 - Y); if (d < m) { m = d; b = u; } } s = b; } }, { apasa: "p", at: () => [24, 26], et: "pornește" }, { next: "r", at: () => [24, 54], et: "altă traiectorie" }]);
   return bucla(P.c, (dt) => {
     const D = DR[ru];
     if (merge) { s += dt * D.L / 5; if (s >= D.L) { s = D.L; merge = false; } }   // fiecare traseu durează 5 s

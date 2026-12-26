@@ -124,9 +124,9 @@ T["1-2"] = {
     { t: "def", titlu: "Regula mâinii stângi", h: `<p>Așezăm mâna stângă astfel, încât liniile de inducție (componenta ${sb("B", "⊥")}) să intre perpendicular în palmă, iar cele patru degete întinse să arate sensul curentului. Atunci degetul mare, întins lateral sub unghi drept, arată sensul forței electromagnetice.</p><p>Regula a fost formulată de fizicianul englez John A. Fleming (1849–1945).</p>` },
     { t: "fig", id: "manaStanga12", cap: "Regula mâinii stângi pentru forța electromagnetică.",
       pts: [
-        { x: 13.7, y: 39.1, t: "Liniile de inducție", d: "Intră perpendicular în palmă.", k: ["B"] },
-        { x: 81.7, y: 85.8, t: "Cele patru degete", d: "Arată sensul curentului prin conductor.", k: ["I"] },
-        { x: 50.4, y: 15.2, t: "Degetul mare", d: "Arată sensul forței electromagnetice.", k: ["F"] }
+        { x: 22.3, y: 43.7, t: "Liniile de inducție", d: "Intră perpendicular în palmă.", k: ["B"] },
+        { x: 74.4, y: 66, t: "Cele patru degete", d: "Arată sensul curentului prin conductor.", k: ["I"] },
+        { x: 57, y: 27, t: "Degetul mare", d: "Arată sensul forței electromagnetice.", k: ["F"] }
       ] },
     { t: "stop", q: "Un conductor parcurs de curent este așezat de-a lungul liniilor unui câmp magnetic omogen. Ce forță acționează asupra lui?",
       opt: ["Forța maximă IlB", "Jumătate din forța maximă", "Forța este nulă", "Depinde de sensul curentului"], c: 2,

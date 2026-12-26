@@ -947,26 +947,16 @@ F.releu = () => `<svg viewBox="0 0 700 330" class="ilus" role="img" aria-label="
 
 /* ---------- Forța electromagnetică și regula mâinii stângi ---------- */
 F.manastanga = () => {
-  /* stânga: polul N sus, S jos, B în jos; conductor ⊙ (curent spre noi): F spre dreapta */
+  /* polul N sus, S jos, B în jos; conductor ⊙ (curent spre noi): F spre dreapta */
   let linii = "";
-  [120, 160, 240, 280].forEach((x) => { linii += `<line class="st2" x1="${x}" y1="92" x2="${x}" y2="238"/>${varf4(x, 210, Math.PI / 2, "fl-k", 8)}`; });
-  /* dreapta: câmpul intră în foaie (×), curentul spre dreapta, F în sus; mâna stângă cu palma spre noi */
-  let x = "";
-  for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { const px = 420 + i * 46, py = 96 + j * 56; x += `<text class="tx sm" x="${px}" y="${py}" text-anchor="middle" style="font-size:15px;fill:var(--s2)">×</text>`; }
-  const mana = `<path d="M490 205 C470 205 462 190 462 176 L462 150 C462 138 470 132 482 132 L590 132 C602 132 606 140 604 146 C602 152 596 154 588 154 L548 154 L600 156 C612 156 614 166 604 170 L548 172 L598 174 C610 175 610 186 598 188 L548 190 L590 192 C600 193 600 204 588 205 Z" style="fill:#fcd9b6;stroke:#b45309;stroke-width:2;opacity:.95"/>
-    <path d="M482 132 C478 116 480 96 488 82 C494 72 506 74 506 86 L504 132" style="fill:#fcd9b6;stroke:#b45309;stroke-width:2"/>`;
-  return `<svg viewBox="0 0 700 330" class="ilus" role="img" aria-label="Stânga: conductor cu curent spre noi între polul nord de sus și polul sud de jos; forța electromagnetică îl împinge spre dreapta. Dreapta: regula mâinii stângi, cu liniile de câmp intrând în palmă, degetele în sensul curentului și degetul mare în sensul forței">
-  <g data-k="poli"><rect x="90" y="50" width="220" height="40" rx="6" style="fill:${RN}"/><text x="200" y="78" text-anchor="middle" style="fill:#fff;font:800 22px Inter,sans-serif">N</text>
-    <rect x="90" y="240" width="220" height="40" rx="6" style="fill:${BS}"/><text x="200" y="268" text-anchor="middle" style="fill:#fff;font:800 22px Inter,sans-serif">S</text></g>
-  <g>${linii}<text class="tx it" x="128" y="140">B</text></g>
-  <g data-k="cond">${spreNoi(200, 165, 16)}<text class="tx it c4" x="176" y="200">I</text></g>
-  <g data-k="forta">${sag4(222, 165, 292, 165)}<text class="tx it c5" x="268" y="152">F</text></g>
-  <text class="tx sm" x="200" y="312" text-anchor="middle">vedere din față</text>
-  <g data-k="mana"><rect x="392" y="60" width="290" height="236" rx="12" class="fl-c" style="opacity:.45"/>${x}${mana}
-    ${sag4(470, 246, 650, 246, "st4", "mk4")}<text class="tx it c4" x="640" y="236">I</text>
-    ${sag4(452, 132, 452, 72)}<text class="tx it c5" x="432" y="84">F</text>
-    <text class="tx sm" x="537" y="288" text-anchor="middle">× liniile de câmp intră în foaie (în palmă)</text>
-    <text class="tx sm" x="640" y="80" text-anchor="end">mâna stângă, cu palma spre tine</text></g>
+  [190, 260, 440, 510].forEach((x) => { linii += `<line class="st2" x1="${x}" y1="82" x2="${x}" y2="248"/>${varf4(x, 216, Math.PI / 2, "fl-k", 9)}`; });
+  return `<svg viewBox="0 0 700 330" class="ilus" role="img" aria-label="Conductor cu curent spre noi între polul nord de sus și polul sud de jos; forța electromagnetică îl împinge spre dreapta">
+  <g data-k="poli"><rect x="140" y="30" width="420" height="50" rx="8" style="fill:${RN}"/><text x="350" y="64" text-anchor="middle" style="fill:#fff;font:800 26px Inter,sans-serif">N</text>
+    <rect x="140" y="250" width="420" height="50" rx="8" style="fill:${BS}"/><text x="350" y="284" text-anchor="middle" style="fill:#fff;font:800 26px Inter,sans-serif">S</text></g>
+  <g>${linii}<text class="tx it" x="204" y="124">B</text></g>
+  <g data-k="cond">${spreNoi(350, 165, 19)}<text class="tx it c4" x="318" y="204">I</text></g>
+  <g data-k="forta">${sag4(376, 165, 480, 165)}<text class="tx it c5" x="452" y="150">F</text></g>
+  <text class="tx sm" x="350" y="322" text-anchor="middle">vedere din față</text>
 </svg>`;
 };
 

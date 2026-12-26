@@ -124,9 +124,9 @@ T["1-2"] = {
     { t: "def", titlu: "The left-hand rule", h: `<p>We place the left hand so that the induction lines (the component ${sb("B", "⊥")}) enter the palm perpendicularly and the four outstretched fingers point in the direction of the current. Then the thumb, held out at a right angle, shows the direction of the electromagnetic force.</p><p>The rule was stated by the English physicist John A. Fleming (1849–1945).</p>` },
     { t: "fig", id: "manaStanga12", cap: "The left-hand rule for the electromagnetic force.",
       pts: [
-        { x: 13.7, y: 39.1, t: "The induction lines", d: "They enter the palm perpendicularly.", k: ["B"] },
-        { x: 81.7, y: 85.8, t: "The four fingers", d: "They show the direction of the current in the conductor.", k: ["I"] },
-        { x: 50.4, y: 15.2, t: "The thumb", d: "It shows the direction of the electromagnetic force.", k: ["F"] }
+        { x: 22.3, y: 43.7, t: "The induction lines", d: "They enter the palm perpendicularly.", k: ["B"] },
+        { x: 74.4, y: 66, t: "The four fingers", d: "They show the direction of the current in the conductor.", k: ["I"] },
+        { x: 57, y: 27, t: "The thumb", d: "It shows the direction of the electromagnetic force.", k: ["F"] }
       ] },
     { t: "stop", q: "A current-carrying conductor is placed along the lines of a uniform magnetic field. What force acts on it?",
       opt: ["The maximum force IlB", "Half of the maximum force", "The force is zero", "It depends on the direction of the current"], c: 2,

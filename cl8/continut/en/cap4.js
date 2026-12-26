@@ -234,12 +234,11 @@ T["4-3"] = {
     { t: "p", h: "Let us hang a piece of conductor on two thin threads, like a swing, between the poles of a horseshoe magnet. While no current flows through the conductor, it stays still. When we close the circuit, the conductor is <b>pushed</b> to one side, out from between the poles or deeper in. If we reverse the current or turn the magnet over, the conductor is pushed the opposite way." },
     { t: "def", titlu: "The electromagnetic force", h: "<p>The force with which a magnetic field acts on a conductor carrying an electric current is called the <b>electromagnetic force</b> (or the Ampère force).</p><p>The electromagnetic force is perpendicular both to the conductor and to the magnetic field lines. Its direction depends on the <b>direction of the current</b> and on the <b>direction of the field lines</b>. If the conductor lies along the field lines, the force is zero.</p>" },
     { t: "def", titlu: "The left-hand rule", h: "<p>Hold your left hand so that the magnetic field lines go into the palm and the four outstretched fingers point in the direction of the current. The thumb, held out at 90°, then shows the direction of the <b>electromagnetic force</b>.</p>" },
-    { t: "fig", id: "manastanga", cap: "The electromagnetic force on a conductor between the poles of a magnet (front view) and the left-hand rule. Tap the numbers.",
+    { t: "fig", id: "manastanga", cap: "The conductor between the poles of a magnet, seen from the front. Tap the numbers.",
       pts: [
-        { x: 6, y: 8, t: "The poles of the magnet", d: "The north pole is at the top, the south pole at the bottom. Between them the field lines go from top to bottom.", k: ["poli"] },
-        { x: 20, y: 44, t: "The conductor", d: "The sign ⊙ shows that the wire is perpendicular to the page and the current comes towards us.", k: ["cond"] },
-        { x: 44, y: 39, t: "The electromagnetic force", d: "The field pushes the conductor to the right: the force is perpendicular both to the wire and to the field lines.", k: ["forta"] },
-        { x: 66, y: 8, t: "The left-hand rule", d: "The lines go into the palm, the fingers show the direction of the current, the thumb shows the direction of the force.", k: ["mana"] }
+        { x: 15, y: 16, t: "The poles of the magnet", d: "The north pole is at the top, the south pole at the bottom. Between them the field lines go from top to bottom.", k: ["poli"] },
+        { x: 44.5, y: 44, t: "The conductor", d: "The sign ⊙ shows that the wire is perpendicular to the page and the current comes towards us.", k: ["cond"] },
+        { x: 74, y: 50, t: "The electromagnetic force", d: "The field pushes the conductor to the right: the force is perpendicular both to the wire and to the field lines.", k: ["forta"] }
       ] },
     { t: "sim", nume: "forta" },
     { t: "stop", q: "A magnetic field pushes a conductor carrying a current to the left. Which way will it be pushed if we reverse both the current and the poles of the magnet?",

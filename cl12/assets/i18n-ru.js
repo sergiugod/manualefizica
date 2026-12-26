@@ -3403,5 +3403,6 @@ I.exersare.EM = {
 }
 
 /* Textele scrise deja în pagină se traduc din nou, acum că dicționarul e încărcat. */
+I.adauga({"Știai că…?": "Знаешь ли ты, что…?", "Fii în siguranță": "Береги себя"});
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();

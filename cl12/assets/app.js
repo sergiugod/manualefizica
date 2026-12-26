@@ -395,7 +395,7 @@ function paginaTema(id) {
 function actualizeazaPct(id) {
   const t = document.getElementById("pct"); if (t) t.textContent = progresTema(id) + "%";
 }
-const ETICH = { def: "Definiție", ret: "Reține", ist: "Din istorie", exp: "Experiment", ext: "Extindere" };
+const ETICH = { stiai: "Știai că…?", sig: "Fii în siguranță", def: "Definiție", ret: "Reține", ist: "Din istorie", exp: "Experiment", ext: "Extindere" };
 function titluBox(b) {             // eticheta colorată + titlul, fără repetări („Reține Reține”)
   const e = T(ETICH[b.t]), t = b.titlu || "", n = norm(t), ne = norm(e);
   if (!t || n === ne || n.startsWith(ne.slice(0, 6))) {
@@ -426,7 +426,7 @@ function blocuri(lista) {          // paragrafele consecutive stau în același 
 function bloc(b) {
   switch (b.t) {
     case "p": return `<div class="card"><p class="txt">${b.h}</p></div>`;
-    case "def": case "ret": case "ist": case "exp": case "ext":
+    case "def": case "ret": case "ist": case "exp": case "ext": case "stiai": case "sig":
       return `<div class="box ${b.t}"${b.t === "def" ? ` data-b="${reg(b)}"` : ""}><h4>${titluBox(b)}</h4>${b.h}</div>`;
     case "formula": return `<div class="formula">${b.h}</div>`;
     case "sim": return `<div class="sim-mount" data-sim="${b.nume}"></div>`;
@@ -534,6 +534,7 @@ function paginaRezumat(h, p) {
   const cp = capPag(h), ult = cp.teme.filter((t) => t.id && M.teme[t.id]).slice(-1)[0], evx = (cp.extra || []).find((x) => M.pagini[x.id] && M.pagini[x.id].tip === "evaluare");
   view.innerHTML = bandaSus({ crumb: crumbCap(h), nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `${chipMan(xPag(h).p)}<span class="chip">${p.cartonase.length} cartonașe</span><span class="chip">${p.formule.length} formule</span>` }) + `
   <div class="w band pan">
+    ${window.HARTA ? HARTA.html(h, p) : ""}
     <div class="sh"><div><div class="kick">Repetă</div><h2>Concepte-cheie</h2><p>Gândește-te la definiție, apoi apasă pe cartonaș ca să te verifici.</p></div></div>
     <div class="cards">${p.cartonase.map(([a, b], j) => `<button class="flip" data-j="${j}"><b>${a}</b><span class="d" hidden>${b}</span><span class="small muted c">apasă pentru definiție</span></button>`).join("")}</div>
     <div class="sh"><div><div class="kick">Formule</div><h2>Formulele capitolului</h2></div></div>
@@ -547,6 +548,7 @@ function paginaRezumat(h, p) {
   </div>`;
   leagaNav();
   view.querySelectorAll(".exr-b").forEach((b) => b.onclick = () => { const r = b.nextElementSibling, o = r.hidden; r.hidden = !o; b.textContent = o ? "Ascunde rezolvarea" : "Arată rezolvarea"; b.setAttribute("aria-expanded", o); });
+  if (window.HARTA) HARTA.leaga(view);
   view.querySelectorAll(".flip").forEach((b) => b.onclick = () => { const o = b.classList.toggle("open"); b.querySelector(".d").hidden = !o; b.querySelector(".c").hidden = o; });
   view.querySelectorAll(".check input").forEach((x) => x.onchange = () => { (P.check[h] = P.check[h] || [])[+x.dataset.j] = x.checked; salveaza(); });
 }

@@ -234,12 +234,11 @@ T["4-3"] = {
     { t: "p", h: "Să atârnăm o bucată de conductor pe două fire subțiri, ca pe un leagăn, între polii unui magnet potcoavă. Cât timp prin conductor nu trece curent, el stă nemișcat. Când închidem circuitul, conductorul este <b>împins</b> într-o parte, ieșind dintre poli sau intrând mai adânc. Dacă schimbăm sensul curentului sau întoarcem magnetul, conductorul este împins în partea opusă." },
     { t: "def", titlu: "Forța electromagnetică", h: "<p>Forța cu care câmpul magnetic acționează asupra unui conductor parcurs de curent electric se numește <b>forță electromagnetică</b> (sau forța lui Ampère).</p><p>Direcția forței electromagnetice este perpendiculară atât pe conductor, cât și pe liniile câmpului magnetic. Sensul ei depinde de <b>sensul curentului</b> și de <b>sensul liniilor de câmp</b>. Dacă conductorul este așezat de-a lungul liniilor de câmp, forța este nulă.</p>" },
     { t: "def", titlu: "Regula mâinii stângi", h: "<p>Așază mâna stângă astfel încât liniile câmpului magnetic să intre în palmă, iar cele patru degete întinse să arate sensul curentului. Degetul mare, îndepărtat la 90°, arată atunci sensul <b>forței electromagnetice</b>.</p>" },
-    { t: "fig", id: "manastanga", cap: "Forța electromagnetică asupra unui conductor între polii unui magnet (vedere din față) și regula mâinii stângi. Apasă pe numere.",
+    { t: "fig", id: "manastanga", cap: "Conductorul dintre polii unui magnet, văzut din față. Apasă pe numere.",
       pts: [
-        { x: 6, y: 8, t: "Polii magnetului", d: "Polul nord este sus, polul sud jos. Între ei, liniile de câmp merg de sus în jos.", k: ["poli"] },
-        { x: 20, y: 44, t: "Conductorul", d: "Semnul ⊙ arată că firul este perpendicular pe foaie, iar curentul vine spre noi.", k: ["cond"] },
-        { x: 44, y: 39, t: "Forța electromagnetică", d: "Câmpul împinge conductorul spre dreapta: forța este perpendiculară și pe fir, și pe liniile de câmp.", k: ["forta"] },
-        { x: 66, y: 8, t: "Regula mâinii stângi", d: "Liniile intră în palmă, degetele arată sensul curentului, degetul mare arată sensul forței.", k: ["mana"] }
+        { x: 15, y: 16, t: "Polii magnetului", d: "Polul nord este sus, polul sud jos. Între ei, liniile de câmp merg de sus în jos.", k: ["poli"] },
+        { x: 44.5, y: 44, t: "Conductorul", d: "Semnul ⊙ arată că firul este perpendicular pe foaie, iar curentul vine spre noi.", k: ["cond"] },
+        { x: 74, y: 50, t: "Forța electromagnetică", d: "Câmpul împinge conductorul spre dreapta: forța este perpendiculară și pe fir, și pe liniile de câmp.", k: ["forta"] }
       ] },
     { t: "sim", nume: "forta" },
     { t: "stop", q: "Un conductor parcurs de curent este împins de câmpul magnetic spre stânga. Încotro va fi împins, dacă schimbăm și sensul curentului, și polii magnetului?",

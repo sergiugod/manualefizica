@@ -3227,5 +3227,6 @@ I.exersare.C3 = {
 }
 
 /* Textele scrise deja în pagină se traduc din nou, acum că dicționarul e încărcat. */
+I.adauga({"Știai că…?": "Did you know…?", "Fii în siguranță": "Stay safe"});
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();

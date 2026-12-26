@@ -33,7 +33,7 @@ function bucla(canvas, fn) {
   const pas = (now) => {
     if (!activ) return;
     const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;   // primul cadru poate veni „din trecut”
-    if (viz) fn(dt, now);
+    if (viz) { fn(dt, now); if (canvas._man) canvas._man(now); }
     id = requestAnimationFrame(pas);
   };
   id = requestAnimationFrame(pas);
@@ -67,6 +67,46 @@ function deseneazaPendul(x, C, px, py, lpx, th, r = 13) {
   return [bx, by];
 }
 
+/* ===== manevre:început ===== Manevrarea directă a simulărilor, cu mouse-ul, cu creionul sau cu degetul.
+   manevre(P, ctl, lista): fiecare element este un loc din desen pe care elevul îl poate trage sau apăsa.
+     k – cheia cursorului schimbat; sina: [x0, y0, x1, y1] – drumul mânerului, de la minim la maxim; at – locul mânerului: () => [x, y] sau null
+     pune: (X, Y) => valoarea; rel: (dx, dy) => cu cât se schimbă; apasa – cheia butonului sau o funcție; next – cheia listei din care se trece la următorul element
+     zona – (X, Y) => true unde se poate prinde; start / muta / stop – tragere cu reguli proprii; semn – numai semnul, tragerea o face funcția „tragere”
+     et – eticheta; ep – locul ei: "s" stânga, "d" dreapta, "j" jos, "u" sus; el: [x, y, aliniere] – loc fix; dir – "h", "v", "o", "a" (apăsare) */
+function pctMan(P, e) { const r = P.c.getBoundingClientRect(), s = Math.min(r.width / P.w, r.height / P.h); return [(e.clientX - r.left - (r.width - P.w * s) / 2) / s, (e.clientY - r.top - (r.height - P.h * s) / 2) / s]; }
+function manevre(P, ctl, H, txt) {
+  const c = P.c, x = P.x, g = (k) => ctl.querySelector(`[data-k="${k}"]`), lim = (v, a, b) => Math.max(a, Math.min(b, v)); let act = null, hov = null, fol = false;
+  const p = document.createElement("p"); p.className = "manevre"; p.textContent = txt || "Trage de cercurile galbene sau apasă pe ele, direct în desen, cu mouse-ul ori cu degetul. Merg și butoanele de sub desen."; const cut = c.closest(".sim"), ind = cut.querySelector(".indemn") || cut.querySelector("h4"); if (ind && !cut.querySelector(".manevre")) ind.after(p);
+  H.forEach((h) => {
+    if (h.sina) { const [a, b, e, f] = h.sina, i = g(h.k), L2 = (e - a) ** 2 + (f - b) ** 2; h.at = () => { const u = (+i.value - +i.min) / (+i.max - +i.min); return [a + (e - a) * u, b + (f - b) * u]; }; h.pune = (X, Y) => +i.min + (+i.max - +i.min) * lim(((X - a) * (e - a) + (Y - b) * (f - b)) / L2, 0, 1); h.dir = h.dir || (Math.abs(e - a) > Math.abs(f - b) ? "h" : "v"); }
+    h.trg = !!(h.k || h.muta || h.start || h.stop || h.semn); h.dir = h.dir || (h.trg ? "h" : "a");
+  });
+  const viu = (h) => !(h.k && g(h.k).disabled) && !(h.next && g(h.next).disabled), loc = (h) => (h.at && viu(h) ? h.at() : null);
+  const cauta = (X, Y) => { const s = P.w / Math.max(1, c.getBoundingClientRect().width), R = Math.max(18, 22 * s); let b = null, m = 1e9; H.forEach((h) => { if (h.semn) return; const q = loc(h); if (!q) return; const d = Math.hypot(X - q[0], Y - q[1]); if (d < Math.max(R, h.R || 0) && d < m) { m = d; b = h; } }); return b || H.find((h) => !h.semn && viu(h) && h.zona && h.zona(X, Y)) || null; };
+  const scrie = (k, v) => { const i = g(k), a = i.value; i.value = lim(v, +i.min, +i.max); if (i.value !== a) { i.dispatchEvent(new Event("input", { bubbles: true })); i.dispatchEvent(new Event("change", { bubbles: true })); } };
+  const apasa = (h, X, Y) => { if (h.next) { const s = g(h.next); s.selectedIndex = (s.selectedIndex + 1) % s.options.length; s.dispatchEvent(new Event("input", { bubbles: true })); s.dispatchEvent(new Event("change", { bubbles: true })); } else if (typeof h.apasa === "function") h.apasa(X, Y); else if (h.apasa) { const b = g(h.apasa); if (!b.disabled) b.click(); } };
+  c._cauta = cauta; c._manere = H; c.style.touchAction = "auto";
+  // pe telefon pagina se derulează normal, în afară de cazul în care degetul a prins un mâner
+  c.addEventListener("touchstart", (e) => { if (e.touches.length > 1) return; const h = cauta(...pctMan(P, e.touches[0])); if (h && h.trg) e.preventDefault(); }, { passive: false });
+  c.addEventListener("pointerdown", (e) => { fol = true; if (e.button > 0 || act) return; const [X, Y] = pctMan(P, e), h = cauta(X, Y); if (!h) return; act = { h, X, Y, x0: X, y0: Y, id: e.pointerId, mut: false }; if (h.start) act.o = h.start(X, Y, act); const q = loc(h) || [X, Y]; act.ox = q[0] - X; act.oy = q[1] - Y; if (h.k) act.v0 = +g(h.k).value; try { c.setPointerCapture(e.pointerId); } catch (z) {} if (h.trg) { c.style.cursor = "grabbing"; if (e.pointerType === "mouse") e.preventDefault(); } });
+  c.addEventListener("pointermove", (e) => { const [X, Y] = pctMan(P, e); if (!act) { hov = cauta(X, Y); c.style.cursor = hov ? (hov.trg ? "grab" : "pointer") : ""; return; } if (e.pointerId !== act.id) return; const h = act.h; if (!act.mut && Math.hypot(X - act.x0, Y - act.y0) < 5) return; act.mut = true; act.X = X; act.Y = Y; if (h.k) scrie(h.k, h.rel ? act.v0 + h.rel(X - act.x0, Y - act.y0) : h.pune(X + act.ox, Y + act.oy)); if (h.muta) h.muta(X + act.ox, Y + act.oy, act); });
+  const gata = (e, da) => { if (!act || e.pointerId !== act.id) return; const a = act; act = null; c.style.cursor = ""; if (da && !a.mut && (a.h.apasa || a.h.next)) apasa(a.h, a.X, a.Y); if (a.h.stop) a.h.stop(a.X, a.Y, a); };
+  c.addEventListener("pointerup", (e) => gata(e, true)); c.addEventListener("pointercancel", (e) => gata(e, false)); c.addEventListener("pointerleave", () => { if (!act) hov = null; });
+  c._man = (now) => {
+    const pu = .5 + .5 * Math.sin(now / 380); x.save();
+    H.forEach((h) => {
+      const q = loc(h); if (!q || h.fara) return; const [X, Y] = q, on = act && act.h === h, ap = h.dir === "a", R = (ap ? 9 : 11) + (on || hov === h ? 2.5 : 0);
+      if (h.sina) { linie(x, ...h.sina, "rgba(5,14,40,.6)", 7); linie(x, ...h.sina, "rgba(255,255,255,.75)", 3); }
+      if (!fol) disc(x, X, Y, R + 3 + 6 * pu, `rgba(255,209,102,${.34 * (1 - pu * .6)})`);
+      disc(x, X, Y, R, "rgba(10,26,60,.88)"); x.strokeStyle = "#ffd166"; x.lineWidth = 2.6; x.setLineDash([]); x.beginPath(); x.arc(X, Y, R, 0, PI2); x.stroke();
+      if (ap) disc(x, X, Y, 3.6, "#ffd166"); else { x.fillStyle = "#fff"; const v = (u) => { x.save(); x.translate(X, Y); x.rotate(u); x.beginPath(); x.moveTo(7.6, 0); x.lineTo(2.8, -3.8); x.lineTo(2.8, 3.8); x.closePath(); x.fill(); x.restore(); }; (h.dir === "h" ? [0, 2] : h.dir === "v" ? [1, 3] : [0, 1, 2, 3]).forEach((a) => v(a * Math.PI / 2)); }
+      if (h.et) { const t = typeof h.et === "function" ? h.et() : h.et, e = h.ep || "d", F = "800 13px Inter, sans-serif", K = "#ffe9b0"; if (h.el) textF(x, t, h.el[0], h.el[1], K, h.el[2], F); else textF(x, t, X + (e === "d" ? R + 6 : e === "s" ? -R - 6 : 0), Y + (e === "j" ? R + 15 : e === "u" ? -R - 6 : 5), K, e === "d" ? "left" : e === "s" ? "right" : "center", F); }
+    });
+    x.restore(); if (act && act.h.desen) act.h.desen(x, act.X, act.Y, act);
+  };
+}
+const TRM = (s) => (window.I18N ? window.I18N.t(s) : s);
+/* ===== manevre:sfârșit ===== */
 /* Tragerea corpului cu cursorul (mouse, creion sau deget).
    fn.start(x, y) întoarce true dacă tragerea începe; fn.muta(x, y); fn.lasa(). Coordonatele sunt în unitățile pânzei. */
 function tragere(P, fn) {
@@ -76,7 +116,8 @@ function tragere(P, fn) {
     return [(e.clientX - r.left - (r.width - P.w * s) / 2) / s, (e.clientY - r.top - (r.height - P.h * s) / 2) / s];
   };
   let activ = false;
-  c.addEventListener("pointerdown", (e) => { const [x, y] = pct(e); if (fn.start(x, y) === false) return; activ = true; c.classList.add("tras"); c.setPointerCapture(e.pointerId); fn.muta(x, y); e.preventDefault(); });
+  c.addEventListener("pointerdown", (e) => { const [x, y] = pct(e); if (c._cauta && c._cauta(x, y)) return; if (fn.start(x, y) === false) return; activ = true; c.classList.add("tras"); c.setPointerCapture(e.pointerId); fn.muta(x, y); e.preventDefault(); });
+  c.addEventListener("touchstart", (e) => { if (activ) e.preventDefault(); }, { passive: false });      // pagina se derulează normal dacă degetul nu a prins nimic
   c.addEventListener("pointermove", (e) => { if (activ) fn.muta(...pct(e)); });
   const gata = () => { if (!activ) return; activ = false; c.classList.remove("tras"); fn.lasa(); };
   c.addEventListener("pointerup", gata); c.addEventListener("pointercancel", gata);
@@ -240,9 +281,10 @@ S.pendul = (el) => {
   bP.onclick = () => { merge = !merge; bP.textContent = merge ? "Pauză" : "Continuă"; };
   indemn(box, "Trage bila cu cursorul într-o parte și las-o liberă: pendulul pornește din poziția aleasă.");
   ["stativ", "bilaOtel"].forEach(foto);
+  const bila = () => { const u = tras === null ? sg * Ag * Math.PI / 180 * Math.cos(PI2 * t / (PI2 * Math.sqrt(l / G))) : tras; return [PX + l * sc * Math.sin(u), PY + l * sc * Math.cos(u)]; };
   const MAXA = 20 * Math.PI / 180;
   tragere(P, {
-    start: (x, y) => y > PY,
+    start: (x, y) => { const b = bila(); return Math.hypot(x - b[0], y - b[1]) < 60; },
     muta: (x, y) => {
       tras = Math.max(-MAXA, Math.min(MAXA, Math.atan2(x - PX, y - PY)));
       slA.value = Math.max(2, Math.round(Math.abs(tras) * 180 / Math.PI)); ctl.querySelector('[data-v="a"]').textContent = slA.value + "°";
@@ -256,6 +298,7 @@ S.pendul = (el) => {
     linie(x, x1, y, x2, y, c, 2);
     for (const [a, d] of [[x1, 1], [x2, -1]]) { x.fillStyle = c; x.beginPath(); x.moveTo(a, y); x.lineTo(a + 7 * d, y - 4); x.lineTo(a + 7 * d, y + 4); x.fill(); }
   };
+  manevre(P, ctl, [{ semn: 1, at: bila }, { k: "l", sina: [336, 80, 336, 290], et: "lungimea", el: [350, 64, "right"] }, { apasa: "p", at: () => [24, 24], et: "pauză / continuă" }]);
   return bucla(P.c, (dt) => {
     if (merge && tras === null) t += dt;
     const T = PI2 * Math.sqrt(l / G), A = tras === null ? Ag * Math.PI / 180 : Math.abs(tras), th = tras === null ? sg * A * Math.cos(PI2 * t / T) : tras;
@@ -324,10 +367,11 @@ S.energie = (el) => {
   const m = 0.1, g = 10, L = 1, w = PI2 / 2, gam = 0.12, MAXT = Math.acos(1 - 0.1 / L), MINT = Math.acos(1 - 0.01 / L);
   let th0 = Math.acos(1 - 0.05 / L), E0 = m * g * 0.05 * 1000;   // E0 în mJ; la început h = 5 cm
   let mod = "i", thA, fi, Q, W, tras = null, fi0 = 0;
+  const bila = () => { const u = tras === null ? thA * Math.cos(fi) : tras; return [332 + 218 * Math.sin(u), 44 + 218 * Math.cos(u)]; };
   const reia = () => { thA = th0; fi = fi0; Q = 0; W = 0; };
   indemn(box, "Trage bila cu cursorul ca s-o ridici la înălțimea dorită (cel mult 10 cm), apoi las-o liberă.");
   tragere(P, {
-    start: (x, y) => y > 44,
+    start: (x, y) => { const b = bila(); return Math.hypot(x - b[0], y - b[1]) < 60; },
     muta: (x, y) => { tras = Math.max(-MAXT, Math.min(MAXT, Math.atan2(x - 332, y - 44))); },
     lasa: () => {
       th0 = Math.max(MINT, Math.abs(tras)); fi0 = tras < 0 ? Math.PI : 0;
@@ -339,6 +383,7 @@ S.energie = (el) => {
   ctl.querySelectorAll("input").forEach((i) => i.onchange = () => { mod = i.value; reia(); });
   ctl.querySelector('[data-k="r"]').onclick = reia;
   const Emec = () => m * g * L * (1 - Math.cos(thA)) * 1000;
+  manevre(P, ctl, [{ semn: 1, at: bila }, { apasa: () => { const r = [...ctl.querySelectorAll("input")]; r[(r.findIndex((z) => z.checked) + 1) % 3].click(); }, at: () => [452, 130], et: "alt regim" }, { apasa: "r", at: () => [452, 158], et: "reia" }]);
   return bucla(P.c, (dt) => {
     if (tras !== null) { thA = Math.abs(tras); fi = tras < 0 ? Math.PI : 0; Q = 0; W = 0; E0 = Math.max(1e-6, m * g * L * (1 - Math.cos(thA)) * 1000); }
     else fi += w * dt;
@@ -403,6 +448,7 @@ S.unda = (el) => {
     muta: (px, py) => { tinta = Math.max(-1.3 * A, Math.min(1.3 * A, Y0 - py)); },
     lasa: () => { mod = "liber"; }
   });
+  manevre(P, ctl, [{ semn: 1, dir: "v", at: () => [X0 - 8, Y0 - ys] }, { k: "f", sina: [130, 238, 290, 238], et: "frecvența", el: [118, 243, "right"] }, { k: "v", sina: [440, 238, 600, 238], et: "viteza undei", el: [428, 243, "right"] }, { apasa: "a", at: () => [24, 24], et: "sursa automată" }, { apasa: "p", at: () => [616, 24], et: "pauză / continuă", ep: "s" }, { apasa: "r", at: () => [616, 52], et: "reia", ep: "s" }]);
   return bucla(P.c, (dt) => {
     if (merge) {
       t += dt;
@@ -420,7 +466,7 @@ S.unda = (el) => {
     for (let i = 0; i * pas <= Lm + 1e-9; i++) { const xm = i * pas; disc(x, X0 + xm * sc, Y0 - y(xm), i === roșie ? 7 : 3, i === roșie ? C.acc : C.ink); }
     const xr = X0 + roșie * pas * sc; linie(x, xr, Y0 - A - 6, xr, Y0 + A + 6, C.acc, 1, true);
     // sursa: mânerul albastru care se poate trage
-    x.fillStyle = C.sky; x.fillRect(X0 - 16, Y0 - ys - 12, 14, 24); text(x, "sursa", X0 - 8, Y0 + A + 46, C.muted);
+    x.fillStyle = C.sky; x.fillRect(X0 - 16, Y0 - ys - 12, 14, 24); text(x, "sursa", X0 - 8, Y0 + A + 24, C.muted);
     const atins = Math.min(Lm, v * t), lam = v / f;
     if (mod === "auto") {
       const creste = [];
@@ -447,6 +493,7 @@ S.cursa = (el) => {
   const medii = [["aer", 340], ["apă", 1450], ["oțel", 5000]], d = 1000;
   let t = -1, inc = 5;
   ctl.querySelector('[data-k="s"]').onclick = () => { t = 0; inc = ctl.querySelector('[data-k="l"]').checked ? 5 : 1; };
+  manevre(P, ctl, [{ apasa: "s", at: () => [230, 214], et: "pornește" }, { apasa: "l", at: () => [390, 214], et: "încetinit" }]);
   return bucla(P.c, (dt) => {
     if (t >= 0) t += dt / inc;
     const x = P.x; x.clearRect(0, 0, 640, 230);
@@ -510,6 +557,7 @@ S.sunet = (el) => {
       o.connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + 1.05);
     } catch (err) { msg.textContent = "Browserul nu poate reda sunetul aici."; }
   };
+  manevre(P, ctl, [{ semn: 1, dir: "o", at: () => [20 + 600 * e / 5, 100 - 8 * a] }, { apasa: "p", at: () => [616, 182], et: "ascultă", ep: "s" }]);
   const stop = bucla(P.c, (dt) => {
     t += dt;
     const x = P.x, f = frec(); x.clearRect(0, 0, 640, 200);
@@ -548,6 +596,7 @@ S.ecou = (el) => {
     muta: (x) => { const m = Math.round(D0 + (Math.max(XA, Math.min(XB, x)) - XA) / (XB - XA) * (D1 - D0)); ctl.querySelector('[data-k="d"]').value = m; upd(); },
     lasa: () => {}
   });
+  manevre(P, ctl, [{ semn: 1, at: () => [px(d) + 11, 110] }, { apasa: "s", at: () => [24, 24], et: "strigă" }]);
   return bucla(P.c, (dt) => {
     t += dt;
     const x = P.x, W = px(d); x.clearRect(0, 0, 640, 220);
@@ -691,6 +740,7 @@ function laborator(el, extra, id) {
   if (sel && st.rows.length) sel.disabled = true;
 
   const A = 10 * Math.PI / 180, sc = id === "lab1" ? 160 : 150;
+  manevre(P, ctl, [{ apasa: "s", at: () => [616, 250], et: "pornește / oprește", ep: "s" }, { apasa: "r", at: () => [616, 278], et: "reia", ep: "s" }, ...(sel ? [{ next: "L", at: () => [616, 222], et: "altă lungime", ep: "s" }] : [])]);
   return bucla(P.c, () => {
     if (sel) sel.disabled = st.rows.length > 0;
     const now = performance.now(), Tp = T();
@@ -756,6 +806,7 @@ S.molecule = (el) => {
   ctl.querySelector('[data-k="t"]').oninput = (e) => { tC = +e.target.value; };
   ctl.querySelector('[data-k="d"]').onchange = (e) => { dif = e.target.checked; reia(); };
   ctl.querySelector('[data-k="r"]').onclick = reia;
+  manevre(P, ctl, [{ apasa: "d", at: () => [130, 14], et: "două gaze" }, { k: "t", sina: [330, 14, 530, 14], et: "temperatura", el: [316, 19, "right"] }, { apasa: "r", at: () => [616, 14], et: "reia", ep: "s" }]);
   return bucla(P.c, (dt) => {
     const k = Math.sqrt((tC + 273.15) / 273.15), x = P.x; x.clearRect(0, 0, 640, 300);
     x.strokeStyle = C.ink; x.lineWidth = 2; x.strokeRect(16, 26, 600, 258);
@@ -790,6 +841,7 @@ S.incalzire = (el) => {
   ctl.querySelector('[data-k="m"]').oninput = (e) => { nou(); m = +e.target.value; };
   bP.onclick = () => { if (temp() >= 100 || tau >= TMAX) nou(); merge = !merge; bP.textContent = merge ? "Pauză" : "Pornește"; };
   ctl.querySelector('[data-k="r"]').onclick = () => { curbe = []; cur = []; tau = 0; merge = false; bP.textContent = "Pornește"; };
+  manevre(P, ctl, [{ next: "s", at: () => [24, 22], et: "altă substanță" }, { apasa: "p", at: () => [24, 48], et: "pornește" }, { apasa: "r", at: () => [24, 74], et: "șterge" }, { k: "m", sina: [40, 263, 160, 263], et: "masa", el: [174, 268, "left"] }]);
   return bucla(P.c, (dt) => {
     if (merge) { tau = Math.min(TMAX, tau + dt * 20); cur.push([tau, temp()]); if (temp() >= 100 || tau >= TMAX) { merge = false; bP.textContent = "Pornește"; } }
     const x = P.x; x.clearRect(0, 0, 640, 300); const t = temp();
@@ -828,6 +880,7 @@ S.amestec = (el) => {
   const tf = () => (v.m1 * v.t1 + v.m2 * v.t2) / (v.m1 + v.m2);
   ["m1", "t1", "m2", "t2"].forEach((k) => ctl.querySelector(`[data-k="${k}"]`).oninput = (e) => { v[k] = +e.target.value; tau = -1; });
   ctl.querySelector('[data-k="a"]').onclick = () => { tau = 0; };
+  manevre(P, ctl, [...[["m1", 60], ["m2", 240]].map(([k, X]) => ({ k, dir: "v", at: () => [X, 210 - 45 * +ctl.querySelector(`[data-k="${k}"]`).value], pune: (a, Y) => (210 - Y) / 45, et: "masa", ep: "d" })), { k: "t1", sina: [168, 232, 168, 116], et: "t₁", el: [168, 98, "center"] }, { k: "t2", sina: [348, 232, 348, 116], et: "t₂", el: [348, 98, "center"] }, { apasa: "a", at: () => [150, 30], et: "amestecă" }]);
   return bucla(P.c, (dt) => {
     const T = tf();
     if (tau >= 0) tau = Math.min(8, tau + dt);
@@ -873,6 +926,7 @@ S.gheata = (el) => {
   ctl.querySelector('[data-k="v"]').oninput = (e) => { vit = +e.target.value; };
   const stare = (q) => q < L[0] ? [-20 + q / (2100 * m), "gheața se încălzește", 0] : q < L[1] ? [0, "gheața se topește (0 °C)", (q - L[0]) / Q2] :
     q < L[2] ? [(q - L[1]) / (4200 * m), "apa se încălzește", 1] : q < L[3] ? [100, "apa fierbe (100 °C)", 1] : [100, "toată apa s-a transformat în vapori", 1];
+  manevre(P, ctl, [{ apasa: "p", at: () => [24, 24], et: "pornește" }, { apasa: "r", at: () => [24, 50], et: "reia" }, { k: "v", sina: [24, 82, 130, 82], et: "viteza", el: [144, 87, "left"] }, { dir: "h", at: () => [240 + Q / 1.6e6 * 370, 30 + 210 * (120 - stare(Q)[0]) / 140], muta: (X) => { merge = false; bP.textContent = "Pornește"; Q = Math.max(0, Math.min(QT, (X - 240) / 370 * 1.6e6)); } }]);
   return bucla(P.c, (dt) => {
     if (merge) { Q = Math.min(QT, Q + dt * vit * 60000); if (Q >= QT) { merge = false; bP.textContent = "Pornește"; } }
     const [t, nume, topit] = stare(Q), x = P.x; x.clearRect(0, 0, 640, 300);
@@ -911,6 +965,7 @@ S.ardere = (el) => {
   ctl.querySelector('[data-k="f"]').onchange = (ev) => { f = +ev.target.value; };
   ctl.querySelector('[data-k="m"]').oninput = (ev) => { m = +ev.target.value; };
   ctl.querySelector('[data-k="e"]').oninput = (ev) => { e = +ev.target.value; };
+  manevre(P, ctl, [{ next: "f", at: () => [24, 24], et: "alt combustibil" }, { zona: (X, Y) => X > 200 && Y > 38 && Y < 278, apasa: (X, Y) => { const q = ctl.querySelector('[data-k="f"]'); q.selectedIndex = Math.max(0, Math.min(7, Math.floor((Y - 40) / 30))); q.dispatchEvent(new Event("change")); } }, { k: "e", sina: [24, 56, 150, 56], et: "randamentul", el: [87, 84, "center"] }, { k: "m", sina: [30, 284, 150, 284], et: "masa", el: [164, 289, "left"] }]);
   return bucla(P.c, () => {
     const x = P.x, now = performance.now() / 1000; x.clearRect(0, 0, 640, 300);
     /* flacăra */
@@ -952,6 +1007,7 @@ S.motor = (el) => {
   bP.onclick = () => { merge = !merge; tinta = null; bP.textContent = merge ? "Pauză" : "Pornește"; };
   ctl.querySelector('[data-k="s"]').onclick = () => { merge = false; bP.textContent = "Pornește"; tinta = (Math.floor(fi / Math.PI) + 1) * Math.PI + 0.01; };
   ctl.querySelector('[data-k="v"]').oninput = (e) => { vit = +e.target.value; };
+  manevre(P, ctl, [{ dir: "o", at: () => [200 + 34 * Math.sin(fi), 262 - 34 * Math.cos(fi)], muta: (X, Y) => { merge = false; tinta = null; bP.textContent = "Pornește"; let u = Math.atan2(X - 200, 262 - Y) - fi; u -= PI2 * Math.round(u / PI2); fi = (fi + u + 2 * PI2) % (2 * PI2); } }, { apasa: "p", at: () => [24, 24], et: "pornește" }, { apasa: "s", at: () => [24, 50], et: "timpul următor" }, { k: "v", sina: [24, 296, 120, 296], et: "viteza", el: [72, 276, "center"] }, { zona: (X, Y) => X > 340 && X < 620 && Y > 50 && Y < 270, apasa: (X, Y) => { merge = false; tinta = null; bP.textContent = "Pornește"; fi = Math.min(3, Math.floor((Y - 50) / 58)) * Math.PI + 0.3; } }]);
   return bucla(P.c, (dt) => {
     if (merge) fi += dt * vit * PI2; else if (tinta !== null) { fi = Math.min(tinta, fi + dt * 2 * PI2); if (fi >= tinta) tinta = null; }
     if (fi >= 2 * PI2) { fi -= 2 * PI2; if (tinta !== null) tinta -= 2 * PI2; }
@@ -1006,6 +1062,7 @@ S.consum = (el) => {
   const v = { c: "b", d: 100, k: 7, e: 25 };
   ["d", "k", "e"].forEach((k) => ctl.querySelector(`[data-k="${k}"]`).oninput = (ev) => { v[k] = +ev.target.value; });
   ctl.querySelector('[data-k="c"]').onchange = (ev) => { v.c = ev.target.value; };
+  manevre(P, ctl, [{ k: "e", at: () => [20 + 6 * v.e, 68], pune: (X) => (X - 20) / 6 }, { k: "d", sina: [24, 222, 190, 222], et: "distanța", el: [107, 249, "center"] }, { k: "k", sina: [250, 222, 416, 222], et: "consumul la 100 km", el: [333, 249, "center"] }, { next: "c", at: () => [616, 145], et: "alt combustibil", ep: "s" }]);
   return bucla(P.c, () => {
     const [n, rho, q, co2] = CB[v.c], V = v.d * v.k / 100, m = rho * V, Q = q * m, L = Q * v.e / 100;
     const x = P.x; x.clearRect(0, 0, 640, 260);
@@ -1116,6 +1173,7 @@ function circuitSP(el, mod) {
   ctl.querySelector('[data-k="m"]').onchange = (e) => { ser = e.target.value === "s"; };
   ctl.querySelector('[data-k="l"]').onchange = (e) => { poz = e.target.value; };
   ctl.querySelector('[data-k="k"]').onchange = (e) => { inchis = e.target.checked; };
+  manevre(P, ctl, [{ next: "m", at: () => [24, 22], et: "altă legare" }, { next: "l", at: () => [616, 22], et: "mută aparatul", ep: "s" }, { apasa: "k", at: () => [170, 256], et: "întrerupătorul", zona: (X, Y) => X > 140 && X < 200 && Y > 200 }]);
   return bucla(P.c, (dt) => {
     const x = P.x; x.clearRect(0, 0, 640, 300);
     let I, I1, I2, U1, U2;
@@ -1186,6 +1244,7 @@ S.curent = (el) => {
   ctl.querySelector('[data-k="i"]').oninput = (e) => { I = +e.target.value; };
   bP.onclick = () => { merge = !merge; bP.textContent = merge ? "Pauză" : "Pornește"; };
   ctl.querySelector('[data-k="r"]').onclick = () => { t = 0; };
+  manevre(P, ctl, [{ apasa: "p", at: () => [24, 20], et: "pornește" }, { apasa: "r", at: () => [24, 48], et: "reia" }, { k: "i", sina: [440, 266, 600, 266], et: "intensitatea", el: [428, 271, "right"] }]);
   return bucla(P.c, (dt) => {
     if (merge) t += dt;
     const x = P.x; x.clearRect(0, 0, 640, 280);
@@ -1228,6 +1287,7 @@ S.rezistenta = (el) => {
   ctl.querySelector('[data-k="m"]').onchange = (e) => { m = +e.target.value; };
   ctl.querySelector('[data-k="l"]').oninput = (e) => { l = +e.target.value; };
   ctl.querySelector('[data-k="s"]').onchange = (e) => { s = +e.target.value; };
+  manevre(P, ctl, [{ next: "m", at: () => [24, 22], et: "alt material" }, { next: "s", at: () => [540, 22], et: "altă grosime", ep: "s", zona: (X, Y) => X > 556 && Y < 70 }, { k: "l", at: () => [320 + 20 + 25 * l, 90], pune: (X) => (X - 340) / 25 }]);
   return bucla(P.c, () => {
     const x = P.x; x.clearRect(0, 0, 640, 220);
     const Rv = MAT[m][1] * l / (s * 1e-6), w = 40 + l * 50, h = 6 + Math.sqrt(s) * 18, x0 = (640 - w) / 2, y0 = 90 - h / 2;
@@ -1255,6 +1315,7 @@ S.reostat = (el) => {
   const R = afisaj(box, [["r", "Rezistența reostatului"], ["i", "Ampermetrul arată"], ["b", "Becul"]]);
   const E = 4.5, RB = 6, RMAX = 20; let c = 0.5;
   ctl.querySelector('[data-k="c"]').oninput = (e) => { c = +e.target.value; };
+  manevre(P, ctl, [{ k: "c", at: () => [300 + 220 * c, 162], pune: (X) => (X - 300) / 220 }]);
   return bucla(P.c, () => {
     const x = P.x; x.clearRect(0, 0, 640, 280);
     const Rr = c * RMAX, I = E / (RB + Rr);
@@ -1292,6 +1353,7 @@ S.ohm = (el) => {
   let U = 6, Rv = 6; const cul = ["#ff8f80", "#ffd36b", "#5fe39a", "#5ad1ef", "#c39bff"];
   ctl.querySelector('[data-k="u"]').oninput = (e) => { U = +e.target.value; };
   ctl.querySelector('[data-k="r"]').onchange = (e) => { Rv = +e.target.value; };
+  manevre(P, ctl, [{ k: "u", at: () => [70 + U / 12 * 400, 250 - Math.min(6, U / Rv) / 6 * 220], pune: (X) => (X - 70) / 400 * 12 }, { next: "r", at: () => [616, 252], et: "altă rezistență", ep: "s" }]);
   return bucla(P.c, () => {
     const x = P.x; x.clearRect(0, 0, 640, 300);
     const { X, Y } = axe(x, C, { x0: 70, y0: 30, w: 400, h: 220, xmin: 0, xmax: 12, ymin: 0, ymax: 6, xp: 2, yp: 1, xl: "U, V", yl: "I, A" });
@@ -1323,6 +1385,7 @@ S.grupare = (el) => {
   ctl.querySelector('[data-k="m"]').onchange = (e) => { ser = e.target.value === "s"; };
   ctl.querySelector('[data-k="a"]').oninput = (e) => { a = +e.target.value; };
   ctl.querySelector('[data-k="b"]').oninput = (e) => { b = +e.target.value; };
+  manevre(P, ctl, [{ next: "m", at: () => [24, 22], et: "altă legare" }, { k: "a", sina: [130, 104, 262, 104], et: "R₁", el: [118, 109, "right"] }, { k: "b", sina: [130, 172, 262, 172], et: "R₂", el: [118, 177, "right"] }]);
   return bucla(P.c, () => {
     const x = P.x; x.clearRect(0, 0, 640, 260);
     const Rt = ser ? a + b : a * b / (a + b), I = E / Rt;
@@ -1361,6 +1424,7 @@ S.joule = (el) => {
   ctl.querySelector('[data-k="r"]').onchange = (e) => { Rv = +e.target.value; };
   bP.onclick = () => { merge = !merge; bP.textContent = merge ? "Pauză" : "Pornește"; };
   ctl.querySelector('[data-k="z"]').onclick = () => { t = 0; merge = false; bP.textContent = "Pornește"; };
+  manevre(P, ctl, [{ apasa: "p", at: () => [24, 22], et: "pornește" }, { apasa: "z", at: () => [24, 50], et: "reia" }, { k: "i", sina: [24, 262, 170, 262], et: "intensitatea", el: [97, 242, "center"] }, { next: "r", at: () => [616, 262], et: "altă spirală", ep: "s" }]);
   return bucla(P.c, (dt) => {
     const Pw = I * I * Rv, tw = () => Math.min(100, T0 + Pw * t / 4200);
     if (merge) { t += dt * 30; if (tw() >= 100) { merge = false; bP.textContent = "Pornește"; } }
@@ -1383,7 +1447,7 @@ S.factura = (el) => {
   const C = culori(), box = cutie(el, "Simulare: cât consumă aparatele într-o lună (30 de zile)");
   indemn(box, "Alege un aparat și câte ore funcționează pe zi, apoi apasă Adaugă. Compară consumul aparatelor.");
   const AP = [["bec LED", 9], ["bec cu incandescență", 100], ["televizor", 120], ["laptop", 65], ["frigider", 150], ["fierbător", 2000], ["mașină de spălat", 2200], ["aspirator", 1400]];
-  const P = panza(box, 640, 260, "Bare cu energia consumată de fiecare aparat într-o lună");
+  const P = panza(box, 640, 300, "Bare cu energia consumată de fiecare aparat într-o lună");
   const ctl = controale(box, `<label>Aparatul <select data-k="a">${AP.map(([n, p], i) => `<option value="${i}">${n} (${p} W)</option>`).join("")}</select></label>
     <label>Ore pe zi <input type="range" min="0.5" max="24" step="0.5" value="4" data-k="h"></label>
     <label>Prețul 1 kWh, lei <input class="inp" data-k="p" value="${fx(3, 2)}" inputmode="decimal" style="width:5em"></label>
@@ -1396,8 +1460,9 @@ S.factura = (el) => {
   ctl.querySelector('[data-k="d"]').onclick = () => { if (lista.length >= 6) lista.shift(); lista.push({ a, h }); };
   ctl.querySelector('[data-k="g"]').onclick = () => { lista = []; };
   const kwh = (o) => AP[o.a][1] * o.h * 30 / 1000;
+  manevre(P, ctl, [{ next: "a", at: () => [24, 280], et: "alt aparat" }, { k: "h", sina: [140, 280, 290, 280], et: "ore pe zi", el: [304, 285, "left"] }, { apasa: "d", at: () => [430, 280], et: "adaugă" }, { apasa: "g", at: () => [616, 280], et: "golește", ep: "s" }]);
   return bucla(P.c, () => {
-    const x = P.x; x.clearRect(0, 0, 640, 260);
+    const x = P.x; x.clearRect(0, 0, 640, 300);
     const arata = lista.concat([{ a, h, nou: true }]), mx = Math.max(10, ...arata.map(kwh));
     arata.forEach((o, i) => {
       const y = 20 + i * 33, w = 330 * kwh(o) / mx;
@@ -1424,11 +1489,12 @@ S.circuitint = (el) => {
   ctl.querySelector('[data-k="e"]').onchange = (e) => { E = +e.target.value; };
   ctl.querySelector('[data-k="R"]').oninput = (e) => { Re = +e.target.value; };
   ctl.querySelector('[data-k="r"]').oninput = (e) => { ri = +e.target.value; };
+  manevre(P, ctl, [{ next: "e", at: () => [616, 246], et: "altă sursă", ep: "s" }, { k: "R", sina: [190, 100, 350, 100], et: "rezistența R", el: [270, 78, "center"] }, { k: "r", sina: [190, 176, 350, 176], et: "rezistența r", el: [270, 154, "center"] }]);
   return bucla(P.c, () => {
     const x = P.x; x.clearRect(0, 0, 640, 260);
     const I = E / (Re + ri), U = I * Re;
     x.strokeStyle = C.muted; x.setLineDash([5, 5]); x.lineWidth = 1.5; x.strokeRect(40, 70, 120, 140); x.setLineDash([]);
-    text(x, "sursa", 100, 64, C.muted, "center", "600 12px Inter, sans-serif");
+    text(x, "sursa", 44, 62, C.muted, "left", "600 12px Inter, sans-serif");
     linie(x, 100, 40, 100, 98, FIR, 2.5); linie(x, 100, 122, 100, 150, FIR, 2.5); sursa(x, C, 100, 110);
     rezistorC(x, C, 100, 176, true, "r"); linie(x, 100, 200, 100, 230, FIR, 2.5);
     linie(x, 100, 40, 380, 40, FIR, 2.5); linie(x, 380, 40, 380, 230, FIR, 2.5); linie(x, 380, 230, 100, 230, FIR, 2.5);
@@ -1545,6 +1611,7 @@ function labCircuit(el, extra, id) {
     };
   }
   tabel();
+  manevre(P, ctl, [{ k: "c", at: () => [180 + 150 * c, 41], pune: (X) => (X - 180) / 150 }, { apasa: "k", at: () => [170, 266], et: "întrerupătorul", zona: (X, Y) => X > 140 && X < 200 && Y > 210 }, { apasa: "a", at: () => [616, 280], et: "înregistrează", ep: "s" }]);
   return bucla(P.c, () => {
     const x = P.x; x.clearRect(0, 0, 640, 300); const s = stare(), r = citire();
     linie(x, 80, 60, 80, 138, FIR, 2.5); linie(x, 80, 162, 80, 240, FIR, 2.5); sursa(x, C, 80, 150, fx(E, 1) + " V");
@@ -1641,6 +1708,7 @@ S.oersted = (el) => {
   ctl.querySelector('[data-k="l"]').onchange = (e) => { lin = e.target.checked; };
   const cx = 320, cy = 165, ace = [];
   [[70, 8], [125, 12]].forEach(([r, n]) => { for (let j = 0; j < n; j++) { const t = j * PI2 / n + (r > 100 ? 0.26 : 0); ace.push({ x: cx + r * Math.cos(t), y: cy + r * Math.sin(t), a: -Math.PI / 2 }); } });
+  manevre(P, ctl, [{ next: "s", at: () => [24, 24], et: "schimbă curentul", zona: (X, Y) => Math.hypot(X - 320, Y - 165) < 34 }, { apasa: "l", at: () => [24, 52], et: "liniile de câmp" }, { k: "i", sina: [24, 296, 150, 296], et: "intensitatea", el: [87, 274, "center"] }]);
   return bucla(P.c, (dt) => {
     const x = P.x; x.clearRect(0, 0, 640, 320); faza += dt * I;
     /* nordul geografic: câmpul Pământului îndreaptă acele în sus */
@@ -1683,6 +1751,7 @@ S.solenoid = (el) => {
   ctl.querySelector('[data-k="l"]').onchange = (e) => { lin = e.target.checked; };
   const x0 = 200, x1 = 440, cy = 120, Rb = 46, ns = 10;
   const ace = [{ x: 120, y: cy, a: -Math.PI / 2 }, { x: 520, y: cy, a: -Math.PI / 2 }, { x: 320, y: 40, a: -Math.PI / 2 }];
+  manevre(P, ctl, [{ apasa: "b", at: () => [24, 22], et: "întoarce bateria", zona: (X, Y) => X > 290 && X < 350 && Y > 226 }, { apasa: "k", at: () => [24, 50], et: "întrerupătorul", zona: (X, Y) => X > 362 && X < 412 && Y > 226 }, { apasa: "l", at: () => [24, 78], et: "liniile de câmp" }]);
   return bucla(P.c, (dt) => {
     const x = P.x; x.clearRect(0, 0, 640, 300); faza += dt * 40;
     /* d = +1: curentul intră prin capătul stâng, iar în spirele din față merge în jos; polul nord este în dreapta */
@@ -1738,6 +1807,7 @@ S.electromagnet = (el) => {
   ctl.querySelector('[data-k="n"]').onchange = (e) => { n = +e.target.value; };
   ctl.querySelector('[data-k="i"]').oninput = (e) => { I = +e.target.value; };
   ctl.querySelector('[data-k="m"]').onchange = (e) => { miez = e.target.checked; };
+  manevre(P, ctl, [{ next: "n", at: () => [24, 24], et: "alte spire" }, { apasa: "m", at: () => [24, 52], et: "miez de fier" }, { k: "i", sina: [430, 130, 600, 130], et: "intensitatea", el: [515, 108, "center"] }]);
   return bucla(P.c, (dt) => {
     const x = P.x; x.clearRect(0, 0, 640, 300);
     /* model simplificat: numărul de agrafe crește cu produsul n·I; fără miez, câmpul e mult mai slab */
@@ -1778,6 +1848,7 @@ S.forta = (el) => {
   ctl.querySelector('[data-k="b"]').oninput = (e) => { B = +e.target.value; };
   ctl.querySelector('[data-k="i"]').oninput = (e) => { I = +e.target.value; };
   ctl.querySelector('[data-k="l"]').oninput = (e) => { L = +e.target.value; };
+  manevre(P, ctl, [{ next: "s", at: () => [446, 30], et: "schimbă curentul", zona: (X, Y) => Math.hypot(X - 280 - dx, Y - 150) < 28 }, { apasa: "m", at: () => [446, 58], et: "întoarce magnetul", zona: (X, Y) => X > 140 && X < 420 && (Y < 64 || Y > 236) }, { k: "b", sina: [20, 90, 120, 90], et: "B, T", el: [70, 72, "center"] }, { k: "i", sina: [20, 200, 120, 200], et: "I, A", el: [70, 182, "center"] }, { k: "l", sina: [20, 262, 120, 262], et: "l, cm", el: [70, 244, "center"] }]);
   return bucla(P.c, (dt) => {
     const x = P.x; x.clearRect(0, 0, 640, 300);
     /* polul N sus (B în jos) sau, întors, polul N jos (B în sus) */
@@ -1817,6 +1888,7 @@ S.motorElectric = (el) => {
   ctl.querySelector('[data-k="b"]').onchange = (e) => { inv = e.target.checked; };
   ctl.querySelector('[data-k="i"]').oninput = (e) => { I = +e.target.value; };
   const cx = 320, cy = 150, Rr = 80;
+  manevre(P, ctl, [{ dir: "o", at: () => [320 + 80 * Math.cos(phi), 150 - 80 * Math.sin(phi)], muta: (X, Y) => { phi = Math.atan2(150 - Y, X - 320); w = 0; } }, { apasa: "k", at: () => [24, 290], et: "întrerupătorul", zona: (X, Y) => X > 340 && X < 384 && Y > 274 }, { apasa: "b", at: () => [616, 290], et: "întoarce bateria", ep: "s", zona: (X, Y) => X > 300 && X < 338 && Y > 274 }, { k: "i", sina: [24, 20, 150, 20], et: "intensitatea", el: [164, 25, "left"] }, { apasa: "c", at: () => [616, 20], et: "cu / fără colector", ep: "s" }]);
   return bucla(P.c, (dt) => {
     const x = P.x; x.clearRect(0, 0, 640, 320);
     /* phi: unghiul laturii A, în sens matematic (opus acelor de ceasornic), măsurat de la dreapta.
@@ -1846,7 +1918,7 @@ S.motorElectric = (el) => {
     linie(x, cx - 60, 296, cx - 14, 296, FIR, 2); linie(x, cx + 14, 296, cx + 60, 296, FIR, 2);
     const xp = inv ? cx - 10 : cx + 10, xm = inv ? cx + 10 : cx - 10;
     linie(x, xp, 280, xp, 312, C.ink, 2.5); linie(x, xm, 288, xm, 304, C.ink, 6);
-    text(x, "+", xp + (inv ? -14 : 14), 300, C.bad, "center", "700 15px Inter, sans-serif");
+    text(x, "+", xp, 276, C.bad, "center", "700 15px Inter, sans-serif");
     if (!on) { x.fillStyle = C.bg; x.fillRect(cx + 26, 290, 30, 12); linie(x, cx + 28, 296, cx + 52, 282, C.ink, 2.5); }
     firSec(x, C, ax, ay, sA, 14); firSec(x, C, bx, by, -sA, 14);
     text(x, "A", ax + 18, ay - 14, "#ffb066", "center", "700 14px Inter, sans-serif");

@@ -888,7 +888,7 @@ T["4-2"] = {
   {
    "t": "def",
    "titlu": "Valoarea diviziunii",
-   "h": "<p><b>Valoarea diviziunii</b> arată câte grade sunt între două linii vecine de pe scară.</p><p>Cum o aflăm:</p><ol><li>Alegem două numere vecine scrise pe scară.</li><li>Scădem numărul mai mic din cel mai mare.</li><li>Împărțim rezultatul la numărul de diviziuni (spații) dintre ele.</li></ol>"
+   "h": "<p><b>Valoarea diviziunii</b> arată câte grade sunt între două linii vecine de pe scară.</p><p>Cum o aflăm:</p><ol><li>Alegem două numere vecine scrise pe scară.</li><li>Scădem numărul mai mic din cel mai mare.</li><li>Împărțim rezultatul la numărul de diviziuni (spații) dintre ele.</li></ol><div class='formula'><span><i>t</i><sub>0</sub> = <span class=\"fr\"><i><i>t</i><sub>b</sub> − <i>t</i><sub>a</sub></i><i><i>n</i></i></span></span></div><p><i>t</i><sub>a</sub> și <i>t</i><sub>b</sub> sunt două numere vecine scrise pe scară, iar <i>n</i> este numărul de diviziuni dintre ele. La fel lucrezi și în fișele de laborator din FizicaLab.</p>"
   },
   {
    "t": "fig",
@@ -927,23 +927,29 @@ T["4-2"] = {
    ]
   },
   {
+   "t": "def",
+   "titlu": "Eroarea instrumentală",
+   "h": "<p>Niciun instrument nu măsoară perfect. <b>Eroarea instrumentală</b> a unui instrument cu scară este jumătate din valoarea celei mai mici diviziuni.</p><div class='formula'><span>Δ<i>t</i> = <span class=\"fr\"><i><i>t</i><sub>0</sub></i><i>2</i></span></span></div><p>Rezultatul se scrie cu eroarea lui, de exemplu <i>t</i> = (24,0 ± 0,5) °C. Asta înseamnă că temperatura adevărată este între 23,5 °C și 24,5 °C.</p>"
+  },
+  {
    "t": "exemplu",
    "titlu": "Problemă rezolvată: valoarea diviziunii",
    "enunt": "Pe termometrul de la fereastră, între 10&nbsp;°C și 20&nbsp;°C sunt 5 diviziuni egale. Lichidul s-a oprit la 4 diviziuni deasupra lui 10. Ce temperatură este afară?",
    "seDa": [
-    "numere vecine: 10&nbsp;°C și 20&nbsp;°C",
-    "5 diviziuni",
+    "<i>t</i><sub>a</sub> = 10&nbsp;°C; <i>t</i><sub>b</sub> = 20&nbsp;°C",
+    "<i>n</i> = 5 diviziuni",
     "lichidul: 4 diviziuni peste 10"
    ],
    "si": [
     "lucrăm în °C, ca pe scară"
    ],
    "pasi": [
-    "Valoarea diviziunii: (20 − 10) : 5 = 2&nbsp;°C",
+    "Valoarea diviziunii: <i>t</i><sub>0</sub> = <span class=\"fr\"><i><i>t</i><sub>b</sub> − <i>t</i><sub>a</sub></i><i><i>n</i></i></span> = <span class=\"fr\"><i>20 − 10</i><i>5</i></span> = 2&nbsp;°C",
     "Temperatura: <i>t</i> = 10 + 4 · 2 = 18&nbsp;°C",
+    "Eroarea instrumentală: Δ<i>t</i> = <span class=\"fr\"><i><i>t</i><sub>0</sub></i><i>2</i></span> = <span class=\"fr\"><i>2</i><i>2</i></span> = 1&nbsp;°C",
     "În SI: <i>T</i> = 18 + 273,15 = 291,15&nbsp;K"
    ],
-   "r": "o diviziune valorează 2 °C; afară sunt 18 °C"
+   "r": "<i>t</i> = (18 ± 1) °C"
   },
   {
    "t": "stiai",
@@ -1214,6 +1220,7 @@ T["4-2"] = {
     "temperatura",
     "termometrul",
     "valoarea diviziunii",
+    "eroarea instrumentală",
     "echilibru termic",
     "scara Celsius",
     "grad Celsius",
@@ -1363,6 +1370,19 @@ T["4-2"] = {
    ],
    "c": 1,
    "ex": "(20 − 0) : 4 = 5 °C."
+  },
+  {
+   "id": "q12",
+   "tip": "unic",
+   "text": "Valoarea diviziunii unui termometru este 2&nbsp;°C. Care este eroarea lui instrumentală?",
+   "opt": [
+    "0,5 °C",
+    "1 °C",
+    "2 °C",
+    "4 °C"
+   ],
+   "c": 1,
+   "ex": "Jumătate din valoarea diviziunii: 2 : 2 = 1 °C."
   }
  ],
  "probleme": [
@@ -1593,6 +1613,11 @@ T["4-3"] = {
    "c": 0
   },
   {
+   "t": "exp",
+   "titlu": "Lucrarea de laborator în FizicaLab",
+   "h": "<p>Lucrarea completă, cu laborator virtual, variante, fișa elevului și verificare, este pe pagina FizicaLab. Aici te pregătești pentru ea: exersezi citirea termometrului, tabelul, graficul și calculele.</p><p style='margin-top:10px'><a class='btn primary' href='https://sergiugod.github.io/fizicalab/lucrari/cv6-ll4.html' target='_blank' rel='noopener'>Deschide lucrarea pe FizicaLab ↗</a></p>"
+  },
+  {
    "t": "p",
    "h": "<b>Scopul lucrării:</b> măsurăm temperatura apei în timp ce se răcește și construim graficul temperaturii în funcție de timp."
   },
@@ -1659,6 +1684,26 @@ T["4-3"] = {
    "t": "def",
    "titlu": "Ce trebuie să știi",
    "h": "<p><b>Temperatura</b> arată gradul de încălzire al corpului. O măsurăm cu termometrul, ținut în <b>contact termic</b> cu apa până la <b>echilibru termic</b>.</p><p>Înainte de măsurare află <b>valoarea diviziunii</b> termometrului tău.</p>"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Exemplu de calcul: valoarea diviziunii și eroarea instrumentală",
+   "enunt": "Pe termometrul de laborator, între 60&nbsp;°C și 70&nbsp;°C sunt 10 diviziuni. Lichidul s-a oprit la 8 diviziuni deasupra lui 60. Completează prima parte a fișei și scrie temperatura citită.",
+   "seDa": [
+    "<i>t</i><sub>a</sub> = 60&nbsp;°C; <i>t</i><sub>b</sub> = 70&nbsp;°C",
+    "<i>n</i> = 10 diviziuni",
+    "lichidul: 8 diviziuni peste 60"
+   ],
+   "si": [
+    "citim în °C; la sfârșit trecem în K"
+   ],
+   "pasi": [
+    "Valoarea diviziunii: <i>t</i><sub>0</sub> = <span class=\"fr\"><i><i>t</i><sub>b</sub> − <i>t</i><sub>a</sub></i><i><i>n</i></i></span> = <span class=\"fr\"><i>70 − 60</i><i>10</i></span> = 1&nbsp;°C",
+    "Eroarea instrumentală: Δ<i>t</i> = <span class=\"fr\"><i><i>t</i><sub>0</sub></i><i>2</i></span> = <span class=\"fr\"><i>1</i><i>2</i></span> = 0,5&nbsp;°C",
+    "Temperatura citită: <i>t</i> = 60 + 8 · 1 = 68&nbsp;°C",
+    "În SI, rotunjit ca în fișă: <i>T</i> = <i>t</i> + 273 = 68 + 273 = 341&nbsp;K"
+   ],
+   "r": "<i>t</i> = (68,0 ± 0,5) °C"
   },
   {
    "t": "sim",
@@ -2078,6 +2123,25 @@ T["4-4"] = {
   {
    "t": "sim",
    "nume": "pirometru6"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Exemplu de calcul: citim cadranul pirometrului",
+   "enunt": "Pe cadranul pirometrului, între 1&nbsp;mm și 2&nbsp;mm sunt 5 diviziuni. Acul barei de aluminiu s-a oprit la 2 diviziuni după 2&nbsp;mm. Cu cât s-a alungit bara?",
+   "seDa": [
+    "numere vecine: 1&nbsp;mm și 2&nbsp;mm",
+    "<i>n</i> = 5 diviziuni",
+    "acul: 2 diviziuni după 2&nbsp;mm"
+   ],
+   "si": [
+    "1&nbsp;mm = 0,001&nbsp;m"
+   ],
+   "pasi": [
+    "Valoarea diviziunii: <i>l</i><sub>0</sub> = <span class=\"fr\"><i>2 − 1</i><i>5</i></span> = 0,2&nbsp;mm",
+    "Alungirea: Δ<i>l</i> = 2 + 2 · 0,2 = 2,4&nbsp;mm = 0,0024&nbsp;m",
+    "Eroarea instrumentală: <span class=\"fr\"><i><i>l</i><sub>0</sub></i><i>2</i></span> = 0,1&nbsp;mm"
+   ],
+   "r": "bara s-a alungit cu (2,4 ± 0,1) mm"
   },
   {
    "t": "fig",

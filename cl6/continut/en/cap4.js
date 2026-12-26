@@ -887,7 +887,7 @@ T["4-2"] = {
   {
    "t": "def",
    "titlu": "The value of a division",
-   "h": "<p>The <b>value of a division</b> shows how many degrees there are between two neighbouring lines of the scale.</p><p>How to find it:</p><ol><li>Choose two neighbouring numbers on the scale.</li><li>Subtract the smaller number from the larger one.</li><li>Divide the result by the number of divisions (spaces) between them.</li></ol>"
+   "h": "<p>The <b>value of a division</b> shows how many degrees there are between two neighbouring lines of the scale.</p><p>How to find it:</p><ol><li>Choose two neighbouring numbers on the scale.</li><li>Subtract the smaller number from the larger one.</li><li>Divide the result by the number of divisions (spaces) between them.</li></ol><div class='formula'><span><i>t</i><sub>0</sub> = <span class=\"fr\"><i><i>t</i><sub>b</sub> − <i>t</i><sub>a</sub></i><i><i>n</i></i></span></span></div><p><i>t</i><sub>a</sub> and <i>t</i><sub>b</sub> are two neighbouring numbers on the scale and <i>n</i> is the number of divisions between them. You work in the same way in the FizicaLab worksheets.</p>"
   },
   {
    "t": "fig",
@@ -926,23 +926,29 @@ T["4-2"] = {
    ]
   },
   {
+   "t": "def",
+   "titlu": "Instrument error",
+   "h": "<p>No instrument measures perfectly. The <b>instrument error</b> of an instrument with a scale is half the value of its smallest division.</p><div class='formula'><span>Δ<i>t</i> = <span class=\"fr\"><i><i>t</i><sub>0</sub></i><i>2</i></span></span></div><p>The result is written with its error, for example <i>t</i> = (24.0 ± 0.5) °C. This means that the true temperature is between 23.5 °C and 24.5 °C.</p>"
+  },
+  {
    "t": "exemplu",
    "titlu": "Solved problem: the value of a division",
    "enunt": "On the window thermometer there are 5 equal divisions between 10&nbsp;°C and 20&nbsp;°C. The liquid has stopped 4 divisions above 10. What is the temperature outdoors?",
    "seDa": [
-    "neighbouring numbers: 10&nbsp;°C and 20&nbsp;°C",
-    "5 divisions",
+    "<i>t</i><sub>a</sub> = 10&nbsp;°C; <i>t</i><sub>b</sub> = 20&nbsp;°C",
+    "<i>n</i> = 5 divisions",
     "liquid: 4 divisions above 10"
    ],
    "si": [
     "we work in °C, as on the scale"
    ],
    "pasi": [
-    "Value of a division: (20 − 10) : 5 = 2&nbsp;°C",
+    "Value of a division: <i>t</i><sub>0</sub> = <span class=\"fr\"><i><i>t</i><sub>b</sub> − <i>t</i><sub>a</sub></i><i><i>n</i></i></span> = <span class=\"fr\"><i>20 − 10</i><i>5</i></span> = 2&nbsp;°C",
     "Temperature: <i>t</i> = 10 + 4 · 2 = 18&nbsp;°C",
+    "Instrument error: Δ<i>t</i> = <span class=\"fr\"><i><i>t</i><sub>0</sub></i><i>2</i></span> = <span class=\"fr\"><i>2</i><i>2</i></span> = 1&nbsp;°C",
     "In SI: <i>T</i> = 18 + 273.15 = 291.15&nbsp;K"
    ],
-   "r": "one division is worth 2 °C; it is 18 °C outdoors"
+   "r": "<i>t</i> = (18 ± 1) °C"
   },
   {
    "t": "stiai",
@@ -1213,6 +1219,7 @@ T["4-2"] = {
     "temperature",
     "thermometer",
     "value of a division",
+    "instrument error",
     "thermal equilibrium",
     "Celsius scale",
     "degree Celsius",
@@ -1361,6 +1368,19 @@ T["4-2"] = {
    ],
    "c": 1,
    "ex": "(20 − 0) : 4 = 5 °C."
+  },
+  {
+   "id": "q12",
+   "tip": "unic",
+   "text": "The value of a division of a thermometer is 2&nbsp;°C. What is its instrument error?",
+   "opt": [
+    "0.5 °C",
+    "1 °C",
+    "2 °C",
+    "4 °C"
+   ],
+   "c": 1,
+   "ex": "Half the value of a division: 2 : 2 = 1 °C."
   }
  ],
  "probleme": [
@@ -1591,6 +1611,11 @@ T["4-3"] = {
    "c": 0
   },
   {
+   "t": "exp",
+   "titlu": "The laboratory work in FizicaLab",
+   "h": "<p>The full laboratory work, with a virtual lab, variants, a worksheet and checking, is on the FizicaLab page. Here you prepare for it: you practise reading the thermometer, the table, the graph and the calculations.</p><p style='margin-top:10px'><a class='btn primary' href='https://sergiugod.github.io/fizicalab/lucrari/cv6-ll4.html' target='_blank' rel='noopener'>Open the laboratory work on FizicaLab ↗</a></p>"
+  },
+  {
    "t": "p",
    "h": "<b>Aim of the work:</b> to measure the temperature of water as it cools and to draw the graph of temperature against time."
   },
@@ -1657,6 +1682,26 @@ T["4-3"] = {
    "t": "def",
    "titlu": "What you need to know",
    "h": "<p><b>Temperature</b> shows how hot a body is. We measure it with a thermometer kept in <b>thermal contact</b> with the water until <b>thermal equilibrium</b> is reached.</p><p>Before measuring, find the <b>value of a division</b> of your thermometer.</p>"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Worked calculation: value of a division and instrument error",
+   "enunt": "On the laboratory thermometer there are 10 divisions between 60&nbsp;°C and 70&nbsp;°C. The liquid has stopped 8 divisions above 60. Fill in the first part of the worksheet and write the temperature you read.",
+   "seDa": [
+    "<i>t</i><sub>a</sub> = 60&nbsp;°C; <i>t</i><sub>b</sub> = 70&nbsp;°C",
+    "<i>n</i> = 10 divisions",
+    "liquid: 8 divisions above 60"
+   ],
+   "si": [
+    "we read in °C; at the end we change into K"
+   ],
+   "pasi": [
+    "Value of a division: <i>t</i><sub>0</sub> = <span class=\"fr\"><i><i>t</i><sub>b</sub> − <i>t</i><sub>a</sub></i><i><i>n</i></i></span> = <span class=\"fr\"><i>70 − 60</i><i>10</i></span> = 1&nbsp;°C",
+    "Instrument error: Δ<i>t</i> = <span class=\"fr\"><i><i>t</i><sub>0</sub></i><i>2</i></span> = <span class=\"fr\"><i>1</i><i>2</i></span> = 0.5&nbsp;°C",
+    "Temperature read: <i>t</i> = 60 + 8 · 1 = 68&nbsp;°C",
+    "In SI, rounded as in the worksheet: <i>T</i> = <i>t</i> + 273 = 68 + 273 = 341&nbsp;K"
+   ],
+   "r": "<i>t</i> = (68.0 ± 0.5) °C"
   },
   {
    "t": "sim",
@@ -2076,6 +2121,25 @@ T["4-4"] = {
   {
    "t": "sim",
    "nume": "pirometru6"
+  },
+  {
+   "t": "exemplu",
+   "titlu": "Worked calculation: reading the dial of the pyrometer",
+   "enunt": "On the dial of the pyrometer there are 5 divisions between 1&nbsp;mm and 2&nbsp;mm. The pointer of the aluminium bar has stopped 2 divisions after 2&nbsp;mm. By how much did the bar get longer?",
+   "seDa": [
+    "neighbouring numbers: 1&nbsp;mm and 2&nbsp;mm",
+    "<i>n</i> = 5 divisions",
+    "pointer: 2 divisions after 2&nbsp;mm"
+   ],
+   "si": [
+    "1&nbsp;mm = 0.001&nbsp;m"
+   ],
+   "pasi": [
+    "Value of a division: <i>l</i><sub>0</sub> = <span class=\"fr\"><i>2 − 1</i><i>5</i></span> = 0.2&nbsp;mm",
+    "Elongation: Δ<i>l</i> = 2 + 2 · 0.2 = 2.4&nbsp;mm = 0.0024&nbsp;m",
+    "Instrument error: <span class=\"fr\"><i><i>l</i><sub>0</sub></i><i>2</i></span> = 0.1&nbsp;mm"
+   ],
+   "r": "the bar got (2.4 ± 0.1) mm longer"
   },
   {
    "t": "fig",

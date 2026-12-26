@@ -414,12 +414,12 @@ T["6-4"] = {
   intro: "Firele liniilor electrice aeriene nu sunt izolate: aerul dintre ele este un izolator bun. Totuși fulgerul străbate kilometri de aer, iar tuburile cu neon luminează. Afli cum devine gazul conductor și ce feluri de descărcări electrice în gaze se folosesc în practică.",
   invata: [
     { t: "p", h: `În condiții obișnuite gazele sunt <b>izolatoare</b>: ele sunt formate din molecule și atomi neutri. În aer concentrația electronilor liberi este de circa 10¹⁴ ori mai mică decât în metale. Trecerea curentului electric prin gaze se numește <b>descărcare electrică în gaze</b>.` },
-    { t: "fig", id: "ionizareGaz", cap: "Flacăra ionizează aerul dintre două discuri încărcate.",
+    { t: "fig", id: "foto-discuri64", foto: "img/t64-discuri.webp", alt: "Două discuri de alamă încărcate, cu o lumânare aprinsă sub ele, legate la un electrometru", cap: "Flacăra ionizează aerul dintre două discuri încărcate. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
-        { x: 25, y: 66.7, t: "Discurile încărcate", d: "Discurile au sarcini de semne opuse. Fără flacără, deviația acului electrometrului nu se schimbă mult timp: curentul lipsește.", k: ["disc"] },
-        { x: 77.8, y: 56.7, t: "Electrometrul", d: "Când între discuri apare curent, discurile se descarcă și deviația acului scade.", k: ["electro"] },
-        { x: 40.3, y: 78, t: "Flacăra", d: "Flacăra încălzește aerul. La ciocnirile dintre moleculele rapide unele pierd un electron și devin ioni pozitivi.", k: ["flac"] },
-        { x: 37.2, y: 43.3, t: "Purtătorii de sarcină", d: "Ionii pozitivi merg spre discul negativ, iar electronii și ionii negativi spre discul pozitiv.", k: ["ioni"] }
+        { x: 41.7, y: 43.7, t: "Discurile încărcate", d: "Discurile au sarcini de semne opuse. Fără flacără, deviația acului electrometrului nu se schimbă mult timp: curentul lipsește.", k: ["disc"] },
+        { x: 89.3, y: 81.0, t: "Electrometrul", d: "Când între discuri apare curent, discurile se descarcă și deviația acului scade.", k: ["electro"] },
+        { x: 50.1, y: 68.8, t: "Flacăra", d: "Flacăra încălzește aerul. La ciocnirile dintre moleculele rapide unele pierd un electron și devin ioni pozitivi.", k: ["flac"] },
+        { x: 49.7, y: 18.5, t: "Purtătorii de sarcină", d: "Ionii pozitivi merg spre discul negativ, iar electronii și ionii negativi spre discul pozitiv.", k: ["ioni"] }
       ] },
     { t: "def", titlu: "Ionizarea gazului", h: `<p><b>Ionizarea</b> este procesul în care molecula neutră pierde un electron și devine ion pozitiv. Factorul care o produce se numește <b>ionizator</b>: flacăra, lumina, radiațiile ultraviolete și X, razele cosmice, particulele radioactive.</p><p><b>Energia de ionizare</b> ${q("W0")} este energia minimă necesară pentru a scoate un electron dintr-o moleculă neutră. Purtătorii liberi din gaze sunt <b>electronii, ionii pozitivi și ionii negativi</b>. Procesul invers ionizării, <b>recombinarea</b>, este însoțit de emisie de lumină.</p>` },
     { t: "def", titlu: "Descărcarea neautonomă și autonomă", h: `<p>Descărcarea care se produce numai în prezența ionizatorului se numește <b>descărcare neautonomă</b>. Dacă descărcarea se menține și după încetarea acțiunii ionizatorului, ea se numește <b>descărcare autonomă</b>.</p>` },
@@ -430,10 +430,65 @@ T["6-4"] = {
       indiciu: "Gândește-te de unde ar veni purtătorii de sarcină." },
     { t: "p", h: `După presiunea gazului, forma electrozilor și intensitatea câmpului există mai multe feluri de descărcare autonomă.` },
     { t: "def", titlu: "Felurile descărcării autonome", h: `<p><b>Descărcarea luminescentă</b> are loc la presiuni mici: recombinarea intensă dă lumină a cărei culoare depinde de gaz (neonul roșie, argonul albastru-verzuie). Se folosește la reclame, la lămpile luminescente și la laserele cu gaz.</p><p><b>Descărcarea în scânteie</b> are loc la presiunea atmosferică între electrozi încărcați puternic: fulgerul este o scânteie uriașă.</p><p><b>Descărcarea în coroană</b> apare în câmpuri foarte neomogene, lângă vârfuri ascuțite, când intensitatea câmpului atinge circa 3·10⁶&nbsp;V/m.</p><p><b>Descărcarea în arc</b> se produce între electrozi apropiați, parcurși de un curent mare, la tensiuni mici: se folosește la sudare, la tăierea metalelor și în cuptoarele electrice.</p>` },
+    { t: "fig", id: "foto-fulger64", foto: "img/t64-fulger.webp", alt: "Un fulger ramificat lovește noaptea în spatele unui oraș mic", cap: "Fulgerul: o scânteie uriașă (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 52.1, y: 52.9, t: "Canalul fulgerului", d: "Aerul din el se încălzește la circa 30&nbsp;000&nbsp;°C, de câteva ori mai mult decât suprafața Soarelui, și se dilată brusc. Așa apare tunetul.", k: ["c"] },
+        { x: 41.7, y: 43.7, t: "Ramurile", d: "Descărcarea își caută drumul prin aerul ionizat, pas cu pas, de aceea fulgerul este ramificat.", k: ["r"] },
+        { x: 51.3, y: 17.2, t: "Norul", d: "Partea de jos a norului are de obicei sarcină negativă. Tensiunea față de Pământ ajunge la zeci de milioane de volți.", k: ["n"] },
+        { x: 35.0, y: 86.0, t: "Adăpostul", d: "În clădire ești în siguranță, departe de ferestre, prize și țevi. Nu te adăposti sub un copac izolat.", k: ["a"] }
+      ] },
+    { t: "fig", id: "foto-neon64", foto: "img/t64-neon.webp", alt: "Trei tuburi luminoase pe un perete de cărămidă: unul portocaliu, unul albastru și unul roz", cap: "Tuburi cu descărcare luminescentă (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 21.6, y: 50.0, t: "Neonul", d: "Dă o lumină roșie-portocalie. Presiunea gazului în tub este de circa o sută de ori mai mică decât cea atmosferică.", k: ["n"] },
+        { x: 49.9, y: 38.4, t: "Argonul cu vapori de mercur", d: "Dă o lumină albastră.", k: ["a"] },
+        { x: 79.5, y: 28.0, t: "Tubul cu luminofor", d: "Un strat depus pe dinăuntru schimbă culoarea luminii. Așa se obțin roz, alb, verde și alte culori.", k: ["l"] }
+      ] },
+    { t: "fig", id: "foto-corona64", foto: "img/t64-corona.webp", alt: "Un izolator și un cablu gros noaptea, cu o strălucire violetă slabă în jurul pieselor metalice", cap: "Descărcarea în coroană pe o linie de înaltă tensiune (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 47.6, y: 51.9, t: "Coroana", d: "Lângă muchii și picături de apă câmpul este foarte intens și ionizează aerul. Se aude un sfârâit și se pierde energie.", k: ["c"] },
+        { x: 51.3, y: 66.1, t: "Inelele metalice", d: "Forma lor rotunjită micșorează intensitatea câmpului și slăbește coroana.", k: ["i"] },
+        { x: 36.5, y: 34.4, t: "Izolatorul", d: "Discurile lungesc drumul pe care l-ar putea urma curentul la suprafață, mai ales pe ploaie.", k: ["z"] },
+        { x: 73.3, y: 66.1, t: "Stâlpul", d: "Nu te apropia de cabluri căzute: rămâi la cel puțin 10&nbsp;m și sună la 112.", k: ["f"] }
+      ] },
+    { t: "fig", id: "foto-sudura64", foto: "img/t64-sudura.webp", alt: "Un sudor cu mască și mănuși; între electrod și plăcile de oțel arde un arc foarte luminos", cap: "Sudarea cu arc electric (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 52.1, y: 76.1, t: "Arcul electric", d: "Are temperatura de câteva mii de grade și topește oțelul. Tensiunea este de numai 20–30&nbsp;V, dar curentul trece de 100&nbsp;A.", k: ["a"] },
+        { x: 48.0, y: 31.1, t: "Masca", d: "Filtrul întunecat oprește radiația ultravioletă și lumina prea puternică. Fără mască ochii se pot arde în câteva secunde.", k: ["m"] },
+        { x: 38.7, y: 64.8, t: "Electrodul", d: "Este legat la un pol al sursei, iar piesa la celălalt.", k: ["e"] },
+        { x: 63.2, y: 56.9, t: "Scânteile", d: "Sunt picături de metal topit, nu descărcări electrice.", k: ["s"] }
+      ] },
     { t: "p", h: `În <b>lămpile luminescente</b> descărcarea are loc în vapori de mercur și dă radiație ultravioletă. Aceasta cade pe un strat care acoperă tubul pe dinăuntru și îl face să emită lumină apropiată de cea a Soarelui. Lămpile consumă mai puțină energie decât becurile cu incandescență. Canalul fulgerului are diametrul de 10–25&nbsp;cm și lungimea de până la zeci de kilometri, curentul ajunge la sute de mii de amperi, iar încălzirea bruscă a aerului produce unda de șoc pe care o auzim ca tunet.` },
     { t: "def", titlu: "Plasma", h: `<p>Gazul ionizat în care sarcinile pozitive și negative au aceeași densitate, astfel încât în întregime este neutru, se numește <b>plasmă</b>. Plasma este considerată a patra stare a substanței: solidă → lichidă → gazoasă → plasmă.</p><p>Circa 99&nbsp;% din substanța Universului este plasmă: stelele, Soarele, nebuloasele, ionosfera Pământului.</p>` },
+    { t: "fig", id: "foto-plasma64", foto: "img/t64-plasma.webp", alt: "Un glob de sticlă cu fire luminoase violete; degetele unei mâini ating sticla", cap: "Globul cu plasmă (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 50.0, y: 51.6, t: "Electrodul central", d: "Primește o tensiune alternativă de câteva mii de volți, cu frecvență mare, dar curentul este foarte mic.", k: ["e"] },
+        { x: 44.6, y: 30.4, t: "Firele de plasmă", d: "Gazul rarefiat este ionizat numai de-a lungul lor. Recombinarea dă lumina.", k: ["f"] },
+        { x: 64.7, y: 23.8, t: "Degetele", d: "Corpul omului conduce, de aceea câmpul este mai intens lângă degete și firele se adună acolo. Nu atinge globul dacă ai stimulator cardiac.", k: ["d"] }
+      ] },
     { t: "ist", titlu: "Boris Lazarenco (1910–1979)", h: "Academician al Academiei de Științe a Moldovei, fondatorul școlii științifice de prelucrare a metalelor prin scântei electrice (electroeroziune) de la Institutul de Fizică Aplicată din Chișinău. Metoda folosește faptul că scânteia dintre electrozi apropiați deteriorează suprafața anodului." },
     { t: "ext", titlu: "Pentru curioși", h: "Înainte de furtuni sau în timpul lor, pe vârfurile catargelor și ale copacilor apar uneori coroane luminoase, numite focurile Sfântului Elm: este descărcarea în coroană în câmpul electric al atmosferei. Plasma cu temperaturi de zeci de milioane de kelvini este studiată pentru reacția termonucleară dirijată, o viitoare sursă de energie practic inepuizabilă." },
+    { t: "fig", id: "foto-bujie64", foto: "img/t64-bujie.webp", alt: "O bujie de automobil cu o scânteie albastră între electrozi", cap: "Bujia unui motor cu benzină (imagine ilustrativă). Treci cu mouse-ul peste numere sau atinge-le.",
+      pts: [
+        { x: 83.7, y: 50.9, t: "Scânteia", d: "Aprinde amestecul de aer și vapori de benzină. Durează circa o miime de secundă.", k: ["s"] },
+        { x: 29.8, y: 47.6, t: "Izolatorul de ceramică", d: "Rezistă la tensiuni de zeci de mii de volți și la temperaturi înalte.", k: ["i"] },
+        { x: 81.1, y: 74.1, t: "Electrodul lateral", d: "Este legat la corpul motorului. Distanța până la electrodul central este sub 1&nbsp;mm.", k: ["e"] }
+      ] },
+    { t: "p", uz: 1, h: `<b>Din viața de zi cu zi: descărcări electrice în jurul nostru</b> <table class="tab"><tr><th>Exemplul</th><th>Felul descărcării</th><th>Observație</th></tr><tr><td>Fulgerul</td><td>în scânteie</td><td>adăpostește-te în clădire sau în mașină, nu sub copaci</td></tr><tr><td>Bujia motorului cu benzină</td><td>în scânteie</td><td>aprinde amestecul de aer și vapori de benzină</td></tr><tr><td>Aparatul de sudură</td><td>în arc</td><td>nu privi arcul fără mască: radiația ultravioletă vatămă ochii</td></tr><tr><td>Reclamele cu neon</td><td>luminescentă</td><td>culoarea depinde de gazul din tub</td></tr></table>` },
+    { t: "exemplu", titlu: "Problemă rezolvată: scânteia de la clanță", enunt: `Iarna, când apropii degetul de clanță, scânteia sare de la 3&nbsp;mm. Aerul se străpunge la intensitatea câmpului de circa 3·10<sup>6</sup>&nbsp;V/m. Estimează tensiunea dintre deget și clanță, considerând câmpul omogen.`,
+      seDa: [`<i>d</i> = 3&nbsp;mm`, `${q("E")} = 3·10<sup>6</sup>&nbsp;V/m`], si: [`<i>d</i> = 3·10<sup>−3</sup>&nbsp;m`],
+      pasi: [`${q("U")} = ${q("E")}·<i>d</i> = 3·10<sup>6</sup> × 3·10<sup>−3</sup>&nbsp;V = 9000&nbsp;V`, `Tensiunea este mare, dar sarcina este foarte mică și descărcarea durează foarte puțin, de aceea simțim doar o înțepătură.`], r: `${q("U")} ≈ 9&nbsp;kV` },
+    { t: "exemplu", titlu: "Problemă rezolvată: arcul de sudură", enunt: `Un arc de sudură arde la 25&nbsp;V și 120&nbsp;A. Ce putere are și câtă energie degajă într-un minut?`,
+      seDa: [`${q("U")} = 25&nbsp;V`, `${q("I")} = 120&nbsp;A`, `${q("t")} = 1&nbsp;min`], si: [`${q("t")} = 60&nbsp;s`],
+      pasi: [`${q("P")} = ${q("U")}${q("I")} = 25 × 120&nbsp;W = 3000&nbsp;W`, `<i>W</i> = ${q("P")}${q("t")} = 3000 × 60&nbsp;J = 1,8·10<sup>5</sup>&nbsp;J`, `Tensiunea este mică, dar curentul este foarte mare: energia topește metalul.`], r: `${q("P")} = 3&nbsp;kW; <i>W</i> = 180&nbsp;kJ` },
+    { t: "exemplu", titlu: "Problemă rezolvată: bujia motorului", enunt: `Între electrozii unei bujii, aflați la 0,8&nbsp;mm, scânteia sare la 20&nbsp;kV. Ce intensitate are câmpul? O scânteie are energia de 0,05&nbsp;J. Ce putere cere bujia, dacă motorul dă 25 de scântei pe secundă?`,
+      seDa: [`<i>d</i> = 0,8&nbsp;mm`, `<i>U</i> = 20&nbsp;kV`, `<i>W</i><sub>1</sub> = 0,05&nbsp;J`, `<i>N</i> = 25; <i>t</i> = 1&nbsp;s`], si: [`<i>d</i> = 8·10<sup>−4</sup>&nbsp;m`, `<i>U</i> = 2·10<sup>4</sup>&nbsp;V`],
+      pasi: [`<i>E</i> = ${fr(`<i>U</i>`, `<i>d</i>`)} = ${fr(`2·10<sup>4</sup>`, `8·10<sup>−4</sup>`)}&nbsp;V/m = 2,5·10<sup>7</sup>&nbsp;V/m`, `Câmpul este de circa 8 ori mai mare decât cel la care se străpunge aerul obișnuit, fiindcă în cilindru gazul este comprimat și electronii nu au loc să se accelereze.`, `<i>P</i> = ${fr(`<i>N</i><i>W</i><sub>1</sub>`, `<i>t</i>`)} = 25 × 0,05&nbsp;W = 1,25&nbsp;W`], r: `<i>E</i> = 2,5·10<sup>7</sup>&nbsp;V/m; <i>P</i> = 1,25&nbsp;W` },
+    { t: "exemplu", titlu: "Problemă rezolvată: de ce tubul cu neon are gaz rarefiat", enunt: `Ca să ionizeze o moleculă, un electron trebuie să primească între două ciocniri energia de 15,6&nbsp;eV. La presiunea atmosferică el parcurge între ciocniri circa 0,5&nbsp;μm, iar într-un tub cu presiunea de 1000 de ori mai mică, circa 0,5&nbsp;mm. Ce intensitate a câmpului este necesară în fiecare caz?`,
+      seDa: [`<i>W</i> = 15,6&nbsp;eV`, `<i>λ</i><sub>1</sub> = 0,5&nbsp;μm`, `<i>λ</i><sub>2</sub> = 0,5&nbsp;mm`], si: [`<i>W</i> ≈ 2,5·10<sup>−18</sup>&nbsp;J`, `<i>λ</i><sub>1</sub> = 5·10<sup>−7</sup>&nbsp;m`, `<i>λ</i><sub>2</sub> = 5·10<sup>−4</sup>&nbsp;m`],
+      pasi: [`Lucrul câmpului este <i>W</i> = <i>e</i><i>E</i><i>λ</i>, deci <i>E</i> = ${fr(`<i>W</i>`, `<i>e</i><i>λ</i>`)}.`, `<i>E</i><sub>1</sub> = ${fr(`2,5·10<sup>−18</sup>`, `1,6·10<sup>−19</sup> × 5·10<sup>−7</sup>`)}&nbsp;V/m ≈ 3,1·10<sup>7</sup>&nbsp;V/m`, `<i>E</i><sub>2</sub> = ${fr(`2,5·10<sup>−18</sup>`, `1,6·10<sup>−19</sup> × 5·10<sup>−4</sup>`)}&nbsp;V/m ≈ 3,1·10<sup>4</sup>&nbsp;V/m`, `În gazul rarefiat ajunge un câmp de 1000 de ori mai slab. Este o estimare: unii electroni zboară fără ciocniri mult mai departe decât media, de aceea aerul se străpunge deja la circa 3·10<sup>6</sup>&nbsp;V/m.`], r: `<i>E</i><sub>1</sub> ≈ 3,1·10<sup>7</sup>&nbsp;V/m; <i>E</i><sub>2</sub> ≈ 3,1·10<sup>4</sup>&nbsp;V/m` },
+    { t: "exemplu", titlu: "Problemă rezolvată: cât de departe este furtuna", enunt: `Vezi fulgerul, iar tunetul îl auzi după 6&nbsp;s. La ce distanță a lovit fulgerul? Viteza sunetului în aer este de 340&nbsp;m/s.`,
+      seDa: [`<i>t</i> = 6&nbsp;s`, `<i>v</i> = 340&nbsp;m/s`], si: [`datele sunt în SI`],
+      pasi: [`Lumina ajunge aproape instantaneu, deci întârzierea este timpul sunetului: <i>s</i> = <i>v</i><i>t</i> = 340 × 6&nbsp;m = 2040&nbsp;m.`, `Următorul fulger poate cădea lângă tine. Dacă între fulger și tunet trec mai puțin de 30&nbsp;s, adăpostește-te într-o clădire sau în mașină.`], r: `<i>s</i> ≈ 2&nbsp;km` },
     { t: "ret", titlu: "Reține", h: `<p>Gazele devin conductoare prin ionizare; purtătorii sunt electronii, ionii pozitivi și negativi. Descărcarea neautonomă există doar cu ionizator, cea autonomă se menține singură.</p><p>Descărcări autonome: luminescentă, în scânteie, în coroană, în arc. Gazul ionizat neutru în ansamblu este plasma.</p>` },
     { t: "marimi", lista: ["W0", "E", "U", "I"] },
     { t: "concepte", lista: ["descărcare electrică în gaze", "ionizarea", "ionizator", "energia de ionizare", "descărcare neautonomă", "descărcare autonomă", "descărcarea luminescentă", "descărcarea în scânteie", "descărcarea în coroană", "descărcarea în arc", "plasmă"] }

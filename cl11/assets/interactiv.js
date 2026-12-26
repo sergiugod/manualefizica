@@ -852,13 +852,6 @@ const leg6 = (x1, y1, x2, y2, gol) => {
 };
 const axe6 = (p, x0, y0, x1, y1, ex, ey) => `<line class="st1" style="stroke-width:2" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" marker-end="url(#${p}k)"/><line class="st1" style="stroke-width:2" x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" marker-end="url(#${p}k)"/><text class="tx" x="${x1 - 6}" y="${y0 + 26}" text-anchor="end">${ex}</text><text class="tx" x="${x0 + 14}" y="${y1 + 8}">${ey}</text>`;
 
-/* 6.4 Ionizarea aerului de flacără */
-F.ionizareGaz = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Două discuri încărcate, legate la un electrometru; flacăra dintre ele ionizează aerul și electrometrul se descarcă">${def("ig")}
-  <g data-k="disc"><ellipse cx="200" cy="130" rx="10" ry="70" fill="#d9473a"/><ellipse cx="330" cy="130" rx="10" ry="70" fill="#2f6fd6"/><text class="tx" x="180" y="56" text-anchor="middle">+</text><text class="tx" x="350" y="56" text-anchor="middle">−</text></g>
-  <g data-k="electro">${fir5("200,60 200,30 560,30 560,96")}${fir5("330,200 330,270 610,270 610,230")}<circle cx="560" cy="170" r="62" class="fl-w"/><line class="st1" x1="560" y1="96" x2="560" y2="180"/><line class="st5" x1="560" y1="150" x2="590" y2="190"/><circle cx="560" cy="150" r="4" class="fl-k"/></g>
-  <g data-k="flac"><rect x="245" y="245" width="40" height="30" rx="4" class="fl-w"/><path d="M265 245 C 250 225 258 205 265 190 C 272 205 280 225 265 245 Z" fill="#f59e0b"/></g>
-  <g data-k="ioni">${ion6(236, 150, 1, 9)}${fv("ig", "r", 236, 136, 236, 112)}${ion6(294, 120, -1, 9)}${fv("ig", "b", 294, 106, 294, 82)}<circle cx="268" cy="168" r="5" fill="#2f6fd6"/></g></svg>`;
-
 /* 6.5 Dioda cu vid și simbolul ei */
 F.diodaVid = () => {
   let nor = ""; [[196, 110], [224, 98], [188, 150], [232, 140], [200, 186], [226, 196], [214, 124], [205, 168]].forEach(([x, y]) => (nor += `<circle cx="${x}" cy="${y}" r="4.5" fill="#2f6fd6"/>`));
@@ -1481,6 +1474,14 @@ F["foto-aluminiu63"] = () => peste("fal63", "");
 F["foto-rafinare63"] = () => peste("fra63", "");
 F["foto-galvano63"] = () => peste("fga63", "");
 F["foto-acumulator63"] = () => peste("fac63", "");
+/* ===== Tema 6.4 ===== */
+F["foto-fulger64"] = () => peste("ffu64", "");
+F["foto-discuri64"] = () => peste("fdi64", `${DEF36}<g data-k="disc">${semn46(505, 200, 1, 62)}${semn46(790, 190, -1, 62)}</g><g data-k="electro">${fir53("M284 340 H 180 V 62 H 1316 V 470 H 1296")}${fir53("M1038 285 H 1200 V 380")}<circle cx="1200" cy="470" r="96" fill="#e9edf3" stroke="#3a3f4a" stroke-width="9"/><path d="M1132 446 A 72 72 0 0 1 1268 446" fill="none" stroke="#3a3f4a" stroke-width="4"/><path d="M1200 380 V 500" stroke="#3a3f4a" stroke-width="8"/><path d="M1200 470 L 1246 412 M1200 470 L 1168 512" stroke="#c7362b" stroke-width="6" stroke-linecap="round"/><circle cx="1200" cy="470" r="9" fill="#3a3f4a"/><path d="M1200 566 V 640 M1140 644 H 1260" stroke="#3a3f4a" stroke-width="12"/></g><g data-k="ioni">${Q41(640, 205, 15, 1)}${sgL(660, 205, 706, 205, "#ff9a4d", 6)}${elc61(700, 252, 12)}${sgL(682, 252, 630, 252, "#7ee0f5", 6)}${Q41(646, 300, 15, 1)}${sgL(666, 300, 706, 300, "#ff9a4d", 6)}</g>`);
+F["foto-neon64"] = () => peste("fne64", "");
+F["foto-corona64"] = () => peste("fco64", "");
+F["foto-sudura64"] = () => peste("fsu64", "");
+F["foto-bujie64"] = () => peste("fbu64", "");
+F["foto-plasma64"] = () => peste("fpm64", "");
 /* ---------- Caseta „Unități de măsură în SI” ----------
    Se construiește singură din mărimile fiecărei teme (blocul „marimi”) și apare după ultima formulă.
    eq: cum se exprimă unitatea; tr: transformări utile; f: unitate fundamentală a SI; k: clasa de la care se arată eq. */

@@ -196,7 +196,7 @@ function incheiere(zona, st, rezHtml, extra) {
 const FOTO = {
   fond41: "img/t41-fond.webp",
   masa41: "img/t41-masa.webp", sferaS: "img/s-sfera-suport.webp", sferaM: "img/s-sfera-metal.webp", placaS: "img/s-placa-sticla.webp", tubS: "img/s-tub-stins.webp", tubA: "img/s-tub-aprins.webp",
-  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", rezistor: "img/s-rezistor.webp", multim: "img/s-multimetru.webp", comut: "img/s-comutator.webp", aparat: "img/s-aparat.webp", reostat: "img/t55-reostat-gol.webp", cursor: "img/s-cursor.webp", spirala61: "img/t61-spirala.webp", spiralaR: "img/s-spirala.webp", vas61: "img/t61-vas.webp", magnetC: "img/s-magnet-cub.webp", termist62: "img/s-termistor.webp", fotorez62: "img/s-fotorezistor.webp", dioda62: "img/s-dioda.webp", cuva63: "img/t63-cuva-sim.webp", elCu: "img/s-electrod-cu.webp", elOt: "img/s-electrod-ot.webp", pamantS: "img/s-pamant.webp",
+  sfera49: "img/s-sfera49.webp", sup49: "img/s-suport49.webp", rezistor: "img/s-rezistor.webp", multim: "img/s-multimetru.webp", comut: "img/s-comutator.webp", aparat: "img/s-aparat.webp", reostat: "img/t55-reostat-gol.webp", cursor: "img/s-cursor.webp", spirala61: "img/t61-spirala.webp", spiralaR: "img/s-spirala.webp", vas61: "img/t61-vas.webp", magnetC: "img/s-magnet-cub.webp", termist62: "img/s-termistor.webp", fotorez62: "img/s-fotorezistor.webp", dioda62: "img/s-dioda.webp", cuva63: "img/t63-cuva-sim.webp", elCu: "img/s-electrod-cu.webp", elOt: "img/s-electrod-ot.webp", tub64: "img/t64-tub-sim.webp", pamantS: "img/s-pamant.webp",
   placaSus: "img/s-placa-sus.webp", placaJos: "img/s-placa-jos.webp"
 };
 const _foto = {};
@@ -2576,28 +2576,42 @@ S.electroliza = (el) => {
 
 /* ---------- 6.4 și 6.9 Descărcarea electrică în gaze ---------- */
 S.descarcare = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: descărcarea electrică într-un gaz");
+  const box = cutie(el, "Simulare: descărcarea electrică într-un gaz");
   indemn(box, "Pornește sau oprește ionizatorul și mărește tensiunea dintre electrozi. Urmărește când descărcarea este neautonomă și când devine autonomă.");
-  const P = panza(box, 640, 260, "Un tub cu gaz și doi electrozi, un ionizator și graficul intensității curentului în funcție de tensiune");
+  const P = panza(box, 640, 360, "Un tub cu gaz și doi electrozi, un ionizator și graficul intensității curentului în funcție de tensiune");
   const r = afisaj(box, [["u", "Tensiunea U"], ["i", "Intensitatea I"], ["d", "Descărcarea"]]);
-  const ctl = controale(box, `<label><input type="checkbox" data-k="z" checked> Ionizatorul pornit</label>${rng("u", "U, V", 0, 1000, 10, 300)}`);
+  const GAZ = [["neon", "255,92,40"], ["argon", "110,150,255"], ["azot", "205,120,255"]];
+  const ctl = controale(box, `<label><input type="checkbox" data-k="z" checked> Ionizatorul pornit</label><label>Gazul <select data-k="g">${GAZ.map((v, i) => `<option value="${i}">${v[0]}</option>`).join("")}</select></label>${rng("u", "U, V", 0, 1000, 10, 300)}`);
   const g = (k) => ctl.querySelector(`[data-k="${k}"]`), UC = 720, IS = 2;
   const curent = (U, ion) => { const nea = ion ? IS * Math.tanh(U / 140) : 0; return U >= UC ? IS * Math.exp((U - 600) / 60) : U > 600 ? nea * Math.exp((U - 600) / 60) : nea; };
-  const PT = []; for (let i = 0; i < 40; i++) PT.push([Math.random(), Math.random(), i % 3 ? -1 : 1]);
+  const PT = []; for (let i = 0; i < 44; i++) PT.push([Math.random(), Math.random(), i % 2 ? -1 : 1]);
+  let ts = 0, lum = 0, faza = 0;
   return bucla(P.c, (dt) => {
-    const U = +g("u").value, ion = g("z").checked, I = curent(U, ion), aut = U > UC, x = P.x;
-    ctl.querySelector('[data-v="u"]').textContent = U;
-    x.clearRect(0, 0, 640, 260);
-    cutieR(x, 30, 70, 250, 110, 50, aut ? "rgba(196,132,252,.28)" : "rgba(255,255,255,.06)", C.ink);
-    cutieR(x, 50, 90, 12, 70, 2, "#2f6fd6", null); cutieR(x, 248, 90, 12, 70, 2, "#d9473a", null);
-    text(x, "C", 56, 84, C.ink, "center", "700 12px Inter, sans-serif"); text(x, "A", 254, 84, C.ink, "center", "700 12px Inter, sans-serif");
-    if (ion) { for (let k = 0; k < 4; k++) sageata(x, 110 + k * 30, 230, 120 + k * 30, 186, "rgba(255,214,102,.7)", 2); text(x, TR("ionizator"), 155, 248, "#ffd666", "center", "700 12px Inter, sans-serif"); }
-    const nv = Math.min(40, Math.round(ion || aut ? 8 + Math.min(32, I * 6) : 0)), v = U / 1000;
-    PT.slice(0, nv).forEach((p) => { p[0] += (p[2] < 0 ? 1.5 : -0.5) * (0.2 + v) * dt; if (p[0] > 1) p[0] = 0; if (p[0] < 0) p[0] = 1; disc(x, 70 + 170 * p[0], 96 + 58 * p[1], p[2] > 0 ? 4.5 : 3, p[2] > 0 ? "#ff8f80" : "#5aa8ff"); });
-    const G = graf6(x, C, { X: 340, Y: 230, W: 270, H: 190, xm: 1000, ym: 8, f: (u) => curent(u, ion), et: ["U, V", "I, μA"], pt: [U, Math.min(8, I)] });
-    linie(x, G.px(UC), 230, G.px(UC), 40, C.line, 1, true); text(x, TR("autonomă"), G.px(UC) + 6, 52, "#c084fc", "left", "700 11px Inter, sans-serif");
+    const U = +g("u").value, ion = g("z").checked, I = curent(U, ion), aut = U > UC, x = P.x, rgb = GAZ[+g("g").value][1]; ts += dt; ctl.querySelector('[data-v="u"]').textContent = U;
+    lum += ((aut ? .45 + .55 * (U - UC) / (1000 - UC) : 0) - lum) * (1 - Math.exp(-dt * 7)); faza += (I < .005 ? 0 : 8 + 9 * Math.min(8, I)) * dt;
+    const bg = foto("tub64"); if (bg) x.drawImage(bg, 0, 0, 640, 360); else { x.fillStyle = "#141d2f"; x.fillRect(0, 0, 640, 360); cutieR(x, 80, 51, 480, 75, 37, "rgba(255,255,255,.1)", "#aab4c4"); }
+    const et = (s, X, Y, c = "#fff", al = "center", q = 14) => textF(x, s, X, Y, c, al, `800 ${q}px Inter, sans-serif`), YT = 88, XC = 124, XA = 516;
+    // lumina descărcării autonome
+    if (lum > .01) { const k = lum * (.94 + .06 * Math.sin(ts * 31)); let q = x.createRadialGradient(320, YT, 20, 320, YT, 330); q.addColorStop(0, `rgba(${rgb},${.42 * k})`); q.addColorStop(1, `rgba(${rgb},0)`); x.fillStyle = q; x.save(); x.translate(0, YT); x.scale(1, .42); x.translate(0, -YT); x.fillRect(0, -200, 640, 600); x.restore(); q = x.createLinearGradient(0, 54, 0, 123); q.addColorStop(0, `rgba(${rgb},${.35 * k})`); q.addColorStop(.5, `rgba(${rgb},${.95 * k})`); q.addColorStop(1, `rgba(${rgb},${.35 * k})`); cutieR(x, XC, 55, XA - XC, 67, 12, q, null); q = x.createLinearGradient(0, 74, 0, 102); q.addColorStop(0, "rgba(255,255,255,0)"); q.addColorStop(.5, `rgba(255,250,240,${.7 * k})`); q.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = q; x.fillRect(XC, 74, XA - XC, 28); }
+    // ionizatorul: o lampă cu raze ultraviolete
+    if (ion) { const q = x.createLinearGradient(0, 196, 0, 62); q.addColorStop(0, "rgba(190,130,255,.55)"); q.addColorStop(1, "rgba(190,130,255,.06)"); x.fillStyle = q; x.beginPath(); x.moveTo(142, 196); x.lineTo(198, 196); x.lineTo(290, 124); x.lineTo(280, 60); x.lineTo(150, 60); x.lineTo(130, 124); x.fill(); }
+    cutieR(x, 134, 196, 72, 13, 6, ion ? "#d9b8ff" : "#5a6272", "#8d96a8"); cutieR(x, 126, 208, 88, 17, 5, "#2b303b", "#626a79"); et("ionizator", 170, 244, ion ? "#d9b8ff" : "#9aa6bd", "center", 13);
+    // purtătorii de sarcină
+    const nv = Math.min(44, Math.round(ion || aut ? 10 + Math.min(34, I * 5) : 0)), v = U / 1000;
+    PT.slice(0, nv).forEach((p, i) => { p[0] += (p[2] < 0 ? 1.7 : -.45) * v * dt + (U < 20 ? Math.sin(ts * 3 + i) * .02 * dt : 0); if (p[0] > 1) p[0] = 0; if (p[0] < 0) p[0] = 1; const X = XC + 12 + (XA - XC - 24) * p[0], Y = 62 + 52 * p[1]; if (p[2] > 0) bila41(x, X, Y, 6.5, 1); else { disc(x, X, Y, 4, "#0a1a3c"); disc(x, X, Y, 3.2, "#7ee0f5"); } });
+    et("C (−)", 100, 40, "#a9d3ff"); et("A (+)", 540, 40, "#ffb1a6");
+    const D = [[38, YT], [16, YT], [16, 334], [624, 334], [624, YT], [602, YT]]; fir52(x, D); if (I >= .005) curgere(x, D, faza, "#ffd166", 24, 3);
+    x.save(); x.translate(80, 334); x.rotate(Math.PI / 2); baterie46(x, 0, 0, ""); x.restore(); et(U + " V", 80, 306, "#ffd166"); cutieR(x, 150, 312, 116, 42, 7, "#2b303b", "#626a79"); lcd52(x, 156, 318, 104, 30, (I < .005 ? "0" : I > 99 ? ">99" : fmt(I, 2)) + " μA");
+    et(aut ? "descărcare autonomă" : I >= .005 ? "descărcare neautonomă" : "nu există descărcare", 172, 276, aut ? "#7ee787" : I >= .005 ? "#ffd166" : "#c4cee0", "center", 15);
+    // graficul I(U)
+    cutieR(x, 334, 146, 276, 170, 12, "rgba(6,16,44,.84)", "rgba(255,255,255,.3)"); const X0 = 366, Y0 = 290, W = 226, H = 112, px = (u) => X0 + u / 1000 * W, py = (i) => Y0 - Math.min(8, i) / 8 * H;
+    linieF(x, X0, Y0, X0 + W + 8, Y0, "#fff", 2); linieF(x, X0, Y0, X0, Y0 - H - 6, "#fff", 2); et("I, μA", X0 + 8, Y0 - H - 8, "#fff", "left", 12); et("U, V", X0 + W + 10, Y0 - 8, "#fff", "right", 12);
+    [0, 500, 1000].forEach((u) => et(String(u), px(u), Y0 + 17, "#d6e2f7", "center", 11)); [2, 4, 6, 8].forEach((i) => et(String(i), X0 - 7, py(i) + 4, "#d6e2f7", "right", 11));
+    x.save(); x.setLineDash([5, 4]); linieF(x, px(UC), Y0, px(UC), Y0 - H, "#7ee787", 1.5); x.restore(); et("autonomă", X0 + W + 12, Y0 - H - 8, "#7ee787", "right", 12); if (ion) et("saturație", px(330), py(IS) - 9, "#d6e2f7", "center", 11);
+    for (let i = 0; i < 100; i++) { const u = i * 10, a = curent(u, ion), b = curent(u + 10, ion); if (a > 8) break; linieF(x, px(u), py(a), px(u + 10), py(b), "#ff9a4d", 3); }
+    disc(x, px(U), py(I), 7, "#fff"); disc(x, px(U), py(I), 4, "#c7362b");
     r.u.textContent = U + " V"; r.i.textContent = I < 0.005 ? "0" : (I > 99 ? ">99" : fmt(I, 2)) + " μA";
-    r.d.textContent = TR(aut ? "autonomă" : ion ? (U > 400 ? "neautonomă, saturație" : "neautonomă") : "nu există");
+    r.d.textContent = TR(aut ? "autonomă" : I < .005 ? "nu există" : U > 400 ? "neautonomă, saturație" : "neautonomă"); r.d.style.cssText = "font-size:.8em;white-space:normal";
   });
 };
 

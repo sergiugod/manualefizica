@@ -876,7 +876,7 @@ S.surse6 = (el) => {
     x.fillStyle = "#000"; x.fillRect(0, 0, 640, 372); const S0 = a[0] * .5 + a[1] * .8 + a[2] * .5 + a[3] * .5, b = Math.min(2.6, am * 2.6 + Math.min(1.15, S0)), im = foto("surse6"); if (im) { x.save(); x.globalCompositeOperation = "lighter"; for (let q = b; q > .01; q -= 1) { x.globalAlpha = Math.min(1, q); x.drawImage(im, 0, 0, 640, 333); }
       a.forEach((v, i) => { const l = foto("surse6" + i); if (l && v > .01) { x.globalAlpha = v * (i === 0 || i === 3 ? .93 + .07 * Math.sin(ts * 11 + i) * Math.sin(ts * 7) : 1); x.drawImage(l, 0, 0, 640, 333); } }); x.restore(); }
     const n = on.reduce((p, q) => p + q, 0), msg = !n && !z ? "Nu vezi nimic, deși obiectele sunt tot acolo!" : !n ? "Nicio sursă aprinsă: obiectele se văd fiindcă împrăștie lumina zilei." : "Sursa emite lumină, iar masa și celelalte obiecte o împrăștie."; x.fillStyle = "#0a1a3c"; x.fillRect(0, 333, 640, 39); scris6(x, msg, 320, 358, n || z ? "#ffd166" : "#ffb066", "center", 16);
-    r.n.textContent = "" + n; r.v.textContent = TR(!n && !z ? "nimic" : n ? "surse și corpuri luminate" : "numai corpuri luminate"); r.c.textContent = TR(b < .05 ? "nu se văd" : b < .7 ? "slab luminate" : "bine luminate"); ["v", "c"].forEach((k) => { r[k].style.fontSize = ".8em"; });
+    r.n.textContent = "" + n; r.v.textContent = TR(!n && !z ? "nimic" : n ? "surse și corpuri luminate" : "numai corpuri luminate"); r.c.textContent = TR(b < .05 ? "nu se văd" : b < .7 ? "slab luminate" : "bine luminate"); ["v", "c"].forEach((k) => { r[k].style.fontSize = ".72em"; r[k].style.whiteSpace = "normal"; r[k].style.overflowWrap = "anywhere"; r[k].style.letterSpacing = "-.03em"; });
   });
 };
 

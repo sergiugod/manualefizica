@@ -345,13 +345,13 @@ T["1-5"] = {
     { t: "p", h: `Feromagneticii se folosesc în <b>electromagneți</b>: bobine de sârmă izolată cu un miez feromagnetic. Miezul se alege astfel, încât după întreruperea curentului să-și piardă proprietatea de a atrage. Electromagneții se folosesc, de exemplu, în macarale, încuietori și relee electromagnetice.` },
     { t: "p", h: `Unele aliaje feromagnetice rămân magnetizate și după ce curentul din bobină devine nul. Această stare se numește <span class="gl" data-d="Starea feromagneticului care rămâne magnetizat și după dispariția câmpului exterior.">magnetizare remanentă</span> și este caracteristică magneților permanenți: barele și potcoavele magnetice, acele busolelor.` },
     { t: "p", h: `Magneții permanenți fac parte din <b>aparatul magnetoelectric</b>. Între polii unui magnet în formă de potcoavă se poate roti o bobină parcursă de curentul măsurat. Forțele electromagnetice care acționează asupra laturilor opuse ale bobinei au sensuri opuse și o rotesc până când sunt echilibrate de forțele elastice ale arcurilor spirale. Cu cât curentul este mai mare, cu atât acul indicator se rotește mai mult. Aparatul măsoară doar curentul continuu.` },
-    { t: "fig", id: "aparatME", cap: "Aparatul magnetoelectric (schemă).",
+    { t: "fig", id: "aparatME", cap: "Aparatul magnetoelectric.",
       pts: [
-        { x: 27, y: 15, t: "Magnetul și piesele polare (1)", d: "Capetele polilor sunt prelucrate astfel, încât între ele și cilindru să rămână spații înguste.", k: ["magnet", "piese", "linii"] },
-        { x: 53.5, y: 50, t: "Cilindrul de fier (2)", d: "Face câmpul din spațiile înguste radial și puternic.", k: ["cilindru"] },
-        { x: 42.4, y: 34.8, t: "Bobina (3)", d: "Este parcursă de curentul măsurat și se rotește sub acțiunea forțelor electromagnetice.", k: ["bobina"] },
-        { x: 57.4, y: 9, t: "Acul indicator (4)", d: "Este fixat pe axul bobinei și arată pe scară intensitatea curentului.", k: ["ac"] },
-        { x: 51, y: 77.9, t: "Arcurile spirale (5)", d: "Creează forțe elastice care echilibrează rotirea bobinei și aduc acul la zero.", k: ["arc"] }
+        { x: 32.3, y: 69.7, t: "Magnetul și piesele polare", d: "Capetele polilor sunt prelucrate astfel, încât între ele și cilindru să rămână spații înguste.", k: ["magnet", "piese", "linii"] },
+        { x: 50.0, y: 51.1, t: "Cilindrul de fier", d: "Face câmpul din spațiile înguste radial și puternic.", k: ["cilindru"] },
+        { x: 57.5, y: 46.7, t: "Bobina", d: "Este parcursă de curentul măsurat și se rotește sub acțiunea forțelor electromagnetice.", k: ["bobina"] },
+        { x: 55.9, y: 21.3, t: "Acul indicator", d: "Este fixat pe axul bobinei și arată pe scară intensitatea curentului.", k: ["ac"] },
+        { x: 46.2, y: 34.6, t: "Arcurile spirale", d: "Creează forțe elastice care echilibrează rotirea bobinei și aduc acul la zero.", k: ["arc"] }
       ] },
     { t: "exemplu", enunt: "Într-un solenoid fără miez inducția câmpului este de 2&nbsp;mT. Ce inducție va avea câmpul dacă introducem în solenoid un miez de oțel cu μr = 500? Dar un miez de aluminiu (μr = 1,000023)?",
       seDa: [`${q("B0v")} = 2&nbsp;mT`, `${q("mur")} = 500 (oțel)`, `${q("mur")} = 1,000023 (aluminiu)`], si: [`${q("B0v")} = ${s("2", -3, "T")}`],
@@ -405,9 +405,9 @@ T["1-6"] = {
     { t: "p", h: `Faraday a introdus un magnet-bară într-o bobină legată la galvanometru. Acul devia doar cât timp magnetul se mișca de-a lungul axei bobinei și revenea la zero când magnetul se oprea. Cu cât magnetul se mișca mai repede, cu atât curentul indus era mai mare. Când magnetul se mișca perpendicular pe axa bobinei, curentul nu apărea. Aceleași rezultate se obțin dacă magnetul stă pe loc și se mișcă bobina: curentul apare la <b>mișcarea relativă</b> a magnetului și a bobinei.` },
     { t: "fig", id: "magnetBobina", cap: "Curentul indus apare doar când magnetul se apropie sau se îndepărtează.",
       pts: [
-        { x: 17, y: 28, t: "Magnetul se apropie", d: "Acul galvanometrului deviază într-un sens.", k: ["a"] },
-        { x: 50, y: 28, t: "Magnetul se îndepărtează", d: "Acul deviază în sens opus.", k: ["b"] },
-        { x: 83, y: 58, t: "Mișcarea laterală", d: "Magnetul se mișcă perpendicular pe axa bobinei: curentul nu apare.", k: ["c"] }
+        { x: 16.8, y: 18.1, t: "Magnetul se apropie", d: "Acul galvanometrului deviază într-un sens.", k: ["a"] },
+        { x: 50.0, y: 18.1, t: "Magnetul se îndepărtează", d: "Acul deviază în sens opus.", k: ["b"] },
+        { x: 83.2, y: 18.1, t: "Mișcarea laterală", d: "Magnetul se mișcă perpendicular pe axa bobinei: curentul nu apare.", k: ["c"] }
       ] },
     { t: "p", h: `Inducția electromagnetică are numeroase aplicații: generatoare, motoare, transformatoare, aparate de radio. În <b>microfonul electrodinamic</b>, membrana legată de o bobină oscilează sub acțiunea undelor sonore într-un câmp magnetic puternic, iar în bobină apare o t.e.m. variabilă cu frecvența sunetului. Curenții induși în conductoarele masive se numesc <b>curenți turbionari</b> (curenți Foucault); ei încălzesc puternic metalul. Pe acest efect se bazează <b>cuptorul de inducție</b>, în care corpul metalic se încălzește în câmpul variabil al unei bobine parcurse de curent alternativ.` },
     { t: "p", h: `<b>b. Fluxul magnetic.</b> În toate experimentele numărul liniilor de inducție care străbat suprafața mărginită de spirele bobinei variază. Numărul liniilor care străbat o suprafață plană de arie ${q("Ssp")} este maxim când liniile sunt perpendiculare pe suprafață și nul când sunt paralele cu ea. În general, el este egal cu numărul liniilor care străbat proiecția suprafeței pe planul perpendicular liniilor: ${q("Sn")} = ${q("Ssp")} cos α, unde α este unghiul dintre normala la suprafață și vectorul ${q("B")}.` },
@@ -425,10 +425,10 @@ T["1-6"] = {
     { t: "def", titlu: "Regula lui Lenz", h: `<p>Curentul de inducție are un astfel de sens, încât fluxul magnetic indus <b>se opune variației</b> fluxului magnetic inductor.</p><p><b>Cum o aplicăm:</b> 1) stabilim semnul variației fluxului inductor ΔΦ; 2) dacă ΔΦ &gt; 0, câmpul indus ${sb("B", "i")} are sens opus lui ${q("B")}, dacă ΔΦ &lt; 0, are același sens; 3) cu regula burghiului aplicată lui ${sb("B", "i")} aflăm sensul curentului indus.</p>` },
     { t: "fig", id: "lenz", cap: "Regula lui Lenz: la apropierea magnetului (a) și la îndepărtarea lui (b).",
       pts: [
-        { x: 12, y: 50, t: "Magnetul se apropie", d: "Fluxul prin bobină crește: ΔΦ > 0.", k: ["a"] },
-        { x: 40, y: 86, t: "Câmpul indus în cazul (a)", d: "Este opus câmpului magnetului; fața bobinei dinspre magnet devine pol nord și respinge magnetul.", k: ["a"] },
-        { x: 64, y: 50, t: "Magnetul se îndepărtează", d: "Fluxul scade: ΔΦ < 0.", k: ["b"] },
-        { x: 92, y: 86, t: "Câmpul indus în cazul (b)", d: "Are sensul câmpului magnetului; fața bobinei devine pol sud și atrage magnetul.", k: ["b"] }
+        { x: 3.5, y: 16.7, t: "Magnetul se apropie", d: "Fluxul prin bobină crește: ΔΦ > 0.", k: ["a"] },
+        { x: 45.3, y: 94.6, t: "Câmpul indus în cazul (a)", d: "Este opus câmpului magnetului; fața bobinei dinspre magnet devine pol nord și respinge magnetul.", k: ["a"] },
+        { x: 54.0, y: 16.7, t: "Magnetul se îndepărtează", d: "Fluxul scade: ΔΦ < 0.", k: ["b"] },
+        { x: 95.8, y: 94.6, t: "Câmpul indus în cazul (b)", d: "Are sensul câmpului magnetului; fața bobinei devine pol sud și atrage magnetul.", k: ["b"] }
       ] },
     { t: "sim", nume: "lenz" },
     { t: "stop", q: "Polul nord al unui magnet se apropie de o bobină închisă. Ce pol apare pe fața bobinei dinspre magnet și cum acționează bobina asupra magnetului?",

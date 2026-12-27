@@ -345,13 +345,13 @@ T["1-5"] = {
     { t: "p", h: `Ferromagnets are used in <b>electromagnets</b>: coils of insulated wire with a ferromagnetic core. The core is chosen so that it loses its ability to attract once the current is switched off. Electromagnets are used, for example, in cranes, locks and electromagnetic relays.` },
     { t: "p", h: `Some ferromagnetic alloys stay magnetised even after the current in the coil drops to zero. This state is called <span class="gl" data-d="The state of a ferromagnet that stays magnetised even after the external field has disappeared.">remanent magnetisation</span> and is typical of permanent magnets: bar and horseshoe magnets, compass needles.` },
     { t: "p", h: `Permanent magnets are part of the <b>moving-coil instrument</b>. Between the poles of a horseshoe magnet a coil carrying the measured current can rotate. The electromagnetic forces acting on opposite sides of the coil point in opposite directions and turn it until they are balanced by the elastic forces of the spiral springs. The larger the current, the more the pointer turns. The instrument measures only direct current.` },
-    { t: "fig", id: "aparatME", cap: "The moving-coil instrument (diagram).",
+    { t: "fig", id: "aparatME", cap: "The moving-coil instrument.",
       pts: [
-        { x: 27, y: 15, t: "The magnet and the pole pieces (1)", d: "The ends of the poles are shaped so that narrow gaps remain between them and the cylinder.", k: ["magnet", "piese", "linii"] },
-        { x: 53.5, y: 50, t: "The iron cylinder (2)", d: "It makes the field in the narrow gaps radial and strong.", k: ["cilindru"] },
-        { x: 42.4, y: 34.8, t: "The coil (3)", d: "The measured current flows through it, and it turns under the electromagnetic forces.", k: ["bobina"] },
-        { x: 57.4, y: 9, t: "The pointer (4)", d: "It is fixed on the axis of the coil and shows the current on the scale.", k: ["ac"] },
-        { x: 51, y: 77.9, t: "The spiral springs (5)", d: "They create elastic forces that balance the rotation of the coil and bring the pointer back to zero.", k: ["arc"] }
+        { x: 32.3, y: 69.7, t: "The magnet and the pole pieces", d: "The ends of the poles are shaped so that narrow gaps remain between them and the cylinder.", k: ["magnet", "piese", "linii"] },
+        { x: 50.0, y: 51.1, t: "The iron cylinder", d: "It makes the field in the narrow gaps radial and strong.", k: ["cilindru"] },
+        { x: 57.5, y: 46.7, t: "The coil", d: "The measured current flows through it, and it turns under the electromagnetic forces.", k: ["bobina"] },
+        { x: 55.9, y: 21.3, t: "The pointer", d: "It is fixed on the axis of the coil and shows the current on the scale.", k: ["ac"] },
+        { x: 46.2, y: 34.6, t: "The spiral springs", d: "They create elastic forces that balance the rotation of the coil and bring the pointer back to zero.", k: ["arc"] }
       ] },
     { t: "exemplu", enunt: "In a solenoid without a core the induction of the field is 2&nbsp;mT. What will the induction be if we insert a steel core with μr = 500? And an aluminium core (μr = 1.000023)?",
       seDa: [`${q("B0v")} = 2&nbsp;mT`, `${q("mur")} = 500 (steel)`, `${q("mur")} = 1.000023 (aluminium)`], si: [`${q("B0v")} = ${s("2", -3, "T")}`],
@@ -405,9 +405,9 @@ T["1-6"] = {
     { t: "p", h: `Faraday pushed a bar magnet into a coil connected to a galvanometer. The needle deflected only while the magnet moved along the axis of the coil and returned to zero when the magnet stopped. The faster the magnet moved, the larger the induced current. When the magnet moved perpendicular to the axis of the coil, no current appeared. The same results are obtained if the magnet stays still and the coil moves: the current appears with the <b>relative motion</b> of the magnet and the coil.` },
     { t: "fig", id: "magnetBobina", cap: "The induced current appears only when the magnet approaches or moves away.",
       pts: [
-        { x: 17, y: 28, t: "The magnet approaches", d: "The galvanometer needle deflects one way.", k: ["a"] },
-        { x: 50, y: 28, t: "The magnet moves away", d: "The needle deflects the opposite way.", k: ["b"] },
-        { x: 83, y: 58, t: "Sideways motion", d: "The magnet moves perpendicular to the axis of the coil: no current appears.", k: ["c"] }
+        { x: 16.8, y: 18.1, t: "The magnet approaches", d: "The galvanometer needle deflects one way.", k: ["a"] },
+        { x: 50.0, y: 18.1, t: "The magnet moves away", d: "The needle deflects the opposite way.", k: ["b"] },
+        { x: 83.2, y: 18.1, t: "Sideways motion", d: "The magnet moves perpendicular to the axis of the coil: no current appears.", k: ["c"] }
       ] },
     { t: "p", h: `Electromagnetic induction has many applications: generators, motors, transformers, radios. In the <b>dynamic microphone</b>, the membrane attached to a coil vibrates under sound waves in a strong magnetic field, and a varying emf with the frequency of the sound appears in the coil. Induced currents in bulk conductors are called <b>eddy currents</b> (Foucault currents); they strongly heat the metal. The <b>induction furnace</b> is based on this effect: a metal body is heated in the changing field of a coil carrying alternating current.` },
     { t: "p", h: `<b>b. The magnetic flux.</b> In all the experiments the number of induction lines crossing the surface bounded by the turns of the coil changes. The number of lines crossing a flat surface of area ${q("Ssp")} is maximum when the lines are perpendicular to the surface and zero when they are parallel to it. In general it equals the number of lines crossing the projection of the surface onto the plane perpendicular to the lines: ${q("Sn")} = ${q("Ssp")} cos α, where α is the angle between the normal to the surface and the vector ${q("B")}.` },
@@ -425,10 +425,10 @@ T["1-6"] = {
     { t: "def", titlu: "Lenz's rule", h: `<p>The induced current has such a direction that the induced magnetic flux <b>opposes the change</b> of the inducing magnetic flux.</p><p><b>How we apply it:</b> 1) we find the sign of the change ΔΦ of the inducing flux; 2) if ΔΦ &gt; 0, the induced field ${sb("B", "i")} points opposite to ${q("B")}, if ΔΦ &lt; 0, it points the same way; 3) with the corkscrew rule applied to ${sb("B", "i")} we find the direction of the induced current.</p>` },
     { t: "fig", id: "lenz", cap: "Lenz's rule: when the magnet approaches (a) and when it moves away (b).",
       pts: [
-        { x: 12, y: 50, t: "The magnet approaches", d: "The flux through the coil grows: ΔΦ > 0.", k: ["a"] },
-        { x: 40, y: 86, t: "The induced field in case (a)", d: "It points opposite to the field of the magnet; the end of the coil facing the magnet becomes a north pole and repels the magnet.", k: ["a"] },
-        { x: 64, y: 50, t: "The magnet moves away", d: "The flux decreases: ΔΦ < 0.", k: ["b"] },
-        { x: 92, y: 86, t: "The induced field in case (b)", d: "It points the same way as the field of the magnet; the end of the coil becomes a south pole and attracts the magnet.", k: ["b"] }
+        { x: 3.5, y: 16.7, t: "The magnet approaches", d: "The flux through the coil grows: ΔΦ > 0.", k: ["a"] },
+        { x: 45.3, y: 94.6, t: "The induced field in case (a)", d: "It points opposite to the field of the magnet; the end of the coil facing the magnet becomes a north pole and repels the magnet.", k: ["a"] },
+        { x: 54.0, y: 16.7, t: "The magnet moves away", d: "The flux decreases: ΔΦ < 0.", k: ["b"] },
+        { x: 95.8, y: 94.6, t: "The induced field in case (b)", d: "It points the same way as the field of the magnet; the end of the coil becomes a south pole and attracts the magnet.", k: ["b"] }
       ] },
     { t: "sim", nume: "lenz" },
     { t: "stop", q: "The north pole of a magnet approaches a closed coil. Which pole appears on the end of the coil facing the magnet, and how does the coil act on the magnet?",

@@ -1724,17 +1724,19 @@ F.substante = () => {
   <text class="tx sm" x="360" y="228" text-anchor="middle">diferența la paramagnetici și diamagnetici este de ordinul milionimilor; în desen ea nu se vede</text></svg>`;
 };
 
+/* săgeată și literă cu contur alb, pentru desenat peste imagini */
+const sgA = (x1, y1, x2, y2, col, w = 4) => {
+  const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, h = w * 3, bx = x2 - ux * h, by = y2 - uy * h, k = h * 0.55;
+  const cap = `M${x2} ${y2} L${bx - uy * k} ${by + ux * k} L${bx + uy * k} ${by - ux * k} Z`;
+  return `<path d="${cap}" fill="#fff" stroke="#fff" stroke-width="${w * 0.9}" stroke-linejoin="round"/><line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke="#fff" stroke-width="${w * 1.9}" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="${cap}" fill="${col}"/>`;
+};
+const litA = (x, y, t, m = 22) => `<text x="${x}" y="${y + m * 0.35}" text-anchor="middle" style="fill:#fff;font-weight:900;font-size:${m}px">${t}</text>`;
+
 /* 1.5* Aparatul magnetoelectric */
-F.aparatME = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Aparatul magnetoelectric: o bobină se rotește între polii unui magnet permanent, iar arcurile spirale o readuc în poziția inițială">${def("ae")}
-  <g data-k="magnet"><path d="M150 60 H250 V110 Q210 150 250 190 V240 H150 Z" fill="#d9473a"/><path d="M570 60 H470 V110 Q510 150 470 190 V240 H570 Z" fill="#2f6fd6"/>
-    <text class="tx" x="182" y="158" style="fill:#fff;font-weight:900;font-size:24px">N</text><text class="tx" x="522" y="158" style="fill:#fff;font-weight:900;font-size:24px">S</text>
-    <path class="st2" style="stroke-width:10;fill:none;opacity:.6" d="M200 240 V280 H520 V240"/></g>
-  <g data-k="linii">${lc("ae", 262, 150, 300, 150)}${lc("ae", 420, 150, 458, 150)}${lc("ae", 262, 120, 300, 128)}${lc("ae", 262, 180, 300, 172)}${lc("ae", 420, 128, 458, 120)}${lc("ae", 420, 172, 458, 180)}</g>
-  <g data-k="cilindru"><circle cx="360" cy="150" r="42" class="fl-w"/><text class="tx sm" x="360" y="155" text-anchor="middle">2</text></g>
-  <g data-k="bobina"><rect x="306" y="96" width="108" height="108" rx="6" style="fill:none;stroke:#e8a25a;stroke-width:6"/><text class="tx sm" x="322" y="90">3</text></g>
-  <g data-k="ac"><line x1="360" y1="150" x2="420" y2="30" style="stroke:var(--c5);stroke-width:3"/><path class="st2" d="M300 40 A140 140 0 0 1 430 30"/><text class="tx sm" x="432" y="26">4</text></g>
-  <g data-k="arc"><path class="st1" style="fill:none;stroke-width:2" d="M360 222 a5 5 0 1 1 6 4 a9 9 0 1 1 -12 -6 a13 13 0 1 1 16 14"/><line class="st1" style="stroke-width:2" x1="360" y1="192" x2="360" y2="216"/><text class="tx sm" x="388" y="232">5</text></g>
-  <g data-k="piese"><text class="tx sm" x="236" y="96">1</text><text class="tx sm" x="478" y="96">1</text></g></svg>`;
+F.aparatME = () => `<svg viewBox="0 0 720 405" class="ilus" role="img" aria-label="Aparatul magnetoelectric: o bobină se rotește între polii unui magnet permanent, iar arcurile spirale o readuc în poziția inițială">
+  <image href="img/t15-aparat.webp" x="0" y="0" width="720" height="405"/>
+  <g data-k="magnet">${litA(240.0, 160.6, "N", 30)}${litA(480.0, 160.6, "S", 30)}</g>
+  <g data-k="linii">${sgA(266.2, 195.4, 292.5, 191.1, "#0e7490", 3.4)}${sgA(265.0, 212.7, 299.4, 202.5, "#0e7490", 3.4)}${sgA(427.5, 191.1, 453.8, 195.4, "#0e7490", 3.4)}${sgA(420.6, 202.5, 455.0, 212.7, "#0e7490", 3.4)}</g></svg>`;
 
 /* 1.6 Experimentul lui Faraday cu inelul de fier */
 F.inelFaraday = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Inelul de fier al lui Faraday cu două bobine: prima este legată la o sursă printr-un întrerupător, a doua la un galvanometru">${def("if")}
@@ -1747,15 +1749,13 @@ F.inelFaraday = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-l
   <g data-k="g">${galv(630, 148, -30, 24)}</g></svg>`;
 
 /* 1.6 Magnetul și bobina: curentul indus apare doar la mișcarea relativă */
-F.magnetBobina = () => {
-  const panou = (x, k, u, et) => `<g data-k="${k}"><rect x="${x}" y="20" width="226" height="240" rx="10" class="fl-c" opacity=".35"/>
-    ${spire("mg", x + 136, 4, 18, 120, 42, 0)}<path class="st1" style="fill:none;stroke-width:2" d="M${x + 136} 162 V212 H${x + 140} M${x + 190} 162 V212 H${x + 186}"/>${galv(x + 163, 212, u, 22)}
-    <g transform="translate(${x + 14} ${k === "c" ? 150 : 108})">${bara(0, 0, 92, 24, false)}</g>
-    ${k === "a" ? fv("mg", "b", x + 30, 94, x + 90, 94) : k === "b" ? fv("mg", "b", x + 90, 94, x + 30, 94) : fv("mg", "b", x + 60, 140, x + 60, 84)}
-    <text class="tx" x="${x + 12}" y="44">${k})</text><text class="tx sm" x="${x + 113}" y="284" text-anchor="middle">${et}</text></g>`;
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Curentul indus apare când magnetul se apropie de bobină sau se îndepărtează de ea și lipsește când magnetul se mișcă perpendicular pe axa bobinei">${def("mg")}
-  ${panou(8, "a", 40, "se apropie: acul deviază")}${panou(247, "b", -40, "se îndepărtează: deviație opusă")}${panou(486, "c", 0, "mișcare laterală: acul nu deviază")}</svg>`;
-};
+F.magnetBobina = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Curentul indus apare când magnetul se apropie de bobină sau se îndepărtează de ea și lipsește când magnetul se mișcă perpendicular pe axa bobinei">
+  <g data-k="a"><image href="img/t16-mb0.webp" x="8" y="34" width="226" height="226"/>${litA(52.6, 107.9, "S", 17)}${litA(89.9, 107.9, "N", 17)}
+    ${sgA(43.5, 86.4, 97.6, 86.4, "#0e7490", 4.5)}<text class="tx" x="14" y="25">a)</text><text class="tx sm" x="121" y="284" text-anchor="middle">se apropie: acul deviază</text></g>
+  <g data-k="b"><image href="img/t16-mb1.webp" x="247" y="34" width="226" height="226"/>${litA(291.6, 107.9, "S", 17)}${litA(328.9, 107.9, "N", 17)}
+    ${sgA(336.6, 86.4, 282.5, 86.4, "#0e7490", 4.5)}<text class="tx" x="253" y="25">b)</text><text class="tx sm" x="360" y="284" text-anchor="middle">se îndepărtează: deviație opusă</text></g>
+  <g data-k="c"><image href="img/t16-mb2.webp" x="486" y="34" width="226" height="226"/>${litA(530.6, 107.9, "S", 17)}${litA(567.9, 107.9, "N", 17)}
+    ${sgA(546.7, 88.7, 551.5, 55.5, "#0e7490", 4.5)}<text class="tx" x="492" y="25">c)</text><text class="tx sm" x="599" y="284" text-anchor="middle">mișcare laterală: acul nu deviază</text></g></svg>`;
 
 /* 1.6 Fluxul magnetic prin suprafața plană */
 F.flux = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Fluxul magnetic prin suprafața S este egal cu fluxul prin proiecția ei Sn pe planul perpendicular liniilor de inducție">${def("fx")}
@@ -1765,17 +1765,17 @@ F.flux = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="F
   <g data-k="n">${fv("fx", "k", 360, 150, 480, 60)}<text class="tx it" x="488" y="58">n</text><path class="arc" d="M430 150 A70 70 0 0 0 416 108"/><text class="tx it" x="440" y="130">α</text><line class="st2 dash" x1="360" y1="150" x2="450" y2="150"/></g></svg>`;
 
 /* 1.6 Regula lui Lenz: magnetul se apropie (a) și se îndepărtează (b) */
-F.lenz = () => {
-  const panou = (x, k, apropie) => `<g data-k="${k}"><rect x="${x}" y="16" width="340" height="264" rx="10" class="fl-c" opacity=".3"/>
-    <g transform="translate(${x + 20} 128)">${bara(0, 0, 110, 30, false)}</g>${fv("lz", "k", x + 60, 112, apropie ? x + 110 : x + 18, 112)}<text class="tx sm" x="${x + 74}" y="102" text-anchor="middle">${apropie ? "se apropie" : "se îndepărtează"}</text>
-    ${spire("lz", x + 196, 6, 20, 143, 54, apropie ? 1 : -1)}
-    ${fv("lz", "b", x + 180, 222, x + 260, 222)}<text class="tx it c4" x="${x + 266}" y="228">B</text>
-    ${apropie ? fv("lz", "r", x + 320, 252, x + 230, 252) : fv("lz", "r", x + 230, 252, x + 320, 252)}<text class="tx it c5" x="${x + 200}" y="258">${si("B", "i", "c5")}</text>
-    <text class="tx" x="${x + 186}" y="78" style="font-weight:900;fill:${apropie ? "#d9473a" : "#2f6fd6"}">${apropie ? "N" : "S"}</text>
-    <text class="tx" x="${x + 14}" y="40">${k})</text><text class="tx" x="${x + 210}" y="40">${apropie ? "ΔΦ &gt; 0" : "ΔΦ &lt; 0"}</text><text class="tx it c5" x="${x + 316}" y="136">${si("I", "i", "c5")}</text></g>`;
-  return `<svg viewBox="0 0 720 296" class="ilus" role="img" aria-label="Regula lui Lenz: curentul indus creează un câmp care se opune variației fluxului; la apropierea magnetului bobina îl respinge, la îndepărtare îl atrage">${def("lz")}
-  ${panou(8, "a", true)}${panou(372, "b", false)}</svg>`;
-};
+F.lenz = () => `<svg viewBox="0 0 720 336" class="ilus" role="img" aria-label="Regula lui Lenz: curentul indus creează un câmp care se opune variației fluxului; la apropierea magnetului bobina îl respinge, la îndepărtare îl atrage">
+  <g data-k="a"><image href="img/t16-lenz.webp" x="8" y="34" width="340" height="247.3"/>${litA(59.7, 143.0, "S", 24)}${litA(124.2, 143.0, "N", 24)}
+    ${sgA(45.7, 105.5, 138.0, 105.5, "#1e293b", 5)}${sgA(218.6, 175.2, 215.9, 129.3, "#c2410c", 4.2)}${sgA(263.6, 175.2, 262.2, 129.3, "#c2410c", 4.2)}${sgA(308.6, 175.2, 308.4, 129.3, "#c2410c", 4.2)}<circle cx="187.7" cy="83.5" r="13" fill="#d9473a" stroke="#fff" stroke-width="2"/>${litA(187.7, 83.5, "N", 17)}
+    <text class="tx" x="14" y="25">a)</text><text class="tx sm" x="42" y="25">se apropie</text><text class="tx" x="342" y="25" text-anchor="end">ΔΦ &gt; 0</text>
+    ${sgA(214, 296, 304, 296, "#0e7490", 4.5)}<text class="tx it c4" x="186" y="303">B</text>${sgA(304, 318, 214, 318, "#c2410c", 4.5)}<text class="tx it c5" x="180" y="325">${si("B", "i", "c5")}</text>
+    ${sgA(38, 326, 38, 296, "#c2410c", 4.5)}<text class="tx it c5" x="52" y="318">${si("I", "i", "c5")}</text></g>
+  <g data-k="b"><image href="img/t16-lenz.webp" x="372" y="34" width="340" height="247.3"/>${litA(423.7, 143.0, "S", 24)}${litA(488.2, 143.0, "N", 24)}
+    ${sgA(502.0, 105.5, 409.7, 105.5, "#1e293b", 5)}${sgA(579.9, 129.3, 582.6, 175.2, "#c2410c", 4.2)}${sgA(626.2, 129.3, 627.6, 175.2, "#c2410c", 4.2)}${sgA(672.4, 129.3, 672.6, 175.2, "#c2410c", 4.2)}<circle cx="551.7" cy="83.5" r="13" fill="#2f6fd6" stroke="#fff" stroke-width="2"/>${litA(551.7, 83.5, "S", 17)}
+    <text class="tx" x="378" y="25">b)</text><text class="tx sm" x="406" y="25">se îndepărtează</text><text class="tx" x="706" y="25" text-anchor="end">ΔΦ &lt; 0</text>
+    ${sgA(578, 296, 668, 296, "#0e7490", 4.5)}<text class="tx it c4" x="550" y="303">B</text>${sgA(578, 318, 668, 318, "#c2410c", 4.5)}<text class="tx it c5" x="544" y="325">${si("B", "i", "c5")}</text>
+    ${sgA(402, 296, 402, 326, "#c2410c", 4.5)}<text class="tx it c5" x="416" y="318">${si("I", "i", "c5")}</text></g></svg>`;
 
 /* 1.6 Conductorul care se mișcă în câmp magnetic: separarea sarcinilor și regula mâinii drepte */
 F.baraMobila = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Bara se deplasează pe șine într-un câmp magnetic; forța Lorentz separă sarcinile, iar în circuit apare curentul indus">${def("bm")}

@@ -1632,8 +1632,9 @@ function paginaLab(h, p) {
     leagaNav(); return;
   }
   view.innerHTML = bandaSus({ img: iluPag(h), crumb: crumbCap(h), nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `${chipMan(xPag(h).p)}<span class="chip">laborator virtual</span>` }) + `
-  <div class="w band pan"><div class="card"><span class="lbl" style="background:var(--orange)">Scopul lucrării</span><p class="lead" style="margin-top:10px">${esc(p.scop)}</p>${linkFL(p.lab)}</div><div class="box def"><h4><span class="lbl">Considerații teoretice</span></h4>${p.teorie}</div><div class="sim-mount" data-sim="${p.lab}"></div>${navJos(h)}</div>`;
+  <div class="w band pan"><div class="card"><span class="lbl" style="background:var(--orange)">Scopul lucrării</span><p class="lead" style="margin-top:10px">${esc(p.scop)}</p>${linkFL(p.lab)}</div><div class="box def"><h4><span class="lbl">Considerații teoretice</span></h4>${p.teorie}</div>${p.fig ? (IX.reset(), `<div class="figlab" style="max-width:900px;margin:0 auto">${IX.fig(p.fig)}</div>`) : ""}<div class="sim-mount" data-sim="${p.lab}"></div>${navJos(h)}</div>`;
   leagaNav();
+  if (p.fig) IX.leagaFig(view.querySelector(".figlab"), p.fig);
   view.querySelectorAll(".sim-mount").forEach((el) => porneste(el, el.dataset.sim, {}));
   pliabile(view);
 }

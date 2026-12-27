@@ -708,5 +708,5 @@ body.ev-on .lgs{display:none}
 /* pe telefon: tabelele largi se derulează în casetă, iar etichetele lungi trec pe rândul următor */
 .pan>*,.col-t>*,.dreal>*{min-width:0;max-width:100%}
 .box>h4 .lbl{white-space:normal;min-width:0;flex-shrink:1}
-@media(max-width:560px){.card>table.tab{display:block;overflow-x:auto}table.tab th,table.tab td{padding:7px 7px;font-size:13px}}
+@media(max-width:560px){.card>table.tab{display:block;overflow-x:auto}table.tab th,table.tab td{padding:7px 5px;font-size:12.5px}}
 .savanti{display:grid;grid-template-columns:repeat(3,minmax(0,170px));gap:18px;margin-top:14px}.savanti figure{margin:0}.savanti img{display:block;width:100%;aspect-ratio:15/19;object-fit:cover;border-radius:14px;box-shadow:0 8px 20px -10px rgba(5,14,40,.6)}.savanti figcaption{margin-top:7px;font-size:12.5px;line-height:1.35;color:var(--mut);text-align:left;hyphens:auto;overflow-wrap:anywhere}.savanti figcaption b{display:block;color:var(--ink,inherit);font-size:14px}@media(max-width:520px){.savanti{gap:10px}.savanti figcaption{font-size:11px}}

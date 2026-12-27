@@ -1490,6 +1490,25 @@ F["foto-geiger69"] = () => peste("fge69", "");
 F["foto-zapada69"] = () => peste("fza69", "");
 F["foto-aragaz69"] = () => peste("frg69", "");
 /* == imagini noi == */
+F["foto-oalan"] = () => peste("nt11oala", `<g data-k="o">${sgL(772, 514, 833, 514, "#ff7a3c", 6)}${et(856, 563, `${LB("căldură", "теплота", "heat")}`, "middle")}</g><g data-k="c">${et(1053, 121, `?`, "middle")}</g>`);
+F["foto-termosn"] = () => peste("nt11termos", `<g data-k="v">${et(414, 458, `${LB("vid", "вакуум", "vacuum")}`, "end")}${sgL(426, 450, 503, 450, "#7ee0f5", 6)}</g>`);
+F["foto-cernealan"] = () => peste("nt12cerneala", ``);
+F["foto-polenn"] = () => peste("nt12polen", `<g data-k="s">${linF([[856,262],[880,250],[872,280],[905,292],[893,262],[926,248],[940,282],[918,310],[952,322],[965,296]].map(([x,y]) => [x*.80383, y*.80383]), "#e8590c", 4)}</g>`);
+F["foto-placin"] = () => peste("nt13placi", `<g data-k="p">${sgL(659, 474, 659, 568, "#ff7a3c", 7)}${sgL(595, 450, 595, 357, "#7ee0f5", 7)}${et(699, 579, `G`, "middle")}${et(555, 346, `F`, "middle")}</g>`);
+F["foto-starin"] = () => peste("nt13stari", ``);
+F["foto-bilen"] = () => peste("nt14bile", `<g data-k="p">${sgL(1069, 378, 1137, 352, "#ffd166", 6)}${sgL(1154, 346, 1078, 306, "#ffd166", 6)}${sgL(1182, 346, 1251, 346, "#ff7a3c", 7)}${et(1294, 354, `F`, "middle")}</g>`);
+F["foto-grindinan"] = () => peste("nt14grindina", `<g data-k="v">${sgL(723, 137, 750, 184, "#ffd166", 6)}</g><g data-k="l">${sgL(868, 522, 868, 600, "#ff7a3c", 7)}</g>`);
+F["foto-termometren"] = () => peste("nt15termometre", `${et(579, 322, `°C`, "middle")}${et(322, 241, `°C`, "middle")}${et(1182, 193, `°C`, "middle")}`);
+F["foto-azotn"] = () => peste("nt15azot", ``);
+F["foto-buteliin"] = () => peste("nt16butelii", ``);
+F["foto-balonmeteon"] = () => peste("nt16balonmeteo", `<g data-k="h"><ellipse class="inel" cx="721" cy="141" rx="213" ry="215" style="stroke:#ffd166"/></g>`);
+F["foto-boylen"] = () => peste("nt17boyle", `${et(937, 386, `${LB("kPa", "кПа", "kPa")}`, "middle")}<g data-k="g">${sgL(241, 482, 241, 184, "#7ee0f5", 5)}${sgL(241, 265, 241, 560, "#7ee0f5", 5)}${et(205, 378, `V₁`, "middle")}${sgL(595, 482, 595, 419, "#ffd166", 5)}${sgL(595, 482, 595, 560, "#ffd166", 5)}${et(635, 458, `V₂`, "middle")}</g>`);
+F["foto-izobarn"] = () => peste("nt17izobar", ``);
+F["foto-motorn"] = () => peste("nt18motor", `<g data-k="p">${sgL(932, 354, 932, 220, "#ffd166", 7)}${sgL(932, 354, 932, 495, "#ffd166", 7)}</g><g data-k="g"><ellipse class="inel" cx="675" cy="229" rx="133" ry="31" style="stroke:#7ee0f5"/></g>`);
+F["foto-anvelopan"] = () => peste("nt18anvelopa", `${et(863, 434, `${LB("kPa", "кПа", "kPa")}`, "middle")}`);
+F["foto-tubn1"] = () => peste("nl1tub", `<g data-k="H"><path d="M555 211L619 211" stroke="#fff" stroke-width="4" fill="none"/><path d="M555 623L619 623" stroke="#fff" stroke-width="4" fill="none"/>${sgL(583, 402, 583, 233, "#ffd166", 5)}${sgL(583, 402, 583, 601, "#ffd166", 5)}${et(559, 426, `<tspan font-style="italic">H</tspan>`, "middle")}</g><g data-k="h"><path d="M715 601L772 601" stroke="#7ee0f5" stroke-width="4" fill="none"/><path d="M715 623L772 623" stroke="#7ee0f5" stroke-width="4" fill="none"/>${et(792, 623, `<tspan font-style="italic">h</tspan>`, "middle")}</g>`);
+F["foto-tavan2"] = () => peste("nl2tava", ``);
+F["foto-vasn3"] = () => peste("nl3vas", ``);
 F["foto-jetn"] = () => peste("nt45jet", `<g data-k="b">${et(720, 478, `+`, "middle")}${et(780, 460, `+`, "middle")}${et(840, 442, `+`, "middle")}${et(1000, 398, `+`, "middle")}</g><g data-k="a">${sgL(560, 560, 632, 540, "#7ee0f5", 6)}</g>`);
 /* == sfârșit imagini noi == */
 F["foto-detector69"] = () => peste("fde69", "");

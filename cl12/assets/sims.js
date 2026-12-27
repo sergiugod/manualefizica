@@ -3172,51 +3172,108 @@ S.campMagnet = (el) => {
 
 /* ---------- 1.2 Forța electromagnetică: cadrul suspendat de dinamometru ---------- */
 S.fortaEM = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: forța electromagnetică măsurată cu dinamometrul");
-  indemn(box, "Latura de jos a cadrului se află între polii magneților. Schimbă intensitatea curentului, numărul de magneți și unghiul α, apoi citește dinamometrul.");
-  const P = panza(box, 640, 300, "Un cadru cu spire suspendat de un dinamometru are latura de jos între polii unor magneți; dinamometrul arată greutatea plus sau minus forța electromagnetică");
-  const r = afisaj(box, [["l", "Lungimea în câmp l"], ["F", "Forța electromagnetică"], ["d", "Indicația dinamometrului"], ["s", "Sensul forței"]]);
-  const ctl = controale(box, `${rng("I", "I, A", 0, 5, 0.5, 3)}<label>Magneți <select data-k="n"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label>${rng("a", "α, °", 0, 90, 5, 90)}<button class="btn alt" data-k="s">Schimbă sensul curentului</button>`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  let sens = 1, ind = 1;
+  const lg = (window.I18N && window.I18N.limba) || "ro", L = (ro, ru, en) => (lg === "ru" ? ru : lg === "en" ? en : ro);
+  const C = culori(), box = cutie(el, L("Simulare: cântărim forța electromagnetică", "Симуляция: взвешиваем электромагнитную силу", "Simulation: weighing the electromagnetic force"));
+  indemn(box, L("Un cadru de sârmă atârnă de un dinamometru, cu latura de jos între doi magneți. Apasă pe rând pașii 1–4 sau trage direct în desen: de magneți, ca să-i rotești, și de butonul I, ca să schimbi curentul.",
+    "Проволочная рамка висит на динамометре, её нижняя сторона находится между двумя магнитами. Нажимай шаги 1–4 по порядку или тяни прямо на рисунке: магниты — чтобы повернуть, ползунок I — чтобы изменить ток.",
+    "A wire frame hangs from a spring balance, with its lower side between two magnets. Press steps 1–4 in turn or drag in the drawing: the magnets, to turn them, and the I knob, to change the current."));
+  const pasi = controale(box, [L("1. Fără curent", "1. Без тока", "1. No current"), L("2. Pornește curentul", "2. Включи ток", "2. Switch the current on"), L("3. Inversează curentul", "3. Измени направление тока", "3. Reverse the current"), L("4. Rotește magneții", "4. Поверни магниты", "4. Turn the magnets")].map((t, i) => `<button class="btn alt" data-p="${i + 1}">${t}</button>`).join(""));
+  pasi.style.marginBottom = "14px";
+  const mic = el.clientWidth && el.clientWidth < 480, W = mic ? 390 : 640, H = 450, P = panza(box, W, H, L("Un cadru de sârmă suspendat de un dinamometru, între polul nord și polul sud a doi magneți; alături, forțele care acționează asupra cadrului", "Проволочная рамка на динамометре между северным и южным полюсами магнитов; рядом силы, действующие на рамку", "A wire frame hanging from a spring balance between the north and south poles of two magnets; beside it, the forces acting on the frame"));
+  const expl = document.createElement("p"); expl.setAttribute("aria-live", "polite"); expl.style.cssText = "margin:12px 0;padding:12px 14px;border-radius:12px;border-left:4px solid #f59e0b;background:rgba(245,158,11,.12);line-height:1.5"; box.appendChild(expl);
+  const r = afisaj(box, [["G", L("Greutatea cadrului G", "Вес рамки G", "Weight of the frame G")], ["F", L("Forța electromagnetică Fm = NIlB sin α", "Электромагнитная сила Fm = NIlB sin α", "Electromagnetic force Fm = NIlB sin α")], ["d", L("Dinamometrul arată", "Динамометр показывает", "The balance shows")]]);
+  const ctl = controale(box, `${rng("I", "I, A", 0, 5, 0.5, 0)}${rng("a", L("Unghiul dintre latură și B, °", "Угол между стороной и B, °", "Angle between the side and B, °"), 0, 90, 5, 90)}<label>${L("Latura l", "Сторона l", "Side l")} <select data-k="n"><option value="3">3 cm</option><option value="6" selected>6 cm</option><option value="9">9 cm</option></select></label><button class="btn alt" data-k="s">${L("Schimbă sensul curentului", "Изменить направление тока", "Reverse the current")}</button>`);
+  if (lg === "ru") ctl.querySelectorAll("option").forEach((o) => { o.textContent = o.value + " см"; });
+  const g = (k) => ctl.querySelector(`[data-k="${k}"]`), N = 20, B = 0.1, G = 1, u = L(" N", " Н", " N");
+  let sens = 1, unghi = 90, faza = 0, ind = G, tinta = null, ultim = "";
   g("s").onclick = () => { sens = -sens; };
-  const N = 20, B = 0.1, L0 = 0.03, PG = 1;        // 20 de spire, 0,1 T, 3 cm pe magnet, greutatea cadrului 1 N
+  g("a").addEventListener("input", () => { tinta = null; });
+  pasi.onclick = (e) => {
+    const p = +(e.target.dataset.p || 0); if (!p) return;
+    if (p === 1) { g("I").value = 0; tinta = 90; }
+    if (p === 2) { g("I").value = 3; sens = 1; tinta = 90; }
+    if (p === 3) { if (!+g("I").value) g("I").value = 3; sens = -sens; tinta = 90; }
+    if (p === 4) { if (!+g("I").value) g("I").value = 3; tinta = +g("a").value > 0 ? 0 : 90; }
+  };
+  // proiecția: X de-a lungul laturii, Y în sus, Z spre privitor
+  const CX = 205, CY = 335, K = 1.35, FI = 28 * RAD, cp = 0.78, sp = 0.62, cf = Math.cos(FI), sf = Math.sin(FI);
+  const pr = (X, Y, Z) => { const a = X * cf + Z * sf, b = -X * sf + Z * cf; return [CX + a * K, CY - (Y * cp - b * sp) * K]; };
+  const poli = (x, pts, fill, st) => { x.beginPath(); pts.forEach((p, i) => (i ? x.lineTo(...p) : x.moveTo(...p))); x.closePath(); x.fillStyle = fill; x.fill(); if (st) { x.strokeStyle = st; x.lineWidth = 1.2; x.stroke(); } };
+  const et = (x, s, X, Y, col, al = "center", f = "700 13px Inter, sans-serif") => { x.save(); x.lineJoin = "round"; x.strokeStyle = "#0b1730"; x.lineWidth = 4; x.font = f; x.textAlign = al; x.strokeText(s, X, Y); x.restore(); text(x, s, X, Y, col, al, f); };
+  const IT = "italic 700 19px 'Times New Roman', serif", HP = 42;
+  // magnet: placă dreptunghiulară la distanța d de centru pe direcția (ux, uz)
+  const magnet = (x, ux, uz, cul, lit) => {
+    const v = (d, w, Y) => pr(ux * d - uz * w, Y, uz * d + ux * w), d0 = 66, d1 = 84, w = 56;
+    const fete = [[[d0, -w], [d0, w], -ux, -uz], [[d1, w], [d1, -w], ux, uz], [[d0, w], [d1, w], -uz, ux], [[d1, -w], [d0, -w], uz, -ux]];
+    fete.forEach(([p, q, nx, nz], i) => { const spre = -nx * sf + nz * cf; if (spre > 0) poli(x, [v(...p, 0), v(...q, 0), v(...q, HP), v(...p, HP)], cul[spre > 0.6 ? 0 : 1], "rgba(5,12,30,.45)"); });
+    poli(x, [v(d0, -w, HP), v(d0, w, HP), v(d1, w, HP), v(d1, -w, HP)], cul[2], "rgba(5,12,30,.45)");
+    const fata = -ux * sf + uz * cf > 0 ? d1 : d0, [a, b] = v(fata, lit === "S" ? 34 : 0, HP / 2); et(x, lit, a, b + 8, "#fff", "center", "900 23px Inter, sans-serif");
+  };
+  const RX = [28, 178], RY = 428, xI = () => RX[0] + (RX[1] - RX[0]) * g("I").value / 5;
+  let ce = "", u0 = 0, a0 = 0;
+  const ung = (px, py) => { const a = (px - CX) / K, b = (py - CY) / K / sp; return Math.atan2(b, a); };
+  tragere(P, {
+    start(px, py) {
+      if (py > 404 && px < RX[1] + 22) { ce = "I"; return true; }
+      if (py > 250 && py < 404 && Math.abs(px - CX) < 165) { ce = "a"; tinta = null; u0 = ung(px, py); a0 = +g("a").value; return true; }
+      return false;
+    },
+    muta(px, py) {
+      if (ce === "I") g("I").value = Math.max(0, Math.min(5, (px - RX[0]) / (RX[1] - RX[0]) * 5));
+      else { let d = (u0 - ung(px, py)) / RAD; d = ((d + 540) % 360) - 180; g("a").value = Math.max(0, Math.min(90, a0 + d)); }
+    },
+    lasa() { ce = ""; }
+  });
   return bucla(P.c, (dt) => {
-    const I = +g("I").value, n = +g("n").value, a = +g("a").value, l = n * L0, F = N * I * l * B * Math.sin(a * Math.PI / 180), Fz = sens * F;   // sens > 0: forța în sus
+    if (tinta !== null) { unghi += Math.sign(tinta - unghi) * Math.min(Math.abs(tinta - unghi), dt * 70); g("a").value = Math.round(unghi); if (unghi === tinta) tinta = null; } else unghi = +g("a").value;
+    const I = +g("I").value, a = Math.round(unghi), l = +g("n").value / 100, F = N * I * l * B * Math.sin(a * RAD), D = G - sens * F, are = F > 0.0005;
     g("I").nextElementSibling.textContent = fx(I, 1); g("a").nextElementSibling.textContent = a;
-    const D = PG - Fz; ind += (D - ind) * Math.min(1, dt * 6);
-    const x = P.x; x.clearRect(0, 0, 640, 300);
-    // dinamometrul
-    const DX = 180, Y0 = 14, ext = 40 + ind * 40;
-    cutieR(x, DX - 26, Y0, 52, 130, 6, "rgba(255,255,255,.07)", C.line);
-    for (let i = 0; i <= 4; i++) { const yy = Y0 + 20 + i * 20 * 0.5 * 2; linie(x, DX + 8, yy, DX + 18, yy, C.muted, 1.2); text(x, fx(i * 0.5, 1), DX + 22, yy + 4, C.muted, "left", "600 10px Inter, sans-serif"); }
-    resortZ(x, DX - 6, Y0 + 6, DX - 6, Y0 + 14 + ext * 0.75, "#c9d6ea", 9, 6, 1.6);
-    const yPtr = Y0 + 20 + ind * 40; linie(x, DX - 18, yPtr, DX + 8, yPtr, C.acc, 3);
-    const yC = Y0 + 140 + (ind - 1) * 6;
-    linie(x, DX - 6, Y0 + 14 + ext * 0.75, DX - 6, yC, "#c9d6ea", 2);
-    // cadrul (triunghi isoscel) și latura de jos
-    const yB = yC + 110, xL = DX - 120, xR = DX + 120;
-    x.strokeStyle = "#e8a25a"; x.lineWidth = 4; x.beginPath(); x.moveTo(DX - 6, yC); x.lineTo(xL, yB); x.lineTo(xR, yB); x.closePath(); x.stroke();
-    // magneții: polul din față (N, transparent) și cel din spate (S)
-    const w = 46;
-    for (let i = 0; i < n; i++) { const mx = DX - (n * w) / 2 + i * w; cutieR(x, mx + 2, yB - 26, w - 4, 52, 4, "rgba(47,111,214,.55)", null); }
-    if (I) { for (let i = 0; i < 4; i++) { const u = ((performance.now() / 900 * sens + i / 4) % 1 + 1) % 1; disc(x, xL + 20 + u * (xR - xL - 40), yB, 3.5, "#fff6c2"); }
-      sageata(x, DX + 60 * -sens, yB + 18, DX + 60 * sens, yB + 18, C.ink, 2.5); text(x, "I", DX + 72 * sens, yB + 24, C.ink, "center", "italic 700 15px 'Times New Roman', serif"); }
-    for (let i = 0; i < n; i++) { const mx = DX - (n * w) / 2 + i * w; cutieR(x, mx + 2, yB - 26, w - 4, 52, 4, "rgba(217,59,59,.35)", "rgba(255,140,130,.8)"); text(x, "N", mx + w / 2, yB - 12, "#ffd6d1", "center", "900 12px Inter, sans-serif"); }
-    if (F > 1e-6) { const L = Math.min(70, 12 + F * 70); sageata(x, DX, yB, DX, yB - sens * L, "#ffd166", 4); text(x, "Fm", DX + 10, yB - sens * L + (sens > 0 ? 4 : 10), "#ffd166", "left", "italic 700 15px 'Times New Roman', serif"); }
-    text(x, TR("polul N în față, polul S în spate"), DX, 292, C.muted, "center", "600 12px Inter, sans-serif");
-    // vederea de sus: conductorul, inducția B și forța
-    const VX = 500, VY = 140;
-    cutieR(x, 380, 24, 240, 230, 10, "rgba(255,255,255,.04)", C.line);
-    text(x, TR("privit de sus: polul N jos, polul S sus"), VX, 46, C.muted, "center", "700 12px Inter, sans-serif");
-    linie(x, 400, VY, 600, VY, "#e8a25a", 5); if (I) sageata(x, VX - 70 * sens, VY + 20, VX + 70 * sens, VY + 20, C.ink, 2);
-    const ar = a * Math.PI / 180;
-    sageata(x, VX - 70 * Math.cos(ar), VY + 70 * Math.sin(ar), VX + 70 * Math.cos(ar), VY - 70 * Math.sin(ar), C.sky, 3);
-    text(x, "B", VX + 84 * Math.cos(ar) + 10, VY - 80 * Math.sin(ar), C.sky, "center", "italic 700 16px 'Times New Roman', serif");
-    if (a > 0 && a < 90) { x.strokeStyle = C.muted; x.lineWidth = 1.5; x.beginPath(); x.arc(VX, VY, 30, -ar, 0); x.stroke(); text(x, "α", VX + 42, VY - 12, C.ink, "center", "italic 700 15px 'Times New Roman', serif"); }
-    if (F > 1e-6) { semnB(x, VX - 50, VY - 60, sens > 0, "#ffd166", 11); text(x, "Fm", VX - 30, VY - 54, "#ffd166", "left", "italic 700 15px 'Times New Roman', serif"); }
-    r.l.textContent = taie(fx(l * 100, 0)) + " cm"; r.F.textContent = fx(F, 3) + " N"; r.d.textContent = fx(D, 2) + " N";
-    r.s.textContent = F < 1e-6 ? "nu acționează" : sens > 0 ? "în sus" : "în jos";
+    ind += (D - ind) * Math.min(1, dt * 6);
+    const alf = sens > 0 ? a : 180 - a, x = P.x, up = -(ind - G) * 9, h = l * 1000 / 2, yb = 24 + up, yt = 128 + up; x.clearRect(0, 0, W, H);
+    // masa rotativă
+    x.save(); x.fillStyle = "#1d2f52"; x.strokeStyle = C.line; x.lineWidth = 2; x.beginPath(); x.ellipse(CX, CY + 9, 108 * K, 108 * K * sp, 0, 0, PI2); x.fill(); x.fillStyle = "#273d68"; x.beginPath(); x.ellipse(CX, CY, 108 * K, 108 * K * sp, 0, 0, PI2); x.fill(); x.stroke(); x.restore();
+    const bx = Math.cos(unghi * RAD), bz = -Math.sin(unghi * RAD);        // sensul lui B: de la N la S
+    magnet(x, bx, bz, ["#2f6fd6", "#2457ad", "#6ea3f5"], "S");
+    // liniile câmpului, la înălțimea laturii de jos
+    [-34, 0, 34].forEach((w) => { const p = pr(-bx * 58 - bz * w, 24, -bz * 58 + bx * w), q = pr(bx * 58 - bz * w, 24, bz * 58 + bx * w); sageata(x, ...p, ...q, "rgba(90,209,239,.9)", 2.4); });
+    // cadrul
+    const c1 = pr(-h, yb, 0), c2 = pr(h, yb, 0), t1 = pr(-h, yt, 0), t2 = pr(h, yt, 0), v0 = pr(0, yt + 26, 0);
+    x.save(); x.lineJoin = "round"; x.lineCap = "round";
+    for (const [lw, col] of [[9, "#7a4218"], [6, "#e8a25a"], [1.6, "#ffd9a8"]]) { x.strokeStyle = col; x.lineWidth = lw; x.beginPath(); x.moveTo(...t1); x.lineTo(...c1); x.lineTo(...c2); x.lineTo(...t2); x.closePath(); x.stroke(); }
+    x.restore();
+    linie(x, ...t1, ...v0, "#c9d6ea", 1.6); linie(x, ...t2, ...v0, "#c9d6ea", 1.6);
+    // sarcinile în mișcare pe cadru și sensul curentului
+    if (I) { const dr = [t1, c1, c2, t2], ln = [], tot = [0, 1, 2, 3].reduce((s, i) => { const q = dr[(i + 1) % 4], z = Math.hypot(q[0] - dr[i][0], q[1] - dr[i][1]); ln.push(z); return s + z; }, 0); faza = (faza + dt * sens * (14 + I * 22) + tot) % tot;
+      for (let i = 0; i < 10; i++) { let s = (faza + i * tot / 10) % tot, j = 0; while (s > ln[j] && j < 3) { s -= ln[j]; j++; } const q = dr[(j + 1) % 4], z = s / ln[j]; disc(x, dr[j][0] + (q[0] - dr[j][0]) * z, dr[j][1] + (q[1] - dr[j][1]) * z, 3.4, "#fff"); } }
+    magnet(x, -bx, -bz, ["#d93b3b", "#ab2b2b", "#f58a7e"], "N");
+    if (I) { const [p, q] = sens > 0 ? [c1, c2] : [c2, c1], m = 0.16; sageata(x, p[0] + (q[0] - p[0]) * m, p[1] + (q[1] - p[1]) * m, q[0] + (q[0] - p[0]) * 0.22, q[1] + (q[1] - p[1]) * 0.22, "#ffffff", 3.4); et(x, "I", q[0] + (q[0] - p[0]) * 0.22 + sens * 13, q[1] + (q[1] - p[1]) * 0.22 + 5, "#fff", "center", IT); }
+    { const q = pr(-bx * 34 - bz * 50, 24, -bz * 34 + bx * 50); et(x, "B", q[0] + 4, q[1] + 6, C.sky, "center", IT); }
+    const m = pr(0, yb, 0); if (are) { const lf = 20 + F * 70; sageata(x, m[0], m[1], m[0], m[1] - sens * lf, "#ffd166", 6); et(x, "Fm", m[0] - 20, m[1] - sens * (sens > 0 ? lf : lf / 2) + 6, "#ffd166", "center", IT); }
+    // dinamometrul cu cadran
+    const DY = 66, R0 = 52, uD = (v) => (150 + v / 2 * 240) * RAD; linie(x, CX, 0, CX, DY - R0, "#c9d6ea", 4); linie(x, CX, DY + R0, ...v0, "#c9d6ea", 2);
+    disc(x, CX, DY, R0, "#c9d6ea"); disc(x, CX, DY, R0 - 4, "#f8fafc");
+    for (let i = 0; i <= 20; i++) { const q = uD(i / 10), e = i % 5 === 0; linie(x, CX + Math.cos(q) * (R0 - 7), DY + Math.sin(q) * (R0 - 7), CX + Math.cos(q) * (R0 - (e ? 15 : 11)), DY + Math.sin(q) * (R0 - (e ? 15 : 11)), "#334155", e ? 2 : 1); if (i % 10 === 0) text(x, String(i / 10), CX + Math.cos(q) * (R0 - 23), DY + Math.sin(q) * (R0 - 23) + 4, "#334155", "center", "700 12px Inter, sans-serif"); }
+    { const q = uD(ind); linie(x, CX, DY, CX + Math.cos(q) * (R0 - 12), DY + Math.sin(q) * (R0 - 12), "#dc2626", 3); disc(x, CX, DY, 4.5, "#dc2626"); }
+    text(x, fx(ind, 2) + u, CX, DY + 37, "#0f172a", "center", "800 14px Inter, sans-serif");
+    text(x, L("dinamometrul", "динамометр", "spring balance"), CX - R0 - 10, DY + 5, C.ink, "right", "700 13px Inter, sans-serif");
+    text(x, L("cadrul: 20 de spire", "рамка: 20 витков", "frame: 20 turns"), 14, 190, "#e8a25a", "left", "700 13px Inter, sans-serif"); linie(x, 40, 197, t1[0] - 6, t1[1] + 26, "rgba(232,162,90,.6)", 1.3);
+    // butonul curentului
+    linie(x, RX[0], RY, RX[1], RY, "#50648c", 6); linie(x, RX[0], RY, xI(), RY, "#ff9a4d", 6); disc(x, xI(), RY, 11, "#fff"); disc(x, xI(), RY, 7, "#ff9a4d"); text(x, "I = " + fx(I, 1) + L(" A", " А", " A"), RX[1] + 18, RY + 5, C.ink, "left", "700 14px Inter, sans-serif");
+    text(x, "α = " + alf + "°" + (mic ? "" : "  " + L("(între I și B)", "(между I и B)", "(between I and B)")), mic ? 300 : 392, RY + 5, C.sky, "left", "700 14px Inter, sans-serif");
+    // balanța forțelor, la scară
+    if (!mic) {
+    cutieR(x, 392, 16, 236, 380, 14, "rgba(255,255,255,.05)", C.line); text(x, L("Forțele asupra cadrului", "Силы, действующие на рамку", "Forces on the frame"), 510, 42, C.ink, "center", "700 14px Inter, sans-serif");
+    const OX = 510, OY = 222, SC = 72, fo = (dx, v, col, nume, val, jos) => { sageata(x, OX + dx, OY, OX + dx, OY + v * SC, col, 6); const y = OY + v * SC + (v < 0 ? -26 : 22); et(x, nume, OX + dx, y, col, "center", "italic 700 18px 'Times New Roman', serif"); et(x, fx(val, 2) + u, OX + dx, y + 16, col, "center", "700 12px Inter, sans-serif"); };
+    linie(x, 412, OY, 608, OY, "#e8a25a", 7); fo(-66, G, "#e8f0ff", "G", G); fo(66, -Math.max(0.05, ind), "#5fe39a", "T", ind); if (are) fo(0, -sens * Math.max(F, 0.16), "#ffd166", "Fm", F);
+    }
+    // explicația
+    const E = fx(D, 2) + u, f = fx(F, 2) + u, n1 = fx(G, 2) + u;
+    const t = !I ? L(`<b>Curentul este oprit.</b> Câmpul magnetic nu acționează asupra cadrului: dinamometrul arată numai greutatea lui, ${n1}.`, `<b>Тока нет.</b> Магнитное поле не действует на рамку: динамометр показывает только её вес, ${n1}.`, `<b>The current is off.</b> The magnetic field does not act on the frame: the balance shows only its weight, ${n1}.`)
+      : !are ? L(`<b>Curentul este paralel cu liniile câmpului (α = ${alf}°).</b> Deși curentul trece, forța electromagnetică este nulă, iar dinamometrul arată iar ${n1}.`, `<b>Ток параллелен линиям поля (α = ${alf}°).</b> Ток идёт, но электромагнитная сила равна нулю, и динамометр снова показывает ${n1}.`, `<b>The current is parallel to the field lines (α = ${alf}°).</b> Although the current flows, the electromagnetic force is zero and the balance shows ${n1} again.`)
+      : sens > 0 ? L(`<b>Forța electromagnetică împinge latura de jos în sus.</b> Cadrul pare mai ușor: T = G − Fm = ${n1} − ${f} = <b>${E}</b>.`, `<b>Электромагнитная сила толкает нижнюю сторону вверх.</b> Рамка кажется легче: T = G − Fm = ${n1} − ${f} = <b>${E}</b>.`, `<b>The electromagnetic force pushes the lower side up.</b> The frame seems lighter: T = G − Fm = ${n1} − ${f} = <b>${E}</b>.`)
+      : L(`<b>Forța electromagnetică trage latura de jos în jos.</b> Cadrul pare mai greu: T = G + Fm = ${n1} + ${f} = <b>${E}</b>.`, `<b>Электромагнитная сила тянет нижнюю сторону вниз.</b> Рамка кажется тяжелее: T = G + Fm = ${n1} + ${f} = <b>${E}</b>.`, `<b>The electromagnetic force pulls the lower side down.</b> The frame seems heavier: T = G + Fm = ${n1} + ${f} = <b>${E}</b>.`);
+    if (t !== ultim) { expl.innerHTML = t; ultim = t; }
+    r.G.textContent = n1; r.F.textContent = f; r.d.textContent = E;
   });
 };
 

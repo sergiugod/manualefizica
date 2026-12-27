@@ -108,9 +108,9 @@ function porneste(el, nume, extra) {      // pornește o simulare din sims.js
 
 /* ---------- Culori și desene pe capitole ---------- */
 const CAP = {
-  c1: { k: "#1d5fd0", g: "linear-gradient(140deg,#16b0d4,#1d5fd0)", arta: ["magnet", "amper", "lorentzA", "ciclotron", "materie", "inductie", "autoind", "energieB"], extra: ["lab", "rezumat", "evaluare", "evaluare"] },
-  c2: { k: "#16a34a", g: "linear-gradient(140deg,#22c55e,#16a34a)", arta: ["alternativ"], extra: ["rezumat", "evaluare", "evaluare"] },
-  c3: { k: "#0e7490", g: "linear-gradient(140deg,#06b6d4,#0e7490)", arta: ["unda"], extra: [] },
+  c1: { k: "#1d5fd0", g: "linear-gradient(140deg,#16b0d4,#1d5fd0)", arta: ["magnet", "amper", "lorentzA", "ciclotron", "materie", "inductie", "autoind", "energieB"], extra: ["lab", "lab", "rezumat", "evaluare", "evaluare"] },
+  c2: { k: "#16a34a", g: "linear-gradient(140deg,#22c55e,#16a34a)", arta: ["alternativ"], extra: ["lab", "lab", "rezumat", "evaluare", "evaluare"] },
+  c3: { k: "#0e7490", g: "linear-gradient(140deg,#06b6d4,#0e7490)", arta: ["unda"], extra: ["lab", "lab"] },
   c4: { k: "#0d9488", g: "linear-gradient(140deg,#22c55e,#0d9488)", arta: ["relativ"], extra: [] },
   c5: { k: "#d97706", g: "linear-gradient(140deg,#f59e0b,#d97706)", arta: ["cuantic"], extra: [] },
   c6: { k: "#f06d1a", g: "linear-gradient(140deg,#f59e0b,#f06d1a)", arta: ["atom"], extra: [] },
@@ -128,7 +128,7 @@ const primaTema = () => (toateTemele()[0] || { id: "" });
 const ILU = {
   "8-7": { s: "img/u-8-7.webp" }, "3-9": { s: "img/u-3-9.webp" }, "3-8": { s: "img/u-3-8.webp" }, "3-7": { s: "img/u-3-7.webp" }, "1-1": { s: "img/u-1-1.webp" }, "1-2": { s: "img/u-1-2.webp", f: "<i>F</i> = <i>BIl</i> sin <i>α</i>" }, "1-3": { s: "img/u-1-3.webp", f: "<i>F</i> = <i>qυB</i> sin <i>α</i>" }, "1-4": { s: "img/u-1-4.webp" }, "1-5": { s: "img/u-1-5.webp" }, "1-6": { s: "img/u-1-6.webp", f: "<i>ℰ</i> = −ΔΦ : Δ<i>t</i>" }, "1-7": { s: "img/u-1-7.webp" }, "1-8": { s: "img/u-1-8.webp", f: "<i>W</i> = <i>LI</i>² : 2" }, "2-1": { s: "img/u-2-1.webp" }, "2-2": { s: "img/u-2-2.webp" }, "2-3": { s: "img/u-2-3.webp" }, "2-4": { s: "img/u-2-4.webp" }, "2-5": { s: "img/u-2-5.webp" }, "3-1": { s: "img/u-3-1.webp" }, "3-2": { s: "img/u-3-2.webp" }, "3-3": { s: "img/u-3-3.webp" }, "3-4": { s: "img/u-3-4.webp" }, "3-5": { s: "img/u-3-5.webp" }, "3-6": { s: "img/u-3-6.webp" }, "3-10": { s: "img/u-3-10.webp" }, "4-1": { s: "img/u-4-1.webp" }, "4-2": { s: "img/u-4-2.webp" }, "4-3": { s: "img/u-4-3.webp" }, "4-4": { s: "img/u-4-4.webp" }, "5-1": { s: "img/u-5-1.webp" }, "5-2": { s: "img/u-5-2.webp" }, "5-3": { s: "img/u-5-3.webp" }, "5-4": { s: "img/u-5-4.webp" }, "6-1": { s: "img/u-6-1.webp" }, "6-2": { s: "img/u-6-2.webp" }, "6-3": { s: "img/u-6-3.webp" }, "6-4": { s: "img/u-6-4.webp" }, "7-1": { s: "img/u-7-1.webp" }, "7-2": { s: "img/u-7-2.webp" }, "7-3": { s: "img/u-7-3.webp" }, "7-4": { s: "img/u-7-4.webp" }, "7-5": { s: "img/u-7-5.webp" }, "7-6": { s: "img/u-7-6.webp" }, "7-7": { s: "img/u-7-7.webp" }, "7-8": { s: "img/u-7-8.webp" }, "8-1": { s: "img/u-8-1.webp" }, "8-2": { s: "img/u-8-2.webp" }, "8-3": { s: "img/u-8-3.webp" }, "8-4": { s: "img/u-8-4.webp" }, "8-5": { s: "img/u-8-5.webp" }, "8-6": { s: "img/u-8-6.webp" }, "9-1": { s: "img/u-9-1.webp" }, "9-2": { s: "img/u-9-2.webp" }
 };
-const ILU_PAG = { "c1-lab": "img/u-c1-lab.webp", "c1-rezumat": "img/u-c1-rezumat.webp", "c2-rezumat": "img/t25-hidro.webp", "c2-evaluare-r": "img/u-evaluare.webp", "c2-evaluare-u": "img/u-evaluare.webp", "c1-evaluare-r": "img/u-evaluare.webp", "c1-evaluare-u": "img/u-evaluare.webp" }, iluPag = (h) => ILU_PAG[h] || "";
+const ILU_PAG = { "c1-lab2": "img/t11-inele.webp", "c2-lab1": "img/t24-cond.webp", "c2-lab2": "img/t25-transformator.webp", "c3-lab1": "img/u-3-8.webp", "c3-lab2": "img/u-3-8.webp", "c1-lab": "img/u-c1-lab.webp", "c1-rezumat": "img/u-c1-rezumat.webp", "c2-rezumat": "img/t25-hidro.webp", "c2-evaluare-r": "img/u-evaluare.webp", "c2-evaluare-u": "img/u-evaluare.webp", "c1-evaluare-r": "img/u-evaluare.webp", "c1-evaluare-u": "img/u-evaluare.webp" }, iluPag = (h) => ILU_PAG[h] || "";
 const ILU_CAP = { c1: "1-6", c2: "2-1", c3: "3-5", c4: "4-1", c5: "5-1", c6: "6-3", c7: "7-1", c8: "8-3", c9: "9-1" };
 const artTema = (cheie, art, k) => { const i = ILU[cheie]; return i ? `<img class="ph" src="${i.s}" alt="" loading="lazy">${i.f ? `<span class="phf">${i.f}</span>` : ""}` : `<canvas data-art="${art}" data-k="${k}" width="320" height="180" aria-hidden="true"></canvas>`; };
 const HERO = "img/hero-cl12.webp";          // fotografia de pe prima pagină
@@ -216,7 +216,7 @@ function pliabile(rad) {
   });
 }
 const FIZICALAB = "https://sergiugod.github.io/fizicalab/";
-const LAB_FL = { campEM: "lucrari/cv12-ll1.html" };
+const LAB_FL = { campEM: "lucrari/cv12-ll1.html", firMu0: "lucrari/cl12-ll1.html", condCA: "lucrari/cl12-ll2.html", trafoR: "lucrari/cl12-ll3.html", trafoU: "lucrari/clu12-ll10.html", firDif: "lucrari/cl12-ll4.html", reteaR: "lucrari/cl12-ll5.html", reteaU: "lucrari/clu12-ll11.html" };
 const linkFL = (lab) => LAB_FL[lab] ? `<a class="btn alt sm" href="${FIZICALAB + LAB_FL[lab]}" target="_blank" rel="noopener">Lucrarea pe FizicaLab ↗</a>` : "";
 /* ---------- Resurse externe (educatieonline.md, PhET, educatieinteractiva.md) ---------- */
 const RS = () => window.RESURSE || {};
@@ -1750,7 +1750,8 @@ function paginaLab(h, p) {
     view.innerHTML = bandaSus({ img: iluPag(h), crumb: crumbCap(h), nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `${chipMan(xPag(h).p)}<span class="chip">pe FizicaLab</span>` }) + `
     <div class="w band pan"><div class="card"><span class="lbl" style="background:var(--orange)">Scopul lucrării</span><p class="lead" style="margin-top:10px">${esc(p.scop)}</p><p>${p.teorie}</p>
     ${p.materiale ? `<p><b>Materiale:</b> ${esc(p.materiale)}</p>` : ""}
-    <p><a class="btn primary" href="${FIZICALAB + LAB_FL[p.lab]}" target="_blank" rel="noopener">Deschide lucrarea pe FizicaLab ↗</a></p></div>
+    ${p.mers ? `<p><b>Cum lucrezi:</b></p><ol>${p.mers.map((x) => `<li>${x}</li>`).join("")}</ol>` : ""}
+    <p><a class="btn primary" href="${FIZICALAB + LAB_FL[(PROFIL === "uman" && p.labU) || p.lab]}?lang=${window.I18N ? window.I18N.limba : "ro"}" target="_blank" rel="noopener">Deschide lucrarea pe FizicaLab ↗</a></p></div>
     ${p.fig ? (IX.reset(), `<div class="figlab" style="max-width:900px;margin:0 auto">${IX.fig(p.fig)}</div>`) : ""}
     ${p.legatura ? `<div class="box ret"><h4><span class="lbl">Reține</span> Ce recitești înainte</h4><p>${p.legatura}</p></div>` : ""}
     ${navJos(h, p.inainte && !/parcurs/.test(p.inainte[0]) ? [p.inainte[0].replace(/^#/, ""), p.inainte[1]] : null, p.inapoi ? [p.inapoi[0].replace(/^#/, ""), p.inapoi[1]] : null)}</div>`;

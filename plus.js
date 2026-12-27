@@ -24,6 +24,9 @@
     (c.s || []).forEach((q, i) => { if (q[2] != null && v0[q[2]]) { let k = v.indexOf(v0[q[2]]) + 1; while (v[k] && v[k].t === "stiai") k++; return pune(k, "stiai", q); } if (i > 1) return pune(loc(), "stiai", q); let p = pr(i ? "exemplu" : "stop"); if (p < 0) p = pr(i ? "exp" : "sim"); if (p < 0) p = Math.floor(v.length / 2); while (v[p + 1] && ["exemplu", "stiai", "fbox"].includes(v[p + 1].t)) p++; pune(p + 1, "stiai", q); });
     (c.g || []).forEach((q) => { let p = v.length - 1; while (p > 0 && v[p].t !== "ret") p--; pune(p > 0 ? p : v.length, "sig", q); });
   });
+  /* Lucrarea de laborator de pe FizicaLab: tema (p.tema) trimite spre pagina ei, înainte de „Reține” */
+  const LUCR = ["Deschide lucrarea", "Открыть работу", "Open the work"][L];
+  Object.entries(M.pagini || {}).forEach(([id, p]) => { const v = p.tema && (M.teme[p.tema] || {}).invata; if (!v) return; let k = v.findIndex((b) => b.t === "ret"); if (k < 0) k = v.length; v.splice(k, 0, { t: "p", real: p.profil === "real" || undefined, h: `<b>${p.titlu}.</b> ${p.desc} <a class="btn alt sm" href="#${id}">${LUCR} →</a>` }); });
   /* Spectrul luminii vizibile cu ajutorul de memorie: ROGVAIV / Каждый охотник желает знать… / ROY G. BIV.
      window.SPECTRU = { tema: { inainte: id-ul figurii înaintea căreia se pune, um: true pentru micrometri } } */
   const SPN = [["roșu", "красный", "red"], ["oranj", "оранжевый", "orange"], ["galben", "жёлтый", "yellow"], ["verde", "зелёный", "green"], ["albastru", "голубой", "blue"], ["indigo", "синий", "indigo"], ["violet", "фиолетовый", "violet"]];

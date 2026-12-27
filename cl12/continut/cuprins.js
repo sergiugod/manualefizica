@@ -22,6 +22,7 @@ window.MANUAL = {
         { id: "1-8", nr: "1.8", titlu: "Energia câmpului magnetic", p: 23 }
       ],
       extra: [
+        { id: "c1-lab2", titlu: "Lucrare de laborator. Câmpul magnetic al conductorului rectiliniu", profil: "real" },
         { id: "c1-lab", titlu: "Lucrare de laborator. Studiul acțiunii câmpului magnetic asupra curentului electric", p: 9, profil: "real" },
         { id: "c1-rezumat", titlu: "Rezumatul capitolului 1" },
         { id: "c1-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 165, profil: "real" },
@@ -36,6 +37,8 @@ window.MANUAL = {
         { id: "2-5", nr: "2.5", titlu: "Transportul energiei electrice la distanțe mari", p: 38 }
       ],
       extra: [
+        { id: "c2-lab1", titlu: "Lucrare de laborator. Capacitatea unui condensator în curent alternativ", profil: "real" },
+        { id: "c2-lab2", titlu: "Lucrare de laborator. Studiul funcționării transformatorului" },
         { id: "c2-rezumat", titlu: "Rezumatul capitolului 2" },
         { id: "c2-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 165, profil: "real" },
         { id: "c2-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 166, profil: "uman" }
@@ -52,6 +55,10 @@ window.MANUAL = {
         { id: "3-8", nr: "3.8", titlu: "Difracția luminii", p: 60 },
         { id: "3-9", nr: "3.9", titlu: "Polarizarea luminii", p: 65, real: true },
         { id: "3-10", nr: "3.10", titlu: "Împrăștierea luminii", p: 68, real: true }
+      ],
+      extra: [
+        { id: "c3-lab1", titlu: "Lucrare de laborator. Determinarea lungimii de undă a luminii cu ajutorul rețelei de difracție", p: 64 },
+        { id: "c3-lab2", titlu: "Lucrare de laborator. Diametrul unui fir prin difracția luminii", profil: "real" }
       ] },
     { nr: "4", id: "c4", titlu: "Elemente de teorie a relativității restrânse", gata: false, real: true,
       teme: [

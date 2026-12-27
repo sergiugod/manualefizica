@@ -21,6 +21,7 @@ window.MANUAL = {
         { id: "1-8", nr: "1.8", titlu: "The energy of the magnetic field", p: 23 }
       ],
       extra: [
+        { id: "c1-lab2", titlu: "Laboratory work. The magnetic field of a straight conductor", profil: "real" },
         { id: "c1-lab", titlu: "Laboratory work. Studying the action of the magnetic field on an electric current", p: 9, profil: "real" },
         { id: "c1-rezumat", titlu: "Chapter 1 summary" },
         { id: "c1-evaluare-r", titlu: "Summative assessment. Science profile", p: 165, profil: "real" },
@@ -35,6 +36,8 @@ window.MANUAL = {
         { id: "2-5", nr: "2.5", titlu: "Transmitting electric energy over long distances", p: 38 }
       ],
       extra: [
+        { id: "c2-lab1", titlu: "Laboratory work. The capacitance of a capacitor in alternating current", profil: "real" },
+        { id: "c2-lab2", titlu: "Laboratory work. Studying how a transformer works" },
         { id: "c2-rezumat", titlu: "Chapter 2 summary" },
         { id: "c2-evaluare-r", titlu: "Summative assessment. Science profile", p: 165, profil: "real" },
         { id: "c2-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 166, profil: "uman" }
@@ -51,6 +54,10 @@ window.MANUAL = {
         { id: "3-8", nr: "3.8", titlu: "Diffraction of light", p: 60 },
         { id: "3-9", nr: "3.9", titlu: "Polarisation of light", p: 65, real: true },
         { id: "3-10", nr: "3.10", titlu: "Scattering of light", p: 68, real: true }
+      ],
+      extra: [
+        { id: "c3-lab1", titlu: "Laboratory work. Determining the wavelength of light with a diffraction grating", p: 64 },
+        { id: "c3-lab2", titlu: "Laboratory work. The diameter of a thin wire by diffraction of light", profil: "real" }
       ] },
     { nr: "4", id: "c4", titlu: "Elements of special relativity", gata: false, real: true,
       teme: [

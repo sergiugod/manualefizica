@@ -86,7 +86,7 @@ window.MANUAL = {
         { id: "c5-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 166, profil: "real" },
         { id: "c5-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 167, profil: "uman" }
       ] },
-    { nr: "6", id: "c6", titlu: "Elemente de fizică a atomului", gata: false,
+    { nr: "6", id: "c6", titlu: "Elemente de fizică a atomului", gata: true,
       teme: [
         { id: "6-1", nr: "6.1", titlu: "Fenomene în care se manifestă structura compusă a atomului", p: 91 },
         { id: "6-2", nr: "6.2", titlu: "Experimentul lui Rutherford. Modelul planetar al atomului", p: 93 },

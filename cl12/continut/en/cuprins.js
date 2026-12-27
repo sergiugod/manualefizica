@@ -85,7 +85,7 @@ window.MANUAL = {
         { id: "c5-evaluare-r", titlu: "Summative assessment. Science profile", p: 166, profil: "real" },
         { id: "c5-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 167, profil: "uman" }
       ] },
-    { nr: "6", id: "c6", titlu: "Elements of atomic physics", gata: false,
+    { nr: "6", id: "c6", titlu: "Elements of atomic physics", gata: true,
       teme: [
         { id: "6-1", nr: "6.1", titlu: "Phenomena that show the composite structure of the atom", p: 91 },
         { id: "6-2", nr: "6.2", titlu: "Rutherford's experiment. The planetary model of the atom", p: 93 },

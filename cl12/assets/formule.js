@@ -506,6 +506,67 @@
    "lBr": "[lBr] = {2 · [dcr] · sin [thB]¦[mod]}",
    "mod": "[mod] = {2 · [dcr] · sin [thB]¦[lBr]}"
   }
+ },
+ "6-1": {
+  "0": {
+   "Eel": "[Eel] = [vfl] · [Bm6]",
+   "Bm6": "[Bm6] = {[Eel]¦[vfl]}"
+  }
+ },
+ "6-2": {
+  "0": {
+   "Zat": "[Zat] = {[qnu]¦[esr]}",
+   "esr": "[esr] = {[qnu]¦[Zat]}"
+  },
+  "1": {
+   "Eal": "[Eal] = {2 · [kC6] · [Zat] · [esr]^2¦[rmn]}",
+   "Zat": "[Zat] = {[rmn] · [Eal]¦2 · [kC6] · [esr]^2}",
+   "esr": "[esr] = «{[rmn] · [Eal]¦2 · [kC6] · [Zat]}»",
+   "kC6": "[kC6] = {[rmn] · [Eal]¦2 · [Zat] · [esr]^2}"
+  }
+ },
+ "6-3": {
+  "0": {
+   "Enn": "[Enn] = [Emm] + [hpl] · [nos]",
+   "Emm": "[Emm] = [Enn] − [hpl] · [nos]",
+   "hpl": "[hpl] = {[Enn] − [Emm]¦[nos]}"
+  },
+  "1": {
+   "E1b": "[E1b] = [Enn] · [nqn]^2",
+   "nqn": "[nqn] = «{[E1b]¦[Enn]}»"
+  },
+  "2": {
+   "vqe": "[vqe] = {[nqn] · [hpl]¦2 · π · [mel] · [rqo]}",
+   "rqo": "[rqo] = {[nqn] · [hpl]¦2 · π · [mel] · [vqe]}",
+   "nqn": "[nqn] = {2 · π · [mel] · [vqe] · [rqo]¦[hpl]}",
+   "mel": "[mel] = {[nqn] · [hpl]¦2 · π · [vqe] · [rqo]}",
+   "hpl": "[hpl] = {2 · π · [mel] · [vqe] · [rqo]¦[nqn]}"
+  },
+  "3": {
+   "rqo": "[rqo] = {[nqn] · [lBr]¦2 · π}",
+   "nqn": "[nqn] = {2 · π · [rqo]¦[lBr]}",
+   "lBr": "[lBr] = {2 · π · [rqo]¦[nqn]}"
+  },
+  "4": {
+   "r1b": "[r1b] = {[rnn]¦[nqn]^2}",
+   "nqn": "[nqn] = «{[rnn]¦[r1b]}»"
+  },
+  "5": {
+   "Ryd": "[Ryd] = {[nos]¦{1¦[mqn]^2} − {1¦[nqn]^2}}",
+   "nqn": "[nqn] = {1¦«{1¦[mqn]^2} − {[nos]¦[Ryd]}»}",
+   "mqn": "[mqn] = {1¦«{1¦[nqn]^2} + {[nos]¦[Ryd]}»}"
+  }
+ },
+ "6-4": {
+  "0": {
+   "E2l": "[E2l] = [E1l] + [hpl] · [nos]",
+   "E1l": "[E1l] = [E2l] − [hpl] · [nos]",
+   "hpl": "[hpl] = {[E2l] − [E1l]¦[nos]}"
+  },
+  "1": {
+   "Wim": "[Wim] = [Pim] · [tim]",
+   "tim": "[tim] = {[Wim]¦[Pim]}"
+  }
  }
 };
   const LG = { ro: 0, ru: 1, en: 2 }[window.I18N ? window.I18N.limba : "ro"] || 0;

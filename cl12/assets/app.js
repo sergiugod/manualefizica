@@ -109,7 +109,7 @@ function porneste(el, nume, extra) {      // pornește o simulare din sims.js
 /* ---------- Culori și desene pe capitole ---------- */
 const CAP = {
   c1: { k: "#1d5fd0", g: "linear-gradient(140deg,#16b0d4,#1d5fd0)", arta: ["magnet", "amper", "lorentzA", "ciclotron", "materie", "inductie", "autoind", "energieB"], extra: ["lab", "rezumat", "evaluare", "evaluare"] },
-  c2: { k: "#16a34a", g: "linear-gradient(140deg,#22c55e,#16a34a)", arta: ["alternativ"], extra: [] },
+  c2: { k: "#16a34a", g: "linear-gradient(140deg,#22c55e,#16a34a)", arta: ["alternativ"], extra: ["rezumat", "evaluare", "evaluare"] },
   c3: { k: "#0e7490", g: "linear-gradient(140deg,#06b6d4,#0e7490)", arta: ["unda"], extra: [] },
   c4: { k: "#0d9488", g: "linear-gradient(140deg,#22c55e,#0d9488)", arta: ["relativ"], extra: [] },
   c5: { k: "#d97706", g: "linear-gradient(140deg,#f59e0b,#d97706)", arta: ["cuantic"], extra: [] },
@@ -128,7 +128,7 @@ const primaTema = () => (toateTemele()[0] || { id: "" });
 const ILU = {
   "8-7": { s: "img/u-8-7.webp" }, "3-9": { s: "img/u-3-9.webp" }, "3-8": { s: "img/u-3-8.webp" }, "3-7": { s: "img/u-3-7.webp" }, "1-1": { s: "img/u-1-1.webp" }, "1-2": { s: "img/u-1-2.webp", f: "<i>F</i> = <i>BIl</i> sin <i>α</i>" }, "1-3": { s: "img/u-1-3.webp", f: "<i>F</i> = <i>qυB</i> sin <i>α</i>" }, "1-4": { s: "img/u-1-4.webp" }, "1-5": { s: "img/u-1-5.webp" }, "1-6": { s: "img/u-1-6.webp", f: "<i>ℰ</i> = −ΔΦ : Δ<i>t</i>" }, "1-7": { s: "img/u-1-7.webp" }, "1-8": { s: "img/u-1-8.webp", f: "<i>W</i> = <i>LI</i>² : 2" }, "2-1": { s: "img/u-2-1.webp" }, "2-2": { s: "img/u-2-2.webp" }, "2-3": { s: "img/u-2-3.webp" }, "2-4": { s: "img/u-2-4.webp" }, "2-5": { s: "img/u-2-5.webp" }, "3-1": { s: "img/u-3-1.webp" }, "3-2": { s: "img/u-3-2.webp" }, "3-3": { s: "img/u-3-3.webp" }, "3-4": { s: "img/u-3-4.webp" }, "3-5": { s: "img/u-3-5.webp" }, "3-6": { s: "img/u-3-6.webp" }, "3-10": { s: "img/u-3-10.webp" }, "4-1": { s: "img/u-4-1.webp" }, "4-2": { s: "img/u-4-2.webp" }, "4-3": { s: "img/u-4-3.webp" }, "4-4": { s: "img/u-4-4.webp" }, "5-1": { s: "img/u-5-1.webp" }, "5-2": { s: "img/u-5-2.webp" }, "5-3": { s: "img/u-5-3.webp" }, "5-4": { s: "img/u-5-4.webp" }, "6-1": { s: "img/u-6-1.webp" }, "6-2": { s: "img/u-6-2.webp" }, "6-3": { s: "img/u-6-3.webp" }, "6-4": { s: "img/u-6-4.webp" }, "7-1": { s: "img/u-7-1.webp" }, "7-2": { s: "img/u-7-2.webp" }, "7-3": { s: "img/u-7-3.webp" }, "7-4": { s: "img/u-7-4.webp" }, "7-5": { s: "img/u-7-5.webp" }, "7-6": { s: "img/u-7-6.webp" }, "7-7": { s: "img/u-7-7.webp" }, "7-8": { s: "img/u-7-8.webp" }, "8-1": { s: "img/u-8-1.webp" }, "8-2": { s: "img/u-8-2.webp" }, "8-3": { s: "img/u-8-3.webp" }, "8-4": { s: "img/u-8-4.webp" }, "8-5": { s: "img/u-8-5.webp" }, "8-6": { s: "img/u-8-6.webp" }, "9-1": { s: "img/u-9-1.webp" }, "9-2": { s: "img/u-9-2.webp" }
 };
-const ILU_PAG = { "c1-lab": "img/u-c1-lab.webp", "c1-rezumat": "img/u-c1-rezumat.webp", "c1-evaluare-r": "img/u-evaluare.webp", "c1-evaluare-u": "img/u-evaluare.webp" }, iluPag = (h) => ILU_PAG[h] || "";
+const ILU_PAG = { "c1-lab": "img/u-c1-lab.webp", "c1-rezumat": "img/u-c1-rezumat.webp", "c2-rezumat": "img/t25-hidro.webp", "c2-evaluare-r": "img/u-evaluare.webp", "c2-evaluare-u": "img/u-evaluare.webp", "c1-evaluare-r": "img/u-evaluare.webp", "c1-evaluare-u": "img/u-evaluare.webp" }, iluPag = (h) => ILU_PAG[h] || "";
 const ILU_CAP = { c1: "1-6", c2: "2-1", c3: "3-5", c4: "4-1", c5: "5-1", c6: "6-3", c7: "7-1", c8: "8-3", c9: "9-1" };
 const artTema = (cheie, art, k) => { const i = ILU[cheie]; return i ? `<img class="ph" src="${i.s}" alt="" loading="lazy">${i.f ? `<span class="phf">${i.f}</span>` : ""}` : `<canvas data-art="${art}" data-k="${k}" width="320" height="180" aria-hidden="true"></canvas>`; };
 const HERO = "img/hero-cl12.webp";          // fotografia de pe prima pagină
@@ -1053,6 +1053,7 @@ const SC = (x, u, d = 2) => { const [m, e] = pw(x); return `${nb(m, d)}${sp(e)}&
 const SCm = (m, e, u) => `${nb(m, 2)}${sp(e)}&nbsp;${un(u)}`;
 function genereazaExersare(h) {
   if (capPag(h).id === "c1") return genereazaExersareEM();
+  const gx = window.EXERS && window.EXERS[capPag(h).id]; if (gx) return gx(PROFIL === "real");      // generatorul stă în fișierul capitolului
   const q = IX.q, fr = IX.fr, id = () => "x" + Math.random().toString(36).slice(2, 8);
   const UNIT = [["F", "N"], ["gam", "N·m²/kg²"], ["Gam", "N/kg"], ["q", "C"], ["kc", "N·m²/C²"], ["E", "N/C"], ["B", "T"], ["mu0", "N/A²"]].map(([k, u]) => [`${EX.UNIT[k]} ${q(k)}`, un(u)]);
   const itemi = [];

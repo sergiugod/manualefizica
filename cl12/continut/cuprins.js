@@ -34,6 +34,11 @@ window.MANUAL = {
         { id: "2-3", nr: "2.3", titlu: "Circuite în curent alternativ", p: 27, real: true },
         { id: "2-4", nr: "2.4", titlu: "Puterea în circuit de curent alternativ", p: 35, real: true },
         { id: "2-5", nr: "2.5", titlu: "Transportul energiei electrice la distanțe mari", p: 38 }
+      ],
+      extra: [
+        { id: "c2-rezumat", titlu: "Rezumatul capitolului 2" },
+        { id: "c2-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 165, profil: "real" },
+        { id: "c2-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 166, profil: "uman" }
       ] },
     { nr: "3", id: "c3", titlu: "Oscilații și unde electromagnetice", gata: false,
       teme: [

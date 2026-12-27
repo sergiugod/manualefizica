@@ -33,6 +33,11 @@ window.MANUAL = {
         { id: "2-3", nr: "2.3", titlu: "Alternating current circuits", p: 27, real: true },
         { id: "2-4", nr: "2.4", titlu: "Power in an alternating current circuit", p: 35, real: true },
         { id: "2-5", nr: "2.5", titlu: "Transmitting electric energy over long distances", p: 38 }
+      ],
+      extra: [
+        { id: "c2-rezumat", titlu: "Chapter 2 summary" },
+        { id: "c2-evaluare-r", titlu: "Summative assessment. Science profile", p: 165, profil: "real" },
+        { id: "c2-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 166, profil: "uman" }
       ] },
     { nr: "3", id: "c3", titlu: "Electromagnetic oscillations and waves", gata: false,
       teme: [

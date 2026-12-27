@@ -697,9 +697,6 @@ P["c1-rezumat"] = {
 };
 
 /* ===================== Evaluarea sumativă: profilul real ===================== */
-const cauza = (a1, a2, c1, c2, rel) => [
-  { text: `Statement 1: ${a1}`, c: c1 }, { text: `Statement 2: ${a2}`, c: c2 }, { text: "There is a cause–effect relation between the statements (A = yes, F = no).", c: rel }];
-const CAUZA = "The statements are joined by \u201cbecause\u201d. Decide whether each one is true (A) or false (F) and whether there is a cause–effect relation between them.";
 P["c1-evaluare-r"] = {
   tip: "evaluare", cap: "c1", profil: "real", titlu: "Summative assessment · Chapter 1 · Science profile", timp: 45,
   itemi: [
@@ -717,10 +714,9 @@ P["c1-evaluare-r"] = {
         { text: "The relative permeability of diamagnets is greater than 1.", c: false },
         { text: "A magnet at rest inside a closed coil does not produce an induced current.", c: true }
       ] },
-    { id: "e4", pct: 3, tip: "multiaf", text: CAUZA,
-      rand: cauza("The kinetic energy of an electron moving in a uniform magnetic field stays constant,", "the Lorentz force does no mechanical work.", true, true, true) },
-    { id: "e5", pct: 3, tip: "multiaf", text: CAUZA,
-      rand: cauza("A magnet at rest inside a coil produces an induced current in it,", "the magnetic flux through the turns of the coil is different from zero.", false, true, false) },
+    { id: "e4", pct: 3, tip: "pot", text: `Match each notion with the right description or example.`, st: [`The Lorentz force`, `Self-induction`, `Ferromagnets`], dr: [`Become strongly magnetized, like iron`, `Bends the path of a charged particle`, `An emf appears when the current in the same coil changes`], c: [1, 2, 0] },
+    { id: "e5", pct: 3, tip: "prob", text: `The magnetic flux through each of the 100 turns of a coil grows uniformly from 2 to 8&nbsp;mWb in 0.03&nbsp;s. The resistance of the circuit is 10&nbsp;Ω. Find the magnitude of the induced emf and the induced current.`, cer: [{ l: "|ℰ|", u: `V`, v: 20, p: 1.5 }, { l: "<i>I</i>", u: `A`, v: 2, p: 1.5 }],
+      rez: { seDa: [`<i>N</i> = 100`, `Δ<i>Φ</i> = 8 − 2 = 6&nbsp;mWb`, `Δ<i>t</i> = 0.03&nbsp;s`, `<i>R</i> = 10&nbsp;Ω`], si: [`Δ<i>Φ</i> = 6·10<sup>−3</sup>&nbsp;Wb`], pasi: [`|ℰ| = <i>N</i>${fr("Δ<i>Φ</i>","Δ<i>t</i>")} = 100 × ${fr("6·10<sup>−3</sup>","0.03")} = 20&nbsp;V`, `<i>I</i> = ${fr("|ℰ|","<i>R</i>")} = ${fr("20","10")} = 2&nbsp;A`], r: `20&nbsp;V; 2&nbsp;A` } },
     { id: "e6", pct: 3, tip: "prob", text: "A 50&nbsp;cm conductor carrying a current of 4&nbsp;A is in a uniform magnetic field of 0.2&nbsp;T. Determine the maximum electromagnetic force and the force acting on the conductor when it makes an angle of 30° with the induction lines.",
       cer: [{ l: q("Fmax"), u: "N", v: 0.4, p: 1.5 }, { l: q("Fem"), u: "N", v: 0.2, p: 1.5 }],
       rez: { seDa: [`${q("lcd")} = 50&nbsp;cm`, `${q("I")} = 4&nbsp;A`, `${q("B")} = 0.2&nbsp;T`, `${q("alfa")} = 30°`], si: [`${q("lcd")} = 0.5&nbsp;m`], pasi: [`${q("Fmax")} = ${q("I")}${q("lcd")}${q("B")} = 4 × 0.5 × 0.2&nbsp;N = 0.4&nbsp;N`, `${q("Fem")} = ${q("Fmax")} sin 30° = 0.4 × 0.5&nbsp;N = 0.2&nbsp;N`], r: `${q("Fmax")} = 0.4&nbsp;N; ${q("Fem")} = 0.2&nbsp;N` } },
@@ -751,10 +747,9 @@ P["c1-evaluare-u"] = {
         { text: "The Lorentz force also acts on a charged particle at rest.", c: false },
         { text: "An induced current appears in a closed coil whenever there is a magnet inside it.", c: false }
       ] },
-    { id: "e4", pct: 3, tip: "multiaf", text: CAUZA,
-      rand: cauza("When the north pole of a magnet approaches a closed coil, a north pole appears on the end of the coil facing the magnet,", "the induced current opposes the growth of the magnetic flux through the coil.", true, true, true) },
-    { id: "e5", pct: 3, tip: "multiaf", text: CAUZA,
-      rand: cauza("The radius of the circle described by a proton in a magnetic field grows when the induction of the field grows,", "the Lorentz force is directly proportional to the induction of the field.", false, true, false) },
+    { id: "e4", pct: 3, tip: "pot", text: `Match each notion with the right description or example.`, st: [`The compass needle`, `The electric motor`, `Electromagnetic induction`], dr: [`A current appears when the flux through the coil changes`, `Lines up with the Earth's magnetic field`, `The electromagnetic force turns the coil carrying a current`], c: [1, 2, 0] },
+    { id: "e5", pct: 3, tip: "prob", text: `A proton (<i>q</i> = 1.6·10<sup>−19</sup>&nbsp;C) enters a magnetic field of 0.5&nbsp;T at 2·10<sup>6</sup>&nbsp;m/s, perpendicular to the field lines. Find the Lorentz force. What would the force be at twice the speed?`, cer: [{ l: "<i>F</i><sub>1</sub>", u: `·10<sup>−13</sup>&nbsp;N`, v: 1.6, p: 1.5 }, { l: "<i>F</i><sub>2</sub>", u: `·10<sup>−13</sup>&nbsp;N`, v: 3.2, p: 1.5 }],
+      rez: { seDa: [`<i>q</i> = 1.6·10<sup>−19</sup>&nbsp;C`, `<i>υ</i> = 2·10<sup>6</sup>&nbsp;m/s`, `<i>B</i> = 0.5&nbsp;T`], si: [`the quantities are in SI`], pasi: [`<i>F</i><sub>1</sub> = <i>qυB</i> = 1.6·10<sup>−19</sup> × 2·10<sup>6</sup> × 0.5 = 1.6·10<sup>−13</sup>&nbsp;N`, `<i>F</i><sub>2</sub> = 2<i>F</i><sub>1</sub> = 3.2·10<sup>−13</sup>&nbsp;N`], r: `1.6·10<sup>−13</sup>&nbsp;N; 3.2·10<sup>−13</sup>&nbsp;N` } },
     { id: "e6", pct: 3, tip: "prob", text: "A 0.5&nbsp;m conductor carrying a current of 5&nbsp;A is placed perpendicular to the lines of a 0.2&nbsp;T magnetic field. Determine the electromagnetic force. What force would act on the conductor if it made an angle of 30° with the induction lines?",
       cer: [{ l: q("Fmax"), u: "N", v: 0.5, p: 1.5 }, { l: q("Fem"), u: "N", v: 0.25, p: 1.5 }],
       rez: { seDa: [`${q("lcd")} = 0.5&nbsp;m`, `${q("I")} = 5&nbsp;A`, `${q("B")} = 0.2&nbsp;T`], si: ["all quantities are in SI"], pasi: [`${q("Fmax")} = ${q("I")}${q("lcd")}${q("B")} = 5 × 0.5 × 0.2&nbsp;N = 0.5&nbsp;N`, `${q("Fem")} = ${q("Fmax")} sin 30° = 0.5 × 0.5&nbsp;N = 0.25&nbsp;N`], r: `${q("Fmax")} = 0.5&nbsp;N; ${q("Fem")} = 0.25&nbsp;N` } },

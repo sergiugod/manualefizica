@@ -697,9 +697,6 @@ P["c1-rezumat"] = {
 };
 
 /* ===================== Evaluarea sumativă: profilul real ===================== */
-const cauza = (a1, a2, c1, c2, rel) => [
-  { text: `Afirmația 1: ${a1}`, c: c1 }, { text: `Afirmația 2: ${a2}`, c: c2 }, { text: "Între afirmații există relația cauză–efect (A = da, F = nu).", c: rel }];
-const CAUZA = "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.";
 P["c1-evaluare-r"] = {
   tip: "evaluare", cap: "c1", profil: "real", titlu: "Evaluare sumativă · Capitolul 1 · Profil real", timp: 45,
   itemi: [
@@ -717,10 +714,9 @@ P["c1-evaluare-r"] = {
         { text: "Permeabilitatea relativă a diamagneticilor este mai mare decât 1.", c: false },
         { text: "Un magnet aflat în repaus în interiorul unei bobine închise nu produce curent indus.", c: true }
       ] },
-    { id: "e4", pct: 3, tip: "multiaf", text: CAUZA,
-      rand: cauza("Energia cinetică a unui electron care se mișcă într-un câmp magnetic omogen rămâne constantă,", "forța Lorentz nu efectuează lucru mecanic.", true, true, true) },
-    { id: "e5", pct: 3, tip: "multiaf", text: CAUZA,
-      rand: cauza("Un magnet aflat în repaus în interiorul unei bobine produce în ea curent indus,", "fluxul magnetic prin spirele bobinei este diferit de zero.", false, true, false) },
+    { id: "e4", pct: 3, tip: "pot", text: `Potrivește fiecare noțiune cu descrierea sau exemplul potrivit.`, st: [`Forța Lorentz`, `Autoinducția`, `Feromagneticii`], dr: [`Se magnetizează puternic, ca fierul`, `Curbează traiectoria unei particule încărcate`, `T.e.m. apare când se schimbă curentul din aceeași bobină`], c: [1, 2, 0] },
+    { id: "e5", pct: 3, tip: "prob", text: `Fluxul magnetic prin fiecare dintre cele 100 de spire ale unei bobine crește uniform de la 2 la 8&nbsp;mWb în 0,03&nbsp;s. Rezistența circuitului este de 10&nbsp;Ω. Determină modulul t.e.m. de inducție și curentul indus.`, cer: [{ l: "|ℰ|", u: `V`, v: 20, p: 1.5 }, { l: "<i>I</i>", u: `A`, v: 2, p: 1.5 }],
+      rez: { seDa: [`<i>N</i> = 100`, `Δ<i>Φ</i> = 8 − 2 = 6&nbsp;mWb`, `Δ<i>t</i> = 0,03&nbsp;s`, `<i>R</i> = 10&nbsp;Ω`], si: [`Δ<i>Φ</i> = 6·10<sup>−3</sup>&nbsp;Wb`], pasi: [`|ℰ| = <i>N</i>${fr("Δ<i>Φ</i>","Δ<i>t</i>")} = 100 × ${fr("6·10<sup>−3</sup>","0,03")} = 20&nbsp;V`, `<i>I</i> = ${fr("|ℰ|","<i>R</i>")} = ${fr("20","10")} = 2&nbsp;A`], r: `20&nbsp;V; 2&nbsp;A` } },
     { id: "e6", pct: 3, tip: "prob", text: "Un conductor de 50&nbsp;cm, parcurs de un curent de 4&nbsp;A, se află într-un câmp magnetic omogen de 0,2&nbsp;T. Determină forța electromagnetică maximă și forța care acționează asupra conductorului când el face cu liniile de inducție unghiul de 30°.",
       cer: [{ l: q("Fmax"), u: "N", v: 0.4, p: 1.5 }, { l: q("Fem"), u: "N", v: 0.2, p: 1.5 }],
       rez: { seDa: [`${q("lcd")} = 50&nbsp;cm`, `${q("I")} = 4&nbsp;A`, `${q("B")} = 0,2&nbsp;T`, `${q("alfa")} = 30°`], si: [`${q("lcd")} = 0,5&nbsp;m`], pasi: [`${q("Fmax")} = ${q("I")}${q("lcd")}${q("B")} = 4 × 0,5 × 0,2&nbsp;N = 0,4&nbsp;N`, `${q("Fem")} = ${q("Fmax")} sin 30° = 0,4 × 0,5&nbsp;N = 0,2&nbsp;N`], r: `${q("Fmax")} = 0,4&nbsp;N; ${q("Fem")} = 0,2&nbsp;N` } },
@@ -751,10 +747,9 @@ P["c1-evaluare-u"] = {
         { text: "Forța Lorentz acționează și asupra unei particule încărcate aflate în repaus.", c: false },
         { text: "Curentul indus apare într-o bobină închisă oricând în interiorul ei se află un magnet.", c: false }
       ] },
-    { id: "e4", pct: 3, tip: "multiaf", text: CAUZA,
-      rand: cauza("La apropierea polului nord al unui magnet de o bobină închisă, pe fața bobinei dinspre magnet apare un pol nord,", "curentul indus se opune creșterii fluxului magnetic prin bobină.", true, true, true) },
-    { id: "e5", pct: 3, tip: "multiaf", text: CAUZA,
-      rand: cauza("Raza cercului descris de un proton într-un câmp magnetic crește când crește inducția câmpului,", "forța Lorentz este direct proporțională cu inducția câmpului.", false, true, false) },
+    { id: "e4", pct: 3, tip: "pot", text: `Potrivește fiecare noțiune cu descrierea sau exemplul potrivit.`, st: [`Acul busolei`, `Motorul electric`, `Inducția electromagnetică`], dr: [`Curentul apare când se schimbă fluxul prin bobină`, `Se orientează în câmpul magnetic al Pământului`, `Forța electromagnetică rotește cadrul parcurs de curent`], c: [1, 2, 0] },
+    { id: "e5", pct: 3, tip: "prob", text: `Un proton (<i>q</i> = 1,6·10<sup>−19</sup>&nbsp;C) intră cu viteza de 2·10<sup>6</sup>&nbsp;m/s perpendicular pe liniile unui câmp magnetic de 0,5&nbsp;T. Determină forța Lorentz. Cât ar fi forța la o viteză de două ori mai mare?`, cer: [{ l: "<i>F</i><sub>1</sub>", u: `·10<sup>−13</sup>&nbsp;N`, v: 1.6, p: 1.5 }, { l: "<i>F</i><sub>2</sub>", u: `·10<sup>−13</sup>&nbsp;N`, v: 3.2, p: 1.5 }],
+      rez: { seDa: [`<i>q</i> = 1,6·10<sup>−19</sup>&nbsp;C`, `<i>υ</i> = 2·10<sup>6</sup>&nbsp;m/s`, `<i>B</i> = 0,5&nbsp;T`], si: [`mărimile sunt în SI`], pasi: [`<i>F</i><sub>1</sub> = <i>qυB</i> = 1,6·10<sup>−19</sup> × 2·10<sup>6</sup> × 0,5 = 1,6·10<sup>−13</sup>&nbsp;N`, `<i>F</i><sub>2</sub> = 2<i>F</i><sub>1</sub> = 3,2·10<sup>−13</sup>&nbsp;N`], r: `1,6·10<sup>−13</sup>&nbsp;N; 3,2·10<sup>−13</sup>&nbsp;N` } },
     { id: "e6", pct: 3, tip: "prob", text: "Un conductor de 0,5&nbsp;m, parcurs de un curent de 5&nbsp;A, este așezat perpendicular pe liniile unui câmp magnetic de 0,2&nbsp;T. Determină forța electromagnetică. Ce forță ar acționa asupra conductorului, dacă el ar face cu liniile de inducție unghiul de 30°?",
       cer: [{ l: q("Fmax"), u: "N", v: 0.5, p: 1.5 }, { l: q("Fem"), u: "N", v: 0.25, p: 1.5 }],
       rez: { seDa: [`${q("lcd")} = 0,5&nbsp;m`, `${q("I")} = 5&nbsp;A`, `${q("B")} = 0,2&nbsp;T`], si: ["toate mărimile sunt în SI"], pasi: [`${q("Fmax")} = ${q("I")}${q("lcd")}${q("B")} = 5 × 0,5 × 0,2&nbsp;N = 0,5&nbsp;N`, `${q("Fem")} = ${q("Fmax")} sin 30° = 0,5 × 0,5&nbsp;N = 0,25&nbsp;N`], r: `${q("Fmax")} = 0,5&nbsp;N; ${q("Fem")} = 0,25&nbsp;N` } },

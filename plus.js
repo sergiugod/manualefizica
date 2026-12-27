@@ -18,7 +18,10 @@
   Object.entries(X).forEach(([t, c]) => {
     const v = (M.teme[t] || {}).invata; if (!v) return;
     const pune = (i, tip, q) => v.splice(i, 0, { t: tip, titlu: z(q[0]), h: `<p>${z(q[1])}</p>` }), pr = (k) => v.findIndex((b) => b.t === k);
-    (c.s || []).forEach((q, i) => { let p = pr(i ? "exemplu" : "stop"); if (p < 0) p = pr(i ? "exp" : "sim"); if (p < 0) p = Math.floor(v.length / 2); while (v[p + 1] && ["exemplu", "stiai", "fbox"].includes(v[p + 1].t)) p++; pune(p + 1, "stiai", q); });
+    const v0 = v.slice(), sfarsit = () => { const r = pr("ret"); return r < 0 ? v.length : r; };
+    /* a treia casetă și următoarele: după blocul cerut (q[2]) sau în mijlocul celei mai lungi porțiuni fără casete */
+    const loc = () => { let b = -1, d = 0; for (let k = 1; k < sfarsit(); k++) { if (["exemplu", "fbox", "sim", "stop", "fig"].includes((v[k] || {}).t) && v[k - 1].t !== "exemplu") continue; let m = 99; v.forEach((x, j) => { if (x.t === "stiai") m = Math.min(m, Math.abs(j < k ? k - j : j + 1 - k)); }); m = Math.min(m, k + 1); if (m > d) { d = m; b = k; } } return b < 0 ? sfarsit() : b; };
+    (c.s || []).forEach((q, i) => { if (q[2] != null && v0[q[2]]) { let k = v.indexOf(v0[q[2]]) + 1; while (v[k] && v[k].t === "stiai") k++; return pune(k, "stiai", q); } if (i > 1) return pune(loc(), "stiai", q); let p = pr(i ? "exemplu" : "stop"); if (p < 0) p = pr(i ? "exp" : "sim"); if (p < 0) p = Math.floor(v.length / 2); while (v[p + 1] && ["exemplu", "stiai", "fbox"].includes(v[p + 1].t)) p++; pune(p + 1, "stiai", q); });
     (c.g || []).forEach((q) => { let p = v.length - 1; while (p > 0 && v[p].t !== "ret") p--; pune(p > 0 ? p : v.length, "sig", q); });
   });
   const CUL = ["#1d5fd0", "#d9480f", "#0b7a53", "#7c3aed", "#b4236b", "#0e7490"];

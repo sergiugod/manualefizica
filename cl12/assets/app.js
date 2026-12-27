@@ -1750,8 +1750,10 @@ function paginaLab(h, p) {
     <div class="w band pan"><div class="card"><span class="lbl" style="background:var(--orange)">Scopul lucrării</span><p class="lead" style="margin-top:10px">${esc(p.scop)}</p><p>${p.teorie}</p>
     ${p.materiale ? `<p><b>Materiale:</b> ${esc(p.materiale)}</p>` : ""}
     <p><a class="btn primary" href="${FIZICALAB + LAB_FL[p.lab]}" target="_blank" rel="noopener">Deschide lucrarea pe FizicaLab ↗</a></p></div>
+    ${p.fig ? (IX.reset(), `<div class="figlab" style="max-width:900px;margin:0 auto">${IX.fig(p.fig)}</div>`) : ""}
     ${p.legatura ? `<div class="box ret"><h4><span class="lbl">Reține</span> Ce recitești înainte</h4><p>${p.legatura}</p></div>` : ""}
     ${navJos(h, p.inainte && !/parcurs/.test(p.inainte[0]) ? [p.inainte[0].replace(/^#/, ""), p.inainte[1]] : null, p.inapoi ? [p.inapoi[0].replace(/^#/, ""), p.inapoi[1]] : null)}</div>`;
+    if (p.fig) IX.leagaFig(view.querySelector(".figlab"), p.fig);
     leagaNav(); return;
   }
   view.innerHTML = bandaSus({ img: iluPag(h), crumb: crumbCap(h), nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `${chipMan(xPag(h).p)}<span class="chip">laborator virtual</span>` }) + `

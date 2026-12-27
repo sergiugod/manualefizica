@@ -493,6 +493,49 @@ IX.leagaConstr = (el, o) => {
 /* ---------- 5. Desene (SVG originale) ---------- */
 IX.FIG = {};
 const F = IX.FIG;
+/* == imagini noi == */
+{
+const LB = (ro, ru, en) => ({ ru, en }[document.documentElement.lang] || ro);
+const peste = (id, h, H = 756) => `<svg viewBox="0 0 1344 ${H}" class="peste" aria-hidden="true"><defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>${h}</svg>`;
+const sg = (id, d, c = "", cap = "e") => `<path class="umb" d="${d}"/><path class="sg ${c}" d="${d}" ${cap === "2" ? `marker-start="url(#${id})"` : ""} ${cap ? `marker-end="url(#${id})"` : ""}/>`;
+const et = (x, y, t, a = "middle") => `<text class="et" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const etI = (x, y, t, a = "middle") => et(x, y, `<tspan style="font:italic 700 38px 'Times New Roman',serif">${t}</tspan>`, a);   // simbolul unei mărimi, cu litere înclinate
+/* zonă pe care caseta cu explicația se ferește s-o acopere */
+const feri = (x, y, w, h) => `<rect class="scr" x="${x}" y="${y}" width="${w}" height="${h}" style="fill:none"/>`;
+const jos8 = (t) => `<tspan dy="8" font-size="70%">${t}</tspan>`;
+const IMG = (n, x, y, w, h, extra = "") => `<image href="img/${n}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" ${extra}/>`;
+const arcE = (cx, cy, rx, ry, a0, a1) => { const L = [], n = 120; for (let i = 0; i <= n; i++) { const u = (a0 + (a1 - a0) * i / n) * Math.PI / 180; L.push([cx + rx * Math.cos(u), cy + ry * Math.sin(u)]); } return L; };
+const drum = (L) => "M" + L.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(" L ");
+const linF = (L, c, w = 5) => `<path d="${drum(L)}" fill="none" stroke="rgba(5,14,40,.55)" stroke-width="${w + 4}" stroke-linecap="round"/><path d="${drum(L)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const varfE = (L, f, c = "#5ad1ef") => { const i = Math.max(2, Math.min(L.length - 3, Math.round(L.length * f))), [a, b] = L[i - 2], [x, y] = L[i + 2], u = Math.atan2(y - b, x - a) * 180 / Math.PI; return `<path d="M15 0 L -10 -10 L -4 0 L -10 10 Z" fill="${c}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${u.toFixed(1)})"/>`; };
+const varfF = (L, f, c, k = 1.5) => varfE(L, f, c).replace(' transform="', ' stroke="rgba(5,14,40,.6)" stroke-width="2.5" transform="').replace(/\) rotate\(([^)]*)\)/, `) rotate($1) scale(${k})`);
+const sgL = (x1, y1, x2, y2, c = "#fff", w = 5) => { const d = Math.hypot(x2 - x1, y2 - y1), p = (q) => [x2 - (x2 - x1) * q / d, y2 - (y2 - y1) * q / d]; return linF([[x1, y1], p(14)], c, w) + varfF([20, 15, 10, 5, 0].map(p), .5, c, 1.8); };
+F["foto-busolax"] = () => peste("xt11busola", `<g data-k="n">${et(651, 241, `N`, "middle")}</g><g data-k="s">${et(313, 555, `S`, "middle")}</g>`);
+F["foto-inelex"] = () => peste("xt11inele", `<g data-k="a">${sgL(852, 201, 852, 156, "#7ee0f5", 6)}${sgL(852, 201, 852, 246, "#ff7a3c", 6)}${et(884, 153, `F`, "middle")}${et(884, 261, `G`, "middle")}</g>`);
+F["foto-solenoidx"] = () => peste("xt11solenoid", `<g data-k="n">${et(1053, 257, `N`, "middle")}</g><g data-k="s">${et(289, 257, `S`, "middle")}</g><g data-k="i">${sgL(386, 418, 938, 418, "#ffd166", 7)}${et(989, 426, `B`, "middle")}</g>`);
+F["foto-motorasx"] = () => peste("xt12motoras", `<g data-k="m">${sgL(1005, 450, 1005, 381, "#7ee0f5", 7)}${et(1037, 410, `B`, "middle")}</g>`);
+F["foto-leaganx"] = () => peste("xt12leagan", `${et(1101, 68, `N`, "middle")}${et(1101, 490, `S`, "middle")}<g data-k="n">${sgL(748, 153, 748, 367, "#7ee0f5", 6)}${et(715, 273, `B`, "middle")}</g><g data-k="f">${sgL(997, 366, 1122, 366, "#ff7a3c", 8)}${et(1170, 375, `F`, "middle")}</g><g data-k="t">${et(908, 402, `I ⊙`, "middle")}</g>`);
+F["foto-difuzorx"] = () => peste("xt12difuzor", `<g data-k="b">${sgL(674, 378, 674, 332, "#ff7a3c", 7)}${sgL(674, 378, 674, 423, "#ff7a3c", 7)}</g>`);
+F["foto-fasciculx"] = () => peste("xt13fascicul", `<g data-k="b">${et(804, 201, `⊙`, "middle")}${et(965, 201, `⊙`, "middle")}${et(804, 354, `⊙`, "middle")}${et(965, 354, `⊙`, "middle")}${et(804, 595, `⊙`, "middle")}${et(965, 595, `⊙`, "middle")}${et(965, 482, `⊙`, "middle")}${et(1037, 482, `B`, "middle")}</g><g data-k="s">${sgL(450, 450, 450, 365, "#ff7a3c", 7)}${et(410, 402, `Fʟ`, "middle")}</g><g data-k="t">${sgL(450, 531, 536, 531, "#7ee0f5", 6)}${et(579, 522, `υ`, "middle")}</g>`);
+F["foto-aurorax"] = () => peste("xt13aurora", ``);
+F["foto-urmex"] = () => peste("xt14urme", ``);
+F["foto-ciclotronx"] = () => peste("xt14ciclotron", `<g data-k="p">${sgL(450, 450, 450, 365, "#7ee0f5", 7)}${et(418, 402, `B`, "middle")}</g>`);
+F["foto-spectrometrux"] = () => peste("xt14spectrometru", ``);
+F["foto-ferofluidx"] = () => peste("xt15ferofluid", ``);
+F["foto-tolex"] = () => peste("xt15tole", ``);
+F["foto-discx"] = () => peste("xt15disc", ``);
+F["foto-lanternax"] = () => peste("xt16lanterna", `<g data-k="m">${sgL(804, 450, 726, 460, "#ffd166", 7)}${sgL(812, 449, 889, 440, "#ffd166", 7)}</g>`);
+F["foto-plitax"] = () => peste("xt16plita", ``);
+F["foto-chitarax"] = () => peste("xt16chitara", ``);
+F["foto-scanteiex"] = () => peste("xt17scanteie", ``);
+F["foto-bobinex"] = () => peste("xt17bobine", ``);
+F["foto-balastx"] = () => peste("xt17balast", ``);
+F["foto-irmx"] = () => peste("xt18irm", ``);
+F["foto-ridicatx"] = () => peste("xt18ridicat", ``);
+F["foto-farafirx"] = () => peste("xt18farafir", `<g data-k="b"><ellipse class="inel" cx="1031" cy="474" rx="189" ry="104" style="stroke:#ffd166"/></g>`);
+F["foto-leaganxl"] = () => peste("xl1leagan", ``);
+}
+/* == sfârșit imagini noi == */
 
 /* ===== Ajutoare pentru desene ===== */
 /* săgeată de forță: vârf colorat; fiecare desen are marcajele lui, cu id unic */

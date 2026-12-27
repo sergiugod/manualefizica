@@ -26,7 +26,7 @@ window.MANUAL = {
         { id: "c1-evaluare-r", titlu: "Summative assessment. Science profile", p: 165, profil: "real" },
         { id: "c1-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 164, profil: "uman" }
       ] },
-    { nr: "2", id: "c2", titlu: "Alternating current", gata: false,
+    { nr: "2", id: "c2", titlu: "Alternating current", gata: true,
       teme: [
         { id: "2-1", nr: "2.1", titlu: "Generating an alternating emf", p: 24 },
         { id: "2-2", nr: "2.2", titlu: "Effective values of alternating current and voltage", p: 26 },

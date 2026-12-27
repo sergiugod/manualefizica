@@ -81,6 +81,38 @@
    "Lind": "[Lind] = {2[Wmag]¦[I]^2}",
    "I": "[I] = «{2[Wmag]¦[Lind]}»"
   }
+ },
+ "2-1": {
+  "0": {
+   "Ns": "[Ns] = {[Phi]¦[B] · [Ssp] · cos [omg][tt]}",
+   "B": "[B] = {[Phi]¦[Ns] · [Ssp] · cos [omg][tt]}",
+   "Ssp": "[Ssp] = {[Phi]¦[Ns] · [B] · cos [omg][tt]}",
+   "omg": "cos [omg][tt] = {[Phi]¦[Ns] · [B] · [Ssp]}",
+   "tt": "cos [omg][tt] = {[Phi]¦[Ns] · [B] · [Ssp]}"
+  },
+  "1": {
+   "Ns": "[Ns] = {[emx]¦[B] · [Ssp] · [omg]}",
+   "B": "[B] = {[emx]¦[Ns] · [Ssp] · [omg]}",
+   "Ssp": "[Ssp] = {[emx]¦[Ns] · [B] · [omg]}",
+   "omg": "[omg] = {[emx]¦[Ns] · [B] · [Ssp]}"
+  },
+  "2": {
+   "emx": "[emx] = {[ei]¦sin [omg][tt]}",
+   "omg": "sin [omg][tt] = {[ei]¦[emx]}",
+   "tt": "sin [omg][tt] = {[ei]¦[emx]}"
+  },
+  "3": {
+   "nuA": "[nuA] = {[omg]¦2π} = {1¦[Tca]}",
+   "Tca": "[Tca] = {2π¦[omg]} = {1¦[nuA]}"
+  },
+  "4": {
+   "emx": "[emx] = [Imx] · [Rca]",
+   "Rca": "[Rca] = {[emx]¦[Imx]}"
+  },
+  "5": {
+   "ppl": "[ppl] = {[nuA]¦[nrt]}",
+   "nrt": "[nrt] = {[nuA]¦[ppl]}"
+  }
  }
 };
   const LG = { ro: 0, ru: 1, en: 2 }[window.I18N ? window.I18N.limba : "ro"] || 0;

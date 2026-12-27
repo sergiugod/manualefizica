@@ -149,7 +149,7 @@ var MANUALE = [
   { cl: "IX", niv: "gim", t: "Optica geometrică, interacțiuni prin câmpuri, unde electromagnetice, atomul și nucleul, radioactivitatea, fisiunea și fuziunea", g: "linear-gradient(150deg,#8b5cf6,#6c4ad6)", url: "cl9/", cheie: "fiz9-progres-v1", img: "img/clasa-9.webp" },
   { cl: "X", niv: "lic", t: "Teorie, simulări și exerciții după manualul clasei. Apare în curând.", g: "linear-gradient(150deg,#1e3a8a,#0b1d4a)", img: "img/clasa-10.webp?2" },
   { cl: "XI", niv: "lic", t: "Gazul ideal, termodinamica, lichidele și solidele, electrostatica, electrocinetica, curentul în diferite medii; profil real și umanist", g: "linear-gradient(150deg,#0ea5e9,#0369a1)", url: "cl11/", cheie: "fiz11-progres-v1", img: "img/clasa-11.webp" },
-  { cl: "XII", niv: "lic", t: "Electromagnetismul: câmpul magnetic, forța Lorentz, inducția electromagnetică, autoinducția; profil real și umanist", g: "linear-gradient(150deg,#e11d48,#9f1239)", url: "cl12/", cheie: "fiz12-progres-v1", img: "img/clasa-12.webp" }
+  { cl: "XII", niv: "lic", t: "Electromagnetismul: câmpul magnetic, forța Lorentz, inducția electromagnetică, autoinducția; generarea curentului alternativ; profil real și umanist", g: "linear-gradient(150deg,#e11d48,#9f1239)", url: "cl12/", cheie: "fiz12-progres-v1", img: "img/clasa-12.webp" }
 ];
 function progres(m) {
   try { var p = JSON.parse(localStorage.getItem(m.cheie) || "{}"), n = 0, it = p.itemi || {}; for (var k in it) if (it[k] && it[k].ok) n++; return n; } catch (e) { return 0; }

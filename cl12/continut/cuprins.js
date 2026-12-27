@@ -27,7 +27,7 @@ window.MANUAL = {
         { id: "c1-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 165, profil: "real" },
         { id: "c1-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 164, profil: "uman" }
       ] },
-    { nr: "2", id: "c2", titlu: "Curentul electric alternativ", gata: false,
+    { nr: "2", id: "c2", titlu: "Curentul electric alternativ", gata: true,
       teme: [
         { id: "2-1", nr: "2.1", titlu: "Generarea tensiunii electromotoare alternative", p: 24 },
         { id: "2-2", nr: "2.2", titlu: "Valorile efective ale intensității și tensiunii alternative", p: 26 },

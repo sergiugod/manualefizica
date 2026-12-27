@@ -656,9 +656,9 @@ P["c2-evaluare"] = {
   ]
 };
 
-/* ===================== Extindere: Lucrarea de laborator nr. 3 (pe FizicaLab) ===================== */
+/* ===================== Extindere: Lucrarea de laborator nr. 2 (pe FizicaLab) ===================== */
 P["c2-lab3"] = {
-  tip: "lab", cap: "c2", titlu: "Extindere · Lucrarea de laborator nr. 3", lab: "lab3", fl: true,
+  tip: "lab", cap: "c2", titlu: "Extindere · Lucrarea de laborator nr. 2", lab: "lab3", fl: true,
   desc: "Determini căldura specifică a unui corp solid cu calorimetrul, pe FizicaLab.",
   scop: "Determinarea căldurii specifice a unui corp solid.",
   teorie: `Un corp solid încălzit în apă clocotită (t<sub>2</sub> = 100&nbsp;°C) se introduce în apa din calorimetru, aflată la temperatura t<sub>1</sub>. După stabilirea echilibrului termic la temperatura t, din ecuația calorimetrică |Q<sub>cedat</sub>| = Q<sub>primit</sub> rezultă c = (c<sub>1</sub>m<sub>1</sub> + c<sub>2</sub>m<sub>2</sub>)(t − t<sub>1</sub>) : [m(t<sub>2</sub> − t)], unde m<sub>1</sub>, c<sub>1</sub> se referă la vasul calorimetric, iar m<sub>2</sub>, c<sub>2</sub> la apă.`,

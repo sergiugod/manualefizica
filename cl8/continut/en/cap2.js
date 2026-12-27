@@ -656,9 +656,9 @@ P["c2-evaluare"] = {
   ]
 };
 
-/* ===================== Extindere: Lucrarea de laborator nr. 3 (pe FizicaLab) ===================== */
+/* ===================== Extindere: Lucrarea de laborator nr. 2 (pe FizicaLab) ===================== */
 P["c2-lab3"] = {
-  tip: "lab", cap: "c2", titlu: "Going further · Laboratory work no. 3", lab: "lab3", fl: true,
+  tip: "lab", cap: "c2", titlu: "Going further · Laboratory work no. 2", lab: "lab3", fl: true,
   desc: "You find the specific heat capacity of a solid body with a calorimeter, on FizicaLab.",
   scop: "Determining the specific heat capacity of a solid body.",
   teorie: `A solid body heated in boiling water (t<sub>2</sub> = 100&nbsp;°C) is put into the water of the calorimeter, which is at temperature t<sub>1</sub>. Once thermal equilibrium is reached at temperature t, the calorimetric equation |Q<sub>given</sub>| = Q<sub>gained</sub> gives c = (c<sub>1</sub>m<sub>1</sub> + c<sub>2</sub>m<sub>2</sub>)(t − t<sub>1</sub>) : [m(t<sub>2</sub> − t)], where m<sub>1</sub>, c<sub>1</sub> refer to the calorimeter vessel and m<sub>2</sub>, c<sub>2</sub> to the water.`,

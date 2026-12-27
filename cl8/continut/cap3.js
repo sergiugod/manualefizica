@@ -339,7 +339,7 @@ T["3-4"] = {
     { t: "marimi", lista: ["Ie", "Ue", "Re"] },
     { t: "concepte", lista: ["legea lui Ohm pentru o porțiune de circuit", "rezistența totală", "în serie", "în paralel"] }
   ],
-  lab: { nume: "lab4", titlu: "Lucrarea de laborator nr. 4 (virtuală)", scop: "Determinarea rezistenței electrice a unui rezistor." },
+  lab: { nume: "lab4", titlu: "Lucrarea de laborator nr. 3 (virtuală)", scop: "Determinarea rezistenței electrice a unui rezistor." },
   intrebari: [
     { id: "q1", tip: "unic", text: "Cum depinde intensitatea curentului de tensiune, dacă rezistența nu se schimbă?",
       opt: ["este direct proporțională cu tensiunea", "este invers proporțională cu tensiunea", "nu depinde de tensiune", "crește cu pătratul tensiunii"], c: 0,
@@ -437,7 +437,7 @@ T["3-5"] = {
     { t: "marimi", lista: ["Le", "Pe", "Qj", "Ue", "Ie", "te", "Wk"] },
     { t: "concepte", lista: ["lucrul curentului", "puterea curentului electric", "efectul termic al curentului", "legea lui Joule", "kilowatt-ora", "siguranța fuzibilă"] }
   ],
-  lab: { nume: "lab5", titlu: "Lucrarea de laborator nr. 5 (virtuală)", scop: "Determinarea puterii unui bec electric, a lucrului curentului în 24 h și a costului energiei consumate." },
+  lab: { nume: "lab5", titlu: "Lucrarea de laborator nr. 4 (virtuală)", scop: "Determinarea puterii unui bec electric, a lucrului curentului în 24 h și a costului energiei consumate." },
   intrebari: [
     { id: "q1", tip: "unic", text: "Ce formulă dă puterea curentului electric continuu?",
       opt: ["P = U : I", "P = U · I", "P = I : U", "P = U · I · t"], c: 1,

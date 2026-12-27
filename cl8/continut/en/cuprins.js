@@ -16,8 +16,7 @@ window.MANUAL = {
       ],
       extra: [
         { id: "c1-rezumat", titlu: "Chapter summary", p: 19 },
-        { id: "c1-evaluare", titlu: "Summative assessment", p: 21 },
-        { id: "c1-lab2", titlu: "Going further: Laboratory work no. 2", p: 22 }
+        { id: "c1-evaluare", titlu: "Summative assessment", p: 21 }
       ] },
     { nr: "II", id: "c2", titlu: "Thermal phenomena", gata: true,
       teme: [
@@ -31,7 +30,7 @@ window.MANUAL = {
       extra: [
         { id: "c2-rezumat", titlu: "Chapter summary", p: 50 },
         { id: "c2-evaluare", titlu: "Summative assessment", p: 52 },
-        { id: "c2-lab3", titlu: "Going further: Laboratory work no. 3", p: 53 }
+        { id: "c2-lab3", titlu: "Going further: Laboratory work no. 2", p: 53 }
       ] },
     { nr: "III", id: "c3", titlu: "Electromagnetic phenomena. Electrokinetics", gata: true,
       teme: [

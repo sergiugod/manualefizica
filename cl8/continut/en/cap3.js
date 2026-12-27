@@ -339,7 +339,7 @@ T["3-4"] = {
     { t: "marimi", lista: ["Ie", "Ue", "Re"] },
     { t: "concepte", lista: ["Ohm's law for a part of a circuit", "the total resistance", "in series", "in parallel"] }
   ],
-  lab: { nume: "lab4", titlu: "Laboratory work no. 4 (virtual)", scop: "Finding the electric resistance of a resistor." },
+  lab: { nume: "lab4", titlu: "Laboratory work no. 3 (virtual)", scop: "Finding the electric resistance of a resistor." },
   intrebari: [
     { id: "q1", tip: "unic", text: "How does the current depend on the voltage if the resistance does not change?",
       opt: ["it is directly proportional to the voltage", "it is inversely proportional to the voltage", "it does not depend on the voltage", "it grows with the square of the voltage"], c: 0,
@@ -437,7 +437,7 @@ T["3-5"] = {
     { t: "marimi", lista: ["Le", "Pe", "Qj", "Ue", "Ie", "te", "Wk"] },
     { t: "concepte", lista: ["work of the current", "power of the electric current", "heating effect of the current", "Joule's law", "the kilowatt-hour", "the fuse"] }
   ],
-  lab: { nume: "lab5", titlu: "Laboratory work no. 5 (virtual)", scop: "Finding the power of a light bulb, the work of the current in 24 h and the cost of the energy used." },
+  lab: { nume: "lab5", titlu: "Laboratory work no. 4 (virtual)", scop: "Finding the power of a light bulb, the work of the current in 24 h and the cost of the energy used." },
   intrebari: [
     { id: "q1", tip: "unic", text: "Which formula gives the power of a direct electric current?",
       opt: ["P = U : I", "P = U · I", "P = I : U", "P = U · I · t"], c: 1,

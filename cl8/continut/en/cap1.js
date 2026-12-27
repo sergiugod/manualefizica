@@ -722,10 +722,4 @@ P["c1-evaluare"] = {
   ]
 };
 
-/* ===================== Laboratory work no. 2: on FizicaLab ===================== */
-P["c1-lab2"] = {
-  tip: "lab", cap: "c1", titlu: "Going further · Laboratory work no. 2", lab: "lab2", fl: true,
-  scop: "Finding the length of a school desk using a simple pendulum.",
-  teorie: "The work is done on the FizicaLab platform, with the worksheet, the measurement table and the error calculation (the FizicaLab pages are in Romanian). Before you start, reread topics 1.1 and 1.2: the period of the pendulum, the number of oscillations and the time."
-};
 })();

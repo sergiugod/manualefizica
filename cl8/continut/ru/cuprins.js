@@ -16,8 +16,7 @@ window.MANUAL = {
       ],
       extra: [
         { id: "c1-rezumat", titlu: "Итоги главы", p: 19 },
-        { id: "c1-evaluare", titlu: "Итоговая проверка", p: 21 },
-        { id: "c1-lab2", titlu: "Расширение: Лабораторная работа № 2", p: 22 }
+        { id: "c1-evaluare", titlu: "Итоговая проверка", p: 21 }
       ] },
     { nr: "II", id: "c2", titlu: "Тепловые явления", gata: true,
       teme: [
@@ -31,7 +30,7 @@ window.MANUAL = {
       extra: [
         { id: "c2-rezumat", titlu: "Итоги главы", p: 50 },
         { id: "c2-evaluare", titlu: "Итоговая проверка", p: 52 },
-        { id: "c2-lab3", titlu: "Расширение: Лабораторная работа № 3", p: 53 }
+        { id: "c2-lab3", titlu: "Расширение: Лабораторная работа № 2", p: 53 }
       ] },
     { nr: "III", id: "c3", titlu: "Электромагнитные явления. Электрокинетика", gata: true,
       teme: [

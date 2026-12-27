@@ -17,8 +17,7 @@ window.MANUAL = {
       ],
       extra: [
         { id: "c1-rezumat", titlu: "Rezumatul capitolului", p: 19 },
-        { id: "c1-evaluare", titlu: "Evaluare sumativă", p: 21 },
-        { id: "c1-lab2", titlu: "Extindere: Lucrarea de laborator nr. 2", p: 22 }
+        { id: "c1-evaluare", titlu: "Evaluare sumativă", p: 21 }
       ] },
     { nr: "II", id: "c2", titlu: "Fenomene termice", gata: true,
       teme: [
@@ -32,7 +31,7 @@ window.MANUAL = {
       extra: [
         { id: "c2-rezumat", titlu: "Rezumatul capitolului", p: 50 },
         { id: "c2-evaluare", titlu: "Evaluare sumativă", p: 52 },
-        { id: "c2-lab3", titlu: "Extindere: Lucrarea de laborator nr. 3", p: 53 }
+        { id: "c2-lab3", titlu: "Extindere: Lucrarea de laborator nr. 2", p: 53 }
       ] },
     { nr: "III", id: "c3", titlu: "Fenomene electromagnetice. Electrocinetica", gata: true,
       teme: [

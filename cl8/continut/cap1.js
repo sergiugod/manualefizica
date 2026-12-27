@@ -726,10 +726,4 @@ P["c1-evaluare"] = {
   ]
 };
 
-/* ===================== Lucrarea de laborator nr. 2: pe FizicaLab ===================== */
-P["c1-lab2"] = {
-  tip: "lab", cap: "c1", titlu: "Extindere · Lucrarea de laborator nr. 2", lab: "lab2", fl: true,
-  scop: "Determinarea lungimii unei bănci cu ajutorul pendulului gravitațional.",
-  teorie: "Lucrarea se face pe platforma FizicaLab, cu fișa de lucru, tabelul de măsurări și calculul erorilor. Înainte de a o începe, recitește temele 1.1 și 1.2: perioada pendulului, numărul de oscilații și timpul."
-};
 })();

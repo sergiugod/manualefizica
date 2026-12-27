@@ -800,8 +800,6 @@ P["c2-rezumat"] = {
 };
 
 /* ===================== Evaluarea sumativă: profilul real ===================== */
-const cauza = (a1, a2, c1, c2, rel) => [
-  { text: `Statement 1: ${a1}`, c: c1 }, { text: `Statement 2: ${a2}`, c: c2 }, { text: "There is a cause–effect link between the statements (A = yes, F = no).", c: rel }];
 P["c2-evaluare-r"] = {
   tip: "evaluare", cap: "c2", profil: "real", titlu: "Summative assessment · Chapter II · Science profile", timp: 45,
   itemi: [
@@ -817,10 +815,9 @@ P["c2-evaluare-r"] = {
         { text: "The molar heat capacity of an ideal gas at constant pressure is larger than at constant volume.", c: true },
         { text: "In a cyclic process the work done by the gas equals the difference between the heat received and the magnitude of the heat given away.", c: true }
       ] },
-    { id: "e3", pct: 3, tip: "multiaf", text: "The statements are linked by \"because\". Decide whether each one is true (A) or false (F) and whether there is a cause–effect link between them.",
-      rand: cauza("In adiabatic compression the temperature of the gas rises,", "the work of the external forces increases the internal energy of the gas, and there is no heat exchange.", true, true, true) },
-    { id: "e4", pct: 3, tip: "multiaf", text: "The statements are linked by \"because\". Decide whether each one is true (A) or false (F) and whether there is a cause–effect link between them.",
-      rand: cauza("The efficiency of a real heat engine can be 100&nbsp;%,", "energy is conserved in all processes.", false, true, false) },
+    { id: "e3", pct: 3, tip: "pot", text: `Match each notion with the right description or example.`, st: [`Adiabatic compression`, `The isochoric process`, `The isothermal process`], dr: [`All the heat received turns into work`, `A bicycle pump gets hot when you pump quickly`, `All the heat received increases the internal energy`], c: [1, 2, 0] },
+    { id: "e4", pct: 3, tip: "prob", text: `In one cycle an engine receives 60&nbsp;kJ of heat and gives 42&nbsp;kJ to the surroundings. Find the work done and the efficiency.`, cer: [{ l: "<i>L</i>", u: `kJ`, v: 18, p: 1.5 }, { l: "<i>η</i>", u: `%`, v: 30, p: 1.5 }],
+      rez: { seDa: [`<i>Q</i><sub>1</sub> = 60&nbsp;kJ`, `|<i>Q</i><sub>2</sub>| = 42&nbsp;kJ`], si: [`<i>Q</i><sub>1</sub> = 6·10<sup>4</sup> J`, `|<i>Q</i><sub>2</sub>| = 4.2·10<sup>4</sup> J`], pasi: [`<i>L</i> = <i>Q</i><sub>1</sub> − |<i>Q</i><sub>2</sub>| = 60 − 42 = 18&nbsp;kJ`, `<i>η</i> = ${fr(`<i>L</i>`, `<i>Q</i><sub>1</sub>`)} = ${fr(`18`, `60`)} = 0.3 = 30%`], r: `18&nbsp;kJ; 30%` } },
     { id: "e5", pct: 3, tip: "prob", text: "An ideal gas goes through the cycle 1→2→3→1. On the part 1→2 its internal energy rises by 200&nbsp;J, and on the part 2→3 it falls by 60&nbsp;J. How does the internal energy change on the part 3→1?",
       cer: [{ l: `Δ${sb("U", "31")}`, u: "J", v: -140, p: 3 }],
       rez: { seDa: [`Δ${sb("U", "12")} = 200&nbsp;J`, `Δ${sb("U", "23")} = −60&nbsp;J`], si: ["the data are in SI units"], pasi: [`Per cycle Δ${q("Ui")} = 0: Δ${sb("U", "12")} + Δ${sb("U", "23")} + Δ${sb("U", "31")} = 0`, `Δ${sb("U", "31")} = −(200 − 60)&nbsp;J = −140&nbsp;J`], r: `Δ${sb("U", "31")} = −140&nbsp;J (the internal energy decreases)` } },
@@ -852,10 +849,9 @@ P["c2-evaluare-u"] = {
         { text: "In an isothermal process of an ideal gas all the heat received increases the internal energy.", c: false },
         { text: "The efficiency of every heat engine is less than 1.", c: true }
       ] },
-    { id: "e3", pct: 3, tip: "multiaf", text: "The statements are linked by \"because\". Decide whether each one is true (A) or false (F) and whether there is a cause–effect link between them.",
-      rand: cauza("The internal energy of an ideal gas does not change at constant temperature,", "the internal energy of an ideal gas depends only on its temperature.", true, true, true) },
-    { id: "e4", pct: 3, tip: "multiaf", text: "The statements are linked by \"because\". Decide whether each one is true (A) or false (F) and whether there is a cause–effect link between them.",
-      rand: cauza("Burning fuel in heat engines strengthens the greenhouse effect,", "heat engines give away heat to the cooler.", true, true, false) },
+    { id: "e3", pct: 3, tip: "pot", text: `Match each notion with the right description or example.`, st: [`The heater`, `The cooler`, `The working body`], dr: [`The gas that pushes the piston`, `The hot gases that give heat to the engine`, `The surrounding air that receives heat from the engine`], c: [1, 2, 0] },
+    { id: "e4", pct: 3, tip: "prob", text: `A gas receives 800&nbsp;J of heat and does 300&nbsp;J of work. Then, at constant volume, it gives off 120&nbsp;J of heat. Find the change of the internal energy in each process.`, cer: [{ l: "Δ<i>U</i><sub>1</sub>", u: `J`, v: 500, p: 1.5 }, { l: "Δ<i>U</i><sub>2</sub>", u: `J`, v: -120, p: 1.5 }],
+      rez: { seDa: [`<i>Q</i><sub>1</sub> = 800&nbsp;J`, `<i>L</i><sub>1</sub> = 300&nbsp;J`, `<i>Q</i><sub>2</sub> = −120&nbsp;J`], si: [`the quantities are in SI`], pasi: [`Δ<i>U</i><sub>1</sub> = <i>Q</i><sub>1</sub> − <i>L</i><sub>1</sub> = 800 − 300 = 500&nbsp;J`, `<i>L</i><sub>2</sub> = 0; Δ<i>U</i><sub>2</sub> = <i>Q</i><sub>2</sub> = −120&nbsp;J`], r: `500&nbsp;J; −120&nbsp;J` } },
     { id: "e5", pct: 3, tip: "prob", text: "What internal energy do 2&nbsp;mol of a monatomic ideal gas have at 300&nbsp;K?",
       cer: [{ l: q("Ui"), u: "J", v: 7479, p: 3 }],
       rez: { seDa: [`${q("niu")} = 2&nbsp;mol`, `${q("Tk")} = 300&nbsp;K`], si: ["the data are in SI units"], pasi: [`${q("Ui")} = ${fr("3", "2")}${q("niu")}${q("Rg")}${q("Tk")} = 1.5 × 2 × 8.31 × 300&nbsp;J = 7479&nbsp;J`], r: `${q("Ui")} ≈ 7.5&nbsp;kJ` } },

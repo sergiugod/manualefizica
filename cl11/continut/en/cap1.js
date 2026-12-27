@@ -633,8 +633,6 @@ P["c1-rezumat"] = {
 };
 
 /* ===================== Evaluarea sumativă: profilul real ===================== */
-const cauza = (a1, a2, c1, c2, rel) => [
-  { text: `Statement 1: ${a1}`, c: c1 }, { text: `Statement 2: ${a2}`, c: c2 }, { text: "There is a cause-and-effect relation between the statements (T = yes, F = no).", c: rel }];
 P["c1-evaluare-r"] = {
   tip: "evaluare", cap: "c1", profil: "real", titlu: "Summative assessment · Chapter I · Science profile", timp: 45,
   itemi: [
@@ -650,10 +648,9 @@ P["c1-evaluare-r"] = {
         { text: "Forces of attraction and forces of repulsion act between the molecules of a substance at the same time.", c: true },
         { text: "When an ideal gas expands isobarically, its temperature decreases.", c: false }
       ] },
-    { id: "e3", pct: 3, tip: "multiaf", text: "The statements are joined by “because”. Decide whether each is true (T) or false (F) and whether there is a cause-and-effect relation between them.",
-      rand: cauza("The pressure, volume and temperature of a given mass of ideal gas in equilibrium are linked by the equation of state,", "the parameters p, V and T are quantities independent of one another.", true, false, false) },
-    { id: "e4", pct: 3, tip: "multiaf", text: "The statements are joined by “because”. Decide whether each is true (T) or false (F) and whether there is a cause-and-effect relation between them.",
-      rand: cauza("When the absolute temperature of an ideal gas grows 4 times, the thermal speed of the molecules grows 2 times,", "the mean kinetic energy of the molecules is directly proportional to the absolute temperature.", true, true, true) },
+    { id: "e3", pct: 3, tip: "pot", text: `Match each notion with the right description or example.`, st: [`The isothermal process`, `The isobaric process`, `The isochoric process`], dr: [`The pressure rises in a closed cylinder left in the sun`, `The gas is compressed very slowly at the same temperature`, `The heated gas lifts a piston that moves freely`], c: [1, 2, 0] },
+    { id: "e4", pct: 3, tip: "prob", text: `The air in a closed vessel has a pressure of 150&nbsp;kPa at 27&nbsp;°C. The vessel is heated to 127&nbsp;°C. Find the final pressure and by how much the pressure has increased.`, cer: [{ l: "<i>p</i><sub>2</sub>", u: `kPa`, v: 200, p: 1.5 }, { l: "Δ<i>p</i>", u: `kPa`, v: 50, p: 1.5 }],
+      rez: { seDa: [`<i>p</i><sub>1</sub> = 150&nbsp;kPa`, `<i>t</i><sub>1</sub> = 27&nbsp;°C`, `<i>t</i><sub>2</sub> = 127&nbsp;°C`], si: [`<i>T</i><sub>1</sub> = 300&nbsp;K`, `<i>T</i><sub>2</sub> = 400&nbsp;K`], pasi: [`<i>p</i><sub>2</sub> = <i>p</i><sub>1</sub>${fr(`<i>T</i><sub>2</sub>`, `<i>T</i><sub>1</sub>`)} = 150 × ${fr(`400`, `300`)} = 200&nbsp;kPa`, `Δ<i>p</i> = 200 − 150 = 50&nbsp;kPa`], r: `200&nbsp;kPa; 50&nbsp;kPa` } },
     { id: "e5", pct: 3, tip: "prob", text: "An ideal gas is at a pressure of 10⁵&nbsp;Pa. The thermal speed of its molecules is 600&nbsp;m/s. What is the density of the gas?",
       cer: [{ l: q("rhoG"), u: "kg/m³", v: 0.833, p: 3 }],
       rez: { seDa: [`${q("pg")} = ${s("1", 5, "Pa")}`, `${q("vT")} = 600&nbsp;m/s`], si: ["the data are in SI"], pasi: [`${q("pg")} = ${fr("1", "3")}${q("rhoG")}${q("vT")}<sup>2</sup> ⇒ ${q("rhoG")} = ${fr(`3${q("pg")}`, `${q("vT")}<sup>2</sup>`)} = ${fr(`3${p10(5)}`, `3.6${p10(5)}`)}&nbsp;kg/m³ ≈ 0.833&nbsp;kg/m³`], r: `${q("rhoG")} ≈ 0.83&nbsp;kg/m³` } },
@@ -685,10 +682,9 @@ P["c1-evaluare-u"] = {
         { text: "The equation of state of an ideal gas links the macroscopic parameters of a given mass of gas.", c: true },
         { text: "When a mass of gas is heated isochorically, its pressure decreases.", c: false }
       ] },
-    { id: "e3", pct: 3, tip: "multiaf", text: "The statements are joined by “because”. Decide whether each is true (T) or false (F) and whether there is a cause-and-effect relation between them.",
-      rand: cauza("The molecules of an ideal gas can be regarded as point masses,", "the molecules of an ideal gas are in constant chaotic motion.", true, true, false) },
-    { id: "e4", pct: 3, tip: "multiaf", text: "The statements are joined by “because”. Decide whether each is true (T) or false (F) and whether there is a cause-and-effect relation between them.",
-      rand: cauza("When the temperature of a given mass of ideal gas rises at constant volume, its pressure grows,", "at higher temperatures the molecules hit the walls of the vessel more often and harder.", true, true, true) },
+    { id: "e3", pct: 3, tip: "pot", text: `Match each notion with the right description or example.`, st: [`Diffusion`, `Brownian motion`, `The pressure of a gas`], dr: [`The molecules hit the walls of the vessel`, `The smell of perfume spreads through the room`, `Pollen grains jiggle in water`], c: [1, 2, 0] },
+    { id: "e4", pct: 3, tip: "prob", text: `A cylinder contains 64&nbsp;g of oxygen (<i>M</i> = 0.032&nbsp;kg/mol). Find the amount of substance and the number of molecules. (<i>N</i><sub>A</sub> = 6.02·10<sup>23</sup> mol<sup>−1</sup>)`, cer: [{ l: "<i>ν</i>", u: `mol`, v: 2, p: 1.5 }, { l: "<i>N</i>", u: `·10<sup>24</sup>`, v: 1.204, p: 1.5 }],
+      rez: { seDa: [`<i>m</i> = 64&nbsp;g`, `<i>M</i> = 0.032&nbsp;kg/mol`], si: [`<i>m</i> = 0.064&nbsp;kg`], pasi: [`<i>ν</i> = ${fr(`<i>m</i>`, `<i>M</i>`)} = ${fr(`0.064`, `0.032`)} = 2&nbsp;mol`, `<i>N</i> = <i>νN</i><sub>A</sub> = 2 × 6.02·10<sup>23</sup> ≈ 1.2·10<sup>24</sup>`], r: `2&nbsp;mol; ≈ 1.2·10<sup>24</sup>` } },
     { id: "e5", pct: 3, tip: "prob", text: "At a pressure of 200&nbsp;kPa the concentration of the molecules of an ideal gas is 3·10²⁵&nbsp;m⁻³. Determine the mean kinetic energy of translational motion of one molecule.",
       cer: [{ l: q("etr"), u: U(-20, "J"), v: 1, p: 3 }],
       rez: { seDa: [`${q("pg")} = 200&nbsp;kPa`, `${q("nm")} = ${s("3", 25, "m⁻³")}`], si: [`${q("pg")} = ${s("2", 5, "Pa")}`], pasi: [`${q("etr")} = ${fr(`3${q("pg")}`, `2${q("nm")}`)} = ${fr(`6${p10(5)}`, `6${p10(25)}`)}&nbsp;J = ${s("1", -20, "J")}`], r: `${q("etr")} = ${s("1", -20, "J")}` } },

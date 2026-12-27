@@ -1180,8 +1180,6 @@ P["c6-rezumat"] = {
 };
 
 /* ===================== Evaluarea sumativă: profilul real ===================== */
-const cauza = (a1, a2, c1, c2, rel) => [
-  { text: `Statement 1: ${a1}`, c: c1 }, { text: `Statement 2: ${a2}`, c: c2 }, { text: "There is a cause–effect link between the statements (T = yes, F = no).", c: rel }];
 P["c6-evaluare-r"] = {
   tip: "evaluare", cap: "c6", profil: "real", titlu: "Summative assessment · Chapter VI · Science profile", timp: 45,
   itemi: [
@@ -1197,12 +1195,11 @@ P["c6-evaluare-r"] = {
         { text: "The conduction of doped semiconductors is called intrinsic.", c: false },
         { text: "Electrolytic dissociation happens only when current passes through the electrolyte.", c: false }
       ] },
-    { id: "e3", pct: 3, tip: "multiaf", text: "The statements are joined by \"because\". Decide whether each is true (T) or false (F) and whether there is a cause–effect link between them.",
-      rand: cauza("When a metal is heated its resistivity decreases,", "at higher temperatures thermal motion is more intense.", false, true, false) },
-    { id: "e4", pct: 3, tip: "multiaf", text: "The statements are joined by \"because\". Decide whether each is true (T) or false (F) and whether there is a cause–effect link between them.",
-      rand: cauza("The total charge of a semiconductor with donor atoms is negative,", "it is a tetravalent crystal into which pentavalent atoms have been introduced.", false, true, false) },
-    { id: "e5", pct: 3, tip: "multiaf", text: "The statements are joined by \"because\". Decide whether each is true (T) or false (F) and whether there is a cause–effect link between them.",
-      rand: cauza("The mass of metal deposited on the cathode is directly proportional to the charge carried through the bath,", "each cation has a certain mass and a certain charge.", true, true, true) },
+    { id: "e3", pct: 3, tip: "pot", text: `Match each notion with the right description or example.`, st: [`The semiconductor diode`, `The superconductor`, `The thermistor`], dr: [`Its resistance drops sharply when heated`, `Lets the current pass in one direction only`, `Loses its resistance at very low temperatures`], c: [1, 2, 0] },
+    { id: "e4", pct: 3, tip: "prob", text: `A current of 3.2&nbsp;A flows through a copper wire with a cross-section of 1&nbsp;mm². The concentration of the free electrons is 8·10<sup>28</sup> m⁻³. Find the average speed of their ordered motion and the distance covered in an hour.`, cer: [{ l: "<i>υ</i>", u: `mm/s`, v: 0.25, p: 1.5 }, { l: "<i>s</i>", u: `m`, v: 0.9, p: 1.5 }],
+      rez: { seDa: [`<i>S</i> = 1&nbsp;mm²`, `<i>I</i> = 3.2&nbsp;A`, `<i>n</i> = 8·10<sup>28</sup> m⁻³`, `<i>t</i> = 1&nbsp;h`], si: [`<i>S</i> = 10<sup>−6</sup> m²`, `<i>t</i> = 3600&nbsp;s`], pasi: [`<i>υ</i> = ${fr(`<i>I</i>`, `<i>enS</i>`)} = ${fr(`3.2`, `1.6·10<sup>−19</sup> × 8·10<sup>28</sup> × 10<sup>−6</sup>`)} = 2.5·10<sup>−4</sup> m/s = 0.25&nbsp;mm/s`, `<i>s</i> = <i>υt</i> = 2.5·10<sup>−4</sup> × 3600 = 0.9&nbsp;m`], r: `0.25&nbsp;mm/s; 0.9&nbsp;m` } },
+    { id: "e5", pct: 3, tip: "prob", text: `The electrons in a vacuum tube start from rest and are accelerated by a voltage of 200&nbsp;V. Find their kinetic energy and final speed. (<i>m</i> = 9.1·10<sup>−31</sup> kg)`, cer: [{ l: "<i>E</i><sub>c</sub>", u: `·10<sup>−17</sup> J`, v: 3.2, p: 1.5 }, { l: "<i>υ</i>", u: `·10<sup>6</sup> m/s`, v: 8.386, p: 1.5 }],
+      rez: { seDa: [`<i>U</i> = 200&nbsp;V`, `<i>e</i> = 1.6·10<sup>−19</sup> C`, `<i>m</i> = 9.1·10<sup>−31</sup> kg`], si: [`the quantities are in SI`], pasi: [`<i>E</i><sub>c</sub> = <i>eU</i> = 1.6·10<sup>−19</sup> × 200 = 3.2·10<sup>−17</sup> J`, `<i>υ</i> = √(2<i>E</i><sub>c</sub>/<i>m</i>) = √(6.4·10<sup>−17</sup> : 9.1·10<sup>−31</sup>) ≈ 8.4·10<sup>6</sup> m/s`], r: `3.2·10<sup>−17</sup> J; ≈ 8.4·10<sup>6</sup> m/s` } },
     { id: "e6", pct: 3, tip: "prob", text: "An aluminium conductor has a resistance of 4&nbsp;Ω at 0&nbsp;°C. Placed in an electric furnace, its resistance rose to 13.6&nbsp;Ω. What is the temperature in the furnace? For aluminium α = 0.0048&nbsp;K⁻¹.",
       cer: [{ l: q("tc"), u: "°C", v: 500, p: 3 }],
       rez: { seDa: [`${q("R0t")} = 4${O}`, `${q("Rr")} = 13.6${O}`, `${q("alT")} = 0.0048&nbsp;K⁻¹`], si: ["the data are in SI"], pasi: [`${q("Rr")} = ${q("R0t")}(1 + ${q("alT")}${q("tc")}) ⇒ ${q("tc")} = ${fr(`${q("Rr")} − ${q("R0t")}`, `${q("alT")}${q("R0t")}`)}`, `${q("tc")} = ${fr("13.6 − 4", "0.0048 × 4")}&nbsp;°C = ${fr("9.6", "0.0192")}&nbsp;°C = 500&nbsp;°C`], r: `${q("tc")} = 500&nbsp;°C` } },
@@ -1233,10 +1230,9 @@ P["c6-evaluare-u"] = {
         { text: "A vacuum diode lets current through in both directions.", c: false },
         { text: "Lightning is a spark discharge.", c: true }
       ] },
-    { id: "e4", pct: 3, tip: "multiaf", text: "The statements are joined by \"because\". Decide whether each is true (T) or false (F) and whether there is a cause–effect link between them.",
-      rand: cauza("The resistance of a metal wire increases when heated,", "the resistivity of metals increases with temperature.", true, true, true) },
-    { id: "e5", pct: 3, tip: "multiaf", text: "The statements are joined by \"because\". Decide whether each is true (T) or false (F) and whether there is a cause–effect link between them.",
-      rand: cauza("The neon tube of an advertising sign gives off light,", "electrolytic dissociation takes place in the gas in the tube.", true, false, false) },
+    { id: "e4", pct: 3, tip: "pot", text: `Match each notion with the right description or example.`, st: [`The semiconductor diode`, `Lightning`, `Electroplating`], dr: [`A thin layer of metal is deposited by electrolysis`, `Lets the current pass in one direction only`, `Is an electric discharge in a gas`], c: [1, 2, 0] },
+    { id: "e5", pct: 3, tip: "prob", text: `A thermistor has a resistance of 2&nbsp;kΩ at 20&nbsp;°C and 500&nbsp;Ω at 60&nbsp;°C. It is connected to 5&nbsp;V. Find the current through the thermistor at the two temperatures.`, cer: [{ l: "<i>I</i><sub>1</sub>", u: `mA`, v: 2.5, p: 1.5 }, { l: "<i>I</i><sub>2</sub>", u: `mA`, v: 10, p: 1.5 }],
+      rez: { seDa: [`<i>R</i><sub>1</sub> = 2&nbsp;kΩ`, `<i>R</i><sub>2</sub> = 500&nbsp;Ω`, `<i>U</i> = 5&nbsp;V`], si: [`<i>R</i><sub>1</sub> = 2000&nbsp;Ω`], pasi: [`<i>I</i><sub>1</sub> = ${fr(`<i>U</i>`, `<i>R</i><sub>1</sub>`)} = ${fr(`5`, `2000`)} = 0.0025&nbsp;A = 2.5&nbsp;mA`, `<i>I</i><sub>2</sub> = ${fr(`<i>U</i>`, `<i>R</i><sub>2</sub>`)} = ${fr(`5`, `500`)} = 0.01&nbsp;A = 10&nbsp;mA`], r: `2.5&nbsp;mA; 10&nbsp;mA` } },
     { id: "e6", pct: 3, tip: "prob", text: "A metal wire has a resistance of 20&nbsp;Ω at 0&nbsp;°C, and α = 0.004&nbsp;K⁻¹. Determine: a) its resistance at 150&nbsp;°C; b) the current through it at this temperature at a voltage of 8&nbsp;V.",
       cer: [{ l: q("Rr"), u: "Ω", v: 32, p: 1.5 }, { l: q("I"), u: "A", v: 0.25, p: 1.5 }],
       rez: { seDa: [`${q("R0t")} = 20${O}`, `${q("alT")} = 0.004&nbsp;K⁻¹`, `${q("tc")} = 150&nbsp;°C`, `${q("U")} = 8&nbsp;V`], si: ["the data are in SI"], pasi: [`a) ${q("Rr")} = ${q("R0t")}(1 + ${q("alT")}${q("tc")}) = 20 × 1.6${O} = 32${O}`, `b) ${q("I")} = ${fr(q("U"), q("Rr"))} = ${fr("8", "32")}&nbsp;A = 0.25&nbsp;A`], r: `${q("Rr")} = 32${O}; ${q("I")} = 0.25&nbsp;A` } },

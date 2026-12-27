@@ -735,8 +735,6 @@ P["c5-rezumat"] = {
 };
 
 /* ===================== Evaluarea sumativă: profilul real ===================== */
-const cauza = (a1, a2, c1, c2, rel) => [
-  { text: `Statement 1: ${a1}`, c: c1 }, { text: `Statement 2: ${a2}`, c: c2 }, { text: "There is a cause–effect relation between the statements (T = yes, F = no).", c: rel }];
 P["c5-evaluare-r"] = {
   tip: "evaluare", cap: "c5", profil: "real", titlu: "Summative assessment · Chapter V · Science profile", timp: 45,
   itemi: [
@@ -754,10 +752,9 @@ P["c5-evaluare-r"] = {
         { text: "In a series connection the equivalent resistance is smaller than the smallest of the resistances.", c: false },
         { text: "The power delivered by the source to the external circuit is maximum when the external resistance equals the internal one.", c: true }
       ] },
-    { id: "e4", pct: 3, tip: "multiaf", text: "The statements are linked by “because”. Decide whether each is true (T) or false (F) and whether there is a cause–effect relation between them.",
-      rand: cauza("The ammeter is connected in series with the load,", "the same current flows through elements connected in series.", true, true, true) },
-    { id: "e5", pct: 3, tip: "multiaf", text: "The statements are linked by “because”. Decide whether each is true (T) or false (F) and whether there is a cause–effect relation between them.",
-      rand: cauza("The resistance of a metal conductor increases when the voltage between its ends increases,", "the resistance equals the ratio of the voltage to the current.", false, true, false) },
+    { id: "e4", pct: 3, tip: "pot", text: `Match each notion with the right description or example.`, st: [`The short circuit`, `The fuse`, `The rheostat`], dr: [`Gradually changes the current in the circuit`, `The external resistance is almost zero and the current is very large`, `Breaks the circuit when the current is too large`], c: [1, 2, 0] },
+    { id: "e5", pct: 3, tip: "prob", text: `A copper wire (<i>ρ</i> = 1.7·10<sup>−8</sup> Ω·m) is 20&nbsp;m long and has a cross-section of 1&nbsp;mm². Find the resistance of the wire and the power lost in it at a current of 10&nbsp;A.`, cer: [{ l: "<i>R</i>", u: `Ω`, v: 0.34, p: 1.5 }, { l: "<i>P</i>", u: `W`, v: 34, p: 1.5 }],
+      rez: { seDa: [`<i>ρ</i> = 1.7·10<sup>−8</sup> Ω·m`, `<i>l</i> = 20&nbsp;m`, `<i>S</i> = 1&nbsp;mm²`, `<i>I</i> = 10&nbsp;A`], si: [`<i>S</i> = 10<sup>−6</sup> m²`], pasi: [`<i>R</i> = ${fr(`<i>ρl</i>`, `<i>S</i>`)} = ${fr(`1.7·10<sup>−8</sup> × 20`, `10<sup>−6</sup>`)} = 0.34&nbsp;Ω`, `<i>P</i> = <i>I</i><sup>2</sup><i>R</i> = 100 × 0.34 = 34&nbsp;W`], r: `0.34&nbsp;Ω; 34&nbsp;W` } },
     { id: "e6", pct: 3, tip: "prob", text: "A current of 0.8&nbsp;A flows through a conductor with a resistance of 15&nbsp;Ω. Find: a) the voltage between the ends of the conductor; b) the charge that passes through its cross-section in 50&nbsp;s.",
       cer: [{ l: q("U"), u: "V", v: 12, p: 1.5 }, { l: q("q"), u: "C", v: 40, p: 1.5 }],
       rez: { seDa: [`${q("Rr")} = 15${O}`, `${q("I")} = 0.8&nbsp;A`, `${q("t")} = 50&nbsp;s`], si: ["the data are in SI units"], pasi: [`a) ${q("U")} = ${q("I")}${q("Rr")} = 0.8 × 15 = 12&nbsp;V`, `b) ${q("q")} = ${q("I")}${q("t")} = 0.8 × 50 = 40&nbsp;C`], r: `${q("U")} = 12&nbsp;V; ${q("q")} = 40&nbsp;C` } },
@@ -788,10 +785,9 @@ P["c5-evaluare-u"] = {
         { text: "The resistance of a wire does not depend on its length.", c: false },
         { text: "The ammeter is connected in parallel with the load.", c: false }
       ] },
-    { id: "e4", pct: 3, tip: "multiaf", text: "The statements are linked by “because”. Decide whether each is true (T) or false (F) and whether there is a cause–effect relation between them.",
-      rand: cauza("A thicker wire of the same material and length has a smaller resistance,", "the resistance of a conductor is inversely proportional to its cross-sectional area.", true, true, true) },
-    { id: "e5", pct: 3, tip: "multiaf", text: "The statements are linked by “because”. Decide whether each is true (T) or false (F) and whether there is a cause–effect relation between them.",
-      rand: cauza("In a parallel connection a larger current flows through the resistor with the larger resistance,", "the voltage across resistors connected in parallel is the same.", false, true, false) },
+    { id: "e4", pct: 3, tip: "pot", text: `Match each notion with the right description or example.`, st: [`The ammeter`, `The voltmeter`, `The fuse`], dr: [`Breaks the circuit when the current is too large`, `Is connected in series with the load`, `Is connected in parallel with the load`], c: [1, 2, 0] },
+    { id: "e5", pct: 3, tip: "prob", text: `An electric heater of 1100&nbsp;W works at a voltage of 220&nbsp;V. Find the current through it and its resistance.`, cer: [{ l: "<i>I</i>", u: `A`, v: 5, p: 1.5 }, { l: "<i>R</i>", u: `Ω`, v: 44, p: 1.5 }],
+      rez: { seDa: [`<i>P</i> = 1100&nbsp;W`, `<i>U</i> = 220&nbsp;V`], si: [`the quantities are in SI`], pasi: [`<i>I</i> = ${fr(`<i>P</i>`, `<i>U</i>`)} = ${fr(`1100`, `220`)} = 5&nbsp;A`, `<i>R</i> = ${fr(`<i>U</i>`, `<i>I</i>`)} = ${fr(`220`, `5`)} = 44&nbsp;Ω`], r: `5&nbsp;A; 44&nbsp;Ω` } },
     { id: "e6", pct: 3, tip: "prob", text: "A charge of 36&nbsp;C passes through the cross-section of a conductor in 2&nbsp;min. Find: a) the current; b) how long it takes for a charge of 90&nbsp;C to pass through the cross-section.",
       cer: [{ l: q("I"), u: "A", v: 0.3, p: 1.5 }, { l: q("t"), u: "s", v: 300, p: 1.5 }],
       rez: { seDa: [`${q("q")} = 36&nbsp;C`, `${q("t")} = 2&nbsp;min`, `${q("q")}′ = 90&nbsp;C`], si: [`${q("t")} = 120&nbsp;s`], pasi: [`a) ${q("I")} = ${fr(q("q"), q("t"))} = ${fr("36", "120")}&nbsp;A = 0.3&nbsp;A`, `b) ${q("t")}′ = ${fr(`${q("q")}′`, q("I"))} = ${fr("90", "0.3")}&nbsp;s = 300&nbsp;s`], r: `${q("I")} = 0.3&nbsp;A; ${q("t")}′ = 300&nbsp;s = 5&nbsp;min` } },

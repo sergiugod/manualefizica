@@ -646,8 +646,6 @@ P["c1-rezumat"] = {
 };
 
 /* ===================== Evaluarea sumativă: profilul real ===================== */
-const cauza = (a1, a2, c1, c2, rel) => [
-  { text: `Afirmația 1: ${a1}`, c: c1 }, { text: `Afirmația 2: ${a2}`, c: c2 }, { text: "Între afirmații există relația cauză–efect (A = da, F = nu).", c: rel }];
 P["c1-evaluare-r"] = {
   tip: "evaluare", cap: "c1", profil: "real", titlu: "Evaluare sumativă · Capitolul I · Profil real", timp: 45,
   itemi: [
@@ -663,10 +661,9 @@ P["c1-evaluare-r"] = {
         { text: "Între moleculele unei substanțe acționează simultan forțe de atracție și forțe de respingere.", c: true },
         { text: "La destinderea izobară a unui gaz ideal temperatura lui scade.", c: false }
       ] },
-    { id: "e3", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("Presiunea, volumul și temperatura unei mase date de gaz ideal aflate în echilibru sunt legate prin ecuația de stare,", "parametrii p, V și T sunt mărimi independente unele de altele.", true, false, false) },
-    { id: "e4", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("Când temperatura absolută a unui gaz ideal crește de 4 ori, viteza termică a moleculelor crește de 2 ori,", "energia cinetică medie a moleculelor este direct proporțională cu temperatura absolută.", true, true, true) },
+    { id: "e3", pct: 3, tip: "pot", text: `Potrivește fiecare noțiune cu descrierea sau exemplul potrivit.`, st: [`Procesul izoterm`, `Procesul izobar`, `Procesul izocor`], dr: [`Presiunea crește într-o butelie închisă lăsată la soare`, `Gazul este comprimat foarte lent, la aceeași temperatură`, `Gazul încălzit ridică un piston care se mișcă liber`], c: [1, 2, 0] },
+    { id: "e4", pct: 3, tip: "prob", text: `Aerul dintr-un vas închis are presiunea de 150&nbsp;kPa la 27&nbsp;°C. Vasul este încălzit până la 127&nbsp;°C. Determină presiunea finală și cu cât a crescut presiunea.`, cer: [{ l: "<i>p</i><sub>2</sub>", u: `kPa`, v: 200, p: 1.5 }, { l: "Δ<i>p</i>", u: `kPa`, v: 50, p: 1.5 }],
+      rez: { seDa: [`<i>p</i><sub>1</sub> = 150&nbsp;kPa`, `<i>t</i><sub>1</sub> = 27&nbsp;°C`, `<i>t</i><sub>2</sub> = 127&nbsp;°C`], si: [`<i>T</i><sub>1</sub> = 300&nbsp;K`, `<i>T</i><sub>2</sub> = 400&nbsp;K`], pasi: [`<i>p</i><sub>2</sub> = <i>p</i><sub>1</sub>${fr(`<i>T</i><sub>2</sub>`, `<i>T</i><sub>1</sub>`)} = 150 × ${fr(`400`, `300`)} = 200&nbsp;kPa`, `Δ<i>p</i> = 200 − 150 = 50&nbsp;kPa`], r: `200&nbsp;kPa; 50&nbsp;kPa` } },
     { id: "e5", pct: 3, tip: "prob", text: "Un gaz ideal se află la presiunea de 10⁵&nbsp;Pa. Viteza termică a moleculelor lui este de 600&nbsp;m/s. Care este densitatea gazului?",
       cer: [{ l: q("rhoG"), u: "kg/m³", v: 0.833, p: 3 }],
       rez: { seDa: [`${q("pg")} = ${s("1", 5, "Pa")}`, `${q("vT")} = 600&nbsp;m/s`], si: ["datele sunt în SI"], pasi: [`${q("pg")} = ${fr("1", "3")}${q("rhoG")}${q("vT")}<sup>2</sup> ⇒ ${q("rhoG")} = ${fr(`3${q("pg")}`, `${q("vT")}<sup>2</sup>`)} = ${fr(`3${p10(5)}`, `3,6${p10(5)}`)}&nbsp;kg/m³ ≈ 0,833&nbsp;kg/m³`], r: `${q("rhoG")} ≈ 0,83&nbsp;kg/m³` } },
@@ -698,10 +695,9 @@ P["c1-evaluare-u"] = {
         { text: "Ecuația de stare a gazului ideal leagă parametrii macroscopici ai unei mase date de gaz.", c: true },
         { text: "La încălzirea izocoră a unei mase de gaz presiunea lui scade.", c: false }
       ] },
-    { id: "e3", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("Moleculele gazului ideal pot fi considerate puncte materiale,", "moleculele gazului ideal se află într-o permanentă mișcare haotică.", true, true, false) },
-    { id: "e4", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("La creșterea temperaturii unei mase date de gaz ideal la volum constant, presiunea lui crește,", "la temperaturi mai înalte moleculele lovesc pereții vasului mai des și mai puternic.", true, true, true) },
+    { id: "e3", pct: 3, tip: "pot", text: `Potrivește fiecare noțiune cu descrierea sau exemplul potrivit.`, st: [`Difuziunea`, `Mișcarea browniană`, `Presiunea gazului`], dr: [`Moleculele lovesc pereții vasului`, `Mirosul de parfum se răspândește în cameră`, `Grăuncioarele de polen tremură în apă`], c: [1, 2, 0] },
+    { id: "e4", pct: 3, tip: "prob", text: `O butelie conține 64&nbsp;g de oxigen (<i>M</i> = 0,032&nbsp;kg/mol). Determină cantitatea de substanță și numărul de molecule. (<i>N</i><sub>A</sub> = 6,02·10<sup>23</sup> mol<sup>−1</sup>)`, cer: [{ l: "<i>ν</i>", u: `mol`, v: 2, p: 1.5 }, { l: "<i>N</i>", u: `·10<sup>24</sup>`, v: 1.204, p: 1.5 }],
+      rez: { seDa: [`<i>m</i> = 64&nbsp;g`, `<i>M</i> = 0,032&nbsp;kg/mol`], si: [`<i>m</i> = 0,064&nbsp;kg`], pasi: [`<i>ν</i> = ${fr(`<i>m</i>`, `<i>M</i>`)} = ${fr(`0,064`, `0,032`)} = 2&nbsp;mol`, `<i>N</i> = <i>νN</i><sub>A</sub> = 2 × 6,02·10<sup>23</sup> ≈ 1,2·10<sup>24</sup>`], r: `2&nbsp;mol; ≈ 1,2·10<sup>24</sup>` } },
     { id: "e5", pct: 3, tip: "prob", text: "La presiunea de 200&nbsp;kPa concentrația moleculelor unui gaz ideal este de 3·10²⁵&nbsp;m⁻³. Determină energia cinetică medie a mișcării de translație a unei molecule.",
       cer: [{ l: q("etr"), u: U(-20, "J"), v: 1, p: 3 }],
       rez: { seDa: [`${q("pg")} = 200&nbsp;kPa`, `${q("nm")} = ${s("3", 25, "m⁻³")}`], si: [`${q("pg")} = ${s("2", 5, "Pa")}`], pasi: [`${q("etr")} = ${fr(`3${q("pg")}`, `2${q("nm")}`)} = ${fr(`6${p10(5)}`, `6${p10(25)}`)}&nbsp;J = ${s("1", -20, "J")}`], r: `${q("etr")} = ${s("1", -20, "J")}` } },

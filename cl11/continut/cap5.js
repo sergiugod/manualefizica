@@ -744,8 +744,6 @@ P["c5-rezumat"] = {
 };
 
 /* ===================== Evaluarea sumativă: profilul real ===================== */
-const cauza = (a1, a2, c1, c2, rel) => [
-  { text: `Afirmația 1: ${a1}`, c: c1 }, { text: `Afirmația 2: ${a2}`, c: c2 }, { text: "Între afirmații există relația cauză–efect (A = da, F = nu).", c: rel }];
 P["c5-evaluare-r"] = {
   tip: "evaluare", cap: "c5", profil: "real", titlu: "Evaluare sumativă · Capitolul V · Profil real", timp: 45,
   itemi: [
@@ -763,10 +761,9 @@ P["c5-evaluare-r"] = {
         { text: "La gruparea în serie rezistența echivalentă este mai mică decât cea mai mică dintre rezistențe.", c: false },
         { text: "Puterea dezvoltată de sursă în circuitul exterior este maximă când rezistența exterioară este egală cu cea interioară.", c: true }
       ] },
-    { id: "e4", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("Ampermetrul se leagă în serie cu consumatorul,", "prin elementele legate în serie trece același curent.", true, true, true) },
-    { id: "e5", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("Rezistența unui conductor metalic crește când crește tensiunea dintre capetele lui,", "rezistența este egală cu raportul dintre tensiune și intensitatea curentului.", false, true, false) },
+    { id: "e4", pct: 3, tip: "pot", text: `Potrivește fiecare noțiune cu descrierea sau exemplul potrivit.`, st: [`Scurtcircuitul`, `Siguranța fuzibilă`, `Reostatul`], dr: [`Schimbă treptat curentul din circuit`, `Rezistența exterioară este aproape zero, iar curentul foarte mare`, `Întrerupe circuitul când curentul este prea mare`], c: [1, 2, 0] },
+    { id: "e5", pct: 3, tip: "prob", text: `Un fir de cupru (<i>ρ</i> = 1,7·10<sup>−8</sup> Ω·m) are lungimea de 20&nbsp;m și aria secțiunii de 1&nbsp;mm². Determină rezistența firului și puterea care se pierde în el la un curent de 10&nbsp;A.`, cer: [{ l: "<i>R</i>", u: `Ω`, v: 0.34, p: 1.5 }, { l: "<i>P</i>", u: `W`, v: 34, p: 1.5 }],
+      rez: { seDa: [`<i>ρ</i> = 1,7·10<sup>−8</sup> Ω·m`, `<i>l</i> = 20&nbsp;m`, `<i>S</i> = 1&nbsp;mm²`, `<i>I</i> = 10&nbsp;A`], si: [`<i>S</i> = 10<sup>−6</sup> m²`], pasi: [`<i>R</i> = ${fr(`<i>ρl</i>`, `<i>S</i>`)} = ${fr(`1,7·10<sup>−8</sup> × 20`, `10<sup>−6</sup>`)} = 0,34&nbsp;Ω`, `<i>P</i> = <i>I</i><sup>2</sup><i>R</i> = 100 × 0,34 = 34&nbsp;W`], r: `0,34&nbsp;Ω; 34&nbsp;W` } },
     { id: "e6", pct: 3, tip: "prob", text: "Printr-un conductor cu rezistența de 15&nbsp;Ω trece un curent de 0,8&nbsp;A. Determină: a) tensiunea dintre capetele conductorului; b) sarcina care trece prin secțiunea lui în 50&nbsp;s.",
       cer: [{ l: q("U"), u: "V", v: 12, p: 1.5 }, { l: q("q"), u: "C", v: 40, p: 1.5 }],
       rez: { seDa: [`${q("Rr")} = 15${O}`, `${q("I")} = 0,8&nbsp;A`, `${q("t")} = 50&nbsp;s`], si: ["datele sunt în SI"], pasi: [`a) ${q("U")} = ${q("I")}${q("Rr")} = 0,8 × 15 = 12&nbsp;V`, `b) ${q("q")} = ${q("I")}${q("t")} = 0,8 × 50 = 40&nbsp;C`], r: `${q("U")} = 12&nbsp;V; ${q("q")} = 40&nbsp;C` } },
@@ -797,10 +794,9 @@ P["c5-evaluare-u"] = {
         { text: "Rezistența unui fir nu depinde de lungimea lui.", c: false },
         { text: "Ampermetrul se leagă în paralel cu consumatorul.", c: false }
       ] },
-    { id: "e4", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("Un fir mai gros, din același material și de aceeași lungime, are rezistența mai mică,", "rezistența conductorului este invers proporțională cu aria secțiunii lui.", true, true, true) },
-    { id: "e5", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("La gruparea în paralel prin rezistorul cu rezistența mai mare trece un curent mai mare,", "tensiunea pe rezistoarele legate în paralel este aceeași.", false, true, false) },
+    { id: "e4", pct: 3, tip: "pot", text: `Potrivește fiecare noțiune cu descrierea sau exemplul potrivit.`, st: [`Ampermetrul`, `Voltmetrul`, `Siguranța fuzibilă`], dr: [`Întrerupe circuitul când curentul este prea mare`, `Se leagă în serie cu consumatorul`, `Se leagă în paralel cu consumatorul`], c: [1, 2, 0] },
+    { id: "e5", pct: 3, tip: "prob", text: `Un încălzitor electric de 1100&nbsp;W lucrează la tensiunea de 220&nbsp;V. Determină curentul prin el și rezistența lui.`, cer: [{ l: "<i>I</i>", u: `A`, v: 5, p: 1.5 }, { l: "<i>R</i>", u: `Ω`, v: 44, p: 1.5 }],
+      rez: { seDa: [`<i>P</i> = 1100&nbsp;W`, `<i>U</i> = 220&nbsp;V`], si: [`mărimile sunt în SI`], pasi: [`<i>I</i> = ${fr(`<i>P</i>`, `<i>U</i>`)} = ${fr(`1100`, `220`)} = 5&nbsp;A`, `<i>R</i> = ${fr(`<i>U</i>`, `<i>I</i>`)} = ${fr(`220`, `5`)} = 44&nbsp;Ω`], r: `5&nbsp;A; 44&nbsp;Ω` } },
     { id: "e6", pct: 3, tip: "prob", text: "Prin secțiunea unui conductor trec 36&nbsp;C de sarcină în 2&nbsp;min. Determină: a) intensitatea curentului; b) în cât timp trece prin secțiune sarcina de 90&nbsp;C.",
       cer: [{ l: q("I"), u: "A", v: 0.3, p: 1.5 }, { l: q("t"), u: "s", v: 300, p: 1.5 }],
       rez: { seDa: [`${q("q")} = 36&nbsp;C`, `${q("t")} = 2&nbsp;min`, `${q("q")}′ = 90&nbsp;C`], si: [`${q("t")} = 120&nbsp;s`], pasi: [`a) ${q("I")} = ${fr(q("q"), q("t"))} = ${fr("36", "120")}&nbsp;A = 0,3&nbsp;A`, `b) ${q("t")}′ = ${fr(`${q("q")}′`, q("I"))} = ${fr("90", "0,3")}&nbsp;s = 300&nbsp;s`], r: `${q("I")} = 0,3&nbsp;A; ${q("t")}′ = 300&nbsp;s = 5&nbsp;min` } },

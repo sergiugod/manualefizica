@@ -1118,8 +1118,6 @@ P["c4-rezumat"] = {
 };
 
 /* ===================== Evaluarea sumativă: profilul real ===================== */
-const cauza = (a1, a2, c1, c2, rel) => [
-  { text: `Afirmația 1: ${a1}`, c: c1 }, { text: `Afirmația 2: ${a2}`, c: c2 }, { text: "Între afirmații există relația cauză–efect (A = da, F = nu).", c: rel }];
 P["c4-evaluare-r"] = {
   tip: "evaluare", cap: "c4", profil: "real", titlu: "Evaluare sumativă · Capitolul IV · Profil real", timp: 45,
   itemi: [
@@ -1137,10 +1135,9 @@ P["c4-evaluare-r"] = {
         { text: "Liniile câmpului electrostatic pot fi curbe închise.", c: false },
         { text: "La gruparea în serie a condensatoarelor toate condensatoarele au aceeași sarcină.", c: true }
       ] },
-    { id: "e4", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("Câmpul electrostatic este potențial,", "lucrul forțelor lui nu depinde de forma traiectoriei.", true, true, true) },
-    { id: "e5", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("Forța de interacțiune a două sarcini scade în apă de 81 de ori,", "apa este un bun conductor de electricitate.", true, false, false) },
+    { id: "e4", pct: 3, tip: "pot", text: `Potrivește fiecare noțiune cu descrierea sau exemplul potrivit.`, st: [`Ecranarea electrostatică`, `Electrizarea prin frecare`, `Condensatorul`], dr: [`Dă repede blițului energia adunată`, `Caroseria mașinii îi apără pe pasageri de fulger`, `Părul se ridică după pieptăn`], c: [1, 2, 0] },
+    { id: "e5", pct: 3, tip: "prob", text: `Condensatorul unui bliț are capacitatea de 100&nbsp;μF și este încărcat la 300&nbsp;V. Determină sarcina și energia lui.`, cer: [{ l: "<i>q</i>", u: `mC`, v: 30, p: 1.5 }, { l: "<i>W</i>", u: `J`, v: 4.5, p: 1.5 }],
+      rez: { seDa: [`<i>C</i> = 100&nbsp;μF`, `<i>U</i> = 300&nbsp;V`], si: [`<i>C</i> = 10<sup>−4</sup> F`], pasi: [`<i>q</i> = <i>CU</i> = 10<sup>−4</sup> × 300 = 0,03&nbsp;C = 30&nbsp;mC`, `<i>W</i> = ${fr(`<i>CU</i><sup>2</sup>`, `2`)} = ${fr(`10<sup>−4</sup> × 9·10<sup>4</sup>`, `2`)} = 4,5&nbsp;J`], r: `30&nbsp;mC; 4,5&nbsp;J` } },
     { id: "e6", pct: 3, tip: "prob", text: "Două sarcini punctiforme, de +2&nbsp;nC și −4&nbsp;nC, se află în aer la 24&nbsp;cm una de alta. Determină intensitatea câmpului în mijlocul segmentului care le unește și forța care ar acționa acolo asupra unei sarcini de 4&nbsp;μC.",
       cer: [{ l: q("E"), u: "V/m", v: 3750, p: 1.5 }, { l: q("F"), u: U(-3, "N"), v: 15, p: 1.5 }],
       rez: { seDa: [`${q("q1")} = +2&nbsp;nC; ${q("q2")} = −4&nbsp;nC`, "d = 24&nbsp;cm", `${q("q")} = 4&nbsp;μC`], si: [`${q("r")} = 0,12&nbsp;m; ${q("q")} = ${s("4", -6, "C")}`], pasi: [`${sb("E", "1")} = 9${p10(9)} × ${fr(`2${p10(-9)}`, "0,12<sup>2</sup>")}&nbsp;V/m = 1250&nbsp;V/m; ${sb("E", "2")} = 9${p10(9)} × ${fr(`4${p10(-9)}`, "0,12<sup>2</sup>")}&nbsp;V/m = 2500&nbsp;V/m`, `Ambii vectori sunt orientați spre sarcina negativă: ${q("E")} = 1250 + 2500 = 3750&nbsp;V/m`, `${q("F")} = ${q("q")}${q("E")} = 4${p10(-6)} × 3750&nbsp;N = ${s("1,5", -2, "N")}`], r: `${q("E")} = 3750&nbsp;V/m; ${q("F")} = 15&nbsp;mN` } },
@@ -1171,10 +1168,9 @@ P["c4-evaluare-u"] = {
         { text: "Capacitatea unui condensator crește când tensiunea dintre armături crește.", c: false },
         { text: "Vectorul intensității câmpului creat de o sarcină pozitivă este orientat spre sarcină.", c: false }
       ] },
-    { id: "e4", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("Forța de interacțiune a două sarcini punctiforme scade de 4 ori când distanța dintre ele se dublează,", "forța este invers proporțională cu pătratul distanței.", true, true, true) },
-    { id: "e5", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("Energia unui condensator încărcat crește de 4 ori când tensiunea se dublează,", "capacitatea condensatorului se dublează odată cu tensiunea.", true, false, false) },
+    { id: "e4", pct: 3, tip: "pot", text: `Potrivește fiecare noțiune cu descrierea sau exemplul potrivit.`, st: [`Paratrăsnetul`, `Electrizarea prin frecare`, `Condensatorul`], dr: [`Dă repede blițului energia adunată`, `Duce sarcina fulgerului în pământ`, `Părul se ridică după pieptăn`], c: [1, 2, 0] },
+    { id: "e5", pct: 3, tip: "prob", text: `Asupra unei sarcini de 3&nbsp;μC câmpul electric acționează cu forța de 6&nbsp;mN. Determină intensitatea câmpului și forța care ar acționa în același punct asupra unei sarcini de 5&nbsp;μC.`, cer: [{ l: "<i>E</i>", u: `V/m`, v: 2000, p: 1.5 }, { l: "<i>F</i><sub>2</sub>", u: `mN`, v: 10, p: 1.5 }],
+      rez: { seDa: [`<i>q</i><sub>1</sub> = 3&nbsp;μC`, `<i>F</i><sub>1</sub> = 6&nbsp;mN`, `<i>q</i><sub>2</sub> = 5&nbsp;μC`], si: [`<i>q</i><sub>1</sub> = 3·10<sup>−6</sup> C`, `<i>F</i><sub>1</sub> = 6·10<sup>−3</sup> N`, `<i>q</i><sub>2</sub> = 5·10<sup>−6</sup> C`], pasi: [`<i>E</i> = ${fr(`<i>F</i><sub>1</sub>`, `<i>q</i><sub>1</sub>`)} = ${fr(`6·10<sup>−3</sup>`, `3·10<sup>−6</sup>`)} = 2000&nbsp;V/m`, `<i>F</i><sub>2</sub> = <i>q</i><sub>2</sub><i>E</i> = 5·10<sup>−6</sup> × 2000 = 0,01&nbsp;N = 10&nbsp;mN`], r: `2000&nbsp;V/m; 10&nbsp;mN` } },
     { id: "e6", pct: 3, tip: "prob", text: "Două sarcini punctiforme de 6&nbsp;μC și 5&nbsp;μC se resping în aer cu forța de 12&nbsp;N. Determină distanța dintre ele și intensitatea câmpului creat de prima sarcină în locul în care se află a doua.",
       cer: [{ l: q("r"), u: "m", v: 0.15, p: 1.5 }, { l: q("E"), u: U(6, "N/C"), v: 2.4, p: 1.5 }],
       rez: { seDa: [`${q("q1")} = 6&nbsp;μC; ${q("q2")} = 5&nbsp;μC`, `${q("F")} = 12&nbsp;N`], si: [`${q("q1")} = ${s("6", -6, "C")}; ${q("q2")} = ${s("5", -6, "C")}`], pasi: [`${q("r")} = ${rad(fr(`${q("kc")}${q("q1")}${q("q2")}`, q("F")))} = ${rad(fr(`9${p10(9)} × 6${p10(-6)} × 5${p10(-6)}`, "12"))}&nbsp;m = ${rad("0,0225")}&nbsp;m = 0,15&nbsp;m`, `${q("E")} = ${fr(q("F"), q("q2"))} = ${fr("12&nbsp;N", `5${p10(-6)}&nbsp;C`)} = ${s("2,4", 6, "N/C")}`], r: `${q("r")} = 15&nbsp;cm; ${q("E")} = ${s("2,4", 6, "N/C")}` } },

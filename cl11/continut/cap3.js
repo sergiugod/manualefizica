@@ -577,8 +577,6 @@ P["c3-rezumat"] = {
 };
 
 /* ===================== Evaluarea sumativă: profilul real ===================== */
-const cauza = (a1, a2, c1, c2, rel) => [
-  { text: `Afirmația 1: ${a1}`, c: c1 }, { text: `Afirmația 2: ${a2}`, c: c2 }, { text: "Între afirmații există relația cauză–efect (A = da, F = nu).", c: rel }];
 P["c3-evaluare-r"] = {
   tip: "evaluare", cap: "c3", profil: "real", titlu: "Evaluare sumativă · Capitolul III · Profil real", timp: 45,
   itemi: [
@@ -594,10 +592,9 @@ P["c3-evaluare-r"] = {
         { text: "La comprimarea izotermă a vaporilor saturanți presiunea lor crește.", c: false },
         { text: "Dacă aerul se răcește, iar masa vaporilor din el nu se schimbă, umiditatea relativă crește.", c: true }
       ] },
-    { id: "e3", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("Apa urcă într-un tub capilar de sticlă,", "apa udă sticla: forțele de adeziune sunt mai mari decât forțele de coeziune.", true, true, true) },
-    { id: "e4", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("Gheața plutește la suprafața apei,", "apa are densitatea maximă la 0&nbsp;°C.", true, false, false) },
+    { id: "e3", pct: 3, tip: "pot", text: `Potrivește fiecare noțiune cu descrierea sau exemplul potrivit.`, st: [`Tensiunea superficială`, `Capilaritatea`, `Dilatarea termică`], dr: [`Vara firele electrice atârnă mai jos`, `O insectă merge pe suprafața apei`, `Apa urcă singură într-un șervețel`], c: [1, 2, 0] },
+    { id: "e4", pct: 3, tip: "prob", text: `O peliculă de săpun este întinsă pe un cadru cu o latură mobilă de 5&nbsp;cm (<i>σ</i> = 0,04&nbsp;N/m). Pelicula are două fețe. Determină forța care acționează asupra laturii mobile și lucrul necesar ca ea să fie deplasată lent cu 2&nbsp;cm.`, cer: [{ l: "<i>F</i>", u: `mN`, v: 4, p: 1.5 }, { l: "<i>L</i>", u: `μJ`, v: 80, p: 1.5 }],
+      rez: { seDa: [`<i>l</i> = 5&nbsp;cm`, `<i>σ</i> = 0,04&nbsp;N/m`, `<i>h</i> = 2&nbsp;cm`], si: [`<i>l</i> = 0,05&nbsp;m`, `<i>h</i> = 0,02&nbsp;m`], pasi: [`<i>F</i> = 2<i>σl</i> = 2 × 0,04 × 0,05 = 0,004&nbsp;N = 4&nbsp;mN`, `<i>L</i> = <i>Fh</i> = 0,004 × 0,02 = 8·10<sup>−5</sup> J = 80&nbsp;μJ`], r: `4&nbsp;mN; 80&nbsp;μJ` } },
     { id: "e5", pct: 3, tip: "prob", text: "Petrolul (σ = 0,021&nbsp;N/m, ρ = 800&nbsp;kg/m³) urcă într-un tub capilar la înălțimea de 2&nbsp;cm. Determină diametrul interior al tubului (g = 9,8&nbsp;m/s²).",
       cer: [{ l: "<i>d</i>", u: "mm", v: 0.536, p: 3 }],
       rez: { seDa: [`${q("sgs")} = 0,021&nbsp;N/m`, `${q("rhl")} = 800&nbsp;kg/m³`, `${q("hc")} = 2&nbsp;cm`], si: [`${q("hc")} = 0,02&nbsp;m`], pasi: [`${q("rc")} = ${fr(`2${q("sgs")}`, `${q("rhl")}${q("g")}${q("hc")}`)} = ${fr("0,042", "800 × 9,8 × 0,02")}&nbsp;m ≈ ${s("2,68", -4, "m")}`, `<i>d</i> = 2${q("rc")} ≈ ${s("5,36", -4, "m")}`], r: `<i>d</i> ≈ 0,54&nbsp;mm` } },

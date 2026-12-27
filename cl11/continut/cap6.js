@@ -1180,8 +1180,6 @@ P["c6-rezumat"] = {
 };
 
 /* ===================== Evaluarea sumativă: profilul real ===================== */
-const cauza = (a1, a2, c1, c2, rel) => [
-  { text: `Afirmația 1: ${a1}`, c: c1 }, { text: `Afirmația 2: ${a2}`, c: c2 }, { text: "Între afirmații există relația cauză–efect (A = da, F = nu).", c: rel }];
 P["c6-evaluare-r"] = {
   tip: "evaluare", cap: "c6", profil: "real", titlu: "Evaluare sumativă · Capitolul VI · Profil real", timp: 45,
   itemi: [
@@ -1197,12 +1195,11 @@ P["c6-evaluare-r"] = {
         { text: "Conducția semiconductoarelor cu impurități se numește intrinsecă.", c: false },
         { text: "Disocierea electrolitică are loc numai când prin electrolit trece curentul.", c: false }
       ] },
-    { id: "e3", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("La încălzirea metalului rezistivitatea lui se micșorează,", "la temperaturi mai înalte mișcarea termică este mai intensă.", false, true, false) },
-    { id: "e4", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("Sarcina totală a unui semiconductor cu atomi donori este negativă,", "el este un cristal tetravalent în care sunt introduși atomi pentavalenți.", false, true, false) },
-    { id: "e5", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("Masa metalului depus la catod este direct proporțională cu sarcina transportată prin baie,", "fiecare cation are o anumită masă și o anumită sarcină.", true, true, true) },
+    { id: "e3", pct: 3, tip: "pot", text: `Potrivește fiecare noțiune cu descrierea sau exemplul potrivit.`, st: [`Dioda semiconductoare`, `Supraconductorul`, `Termistorul`], dr: [`Rezistența lui scade mult la încălzire`, `Lasă curentul să treacă într-un singur sens`, `Nu mai are rezistență la temperaturi foarte joase`], c: [1, 2, 0] },
+    { id: "e4", pct: 3, tip: "prob", text: `Printr-un fir de cupru cu secțiunea de 1&nbsp;mm² trece un curent de 3,2&nbsp;A. Concentrația electronilor liberi este 8·10<sup>28</sup> m⁻³. Determină viteza medie a mișcării lor ordonate și drumul parcurs într-o oră.`, cer: [{ l: "<i>υ</i>", u: `mm/s`, v: 0.25, p: 1.5 }, { l: "<i>s</i>", u: `m`, v: 0.9, p: 1.5 }],
+      rez: { seDa: [`<i>S</i> = 1&nbsp;mm²`, `<i>I</i> = 3,2&nbsp;A`, `<i>n</i> = 8·10<sup>28</sup> m⁻³`, `<i>t</i> = 1&nbsp;h`], si: [`<i>S</i> = 10<sup>−6</sup> m²`, `<i>t</i> = 3600&nbsp;s`], pasi: [`<i>υ</i> = ${fr(`<i>I</i>`, `<i>enS</i>`)} = ${fr(`3,2`, `1,6·10<sup>−19</sup> × 8·10<sup>28</sup> × 10<sup>−6</sup>`)} = 2,5·10<sup>−4</sup> m/s = 0,25&nbsp;mm/s`, `<i>s</i> = <i>υt</i> = 2,5·10<sup>−4</sup> × 3600 = 0,9&nbsp;m`], r: `0,25&nbsp;mm/s; 0,9&nbsp;m` } },
+    { id: "e5", pct: 3, tip: "prob", text: `Electronii dintr-un tub cu vid pornesc din repaus și sunt accelerați de o tensiune de 200&nbsp;V. Determină energia cinetică și viteza lor finală. (<i>m</i> = 9,1·10<sup>−31</sup> kg)`, cer: [{ l: "<i>E</i><sub>c</sub>", u: `·10<sup>−17</sup> J`, v: 3.2, p: 1.5 }, { l: "<i>υ</i>", u: `·10<sup>6</sup> m/s`, v: 8.386, p: 1.5 }],
+      rez: { seDa: [`<i>U</i> = 200&nbsp;V`, `<i>e</i> = 1,6·10<sup>−19</sup> C`, `<i>m</i> = 9,1·10<sup>−31</sup> kg`], si: [`mărimile sunt în SI`], pasi: [`<i>E</i><sub>c</sub> = <i>eU</i> = 1,6·10<sup>−19</sup> × 200 = 3,2·10<sup>−17</sup> J`, `<i>υ</i> = √(2<i>E</i><sub>c</sub>/<i>m</i>) = √(6,4·10<sup>−17</sup> : 9,1·10<sup>−31</sup>) ≈ 8,4·10<sup>6</sup> m/s`], r: `3,2·10<sup>−17</sup> J; ≈ 8,4·10<sup>6</sup> m/s` } },
     { id: "e6", pct: 3, tip: "prob", text: "Un conductor de aluminiu are rezistența de 4&nbsp;Ω la 0&nbsp;°C. Introdus într-o sobă electrică, rezistența lui a crescut până la 13,6&nbsp;Ω. Ce temperatură este în sobă? Pentru aluminiu α = 0,0048&nbsp;K⁻¹.",
       cer: [{ l: q("tc"), u: "°C", v: 500, p: 3 }],
       rez: { seDa: [`${q("R0t")} = 4${O}`, `${q("Rr")} = 13,6${O}`, `${q("alT")} = 0,0048&nbsp;K⁻¹`], si: ["datele sunt în SI"], pasi: [`${q("Rr")} = ${q("R0t")}(1 + ${q("alT")}${q("tc")}) ⇒ ${q("tc")} = ${fr(`${q("Rr")} − ${q("R0t")}`, `${q("alT")}${q("R0t")}`)}`, `${q("tc")} = ${fr("13,6 − 4", "0,0048 × 4")}&nbsp;°C = ${fr("9,6", "0,0192")}&nbsp;°C = 500&nbsp;°C`], r: `${q("tc")} = 500&nbsp;°C` } },
@@ -1233,10 +1230,9 @@ P["c6-evaluare-u"] = {
         { text: "Dioda cu vid lasă curentul să treacă în ambele sensuri.", c: false },
         { text: "Fulgerul este o descărcare în scânteie.", c: true }
       ] },
-    { id: "e4", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("Rezistența unui fir metalic crește la încălzire,", "rezistivitatea metalelor crește odată cu temperatura.", true, true, true) },
-    { id: "e5", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("Tubul cu neon al unei reclame emite lumină,", "în gazul din tub are loc disocierea electrolitică.", true, false, false) },
+    { id: "e4", pct: 3, tip: "pot", text: `Potrivește fiecare noțiune cu descrierea sau exemplul potrivit.`, st: [`Dioda semiconductoare`, `Fulgerul`, `Galvanizarea`], dr: [`Un strat subțire de metal se depune prin electroliză`, `Lasă curentul să treacă într-un singur sens`, `Este o descărcare electrică în gaz`], c: [1, 2, 0] },
+    { id: "e5", pct: 3, tip: "prob", text: `Un termistor are rezistența de 2&nbsp;kΩ la 20&nbsp;°C și de 500&nbsp;Ω la 60&nbsp;°C. El este legat la 5&nbsp;V. Determină curentul prin termistor la cele două temperaturi.`, cer: [{ l: "<i>I</i><sub>1</sub>", u: `mA`, v: 2.5, p: 1.5 }, { l: "<i>I</i><sub>2</sub>", u: `mA`, v: 10, p: 1.5 }],
+      rez: { seDa: [`<i>R</i><sub>1</sub> = 2&nbsp;kΩ`, `<i>R</i><sub>2</sub> = 500&nbsp;Ω`, `<i>U</i> = 5&nbsp;V`], si: [`<i>R</i><sub>1</sub> = 2000&nbsp;Ω`], pasi: [`<i>I</i><sub>1</sub> = ${fr(`<i>U</i>`, `<i>R</i><sub>1</sub>`)} = ${fr(`5`, `2000`)} = 0,0025&nbsp;A = 2,5&nbsp;mA`, `<i>I</i><sub>2</sub> = ${fr(`<i>U</i>`, `<i>R</i><sub>2</sub>`)} = ${fr(`5`, `500`)} = 0,01&nbsp;A = 10&nbsp;mA`], r: `2,5&nbsp;mA; 10&nbsp;mA` } },
     { id: "e6", pct: 3, tip: "prob", text: "Un fir metalic are rezistența de 20&nbsp;Ω la 0&nbsp;°C, iar α = 0,004&nbsp;K⁻¹. Determină: a) rezistența lui la 150&nbsp;°C; b) curentul prin el la această temperatură, la tensiunea de 8&nbsp;V.",
       cer: [{ l: q("Rr"), u: "Ω", v: 32, p: 1.5 }, { l: q("I"), u: "A", v: 0.25, p: 1.5 }],
       rez: { seDa: [`${q("R0t")} = 20${O}`, `${q("alT")} = 0,004&nbsp;K⁻¹`, `${q("tc")} = 150&nbsp;°C`, `${q("U")} = 8&nbsp;V`], si: ["datele sunt în SI"], pasi: [`a) ${q("Rr")} = ${q("R0t")}(1 + ${q("alT")}${q("tc")}) = 20 × 1,6${O} = 32${O}`, `b) ${q("I")} = ${fr(q("U"), q("Rr"))} = ${fr("8", "32")}&nbsp;A = 0,25&nbsp;A`], r: `${q("Rr")} = 32${O}; ${q("I")} = 0,25&nbsp;A` } },

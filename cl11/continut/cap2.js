@@ -806,8 +806,6 @@ P["c2-rezumat"] = {
 };
 
 /* ===================== Evaluarea sumativă: profilul real ===================== */
-const cauza = (a1, a2, c1, c2, rel) => [
-  { text: `Afirmația 1: ${a1}`, c: c1 }, { text: `Afirmația 2: ${a2}`, c: c2 }, { text: "Între afirmații există relația cauză–efect (A = da, F = nu).", c: rel }];
 P["c2-evaluare-r"] = {
   tip: "evaluare", cap: "c2", profil: "real", titlu: "Evaluare sumativă · Capitolul II · Profil real", timp: 45,
   itemi: [
@@ -823,10 +821,9 @@ P["c2-evaluare-r"] = {
         { text: "Căldura molară a unui gaz ideal la presiune constantă este mai mare decât cea la volum constant.", c: true },
         { text: "Într-un proces ciclic lucrul efectuat de gaz este egal cu diferența dintre căldura primită și valoarea absolută a căldurii cedate.", c: true }
       ] },
-    { id: "e3", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("La comprimarea adiabatică temperatura gazului crește,", "lucrul forțelor exterioare mărește energia internă a gazului, iar schimb de căldură nu există.", true, true, true) },
-    { id: "e4", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("Randamentul unui motor termic real poate fi egal cu 100&nbsp;%,", "energia se conservă în toate procesele.", false, true, false) },
+    { id: "e3", pct: 3, tip: "pot", text: `Potrivește fiecare noțiune cu descrierea sau exemplul potrivit.`, st: [`Comprimarea adiabatică`, `Procesul izocor`, `Procesul izoterm`], dr: [`Toată căldura primită se transformă în lucru`, `Pompa de bicicletă se încălzește când umfli repede roata`, `Toată căldura primită mărește energia internă`], c: [1, 2, 0] },
+    { id: "e4", pct: 3, tip: "prob", text: `Un motor primește într-un ciclu 60&nbsp;kJ de căldură și cedează mediului 42&nbsp;kJ. Determină lucrul efectuat și randamentul.`, cer: [{ l: "<i>L</i>", u: `kJ`, v: 18, p: 1.5 }, { l: "<i>η</i>", u: `%`, v: 30, p: 1.5 }],
+      rez: { seDa: [`<i>Q</i><sub>1</sub> = 60&nbsp;kJ`, `|<i>Q</i><sub>2</sub>| = 42&nbsp;kJ`], si: [`<i>Q</i><sub>1</sub> = 6·10<sup>4</sup> J`, `|<i>Q</i><sub>2</sub>| = 4,2·10<sup>4</sup> J`], pasi: [`<i>L</i> = <i>Q</i><sub>1</sub> − |<i>Q</i><sub>2</sub>| = 60 − 42 = 18&nbsp;kJ`, `<i>η</i> = ${fr(`<i>L</i>`, `<i>Q</i><sub>1</sub>`)} = ${fr(`18`, `60`)} = 0,3 = 30%`], r: `18&nbsp;kJ; 30%` } },
     { id: "e5", pct: 3, tip: "prob", text: "Un gaz ideal parcurge ciclul 1→2→3→1. Pe porțiunea 1→2 energia lui internă crește cu 200&nbsp;J, iar pe porțiunea 2→3 scade cu 60&nbsp;J. Cum variază energia internă pe porțiunea 3→1?",
       cer: [{ l: `Δ${sb("U", "31")}`, u: "J", v: -140, p: 3 }],
       rez: { seDa: [`Δ${sb("U", "12")} = 200&nbsp;J`, `Δ${sb("U", "23")} = −60&nbsp;J`], si: ["datele sunt în SI"], pasi: [`Pe ciclu Δ${q("Ui")} = 0: Δ${sb("U", "12")} + Δ${sb("U", "23")} + Δ${sb("U", "31")} = 0`, `Δ${sb("U", "31")} = −(200 − 60)&nbsp;J = −140&nbsp;J`], r: `Δ${sb("U", "31")} = −140&nbsp;J (energia internă scade)` } },
@@ -858,10 +855,9 @@ P["c2-evaluare-u"] = {
         { text: "În transformarea izotermă a unui gaz ideal toată căldura primită mărește energia internă.", c: false },
         { text: "Randamentul oricărui motor termic este mai mic decât 1.", c: true }
       ] },
-    { id: "e3", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("Energia internă a unui gaz ideal nu se schimbă la temperatură constantă,", "energia internă a gazului ideal depinde doar de temperatura lui.", true, true, true) },
-    { id: "e4", pct: 3, tip: "multiaf", text: "Afirmațiile sunt legate prin „deoarece”. Stabilește dacă fiecare este adevărată (A) sau falsă (F) și dacă între ele există relația cauză–efect.",
-      rand: cauza("Arderea combustibililor în motoarele termice intensifică efectul de seră,", "motoarele termice cedează căldură răcitorului.", true, true, false) },
+    { id: "e3", pct: 3, tip: "pot", text: `Potrivește fiecare noțiune cu descrierea sau exemplul potrivit.`, st: [`Încălzitorul`, `Răcitorul`, `Corpul de lucru`], dr: [`Gazul care împinge pistonul`, `Gazele fierbinți care dau căldură motorului`, `Aerul din jur, care primește căldură de la motor`], c: [1, 2, 0] },
+    { id: "e4", pct: 3, tip: "prob", text: `Un gaz primește 800&nbsp;J de căldură și efectuează un lucru de 300&nbsp;J. Apoi, la volum constant, el cedează 120&nbsp;J de căldură. Determină variația energiei interne în fiecare proces.`, cer: [{ l: "Δ<i>U</i><sub>1</sub>", u: `J`, v: 500, p: 1.5 }, { l: "Δ<i>U</i><sub>2</sub>", u: `J`, v: -120, p: 1.5 }],
+      rez: { seDa: [`<i>Q</i><sub>1</sub> = 800&nbsp;J`, `<i>L</i><sub>1</sub> = 300&nbsp;J`, `<i>Q</i><sub>2</sub> = −120&nbsp;J`], si: [`mărimile sunt în SI`], pasi: [`Δ<i>U</i><sub>1</sub> = <i>Q</i><sub>1</sub> − <i>L</i><sub>1</sub> = 800 − 300 = 500&nbsp;J`, `<i>L</i><sub>2</sub> = 0; Δ<i>U</i><sub>2</sub> = <i>Q</i><sub>2</sub> = −120&nbsp;J`], r: `500&nbsp;J; −120&nbsp;J` } },
     { id: "e5", pct: 3, tip: "prob", text: "Ce energie internă au 2&nbsp;mol de gaz ideal monoatomic la 300&nbsp;K?",
       cer: [{ l: q("Ui"), u: "J", v: 7479, p: 3 }],
       rez: { seDa: [`${q("niu")} = 2&nbsp;mol`, `${q("Tk")} = 300&nbsp;K`], si: ["datele sunt în SI"], pasi: [`${q("Ui")} = ${fr("3", "2")}${q("niu")}${q("Rg")}${q("Tk")} = 1,5 × 2 × 8,31 × 300&nbsp;J = 7479&nbsp;J`], r: `${q("Ui")} ≈ 7,5&nbsp;kJ` } },

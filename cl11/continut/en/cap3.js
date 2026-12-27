@@ -571,8 +571,6 @@ P["c3-rezumat"] = {
 };
 
 /* ===================== Evaluarea sumativă: profilul real ===================== */
-const cauza = (a1, a2, c1, c2, rel) => [
-  { text: `Statement 1: ${a1}`, c: c1 }, { text: `Statement 2: ${a2}`, c: c2 }, { text: "There is a cause–effect relation between the statements (A = yes, F = no).", c: rel }];
 P["c3-evaluare-r"] = {
   tip: "evaluare", cap: "c3", profil: "real", titlu: "Summative assessment · Chapter III · Science profile", timp: 45,
   itemi: [
@@ -588,10 +586,9 @@ P["c3-evaluare-r"] = {
         { text: "On isothermal compression of saturated vapour its pressure increases.", c: false },
         { text: "If the air cools and the mass of vapour in it does not change, the relative humidity increases.", c: true }
       ] },
-    { id: "e3", pct: 3, tip: "multiaf", text: "The statements are linked by “because”. Decide whether each is true (A) or false (F) and whether there is a cause–effect relation between them.",
-      rand: cauza("Water rises in a glass capillary tube,", "water wets glass: the adhesive forces are greater than the cohesive forces.", true, true, true) },
-    { id: "e4", pct: 3, tip: "multiaf", text: "The statements are linked by “because”. Decide whether each is true (A) or false (F) and whether there is a cause–effect relation between them.",
-      rand: cauza("Ice floats on the surface of water,", "water has its maximum density at 0&nbsp;°C.", true, false, false) },
+    { id: "e3", pct: 3, tip: "pot", text: `Match each notion with the right description or example.`, st: [`Surface tension`, `Capillarity`, `Thermal expansion`], dr: [`In summer power lines hang lower`, `An insect walks on the surface of water`, `Water climbs up a napkin by itself`], c: [1, 2, 0] },
+    { id: "e4", pct: 3, tip: "prob", text: `A soap film is stretched on a frame with a movable side of 5&nbsp;cm (<i>σ</i> = 0.04&nbsp;N/m). The film has two faces. Find the force acting on the movable side and the work needed to move it slowly by 2&nbsp;cm.`, cer: [{ l: "<i>F</i>", u: `mN`, v: 4, p: 1.5 }, { l: "<i>L</i>", u: `μJ`, v: 80, p: 1.5 }],
+      rez: { seDa: [`<i>l</i> = 5&nbsp;cm`, `<i>σ</i> = 0.04&nbsp;N/m`, `<i>h</i> = 2&nbsp;cm`], si: [`<i>l</i> = 0.05&nbsp;m`, `<i>h</i> = 0.02&nbsp;m`], pasi: [`<i>F</i> = 2<i>σl</i> = 2 × 0.04 × 0.05 = 0.004&nbsp;N = 4&nbsp;mN`, `<i>L</i> = <i>Fh</i> = 0.004 × 0.02 = 8·10<sup>−5</sup> J = 80&nbsp;μJ`], r: `4&nbsp;mN; 80&nbsp;μJ` } },
     { id: "e5", pct: 3, tip: "prob", text: "Kerosene (σ = 0.021&nbsp;N/m, ρ = 800&nbsp;kg/m³) rises in a capillary tube to a height of 2&nbsp;cm. Determine the inner diameter of the tube (g = 9.8&nbsp;m/s²).",
       cer: [{ l: "<i>d</i>", u: "mm", v: 0.536, p: 3 }],
       rez: { seDa: [`${q("sgs")} = 0.021&nbsp;N/m`, `${q("rhl")} = 800&nbsp;kg/m³`, `${q("hc")} = 2&nbsp;cm`], si: [`${q("hc")} = 0.02&nbsp;m`], pasi: [`${q("rc")} = ${fr(`2${q("sgs")}`, `${q("rhl")}${q("g")}${q("hc")}`)} = ${fr("0.042", "800 × 9.8 × 0.02")}&nbsp;m ≈ ${s("2.68", -4, "m")}`, `<i>d</i> = 2${q("rc")} ≈ ${s("5.36", -4, "m")}`], r: `<i>d</i> ≈ 0.54&nbsp;mm` } },

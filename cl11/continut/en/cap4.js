@@ -1112,8 +1112,6 @@ P["c4-rezumat"] = {
 };
 
 /* ===================== Evaluarea sumativă: profilul real ===================== */
-const cauza = (a1, a2, c1, c2, rel) => [
-  { text: `Statement 1: ${a1}`, c: c1 }, { text: `Statement 2: ${a2}`, c: c2 }, { text: "There is a cause–effect link between the statements (A = yes, F = no).", c: rel }];
 P["c4-evaluare-r"] = {
   tip: "evaluare", cap: "c4", profil: "real", titlu: "Summative assessment · Chapter IV · Science profile", timp: 45,
   itemi: [
@@ -1131,10 +1129,9 @@ P["c4-evaluare-r"] = {
         { text: "Electrostatic field lines can be closed curves.", c: false },
         { text: "When capacitors are connected in series, all of them carry the same charge.", c: true }
       ] },
-    { id: "e4", pct: 3, tip: "multiaf", text: "The statements are joined by \"because\". Decide whether each is true (A) or false (F) and whether there is a cause–effect link between them.",
-      rand: cauza("The electrostatic field is a potential field,", "the work of its forces does not depend on the shape of the path.", true, true, true) },
-    { id: "e5", pct: 3, tip: "multiaf", text: "The statements are joined by \"because\". Decide whether each is true (A) or false (F) and whether there is a cause–effect link between them.",
-      rand: cauza("The force between two charges is 81 times smaller in water,", "water is a good conductor of electricity.", true, false, false) },
+    { id: "e4", pct: 3, tip: "pot", text: `Match each notion with the right description or example.`, st: [`Electrostatic shielding`, `Charging by friction`, `The capacitor`], dr: [`Quickly gives its stored energy to a camera flash`, `The car body protects the passengers from lightning`, `Hair rises after a comb`], c: [1, 2, 0] },
+    { id: "e5", pct: 3, tip: "prob", text: `The capacitor of a camera flash has a capacitance of 100&nbsp;μF and is charged to 300&nbsp;V. Find its charge and energy.`, cer: [{ l: "<i>q</i>", u: `mC`, v: 30, p: 1.5 }, { l: "<i>W</i>", u: `J`, v: 4.5, p: 1.5 }],
+      rez: { seDa: [`<i>C</i> = 100&nbsp;μF`, `<i>U</i> = 300&nbsp;V`], si: [`<i>C</i> = 10<sup>−4</sup> F`], pasi: [`<i>q</i> = <i>CU</i> = 10<sup>−4</sup> × 300 = 0.03&nbsp;C = 30&nbsp;mC`, `<i>W</i> = ${fr(`<i>CU</i><sup>2</sup>`, `2`)} = ${fr(`10<sup>−4</sup> × 9·10<sup>4</sup>`, `2`)} = 4.5&nbsp;J`], r: `30&nbsp;mC; 4.5&nbsp;J` } },
     { id: "e6", pct: 3, tip: "prob", text: "Two point charges of +2&nbsp;nC and −4&nbsp;nC are in air 24&nbsp;cm apart. Find the field strength at the midpoint of the segment joining them and the force that would act there on a charge of 4&nbsp;μC.",
       cer: [{ l: q("E"), u: "V/m", v: 3750, p: 1.5 }, { l: q("F"), u: U(-3, "N"), v: 15, p: 1.5 }],
       rez: { seDa: [`${q("q1")} = +2&nbsp;nC; ${q("q2")} = −4&nbsp;nC`, "d = 24&nbsp;cm", `${q("q")} = 4&nbsp;μC`], si: [`${q("r")} = 0.12&nbsp;m; ${q("q")} = ${s("4", -6, "C")}`], pasi: [`${sb("E", "1")} = 9${p10(9)} × ${fr(`2${p10(-9)}`, "0.12<sup>2</sup>")}&nbsp;V/m = 1250&nbsp;V/m; ${sb("E", "2")} = 9${p10(9)} × ${fr(`4${p10(-9)}`, "0.12<sup>2</sup>")}&nbsp;V/m = 2500&nbsp;V/m`, `Both vectors point towards the negative charge: ${q("E")} = 1250 + 2500 = 3750&nbsp;V/m`, `${q("F")} = ${q("q")}${q("E")} = 4${p10(-6)} × 3750&nbsp;N = ${s("1.5", -2, "N")}`], r: `${q("E")} = 3750&nbsp;V/m; ${q("F")} = 15&nbsp;mN` } },
@@ -1165,10 +1162,9 @@ P["c4-evaluare-u"] = {
         { text: "The capacitance of a capacitor increases when the voltage between the plates increases.", c: false },
         { text: "The field strength vector of a positive charge points towards the charge.", c: false }
       ] },
-    { id: "e4", pct: 3, tip: "multiaf", text: "The statements are joined by \"because\". Decide whether each is true (A) or false (F) and whether there is a cause–effect link between them.",
-      rand: cauza("The force between two point charges becomes 4 times smaller when the distance between them doubles,", "the force is inversely proportional to the square of the distance.", true, true, true) },
-    { id: "e5", pct: 3, tip: "multiaf", text: "The statements are joined by \"because\". Decide whether each is true (A) or false (F) and whether there is a cause–effect link between them.",
-      rand: cauza("The energy of a charged capacitor becomes 4 times larger when the voltage doubles,", "the capacitance of the capacitor doubles along with the voltage.", true, false, false) },
+    { id: "e4", pct: 3, tip: "pot", text: `Match each notion with the right description or example.`, st: [`The lightning rod`, `Charging by friction`, `The capacitor`], dr: [`Quickly gives its stored energy to a camera flash`, `Carries the charge of lightning into the ground`, `Hair rises after a comb`], c: [1, 2, 0] },
+    { id: "e5", pct: 3, tip: "prob", text: `An electric field acts on a charge of 3&nbsp;μC with a force of 6&nbsp;mN. Find the field strength and the force that would act at the same point on a charge of 5&nbsp;μC.`, cer: [{ l: "<i>E</i>", u: `V/m`, v: 2000, p: 1.5 }, { l: "<i>F</i><sub>2</sub>", u: `mN`, v: 10, p: 1.5 }],
+      rez: { seDa: [`<i>q</i><sub>1</sub> = 3&nbsp;μC`, `<i>F</i><sub>1</sub> = 6&nbsp;mN`, `<i>q</i><sub>2</sub> = 5&nbsp;μC`], si: [`<i>q</i><sub>1</sub> = 3·10<sup>−6</sup> C`, `<i>F</i><sub>1</sub> = 6·10<sup>−3</sup> N`, `<i>q</i><sub>2</sub> = 5·10<sup>−6</sup> C`], pasi: [`<i>E</i> = ${fr(`<i>F</i><sub>1</sub>`, `<i>q</i><sub>1</sub>`)} = ${fr(`6·10<sup>−3</sup>`, `3·10<sup>−6</sup>`)} = 2000&nbsp;V/m`, `<i>F</i><sub>2</sub> = <i>q</i><sub>2</sub><i>E</i> = 5·10<sup>−6</sup> × 2000 = 0.01&nbsp;N = 10&nbsp;mN`], r: `2000&nbsp;V/m; 10&nbsp;mN` } },
     { id: "e6", pct: 3, tip: "prob", text: "Two point charges of 6&nbsp;μC and 5&nbsp;μC repel each other in air with a force of 12&nbsp;N. Find the distance between them and the strength of the field created by the first charge where the second one is.",
       cer: [{ l: q("r"), u: "m", v: 0.15, p: 1.5 }, { l: q("E"), u: U(6, "N/C"), v: 2.4, p: 1.5 }],
       rez: { seDa: [`${q("q1")} = 6&nbsp;μC; ${q("q2")} = 5&nbsp;μC`, `${q("F")} = 12&nbsp;N`], si: [`${q("q1")} = ${s("6", -6, "C")}; ${q("q2")} = ${s("5", -6, "C")}`], pasi: [`${q("r")} = ${rad(fr(`${q("kc")}${q("q1")}${q("q2")}`, q("F")))} = ${rad(fr(`9${p10(9)} × 6${p10(-6)} × 5${p10(-6)}`, "12"))}&nbsp;m = ${rad("0.0225")}&nbsp;m = 0.15&nbsp;m`, `${q("E")} = ${fr(q("F"), q("q2"))} = ${fr("12&nbsp;N", `5${p10(-6)}&nbsp;C`)} = ${s("2.4", 6, "N/C")}`], r: `${q("r")} = 15&nbsp;cm; ${q("E")} = ${s("2.4", 6, "N/C")}` } },

@@ -688,3 +688,22 @@ body.ev-on .lgs{display:none}
 .lhead>.w{z-index:1}
 @media(max-width:760px){.lhead .lfoto{width:100%;opacity:.2;-webkit-mask:none;mask:none}}
 .lc .phf.mij{right:auto;left:46%;transform:translateX(-50%)}
+
+/* fotografii cu desen exact deasupra și casete la trecerea cu mouse-ul */
+.foto .fcad>img{display:block;width:100%;height:auto;border-radius:15px}
+.foto .fcad>svg{position:absolute;inset:0;height:100%;pointer-events:none;border-radius:15px}
+.fcad{position:relative}.peste .sg.prin{opacity:.55;stroke-dasharray:4 14}
+.foto .hsp{padding:0;z-index:2}.foto .hsp::after{content:"";position:absolute;inset:-9px;border-radius:50%}
+.foto .hsp.on{z-index:3}
+.foto .hsp:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hbox{position:absolute;z-index:4;width:max-content;max-width:min(300px,56%);padding:11px 14px;border-radius:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 34px -10px rgba(5,14,40,.6);font-size:14.5px;line-height:1.45}
+.hbox[hidden]{display:none}
+.hbox>b:first-child{display:block;color:var(--blue);font-size:15px;margin-bottom:2px}
+.peste .sg{fill:none;stroke:#38d3ff;stroke-width:6;stroke-linecap:round}.peste .sg.c5{stroke:#ffb020}.peste .sg.c6{stroke:#fff}.peste .sg.cR{stroke:#4ade80}.peste .sg.cV{stroke:#ff6b5e}
+.peste .umb{fill:none;stroke:rgba(5,14,40,.6);stroke-width:11;stroke-linecap:round}
+.peste .et{fill:#fff;stroke:rgba(5,14,40,.85);stroke-width:8;stroke-linejoin:round;paint-order:stroke;font:800 32px Inter,system-ui,sans-serif}
+.peste .scr{fill:#1b2438;font:800 44px Inter,system-ui,sans-serif}.peste .scr.mic{font-size:28px}
+.peste .rasp{opacity:0;transition:opacity .2s}.peste .rasp.hl{opacity:1}.peste .urma{opacity:0;transition:opacity .2s}.peste .hl .urma{opacity:1}
+.peste .inel{fill:none;stroke:#fff;stroke-width:5;opacity:0;transition:opacity .2s}
+.peste .hl .inel{opacity:1}.peste .hl .sg{stroke-width:9}
+@media(max-width:640px){.foto .hsp{width:24px;height:24px;font-size:12px}.hbox{max-width:min(290px,92%)}.foto .fcad>svg{height:auto}.peste .et{font-size:48px}}

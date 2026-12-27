@@ -311,10 +311,10 @@ IX.fig = (b) => {
   const pasi = b.pasi ? `<div class="fig-pasi"><button type="button" class="btn alt" data-p="-1" aria-label="Pasul anterior">‹</button><div class="fig-pt" aria-live="polite"></div><button type="button" class="btn primary" data-p="1" aria-label="Pasul următor">›</button></div>` : "";
   if (b.foto) return `<figure class="fig foto" data-fig="${b.id}"><div class="fig-in"><div class="fcad"><img src="${b.foto}" alt="${esc(b.alt || "")}" width="1344" height="${b.h || 756}" loading="lazy">${svg}${pts}</div><div class="hbox" role="status" hidden></div></div>
     <figcaption><b>${window.I18N ? window.I18N.t(`Fig. ${nrFig}.`) : `Fig. ${nrFig}.`}</b> ${b.cap}</figcaption></figure>`;
-  return `<figure class="fig" data-fig="${b.id}"><div class="fig-in">${svg}${pts}</div>
-    <figcaption><b>${window.I18N ? window.I18N.t(`Fig. ${nrFig}.`) : `Fig. ${nrFig}.`}</b> ${b.cap}</figcaption>${b.pts ? `<div class="fig-info">${b.indemn || "Apasă pe numere ca să afli ce arată fiecare parte a desenului."}</div>` : ""}${pasi}</figure>`;
+  return `<figure class="fig" data-fig="${b.id}"><div class="fig-in">${svg}${pts}${b.pts ? '<div class="hbox" role="status" hidden></div>' : ""}</div>
+    <figcaption><b>${window.I18N ? window.I18N.t(`Fig. ${nrFig}.`) : `Fig. ${nrFig}.`}</b> ${b.cap}${b.pts && (b.indemn || !/numer|цифр|номер|number/i.test(b.cap)) ? ` <span class="fig-ind">${b.indemn || "Apasă pe numere ca să afli ce arată fiecare parte a desenului."}</span>` : ""}</figcaption>${pasi}</figure>`;
 };
-/* Fotografie cu puncte: explicația apare într-o casetă lângă punct, la trecerea cu mouse-ul, la atingere sau cu tasta Tab.
+/* Figură cu puncte (fotografie sau desen): explicația apare într-o casetă lângă punct, pe orice ecran, la trecerea cu mouse-ul, la atingere sau cu tasta Tab.
    Un clic păstrează caseta deschisă; se închide cu încă un clic, cu un clic în afara punctelor sau cu Esc. */
 IX.leagaFoto = (el, b) => {
   const cadru = el.querySelector(".fig-in"), cas = el.querySelector(".hbox"), hs = [...el.querySelectorAll(".hsp")];
@@ -325,18 +325,22 @@ IX.leagaFoto = (el, b) => {
     cas.innerHTML = `<b>${p.t}</b>${p.d}`; cas.hidden = false;
     hs.forEach((x, i) => x.classList.toggle("on", i === j));
     el.querySelectorAll("[data-k]").forEach((g) => g.classList.toggle("hl", (p.k || []).includes(g.dataset.k)));
-    if (getComputedStyle(cas).position !== "absolute") { cas.style.left = cas.style.top = ""; return; }   // ecran îngust: caseta stă sub imagine
-    const W = cadru.clientWidth, H = cadru.clientHeight, w = cas.offsetWidth, h = cas.offsetHeight, px = p.x / 100 * W, py = p.y / 100 * H, m = 8, r = 24;
+    const W = cadru.clientWidth, H = cadru.clientHeight, w = cas.offsetWidth, h = cas.offsetHeight, px = p.x / 100 * W, py = p.y / 100 * H, m = 8, r = 24, ing = W < 560 || H < h + 60;     // ing: figura este mică, deci caseta poate depăși marginea de jos sau de sus
     /* locul casetei: dintre pozițiile din jurul punctului se alege cea care acoperă cel mai puțin din desen */
     const C = cadru.getBoundingClientRect(), ob = [...cadru.querySelectorAll(".hsp, .et, .scr, .hl .sg, .hl .inel")].map((n) => { const q = n.getBoundingClientRect(); return [q.left - C.left, q.top - C.top, q.right - C.left, q.bottom - C.top, n.closest(".hl") ? 3 : 1]; });
     let bun = null;
+    if (ing) {
+      const sus = py > H / 2 && py - r - h > -40;
+      cas.style.left = Math.max(4, Math.min(W - w - 4, px - w / 2)) + "px"; cas.style.top = (sus ? py - r + 4 - h : py + r - 4) + "px"; return;
+    }
     for (const [x0, y0] of [[px + r, py - h / 2], [px - r - w, py - h / 2], [px - w / 2, py + r], [px - w / 2, py - r - h], [px + r, py + r], [px - r - w, py + r], [px + r, py - r - h], [px - r - w, py - r - h], [m, m], [W - w - m, m], [m, H - h - m], [W - w - m, H - h - m]]) {
       const x = Math.max(m, Math.min(W - w - m, x0)), y = Math.max(m, Math.min(H - h - m, y0));
-      let c = 0.02 * Math.hypot(x + w / 2 - px, y + h / 2 - py);
+      let c = 0.14 * Math.hypot(x + w / 2 - px, y + h / 2 - py);
       for (const [a, s, d, j2, g] of ob) { const lx = Math.min(x + w, d) - Math.max(x, a), ly = Math.min(y + h, j2) - Math.max(y, s); if (lx > 0 && ly > 0) c += g * (20 + 100 * lx * ly / Math.max(1, (d - a) * (j2 - s))); }
       if (x < px + 15 && x + w > px - 15 && y < py + 15 && y + h > py - 15) c += 1e4;      // nu acoperă punctul însuși
       if (!bun || c < bun[2]) bun = [x, y, c];
     }
+    if (bun[2] >= 1e4) { bun[0] = Math.max(m, Math.min(W - w - m, px - w / 2)); bun[1] = py > H / 2 ? py - r - h : py + r; }   // nu încape fără să acopere numărul: depășește puțin figura
     cas.style.left = bun[0] + "px"; cas.style.top = bun[1] + "px";
   };
   const ascunde = () => { clearTimeout(ceas); fixat = -1; cas.hidden = true; hs.forEach((x) => x.classList.remove("on")); el.querySelectorAll("[data-k]").forEach((g) => g.classList.remove("hl")); };
@@ -354,14 +358,7 @@ IX.leagaFoto = (el, b) => {
   el.addEventListener("keydown", (e) => { if (e.key === "Escape") ascunde(); });
 };
 IX.leagaFig = (el, b) => {
-  if (b.foto) return IX.leagaFoto(el, b);
-  const info = el.querySelector(".fig-info");
-  el.querySelectorAll(".hsp").forEach((h) => h.onclick = () => {
-    const p = b.pts[+h.dataset.j];
-    el.querySelectorAll(".hsp").forEach((x) => x.classList.toggle("on", x === h));
-    info.innerHTML = `<b>${h.dataset.j * 1 + 1}. ${p.t}.</b> ${p.d}`;
-    el.querySelectorAll("[data-k]").forEach((g) => g.classList.toggle("hl", (p.k || []).includes(g.dataset.k)));
-  });
+  if (b.pts) IX.leagaFoto(el, b);
   if (b.pasi) {
     let i = 0; const out = el.querySelector(".fig-pt");
     const arata = () => {
@@ -1516,7 +1513,6 @@ F["foto-rachetan"] = () => peste("nt22racheta", `<g data-k="j">${sgL(868, 257, 7
 F["foto-caramidan"] = () => peste("nt23caramida", `<g data-k="c">${et(450, 217, `${LB("ΔT mare", "ΔT большая", "large ΔT")}`, "middle")}</g><g data-k="a">${et(1009, 48, `${LB("ΔT mic", "ΔT малая", "small ΔT")}`, "middle")}</g>`);
 F["foto-cartofn"] = () => peste("nt23cartof", ``);
 F["foto-pompan"] = () => peste("nt24pompa", `<g data-k="l">${sgL(1085, 48, 1085, 150, "#ffd166", 7)}${et(1121, 121, `L′`, "middle")}</g><g data-k="q">${sgL(965, 563, 1042, 563, "#ff7a3c", 7)}${et(1085, 572, `Q`, "middle")}</g>`);
-F["foto-aprinzatorn"] = () => peste("nt24aprinzator", `<g data-k="m">${sgL(241, 265, 335, 265, "#ffd166", 7)}${et(297, 241, `L′`, "middle")}</g>`);
 F["foto-cufundaren"] = () => peste("nt25cufundare", `<g data-k="m">${sgL(788, 354, 788, 463, "#ffd166", 6)}${et(812, 386, `t₂`, "start")}</g><g data-k="a">${et(860, 514, `t₁`, "start")}</g>`);
 F["foto-lapteceain"] = () => peste("nt25lapteceai", ``);
 F["foto-trusan"] = () => peste("nt25trusa", `${et(1053, 659, `°C`, "middle")}`);
@@ -1532,6 +1528,24 @@ F["foto-condensatorn"] = () => peste("nt210condensator", `<g data-k="k">${sgL(94
 F["foto-pompacaldn"] = () => peste("nt210pompacald", `<g data-k="e">${sgL(201, 241, 278, 241, "#7ee0f5", 7)}${et(241, 217, `Q₂`, "middle")}</g><g data-k="t">${sgL(265, 450, 192, 450, "#ff7a3c", 7)}${et(165, 506, `Q₁`, "middle")}</g>`);
 F["foto-spartn"] = () => peste("nt211spart", `<g data-k="i">${sgL(836, 201, 911, 126, "#ffd166", 6)}${sgL(627, 153, 658, 93, "#ffd166", 6)}${sgL(1206, 450, 1277, 411, "#ffd166", 6)}</g>`);
 F["foto-inghetatan"] = () => peste("nt211inghetata", `<g data-k="p">${sgL(908, 563, 817, 464, "#ff7a3c", 7)}${et(916, 498, `Q`, "middle")}</g>`);
+F["foto-aprinzatorn"] = () => peste("nt24aprinzator", `<g data-k="m">${sgL(997, 241, 997, 351, "#ffd166", 7)}${et(1037, 313, `L′`, "middle")}</g>`);
+F["foto-gheatan4"] = () => peste("nl4gheata", `${et(555, 88, `°C`, "middle")}${et(872, 64, `${LB("cm³", "см³", "cm³")}`, "start")}`);
+F["foto-vaseformen"] = () => peste("nt31vaseforme", `<g data-k="s"><ellipse class="inel" cx="466" cy="532" rx="141" ry="21" style="stroke:#ffd166"/><ellipse class="inel" cx="161" cy="245" rx="63" ry="18" style="stroke:#ffd166"/><ellipse class="inel" cx="816" cy="506" rx="129" ry="19" style="stroke:#ffd166"/><ellipse class="inel" cx="1162" cy="545" rx="154" ry="21" style="stroke:#ffd166"/></g>`);
+F["foto-mieren"] = () => peste("nt31miere", ``);
+F["foto-peliculan"] = () => peste("nt32pelicula", ``);
+F["foto-agrafan"] = () => peste("nt32agrafa", `<g data-k="a">${sgL(748, 386, 748, 463, "#ff7a3c", 7)}${et(780, 482, `G`, "middle")}</g><g data-k="s">${sgL(394, 378, 337, 333, "#7ee0f5", 7)}${sgL(940, 378, 999, 333, "#7ee0f5", 7)}${et(293, 309, `Fₛ`, "middle")}${et(1045, 309, `Fₛ`, "middle")}</g>`);
+F["foto-tuburin"] = () => peste("nt32tuburi", `<g data-k="t"><path d="M346 555L386 555" stroke="#1d4ed8" stroke-width="4" fill="none"/><path d="M346 191L386 191" stroke="#1d4ed8" stroke-width="4" fill="none"/>${sgL(362, 370, 362, 212, "#1d4ed8", 5)}${sgL(362, 370, 362, 534, "#1d4ed8", 5)}${et(334, 378, `h`, "middle")}</g>`);
+F["foto-cristalen"] = () => peste("nt33cristale", ``);
+F["foto-obsidiann"] = () => peste("nt33obsidian", ``);
+F["foto-trambulinan"] = () => peste("nt34trambulina", `<g data-k="s">${sgL(450, 326, 364, 309, "#7ee0f5", 6)}${sgL(450, 326, 536, 349, "#7ee0f5", 6)}</g><g data-k="j">${sgL(498, 482, 560, 496, "#ff7a3c", 6)}${sgL(772, 535, 702, 520, "#ff7a3c", 6)}</g><g data-k="g">${sgL(1069, 322, 1069, 431, "#ffd166", 7)}${et(1101, 402, `F`, "middle")}</g>`);
+F["foto-intinderen"] = () => peste("nt34intindere", `<g data-k="f">${sgL(555, 273, 555, 240, "#ffd166", 7)}${et(522, 257, `F`, "middle")}${sgL(555, 426, 555, 459, "#ffd166", 7)}${et(522, 458, `F`, "middle")}</g><g data-k="g"><ellipse class="inel" cx="675" cy="347" rx="48" ry="64" style="stroke:#7ee0f5"/></g>`);
+F["foto-gravesanden"] = () => peste("nt35gravesande", `<g data-k="b">${sgL(796, 354, 833, 354, "#ff7a3c", 6)}${sgL(666, 354, 628, 354, "#ff7a3c", 6)}</g>`);
+F["foto-rostpodn"] = () => peste("nt35rostpod", `<g data-k="p">${sgL(96, 611, 246, 611, "#ffd166", 7)}${sgL(1286, 611, 1168, 611, "#ffd166", 7)}${et(181, 587, `Δl`, "middle")}</g>`);
+F["foto-rufen"] = () => peste("nt36rufe", ``);
+F["foto-ceatavalen"] = () => peste("nt36ceatavale", ``);
+F["foto-cositorn"] = () => peste("nt37cositor", `<g data-k="l">${et(812, 354, `232 °C`, "middle")}</g>`);
+F["foto-gheatauscatan"] = () => peste("nt37gheatauscata", `<g data-k="j">${sgL(1141, 378, 1226, 476, "#7ee0f5", 6)}${sgL(265, 418, 174, 517, "#7ee0f5", 6)}</g>`);
+F["foto-picaturin5"] = () => peste("nl5picaturi", `<g data-k="p">${sgL(772, 402, 772, 447, "#ff7a3c", 6)}${et(836, 458, `m₀g`, "middle")}${sgL(772, 386, 772, 328, "#7ee0f5", 6)}${et(836, 354, `σπD`, "middle")}</g>`);
 F["foto-jetn"] = () => peste("nt45jet", `<g data-k="b">${et(720, 478, `+`, "middle")}${et(780, 460, `+`, "middle")}${et(840, 442, `+`, "middle")}${et(1000, 398, `+`, "middle")}</g><g data-k="a">${sgL(560, 560, 632, 540, "#7ee0f5", 6)}</g>`);
 /* == sfârșit imagini noi == */
 F["foto-detector69"] = () => peste("fde69", "");

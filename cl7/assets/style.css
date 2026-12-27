@@ -379,7 +379,7 @@ dialog .db p{margin:0 0 10px}
 .peste .rasp{opacity:0;transition:opacity .2s}.peste .rasp.hl{opacity:1}.peste .urma{opacity:0;transition:opacity .2s}.peste .hl .urma{opacity:1}
 .peste .inel{fill:none;stroke:#fff;stroke-width:5;opacity:0;transition:opacity .2s}
 .peste .hl .inel{opacity:1}.peste .hl .sg{stroke-width:9}
-@media(max-width:640px){.foto .hsp{width:24px;height:24px;font-size:12px}.foto .hbox{position:static;width:auto;max-width:none;margin:8px;box-shadow:none}.foto .fcad>svg{height:auto}.peste .et{font-size:48px}}
+@media(max-width:640px){.foto .hsp{width:24px;height:24px;font-size:12px}.hbox{max-width:min(290px,92%)}.foto .fcad>svg{height:auto}.peste .et{font-size:48px}}
 /* culorile desenelor: urmează tema zi / noapte */
 .ilus{--s1:#0d1b3d;--s2:#7b8aa8;--k:#4d5d7a;--y:#f59e0b;--c4:#0f8fb3;--c5:#e0571a;--cc:#dce7f5;--cw:#fff}
 :root[data-theme=dark] .ilus{--s1:#e8f0ff;--s2:#8ea3c4;--k:#cfe0ff;--y:#ff9a4d;--c4:#5ad1ef;--c5:#ffb27a;--cc:#1b2c4b;--cw:#0f1c33}

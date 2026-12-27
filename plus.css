@@ -30,3 +30,6 @@
 /* valorile lungi de sub simulări trec pe rândul următor */
 .readout b{white-space:normal;overflow-wrap:break-word;line-height:1.25}
 .box:is(.ret,.def,.ist,.exp,.ext,.stiai,.sig) h4>.lbl{flex:none}
+/* caseta de lângă numerele unei figuri: la toate clasele și pe orice ecran */
+.fig:has(.hsp.on){position:relative;z-index:6}
+.fig .hbox{overflow-wrap:break-word}

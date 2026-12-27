@@ -22,9 +22,9 @@ window.MANUAL = {
         { id: "1-8", nr: "1.8", titlu: "Reprezentarea grafică a transformărilor simple și a succesiunilor de transformări", p: 45, ext: true }
       ],
       extra: [
-        { id: "c1-lab1", titlu: "Lucrarea de laborator 1. Studiul transformării izoterme", p: 37 },
-        { id: "c1-lab2", titlu: "Lucrarea de laborator 2. Studiul transformării izobare", p: 39, profil: "real" },
-        { id: "c1-lab3", titlu: "Lucrarea de laborator 3. Studiul transformării izocore", p: 40, profil: "real" },
+        { id: "c1-lab1", titlu: "Lucrare de laborator. Studiul transformării izoterme", p: 37 },
+        { id: "c1-lab2", titlu: "Lucrare de laborator. Studiul transformării izobare", p: 39, profil: "real" },
+        { id: "c1-lab3", titlu: "Lucrare de laborator. Studiul transformării izocore", p: 40, profil: "real" },
         { id: "c1-rezumat", titlu: "Rezumatul capitolului I" },
         { id: "c1-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 42, profil: "real" },
         { id: "c1-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 43, profil: "uman" }
@@ -44,7 +44,7 @@ window.MANUAL = {
         { id: "2-11", nr: "2.11", titlu: "Principiul al doilea al termodinamicii", p: 86, ext: true }
       ],
       extra: [
-        { id: "c2-lab1", titlu: "Lucrare de laborator. Determinarea căldurii latente specifice de topire a gheții", p: 69, profil: "real" },
+        { id: "c2-lab1", titlu: "Lucrare de laborator. Determinarea căldurii specifice de topire a gheții", p: 69, profil: "real" },
         { id: "c2-rezumat", titlu: "Rezumatul capitolului II" },
         { id: "c2-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 81, profil: "real" },
         { id: "c2-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 82, profil: "uman" }
@@ -60,7 +60,7 @@ window.MANUAL = {
         { id: "3-7", nr: "3.7", titlu: "Topirea, solidificarea și sublimarea", p: 125, real: true, ext: true }
       ],
       extra: [
-        { id: "c3-lab1", titlu: "Lucrare de laborator. Determinarea coeficientului tensiunii superficiale a apei", p: 96, profil: "real" },
+        { id: "c3-lab1", titlu: "Lucrare de laborator. Determinarea diametrului mediu al capilarelor", profil: "real" },
         { id: "c3-rezumat", titlu: "Rezumatul capitolului III", profil: "real" },
         { id: "c3-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 124, profil: "real" }
       ] },
@@ -93,8 +93,8 @@ window.MANUAL = {
         { id: "5-6", nr: "5.6", titlu: "Aparate electrice de măsurat", p: 217, ext: true }
       ],
       extra: [
-        { id: "c5-lab1", titlu: "Lucrarea de laborator 1. Determinarea tensiunii electromotoare și a rezistenței interioare a unei surse", p: 201 },
-        { id: "c5-lab2", titlu: "Lucrarea de laborator 2. Determinarea rezistivității unui conductor", p: 203, profil: "real" },
+        { id: "c5-lab1", titlu: "Lucrare de laborator. Determinarea tensiunii electromotoare și a rezistenței interioare a unei surse", p: 201 },
+        { id: "c5-lab2", titlu: "Lucrare de laborator. Determinarea rezistivității unui conductor", p: 203, profil: "real" },
         { id: "c5-rezumat", titlu: "Rezumatul capitolului V" },
         { id: "c5-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 205, profil: "real" },
         { id: "c5-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 206, profil: "uman" }

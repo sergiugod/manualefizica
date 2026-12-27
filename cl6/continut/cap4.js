@@ -1615,7 +1615,7 @@ T["4-3"] = {
   {
    "t": "exp",
    "titlu": "Lucrarea de laborator în FizicaLab",
-   "h": "<p>Lucrarea completă, cu laborator virtual, variante, fișa elevului și verificare, este pe pagina FizicaLab. Aici te pregătești pentru ea: exersezi citirea termometrului, tabelul, graficul și calculele.</p><p style='margin-top:10px'><a class='btn primary' href='https://sergiugod.github.io/fizicalab/lucrari/cv6-ll4.html' target='_blank' rel='noopener'>Deschide lucrarea pe FizicaLab ↗</a></p>"
+   "h": "<p>Lucrarea completă, cu laborator virtual, variante, fișa elevului și verificare, este pe pagina FizicaLab. Aici te pregătești pentru ea: exersezi citirea termometrului, tabelul, graficul și calculele.</p><p style='margin-top:10px'><a class='btn primary' href='https://sergiugod.github.io/fizicalab/lucrari/cv6-ll4.html?lang=ro' target='_blank' rel='noopener'>Deschide lucrarea pe FizicaLab ↗</a></p>"
   },
   {
    "t": "p",

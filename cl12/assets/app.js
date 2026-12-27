@@ -217,7 +217,7 @@ function pliabile(rad) {
 }
 const FIZICALAB = "https://sergiugod.github.io/fizicalab/";
 const LAB_FL = { campEM: "lucrari/cv12-ll1.html", firMu0: "lucrari/cl12-ll1.html", condCA: "lucrari/cl12-ll2.html", trafoR: "lucrari/cl12-ll3.html", trafoU: "lucrari/clu12-ll10.html", firDif: "lucrari/cl12-ll4.html", reteaR: "lucrari/cl12-ll5.html", reteaU: "lucrari/clu12-ll11.html" };
-const linkFL = (lab) => LAB_FL[lab] ? `<a class="btn alt sm" href="${FIZICALAB + LAB_FL[lab]}" target="_blank" rel="noopener">Lucrarea pe FizicaLab ↗</a>` : "";
+const linkFL = (lab) => LAB_FL[lab] ? `<a class="btn alt sm" href="${FIZICALAB + LAB_FL[lab]}?lang=${window.I18N ? window.I18N.limba : "ro"}" target="_blank" rel="noopener">Lucrarea pe FizicaLab ↗</a>` : "";
 /* ---------- Resurse externe (educatieonline.md, PhET, educatieinteractiva.md) ---------- */
 const RS = () => window.RESURSE || {};
 const ETAPE = [["evocare", "Evocare", "la începutul orei, frontal, cu toată clasa", "var(--blue)"], ["sens", "Realizarea sensului", "în timpul lecției, frontal sau individual", "var(--teal)"], ["reflectie", "Reflecție", "la sfârșitul orei, în grupuri", "var(--orange)"]];

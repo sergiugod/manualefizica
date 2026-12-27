@@ -20,9 +20,9 @@ window.MANUAL = {
         { id: "1-8", nr: "1.8", titlu: "Graphs of simple transformations and of sequences of transformations", p: 45, ext: true }
       ],
       extra: [
-        { id: "c1-lab1", titlu: "Laboratory work 1. Studying the isothermal transformation", p: 37 },
-        { id: "c1-lab2", titlu: "Laboratory work 2. Studying the isobaric transformation", p: 39, profil: "real" },
-        { id: "c1-lab3", titlu: "Laboratory work 3. Studying the isochoric transformation", p: 40, profil: "real" },
+        { id: "c1-lab1", titlu: "Laboratory work. Studying the isothermal process", p: 37 },
+        { id: "c1-lab2", titlu: "Laboratory work. Studying the isobaric process", p: 39, profil: "real" },
+        { id: "c1-lab3", titlu: "Laboratory work. Studying the isochoric process", p: 40, profil: "real" },
         { id: "c1-rezumat", titlu: "Summary of chapter I" },
         { id: "c1-evaluare-r", titlu: "Summative assessment. Science profile", p: 42, profil: "real" },
         { id: "c1-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 43, profil: "uman" }
@@ -58,7 +58,7 @@ window.MANUAL = {
         { id: "3-7", nr: "3.7", titlu: "Melting, solidification and sublimation", p: 125, real: true, ext: true }
       ],
       extra: [
-        { id: "c3-lab1", titlu: "Laboratory work. Determining the surface tension coefficient of water", p: 96, profil: "real" },
+        { id: "c3-lab1", titlu: "Laboratory work. Determining the mean diameter of capillaries", profil: "real" },
         { id: "c3-rezumat", titlu: "Summary of Chapter III", profil: "real" },
         { id: "c3-evaluare-r", titlu: "Summative assessment. Science profile", p: 124, profil: "real" }
       ] },
@@ -91,8 +91,8 @@ window.MANUAL = {
         { id: "5-6", nr: "5.6", titlu: "Electrical measuring instruments", p: 217, ext: true }
       ],
       extra: [
-        { id: "c5-lab1", titlu: "Laboratory work 1. Determining the emf and the internal resistance of a source", p: 201 },
-        { id: "c5-lab2", titlu: "Laboratory work 2. Determining the resistivity of a conductor", p: 203, profil: "real" },
+        { id: "c5-lab1", titlu: "Laboratory work. Determining the electromotive force and internal resistance of a source", p: 201 },
+        { id: "c5-lab2", titlu: "Laboratory work. Determining the resistivity of a conductor", p: 203, profil: "real" },
         { id: "c5-rezumat", titlu: "Summary of chapter V" },
         { id: "c5-evaluare-r", titlu: "Summative assessment. Science profile", p: 205, profil: "real" },
         { id: "c5-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 206, profil: "uman" }

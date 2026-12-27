@@ -199,7 +199,7 @@ function pliabile(rad) {
 }
 const FIZICALAB = "https://sergiugod.github.io/fizicalab/";
 const LAB_FL = {};
-const linkFL = (lab) => LAB_FL[lab] ? `<a class="btn alt sm" href="${FIZICALAB + LAB_FL[lab]}" target="_blank" rel="noopener">Lucrarea pe FizicaLab ↗</a>` : "";
+const linkFL = (lab) => LAB_FL[lab] ? `<a class="btn alt sm" href="${FIZICALAB + LAB_FL[lab]}?lang=${window.I18N ? window.I18N.limba : "ro"}" target="_blank" rel="noopener">Lucrarea pe FizicaLab ↗</a>` : "";
 /* ---------- Resurse externe (educatieonline.md, PhET, educatieinteractiva.md) ---------- */
 const RS = () => window.RESURSE || {};
 const ETAPE = [["evocare", "Evocare", "la începutul orei, frontal, cu toată clasa", "var(--blue)"], ["sens", "Realizarea sensului", "în timpul lecției, frontal sau individual", "var(--teal)"], ["reflectie", "Reflecție", "la sfârșitul orei, în grupuri", "var(--orange)"]];
@@ -857,7 +857,7 @@ function paginaLab(h, p) {
     view.innerHTML = bandaSus({ img: iluPag(h, p.tip), crumb: crumbCap(h), nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `${chipMan(xPag(h).p)}<span class="chip">pe FizicaLab</span>` }) + `
     <div class="w band pan"><div class="card"><span class="lbl" style="background:var(--orange)">Scopul lucrării</span><p class="lead" style="margin-top:10px">${esc(p.scop)}</p><p>${p.teorie}</p>
     ${p.materiale ? `<p><b>Materiale:</b> ${esc(p.materiale)}</p>` : ""}
-    <p><a class="btn primary" href="${FIZICALAB + LAB_FL[p.lab]}" target="_blank" rel="noopener">Deschide lucrarea pe FizicaLab ↗</a></p></div>
+    <p><a class="btn primary" href="${FIZICALAB + LAB_FL[p.lab]}?lang=${window.I18N ? window.I18N.limba : "ro"}" target="_blank" rel="noopener">Deschide lucrarea pe FizicaLab ↗</a></p></div>
     ${p.legatura ? `<div class="box ret"><h4><span class="lbl">Reține</span> Ce recitești înainte</h4><p>${p.legatura}</p></div>` : ""}
     ${navJos(h, p.inainte && !/parcurs/.test(p.inainte[0]) ? [p.inainte[0].replace(/^#/, ""), p.inainte[1]] : null, p.inapoi ? [p.inapoi[0].replace(/^#/, ""), p.inapoi[1]] : null)}</div>`;
     leagaNav(); return;

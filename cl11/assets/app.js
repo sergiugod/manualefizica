@@ -215,8 +215,8 @@ function pliabile(rad) {
   });
 }
 const FIZICALAB = "https://sergiugod.github.io/fizicalab/";
-const LAB_FL = {};
-const linkFL = (lab) => LAB_FL[lab] ? `<a class="btn alt sm" href="${FIZICALAB + LAB_FL[lab]}" target="_blank" rel="noopener">Lucrarea pe FizicaLab ↗</a>` : "";
+const LAB_FL = { gazT: "lucrari/cv11-ll2.html", gazTU: "lucrari/cvu11-ll1.html", gazP: "lucrari/cv11-ll1.html", gazV: "lucrari/cv11-ll3.html", topG: "lucrari/cv11-ll4.html", capD: "lucrari/cv11-ll5.html", capC: "lucrari/cv11-ll6.html", temS: "lucrari/cv11-ll7.html", temSU: "lucrari/cvu11-ll2.html", rezF: "lucrari/cv11-ll8.html" };
+const linkFL = (lab) => LAB_FL[lab] ? `<a class="btn alt sm" href="${FIZICALAB + LAB_FL[lab]}?lang=${window.I18N ? window.I18N.limba : "ro"}" target="_blank" rel="noopener">Lucrarea pe FizicaLab ↗</a>` : "";
 /* ---------- Resurse externe (educatieonline.md, PhET, educatieinteractiva.md) ---------- */
 const RS = () => window.RESURSE || {};
 const ETAPE = [["evocare", "Evocare", "la începutul orei, frontal, cu toată clasa", "var(--blue)"], ["sens", "Realizarea sensului", "în timpul lecției, frontal sau individual", "var(--teal)"], ["reflectie", "Reflecție", "la sfârșitul orei, în grupuri", "var(--orange)"]];
@@ -1626,9 +1626,14 @@ function paginaLab(h, p) {
     view.innerHTML = bandaSus({ img: iluPag(h), crumb: crumbCap(h), nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `${chipMan(xPag(h).p)}<span class="chip">pe FizicaLab</span>` }) + `
     <div class="w band pan"><div class="card"><span class="lbl" style="background:var(--orange)">Scopul lucrării</span><p class="lead" style="margin-top:10px">${esc(p.scop)}</p><p>${p.teorie}</p>
     ${p.materiale ? `<p><b>Materiale:</b> ${esc(p.materiale)}</p>` : ""}
-    <p><a class="btn primary" href="${FIZICALAB + LAB_FL[p.lab]}" target="_blank" rel="noopener">Deschide lucrarea pe FizicaLab ↗</a></p></div>
+    ${p.mers ? `<p><b>Cum lucrezi:</b></p><ol>${p.mers.map((x) => `<li>${x}</li>`).join("")}</ol>` : ""}
+    <p><a class="btn primary" href="${FIZICALAB + LAB_FL[(PROFIL === "uman" && p.labU) || p.lab]}?lang=${window.I18N ? window.I18N.limba : "ro"}" target="_blank" rel="noopener">Deschide lucrarea pe FizicaLab ↗</a></p></div>
+    ${p.fig ? (IX.reset(), `<div class="figlab" style="max-width:900px;margin:0 auto">${IX.fig(p.fig)}</div>`) : ""}
     ${p.legatura ? `<div class="box ret"><h4><span class="lbl">Reține</span> Ce recitești înainte</h4><p>${p.legatura}</p></div>` : ""}
+    ${p.vechi ? `<details class="card" data-vechi><summary style="cursor:pointer;font-weight:700">Exersează: simularea lucrării după manual</summary><h3 style="margin-top:14px">${esc(p.vechi.titlu)}</h3><p class="txt"><b>Scopul lucrării:</b> ${esc(p.vechi.scop)}</p><div class="box def"><h4><span class="lbl">Considerații teoretice</span></h4>${p.vechi.teorie}</div>${p.vechi.fig ? `<div class="figvechi" style="max-width:900px;margin:0 auto">${IX.fig(p.vechi.fig)}</div>` : ""}<div class="sim-mount"></div></details>` : ""}
     ${navJos(h, p.inainte && !/parcurs/.test(p.inainte[0]) ? [p.inainte[0].replace(/^#/, ""), p.inainte[1]] : null, p.inapoi ? [p.inapoi[0].replace(/^#/, ""), p.inapoi[1]] : null)}</div>`;
+    if (p.fig) IX.leagaFig(view.querySelector(".figlab"), p.fig);
+    { const dv = view.querySelector("[data-vechi]"); if (dv) dv.addEventListener("toggle", () => { const el = dv.querySelector(".sim-mount"); if (dv.open && !el.dataset.sim) { el.dataset.sim = p.vechi.lab; porneste(el, p.vechi.lab, {}); pliabile(dv); if (p.vechi.fig) IX.leagaFig(dv.querySelector(".figvechi"), p.vechi.fig); } }); }
     leagaNav(); return;
   }
   view.innerHTML = bandaSus({ img: iluPag(h), crumb: crumbCap(h), nav: navSus(h), h1: `<span class="gtext">${esc(p.titlu)}</span>`, chips: `${chipMan(xPag(h).p)}<span class="chip">laborator virtual</span>` }) + `

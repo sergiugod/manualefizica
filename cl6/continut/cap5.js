@@ -2507,6 +2507,8 @@ T["5-5"] = {
   },
   {
    "t": "ist",
+   "img": "img/savant-franklin.webp",
+   "sursa": "Pictură de Joseph-Siffred Duplessis, circa 1785",
    "titlu": "Franklin și fulgerul",
    "h": "La mijlocul secolului al XVIII-lea, savantul american Benjamin Franklin a bănuit că fulgerul este o scânteie uriașă. În 1752 a arătat, cu un zmeu înălțat spre nori, că ei sunt electrizați, apoi a inventat paratrăsnetul. A avut mare noroc: un alt fizician, Georg Richmann, a murit un an mai târziu într-un experiment asemănător. Nu repeta niciodată așa ceva!"
   },

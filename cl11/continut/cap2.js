@@ -38,7 +38,7 @@ T["2-1"] = {
       opt: ["Crește", "Scade", "Rămâne aceeași", "Devine zero"], c: 2,
       ex: "Energia internă a gazului ideal depinde numai de temperatură (legea lui Joule), deci la temperatură constantă nu se schimbă.",
       indiciu: "De ce mărime depinde energia internă a gazului ideal?" },
-    { t: "ist", titlu: "James Prescott Joule (1818–1889)", h: "Fizician englez. A studiat căldura degajată de curentul electric și a măsurat cât lucru mecanic este echivalent cu o anumită cantitate de căldură. A arătat experimental că energia internă a unui gaz rarefiat nu depinde de volum. Unitatea de energie din SI îi poartă numele." },
+    { t: "ist", img: "img/savant-joule.webp", sursa: "Portret ilustrativ", titlu: "James Prescott Joule (1818–1889)", h: "Fizician englez. A studiat căldura degajată de curentul electric și a măsurat cât lucru mecanic este echivalent cu o anumită cantitate de căldură. A arătat experimental că energia internă a unui gaz rarefiat nu depinde de volum. Unitatea de energie din SI îi poartă numele." },
     { t: "ret", titlu: "Reține", h: `<p>${q("Ui")} = ${sb("E", "c")} + ${sb("E", "p")}; energia internă este mărime de stare, iar într-un ciclu ${dU} = 0.</p><p>Gazul ideal monoatomic: ${q("Ui")} = (3/2)${q("niu")}${q("Rg")}${q("Tk")} = (3/2)${q("pg")}${q("Vg")}; ${dU} = (3/2)${q("niu")}${q("Rg")}Δ${q("Tk")}.</p>` },
     { t: "marimi", lista: ["Ui", "niu", "Rg", "Tk", "pg", "Vg"] },
     { t: "concepte", lista: ["Energia internă", "ecuație calorică de stare", "mărime de stare", "proces ciclic", "Legea lui Joule", "gazului ideal monoatomic"] }

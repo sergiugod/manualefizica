@@ -38,7 +38,7 @@ T["2-1"] = {
       opt: ["It increases", "It decreases", "It stays the same", "It becomes zero"], c: 2,
       ex: "The internal energy of an ideal gas depends only on temperature (Joule's law), so it does not change at constant temperature.",
       indiciu: "Which quantity does the internal energy of an ideal gas depend on?" },
-    { t: "ist", titlu: "James Prescott Joule (1818–1889)", h: "English physicist. He studied the heat released by an electric current and measured how much mechanical work is equivalent to a given quantity of heat. He showed experimentally that the internal energy of a rarefied gas does not depend on volume. The SI unit of energy is named after him." },
+    { t: "ist", img: "img/savant-joule.webp", sursa: "Illustrative portrait", titlu: "James Prescott Joule (1818–1889)", h: "English physicist. He studied the heat released by an electric current and measured how much mechanical work is equivalent to a given quantity of heat. He showed experimentally that the internal energy of a rarefied gas does not depend on volume. The SI unit of energy is named after him." },
     { t: "ret", titlu: "Remember", h: `<p>${q("Ui")} = ${sb("E", "c")} + ${sb("E", "p")}; internal energy is a state quantity, and over a cycle ${dU} = 0.</p><p>Monatomic ideal gas: ${q("Ui")} = (3/2)${q("niu")}${q("Rg")}${q("Tk")} = (3/2)${q("pg")}${q("Vg")}; ${dU} = (3/2)${q("niu")}${q("Rg")}Δ${q("Tk")}.</p>` },
     { t: "marimi", lista: ["Ui", "niu", "Rg", "Tk", "pg", "Vg"] },
     { t: "concepte", lista: ["Internal energy", "caloric equation of state", "state quantity", "cyclic process", "Joule's law", "monatomic ideal gas"] }

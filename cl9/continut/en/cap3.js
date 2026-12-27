@@ -570,7 +570,7 @@ T["3-6"] = {
         { x: 50.0, y: 55.6, t: "The water in the glasses", d: "It is ordinary water with a density of 1&nbsp;g/cm³.", k: ["apa"] },
         { x: 87.8, y: 26.5, t: "Why are they different?", d: "In heavy water, hydrogen is replaced by deuterium. The molecule has 20 nucleons instead of 18, so it is heavier, but its chemical properties are almost the same.", k: ["cum"] }
       ] },
-    { t: "ist", titlu: "The discovery of the proton", h: "In 1919 Ernest Rutherford bombarded nitrogen with α particles and saw hydrogen nuclei flying out of the nuclei. He called them <b>protons</b>." },
+    { t: "ist", img: "img/savant-rutherford.webp", sursa: "Photograph: Bain News Service", titlu: "The discovery of the proton", h: "In 1919 Ernest Rutherford bombarded nitrogen with α particles and saw hydrogen nuclei flying out of the nuclei. He called them <b>protons</b>." },
     { t: "fig", id: "foto-chadwick", foto: "img/t36-chadwick.webp", alt: "On a laboratory table: a brass cylinder, a white block of paraffin wax and a metal chamber; arrows show the path of the particles", cap: "Chadwick's experiment of 1932 (illustrative image; the particles are drawn schematically). Move the mouse over the numbers or tap them.",
       pts: [
         { x: 24.6, y: 31.7, t: "The cylinder", d: "It contains a source of α particles (polonium) and a beryllium plate. The α particles hit the beryllium nuclei.", k: ["cil"] },

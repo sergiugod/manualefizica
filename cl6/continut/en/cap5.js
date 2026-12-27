@@ -2505,6 +2505,8 @@ T["5-5"] = {
   },
   {
    "t": "ist",
+   "img": "img/savant-franklin.webp",
+   "sursa": "Painting by Joseph-Siffred Duplessis, about 1785",
    "titlu": "Franklin and lightning",
    "h": "In the middle of the 18th century the American scholar Benjamin Franklin suspected that lightning was a giant spark. In 1752, with a kite flown towards the clouds, he showed that they are charged, and then he invented the lightning rod. He was very lucky: another physicist, Georg Richmann, died a year later in a similar experiment. Never repeat anything like this!"
   },

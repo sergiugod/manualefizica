@@ -570,7 +570,7 @@ T["3-6"] = {
         { x: 50.0, y: 55.6, t: "Apa din pahare", d: "Este apă obișnuită, cu densitatea de 1&nbsp;g/cm³.", k: ["apa"] },
         { x: 87.8, y: 26.5, t: "De unde vine diferența?", d: "În apa grea hidrogenul este înlocuit cu deuteriu. Molecula are 20 de nucleoni în loc de 18, deci este mai grea, dar proprietățile chimice sunt aproape aceleași.", k: ["cum"] }
       ] },
-    { t: "ist", titlu: "Descoperirea protonului", h: "În 1919 Ernest Rutherford a bombardat azotul cu particule α și a observat că din nuclee zboară nuclee de hidrogen. Le-a numit <b>protoni</b>." },
+    { t: "ist", img: "img/savant-rutherford.webp", sursa: "Fotografie: Bain News Service", titlu: "Descoperirea protonului", h: "În 1919 Ernest Rutherford a bombardat azotul cu particule α și a observat că din nuclee zboară nuclee de hidrogen. Le-a numit <b>protoni</b>." },
     { t: "fig", id: "foto-chadwick", foto: "img/t36-chadwick.webp", alt: "Pe o masă de laborator: un cilindru de alamă, un bloc alb de parafină și o cameră metalică; săgeți arată drumul particulelor", cap: "Experimentul lui Chadwick din 1932 (imagine ilustrativă; particulele sunt desenate schematic). Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
         { x: 24.6, y: 31.7, t: "Cilindrul", d: "Conține o sursă de particule α (poloniu) și o placă de beriliu. Particulele α lovesc nucleele de beriliu.", k: ["cil"] },

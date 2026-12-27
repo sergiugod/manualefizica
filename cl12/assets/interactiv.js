@@ -524,6 +524,7 @@ F["foto-spectrometrux"] = () => peste("xt14spectrometru", ``);
 F["foto-ferofluidx"] = () => peste("xt15ferofluid", ``);
 F["foto-tolex"] = () => peste("xt15tole", ``);
 F["foto-discx"] = () => peste("xt15disc", ``);
+F["foto-inel-k1x"] = () => peste("xt16inelk1", `<g data-k="g"><path d="M1108 364L1148 299" stroke="#dc2626" stroke-width="6" fill="none"/></g><g data-k="b">${sgL(599, 487, 741, 487, "#7ee0f5", 8)}${et(677, 555, `B`, "middle")}</g><g data-k="b1">${sgL(470, 178, 516, 178, "#ffd166", 7)}${et(502, 159, `I`, "middle")}</g><g data-k="k">${et(265, 579, `K`, "middle")}</g>`);
 F["foto-lanternax"] = () => peste("xt16lanterna", `<g data-k="m">${sgL(804, 450, 726, 460, "#ffd166", 7)}${sgL(812, 449, 889, 440, "#ffd166", 7)}</g>`);
 F["foto-plitax"] = () => peste("xt16plita", ``);
 F["foto-chitarax"] = () => peste("xt16chitara", ``);

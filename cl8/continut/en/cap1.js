@@ -257,7 +257,7 @@ T["1-2"] = {
         { x: 45.4, y: 39.7, t: "The pen", d: "It draws the oscillations on the paper. It is at the end of the line: the most recent record is written here.", k: ["pen"] },
         { x: 71.1, y: 62.8, t: "The earthquake", d: "The oscillations grew suddenly, then their amplitude decreased gradually, as in damped oscillations. Read the trace from right to left, towards the pen.", k: ["cut"] }
       ] },
-    { t: "ist", titlu: "From history", h: "In 1851, the French physicist <b>Léon Foucault</b> (1819 – 1868) hung a pendulum 67&nbsp;m long in the Panthéon in Paris. The plane in which the pendulum swung slowly turned relative to the floor, which showed that the Earth rotates about its axis." },
+    { t: "ist", img: "img/savant-foucault.webp", sursa: "Léon Foucault", titlu: "From history", h: "In 1851, the French physicist <b>Léon Foucault</b> (1819 – 1868) hung a pendulum 67&nbsp;m long in the Panthéon in Paris. The plane in which the pendulum swung slowly turned relative to the floor, which showed that the Earth rotates about its axis." },
     { t: "fig", id: "foto-foucault", foto: "img/t12-foucault.webp", alt: "A large brass sphere hanging on a long wire above a round platform", cap: "A Foucault pendulum hanging in a tall hall. Move the mouse over the numbers or tap them.",
       pts: [
         { x: 41.7, y: 33.1, t: "The very long wire", d: "In the Panthéon the wire was 67&nbsp;m long. The longer the wire, the slower the pendulum swings and the longer it keeps going.", k: ["fir"] },

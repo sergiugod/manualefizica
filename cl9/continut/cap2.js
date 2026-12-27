@@ -757,7 +757,7 @@ T["2-8"] = {
         { x: 57.3, y: 39.7, t: "Nucleul lichid", d: "Este format mai ales din fier topit, care conduce bine curentul electric. Mișcarea lui creează câmpul magnetic al Pământului.", k: ["lichid"] },
         { x: 51.3, y: 46.3, t: "Nucleul solid", d: "Se află în centru. Este format mai ales din fier și rămâne solid din cauza presiunii enorme, deși este foarte fierbinte.", k: ["solid"] }
       ] },
-    { t: "ist", titlu: "William Gilbert (1544–1603)", h: "Medic la curtea regală a Angliei. În cartea „Despre magnet” (1600) a descris circa 600 de experimente cu magneți și a comparat comportarea acului magnetic lângă o sferă magnetizată cu comportarea busolei pe Pământ. Concluzia lui: Pământul este un magnet uriaș." },
+    { t: "ist", img: "img/savant-gilbert.webp", sursa: "Gravură colorată", titlu: "William Gilbert (1544–1603)", h: "Medic la curtea regală a Angliei. În cartea „Despre magnet” (1600) a descris circa 600 de experimente cu magneți și a comparat comportarea acului magnetic lângă o sferă magnetizată cu comportarea busolei pe Pământ. Concluzia lui: Pământul este un magnet uriaș." },
     { t: "fig", id: "foto-gilbert", foto: "img/t28-gilbert.webp", alt: "O sferă neagră de magnetit pe un suport de lemn, înconjurată de busole mici, lângă o lumânare și foi vechi", cap: "Experimentul lui Gilbert: ace magnetice în jurul unei sfere magnetizate. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
         { x: 44.6, y: 55.6, t: "Sfera magnetizată", d: "Gilbert a cioplit o sferă din magnetit, un mineral magnetic natural, și a folosit-o ca model al Pământului.", k: ["sf"] },

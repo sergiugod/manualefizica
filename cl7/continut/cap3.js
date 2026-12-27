@@ -549,7 +549,7 @@ T["3-6"] = {
     { t: "fbox", titlu: "forței Arhimede", f: `${FA} = ${rl} · ${g} · ${Vd}`, q: ["FA", "rhol", "g", "Vd"],
       forme: { Vd: `${Vd} = ${fr(FA, `${rl} · ${g}`)}`, rhol: `${rl} = ${fr(FA, `${g} · ${Vd}`)}` },
       nota: "Forța Arhimede depinde de densitatea lichidului și de volumul părții cufundate. Nu depinde de densitatea corpului și nici de adâncime." },
-    { t: "ist", titlu: "Arhimede (287–212 î.Hr.)", h: "Matematician, fizician și inventator din Siracuza, în Sicilia, unul dintre cei mai mari savanți ai Antichității. A stabilit legea pârghiei și legea care îi poartă numele. Se povestește că a descoperit-o în baie, încercând să afle dacă coroana regelui Hieron era din aur curat, și că a strigat atunci „Evrika!” („Am găsit!”)." },
+    { t: "ist", img: "img/savant-arhimede.webp", sursa: "Imaginat de pictorul Domenico Fetti, circa 1620", titlu: "Arhimede (287–212 î.Hr.)", h: "Matematician, fizician și inventator din Siracuza, în Sicilia, unul dintre cei mai mari savanți ai Antichității. A stabilit legea pârghiei și legea care îi poartă numele. Se povestește că a descoperit-o în baie, încercând să afle dacă coroana regelui Hieron era din aur curat, și că a strigat atunci „Evrika!” („Am găsit!”)." },
     { t: "stop", q: "Un cub de aluminiu și un cub de fier, cu același volum, sunt cufundate complet în apă. Asupra căruia acționează o forță Arhimede mai mare?",
       opt: ["asupra cubului de aluminiu", "asupra cubului de fier", "forțele sunt egale"], c: 2,
       ex: "Forța Arhimede depinde doar de densitatea lichidului și de volumul dezlocuit. Volumele sunt egale, lichidul este același, deci forțele sunt egale.",

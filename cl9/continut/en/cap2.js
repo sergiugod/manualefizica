@@ -757,7 +757,7 @@ T["2-8"] = {
         { x: 57.3, y: 39.7, t: "The liquid core", d: "It is mostly molten iron, which conducts electricity well. Its motion creates the Earth's magnetic field.", k: ["lichid"] },
         { x: 51.3, y: 46.3, t: "The solid core", d: "It lies at the centre. It is mostly iron and stays solid because of the enormous pressure, although it is very hot.", k: ["solid"] }
       ] },
-    { t: "ist", titlu: "William Gilbert (1544–1603)", h: "Physician at the royal court of England. In his book “On the Magnet” (1600) he described about 600 experiments with magnets and compared the behaviour of a compass needle near a magnetised sphere with the behaviour of a compass on the Earth. His conclusion: the Earth is a huge magnet." },
+    { t: "ist", img: "img/savant-gilbert.webp", sursa: "Coloured engraving", titlu: "William Gilbert (1544–1603)", h: "Physician at the royal court of England. In his book “On the Magnet” (1600) he described about 600 experiments with magnets and compared the behaviour of a compass needle near a magnetised sphere with the behaviour of a compass on the Earth. His conclusion: the Earth is a huge magnet." },
     { t: "fig", id: "foto-gilbert", foto: "img/t28-gilbert.webp", alt: "A black magnetite sphere on a wooden stand, surrounded by small compasses, next to a candle and old sheets", cap: "Gilbert's experiment: magnetic needles around a magnetised sphere. Move the mouse over the numbers or tap them.",
       pts: [
         { x: 44.6, y: 55.6, t: "The magnetised sphere", d: "Gilbert carved a sphere from magnetite, a naturally magnetic mineral, and used it as a model of the Earth.", k: ["sf"] },

@@ -703,3 +703,4 @@ body.ev-on .lgs{display:none}
 .sim .manevre{margin:-4px 0 10px;font-size:.86rem;color:#8a5a00;font-weight:600}
 :root[data-theme=dark] .sim .manevre{color:#ffd166}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sim .manevre{color:#ffd166}}
+.sv2{display:flex;gap:14px;flex:none}.savant .sv2 figure{flex:0 0 118px}.savant .sv2 img{width:118px;height:150px}@media(max-width:720px){.savant.doi{flex-direction:column;align-items:center}.savant.doi>div:last-child{align-self:stretch}}

@@ -261,7 +261,7 @@ T["1-2"] = {
         { x: 45.4, y: 39.7, t: "Penița", d: "Trasează pe hârtie oscilațiile. Ea se află la capătul liniei: aici se scrie înregistrarea cea mai recentă.", k: ["pen"] },
         { x: 71.1, y: 62.8, t: "Cutremurul", d: "Oscilațiile au crescut brusc, apoi amplitudinea lor a scăzut treptat, ca la oscilațiile amortizate. Citește urma de la dreapta spre peniță.", k: ["cut"] }
       ] },
-    { t: "ist", titlu: "Din istorie", h: "În 1851, fizicianul francez <b>Léon Foucault</b> (1819 – 1868) a suspendat în Panteonul din Paris un pendul cu lungimea de 67&nbsp;m. Planul în care oscila pendulul se rotea încet față de podea, ceea ce a demonstrat că Pământul se rotește în jurul axei sale." },
+    { t: "ist", img: "img/savant-foucault.webp", sursa: "Léon Foucault", titlu: "Din istorie", h: "În 1851, fizicianul francez <b>Léon Foucault</b> (1819 – 1868) a suspendat în Panteonul din Paris un pendul cu lungimea de 67&nbsp;m. Planul în care oscila pendulul se rotea încet față de podea, ceea ce a demonstrat că Pământul se rotește în jurul axei sale." },
     { t: "fig", id: "foto-foucault", foto: "img/t12-foucault.webp", alt: "O sferă mare de alamă atârnă de un fir lung deasupra unei platforme rotunde", cap: "Un pendul de tip Foucault, suspendat într-o sală înaltă. Treci cu mouse-ul peste numere sau atinge-le.",
       pts: [
         { x: 41.7, y: 33.1, t: "Firul foarte lung", d: "La Panteon, firul avea 67&nbsp;m. Cu cât firul este mai lung, cu atât pendulul oscilează mai rar și mai mult timp.", k: ["fir"] },

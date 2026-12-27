@@ -565,7 +565,7 @@ T["2-9"] = {
   invata: [
     { t: "p", h: `În transformarea adiabatică gazul nu schimbă căldură cu mediul: ${q("Qc")} = 0, deci ${q("Lgz")} = −Δ${q("Ui")} = −${q("niu")}${q("CMV")}Δ${q("Tk")}. Presiunea, volumul și temperatura se schimbă simultan, de aceea legile Boyle–Mariotte, Gay-Lussac și Charles nu se aplică.` },
     { t: "def", titlu: "Indicele adiabatic", h: `<p>Raportul dintre căldura molară la presiune constantă și căldura molară la volum constant se numește <b>indice adiabatic</b> (exponent adiabatic): ${q("gad")} = ${q("CMp")}/${q("CMV")} = ${sb("c", "p")}/${sb("c", "V")}.</p><p>Pentru gazul ideal monoatomic ${q("CMV")} = (3/2)${q("Rg")}, ${q("CMp")} = (5/2)${q("Rg")}, deci ${q("gad")} = 5/3 ≈ 1,67. Pentru gazele biatomice (azotul, oxigenul, aerul) ${q("gad")} ≈ 1,4.</p>` },
-    { t: "fbox", titlu: "ecuației lui Poisson", f: `${q("pg")}${q("Vg")}<sup>${q("gad")}</sup> = const`, q: ["pg", "Vg", "gad"], forme: { pg: `${sb("p", "2")} = ${sb("p", "1")}(${sb("V", "1")}/${sb("V", "2")})<sup>γ</sup>` }, nota: "Folosind pV = νRT se obține și TV^(γ−1) = const: T₂ = T₁(V₁/V₂)^(γ−1)." },
+    { t: "fbox", titlu: "ecuației lui Poisson", f: `${q("pg")}${q("Vg")}<sup>${q("gad")}</sup> = const`, q: ["pg", "Vg", "gad"], forme: { pg: `${sb("p", "2")} = ${sb("p", "1")}(${sb("V", "1")}/${sb("V", "2")})<sup>γ</sup>` }, nota: "Folosind pV = νRT se obține și TVᵞ⁻¹ = const: T₂ = T₁(V₁/V₂)ᵞ⁻¹." },
     { t: "fig", id: "t2poisson", cap: "Adiabata pV^γ = const coboară mai abrupt decât izoterma pV = const care trece prin aceeași stare.",
       pts: [
         { x: 30.6, y: 21.4, t: "Starea comună", d: "Prin starea 1 trec o izotermă și o adiabată.", k: ["s"] },
@@ -595,7 +595,7 @@ T["2-9"] = {
     { id: "q5", tip: "unic", text: "Ce se întâmplă cu temperatura gazului la destinderea adiabatică?", opt: ["Scade", "Crește", "Rămâne constantă", "Depinde de presiune"], c: 0, ex: "L = −ΔU > 0, deci energia internă și temperatura scad." },
     { id: "q6", tip: "comp", text: "Pentru aerul (biatomic) indicele adiabatic este aproximativ ___.", num: true, c: [1.4], ex: "Pentru gazele biatomice γ ≈ 1,4." },
     { id: "q7", tip: "af", text: "Formarea norilor se explică prin răcirea aerului la destinderea adiabatică.", c: true, ex: "Adevărat: aerul care urcă se destinde, se răcește și vaporii se condensează." },
-    { id: "q8", tip: "unic", text: "Ce relație leagă temperatura și volumul în transformarea adiabatică?", opt: ["TV^(γ−1) = const", "TV = const", "T/V = const", "TV^γ = const"], c: 0, ex: "Din pV^γ = const și pV = νRT rezultă TV^(γ−1) = const." },
+    { id: "q8", tip: "unic", text: "Ce relație leagă temperatura și volumul în transformarea adiabatică?", opt: ["TVᵞ⁻¹ = const", "TV = const", "T/V = const", "TV^γ = const"], c: 0, ex: "Din pV^γ = const și pV = νRT rezultă TVᵞ⁻¹ = const." },
     { id: "q9", tip: "pot", text: "Potrivește transformarea cu ecuația ei.", st: ["Izotermă", "Adiabatică", "Izobară", "Izocoră"], dr: ["V/T = const", "pV^γ = const", "p/T = const", "pV = const"], c: [3, 1, 0, 2], ex: "Izotermă: pV; adiabatică: pV^γ; izobară: V/T; izocoră: p/T." }
   ],
   probleme: [
@@ -609,7 +609,7 @@ T["2-9"] = {
       cer: [{ l: q("Mm"), u: "kg/mol", v: 0.032 }], indiciu: "cp − cV = R/M.",
       rez: { seDa: [`${sb("c", "p")} − ${sb("c", "V")} = 260&nbsp;J/(kg·K)`], si: ["datele sunt în SI"], pasi: [`${q("Mm")} = ${fr(q("Rg"), `${sb("c", "p")} − ${sb("c", "V")}`)} = ${fr("8,31", "260")}&nbsp;kg/mol ≈ 0,032&nbsp;kg/mol`, `Gazul este oxigenul O₂`], r: `${q("Mm")} ≈ 0,032&nbsp;kg/mol (oxigen)` } },
     { id: "p4", nivel: 2, text: "Un gaz ideal monoatomic cu presiunea de 100&nbsp;kPa și temperatura de 300&nbsp;K se destinde adiabatic până la un volum de 2 ori mai mare. Determină presiunea și temperatura finală.",
-      cer: [{ l: sb("p", "2"), u: "kPa", v: 31.5 }, { l: sb("T", "2"), u: "K", v: 189 }], indiciu: "p₂ = p₁(V₁/V₂)^γ; T₂ = T₁(V₁/V₂)^(γ−1).",
+      cer: [{ l: sb("p", "2"), u: "kPa", v: 31.5 }, { l: sb("T", "2"), u: "K", v: 189 }], indiciu: "p₂ = p₁(V₁/V₂)^γ; T₂ = T₁(V₁/V₂)ᵞ⁻¹.",
       rez: { seDa: [`${sb("p", "1")} = 100&nbsp;kPa; ${sb("T", "1")} = 300&nbsp;K`, `${sb("V", "2")}/${sb("V", "1")} = 2; ${q("gad")} = 5/3`], si: [`${sb("p", "1")} = ${s("1", 5, "Pa")}`], pasi: [`${sb("p", "2")} = 100 × 2<sup>−5/3</sup>&nbsp;kPa ≈ 31,5&nbsp;kPa`, `${sb("T", "2")} = 300 × 2<sup>−2/3</sup>&nbsp;K ≈ 189&nbsp;K`], r: `${sb("p", "2")} ≈ 31,5&nbsp;kPa; ${sb("T", "2")} ≈ 189&nbsp;K` } },
     { id: "p5", nivel: 3, text: "În cilindrul unui motor Diesel aerul (γ = 1,4) cu temperatura de 300&nbsp;K și presiunea de 100&nbsp;kPa este comprimat adiabatic de 16 ori. Determină temperatura și presiunea aerului la sfârșitul compresiei.",
       cer: [{ l: sb("T", "2"), u: "K", v: 909.4 }, { l: sb("p", "2"), u: "MPa", v: 4.85 }], indiciu: "16^0,4 ≈ 3,03; 16^1,4 ≈ 48,5.",

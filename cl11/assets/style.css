@@ -455,9 +455,10 @@ table.mt td:nth-child(2){font:400 20px 'Times New Roman',serif}
 b.cpt-hit,h4.cpt-hit{background:color-mix(in srgb,#f59e0b 35%,transparent);border-radius:6px}
 @keyframes cpthit{0%,60%{box-shadow:0 0 0 4px color-mix(in srgb,#f59e0b 55%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
 /* Radical */
-.sq{display:inline-flex;align-items:stretch;white-space:nowrap}
-.sq-s{font-size:1.15em;line-height:1;align-self:flex-end;margin-right:-.05em}
-.sq-in{border-top:1.5px solid currentColor;padding:.12em .15em 0;display:inline-flex;align-items:center;gap:.15em}
+.sq{display:inline-flex;align-items:stretch;white-space:nowrap;vertical-align:middle}
+.sq-s{width:.62em;flex:none;color:transparent;overflow:hidden;position:relative;font-size:1em;line-height:1}
+.sq-s::before{content:"";position:absolute;inset:0;background:currentColor;color:var(--ink);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 23 L5 20 L10.5 38 L19.6 .7' fill='none' stroke='%23000' stroke-width='1.7' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 23 L5 20 L10.5 38 L19.6 .7' fill='none' stroke='%23000' stroke-width='1.7' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100%}
+.sq-in{border-top:1.5px solid currentColor;padding:.12em .15em 0;display:inline-block}
 /* Simulări: corpul se poate trage cu cursorul */
 .sim canvas.trage{cursor:grab;touch-action:none}
 .sim canvas.trage.tras{cursor:grabbing}
@@ -710,3 +711,12 @@ body.ev-on .lgs{display:none}
 .box>h4 .lbl{white-space:normal;min-width:0;flex-shrink:1}
 @media(max-width:560px){.card>table.tab{display:block;overflow-x:auto}table.tab th,table.tab td{padding:7px 5px;font-size:12.5px}}
 .savanti{display:grid;grid-template-columns:repeat(3,minmax(0,170px));gap:18px;margin-top:14px}.savanti figure{margin:0}.savanti img{display:block;width:100%;aspect-ratio:15/19;object-fit:cover;border-radius:14px;box-shadow:0 8px 20px -10px rgba(5,14,40,.6)}.savanti figcaption{margin-top:7px;font-size:12.5px;line-height:1.35;color:var(--mut);text-align:left;hyphens:auto;overflow-wrap:anywhere}.savanti figcaption b{display:block;color:var(--ink,inherit);font-size:14px}@media(max-width:520px){.savanti{gap:10px}.savanti figcaption{font-size:11px}}
+
+/* formula exprimată: un singur rând, cu derulare laterală pe ecran îngust */
+.fbl{white-space:nowrap;margin:auto;line-height:1.5;text-align:center}
+.fbl small{font:600 15px Inter,system-ui,sans-serif;color:var(--mut);margin-left:.4em}
+.fbl.fb0{white-space:normal}.fb0 br{display:none}@media(max-width:560px){.fb0 br{display:inline}}
+.par{display:inline-block;font-size:1.9em;line-height:.6;vertical-align:-.17em;font-weight:300}
+.fbl sup:has(+*),.fbl sup{line-height:0}
+.fb-x{row-gap:8px}
+@media(max-width:560px){.fb-f:has(.fbl){font-size:27px}}

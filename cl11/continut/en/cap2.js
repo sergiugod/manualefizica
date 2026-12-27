@@ -565,7 +565,7 @@ T["2-9"] = {
   invata: [
     { t: "p", h: `In an adiabatic process the gas exchanges no heat with the surroundings: ${q("Qc")} = 0, so ${q("Lgz")} = −Δ${q("Ui")} = −${q("niu")}${q("CMV")}Δ${q("Tk")}. The pressure, the volume and the temperature change at the same time, so the Boyle–Mariotte, Gay-Lussac and Charles laws do not apply.` },
     { t: "def", titlu: "The adiabatic index", h: `<p>The ratio of the molar heat capacity at constant pressure to the molar heat capacity at constant volume is called the <b>adiabatic index</b> (adiabatic exponent): ${q("gad")} = ${q("CMp")}/${q("CMV")} = ${sb("c", "p")}/${sb("c", "V")}.</p><p>For a monatomic ideal gas ${q("CMV")} = (3/2)${q("Rg")}, ${q("CMp")} = (5/2)${q("Rg")}, so ${q("gad")} = 5/3 ≈ 1.67. For diatomic gases (nitrogen, oxygen, air) ${q("gad")} ≈ 1.4.</p>` },
-    { t: "fbox", titlu: "for Poisson's equation", f: `${q("pg")}${q("Vg")}<sup>${q("gad")}</sup> = const`, q: ["pg", "Vg", "gad"], forme: { pg: `${sb("p", "2")} = ${sb("p", "1")}(${sb("V", "1")}/${sb("V", "2")})<sup>γ</sup>` }, nota: "Using pV = νRT we also get TV^(γ−1) = const: T₂ = T₁(V₁/V₂)^(γ−1)." },
+    { t: "fbox", titlu: "for Poisson's equation", f: `${q("pg")}${q("Vg")}<sup>${q("gad")}</sup> = const`, q: ["pg", "Vg", "gad"], forme: { pg: `${sb("p", "2")} = ${sb("p", "1")}(${sb("V", "1")}/${sb("V", "2")})<sup>γ</sup>` }, nota: "Using pV = νRT we also get TVᵞ⁻¹ = const: T₂ = T₁(V₁/V₂)ᵞ⁻¹." },
     { t: "fig", id: "t2poisson", cap: "The adiabat pV^γ = const falls more steeply than the isotherm pV = const passing through the same state.",
       pts: [
         { x: 30.6, y: 21.4, t: "The common state", d: "An isotherm and an adiabat pass through state 1.", k: ["s"] },
@@ -595,7 +595,7 @@ T["2-9"] = {
     { id: "q5", tip: "unic", text: "What happens to the temperature of a gas during adiabatic expansion?", opt: ["It decreases", "It increases", "It stays constant", "It depends on the pressure"], c: 0, ex: "L = −ΔU > 0, so the internal energy and the temperature decrease." },
     { id: "q6", tip: "comp", text: "For air (diatomic) the adiabatic index is about ___.", num: true, c: [1.4], ex: "For diatomic gases γ ≈ 1.4." },
     { id: "q7", tip: "af", text: "The formation of clouds is explained by the cooling of air during adiabatic expansion.", c: true, ex: "True: rising air expands, cools, and the vapour condenses." },
-    { id: "q8", tip: "unic", text: "Which relation links the temperature and the volume in an adiabatic process?", opt: ["TV^(γ−1) = const", "TV = const", "T/V = const", "TV^γ = const"], c: 0, ex: "From pV^γ = const and pV = νRT it follows that TV^(γ−1) = const." },
+    { id: "q8", tip: "unic", text: "Which relation links the temperature and the volume in an adiabatic process?", opt: ["TVᵞ⁻¹ = const", "TV = const", "T/V = const", "TV^γ = const"], c: 0, ex: "From pV^γ = const and pV = νRT it follows that TVᵞ⁻¹ = const." },
     { id: "q9", tip: "pot", text: "Match the process with its equation.", st: ["Isothermal", "Adiabatic", "Isobaric", "Isochoric"], dr: ["V/T = const", "pV^γ = const", "p/T = const", "pV = const"], c: [3, 1, 0, 2], ex: "Isothermal: pV; adiabatic: pV^γ; isobaric: V/T; isochoric: p/T." }
   ],
   probleme: [
@@ -609,7 +609,7 @@ T["2-9"] = {
       cer: [{ l: q("Mm"), u: "kg/mol", v: 0.032 }], indiciu: "cp − cV = R/M.",
       rez: { seDa: [`${sb("c", "p")} − ${sb("c", "V")} = 260&nbsp;J/(kg·K)`], si: ["the data are in SI units"], pasi: [`${q("Mm")} = ${fr(q("Rg"), `${sb("c", "p")} − ${sb("c", "V")}`)} = ${fr("8.31", "260")}&nbsp;kg/mol ≈ 0.032&nbsp;kg/mol`, `The gas is oxygen O₂`], r: `${q("Mm")} ≈ 0.032&nbsp;kg/mol (oxygen)` } },
     { id: "p4", nivel: 2, text: "A monatomic ideal gas at a pressure of 100&nbsp;kPa and a temperature of 300&nbsp;K expands adiabatically to twice its volume. Find the final pressure and temperature.",
-      cer: [{ l: sb("p", "2"), u: "kPa", v: 31.5 }, { l: sb("T", "2"), u: "K", v: 189 }], indiciu: "p₂ = p₁(V₁/V₂)^γ; T₂ = T₁(V₁/V₂)^(γ−1).",
+      cer: [{ l: sb("p", "2"), u: "kPa", v: 31.5 }, { l: sb("T", "2"), u: "K", v: 189 }], indiciu: "p₂ = p₁(V₁/V₂)^γ; T₂ = T₁(V₁/V₂)ᵞ⁻¹.",
       rez: { seDa: [`${sb("p", "1")} = 100&nbsp;kPa; ${sb("T", "1")} = 300&nbsp;K`, `${sb("V", "2")}/${sb("V", "1")} = 2; ${q("gad")} = 5/3`], si: [`${sb("p", "1")} = ${s("1", 5, "Pa")}`], pasi: [`${sb("p", "2")} = 100 × 2<sup>−5/3</sup>&nbsp;kPa ≈ 31.5&nbsp;kPa`, `${sb("T", "2")} = 300 × 2<sup>−2/3</sup>&nbsp;K ≈ 189&nbsp;K`], r: `${sb("p", "2")} ≈ 31.5&nbsp;kPa; ${sb("T", "2")} ≈ 189&nbsp;K` } },
     { id: "p5", nivel: 3, text: "In the cylinder of a Diesel engine, air (γ = 1.4) at 300&nbsp;K and 100&nbsp;kPa is compressed adiabatically 16 times. Find the temperature and pressure of the air at the end of compression.",
       cer: [{ l: sb("T", "2"), u: "K", v: 909.4 }, { l: sb("p", "2"), u: "MPa", v: 4.85 }], indiciu: "16^0.4 ≈ 3.03; 16^1.4 ≈ 48.5.",

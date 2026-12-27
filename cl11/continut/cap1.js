@@ -110,7 +110,7 @@ T["1-2"] = {
       opt: ["Polenul se dilată", "Moleculele de apă se mișcă mai repede și lovesc mai puternic granula", "Apa devine mai densă", "Granula se încarcă electric"], c: 1,
       ex: "La temperatură mai înaltă moleculele lichidului au viteze mai mari; impulsurile primite de granulă cresc, deci și mișcarea ei.",
       indiciu: "Gândește-te ce pune în mișcare granula de polen." },
-    { t: "ist", titlu: "Amedeo Avogadro (1776–1856)", h: "Fizician italian. În 1811 a formulat ipoteza că volume egale din gaze diferite, la aceeași temperatură și presiune, conțin același număr de molecule. Numărul de particule dintr-un mol îi poartă numele." },
+    { t: "ist", img: "img/savant-avogadro.webp", sursa: "Portret din secolul al XIX-lea", titlu: "Amedeo Avogadro (1776–1856)", h: "Fizician italian. În 1811 a formulat ipoteza că volume egale din gaze diferite, la aceeași temperatură și presiune, conțin același număr de molecule. Numărul de particule dintr-un mol îi poartă numele." },
     { t: "ret", titlu: "Reține", h: `<p>Substanța este formată din molecule care se mișcă haotic și interacționează. Difuziunea și mișcarea browniană confirmă mișcarea moleculelor.</p><p>${q("niu")} = ${q("m")}/${q("Mm")} = ${q("Nm")}/${q("NA")}; ${q("Mm")} = ${q("Mr")} · 10⁻³&nbsp;kg/mol; ${q("NA")} = ${NA}; un mol de gaz în condiții normale ocupă 22,4&nbsp;L.</p>` },
     { t: "marimi", lista: ["uam", "Mr", "Mm", "NA", "niu", "Nm", "m0", "VM"] },
     { t: "concepte", lista: ["structură discretă", "Molecula", "atomi", "simplă", "compusă", "difuziune", "mișcarea browniană", "Principiile teoriei cinetico-moleculare", "unitatea atomică de masă", "Masa moleculară relativă", "Molul", "numărul lui Avogadro", "Masa molară", "cantitatea de substanță", "volum molar"] }
@@ -243,7 +243,7 @@ T["1-4"] = {
       opt: ["S-a micșorat de 2 ori", "Nu s-a schimbat", "S-a dublat", "A crescut de 4 ori"], c: 2,
       ex: "p = n m₀υT²/3 este direct proporțională cu concentrația: loviturile sunt de două ori mai dese.",
       indiciu: "Caută în formula fundamentală cum depinde p de n." },
-    { t: "ist", titlu: "Rudolf Clausius (1822–1888)", h: "Fizician german, unul dintre fondatorii termodinamicii și ai teoriei cinetice a gazelor. A calculat pentru prima dată presiunea gazului din mișcarea moleculelor, a introdus noțiunile de sferă de acțiune moleculară și de parcurs liber mediu, a formulat principiul al doilea al termodinamicii și a introdus entropia." },
+    { t: "ist", img: "img/savant-clausius.webp", sursa: "Fotografie din secolul al XIX-lea", titlu: "Rudolf Clausius (1822–1888)", h: "Fizician german, unul dintre fondatorii termodinamicii și ai teoriei cinetice a gazelor. A calculat pentru prima dată presiunea gazului din mișcarea moleculelor, a introdus noțiunile de sferă de acțiune moleculară și de parcurs liber mediu, a formulat principiul al doilea al termodinamicii și a introdus entropia." },
     { t: "ret", titlu: "Reține", h: `<p>Gazul ideal: molecule-puncte materiale, fără interacțiune la distanță, cu ciocniri perfect elastice.</p><p>${q("pg")} = (1/3)${q("nm")}${q("m0")}${q("vT")}² = (2/3)${q("nm")}${q("etr")}; energia cinetică a tuturor moleculelor ${q("Etr")} = (3/2)${q("pg")}${q("Vg")}.</p>` },
     { t: "marimi", lista: ["pg", "nm", "m0", "vT", "etr", "Etr"] },
     { t: "concepte", lista: ["presiunea gazului", "gazul ideal", "viteză pătratică medie", "viteză termică", "formula fundamentală a teoriei cinetico-moleculare"] }
@@ -367,7 +367,7 @@ T["1-6"] = {
       opt: ["Ale heliului", "Ale oxigenului", "Sunt egale", "Depinde de presiune"], c: 2,
       ex: "ε̄tr = 3kT/2 depinde numai de temperatură. Vitezele diferă: atomii de heliu, mai ușori, sunt mai rapizi.",
       indiciu: "Uită-te din ce mărimi depinde ε̄tr." },
-    { t: "ist", titlu: "Ludwig Boltzmann (1844–1906)", h: "Fizician austriac, unul dintre creatorii fizicii statistice. A arătat că energia cinetică medie a moleculelor este proporțională cu temperatura absolută și a dat interpretarea statistică a principiului al doilea al termodinamicii. Constanta k îi poartă numele." },
+    { t: "ist", img: "img/savant-boltzmann.webp", sursa: "Portret din secolul al XIX-lea", titlu: "Ludwig Boltzmann (1844–1906)", h: "Fizician austriac, unul dintre creatorii fizicii statistice. A arătat că energia cinetică medie a moleculelor este proporțională cu temperatura absolută și a dat interpretarea statistică a principiului al doilea al termodinamicii. Constanta k îi poartă numele." },
     { t: "ret", titlu: "Reține", h: `<p>${q("etr")} = 3${q("kB")}${q("Tk")}/2; ${q("pg")} = ${q("nm")}${q("kB")}${q("Tk")}; ${q("vT")} = √(3${q("Rg")}${q("Tk")}/${q("Mm")}).</p><p>Ecuația de stare: ${q("pg")}${q("Vg")} = ${q("niu")}${q("Rg")}${q("Tk")} = (${q("m")}/${q("Mm")})${q("Rg")}${q("Tk")}, cu R ≈ ${RG}; densitatea ${q("rhoG")} = ${q("pg")}${q("Mm")}/(${q("Rg")}${q("Tk")}).</p>` },
     { t: "marimi", lista: ["etr", "kB", "Tk", "nm", "Rg", "niu", "Mm", "vT", "rhoG"] },
     { t: "concepte", lista: ["numărul lui Loschmidt", "constanta universală a gazelor", "ecuație de stare a gazului ideal", "Viteza termică"] }
@@ -458,7 +458,7 @@ T["1-7"] = {
       opt: ["Se micșorează de 2 ori", "Rămâne același", "Se dublează", "Crește de 4 ori"], c: 2,
       ex: "Transformare izotermă: pV = const. Presiunea scade de 2 ori, deci volumul se dublează.",
       indiciu: "Ce parametru rămâne constant? Aplică legea corespunzătoare." },
-    { t: "ist", titlu: "Joseph Louis Gay-Lussac (1778–1850)", h: "Fizician și chimist francez. În zboruri cu aerostatul a studiat temperatura și umiditatea aerului la diferite înălțimi. A arătat că toate gazele au același coeficient de dilatare termică și a cercetat comportarea gazelor și a vaporilor." },
+    { t: "ist", img: "img/savant-gay-lussac.webp", sursa: "Litografie din secolul al XIX-lea", titlu: "Joseph Louis Gay-Lussac (1778–1850)", h: "Fizician și chimist francez. În zboruri cu aerostatul a studiat temperatura și umiditatea aerului la diferite înălțimi. A arătat că toate gazele au același coeficient de dilatare termică și a cercetat comportarea gazelor și a vaporilor." },
     { t: "ret", titlu: "Reține", h: `<p>Izotermă: ${q("pg")}${q("Vg")} = const. Izobară: ${q("Vg")}/${q("Tk")} = const. Izocoră: ${q("pg")}/${q("Tk")} = const (pentru m = const).</p><p>Ecuația Clapeyron: ${q("pg")}${q("Vg")}/${q("Tk")} = const; Clapeyron–Mendeleev: ${q("pg")}${q("Vg")} = (${q("m")}/${q("Mm")})${q("Rg")}${q("Tk")}. Legea lui Dalton: presiunea amestecului este suma presiunilor parțiale.</p>` },
     { t: "marimi", lista: ["pg", "Vg", "Tk", "tg", "V0g", "p0g", "alV", "betp", "rhoG"] },
     { t: "concepte", lista: ["izotermă", "izobară", "izocoră", "Legea Boyle–Mariotte", "Legea lui Gay-Lussac", "Legea lui Charles", "gaz ideal", "Legea lui Dalton", "Presiunea parțială"] }

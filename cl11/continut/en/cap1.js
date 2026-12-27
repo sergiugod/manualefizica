@@ -110,7 +110,7 @@ T["1-2"] = {
       opt: ["The pollen expands", "The water molecules move faster and hit the grain harder", "The water becomes denser", "The grain becomes electrically charged"], c: 1,
       ex: "At a higher temperature the molecules of the liquid have greater speeds; the impulses received by the grain grow, and so does its motion.",
       indiciu: "Think about what sets the pollen grain in motion." },
-    { t: "ist", titlu: "Amedeo Avogadro (1776–1856)", h: "Italian physicist. In 1811 he put forward the hypothesis that equal volumes of different gases, at the same temperature and pressure, contain the same number of molecules. The number of particles in one mole bears his name." },
+    { t: "ist", img: "img/savant-avogadro.webp", sursa: "19th-century portrait", titlu: "Amedeo Avogadro (1776–1856)", h: "Italian physicist. In 1811 he put forward the hypothesis that equal volumes of different gases, at the same temperature and pressure, contain the same number of molecules. The number of particles in one mole bears his name." },
     { t: "ret", titlu: "Remember", h: `<p>Matter is made of molecules that move chaotically and interact. Diffusion and Brownian motion confirm the motion of molecules.</p><p>${q("niu")} = ${q("m")}/${q("Mm")} = ${q("Nm")}/${q("NA")}; ${q("Mm")} = ${q("Mr")} · 10⁻³&nbsp;kg/mol; ${q("NA")} = ${NA}; one mole of gas under normal conditions occupies 22.4&nbsp;L.</p>` },
     { t: "marimi", lista: ["uam", "Mr", "Mm", "NA", "niu", "Nm", "m0", "VM"] },
     { t: "concepte", lista: ["discrete structure", "Molecule", "atoms", "simple", "compound", "diffusion", "Brownian motion", "The principles of the kinetic-molecular theory", "atomic mass unit", "Relative molecular mass", "Mole", "Avogadro’s number", "Molar mass", "amount of substance", "molar volume"] }
@@ -243,7 +243,7 @@ T["1-4"] = {
       opt: ["It halved", "It did not change", "It doubled", "It grew 4 times"], c: 2,
       ex: "p = n m₀υT²/3 is directly proportional to the concentration: the hits are twice as frequent.",
       indiciu: "Look in the fundamental equation for how p depends on n." },
-    { t: "ist", titlu: "Rudolf Clausius (1822–1888)", h: "German physicist, one of the founders of thermodynamics and of the kinetic theory of gases. He was the first to calculate the pressure of a gas from the motion of molecules, introduced the notions of the sphere of molecular action and of the mean free path, formulated the second law of thermodynamics and introduced entropy." },
+    { t: "ist", img: "img/savant-clausius.webp", sursa: "19th-century photograph", titlu: "Rudolf Clausius (1822–1888)", h: "German physicist, one of the founders of thermodynamics and of the kinetic theory of gases. He was the first to calculate the pressure of a gas from the motion of molecules, introduced the notions of the sphere of molecular action and of the mean free path, formulated the second law of thermodynamics and introduced entropy." },
     { t: "ret", titlu: "Remember", h: `<p>The ideal gas: the molecules are point masses, with no interaction at a distance and perfectly elastic collisions.</p><p>${q("pg")} = (1/3)${q("nm")}${q("m0")}${q("vT")}² = (2/3)${q("nm")}${q("etr")}; the kinetic energy of all the molecules ${q("Etr")} = (3/2)${q("pg")}${q("Vg")}.</p>` },
     { t: "marimi", lista: ["pg", "nm", "m0", "vT", "etr", "Etr"] },
     { t: "concepte", lista: ["pressure of the gas", "ideal gas", "root-mean-square speed", "thermal speed", "fundamental equation of the kinetic-molecular theory"] }
@@ -367,7 +367,7 @@ T["1-6"] = {
       opt: ["Helium", "Oxygen", "They are equal", "It depends on the pressure"], c: 2,
       ex: "ε̄tr = 3kT/2 depends only on temperature. The speeds differ: the lighter helium atoms are faster.",
       indiciu: "Look at which quantities ε̄tr depends on." },
-    { t: "ist", titlu: "Ludwig Boltzmann (1844–1906)", h: "Austrian physicist, one of the creators of statistical physics. He showed that the mean kinetic energy of molecules is proportional to the absolute temperature and gave the statistical interpretation of the second law of thermodynamics. The constant k bears his name." },
+    { t: "ist", img: "img/savant-boltzmann.webp", sursa: "19th-century portrait", titlu: "Ludwig Boltzmann (1844–1906)", h: "Austrian physicist, one of the creators of statistical physics. He showed that the mean kinetic energy of molecules is proportional to the absolute temperature and gave the statistical interpretation of the second law of thermodynamics. The constant k bears his name." },
     { t: "ret", titlu: "Remember", h: `<p>${q("etr")} = 3${q("kB")}${q("Tk")}/2; ${q("pg")} = ${q("nm")}${q("kB")}${q("Tk")}; ${q("vT")} = √(3${q("Rg")}${q("Tk")}/${q("Mm")}).</p><p>Equation of state: ${q("pg")}${q("Vg")} = ${q("niu")}${q("Rg")}${q("Tk")} = (${q("m")}/${q("Mm")})${q("Rg")}${q("Tk")}, with R ≈ ${RG}; density ${q("rhoG")} = ${q("pg")}${q("Mm")}/(${q("Rg")}${q("Tk")}).</p>` },
     { t: "marimi", lista: ["etr", "kB", "Tk", "nm", "Rg", "niu", "Mm", "vT", "rhoG"] },
     { t: "concepte", lista: ["Loschmidt’s number", "universal gas constant", "equation of state of an ideal gas", "Thermal speed"] }
@@ -458,7 +458,7 @@ T["1-7"] = {
       opt: ["It halves", "It stays the same", "It doubles", "It grows 4 times"], c: 2,
       ex: "Isothermal transformation: pV = const. The pressure drops 2 times, so the volume doubles.",
       indiciu: "Which parameter stays constant? Apply the corresponding law." },
-    { t: "ist", titlu: "Joseph Louis Gay-Lussac (1778–1850)", h: "French physicist and chemist. In balloon flights he studied the temperature and humidity of the air at different heights. He showed that all gases have the same coefficient of thermal expansion and investigated the behaviour of gases and vapours." },
+    { t: "ist", img: "img/savant-gay-lussac.webp", sursa: "19th-century lithograph", titlu: "Joseph Louis Gay-Lussac (1778–1850)", h: "French physicist and chemist. In balloon flights he studied the temperature and humidity of the air at different heights. He showed that all gases have the same coefficient of thermal expansion and investigated the behaviour of gases and vapours." },
     { t: "ret", titlu: "Remember", h: `<p>Isotherm: ${q("pg")}${q("Vg")} = const. Isobar: ${q("Vg")}/${q("Tk")} = const. Isochore: ${q("pg")}/${q("Tk")} = const (for m = const).</p><p>Clapeyron’s equation: ${q("pg")}${q("Vg")}/${q("Tk")} = const; Clapeyron–Mendeleev: ${q("pg")}${q("Vg")} = (${q("m")}/${q("Mm")})${q("Rg")}${q("Tk")}. Dalton’s law: the pressure of the mixture is the sum of the partial pressures.</p>` },
     { t: "marimi", lista: ["pg", "Vg", "Tk", "tg", "V0g", "p0g", "alV", "betp", "rhoG"] },
     { t: "concepte", lista: ["isothermal", "isobaric", "isochoric", "The Boyle–Mariotte law", "Gay-Lussac’s law", "Charles’s law", "ideal gas", "Dalton’s law", "Partial pressure"] }

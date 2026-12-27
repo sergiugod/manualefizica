@@ -281,6 +281,90 @@
    "Los": "[Los] = {1¦4π^2 · [nos]^2 · [Cos]}",
    "Cos": "[Cos] = {1¦4π^2 · [nos]^2 · [Los]}"
   }
+ },
+ "3-6": {
+  "0": {
+   "vun": "[vun] = {[cvd]¦[nab]}"
+  }
+ },
+ "3-7": {
+  "0": {
+   "nab": "[nab] = {[dop]¦[dge]}",
+   "dge": "[dge] = {[dop]¦[nab]}"
+  },
+  "1": {
+   "mod": "[mod] = {[dif]¦[lmb]}",
+   "lmb": "[lmb] = {[dif]¦[mod]}"
+  },
+  "2": {
+   "mod": "[mod] = {[dif]¦[lmb]} − {1¦2}",
+   "lmb": "[lmb] = {2[dif]¦2[mod] + 1}"
+  },
+  "3": {
+   "mod": "[mod] = {[ymx] · [dfa]¦[lmb] · [Dec]}",
+   "lmb": "[lmb] = {[ymx] · [dfa]¦[mod] · [Dec]}",
+   "Dec": "[Dec] = {[ymx] · [dfa]¦[mod] · [lmb]}",
+   "dfa": "[dfa] = {[mod] · [lmb] · [Dec]¦[ymx]}"
+  },
+  "4": {
+   "lmb": "[lmb] = {[ifr] · [dfa]¦[Dec]}",
+   "Dec": "[Dec] = {[ifr] · [dfa]¦[lmb]}",
+   "dfa": "[dfa] = {[lmb] · [Dec]¦[ifr]}"
+  },
+  "5": {
+   "nab": "[nab] = {2[dif] − [lmb]¦4[gpl]}",
+   "gpl": "[gpl] = {2[dif] − [lmb]¦4[nab]}",
+   "lmb": "[lmb] = 2[dif] − 4[nab] · [gpl]"
+  },
+  "6": {
+   "mod": "[mod] = {[rNw]^2¦[Rcl] · [lmb]} + {1¦2}",
+   "Rcl": "[Rcl] = {2[rNw]^2¦⟮2[mod] − 1⟯ · [lmb]}",
+   "lmb": "[lmb] = {2[rNw]^2¦⟮2[mod] − 1⟯ · [Rcl]}"
+  },
+  "7": {
+   "mod": "[mod] = {[rNw]^2¦[Rcl] · [lmb]}",
+   "Rcl": "[Rcl] = {[rNw]^2¦[mod] · [lmb]}",
+   "lmb": "[lmb] = {[rNw]^2¦[mod] · [Rcl]}"
+  }
+ },
+ "3-8": {
+  "0": {
+   "nzg": "[nzg] = {1¦[dre]}"
+  },
+  "1": {
+   "dre": "[dre] = {[mod] · [lmb]¦sin [phd]}",
+   "phd": "sin [phd] = {[mod] · [lmb]¦[dre]}",
+   "mod": "[mod] = {[dre] · sin [phd]¦[lmb]}",
+   "lmb": "[lmb] = {[dre] · sin [phd]¦[mod]}"
+  },
+  "2": {
+   "dre": "[dre] = {[mod] · [lmb] · [Dec]¦[ldi]}",
+   "ldi": "[ldi] = {[mod] · [lmb] · [Dec]¦[dre]}",
+   "mod": "[mod] = {[dre] · [ldi]¦[lmb] · [Dec]}",
+   "Dec": "[Dec] = {[dre] · [ldi]¦[mod] · [lmb]}"
+  }
+ },
+ "3-9": {
+  "0": {
+   "Ip0": "[Ip0] = {[Ipt]¦cos^2 [phm]}",
+   "phm": "cos [phm] = «{[Ipt]¦[Ip0]}»"
+  },
+  "1": {
+   "Ixa": "[Ixa] = [Ina] · {1 + [Pgr]¦1 − [Pgr]}",
+   "Ina": "[Ina] = [Ixa] · {1 − [Pgr]¦1 + [Pgr]}"
+  },
+  "2": {
+   "n2r": "[n2r] = [n1r] · @tg@ [ibr]",
+   "n1r": "[n1r] = {[n2r]¦@tg@ [ibr]}"
+  }
+ },
+ "3-10": {
+  "0": {
+   "I1r": "[I1r] = [I2r] · {[l2r]^(4)¦[l1r]^(4)}",
+   "I2r": "[I2r] = [I1r] · {[l1r]^(4)¦[l2r]^(4)}",
+   "l1r": "[l1r] = [l2r] · ⟮{[I2r]¦[I1r]}⟯^(1/4)",
+   "l2r": "[l2r] = [l1r] · ⟮{[I1r]¦[I2r]}⟯^(1/4)"
+  }
  }
 };
   const LG = { ro: 0, ru: 1, en: 2 }[window.I18N ? window.I18N.limba : "ro"] || 0;

@@ -48,7 +48,7 @@
       <rect x="14" y="${190 + H}" width="692" height="38" fill="url(#spg${t})"/>
       ${lim.map((l, k) => `<path d="M${X(l)} ${188 + H}v46" stroke="#fff" stroke-width="1.6"/>` + tx(Math.min(690, Math.max(30, X(l) + (k === 4 ? -9 : k === 5 ? 0 : k === 2 ? 0 : 0))), 252 + H, nr(l), `font-size:${o.um ? 15.5 : 16}px;font-weight:700`)).join("")}
       ${tx(360, 270 + H, `λ, ${um}`, "font-size:15px;font-weight:700;opacity:.85")}</svg>`;
-    let p = v.findIndex((b) => b.id === o.inainte); if (p < 0) p = v.findIndex((b) => b.t === "ret"); while (p > 0 && v[p - 1].t === "stiai") p--;
+    let p = v.findIndex((b) => b.spec) + 1 || v.findIndex((b) => b.id === o.inainte); if (p < 0) p = v.findIndex((b) => b.t === "ret"); while (p > 0 && v[p - 1].t === "stiai") p--;
     v.splice(p, 0, { t: "fig", id: "spectruCulori", cap: [
       "Culorile luminii, de la unda cea mai lungă la cea mai scurtă. Le ții minte ușor cu cuvântul <b>ROGVAIV</b>: inițialele lor, în ordine. Jos, spectrul la scară.",
       "Цвета света от самой длинной волны к самой короткой. Запомнить порядок помогает фраза <b>«Каждый охотник желает знать, где сидит фазан»</b>: первые буквы слов — первые буквы цветов. Внизу — спектр в масштабе.",

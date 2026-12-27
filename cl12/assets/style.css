@@ -718,3 +718,4 @@ body.ev-on .lgs{display:none}
 .fbl sup:has(+*),.fbl sup{line-height:0}
 .fb-x{row-gap:8px}
 @media(max-width:560px){.fb-f:has(.fbl){font-size:27px}}
+.sim-expl{margin:12px 0;padding:12px 14px;border-radius:12px;border-left:4px solid #f59e0b;background:rgba(245,158,11,.12);line-height:1.5}

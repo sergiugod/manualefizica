@@ -2988,84 +2988,8 @@ S.labIzocor = (el, extra) => {
   });
 };
 
-S.campB = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: câmpul magnetic al conductorului parcurs de curent");
-  indemn(box, "Privește conductorul de sus. Pornește curentul, schimbă-i sensul și trage busola mare prin jur.");
-  const P = panza(box, 640, 300, "Conductor perpendicular pe desen, înconjurat de busole");
-  const r = afisaj(box, [["I", "Intensitatea curentului I"], ["r", "Distanța r"], ["B", "Inducția magnetică B"]]);
-  const ctl = controale(box, `${rng("I", "I, A", 0, 30, 1, 15)}<button class="btn alt" data-k="s">Schimbă sensul curentului</button>`);
-  const SI = ctl.querySelector('[data-k="I"]');
-  let sens = 1, pr = [420, 150];             // sens 1: curentul iese din desen (spre noi)
-  ctl.querySelector('[data-k="s"]').onclick = () => { sens = -sens; };
-  const CX = 320, CY = 150, PXM = 1000;      // 100 px = 10 cm
-  tragere(P, { start: (a, b) => Math.hypot(a - pr[0], b - pr[1]) < 26, muta: (a, b) => { pr = [Math.max(20, Math.min(620, a)), Math.max(20, Math.min(280, b))]; }, lasa: () => {} });
-  const unghi = (px, py, I) => { if (!I) return -Math.PI / 2; const a = Math.atan2(py - CY, px - CX); return a - sens * Math.PI / 2; };
-  return bucla(P.c, () => {
-    const I = +SI.value; ctl.querySelector('[data-v="I"]').textContent = I;
-    const x = P.x; x.clearRect(0, 0, 640, 300);
-    if (I) [50, 95, 140].forEach((R) => { x.strokeStyle = "rgba(126,224,245,.28)"; x.lineWidth = 1.5; x.beginPath(); x.arc(CX, CY, R, 0, PI2); x.stroke();
-      const a = Math.PI / 4, px = CX + R * Math.cos(a), py = CY + R * Math.sin(a), t = a - sens * Math.PI / 2; sageata(x, px, py, px + 14 * Math.cos(t), py + 14 * Math.sin(t), C.sky, 2); });
-    for (let i = 0; i < 12; i++) for (const R of [70, 120]) { const a = i * PI2 / 12 + (R > 100 ? 0.26 : 0), px = CX + R * Math.cos(a), py = CY + R * Math.sin(a); busola(x, px, py, unghi(px, py, I), 10); }
-    sfera(x, CX, CY, 16, "#ffcf9a", "#b8601c");
-    if (sens > 0) disc(x, CX, CY, 4, "#1b1b1b"); else { linie(x, CX - 7, CY - 7, CX + 7, CY + 7, "#1b1b1b", 3); linie(x, CX + 7, CY - 7, CX - 7, CY + 7, "#1b1b1b", 3); }
-    busola(x, pr[0], pr[1], unghi(pr[0], pr[1], I), 20);
-    const d = Math.max(16, Math.hypot(pr[0] - CX, pr[1] - CY)) / PXM, B = I ? MU0 * I / (PI2 * d) : 0;
-    text(x, TR(sens > 0 ? "curentul iese din desen" : "curentul intră în desen"), 16, 288, C.muted, "left", "600 13px Inter, sans-serif");
-    r.I.textContent = I + " A"; r.r.textContent = fmt(d * 100, 1) + " cm"; r.B.textContent = B ? sci(B) + " T" : "0 T";
-  });
-};
 
 
-/* ---------- 1.3 Particula încărcată în câmp magnetic sau electric (preluată din manualul clasei a IX-a) ---------- */
-S.lorentz = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: particula încărcată în câmp magnetic și în câmp electric");
-  indemn(box, "Alege câmpul și particula, apoi lansează particula și urmărește forța care o deviază.");
-  const P = panza(box, 640, 320, "O particulă încărcată intră într-un câmp și își schimbă direcția mișcării");
-  const r = afisaj(box, [["q", "Sarcina particulei"], ["v", "Viteza υ"], ["c", "Câmpul"], ["F", "Forța F"]]);
-  const ctl = controale(box, `<label>Câmpul <select data-k="m"><option value="b">magnetic (intră în desen)</option><option value="e">electric (între plăci)</option></select></label>
-    <label>Particula <select data-k="p"><option value="1">proton</option><option value="-1">electron</option></select></label>
-    ${rng("v", "υ, ·10⁶ m/s", 1, 5, 1, 3)}<span data-k="sb">${rng("B", "B, T", 0.01, 0.1, 0.01, 0.05)}</span><span data-k="se" hidden>${rng("E", "E, ·10⁴ N/C", 1, 5, 1, 2)}</span>
-    <button class="btn" data-k="l">Lansează</button>`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  const lans = () => ({ x: 20, y: 160, vx: 1, vy: 0, urma: [], gata: 0 });
-  let pt = lans();
-  g("m").onchange = () => { g("sb").hidden = g("m").value !== "b"; g("se").hidden = g("m").value === "b"; pt = lans(); };
-  g("p").onchange = () => { pt = lans(); }; g("l").onclick = () => { pt = lans(); };
-  const SP = 150;       // viteza pe desen, px/s
-  return bucla(P.c, (dt) => {
-    const mag = g("m").value === "b", q = +g("p").value, v = +g("v").value, B = +g("B").value, E = +g("E").value;
-    ctl.querySelector('[data-v="v"]').textContent = v; ctl.querySelector('[data-v="B"]').textContent = fx(B, 2); ctl.querySelector('[data-v="E"]').textContent = E;
-    const F = mag ? QE * v * 1e6 * B : QE * E * 1e4;
-    const x = P.x; x.clearRect(0, 0, 640, 320);
-    if (mag) { x.fillStyle = "rgba(126,224,245,.06)"; x.fillRect(150, 10, 480, 300); for (let i = 170; i < 630; i += 38) for (let j = 30; j < 310; j += 38) text(x, "×", i, j + 5, "rgba(190,210,255,.45)", "center", "700 15px Inter, sans-serif"); text(x, "B", 160, 26, C.sky, "left", "italic 700 16px 'Times New Roman', serif"); }
-    else { cutieR(x, 180, 40, 360, 10, 3, "#c7362b", null); cutieR(x, 180, 270, 360, 10, 3, "#1f5fbf", null); for (let i = 0; i < 12; i++) { text(x, "+", 195 + i * 30, 36, "#ff9b8f", "center", "900 13px Inter, sans-serif"); text(x, "−", 195 + i * 30, 298, "#8fc2ff", "center", "900 13px Inter, sans-serif"); } for (let i = 0; i < 9; i++) sageata(x, 205 + i * 40, 70, 205 + i * 40, 98, "rgba(126,224,245,.5)", 1.5); text(x, "E", 552, 92, C.sky, "left", "italic 700 16px 'Times New Roman', serif"); }
-    // mișcarea
-    const dtt = Math.min(dt, 0.03), sp = SP * (0.6 + v * 0.16);
-    let fx2 = 0, fy2 = 0;
-    const inCamp = mag ? pt.x > 150 && pt.y > 10 && pt.y < 310 : pt.x > 180 && pt.x < 540 && pt.y > 50 && pt.y < 270;
-    if (!pt.gata) {
-      if (inCamp && mag) {
-        const R = 300 * v * 0.01 / B * (q > 0 ? 1 : 0.35), w = sp / R * (q > 0 ? -1 : 1), a = w * dtt, c = Math.cos(a), s = Math.sin(a);
-        const vx = pt.vx * c - pt.vy * s, vy = pt.vx * s + pt.vy * c; pt.vx = vx; pt.vy = vy;
-        fx2 = q > 0 ? pt.vy : -pt.vy; fy2 = q > 0 ? -pt.vx : pt.vx;     // perpendiculară pe viteză, spre centrul cercului
-      } else if (inCamp) {
-        const acc = E * (q > 0 ? 0.35 : -0.9) / sp; pt.vy += acc * dtt * 6; const m = Math.hypot(pt.vx, pt.vy); pt.vx /= m; pt.vy /= m; fx2 = 0; fy2 = q > 0 ? 1 : -1;
-      }
-      pt.x += pt.vx * sp * dtt; pt.y += pt.vy * sp * dtt; pt.urma.push([pt.x, pt.y]); if (pt.urma.length > 900) pt.urma.shift();
-      if (pt.x > 660 || pt.x < -20 || pt.y < -20 || pt.y > 340 || pt.urma.length > 880) pt.gata = 1;
-    }
-    x.strokeStyle = q > 0 ? "rgba(255,138,92,.6)" : "rgba(126,224,245,.6)"; x.lineWidth = 2; x.beginPath(); pt.urma.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke();
-    if (!pt.gata) {
-      sageata(x, pt.x, pt.y, pt.x + pt.vx * 46, pt.y + pt.vy * 46, C.sky, 3);
-      if (fx2 || fy2) { const m = Math.hypot(fx2, fy2); sageata(x, pt.x, pt.y, pt.x + fx2 / m * 40, pt.y + fy2 / m * 40, "#ffd166", 3); }
-      sarcina(x, pt.x, pt.y, q, 8);
-    }
-    text(x, "υ", 20, 300, C.sky, "left", "italic 700 15px 'Times New Roman', serif"); text(x, TR("viteza"), 32, 300, C.sky, "left", "600 12px Inter, sans-serif");
-    text(x, "F", 92, 300, "#ffd166", "left", "italic 700 15px 'Times New Roman', serif"); text(x, TR("forța"), 104, 300, "#ffd166", "left", "600 12px Inter, sans-serif");
-    r.q.textContent = (q > 0 ? "+" : "−") + "1,6·10⁻¹⁹ C".replace(",", ZEC); r.v.textContent = v + "·10⁶ m/s";
-    r.c.textContent = mag ? "B = " + fx(B, 2) + " T" : "E = " + E + "·10⁴ N/C"; r.F.textContent = sci(F) + " N";
-  });
-};
 
 
 /* ======================================================================
@@ -3104,71 +3028,6 @@ function galvanometru(x, C, cx, cy, d, r = 34) {
 const nice = (v) => { const e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e); return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * Math.pow(10, e); };
 const lung = (m) => m >= 1 ? fx(m, m < 10 ? 1 : 0).replace(/[.,]0$/, "") + " m" : m >= 0.01 ? taie(fx(m * 100, 1)) + " cm" : m >= 1e-3 ? taie(fx(m * 1000, 1)) + " mm" : taie(fx(m * 1e6, 0)) + " μm";
 
-/* ---------- 1.1 Câmpul magnetic al barei magnetice și al solenoidului ---------- */
-S.campMagnet = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: liniile câmpului magnetic și acul magnetic");
-  indemn(box, "Alege sursa câmpului și trage acul magnetic mare prin jur. Vârful roșu al acului arată sensul liniilor de câmp.");
-  const P = panza(box, 640, 300, "Bara magnetică sau solenoidul, cu liniile câmpului magnetic și un ac magnetic care poate fi mutat");
-  const r = afisaj(box, [["s", "Sursa"], ["n", "Polul nord al sursei"], ["c", "Câmpul în locul acului"]]);
-  const ctl = controale(box, `<label>Sursa <select data-k="s"><option value="m">bara magnetică</option><option value="b">solenoidul</option></select></label><button class="btn alt" data-k="i">Inversează polii</button>`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  let inv = 1, ac = [470, 70], linii = [], cheie = "";
-  g("i").onclick = () => { inv = -inv; };
-  const CX = 320, CY = 150, HW = 70;                // polii la ±HW
-  const camp = (px, py) => {                        // două „sarcini magnetice” la capete (în afara sursei)
-    const nX = CX + inv * HW, sX = CX - inv * HW;
-    const f = (x0, s) => { const dx = px - x0, dy = py - CY, d = Math.max(8, Math.hypot(dx, dy)); return [s * dx / d ** 3, s * dy / d ** 3]; };
-    const a = f(nX, 1), b = f(sX, -1); return [a[0] + b[0], a[1] + b[1]];
-  };
-  const inSursa = (px, py, sol) => Math.abs(px - CX) < HW && Math.abs(py - CY) < (sol ? 34 : 18);
-  const calcLinii = () => {
-    linii = [];
-    const nX = CX + inv * HW;
-    for (let k = 0; k < 14; k++) {
-      const a = (k + 0.5) / 14 * PI2; let px = nX + 6 * Math.cos(a), py = CY + 6 * Math.sin(a);
-      if (inSursa(px, py, false) && Math.abs(Math.sin(a)) < 0.95) continue;
-      const pts = [[px, py]];
-      for (let s = 0; s < 900; s++) {
-        const [bx, by] = camp(px, py), m = Math.hypot(bx, by); if (!m) break;
-        px += 3 * bx / m; py += 3 * by / m; pts.push([px, py]);
-        if (px < -30 || px > 670 || py < -30 || py > 330) break;
-        if (Math.hypot(px - (CX - inv * HW), py - CY) < 6) break;
-      }
-      linii.push(pts);
-    }
-  };
-  tragere(P, { start: (a, b) => Math.hypot(a - ac[0], b - ac[1]) < 30, muta: (a, b) => { ac = [Math.max(24, Math.min(616, a)), Math.max(24, Math.min(276, b))]; }, lasa: () => {} });
-  return bucla(P.c, () => {
-    const sol = g("s").value === "b";
-    if (cheie !== inv + "") { cheie = inv + ""; calcLinii(); }
-    const x = P.x; x.clearRect(0, 0, 640, 300);
-    // liniile exterioare, cu săgeți
-    x.lineWidth = 1.6;
-    linii.forEach((pts) => {
-      x.strokeStyle = "rgba(126,224,245,.45)"; x.beginPath(); pts.forEach(([a, b], i) => { if (i && inSursa(a, b, sol)) { x.moveTo(a, b); return; } i ? x.lineTo(a, b) : x.moveTo(a, b); }); x.stroke();
-      const m = Math.floor(pts.length / 2); if (pts.length > 20 && !inSursa(...pts[m], sol)) sageata(x, pts[m - 4][0], pts[m - 4][1], pts[m + 2][0], pts[m + 2][1], "rgba(126,224,245,.8)", 1.6);
-    });
-    // interiorul: de la S la N
-    for (const d of sol ? [-24, -8, 8, 24] : [0]) { linie(x, CX - HW + 4, CY + d, CX + HW - 4, CY + d, sol ? "rgba(126,224,245,.75)" : "rgba(126,224,245,.35)", 1.6, !sol); sageata(x, CX - inv * 16, CY + d, CX + inv * 16, CY + d, "rgba(126,224,245,.9)", 1.6); }
-    if (sol) {
-      for (let i = 0; i < 11; i++) { const X = CX - HW + 6 + i * 13; x.strokeStyle = "rgba(232,162,90,.35)"; x.lineWidth = 3; x.beginPath(); x.ellipse(X, CY, 5, 36, 0, Math.PI / 2, Math.PI * 1.5); x.stroke(); x.strokeStyle = "#e8a25a"; x.beginPath(); x.ellipse(X, CY, 5, 36, 0, -Math.PI / 2, Math.PI / 2); x.stroke(); }
-      for (let i = 0; i < 11; i += 2) { const X = CX - HW + 11 + i * 13; inv > 0 ? sageata(x, X, CY - 12, X, CY + 6, "#ffb066", 1.5) : sageata(x, X, CY + 12, X, CY - 6, "#ffb066", 1.5); }
-      text(x, TR(inv > 0 ? "în spirele din față curentul coboară" : "în spirele din față curentul urcă"), CX, 286, C.muted, "center", "600 12px Inter, sans-serif");
-      text(x, "N", CX + inv * (HW + 18), CY + 6, "#ff7a6e", "center", "900 16px Inter, sans-serif"); text(x, "S", CX - inv * (HW + 18), CY + 6, "#8fc2ff", "center", "900 16px Inter, sans-serif");
-    } else magnetBara(x, CX, CY, 2 * HW, 32, inv > 0);
-    // ace mici, fixe
-    for (const [px, py] of [[90, 60], [90, 240], [200, 30], [440, 30], [550, 60], [550, 240], [200, 270], [440, 270], [40, 150], [600, 150], [320, 60], [320, 240]]) {
-      const [bx, by] = camp(px, py); busola(x, px, py, Math.atan2(by, bx), 10);
-    }
-    // acul mare
-    const [bx, by] = inSursa(ac[0], ac[1], sol) ? [inv, 0] : camp(ac[0], ac[1]);
-    busola(x, ac[0], ac[1], Math.atan2(by, bx), 22);
-    const d = Math.min(Math.hypot(ac[0] - CX - HW, ac[1] - CY), Math.hypot(ac[0] - CX + HW, ac[1] - CY));
-    r.s.textContent = sol ? "solenoidul parcurs de curent" : "bara magnetică";
-    r.n.textContent = inv > 0 ? "în dreapta" : "în stânga";
-    r.c.textContent = inSursa(ac[0], ac[1], sol) ? (sol ? "omogen, în interiorul solenoidului" : "în interiorul magnetului") : d < 70 ? "puternic (lângă un pol)" : d < 170 ? "mediu" : "slab (departe de poli)";
-  });
-};
 
 /* ---------- 1.2 Forța electromagnetică: cadrul suspendat de dinamometru ---------- */
 S.fortaEM = (el) => {
@@ -3277,308 +3136,395 @@ S.fortaEM = (el) => {
   });
 };
 
-/* ---------- 1.4 Particula încărcată pe cerc în câmp magnetic omogen ---------- */
+
+
+
+
+
+
+
+
+/* == simulările capitolului 1, refăcute == */
+/* Schela comună: pași numerotați, desen, explicație care se schimbă, valori, butoane. Pe telefon panoul al doilea trece sub desen. */
+const LX = (a) => (Array.isArray(a) ? a[{ ro: 0, ru: 1, en: 2 }[(window.I18N && window.I18N.limba) || "ro"]] : a);
+const UX = { N: LX([" N", " Н", " N"]), A: LX([" A", " А", " A"]), T: LX([" T", " Тл", " T"]), V: LX([" V", " В", " V"]), J: LX([" J", " Дж", " J"]), Wb: LX([" Wb", " Вб", " Wb"]), m: LX([" m", " м", " m"]), cm: LX([" cm", " см", " cm"]), s: LX([" s", " с", " s"]), ms: LX([" m/s", " м/с", " m/s"]) };
+const ITX = "italic 700 19px 'Times New Roman', serif", INX = (n, g = 700) => `${g} ${n}px Inter, sans-serif`;
+function etX(x, s, X, Y, col, al = "center", f = INX(13)) { x.save(); x.lineJoin = "round"; x.strokeStyle = "#0b1730"; x.lineWidth = 4; x.font = f; x.textAlign = al; x.strokeText(s, X, Y); x.restore(); text(x, s, X, Y, col, al, f); }
+function schela(el, o) {
+  const C = culori(), box = cutie(el, LX(o.t)); indemn(box, LX(o.i));
+  const pasi = controale(box, o.pasi.map((p, i) => `<button class="btn alt" data-p="${i}">${LX(p)}</button>`).join("")); pasi.style.marginBottom = "14px";
+  const mic = !!(el.clientWidth && el.clientWidth < 480), W = mic ? 390 : 640, H = mic && o.panou ? o.H + o.panou + 10 : o.H, P = panza(box, W, H, LX(o.alt)); P.c.style.maxHeight = mic ? "none" : "460px";
+  const expl = document.createElement("p"); expl.className = "sim-expl"; expl.setAttribute("aria-live", "polite"); box.appendChild(expl);
+  const r = o.rd ? afisaj(box, o.rd.map(([k, l]) => [k, LX(l)])) : {}, ctl = controale(box, o.ctl || ""), g = (k) => ctl.querySelector(`[data-k="${k}"]`); let ult = "";
+  return { C, box, P, x: P.x, W, H, mic, r, ctl, g, pasi,
+    v: (k) => +g(k).value, pune: (k, a) => { const e = g(k); e.value = a; }, val: (k, t) => { const e = ctl.querySelector(`[data-v="${k}"]`); if (e && e.textContent !== t) e.textContent = t; },
+    spune: (a) => { const t = LX(a); if (t !== ult) { expl.innerHTML = t; ult = t; } }, pas: (f) => { pasi.onclick = (e) => { const b = e.target.closest("[data-p]"); if (b) f(+b.dataset.p); }; },
+    panou: (titlu, fn) => { const x = P.x; x.save(); mic ? x.translate(8, o.H + 2) : x.translate(394, 10); cutieR(x, 0, 0, mic ? 374 : 238, mic ? o.panou : o.H - 20, 14, "rgba(255,255,255,.05)", C.line); if (titlu) text(x, LX(titlu), mic ? 187 : 119, 24, C.ink, "center", INX(14)); fn(x, mic ? 374 : 238, mic ? o.panou : o.H - 20); x.restore(); },
+    inPanou: (a, b) => (mic ? [a - 8, b - o.H - 2] : [a - 394, b - 10]) };
+}
+/* buton glisant desenat pe pânză, legat de glisorul de sub desen */
+function glisX(S1, X, Y, L, k, et, col) {
+  const e = S1.g(k), lo = +e.min, hi = +e.max;
+  return { des: () => { const x = S1.x, p = X + L * (+e.value - lo) / (hi - lo); linie(x, X, Y, X + L, Y, "#50648c", 6); linie(x, X, Y, p, Y, col, 6); disc(x, p, Y, 11, "#fff"); disc(x, p, Y, 7, col); etX(x, et(+e.value), X, Y - 17, C_INK, "left", INX(13)); },
+    prins: (a, b) => a > X - 18 && a < X + L + 18 && Math.abs(b - Y) < 20, trage: (a) => { e.value = lo + (hi - lo) * Math.max(0, Math.min(1, (a - X) / L)); e.dispatchEvent(new Event("input", { bubbles: true })); } };
+}
+const C_INK = "#e8f0ff";
+/* bobină cu umbre; X0–X1, n spire */
+function spireX(x, X0, X1, CY, ry, n, fata) { const p = (X1 - X0) / n; for (let i = 0; i < n; i++) { const X = X0 + p * (i + 0.5); for (const [w, c] of fata ? [[7, "#7a4218"], [4.6, "#e08f4e"], [1.4, "#ffd9a8"]] : [[6, "#5a3012"], [3.6, "#8a5226"]]) { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); x.ellipse(X, CY, 7, ry, 0, fata ? -Math.PI / 2 : Math.PI / 2, fata ? Math.PI / 2 : Math.PI * 1.5); x.stroke(); } } }
+function baraX(x, cx, cy, w, h, nDr) { const P1 = (a, b, c1, c2) => { const q = x.createLinearGradient(0, cy - h / 2, 0, cy + h / 2); q.addColorStop(0, c1); q.addColorStop(0.35, c2); q.addColorStop(1, a); return q; }; const R = P1("#8f1f1f", 0, "#f58a7e", "#d93b3b"), A = P1("#1b4a94", 0, "#7fb0fa", "#2f6fd6"); cutieR(x, cx - w / 2, cy - h / 2, w / 2 + 1, h, 3, nDr ? A : R, null); cutieR(x, cx, cy - h / 2, w / 2, h, 3, nDr ? R : A, null); text(x, nDr ? "S" : "N", cx - w / 4, cy + 7, "#fff", "center", INX(19, 900)); text(x, nDr ? "N" : "S", cx + w / 4, cy + 7, "#fff", "center", INX(19, 900)); }
+
+/* ---------- 1.1 Liniile câmpului: bara magnetică și solenoidul ---------- */
+S.campMagnet = (el) => {
+  const Z = schela(el, { t: ["Simulare: liniile câmpului magnetic și busola", "Симуляция: линии магнитного поля и компас", "Simulation: magnetic field lines and the compass"],
+    i: ["Trage busola mare prin jur: linia aprinsă este cea care trece chiar prin ea. Atinge magnetul ca să-l întorci.", "Перемещай большой компас: ярко светится линия, проходящая через него. Коснись магнита, чтобы перевернуть его.", "Drag the large compass around: the bright line is the one passing through it. Tap the magnet to turn it round."],
+    alt: ["Un magnet sau un solenoid, liniile câmpului și o busolă mobilă", "Магнит или соленоид, линии поля и подвижный компас", "A magnet or a solenoid, the field lines and a movable compass"], H: 340,
+    pasi: [["1. Magnetul-bară", "1. Полосовой магнит", "1. Bar magnet"], ["2. Solenoidul", "2. Соленоид", "2. Solenoid"], ["3. Inversează polii", "3. Поменяй полюса", "3. Swap the poles"], ["4. Busola în solenoid", "4. Компас в соленоиде", "4. Compass inside"]] });
+  const { x, W, H, C } = Z, CX = W / 2, CY = 165, HW = 74; let sol = false, inv = 1, ac = [CX + 105, 70], linii = [], cheie = "", sus = null;
+  Z.pas((p) => { if (p === 0) { sol = false; if (inS(...ac)) ac = [CX + 105, 70]; } if (p === 1) sol = true; if (p === 2) inv = -inv; if (p === 3) { sol = true; ac = [CX, CY]; } });
+  const camp = (px, py) => { const f = (x0, s) => { const dx = px - x0, dy = py - CY, d = Math.max(8, Math.hypot(dx, dy)); return [s * dx / d ** 3, s * dy / d ** 3]; }, a = f(CX + inv * HW, 1), b = f(CX - inv * HW, -1); return [a[0] + b[0], a[1] + b[1]]; };
+  const inS = (a, b) => Math.abs(a - CX) < HW && Math.abs(b - CY) < (sol ? 40 : 20);
+  const urma = (px, py, s) => { const p = [[px, py]]; for (let k = 0; k < 1200; k++) { const [bx, by] = camp(px, py), m = Math.hypot(bx, by); px += s * 3 * bx / m; py += s * 3 * by / m; if (Math.hypot(px - (CX + s * -inv * HW), py - CY) < 7 || px < -400 || px > W + 400 || py < -400 || py > H + 400 || (k > 4 && inS(px, py))) break; p.push([px, py]); } return p; };
+  const calc = () => { linii = []; for (const s of [1, -1]) for (let k = 0; k < 16; k++) { const a = (k + 0.5) / 16 * PI2, X = CX + s * inv * HW + 7 * Math.cos(a), Y = CY + 7 * Math.sin(a); if (inS(X, Y)) continue; const p = urma(X, Y, s); if (s < 0) p.reverse(); linii.push(p); } };
+  const trage = (p, col, gr, w) => { x.strokeStyle = col; x.lineWidth = gr; x.beginPath(); p.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke(); const viz = ([a, b]) => a > 8 && a < W - 8 && b > 8 && b < H - 8, M = p.length < 60 ? [Math.floor(p.length / 2)] : [30, p.length - 30]; if (p.length > 12) for (const m of M) if (viz(p[m]) && m > 4 && m + 3 < p.length) sageata(x, ...p[m - 4], ...p[m + 3], w || col, Math.max(2.4, gr)); };
+  tragere(Z.P, { start: (a, b) => { sus = [a, b, Math.hypot(a - ac[0], b - ac[1]) < 34]; return sus[2] || inS(a, b); }, muta: (a, b) => { if (sus[2]) ac = [Math.max(26, Math.min(W - 26, a)), Math.max(26, Math.min(H - 26, b))]; }, lasa: () => { if (!sus[2]) inv = -inv; } });
+  return bucla(Z.P.c, () => {
+    x.clearRect(0, 0, W, H); const ch = inv + "" + sol; if (ch !== cheie) { cheie = ch; calc(); }
+    linii.forEach((p) => trage(p, "rgba(126,224,245,.38)", 1.6, "rgba(126,224,245,.75)"));
+    for (let i = 40; i < W; i += (W - 80) / 6) for (const j of [28, H - 28]) { const [a, b] = camp(i, j); busola(x, i, j, Math.atan2(b, a), 10); } for (const i of [30, W - 30]) for (const j of [95, 165, 235]) { const [a, b] = camp(i, j); busola(x, i, j, Math.atan2(b, a), 10); }
+    const in1 = inS(...ac), [bx, by] = in1 ? [inv, 0] : camp(...ac);
+    if (!in1) trage(urma(...ac, -1).reverse().concat(urma(...ac, 1)), "#ffd166", 2.6);
+    if (sol) { spireX(x, CX - HW, CX + HW, CY, 40, 12, false); for (const d of [-26, -9, 9, 26]) sageata(x, CX - inv * (HW + 8), CY + d, CX + inv * (HW + 8), CY + d, in1 && Math.abs(ac[1] - CY - d) < 10 ? "#ffd166" : "rgba(126,224,245,.85)", 2); spireX(x, CX - HW, CX + HW, CY, 40, 12, true); for (let i = 1; i < 12; i += 3) { const X = CX - HW + (i + 0.5) * 2 * HW / 12 + 7; sageata(x, X, CY - inv * 13, X, CY + inv * 13, "#fff", 2.4); } etX(x, "N", CX + inv * (HW + 22), CY - 44, "#ff8a7e", "center", INX(20, 900)); etX(x, "S", CX - inv * (HW + 22), CY - 44, "#8fc2ff", "center", INX(20, 900)); }
+    else baraX(x, CX, CY, 2 * HW, 38, inv > 0);
+    if (in1 && sol) disc(x, ac[0], ac[1], 25, "rgba(11,23,48,.88)");
+    busola(x, ac[0], ac[1], Math.atan2(by, bx), 25);
+    const dN = Math.hypot(ac[0] - CX - inv * HW, ac[1] - CY), dS = Math.hypot(ac[0] - CX + inv * HW, ac[1] - CY);
+    Z.spune(in1 ? ["<b>În interiorul solenoidului</b> liniile sunt paralele și la distanțe egale: câmpul este omogen. Aici ele merg de la S la N.", "<b>Внутри соленоида</b> линии параллельны и идут на равных расстояниях: поле однородное. Здесь они направлены от S к N.", "<b>Inside the solenoid</b> the lines are parallel and equally spaced: the field is uniform. Here they run from S to N."]
+      : dN < 70 ? ["<b>Lângă polul nord</b> liniile sunt dese, deci câmpul este puternic. Vârful roșu al acului arată în afară: liniile ies din polul N.", "<b>У северного полюса</b> линии густые, поле сильное. Красный конец стрелки направлен наружу: линии выходят из полюса N.", "<b>Near the north pole</b> the lines are close together, so the field is strong. The red tip points outwards: the lines come out of the N pole."]
+      : dS < 70 ? ["<b>Lângă polul sud</b> vârful roșu al acului arată spre magnet: liniile intră în polul S.", "<b>У южного полюса</b> красный конец стрелки направлен к магниту: линии входят в полюс S.", "<b>Near the south pole</b> the red tip points towards the source: the lines enter the S pole."]
+      : ["<b>Departe de poli</b> liniile sunt rare, deci câmpul este mai slab. Acul se așază de-a lungul liniei care trece prin el, în sensul de la N spre S.", "<b>Вдали от полюсов</b> линии редкие, поле слабее. Стрелка располагается вдоль линии, проходящей через неё, в направлении от N к S.", "<b>Far from the poles</b> the lines are sparse, so the field is weaker. The needle lies along the line passing through it, in the direction from N to S."]);
+  });
+};
+
+/* ---------- 1.1 Câmpul conductorului rectiliniu ---------- */
+S.campB = (el) => {
+  const Z = schela(el, { t: ["Simulare: câmpul magnetic al unui fir cu curent", "Симуляция: магнитное поле провода с током", "Simulation: the magnetic field of a wire carrying a current"],
+    i: ["În stânga vezi firul din capăt, în dreapta din lateral. Trage busola mare mai aproape sau mai departe; atinge firul ca să inversezi curentul.", "Слева провод виден с торца, справа — сбоку. Передвигай большой компас ближе или дальше; коснись провода, чтобы изменить направление тока.", "On the left you see the wire end-on, on the right from the side. Drag the large compass closer or farther; tap the wire to reverse the current."],
+    alt: ["Un fir cu curent văzut din capăt, cu busole în jur, și același fir văzut din lateral", "Провод с током с торца, с компасами вокруг, и тот же провод сбоку", "A wire with current seen end-on with compasses around it, and the same wire from the side"], H: 340, panou: 230,
+    pasi: [["1. Fără curent", "1. Без тока", "1. No current"], ["2. Pornește curentul", "2. Включи ток", "2. Switch the current on"], ["3. Inversează curentul", "3. Измени направление", "3. Reverse the current"], ["4. Depărtează busola", "4. Отодвинь компас", "4. Move the compass away"]],
+    rd: [["r", ["Distanța până la fir r", "Расстояние до провода r", "Distance to the wire r"]], ["B", ["Inducția câmpului firului B", "Индукция поля провода B", "Induction of the wire's field B"]], ["c", ["Față de câmpul Pământului (50 μT)", "По сравнению с полем Земли (50 мкТл)", "Compared with the Earth's field (50 μT)"]]], ctl: `${rng("I", "I, A", 0, 30, 1, 0)}<button class="btn alt" data-k="s">${LX(["Schimbă sensul curentului", "Изменить направление тока", "Reverse the current"])}</button>` });
+  const { x, C } = Z, CX = 195, CY = 170; let s = 1, pr = [CX + 75, CY - 40], tin = null, mod = 0, f = 0; Z.g("s").onclick = () => { s = -s; };
+  Z.pas((p) => { if (p === 0) Z.pune("I", 0); if (p === 1) { Z.pune("I", 15); s = 1; } if (p === 2) { if (!Z.v("I")) Z.pune("I", 15); s = -s; } if (p === 3) { if (!Z.v("I")) Z.pune("I", 15); const a = Math.atan2(pr[1] - CY, pr[0] - CX), d = Math.hypot(pr[0] - CX, pr[1] - CY) > 100 ? 50 : 140; pr = [CX + d * Math.cos(a), CY + d * Math.sin(a)]; } });
+  tragere(Z.P, { start: (a, b) => { mod = Math.hypot(a - pr[0], b - pr[1]) < 32 ? 1 : Math.hypot(a - CX, b - CY) < 30 ? 2 : 0; return mod > 0; }, muta: (a, b) => { if (mod === 1) { const d = Math.hypot(a - CX, b - CY) || 1, k = Math.max(38, d) / d; pr = [Math.max(24, Math.min(366, CX + (a - CX) * k)), Math.max(24, Math.min(316, CY + (b - CY) * k))]; } }, lasa: () => { if (mod === 2) s = -s; } });
+  const un = (a, b, I) => (I ? Math.atan2(b - CY, a - CX) - s * Math.PI / 2 : -Math.PI / 2);
+  return bucla(Z.P.c, (dt) => {
+    const I = Z.v("I"); Z.val("I", I + ""); f = (f + dt * I / 12) % 1; x.clearRect(0, 0, Z.W, Z.H);
+    if (I) [45, 90, 135].forEach((R) => { x.strokeStyle = "rgba(126,224,245,.4)"; x.lineWidth = 1.8; x.beginPath(); x.arc(CX, CY, R, 0, PI2); x.stroke(); for (const a of [0.8, 3.94]) { const t = a - s * Math.PI / 2, X = CX + R * Math.cos(a), Y = CY + R * Math.sin(a); sageata(x, X - 9 * Math.cos(t), Y - 9 * Math.sin(t), X + 9 * Math.cos(t), Y + 9 * Math.sin(t), C.sky, 2.6); } });
+    for (let i = 0; i < 12; i++) for (const R of [67, 112]) { const a = i * PI2 / 12 + (R > 100 ? 0.26 : 0), X = CX + R * Math.cos(a), Y = CY + R * Math.sin(a); if (Math.hypot(X - pr[0], Y - pr[1]) > 36) busola(x, X, Y, un(X, Y, I), 11); }
+    linie(x, CX, CY, ...pr, "rgba(255,209,102,.8)", 1.6, true); etX(x, "r", (CX + pr[0]) / 2 + 8, (CY + pr[1]) / 2 - 8, "#ffd166", "center", ITX);
+    sfera(x, CX, CY, 20, "#ffcf9a", "#b8601c"); if (I) { if (s > 0) disc(x, CX, CY, 5, "#1b1b1b"); else { linie(x, CX - 8, CY - 8, CX + 8, CY + 8, "#1b1b1b", 3.4); linie(x, CX + 8, CY - 8, CX - 8, CY + 8, "#1b1b1b", 3.4); } }
+    busola(x, ...pr, un(...pr, I), 25);
+    Z.panou(["Văzut din lateral", "Вид сбоку", "Seen from the side"], (x, w, h) => {
+      const X = w / 2, Y = h / 2 + 12, el2 = (R, a0, a1) => { x.beginPath(); x.ellipse(X, Y, R, R * 0.3, 0, a0, a1); x.stroke(); };
+      x.strokeStyle = I ? "rgba(126,224,245,.55)" : "rgba(126,224,245,.08)"; x.lineWidth = 2; for (const R of [40, 70, 100]) el2(R, Math.PI, PI2);
+      const gr = x.createLinearGradient(X - 9, 0, X + 9, 0); gr.addColorStop(0, "#8a4a1c"); gr.addColorStop(0.4, "#ffcf9a"); gr.addColorStop(1, "#8a4a1c"); cutieR(x, X - 9, 40, 18, h - 54, 4, gr, null);
+      if (I) for (let i = 0; i < 6; i++) { const u = ((f + i / 6) % 1), yy = s > 0 ? h - 18 - u * (h - 66) : 46 + u * (h - 66); disc(x, X, yy, 3.4, "#fff"); }
+      x.strokeStyle = I ? C.sky : "rgba(126,224,245,.08)"; for (const R of [40, 70, 100]) el2(R, 0, Math.PI);
+      if (I) { for (const R of [40, 70, 100]) sageata(x, X - s * 9, Y + R * 0.3, X + s * 11, Y + R * 0.3, C.sky, 2.6); sageata(x, X + 30, s > 0 ? 92 : 48, X + 30, s > 0 ? 48 : 92, "#fff", 4); etX(x, "I", X + 46, 76, "#fff", "center", ITX); etX(x, "B", X + 100, Y + 40, C.sky, "center", ITX); }
+    });
+    const d = Math.hypot(pr[0] - CX, pr[1] - CY) / 1000, B = MU0 * I / (PI2 * d) * 1e6, mt = LX([" μT", " мкТл", " μT"]), rr = fx(d * 100, 1) + UX.cm;
+    Z.r.r.textContent = rr; Z.r.B.textContent = fx(B, 0) + mt; Z.r.c.textContent = I ? LX([`de ${fx(B / 50, 1)} ori`, `в ${fx(B / 50, 1)} раза`, `${fx(B / 50, 1)} times`]) : "0";
+    Z.spune(!I ? ["<b>Curentul este oprit.</b> Toate busolele arată spre nord: asupra lor acționează numai câmpul Pământului.", "<b>Тока нет.</b> Все компасы показывают на север: на них действует только поле Земли.", "<b>The current is off.</b> All the compasses point north: only the Earth's field acts on them."]
+      : s > 0 ? [`<b>Curentul vine spre tine.</b> Liniile sunt cercuri în jurul firului, iar sensul lor este contrar acelor de ceasornic. Cu degetul mare al mâinii drepte de-a lungul curentului, celelalte degete arată sensul lui B. La ${rr}: B ≈ ${fx(B, 0)} μT.`, `<b>Ток идёт к тебе.</b> Линии — окружности вокруг провода, направленные против часовой стрелки. Если большой палец правой руки направить по току, остальные покажут направление B. На расстоянии ${rr}: B ≈ ${fx(B, 0)} мкТл.`, `<b>The current comes towards you.</b> The lines are circles around the wire, running anticlockwise. With the thumb of your right hand along the current, the other fingers show the direction of B. At ${rr}: B ≈ ${fx(B, 0)} μT.`]
+      : [`<b>Curentul se îndepărtează de tine.</b> Liniile sunt aceleași cercuri, dar sensul lor este cel al acelor de ceasornic. La ${rr}: B ≈ ${fx(B, 0)} μT. De două ori mai departe, B este de două ori mai mic.`, `<b>Ток идёт от тебя.</b> Линии — те же окружности, но направлены по часовой стрелке. На расстоянии ${rr}: B ≈ ${fx(B, 0)} мкТл. Вдвое дальше поле B вдвое меньше.`, `<b>The current goes away from you.</b> The lines are the same circles, but they run clockwise. At ${rr}: B ≈ ${fx(B, 0)} μT. Twice as far, B is half as large.`]);
+  });
+};
+
+/* ---------- 1.3 Particula în câmp magnetic și în câmp electric ---------- */
+S.lorentz = (el) => {
+  const Z = schela(el, { t: ["Simulare: particula intră în câmp", "Симуляция: частица влетает в поле", "Simulation: a particle enters a field"],
+    i: ["Alege un pas. Poți trage direct de particulă, ca să schimbi locul de lansare, și de vârful săgeții υ, ca să schimbi viteza.", "Выбери шаг. Можно тянуть саму частицу, чтобы изменить место запуска, и конец стрелки υ, чтобы изменить скорость.", "Choose a step. You can drag the particle itself to change the launch point, and the tip of the υ arrow to change the speed."],
+    alt: ["O particulă încărcată intră în câmp și este deviată de forță", "Заряженная частица влетает в поле и отклоняется силой", "A charged particle enters a field and is deflected by the force"], H: 340,
+    pasi: [["1. Proton în câmp magnetic", "1. Протон в магнитном поле", "1. Proton, magnetic field"], ["2. Electron în câmp magnetic", "2. Электрон в магнитном поле", "2. Electron, magnetic field"], ["3. Proton în câmp electric", "3. Протон в электрическом поле", "3. Proton, electric field"], ["4. Electron în câmp electric", "4. Электрон в электрическом поле", "4. Electron, electric field"]],
+    rd: [["F", ["Forța asupra particulei", "Сила, действующая на частицу", "Force on the particle"]], ["u", ["Unghiul dintre F și υ", "Угол между F и υ", "Angle between F and υ"]], ["v", ["Viteza", "Скорость", "Speed"]]],
+    ctl: `${rng("v", LX(["υ, ·10⁶ m/s", "υ, ·10⁶ м/с", "υ, ·10⁶ m/s"]), 1, 5, 0.5, 3)}<span data-k="sb">${rng("B", LX(["B, T", "B, Тл", "B, T"]), 0.02, 0.1, 0.01, 0.05)}</span><span data-k="se" hidden>${rng("E", LX(["E, ·10⁴ N/C", "E, ·10⁴ Н/Кл", "E, ·10⁴ N/C"]), 1, 5, 1, 3)}</span><button class="btn" data-k="l">${LX(["Lansează din nou", "Запустить снова", "Launch again"])}</button>` });
+  const { x, W, H, C } = Z, X0 = Z.mic ? 95 : 150, SX = 34; let mag = true, q = 1, y0 = 170, p = null, ast = 0, mod = "", vf = 1;
+  const lans = () => { p = { x: SX, y: y0, a: 0, vx: 1, vy: 0, u: [], stop: 0 }; ast = 0.7; vf = 1; }; lans(); Z.g("l").onclick = lans; ["v", "B", "E"].forEach((k) => Z.g(k).addEventListener("input", lans));
+  Z.pas((i) => { mag = i < 2; q = i % 2 ? -1 : 1; Z.g("sb").hidden = !mag; Z.g("se").hidden = mag; y0 = 170; lans(); });
+  const LV = () => 22 + Z.v("v") * 13;
+  tragere(Z.P, { start: (a, b) => { mod = Math.hypot(a - SX - LV(), b - y0) < 18 ? "v" : Math.hypot(a - SX, b - y0) < 24 ? "p" : ""; return !!mod; }, muta: (a, b) => { if (mod === "v") Z.pune("v", (a - SX - 22) / 13); else y0 = Math.max(60, Math.min(280, b)); lans(); ast = 9; }, lasa: () => { ast = 0.2; } });
+  return bucla(Z.P.c, (dt) => {
+    const v = Z.v("v"), B = Z.v("B"), E = Z.v("E"), F = mag ? QE * v * 1e6 * B : QE * E * 1e4; Z.val("v", fx(v, 1)); Z.val("B", fx(B, 2)); Z.val("E", E + ""); x.clearRect(0, 0, W, H);
+    if (mag) { x.fillStyle = "rgba(126,224,245,.07)"; x.fillRect(X0, 12, W - X0 - 10, H - 24); for (let i = X0 + 22; i < W - 14; i += 40) for (let j = 34; j < H - 14; j += 40) semnB(x, i, j, false, "rgba(126,224,245,.38)", 7); etX(x, LX(["B intră în desen", "B направлено от нас", "B points into the page"]), W - 20, H - 22, C.sky, "right"); }
+    else { cutieR(x, X0 + 10, 26, W - X0 - 40, 14, 4, "#d93b3b", null); cutieR(x, X0 + 10, H - 40, W - X0 - 40, 14, 4, "#2f6fd6", null); for (let i = X0 + 30; i < W - 40; i += 36) { text(x, "+", i, 38, "#fff", "center", INX(15, 900)); text(x, "−", i, H - 28, "#fff", "center", INX(15, 900)); sageata(x, i, 52, i, H - 52, "rgba(126,224,245,.28)", 1.6); } etX(x, "E", W - 22, 80, C.sky, "center", ITX); }
+    const inC = () => (mag ? p.x > X0 : p.x > X0 + 10 && p.x < W - 30), sp = 60 + v * 32;
+    ast -= dt; if (ast < 0 && !p.stop) { const n = 4, d = dt / n; for (let k = 0; k < n; k++) { if (inC()) { if (mag) { const R = (q > 0 ? 150 : 52) * v / 3 * 0.05 / B, w = -q * sp / R * d, c = Math.cos(w), s = Math.sin(w), a = p.vx * c - p.vy * s; p.vy = p.vx * s + p.vy * c; p.vx = a; } else { p.vy += q * E * 95 / sp * d * (q > 0 ? 1 : 2.4) / 3; } } p.x += p.vx * sp * d; p.y += p.vy * sp * d; p.u.push([p.x, p.y]); }
+      if (p.u.length > 2600 || p.x > W + 15 || p.x < -15 || p.y < -15 || p.y > H + 15 || (!mag && p.x > X0 + 10 && p.x < W - 30 && (p.y < 48 || p.y > H - 48))) p.stop = 1; }
+    vf = Math.hypot(p.vx, p.vy); x.strokeStyle = q > 0 ? "rgba(255,150,100,.85)" : "rgba(140,225,255,.85)"; x.lineWidth = 2.6; x.beginPath(); p.u.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke();
+    // poziția de lansare rămâne vizibilă și se poate trage
+    sageata(x, SX, y0, SX + LV(), y0, "rgba(126,224,245,.55)", 4); disc(x, SX + LV(), y0, 5, "#fff"); x.globalAlpha = 0.6; sarcina(x, SX, y0, q, 11); x.globalAlpha = 1; etX(x, "υ", SX + LV() - 4, y0 - 14, C.sky, "center", ITX);
+    let ug = null; if (ast < 0 && p.x > -10 && p.x < W + 10) { const L = 24 + v * 9, m = vf; sageata(x, p.x, p.y, p.x + p.vx * L, p.y + p.vy * L, C.sky, 3.6); if (inC()) { const f = mag ? [q * p.vy / m, -q * p.vx / m] : [0, q]; sageata(x, p.x, p.y, p.x + f[0] * 48, p.y + f[1] * 48, "#ffd166", 4.4); etX(x, "F", p.x + f[0] * 62, p.y + f[1] * 62 + 6, "#ffd166", "center", ITX); ug = mag ? 90 : Math.round(Math.acos(Math.max(-1, Math.min(1, q * p.vy / m))) / RAD); } sarcina(x, p.x, p.y, q, 11); }
+    if (p.stop && ast < -1.5 && p.t === undefined) p.t = 0; if (p.t !== undefined) { p.t += dt; if (p.t > 2.5) lans(); }
+    Z.r.F.textContent = sci(F) + UX.N; if (ug !== null) Z.r.u.textContent = ug + "°"; Z.r.v.textContent = mag ? LX(["rămâne constantă", "остаётся постоянной", "stays constant"]) : LX(["crește", "растёт", "increases"]);
+    Z.spune(mag ? (q > 0 ? ["<b>Protonul este deviat în sus, pe un arc de cerc.</b> Regula mâinii stângi: liniile intră în palmă, degetele arată viteza, degetul mare arată forța. F este mereu perpendiculară pe υ, deci schimbă numai direcția vitezei.", "<b>Протон отклоняется вверх по дуге окружности.</b> Правило левой руки: линии входят в ладонь, пальцы указывают скорость, большой палец — силу. F всегда перпендикулярна υ и меняет только направление скорости.", "<b>The proton is deflected upwards along an arc of a circle.</b> Left-hand rule: the lines enter the palm, the fingers show the velocity and the thumb shows the force. F is always perpendicular to υ, so it changes only the direction of the velocity."]
+        : ["<b>Electronul este deviat în jos.</b> Sarcina lui este negativă, deci forța are sens opus celui dat de regula mâinii stângi. În realitate cercul electronului este de aproape 2000 de ori mai mic decât al protonului; aici l-am mărit ca să se vadă.", "<b>Электрон отклоняется вниз.</b> Его заряд отрицательный, поэтому сила противоположна той, что даёт правило левой руки. На самом деле его окружность почти в 2000 раз меньше, чем у протона; здесь она увеличена.", "<b>The electron is deflected downwards.</b> Its charge is negative, so the force is opposite to the one given by the left-hand rule. In reality its circle is almost 2000 times smaller than the proton's; it is enlarged here so that you can see it."])
+      : (q > 0 ? ["<b>Protonul este atras de placa negativă.</b> În câmp electric forța are mereu aceeași direcție, de-a lungul lui E, și nu depinde de viteză. Traiectoria este o parabolă, iar viteza crește.", "<b>Протон притягивается отрицательной пластиной.</b> В электрическом поле сила всегда направлена одинаково, вдоль E, и не зависит от скорости. Траектория — парабола, скорость растёт.", "<b>The proton is attracted by the negative plate.</b> In an electric field the force always has the same direction, along E, and does not depend on the speed. The path is a parabola and the speed increases."]
+        : ["<b>Electronul este atras de placa pozitivă</b>, adică în sens opus lui E. Compară cu pasul 2: acolo forța se rotea odată cu viteza, aici direcția ei nu se schimbă.", "<b>Электрон притягивается положительной пластиной</b>, то есть против E. Сравни с шагом 2: там сила поворачивалась вместе со скоростью, здесь её направление не меняется.", "<b>The electron is attracted by the positive plate</b>, that is, opposite to E. Compare with step 2: there the force turned together with the velocity, here its direction does not change."]));
+  });
+};
+/* ---------- 1.4 Raza și perioada ---------- */
 S.cercB = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: raza și perioada de rotație în câmp magnetic");
-  indemn(box, "Alege particula, viteza și inducția. Urmărește cum se schimbă raza cercului și verifică dacă perioada depinde de viteză.");
-  const P = panza(box, 640, 300, "O particulă încărcată se rotește pe un cerc într-un câmp magnetic omogen; vectorii viteză și forță sunt perpendiculari");
-  const r = afisaj(box, [["r", "Raza r"], ["T", "Perioada T"], ["n", "Frecvența ν"], ["F", "Forța Lorentz"]]);
-  const ctl = controale(box, `<label>Particula <select data-k="p"><option value="p">proton</option><option value="e">electron</option><option value="a">particula α</option></select></label>${rng("v", "υ, ·10⁶ m/s", 1, 10, 1, 4)}${rng("B", "B, T", 0.05, 0.5, 0.05, 0.2)}`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  const PART = { p: [MP, QE], e: [ME, -QE], a: [6.64e-27, 2 * QE] };
-  let fi = Math.PI / 2;
-  return bucla(P.c, (dt) => {
-    const [m, q] = PART[g("p").value], v = +g("v").value * 1e6, B = +g("B").value, Q = Math.abs(q);
-    g("v").nextElementSibling.textContent = g("v").value; g("B").nextElementSibling.textContent = fx(B, 2);
-    const R = m * v / (Q * B), T = 2 * Math.PI * m / (Q * B), F = Q * v * B;
-    const Rmax = m * 1e7 / (Q * 0.05), sc = 120 / Rmax, Rp = Math.max(3, R * sc);
-    const om = (q > 0 ? -1 : 1) * 2.4 * (0.4 + 0.6 * (v / 1e7));   // pe ecran: proton în sens trigonometric (B intră în desen)
-    fi += om * dt * 1.2 * (40 / Math.max(25, Rp)) ** 0.3;
-    const x = P.x; x.clearRect(0, 0, 640, 300);
-    campX(x, 0, 0, 640, 300, 40, false, ".3");
-    text(x, "B", 618, 22, C.sky, "center", "italic 700 16px 'Times New Roman', serif");
-    const CXc = 300, CYc = 150;
-    x.strokeStyle = q > 0 ? "rgba(255,138,92,.7)" : "rgba(126,224,245,.7)"; x.lineWidth = 2; x.setLineDash([5, 5]); x.beginPath(); x.arc(CXc, CYc, Rp, 0, PI2); x.stroke(); x.setLineDash([]);
-    disc(x, CXc, CYc, 3, C.muted); linie(x, CXc, CYc, CXc + Rp, CYc, C.muted, 1, true); text(x, "r", CXc + Rp / 2, CYc - 6, C.ink, "center", "italic 700 15px 'Times New Roman', serif");
-    const px = CXc + Rp * Math.cos(fi), py = CYc + Rp * Math.sin(fi), s = Math.sign(om);
-    const tx = -Math.sin(fi) * s, ty = Math.cos(fi) * s;           // direcția vitezei pe ecran
-    sageata(x, px, py, px + tx * 46, py + ty * 46, C.sky, 3);
-    sageata(x, px, py, px - Math.cos(fi) * 40, py - Math.sin(fi) * 40, "#ffd166", 3);
-    sarcina(x, px, py, q > 0 ? 1 : -1, 8);
-    // bara de scară
-    const bar = nice(Rmax / 2), bp = bar * sc;
-    linie(x, 470, 270, 470 + bp, 270, C.ink, 2); linie(x, 470, 264, 470, 276, C.ink, 2); linie(x, 470 + bp, 264, 470 + bp, 276, C.ink, 2);
-    text(x, lung(bar), 470 + bp / 2, 258, C.ink, "center", "600 12px Inter, sans-serif");
-    text(x, "υ", 20, 292, C.sky, "left", "italic 700 15px 'Times New Roman', serif"); text(x, TR("viteza"), 32, 292, C.sky, "left", "600 12px Inter, sans-serif");
-    text(x, "FL", 92, 292, "#ffd166", "left", "italic 700 15px 'Times New Roman', serif"); text(x, TR("forța Lorentz"), 112, 292, "#ffd166", "left", "600 12px Inter, sans-serif");
-    r.r.textContent = lung(R); r.T.textContent = sci(T) + " s"; r.n.textContent = sci(1 / T) + " Hz"; r.F.textContent = sci(F) + " N";
+  const Z = schela(el, { t: ["Simulare: raza și perioada de rotație", "Симуляция: радиус и период обращения", "Simulation: radius and period of rotation"],
+    i: ["Trage de cerc cu mouse-ul sau cu degetul: când îl mărești, crește viteza particulei. Pasul 2 pune la întrecere două particule.", "Тяни окружность мышью или пальцем: увеличивая её, ты увеличиваешь скорость частицы. Шаг 2 устраивает гонку двух частиц.", "Drag the circle with the mouse or your finger: making it larger increases the particle's speed. Step 2 sets two particles racing."],
+    alt: ["Particule încărcate care se rotesc pe cercuri în câmp magnetic", "Заряженные частицы движутся по окружностям в магнитном поле", "Charged particles moving in circles in a magnetic field"], H: 340, panou: 200,
+    pasi: [["1. Un proton", "1. Один протон", "1. One proton"], ["2. Cursa: υ și 2υ", "2. Гонка: υ и 2υ", "2. Race: υ and 2υ"], ["3. Câmp de două ori mai puternic", "3. Поле вдвое сильнее", "3. Field twice as strong"], ["4. Un electron", "4. Электрон", "4. An electron"]],
+    rd: [["r", ["Raza r = mυ/(|q|B)", "Радиус r = mυ/(|q|B)", "Radius r = mυ/(|q|B)"]], ["T", ["Perioada T = 2πm/(|q|B)", "Период T = 2πm/(|q|B)", "Period T = 2πm/(|q|B)"]], ["F", ["Forța Lorentz", "Сила Лоренца", "Lorentz force"]]],
+    ctl: `<label>${LX(["Particula", "Частица", "Particle"])} <select data-k="p"><option value="p">${LX(["proton", "протон", "proton"])}</option><option value="e">${LX(["electron", "электрон", "electron"])}</option><option value="a">${LX(["particula α", "α-частица", "α particle"])}</option></select></label>${rng("v", LX(["υ, ·10⁶ m/s", "υ, ·10⁶ м/с", "υ, ·10⁶ m/s"]), 2, 8, 0.5, 4)}${rng("B", LX(["B, T", "B, Тл", "B, T"]), 0.1, 0.4, 0.05, 0.15)}<label><input type="checkbox" data-k="d"> ${LX(["a doua particulă, cu viteza 2υ", "вторая частица со скоростью 2υ", "a second particle with speed 2υ"])}</label>` });
+  const { x, C } = Z, CX = 195, CY = 170, PT = { p: [MP, QE], e: [ME, -QE], a: [6.64e-27, 2 * QE] }; let fi = 0, nr = 0;
+  Z.pas((p) => { if (p === 0) { Z.pune("p", "p"); Z.g("d").checked = false; Z.pune("v", 4); Z.pune("B", 0.15); } if (p === 1) { Z.pune("p", "p"); Z.g("d").checked = true; Z.pune("v", 4); Z.pune("B", 0.15); fi = nr = 0; } if (p === 2) { Z.g("d").checked = false; Z.pune("p", "p"); }; if (p === 2) Z.pune("B", Z.v("B") > 0.15 ? 0.15 : 0.3); if (p === 3) { Z.pune("p", "e"); Z.g("d").checked = false; Z.pune("B", 0.15); } });
+  const sc = () => { const [m, q] = PT[Z.g("p").value]; return 145 / (m * 8e6 / (Math.abs(q) * 0.1)); };
+  const dv = (a, b) => { const [m, q] = PT[Z.g("p").value]; Z.pune("v", Math.max(2, Math.min(8, Math.hypot(a - CX, b - CY) / sc() * Math.abs(q) * Z.v("B") / m / 1e6))); };
+  tragere(Z.P, { start: (a, b) => { const d = Math.hypot(a - CX, b - CY); return d > 8 && d < 165; }, muta: dv, lasa: () => {} });
+  return bucla(Z.P.c, (dt) => {
+    const k = Z.g("p").value, [m, q] = PT[k], Q = Math.abs(q), v = Z.v("v") * 1e6, B = Z.v("B"), R = m * v / (Q * B), T = 2 * Math.PI * m / (Q * B), s = q > 0 ? -1 : 1, D = Z.g("d").checked; Z.val("v", fx(v / 1e6, 1)); Z.val("B", fx(B, 2));
+    const w = B / 0.15 * 1.7; fi += w * dt; nr = fi / PI2; x.clearRect(0, 0, Z.W, Z.H);
+    x.save(); x.beginPath(); x.rect(0, 0, 390, 340); x.clip();
+    for (let i = 20; i < 390; i += 39) for (let j = 20; j < 340; j += 40) semnB(x, i, j, false, `rgba(126,224,245,${0.14 + B * 0.6})`, 7);
+    linie(x, CX, CY, CX + 178, CY, "rgba(255,255,255,.35)", 1.4, true);
+    const cerc = (R1, col, dl, et1, ur) => { const rp = Math.max(6, R1 * sc()), a = s * fi, px = CX + rp * Math.cos(a), py = CY + rp * Math.sin(a), tx = -Math.sin(a) * s, ty = Math.cos(a) * s; x.strokeStyle = col; x.globalAlpha = 0.45; x.lineWidth = 2; x.beginPath(); x.arc(CX, CY, rp, 0, PI2); x.stroke(); x.globalAlpha = 1; x.lineWidth = 4; x.beginPath(); x.arc(CX, CY, rp, 0, s * (fi % PI2), s < 0); x.stroke(); sageata(x, px, py, px + tx * dl, py + ty * dl, C.sky, 3.4); etX(x, et1, px + tx * (dl + 14), py + ty * (dl + 14) + 5, C.sky, "center", ITX); const lf = Math.min(ur, Math.max(16, rp * 0.7)); sageata(x, px, py, px - Math.cos(a) * lf, py - Math.sin(a) * lf, "#ffd166", 3.6); sarcina(x, px, py, q > 0 ? 1 : -1, 10); return rp; };
+    const rp = cerc(R, "#ff9a4d", 34, "υ", 38); if (D) cerc(2 * R, "#c9a7ff", 62, "2υ", 38); disc(x, CX, CY, 3.5, "#fff"); linie(x, CX, CY, CX + rp * 0.72, CY + rp * 0.69, "#fff", 1.6, true); if (rp > 26) etX(x, "r", CX + rp * 0.36 + 8, CY + rp * 0.36 - 6, "#fff", "center", ITX);
+    const b0 = nice(m * 8e6 / (Q * 0.1) / 3), bp = b0 * sc(); linie(x, 18, 322, 18 + bp, 322, "#fff", 2.4); linie(x, 18, 316, 18, 328, "#fff", 2.4); linie(x, 18 + bp, 316, 18 + bp, 328, "#fff", 2.4); etX(x, lung(b0), 18 + bp / 2, 312, "#fff"); x.restore();
+    Z.panou(["Cronometrul", "Секундомер", "Stopwatch"], (x, W1, h) => {
+      const c = W1 / 2, y = Z.mic ? 98 : 116, r1 = Z.mic ? 52 : 62; disc(x, c, y, r1, "#c9d6ea"); disc(x, c, y, r1 - 5, "#f8fafc"); for (let i = 0; i < 12; i++) { const a = i * PI2 / 12; linie(x, c + (r1 - 8) * Math.cos(a), y + (r1 - 8) * Math.sin(a), c + (r1 - 15) * Math.cos(a), y + (r1 - 15) * Math.sin(a), "#334155", 2); } const a = -Math.PI / 2 + fi; linie(x, c, y, c + (r1 - 14) * Math.cos(a), y + (r1 - 14) * Math.sin(a), "#dc2626", 3.4); disc(x, c, y, 5, "#dc2626");
+      etX(x, LX(["o tură a acului = T", "один оборот стрелки = T", "one turn of the hand = T"]), c, y + r1 + 24, "#ffd166"); etX(x, "T = " + sci(T) + UX.s, c, y + r1 + 46, "#fff", "center", INX(15));
+      if (!Z.mic) { linie(x, 18, 256, 34, 256, "#ff9a4d", 5); etX(x, "υ:  r = " + lung(R), 42, 261, "#ff9a4d", "left"); if (D) { linie(x, 18, 284, 34, 284, "#c9a7ff", 5); etX(x, "2υ:  r = " + lung(2 * R), 42, 289, "#c9a7ff", "left"); } } });
+    Z.r.r.textContent = lung(R); Z.r.T.textContent = sci(T) + UX.s; Z.r.F.textContent = sci(Q * v * B) + UX.N;
+    Z.spune(D ? ["<b>Particula cu viteza 2υ merge pe un cerc de două ori mai mare, dar cele două termină tura împreună.</b> Drumul este dublu, viteza este dublă, deci timpul este același: perioada nu depinde de viteză.", "<b>Частица со скоростью 2υ движется по вдвое большей окружности, но обе завершают оборот одновременно.</b> Путь вдвое длиннее, скорость вдвое больше, поэтому время то же: период не зависит от скорости.", "<b>The particle with speed 2υ moves along a circle twice as large, yet both finish the turn together.</b> The path is double and the speed is double, so the time is the same: the period does not depend on the speed."]
+      : k === "e" ? ["<b>Electronul se rotește în sens invers</b>, pentru că sarcina lui este negativă. Privește bara de scară: cercul lui este de aproape 2000 de ori mai mic decât al protonului cu aceeași viteză.", "<b>Электрон вращается в обратную сторону</b>, потому что его заряд отрицательный. Посмотри на масштаб: его окружность почти в 2000 раз меньше, чем у протона с той же скоростью.", "<b>The electron turns the other way</b>, because its charge is negative. Look at the scale bar: its circle is almost 2000 times smaller than that of a proton with the same speed."]
+      : B > 0.2 ? ["<b>Un câmp mai puternic strânge cercul</b> și scurtează perioada: r și T sunt invers proporționale cu B.", "<b>Более сильное поле сжимает окружность</b> и сокращает период: r и T обратно пропорциональны B.", "<b>A stronger field tightens the circle</b> and shortens the period: r and T are inversely proportional to B."]
+      : ["<b>Forța (galben) arată mereu spre centru</b>, iar viteza (albastru) este tangentă la cerc. Mărește cercul: viteza crește, dar acul cronometrului se rotește la fel de repede.", "<b>Сила (жёлтая) всегда направлена к центру</b>, а скорость (голубая) — по касательной. Увеличь окружность: скорость растёт, но стрелка секундомера вращается так же быстро.", "<b>The force (yellow) always points to the centre</b>, and the velocity (blue) is tangent to the circle. Enlarge the circle: the speed grows, but the hand of the stopwatch turns just as fast."]);
   });
 };
 
 /* ---------- 1.4 Spectrograful de masă ---------- */
 S.spectrograf = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: spectrograful de masă separă izotopii");
-  indemn(box, "Reglează filtrul de viteze și câmpul magnetic. Ionii trec prin filtru doar cu viteza υ = E₀/B₀, apoi descriu semicercuri și lasă urme pe film.");
-  const P = panza(box, 640, 300, "Ionii trec printr-un filtru de viteze, apoi descriu semicercuri în câmp magnetic și lasă urme pe un film fotografic");
-  const r = afisaj(box, [["v", "Viteza υ = E₀/B₀"], ["r1", "Raza pentru ²⁰Ne⁺"], ["r2", "Raza pentru ²²Ne⁺"], ["d", "Distanța dintre urme"]]);
-  const ctl = controale(box, `${rng("E", "E₀, ·10³ V/m", 2, 8, 1, 5)}${rng("B0", "B₀, T", 0.05, 0.1, 0.01, 0.05)}${rng("B", "B, T", 0.2, 0.4, 0.05, 0.25)}<button class="btn" data-k="l">Lansează ionii</button>`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  let t = 0, urme = [];
-  g("l").onclick = () => { t = 0; urme = []; };
-  const ION = [[20, "²⁰Ne⁺", "#ff9a4d"], [22, "²²Ne⁺", "#5ad1ef"]];
-  return bucla(P.c, (dt) => {
-    const E0 = +g("E").value * 1e3, B0 = +g("B0").value, B = +g("B").value, v = E0 / B0;
-    g("E").nextElementSibling.textContent = g("E").value; g("B0").nextElementSibling.textContent = fx(B0, 2); g("B").nextElementSibling.textContent = fx(B, 2);
-    const R = ION.map(([A]) => A * UA * v / (QE * B)), PXM = 600;           // 6 px pe centimetru
-    t += dt;
-    const x = P.x; x.clearRect(0, 0, 640, 300);
-    // filtrul
-    cutieR(x, 60, 214, 240, 8, 3, "#d93b3b", null); cutieR(x, 60, 270, 240, 8, 3, "#2f6fd6", null);
-    campX(x, 60, 222, 300, 270, 24, false, ".35");
-    text(x, TR("filtrul de viteze"), 180, 206, C.muted, "center", "700 12px Inter, sans-serif");
-    linie(x, 16, 246, 320, 246, "rgba(255,255,255,.25)", 1.5, true);
-    // regiunea cu B
-    x.fillStyle = "rgba(126,224,245,.05)"; x.fillRect(322, 8, 310, 238); campX(x, 322, 8, 632, 246, 30, false, ".3");
-    text(x, "B", 616, 26, C.sky, "center", "italic 700 16px 'Times New Roman', serif");
-    cutieR(x, 312, 10, 8, 236, 2, "rgba(232,240,255,.55)", null); text(x, TR("film"), 300, 24, C.muted, "right", "600 12px Inter, sans-serif");
-    // ionii: întâi prin filtru, apoi pe semicerc (B intră în desen: ionii pozitivi cotesc în sus)
-    const viz = 120 + 60 * Math.min(1, v / 1.5e5), lungF = 304;
-    ION.forEach(([A, nume, col], i) => {
-      const Rp = R[i] * PXM, cx = 320, cy = 246 - Rp;
-      x.strokeStyle = col; x.lineWidth = 2; x.globalAlpha = 0.5; x.beginPath(); x.arc(cx, cy, Rp, Math.PI / 2, -Math.PI / 2, true); x.stroke(); x.globalAlpha = 1;
-      const s = (t * viz) - i * 26;
-      let px, py;
-      if (s < 0) return;
-      if (s < lungF) { px = 16 + s; py = 246; }
-      else { const fi = Math.min(Math.PI, (s - lungF) / Math.max(Rp, 1)); px = cx + Rp * Math.sin(fi); py = cy + Rp * Math.cos(fi); if (fi >= Math.PI && !urme.includes(i)) urme.push(i); }
-      disc(x, px, py, 5, col);
-    });
-    urme.forEach((i) => { const yy = 246 - 2 * R[i] * PXM; linie(x, 308, yy, 324, yy, ION[i][2], 4); text(x, ION[i][1], 304, yy + 4, ION[i][2], "right", "700 12px Inter, sans-serif"); });
-    if (t * viz > 2000) { t = 0; }
-    linie(x, 470, 270, 530, 270, C.ink, 2); linie(x, 470, 264, 470, 276, C.ink, 2); linie(x, 530, 264, 530, 276, C.ink, 2); text(x, "10 cm", 500, 290, C.ink, "center", "600 12px Inter, sans-serif");
-    r.v.textContent = sci(v) + " m/s"; r.r1.textContent = lung(R[0]); r.r2.textContent = lung(R[1]); r.d.textContent = lung(2 * (R[1] - R[0]));
+  const Z = schela(el, { t: ["Simulare: cum separă spectrograful izotopii", "Симуляция: как масс-спектрограф разделяет изотопы", "Simulation: how a mass spectrograph separates isotopes"],
+    i: ["Lansează ionii și urmărește unde lovesc filmul. Poți trage direct de urme în sus sau în jos: se schimbă inducția B.", "Запусти ионы и следи, куда они попадут на плёнке. Следы можно тянуть вверх или вниз: меняется индукция B.", "Launch the ions and watch where they hit the film. You can drag the traces up or down: the induction B changes."],
+    alt: ["Ionii trec prin filtrul de viteze, descriu semicercuri și lasă urme pe film", "Ионы проходят фильтр скоростей, описывают полуокружности и оставляют следы на плёнке", "Ions pass through the velocity filter, describe semicircles and leave traces on the film"], H: 370, panou: 210,
+    pasi: [["1. Filtrul de viteze", "1. Фильтр скоростей", "1. The velocity filter"], ["2. Doi izotopi ai neonului", "2. Два изотопа неона", "2. Two neon isotopes"], ["3. Slăbește câmpul B", "3. Ослабь поле B", "3. Weaken the field B"]],
+    rd: [["v", ["Viteza care trece υ = E₀/B₀", "Проходит скорость υ = E₀/B₀", "Speed that passes υ = E₀/B₀"]], ["r", ["Razele ²⁰Ne⁺ și ²²Ne⁺", "Радиусы ²⁰Ne⁺ и ²²Ne⁺", "Radii of ²⁰Ne⁺ and ²²Ne⁺"]], ["d", ["Distanța dintre urme", "Расстояние между следами", "Distance between traces"]]],
+    ctl: `${rng("E", LX(["E₀, ·10³ V/m", "E₀, ·10³ В/м", "E₀, ·10³ V/m"]), 2, 6, 1, 5)}${rng("B0", LX(["B₀, T", "B₀, Тл", "B₀, T"]), 0.05, 0.1, 0.01, 0.05)}${rng("B", LX(["B, T", "B, Тл", "B, T"]), 0.2, 0.4, 0.01, 0.25)}<button class="btn" data-k="l">${LX(["Lansează ionii", "Запустить ионы", "Launch the ions"])}</button>` });
+  const { x, C } = Z, XF = 168, YF = 318, PX = 880, ION = [[20, "²⁰Ne⁺", "#ff9a4d"], [22, "²²Ne⁺", "#5ad1ef"]]; let t = 0, filtru = false, lov = [0, 0]; const reia = () => { t = 0; lov = [0, 0]; }; Z.g("l").onclick = reia;
+  Z.pas((p) => { filtru = p === 0; if (p === 1) Z.pune("B", 0.25); if (p === 2) Z.pune("B", Z.v("B") > 0.2 ? 0.2 : 0.25); reia(); }); ["E", "B0", "B"].forEach((k) => Z.g(k).addEventListener("input", reia));
+  const raza = (A) => A * UA * (Z.v("E") * 1e3 / Z.v("B0")) / (QE * Z.v("B"));
+  tragere(Z.P, { start: (a, b) => a > XF - 40 && a < XF + 30 && b < YF - 40 && b > 8, muta: (a, b) => { const R = Math.max(20, YF - b) / 2 / PX, B = Math.max(0.2, Math.min(0.4, 21 * UA * (Z.v("E") * 1e3 / Z.v("B0")) / (QE * R))); Z.pune("B", B); filtru = false; }, lasa: reia });
+  return bucla(Z.P.c, (dt) => {
+    const E0 = Z.v("E") * 1e3, B0 = Z.v("B0"), B = Z.v("B"), v = E0 / B0, R = ION.map(([A]) => raza(A)); Z.val("E", Z.v("E") + ""); Z.val("B0", fx(B0, 2)); Z.val("B", fx(B, 2)); t += dt; x.clearRect(0, 0, Z.W, Z.H);
+    x.fillStyle = "rgba(126,224,245,.07)"; x.fillRect(XF, 10, 214, YF); for (let i = XF + 24; i < 378; i += 38) for (let j = 32; j < YF; j += 40) semnB(x, i, j, false, `rgba(126,224,245,${0.1 + B})`, 7); etX(x, "B", 364, 356, C.sky, "center", ITX);
+    cutieR(x, 26, YF - 34, 128, 10, 3, "#d93b3b", null); cutieR(x, 26, YF + 24, 128, 10, 3, "#2f6fd6", null); for (let i = 38; i < 150; i += 26) { text(x, "+", i, YF - 25, "#fff", "center", INX(12, 900)); text(x, "−", i, YF + 33, "#fff", "center", INX(12, 900)); semnB(x, i + 10, YF - 13, false, "rgba(126,224,245,.4)", 5); semnB(x, i + 10, YF + 13, false, "rgba(126,224,245,.4)", 5); } etX(x, LX(["filtrul de viteze", "фильтр скоростей", "velocity filter"]), 90, YF - 44, C_INK);
+    cutieR(x, XF - 10, 10, 10, YF - 18, 2, "#e8f0ff", null); cutieR(x, XF - 10, YF + 8, 10, 40, 2, "#e8f0ff", null); etX(x, LX(["filmul", "плёнка", "film"]), XF - 18, 26, C_INK, "right");
+    const sp = 95;
+    if (filtru) { [[1, 0, "#ff9a4d"], [1.45, 0.9, "#c9a7ff"], [0.62, 1.8, "#5fe39a"]].forEach(([k, d, col], i) => { const s = ((t - d) % 4.2 + 4.2) % 4.2 * sp; if (t < d) return; const X = 6 + s, u = Math.max(0, X - 26), y = YF - (k - 1) * (k > 1 ? 1 : 1.25) * u * u * 0.0052; if (X > 160 && i) return; if (Math.abs(y - YF) > 23) { etX(x, "✕", 26 + Math.sqrt(23 / Math.abs((k - 1) * (k > 1 ? 1 : 1.25) * 0.0052)), y > YF ? YF + 22 : YF - 14, col, "center", INX(16, 900)); return; } let px = X, py = y; if (X > XF) { const Rp = R[0] * PX, f = Math.min(Math.PI, (X - XF) / Rp); px = XF + Rp * Math.sin(f); py = YF - Rp + Rp * Math.cos(f); } disc(x, px, py, 6, col); }); }
+    else ION.forEach(([A, nume, col], i) => { const Rp = R[i] * PX, s = t * sp * 1.5 - i * 14, cy = YF - Rp, f = Math.max(0, Math.min(Math.PI, (s - XF) / Rp)); if (s < 0) return; x.strokeStyle = col; x.lineWidth = 2.6; x.beginPath(); x.moveTo(6, YF); x.lineTo(Math.min(XF, s), YF); if (f) x.arc(XF, cy, Rp, Math.PI / 2, Math.PI / 2 - f, true); x.stroke(); disc(x, f ? XF + Rp * Math.sin(f) : s, f ? cy + Rp * Math.cos(f) : YF, 6, col); if (f >= Math.PI) lov[i] = 1; if (lov[i]) { cutieR(x, XF - 12, YF - 2 * Rp - 2.5, 14, 5, 2, col, null); } });
+    if (!filtru && lov[0] && lov[1]) { const d = R[0] * PX * 0; linie(x, XF - 16, YF - 2 * R[0] * PX, XF - 28, YF - 2 * R[0] * PX + 8, "#ff9a4d", 1.4); etX(x, "²⁰Ne⁺", XF - 32, YF - 2 * R[0] * PX + 16, "#ff9a4d", "right"); etX(x, "²²Ne⁺", XF - 32, YF - 2 * R[1] * PX - 2, "#5ad1ef", "right"); }
+    Z.panou(["Filmul, mărit", "Плёнка крупно", "The film, enlarged"], (x, w, h) => { const X = w / 2 - 34, y0 = 44, y1 = h - 20, dm = 2 * (R[0] + R[1]) / 2, zc = Z.mic ? 26 : 50; cutieR(x, X, y0, 68, y1 - y0, 4, "#e8f0ff", null); const yy = (r) => (y0 + y1) / 2 - (2 * r - dm) * 100 * zc; x.save(); x.beginPath(); x.rect(X - 62, y0, 230, y1 - y0); x.clip(); for (let c = 0; c < 45; c += 0.5) { const Y = yy(c / 200); if (Y < y0 || Y > y1) continue; linie(x, X, Y, X + (c % 1 ? 8 : 15), Y, "#334155", c % 1 ? 1 : 2); if (c % 1 === 0) etX(x, c + UX.cm, X - 8, Y + 5, C_INK, "right"); } ION.forEach(([A, n, col], i) => { if (filtru && i) return; const Y = yy(R[i]); if (lov[i] || filtru) { cutieR(x, X + 18, Y - 4, 48, 8, 3, i ? "#0e7490" : "#c2410c", null); etX(x, n, X + 76, Y + 5, col, "left"); } }); x.restore(); });
+    Z.r.v.textContent = sci(v) + UX.ms; Z.r.r.textContent = lung(R[0]) + "; " + lung(R[1]); Z.r.d.textContent = lung(2 * (R[1] - R[0]));
+    Z.spune(filtru ? ["<b>Prin filtru trece numai ionul portocaliu, cu υ = E₀/B₀.</b> Pentru el forța electrică (în jos) și forța Lorentz (în sus) sunt egale. Ionul prea rapid (violet) lovește placa de sus, cel prea lent (verde) lovește placa de jos.", "<b>Через фильтр проходит только оранжевый ион с υ = E₀/B₀.</b> Для него электрическая сила (вниз) и сила Лоренца (вверх) равны. Слишком быстрый ион (фиолетовый) попадает в верхнюю пластину, слишком медленный (зелёный) — в нижнюю.", "<b>Only the orange ion, with υ = E₀/B₀, gets through the filter.</b> For it the electric force (down) and the Lorentz force (up) are equal. The ion that is too fast (purple) hits the upper plate, the one that is too slow (green) hits the lower plate."]
+      : [`<b>Ionul mai greu, ²²Ne⁺, merge pe un semicerc mai mare.</b> Vitezele și sarcinile sunt egale, deci raza depinde numai de masă. Pe film urmele sunt la ${lung(2 * (R[1] - R[0]))} una de alta: așa se află masele izotopilor.`, `<b>Более тяжёлый ион ²²Ne⁺ движется по большей полуокружности.</b> Скорости и заряды одинаковы, поэтому радиус зависит только от массы. Следы на плёнке отстоят на ${lung(2 * (R[1] - R[0]))}: так находят массы изотопов.`, `<b>The heavier ion, ²²Ne⁺, follows a larger semicircle.</b> The speeds and charges are equal, so the radius depends only on the mass. On the film the traces are ${lung(2 * (R[1] - R[0]))} apart: this is how isotope masses are found.`]);
   });
 };
 
-/* ---------- 1.5* Substanța în interiorul solenoidului ---------- */
+/* ---------- 1.5 Miezul solenoidului ---------- */
+const MIEZ = [[1, ["aer", "воздух", "air"], null], [1.000023, ["aluminiu", "алюминий", "aluminium"], ["#eef2f7", "#9aa7b8"]], [1.000176, ["wolfram", "вольфрам", "tungsten"], ["#b9c0cc", "#5c6675"]], [0.99999, ["cupru", "медь", "copper"], ["#ffc79b", "#b8662c"]], [0.999824, ["bismut", "висмут", "bismuth"], ["#f3c9dc", "#8b6aa3"]], [4000, ["fier", "железо", "iron"], ["#8f99a8", "#3b4452"]]];
 S.permeab = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: substanța din interiorul solenoidului schimbă inducția");
-  indemn(box, "Alege miezul solenoidului și schimbă intensitatea curentului. Compară inducția B cu inducția B₀ din vid.");
-  const P = panza(box, 640, 260, "Un solenoid cu miez din diferite substanțe; densitatea liniilor arată inducția câmpului din interior");
-  const r = afisaj(box, [["b0", "Inducția în vid B₀"], ["mu", "Permeabilitatea μr"], ["b", "Inducția B = μr·B₀"], ["t", "Substanța este"]]);
-  const ctl = controale(box, `<label>Miezul <select data-k="m"><option value="1">vid (aer)</option><option value="1.000023">aluminiu</option><option value="1.000176">wolfram</option><option value="0.99999">cupru</option><option value="0.999824">bismut</option><option value="4000">fier</option></select></label>${rng("I", "I, A", 0, 2, 0.1, 1)}`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  return bucla(P.c, () => {
-    const mu = +g("m").value, I = +g("I").value, B0 = 4 * Math.PI * 1e-7 * 100 * I / 0.5, B = mu * B0, fero = mu > 10;
-    g("I").nextElementSibling.textContent = fx(I, 1);
-    const x = P.x; x.clearRect(0, 0, 640, 260);
-    const X0 = 140, X1 = 500, CY = 120;
-    if (mu !== 1) { x.fillStyle = fero ? "rgba(140,150,170,.55)" : mu > 1 ? "rgba(170,190,220,.35)" : "rgba(210,160,110,.35)"; x.fillRect(X0 + 6, CY - 34, X1 - X0 - 12, 68); }
-    const n = I < 0.05 ? 0 : fero ? 15 : 5;
-    for (let k = 0; k < n; k++) { const y = CY - 30 + (k + 0.5) * 60 / n; linie(x, X0 - 20, y, X1 + 20, y, "rgba(126,224,245,.75)", fero ? 1.4 : 2); sageata(x, 310, y, 330, y, "rgba(126,224,245,.95)", 1.4); }
-    for (let i = 0; i < 18; i++) { const X = X0 + 8 + i * 20; x.strokeStyle = "rgba(232,162,90,.35)"; x.lineWidth = 3; x.beginPath(); x.ellipse(X, CY, 6, 44, 0, Math.PI / 2, Math.PI * 1.5); x.stroke(); x.strokeStyle = "#e8a25a"; x.beginPath(); x.ellipse(X, CY, 6, 44, 0, -Math.PI / 2, Math.PI / 2); x.stroke(); }
-    // bara inducției, pe scară logaritmică
-    const lg = (b) => b > 0 ? Math.max(0, Math.min(1, (Math.log10(b) + 6) / 6.5)) : 0;
-    cutieR(x, 80, 200, 480, 14, 6, "rgba(255,255,255,.08)", null); cutieR(x, 80, 200, 480 * lg(B), 14, 6, fero ? "#ffb066" : "#5ad1ef", null);
-    linie(x, 80 + 480 * lg(B0), 194, 80 + 480 * lg(B0), 220, "#fff", 2);
-    text(x, TR("inducția B (scară logaritmică); linia albă: B₀"), 320, 244, C.muted, "center", "600 12px Inter, sans-serif");
-    const pr = mu === 1 || fero ? 2 : 6; r.b0.textContent = (B0 ? sci(B0, pr) : "0") + " T"; r.mu.textContent = mu === 1 ? "1" : fero ? "≈ 4000" : fx(mu, 6);
-    r.b.textContent = (B ? sci(B, pr) : "0") + " T";
-    r.t.textContent = mu === 1 ? "vid: B = B₀" : fero ? "feromagnetică" : mu > 1 ? "paramagnetică" : "diamagnetică";
+  const Z = schela(el, { t: ["Simulare: ce face miezul unei bobine", "Симуляция: что делает сердечник катушки", "Simulation: what the core of a coil does"],
+    i: ["Trage bara în bobină și scoate-o. Alege apoi alt material și compară inducția.", "Вставь стержень в катушку и вынь его. Затем выбери другой материал и сравни индукцию.", "Drag the bar into the coil and pull it out. Then choose another material and compare the induction."],
+    alt: ["O bobină în care se introduce o bară din diferite materiale", "Катушка, в которую вдвигают стержень из разных материалов", "A coil into which a bar of various materials is pushed"], H: 330,
+    pasi: MIEZ.slice(1).map(([, n], i) => n.map((s) => `${i + 1}. ${s[0].toUpperCase() + s.slice(1)}`)),
+    rd: [["b0", ["Fără miez B₀", "Без сердечника B₀", "Without a core B₀"]], ["mu", ["Permeabilitatea relativă μr", "Относительная проницаемость μr", "Relative permeability μr"]], ["b", ["Cu miez B = μr·B₀", "С сердечником B = μr·B₀", "With the core B = μr·B₀"]]], ctl: rng("I", LX(["I, A", "I, А", "I, A"]), 0, 2, 0.1, 1) });
+  const { x, W, C } = Z, X0 = Z.mic ? 170 : 300, X1 = Z.mic ? 372 : 600, CY = 128, LB = X1 - X0 + 10, XO = X0 - LB - 4, XI = X0 - 5; let m = 5, bx = XO, tin = null, off = 0;
+  Z.pas((p) => { m = p + 1; bx = XO; tin = XI; });
+  tragere(Z.P, { start: (a, b) => { off = a - bx; return Math.abs(b - CY) < 45 && a > bx - 10 && a < bx + LB + 10; }, muta: (a) => { tin = null; bx = Math.max(XO, Math.min(XI, a - off)); }, lasa: () => { tin = bx > (XO + XI) / 2 ? XI : XO; } });
+  return bucla(Z.P.c, (dt) => {
+    if (tin !== null) { bx += Math.sign(tin - bx) * Math.min(Math.abs(tin - bx), dt * 330); }
+    const [mu, nm, cl] = MIEZ[m], I = Z.v("I"), B0 = MU0 * 100 * I / 0.5, k = Math.max(0, Math.min(1, (bx + LB - X0) / (XI + LB - X0))), inn = k > 0.98, B = inn ? mu * B0 : B0, fe = mu > 10; Z.val("I", fx(I, 1)); x.clearRect(0, 0, W, Z.H);
+    spireX(x, X0, X1, CY, 52, Z.mic ? 11 : 15, false);
+    const gr = x.createLinearGradient(0, CY - 30, 0, CY + 30); gr.addColorStop(0, cl[1]); gr.addColorStop(0.35, cl[0]); gr.addColorStop(1, cl[1]); cutieR(x, bx, CY - 30, LB, 60, 6, gr, "rgba(5,12,30,.5)"); 
+    if (I > 0.04) { const n = fe && k > 0.05 ? Math.round(5 + 12 * k) : 5; for (let i = 0; i < n; i++) { const y = CY - 40 + (i + 0.5) * 80 / n; linie(x, X0 - 22, y, X1 + 16, y, fe && k > 0.05 ? "rgba(255,209,102,.8)" : "rgba(126,224,245,.8)", 1.8); if (!(fe && k > 0.05) || i % 3 === 1) sageata(x, (X0 + X1) / 2 + 50, y, (X0 + X1) / 2 + 72, y, fe && k > 0.05 ? "#ffd166" : C.sky, 2); } }
+    spireX(x, X0, X1, CY, 52, Z.mic ? 11 : 15, true);
+    if (I > 0.04 && fe && k < 0.9 && bx + LB > X0 - 50) { sageata(x, bx + LB / 2, CY - 48, bx + LB / 2 + 54, CY - 48, "#5fe39a", 4.4); etX(x, LX(["este atras puternic", "сильно притягивается", "strongly attracted"]), bx + LB / 2, CY - 62, "#5fe39a"); }
+    etX(x, LX(nm), Math.max(bx + LB / 2, 60), k > 0.3 ? CY + 72 : CY + 5, "#fff", "center", INX(16, 800));
+    // comparația: coloane orizontale B0 și B
+    const Lm = W - 60, bar = (y, v, col, t) => { cutieR(x, 30, y, Lm, 16, 8, "rgba(255,255,255,.08)", null); if (v > 0) cutieR(x, 30, y, Math.max(3, Lm * v), 16, 8, col, null); etX(x, t, 32, y - 7, col, "left"); }, ref = fe && inn ? 4000 : 1.35;
+    bar(238, I / 2 * 1 / ref, C.sky, LX(["fără miez: B₀ = ", "без сердечника: B₀ = ", "without a core: B₀ = "]) + (B0 ? sci(B0) : "0") + UX.T); bar(290, I / 2 * (inn ? mu : 1) / ref, fe && inn ? "#ffd166" : "#5fe39a", (inn ? LX(["cu miez: B = ", "с сердечником: B = ", "with the core: B = "]) : LX(["miezul este afară: B = ", "сердечник снаружи: B = ", "the core is outside: B = "])) + (B ? sci(B, fe ? 2 : 6) : "0") + UX.T);
+    Z.r.b0.textContent = (B0 ? sci(B0) : "0") + UX.T; Z.r.mu.textContent = fe ? "≈ 4000" : fx(mu, 6); Z.r.b.textContent = (B ? sci(B, fe || !inn ? 2 : 6) : "0") + UX.T;
+    Z.spune(I < 0.04 ? ["<b>Fără curent nu există câmp</b> creat de bobină. Mărește curentul.", "<b>Без тока катушка не создаёт поля.</b> Увеличь ток.", "<b>Without a current the coil creates no field.</b> Increase the current."] : !inn ? ["<b>Miezul este afară.</b> În bobină este doar aer, inducția este B₀. Trage bara înăuntru.", "<b>Сердечник снаружи.</b> В катушке только воздух, индукция равна B₀. Вставь стержень внутрь.", "<b>The core is outside.</b> There is only air in the coil and the induction is B₀. Drag the bar in."]
+      : fe ? ["<b>Fierul este feromagnetic:</b> inducția crește de mii de ori. Ca să încapă ambele bare pe ecran, scara s-a micșorat, iar B₀ abia se mai vede. De aceea electromagneții au miez de fier.", "<b>Железо — ферромагнетик:</b> индукция возрастает в тысячи раз. Чтобы обе полосы поместились, масштаб уменьшен, и B₀ почти не видна. Поэтому у электромагнитов железный сердечник.", "<b>Iron is ferromagnetic:</b> the induction grows thousands of times. To fit both bars on the screen the scale has shrunk and B₀ is barely visible. That is why electromagnets have an iron core."]
+      : mu > 1 ? [`<b>Materialul este paramagnetic</b> (${LX(nm)}): μr este puțin mai mare decât 1. Barele par egale, diferența apare abia la a cincea sau a șasea cifră.`, `<b>Это парамагнетик</b> (${LX(nm)}): μr чуть больше 1. Полосы кажутся равными, разница видна лишь в пятой или шестой цифре.`, `<b>The material is paramagnetic</b> (${LX(nm)}): μr is slightly larger than 1. The bars look equal; the difference shows only in the fifth or sixth digit.`]
+      : [`<b>Materialul este diamagnetic</b> (${LX(nm)}): μr este puțin mai mic decât 1, deci el slăbește câmpul, dar foarte puțin.`, `<b>Это диамагнетик</b> (${LX(nm)}): μr чуть меньше 1, поэтому он ослабляет поле, но очень слабо.`, `<b>The material is diamagnetic</b> (${LX(nm)}): μr is slightly smaller than 1, so it weakens the field, but only very little.`]);
   });
 };
 
-/* ---------- 1.6 Inducția electromagnetică și regula lui Lenz ---------- */
+/* ---------- 1.6 Magnetul, bobina și regula lui Lenz ---------- */
 S.lenz = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: magnetul, bobina și regula lui Lenz");
-  indemn(box, "Trage magnetul spre bobină și înapoi sau pornește mișcarea automată. Urmărește semnul lui ΔΦ, câmpul indus Bi, sensul curentului și polul care apare pe fața bobinei.");
-  const P = panza(box, 640, 290, "Un magnet se mișcă în fața unei bobine legate la un galvanometru; câmpul indus se opune variației fluxului");
-  const r = afisaj(box, [["m", "Magnetul"], ["d", "Variația fluxului ΔΦ"], ["b", "Câmpul indus Bi"], ["f", "Fața bobinei spre magnet"]]);
-  const ctl = controale(box, `<button class="btn alt" data-k="a">Mișcă magnetul singur</button><button class="btn alt" data-k="i">Întoarce magnetul</button>`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  let mx = 150, prev = 150, auto = false, ta = 0, pol = 1, ac = 0, dfl = 0;          // pol 1: polul N spre bobină
-  g("a").onclick = () => { auto = !auto; g("a").textContent = auto ? "Oprește mișcarea" : "Mișcă magnetul singur"; };
-  g("i").onclick = () => { pol = -pol; };
-  tragere(P, { start: (a, b) => Math.abs(a - mx) < 70 && Math.abs(b - 120) < 30 ? ((auto = false), (g("a").textContent = "Mișcă magnetul singur"), true) : false,
-    muta: (a) => { mx = Math.max(70, Math.min(310, a)); }, lasa: () => {} });
-  const flux = (m) => pol / Math.pow((370 - (m + 60)) / 60 + 0.6, 3);           // spre dreapta (+x), unități relative
-  return bucla(P.c, (dt) => {
-    const d = Math.max(dt, 0.001);
-    if (auto) { ta += d; mx = 190 + 110 * Math.sin(ta * 1.8); }
-    const dF = (flux(mx) - flux(prev)) / d; prev = mx;
-    dfl += (dF - dfl) * Math.min(1, d * 8);
-    const sz = Math.abs(dfl) > 0.08 ? Math.sign(dfl) : 0;          // semnul lui ΔΦ (fluxul spre dreapta)
-    ac += (Math.max(-1, Math.min(1, -dfl / 3)) - ac) * Math.min(1, d * 10);
-    const x = P.x; x.clearRect(0, 0, 640, 290);
-    // bobina: spire cu jumătatea din față în dreapta
-    const X0 = 380, CY = 120;
-    for (let i = 0; i < 8; i++) { const X = X0 + i * 16; x.strokeStyle = "rgba(232,162,90,.35)"; x.lineWidth = 3; x.beginPath(); x.ellipse(X, CY, 7, 46, 0, Math.PI / 2, Math.PI * 1.5); x.stroke(); x.strokeStyle = "#e8a25a"; x.beginPath(); x.ellipse(X, CY, 7, 46, 0, -Math.PI / 2, Math.PI / 2); x.stroke(); }
-    linie(x, X0, 166, X0, 236, "#e8a25a", 2.5); linie(x, X0 + 112, 166, X0 + 112, 236, "#e8a25a", 2.5); linie(x, X0, 236, 520, 236, "#e8a25a", 2.5); linie(x, X0 + 112, 236, 600, 236, "#e8a25a", 2.5);
-    galvanometru(x, C, 560, 236, ac, 30);
-    // câmpul magnetului în bobină (B) și câmpul indus (Bi)
-    const f = flux(mx), Lb = Math.min(90, Math.abs(f) * 60);
-    if (Lb > 4) { sageata(x, 436 - pol * Lb / 2, 112, 436 + pol * Lb / 2, 112, C.sky, 3); text(x, "B", 436 + pol * (Lb / 2 + 12), 108, C.sky, "center", "italic 700 15px 'Times New Roman', serif"); }
-    if (sz) {
-      sageata(x, 436 + sz * 40, 140, 436 - sz * 40, 140, "#ffd166", 3); text(x, "Bi", 436 - sz * 54, 146, "#ffd166", "center", "italic 700 15px 'Times New Roman', serif");
-      // Bi spre stânga (−x): pe spirele din față curentul urcă; spre dreapta: coboară
-      for (let i = 0; i < 8; i += 2) { const X = X0 + i * 16 + 7; sz > 0 ? sageata(x, X, CY + 14, X, CY - 8, "#ff8a5c", 2) : sageata(x, X, CY - 14, X, CY + 8, "#ff8a5c", 2); }
-      text(x, sz > 0 ? "N" : "S", X0 - 22, 60, sz > 0 ? "#ff7a6e" : "#8fc2ff", "center", "900 20px Inter, sans-serif");
-      // forța asupra magnetului: respingere dacă fețele au același nume
-      const resp = (sz > 0) === (pol > 0); sageata(x, mx, 160, mx + (resp ? -40 : 40), 160, "#ffd166", 2.5); text(x, TR(resp ? "respingere" : "atracție"), mx, 182, "#ffd166", "center", "600 12px Inter, sans-serif");
-    }
-    magnetBara(x, mx, CY, 120, 32, pol > 0);
-    text(x, TR("bobina"), 436, 22, C.muted, "center", "600 13px Inter, sans-serif");
-    const m = Math.abs(dfl) > 0.08;
-    r.m.textContent = !m ? "stă pe loc" : (dfl * pol > 0 ? "se apropie de bobină" : "se îndepărtează de bobină");
-    r.d.textContent = !sz ? "ΔΦ = 0: curent indus nu există" : (sz * pol > 0 ? "|Φ| crește" : "|Φ| scade");
-    r.b.textContent = !sz ? "nu există" : (sz * pol > 0 ? "opus câmpului magnetului" : "în același sens cu câmpul magnetului");
-    r.f.textContent = !sz ? "—" : sz > 0 ? "pol nord" : "pol sud";
+  const Z = schela(el, { t: ["Simulare: magnetul și bobina (regula lui Lenz)", "Симуляция: магнит и катушка (правило Ленца)", "Simulation: the magnet and the coil (Lenz's law)"],
+    i: ["Trage magnetul spre bobină și înapoi, repede sau încet, și urmărește acul galvanometrului.", "Двигай магнит к катушке и обратно, быстро или медленно, и следи за стрелкой гальванометра.", "Drag the magnet towards the coil and back, quickly or slowly, and watch the galvanometer needle."],
+    alt: ["Un magnet se mișcă în fața unei bobine legate la un galvanometru", "Магнит движется перед катушкой, соединённой с гальванометром", "A magnet moves in front of a coil connected to a galvanometer"], H: 340,
+    pasi: [["1. Apropie magnetul", "1. Приблизь магнит", "1. Move it closer"], ["2. Depărtează-l", "2. Отодвинь его", "2. Move it away"], ["3. Întoarce magnetul", "3. Переверни магнит", "3. Turn the magnet round"]],
+    rd: [["m", ["Magnetul", "Магнит", "Magnet"]], ["f", ["Fluxul prin bobină", "Поток через катушку", "Flux through the coil"]], ["b", ["Câmpul indus Bi", "Индукционное поле Bi", "Induced field Bi"]]] });
+  const { x, W, C } = Z, LM = Z.mic ? 104 : 140, X0 = Z.mic ? 222 : 390, X1 = X0 + (Z.mic ? 110 : 150), CY = 140, MI = LM / 2 + 8, MA = X0 - LM / 2 - 16; let mx = MI + 20, pv = mx, tin = null, pol = 1, ac = 0, sm = 0, st = null, tst = 9, off = 0;
+  Z.pas((p) => { if (p === 0) { if (mx > MA - 40) mx = pv = MI; tin = MA; } if (p === 1) { if (mx < MI + 60) mx = pv = MA; tin = MI; } if (p === 2) { pol = -pol; st = null; ac = 0; } });
+  tragere(Z.P, { start: (a, b) => { off = a - mx; return Math.abs(off) < LM / 2 + 8 && Math.abs(b - CY) < 44; }, muta: (a) => { tin = null; mx = Math.max(MI, Math.min(MA, a - off)); }, lasa: () => {} });
+  const flux = (m) => 1 / Math.pow((X0 - m - LM / 2) / 60 + 0.7, 2);
+  return bucla(Z.P.c, (dt) => {
+    const d = Math.max(dt, 0.004); if (tin !== null) { mx += Math.sign(tin - mx) * Math.min(Math.abs(tin - mx), d * 130); if (mx === tin) tin = null; }
+    const df = (flux(mx) - flux(pv)) / d, dx = mx - pv; pv = mx; sm += (df - sm) * Math.min(1, d * 9); ac += (Math.max(-1, Math.min(1, -sm * pol * 1.1)) - ac) * Math.min(1, d * 9);
+    if (Math.abs(sm) > 0.05) { st = [Math.sign(sm), pol]; tst = 0; } else tst += d; if (tst > 5) st = null;
+    x.clearRect(0, 0, W, Z.H); const viu = tst < 0.15, cr = st && st[0] > 0, iN = st ? (cr ? pol > 0 : pol < 0) : false;     // fața dinspre magnet: același pol la apropiere, pol opus la depărtare
+    // fire și galvanometru
+    const GX = (X0 + X1) / 2, GY = 282; x.strokeStyle = "#e08f4e"; x.lineWidth = 3; x.beginPath(); x.moveTo(X0 + 6, CY + 52); x.lineTo(X0 + 6, GY); x.lineTo(GX - 38, GY); x.moveTo(X1 - 6, CY + 52); x.lineTo(X1 - 6, GY); x.lineTo(GX + 38, GY); x.stroke();
+    spireX(x, X0, X1, CY, 54, 8, false);
+    const lb = Math.min((X1 - X0) * 0.9, 24 + flux(mx) * 60); sageata(x, GX - pol * lb / 2, CY - 18, GX + pol * lb / 2, CY - 18, C.sky, 5);
+    if (st) { x.globalAlpha = viu ? 1 : 0.55; const s = iN ? -1 : 1; sageata(x, GX - s * 42, CY + 20, GX + s * 42, CY + 20, "#ffd166", 5); }
+    spireX(x, X0, X1, CY, 54, 8, true); etX(x, "B", X1 + 20, CY - 13, C.sky, "center", ITX); if (st) etX(x, "Bi", X1 + 20, CY + 26, "#ffd166", "center", ITX);
+    if (st) { const up = iN; for (let i = 0; i < 8; i += 2) { const X = X0 + (X1 - X0) / 8 * (i + 0.5) + 7; sageata(x, X, CY + (up ? 14 : -14), X, CY + (up ? -14 : 14), "#fff", 2.6); } etX(x, iN ? "N" : "S", X0 - 4, CY - 66, iN ? "#ff8a7e" : "#8fc2ff", "center", INX(24, 900)); etX(x, iN ? "S" : "N", X1 + 4, CY - 66, iN ? "#8fc2ff" : "#ff8a7e", "center", INX(24, 900));
+      const f = cr ? -1 : 1; sageata(x, mx, CY + 44, mx + f * 52, CY + 44, "#5fe39a", 5); etX(x, cr ? LX(["bobina îl respinge", "катушка отталкивает", "the coil repels it"]) : LX(["bobina îl atrage", "катушка притягивает", "the coil attracts it"]), Math.max(74, mx), CY + 70, "#5fe39a"); x.globalAlpha = 1; }
+    baraX(x, mx, CY, LM, 42, pol > 0); if (viu && st) { const s = cr ? 1 : -1; sageata(x, mx - s * 24, CY - 38, mx + s * 34, CY - 38, C.ink, 4); etX(x, "υ", mx + s * 48, CY - 33, C.ink, "center", ITX); }
+    galvanometru(x, C, GX, GY, ac, 38);
+    Z.r.m.textContent = !viu || !st ? LX(["stă pe loc", "неподвижен", "at rest"]) : cr ? LX(["se apropie", "приближается", "moving closer"]) : LX(["se depărtează", "удаляется", "moving away"]);
+    Z.r.f.textContent = !viu || !st ? LX(["nu se schimbă", "не меняется", "does not change"]) : cr ? LX(["crește", "растёт", "increases"]) : LX(["scade", "уменьшается", "decreases"]);
+    Z.r.b.textContent = !st ? LX(["nu există", "нет", "none"]) : cr ? LX(["opus lui B", "против B", "opposite to B"]) : LX(["în sensul lui B", "по направлению B", "in the direction of B"]);
+    const pp = pol > 0 ? "N" : "S", fata = iN ? "N" : "S", os = viu ? "" : LX([" Acum magnetul stă, deci curentul a încetat; desenul păstrează câteva secunde ultima situație.", " Сейчас магнит неподвижен, и ток исчез; рисунок ещё несколько секунд показывает последнюю ситуацию.", " The magnet is now at rest, so the current has stopped; the drawing keeps the last situation for a few seconds."]);
+    Z.spune(!st ? ["<b>Magnetul stă pe loc, fluxul nu se schimbă, deci nu există curent indus</b>, oricât de puternic ar fi magnetul. Mișcă-l.", "<b>Магнит неподвижен, поток не меняется, поэтому индукционного тока нет</b>, каким бы сильным ни был магнит. Двигай его.", "<b>The magnet is at rest, the flux does not change, so there is no induced current</b>, however strong the magnet is. Move it."]
+      : cr ? [`<b>Magnetul se apropie, fluxul crește.</b> Curentul indus creează un câmp Bi opus lui B. Fața bobinei dinspre magnet devine pol ${fata}, la fel ca polul ${pp} care vine: bobina se opune apropierii.${os}`, `<b>Магнит приближается, поток растёт.</b> Индукционный ток создаёт поле Bi, направленное против B. Обращённый к магниту торец становится полюсом ${fata}, как и приближающийся полюс ${pp}: катушка противится сближению.${os}`, `<b>The magnet moves closer and the flux increases.</b> The induced current creates a field Bi opposite to B. The face towards the magnet becomes a ${fata} pole, the same as the approaching ${pp} pole: the coil opposes the approach.${os}`]
+      : [`<b>Magnetul se depărtează, fluxul scade.</b> Curentul indus își schimbă sensul: Bi are sensul lui B, ca să mențină fluxul. Fața dinspre magnet devine pol ${fata} și atrage polul ${pp}: bobina se opune depărtării.${os}`, `<b>Магнит удаляется, поток уменьшается.</b> Индукционный ток меняет направление: Bi совпадает с B, поддерживая поток. Обращённый к магниту торец становится полюсом ${fata} и притягивает полюс ${pp}: катушка противится удалению.${os}`, `<b>The magnet moves away and the flux decreases.</b> The induced current changes direction: Bi has the direction of B, to maintain the flux. The face towards the magnet becomes a ${fata} pole and attracts the ${pp} pole: the coil opposes the separation.${os}`]);
   });
 };
-
-/* ---------- 1.6 Fluxul magnetic prin spiră ---------- */
+/* ---------- 1.6 Fluxul magnetic prin cadru ---------- */
 S.flux = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: fluxul magnetic prin cadru");
-  indemn(box, "Rotește cadrul în câmpul magnetic omogen și schimbă inducția, aria și numărul de spire. Cadrul este văzut din lateral.");
-  const P = panza(box, 640, 280, "Un cadru plan este rotit într-un câmp magnetic omogen; fluxul depinde de unghiul dintre normală și liniile de inducție");
-  const r = afisaj(box, [["a", "Unghiul α dintre normală și B"], ["s", "Aria proiecției Sn"], ["f", "Fluxul Φ = NBS cos α"]]);
-  const ctl = controale(box, `${rng("a", "α, °", 0, 180, 5, 30)}${rng("B", "B, T", 0.1, 1, 0.1, 0.5)}${rng("S", "S, cm²", 20, 200, 10, 100)}${rng("N", "N, spire", 1, 100, 1, 1)}<label><input type="checkbox" data-k="r"> rotește uniform</label>`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  let ung = 30;
-  return bucla(P.c, (dt) => {
-    if (g("r").checked) { ung = (ung + dt * 40) % 360; g("a").value = Math.round(ung > 180 ? 360 - ung : ung); } else ung = +g("a").value;
-    const a = ung * Math.PI / 180, B = +g("B").value, S2 = +g("S").value * 1e-4, N = +g("N").value, Fl = N * B * S2 * Math.cos(a);
-    g("a").nextElementSibling.textContent = Math.round(ung > 180 ? 360 - ung : ung); g("B").nextElementSibling.textContent = fx(B, 1); g("S").nextElementSibling.textContent = g("S").value; g("N").nextElementSibling.textContent = N;
-    const x = P.x; x.clearRect(0, 0, 640, 280);
-    const nl = Math.round(3 + B * 9), CX = 190, CY = 140, H = 40 + Math.sqrt(+g("S").value) * 8;
-    for (let k = 0; k < nl; k++) { const y = 20 + (k + 0.5) * 240 / nl; linie(x, 10, y, 370, y, "rgba(126,224,245,.45)", 1.5); sageata(x, 40, y, 60, y, "rgba(126,224,245,.8)", 1.5); }
-    text(x, "B", 352, 16, C.sky, "center", "italic 700 16px 'Times New Roman', serif");
-    // cadrul văzut din lateral: un segment; normala face unghiul α cu B
-    const nx = Math.cos(a), ny = -Math.sin(a), tx = -ny, ty = nx;         // direcția cadrului ⟂ normală
-    linie(x, CX - tx * H / 2, CY - ty * H / 2, CX + tx * H / 2, CY + ty * H / 2, "#e8a25a", 7);
-    sageata(x, CX, CY, CX + nx * 70, CY + ny * 70, C.ink, 2.5); text(x, "n", CX + nx * 84, CY + ny * 84 + 5, C.ink, "center", "italic 700 16px 'Times New Roman', serif");
-    const hp = Math.abs(H * Math.cos(a));
-    linie(x, CX + 120, CY - hp / 2, CX + 120, CY + hp / 2, "#ffd166", 4, false); text(x, "Sn", CX + 136, CY + 5, "#ffd166", "left", "italic 700 15px 'Times New Roman', serif");
-    if (a > 0.05 && a < Math.PI - 0.05) { x.strokeStyle = C.muted; x.lineWidth = 1.5; x.beginPath(); x.arc(CX, CY, 34, -a, 0); x.stroke(); text(x, "α", CX + 46, CY - 6, C.ink, "center", "italic 700 15px 'Times New Roman', serif"); }
-    // graficul Φ(α)
-    const GX = 400, GY = 140, GW = 220, GH = 90;
-    linie(x, GX, GY, GX + GW, GY, C.muted, 1.5); linie(x, GX, GY - GH - 10, GX, GY + GH + 10, C.muted, 1.5);
-    text(x, "Φ", GX - 10, GY - GH - 12, C.ink, "center", "italic 700 15px 'Times New Roman', serif"); text(x, "α", GX + GW, GY + 18, C.ink, "center", "italic 700 15px 'Times New Roman', serif");
-    text(x, "180°", GX + GW / 2, GY + 18, C.muted, "center", "600 11px Inter, sans-serif"); text(x, "360°", GX + GW - 18, GY - 6, C.muted, "center", "600 11px Inter, sans-serif");
-    x.strokeStyle = "#ffd166"; x.lineWidth = 2; x.beginPath(); for (let i = 0; i <= 100; i++) { const t = i / 100 * PI2, yy = GY - GH * Math.cos(t); i ? x.lineTo(GX + i / 100 * GW, yy) : x.moveTo(GX, yy); } x.stroke();
-    disc(x, GX + ((ung % 360) / 360) * GW, GY - GH * Math.cos(a), 6, C.ink);
-    r.a.textContent = Math.round(ung > 180 ? 360 - ung : ung) + "°"; r.s.textContent = taie(fx(Math.abs(+g("S").value * Math.cos(a)), 1)) + " cm²";
-    r.f.textContent = (Math.abs(Fl) < 1e-9 ? "0" : sci(Fl)) + " Wb";
+  const Z = schela(el, { t: ["Simulare: câte linii trec prin cadru", "Симуляция: сколько линий проходит через рамку", "Simulation: how many lines pass through the frame"],
+    i: ["Trage de cadru la stânga sau la dreapta ca să-l rotești. Liniile galbene sunt cele care trec prin el.", "Тяни рамку влево или вправо, чтобы повернуть её. Жёлтые линии — те, что проходят сквозь неё.", "Drag the frame left or right to turn it. The yellow lines are the ones that pass through it."],
+    alt: ["Un cadru se rotește într-un câmp omogen; alături, graficul fluxului", "Рамка вращается в однородном поле; рядом график потока", "A frame turns in a uniform field; beside it, the graph of the flux"], H: 350, panou: 230,
+    pasi: [["1. Flux maxim: α = 0°", "1. Наибольший поток: α = 0°", "1. Maximum flux: α = 0°"], ["2. α = 60°", "2. α = 60°", "2. α = 60°"], ["3. α = 90°", "3. α = 90°", "3. α = 90°"], ["4. Rotire uniformă", "4. Равномерное вращение", "4. Uniform rotation"]],
+    rd: [["n", ["Linii prin cadru", "Линий через рамку", "Lines through the frame"]], ["f", ["Fluxul Φ = NBS cos α", "Поток Φ = NBS cos α", "Flux Φ = NBS cos α"]]],
+    ctl: `${rng("a", "α, °", 0, 180, 1, 30)}${rng("B", LX(["B, T", "B, Тл", "B, T"]), 0.1, 1, 0.1, 0.5)}${rng("S", LX(["S, cm²", "S, см²", "S, cm²"]), 40, 200, 10, 140)}${rng("N", LX(["N, spire", "N, витков", "N, turns"]), 1, 100, 1, 1)}` });
+  const { x, C } = Z, CX = 195, CY = 185, FI = 14 * RAD, cf = Math.cos(FI), sf = Math.sin(FI), sp = 0.6, cp = 0.8, pr = (X, Y, Q) => { const a = X * cf + Q * sf, b = -X * sf + Q * cf; return [CX + a, CY - (Y * cp - b * sp)]; };
+  let u = 30, tin = null, rot = false, px0 = 0, u0 = 0, gr = false; const om = (e) => { rot = false; tin = null; u = Z.v("a"); }; Z.g("a").addEventListener("input", om);
+  Z.pas((p) => { rot = p === 3 ? !rot : false; tin = [0, 60, 90, null][p]; if (u > 180) u = 360 - u; });
+  const GR = () => (Z.mic ? [30, 122, 320, 66] : [28, 172, 190, 92]);
+  tragere(Z.P, { start: (a, b) => { const [i, j] = Z.inPanou(a, b), q = GR(); gr = i > q[0] - 12 && i < q[0] + q[2] + 12 && Math.abs(j - q[1]) < q[3] + 24; if (!gr && (Math.abs(a - CX) > 130 || Math.abs(b - CY) > 130)) return false; rot = false; tin = null; if (u > 180) u = 360 - u; px0 = a; u0 = u; return true; }, muta: (a, b) => { if (gr) { const q = GR(); u = Math.max(0, Math.min(180, (Z.inPanou(a, b)[0] - q[0]) / q[2] * 360)); } else u = Math.max(0, Math.min(180, u0 + (px0 - a) * 0.8)); }, lasa: () => {} });
+  return bucla(Z.P.c, (dt) => {
+    if (rot) u = (u + dt * 45) % 360; else if (tin !== null) { u += Math.sign(tin - u) * Math.min(Math.abs(tin - u), dt * 110); if (u === tin) tin = null; }
+    const af = u > 180 ? 360 - u : u; Z.pune("a", Math.round(af)); const a = u * RAD, B = Z.v("B"), S2 = Z.v("S"), N = Z.v("N"), c = Math.abs(Math.cos(a)) < 1e-9 ? 0 : Math.cos(a), Fl = N * B * S2 * 1e-4 * c; Z.val("a", Math.round(af) + ""); Z.val("B", fx(B, 1)); Z.val("S", S2 + ""); Z.val("N", N + "");
+    x.clearRect(0, 0, Z.W, Z.H); const h = Math.sqrt(S2) * 5.2, nx = Math.cos(a), nq = -Math.sin(a), tx = Math.sin(a), tq = Math.cos(a);     // normala și direcția laturii orizontale, în plan orizontal
+    const ny = 3, dY = 42, nz = 9, dQ = 27 / Math.sqrt(B / 0.5), LI = []; for (let i = 0; i < ny; i++) for (let j = -nz; j <= nz; j++) { const Y = (i - 1) * dY, Q = j * dQ; if (Math.abs(Q) > 100) continue; const s = Math.abs(tq) > 1e-6 ? Q / tq : 1e9, tr = Math.abs(Y) < h && Math.abs(s) < h; LI.push([Y, Q, tr, tr ? s * tx : 0]); }
+    LI.sort((p, q) => p[1] - q[1]); const nt = LI.filter((l) => l[2]).length;
+    const fr = [[-h, -h], [h, -h], [h, h], [-h, h]].map(([s, Y]) => pr(s * tx, Y, s * tq)), spate = c >= 0 ? 1 : -1;
+    const lin = (X1, X2, Y, Q, col, g, sag) => { const p = pr(X1, Y, Q), q = pr(X2, Y, Q); sag ? sageata(x, ...p, ...q, col, g) : linie(x, ...p, ...q, col, g); };
+    LI.forEach(([Y, Q, tr, X]) => { if (!tr) lin(-150, 150, Y, Q, "rgba(126,224,245,.22)", 1.3, true); else lin(-150, X, Y, Q, "rgba(255,209,102,.85)", 1.8); });
+    x.beginPath(); fr.forEach((p, i) => (i ? x.lineTo(...p) : x.moveTo(...p))); x.closePath(); x.fillStyle = "rgba(255,209,102,.16)"; x.fill();
+    for (const [g, col] of [[9, "#7a4218"], [6, "#e08f4e"], [1.6, "#ffd9a8"]]) { x.strokeStyle = col; x.lineWidth = g; x.lineJoin = "round"; x.stroke(); }
+    LI.forEach(([Y, Q, tr, X]) => { if (tr) { lin(X, 150, Y, Q, "#ffd166", 1.8, true); disc(x, ...pr(X, Y, Q), 2.6, "#fff"); } });
+    const o = pr(0, 0, 0), n1 = pr(nx * 118, 0, nq * 118), b1 = pr(118, 0, 0); sageata(x, ...o, ...b1, C.sky, 4.4); etX(x, "B", b1[0] + 6, b1[1] - 14, C.sky, "center", ITX); sageata(x, ...o, ...n1, "#fff", 4.4); if (af > 6) etX(x, "n", n1[0] + (nx < 0 ? -14 : 14), n1[1] + (nq < 0 ? -4 : 14), "#fff", "center", ITX);
+    if (af > 8) { x.strokeStyle = "#fff"; x.lineWidth = 2; x.beginPath(); for (let i = 0; i <= 20; i++) { const t = a * i / 20 - (u > 180 ? PI2 * i / 20 : 0), p = pr(Math.cos(t) * 62, 0, -Math.sin(t) * 62); i ? x.lineTo(...p) : x.moveTo(...p); } x.stroke(); const t = (u > 180 ? a - PI2 : a) / 2, p = pr(Math.cos(t) * 82, 0, -Math.sin(t) * 82); etX(x, "α", p[0], p[1] + 6, "#fff", "center", ITX); }
+    Z.panou(["Graficul fluxului", "График потока", "Graph of the flux"], (x) => { const [GX, GY, GW, GH] = GR(), M = N * B * S2 * 1e-4; linie(x, GX, GY, GX + GW + 8, GY, C.muted, 1.6); linie(x, GX, GY - GH - 14, GX, GY + GH + 8, C.muted, 1.6); for (const g of [90, 180, 270, 360]) { linie(x, GX + g / 360 * GW, GY - 4, GX + g / 360 * GW, GY + 4, C.muted, 1.5); etX(x, g + "°", GX + g / 360 * GW, GY + 20, C_INK, "center", INX(11)); } etX(x, "Φ", GX + 14, GY - GH - 12, "#ffd166", "center", ITX); x.strokeStyle = "#ffd166"; x.lineWidth = 2.6; x.beginPath(); for (let i = 0; i <= 90; i++) { const X = GX + i / 90 * GW, Y = GY - GH * Math.cos(i / 90 * PI2); i ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.stroke(); const X = GX + u / 360 * GW, Y = GY - GH * c; linie(x, X, GY, X, Y, "#fff", 1.5, true); disc(x, X, Y, 9, "#fff"); disc(x, X, Y, 5.5, "#ff9a4d"); if (!Z.mic) etX(x, "Φ = " + (Math.abs(Fl) < 1e-9 ? "0" : sci(Fl)) + UX.Wb, 119, GY + GH + 40, "#fff", "center", INX(15)); });
+    Z.r.n.textContent = nt; Z.r.f.textContent = (Math.abs(Fl) < 1e-9 ? "0" : sci(Fl)) + UX.Wb; const g = Math.round(af);
+    Z.spune(g === 90 ? ["<b>α = 90°: cadrul stă de-a lungul liniilor</b> și nicio linie nu trece prin el, deci fluxul este nul.", "<b>α = 90°: рамка расположена вдоль линий</b>, ни одна линия не проходит через неё, поток равен нулю.", "<b>α = 90°: the frame lies along the lines</b> and no line passes through it, so the flux is zero."]
+      : g === 0 ? ["<b>α = 0°: cadrul este perpendicular pe linii.</b> Prin el trec cele mai multe linii, fluxul este maxim: Φ = NBS. Atenție: α se măsoară de la normala n, nu de la planul cadrului.", "<b>α = 0°: рамка перпендикулярна линиям.</b> Через неё проходит больше всего линий, поток наибольший: Φ = NBS. Внимание: α отсчитывают от нормали n, а не от плоскости рамки.", "<b>α = 0°: the frame is perpendicular to the lines.</b> The greatest number of lines pass through it and the flux is maximum: Φ = NBS. Note: α is measured from the normal n, not from the plane of the frame."]
+      : g > 90 ? [`<b>α = ${g}°: liniile intră prin cealaltă față a cadrului.</b> De aceea cos α și fluxul sunt negative.`, `<b>α = ${g}°: линии входят с другой стороны рамки.</b> Поэтому cos α и поток отрицательны.`, `<b>α = ${g}°: the lines enter through the other face of the frame.</b> That is why cos α and the flux are negative.`]
+      : [`<b>α = ${g}°: cadrul este înclinat</b> și prinde mai puține linii. Fluxul este ${fx(Math.cos(g * RAD), 2)} din cel maxim, adică Φ = NBS · cos ${g}°.`, `<b>α = ${g}°: рамка наклонена</b> и захватывает меньше линий. Поток составляет ${fx(Math.cos(g * RAD), 2)} от наибольшего: Φ = NBS · cos ${g}°.`, `<b>α = ${g}°: the frame is tilted</b> and catches fewer lines. The flux is ${fx(Math.cos(g * RAD), 2)} of the maximum: Φ = NBS · cos ${g}°.`]);
   });
 };
 
-/* ---------- 1.6 Bara care se deplasează în câmp magnetic: ℰ = Blυ ---------- */
+/* ---------- 1.6 Bara mobilă ---------- */
 S.baraMobila = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: t.e.m. de inducție în conductorul care se mișcă");
-  indemn(box, "Bara alunecă pe șine perpendicular pe liniile câmpului (B intră în desen). Schimbă viteza, inducția, lungimea barei și rezistența circuitului.");
-  const P = panza(box, 640, 280, "O bară conductoare se deplasează pe două șine într-un câmp magnetic; în circuit apare curentul indus");
-  const r = afisaj(box, [["e", "T.e.m. ℰi = Blυ"], ["i", "Curentul Ii = ℰi/R"], ["f", "Forța de frânare IilB"], ["s", "Sensul curentului în bară"]]);
-  const ctl = controale(box, `${rng("v", "υ, m/s", 0, 5, 0.5, 2)}${rng("B", "B, T", 0.1, 1, 0.1, 0.5)}${rng("l", "l, m", 0.1, 0.5, 0.05, 0.3)}${rng("R", "R, Ω", 1, 10, 1, 2)}<button class="btn alt" data-k="s">Schimbă sensul vitezei</button>`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  let bx = 260, sens = 1, t = 0;
-  g("s").onclick = () => { sens = -sens; };
-  return bucla(P.c, (dt) => {
-    const v = +g("v").value, B = +g("B").value, l = +g("l").value, R = +g("R").value, E = B * l * v, I = E / R, F = I * l * B;
-    ["v", "B", "R"].forEach((k) => g(k).nextElementSibling.textContent = fx(+g(k).value, k === "R" ? 0 : 1)); g("l").nextElementSibling.textContent = fx(l, 2);
-    t += dt; bx += sens * v * dt * 40; if (bx > 600) bx = 170; if (bx < 170) bx = 600;
-    const x = P.x; x.clearRect(0, 0, 640, 280);
-    const Ys = 140 - l * 200, Yj = 140 + l * 200;
-    x.fillStyle = "rgba(126,224,245,.05)"; x.fillRect(110, 10, 520, 260); campX(x, 110, 10, 630, 270, 34, false, ".35");
-    text(x, "B", 616, 28, C.sky, "center", "italic 700 16px 'Times New Roman', serif");
-    linie(x, 50, Ys, 630, Ys, C.muted, 3); linie(x, 50, Yj, 630, Yj, C.muted, 3);
-    linie(x, 50, Ys, 50, 120, C.muted, 3); linie(x, 50, 160, 50, Yj, C.muted, 3); cutieR(x, 38, 120, 24, 40, 4, "rgba(255,255,255,.1)", C.ink); text(x, "R", 74, 146, C.ink, "left", "italic 700 15px 'Times New Roman', serif");
-    linie(x, bx, Ys - 10, bx, Yj + 10, "#e8a25a", 8);
-    if (v > 0) {
-      sageata(x, bx, 140, bx + sens * 70, 140, C.sky, 3); text(x, "υ", bx + sens * 82, 146, C.sky, "center", "italic 700 16px 'Times New Roman', serif");
-      // B intră în desen; viteza spre dreapta: forța Lorentz pe sarcinile + este în sus, curentul urcă prin bară
-      const up = sens > 0;
-      text(x, "+", bx + 16, (up ? Ys : Yj) + (up ? 22 : -8), "#ff7a6e", "center", "900 18px Inter, sans-serif"); text(x, "−", bx + 16, (up ? Yj : Ys) + (up ? -8 : 22), "#8fc2ff", "center", "900 18px Inter, sans-serif");
-      for (let k = 0; k < 6; k++) {                    // curentul în circuit (sens trigonometric pentru υ spre dreapta)
-        const u = ((t * (0.15 + I * 0.08) + k / 6) % 1 + 1) % 1, per = 2 * (bx - 50) + 2 * (Yj - Ys), s = (up ? u : 1 - u) * per;
-        let px, py; if (s < Yj - Ys) { px = bx; py = Yj - s; } else if (s < Yj - Ys + bx - 50) { px = bx - (s - (Yj - Ys)); py = Ys; } else if (s < 2 * (Yj - Ys) + bx - 50) { px = 50; py = Ys + (s - (Yj - Ys) - (bx - 50)); } else { px = 50 + (s - 2 * (Yj - Ys) - (bx - 50)); py = Yj; }
-        disc(x, px, py, 3.5, "#fff6c2");
-      }
-      sageata(x, bx - 18, up ? 190 : 90, bx - 18, up ? 90 : 190, "#ffd166", 2.5); text(x, "Ii", bx - 34, 146, "#ffd166", "center", "italic 700 15px 'Times New Roman', serif");
-      sageata(x, bx, 210, bx - sens * Math.min(60, 12 + F * 200), 210, "#ff8a5c", 3); text(x, "F", bx - sens * 70, 228, "#ff8a5c", "center", "italic 700 14px 'Times New Roman', serif");
-    }
-    r.e.textContent = fx(E, 2) + " V"; r.i.textContent = fx(I, 2) + " A"; r.f.textContent = sci(F) + " N";
-    r.s.textContent = v === 0 ? "nu există curent" : sens > 0 ? "în sus (spre șina de sus)" : "în jos (spre șina de jos)";
+  const Z = schela(el, { t: ["Simulare: bara care produce curent", "Симуляция: стержень, создающий ток", "Simulation: the bar that produces a current"],
+    i: ["Prinde bara și mișc-o pe șine: cu cât o tragi mai repede, cu atât becul luminează mai tare.", "Возьми стержень и двигай его по рельсам: чем быстрее тянешь, тем ярче горит лампа.", "Grab the bar and move it along the rails: the faster you pull, the brighter the bulb."],
+    alt: ["O bară conductoare alunecă pe două șine într-un câmp magnetic și aprinde un bec", "Проводящий стержень скользит по рельсам в магнитном поле и зажигает лампу", "A conducting bar slides on two rails in a magnetic field and lights a bulb"], H: 320,
+    pasi: [["1. Spre dreapta", "1. Вправо", "1. To the right"], ["2. Spre stânga", "2. Влево", "2. To the left"], ["3. De două ori mai repede", "3. Вдвое быстрее", "3. Twice as fast"], ["4. Oprește bara", "4. Останови стержень", "4. Stop the bar"]],
+    rd: [["v", ["Viteza barei υ", "Скорость стержня υ", "Speed of the bar υ"]], ["e", ["T.e.m. ℰi = Blυ", "ЭДС ℰi = Blυ", "E.m.f. ℰi = Blυ"]], ["i", ["Curentul Ii = ℰi/R", "Ток Ii = ℰi/R", "Current Ii = ℰi/R"]], ["f", ["Forța de frânare F = IilB", "Тормозящая сила F = IilB", "Braking force F = IilB"]]],
+    ctl: `${rng("v", LX(["υ, m/s", "υ, м/с", "υ, m/s"]), 0, 5, 0.5, 2)}${rng("B", LX(["B, T", "B, Тл", "B, T"]), 0.1, 1, 0.1, 0.5)}${rng("l", LX(["l, m", "l, м", "l, m"]), 0.2, 0.5, 0.05, 0.4)}${rng("R", LX(["R, Ω", "R, Ом", "R, Ω"]), 1, 10, 1, 2)}` });
+  const { x, W, H, C } = Z, XL = 128, XR = W - 24, CY = 158; let bx = 200, dir = 1, mers = true, vr = 0, tr = false, ultx = 0, f = 0, off = 0;
+  Z.pas((p) => { if (p === 3) { mers = false; return; } mers = true; if (!Z.v("v")) Z.pune("v", 2); if (p === 0) { dir = 1; if (bx > XR - 80) bx = XL; } if (p === 1) { dir = -1; if (bx < XL + 80) bx = XR; } if (p === 2) Z.pune("v", Z.v("v") > 2.5 ? 2 : 4); });
+  Z.g("v").addEventListener("input", () => { mers = true; });
+  tragere(Z.P, { start: (a, b) => { off = a - bx; if (Math.abs(off) > 34) return false; tr = true; mers = false; ultx = bx; return true; }, muta: (a) => { bx = Math.max(XL, Math.min(XR, a - off)); }, lasa: () => { tr = false; } });
+  return bucla(Z.P.c, (dt) => {
+    const d = Math.max(dt, 0.004), v0 = Z.v("v"), B = Z.v("B"), l = Z.v("l"), R = Z.v("R"); Z.val("v", fx(v0, 1)); Z.val("B", fx(B, 1)); Z.val("l", fx(l, 2)); Z.val("R", R + "");
+    if (mers && v0) { bx += dir * v0 * d * 42; if (bx > XR) { bx = XR; dir = -1; } if (bx < XL) { bx = XL; dir = 1; } vr = dir * v0; } else if (tr) { vr += ((bx - ultx) / d / 42 - vr) * Math.min(1, d * 10); ultx = bx; } else vr += -vr * Math.min(1, d * 14); if (Math.abs(vr) < 0.04) vr = 0; vr = Math.max(-9, Math.min(9, vr));
+    const E = B * l * vr, I = E / R, F = Math.abs(I) * l * B, s = Math.sign(vr), Ys = CY - l * 230, Yj = CY + l * 230; x.clearRect(0, 0, W, H);
+    x.fillStyle = "rgba(126,224,245,.07)"; x.fillRect(104, 8, W - 112, 300); for (let i = 126; i < W - 12; i += 40) for (let j = 30; j < 305; j += 40) semnB(x, i, j, false, `rgba(126,224,245,${0.12 + B * 0.4})`, 7); etX(x, LX(["B intră în desen", "B направлено от нас", "B points into the page"]), W - 18, 26, C.sky, "right");
+    for (const [g, c] of [[8, "#475569"], [5, "#cbd5e1"], [1.4, "#fff"]]) { x.strokeStyle = c; x.lineWidth = g; x.beginPath(); x.moveTo(W - 8, Ys); x.lineTo(56, Ys); x.lineTo(56, CY - 24); x.moveTo(W - 8, Yj); x.lineTo(56, Yj); x.lineTo(56, CY + 24); x.stroke(); }
+    bec(x, 56, CY, Math.min(1, Math.abs(I) / 0.45), 24);
+    if (I) { f += I * d * 1.3; const hh = Yj - Ys, w = bx - 56, per = 2 * w + 2 * hh; for (let k = 0; k < 8; k++) { let q = (((f + k / 8) % 1) + 1) % 1 * per, px, py; if (q < hh) { px = bx; py = Yj - q; } else if (q < hh + w) { px = bx - (q - hh); py = Ys; } else if (q < 2 * hh + w) { px = 56; py = Ys + q - hh - w; } else { px = 56 + q - 2 * hh - w; py = Yj; } disc(x, px, py, 4.4, "#fff6c2"); } }
+    const gr = x.createLinearGradient(bx - 9, 0, bx + 9, 0); gr.addColorStop(0, "#8a4a1c"); gr.addColorStop(0.4, "#ffcf9a"); gr.addColorStop(1, "#8a4a1c"); cutieR(x, bx - 9, Ys - 16, 18, Yj - Ys + 32, 8, gr, "rgba(5,12,30,.5)");
+    if (s) { const y1 = s > 0 ? CY + 34 : CY - 34; sageata(x, bx - s * 22, y1, bx - s * 22, 2 * CY - y1, "#ffd166", 5); etX(x, "Ii", bx - s * 40, CY + 6, "#ffd166", "center", ITX);
+      const lv = 26 + Math.min(5, Math.abs(vr)) * 11, st = bx + s * (lv + 18) > W - 6 || bx + s * (lv + 18) < 8 ? 0.5 : 1; sageata(x, bx, CY - 26, bx + s * lv * st, CY - 26, C.sky, 5); etX(x, "υ", bx + s * (lv * st + 12), CY - 21, C.sky, "center", ITX); const lf = Math.min(78, 18 + F * 130); sageata(x, bx, CY + 48, bx - s * lf, CY + 48, "#ff8a7e", 5); etX(x, "F", bx - s * (lf + 12), CY + 54, "#ff8a7e", "center", ITX);
+      etX(x, "+", bx + 20, (s > 0 ? Ys + 24 : Yj - 10), "#ff8a7e", "center", INX(22, 900)); etX(x, "−", bx + 20, (s > 0 ? Yj - 10 : Ys + 24), "#8fc2ff", "center", INX(22, 900)); }
+    Z.r.v.textContent = fx(Math.abs(vr), 1) + UX.ms; Z.r.e.textContent = fx(Math.abs(E), 2) + UX.V; Z.r.i.textContent = fx(Math.abs(I), 2) + UX.A; Z.r.f.textContent = (F > 1e-6 ? sci(F, 1) : "0") + UX.N;
+    Z.spune(!s ? ["<b>Bara stă pe loc: becul este stins.</b> Sarcinile din bară nu se mișcă față de câmp, deci t.e.m. este nulă. Prinde bara și trage-o.", "<b>Стержень неподвижен: лампа не горит.</b> Заряды в стержне не движутся относительно поля, ЭДС равна нулю. Возьми стержень и потяни его.", "<b>The bar is at rest: the bulb is off.</b> The charges in the bar do not move relative to the field, so the e.m.f. is zero. Grab the bar and pull it."]
+      : s > 0 ? ["<b>Bara merge spre dreapta, curentul urcă prin ea.</b> Forța Lorentz împinge sarcinile pozitive în sus, iar bara se comportă ca o baterie cu polul plus sus. Forța F (roșu) se opune mișcării: energia becului vine de la cel care trage bara.", "<b>Стержень движется вправо, ток идёт в нём вверх.</b> Сила Лоренца толкает положительные заряды вверх, и стержень работает как батарейка с плюсом наверху. Сила F (красная) противодействует движению: энергию лампы даёт тот, кто тянет стержень.", "<b>The bar moves to the right and the current flows up through it.</b> The Lorentz force pushes the positive charges upwards, and the bar acts like a battery with its plus at the top. The force F (red) opposes the motion: the energy of the bulb comes from whoever pulls the bar."]
+      : ["<b>Bara merge spre stânga, curentul coboară prin ea.</b> S-a inversat viteza, deci s-au inversat polii și curentul. F se opune din nou mișcării.", "<b>Стержень движется влево, ток идёт в нём вниз.</b> Скорость изменила направление, поэтому поменялись полюса и направление тока. F снова противодействует движению.", "<b>The bar moves to the left and the current flows down through it.</b> The velocity is reversed, so the poles and the current are reversed too. F again opposes the motion."]);
   });
 };
 
-/* ---------- 1.7 Autoinducția la închiderea și deschiderea circuitului ---------- */
+/* ---------- 1.7 Autoinducția ---------- */
 S.autoind = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: autoinducția la închiderea și la deschiderea circuitului");
-  indemn(box, "Închide și deschide întrerupătorul. Becul B₁ este legat în serie cu bobina, iar becul B₂ cu un reostat de aceeași rezistență. Timpul este încetinit de 20 de ori.");
-  const P = panza(box, 640, 300, "Două ramuri în paralel: una cu bobină și becul B1, alta cu reostat și becul B2; graficul arată curenții în timp");
-  const r = afisaj(box, [["t", "Constanta de timp τ = L/R"], ["i1", "Curentul prin B₁ (bobina)"], ["i2", "Curentul prin B₂ (reostatul)"], ["e", "T.e.m. de autoinducție"]]);
-  const ctl = controale(box, `<button class="btn" data-k="k">Închide K</button>${rng("L", "L, H", 0.5, 4, 0.5, 2)}`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  const EM = 6, R = 10, I0 = EM / R, LENT = 20;
-  let inchis = false, i1 = 0, i2 = 0, ea = 0, istoric = [], timp = 0;
-  g("k").onclick = () => { inchis = !inchis; g("k").textContent = inchis ? "Deschide K" : "Închide K"; };
-  return bucla(P.c, (dt) => {
-    const L = +g("L").value; g("L").nextElementSibling.textContent = fx(L, 1);
-    const h = dt / LENT; timp += dt;
-    if (inchis) { ea = EM - i1 * R; i1 += ea / L * h; i2 = I0; }                                                           // ramura cu bobina crește treptat
-    else { ea = -i1 * 2 * R; i1 += ea / L * h; i2 = -i1; }                                                               // după deschidere: bucla bobină–becuri
-    if (Math.abs(i1) < 1e-4) i1 = 0; if (!inchis && Math.abs(i2) < 1e-4) i2 = 0;
-    istoric.push([i1, i2]); if (istoric.length > 360) istoric.shift();
-    const x = P.x; x.clearRect(0, 0, 640, 300);
-    // schema
-    const fir = (pts) => { x.strokeStyle = C.ink; x.lineWidth = 2; x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); };
-    fir([[90, 50], [30, 50], [30, 118]]); fir([[30, 132], [30, 170]]); fir([[30, 200], [30, 270], [300, 270], [300, 230]]);
-    linie(x, 14, 118, 46, 118, C.ink, 2); linie(x, 22, 132, 38, 132, C.ink, 6);
-    disc(x, 30, 170, 3, C.ink); disc(x, 30, 200, 3, C.ink); inchis ? linie(x, 30, 170, 30, 200, C.acc, 3) : linie(x, 30, 170, 48, 192, C.ink, 2.5); text(x, "K", 54, 192, C.ink, "left", "700 14px Inter, sans-serif");
-    fir([[90, 50], [90, 230]]); fir([[90, 50], [120, 50]]); fir([[90, 230], [120, 230]]);
-    x.strokeStyle = "#e8a25a"; x.lineWidth = 3; x.beginPath(); for (let i = 0; i < 5; i++) x.arc(130 + i * 16, 50, 8, Math.PI, 0); x.stroke(); text(x, "L", 162, 32, C.ink, "center", "italic 700 15px 'Times New Roman', serif");
-    fir([[194, 50], [230, 50]]); bec(x, 246, 50, Math.min(1, (i1 / I0) ** 2)); fir([[262, 50], [300, 50], [300, 230]]); text(x, "B₁", 246, 84, C.ink, "center", "700 13px Inter, sans-serif");
-    cutieR(x, 120, 222, 76, 16, 3, "rgba(255,255,255,.1)", C.ink); text(x, "R", 158, 256, C.ink, "center", "italic 700 15px 'Times New Roman', serif");
-    fir([[196, 230], [230, 230]]); bec(x, 246, 230, Math.min(1, (i2 / I0) ** 2)); fir([[262, 230], [300, 230]]); text(x, "B₂", 246, 204, C.ink, "center", "700 13px Inter, sans-serif");
-    // graficul curenților
-    const GX = 350, GY = 190, GW = 270, GH = 150, KI = 85;
-    linie(x, GX, GY, GX + GW, GY, C.muted, 1.5); linie(x, GX, GY + 95, GX, GY - 105, C.muted, 1.5);
-    linie(x, GX, GY - KI, GX + GW, GY - KI, "rgba(255,255,255,.15)", 1, true);
-    text(x, "I", GX - 10, GY - 108, C.ink, "center", "italic 700 15px 'Times New Roman', serif"); text(x, "t", GX + GW, GY + 18, C.ink, "center", "italic 700 15px 'Times New Roman', serif");
-    const curba = (j, col) => { x.strokeStyle = col; x.lineWidth = 2.5; x.beginPath(); istoric.forEach((p, i) => { const xx = GX + i * GW / 360, yy = GY - KI * p[j] / I0; i ? x.lineTo(xx, yy) : x.moveTo(xx, yy); }); x.stroke(); };
-    curba(1, "#5ad1ef"); curba(0, "#ff9a4d");
-    text(x, TR("B₁, cu bobina"), GX + 10, 24, "#ff9a4d", "left", "700 12px Inter, sans-serif"); text(x, TR("B₂, cu reostatul"), GX + 140, 24, "#5ad1ef", "left", "700 12px Inter, sans-serif");
-    r.t.textContent = sci(L / R) + " s"; r.i1.textContent = fx(i1, 2) + " A"; r.i2.textContent = fx(i2, 2) + " A"; r.e.textContent = fx(Math.abs(ea), 2) + " V";
+  const Z = schela(el, { t: ["Simulare: becul care se aprinde mai târziu", "Симуляция: лампа, которая загорается позже", "Simulation: the bulb that lights up later"],
+    i: ["Atinge întrerupătorul K din desen sau apasă pașii. Timpul este încetinit de 20 de ori.", "Коснись ключа K на рисунке или нажимай шаги. Время замедлено в 20 раз.", "Tap the switch K in the drawing or press the steps. Time is slowed down 20 times."],
+    alt: ["Două becuri în paralel, unul în serie cu o bobină; alături, graficul curenților", "Две лампы параллельно, одна последовательно с катушкой; рядом график токов", "Two bulbs in parallel, one in series with a coil; beside it, the graph of the currents"], H: 350, panou: 250,
+    pasi: [["1. Închide K", "1. Замкни K", "1. Close K"], ["2. Deschide K", "2. Разомкни K", "2. Open K"], ["3. Bobină mai mare, închide K", "3. Катушка больше, замкни K", "3. Larger coil, close K"]],
+    rd: [["i1", ["Curentul prin B₁", "Ток через B₁", "Current through B₁"]], ["i2", ["Curentul prin B₂", "Ток через B₂", "Current through B₂"]], ["e", ["T.e.m. de autoinducție", "ЭДС самоиндукции", "Self-induced e.m.f."]]], ctl: rng("L", LX(["L, H", "L, Гн", "L, H"]), 0.5, 4, 0.5, 2) });
+  const { x, C } = Z, EM = 6, R = 10, I0 = 0.6; let on = false, i1 = 0, i2 = 0, ea = 0, is = [], f1 = 0, f2 = 0, ac = 0, tk = 9; const com = (a) => { if (on !== a) { on = a; tk = 0; } };
+  Z.pas((p) => { if (p === 0) com(true); if (p === 1) com(false); if (p === 2) { Z.pune("L", 4); on = false; i1 = i2 = 0; is = []; com(true); } });
+  tragere(Z.P, { start: (a, b) => a < 100 && b > 210 && b < 310, muta: () => {}, lasa: () => com(!on) });
+  return bucla(Z.P.c, (dt) => {
+    const L = Z.v("L"); Z.val("L", fx(L, 1)); tk += dt; const h = dt / 20; if (on) { ea = EM - i1 * R; i1 += ea / L * h; i2 = I0; } else { ea = i1 * 2 * R; i1 -= ea / L * h; i2 = -i1; } if (Math.abs(i1) < 5e-4 && !on) { i1 = i2 = ea = 0; }
+    if (on || i1 || is.length) { is.push([i1, i2]); if (is.length > 420) is.shift(); if (!on && !i1 && is.every((q) => !q[0] && !q[1])) is = []; }
+    f1 = (f1 + i1 * dt * 1.4) % 1; f2 = (f2 + i2 * dt * 1.4 + 1) % 1; x.clearRect(0, 0, Z.W, Z.H); ac += ((on ? 1 : 0) - ac) * Math.min(1, dt * 14);
+    const fir = (p, c = "#cbd5e1", g = 3) => { x.strokeStyle = c; x.lineWidth = g; x.lineJoin = "round"; x.beginPath(); p.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke(); };
+    const YA = 78, YB = 236, XA = 118, XB = 362, XK = 44, YS = 322; fir([[XA, YA], [XA, YB]]); fir([[XA, YA], [XB, YA], [XB, YS], [XK, YS], [XK, 290]]); fir([[XA, YB], [XB, YB]]); fir([[XK, 238], [XK, 186]]); fir([[XK, 118], [XK, YA], [XA, YA]]);
+    // bateria
+    cutieR(x, XK - 17, 122, 34, 60, 5, "#1f2937", "#94a3b8"); cutieR(x, XK - 17, 122, 34, 18, 5, "#f59e0b", null); cutieR(x, XK - 7, 116, 14, 7, 2, "#cbd5e1", null); text(x, "+", XK, 137, "#111827", "center", INX(16, 900)); text(x, "−", XK, 176, "#fff", "center", INX(16, 900)); etX(x, "6" + UX.V, XK + 24, 157, C_INK, "left");
+    // întrerupătorul
+    const ak = (1 - ac) * 38 * RAD; linie(x, XK, 290, XK + 52 * Math.sin(ak), 290 - 52 * Math.cos(ak), "#ff9a4d", 6); disc(x, XK, 290, 6, "#fff"); disc(x, XK, 238, 6, "#fff"); disc(x, XK + 52 * Math.sin(ak), 290 - 52 * Math.cos(ak), 5, "#ff9a4d"); etX(x, "K", XK - 22, 270, "#ff9a4d", "center", INX(17, 800)); if (tk < 0.25 && !on && i1 > 0.03) { for (let i = 0; i < 5; i++) linie(x, XK + 6 + rnd1(-6, 8), 250 + rnd1(-8, 8), XK + 14 + rnd1(-8, 10), 246 + rnd1(-10, 8), "#c4d4ff", 1.6); }
+    // ramura cu bobina
+    x.fillStyle = "#0f1f3d"; x.fillRect(148, YA - 20, 92, 40); fir([[148, YA], [152, YA]]); cutieR(x, 146, YA - 7, 96, 14, 3, "#64748b", null); spireX(x, 150, 238, YA, 22, Math.round(5 + L * 1.6), false); if (i1 > 0.02) sageata(x, 194 - 40 * i1 / I0, YA - 36, 194 + 40 * i1 / I0, YA - 36, C.sky, 4); spireX(x, 150, 238, YA, 22, Math.round(5 + L * 1.6), true); etX(x, "L = " + fx(L, 1) + LX([" H", " Гн", " H"]), 194, YA + 44, C_INK);
+    x.fillStyle = "#0f1f3d"; x.fillRect(150, YB - 12, 88, 24); cutieR(x, 150, YB - 11, 88, 22, 4, "#d6c7a1", "#7c6a3c"); etX(x, LX(["reostat", "реостат", "rheostat"]), 194, YB + 32, C_INK);
+    const pt = (Y, u, s) => { for (let k = 0; k < 6; k++) { const q = ((u + k / 6) % 1 + 1) % 1; disc(x, XA + q * (XB - XA), Y, 4, "#fff6c2"); } }; if (Math.abs(i1) > 0.01) pt(YA, f1); if (Math.abs(i2) > 0.01) pt(YB, f2);
+    for (const [Y, i, n, c] of [[YA, i1, "B₁", "#ff9a4d"], [YB, i2, "B₂", "#5ad1ef"]]) { x.fillStyle = "#0f1f3d"; x.beginPath(); x.arc(302, Y, 24, 0, PI2); x.fill(); bec(x, 302, Y, Math.min(1, (i / I0) ** 2), 24); etX(x, n, 302, Y + 46, c, "center", INX(17, 800)); }
+    Z.panou(["Curenții în timp", "Токи во времени", "Currents over time"], (x, w, hh) => { const GX = 26, GW = w - 44, GY = Z.mic ? 142 : 184, K = Z.mic ? 84 : 116; linie(x, GX, GY, GX + GW + 6, GY, C.muted, 1.6); linie(x, GX, GY - K - 18, GX, GY + K * 0.9, C.muted, 1.6); linie(x, GX, GY - K, GX + GW, GY - K, "rgba(255,255,255,.25)", 1.2, true); etX(x, "I", GX + 12, GY - K - 14, "#fff", "center", ITX); etX(x, "t", GX + GW, GY + 20, "#fff", "center", ITX); for (const [j, c] of [[1, "#5ad1ef"], [0, "#ff9a4d"]]) { x.strokeStyle = c; x.lineWidth = 3.4; x.beginPath(); is.forEach((q, i) => { const X = GX + i * GW / 420, Y = GY - K * q[j] / I0; i ? x.lineTo(X, Y) : x.moveTo(X, Y); }); x.stroke(); } etX(x, LX(["B₁ cu bobina", "B₁ с катушкой", "B₁ with the coil"]), GX + GW / 2 + 8, GY + K * 0.52 + 6, "#ff9a4d", "left", INX(12)); etX(x, LX(["B₂ cu reostatul", "B₂ с реостатом", "B₂ with the rheostat"]), GX + GW / 2 + 8, GY + K * 0.52 + 24, "#5ad1ef", "left", INX(12)); });
+    Z.r.i1.textContent = fx(i1, 2) + UX.A; Z.r.i2.textContent = (i2 < -0.005 ? "−" : "") + fx(Math.abs(i2), 2) + UX.A; Z.r.e.textContent = fx(on ? EM - i1 * R : ea, 1) + UX.V;
+    Z.spune(on ? (i1 < I0 * 0.95 ? ["<b>B₂ s-a aprins imediat, B₁ se aprinde treptat.</b> Curentul crește în bobină, fluxul ei crește, iar t.e.m. de autoinducție se opune acestei creșteri.", "<b>B₂ загорелась сразу, B₁ загорается постепенно.</b> Ток в катушке растёт, её поток растёт, и ЭДС самоиндукции противодействует этому росту.", "<b>B₂ lit up at once, B₁ lights up gradually.</b> The current in the coil grows, its flux grows, and the self-induced e.m.f. opposes this growth."]
+        : ["<b>Curentul nu se mai schimbă, deci t.e.m. de autoinducție a dispărut.</b> Bobina se comportă acum ca un fir obișnuit și becurile luminează la fel. Deschide K.", "<b>Ток больше не меняется, поэтому ЭДС самоиндукции исчезла.</b> Катушка ведёт себя как обычный провод, лампы горят одинаково. Разомкни K.", "<b>The current no longer changes, so the self-induced e.m.f. has disappeared.</b> The coil now behaves like an ordinary wire and the bulbs are equally bright. Open K."])
+      : i1 > 0.004 ? ["<b>Bateria este deconectată, dar becurile mai luminează.</b> Bobina menține curentul în bucla ei: prin B₁ el are același sens, iar prin B₂ sens opus (sub axă, pe grafic). Energia vine din câmpul magnetic al bobinei.", "<b>Батарея отключена, но лампы ещё горят.</b> Катушка поддерживает ток в своём контуре: через B₁ он идёт в том же направлении, а через B₂ — в обратном (на графике ниже оси). Энергию даёт магнитное поле катушки.", "<b>The battery is disconnected, but the bulbs are still lit.</b> The coil keeps the current going in its loop: through B₁ it has the same direction, through B₂ the opposite one (below the axis on the graph). The energy comes from the coil's magnetic field."]
+      : ["<b>Circuitul este deschis.</b> Închide K și privește care bec se aprinde primul.", "<b>Цепь разомкнута.</b> Замкни K и посмотри, какая лампа загорится первой.", "<b>The circuit is open.</b> Close K and see which bulb lights up first."]);
   });
 };
 
-/* ---------- 1.8 Energia câmpului magnetic al bobinei ---------- */
+/* ---------- 1.8 Energia câmpului magnetic ---------- */
 S.energieB = (el) => {
-  const C = culori(), box = cutie(el, "Simulare: energia câmpului magnetic al bobinei");
-  indemn(box, "Schimbă inductanța și intensitatea curentului. Compară energia câmpului magnetic Wm = LI²/2 cu energia cinetică mυ²/2.");
-  const P = panza(box, 640, 260, "O bobină parcursă de curent; graficul energiei câmpului magnetic în funcție de intensitatea curentului");
-  const r = afisaj(box, [["f", "Fluxul propriu Φ = LI"], ["w", "Energia Wm = LI²/2"], ["a", "Analogia mecanică"]]);
-  const ctl = controale(box, `${rng("L", "L, mH", 10, 500, 10, 80)}${rng("I", "I, A", 0, 4, 0.1, 0.5)}`);
-  const g = (k) => ctl.querySelector(`[data-k="${k}"]`);
-  return bucla(P.c, () => {
-    const L = +g("L").value / 1000, I = +g("I").value, W = L * I * I / 2;
-    g("L").nextElementSibling.textContent = g("L").value; g("I").nextElementSibling.textContent = fx(I, 1);
-    const x = P.x; x.clearRect(0, 0, 640, 260);
-    const n = Math.round(I * 3);
-    for (let k = 0; k < n; k++) { const y = 70 + (k + 0.5) * 80 / Math.max(n, 1); linie(x, 40, y, 300, y, "rgba(126,224,245,.6)", 1.6); sageata(x, 160, y, 178, y, "rgba(126,224,245,.9)", 1.4); }
-    const nsp = Math.round(6 + L * 1000 / 40);
-    for (let i = 0; i < Math.min(nsp, 18); i++) { const X = 60 + i * 13; x.strokeStyle = "rgba(232,162,90,.35)"; x.lineWidth = 3; x.beginPath(); x.ellipse(X, 110, 5, 46, 0, Math.PI / 2, Math.PI * 1.5); x.stroke(); x.strokeStyle = "#e8a25a"; x.beginPath(); x.ellipse(X, 110, 5, 46, 0, -Math.PI / 2, Math.PI / 2); x.stroke(); }
-    text(x, TR("mai multe spire: inductanță mai mare"), 170, 190, C.muted, "center", "600 12px Inter, sans-serif");
-    // graficul W(I) pentru L ales
-    const GX = 360, GY = 220, GW = 250, GH = 170, Wm = L * 16 / 2;
-    linie(x, GX, GY, GX + GW, GY, C.muted, 1.5); linie(x, GX, GY, GX, GY - GH - 8, C.muted, 1.5);
-    text(x, "Wm", GX - 4, GY - GH - 14, C.ink, "center", "italic 700 14px 'Times New Roman', serif"); text(x, "I", GX + GW, GY + 18, C.ink, "center", "italic 700 15px 'Times New Roman', serif");
-    x.strokeStyle = "#ffd166"; x.lineWidth = 2.5; x.beginPath(); for (let i = 0; i <= 80; i++) { const ii = 4 * i / 80, yy = GY - GH * (L * ii * ii / 2) / Wm; i ? x.lineTo(GX + i / 80 * GW, yy) : x.moveTo(GX, yy); } x.stroke();
-    disc(x, GX + I / 4 * GW, GY - GH * W / Wm, 6, C.ink);
-    text(x, "4 A", GX + GW - 10, GY + 18, C.muted, "center", "600 11px Inter, sans-serif");
-    r.f.textContent = sci(L * I) + " Wb"; r.w.textContent = sci(W) + " J"; r.a.textContent = "L ↔ m, I ↔ υ";
+  const Z = schela(el, { t: ["Simulare: energia păstrată în bobină", "Симуляция: энергия, запасённая в катушке", "Simulation: the energy stored in a coil"],
+    i: ["Trage punctul de pe grafic sau butonul I din desen. Vezi la ce înălțime ar ridica această energie un măr de 100 g.", "Двигай точку на графике или ползунок I на рисунке. Смотри, на какую высоту эта энергия подняла бы яблоко массой 100 г.", "Drag the point on the graph or the I knob in the drawing. See how high this energy would lift a 100 g apple."],
+    alt: ["O bobină cu curent, un măr ridicat și graficul energiei în funcție de curent", "Катушка с током, поднятое яблоко и график энергии от тока", "A coil with a current, a lifted apple and the graph of energy against current"], H: 350, panou: 250,
+    pasi: [["1. I = 1 A", "1. I = 1 А", "1. I = 1 A"], ["2. I = 2 A", "2. I = 2 А", "2. I = 2 A"], ["3. I = 4 A", "3. I = 4 А", "3. I = 4 A"], ["4. Bobină cu L dublu", "4. Катушка с двойной L", "4. Coil with double L"]],
+    rd: [["w", ["Energia Wm = LI²/2", "Энергия Wm = LI²/2", "Energy Wm = LI²/2"]], ["h", ["Înălțimea la care ar ridica mărul", "Высота подъёма яблока", "Height it would lift the apple"]], ["f", ["Fluxul propriu Φ = LI", "Собственный поток Φ = LI", "Own flux Φ = LI"]]],
+    ctl: `${rng("L", LX(["L, mH", "L, мГн", "L, mH"]), 50, 400, 10, 200)}${rng("I", LX(["I, A", "I, А", "I, A"]), 0, 4, 0.1, 1)}` });
+  const { x, C } = Z; let tin = null, hv = 0, mod = "", cur = 1; const gI = glisX(Z, 24, 322, 200, "I", (v) => "I = " + fx(v, 1) + UX.A, "#ff9a4d"), GR = () => (Z.mic ? [34, 206, 310, 160] : [34, 282, 180, 220]);
+  Z.pas((p) => { if (p < 3) tin = [1, 2, 4][p]; else Z.pune("L", Z.v("L") > 200 ? 200 : 400); }); Z.g("I").addEventListener("input", () => { tin = null; });
+  tragere(Z.P, { start: (a, b) => { const [i, j] = Z.inPanou(a, b), q = GR(); mod = gI.prins(a, b) ? "I" : i > q[0] - 14 && i < q[0] + q[2] + 14 && j > q[1] - q[3] - 20 && j < q[1] + 16 ? "G" : ""; return !!mod; }, muta: (a, b) => { if (mod === "I") gI.trage(a); else { const q = GR(); Z.pune("I", Math.max(0, Math.min(4, (Z.inPanou(a, b)[0] - q[0]) / q[2] * 4))); tin = null; } }, lasa: () => {} });
+  return bucla(Z.P.c, (dt) => {
+    if (tin !== null) { cur += Math.sign(tin - cur) * Math.min(Math.abs(tin - cur), dt * 2.4); Z.pune("I", cur); if (cur === tin) tin = null; } else cur = Z.v("I");
+    const L = Z.v("L") / 1000, I = tin !== null ? cur : Z.v("I"), E = L * I * I / 2, h = E / (0.1 * GT); Z.val("L", Z.v("L") + ""); Z.val("I", fx(I, 1)); hv += (h - hv) * Math.min(1, dt * 7); x.clearRect(0, 0, Z.W, Z.H);
+    const n = Math.round(6 + L * 22), X0 = 24, X1 = 224, CY = 140; spireX(x, X0, X1, CY, 60, n, false); const nl = I < 0.05 ? 0 : Math.round(2 + I * 2.5); if (nl) { const g = x.createRadialGradient(124, CY, 5, 124, CY, 110); g.addColorStop(0, `rgba(126,224,245,${Math.min(0.55, E / 6)})`); g.addColorStop(1, "rgba(126,224,245,0)"); x.fillStyle = g; x.fillRect(6, 40, 236, 200); }
+    for (let k = 0; k < nl; k++) { const y = CY - 46 + (k + 0.5) * 92 / nl; sageata(x, X0 - 14, y, X1 + 22, y, "rgba(126,224,245,.85)", 2.2); } spireX(x, X0, X1, CY, 60, n, true); etX(x, "L = " + Z.v("L") + LX([" mH", " мГн", " mH"]), 124, 236, C_INK, "center", INX(15)); gI.des();
+    // mărul, riglă până la 3,5 m
+    const YJ = 316, KH = 70, RX = 292; linie(x, RX, YJ, RX, 26, "#cbd5e1", 2); for (let q = 0; q <= 7; q++) { const y = YJ - q * 0.5 * KH; linie(x, RX, y, RX + (q % 2 ? 7 : 13), y, "#cbd5e1", 2); if (q % 2 === 0) etX(x, q / 2 + UX.m, RX - 8, y + 5, C_INK, "right"); } podea(x, C, 300, 384, YJ); const ym = YJ - hv * KH - 15; linie(x, 340, YJ, 340, ym + 12, "rgba(95,227,154,.6)", 2, true); sfera(x, 340, ym, 15, "#ff9d8a", "#b91c1c"); linie(x, 340, ym - 13, 344, ym - 22, "#7c4a1e", 3); x.fillStyle = "#5fe39a"; x.beginPath(); x.ellipse(351, ym - 20, 8, 4, -0.4, 0, PI2); x.fill(); etX(x, fx(hv, 2) + UX.m, 340, ym - 32, "#5fe39a", "center", INX(14));
+    Z.panou(["Energia și curentul", "Энергия и ток", "Energy and current"], (x) => { const [GX, GY, GW, GH] = GR(), M = 3.4, yy = (v) => GY - GH * v / M; linie(x, GX, GY, GX + GW + 8, GY, C.muted, 1.6); linie(x, GX, GY, GX, GY - GH - 6, C.muted, 1.6); for (let q = 1; q <= 4; q++) { etX(x, q + "", GX + q / 4 * GW, GY + 18, C_INK, "center", INX(12)); linie(x, GX + q / 4 * GW, GY - 4, GX + q / 4 * GW, GY + 4, C.muted, 1.5); } for (let q = 1; q <= 3; q++) { etX(x, q + "", GX - 8, yy(q) + 5, C_INK, "right", INX(12)); linie(x, GX, yy(q), GX + GW, yy(q), "rgba(255,255,255,.09)", 1); } etX(x, "Wm," + UX.J, GX + 10, GY - GH + 6, "#ffd166", "left"); etX(x, "I," + UX.A, GX + GW - 4, GY - 10, "#fff", "right");
+      x.strokeStyle = "#ffd166"; x.lineWidth = 3.2; x.beginPath(); for (let i = 0; i <= 80; i++) { const q = i / 20, X = GX + q / 4 * GW, Y = yy(L * q * q / 2); i ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.stroke(); const X = GX + I / 4 * GW, Y = yy(E); linie(x, X, GY, X, Y, "#fff", 1.4, true); linie(x, GX, Y, X, Y, "#fff", 1.4, true); disc(x, X, Y, 10, "#fff"); disc(x, X, Y, 6, "#ff9a4d"); });
+    Z.r.w.textContent = fx(E, E < 0.1 ? 3 : 2) + UX.J; Z.r.h.textContent = fx(h, 2) + UX.m; Z.r.f.textContent = fx(L * I, 2) + UX.Wb; const n1 = fx(E, 2);
+    Z.spune(I < 0.05 ? ["<b>Fără curent nu există câmp și nici energie.</b> Mărește curentul.", "<b>Без тока нет ни поля, ни энергии.</b> Увеличь ток.", "<b>Without a current there is no field and no energy.</b> Increase the current."]
+      : [`<b>La I = ${fx(I, 1)} A bobina păstrează ${n1} J.</b> Când dublezi curentul, energia crește de 4 ori, pentru că depinde de I². Când dublezi inductanța, energia doar se dublează. La fel se comportă energia cinetică mυ²/2: L ține locul masei, I ține locul vitezei.`, `<b>При I = ${fx(I, 1)} А катушка хранит ${n1} Дж.</b> При удвоении тока энергия растёт в 4 раза, потому что зависит от I². При удвоении индуктивности энергия только удваивается. Так же ведёт себя кинетическая энергия mυ²/2: L играет роль массы, I — роль скорости.`, `<b>At I = ${fx(I, 1)} A the coil stores ${n1} J.</b> When you double the current, the energy grows 4 times, because it depends on I². When you double the inductance, the energy only doubles. Kinetic energy mυ²/2 behaves in the same way: L plays the part of the mass, I that of the speed.`]);
   });
 };
-
+/* == sfârșit simulările capitolului 1 == */
 window.SIMS = S;
 }

@@ -165,6 +165,36 @@
    "Lind": "[Lind] = [Qfc]^2 · [Rca]^2 · [C]",
    "C": "[C] = {[Lind]¦[Qfc]^2 · [Rca]^2}"
   }
+ },
+ "2-4": {
+  "0": {
+   "Uef": "[Uef] = {[Pac]¦[Ief] · cos [phz]}",
+   "Ief": "[Ief] = {[Pac]¦[Uef] · cos [phz]}",
+   "phz": "cos [phz] = {[Pac]¦[Uef] · [Ief]}"
+  },
+  "1": {
+   "Ief": "[Ief] = «{[Pac]¦[Rca]}»",
+   "Rca": "[Rca] = {[Pac]¦[Ief]^2}"
+  },
+  "2": {
+   "Uef": "[Uef] = {[Prr]¦[Ief] · sin [phz]}",
+   "Ief": "[Ief] = {[Prr]¦[Uef] · sin [phz]}",
+   "phz": "sin [phz] = {[Prr]¦[Uef] · [Ief]}"
+  },
+  "3": {
+   "Uef": "[Uef] = {[Pap]¦[Ief]}",
+   "Ief": "[Ief] = {[Pap]¦[Uef]}"
+  },
+  "4": {
+   "Pac": "[Pac] = «[Pap]^2 − [Prr]^2»",
+   "Prr": "[Prr] = «[Pap]^2 − [Pac]^2»"
+  },
+  "5": {
+   "Pac": "[Pac] = [Pap] · cos [phz]",
+   "Pap": "[Pap] = {[Pac]¦cos [phz]}",
+   "Rca": "[Rca] = [Zim] · cos [phz]",
+   "Zim": "[Zim] = {[Rca]¦cos [phz]}"
+  }
  }
 };
   const LG = { ro: 0, ru: 1, en: 2 }[window.I18N ? window.I18N.limba : "ro"] || 0;

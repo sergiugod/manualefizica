@@ -91,6 +91,11 @@ window.MANUAL = {
         { id: "6-2", nr: "6.2", titlu: "Rutherford's experiment. The planetary model of the atom", p: 93 },
         { id: "6-3", nr: "6.3", titlu: "Bohr's model of the atom", p: 95 },
         { id: "6-4", nr: "6.4", titlu: "Stimulated emission of radiation. The laser", p: 99, real: true }
+      ],
+      extra: [
+        { id: "c6-rezumat", titlu: "Chapter 6 summary" },
+        { id: "c6-evaluare-r", titlu: "Summative assessment. Science profile", p: 167, profil: "real" },
+        { id: "c6-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 167, profil: "uman" }
       ] },
     { nr: "7", id: "c7", titlu: "Elements of nuclear physics. Elementary particles", gata: false,
       teme: [

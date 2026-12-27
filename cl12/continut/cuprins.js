@@ -92,6 +92,11 @@ window.MANUAL = {
         { id: "6-2", nr: "6.2", titlu: "Experimentul lui Rutherford. Modelul planetar al atomului", p: 93 },
         { id: "6-3", nr: "6.3", titlu: "Modelul atomului după Bohr", p: 95 },
         { id: "6-4", nr: "6.4", titlu: "Emisia stimulată a radiației. Laserul", p: 99, real: true }
+      ],
+      extra: [
+        { id: "c6-rezumat", titlu: "Rezumatul capitolului 6" },
+        { id: "c6-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 167, profil: "real" },
+        { id: "c6-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 167, profil: "uman" }
       ] },
     { nr: "7", id: "c7", titlu: "Elemente de fizică a nucleului atomic. Particule elementare", gata: false,
       teme: [

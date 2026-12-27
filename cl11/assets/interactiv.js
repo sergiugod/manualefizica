@@ -1489,6 +1489,9 @@ F["foto-tub69"] = () => peste("ftu69", `${DEF36}${sgL(610, 150, 700, 352, "#ffd1
 F["foto-geiger69"] = () => peste("fge69", "");
 F["foto-zapada69"] = () => peste("fza69", "");
 F["foto-aragaz69"] = () => peste("frg69", "");
+/* == imagini noi == */
+F["foto-jetn"] = () => peste("nt45jet", `<g data-k="b">${et(720, 478, `+`, "middle")}${et(780, 460, `+`, "middle")}${et(840, 442, `+`, "middle")}${et(1000, 398, `+`, "middle")}</g><g data-k="a">${sgL(560, 560, 632, 540, "#7ee0f5", 6)}</g>`);
+/* == sfârșit imagini noi == */
 F["foto-detector69"] = () => peste("fde69", "");
 /* ---------- Caseta „Unități de măsură în SI” ----------
    Se construiește singură din mărimile fiecărei teme (blocul „marimi”) și apare după ultima formulă.

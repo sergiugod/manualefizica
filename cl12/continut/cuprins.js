@@ -40,7 +40,7 @@ window.MANUAL = {
         { id: "c2-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 165, profil: "real" },
         { id: "c2-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 166, profil: "uman" }
       ] },
-    { nr: "3", id: "c3", titlu: "Oscilații și unde electromagnetice", gata: false,
+    { nr: "3", id: "c3", titlu: "Oscilații și unde electromagnetice", gata: true,
       teme: [
         { id: "3-1", nr: "3.1", titlu: "Oscilații electromagnetice", p: 42 },
         { id: "3-2", nr: "3.2", titlu: "Câmpul electromagnetic", p: 45, real: true },

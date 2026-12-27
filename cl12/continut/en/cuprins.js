@@ -39,7 +39,7 @@ window.MANUAL = {
         { id: "c2-evaluare-r", titlu: "Summative assessment. Science profile", p: 165, profil: "real" },
         { id: "c2-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 166, profil: "uman" }
       ] },
-    { nr: "3", id: "c3", titlu: "Electromagnetic oscillations and waves", gata: false,
+    { nr: "3", id: "c3", titlu: "Electromagnetic oscillations and waves", gata: true,
       teme: [
         { id: "3-1", nr: "3.1", titlu: "Electromagnetic oscillations", p: 42 },
         { id: "3-2", nr: "3.2", titlu: "The electromagnetic field", p: 45, real: true },

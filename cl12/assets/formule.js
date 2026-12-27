@@ -230,6 +230,57 @@
    "Pp1": "[Pp1] = {[Pp2]¦[etr]} = [Pp2] + [dPl]",
    "dPl": "[dPl] = [Pp1] − [Pp2] = ⟮1 − [etr]⟯ · [Pp1]"
   }
+ },
+ "3-1": {
+  "0": {
+   "qos": "[qos] = «2[Cos] · ⟮[Wto] − {[Los] · [ios]^2¦2}⟯»",
+   "ios": "[ios] = «{2[Wto]¦[Los]} − {[qos]^2¦[Los] · [Cos]}»",
+   "Cos": "[Cos] = {[qos]^2¦2[Wto] − [Los] · [ios]^2}",
+   "Los": "[Los] = {2[Wto]¦[ios]^2} − {[qos]^2¦[Cos] · [ios]^2}"
+  },
+  "1": {
+   "qom": "[qom] = [iom] · «[Los] · [Cos]»",
+   "iom": "[iom] = {[qom]¦«[Los] · [Cos]»}",
+   "Los": "[Los] = {[qom]^2¦[Cos] · [iom]^2}",
+   "Cos": "[Cos] = {[qom]^2¦[Los] · [iom]^2}"
+  },
+  "2": {
+   "Los": "[Los] = {[Tos]^2¦4π^2 · [Cos]}",
+   "Cos": "[Cos] = {[Tos]^2¦4π^2 · [Los]}"
+  },
+  "3": {
+   "Tos": "[Tos] = {1¦[nos]} = 2π · «[Los] · [Cos]»",
+   "Los": "[Los] = {1¦4π^2 · [nos]^2 · [Cos]}",
+   "Cos": "[Cos] = {1¦4π^2 · [nos]^2 · [Los]}"
+  }
+ },
+ "3-3": {
+  "0": {
+   "epv": "[epv] = {[cvd]^2¦[vun]^2 · [muv]}",
+   "muv": "[muv] = {[cvd]^2¦[vun]^2 · [epv]}"
+  },
+  "1": {
+   "vun": "[vun] = {[lmb]¦[Tos]} = [lmb] · [nos]",
+   "Tos": "[Tos] = {[lmb]¦[vun]}",
+   "nos": "[nos] = {[vun]¦[lmb]}"
+  },
+  "2": {
+   "nos": "[nos] = {[cvd]¦[lmb]}"
+  }
+ },
+ "3-4": {
+  "0": {
+   "lmb": "[lmb] = {[cvd]¦[nos]}"
+  }
+ },
+ "3-5": {
+  "0": {
+   "tec": "[tec] = {2[drd]¦[cvd]}"
+  },
+  "1": {
+   "Los": "[Los] = {1¦4π^2 · [nos]^2 · [Cos]}",
+   "Cos": "[Cos] = {1¦4π^2 · [nos]^2 · [Los]}"
+  }
  }
 };
   const LG = { ro: 0, ru: 1, en: 2 }[window.I18N ? window.I18N.limba : "ro"] || 0;

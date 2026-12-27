@@ -794,4 +794,6 @@ PGN["c2-evaluare-u"] = {
   [G0, ...(real ? [...am(GR).slice(0, 2), al(G)] : am(G).slice(0, 3))].forEach((g) => it.push({ id: id(), tip: "prob", ...g() }));
   return it;
 };
+/* ajutoarele comune, folosite și de capitolul 3 */
+window.H12 = { L, LG, z, p10, u, V, A, Hz, sec, ms, cm2, m2, Om, rads, mH, uF, Hn, kW, MW, Wt, SIok, CU, CI, TXE, cauza2, deR };
 })();

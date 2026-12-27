@@ -106,8 +106,8 @@
    "Tca": "[Tca] = {2π¦[omg]} = {1¦[nuA]}"
   },
   "4": {
-   "emx": "[emx] = [Imx] · [Rca]",
-   "Rca": "[Rca] = {[emx]¦[Imx]}"
+   "emx": "[emx] = [Imx] · [Rtt]",
+   "Rtt": "[Rtt] = {[emx]¦[Imx]}"
   },
   "5": {
    "ppl": "[ppl] = {[nuA]¦[nrt]}",
@@ -130,12 +130,47 @@
    "Rca": "[Rca] = {[Qca]¦[Ief]^2 · [Dtc]}",
    "Dtc": "[Dtc] = {[Qca]¦[Ief]^2 · [Rca]}"
   }
+ },
+ "2-3": {
+  "0": {
+   "omg": "[omg] = {[XLa]¦[Lind]}",
+   "Lind": "[Lind] = {[XLa]¦[omg]} = {[XLa]¦2π · [nuA]}",
+   "nuA": "[nuA] = {[XLa]¦2π · [Lind]}"
+  },
+  "1": {
+   "omg": "[omg] = {1¦[XCa] · [C]}",
+   "C": "[C] = {1¦[omg] · [XCa]} = {1¦2π · [nuA] · [XCa]}",
+   "nuA": "[nuA] = {1¦2π · [XCa] · [C]}"
+  },
+  "2": {
+   "Rca": "[Rca] = «[Zim]^2 − ⟮[XLa] − [XCa]⟯^2»",
+   "XLa": "[XLa] = [XCa] ± «[Zim]^2 − [Rca]^2»",
+   "XCa": "[XCa] = [XLa] ± «[Zim]^2 − [Rca]^2»"
+  },
+  "3": {
+   "Uef": "[Uef] = [Ief] · [Zim]",
+   "Zim": "[Zim] = {[Uef]¦[Ief]}"
+  },
+  "4": {
+   "Rca": "[Rca] = {[XLa] − [XCa]¦@tg@ [phz]}",
+   "XLa": "[XLa] = [XCa] + [Rca] · @tg@ [phz]",
+   "XCa": "[XCa] = [XLa] − [Rca] · @tg@ [phz]"
+  },
+  "5": {
+   "Lind": "[Lind] = {1¦4π^2 · [nur]^2 · [C]}",
+   "C": "[C] = {1¦4π^2 · [nur]^2 · [Lind]}"
+  },
+  "6": {
+   "Rca": "[Rca] = {1¦[Qfc]} «{[Lind]¦[C]}»",
+   "Lind": "[Lind] = [Qfc]^2 · [Rca]^2 · [C]",
+   "C": "[C] = {[Lind]¦[Qfc]^2 · [Rca]^2}"
+  }
  }
 };
   const LG = { ro: 0, ru: 1, en: 2 }[window.I18N ? window.I18N.limba : "ro"] || 0;
-  const CV = { ser: ["(serie)", "(последовательно)", "(series)"], par: ["(paralel)", "(параллельно)", "(parallel)"], "2c": ["pentru două condensatoare:", "для двух конденсаторов:", "for two capacitors:"] };
+  const CV = { tg: ["tg", "tg", "tan"], ser: ["(serie)", "(последовательно)", "(series)"], par: ["(paralel)", "(параллельно)", "(parallel)"], "2c": ["pentru două condensatoare:", "для двух конденсаторов:", "for two capacitors:"] };
   const citeste = (s) => {
-    s = s.replace(/; &nbsp; /g, "<br>").replace(/@2c@ /g, "@2c@<br>").replace(/\((p|V) = const\)/g, "<small>(<i>$1</i> = const)</small>").replace(/⟮/g, '<span class="par">(</span>').replace(/⟯/g, '<span class="par">)</span>').replace(/%([A-Za-zη])\.(\w+)%/g, "<i>$1</i><sub>$2</sub>").replace(/%([A-Za-z])%/g, "<i>$1</i>").replace(/#(\w)/g, "$1").replace(/@(\w+)@/g, (_, k) => `<small>${CV[k][LG]}</small>`).replace(/\[(\w+)\]/g, (_, k) => IX.q(k));
+    s = s.replace(/@tg@/g, CV.tg[LG]).replace(/; &nbsp; /g, "<br>").replace(/@2c@ /g, "@2c@<br>").replace(/\((p|V) = const\)/g, "<small>(<i>$1</i> = const)</small>").replace(/⟮/g, '<span class="par">(</span>').replace(/⟯/g, '<span class="par">)</span>').replace(/%([A-Za-zη])\.(\w+)%/g, "<i>$1</i><sub>$2</sub>").replace(/%([A-Za-z])%/g, "<i>$1</i>").replace(/#(\w)/g, "$1").replace(/@(\w+)@/g, (_, k) => `<small>${CV[k][LG]}</small>`).replace(/\[(\w+)\]/g, (_, k) => IX.q(k));
     let a;
     do { a = s; s = s.replace(/\{([^{}¦]*)¦([^{}¦]*)\}/g, (_, x, y) => IX.fr(x, y)); } while (s !== a);
     s = s.replace(/«([^«»]*)»/g, (_, x) => IX.rad(x));

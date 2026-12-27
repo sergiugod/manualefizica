@@ -58,7 +58,10 @@ window.MANUAL = {
       ],
       extra: [
         { id: "c3-lab1", titlu: "Lucrare de laborator. Determinarea lungimii de undă a luminii cu ajutorul rețelei de difracție", p: 64 },
-        { id: "c3-lab2", titlu: "Lucrare de laborator. Diametrul unui fir prin difracția luminii", profil: "real" }
+        { id: "c3-lab2", titlu: "Lucrare de laborator. Diametrul unui fir prin difracția luminii", profil: "real" },
+        { id: "c3-rezumat", titlu: "Rezumatul capitolului 3" },
+        { id: "c3-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 165, profil: "real" },
+        { id: "c3-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 166, profil: "uman" }
       ] },
     { nr: "4", id: "c4", titlu: "Elemente de teorie a relativității restrânse", gata: false, real: true,
       teme: [

@@ -57,7 +57,10 @@ window.MANUAL = {
       ],
       extra: [
         { id: "c3-lab1", titlu: "Laboratory work. Determining the wavelength of light with a diffraction grating", p: 64 },
-        { id: "c3-lab2", titlu: "Laboratory work. The diameter of a thin wire by diffraction of light", profil: "real" }
+        { id: "c3-lab2", titlu: "Laboratory work. The diameter of a thin wire by diffraction of light", profil: "real" },
+        { id: "c3-rezumat", titlu: "Chapter 3 summary" },
+        { id: "c3-evaluare-r", titlu: "Summative assessment. Science profile", p: 165, profil: "real" },
+        { id: "c3-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 166, profil: "uman" }
       ] },
     { nr: "4", id: "c4", titlu: "Elements of special relativity", gata: false, real: true,
       teme: [

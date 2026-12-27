@@ -79,6 +79,11 @@ window.MANUAL = {
         { id: "5-2", nr: "5.2", titlu: "The external photoelectric effect", p: 81 },
         { id: "5-3", nr: "5.3", titlu: "Light pressure", p: 86, real: true },
         { id: "5-4", nr: "5.4", titlu: "Wave properties of microparticles. Wave–particle duality", p: 88, real: true }
+      ],
+      extra: [
+        { id: "c5-rezumat", titlu: "Chapter 5 summary" },
+        { id: "c5-evaluare-r", titlu: "Summative assessment. Science profile", p: 166, profil: "real" },
+        { id: "c5-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 167, profil: "uman" }
       ] },
     { nr: "6", id: "c6", titlu: "Elements of atomic physics", gata: false,
       teme: [

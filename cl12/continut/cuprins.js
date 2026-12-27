@@ -80,6 +80,11 @@ window.MANUAL = {
         { id: "5-2", nr: "5.2", titlu: "Efectul fotoelectric extern", p: 81 },
         { id: "5-3", nr: "5.3", titlu: "Presiunea luminii", p: 86, real: true },
         { id: "5-4", nr: "5.4", titlu: "Proprietățile ondulatorii ale microparticulelor. Dualismul undă–corpuscul", p: 88, real: true }
+      ],
+      extra: [
+        { id: "c5-rezumat", titlu: "Rezumatul capitolului 5" },
+        { id: "c5-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 166, profil: "real" },
+        { id: "c5-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 167, profil: "uman" }
       ] },
     { nr: "6", id: "c6", titlu: "Elemente de fizică a atomului", gata: false,
       teme: [

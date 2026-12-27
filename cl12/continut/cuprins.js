@@ -74,7 +74,7 @@ window.MANUAL = {
         { id: "c4-rezumat", titlu: "Rezumatul capitolului 4", profil: "real" },
         { id: "c4-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 166, profil: "real" }
       ] },
-    { nr: "5", id: "c5", titlu: "Elemente de fizică cuantică", gata: false,
+    { nr: "5", id: "c5", titlu: "Elemente de fizică cuantică", gata: true,
       teme: [
         { id: "5-1", nr: "5.1", titlu: "Radiația termică. Ipoteza cuantelor", p: 79 },
         { id: "5-2", nr: "5.2", titlu: "Efectul fotoelectric extern", p: 81 },

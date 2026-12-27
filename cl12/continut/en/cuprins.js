@@ -73,7 +73,7 @@ window.MANUAL = {
         { id: "c4-rezumat", titlu: "Chapter 4 summary", profil: "real" },
         { id: "c4-evaluare-r", titlu: "Summative assessment. Science profile", p: 166, profil: "real" }
       ] },
-    { nr: "5", id: "c5", titlu: "Elements of quantum physics", gata: false,
+    { nr: "5", id: "c5", titlu: "Elements of quantum physics", gata: true,
       teme: [
         { id: "5-1", nr: "5.1", titlu: "Thermal radiation. The quantum hypothesis", p: 79 },
         { id: "5-2", nr: "5.2", titlu: "The external photoelectric effect", p: 81 },

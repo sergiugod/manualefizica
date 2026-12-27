@@ -438,6 +438,74 @@
    "prl": "[prl] = {«[Etr]^2 − [E0r]^2»¦[cvd]}",
    "cvd": "[cvd] = {«[Etr]^2 − [E0r]^2»¦[prl]}"
   }
+ },
+ "5-1": {
+  "0": {
+   "hpl": "[hpl] = {[eqv]¦[nos]}",
+   "nos": "[nos] = {[eqv]¦[hpl]}"
+  },
+  "1": {
+   "hpl": "[hpl] = {[eqv] · [lmb]¦[cvd]}",
+   "cvd": "[cvd] = {[eqv] · [lmb]¦[hpl]}",
+   "lmb": "[lmb] = {[hpl] · [cvd]¦[eqv]}"
+  }
+ },
+ "5-2": {
+  "0": {
+   "Nte": "[Nte] = {[Isa]¦[esr]}",
+   "esr": "[esr] = {[Isa]¦[Nte]}"
+  },
+  "1": {
+   "esr": "[esr] = {[Ekm]¦[Ufr]}",
+   "Ufr": "[Ufr] = {[Ekm]¦[esr]}"
+  },
+  "2": {
+   "hpl": "[hpl] = [pf5] · [lmb]",
+   "lmb": "[lmb] = {[hpl]¦[pf5]}"
+  },
+  "3": {
+   "hpl": "[hpl] = {[mf5] · [cvd]^2¦[nos]}",
+   "nos": "[nos] = {[mf5] · [cvd]^2¦[hpl]}",
+   "cvd": "[cvd] = «{[hpl] · [nos]¦[mf5]}»"
+  },
+  "4": {
+   "Lex": "[Lex] = [hpl] · [nos] − [Ekm]",
+   "nos": "[nos] = {[Ekm] + [Lex]¦[hpl]}",
+   "hpl": "[hpl] = {[Ekm] + [Lex]¦[nos]}"
+  },
+  "5": {
+   "Lex": "[Lex] = [hpl] · [nu0]",
+   "hpl": "[hpl] = {[Lex]¦[nu0]}"
+  }
+ },
+ "5-3": {
+  "0": {
+   "Rrf": "[Rrf] = {[prL]¦[wEn]} − 1",
+   "wEn": "[wEn] = {[prL]¦1 + [Rrf]}"
+  },
+  "1": {
+   "Ilu": "[Ilu] = [wEn] · [cvd]",
+   "cvd": "[cvd] = {[Ilu]¦[wEn]}"
+  }
+ },
+ "5-4": {
+  "0": {
+   "hpl": "[hpl] = [lBr] · [mpr] · [vmp]",
+   "mpr": "[mpr] = {[hpl]¦[lBr] · [vmp]}",
+   "vmp": "[vmp] = {[hpl]¦[lBr] · [mpr]}"
+  },
+  "1": {
+   "hpl": "[hpl] = [lBr] · «2 · [mel] · [esr] · [Uac]»",
+   "Uac": "[Uac] = {[hpl]^2¦2 · [mel] · [esr] · [lBr]^2}",
+   "mel": "[mel] = {[hpl]^2¦2 · [esr] · [Uac] · [lBr]^2}",
+   "esr": "[esr] = {[hpl]^2¦2 · [mel] · [Uac] · [lBr]^2}"
+  },
+  "2": {
+   "thB": "sin [thB] = {[mod] · [lBr]¦2 · [dcr]}",
+   "dcr": "[dcr] = {[mod] · [lBr]¦2 · sin [thB]}",
+   "lBr": "[lBr] = {2 · [dcr] · sin [thB]¦[mod]}",
+   "mod": "[mod] = {2 · [dcr] · sin [thB]¦[lBr]}"
+  }
  }
 };
   const LG = { ro: 0, ru: 1, en: 2 }[window.I18N ? window.I18N.limba : "ro"] || 0;

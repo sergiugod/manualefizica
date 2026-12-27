@@ -365,6 +365,79 @@
    "l1r": "[l1r] = [l2r] · ⟮{[I2r]¦[I1r]}⟯^(1/4)",
    "l2r": "[l2r] = [l1r] · ⟮{[I1r]¦[I2r]}⟯^(1/4)"
   }
+ },
+ "4-1": {
+  "0": {
+   "xSp": "[xSp] = [xSs] − [uSS] · [tSs]",
+   "uSS": "[uSS] = {[xSs] − [xSp]¦[tSs]}",
+   "tSs": "[tSs] = {[xSs] − [xSp]¦[uSS]}"
+  },
+  "1": {
+   "vxP": "[vxP] = [vxS] − [uSS]",
+   "uSS": "[uSS] = [vxS] − [vxP]"
+  }
+ },
+ "4-2": {
+  "0": {
+   "tap": "[tap] = [tau] · «1 − {[uSS]^2¦[cvd]^2}»",
+   "uSS": "[uSS] = [cvd] · «1 − {[tap]^2¦[tau]^2}»",
+   "cvd": "[cvd] = {[uSS]¦«1 − {[tap]^2¦[tau]^2}»}"
+  },
+  "1": {
+   "lSp": "[lSp] = {[lSs]¦«1 − {[uSS]^2¦[cvd]^2}»}",
+   "uSS": "[uSS] = [cvd] · «1 − {[lSs]^2¦[lSp]^2}»",
+   "cvd": "[cvd] = {[uSS]¦«1 − {[lSs]^2¦[lSp]^2}»}"
+  }
+ },
+ "4-3": {
+  "0": {
+   "xSp": "[xSp] = [xSs] · «1 − {[uSS]^2¦[cvd]^2}» − [uSS] · [tSp]",
+   "tSp": "[tSp] = {[xSs] · «1 − {[uSS]^2¦[cvd]^2}» − [xSp]¦[uSS]}",
+   "uSS": "[uSS] = {[xSs] · «[tSp]^2 + {[xSs]^2 − [xSp]^2¦[cvd]^2}» − [xSp] · [tSp]¦[tSp]^2 + {[xSs]^2¦[cvd]^2}}"
+  },
+  "1": {
+   "tSp": "[tSp] = [tSs] · «1 − {[uSS]^2¦[cvd]^2}» − {[uSS] · [xSp]¦[cvd]^2}",
+   "xSp": "[xSp] = {[cvd]^2¦[uSS]} · ⟮[tSs] · «1 − {[uSS]^2¦[cvd]^2}» − [tSp]⟯",
+   "uSS": "[uSS] = [cvd]^2 · {[tSs] · «[xSp]^2 + [cvd]^2 · ⟮[tSs]^2 − [tSp]^2⟯» − [tSp] · [xSp]¦[xSp]^2 + [cvd]^2 · [tSs]^2}"
+  },
+  "2": {
+   "vxP": "[vxP] = {[vxS] − [uSS]¦1 − {[uSS] · [vxS]¦[cvd]^2}}",
+   "uSS": "[uSS] = {[vxS] − [vxP]¦1 − {[vxP] · [vxS]¦[cvd]^2}}",
+   "cvd": "[cvd] = «{[uSS] · [vxP] · [vxS]¦[uSS] + [vxP] − [vxS]}»"
+  }
+ },
+ "4-4": {
+  "0": {
+   "m0r": "[m0r] = [mrl] · «1 − {[vpr]^2¦[cvd]^2}»",
+   "vpr": "[vpr] = [cvd] · «1 − {[m0r]^2¦[mrl]^2}»",
+   "cvd": "[cvd] = {[vpr]¦«1 − {[m0r]^2¦[mrl]^2}»}"
+  },
+  "1": {
+   "m0r": "[m0r] = {[prl]¦[vpr]} · «1 − {[vpr]^2¦[cvd]^2}»",
+   "vpr": "[vpr] = {[prl] · [cvd]¦«[prl]^2 + [m0r]^2 · [cvd]^2»}",
+   "cvd": "[cvd] = {[vpr]¦«1 − {[m0r]^2 · [vpr]^2¦[prl]^2}»}"
+  },
+  "2": {
+   "mrl": "[mrl] = {[Etr]¦[cvd]^2}",
+   "cvd": "[cvd] = «{[Etr]¦[mrl]}»"
+  },
+  "3": {
+   "dMr": "[dMr] = {[dEr]¦[cvd]^2}",
+   "cvd": "[cvd] = «{[dEr]¦[dMr]}»"
+  },
+  "4": {
+   "Etr": "[Etr] = [E0r] + [Ekr]",
+   "E0r": "[E0r] = [Etr] − [Ekr]"
+  },
+  "5": {
+   "m0r": "[m0r] = {[Ekr]¦[cvd]^2 · ⟮{1¦«1 − {[vpr]^2¦[cvd]^2}»} − 1⟯}",
+   "vpr": "[vpr] = [cvd] · «1 − {1¦⟮1 + {[Ekr]¦[m0r] · [cvd]^2}⟯^2}»"
+  },
+  "6": {
+   "E0r": "[E0r] = «[Etr]^2 − [prl]^2 · [cvd]^2»",
+   "prl": "[prl] = {«[Etr]^2 − [E0r]^2»¦[cvd]}",
+   "cvd": "[cvd] = {«[Etr]^2 − [E0r]^2»¦[prl]}"
+  }
  }
 };
   const LG = { ro: 0, ru: 1, en: 2 }[window.I18N ? window.I18N.limba : "ro"] || 0;

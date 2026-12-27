@@ -63,7 +63,7 @@ window.MANUAL = {
         { id: "c3-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 165, profil: "real" },
         { id: "c3-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 166, profil: "uman" }
       ] },
-    { nr: "4", id: "c4", titlu: "Elemente de teorie a relativității restrânse", gata: false, real: true,
+    { nr: "4", id: "c4", titlu: "Elemente de teorie a relativității restrânse", gata: true, real: true,
       teme: [
         { id: "4-1", nr: "4.1", titlu: "Principiul relativității în fizică. Postulatele lui Einstein", p: 69, real: true },
         { id: "4-2", nr: "4.2", titlu: "Spațiul și timpul în teoria relativității restrânse", p: 71, real: true },

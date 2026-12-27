@@ -295,11 +295,15 @@ IX.fbox = (b) => {
 IX.leagaFbox = (el, b) => {
   if (!b.forme) return;
   const f = el.querySelector(".fb-f"), baza = b.f, rev = el.querySelector('[data-f=""]');
+  /* formula lungă se micșorează până încape în casetă */
+  const incape = (f) => { f.style.fontSize = ""; for (let m = 34; m >= 17 && f.scrollWidth > f.clientWidth + 1; m--) f.style.fontSize = m + "px"; };
+  requestAnimationFrame(() => incape(el.querySelector(".fb-f")));
   el.querySelectorAll("[data-f]").forEach((x) => x.onclick = () => {
     const k = x.dataset.f;
     f.classList.remove("anim"); void f.offsetWidth; f.classList.add("anim");
     f.innerHTML = k ? b.forme[k] : baza; rev.hidden = !k;
     el.querySelectorAll("[data-f]").forEach((y) => y.classList.toggle("on", y === x && !!k));
+    incape(el.querySelector(".fb-f"));
   });
 };
 

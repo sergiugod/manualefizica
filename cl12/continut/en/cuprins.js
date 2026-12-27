@@ -62,7 +62,7 @@ window.MANUAL = {
         { id: "c3-evaluare-r", titlu: "Summative assessment. Science profile", p: 165, profil: "real" },
         { id: "c3-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 166, profil: "uman" }
       ] },
-    { nr: "4", id: "c4", titlu: "Elements of special relativity", gata: false, real: true,
+    { nr: "4", id: "c4", titlu: "Elements of special relativity", gata: true, real: true,
       teme: [
         { id: "4-1", nr: "4.1", titlu: "The principle of relativity in physics. Einstein's postulates", p: 69, real: true },
         { id: "4-2", nr: "4.2", titlu: "Space and time in special relativity", p: 71, real: true },

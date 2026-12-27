@@ -68,6 +68,10 @@ window.MANUAL = {
         { id: "4-2", nr: "4.2", titlu: "Space and time in special relativity", p: 71, real: true },
         { id: "4-3", nr: "4.3", titlu: "The Lorentz transformations and their consequences", p: 75, real: true },
         { id: "4-4", nr: "4.4", titlu: "Basics of relativistic dynamics", p: 77, real: true }
+      ],
+      extra: [
+        { id: "c4-rezumat", titlu: "Chapter 4 summary", profil: "real" },
+        { id: "c4-evaluare-r", titlu: "Summative assessment. Science profile", p: 166, profil: "real" }
       ] },
     { nr: "5", id: "c5", titlu: "Elements of quantum physics", gata: false,
       teme: [

@@ -69,6 +69,10 @@ window.MANUAL = {
         { id: "4-2", nr: "4.2", titlu: "Spațiul și timpul în teoria relativității restrânse", p: 71, real: true },
         { id: "4-3", nr: "4.3", titlu: "Transformările lui Lorentz și consecințele acestora", p: 75, real: true },
         { id: "4-4", nr: "4.4", titlu: "Noțiuni de dinamică relativistă", p: 77, real: true }
+      ],
+      extra: [
+        { id: "c4-rezumat", titlu: "Rezumatul capitolului 4", profil: "real" },
+        { id: "c4-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 166, profil: "real" }
       ] },
     { nr: "5", id: "c5", titlu: "Elemente de fizică cuantică", gata: false,
       teme: [

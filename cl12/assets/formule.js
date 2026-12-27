@@ -1,0 +1,106 @@
+/* Clasa a XII-a: din fiecare formulă se poate exprima orice mărime care intră în ea (constantele universale nu se exprimă).
+   Notația: [k] = mărime din IX.Q, {a¦b} = fracție, «a» = radical, %p.1% = simbol cu indice, ^2 sau ^(…) = putere, #n = număr, @ser@ = cuvânt în limba paginii. */
+(() => {
+  const FO = {
+ "1-2": {
+  "0": {
+   "Fmax": "[Fmax] = [I] · [lcd] · [B]",
+   "I": "[I] = {[Fmax]¦[lcd] · [B]}",
+   "lcd": "[lcd] = {[Fmax]¦[I] · [B]}"
+  },
+  "1": {
+   "I": "[I] = {[Fem]¦[lcd] · [B] · sin [alfa]}",
+   "lcd": "[lcd] = {[Fem]¦[I] · [B] · sin [alfa]}",
+   "B": "[B] = {[Fem]¦[I] · [lcd] · sin [alfa]}",
+   "alfa": "sin [alfa] = {[Fem]¦[I] · [lcd] · [B]}"
+  }
+ },
+ "1-3": {
+  "0": {
+   "qp": "|[qp]| = {[FLz]¦[vp] · [B] · sin [alfa]}",
+   "vp": "[vp] = {[FLz]¦|[qp]| · [B] · sin [alfa]}",
+   "B": "[B] = {[FLz]¦|[qp]| · [vp] · sin [alfa]}",
+   "alfa": "sin [alfa] = {[FLz]¦|[qp]| · [vp] · [B]}"
+  }
+ },
+ "1-4": {
+  "0": {
+   "m": "[m] = {|[qp]| · [B] · [rT]¦[vp]}",
+   "vp": "[vp] = {|[qp]| · [B] · [rT]¦[m]}",
+   "qp": "|[qp]| = {[m] · [vp]¦[B] · [rT]}",
+   "B": "[B] = {[m] · [vp]¦|[qp]| · [rT]}"
+  },
+  "1": {
+   "m": "[m] = {|[qp]| · [B] · [Trot]¦2π}",
+   "qp": "|[qp]| = {2π · [m]¦[B] · [Trot]}",
+   "B": "[B] = {2π · [m]¦|[qp]| · [Trot]}",
+   "nuRot": "[nuRot] = {1¦[Trot]} = {|[qp]| · [B]¦2π · [m]}"
+  },
+  "2": {
+   "E0f": "[E0f] = [vp] · [B0f]",
+   "B0f": "[B0f] = {[E0f]¦[vp]}"
+  }
+ },
+ "1-5": {
+  "0": {
+   "mur": "[mur] = {[B]¦[B0v]}",
+   "B0v": "[B0v] = {[B]¦[mur]}"
+  }
+ },
+ "1-6": {
+  "0": {
+   "B": "[B] = {[Phi]¦[Ssp] · cos α}",
+   "Ssp": "[Ssp] = {[Phi]¦[B] · cos α}",
+   "<i>α</i>": "cos α = {[Phi]¦[B] · [Ssp]}"
+  },
+  "1": {
+   "DPhi": "|[DPhi]| = |[emfi]| · [Dt]",
+   "Dt": "[Dt] = {|[DPhi]|¦|[emfi]|}",
+   "Ii": "[Ii] = {|[emfi]|¦[Rcirc]}"
+  },
+  "2": {
+   "B": "[B] = {[emfi]¦[lcd] · [vp] · sin α}",
+   "lcd": "[lcd] = {[emfi]¦[B] · [vp] · sin α}",
+   "vp": "[vp] = {[emfi]¦[B] · [lcd] · sin α}",
+   "<i>α</i>": "sin α = {[emfi]¦[B] · [lcd] · [vp]}"
+  }
+ },
+ "1-7": {
+  "0": {
+   "Lind": "[Lind] = {[Phi]¦[I]}",
+   "I": "[I] = {[Phi]¦[Lind]}"
+  },
+  "1": {
+   "Lind": "[Lind] = {|[emfa]| · [Dt]¦|[DI]|}",
+   "DI": "|[DI]| = {|[emfa]| · [Dt]¦[Lind]}",
+   "Dt": "[Dt] = {[Lind] · |[DI]|¦|[emfa]|}"
+  }
+ },
+ "1-8": {
+  "0": {
+   "Lind": "[Lind] = {2[Wmag]¦[I]^2}",
+   "I": "[I] = «{2[Wmag]¦[Lind]}»"
+  }
+ }
+};
+  const LG = { ro: 0, ru: 1, en: 2 }[window.I18N ? window.I18N.limba : "ro"] || 0;
+  const CV = { ser: ["(serie)", "(последовательно)", "(series)"], par: ["(paralel)", "(параллельно)", "(parallel)"], "2c": ["pentru două condensatoare:", "для двух конденсаторов:", "for two capacitors:"] };
+  const citeste = (s) => {
+    s = s.replace(/; &nbsp; /g, "<br>").replace(/@2c@ /g, "@2c@<br>").replace(/\((p|V) = const\)/g, "<small>(<i>$1</i> = const)</small>").replace(/⟮/g, '<span class="par">(</span>').replace(/⟯/g, '<span class="par">)</span>').replace(/%([A-Za-zη])\.(\w+)%/g, "<i>$1</i><sub>$2</sub>").replace(/%([A-Za-z])%/g, "<i>$1</i>").replace(/#(\w)/g, "$1").replace(/@(\w+)@/g, (_, k) => `<small>${CV[k][LG]}</small>`).replace(/\[(\w+)\]/g, (_, k) => IX.q(k));
+    let a;
+    do { a = s; s = s.replace(/\{([^{}¦]*)¦([^{}¦]*)\}/g, (_, x, y) => IX.fr(x, y)); } while (s !== a);
+    s = s.replace(/«([^«»]*)»/g, (_, x) => IX.rad(x));
+    return s.replace(/\^2/g, "<sup>2</sup>").replace(/\^\(((?:[^()]|\([^()]*\))*)\)/g, "<sup>$1</sup>");
+  };
+  const REF0 = window.REF;
+  window.REF = () => {
+    Object.entries(FO).forEach(([t, c]) => {
+      const fb = MANUAL.teme[t].invata.filter((b) => b.t === "fbox");
+      Object.entries(c).forEach(([i, f]) => {
+        const b = fb[i]; b.forme = {}; b.semn = {}; b.f = `<span class="fbl fb0">${b.f.replace(/([;,]) (&nbsp;| ) /g, "$1 &nbsp;<br> ")}</span>`;
+        Object.entries(f).forEach(([k, x]) => { b.forme[k] = `<span class="fbl">${citeste(x)}</span>`; b.semn[k] = IX.Q[k] ? IX.Q[k].s : citeste(k).replace(/ (data-q|tabindex)="[^"]*"/g, ""); });
+      });
+    });
+    if (REF0) REF0();
+  };
+})();

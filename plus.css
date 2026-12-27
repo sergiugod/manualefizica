@@ -33,3 +33,6 @@
 /* caseta de lângă numerele unei figuri: la toate clasele și pe orice ecran */
 .fig:has(.hsp.on){position:relative;z-index:6}
 .fig .hbox{overflow-wrap:break-word}
+/* butoanele de la formule: litere cu serife, ca să se deosebească I și l */
+.fb-x .chipb[data-f]:not([data-f=""]){font:italic 700 19px/1.2 'Times New Roman',serif;min-width:38px}
+.fb-x .chipb[data-f]:not([data-f=""]) sub{font-style:normal;font-size:.7em}

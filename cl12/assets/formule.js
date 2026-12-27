@@ -113,6 +113,23 @@
    "ppl": "[ppl] = {[nuA]¦[nrt]}",
    "nrt": "[nrt] = {[nuA]¦[ppl]}"
   }
+ },
+ "2-2": {
+  "0": {
+   "Imx": "[Imx] = «2» · [Ief]"
+  },
+  "1": {
+   "Umx": "[Umx] = «2» · [Uef]"
+  },
+  "2": {
+   "Uef": "[Uef] = [Ief] · [Rca]",
+   "Rca": "[Rca] = {[Uef]¦[Ief]}"
+  },
+  "3": {
+   "Ief": "[Ief] = «{[Qca]¦[Rca] · [Dtc]}»",
+   "Rca": "[Rca] = {[Qca]¦[Ief]^2 · [Dtc]}",
+   "Dtc": "[Dtc] = {[Qca]¦[Ief]^2 · [Rca]}"
+  }
  }
 };
   const LG = { ro: 0, ru: 1, en: 2 }[window.I18N ? window.I18N.limba : "ro"] || 0;

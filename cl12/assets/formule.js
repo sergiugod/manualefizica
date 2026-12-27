@@ -195,6 +195,41 @@
    "Rca": "[Rca] = [Zim] · cos [phz]",
    "Zim": "[Zim] = {[Rca]¦cos [phz]}"
   }
+ },
+ "2-5": {
+  "0": {
+   "Ptr": "[Ptr] = [Uef] · [Ief]",
+   "Uef": "[Uef] = {[Ptr]¦[Ief]}"
+  },
+  "1": {
+   "rln": "[rln] = {[Rln] · [Sln]¦2[lln]}",
+   "lln": "[lln] = {[Rln] · [Sln]¦2[rln]}",
+   "Sln": "[Sln] = {2[rln] · [lln]¦[Rln]}"
+  },
+  "2": {
+   "Rln": "[Rln] = {[dPl]¦[Ief]^2}",
+   "Ief": "[Ief] = «{[dPl]¦[Rln]}»",
+   "Ptr": "[Ptr] = [Uef] · «{[dPl]¦[Rln]}»",
+   "Uef": "[Uef] = [Ptr] · «{[Rln]¦[dPl]}»"
+  },
+  "3": {
+   "Ua1": "[Ua1] = [Ua2] · {[Ns1]¦[Ns2]} = [Ktr] · [Ua2]",
+   "Ua2": "[Ua2] = [Ua1] · {[Ns2]¦[Ns1]} = {[Ua1]¦[Ktr]}",
+   "Ns1": "[Ns1] = [Ns2] · {[Ua1]¦[Ua2]} = [Ktr] · [Ns2]",
+   "Ns2": "[Ns2] = [Ns1] · {[Ua2]¦[Ua1]} = {[Ns1]¦[Ktr]}",
+   "Ktr": "[Ktr] = {[Ua1]¦[Ua2]} = {[Ns1]¦[Ns2]}"
+  },
+  "4": {
+   "Ia1": "[Ia1] = {[Ua2] · [Ia2]¦[Ua1]}",
+   "Ia2": "[Ia2] = {[Ua1] · [Ia1]¦[Ua2]}",
+   "Ua1": "[Ua1] = {[Ua2] · [Ia2]¦[Ia1]}",
+   "Ua2": "[Ua2] = {[Ua1] · [Ia1]¦[Ia2]}"
+  },
+  "5": {
+   "Pp2": "[Pp2] = [etr] · [Pp1] = [Pp1] − [dPl]",
+   "Pp1": "[Pp1] = {[Pp2]¦[etr]} = [Pp2] + [dPl]",
+   "dPl": "[dPl] = [Pp1] − [Pp2] = ⟮1 − [etr]⟯ · [Pp1]"
+  }
  }
 };
   const LG = { ro: 0, ru: 1, en: 2 }[window.I18N ? window.I18N.limba : "ro"] || 0;

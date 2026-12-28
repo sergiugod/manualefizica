@@ -110,7 +110,7 @@ window.MANUAL = {
         { id: "7-8", nr: "7.8", titlu: "Interacțiuni fundamentale. Clasificarea particulelor elementare", p: 121, real: true }
       ],
       extra: [
-        { id: "c7-lab", titlu: "Laboratory work. Studying the tracks of charged particles", p: 116, profil: "real" },
+        { id: "c7-lab", titlu: "Lucrare de laborator. Studiul urmelor particulelor încărcate", p: 116, profil: "real" },
         { id: "c7-rezumat", titlu: "Rezumatul capitolului 7" },
         { id: "c7-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 167, profil: "real" },
         { id: "c7-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 167, profil: "uman" }

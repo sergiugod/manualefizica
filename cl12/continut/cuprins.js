@@ -115,7 +115,7 @@ window.MANUAL = {
         { id: "c7-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 167, profil: "real" },
         { id: "c7-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 167, profil: "uman" }
       ] },
-    { nr: "8", id: "c8", titlu: "Elemente de astronomie", gata: false,
+    { nr: "8", id: "c8", titlu: "Elemente de astronomie", gata: true,
       teme: [
         { id: "8-1", nr: "8.1", titlu: "Astronomia în cadrul științelor fizice", p: 123 },
         { id: "8-2", nr: "8.2", titlu: "Elemente de astronomie practică", p: 125 },

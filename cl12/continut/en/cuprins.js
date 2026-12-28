@@ -114,7 +114,7 @@ window.MANUAL = {
         { id: "c7-evaluare-r", titlu: "Summative assessment. Science profile", p: 167, profil: "real" },
         { id: "c7-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 167, profil: "uman" }
       ] },
-    { nr: "8", id: "c8", titlu: "Elements of astronomy", gata: false,
+    { nr: "8", id: "c8", titlu: "Elements of astronomy", gata: true,
       teme: [
         { id: "8-1", nr: "8.1", titlu: "Astronomy among the physical sciences", p: 123 },
         { id: "8-2", nr: "8.2", titlu: "Elements of practical astronomy", p: 125 },

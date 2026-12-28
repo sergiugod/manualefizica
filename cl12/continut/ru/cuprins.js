@@ -123,6 +123,11 @@ window.MANUAL = {
         { id: "8-5", nr: "8.5", titlu: "Солнце", p: 149 },
         { id: "8-6", nr: "8.6", titlu: "Звёзды", p: 151 },
         { id: "8-7", nr: "8.7", titlu: "Основы космологии", p: 154 }
+      ],
+      extra: [
+        { id: "c8-rezumat", titlu: "Итоги главы 8" },
+        { id: "c8-evaluare-r", titlu: "Итоговое оценивание. Реальный профиль", profil: "real" },
+        { id: "c8-evaluare-u", titlu: "Итоговое оценивание. Гуманитарный профиль", profil: "uman" }
       ] },
     { nr: "9", id: "c9", titlu: "Научная картина мира", gata: false,
       teme: [

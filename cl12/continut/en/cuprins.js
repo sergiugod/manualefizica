@@ -123,6 +123,11 @@ window.MANUAL = {
         { id: "8-5", nr: "8.5", titlu: "The Sun", p: 149 },
         { id: "8-6", nr: "8.6", titlu: "The stars", p: 151 },
         { id: "8-7", nr: "8.7", titlu: "Basics of cosmology", p: 154 }
+      ],
+      extra: [
+        { id: "c8-rezumat", titlu: "Chapter 8 summary" },
+        { id: "c8-evaluare-r", titlu: "Summative assessment. Science profile", profil: "real" },
+        { id: "c8-evaluare-u", titlu: "Summative assessment. Humanities profile", profil: "uman" }
       ] },
     { nr: "9", id: "c9", titlu: "The scientific picture of the world", gata: false,
       teme: [

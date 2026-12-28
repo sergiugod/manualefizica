@@ -124,6 +124,11 @@ window.MANUAL = {
         { id: "8-5", nr: "8.5", titlu: "Soarele", p: 149 },
         { id: "8-6", nr: "8.6", titlu: "Stelele", p: 151 },
         { id: "8-7", nr: "8.7", titlu: "Noțiuni de cosmologie", p: 154 }
+      ],
+      extra: [
+        { id: "c8-rezumat", titlu: "Rezumatul capitolului 8" },
+        { id: "c8-evaluare-r", titlu: "Evaluare sumativă. Profil real", profil: "real" },
+        { id: "c8-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", profil: "uman" }
       ] },
     { nr: "9", id: "c9", titlu: "Tabloul științific al lumii", gata: false,
       teme: [

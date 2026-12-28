@@ -129,10 +129,15 @@ window.MANUAL = {
         { id: "c8-evaluare-r", titlu: "Итоговое оценивание. Реальный профиль", profil: "real" },
         { id: "c8-evaluare-u", titlu: "Итоговое оценивание. Гуманитарный профиль", profil: "uman" }
       ] },
-    { nr: "9", id: "c9", titlu: "Научная картина мира", gata: false,
+    { nr: "9", id: "c9", titlu: "Научная картина мира", gata: true,
       teme: [
         { id: "9-1", nr: "9.1", titlu: "Этапы развития физической картины мира", p: 158 },
         { id: "9-2", nr: "9.2", titlu: "Астрономия и научное мировоззрение", p: 161 }
+      ],
+      extra: [
+        { id: "c9-rezumat", titlu: "Итоги главы 9" },
+        { id: "c9-evaluare-r", titlu: "Итоговое оценивание. Реальный профиль", profil: "real" },
+        { id: "c9-evaluare-u", titlu: "Итоговое оценивание. Гуманитарный профиль", profil: "uman" }
       ] }
   ],
   teme: {},      /* содержание тем, заполняется файлами continut/ru/capN.js */

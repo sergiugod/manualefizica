@@ -130,10 +130,15 @@ window.MANUAL = {
         { id: "c8-evaluare-r", titlu: "Evaluare sumativă. Profil real", profil: "real" },
         { id: "c8-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", profil: "uman" }
       ] },
-    { nr: "9", id: "c9", titlu: "Tabloul științific al lumii", gata: false,
+    { nr: "9", id: "c9", titlu: "Tabloul științific al lumii", gata: true,
       teme: [
         { id: "9-1", nr: "9.1", titlu: "Etapele de dezvoltare a tabloului fizic al lumii", p: 158 },
         { id: "9-2", nr: "9.2", titlu: "Astronomia și concepția științifică despre lume", p: 161 }
+      ],
+      extra: [
+        { id: "c9-rezumat", titlu: "Rezumatul capitolului 9" },
+        { id: "c9-evaluare-r", titlu: "Evaluare sumativă. Profil real", profil: "real" },
+        { id: "c9-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", profil: "uman" }
       ] }
   ],
   teme: {},      /* conținutul temelor, completat de continut/capN.js */

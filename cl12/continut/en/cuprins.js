@@ -129,10 +129,15 @@ window.MANUAL = {
         { id: "c8-evaluare-r", titlu: "Summative assessment. Science profile", profil: "real" },
         { id: "c8-evaluare-u", titlu: "Summative assessment. Humanities profile", profil: "uman" }
       ] },
-    { nr: "9", id: "c9", titlu: "The scientific picture of the world", gata: false,
+    { nr: "9", id: "c9", titlu: "The scientific picture of the world", gata: true,
       teme: [
         { id: "9-1", nr: "9.1", titlu: "Stages in the development of the physical picture of the world", p: 158 },
         { id: "9-2", nr: "9.2", titlu: "Astronomy and the scientific view of the world", p: 161 }
+      ],
+      extra: [
+        { id: "c9-rezumat", titlu: "Chapter 9 summary" },
+        { id: "c9-evaluare-r", titlu: "Summative assessment. Science profile", profil: "real" },
+        { id: "c9-evaluare-u", titlu: "Summative assessment. Humanities profile", profil: "uman" }
       ] }
   ],
   teme: {},      /* topic content, filled in by continut/en/capN.js */

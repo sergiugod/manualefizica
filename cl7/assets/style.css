@@ -703,3 +703,6 @@ body.ev-on .lgs{display:none}
 .sim .manevre{margin:-4px 0 10px;font-size:.86rem;color:#8a5a00;font-weight:600}
 :root[data-theme=dark] .sim .manevre{color:#ffd166}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sim .manevre{color:#ffd166}}
+
+@media(max-width:560px){.tab.mt{font-size:13px}.tab.mt th,.tab.mt td{padding:6px 5px;overflow-wrap:anywhere;hyphens:auto}.savant .sv2{gap:8px;max-width:100%}.savant .sv2:has(figure:nth-child(3)) figure{flex:1 1 0;min-width:0}}
+.fbl{white-space:nowrap;margin:auto;line-height:1.5;text-align:center}.fbl sup{line-height:0}

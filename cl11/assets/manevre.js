@@ -4,7 +4,6 @@
    ax: "x", "y" (în sus crește), "xy", "a" (rotire în jurul centrului c, de la unghiul a0 la a1), x0 = locul mânerului la valoarea minimă,
    b = butonul apăsat la atingere, sel = lista din care se trece la opțiunea următoare, s = se folosește numai la opțiunile acestea din prima listă. */
 (() => {
-const LG = { ro: 0, ru: 1, en: 2 }[window.I18N ? window.I18N.limba : "ro"] || 0;
 const PIST = ["pistonul", "поршень", "the piston"], BAT = ["sursa (sus–jos)", "источник (вверх–вниз)", "the source (up–down)"], BATX = ["sursa (stânga–dreapta)", "источник (влево–вправо)", "the source (left–right)"], PCT = ["punctul de pe grafic", "точку на графике", "the point on the graph"], ACUL = ["acul aparatului", "стрелку прибора", "the needle"], TERM = ["coloana termometrului", "столбик термометра", "the thermometer column"], CUVA = ["cuva (atinge-o)", "ванну (нажми)", "the tank (tap it)"];
 const M = {
   energieGaz: [{ z: [190, 40, 420, 220], n: ["peretele vasului", "стенку сосуда", "the wall of the vessel"], k: "v", px: 200 }, { z: [450, 60, 570, 225], n: ["coloana U", "столбик U", "the U column"], k: "t", ax: "y", px: 110 }, { z: [30, 40, 189, 220], n: ["gazul din vas (sus–jos: cantitatea)", "газ в сосуде (вверх–вниз: количество)", "the gas in the vessel (up–down: the amount)"], k: "n", ax: "y", px: 180 }],
@@ -68,45 +67,5 @@ const M = {
   labIzobar: [{ z: [38, 60, 192, 282], n: ["vasul cu apă fierbinte (atinge-l)", "сосуд с горячей водой (нажми)", "the vessel of hot water (tap it)"], b: 0, b2: 1 }, { z: [298, 60, 502, 285], n: ["tubul din apa rece (sus–jos)", "трубку в холодной воде (вверх–вниз)", "the tube in the cold water (up–down)"], k: "d", ax: "y", px: -150 }],
   labIzocor: [{ z: [198, 35, 362, 292], n: ["tubul din apă (sus–jos; atinge vasul la început)", "трубку в воде (вверх–вниз; сначала нажми на сосуд)", "the tube in the water (up–down; tap the vessel first)"], k: "d", ax: "y", px: -245, b: 0 }]
 };
-const TR = [["Direct în desen, trage sau atinge: ", "Прямо на рисунке тяни или нажимай: ", "Directly in the picture, drag or tap: "], [", ", ", ", ", "]];
-const FR = (el) => (+el.value - +el.min) / (+el.max - +el.min || 1);
-function pune(el, f) {
-  const a = +el.min, b = +el.max, p = +el.step || 1, v = Math.min(b, Math.max(a, a + Math.round(Math.max(0, Math.min(1, f)) * (b - a) / p) * p)), t = String(+v.toFixed(6));
-  if (t === String(+el.value)) return; el.value = t; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
-}
-function leaga(el, lista) {
-  const c = el.querySelector("canvas"), box = el.querySelector(".sim") || el; if (!c || c.classList.contains("trage")) return;
-  const g = (k) => el.querySelector(`input[data-k="${k}"]`), selecte = () => [...el.querySelectorAll("select")], butoane = () => [...box.querySelectorAll("button")], D = Math.min(window.devicePixelRatio || 1, 2), W = c.width / D, H = c.height / D;
-  const activa = (r) => !r.s || r.s.includes((selecte()[0] || {}).value);
-  const pct = (e) => { const r = c.getBoundingClientRect(), s = Math.min(r.width / W, r.height / H); return [(e.clientX - r.left - (r.width - W * s) / 2) / s, (e.clientY - r.top - (r.height - H * s) / 2) / s]; };
-  /* partea de desen de sub cursor; dacă sunt mai multe mânere, cel mai apropiat */
-  const cauta = (x, y) => { const q = lista.filter((r) => activa(r) && x >= r.z[0] && x <= r.z[2] && y >= r.z[1] && y <= r.z[3]); if (q.length < 2 || q[0].x0 == null) return q[0]; const d = (r) => { const s = g([].concat(r.k)[0]); return r.x0 == null || !s ? 1e4 : Math.abs(x - r.x0 - FR(s) * [].concat(r.px)[0]); }; return q.sort((a, b) => d(a) - d(b))[0]; };
-  const unghi = (r, x, y) => { let a = Math.atan2(r.c[1] - y, x - r.c[0]) * 180 / Math.PI; if (a < -90) a += 360; return (a - r.a0) / (r.a1 - r.a0); };
-  let tr = null;
-  const muta = (e) => {
-    const [x, y] = pct(e), r = tr.r; if (Math.hypot(x - tr.x, y - tr.y) > 5) tr.mutat = true; if (!tr.mutat || !r.k) return;
-    if (r.ax === "a") { const s = g(r.k); let f = unghi(r, x, y); if (r.plin) { const p = parseFloat((selecte()[1].selectedOptions[0] || {}).textContent); f = (f * p - +s.min) / (+s.max - +s.min); } pune(s, f); return; }
-    if (r.ax === "xy") { pune(tr.s[0], tr.f[0] + (x - tr.x) / r.px[0]); pune(tr.s[1], tr.f[1] - (y - tr.y) / r.px[1]); return; }
-    pune(tr.s[0], tr.f[0] + (r.ax === "y" ? tr.y - y : x - tr.x) / r.px);
-  };
-  c.style.touchAction = "pan-y";
-  /* pe telefon pagina se derulează liber; numai atingerea pe o parte mobilă oprește derularea */
-  c.addEventListener("touchstart", (e) => { const t = e.touches[0]; if (e.touches.length === 1 && cauta(...pct(t))) { const r = cauta(...pct(t)); if (r.k) e.preventDefault(); } }, { passive: false });
-  c.addEventListener("pointerdown", (e) => {
-    const [x, y] = pct(e), r = cauta(x, y); if (!r) return; const s = r.k ? [].concat(r.k).map(g) : []; if (s.some((i) => !i)) return;
-    tr = { r, x, y, s, f: s.map(FR), mutat: false }; try { c.setPointerCapture(e.pointerId); } catch (_) {} c.style.cursor = r.k ? "grabbing" : "pointer"; if (e.pointerType === "mouse") e.preventDefault();
-  });
-  c.addEventListener("pointermove", (e) => { if (tr) muta(e); else if (e.pointerType === "mouse") { const r = cauta(...pct(e)); c.style.cursor = r ? (r.k ? "grab" : "pointer") : ""; } });
-  c.addEventListener("pointerup", () => {
-    if (!tr) return; const { r, mutat } = tr; tr = null; c.style.cursor = ""; if (mutat) return;
-    if (r.b != null) { const B = butoane(), b = B[r.b] && !B[r.b].disabled ? B[r.b] : r.b2 != null ? B[r.b2] : null; if (b && !b.disabled) b.click(); }
-    if (r.sel != null) { const s = selecte()[r.sel]; if (s) { s.selectedIndex = (s.selectedIndex + 1) % s.options.length; s.dispatchEvent(new Event("input", { bubbles: true })); s.dispatchEvent(new Event("change", { bubbles: true })); } }
-  });
-  c.addEventListener("pointercancel", () => { tr = null; c.style.cursor = ""; });
-  const p = document.createElement("p"); p.className = "indemn mnv";
-  const scrie = () => { p.textContent = TR[0][LG] + [...new Set(lista.filter((r) => r.n && activa(r)).map((r) => r.n[LG]))].join(TR[1][LG]) + "."; };
-  scrie(); selecte().forEach((s) => s.addEventListener("change", scrie)); c.before(p);
-}
-Object.entries(M).forEach(([n, lista]) => { const f = window.SIMS[n]; if (!f) return; window.SIMS[n] = (el, ...a) => { const r = f(el, ...a); try { leaga(el, lista); } catch (e) { console.error(n, e); } return r; }; });
 window.MANEVRE = M;
 })();

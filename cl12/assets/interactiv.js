@@ -548,6 +548,9 @@ const mk = (id, c) => `<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" 
 const def = (p) => `<defs>${mk(p + "r", "mk5")}${mk(p + "b", "mk4")}${mk(p + "k", "fl-k")}</defs>`;
 const fv = (p, c, x1, y1, x2, y2) => `<line class="${c === "b" ? "st4" : c === "k" ? "st1" : "st5"} fv" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#${p}${c})"/>`;
 /* linie de câmp subțire cu săgeată */
+/* fotografia de sub schemă și conturul care apare la trecerea peste punct */
+const foto = IX.foto = (n, h, x = 0, y = 0, w = 720) => `<image href="img/${n}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
+const cad = IX.cad = (x, y, w, h) => `<rect class="cad" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>`;
 const lc = (p, x1, y1, x2, y2) => `<line class="st4" style="stroke-width:2" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#${p}b)"/>`;
 /* simbol cu indice, în desen */
 const si = (a, b, cls = "c5") => `<tspan class="${cls}">${a}</tspan><tspan class="${cls}" dy="6" font-size="15">${b}</tspan><tspan dy="-6"> </tspan>`;
@@ -1613,27 +1616,26 @@ F.magnetBara = () => {
     const yt = 150 - dy - 0.75 * (h - dy), yb = 150 + dy + 0.75 * (h - dy);
     sag += lc("mb", 352, yt.toFixed(1), 372, yt.toFixed(1)) + lc("mb", 352, yb.toFixed(1), 372, yb.toFixed(1));
   });
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Liniile câmpului magnetic ies din polul nord al magnetului și intră în polul sud; în interiorul magnetului ele se închid">${def("mb")}
+  return `<svg viewBox="0 0 720 300" class="ilus nb" role="img" aria-label="Liniile câmpului magnetic ies din polul nord al magnetului și intră în polul sud; în interiorul magnetului ele se închid">${def("mb")}${foto("r1-magnet", 300)}
   <g data-k="linii">${ext}${sag}<line class="st4" style="stroke-width:2" x1="276" y1="150" x2="150" y2="150"/>${lc("mb", 200, 150, 170, 150)}<line class="st4" style="stroke-width:2" x1="570" y1="150" x2="444" y2="150"/>${lc("mb", 520, 150, 490, 150)}</g>
-  <g data-k="mag">${bara(280, 132, 160, 36)}</g>
+  <g data-k="mag">${cad(274, 126, 172, 48)}<text class="tx" x="300" y="157" text-anchor="middle" style="fill:#fff;font-weight:900;font-size:20px">N</text><text class="tx" x="420" y="157" text-anchor="middle" style="fill:#fff;font-weight:900;font-size:20px">S</text></g>
   <g data-k="int"><line class="st4 dash" style="stroke-width:2" x1="430" y1="122" x2="290" y2="122"/>${lc("mb", 380, 122, 352, 122)}<text class="tx sm" x="560" y="106" text-anchor="middle">în interior: de la S la N</text></g>
-  <g data-k="bus">${acM(120, 150, 180)}${acM(360, 48, 0)}${acM(610, 150, 180)}${acM(360, 252, 0)}</g>
+  <g data-k="bus">${[[120, 150], [360, 48], [610, 150], [360, 252]].map(([x, y]) => cad(x - 24, y - 24, 48, 48)).join("")}</g>
   <text class="tx sm" x="360" y="292" text-anchor="middle">lângă poli liniile sunt mai dese: câmpul este mai puternic</text></svg>`;
 };
 
 /* 1.1 Câmpul conductorului rectiliniu și regula burghiului */
 F.firB12 = () => {
   const cerc = (rx, ry) => `<ellipse class="st4" cx="200" cy="150" rx="${rx}" ry="${ry}" style="fill:none;stroke-width:2"/>`;
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Liniile câmpului magnetic al unui conductor rectiliniu sunt cercuri închise, cu centrul pe conductor; sensul lor se află cu regula burghiului">${def("fb")}
-  <g data-k="carton"><path class="fl-c" d="M20 150 L120 92 L390 92 L290 208 Z" opacity=".55"/></g>
-  <g data-k="linii">${cerc(56, 18)}${cerc(104, 34)}${cerc(150, 50)}
-    ${lc("fb", 186, 168, 206, 168)}${lc("fb", 186, 184, 206, 184)}${lc("fb", 186, 200, 206, 200)}${lc("fb", 214, 132, 194, 132)}</g>
-  <g data-k="bus">${acM(300, 160, -48, 12)}${acM(96, 160, 48, 12)}</g>
-  <g data-k="fir"><line x1="200" y1="20" x2="200" y2="285" stroke="#e8a25a" stroke-width="8" stroke-linecap="round"/>${fv("fb", "k", 226, 262, 226, 214)}<text class="tx it" x="240" y="246">I</text></g>
-  <g data-k="regula"><text class="tx" x="430" y="50">Regula burghiului</text>
-    <text class="tx sm" x="430" y="76">Burghiul înaintează în sensul</text><text class="tx sm" x="430" y="94">curentului; mânerul se rotește</text><text class="tx sm" x="430" y="112">în sensul liniilor magnetice.</text>
-    <line x1="580" y1="282" x2="580" y2="150" class="st1" style="stroke-width:5"/><path class="st1" style="fill:none;stroke-width:2" d="M572 270 L588 262 M572 254 L588 246 M572 238 L588 230 M572 222 L588 214 M572 206 L588 198"/>
-    <ellipse cx="580" cy="150" rx="70" ry="16" class="st2" style="fill:none;stroke-width:3"/>${fv("fb", "b", 556, 166, 600, 166)}${fv("fb", "k", 640, 250, 640, 196)}<text class="tx it" x="652" y="232">I</text></g></svg>`;
+  return `<svg viewBox="0 0 720 300" class="ilus nb" role="img" aria-label="Liniile câmpului magnetic al unui conductor rectiliniu sunt cercuri închise, cu centrul pe conductor; sensul lor se află cu regula burghiului">${def("fb")}${foto("r1-fir", 300)}
+  <g data-k="carton">${cad(32, 82, 336, 137)}</g>
+  <g data-k="linii">${cerc(44, 22)}${cerc(80, 40)}${cerc(134, 60)}
+    ${lc("fb", 192, 172, 210, 172)}${lc("fb", 236, 186, 246, 182.5)}${lc("fb", 262, 203, 274, 200)}${lc("fb", 154, 97, 143, 100)}</g>
+  <g data-k="bus">${[[95, 146], [305, 146], [200, 199]].map(([x, y]) => cad(x - 22, y - 17, 44, 34)).join("")}</g>
+  <g data-k="fir">${cad(190, 4, 20, 148)}${fv("fb", "r", 224, 72, 224, 22)}<text class="tx it c5" x="236" y="52">I</text></g>
+  <g data-k="regula"><text class="tx" x="430" y="28">Regula burghiului</text>
+    <text class="tx sm" x="430" y="48">Burghiul înaintează în sensul</text><text class="tx sm" x="430" y="65">curentului; mânerul se rotește</text><text class="tx sm" x="430" y="82">în sensul liniilor magnetice.</text>
+    <path class="st4 fv" style="fill:none" d="M500 118 A84 30 0 0 0 660 118" marker-end="url(#fbb)"/>${fv("fb", "r", 626, 250, 626, 182)}<text class="tx it c5" x="640" y="222">I</text></g></svg>`;
 };
 
 /* 1.1 Câmpul magnetic al solenoidului */
@@ -1644,20 +1646,20 @@ F.solenoid = () => {
     ext += lc("so", 372, (150 - 40 - 37.5 * k).toFixed(1), 348, (150 - 40 - 37.5 * k).toFixed(1)) + lc("so", 372, (150 + 40 + 37.5 * k).toFixed(1), 348, (150 + 40 + 37.5 * k).toFixed(1));
   });
   let int = ""; [-30, -10, 10, 30].forEach((d) => { int += `<line class="st4" style="stroke-width:2" x1="208" y1="${150 + d}" x2="512" y2="${150 + d}"/>` + lc("so", 350, 150 + d, 380, 150 + d); });
-  return `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Câmpul magnetic al solenoidului seamănă cu câmpul barei magnetice; în interior liniile sunt paralele, iar câmpul este omogen">${def("so")}
+  return `<svg viewBox="0 0 720 300" class="ilus nb" role="img" aria-label="Câmpul magnetic al solenoidului seamănă cu câmpul barei magnetice; în interior liniile sunt paralele, iar câmpul este omogen">${def("so")}${foto("r1-solenoid", 300)}
   <g data-k="ext">${ext}</g>
   <g data-k="int">${int}</g>
-  <g data-k="spire">${spire("so", 236, 11, 26, 150, 56, -1)}<line x1="236" y1="206" x2="236" y2="262" stroke="#e8a25a" stroke-width="3"/><line x1="496" y1="206" x2="496" y2="262" stroke="#e8a25a" stroke-width="3"/><text class="tx sm" x="366" y="272" text-anchor="middle">săgețile roșii: sensul curentului în spire</text></g>
+  <g data-k="spire">${cad(226, 86, 280, 128)}${[0, 2, 4, 6, 8].map((i) => fv("so", "r", 252 + 26 * i, 122, 247 + 26 * i, 172)).join("")}<text class="tx sm" x="366" y="286" text-anchor="middle">săgețile roșii: sensul curentului în spire</text></g>
   <g data-k="poli"><text class="tx" x="534" y="158" style="fill:#d9473a;font-weight:900;font-size:22px">N</text><text class="tx" x="176" y="158" style="fill:#2f6fd6;font-weight:900;font-size:22px">S</text></g></svg>`;
 };
 
 /* 1.2 Forța electromagnetică: conductorul perpendicular pe linii și conductorul sub unghiul α */
-F.fortaEM = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="Forța electromagnetică este perpendiculară pe conductor și pe vectorul inducției; dacă inducția face unghiul α cu conductorul, acționează doar componenta perpendiculară">${def("fe")}
+F.fortaEM = () => `<svg viewBox="0 0 720 280" class="ilus nb" role="img" aria-label="Forța electromagnetică este perpendiculară pe conductor și pe vectorul inducției; dacă inducția face unghiul α cu conductorul, acționează doar componenta perpendiculară">${def("fe")}${foto("r1-forta", 280)}
   <line class="st2 dash ghost" x1="360" y1="20" x2="360" y2="260"/>
-  <g data-k="B"><rect x="40" y="44" width="280" height="200" rx="10" class="fl-c" opacity=".45"/>${xuri(64, 68, 7, 5, 40)}<text class="tx it c4" x="40" y="34">B</text><text class="tx sm" x="180" y="268" text-anchor="middle">liniile intră în desen</text></g>
-  <g data-k="I"><line x1="56" y1="170" x2="304" y2="170" stroke="#e8a25a" stroke-width="7" stroke-linecap="round"/>${fv("fe", "k", 90, 194, 150, 194)}<text class="tx it" x="160" y="202">I</text></g>
+  <g data-k="B">${cad(36, 40, 288, 208)}${xuri(64, 68, 7, 5, 40)}<text class="tx it c4" x="40" y="34">B</text><text class="tx sm" x="180" y="268" text-anchor="middle">liniile intră în desen</text></g>
+  <g data-k="I">${cad(48, 158, 264, 24)}${fv("fe", "k", 90, 194, 150, 194)}<text class="tx it" x="160" y="202">I</text></g>
   <g data-k="F">${fv("fe", "r", 180, 170, 180, 80)}<text class="tx it c5" x="194" y="98">${si("F", "m")}</text></g>
-  <g data-k="cond"><line x1="400" y1="210" x2="700" y2="210" stroke="#e8a25a" stroke-width="7" stroke-linecap="round"/>${fv("fe", "k", 620, 234, 680, 234)}<text class="tx it" x="690" y="242">I</text></g>
+  <g data-k="cond">${cad(392, 198, 316, 24)}${fv("fe", "k", 620, 234, 680, 234)}<text class="tx it" x="690" y="242">I</text></g>
   <g data-k="Bc">${fv("fe", "b", 470, 210, 562, 133)}<text class="tx it c4" x="566" y="126">B</text>
     <path class="arc" d="M520 210 A50 50 0 0 0 508 178"/><text class="tx it" x="530" y="196">α</text></g>
   <g data-k="comp"><line class="st4 dash" x1="470" y1="210" x2="470" y2="133" style="stroke-width:2"/><line class="st4 dash" x1="470" y1="133" x2="562" y2="133" style="stroke-width:2"/>
@@ -1671,19 +1673,19 @@ F.manaStanga12 = () => `<svg viewBox="0 0 1344 756" class="ilus" role="img" aria
   <g data-k="F"><path d="M660 300 L660 76" stroke="rgba(5,14,40,.6)" stroke-width="15" stroke-linecap="round"/><path d="M660 300 L660 76" stroke="#ff9a4d" stroke-width="9" stroke-linecap="round"/><path d="M660 40 L640 84 L680 84 Z" fill="#ff9a4d" stroke="rgba(5,14,40,.6)" stroke-width="3"/><text x="716" y="88" text-anchor="middle" fill="#fff" stroke="rgba(5,14,40,.8)" stroke-width="8" paint-order="stroke" style="font:italic 700 46px 'Times New Roman',serif">F<tspan dy="12" font-size="70%">m</tspan></text></g></svg>`;
 
 /* 1.3 Sensul forței Lorentz pentru o sarcină pozitivă și pentru una negativă */
-F.lorentzSens = () => `<svg viewBox="0 0 720 270" class="ilus" role="img" aria-label="Forța Lorentz este perpendiculară pe viteză și pe inducția magnetică; pentru sarcina negativă ea are sens opus celei pentru sarcina pozitivă">${def("ls")}
+F.lorentzSens = () => `<svg viewBox="0 0 720 270" class="ilus nb" role="img" aria-label="Forța Lorentz este perpendiculară pe viteză și pe inducția magnetică; pentru sarcina negativă ea are sens opus celei pentru sarcina pozitivă">${def("ls")}${foto("r1-lorentz", 270)}
   <line class="st2 dash ghost" x1="360" y1="20" x2="360" y2="250"/>
-  <g data-k="B"><rect x="30" y="40" width="300" height="200" rx="10" class="fl-c" opacity=".4"/><rect x="390" y="40" width="300" height="200" rx="10" class="fl-c" opacity=".4"/>${xuri(54, 66, 8, 5, 40, ".45")}${xuri(414, 66, 8, 5, 40, ".45")}<text class="tx it c4" x="300" y="66">B</text><text class="tx it c4" x="660" y="66">B</text></g>
-  <g data-k="poz">${fv("ls", "b", 150, 160, 260, 160)}<text class="tx it c4" x="250" y="190">υ</text>${fv("ls", "r", 150, 160, 150, 70)}<text class="tx it c5" x="164" y="88">${si("F", "L")}</text>${sq(150, 160, 1, 16)}<text class="tx sm" x="180" y="258" text-anchor="middle">sarcina pozitivă</text></g>
-  <g data-k="neg">${fv("ls", "b", 510, 120, 620, 120)}<text class="tx it c4" x="610" y="108">υ</text>${fv("ls", "r", 510, 120, 510, 210)}<text class="tx it c5" x="524" y="204">${si("F", "L")}</text>${sq(510, 120, -1, 16)}<text class="tx sm" x="540" y="258" text-anchor="middle">sarcina negativă</text></g></svg>`;
+  <g data-k="B">${cad(24, 34, 312, 212)}${cad(384, 34, 312, 212)}${xuri(54, 66, 8, 5, 40, ".45")}${xuri(414, 66, 8, 5, 40, ".45")}<text class="tx it c4" x="300" y="66">B</text><text class="tx it c4" x="660" y="66">B</text></g>
+  <g data-k="poz">${fv("ls", "b", 150, 160, 260, 160)}<text class="tx it c4" x="250" y="190">υ</text>${fv("ls", "r", 150, 160, 150, 70)}<text class="tx it c5" x="164" y="88">${si("F", "L")}</text>${sq(150, 160, 1, 16)}<text class="tx sm" x="180" y="262" text-anchor="middle">sarcina pozitivă</text></g>
+  <g data-k="neg">${fv("ls", "b", 510, 120, 620, 120)}<text class="tx it c4" x="610" y="108">υ</text>${fv("ls", "r", 510, 120, 510, 210)}<text class="tx it c5" x="524" y="204">${si("F", "L")}</text>${sq(510, 120, -1, 16)}<text class="tx sm" x="540" y="262" text-anchor="middle">sarcina negativă</text></g></svg>`;
 
 /* 1.4 Mișcarea pe cerc a particulei încărcate */
-F.cercB12 = () => `<svg viewBox="0 0 720 290" class="ilus" role="img" aria-label="Un proton intră perpendicular pe liniile câmpului magnetic omogen și descrie un arc de cerc; forța Lorentz este îndreptată mereu spre centrul cercului">${def("cb")}
-  <g data-k="camp"><rect x="300" y="10" width="400" height="270" rx="10" class="fl-c" opacity=".5"/>${xuri(330, 40, 7, 5, 56, ".55")}<text class="tx it c4" x="676" y="36">B</text></g>
-  <g data-k="traj"><path class="st5 dash" d="M20 230 H300 A90 90 0 0 0 300 50 H40" style="stroke-width:2.5;fill:none"/>${fv("cb", "r", 120, 50, 80, 50)}<circle cx="300" cy="140" r="4" class="fl-k"/><line class="st2 dash" x1="300" y1="140" x2="390" y2="140"/><text class="tx it" x="320" y="132">r</text></g>
+F.cercB12 = () => `<svg viewBox="0 0 720 290" class="ilus nb" role="img" aria-label="Un proton intră perpendicular pe liniile câmpului magnetic omogen și descrie un arc de cerc; forța Lorentz este îndreptată mereu spre centrul cercului">${def("cb")}${foto("r1-cerc", 290)}
+  <g data-k="camp">${cad(294, 5, 412, 280)}${xuri(330, 40, 7, 5, 56, ".55")}<text class="tx it c4" x="676" y="36">B</text></g>
+  <g data-k="traj"><path class="st5 dash" d="M24 230 H300 A90 90 0 0 0 300 50 H40" style="stroke-width:2.5;fill:none"/>${fv("cb", "r", 120, 50, 80, 50)}<circle cx="300" cy="140" r="4" class="fl-k"/><line class="st2 dash" x1="300" y1="140" x2="390" y2="140"/><text class="tx it" x="320" y="132">r</text></g>
   <g data-k="v">${fv("cb", "b", 300, 230, 370, 230)}${fv("cb", "b", 390, 140, 390, 70)}<text class="tx it c4" x="376" y="256">υ</text><text class="tx it c4" x="402" y="84">υ</text></g>
   <g data-k="F">${fv("cb", "r", 300, 230, 300, 172)}${fv("cb", "r", 390, 140, 334, 140)}<text class="tx it c5" x="270" y="196">${si("F", "L")}</text><text class="tx it c5" x="348" y="164">${si("F", "L")}</text></g>
-  <circle cx="300" cy="230" r="9" fill="#d9473a"/><circle cx="390" cy="140" r="9" fill="#d9473a"/><text class="tx sm" x="20" y="214">proton</text><text class="tx sm" x="20" y="36">iese din câmp</text></svg>`;
+  <circle cx="300" cy="230" r="9" fill="#d9473a"/><circle cx="390" cy="140" r="9" fill="#d9473a"/><text class="tx sm" x="34" y="214">proton</text><text class="tx sm" x="20" y="36">iese din câmp</text></svg>`;
 
 /* 1.4 Ciclotronul */
 F.ciclotron = () => {
@@ -1695,35 +1697,35 @@ F.ciclotron = () => {
     else { d += ` A${r2} ${r2} 0 0 0 360 ${(y + 2 * r2).toFixed(1)}`; y += 2 * r2; }
     dreapta = !dreapta;
   });
-  return `<svg viewBox="0 0 720 320" class="ilus" role="img" aria-label="Ciclotronul: particula descrie semicercuri tot mai mari în cei doi duanți și este accelerată de fiecare dată în spațiul dintre ei">${def("ci")}
-  <g data-k="duanti"><path d="M350 40 A120 120 0 0 0 350 280 Z" class="fl-c" style="stroke:var(--s2);stroke-width:2"/><path d="M370 40 A120 120 0 0 1 370 280 Z" class="fl-c" style="stroke:var(--s2);stroke-width:2"/>
+  return `<svg viewBox="0 0 720 320" class="ilus nb" role="img" aria-label="Ciclotronul: particula descrie semicercuri tot mai mari în cei doi duanți și este accelerată de fiecare dată în spațiul dintre ei">${def("ci")}${foto("r1-ciclo", 320)}
+  <g data-k="duanti">${cad(228, 36, 122, 248)}${cad(370, 36, 122, 248)}
     <text class="tx" x="270" y="70" text-anchor="middle">D₁</text><text class="tx" x="450" y="70" text-anchor="middle">D₂</text></g>
   <g data-k="B">${xuri(290, 120, 2, 3, 44, ".45")}${xuri(430, 120, 2, 3, 44, ".45")}<text class="tx it c4" x="500" y="238">B</text></g>
   <g data-k="traj"><path class="st5" style="fill:none;stroke-width:2.2" d="${d}"/>${fv("ci", "r", 360, y.toFixed(1), 600, y.toFixed(1))}<text class="tx sm" x="612" y="${(y + 5).toFixed(1)}">spre țintă</text></g>
-  <g data-k="sursa"><circle cx="360" cy="${160 + R[0] - 2}" r="6" class="fl-k"/><text class="tx" x="376" y="${160 + R[0] + 22}">S</text></g>
-  <g data-k="gen"><circle cx="360" cy="304" r="12" class="fl-w"/><text class="tx sm" x="360" y="309" text-anchor="middle">~</text><line class="st2" x1="348" y1="304" x2="250" y2="304"/><line class="st2" x1="250" y1="304" x2="250" y2="262"/><line class="st2" x1="372" y1="304" x2="470" y2="304"/><line class="st2" x1="470" y1="304" x2="470" y2="262"/><text class="tx" x="392" y="300">G</text></g></svg>`;
+  <g data-k="sursa">${cad(350, 162, 20, 20)}<text class="tx" x="376" y="${160 + R[0] + 22}">S</text></g>
+  <g data-k="gen">${cad(328, 286, 64, 34)}<text class="tx sm" x="360" y="309" text-anchor="middle" style="fill:#fff;font-size:18px">~</text><text class="tx" x="398" y="298">G</text></g></svg>`;
 };
 
 /* 1.4 Spectrograful de masă: filtrul de viteze și semicercurile */
-F.spectrograf = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Spectrograful de masă: prin filtrul de viteze trec doar ionii cu viteza E0/B0; în câmpul magnetic ionii mai grei descriu semicercuri de rază mai mare">${def("sg")}
-  <g data-k="filtru"><rect x="90" y="166" width="280" height="10" rx="3" fill="#d9473a"/><rect x="90" y="238" width="280" height="10" rx="3" fill="#2f6fd6"/>
+F.spectrograf = () => `<svg viewBox="0 0 720 300" class="ilus nb" role="img" aria-label="Spectrograful de masă: prin filtrul de viteze trec doar ionii cu viteza E0/B0; în câmpul magnetic ionii mai grei descriu semicercuri de rază mai mare">${def("sg")}${foto("r1-spectro", 300)}
+  <g data-k="filtru">${cad(84, 160, 292, 94)}
     ${xuri(116, 212, 7, 1, 40, ".55")}${lc("sg", 108, 180, 108, 230)}<text class="tx it c4" x="100" y="192" text-anchor="end">${si("E", "0", "c4")}</text><text class="tx it c4" x="318" y="234">${si("B", "0", "c4")}</text>
     ${fv("sg", "r", 230, 207, 230, 180)}${fv("sg", "r", 250, 207, 250, 234)}<text class="tx sm" x="210" y="190" text-anchor="end">qυB₀</text><text class="tx sm" x="262" y="232">qE₀</text></g>
-  <g data-k="fante"><line class="st1" x1="40" y1="190" x2="40" y2="200"/><line class="st1" x1="40" y1="214" x2="40" y2="230"/><line class="st1" x1="400" y1="190" x2="400" y2="200"/><line class="st1" x1="400" y1="214" x2="400" y2="232"/>
-    <text class="tx sm" x="40" y="252" text-anchor="middle">O₁</text><text class="tx sm" x="400" y="252" text-anchor="middle">O₃</text><line class="st5" x1="20" y1="207" x2="400" y2="207" style="stroke-width:2.5"/></g>
-  <g data-k="camp"><rect x="404" y="20" width="300" height="190" rx="10" class="fl-c" opacity=".45"/>${xuri(440, 46, 6, 4, 44, ".45")}<text class="tx it c4" x="680" y="44">B</text></g>
+  <g data-k="fante">
+    <text class="tx sm" x="40" y="264" text-anchor="middle">O₁</text><text class="tx sm" x="400" y="264" text-anchor="middle">O₃</text><line class="st5" x1="20" y1="207" x2="400" y2="207" style="stroke-width:2.5"/></g>
+  <g data-k="camp">${cad(399, 15, 310, 200)}${xuri(440, 46, 6, 4, 44, ".45")}<text class="tx it c4" x="680" y="44">B</text></g>
   <g data-k="raze"><path class="st5" style="fill:none;stroke-width:2.5" d="M400 207 A55 55 0 0 0 400 97"/><path class="st5 dash" style="fill:none;stroke-width:2.5" d="M400 207 A75 75 0 0 0 400 57"/>
     <text class="tx sm" x="470" y="160">${"m₁"}</text><text class="tx sm" x="490" y="104">m₂ &gt; m₁</text></g>
-  <g data-k="film"><rect x="388" y="30" width="10" height="160" rx="2" class="fl-k" opacity=".7"/><text class="tx sm" x="380" y="40" text-anchor="end">film fotografic</text></g></svg>`;
+  <g data-k="film">${cad(382, 24, 22, 164)}<text class="tx sm" x="380" y="40" text-anchor="end">film fotografic</text></g></svg>`;
 
 /* 1.5* Substanțele în câmp magnetic */
 F.substante = () => {
   const panou = (x, k, n, et, sub) => {
     let l = ""; for (let i = 0; i < n; i++) { const y = 92 + (i + 0.5) * 96 / n; l += `<line class="st4" style="stroke-width:${n > 8 ? 1.6 : 2}" x1="${x + 12}" y1="${y.toFixed(1)}" x2="${x + 140}" y2="${y.toFixed(1)}"/>`; }
-    return `<g data-k="${k}"><rect x="${x}" y="80" width="152" height="120" rx="8" class="fl-c" opacity=".5"/><rect x="${x + 30}" y="104" width="92" height="72" rx="6" style="fill:${k === "vid" ? "none" : k === "fero" ? "rgba(120,120,140,.35)" : "rgba(150,170,200,.25)"};stroke:var(--s2);stroke-width:1.5"/>${l}${lc("sm", x + 120, 92, x + 140, 92)}
+    return `<g data-k="${k}">${cad(x - 3, 77, 158, 126)}${l}${lc("sm", x + 120, 92, x + 140, 92)}
       <text class="tx" x="${x + 76}" y="40" text-anchor="middle">${et}</text><text class="tx sm" x="${x + 76}" y="62" text-anchor="middle">${sub}</text></g>`;
   };
-  return `<svg viewBox="0 0 720 240" class="ilus" role="img" aria-label="Același câmp magnetic în vid, în paramagnetic, în diamagnetic și în feromagnetic: densitatea liniilor arată valoarea inducției">${def("sm")}
+  return `<svg viewBox="0 0 720 240" class="ilus nb" role="img" aria-label="Același câmp magnetic în vid, în paramagnetic, în diamagnetic și în feromagnetic: densitatea liniilor arată valoarea inducției">${def("sm")}${foto("r1-subst", 240)}
   ${panou(14, "vid", 6, "vid", "B = B₀")}${panou(190, "para", 6, "paramagnetic", "μr puțin mai mare ca 1")}${panou(366, "dia", 6, "diamagnetic", "μr puțin mai mic ca 1")}${panou(542, "fero", 14, "feromagnetic", "μr ≫ 1")}
   <text class="tx sm" x="360" y="228" text-anchor="middle">diferența la paramagnetici și diamagnetici este de ordinul milionimilor; în desen ea nu se vede</text></svg>`;
 };
@@ -1762,9 +1764,9 @@ F.magnetBobina = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-
     ${sgA(546.7, 88.7, 551.5, 55.5, "#0e7490", 4.5)}<text class="tx" x="492" y="25">c)</text><text class="tx sm" x="599" y="284" text-anchor="middle">mișcare laterală: acul nu deviază</text></g></svg>`;
 
 /* 1.6 Fluxul magnetic prin suprafața plană */
-F.flux = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Fluxul magnetic prin suprafața S este egal cu fluxul prin proiecția ei Sn pe planul perpendicular liniilor de inducție">${def("fx")}
-  <g data-k="B">${[50, 90, 130, 170, 210, 250].map((y) => `<line class="st4" style="stroke-width:2" x1="30" y1="${y}" x2="690" y2="${y}"/>` + lc("fx", 110, y, 140, y)).join("")}<text class="tx it c4" x="660" y="36">B</text></g>
-  <g data-k="S"><line x1="294" y1="62" x2="426" y2="238" style="stroke:var(--s1);stroke-width:9;stroke-linecap:round;opacity:.85"/><text class="tx it" x="440" y="240">S</text></g>
+F.flux = () => `<svg viewBox="0 0 720 300" class="ilus nb" role="img" aria-label="Fluxul magnetic prin suprafața S este egal cu fluxul prin proiecția ei Sn pe planul perpendicular liniilor de inducție">${def("fx")}${foto("r1-flux", 300)}
+  <g data-k="B"><text class="tx" x="8" y="156" text-anchor="middle" style="fill:#fff;font-weight:900">N</text><text class="tx" x="711" y="156" text-anchor="middle" style="fill:#fff;font-weight:900">S</text>${[50, 90, 130, 170, 210, 250].map((y) => `<line class="st4" style="stroke-width:2" x1="30" y1="${y}" x2="690" y2="${y}"/>` + lc("fx", 110, y, 140, y)).join("")}<text class="tx it c4" x="660" y="36">B</text></g>
+  <g data-k="S"><line class="cad" x1="294" y1="62" x2="426" y2="238" style="stroke-width:14;stroke-linecap:round;stroke-opacity:.5"/><text class="tx it" x="440" y="240">S</text></g>
   <g data-k="Sn"><line class="st5 dash" x1="360" y1="40" x2="360" y2="260" style="stroke-width:3"/><line class="st2 dash" x1="294" y1="62" x2="360" y2="62"/><line class="st2 dash" x1="426" y1="238" x2="360" y2="238"/><text class="tx it c5" x="336" y="34">${si("S", "n", "c5")}</text></g>
   <g data-k="n">${fv("fx", "k", 360, 150, 480, 60)}<text class="tx it" x="488" y="58">n</text><path class="arc" d="M430 150 A70 70 0 0 0 416 108"/><text class="tx it" x="440" y="130">α</text><line class="st2 dash" x1="360" y1="150" x2="450" y2="150"/></g></svg>`;
 
@@ -1782,35 +1784,32 @@ F.lenz = () => `<svg viewBox="0 0 720 336" class="ilus" role="img" aria-label="R
     ${sgA(402, 296, 402, 326, "#c2410c", 4.5)}<text class="tx it c5" x="416" y="318">${si("I", "i", "c5")}</text></g></svg>`;
 
 /* 1.6 Conductorul care se mișcă în câmp magnetic: separarea sarcinilor și regula mâinii drepte */
-F.baraMobila = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="Bara se deplasează pe șine într-un câmp magnetic; forța Lorentz separă sarcinile, iar în circuit apare curentul indus">${def("bm")}
-  <g data-k="B"><rect x="140" y="30" width="560" height="240" rx="10" class="fl-c" opacity=".4"/>${xuri(170, 56, 13, 5, 42, ".45")}<text class="tx it c4" x="676" y="52">B</text></g>
-  <g data-k="sine"><line class="st1" x1="60" y1="60" x2="690" y2="60"/><line class="st1" x1="60" y1="240" x2="690" y2="240"/><line class="st1" x1="60" y1="60" x2="60" y2="120"/><line class="st1" x1="60" y1="180" x2="60" y2="240"/>
-    <rect x="44" y="120" width="32" height="60" rx="4" class="fl-w"/><text class="tx it" x="90" y="156">R</text></g>
-  <g data-k="bara"><line x1="420" y1="48" x2="420" y2="252" stroke="#e8a25a" stroke-width="9" stroke-linecap="round"/>
+F.baraMobila = () => `<svg viewBox="0 0 720 300" class="ilus nb" role="img" aria-label="Bara se deplasează pe șine într-un câmp magnetic; forța Lorentz separă sarcinile, iar în circuit apare curentul indus">${def("bm")}${foto("r1-sine", 300)}
+  <g data-k="B">${cad(134, 24, 572, 252)}${xuri(170, 56, 13, 5, 42, ".45")}<text class="tx it c4" x="676" y="52">B</text></g>
+  <g data-k="sine">${cad(52, 50, 644, 20)}${cad(52, 230, 644, 20)}<text class="tx it" x="90" y="156">R</text></g>
+  <g data-k="bara">${cad(408, 38, 24, 224)}
     <text class="tx" x="436" y="88" style="fill:#d9473a;font-weight:900;font-size:22px">+</text><text class="tx" x="436" y="232" style="fill:#2f6fd6;font-weight:900;font-size:22px">−</text><text class="tx it" x="444" y="176">l</text></g>
   <g data-k="v">${fv("bm", "b", 420, 150, 520, 150)}<text class="tx it c4" x="528" y="158">υ</text></g>
   <g data-k="I">${fv("bm", "r", 400, 214, 400, 110)}<text class="tx it c5" x="372" y="110">${si("I", "i", "c5")}</text>${fv("bm", "r", 300, 60, 220, 60)}${fv("bm", "r", 220, 240, 300, 240)}</g>
   <g data-k="FL">${fv("bm", "k", 640, 220, 640, 150)}<text class="tx sm" x="626" y="198" text-anchor="end">forța Lorentz</text><text class="tx sm" x="626" y="216" text-anchor="end">asupra sarcinilor +</text></g></svg>`;
 
 /* 1.7 Autoinducția la închiderea circuitului: schema și graficul curenților */
-F.autoind = () => `<svg viewBox="0 0 720 300" class="ilus" role="img" aria-label="La închiderea circuitului becul legat în serie cu bobina se aprinde mai târziu decât becul legat cu reostatul">${def("au")}
-  <g data-k="sursa"><path class="st1" style="fill:none;stroke-width:2.5" d="M110 60 H40 V134 M40 146 V176 M40 200 V280 H350 V240"/><line class="st1" style="stroke-width:2.5" x1="22" y1="134" x2="58" y2="134"/><line class="st1" style="stroke-width:6" x1="30" y1="146" x2="50" y2="146"/>
-    <line class="st1" style="stroke-width:2.5" x1="40" y1="176" x2="56" y2="196"/><circle cx="40" cy="176" r="3" class="fl-k"/><circle cx="40" cy="200" r="3" class="fl-k"/><text class="tx" x="62" y="196">K</text></g>
-  <g data-k="L"><path class="st1" style="fill:none;stroke-width:2.5" d="M110 60 H150"/><path style="fill:none;stroke:#e8a25a;stroke-width:3" d="M150 60 ${[0, 1, 2, 3, 4].map((i) => `a10 10 0 0 1 20 0`).join(" ")}"/><path class="st1" style="fill:none;stroke-width:2.5" d="M250 60 H290"/><text class="tx it" x="196" y="40">L</text>
-    <circle cx="305" cy="60" r="15" class="fl-w"/><path class="st1" style="stroke-width:2" d="M295 50 L315 70 M315 50 L295 70"/><text class="tx sm" x="305" y="98" text-anchor="middle">B₁</text><path class="st1" style="fill:none;stroke-width:2.5" d="M320 60 H350 V240"/></g>
-  <g data-k="R"><path class="st1" style="fill:none;stroke-width:2.5" d="M110 240 H150"/><rect x="150" y="230" width="100" height="20" rx="3" class="fl-w"/><line class="st1" style="stroke-width:2" x1="176" y1="262" x2="226" y2="218" marker-end="url(#auk)"/><text class="tx it" x="256" y="224">R</text><path class="st1" style="fill:none;stroke-width:2.5" d="M250 240 H290"/>
-    <circle cx="305" cy="240" r="15" class="fl-w"/><path class="st1" style="stroke-width:2" d="M295 230 L315 250 M315 230 L295 250"/><text class="tx sm" x="305" y="214" text-anchor="middle">B₂</text><path class="st1" style="fill:none;stroke-width:2.5" d="M320 240 H350"/><path class="st1" style="fill:none;stroke-width:2.5" d="M110 60 V240"/></g>
+F.autoind = () => `<svg viewBox="0 0 720 300" class="ilus nb" role="img" aria-label="La închiderea circuitului becul legat în serie cu bobina se aprinde mai târziu decât becul legat cu reostatul">${def("au")}${foto("r1-autoind", 300)}
+  <g data-k="sursa">${cad(18, 96, 44, 118)}<text class="tx" x="62" y="196">K</text></g>
+  <g data-k="L">${cad(142, 36, 186, 48)}<text class="tx it" x="196" y="40">L</text>
+    <text class="tx sm" x="305" y="98" text-anchor="middle">B₁</text></g>
+  <g data-k="R">${cad(142, 212, 186, 48)}<text class="tx it" x="264" y="228">R</text>
+    <text class="tx sm" x="305" y="214" text-anchor="middle">B₂</text></g>
   <g data-k="grafic"><line class="st1" x1="420" y1="250" x2="700" y2="250" marker-end="url(#auk)"/><line class="st1" x1="420" y1="250" x2="420" y2="40" marker-end="url(#auk)"/><text class="tx it" x="690" y="274">t</text><text class="tx it" x="396" y="52">I</text>
     <path class="st4" style="fill:none;stroke-width:3" d="M420 250 V90 H690"/><path class="st5" style="fill:none;stroke-width:3" d="M420 250 C460 140, 520 96, 690 92"/>
     <text class="tx sm" x="560" y="80">ramura cu reostatul (B₂)</text><text class="tx sm" x="520" y="170">ramura cu bobina (B₁)</text><line class="st2 dash" x1="420" y1="90" x2="690" y2="90"/><text class="tx sm" x="404" y="96" text-anchor="end">I</text></g></svg>`;
 
 /* 1.8 La deschiderea întrerupătorului bobina întreține curentul prin bec */
-F.deschidere = () => `<svg viewBox="0 0 720 280" class="ilus" role="img" aria-label="După deschiderea întrerupătorului, curentul continuă un timp scurt în circuitul format din bobină și bec, pe seama energiei câmpului magnetic">${def("ds")}
-  <g data-k="K"><path class="st1" style="fill:none;stroke-width:2.5" d="M120 50 H300 M420 50 H600 V230 H120 V50"/><line class="st1" style="stroke-width:6" x1="340" y1="38" x2="340" y2="62"/><line class="st1" style="stroke-width:2.5" x1="352" y1="30" x2="352" y2="70"/>
-    <line class="st1" style="stroke-width:2.5" x1="300" y1="50" x2="326" y2="26"/><circle cx="300" cy="50" r="4" class="fl-k"/><text class="tx" x="312" y="22">K</text><path class="st1" style="fill:none;stroke-width:2.5" d="M352 50 H420"/><text class="tx sm" x="440" y="30">sursa, scoasă din circuit de K</text></g>
-  <g data-k="bobina"><path style="fill:none;stroke:#e8a25a;stroke-width:3" d="M240 120 ${[0, 1, 2, 3, 4].map(() => `a10 10 0 0 1 20 0`).join(" ")}"/><path class="st1" style="fill:none;stroke-width:2.5" d="M240 120 H180 V50 M340 120 H400 V50"/><text class="tx it" x="290" y="104">L</text></g>
-  <g data-k="bec"><circle cx="290" cy="230" r="18" class="fl-y" opacity=".85"/><path class="st1" style="stroke-width:2" d="M278 218 L302 242 M302 218 L278 242"/><text class="tx sm" x="290" y="270" text-anchor="middle">becul</text></g>
-  <g data-k="bucla">${fv("ds", "r", 250, 98, 330, 98)}${fv("ds", "r", 380, 252, 200, 252)}<text class="tx sm" x="450" y="140">după deschidere curentul</text><text class="tx sm" x="450" y="158">trece prin bobină și bec,</text><text class="tx sm" x="450" y="176">în același sens prin bobină</text></g></svg>`;
+F.deschidere = () => `<svg viewBox="0 0 720 280" class="ilus nb" role="img" aria-label="După deschiderea întrerupătorului, curentul continuă un timp scurt în circuitul format din bobină și bec, pe seama energiei câmpului magnetic">${def("ds")}${foto("r1-deschid", 280)}
+  <g data-k="K">${cad(292, 12, 40, 46)}<text class="tx" x="296" y="28">K</text><text class="tx sm" x="440" y="30">sursa, scoasă din circuit de K</text></g>
+  <g data-k="bobina">${cad(230, 100, 120, 40)}<text class="tx it" x="290" y="162" text-anchor="middle">L</text></g>
+  <g data-k="bec">${cad(266, 206, 48, 48)}<text class="tx sm" x="336" y="224" text-anchor="middle">becul</text></g>
+  <g data-k="bucla">${fv("ds", "r", 250, 98, 330, 98)}${fv("ds", "r", 380, 252, 200, 252)}<text class="tx sm" x="436" y="140">după deschidere curentul</text><text class="tx sm" x="436" y="158">trece prin bobină și bec,</text><text class="tx sm" x="436" y="176">în același sens prin bobină</text></g></svg>`;
 
 
 /* ---------- Caseta „Unități de măsură în SI” ----------

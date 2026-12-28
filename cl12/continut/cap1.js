@@ -23,9 +23,9 @@ T["1-1"] = {
     { t: "fig", id: "magnetBara", cap: "Liniile câmpului magnetic al unei bare magnetice.",
       pts: [
         { x: 50, y: 50, t: "Bara magnetică", d: "Polul nord (roșu) și polul sud (albastru) se află la capetele barei.", k: ["mag"] },
-        { x: 50, y: 13, t: "Liniile din exterior", d: "Ies din polul nord, ocolesc magnetul și intră în polul sud.", k: ["linii"] },
+        { x: 29, y: 28, t: "Liniile din exterior", d: "Ies din polul nord, ocolesc magnetul și intră în polul sud.", k: ["linii"] },
         { x: 78.8, y: 43.1, t: "Liniile din interior", d: "În interiorul magnetului liniile merg de la polul sud la polul nord, deci fiecare linie este închisă.", k: ["int"] },
-        { x: 85, y: 50, t: "Acele magnetice", d: "Fiecare ac se așază tangent la linia de câmp, iar vârful roșu (polul nord) arată sensul liniei.", k: ["bus"] }
+        { x: 90.5, y: 50, t: "Acele magnetice", d: "Fiecare ac se așază tangent la linia de câmp, iar vârful roșu (polul nord) arată sensul liniei.", k: ["bus"] }
       ] },
     { t: "sim", nume: "campMagnet" },
     { t: "stop", q: "Un ac magnetic se află deasupra mijlocului unei bare magnetice așezate orizontal. Spre care capăt al barei arată polul nord al acului?",
@@ -35,8 +35,8 @@ T["1-1"] = {
     { t: "p", h: `Dacă trecem un conductor vertical prin orificiul unui carton orizontal și așezăm pe carton ace magnetice mici, la trecerea curentului acele se așază pe cercuri. Liniile câmpului unui conductor rectiliniu sunt <b>cercuri</b> situate în plane perpendiculare pe conductor, cu centrul pe conductor.` },
     { t: "fig", id: "firB12", cap: "Câmpul magnetic al conductorului rectiliniu și regula burghiului.",
       pts: [
-        { x: 28, y: 12, t: "Conductorul", d: "Este parcurs de curent în sus; săgeata neagră arată sensul curentului.", k: ["fir"] },
-        { x: 10, y: 50, t: "Liniile câmpului", d: "Sunt cercuri cu centrul pe conductor; mai departe de conductor câmpul este mai slab.", k: ["linii", "carton"] },
+        { x: 22, y: 14, t: "Conductorul", d: "Este parcurs de curent în sus; săgeata portocalie arată sensul curentului.", k: ["fir"] },
+        { x: 18, y: 67, t: "Liniile câmpului", d: "Sunt cercuri cu centrul pe conductor; mai departe de conductor câmpul este mai slab.", k: ["linii", "carton"] },
         { x: 42, y: 58, t: "Acele magnetice", d: "Se așază tangent la cercuri; inversând curentul, acele se întorc.", k: ["bus"] },
         { x: 80, y: 74, t: "Regula burghiului", d: "Burghiul înaintează în sensul curentului, iar mânerul lui se rotește în sensul liniilor câmpului.", k: ["regula"] }
       ] },
@@ -49,7 +49,7 @@ T["1-1"] = {
         { x: 50, y: 50, t: "Spirele", d: "Pe partea din față a spirelor curentul coboară (săgețile roșii).", k: ["spire"] },
         { x: 70, y: 46, t: "Interiorul", d: "Liniile sunt paralele și la distanțe egale: câmpul este omogen. Regula burghiului arată că aici liniile sunt orientate spre dreapta.", k: ["int"] },
         { x: 50, y: 8, t: "Exteriorul", d: "Liniile ies din capătul drept și intră în capătul stâng, ca la bara magnetică.", k: ["ext"] },
-        { x: 78.2, y: 52, t: "Polii", d: "Capătul din care ies liniile este polul nord, celălalt este polul sud.", k: ["poli"] }
+        { x: 82, y: 50, t: "Polii", d: "Capătul din care ies liniile este polul nord, celălalt este polul sud.", k: ["poli"] }
       ] },
     { t: "stop", q: "Cum se schimbă polii unui solenoid dacă schimbăm sensul curentului din spire?",
       opt: ["Rămân aceiași", "Polii își schimbă locul", "Dispar", "Apar patru poli"], c: 1,
@@ -117,7 +117,7 @@ T["1-2"] = {
         { x: 11.8, y: 87.2, t: "Conductorul și curentul", d: "Conductorul este perpendicular pe liniile de inducție, deci forța este maximă: Fmax = IlB.", k: ["I"] },
         { x: 22.8, y: 43.9, t: "Forța electromagnetică", d: "Este perpendiculară și pe conductor, și pe vectorul B.", k: ["F"] },
         { x: 63.6, y: 52, t: "Componentele lui B", d: "Componenta paralelă cu conductorul nu acționează; forța este dată doar de componenta perpendiculară B⊥ = B sin α.", k: ["Bc", "comp"] },
-        { x: 87.9, y: 41.4, t: "Forța în cazul (b)", d: "Este perpendiculară pe planul desenului (iese din desen).", k: ["Fo"] }
+        { x: 87.5, y: 58, t: "Forța în cazul (b)", d: "Este perpendiculară pe planul desenului (iese din desen).", k: ["Fo"] }
       ] },
     { t: "def", titlu: "Forța electromagnetică", h: `<p>Asupra porțiunii de conductor de lungime ${q("lcd")}, parcurse de curentul ${q("I")} și aflate în câmpul omogen de inducție ${q("B")}, acționează forța electromagnetică:</p><p style="text-align:center">${q("Fem")} = ${q("I")}${q("lcd")}${q("B")} sin ${q("alfa")},</p><p>unde ${q("alfa")} este unghiul dintre sensul curentului și vectorul ${q("B")}. Forța este perpendiculară atât pe conductor, cât și pe vectorul ${q("B")}.</p>` },
     { t: "fbox", titlu: "forței electromagnetice", f: `${q("Fem")} = ${q("I")} · ${q("lcd")} · ${q("B")} · sin ${q("alfa")}`, q: ["Fem", "I", "lcd", "B", "alfa"], forme: { B: `${q("B")} = ${fr(q("Fem"), `${q("I")} · ${q("lcd")} · sin ${q("alfa")}`)}`, I: `${q("I")} = ${fr(q("Fem"), `${q("lcd")} · ${q("B")} · sin ${q("alfa")}`)}` }, nota: "Pentru α = 90° forța este maximă, pentru α = 0° sau 180° forța este nulă." },
@@ -248,9 +248,9 @@ T["1-4"] = {
     { t: "fig", id: "cercB12", cap: "Mișcarea protonului într-un câmp magnetic omogen.",
       pts: [
         { x: 72.6, y: 12, t: "Câmpul", d: "Liniile de inducție intră în desen; câmpul ocupă doar regiunea colorată.", k: ["camp"] },
-        { x: 49.5, y: 84.7, t: "Viteza", d: "Este tangentă la traiectorie și rămâne aceeași ca valoare.", k: ["v"] },
-        { x: 44.3, y: 60.3, t: "Forța Lorentz", d: "Este perpendiculară pe viteză și orientată spre centrul cercului.", k: ["F"] },
-        { x: 48.3, y: 41.8, t: "Traiectoria", d: "Un semicerc cu raza r = mυ/(qB); apoi protonul iese din câmp și se mișcă rectiliniu.", k: ["traj"] }
+        { x: 57, y: 84, t: "Viteza", d: "Este tangentă la traiectorie și rămâne aceeași ca valoare.", k: ["v"] },
+        { x: 33.5, y: 67, t: "Forța Lorentz", d: "Este perpendiculară pe viteză și orientată spre centrul cercului.", k: ["F"] },
+        { x: 49, y: 23, t: "Traiectoria", d: "Un semicerc cu raza r = mυ/(qB); apoi protonul iese din câmp și se mișcă rectiliniu.", k: ["traj"] }
       ] },
     { t: "sim", nume: "cercB" },
     { t: "stop", q: "Viteza unui proton care se rotește într-un câmp magnetic omogen s-a dublat. Ce se întâmplă cu raza și cu perioada?",
@@ -262,7 +262,7 @@ T["1-4"] = {
         { x: 50, y: 15, t: "Duanții", d: "Două cavități semicilindrice; în interiorul lor nu există câmp electric, doar câmp magnetic.", k: ["duanti"] },
         { x: 49.9, y: 53.7, t: "Sursa de particule", d: "Se află între duanți, aproape de centru.", k: ["sursa"] },
         { x: 62.8, y: 30.4, t: "Traiectoria", d: "La fiecare trecere dintre duanți particula este accelerată, iar raza semicercului crește: se obține o „spirală”.", k: ["traj"] },
-        { x: 46.5, y: 94, t: "Generatorul", d: "Schimbă sensul câmpului electric dintre duanți de fiecare dată când particula ajunge în spațiul dintre ei.", k: ["gen"] }
+        { x: 41, y: 95, t: "Generatorul", d: "Schimbă sensul câmpului electric dintre duanți de fiecare dată când particula ajunge în spațiul dintre ei.", k: ["gen"] }
       ] },
     { t: "p", h: `Particula este accelerată continuu doar dacă, de fiecare dată când iese dintr-un duant, câmpul electric dintre duanți o accelerează spre celălalt. Pentru aceasta <b>perioada de rotație a particulei trebuie să fie egală cu perioada tensiunii alternative</b> a generatorului. Faptul că perioada nu depinde de viteză face posibil acest lucru.` },
     { t: "p", h: `<b>Spectrograful de masă</b> determină masele particulelor încărcate după raza arcului descris în câmp magnetic: ${q("m")} = |${q("qp")}|${q("B")}${q("rT")}/υ. Viteza particulelor se fixează cu un <b>filtru de viteze</b>, în care asupra lor acționează câmpul electric ${q("E0f")} și câmpul magnetic ${q("B0f")}, perpendiculare între ele. Forța electrică |q|${q("E0f")} și forța Lorentz |q|υ${q("B0f")} au sensuri opuse; prin fanta de ieșire trec nedeviate doar particulele pentru care aceste forțe sunt egale: υ = ${q("E0f")}/${q("B0f")}. În câmpul magnetic următor particulele mai grele descriu semicercuri de rază mai mare. Așa au fost separați <b>izotopii</b>, atomii aceluiași element cu mase diferite.` },
@@ -417,7 +417,7 @@ T["1-6"] = {
       pts: [
         { x: 88.9, y: 12, t: "Liniile de inducție", d: "Câmpul este omogen, liniile sunt paralele.", k: ["B"] },
         { x: 58, y: 80, t: "Suprafața S", d: "Este văzută din lateral, ca un segment înclinat.", k: ["S"] },
-        { x: 43.9, y: 11, t: "Proiecția Sn", d: "Proiecția pe planul perpendicular liniilor: Sn = S cos α. Aceleași linii o străbat.", k: ["Sn"] },
+        { x: 54, y: 13, t: "Proiecția Sn", d: "Proiecția pe planul perpendicular liniilor: Sn = S cos α. Aceleași linii o străbat.", k: ["Sn"] },
         { x: 65.4, y: 23.8, t: "Normala și unghiul α", d: "α este unghiul dintre normala la suprafață și vectorul B.", k: ["n"] }
       ] },
     { t: "sim", nume: "flux" },
@@ -505,7 +505,7 @@ T["1-7"] = {
     { t: "fig", id: "autoind", cap: "Autoinducția la închiderea circuitului: schema și graficul curenților.",
       pts: [
         { x: 6, y: 56, t: "Sursa și întrerupătorul K", d: "La închiderea lui K curentul pornește în ambele ramuri.", k: ["sursa"] },
-        { x: 24.5, y: 14.6, t: "Ramura cu bobina", d: "T.e.m. de autoinducție se opune creșterii curentului: becul B₁ se aprinde mai târziu.", k: ["L"] },
+        { x: 31, y: 31, t: "Ramura cu bobina", d: "T.e.m. de autoinducție se opune creșterii curentului: becul B₁ se aprinde mai târziu.", k: ["L"] },
         { x: 27, y: 80, t: "Ramura cu reostatul", d: "Curentul atinge imediat valoarea constantă: becul B₂ se aprinde imediat.", k: ["R"] },
         { x: 77.4, y: 44.8, t: "Graficul", d: "Curentul prin bobină crește treptat până la aceeași valoare.", k: ["grafic"] }
       ] },
@@ -568,9 +568,9 @@ T["1-8"] = {
     { t: "p", h: `Să privim circuitul cu becul legat în paralel cu bobina. La deschiderea întrerupătorului becul mai luminează un timp scurt, deși sursa a fost scoasă din circuit. Bobina se comportă ca o nouă sursă de energie: aceasta este <b>energia câmpului magnetic</b>. La închiderea circuitului o parte din energia sursei se consumă pentru crearea câmpului magnetic al bobinei și rămâne înmagazinată în el; ea revine în circuit când câmpul dispare.` },
     { t: "fig", id: "deschidere", cap: "După deschiderea întrerupătorului, curentul trece prin bobină și bec pe seama energiei câmpului magnetic.",
       pts: [
-        { x: 47, y: 12, t: "Întrerupătorul K", d: "Când îl deschidem, sursa este scoasă din circuit.", k: ["K"] },
+        { x: 35, y: 11, t: "Întrerupătorul K", d: "Când îl deschidem, sursa este scoasă din circuit.", k: ["K"] },
         { x: 38.1, y: 42.8, t: "Bobina", d: "Câmpul ei magnetic dispare treptat, iar energia lui trece în circuit.", k: ["bobina"] },
-        { x: 40, y: 82, t: "Becul", d: "Mai luminează un timp scurt.", k: ["bec"] },
+        { x: 33.5, y: 74, t: "Becul", d: "Mai luminează un timp scurt.", k: ["bec"] },
         { x: 80, y: 71.4, t: "Curentul după deschidere", d: "Prin bobină continuă în același sens, prin bec are sens opus celui de dinainte.", k: ["bucla"] }
       ] },
     { t: "p", h: `<b>Calculul energiei.</b> După deschidere, lucrul necesar pentru transportul sarcinii prin circuitul bobină–bec se efectuează pe seama energiei câmpului: ${q("Wmag")} = ${q("emfa")}${q("q")}. Admitem că intensitatea curentului scade uniform de la ${q("I")} la zero în timpul ${q("Dt")}. Sarcina transportată este ${q("q")} = ${sb("I", "med")}${q("Dt")} = ${fr(`${q("I")} + 0`, "2")}${q("Dt")} = ${fr(`${q("I")}${q("Dt")}`, "2")}, iar t.e.m. de autoinducție este constantă: ${q("emfa")} = ${fr(`${q("Lind")}${q("I")}`, q("Dt"))}. Înmulțind, obținem:` },

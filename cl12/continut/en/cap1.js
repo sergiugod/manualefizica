@@ -23,9 +23,9 @@ T["1-1"] = {
     { t: "fig", id: "magnetBara", cap: "Field lines of a bar magnet.",
       pts: [
         { x: 50, y: 50, t: "The bar magnet", d: "The north pole (red) and the south pole (blue) are at the ends of the bar.", k: ["mag"] },
-        { x: 50, y: 13, t: "Lines outside", d: "They leave the north pole, go around the magnet and enter the south pole.", k: ["linii"] },
+        { x: 29, y: 28, t: "Lines outside", d: "They leave the north pole, go around the magnet and enter the south pole.", k: ["linii"] },
         { x: 78.8, y: 43.1, t: "Lines inside", d: "Inside the magnet the lines run from the south pole to the north pole, so every line is closed.", k: ["int"] },
-        { x: 85, y: 50, t: "Magnetic needles", d: "Each needle sets itself tangent to the field line, and the red tip (the north pole) shows the direction of the line.", k: ["bus"] }
+        { x: 90.5, y: 50, t: "Magnetic needles", d: "Each needle sets itself tangent to the field line, and the red tip (the north pole) shows the direction of the line.", k: ["bus"] }
       ] },
     { t: "sim", nume: "campMagnet" },
     { t: "stop", q: "A magnetic needle is above the middle of a bar magnet lying horizontally. Towards which end of the bar does the north pole of the needle point?",
@@ -35,8 +35,8 @@ T["1-1"] = {
     { t: "p", h: `If we pass a vertical conductor through a hole in a horizontal sheet of cardboard and place small magnetic needles on the cardboard, the needles line up along circles when the current flows. The field lines of a straight conductor are <b>circles</b> lying in planes perpendicular to the conductor, centred on the conductor.` },
     { t: "fig", id: "firB12", cap: "Magnetic field of a straight conductor and the corkscrew rule.",
       pts: [
-        { x: 28, y: 12, t: "The conductor", d: "The current in it flows upwards; the black arrow shows the direction of the current.", k: ["fir"] },
-        { x: 10, y: 50, t: "The field lines", d: "They are circles centred on the conductor; farther from the conductor the field is weaker.", k: ["linii", "carton"] },
+        { x: 22, y: 14, t: "The conductor", d: "The current in it flows upwards; the orange arrow shows the direction of the current.", k: ["fir"] },
+        { x: 18, y: 67, t: "The field lines", d: "They are circles centred on the conductor; farther from the conductor the field is weaker.", k: ["linii", "carton"] },
         { x: 42, y: 58, t: "Magnetic needles", d: "They set themselves tangent to the circles; when the current is reversed, the needles turn around.", k: ["bus"] },
         { x: 80, y: 74, t: "The corkscrew rule", d: "The corkscrew advances in the direction of the current, and its handle turns in the direction of the field lines.", k: ["regula"] }
       ] },
@@ -49,7 +49,7 @@ T["1-1"] = {
         { x: 50, y: 50, t: "The turns", d: "On the front side of the turns the current flows downwards (red arrows).", k: ["spire"] },
         { x: 70, y: 46, t: "Inside", d: "The lines are parallel and equally spaced: the field is uniform. The corkscrew rule shows that here the lines point to the right.", k: ["int"] },
         { x: 50, y: 8, t: "Outside", d: "The lines leave the right end and enter the left end, as with a bar magnet.", k: ["ext"] },
-        { x: 78.2, y: 52, t: "The poles", d: "The end from which the lines leave is the north pole, the other is the south pole.", k: ["poli"] }
+        { x: 82, y: 50, t: "The poles", d: "The end from which the lines leave is the north pole, the other is the south pole.", k: ["poli"] }
       ] },
     { t: "stop", q: "How do the poles of a solenoid change if we reverse the current in its turns?",
       opt: ["They stay the same", "The poles swap places", "They disappear", "Four poles appear"], c: 1,
@@ -117,7 +117,7 @@ T["1-2"] = {
         { x: 11.8, y: 87.2, t: "The conductor and the current", d: "The conductor is perpendicular to the induction lines, so the force is maximum: Fmax = IlB.", k: ["I"] },
         { x: 22.8, y: 43.9, t: "The electromagnetic force", d: "It is perpendicular both to the conductor and to the vector B.", k: ["F"] },
         { x: 63.6, y: 52, t: "The components of B", d: "The component parallel to the conductor has no effect; the force is given only by the perpendicular component B⊥ = B sin α.", k: ["Bc", "comp"] },
-        { x: 87.9, y: 41.4, t: "The force in case (b)", d: "It is perpendicular to the plane of the drawing (it comes out of the drawing).", k: ["Fo"] }
+        { x: 87.5, y: 58, t: "The force in case (b)", d: "It is perpendicular to the plane of the drawing (it comes out of the drawing).", k: ["Fo"] }
       ] },
     { t: "def", titlu: "The electromagnetic force", h: `<p>On the segment of conductor of length ${q("lcd")}, carrying the current ${q("I")} and placed in the uniform field of induction ${q("B")}, the electromagnetic force acts:</p><p style="text-align:center">${q("Fem")} = ${q("I")}${q("lcd")}${q("B")} sin ${q("alfa")},</p><p>where ${q("alfa")} is the angle between the direction of the current and the vector ${q("B")}. The force is perpendicular both to the conductor and to the vector ${q("B")}.</p>` },
     { t: "fbox", titlu: "of the electromagnetic force", f: `${q("Fem")} = ${q("I")} · ${q("lcd")} · ${q("B")} · sin ${q("alfa")}`, q: ["Fem", "I", "lcd", "B", "alfa"], forme: { B: `${q("B")} = ${fr(q("Fem"), `${q("I")} · ${q("lcd")} · sin ${q("alfa")}`)}`, I: `${q("I")} = ${fr(q("Fem"), `${q("lcd")} · ${q("B")} · sin ${q("alfa")}`)}` }, nota: "For α = 90° the force is maximum; for α = 0° or 180° the force is zero." },
@@ -248,9 +248,9 @@ T["1-4"] = {
     { t: "fig", id: "cercB12", cap: "Motion of a proton in a uniform magnetic field.",
       pts: [
         { x: 72.6, y: 12, t: "The field", d: "The induction lines go into the drawing; the field occupies only the shaded region.", k: ["camp"] },
-        { x: 49.5, y: 84.7, t: "The velocity", d: "It is tangent to the trajectory and keeps the same magnitude.", k: ["v"] },
-        { x: 44.3, y: 60.3, t: "The Lorentz force", d: "It is perpendicular to the velocity and points towards the centre of the circle.", k: ["F"] },
-        { x: 48.3, y: 41.8, t: "The trajectory", d: "A semicircle of radius r = mυ/(qB); then the proton leaves the field and moves in a straight line.", k: ["traj"] }
+        { x: 57, y: 84, t: "The velocity", d: "It is tangent to the trajectory and keeps the same magnitude.", k: ["v"] },
+        { x: 33.5, y: 67, t: "The Lorentz force", d: "It is perpendicular to the velocity and points towards the centre of the circle.", k: ["F"] },
+        { x: 49, y: 23, t: "The trajectory", d: "A semicircle of radius r = mυ/(qB); then the proton leaves the field and moves in a straight line.", k: ["traj"] }
       ] },
     { t: "sim", nume: "cercB" },
     { t: "stop", q: "The speed of a proton circling in a uniform magnetic field doubled. What happens to the radius and the period?",
@@ -262,7 +262,7 @@ T["1-4"] = {
         { x: 50, y: 15, t: "The dees", d: "Two semicylindrical cavities; inside them there is no electric field, only a magnetic field.", k: ["duanti"] },
         { x: 49.9, y: 53.7, t: "The particle source", d: "It is between the dees, near the centre.", k: ["sursa"] },
         { x: 62.8, y: 30.4, t: "The trajectory", d: "Each time the particle crosses the gap between the dees it is accelerated and the radius of the semicircle grows: a \"spiral\" results.", k: ["traj"] },
-        { x: 46.5, y: 94, t: "The generator", d: "It reverses the electric field between the dees each time the particle reaches the gap between them.", k: ["gen"] }
+        { x: 41, y: 95, t: "The generator", d: "It reverses the electric field between the dees each time the particle reaches the gap between them.", k: ["gen"] }
       ] },
     { t: "p", h: `The particle is accelerated continuously only if, every time it leaves a dee, the electric field between the dees accelerates it towards the other dee. For this <b>the period of revolution of the particle must equal the period of the alternating voltage</b> of the generator. This is possible because the period does not depend on the speed.` },
     { t: "p", h: `The <b>mass spectrograph</b> determines the masses of charged particles from the radius of the arc they describe in a magnetic field: ${q("m")} = |${q("qp")}|${q("B")}${q("rT")}/υ. The speed of the particles is fixed with a <b>velocity filter</b>, in which they are acted on by the electric field ${q("E0f")} and the magnetic field ${q("B0f")}, perpendicular to each other. The electric force |q|${q("E0f")} and the Lorentz force |q|υ${q("B0f")} point in opposite directions; only the particles for which these forces are equal pass undeflected through the exit slit: υ = ${q("E0f")}/${q("B0f")}. In the next magnetic field the heavier particles describe semicircles of larger radius. This is how <b>isotopes</b>, atoms of the same element with different masses, were separated.` },
@@ -417,7 +417,7 @@ T["1-6"] = {
       pts: [
         { x: 88.9, y: 12, t: "The induction lines", d: "The field is uniform, the lines are parallel.", k: ["B"] },
         { x: 58, y: 80, t: "The surface S", d: "It is seen from the side, as a slanted segment.", k: ["S"] },
-        { x: 43.9, y: 11, t: "The projection Sn", d: "The projection onto the plane perpendicular to the lines: Sn = S cos α. The same lines cross it.", k: ["Sn"] },
+        { x: 54, y: 13, t: "The projection Sn", d: "The projection onto the plane perpendicular to the lines: Sn = S cos α. The same lines cross it.", k: ["Sn"] },
         { x: 65.4, y: 23.8, t: "The normal and the angle α", d: "α is the angle between the normal to the surface and the vector B.", k: ["n"] }
       ] },
     { t: "sim", nume: "flux" },
@@ -505,7 +505,7 @@ T["1-7"] = {
     { t: "fig", id: "autoind", cap: "Self-induction when the circuit is closed: the diagram and the graph of the currents.",
       pts: [
         { x: 6, y: 56, t: "The source and the switch K", d: "When K is closed, the current starts in both branches.", k: ["sursa"] },
-        { x: 24.5, y: 14.6, t: "The branch with the coil", d: "The self-induced emf opposes the growth of the current: lamp B₁ lights up later.", k: ["L"] },
+        { x: 31, y: 31, t: "The branch with the coil", d: "The self-induced emf opposes the growth of the current: lamp B₁ lights up later.", k: ["L"] },
         { x: 27, y: 80, t: "The branch with the rheostat", d: "The current reaches its steady value at once: lamp B₂ lights up at once.", k: ["R"] },
         { x: 77.4, y: 44.8, t: "The graph", d: "The current through the coil grows gradually to the same value.", k: ["grafic"] }
       ] },
@@ -568,9 +568,9 @@ T["1-8"] = {
     { t: "p", h: `Consider the circuit with a lamp connected in parallel with the coil. When the switch is opened, the lamp still glows for a short time, even though the source is disconnected. The coil behaves like a new source of energy: this is the <b>energy of the magnetic field</b>. When the circuit is closed, part of the source's energy is spent on creating the magnetic field of the coil and is stored in it; it returns to the circuit when the field disappears.` },
     { t: "fig", id: "deschidere", cap: "After the switch is opened, the current flows through the coil and the lamp at the expense of the energy of the magnetic field.",
       pts: [
-        { x: 47, y: 12, t: "The switch K", d: "When we open it, the source is disconnected from the circuit.", k: ["K"] },
+        { x: 35, y: 11, t: "The switch K", d: "When we open it, the source is disconnected from the circuit.", k: ["K"] },
         { x: 38.1, y: 42.8, t: "The coil", d: "Its magnetic field disappears gradually, and its energy passes into the circuit.", k: ["bobina"] },
-        { x: 40, y: 82, t: "The lamp", d: "It still glows for a short time.", k: ["bec"] },
+        { x: 33.5, y: 74, t: "The lamp", d: "It still glows for a short time.", k: ["bec"] },
         { x: 80, y: 71.4, t: "The current after opening", d: "Through the coil it keeps the same direction; through the lamp it flows opposite to its earlier direction.", k: ["bucla"] }
       ] },
     { t: "p", h: `<b>Calculating the energy.</b> After opening, the work needed to move the charge around the coil–lamp circuit is done at the expense of the field's energy: ${q("Wmag")} = ${q("emfa")}${q("q")}. Assume that the current decreases uniformly from ${q("I")} to zero in the time ${q("Dt")}. The charge moved is ${q("q")} = ${sb("I", "av")}${q("Dt")} = ${fr(`${q("I")} + 0`, "2")}${q("Dt")} = ${fr(`${q("I")}${q("Dt")}`, "2")}, and the self-induced emf is constant: ${q("emfa")} = ${fr(`${q("Lind")}${q("I")}`, q("Dt"))}. Multiplying, we get:` },

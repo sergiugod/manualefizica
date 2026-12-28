@@ -3272,7 +3272,7 @@ I.adauga({
 "Regula lui Lenz: curentul indus creează un câmp care se opune variației fluxului; la apropierea magnetului bobina îl respinge, la îndepărtare îl atrage":"Lenz's rule: the induced current creates a field that opposes the change of the flux; when the magnet approaches, the coil repels it, and when it moves away, the coil attracts it",
 "Regula mâinii stângi: liniile de inducție intră în palmă, cele patru degete arată sensul curentului, iar degetul mare arată sensul forței":"The left-hand rule: the induction lines enter the palm, the four fingers show the direction of the current and the thumb shows the direction of the force",
 "Spectrograful de masă: prin filtrul de viteze trec doar ionii cu viteza E0/B0; în câmpul magnetic ionii mai grei descriu semicercuri de rază mai mare":"The mass spectrograph: only the ions with speed E0/B0 pass the velocity filter; in the magnetic field the heavier ions describe semicircles of larger radius",
-"mișcare laterală: acul nu deviază":"sideways motion: the needle does not deflect",
+"mișcare laterală: acul nu deviază":"sideways: no deflection",
 "se apropie: acul deviază":"approaches: the needle deflects",
 "se îndepărtează: deviație opusă":"moves away: opposite deflection",
 "privit de sus: polul N jos, polul S sus":"seen from above: N pole at the bottom, S pole at the top",

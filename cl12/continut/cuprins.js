@@ -98,7 +98,7 @@ window.MANUAL = {
         { id: "c6-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 167, profil: "real" },
         { id: "c6-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 167, profil: "uman" }
       ] },
-    { nr: "7", id: "c7", titlu: "Elemente de fizică a nucleului atomic. Particule elementare", gata: false,
+    { nr: "7", id: "c7", titlu: "Elemente de fizică a nucleului atomic. Particule elementare", gata: true,
       teme: [
         { id: "7-1", nr: "7.1", titlu: "Nucleul atomic: caracteristicile fizice și structura", p: 102 },
         { id: "7-2", nr: "7.2", titlu: "Forțele nucleare. Energia de legătură a nucleului", p: 105, real: true },
@@ -108,6 +108,12 @@ window.MANUAL = {
         { id: "7-6", nr: "7.6", titlu: "Efectul biologic al radiațiilor nucleare", p: 118, real: true },
         { id: "7-7", nr: "7.7", titlu: "Particule elementare", p: 119, real: true },
         { id: "7-8", nr: "7.8", titlu: "Interacțiuni fundamentale. Clasificarea particulelor elementare", p: 121, real: true }
+      ],
+      extra: [
+        { id: "c7-lab", titlu: "Laboratory work. Studying the tracks of charged particles", p: 116, profil: "real" },
+        { id: "c7-rezumat", titlu: "Rezumatul capitolului 7" },
+        { id: "c7-evaluare-r", titlu: "Evaluare sumativă. Profil real", p: 167, profil: "real" },
+        { id: "c7-evaluare-u", titlu: "Evaluare sumativă. Profil umanist", p: 167, profil: "uman" }
       ] },
     { nr: "8", id: "c8", titlu: "Elemente de astronomie", gata: false,
       teme: [

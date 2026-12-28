@@ -97,7 +97,7 @@ window.MANUAL = {
         { id: "c6-evaluare-r", titlu: "Summative assessment. Science profile", p: 167, profil: "real" },
         { id: "c6-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 167, profil: "uman" }
       ] },
-    { nr: "7", id: "c7", titlu: "Elements of nuclear physics. Elementary particles", gata: false,
+    { nr: "7", id: "c7", titlu: "Elements of nuclear physics. Elementary particles", gata: true,
       teme: [
         { id: "7-1", nr: "7.1", titlu: "The atomic nucleus: physical characteristics and structure", p: 102 },
         { id: "7-2", nr: "7.2", titlu: "Nuclear forces. The binding energy of the nucleus", p: 105, real: true },
@@ -107,6 +107,12 @@ window.MANUAL = {
         { id: "7-6", nr: "7.6", titlu: "The biological effect of nuclear radiation", p: 118, real: true },
         { id: "7-7", nr: "7.7", titlu: "Elementary particles", p: 119, real: true },
         { id: "7-8", nr: "7.8", titlu: "Fundamental interactions. Classification of elementary particles", p: 121, real: true }
+      ],
+      extra: [
+        { id: "c7-lab", titlu: "Laboratory work. Studying the tracks of charged particles", p: 116, profil: "real" },
+        { id: "c7-rezumat", titlu: "Chapter 7 summary" },
+        { id: "c7-evaluare-r", titlu: "Summative assessment. Science profile", p: 167, profil: "real" },
+        { id: "c7-evaluare-u", titlu: "Summative assessment. Humanities profile", p: 167, profil: "uman" }
       ] },
     { nr: "8", id: "c8", titlu: "Elements of astronomy", gata: false,
       teme: [

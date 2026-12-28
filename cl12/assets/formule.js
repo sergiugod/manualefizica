@@ -567,6 +567,90 @@
    "Wim": "[Wim] = [Pim] · [tim]",
    "tim": "[tim] = {[Wim]¦[Pim]}"
   }
+ },
+ "7-1": {
+  "0": {
+   "Zat": "[Zat] = {[qnu]¦[esr]}",
+   "esr": "[esr] = {[qnu]¦[Zat]}"
+  },
+  "1": {
+   "Anm": "[Anm] = [Zat] + [Nnt]",
+   "Zat": "[Zat] = [Anm] − [Nnt]"
+  },
+  "2": {
+   "arp": "[arp] = {[rnc]¦[Anm]^(1/3)}",
+   "Anm": "[Anm] = ⟮{[rnc]¦[arp]}⟯^(3)"
+  }
+ },
+ "7-2": {
+  "0": {
+   "mat": "[mat] = [Zat][mHa] + ([Anm] − [Zat])[mno] − [dmn]",
+   "mHa": "[mHa] = {[dmn] + [mat] − ([Anm] − [Zat])[mno]¦[Zat]}",
+   "mno": "[mno] = {[dmn] + [mat] − [Zat][mHa]¦[Anm] − [Zat]}",
+   "Anm": "[Anm] = [Zat] + {[dmn] + [mat] − [Zat][mHa]¦[mno]}"
+  },
+  "1": {
+   "dmn": "[dmn] = {[Elg]¦[cvd]^2}"
+  },
+  "2": {
+   "Elg": "[Elg] = [Eln] · [Anm]",
+   "Anm": "[Anm] = {[Elg]¦[Eln]}"
+  }
+ },
+ "7-3": {
+  "0": {
+   "A1s": "[A1s] = [A2s] + 4[nal]",
+   "A2s": "[A2s] = [A1s] − 4[nal]"
+  },
+  "1": {
+   "nal": "[nal] = {[nbe] + [Z1s] − [Z2s]¦2}",
+   "Z1s": "[Z1s] = [Z2s] + 2[nal] − [nbe]",
+   "Z2s": "[Z2s] = [Z1s] − 2[nal] + [nbe]"
+  },
+  "2": {
+   "N0r": "[N0r] = [Nrd] · 2^([trd]/[Thm])",
+   "trd": "[trd] = [Thm] · {lg([N0r]/[Nrd])¦lg(2)}",
+   "Thm": "[Thm] = [trd] · {lg(2)¦lg([N0r]/[Nrd])}"
+  },
+  "3": {
+   "Thm": "[Thm] = {ln 2¦[lmr]}"
+  }
+ },
+ "7-4": {
+  "0": {
+   "min7": "[min7] = [mfi7] + {[Qre]¦[cvd]^2}",
+   "mfi7": "[mfi7] = [min7] − {[Qre]¦[cvd]^2}"
+  },
+  "1": {
+   "mco": "[mco] = {[Efi] · [Anm] · [uam]¦[Qre]}",
+   "Qre": "[Qre] = {[Efi] · [Anm] · [uam]¦[mco]}",
+   "Anm": "[Anm] = {[mco] · [Qre]¦[Efi] · [uam]}"
+  }
+ },
+ "7-5": {
+  "0": {
+   "vpa": "[vpa] = {[qsp] · [Bcw] · [rcu]¦[mpa]}",
+   "mpa": "[mpa] = {[qsp] · [Bcw] · [rcu]¦[vpa]}",
+   "qsp": "[qsp] = {[mpa] · [vpa]¦[Bcw] · [rcu]}",
+   "Bcw": "[Bcw] = {[mpa] · [vpa]¦[qsp] · [rcu]}"
+  },
+  "1": {
+   "rcu": "[rcu] = {«2 · [mpa] · [Ecp]»¦[qsp] · [Bcw]}",
+   "Bcw": "[Bcw] = {«2 · [mpa] · [Ecp]»¦[qsp] · [rcu]}",
+   "qsp": "[qsp] = {«2 · [mpa] · [Ecp]»¦[Bcw] · [rcu]}",
+   "mpa": "[mpa] = {[qsp]^2 · [Bcw]^2 · [rcu]^2¦2 · [Ecp]}"
+  }
+ },
+ "7-6": {
+  "0": {
+   "Eab": "[Eab] = [Ddo] · [mcp]",
+   "mcp": "[mcp] = {[Eab]¦[Ddo]}"
+  }
+ },
+ "7-7": {
+  "0": {
+   "mpr": "[mpr] = {[Ean]¦2 · [cvd]^2}"
+  }
  }
 };
   const LG = { ro: 0, ru: 1, en: 2 }[window.I18N ? window.I18N.limba : "ro"] || 0;

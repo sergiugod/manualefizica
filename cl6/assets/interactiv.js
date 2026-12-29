@@ -172,8 +172,9 @@ IX.leagaFig = (el, b) => {
 };
 
 /* „Oprește-te și gândește”: o întrebare scurtă în mijlocul teoriei (nu intră în progres). */
+const ordineIx = (a) => { const b = a.map((_, i) => i); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };   // variantele, de fiecare dată în altă ordine
 IX.stop = (b) => `<div class="stopq"><div class="sq-h"><span class="lbl">Oprește-te și gândește</span></div><p>${b.q}</p>
-  ${b.opt ? `<div class="sq-o">${b.opt.map((o, j) => `<button type="button" class="opt-b" data-j="${j}">${o}</button>`).join("")}</div>` : `<button type="button" class="btn alt" data-r>Arată răspunsul</button>`}
+  ${b.opt ? `<div class="sq-o">${ordineIx(b.opt).map((j) => `<button type="button" class="opt-b" data-j="${j}">${b.opt[j]}</button>`).join("")}</div>` : `<button type="button" class="btn alt" data-r>Arată răspunsul</button>`}
   <div class="sq-r" hidden>${b.ex || b.r || ""}</div></div>`;
 IX.leagaStop = (el, b) => {
   const r = el.querySelector(".sq-r");
@@ -403,7 +404,7 @@ F["foto-telescop64"] = () => peste("ft64", `${raz6(620, 170, 680, 330, "#cfe4ff"
 
 /* Întrebarea-mister: elevul alege o ipoteză; la sfârșitul temei, blocul „dezl” o compară cu explicația. */
 const MIS = (id) => (window.FIZ8 ? window.FIZ8.lab("mister-" + id) : {});
-IX.mister = (b) => `<div class="box mister"><h4><span class="lbl">Întrebarea-mister</span></h4><p class="mis-q">${b.q}</p><div class="sq-o">${b.opt.map((o, j) => `<button type="button" class="opt-b" data-j="${j}">${o}</button>`).join("")}</div><p class="mis-r" aria-live="polite">Alege o ipoteză. Nu-i nimic dacă greșești: așa încep toți cercetătorii.</p></div>`;
+IX.mister = (b) => `<div class="box mister"><h4><span class="lbl">Întrebarea-mister</span></h4><p class="mis-q">${b.q}</p><div class="sq-o">${ordineIx(b.opt).map((j) => `<button type="button" class="opt-b" data-j="${j}">${b.opt[j]}</button>`).join("")}</div><p class="mis-r" aria-live="polite">Alege o ipoteză. Nu-i nimic dacă greșești: așa încep toți cercetătorii.</p></div>`;
 IX.leagaMister = (el, b) => {
   const st = MIS(b.id), r = el.querySelector(".mis-r");
   const arata = () => { if (st.a == null) return; el.querySelectorAll(".opt-b").forEach((x) => { const on = +x.dataset.j === st.a; x.classList.toggle("ales", on); x.setAttribute("aria-pressed", on); }); r.textContent = "Ipoteza ta este notată. La sfârșitul temei afli dacă ai avut dreptate."; };

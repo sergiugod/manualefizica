@@ -1623,3 +1623,33 @@ I18N.adauga({
 "Lutul mai domolește căldura zilei. Pereții groși o fac și mai bine.": "Глина смягчает дневную жару. Толстые стены делают это ещё лучше.",
 "Pereții de lut sunt prea subțiri: casa se încălzește aproape ca aceea de carton.": "Глиняные стены слишком тонкие: дом нагревается почти как картонный."
 });
+I18N.adauga({
+"Altă întrebare asemănătoare": "Другой похожий вопрос",
+"Altă problemă asemănătoare": "Другая похожая задача",
+"Alte întrebări": "Другие вопросы",
+"Alte probleme": "Другие задачи"
+});
+I18N.adauga({
+"Muzeul fizicii bunicilor": "Музей физики наших бабушек и дедушек",
+"Exponatele muzeului": "Экспонаты музея",
+"Exponate gata: {} din 5": "Готово экспонатов: {} из 5",
+"Muzeul este deschis, cu tot cu exponatul familiei tale. Felicitări!": "Музей открыт вместе с экспонатом твоей семьи. Поздравляем!",
+"Muzeul este deschis! Adaugă și exponatul familiei tale.": "Музей открыт! Добавь и экспонат своей семьи.",
+"eticheta este gata": "этикетка готова",
+"eticheta este începută": "этикетка начата",
+"eticheta este goală": "этикетка пустая",
+"Ce fenomen fizic ascunde?": "Какое физическое явление в нём скрыто?",
+"Mai încearcă.": "Попробуй ещё.",
+"Adaugă o fotografie": "Добавь фотографию",
+"Șterge fotografia": "Удалить фотографию",
+"Fotografiază obiectul, nu persoane. Imaginea rămâne pe acest dispozitiv.": "Фотографируй предмет, а не людей. Снимок остаётся на этом устройстве.",
+"Eticheta exponatului": "Этикетка экспоната",
+"Numele": "Имя",
+"Tipărește etichetele": "Распечатать этикетки",
+"Golește etichetele": "Очистить этикетки",
+"Ștergi tot ce ai scris în muzeu?": "Удалить всё, что ты написал(а) в музее?",
+"Etichetele rămân salvate numai în acest browser. Locurile necompletate se tipăresc cu linii, ca să poți scrie de mână.": "Этикетки сохраняются только в этом браузере. Незаполненные места печатаются линиями, чтобы можно было писать от руки.",
+"loc pentru fotografie sau desen": "место для фотографии или рисунка",
+"Fenomenul fizic": "Физическое явление",
+"Completează eticheta în muzeu": "Заполни этикетку в музее"
+}, [[/^Recitește tema (\d\.\d)$/, "Перечитай тему $1"]]);

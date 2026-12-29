@@ -1616,3 +1616,33 @@ I18N.adauga({
 "Lutul mai domolește căldura zilei. Pereții groși o fac și mai bine.": "Clay softens the heat of the day. Thick walls do it even better.",
 "Pereții de lut sunt prea subțiri: casa se încălzește aproape ca aceea de carton.": "The clay walls are too thin: the house heats up almost like the cardboard one."
 });
+I18N.adauga({
+"Altă întrebare asemănătoare": "Another similar question",
+"Altă problemă asemănătoare": "Another similar problem",
+"Alte întrebări": "Other questions",
+"Alte probleme": "Other problems"
+});
+I18N.adauga({
+"Muzeul fizicii bunicilor": "Museum of our grandparents’ physics",
+"Exponatele muzeului": "The museum exhibits",
+"Exponate gata: {} din 5": "Exhibits ready: {} of 5",
+"Muzeul este deschis, cu tot cu exponatul familiei tale. Felicitări!": "The museum is open, with your family’s exhibit too. Congratulations!",
+"Muzeul este deschis! Adaugă și exponatul familiei tale.": "The museum is open! Add your family’s exhibit too.",
+"eticheta este gata": "label ready",
+"eticheta este începută": "label started",
+"eticheta este goală": "label empty",
+"Ce fenomen fizic ascunde?": "Which physical phenomenon does it hide?",
+"Mai încearcă.": "Try again.",
+"Adaugă o fotografie": "Add a photo",
+"Șterge fotografia": "Delete the photo",
+"Fotografiază obiectul, nu persoane. Imaginea rămâne pe acest dispozitiv.": "Photograph the object, not people. The picture stays on this device.",
+"Eticheta exponatului": "The exhibit label",
+"Numele": "Name",
+"Tipărește etichetele": "Print the labels",
+"Golește etichetele": "Clear the labels",
+"Ștergi tot ce ai scris în muzeu?": "Delete everything you wrote in the museum?",
+"Etichetele rămân salvate numai în acest browser. Locurile necompletate se tipăresc cu linii, ca să poți scrie de mână.": "The labels are saved only in this browser. Empty fields are printed as lines, so that you can write by hand.",
+"loc pentru fotografie sau desen": "space for a photo or drawing",
+"Fenomenul fizic": "The physical phenomenon",
+"Completează eticheta în muzeu": "Fill in the label in the museum"
+}, [[/^Recitește tema (\d\.\d)$/, "Read lesson $1 again"]]);

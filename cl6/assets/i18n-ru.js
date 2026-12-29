@@ -1485,3 +1485,34 @@ I.marimi = {
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();
 I18N.adauga({"Lipește aici codul care începe cu FIZ6:": "Вставь сюда код, который начинается с FIZ6:"});
+
+/* Valori naționale, tema 4.1 */
+I18N.adauga({
+"Valori naționale": "Национальные ценности",
+"Simulare: ucenic la vopsit lână": "Симуляция: ученик красильщика шерсти",
+"Alege planta și temperatura apei, apoi pune lâna în oală și scoate-o când vrei tu. Fiecare scul vopsit se țese în covor. Ai patru rânduri: fă un covor cu culori vii!": "Выбери растение и температуру воды, затем опусти шерсть в котёл и вынь её, когда захочешь. Каждый окрашенный моток вплетается в ковёр. У тебя четыре ряда: сделай ковёр с яркими цветами!",
+"O oală cu vopsea din plante în care stă un scul de lână, o lupă cu molecule și un covor care se țese rând cu rând": "Котёл с растительной краской, в котором лежит моток шерсти, лупа с молекулами и ковёр, который ткётся ряд за рядом",
+"Culoarea prinsă de lână": "Сколько цвета впитала шерсть",
+"Timpul în oală": "Время в котле",
+"Rânduri țesute": "Соткано рядов",
+"Planta": "Растение",
+"Temperatura apei, °C": "Температура воды, °C",
+"Pune lâna în oală": "Опусти шерсть в котёл",
+"Scoate lâna și țese rândul": "Вынь шерсть и сотки ряд",
+"Covor nou": "Новый ковёр",
+"coji de ceapă": "луковая шелуха",
+"coajă verde de nucă": "зелёная кожура ореха",
+"scoarță verde de stejar": "зелёная кора дуба",
+"mătase de păpușoi": "кукурузные рыльца",
+"scoate și țese": "вынь и тки",
+"pune lâna": "опусти шерсть",
+"prin lupă": "через лупу",
+"lână": "шерсть",
+"Pune lâna în oală. Încearcă întâi apa rece, apoi apa fierbinte.": "Опусти шерсть в котёл. Сначала попробуй холодную воду, потом горячую.",
+"Uită-te prin lupă: moleculele de culoare pătrund în lână.": "Посмотри через лупу: молекулы краски проникают в шерсть.",
+"Culoare vie! Moleculele au pătruns bine în fir.": "Яркий цвет! Молекулы хорошо проникли в нить.",
+"Culoare potrivită. Mai cald sau mai mult timp ar fi dat una mai vie.": "Средний цвет. Вода погорячее или больше времени дали бы более яркий.",
+"Culoare palidă: în apa aceasta moleculele au pătruns încet.": "Бледный цвет: в такой воде молекулы проникали медленно.",
+"Covorul este gata, cu toate culorile vii. Bravo, ucenicule!": "Ковёр готов, и все цвета яркие. Молодец, ученик!",
+"Covorul este gata. Poți face altul, cu rândurile palide mai vii?": "Ковёр готов. Сможешь соткать другой, где бледные ряды станут ярче?"
+}, [[/^(\d+) din 4$/, "$1 из 4"]]);

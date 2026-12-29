@@ -1478,3 +1478,34 @@ I.marimi = {
 if (document.readyState !== "loading") I.traduce(); else document.addEventListener("DOMContentLoaded", () => I.traduce());
 })();
 I18N.adauga({"Lipește aici codul care începe cu FIZ6:": "Paste here the code that starts with FIZ6:"});
+
+/* Valori naționale, tema 4.1 */
+I18N.adauga({
+"Valori naționale": "National values",
+"Simulare: ucenic la vopsit lână": "Simulation: the wool dyer's apprentice",
+"Alege planta și temperatura apei, apoi pune lâna în oală și scoate-o când vrei tu. Fiecare scul vopsit se țese în covor. Ai patru rânduri: fă un covor cu culori vii!": "Choose the plant and the water temperature, then put the wool in the pot and take it out whenever you like. Each dyed skein is woven into the carpet. You have four rows: make a carpet with bright colours!",
+"O oală cu vopsea din plante în care stă un scul de lână, o lupă cu molecule și un covor care se țese rând cu rând": "A pot of plant dye with a skein of wool in it, a magnifying glass with molecules and a carpet woven row by row",
+"Culoarea prinsă de lână": "Colour taken up by the wool",
+"Timpul în oală": "Time in the pot",
+"Rânduri țesute": "Rows woven",
+"Planta": "Plant",
+"Temperatura apei, °C": "Water temperature, °C",
+"Pune lâna în oală": "Put the wool in the pot",
+"Scoate lâna și țese rândul": "Take the wool out and weave the row",
+"Covor nou": "New carpet",
+"coji de ceapă": "onion skins",
+"coajă verde de nucă": "green walnut husk",
+"scoarță verde de stejar": "green oak bark",
+"mătase de păpușoi": "corn silk",
+"scoate și țese": "take out, weave",
+"pune lâna": "put the wool in",
+"prin lupă": "magnified",
+"lână": "wool",
+"Pune lâna în oală. Încearcă întâi apa rece, apoi apa fierbinte.": "Put the wool in the pot. Try cold water first, then hot water.",
+"Uită-te prin lupă: moleculele de culoare pătrund în lână.": "Look through the magnifying glass: the colour molecules get into the wool.",
+"Culoare vie! Moleculele au pătruns bine în fir.": "A bright colour! The molecules got well into the yarn.",
+"Culoare potrivită. Mai cald sau mai mult timp ar fi dat una mai vie.": "A medium colour. Hotter water or more time would have made it brighter.",
+"Culoare palidă: în apa aceasta moleculele au pătruns încet.": "A pale colour: in this water the molecules got in slowly.",
+"Covorul este gata, cu toate culorile vii. Bravo, ucenicule!": "The carpet is ready, with all the colours bright. Well done, apprentice!",
+"Covorul este gata. Poți face altul, cu rândurile palide mai vii?": "The carpet is ready. Can you make another one, with the pale rows brighter?"
+}, [[/^(\d+) din 4$/, "$1 of 4"]]);

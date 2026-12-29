@@ -744,3 +744,10 @@ body.ev-on .lgs{display:none}
 
 @media(max-width:560px){.tab.mt{font-size:13px}.tab.mt th,.tab.mt td{padding:6px 5px;overflow-wrap:anywhere;hyphens:auto}.savant .sv2{gap:8px;max-width:100%}.savant .sv2:has(figure:nth-child(3)) figure{flex:1 1 0;min-width:0}}
 .fbl{white-space:nowrap;margin:auto;line-height:1.5;text-align:center}.fbl sup{line-height:0}
+
+/* caseta „Valori naționale”: bordură cu romburi, ca pe scoarțe */
+.box.val{position:relative;padding-top:34px;background:linear-gradient(180deg,#fff8ec,#fffdf8);border:1px solid #dcb98a;overflow:hidden}.box.val h4 .lbl{background:#8a1f2b}
+.box.val::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:#2a1a13 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18'%3E%3Cpath d='M18 1l8 8-8 8-8-8z' fill='%23cd9630'/%3E%3Cpath d='M18 5l4 4-4 4-4-4z' fill='%238a1f2b'/%3E%3Cpath d='M0 5l4 4-4 4zM36 5l-4 4 4 4z' fill='%23e2d0aa'/%3E%3C/svg%3E") 50% 0/36px 18px repeat-x}
+.box.val .et{border:2px dashed #b98a4e;border-radius:12px;padding:12px 14px;margin:10px 0;background:rgba(255,255,255,.55)}.box.val .et p{margin:4px 0}
+[data-theme="dark"] .box.val{background:#2a2018;border-color:#7d5c34}[data-theme="dark"] .box.val .et{background:rgba(255,255,255,.05)}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .box.val{background:#2a2018;border-color:#7d5c34}html:not([data-theme="light"]) .box.val .et{background:rgba(255,255,255,.05)}}

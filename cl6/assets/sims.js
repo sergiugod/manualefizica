@@ -211,6 +211,59 @@ const scris6 = (x, s, X, Y, c = "#fff", al = "center", q = 15) => textF(x, s, X,
 function apa6(x, X, Y, r, u) { const c = Math.cos(u), s = Math.sin(u); [[-.62, .62], [.62, .62]].forEach(([a, b]) => sfera(x, X + r * 1.15 * (a * c - b * s), Y + r * 1.15 * (a * s + b * c), r * .56, "#fff", "#9fb0c8")); sfera(x, X, Y, r, "#ff9a8f", "#b3261c"); }
 
 /* ---------- 4.1 Picătura de cerneală în apă rece și în apă caldă ---------- */
+/* ---------- Valori naționale: lâna vopsită cu plante și covorul ---------- */
+S.lana6 = (el) => {
+  const box = cutie(el, "Simulare: ucenic la vopsit lână");
+  indemn(box, "Alege planta și temperatura apei, apoi pune lâna în oală și scoate-o când vrei tu. Fiecare scul vopsit se țese în covor. Ai patru rânduri: fă un covor cu culori vii!");
+  const P = panza(box, 640, 400, "O oală cu vopsea din plante în care stă un scul de lână, o lupă cu molecule și un covor care se țese rând cu rând");
+  const expl = document.createElement("p"); expl.className = "sim-expl"; expl.setAttribute("aria-live", "polite"); box.appendChild(expl);
+  const r = afisaj(box, [["c", "Culoarea prinsă de lână"], ["m", "Timpul în oală"], ["n", "Rânduri țesute"]]);
+  const PL = [["coji de ceapă", [214, 150, 36], [150, 84, 20]], ["coajă verde de nucă", [44, 32, 26], [40, 30, 22]], ["scoarță verde de stejar", [98, 58, 30], [84, 48, 24]], ["mătase de păpușoi", [176, 122, 58], [140, 96, 40]]];
+  const ctl = controale(box, `<label>Planta <select data-k="p">${PL.map((q, i) => `<option value="${i}">${q[0]}</option>`).join("")}</select></label>${rng("t", "Temperatura apei, °C", 15, 90, 5, 20)}<button class="btn primary" data-k="l">Pune lâna în oală</button><button class="btn" data-k="r">Covor nou</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  const ALB = [238, 228, 204], am = (a, b, u) => a.map((v, i) => Math.round(v + (b[i] - v) * u)), css = (c, o = 1) => `rgba(${c.join(",")},${o})`;
+  let c = 0, min = 0, inO = false, h = 0, rand = [], ext = 0, mesaj = "Pune lâna în oală. Încearcă întâi apa rece, apoi apa fierbinte.";
+  const MOL = Array.from({ length: 12 }, (_, i) => ({ x: Math.random(), y: Math.random(), u: Math.random() * 6, a: Math.random() * PI2, v: i % 3 === 0 })), FIR = Array.from({ length: 26 }, () => [Math.random() * 2 - 1, Math.random(), Math.random() * 6]);
+  const gol = () => { c = 0; min = 0; ext = 0; }, buton = () => { g("l").textContent = inO ? "Scoate lâna și țese rândul" : "Pune lâna în oală"; g("l").disabled = rand.length >= 4; g("p").disabled = inO; };
+  const apasa = () => {
+    if (rand.length >= 4) return;
+    if (!inO) { gol(); inO = true; mesaj = "Uită-te prin lupă: moleculele de culoare pătrund în lână."; }
+    else { inO = false; const pl = PL[+g("p").value]; rand.push({ col: am(ALB, pl[1], c), c }); mesaj = c > .8 ? "Culoare vie! Moleculele au pătruns bine în fir." : c > .4 ? "Culoare potrivită. Mai cald sau mai mult timp ar fi dat una mai vie." : "Culoare palidă: în apa aceasta moleculele au pătruns încet.";
+      if (rand.length === 4) mesaj = rand.every((q) => q.c > .8) ? "Covorul este gata, cu toate culorile vii. Bravo, ucenicule!" : "Covorul este gata. Poți face altul, cu rândurile palide mai vii?"; }
+    buton();
+  };
+  g("l").onclick = apasa; g("r").onclick = () => { rand = []; inO = false; gol(); mesaj = "Pune lâna în oală. Încearcă întâi apa rece, apoi apa fierbinte."; buton(); }; g("p").onchange = () => { if (!inO) gol(); }; buton();
+  manevre(P, ctl, [{ k: "t", sina: [52, 372, 232, 372] }, { next: "p", at: () => [36, 34], et: () => PL[+g("p").value][0] }, { apasa: "l", at: () => [142, 78 + h], et: () => (rand.length >= 4 ? "" : inO ? "scoate și țese" : "pune lâna"), zona: (X, Y) => X > 60 && X < 224 && Y > 80 && Y < 320 }]);
+  const MOT = ["....#....", "...###...", "..##.##..", ".##...##.", "..##.##..", "...###...", "....#...."];
+  return bucla(P.c, (dt) => {
+    const x = P.x, T = +g("t").value, pl = PL[+g("p").value], v = .5 + 3.6 * (T - 15) / 75; dt = Math.min(dt, .05); noapte6(x, 640, 400); ctl.querySelector('[data-v="t"]').textContent = T;
+    /* la 90 °C lâna prinde circa 95 % din culoare într-o oră, la 20 °C sub o cincime (schematic); o secundă pe ecran = 6 minute */
+    if (inO && min < 60) { const m = Math.min(60 - min, dt * 6); min += m; ext += (1 - ext) * (1 - Math.exp(-m * .09 * Math.pow(2, (T - 90) / 22))); c += (1 - c) * (1 - Math.exp(-m * .05 * Math.pow(2, (T - 90) / 17.5))); }
+    h += ((inO ? 74 : 0) - h) * Math.min(1, dt * 5);
+    /* batul si sculul */
+    const cx = 142, ap = 214, lan = am(ALB, pl[1], c), sus = 92 + h, H1 = 150; cutieR(x, 40, sus - 7, 204, 11, 5, "#b07a45"); x.lineCap = "round";
+    FIR.forEach(([a, b, f], i) => { x.strokeStyle = css(am(lan, i % 3 ? [255, 255, 255] : [0, 0, 0], .06 + .10 * b)); x.lineWidth = 4.4; x.beginPath(); for (let q = 0; q <= 12; q++) { const u = q / 12, X = cx + a * (14 + 26 * Math.sin(Math.PI * Math.min(1, u * 1.15))) + Math.sin(f + u * 5) * 2.4, Y = sus + u * (H1 - 20 + 12 * b); q ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.stroke(); });
+    /* oala taiata: se vede apa */
+    const viu = ext * .8, ba = am([150, 200, 235], pl[2], viu); x.save(); x.beginPath(); x.moveTo(50, ap); x.lineTo(234, ap); x.lineTo(226, 322); x.quadraticCurveTo(224, 336, 208, 336); x.lineTo(76, 336); x.quadraticCurveTo(60, 336, 58, 322); x.closePath(); x.fillStyle = css(ba, .42 + .30 * viu); x.fill(); x.clip();
+    for (let i = 0; i < 9; i++) { const X = 74 + i * 17, Y = 326 - (i % 3) * 5; x.save(); x.translate(X, Y); x.rotate(i * 1.3); x.fillStyle = css(am(pl[2], [255, 210, 150], .18 + .08 * (i % 3))); x.beginPath(); x.ellipse(0, 0, 12, 6, 0, 0, PI2); x.fill(); x.restore(); }
+    x.restore(); x.strokeStyle = "#5b6472"; x.lineWidth = 9; x.lineJoin = "round"; x.beginPath(); x.moveTo(44, 190); x.lineTo(54, 324); x.quadraticCurveTo(56, 341, 74, 341); x.lineTo(210, 341); x.quadraticCurveTo(228, 341, 230, 324); x.lineTo(240, 190); x.stroke(); x.strokeStyle = "rgba(255,255,255,.25)"; x.lineWidth = 2; x.beginPath(); x.moveTo(42, 192); x.lineTo(51, 322); x.stroke();
+    if (T >= 60) for (let i = 0; i < 3; i++) { x.strokeStyle = `rgba(255,255,255,${.08 + .12 * (T - 60) / 30})`; x.lineWidth = 6; x.beginPath(); for (let q = 0; q <= 10; q++) { const X = 82 + i * 60 + Math.sin(q * .8 + performance.now() / 500 + i) * 6, Y = 204 - q * 5; q ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.stroke(); }
+    const cald = (T - 15) / 75; scris6(x, T + " °C", 262, 377, `rgb(${Math.round(150 + 105 * cald)},${Math.round(205 - 45 * cald)},${Math.round(255 - 165 * cald)})`, "left", 18);
+    /* lupa: fir de lana, molecule de apa si de culoare */
+    const lx = 322, ly = 190, RR = 58; scris6(x, "prin lupă", lx, 118, "#cfe4ff", "center", 13); linie(x, lx + 40, ly + 44, lx + 66, ly + 74, "#8a5a33", 10); disc(x, lx, ly, RR + 5, "#c9a24a"); disc(x, lx, ly, RR, css(am([223, 241, 255], pl[2], viu * .25))); x.save(); x.beginPath(); x.arc(lx, ly, RR, 0, PI2); x.clip();
+    x.fillStyle = css(lan); x.fillRect(lx + 12, ly - RR, RR, 2 * RR); x.strokeStyle = "rgba(90,70,50,.35)"; x.lineWidth = 2; for (let i = -3; i < 4; i++) { x.beginPath(); x.moveTo(lx + 12, ly + i * 20); x.quadraticCurveTo(lx + 34, ly + i * 20 + 14, lx + 60, ly + i * 20 + 4); x.stroke(); }
+    MOL.forEach((m) => { m.a += (Math.random() - .5) * 5 * dt * v; m.x += Math.cos(m.a) * v * dt * .4; m.y += Math.sin(m.a) * v * dt * .4; m.u += v * dt * (m.v ? 1.4 : -1.4); if (m.x < 0 || m.x > 1) { m.a = Math.PI - m.a; m.x = Math.max(0, Math.min(1, m.x)); } if (m.y < 0 || m.y > 1) { m.a = -m.a; m.y = Math.max(0, Math.min(1, m.y)); }
+      const X = lx - RR + 66 * m.x, Y = ly - RR + 2 * RR * m.y; if (m.v) { if (ext > .04) sfera(x, X, Y, 7.5, css(am(pl[1], [255, 255, 255], .35)), css(pl[1])); } else apa6(x, X, Y, 6.5, m.u); });
+    for (let i = 0; i < Math.round((inO || c ? c : 0) * 14); i++) sfera(x, lx + 20 + (i * 17) % 36, ly - 48 + (i * 29) % 98, 6, css(am(pl[1], [255, 255, 255], .35)), css(pl[1]));
+    x.restore(); scris6(x, "apă", lx - 26, 268, "#cfe4ff", "center", 12); scris6(x, "lână", lx + 26, 268, "#cfe4ff", "center", 12);
+    /* covorul */
+    const kx = 416, ky = 34, w = 198, s = w / 33, rh = 7 * s + 13; cutieR(x, kx - 14, ky - 16, w + 28, 10, 5, "#b07a45"); x.fillStyle = "#3a6a6c"; x.fillRect(kx, ky, w, rh * 4 + 6);
+    for (let k = 0; k < 4; k++) { const q = rand[k], y = ky + 8 + k * rh; if (!q) { x.strokeStyle = "rgba(255,255,255,.2)"; x.lineWidth = 1; for (let i = 3; i < 33; i += 3) { x.beginPath(); x.moveTo(kx + i * s, y); x.lineTo(kx + i * s, y + 7 * s); x.stroke(); } continue; }
+      for (let i = 0; i < 33; i++) for (let j = 0; j < 7; j++) { const L = MOT[j][(i + 6) % 9] === "#"; if (!L) continue; x.fillStyle = css(am(q.col, [255, 255, 255], (i + j) % 2 * .07)); x.fillRect(kx + i * s, y + j * s, s - .5, s - .5); } x.fillStyle = css(q.col); x.fillRect(kx, y + 7 * s + 3, w, 3); }
+    x.strokeStyle = "#e2d0aa"; x.lineWidth = 2; for (let i = 0; i <= 22; i++) { const X = kx + i * 9; x.beginPath(); x.moveTo(X, ky + rh * 4 + 6); x.lineTo(X, ky + rh * 4 + 17); x.stroke(); }
+    r.c.textContent = Math.round(c * 100) + " %"; r.m.textContent = Math.round(min) + " min"; r.n.textContent = rand.length + " din 4"; if (expl.textContent !== mesaj) expl.textContent = mesaj;
+  });
+};
+
 S.picatura6 = (el) => {
   const box = cutie(el, "Simulare: picătura de cerneală");
   indemn(box, "Alege temperatura apei din fiecare pahar, apoi pune câte o picătură. În care pahar se colorează apa mai repede? Uită-te prin lupă la molecule.");

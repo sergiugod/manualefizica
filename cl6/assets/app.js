@@ -389,7 +389,7 @@ function actualizeazaPct(id) {
     el.querySelector(".insg-t").textContent = g ? "Felicitări! Ai câștigat insigna acestei teme." : "Rezolvă corect cel puțin 80 % din întrebări și probleme ca să câștigi insigna.";
   });
 }
-const ETICH = { acasa: "Încearcă acasă", stiai: "Știai că…?", sig: "Fii în siguranță", def: "Definiție", ret: "Reține", ist: "Din istorie", exp: "Experiment", ext: "Extindere" };
+const ETICH = { val: "Valori naționale", acasa: "Încearcă acasă", stiai: "Știai că…?", sig: "Fii în siguranță", def: "Definiție", ret: "Reține", ist: "Din istorie", exp: "Experiment", ext: "Extindere" };
 function titluBox(b) {             // eticheta colorată + titlul, fără repetări („Reține Reține”)
   const e = T(ETICH[b.t]), t = b.titlu || "", n = norm(t), ne = norm(e);
   if (!t || n === ne || n.startsWith(ne.slice(0, 6))) {
@@ -422,7 +422,7 @@ function blocuri(lista) {          // paragrafele consecutive stau în același 
 function bloc(b) {
   switch (b.t) {
     case "p": return `<div class="card"><p class="txt">${b.h}</p></div>`;
-    case "def": case "ret": case "ist": case "exp": case "ext": case "acasa": case "stiai": case "sig":
+    case "def": case "ret": case "ist": case "exp": case "ext": case "acasa": case "stiai": case "sig": case "val":
       return `<div class="box ${b.t}"${b.t === "def" || b.t === "ret" ? ` data-b="${reg(b)}"` : ""}><h4>${titluBox(b)}</h4>${b.img ? `<div class="savant"><figure><img src="${b.img}" alt="${esc(b.titlu)}" loading="lazy"><figcaption>${b.sursa || ""}</figcaption></figure><div>${b.h}</div></div>` : b.h}</div>`;
     case "formula": return `<div class="formula">${b.h}</div>`;
     case "sim": return `<div class="sim-mount" data-sim="${b.nume}"></div>`;

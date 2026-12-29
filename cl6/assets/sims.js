@@ -74,6 +74,7 @@ function tragere(P, fn) {
 }
 /* Fotografiile și obiectele decupate folosite de simulări. Până se încarcă imaginea, desenul merge mai departe fără ea. */
 const FOTO = {
+  cuptor06: "img/s-cuptor06.webp", paine6: "img/s-paine6.webp", oale6: "img/s-oale6.webp", roata6: "img/s-roata6.webp", case6: "img/s-case6.webp",
   pahar6: "img/s-pahar6.webp", seringa6: "img/s-seringa6.webp", piston6: "img/s-piston6.webp",
   termo6: "img/s-termo6.webp", gheata6: "img/s-gheata6.webp", robinet6: "img/s-robinet6.webp", clasa6: "img/s-clasa6.webp", ceai6: "img/s-ceai6.webp", fierbe6: "img/s-fierbe6.webp", lapte6: "img/s-lapte6.webp", montaj6: "img/s-montaj6.webp", balon6: "img/s-balon6.webp", sticla6: "img/s-sticla6.webp",
   stativ6: "img/s-stativ6.webp", bila6: "img/s-bila6.webp", birou6: "img/s-birou6.webp", tubm6: "img/s-tubm6.webp",
@@ -264,6 +265,151 @@ S.lana6 = (el) => {
   });
 };
 
+/* traduce un text care se completează apoi cu numere */
+const trad6 = (t) => (window.I18N ? window.I18N.t(t) : t);
+/* Valori naționale: cuptorul fără termometru (proba cu făină) */
+S.cuptor6 = (el) => {
+  const box = cutie(el, "Simulare: ucenic la cuptorul fără termometru");
+  indemn(box, "Focul s-a potolit, dar nu știi cât de încins este cuptorul. Aruncă făină și privește cum se schimbă. Când crezi că este potrivit, pune pâinea. Apoi cheamă termometrul în ajutor.");
+  const P = panza(box, 640, 400, "Un cuptor de pâine cu jar, o strachină cu făină, vreascuri, o pâine și un termometru cu sondă");
+  const expl = document.createElement("p"); expl.className = "sim-expl"; expl.setAttribute("aria-live", "polite"); box.appendChild(expl);
+  const r = afisaj(box, [["f", "Făina"], ["t", "Temperatura cuptorului"], ["n", "Pâini reușite"]]);
+  const ctl = controale(box, `<button class="btn" data-k="v">Pune vreascuri</button><button class="btn" data-k="a">Trage jarul și așteaptă</button><button class="btn primary" data-k="f">Aruncă făină</button><button class="btn primary" data-k="p">Pune pâinea</button><label>Măsurăm <select data-k="m"><option value="0">numai cu făina</option><option value="1">și cu termometrul</option></select></label><button class="btn" data-k="z">Cuptor nou</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  const START = "Aruncă un pumn de făină pe vatră.", am = (a, b, u) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * Math.max(0, Math.min(1, u)))).join(",")})`;
+  let T = 0, Tn = 0, f = null, p = null, bune = 0, tot = 0, tr = null, mesaj = START, fel = "—";
+  const GR = Array.from({ length: 150 }, () => { const a = Math.random() * PI2, q = Math.sqrt(Math.random()); return [Math.cos(a) * q, Math.sin(a) * q, .6 + Math.random() * 1.3, Math.random()]; });
+  const nou = () => { T = Tn = 140 + Math.round(Math.random() * 190); f = p = null; fel = "—"; mesaj = START; };
+  const cul = (k) => (k < .5 ? am([246, 238, 220], [196, 134, 62], k * 2) : am([196, 134, 62], [28, 20, 16], k * 2 - 1));
+  const ocupat = () => p && p.s < 1;
+  const fa = {
+    v: () => { if (ocupat()) return; p = f = null; fel = "—"; Tn = Math.min(380, Tn + 30); mesaj = "Vreascurile ard, iar cuptorul se încinge. Repetă proba cu făină."; },
+    a: () => { if (ocupat()) return; p = f = null; fel = "—"; Tn = Math.max(100, Tn - 20); mesaj = "Cuptorul se răcește încet. Repetă proba cu făină."; },
+    f: () => { if (ocupat()) return; p = null; f = { k: 0, s: 0, gata: false }; fel = "…"; mesaj = "Privește făina și numără în gând."; },
+    p: () => { if (ocupat()) return; f = null; p = { s: 0 }; mesaj = "Pâinea se coace. O secundă pe ecran înseamnă 8 minute."; }
+  };
+  Object.keys(fa).forEach((k) => { g(k).onclick = fa[k]; }); g("z").onclick = nou; nou();
+  const trag = (k, X, Y, et) => ({ at: () => (tr && tr.k === k ? [tr.x, tr.y] : [X, Y]), start: () => { tr = null; }, muta: (a, b) => { if (!ocupat()) tr = { k, x: a, y: b }; }, stop: () => { if (tr && tr.x < 400) fa[k](); tr = null; }, apasa: k, et, ep: "j", dir: "o" });
+  manevre(P, ctl, [trag("f", 467, 101, "făina"), trag("v", 577, 101, "vreascuri"), trag("p", 467, 223, "pâinea"), { apasa: "a", at: () => [577, 223], et: "așteaptă", ep: "j" }, { next: "m", at: () => [596, 306] }], "Trage făina, vreascurile sau pâinea în cuptor ori apasă pe ele, cu mouse-ul sau cu degetul. Merg și butoanele de sub desen.");
+  const vreasc = (x, X, Y) => { for (let i = 0; i < 9; i++) linie(x, X - 34 + (i % 3) * 5, Y - 14 + i * 3.4, X + 32 - (i % 4) * 5, Y - 10 + ((i * 5) % 9) * 3.2, ["#6b4325", "#8a5a33", "#57351c"][i % 3], 4); linie(x, X - 3, Y - 17, X + 3, Y + 17, "#d8b36a", 4); };
+  const paine = (x, X, Y, w, k) => { obiect(x, "paine6", X, Y, w); if (k !== undefined) { const i = foto("paine6"); if (!i) return; const h = w * i.naturalHeight / i.naturalWidth; x.save(); x.globalAlpha = Math.abs(k); x.filter = k < 0 ? "brightness(1.75) saturate(.45)" : "brightness(.22)"; x.drawImage(i, X - w / 2, Y - h / 2, w, h); x.restore(); } };
+  return bucla(P.c, (dt) => {
+    const x = P.x; dt = Math.min(dt, .05); T += (Tn - T) * Math.min(1, dt * 2.5); noapte6(x, 640, 400);
+    /* cuptorul: aceeasi fotografie, mai intunecata cand este mai rece */
+    x.save(); x.beginPath(); if (x.roundRect) x.roundRect(8, 8, 392, 384, 14); else x.rect(8, 8, 392, 384); x.clip(); const im = foto("cuptor06"); if (im) x.drawImage(im, 3, 8, 402, 384);
+    const u = Math.max(0, Math.min(1, (T - 100) / 280)), pul = .5 + .5 * Math.sin(performance.now() / 260), G = x.createRadialGradient(204, 225, 10, 204, 215, 170); G.addColorStop(0, `rgba(255,${Math.round(90 + 110 * u)},40,${.05 + .32 * u * (.85 + .15 * pul)})`); G.addColorStop(1, "rgba(255,90,20,0)"); x.fillStyle = `rgba(8,6,10,${.62 * (1 - u)})`; x.fillRect(0, 0, 400, 400); x.globalCompositeOperation = "lighter"; x.fillStyle = G; x.fillRect(0, 0, 400, 400); x.globalCompositeOperation = "source-over";
+    const VX = 199, VY = 235;
+    if (f) {
+      f.s += dt; if (!f.gata) { { const v = .1 * Math.pow(2, (T - 230) / 25); f.k = Math.min(v * 4.1 >= 1 ? 1 : .6, f.k + dt * v); } if (f.k >= 1 && f.s < 4.2) { f.gata = true; fel = "s-a înnegrit repede"; mesaj = "Făina s-a înnegrit și fumegă imediat: cuptorul este prea fierbinte. Mai așteaptă."; } else if (f.s > 6) { f.gata = true; if (f.k < .25) { fel = "a rămas albă"; mesaj = "Făina a rămas aproape albă: cuptorul nu este destul de încins. Mai pune vreascuri."; } else { fel = "s-a rumenit încet"; mesaj = "Făina s-a rumenit încet: poți pune pâinea. Dar câte grade sunt, de fapt?"; } } }
+      GR.forEach(([a, b, q, e]) => { x.fillStyle = cul(f.k * (.7 + .5 * e)); x.beginPath(); x.ellipse(VX + a * 46, VY + b * 11 - Math.max(0, .35 - f.s) * 160 * e, q * 1.9, q * 1.1, 0, 0, PI2); x.fill(); });
+      if (f.k > .75) for (let i = 0; i < 3; i++) { x.strokeStyle = "rgba(220,215,210,.28)"; x.lineWidth = 7; x.beginPath(); for (let q = 0; q <= 12; q++) { const X = VX - 24 + i * 24 + Math.sin(q * .7 + performance.now() / 400 + i) * 7, Y = VY - 8 - q * 9; q ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.stroke(); }
+    }
+    if (p) {
+      if (p.s < 1) { p.s = Math.min(1, p.s + dt / 5.5); if (p.s >= 1) { tot++; const t = Math.round(T); p.c = t < 190 ? 0 : t < 215 ? 1 : t <= 245 ? 2 : t <= 285 ? 3 : 4; if (p.c === 2) bune++; mesaj = [trad6("Pâinea este albă și crudă: cuptorul avea numai"), trad6("Pâinea s-a copt, dar coaja este palidă: cuptorul avea"), trad6("Pâine rumenă, coaptă până la mijloc! Cuptorul avea"), trad6("Coaja s-a ars, iar miezul a rămas moale: cuptorul avea"), trad6("Pâinea s-a ars: cuptorul avea")][p.c] + " " + t + " °C."; } }
+      const ku = p.s * [-.55, -.25, .06, .42, .8][T < 190 ? 0 : T < 215 ? 1 : T <= 245 ? 2 : T <= 285 ? 3 : 4] - (1 - p.s) * .6; paine(x, VX, VY - 16, 100 + 14 * p.s, Math.max(-1, Math.min(1, ku)));
+    }
+    if (g("m").value === "1") { linieF(x, 400, 306, 262, 248, "#cfd6de", 4); disc(x, 262, 248, 4, "#e8edf2"); }
+    x.restore();
+    /* masa cu cele necesare */
+    [[415, 22, "f"], [525, 22, "v"], [415, 144, "p"], [525, 144, "a"]].forEach(([X, Y]) => cutieR(x, X, Y, 104, 114, 12, "rgba(255,255,255,.08)", "rgba(255,255,255,.18)"));
+    const poz = (k, X, Y) => (tr && tr.k === k ? [tr.x, tr.y] : [X, Y]);
+    { const [X, Y] = poz("f", 467, 60); x.fillStyle = "#f3ead6"; x.beginPath(); x.ellipse(X, Y - 10, 27, 13, 0, 0, PI2); x.fill(); const H = x.createLinearGradient(X - 34, 0, X + 34, 0); H.addColorStop(0, "#b5613a"); H.addColorStop(.5, "#d07a4c"); H.addColorStop(1, "#8a4122"); x.fillStyle = H; x.beginPath(); x.moveTo(X - 34, Y - 10); x.quadraticCurveTo(X, Y + 5, X + 34, Y - 10); x.quadraticCurveTo(X + 28, Y + 20, X + 14, Y + 20); x.lineTo(X - 14, Y + 20); x.quadraticCurveTo(X - 28, Y + 20, X - 34, Y - 10); x.fill(); }
+    vreasc(x, ...poz("v", 577, 60)); { const [X, Y] = poz("p", 467, 180); paine(x, X, Y, 84, -.6); }
+    x.strokeStyle = "#cfe4ff"; x.lineWidth = 4; x.beginPath(); x.arc(577, 180, 22, 0, PI2); x.stroke(); linieF(x, 577, 180, 577, 165, "#fff", 3); linieF(x, 577, 180, 588, 186, "#fff", 3);
+    scris6(x, "termometrul", 493, 274, "#fff", "center", 13); cutieR(x, 418, 280, 150, 54, 10, "#dfe5ec", "#7e8a99"); cutieR(x, 428, 288, 130, 38, 6, "#17301f"); scris6(x, g("m").value === "1" ? Math.round(T) + " °C" : "– – –", 493, 316, "#8dff9d", "center", 24); linieF(x, 418, 306, 400, 306, "#cfd6de", 3);
+    scris6(x, fel === "—" ? "aruncă făină" : fel, 512, 372, "#ffd166", "center", 16);
+    r.f.textContent = TR(fel); r.f.style.fontSize = ".85em"; r.t.textContent = g("m").value === "1" || (p && p.s >= 1) ? Math.round(T) + " °C" : "necunoscută"; r.n.textContent = trad6("{} din {}").replace("{}", bune).replace("{}", tot); if (expl.textContent !== mesaj) expl.textContent = mesaj;
+    Object.keys(fa).forEach((k) => { g(k).disabled = !!ocupat(); });
+  });
+};
+/* Valori naționale: oala învelită în țol */
+S.oala6 = (el) => {
+  const box = cutie(el, "Simulare: oala dusă la câmp");
+  indemn(box, "Este ora 7 dimineața. Două oale la fel, pline, pleacă la câmp: una neînvelită și una învelită în țol de lână. Ce temperaturi vor avea la amiază? Încearcă apoi cu apă rece de la fântână!");
+  const P = panza(box, 640, 490, "Două oale de lut, una învelită într-un țol de lână, și graficul temperaturii lor de dimineață până la amiază");
+  const expl = document.createElement("p"); expl.className = "sim-expl"; expl.setAttribute("aria-live", "polite"); box.appendChild(expl);
+  const r = afisaj(box, [["h", "Ora"], ["a", "Oala neînvelită"], ["b", "Oala învelită"]]);
+  const ctl = controale(box, `${rng("o", "În oale, la plecare, °C", 5, 95, 5, 90)}${rng("c", "Aerul la câmp, °C", 10, 35, 5, 25)}<label>Țolul <select data-k="s"><option value="1">un strat</option><option value="2">două straturi</option><option value="3">trei straturi</option></select></label><button class="btn primary" data-k="p">La câmp!</button><button class="btn alt" data-k="z">De la capăt</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  let t = 0, m = false; const TAU = { 0: 2.6, 1: 5.5, 2: 8, 3: 10 }, T = (z, s) => +g("c").value + (+g("o").value - g("c").value) * Math.exp(-z / TAU[s]);
+  const buton = () => { g("p").textContent = t >= 5 ? "Încă o dată" : m ? "Pauză" : "La câmp!"; }, nou = () => { t = 0; m = false; buton(); };
+  g("p").onclick = () => { if (t >= 5) t = 0; m = !m || t === 0; buton(); }; g("z").onclick = nou; ["o", "c"].forEach((k) => g(k).addEventListener("input", nou)); g("s").onchange = nou; buton();
+  const X0 = 60, X1 = 622, Y0 = 448, Y1 = 298, GX = (z) => X0 + (X1 - X0) * z / 5, GY = (v) => Y0 - (Y0 - Y1) * v / 100;
+  manevre(P, ctl, [{ k: "o", sina: [X0, GY(5), X0, GY(95)], ep: "d" }, { k: "c", sina: [X1, GY(10), X1, GY(35)], et: "aerul", ep: "s" }, { apasa: "p", at: () => [320, 28], et: () => (t >= 5 ? "încă o dată" : m ? "pauză" : "la câmp!") }, { next: "s", at: () => [500, 214], et: () => ["", "un strat", "două straturi", "trei straturi"][+g("s").value], ep: "j" }]);
+  return bucla(P.c, (dt) => {
+    const x = P.x, s = +g("s").value; if (m) { t = Math.min(5, t + Math.min(dt, .05) / 2.4); if (t >= 5) { m = false; buton(); } } noapte6(x, 640, 490); ["o", "c"].forEach((k) => { ctl.querySelector(`[data-v="${k}"]`).textContent = g(k).value; });
+    x.save(); x.beginPath(); if (x.roundRect) x.roundRect(8, 8, 624, 246, 14); else x.rect(8, 8, 624, 246); x.clip(); const im = foto("oale6"); if (im) x.drawImage(im, 8, 8, 624, 246);
+    const a = T(t, 0), b = T(t, s); [[a, 165], [b, 474]].forEach(([v, X]) => { if (v > 45) for (let i = 0; i < 3; i++) { x.strokeStyle = `rgba(255,255,255,${.4 * (v - 45) / 50})`; x.lineWidth = 5; x.beginPath(); for (let q = 0; q <= 9; q++) { const U = X - 22 + i * 22 + Math.sin(q * .8 + performance.now() / 500 + i) * 5, V = 52 - q * 5; q ? x.lineTo(U, V) : x.moveTo(U, V); } x.stroke(); } }); x.restore();
+    [[a, 165, "#ff9f43"], [b, 474, "#7ef0b0"]].forEach(([v, X, c]) => { cutieR(x, X - 44, 106, 88, 34, 9, "rgba(8,20,50,.86)", c); scris6(x, fmt(v, 0) + " °C", X, 130, c, "center", 20); });
+    for (let v = 0; v <= 100; v += 20) { linie(x, X0, GY(v), X1, GY(v), "rgba(255,255,255,.18)", 1); scris6(x, "" + v, X0 - 16, GY(v) + 4, "#fff", "right", 12); } for (let z = 0; z <= 5; z++) { linie(x, GX(z), Y0, GX(z), Y1, "rgba(255,255,255,.18)", 1); scris6(x, 7 + z + ":00", GX(z), Y0 + 17, "#fff", z === 5 ? "right" : "center", 12); } scris6(x, "temperatura, °C", 20, 280, "#fff", "left", 13); scris6(x, "ora", X1, 482, "#fff", "right", 13);
+    linie(x, X0, GY(+g("c").value), X1, GY(+g("c").value), "#cfe4ff", 1.8, true); scris6(x, "temperatura aerului", X0 + 26, GY(+g("c").value) + (g("o").value - g("c").value > 0 ? 16 : -8), "#cfe4ff", "left", 12);
+    [[0, "#ff9f43"], [s, "#7ef0b0"]].forEach(([k, c]) => { x.strokeStyle = c; x.lineWidth = 3.6; x.beginPath(); for (let z = 0; z <= t + .001; z += .05) z ? x.lineTo(GX(z), GY(T(z, k))) : x.moveTo(GX(0), GY(T(0, k))); x.stroke(); disc(x, GX(t), GY(T(t, k)), 5, c); });
+    const H = 7 + Math.floor(t + 1e-6), M = Math.min(59, Math.floor((t + 1e-6) % 1 * 60)); r.h.textContent = H + ":" + (M < 10 ? "0" : "") + M; r.a.textContent = fmt(a, 0) + " °C"; r.b.textContent = fmt(b, 0) + " °C";
+    const d = g("o").value - g("c").value, q = t < 5 ? "Fă întâi o presupunere: care oală va fi mai aproape de temperatura aerului?" : Math.abs(d) < 1 ? "Oala și aerul au aceeași temperatură, deci nu se schimbă nimic. Țolul nu încălzește singur!" : d > 0 ? "Mâncarea din țol a rămas mai caldă. Țolul nu dă căldură, ci încetinește plecarea ei." : "Apa din țol a rămas mai rece! Țolul încetinește și intrarea căldurii."; if (expl.textContent !== q) expl.textContent = q;
+  });
+};
+/* Valori naționale: șina de fier pusă la cald pe roată */
+S.sina6 = (el) => {
+  const box = cutie(el, "Simulare: ucenic la fierar, șina pe roată");
+  indemn(box, "Roata de lemn are 1000 mm, iar șina rece are la interior numai 995 mm. Încearcă să o pui așa cum este, apoi încălzește-o. La sfârșit toarnă apă. În desen diferența este mărită, ca să o vezi.");
+  const P = panza(box, 640, 400, "O șină de fier deasupra jarului, o roată de lemn și o găleată cu apă");
+  const expl = document.createElement("p"); expl.className = "sim-expl"; expl.setAttribute("aria-live", "polite"); box.appendChild(expl);
+  const r = afisaj(box, [["t", "Temperatura șinei"], ["d", "Șina, la interior"], ["j", "Față de roată"]]);
+  const ctl = controale(box, `${rng("t", "Încălzim șina, °C", 20, 900, 10, 20)}<button class="btn primary" data-k="p">Pune șina pe roată</button><button class="btn primary" data-k="a">Toarnă apă</button><button class="btn" data-k="z">De la capăt</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  const F = [152, 178], W = [452, 192], R0 = 108, START = "Încearcă întâi cu șina rece.", D = (T) => 995 * (1 + 12e-6 * (T - 20)), rr = (T) => R0 + (D(T) - 1000) * 1.5;
+  let T = 20, st = 0, pos = F.slice(), tin = null, apa = 0, rot = 0, gata = 0, mesaj = START, tras = false; /* st: 0 pe jar, 1 pe roata, 2 racita */
+  const nou = () => { st = 0; T = 20; g("t").value = 20; pos = F.slice(); tin = null; apa = 0; rot = 0; gata = 0; mesaj = START; };
+  const pune = () => { if (st) return; if (D(T) < 1000) { tin = [W[0] - 34, W[1] - 26]; setTimeout(() => { if (!st) tin = null; }, 900); mesaj = trad6("Nu încape! Șinei îi lipsesc {} mm. Mai încălzește-o.").replace("{}", fmt(Math.max(.1, 1000 - D(T)), 1)); } else { st = 1; tin = W; mesaj = T > 750 ? "A intrat ușor, dar lemnul fumegă! Toarnă repede apă." : "Șina a intrat pe roată. Toarnă apă, ca să se strângă."; } };
+  g("p").onclick = pune; g("z").onclick = nou; g("a").onclick = () => { if (st === 1) { st = 2; apa = 1; mesaj = "Apa sfârâie, fierul se contractă și strânge lemnul din toate părțile."; } else if (!st) { apa = .6; g("t").value = 20; g("t").dispatchEvent(new Event("input")); mesaj = "Ai răcit șina înainte de a o pune pe roată. S-a contractat la loc."; } };
+  manevre(P, ctl, [{ k: "t", sina: [44, 372, 250, 372], ep: "u" }, { at: () => (st ? null : [pos[0], pos[1] - rr(T) - 5]), start: () => { tras = true; tin = null; }, muta: (X, Y) => { if (!st) pos = [X, Y + rr(T) + 5]; }, stop: () => { tras = false; if (!st && Math.hypot(pos[0] - W[0], pos[1] - W[1]) < 70) pune(); }, apasa: "p", zona: (X, Y) => !st && Math.abs(Math.hypot(X - pos[0], Y - pos[1]) - rr(T)) < 16, et: "trage șina", ep: "u", dir: "o" }, { apasa: "a", at: () => [606, 352], et: "apă", ep: "s" }]);
+  const cald = (T) => (T < 420 ? null : [Math.round(120 + 135 * Math.min(1, (T - 420) / 250)), Math.round(20 + 150 * Math.max(0, (T - 560) / 340)), Math.round(10 + 60 * Math.max(0, (T - 700) / 200))]);
+  const ST = Array.from({ length: 60 }, () => [Math.random() * PI2, Math.random(), Math.random()]), JAR = Array.from({ length: 60 }, (_, i) => [(i % 20) / 19 + Math.random() * .04, Math.random(), Math.random() * 6]);
+  return bucla(P.c, (dt) => {
+    const x = P.x, tt = performance.now() / 1000; dt = Math.min(dt, .05); noapte6(x, 640, 400);
+    if (!st) T = +g("t").value; else if (st === 1) T = Math.max(20, T - dt * 6); else T += (20 - T) * Math.min(1, dt * 1.5); if (st) g("t").value = Math.round(T / 10) * 10; g("t").disabled = !!st; g("p").disabled = !!st; g("a").disabled = st === 2; ctl.querySelector('[data-v="t"]').textContent = Math.round(T);
+    if (st === 2 && T < 24 && !gata) { gata = 1; mesaj = "Gata! Fără cuie și fără lipici, roata este strânsă ca într-un pumn. Acum poate merge la drum."; } if (gata) rot += dt * .9; apa = Math.max(0, apa - dt * .3);
+    if (!tras) { const q = tin || (st ? W : F); pos[0] += (q[0] - pos[0]) * Math.min(1, dt * 7); pos[1] += (q[1] - pos[1]) * Math.min(1, dt * 7); }
+    /* jarul */
+    const u = st ? .35 : (g("t").value - 20) / 880; x.fillStyle = "#1a1210"; x.beginPath(); x.ellipse(F[0], 322, 124, 22, 0, 0, PI2); x.fill(); JAR.forEach(([a, b, f]) => { const k = .5 + .5 * Math.sin(tt * 2.4 + f), X = F[0] - 108 + 216 * a, Y = 314 + 14 * b; sfera(x, X, Y, 7 + 4 * b, `rgb(255,${Math.round(110 + 110 * k * u)},${Math.round(40 + 60 * u * k)})`, `rgb(${Math.round(90 + 130 * u)},${Math.round(20 + 40 * u)},14)`); });
+    for (let i = 0; i < 9; i++) { const X = F[0] - 96 + i * 24, h = (16 + 84 * u) * (.7 + .3 * Math.sin(tt * 7 + i * 1.7)), G = x.createLinearGradient(0, 318 - h, 0, 318); G.addColorStop(0, "rgba(255,120,20,0)"); G.addColorStop(.5, "rgba(255,150,40,.55)"); G.addColorStop(1, "rgba(255,225,120,.75)"); x.fillStyle = G; x.beginPath(); x.moveTo(X - 13, 318); x.quadraticCurveTo(X - 10, 318 - h * .5, X + 4 * Math.sin(tt * 5 + i), 318 - h); x.quadraticCurveTo(X + 10, 318 - h * .5, X + 13, 318); x.fill(); }
+    /* roata */
+    x.fillStyle = "#4a3a2c"; x.fillRect(320, W[1] + R0 + 14, 312, 7); x.fillStyle = "#6b5744"; for (let i = 0; i < 13; i++) x.fillRect(320 + ((i * 26 - rot * R0) % 312 + 312) % 312, W[1] + R0 + 14, 13, 3);
+    obiect(x, "roata6", W[0], W[1], R0 * 3.6 / 1.75, rot, 6);
+    /* sina */
+    const Rs = st === 2 ? Math.max(R0 - 1, rr(T)) : rr(T), c = cald(T), [X, Y] = pos; if (c) { x.save(); x.shadowColor = `rgb(${c})`; x.shadowBlur = 26 * DPR; x.strokeStyle = `rgb(${c})`; x.lineWidth = 9; x.beginPath(); x.arc(X, Y, Rs + 4.5, 0, PI2); x.stroke(); x.restore(); } const Gm = x.createLinearGradient(X - Rs, Y - Rs, X + Rs, Y + Rs); if (c) { Gm.addColorStop(0, `rgb(${c.map((v) => Math.min(255, v + 50))})`); Gm.addColorStop(1, `rgb(${c})`); } else { Gm.addColorStop(0, "#aab4bf"); Gm.addColorStop(.5, "#5d6772"); Gm.addColorStop(1, "#8d98a4"); } x.strokeStyle = Gm; x.lineWidth = 9; x.beginPath(); x.arc(X, Y, Rs + 4.5, 0, PI2); x.stroke(); x.strokeStyle = "rgba(0,0,0,.35)"; x.lineWidth = 1; x.beginPath(); x.arc(X, Y, Rs, 0, PI2); x.stroke(); { const q = rot - .7; disc(x, X + (Rs + 4.5) * Math.cos(q), Y + (Rs + 4.5) * Math.sin(q), 2.4, "#2c333b"); }
+    /* apa si aburul */
+    if (apa > 0) ST.forEach(([a, b, f]) => { const s = 1 - apa, k = (s * 1.6 + b) % 1, qx = X + (Rs + 5) * Math.cos(a) + (f - .5) * 30, qy = Y + (Rs + 5) * Math.sin(a) - k * 70; x.fillStyle = `rgba(235,242,250,${.34 * apa * (1 - k)})`; x.beginPath(); x.arc(qx, qy, 8 + 18 * k, 0, PI2); x.fill(); });
+    if (st === 1 && T > 600) for (let i = 0; i < 7; i++) { const k = (tt * .5 + i / 7) % 1; x.fillStyle = `rgba(150,140,130,${.28 * (1 - k)})`; x.beginPath(); x.arc(W[0] - 90 + i * 30, W[1] - 90 * Math.sin(Math.acos(Math.max(-1, Math.min(1, (-90 + i * 30) / 108)))) - k * 60, 6 + 12 * k, 0, PI2); x.fill(); }
+    if (st === 2) for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + .4, e = 26 + 4 * Math.sin(tt * 4), c1 = Math.cos(a), s1 = Math.sin(a), A = [W[0] + (R0 + 12 + e) * c1, W[1] + (R0 + 12 + e) * s1], B = [W[0] + (R0 + 13) * c1, W[1] + (R0 + 13) * s1]; if (gata || A[1] > W[1] + R0 + 8) continue; linieF(x, ...A, ...B, "#7ee0ff", 3); [-.5, .5].forEach((q) => linieF(x, ...B, B[0] + 9 * Math.cos(a + q), B[1] + 9 * Math.sin(a + q), "#7ee0ff", 3)); }
+    /* galeata */
+    const Gg = x.createLinearGradient(578, 0, 630, 0); Gg.addColorStop(0, "#9a6b3c"); Gg.addColorStop(.5, "#c08a52"); Gg.addColorStop(1, "#6f4a27"); x.fillStyle = Gg; x.beginPath(); x.moveTo(576, 336); x.lineTo(634, 336); x.lineTo(627, 392); x.lineTo(583, 392); x.fill(); x.fillStyle = "#6fb6e8"; x.beginPath(); x.ellipse(605, 337, 29, 6, 0, 0, PI2); x.fill(); linie(x, 578, 350, 632, 350, "#4a5058", 3); linie(x, 582, 382, 628, 382, "#4a5058", 3);
+    scris6(x, "roata: 1000 mm", W[0], 26, "#ffe9b0", "center", 14); scris6(x, st ? "" : trad6("șina: {} mm").replace("{}", fmt(D(T), 1)), F[0], F[1] + 6, D(T) >= 1000 ? "#8dff9d" : "#ff9d8a", "center", 17); scris6(x, st === 1 ? "toarnă apă!" : gata ? "strânsă fără cuie" : st ? "" : D(T) >= 1000 ? "încape pe roată" : "nu încape", F[0], F[1] + 28, "#fff", "center", 14);
+    const e = D(T) - 1000; r.t.textContent = Math.round(T) + " °C"; r.d.textContent = fmt(st === 2 && e < 0 ? 1000 : D(T), 1) + " mm"; r.j.textContent = st === 2 ? (gata ? "o strânge tare" : "se strânge") : TR(e >= 0 ? "mai mare cu" : "mai mică cu") + " " + fmt(Math.abs(e), 1) + " mm"; r.j.style.fontSize = ".85em"; if (expl.textContent !== mesaj) expl.textContent = mesaj;
+  });
+};
+/* Valori naționale: casa de lut și casa de carton */
+S.casa6 = (el) => {
+  const box = cutie(el, "Simulare: casa care ține răcoarea");
+  indemn(box, "O zi de vară, 24 de ore. Trage ora pe grafic și compară temperatura din cele două case. Schimbă apoi grosimea pereților de lut. În care casă ai vrea să stai la amiază? Modelul ține seama numai de pereți, nu și de ferestre sau de acoperiș.");
+  const P = panza(box, 640, 470, "Machete ale unei case de lut cu acoperiș de paie și ale unei case de carton, apoi graficul temperaturii pe parcursul unei zile");
+  const expl = document.createElement("p"); expl.className = "sim-expl"; expl.setAttribute("aria-live", "polite"); box.appendChild(expl);
+  const r = afisaj(box, [["l", "Casa de lut: min. / max."], ["c", "Casa de carton: min. / max."], ["m", "Media zilei: lut / carton"]]);
+  const ctl = controale(box, `${rng("h", "Ora", 0, 24, .5, 14)}${rng("x", "Maxima zilei, °C", 26, 40, 1, 36)}${rng("d", "Pereții de lut, cm", 5, 50, 5, 40)}<button class="btn primary" data-k="p">Pornește ziua</button>`), g = (k) => ctl.querySelector(`[data-k="${k}"]`);
+  let m = false; g("p").onclick = () => { m = !m; g("p").textContent = m ? "Pauză" : "Pornește ziua"; };
+  /* unda zilnică de temperatură într-un perete de lut: la fiecare 10,5 cm scade de 2,7 ori și întârzie cu 3,8 ore */
+  const A = () => (+g("x").value - 18) / 2, Tm = () => 18 + A(), af = (h) => Tm() + A() * Math.cos((h - 15) * Math.PI / 12), k = () => g("d").value / 10.5, lut = (h) => Tm() + A() * Math.exp(-k()) * Math.cos((h - 15 - 3.82 * k()) * Math.PI / 12), car = (h) => Tm() + A() * .96 * Math.cos((h - 15.4) * Math.PI / 12);
+  const X0 = 60, X1 = 622, Y0 = 428, Y1 = 276, GX = (h) => X0 + (X1 - X0) * h / 24, GY = (v) => Y0 - (Y0 - Y1) * (v - 10) / 32;
+  manevre(P, ctl, [{ k: "h", sina: [X0, Y0, X1, Y0], zona: (X, Y) => X > X0 && X < X1 && Y > Y1 && Y < Y0 }, { k: "d", sina: [84, 222, 222, 222], et: () => trad6("pereți de {} cm").replace("{}", g("d").value), ep: "u" }, { apasa: "p", at: () => [284, 28], et: () => (m ? "pauză" : "pornește") }]);
+  return bucla(P.c, (dt) => {
+    const x = P.x, H = g("h"); if (m) { let v = +H.value; P.hh = Math.abs((P.hh ?? v) - v) > .6 ? v : P.hh ?? v; P.hh += Math.min(dt, .05) * 1.6; if (P.hh >= 24) P.hh = 0; H.value = P.hh; } const h = m ? P.hh : +H.value; ["x", "d"].forEach((q) => { ctl.querySelector(`[data-v="${q}"]`).textContent = g(q).value; }); const mi = Math.floor(h % 1 * 60 / 30) * 30, ora = Math.floor(h) + ":" + (mi ? "30" : "00"); ctl.querySelector('[data-v="h"]').textContent = ora; noapte6(x, 640, 470);
+    x.save(); x.beginPath(); if (x.roundRect) x.roundRect(8, 8, 624, 230, 14); else x.rect(8, 8, 624, 230); x.clip(); const im = foto("case6"); if (im) x.drawImage(im, 8, 8, 624, 230); const zi = Math.max(0, Math.sin((h - 6) * Math.PI / 12)); x.fillStyle = `rgba(8,16,48,${.62 * (1 - Math.min(1, zi * 2.2))})`; x.fillRect(0, 0, 640, 240); x.fillStyle = `rgba(255,190,70,${.16 * zi})`; x.fillRect(0, 0, 640, 240);
+    if (h > 5.6 && h < 18.4) { const u = (h - 6) / 12, X = 30 + 580 * u, Y = 74 - 44 * Math.sin(Math.PI * u); x.save(); x.shadowColor = "#ffd45a"; x.shadowBlur = 30 * DPR; disc(x, X, Y, 14, "#ffe48a"); x.restore(); } else { const u = ((h + 6) % 24) / 12, X = 30 + 580 * u, Y = 74 - 44 * Math.sin(Math.PI * u); disc(x, X, Y, 11, "#e8eefc"); disc(x, X + 5, Y - 3, 9, "rgba(20,30,66,.9)"); } x.restore();
+    [[lut(h), 196, "#7ef0b0"], [car(h), 446, "#ff9f43"]].forEach(([v, X, c]) => { cutieR(x, X - 46, 78, 92, 34, 9, "rgba(8,20,50,.88)", c); scris6(x, fmt(v, 0) + " °C", X, 102, c, "center", 20); }); cutieR(x, 286, 170, 88, 34, 9, "rgba(8,20,50,.8)", "#cfe4ff"); scris6(x, fmt(af(h), 0) + " °C", 330, 194, "#cfe4ff", "center", 20); scris6(x, "afară", 330, 164, "#fff", "center", 13);
+    for (let v = 10; v <= 40; v += 10) { linie(x, X0, GY(v), X1, GY(v), "rgba(255,255,255,.18)", 1); scris6(x, "" + v, X0 - 14, GY(v) + 4, "#fff", "right", 12); } for (let z = 0; z <= 24; z += 4) { linie(x, GX(z), Y0, GX(z), Y1, "rgba(255,255,255,.18)", 1); scris6(x, z + ":00", GX(z), Y0 + 26, "#fff", z === 24 ? "right" : "center", 12); } scris6(x, "temperatura, °C", 20, 258, "#fff", "left", 13);
+    [[af, "#cfe4ff", 2, 1], [car, "#ff9f43", 3.4, 0], [lut, "#7ef0b0", 3.4, 0]].forEach(([f, c, w, p]) => { x.strokeStyle = c; x.lineWidth = w; if (p) x.setLineDash([5, 5]); x.beginPath(); for (let z = 0; z <= 24.01; z += .25) z ? x.lineTo(GX(z), GY(f(z))) : x.moveTo(GX(0), GY(f(0))); x.stroke(); x.setLineDash([]); disc(x, GX(h), GY(f(h)), 5, c); }); linie(x, GX(h), Y0, GX(h), Y1, "rgba(255,209,102,.7)", 1.6);
+    scris6(x, "lut", GX(3), GY(lut(3)) - 9, "#7ef0b0", "center", 13); scris6(x, "carton", GX(20.6), GY(car(20.6)) - 9, "#ff9f43", "left", 13);
+    const e = (f) => { let a = 99, b = -99; for (let z = 0; z < 24; z += .5) { a = Math.min(a, f(z)); b = Math.max(b, f(z)); } return [a, b]; }, L = e(lut), C = e(car), md = (f) => { let s = 0; for (let z = 0; z < 24; z++) s += f(z); return s / 24; }; r.l.textContent = fmt(L[0], 0) + " / " + fmt(L[1], 0) + " °C"; r.c.textContent = fmt(C[0], 0) + " / " + fmt(C[1], 0) + " °C"; r.m.textContent = fmt(md(lut), 0) + " / " + fmt(md(car), 0) + " °C";
+    const q = L[1] - L[0] < 3 ? "În casa de lut temperatura abia se schimbă. Media zilei este aceeași în ambele case, dar viața în ele este foarte diferită!" : L[1] - L[0] < 8 ? "Lutul mai domolește căldura zilei. Pereții groși o fac și mai bine." : "Pereții de lut sunt prea subțiri: casa se încălzește aproape ca aceea de carton."; if (expl.textContent !== q) expl.textContent = q;
+  });
+};
 S.picatura6 = (el) => {
   const box = cutie(el, "Simulare: picătura de cerneală");
   indemn(box, "Alege temperatura apei din fiecare pahar, apoi pune câte o picătură. În care pahar se colorează apa mai repede? Uită-te prin lupă la molecule.");
